@@ -1,0 +1,265 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 7 of 9, THE AUTHORIZATION (c137 c138). LOOK V2 wonder.
+     The lot's entry checkpoint seen from the arriving lane at a raised 4 m eye: the kit checkpoint_gate with its striped
+     boom standing raised across the cobalt sky (it bleeds off the right edge), the guard booth on its island unlit and
+     unmanned, the lane empty under the honey key with the booth's cast across it, a chain link perimeter running off both
+     ways (clipped boxwood), and beyond it the fleet_lot full: one stall per vehicle, FIG.dec14_total of them in the three
+     coding paints, every car in frame the kit crossover instanced, the far field to the fog. The headline and dek sit in the
+     quiet left sky; the boom owns the right. Key (round 2 rework): a long low honey key az 150 el 15 from beyond the gate, so
+     the boom, booth and bollard throw long casts across the lane toward the camera. Accent ABSENT. No text in the art.
+     Motion: the raised boom quivers at its stop, the payment window's reader blinks, the booth's condenser fan turns. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:146px; width:600px; text-align:left">No fee.<br>No expiry.</h1>
+<p class="dek" id="dek" data-follow="20" style="left:82px; width:610px; font-size:26px; line-height:1.36">TxDMV says no fees are required and an authorization stays valid until the department revokes it. Every company running automated vehicles commercially on or after May 28th must hold one.</p>
+<script>window.FIG = {"dec14_total": 4678, "dec14_tesla": 2295, "dec14_waymo": 1535, "others_total_dec14": 848};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* the set, in metres: the lane runs along z, arrivals come from +z, the lot lies at -z beyond the boom line.
+   The deck key (az -60, el 24) is behind the camera and to its left, so the booth's front and left faces take it
+   and every cast runs away and to the right across the empty lane. */
+const BOOM = 0.62;                 /* the kit's boom fraction: about 53 degrees, raised and standing across the sky */
+const CAM = [-3.6, 4.0, 16.6];
+const KEY = { az: 150, el: 15 };   /* a long low honey key from beyond the gate, over the lot's left: the raised boom and the booth throw
+                                      their casts across the empty lane toward the camera, and the lot's roofs catch it */
+const FOV = 38;
+const PIVOT_AT = [630, 968];       /* where the boom's hub lands on the frame */
+const LOT_Z = -36;                 /* the lot's first stall row, metres beyond the gate */
+const COLS = 300;                  /* stalls per row: rows run across the view, 810 m long, off both edges into the fog */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const want = ['dec14_total', 'dec14_tesla', 'dec14_waymo', 'others_total_dec14'];
+  if (FIG.dec14_tesla + FIG.dec14_waymo + FIG.others_total_dec14 !== FIG.dec14_total) throw new Error('the three coded blocks do not sum to FIG.dec14_total');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The authorization", counter: "07 / 09", src: "c137 c138", fit: { min: 92, max: 118, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 3000 });
+  TXT.sky(R, TXT.V2_WORLD.wonder);
+
+  /* ---- the checkpoint, boom raised, booth dark, reader lit ---- */
+  const gate = K.make('checkpoint_gate', { boom: BOOM, reader: 'lit', lit: true, beacon: false, seed: 7 });
+  let arm = null; gate.traverse((o) => { if (o.isGroup && o !== gate && Math.abs(o.rotation.z - BOOM * Math.PI / 2.1) < 1e-4) arm = o; });
+  if (!arm) throw new Error('no boom arm found in checkpoint_gate');
+  const SX = 1.42 - arm.position.x, SZ = -2.1 - arm.position.z;      /* K.make's centring shift: model coords minus this are ours */
+  const M = (x, y, z) => [x - SX, y, z - SZ];
+  /* the booth's glass: the lit room box reads as a painted card, so it gets glass that holds the sky (cobalt over peach),
+     two raking streaks and a dim warm room low behind it, an empty counter line and a stool back */
+  { const gt = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+      const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#6f86d8'); sky.addColorStop(0.45, '#c9b3d6'); sky.addColorStop(0.7, '#e9c1a6'); sky.addColorStop(1, '#8a6a7a');
+      g.fillStyle = sky; g.fillRect(0, 0, w, h);
+      const room = g.createLinearGradient(0, h * 0.55, 0, h); room.addColorStop(0, 'rgba(255,210,160,0.0)'); room.addColorStop(1, 'rgba(255,196,140,0.55)'); g.fillStyle = room; g.fillRect(0, h * 0.55, w, h * 0.45);
+      g.fillStyle = 'rgba(40,34,70,0.55)'; g.fillRect(0, h * 0.78, w, h * 0.05);
+      g.fillStyle = 'rgba(40,34,70,0.5)'; g.fillRect(w * 0.58, h * 0.6, w * 0.05, h * 0.18); g.fillRect(w * 0.53, h * 0.6, w * 0.15, h * 0.03);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,255,255,0.22)';
+      g.beginPath(); g.moveTo(w * 0.1, 0); g.lineTo(w * 0.28, 0); g.lineTo(w * 0.02, h); g.lineTo(-w * 0.16, h); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.moveTo(w * 0.42, 0); g.lineTo(w * 0.48, 0); g.lineTo(w * 0.22, h); g.lineTo(w * 0.16, h); g.fill(); g.restore(); });
+    const gm = new THREE.MeshStandardMaterial({ name: 'glass-booth', color: 0x000000, emissive: 0xffffff, emissiveMap: gt, emissiveIntensity: 0.62, roughness: 0.15, metalness: 0.6 });
+    gm.userData.txSurface = false;
+    gate.traverse((o) => { if (o.isMesh && o.material && o.material.emissive && o.material.emissive.getHex() === 0xffd9a8) o.material = gm; });
+    gate.userData.glassMat = gm; }
+  /* the kit's card reader pedestal stood in front of the operator cabinet and read as a thin post beside the hub: it goes,
+     and the reader moves to the booth's payment window, where the transaction happens (or here, where none is asked) */
+  { let hid = 0; gate.children.forEach((c) => { const mx = c.position.x + SX, mz = c.position.z + SZ;
+      if (mz > 1.2 && mz < 1.8 && mx > 0.8 && mx < 1.6) { c.visible = false; hid++; } });
+    if (hid < 3) throw new Error('reader pedestal not found (' + hid + ')'); }
+  /* the barrier operator comes forward to the island's lane nose, where the reader stood, so cabinet, hub and counterweight
+     stand in full view beside the booth instead of hiding behind it */
+  const OPZ = 1.5;
+  { let hid = 0; gate.children.forEach((c) => { if (c === arm) return; const mx = c.position.x + SX, mz = c.position.z + SZ;
+      if (mz > -2.45 && mz < -1.75 && mx > 0.85 && mx < 1.5) { c.visible = false; hid++; } });
+    if (hid < 3) throw new Error('kit operator cabinet not found (' + hid + ')');
+    arm.position.z = OPZ - SZ;
+    /* the nose bollard stood in front of the hub; it goes so the pivot reads */
+    let bol = 0; gate.children.forEach((c) => { const mx = c.position.x + SX, mz = c.position.z + SZ;
+      if (mz > 2.55 && mz < 2.95 && mx > 0.95 && mx < 1.35) { c.visible = false; bol++; } });
+    if (bol < 2) throw new Error('nose bollard not found'); }
+  const steel = new THREE.MeshStandardMaterial({ name: 'cast-metal-housing', color: 0x3a3f52, roughness: 0.42, metalness: 0.65 });
+  const stainless = new THREE.MeshStandardMaterial({ name: 'brushed-steel-shelf', color: 0xc9cbd4, roughness: 0.3, metalness: 0.85 });
+  const boothPaint = new THREE.MeshStandardMaterial({ name: 'paint-booth-door', color: 0xd9cfd6, roughness: 0.55, metalness: 0.15 });
+  const darkTrim = new THREE.MeshStandardMaterial({ name: 'paint-trim-dark', color: 0x2e2c40, roughness: 0.5, metalness: 0.3 });
+  const concStep = new THREE.MeshStandardMaterial({ name: 'conc-step', color: 0xcfc6bb, roughness: 0.9 });
+  const put = (m, x, y, z, parent) => { const p = M(x, y, z); m.position.set(p[0], p[1], p[2]); (parent || gate).add(m); m.castShadow = true; m.receiveShadow = true; return m; };
+  /* the operator: a taller housing over the kit cabinet's foot, a bolted pivot boss, and a cast counterweight on the arm's tail */
+  { const opPaint = new THREE.MeshStandardMaterial({ name: 'paint-operator', color: 0xe8b23a, roughness: 0.5, metalness: 0.2 });
+    put(TXT.roundedBox(0.66, 0.035, 0.66, 0.01, steel), 1.08, 0.18 + 0.018, OPZ);                                    /* bolted base plate */
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) put(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.03, 6), steel), 1.08 + sx * 0.27, 0.23, OPZ + sz * 0.27);
+    put(TXT.roundedBox(0.5, 1.12, 0.54, 0.05, opPaint), 1.08, 0.2 + 0.56, OPZ);                                         /* cabinet */
+    put(TXT.roundedBox(0.58, 0.05, 0.62, 0.02, opPaint), 1.08, 1.34, OPZ);                                              /* lid lip */
+    put(TXT.roundedBox(0.012, 0.86, 0.4, 0.004, darkTrim), 0.825, 0.78, OPZ);                                          /* door seam panel, booth side */
+    for (let i = 0; i < 6; i++) put(TXT.roundedBox(0.3, 0.014, 0.02, 0.004, darkTrim), 1.08, 0.42 + i * 0.05, OPZ + 0.275); /* louvres, front */
+    put(TXT.roundedBox(0.03, 0.08, 0.025, 0.006, steel), 1.25, 0.9, OPZ + 0.28); }                                        /* hasp */
+  { const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.1, 32), steel); boss.rotation.z = Math.PI / 2; put(boss, 1.38, 0.95, OPZ); }
+  { const cw = TXT.roundedBox(0.62, 0.3, 0.2, 0.05, steel); cw.position.set(-0.55, -0.04, 0); arm.add(cw); cw.castShadow = true;
+    for (const dz of [-0.105, 0.105]) { const pl = TXT.roundedBox(0.5, 0.24, 0.02, 0.008, darkTrim); pl.position.set(-0.55, -0.04, dz); arm.add(pl); } }
+  /* the booth's door on its left wall, glazed above, steel below, a lever and a kick plate, and a concrete step down to grade */
+  { const BX = -1.2, z0 = 0.25;
+    put(TXT.roundedBox(0.04, 2.08, 0.9, 0.012, darkTrim), BX - 0.015, 0.18 + 1.04, z0);
+    put(TXT.roundedBox(0.035, 1.0, 0.78, 0.01, boothPaint), BX - 0.04, 0.18 + 0.52, z0);
+    put(TXT.roundedBox(0.03, 0.22, 0.74, 0.006, stainless), BX - 0.06, 0.18 + 0.13, z0);
+    put(TXT.roundedBox(0.05, 0.03, 0.16, 0.01, stainless), BX - 0.08, 1.15, z0 - 0.28);
+    const dg = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.96), gate.userData.glassMat); dg.rotation.y = -Math.PI / 2; dg.userData.txBevel = false; dg.userData.doorGlass = true; put(dg, BX - 0.06, 0.18 + 1.52, z0);
+    put(TXT.roundedBox(0.36, 0.09, 1.0, 0.02, concStep), BX - 0.43, 0.045, z0); }
+  /* the blank payment window on the lane end of the front: a sliding sash in a dark frame, a brushed steel shelf, the reader under it */
+  { const FZ = 0.85 + 0.03, wx = 0.42;
+    put(TXT.roundedBox(0.62, 0.05, 0.04, 0.01, darkTrim), wx, 1.13 + 0.62, FZ);
+    put(TXT.roundedBox(0.05, 0.6, 0.04, 0.01, darkTrim), wx - 0.29, 1.13 + 0.32, FZ);
+    put(TXT.roundedBox(0.05, 0.6, 0.04, 0.01, darkTrim), wx + 0.29, 1.13 + 0.32, FZ);
+    put(TXT.roundedBox(0.7, 0.045, 0.32, 0.012, stainless), wx, 1.15, FZ + 0.13);
+    for (const dx of [-0.3, 0.3]) { const br = TXT.roundedBox(0.025, 0.14, 0.2, 0.006, stainless); br.rotation.x = 0.5; put(br, wx + dx, 1.07, FZ + 0.08); }
+    const head = TXT.roundedBox(0.22, 0.3, 0.09, 0.025, new THREE.MeshStandardMaterial({ name: 'plastic-reader', color: 0x22222e, roughness: 0.45 })); put(head, wx, 0.72, FZ + 0.05);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.1), new THREE.MeshStandardMaterial({ name: 'screen-reader', color: 0x000000, emissive: 0x1fd15a, emissiveIntensity: 1.6 }));
+    scr.material.userData.txSurface = false; scr.userData.txBevel = false; put(scr, wx, 0.78, FZ + 0.096); gate.userData.myScreen = scr; }
+  /* grime: road film climbing the booth's base and the island's nose, darker at the foot */
+  { const gt = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(60,44,70,0)'); gr.addColorStop(0.55, 'rgba(60,44,70,0.18)'); gr.addColorStop(1, 'rgba(48,34,58,0.62)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      let sd = 1217; const rr = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+      for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(40,30,50,' + (0.05 + rr() * 0.12) + ')'; g.fillRect(rr() * w, h * (0.3 + rr() * 0.5), 1 + rr() * 2, h); } });
+    const gm2 = new THREE.MeshStandardMaterial({ name: 'grime-film', map: gt, transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 });
+    gm2.userData.txSurface = false;
+    const f1 = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.6), gm2); f1.userData.txBevel = false; put(f1, -0.2, 0.18 + 0.3, 0.852);
+    const f2 = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.6), gm2); f2.rotation.y = -Math.PI / 2; f2.userData.txBevel = false; put(f2, -1.203, 0.18 + 0.3, 0); }
+  TXT.add(R, gate);
+  /* contact for the island and booth only: the kit's footprint includes the arm's reach and laid a dark blot across the lane */
+  { const px = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.18, 6.0), new THREE.MeshBasicMaterial()); const p = M(0, 0.09, 0); px.position.set(p[0], p[1], p[2]);
+    px.visible = false; R.scene.add(px); TXT.contact(R, px); }
+  const pivot = M(1.42, 0.95, OPZ);
+  const look = CH.aim(THREE, R, TXT, CAM, pivot, PIVOT_AT[0], PIVOT_AT[1], FOV);
+
+  TXT.deckRig(R, CH.rigSpec(W, 46, 4096), Object.assign(CH.rigOpts([pivot[0] + 2, 0, pivot[2] + 4], { distance: 70, shadowFar: 160, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  TXT.ground(R, { surface: 'asphalt', color: CH.ASPHALT, size: 1600, tile: 2.4, seed: 1217 });
+  CH.pool(THREE, TXT, R, [pivot[0] + 1.5, 0, pivot[2] + 2], { radius: 9, i: 2.4 });
+
+  /* the condenser's fan on the booth roof, a guard ring and four blades, so the booth has one working part */
+  const fan = new THREE.Group();
+  { const dark = new THREE.MeshStandardMaterial({ name: 'cast-metal-fan', color: 0x2b2f3a, roughness: 0.45, metalness: 0.7 });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.014, 8, 32), dark); ring.rotation.x = Math.PI / 2; fan.add(ring);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 16), dark); fan.add(hub);
+    for (let i = 0; i < 4; i++) { const b = TXT.roundedBox(0.17, 0.008, 0.07, 0.003, dark); b.position.set(Math.cos(i * Math.PI / 2) * 0.1, 0, Math.sin(i * Math.PI / 2) * 0.1); b.rotation.y = -i * Math.PI / 2; b.rotation.x = 0.35; fan.add(b); }
+    const p = M(-0.5, 2.88, 0); fan.position.set(p[0], p[1], p[2]); TXT.add(R, fan); }
+
+  /* ---- the lane: bead white edge lines, the far lane edge curb, all empty ---- */
+  const LANE_L = pivot[0] + 0.05, LANE_R = pivot[0] + 6.7;
+  for (let z = 20; z > LOT_Z + 2; z -= 3.2) {
+    const e = K.make('pavement_bar', { w: 0.15, l: 3.0, t: 0.006, color: 'white', wear: 'worn', seed: 300 + (z * 10 | 0) });
+    e.position.set(LANE_R - 0.2, 0, z); TXT.add(R, e);
+  }
+  { const conc = new THREE.MeshStandardMaterial({ name: 'conc-curb', color: 0xe2d8c6, roughness: 0.88 });
+    void conc; }
+
+  /* ---- the perimeter: galvanized chain link off both sides of the checkpoint, 1.8 m ---- */
+  const FENCE_Z = M(0, 0, -3.0)[2];
+  /* the perimeter is a clipped boxwood hedge off both sides of the checkpoint (the flat chain link texture read as a print) */
+  for (let i = 0; i < 7; i++) { const f = K.make('shrub', { kind: 'boxwood', form: 'hedge', length: 9.6, height: 1.15, depth: 1.0, seed: 40 + i }); f.position.set(M(-1.45, 0, 0)[0] - 5.2 - i * 9.8, 0, FENCE_Z); TXT.add(R, f); }
+  for (let i = 0; i < 7; i++) { const f = K.make('shrub', { kind: 'boxwood', form: 'hedge', length: 9.6, height: 1.15, depth: 1.0, seed: 60 + i }); f.position.set(LANE_R + 0.8 + 4.8 + i * 9.8, 0, FENCE_Z); TXT.add(R, f); }
+
+  /* ---- THE FULL LOT: one stall and one crossover per vehicle, the three coding paints ---- */
+  const lot = K.make('fleet_lot', { blocks: [{ n: FIG.dec14_tesla, color: CH.TESLA }, { n: FIG.dec14_waymo, color: CH.WAYMO }, { n: FIG.others_total_dec14, color: CH.OTHERS }],
+    cols: COLS, wear: 0.4, seed: 1217 });
+  if (lot.userData.count !== FIG.dec14_total) throw new Error('the lot holds ' + lot.userData.count + ' cars, FIG.dec14_total is ' + FIG.dec14_total);
+  /* rows run across the view (lot +x to world -x) and double rows stack away from the gate (lot +z to world -z), so every
+     car shows its nose or tail and its own gap: the coded blocks lie in depth, cobalt nearest, limestone, then mesquite */
+  const laneX = (LANE_L + LANE_R) / 2;
+  lot.rotation.y = Math.PI; lot.position.set(laneX + COLS * CH.STALL.w / 2, 0, LOT_Z - 7.3);
+  /* the lot's coding paints at a satin clearcoat, so the low key does not turn their ends to a gold glare */
+  lot.traverse((m) => { if (m.isMesh && m.material && /^fl-paint/.test(m.material.name || '')) { m.material = m.material.clone(); m.material.clearcoat = 0.25; m.material.metalness = 0.25; m.material.roughness = 0.45; } });
+  lot.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'fl-glass') { m.material = m.material.clone(); m.material.clearcoat = 0.2; m.material.roughness = 0.4; m.material.color.setHex(0x2a3150); } });
+  TXT.add(R, lot);
+
+  /* every car the camera can see is the kit crossover itself (the same model frames 1 and 5 instance), part by part; the low
+     detail car stays only in stalls outside the frame. Each car is in its stall either way, so the count stays whole. */
+  lot.updateMatrixWorld(true); R.camera.updateMatrixWorld(true);
+  const kitCars = new THREE.Group(); kitCars.name = 'kit-cars';
+  { const blocks = [[FIG.dec14_tesla, CH.TESLA], [FIG.dec14_waymo, CH.WAYMO], [FIG.others_total_dec14, CH.OTHERS]];
+    const inst = lot.children.filter((m) => m.isInstancedMesh && !m.name);
+    const cabs = inst.find((m) => m.count === FIG.dec14_total), wheels = inst.find((m) => m.count === 4 * FIG.dec14_total);
+    if (!cabs || !wheels) throw new Error('fleet_lot cabins or wheels not found');
+    const ZERO = new THREE.Matrix4().makeScale(0, 0, 0), Mx = new THREE.Matrix4(), v = new THREE.Vector3();
+    const camPos = R.camera.position.clone();
+    let s = 0, kit = 0, box = 0;
+    blocks.forEach(([n, col], bi) => {
+      const bm = lot.getObjectByName('fl-cars-' + bi); if (!bm || bm.count !== n) throw new Error('fleet_lot block ' + bi + ' does not hold its figure');
+      const list = [];
+      for (let li = 0; li < n; li++, s++) {
+        const p = lot.userData.stallAt(s); v.set(p[0], 0.8, p[2]); lot.localToWorld(v);
+        const q = v.clone().project(R.camera), sx = (q.x + 1) * 540, sy = (1 - q.y) * 675;
+        if (q.z > 1 || sx < -90 || sx > 1170 || sy < -60 || v.distanceTo(camPos) > 420) { box++; continue; }
+        bm.getMatrixAt(li, Mx); list.push(lot.matrixWorld.clone().multiply(Mx));
+        bm.setMatrixAt(li, ZERO); cabs.setMatrixAt(s, ZERO); for (let w = 0; w < 4; w++) wheels.setMatrixAt(4 * s + w, ZERO);
+        kit++;
+      }
+      bm.instanceMatrix.needsUpdate = true;
+      if (!list.length) return;
+      const pr = K.make('crossover', { seed: col === CH.TESLA ? 3 : col === CH.WAYMO ? 5 : 8, color: col, metallic: false, sensors: false });
+      pr.position.set(0, 0, 0); pr.updateMatrixWorld(true);
+      pr.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || !m.visible) return;
+        const im = new THREE.InstancedMesh(m.geometry, m.material, list.length);
+        list.forEach((cm, i) => im.setMatrixAt(i, cm.clone().multiply(m.matrixWorld)));
+        im.instanceMatrix.needsUpdate = true; im.castShadow = true; im.receiveShadow = true; im.name = 'kit-car-' + bi; kitCars.add(im); });
+    });
+    cabs.instanceMatrix.needsUpdate = true; wheels.instanceMatrix.needsUpdate = true;
+    if (kit + box !== FIG.dec14_total) throw new Error('kit ' + kit + ' plus low detail ' + box + ' is not FIG.dec14_total');
+    if (kit < 200) throw new Error('only ' + kit + ' kit crossovers in view');
+    kitCars.userData.kit = kit; }
+  R.scene.add(kitCars);
+
+  /* a clipped boxwood hedge along the lot's front, open where the drive enters the aisle, so the row ends read as roofs */
+  for (let k = 0; k < 7; k++) for (const sd of [-1, 1]) {
+    const hd = K.make('shrub', { kind: 'boxwood', form: 'hedge', length: 9.6, height: 1.0, depth: 1.1, seed: 500 + k * 2 + (sd > 0 ? 1 : 0) });
+    hd.position.set(laneX + sd * (4.2 + 4.8 + k * 10), 0, LOT_Z + 2.6); TXT.add(R, hd);
+  }
+  /* lot lights down the front aisle */
+  [].forEach((x, i) => { const sl = K.make('streetlight', { height: 9, seed: 90 + i }); sl.position.set(laneX + x, 0, LOT_Z + 4); sl.rotation.y = Math.PI; TXT.add(R, sl); });
+
+  TXT.weather(R, { grime: 0.12, height: 0.4, mottle: 0.04, skip: [lot, kitCars] });
+
+  /* ---- the acting parts: the raised boom quivers at its stop, the reader blinks go, the condenser fan turns ---- */
+  TXT.act(R, arm, 'swing', { axis: 'z', amp: 0.022, period: 2.4, name: 'boom' });
+  const screen = gate.userData.myScreen;
+  if (!screen || !screen.visible) throw new Error('no reader screen found');
+  TXT.act(R, screen, 'blink', { period: 1.2, duty: 0.55, low: 0.2, name: 'reader' });
+  TXT.act(R, fan, 'spin', { axis: 'y', speed: 9, name: 'fan' });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the boom must cross a third of the frame's width */
+  { const tip = new THREE.Vector3(6.55, 0, 0); arm.updateMatrixWorld(true); tip.applyMatrix4(arm.matrixWorld);
+    const a = CH.project(THREE, R, pivot), b = CH.project(THREE, R, [tip.x, tip.y, tip.z]);
+    const span = Math.min(1080, b[0]) - Math.max(0, a[0]);
+    if (span < 360) throw new Error('the raised boom spans ' + Math.round(span) + ' px, under a third of the frame'); }
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2); cx.drawImage(gl, 0, 0, 1080, 1350);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => CH.seat(cx, { sel: s, a: 0.5, fade: 90 }));
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 170 });
+    CH.seat(cx, { sel: '.dek', a: 0.3, fade: 80 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+    TXDECK.finish(cx);
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop, seconds: 8 });
+  return true;
+})();
+</script>
+</body>
+</html>

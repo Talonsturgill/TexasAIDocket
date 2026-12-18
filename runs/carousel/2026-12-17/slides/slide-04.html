@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 4 of 9, TESLA ROBOTAXI (c104 c101 c119 c116 c37 c111). LOOK V2 wonder.
+     A woman in a bluebonnet shirt stands on the wonder sweep between two stacks of blank license plates, one plate per
+     vehicle at one millimetre a plate (the chassis's plate_stack). Left, the October 29th stack of FIG.oct29_tesla plates
+     stops at her hip; right, the December 14th stack of FIG.dec14_tesla plates rises past her head, its top
+     FIG.tesla_add_2wk plates edged in the deck's dusk gold (the net rise since December 1st). She is turned three quarters
+     away, looking up at the tall one, lit from the front left on the side the camera sees. The stacks are laid in bands of
+     plates with a millimetre of hand stacked drift, so the edges step and catch the key. Medium shot, eye height, 28 deg.
+     The headline and dek sit in the quiet column above the short stack. Every count is read from FIG and checked. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:146px; width:500px; text-align:left">Tesla Robotaxi's line rose to 2.1 times its size in 46 days.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:440px; font-size:25px; line-height:1.38">It read 1,080 on October 29th and 2,295 on December 14th. Each plate is one vehicle. The 454 gold plates on top are the net rise since December 1st.</p>
+<div class="lab plain" id="l-oct" style="font-size:24px; padding:7px 18px 8px">October 29th</div>
+<div class="lab plain" id="l-dec" style="font-size:24px; padding:7px 18px 8px">December 14th</div>
+<script>window.FIG = {"oct29_tesla": 1080, "dec01_tesla": 1841, "dec14_tesla": 2295, "days_oct29_dec14": 46, "tesla_add_2wk": 454, "tesla_multiple_7wk": 2.1};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 28;
+const CAM = [0.1, 1.45, 6.9], LOOK = [0.1, 1.25, 0];
+const KEY = { az: -55, el: 30 };          /* front left, so her turned back and the stacks' near faces take the key */
+const SHORT_X = -0.8, TALL_X = 0.8, SHORT_Z = 0.4, TALL_Z = -0.35, WOMAN = [0.22, 0.2];
+const CHUNK = 23;                         /* plates per hand stacked band: each band drifts a millimetre or two */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const KEYS = ['oct29_tesla', 'dec01_tesla', 'dec14_tesla', 'tesla_add_2wk', 'tesla_multiple_7wk', 'days_oct29_dec14'];
+  /* the figures agree with each other before anything is drawn from them */
+  if (FIG.dec14_tesla - FIG.dec01_tesla !== FIG.tesla_add_2wk) throw new Error('the gold band ' + FIG.tesla_add_2wk + ' is not dec14 minus dec01');
+  if (Math.round(FIG.dec14_tesla / FIG.oct29_tesla * 10) / 10 !== FIG.tesla_multiple_7wk) throw new Error('the multiple disagrees with the two stacks');
+  if (Math.round((Date.UTC(2026, 11, 14) - Date.UTC(2026, 9, 29)) / 86400000) !== FIG.days_oct29_dec14) throw new Error('the day count disagrees');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Tesla Robotaxi", counter: "04 / 09", src: "c104 c101 c119 c116 c37 c111", fit: { min: 54, max: 70, maxLines: 4 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0.004 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+
+  /* THE SWEEP: a deep seamless studio, the floor running under the camera's lowest ray, the wall far behind */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 14, d: 11, h: 7, radius: 1.6 }));
+
+  TXT.deckRig(R, CH.rigSpec(W, 5, 4096), Object.assign(CH.rigOpts([0.1, 0.9, 0], { distance: 14, shadowFar: 34, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+
+  /* ---- THE STACKS, built from the chassis's plate_stack in hand stacked bands ---- */
+  const GREY = 0xc9ccd2;
+  const bandsOf = (runs) => { const out = []; runs.forEach(([n, color]) => { for (let left = n; left > 0; left -= CHUNK) out.push({ n: Math.min(CHUNK, left), color }); }); return out; };
+  const drift = (stack, seed) => {
+    const r = CH.rng(seed);
+    stack.children.forEach((m) => { if (!/^ps-band-/.test(m.name)) return;
+      m.position.x += (r() - 0.5) * 0.005; m.position.z += (r() - 0.5) * 0.004; m.rotation.y += (r() - 0.5) * 0.02;
+      /* brushed aluminium edges that show their own colour, not a mirror of the warm floor */
+      const side = m.material[1]; if (!side || !side.map) return;
+      const px = side.map.image.getContext('2d').getImageData(0, 1, 1, 1).data, gold = px[0] > px[2] + 40;
+      side.userData.txSurface = 'brushed';
+      if (gold) { side.metalness = 0.72; side.roughness = 0.3; side.envMapIntensity = 1.0; }
+      else { side.color.setHex(0xd2dcff); side.metalness = 0.6; side.roughness = 0.26; side.clearcoat = 0.6; side.clearcoatRoughness = 0.18; side.envMapIntensity = 1.0; } });
+  };
+  const sumN = (b) => b.reduce((s, q) => s + q.n, 0);
+
+  /* the short stack: October 29th */
+  const shortBands = bandsOf([[FIG.oct29_tesla - 1, GREY]]);
+  const shortS = K.make('plate_stack', { bands: shortBands });
+  const shortTop = K.make('plate_stack', { bands: [{ n: 1, color: GREY }] });
+  if (shortS.userData.count + shortTop.userData.count !== FIG.oct29_tesla || sumN(shortBands) + 1 !== FIG.oct29_tesla) throw new Error('short stack drew ' + (shortS.userData.count + 1) + ' plates for ' + FIG.oct29_tesla);
+  drift(shortS, 401); drift(shortTop, 402);
+  shortS.position.set(SHORT_X, 0, SHORT_Z); shortS.rotation.y = 0.55;
+  TXT.add(R, shortS); TXT.contact(R, shortS);
+  /* the last plate set down askew, so the stack reads as plates: a thin rounded corner standing off the edge */
+  shortTop.position.set(SHORT_X + 0.02, shortS.userData.height, SHORT_Z + 0.015); shortTop.rotation.y = 0.55 + 0.5;
+  TXT.add(R, shortTop);
+  const SHORT_H = shortS.userData.height + shortTop.userData.height;
+
+  /* the tall stack: December 14th. The grey runs to the December 1st total, the gold is the net rise, and its last plate is
+     its own mesh so the film can lift it; it is counted in the gold */
+  const goldBody = FIG.tesla_add_2wk - 1;
+  const tallBands = bandsOf([[FIG.dec01_tesla, GREY], [goldBody, CH.ACCENT]]);
+  const tallS = K.make('plate_stack', { bands: tallBands });
+  const topP = K.make('plate_stack', { bands: [{ n: 1, color: CH.ACCENT }] });
+  const goldDrawn = sumN(tallBands.filter((b) => b.color === CH.ACCENT)) + topP.userData.count;
+  const greyDrawn = sumN(tallBands.filter((b) => b.color === GREY));
+  if (greyDrawn !== FIG.dec01_tesla) throw new Error('grey plates ' + greyDrawn + ' disagree with FIG.dec01_tesla');
+  if (goldDrawn !== FIG.tesla_add_2wk) throw new Error('gold plates ' + goldDrawn + ' disagree with FIG.tesla_add_2wk');
+  if (tallS.userData.count + topP.userData.count !== FIG.dec14_tesla) throw new Error('tall stack drew ' + (tallS.userData.count + topP.userData.count) + ' for ' + FIG.dec14_tesla);
+  drift(tallS, 977); drift(topP, 978);
+  tallS.position.set(TALL_X, 0, TALL_Z); tallS.rotation.y = 0.3;
+  TXT.add(R, tallS); TXT.contact(R, tallS);
+  topP.position.set(TALL_X - 0.015, tallS.userData.height, TALL_Z + 0.01); topP.rotation.y = 0.3 - 0.45;   /* set down askew like the short stack's */
+  TXT.add(R, topP);
+  if (Math.abs(tallS.userData.height + topP.userData.height - FIG.dec14_tesla * 0.001) > 1e-6) throw new Error('tall stack height is not one millimetre a plate');
+
+  /* THE COUNT SCAN, for the film: each band's edge can glow, and a ring of light climbs each stack at one speed, so the
+     December stack takes 2.1 times as long as October's to be counted. At t = 0 nothing glows but the gold's faint sheen. */
+  const scanOf = (stacks) => { const list = [];
+    stacks.forEach((st) => st.children.forEach((m) => { if (!/^ps-band-/.test(m.name)) return;
+      const side = m.material[1]; if (!side || !side.map) return;
+      const c = side.map.image.getContext('2d').getImageData(0, 1, 1, 1).data, gold = c[0] > c[2] + 40;
+      m.geometry.computeBoundingBox(); const bb = m.geometry.boundingBox;
+      side.emissive = new THREE.Color(gold ? CH.ACCENT : 0xcfe0ff); side.emissiveIntensity = gold ? 0.04 : 0;
+      list.push({ mat: side, y: st.position.y + (bb.min.y + bb.max.y) / 2, base: side.emissiveIntensity, gold }); }));
+    return list; };
+  const scanShort = scanOf([shortS, shortTop]), scanTall = scanOf([tallS, topP]);
+  if (!scanTall.some((b) => b.gold)) throw new Error('no gold band found on the tall stack');
+  if (scanShort.some((b) => b.gold)) throw new Error('the October stack carries no gold');
+
+  /* ---- THE WOMAN, turned three quarters away, looking up at the tall stack ---- */
+  const woman = K.make('person', Object.assign({}, CH.WOMAN, { pose: 'look_up', headPitch: -0.62 }));
+  woman.position.set(WOMAN[0], 0, WOMAN[1]);
+  woman.rotation.y = 2.35;
+  TXT.add(R, woman); TXT.contact(R, woman);
+
+  TXT.weather(R, { grime: 0.04, height: 0.15, mottle: 0.02, skip: [sweep] });
+
+  /* ---- THE ACTING: the newest plate lifts, turns once and settles; the gold edges breathe ---- */
+  TXT.act(R, topP, 'fn', { name: 'newest-plate', fn: (t, obj, rest) => {
+    const P = 3.2, u = (t % P) / P, a = u < 0.45 ? 0 : (u - 0.45) / 0.55, lift = Math.sin(Math.PI * a);
+    obj.position.y = rest.position.y + 0.16 * lift * lift;
+    obj.rotation.y = rest.rotation.y + 2 * Math.PI * (a * a * (3 - 2 * a));
+  } });
+  const SCAN_V = 0.45, SCAN_W = 0.07;   /* metres a second, and the ring's half width */
+  const scanAt = (list, H, t) => { const ramp = Math.min(1, t / 0.4), r2 = ramp * ramp * (3 - 2 * ramp), ys = (SCAN_V * t) % (H + 0.4) - 0.2;
+    list.forEach((b) => { const d = (b.y - ys) / SCAN_W; b.mat.emissiveIntensity = b.base + r2 * 1.15 * Math.exp(-d * d); }); };
+  [[shortS, scanShort, SHORT_H, 'october-count'], [tallS, scanTall, tallS.userData.height + topP.userData.height, 'december-count']].forEach(([st, list, H, name]) => {
+    const holder = new THREE.Object3D(); holder.name = name; st.add(holder);
+    TXT.act(R, holder, 'fn', { name, fn: (t) => scanAt(list, H, t) }); });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the pills beside each stack's top, read from the stacks themselves */
+  const pin = (id, p, dx, dy) => { const q = CH.project(THREE, R, p), el = document.getElementById(id);
+    el.style.left = Math.round(q[0] + dx(el)) + 'px'; el.style.top = Math.round(q[1] + dy(el)) + 'px'; return q; };
+  pin('l-oct', [SHORT_X, SHORT_H, SHORT_Z], (el) => 84, (el) => -el.offsetHeight / 2);
+  pin('l-dec', [TALL_X, tallS.userData.height + topP.userData.height, TALL_Z], (el) => -el.offsetWidth / 2, (el) => -el.offsetHeight - 34);
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 150 });
+    CH.seat(cx, { sel: '.dek', a: 0.3, fade: 70 });
+    CH.seat(cx, { sel: '#l-oct', a: 0.3, fade: 50 });
+    CH.seat(cx, { sel: '#l-dec', a: 0.3, fade: 50 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

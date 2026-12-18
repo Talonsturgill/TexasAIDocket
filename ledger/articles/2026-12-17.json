@@ -1,0 +1,84 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Driverless vehicles",
+ "dek": {
+  "text": "[The state's December 14th report lists 4,678 automated vehicles](c118) across [18 companies](c117). [Tesla Robotaxi holds 2,295 of them](c119), and [the authorizations don't expire](c138).",
+  "claims": ["c118", "c117", "c119", "c138"]
+ },
+ "introduction": [
+  {
+   "text": "[The Texas Department of Motor Vehicles report with data as of December 14th](c116) [lists 4,678 automated vehicles in total](c118). [It lists 18 authorized companies](c117). [The report two weeks earlier, with data as of December 1st, listed 4,146 vehicles](c113) and [17 companies](c112).",
+   "claims": ["c116", "c118", "c117", "c113", "c112"]
+  },
+  {
+   "text": "Most of that list belongs to two names. [Tesla Robotaxi is listed with 2,295 vehicles](c119) and [Waymo with 1,535](c120). The other sixteen companies share what is left. The report counts authorized vehicles. It says nothing about how many are on the road on a given day or where they drive.",
+   "claims": ["c119", "c120"]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "Four reports in seven weeks",
+   "paragraphs": [
+    {
+     "text": "[The October 29th report listed 3,164 automated vehicles](c103), with [Tesla Robotaxi at 1,080](c104) and [Waymo at 1,259](c105). [By November 16th the total was 3,451](c108), [Tesla Robotaxi had 1,306](c109) and [Waymo 1,321](c110).",
+     "claims": ["c101", "c103", "c104", "c105", "c106", "c108", "c109", "c110"]
+    },
+    {
+     "text": "[The December 1st report listed Tesla Robotaxi with 1,841 vehicles](c114) and [Waymo with 1,458](c115). Two weeks later [Tesla Robotaxi stood at 2,295](c119). Across those four snapshots Tesla went from listing fewer vehicles than Waymo to listing more. The figures are net counts on each date, so a vehicle retired and one authorized in its place leave no trace in the totals.",
+     "claims": ["c111", "c114", "c115", "c119", "c120"]
+    }
+   ]
+  },
+  {
+   "heading": "The rest of the lot",
+   "paragraphs": [
+    {
+     "text": "[Avride is listed with 344 vehicles](c122), [Aurora with 91](c121) and [Zoox with 85](c136). [Gatik has 64](c125), [Nuro 47](c130) and [Atlas Energy Solutions 38](c124). [Kodiak is listed with 36](c127), [Torc with 32](c133) and [Stack with 31](c132).",
+     "claims": ["c122", "c121", "c136", "c125", "c130", "c124", "c127", "c133", "c132"]
+    },
+    {
+     "text": "[May Mobility has 22](c128), [Bot Auto 13](c123) and [Waabi 13](c135). [MOIA America and PlusAI are each listed with 12](c129). [International Transport Engineering has 7](c126) and [Volvo Autonomous Solutions has 1](c134).",
+     "claims": ["c128", "c123", "c135", "c129", "c131", "c126", "c134"]
+    }
+   ]
+  },
+  {
+   "heading": "What the authorization asks",
+   "paragraphs": [
+    {
+     "text": "[Every company running automated vehicles commercially in Texas on or after May 28th must hold an active TxDMV authorization](c137). [It costs no fee and doesn't expire until the department revokes it](c138).",
+     "claims": ["c137", "c138"]
+    },
+    {
+     "text": "[The department treats an operation as endangering the public when it has resulted, or is likely to result, in serious bodily injury](c139). [Below that standard TxDMV says it is unlikely to take administrative enforcement action](c140).",
+     "claims": ["c139", "c140"]
+    },
+    {
+     "text": "[During rulemaking the City of Dallas asked the department to require safety documentation including crash history](c141). [TxDMV answered that the Transportation Code doesn't allow it to require authorization holders to submit crash history](c142). The vehicle report is the public count the program does publish, and it carries no crash column.",
+     "claims": ["c141", "c142"]
+    }
+   ]
+  },
+  {
+   "heading": "What the count can't show",
+   "paragraphs": [
+    {
+     "text": "[TechCrunch reported that a self-driving Tesla Cybercab traveling without passengers crashed into a barrier](c39) [on RM 620 in Round Rock](c40). [No one was hurt](c41) and [no citations were issued, according to a police spokesperson](c42). [TechCrunch also reported NHTSA has not opened a formal investigation](c43).",
+     "claims": ["c39", "c40", "c41", "c42", "c43"]
+    },
+    {
+     "text": "No line in the December 14th report records that crash or any other. The list answers whose vehicles hold a state authorization. [The department says the Transportation Code doesn't allow it to require authorization holders to submit crash history](c142).",
+     "claims": ["c116", "c142"]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {"id": "tx-2026-0188", "label": "The state authorization for commercial driverless vehicles"}
+ ]
+}

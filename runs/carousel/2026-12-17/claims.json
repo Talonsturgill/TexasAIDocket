@@ -1,0 +1,1204 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Samsung Electronics announced it will expand its advanced semiconductor manufacturing investment in Texas to $133 billion.",
+      "quote": "Samsung Electronics to Expand Advanced Semiconductor Manufacturing Investment in Texas to US$133 Billion",
+      "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Page headline. A corporate announcement, not a permit or a decision. The page carries no release date and does not name Williamson County or Tesla."
+    },
+    {
+      "id": "c2",
+      "text": "Samsung says about $75 billion of the investment will go to building three additional fabs in Taylor.",
+      "quote": "Approximately US$75 billion will be dedicated to constructing three additional fabrication facilities in Taylor.",
+      "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c3",
+      "text": "Samsung says the new Taylor fabs will make logic chips on 2-nanometer and smaller process technologies.",
+      "quote": "These fabs will produce logic chips on 2-nanometer and below process technologies",
+      "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Confirmed this sentence directly follows the $75 billion three-fab sentence, so 'These fabs' are the three additional Taylor fabs."
+    },
+    {
+      "id": "c4",
+      "text": "Samsung says the leading-edge components from the new Taylor fabs include base dies for advanced high-bandwidth memory.",
+      "quote": "such as base dies that are a critical part of advanced high-bandwidth memory (HBM)",
+      "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Same sentence as c3, which the fetch tool returns only in two overlapping fragments."
+    },
+    {
+      "id": "c5",
+      "text": "Samsung says its first fab in Taylor is operating and targets mass production for 2027.",
+      "quote": "Samsung’s first fab in Taylor is now in operation, with mass production targeted for 2027.",
+      "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "The page uses a curly apostrophe. The scout's quote had a straight one."
+    },
+    {
+      "id": "c6",
+      "text": "Samsung says its second Taylor fab is under construction with production targeted to begin in 2030.",
+      "quote": "The second fab is under construction, with production targeted to begin in 2030.",
+      "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c7",
+      "text": "CNBC reported on December 16th, 2026 that Samsung said it would raise its Texas spending from $37 billion to $133 billion.",
+      "quote": "Samsung said it would increase its spend in Texas from $37 billion to $133 billion",
+      "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "The article's date line reads 'Published Wed, Dec 16 2026' and it says Samsung 'announced on Wednesday'. This is the only dated source for the announcement."
+    },
+    {
+      "id": "c8",
+      "text": "CNBC reported that the U.S. faces a shortage of up to 157,000 skilled workers by 2030.",
+      "quote": "The U.S. faces a shortage of up to 157,000 skilled workers by 2030",
+      "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "CNBC's figure. No underlying study was named in the fetched text."
+    },
+    {
+      "id": "c9",
+      "text": "Jon Taylor, an executive at Samsung's Austin semiconductor division, told CNBC he does not see enough technical people in the pipeline.",
+      "quote": "We just don't see that there's enough technical people in the pipeline",
+      "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "CNBC says the interview took place in September, so this is not a new statement this week. CNBC uses straight apostrophes."
+    },
+    {
+      "id": "c10",
+      "text": "ERCOT's report concludes that 234 of the 252 Batch Zero large-load facilities, totaling 155,555 MW of 166,798 MW, qualified.",
+      "quote": "ERCOT’s report concludes that 234 (totaling 155,555 MW) of the 252 (overall peak demand capacity of 166,798 MW)",
+      "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Release dated Dec 10, 2026. The sentence continues in c11. The page uses a curly apostrophe in ERCOT’s."
+    },
+    {
+      "id": "c11",
+      "text": "ERCOT says those 234 facilities met the criteria for proceeding under their selected interconnection paths.",
+      "quote": "proposed large load facilities in the Batch Zero process met the criteria for proceeding under their selected",
+      "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c12",
+      "text": "ERCOT says facilities that did not meet the criteria are disqualified from Batch Zero.",
+      "quote": "Facilities that didn’t meet the criteria are disqualified from being included in the Batch Zero process.",
+      "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c13",
+      "text": "ERCOT developed its December 10th, 2026 reports in response to Governor Greg Abbott's letter of August 3rd, 2026.",
+      "quote": "ERCOT developed these reports in response to Governor Greg Abbott’s August 3, 2026 letter directing the Public Utility",
+      "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c14",
+      "text": "ERCOT said it anticipated presenting an overview of both reports at the PUCT's December 17th, 2026 open meeting.",
+      "quote": "ERCOT anticipates presenting an overview of both reports at the December 17, 2026, PUCT Open Meeting.",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-A121026-01",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Market notice dated December 10, 2026. What the PUCT did at that meeting is not verified."
+    },
+    {
+      "id": "c15",
+      "text": "ERCOT said it expected to tell the applicable entities their Batch Zero results by 5 pm on Monday, December 14th, 2026.",
+      "quote": "ERCOT expects to notify all applicable entities of the results no later than 5 pm, Monday, December 14, 2026.",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-A121026-01",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c16",
+      "text": "ERCOT said it will begin the Batch Zero study in January 2027 with the posting of the start cases.",
+      "quote": "ERCOT will begin the Batch Zero study in January 2027 with the posting of the start cases",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-A121026-01",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c17",
+      "text": "Smart Water Magazine reported that a quarter of the 429 facilities in ERCOT's data center analysis, 104, did not report their water needs.",
+      "quote": "a quarter of the 429 facilities analysed (104) did not report their water needs, mostly citing a lack of project maturity.",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/texas-grid-operator-says-planned-data-centres-would-withdraw-at-least-4-4-billion-gallons-of-water-a-year",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Article dated 15 December 2026. ERCOT's own report PDF was not readable to the scout, so no figure here is checked against ERCOT's words."
+    },
+    {
+      "id": "c18",
+      "text": "Smart Water Magazine reported that the planned data centers would withdraw about 4.4 billion gallons of water a year once fully built.",
+      "quote": "plan to withdraw about 4.4 billion US gallons of water a year (some 16.7 million m³) once fully built",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/texas-grid-operator-says-planned-data-centres-would-withdraw-at-least-4-4-billion-gallons-of-water-a-year",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c19",
+      "text": "Smart Water Magazine reported that the planned withdrawal equals roughly 0.1% of the water Texas used in 2024.",
+      "quote": "The volume equals roughly 0.1% of the water Texas used in 2024",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/texas-grid-operator-says-planned-data-centres-would-withdraw-at-least-4-4-billion-gallons-of-water-a-year",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "The same sentence continues 'but it is a lower bound'."
+    },
+    {
+      "id": "c20",
+      "text": "Smart Water Magazine reported that 89% of the 232 facilities reporting a cooling technology chose closed-loop designs.",
+      "quote": "89% of the 232 facilities that reported their cooling technology chose closed-loop designs",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/texas-grid-operator-says-planned-data-centres-would-withdraw-at-least-4-4-billion-gallons-of-water-a-year",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c21",
+      "text": "Smart Water Magazine reported that Region C, around Dallas-Fort Worth, accounts for 57% of planned withdrawal.",
+      "quote": "Region C, the water planning area around Dallas-Fort Worth, accounts for 57% of planned withdrawal",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/texas-grid-operator-says-planned-data-centres-would-withdraw-at-least-4-4-billion-gallons-of-water-a-year",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c22",
+      "text": "CRE Daily reported that Eastland County commissioners unanimously approved a 10-year property tax abatement agreement on December 14th, 2026.",
+      "quote": "Commissioners unanimously approved a 10-year property tax abatement agreement on Dec. 14, according to local reporting.",
+      "url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Brief dated December 15, 2026, itself citing local reporting. The county's minutes or signed order were not found."
+    },
+    {
+      "id": "c23",
+      "text": "The Eastland County abatement agreement is with an East Prairie Ridge Holdings company rather than OpenAI directly.",
+      "quote": "The agreement is with East Prairie Ridge Holdings I, LLC, not OpenAI directly.",
+      "url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c24",
+      "text": "CRE Daily reported that OpenAI has not signed the Eastland County abatement agreement.",
+      "quote": "OpenAI hasn’t signed it.",
+      "url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c25",
+      "text": "OpenAI's Project Primrose page says the campus's final water source and projected ongoing water demand have not been determined.",
+      "quote": "The final source, initial-fill requirement, and projected ongoing water demand have not yet been determined.",
+      "url": "https://openai.com/compute-campus/project-primrose/",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Counter-image to c22. The same page still says 'Eastland County is considering a temporary property-tax abatement for qualifying project improvements.'"
+    },
+    {
+      "id": "c26",
+      "text": "OpenAI says the proposed Project Primrose campus would use a closed-loop cooling system.",
+      "quote": "The proposed campus would use a closed-loop cooling system designed to recirculate water and keep ongoing water needs low.",
+      "url": "https://openai.com/compute-campus/project-primrose/",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c27",
+      "text": "The National Law Review reported that Texas Attorney General Opinion No. KP-0545 was issued December 16th, 2026.",
+      "quote": "In Opinion No. KP-0545, issued December 16, 2026",
+      "url": "https://natlawreview.com/article/paxtons-parthian-shot-outgoing-attorney-general-weighs-county-authority-halt-data",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "The opinion PDF on texasattorneygeneral.gov answered 402 to this fetcher and was not read."
+    },
+    {
+      "id": "c28",
+      "text": "According to the National Law Review, opinion KP-0545 concludes that Hood County's special development authority does not carry implied authority to impose a moratorium on industrial development.",
+      "quote": "does not carry with it the implied authority to impose a moratorium on industrial development",
+      "url": "https://natlawreview.com/article/paxtons-parthian-shot-outgoing-attorney-general-weighs-county-authority-halt-data",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c29",
+      "text": "The opinion was requested by the Hood County Attorney, who asked whether the county could lawfully impose a temporary moratorium.",
+      "quote": "by the Hood County Attorney, who asked whether the county could lawfully impose a temporary moratorium",
+      "url": "https://natlawreview.com/article/paxtons-parthian-shot-outgoing-attorney-general-weighs-county-authority-halt-data",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c30",
+      "text": "TxDMV's automated vehicle report with data as of December 14th, 2026 lists 18 companies and 4,678 automated vehicles.",
+      "quote": "Total Companies: 18\nTotal Automated Vehicles: 4,678",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Motor Carrier Division, Automated Motor Vehicle Authorization Program, Company and Vehicle Summary Report. 'Data as of: 12/14/2026'. Counts authorized vehicles, not vehicles in service. Read from the PDF text layer."
+    },
+    {
+      "id": "c31",
+      "text": "The December 14th, 2026 TxDMV report lists Tesla Robotaxi with 2,295 automated vehicles.",
+      "quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 2,295",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c32",
+      "text": "The December 14th, 2026 TxDMV report lists Waymo with 1,535 automated vehicles.",
+      "quote": "Waymo LLC dba Waymo LLC 1,535",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c33",
+      "text": "The December 14th, 2026 TxDMV report lists Aurora with 91 automated vehicles and Avride with 344.",
+      "quote": "Aurora Operations Inc. dba Aurora 91\nAvride 344",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c34",
+      "text": "The December 14th, 2026 TxDMV report lists Fountainhead Logistics, doing business as Atlas Energy Solutions, with 38 automated vehicles.",
+      "quote": "Fountainhead Logistics LLC dba Atlas Energy Solutions 38",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c35",
+      "text": "The December 14th, 2026 TxDMV report lists a Volvo Autonomous Solutions company with 1 automated vehicle.",
+      "quote": "Volvo Autonomous Solutions US, LLC 1",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Volvo does not appear in the December 1st, 2026 report's text layer (c36 source)."
+    },
+    {
+      "id": "c36",
+      "text": "TxDMV's automated vehicle report with data as of December 1st, 2026 lists 17 companies and 4,146 automated vehicles.",
+      "quote": "Total Companies: 17\nTotal Automated Vehicles: 4,146",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "'Data as of: 12/01/2026'. Any change between reports must be computed downstream."
+    },
+    {
+      "id": "c37",
+      "text": "The December 1st, 2026 TxDMV report lists Tesla Robotaxi with 1,841 automated vehicles.",
+      "quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 1,841",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c38",
+      "text": "The December 1st, 2026 TxDMV report lists Waymo with 1,458 automated vehicles.",
+      "quote": "Waymo LLC dba Waymo LLC 1,458",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c39",
+      "text": "TechCrunch reported that a self-driving Tesla Cybercab traveling without passengers crashed into a barrier.",
+      "quote": "A self-driving Tesla Cybercab traveling without passengers crashed into a barrier",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c40",
+      "text": "TechCrunch reported the police department's account that the Cybercab was traveling westbound on RM 620 in Round Rock.",
+      "quote": "According to the department’s account, the Tesla Cybercab was traveling westbound on RM 620 in Round Rock.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c41",
+      "text": "TechCrunch reported that no one was hurt in the single vehicle Cybercab crash.",
+      "quote": "While no one was hurt in the single vehicle crash, it has captured the attention of federal regulators.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c42",
+      "text": "TechCrunch reported that no citations were issued after the Cybercab crash, according to a police spokesperson.",
+      "quote": "A Tesla representative was on site when officers arrived, and no citations were issued, according to the spokesperson.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c43",
+      "text": "TechCrunch reported that NHTSA has not opened a formal investigation into the Cybercab crash.",
+      "quote": "The agency clarified that it has not opened a formal investigation.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c44",
+      "text": "TechCrunch reported that Tesla's robotaxi operations appear to have changed since the December 15th crash.",
+      "quote": "Tesla’s robotaxi operations appear to have changed since the December 15 crash",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Article dated December 17, 2026. How operations changed rests on rider reports and a tracker, not a Tesla statement, and was not carried."
+    },
+    {
+      "id": "c45",
+      "text": "In a December 16th, 2026 release DIR said its Public Sector AI Sandbox provides a controlled environment to test AI systems.",
+      "quote": "This program provides a controlled environment to test AI systems and better understand their potential uses",
+      "url": "https://dir.texas.gov/news/dir-invites-eligible-texas-government-entities-vendors-explore-public-sector-ai-sandbox",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "Texas Department of Information Resources. Page date 'December 16, 2026'."
+    },
+    {
+      "id": "c46",
+      "text": "DIR says Texas Government Code 2054.706 directs it to establish the sandbox program.",
+      "quote": "Texas Government Code 2054.706 directs DIR to establish the program to support eligible entities",
+      "url": "https://dir.texas.gov/news/dir-invites-eligible-texas-government-entities-vendors-explore-public-sector-ai-sandbox",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c47",
+      "text": "DIR says eligible sandbox entities include Texas state agencies, local government entities and public school districts.",
+      "quote": "Eligible entities include Texas state agencies, local government entities, public school districts,",
+      "url": "https://dir.texas.gov/news/dir-invites-eligible-texas-government-entities-vendors-explore-public-sector-ai-sandbox",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high",
+      "note": "The list continues to 'institutions of higher education', returned as a separate fragment."
+    },
+    {
+      "id": "c48",
+      "text": "DIR says vendors with an active DIR Cooperative Contract can apply through the Public Sector AI Sandbox webpage.",
+      "quote": "Vendors with an active DIR Cooperative Contract can submit an application through the Public Sector AI Sandbox webpage",
+      "url": "https://dir.texas.gov/news/dir-invites-eligible-texas-government-entities-vendors-explore-public-sector-ai-sandbox",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c49",
+      "text": "DIR says its AI Enablement Program gives approved small and medium agencies one-year licenses.",
+      "quote": "Through the AI Enablement Program, DIR provides approved small- and medium-sized agencies with one-year licenses",
+      "url": "https://dir.texas.gov/news/dir-invites-eligible-texas-government-entities-vendors-explore-public-sector-ai-sandbox",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "high"
+    },
+    {
+      "id": "c50",
+      "text": "The txbills.org tracker lists SB 519 of the 90th Legislature as a bill on employers using automated employment decision tools to assess job applicants.",
+      "quote": "SB 519: The use of an automated employment decision tool by an employer to assess a job applicant's fitness for a position",
+      "url": "https://txbills.org/bills/90R/sb-519",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "author_on_page": "Rehmet",
+      "note": "Third-party tracker, not the Legislature. Page shows Filed and Received by the Secretary of the Senate on Dec 11, 2026. The caption continues '; imposing an administrative penalty'."
+    },
+    {
+      "id": "c51",
+      "text": "The txbills.org tracker lists SB 517 as a bill regulating instructional use of artificial intelligence by public college faculty.",
+      "quote": "SB 517: Regulation of the instructional use of artificial intelligence by a faculty member employed by a public institution",
+      "url": "https://txbills.org/bills/90R/sb-517",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "author_on_page": "Rehmet",
+      "note": "Caption continues 'of higher education; authorizing administrative penalties'."
+    },
+    {
+      "id": "c52",
+      "text": "The txbills.org tracker shows SB 517 received by the Secretary of the Senate on December 11th, 2026.",
+      "quote": "Dec 11, 2026 Received by the Secretary of the Senate",
+      "url": "https://txbills.org/bills/90R/sb-517",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c53",
+      "text": "The txbills.org tracker lists SB 526 as a bill on disclosures for certain automated posts on social media platforms.",
+      "quote": "SB 526: Disclosures about certain automated posts on social media platforms",
+      "url": "https://txbills.org/bills/90R/sb-526",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "author_on_page": "Rehmet",
+      "note": "Page shows 'Dec 15, 2026 Filed'."
+    },
+    {
+      "id": "c54",
+      "text": "A Texas Tribune reporter asked 20 law enforcement agencies to share Flock images and accompanying data.",
+      "quote": "asked 20 law enforcement agencies to “Flock” me by sharing images and accompanying data",
+      "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Article dated Dec. 16, 2026. Overlaps the Round Rock Flock story the brief marked off the table."
+    },
+    {
+      "id": "c55",
+      "text": "The Temple Police Department rejected the Tribune reporter's request as an impermissible use of the Flock system.",
+      "quote": "impermissible use of the Flock system to access data for a non-law enforcement purpose",
+      "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c56",
+      "text": "KTRE reported that the Nacogdoches County Hospital District's CEO credited the district's IT staff and the AI tool Claude with helping finish its cyberattack recovery.",
+      "quote": "McCabe credited the district’s IT staff and the AI tool Claude with helping wrap up the recovery.",
+      "url": "https://www.ktre.com/2026/12/16/nacogdoches-hospital-district-nears-end-cyberattack-recovery/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Published Dec. 16, 2026. Claude is an Anthropic product, and the fact-checker runs on an Anthropic model, so disclose the relationship if used. The article does not say what Claude did."
+    },
+    {
+      "id": "c57",
+      "text": "KTRE reported that the district's CEO says the attack cost more than $500,000 in direct expenses.",
+      "quote": "District CEO says the attack cost more than $500,000 in direct expenses",
+      "url": "https://www.ktre.com/2026/12/16/nacogdoches-hospital-district-nears-end-cyberattack-recovery/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Subhead wording, not McCabe's own sentence."
+    },
+    {
+      "id": "c58",
+      "text": "KTRE reported that the Nacogdoches hospital district is waiting on reviews from the HHS Office for Civil Rights.",
+      "quote": "The district is waiting on reviews from the U.S. Department of Health and Human Services’ Office for Civil Rights.",
+      "url": "https://www.ktre.com/2026/12/16/nacogdoches-hospital-district-nears-end-cyberattack-recovery/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c59",
+      "text": "The Tyler Morning Telegraph reported that Lindale ISD's board approved the Department of Information Resources Code of Ethics.",
+      "quote": "The board approved the Department of Information Resources (DIR) Code of Ethics,",
+      "url": "https://tylerpaper.com/2026/12/15/lindale-isd-moves-forward-with-superintendent-search-technology-upgrades/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Published December 15, 2026. The board vote date is not stated separately. Smith County is not named in the article."
+    },
+    {
+      "id": "c60",
+      "text": "Lindale ISD is developing an AI guidebook and a website with resources for teachers, the Tyler paper reported.",
+      "quote": "The district is also developing an AI guidebook and a website with resources for teachers.",
+      "url": "https://tylerpaper.com/2026/12/15/lindale-isd-moves-forward-with-superintendent-search-technology-upgrades/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c61",
+      "text": "Govly's summary of an Arlington ISD board workshop describes a planned next-semester redirection of staff from unauthorized AI platforms to district-adopted Gemini.",
+      "quote": "a planned next-semester redirection of staff from unauthorized AI platforms to district-adopted Gemini.",
+      "url": "https://app.govly.com/public/meetings/144741",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "low",
+      "note": "Third-party meeting summary, not district minutes. Govly titles the meeting 2026-12-10 and its date field says December 11, 2026, so no date is carried."
+    },
+    {
+      "id": "c62",
+      "text": "Govly's summary says student access to Gemini is not enabled districtwide in Arlington ISD.",
+      "quote": "Student access to Gemini is not currently enabled districtwide",
+      "url": "https://app.govly.com/public/meetings/144741",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "low"
+    },
+    {
+      "id": "c63",
+      "text": "Texas 2036 released a report titled The Lesson Plan for Navigating AI in Education on December 17th, 2026.",
+      "quote": "A new Texas 2036 report, The Lesson Plan for Navigating AI in Education,",
+      "url": "https://www.einpresswire.com/article/963194274/new-report-offers-blueprint-to-responsibly-navigate-ai-use-in-texas-education",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Release dated 'AUSTIN, TX, UNITED STATES, December 17, 2026'. A nonprofit recommendation, not a government action."
+    },
+    {
+      "id": "c64",
+      "text": "Texas 2036 says it evaluated state AI guidance against 20 criteria across four areas.",
+      "quote": "Texas 2036 evaluated state AI guidance against 20 criteria across four areas:",
+      "url": "https://www.einpresswire.com/article/963194274/new-report-offers-blueprint-to-responsibly-navigate-ai-use-in-texas-education",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c65",
+      "text": "UT Austin computer science says diffusion algorithms from its researchers were running in Google products including Pixel phones.",
+      "quote": "their algorithms were running in Google products, including Pixel phones",
+      "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Posted Friday, December 11, 2026. The page says only 'Within a few years' of a 2022 paper, so the shipping is not new this month. Researchers named are Sanjay Shakkottai, Constantine Caramanis, Litu Rout and Alex Dimakis. The page spells the institute 'Foundations on Machine Learning'."
+    },
+    {
+      "id": "c66",
+      "text": "Texas A&M says its pharmacy team uses near-infrared sensors mounted on a robotic arm while printing tablets.",
+      "quote": "The team uses non-destructive near-infrared, or NIR, sensors mounted on a robotic arm.",
+      "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Dated Dec. 15, 2026. System under development, no accuracy data, no Texas pharmacy named as a user."
+    },
+    {
+      "id": "c67",
+      "text": "Mansoor Khan, dean of Texas A&M's pharmacy college, said a missing drug peak lets the team immediately adjust the process.",
+      "quote": "If a drug peak is missing, we immediately know and adjust the process",
+      "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "The sentence continues ', so the drug flows correctly,'. The scout's version ended with a period the page does not have."
+    },
+    {
+      "id": "c68",
+      "text": "Texas A&M says the printing work is backed by a $6 million grant from the National Institutes of Health.",
+      "quote": "Backed by a $6 million grant from the National Institutes of Health (NIH),",
+      "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c69",
+      "text": "UT Austin associate professor Yuke Zhu co-authored a Viewpoint published in Science Robotics.",
+      "quote": "a Viewpoint published in Science Robotics, co-authored by Yuke Zhu, UTCS associate professor.",
+      "url": "https://www.cs.utexas.edu/news/2026/teaching-robots-be-taught",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Posted December 11, 2026. A perspective piece with no new experiments."
+    },
+    {
+      "id": "c70",
+      "text": "The UT Austin summary of the Viewpoint says no robot can reliably do the tasks it describes today.",
+      "quote": "No robot can do these reliably today, and the gap is wide.",
+      "url": "https://www.cs.utexas.edu/news/2026/teaching-robots-be-taught",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "The quote carries a banned word. It is verbatim and exempt, and copy must not echo it outside the quote."
+    },
+    {
+      "id": "c71",
+      "text": "A Troutman alert said PUCT staff requested comments on a proposed SLLIA in Project No. 59999 on November 5th, 2026.",
+      "quote": "On November 5, 2026, PUCT Staff requested comments on a proposed SLLIA in Project No. 59999.",
+      "url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium",
+      "note": "Law firm alert dated November 23, 2026. A staff proposal, not a commission decision. The Interchange docket was not opened."
+    },
+    {
+      "id": "c72",
+      "text": "The Troutman alert said comments on the proposed SLLIA or requests for a public hearing were due by December 14th, 2026.",
+      "quote": "Interested parties have until December 14, 2026, to submit comments on the proposed SLLIA or request a public hearing.",
+      "url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-18",
+      "confidence": "medium"
+    },
+    {
+      "id": "c101",
+      "text": "The TxDMV report carries data as of October 29th, 2026.",
+      "quote": "Company and Vehicle Summary Report Data as of: 10/29/2026",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_10292026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of October 29th, 2026"
+    },
+    {
+      "id": "c102",
+      "text": "The October 29th report lists 17 authorized companies.",
+      "quote": "Total Companies: 17 Total Automated Vehicles: 3,164",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_10292026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of October 29th, 2026"
+    },
+    {
+      "id": "c103",
+      "text": "The October 29th report lists 3,164 automated vehicles in total.",
+      "quote": "Total Automated Vehicles: 3,164",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_10292026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of October 29th, 2026"
+    },
+    {
+      "id": "c104",
+      "text": "The October 29th report lists Tesla Robotaxi with 1,080 automated vehicles.",
+      "quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 1,080",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_10292026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of October 29th, 2026"
+    },
+    {
+      "id": "c105",
+      "text": "The October 29th report lists Waymo with 1,259 automated vehicles.",
+      "quote": "Waymo LLC dba Waymo LLC 1,259",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_10292026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of October 29th, 2026"
+    },
+    {
+      "id": "c106",
+      "text": "The TxDMV report carries data as of November 16th, 2026.",
+      "quote": "Company and Vehicle Summary Report Data as of: 11/16/2026",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of November 16th, 2026"
+    },
+    {
+      "id": "c107",
+      "text": "The November 16th report lists 17 authorized companies.",
+      "quote": "Total Companies: 17 Total Automated Vehicles: 3,451",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of November 16th, 2026"
+    },
+    {
+      "id": "c108",
+      "text": "The November 16th report lists 3,451 automated vehicles in total.",
+      "quote": "Total Automated Vehicles: 3,451",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of November 16th, 2026"
+    },
+    {
+      "id": "c109",
+      "text": "The November 16th report lists Tesla Robotaxi with 1,306 automated vehicles.",
+      "quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 1,306",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of November 16th, 2026"
+    },
+    {
+      "id": "c110",
+      "text": "The November 16th report lists Waymo with 1,321 automated vehicles.",
+      "quote": "Waymo LLC dba Waymo LLC 1,321",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of November 16th, 2026"
+    },
+    {
+      "id": "c111",
+      "text": "The TxDMV report carries data as of December 1st, 2026.",
+      "quote": "Company and Vehicle Summary Report Data as of: 12/01/2026",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 1st, 2026"
+    },
+    {
+      "id": "c112",
+      "text": "The December 1st report lists 17 authorized companies.",
+      "quote": "Total Companies: 17 Total Automated Vehicles: 4,146",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 1st, 2026"
+    },
+    {
+      "id": "c113",
+      "text": "The December 1st report lists 4,146 automated vehicles in total.",
+      "quote": "Total Automated Vehicles: 4,146",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 1st, 2026"
+    },
+    {
+      "id": "c114",
+      "text": "The December 1st report lists Tesla Robotaxi with 1,841 automated vehicles.",
+      "quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 1,841",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 1st, 2026"
+    },
+    {
+      "id": "c115",
+      "text": "The December 1st report lists Waymo with 1,458 automated vehicles.",
+      "quote": "Waymo LLC dba Waymo LLC 1,458",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 1st, 2026"
+    },
+    {
+      "id": "c116",
+      "text": "The TxDMV report carries data as of December 14th, 2026.",
+      "quote": "Company and Vehicle Summary Report Data as of: 12/14/2026",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c117",
+      "text": "The December 14th report lists 18 authorized companies.",
+      "quote": "Total Companies: 18 Total Automated Vehicles: 4,678",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c118",
+      "text": "The December 14th report lists 4,678 automated vehicles in total.",
+      "quote": "Total Automated Vehicles: 4,678",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c119",
+      "text": "The December 14th report lists Tesla Robotaxi with 2,295 automated vehicles.",
+      "quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 2,295",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c120",
+      "text": "The December 14th report lists Waymo with 1,535 automated vehicles.",
+      "quote": "Waymo LLC dba Waymo LLC 1,535",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c121",
+      "text": "The December 14th report lists Aurora with 91 automated vehicles.",
+      "quote": "Aurora Operations Inc. dba Aurora 91",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c122",
+      "text": "The December 14th report lists Avride with 344 automated vehicles.",
+      "quote": "Aurora 91 Avride 344",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c123",
+      "text": "The December 14th report lists Bot Auto with 13 automated vehicles.",
+      "quote": "Bot Auto TX Inc. 13",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c124",
+      "text": "The December 14th report lists Atlas Energy Solutions with 38 automated vehicles.",
+      "quote": "Fountainhead Logistics LLC dba Atlas Energy Solutions 38",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c125",
+      "text": "The December 14th report lists Gatik with 64 automated vehicles.",
+      "quote": "Gatik AI Incorporated 64",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c126",
+      "text": "The December 14th report lists International Transport Engineering with 7 automated vehicles.",
+      "quote": "International Transport Eng 7",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c127",
+      "text": "The December 14th report lists Kodiak with 36 automated vehicles.",
+      "quote": "Kodiak Robotics Inc. 36",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c128",
+      "text": "The December 14th report lists May Mobility with 22 automated vehicles.",
+      "quote": "May Mobility Inc. 22",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c129",
+      "text": "The December 14th report lists MOIA America with 12 automated vehicles.",
+      "quote": "Mobility Inc. 22 MOIA America 12",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c130",
+      "text": "The December 14th report lists Nuro with 47 automated vehicles.",
+      "quote": "Nuro Inc. dba Nuro 47",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c131",
+      "text": "The December 14th report lists PlusAI with 12 automated vehicles.",
+      "quote": "Nuro 47 PlusAI Inc. 12",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c132",
+      "text": "The December 14th report lists Stack with 31 automated vehicles.",
+      "quote": "PlusAI Inc. 12 Stack Opco LLC 31",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c133",
+      "text": "The December 14th report lists Torc with 32 automated vehicles.",
+      "quote": "Torc Robotics Inc. 32",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c134",
+      "text": "The December 14th report lists Volvo Autonomous Solutions with 1 automated vehicle.",
+      "quote": "Volvo Autonomous Solutions US, LLC 1",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c135",
+      "text": "The December 14th report lists Waabi with 13 automated vehicles.",
+      "quote": "Waabi Logistics Inc. 13",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c136",
+      "text": "The December 14th report lists Zoox with 85 automated vehicles.",
+      "quote": "Waymo LLC 1,535 Zoox, Inc. 85",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV company and vehicle summary report, data as of December 14th, 2026"
+    },
+    {
+      "id": "c137",
+      "text": "All companies running automated vehicles commercially in Texas on or after May 28th, 2026 must hold an active TxDMV authorization.",
+      "quote": "All companies operating automated vehicles commercially on or after May 28, 2026, are required to maintain an active authorization with TxDMV.",
+      "url": "https://www.txdmv.gov/AVprogram",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV Automated Motor Vehicle Authorization Program page"
+    },
+    {
+      "id": "c138",
+      "text": "The authorization costs no fee and does not expire until the department revokes it.",
+      "quote": "No fees are required for an authorization to operate automated vehicles. Authorizations do not expire and are valid until revoked by the department.",
+      "url": "https://www.txdmv.gov/AVprogram",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV Automated Motor Vehicle Authorization Program page"
+    },
+    {
+      "id": "c139",
+      "text": "TxDMV treats an automated vehicle operation as endangering the public when it has resulted, or is likely to result, in serious bodily injury.",
+      "quote": "The operation of an automated motor vehicle is considered to endanger the public when the operation has resulted, or is likely to result, in serious bodily injury as defined by Section 1.07, Texas Penal Code.",
+      "url": "https://www.txdmv.gov/AVprogram",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV Automated Motor Vehicle Authorization Program page"
+    },
+    {
+      "id": "c140",
+      "text": "Below that standard, TxDMV says it is unlikely to take administrative enforcement action.",
+      "quote": "The department is unlikely to take administrative enforcement action in cases that do not meet this standard as defined by Texas Penal Code, Section 1.07.",
+      "url": "https://www.txdmv.gov/AVprogram",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV Automated Motor Vehicle Authorization Program page"
+    },
+    {
+      "id": "c141",
+      "text": "The City of Dallas asked TxDMV to require safety documentation including crash history.",
+      "quote": "including crash history and proof of community stakeholder coordination, and to make information about",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/Chap_220_Final_-_Adopt.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV adopted rules, Chapter 220, responses to comments"
+    },
+    {
+      "id": "c142",
+      "text": "TxDMV answered that the Transportation Code does not allow it to require authorization holders to submit crash history.",
+      "quote": "Transportation Code, § 545.453 and § 545.456 do not allow the department to",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/Chap_220_Final_-_Adopt.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-17",
+      "confidence": "high",
+      "title": "TxDMV adopted rules, Chapter 220, responses to comments"
+    }
+  ],
+  "rejected": [
+    {
+      "finding": "Samsung announcement dated 2026-12-16 on the Samsung page",
+      "reason": "The Samsung page body carries no release date (the only date on it, 2023-08-31, is in a related-content thumbnail). The date is carried only as CNBC's report in c7."
+    },
+    {
+      "finding": "Samsung Taylor fabs placed in Williamson and Travis counties",
+      "reason": "Neither the Samsung page nor the CNBC article names Williamson or Travis County. Counties are not carried."
+    },
+    {
+      "finding": "CNBC quote ending 'in a September interview with CNBC'",
+      "reason": "The scout reworded the attribution. CNBC reads 'in an interview with CNBC in September'. c9 is rebuilt from the spoken words only."
+    },
+    {
+      "finding": "TSMC and Terafab $200,000 salary offers and Korean reports of AMD and Nvidia buying Taylor base dies",
+      "reason": "Second-hand Korean media reports. Not checked at source and not in the Samsung release."
+    },
+    {
+      "finding": "ERCOT Batch Zero quote with a straight apostrophe, and the report filed in PUCT Project No. 59142",
+      "reason": "The release uses a curly apostrophe in ERCOT’s, corrected in c10. The release does not mention Project No. 59142."
+    },
+    {
+      "finding": "sanangelolive.com counts of 344 qualified and 18 disqualified",
+      "reason": "Not on any ERCOT page. ERCOT's release says 234 of 252."
+    },
+    {
+      "finding": "ERCOT data center impact report published December 10th as the source of the water figures",
+      "reason": "The figures in c17 to c21 come from Smart Water Magazine dated 15 December 2026. ERCOT's PDF was unreadable, so no figure is checked against ERCOT's own words. The Texas Tribune 'less than 1%' line was not re-fetched."
+    },
+    {
+      "finding": "Eastland County campus near Carbon with county minutes as the record",
+      "reason": "The county's own minutes or order were not found. The vote rests on CRE Daily citing local reporting, labelled secondary_reported."
+    },
+    {
+      "finding": "Hood County commissioners twice rejected a moratorium in February",
+      "reason": "The fetched article describes one 3-2 vote on February 10, 2026, and only in a paraphrase the fetcher could not return verbatim. 'Twice' is not supported."
+    },
+    {
+      "finding": "KP-0545 opinion text on texasattorneygeneral.gov",
+      "reason": "The opinion PDF answered HTTP 402 to this fetcher. Every KP-0545 claim rests on the National Law Review."
+    },
+    {
+      "finding": "Lawyers say the KP-0545 reasoning reaches other counties, and a December 15th appellate hearing",
+      "reason": "Not found verbatim in the fetched article."
+    },
+    {
+      "finding": "TxDMV program operates under SB 2807, and Atlas Energy Solutions is a Permian frac sand hauler",
+      "reason": "Neither statement is in the TxDMV report. The report does not say where any fleet runs."
+    },
+    {
+      "finding": "Cybercab service in Round Rock has stopped since the crash, in a service area expanded earlier in December",
+      "reason": "Rests on rider reports and a third-party tracker per TechCrunch. No verbatim TechCrunch sentence stating a stop was captured, and Tesla announced no suspension."
+    },
+    {
+      "finding": "Round Rock police asked Tesla for video",
+      "reason": "The sentence was longer than the fetcher would quote and only a fragment was returned. Not carried."
+    },
+    {
+      "finding": "Cybercab crash county Williamson",
+      "reason": "TechCrunch names Round Rock and RM 620, not a county."
+    },
+    {
+      "finding": "Electrek reading of NHTSA data as two Tesla Robotaxi injury crashes in Dallas",
+      "reason": "Only the sentence 'Waymo counts every injury crash its cars are in, whoever caused it.' was confirmed, and it does not establish the injury count. Electrek dates the NHTSA release only as 'Tuesday', so the scout's December 15th is a computed date. The NHTSA dataset was not fetched."
+    },
+    {
+      "finding": "SB 519 summary on ZIP codes, written consent and Texas Workforce Commission complaints, and SB 526 misinformation warning",
+      "reason": "From the tracker's automated summary, not bill text. Official bill text sits under capitol.texas.gov /tlodocs/, which is off limits."
+    },
+    {
+      "finding": "Flock reporter story details on Cibolo, Round Rock, Academy, Lowe's and Fort Worth",
+      "reason": "The fetcher returned these as paraphrase, not verbatim strings. Only c54 and c55 are carried."
+    },
+    {
+      "finding": "Nacogdoches attack 11 months ago and the decryption key",
+      "reason": "Not returned verbatim from the KTRE page."
+    },
+    {
+      "finding": "Lindale ISD team reviewing student data privacy and responsible AI use",
+      "reason": "The fetcher returned only a fragment ending at 'reviewing guidelines'. The privacy and responsible use wording was paraphrase."
+    },
+    {
+      "finding": "Texas 2036 model policy to carry out SB 1964 requirements",
+      "reason": "The release's SB 1964 sentence says Texas 'established a legal foundation for responsible AI use' and the model-policy wording was not returned verbatim. Not carried."
+    },
+    {
+      "finding": "UT Austin team cut a minutes-to-hours job to seconds",
+      "reason": "The team's own statement with no benchmark. Not re-quoted verbatim in this pass."
+    },
+    {
+      "finding": "Texas A&M NIST grant of $1.3 million, and counties Brazos and Kleberg",
+      "reason": "The NIST amount came back as paraphrase only. The article does not name a county or where the printer sits."
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 9 of 9, DECEMBER 14TH (c118 c138 c137). LOOK V2 wonder.
+     The whole lot from its far kerb at 3 m, the camera turned to face back down the rows toward stall 0. Every one of
+     FIG.dec14_total vehicles stands in its own 2.7 x 5.5 m stall (the chassis fleet_lot, blocks read from FIG), filled
+     in index order, so the last row holds only the remainder and the last parked car sits right of centre. Past it
+     the stalls are freshly striped and empty (illustrative, said so in the dek), filling the near ground. The woman in
+     her bluebonnet shirt walks the left kerb away from the camera, small, three quarters away, lit on the side the
+     camera sees. Lot bollards along the kerb come on one after another (the motion), and the woman walks.
+     No legible text, logo or plate in the art; the accent is absent on this frame. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:168px; width:900px; text-align:center">4,678 on the list. The authorizations don't expire.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:190px; width:700px; font-size:28px; line-height:1.36; text-align:center">Each stays valid until TxDMV revokes it. The empty stalls are illustrative. The full record is at texasaidocket.com.</p>
+<script>window.FIG = {"dec14_total": 4678, "dec14_tesla": 2295, "dec14_waymo": 1535, "others_total_dec14": 848};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the set, in LOT metres (the chassis lot's own frame: rows along +x, double rows along +z). The lot is turned
+   half round in the world, so the camera facing back down the lot (-z here) looks +z in the world, and the deck's
+   honey key (az -60) comes from the right and a little ahead: the woman's camera side is her lit side. ---- */
+const COLS = 55;                 /* stalls a row: chosen so the last row holds only the remainder past full rows */
+const TAIL_ROWS_AFTER = 1;       /* illustrative: one whole double row of empty striped stalls past the last row */
+const FOV = 44;
+const CAM = [1.8, 3.0, 0];       /* x, height, and z set below from the lot's far kerb */
+const UPG_COLS = 10, UPG_PAIRS = 4;   /* the cars this close to the camera are the kit crossover, never a box */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const TOTAL = FIG.dec14_total;
+  if (FIG.dec14_tesla + FIG.dec14_waymo + FIG.others_total_dec14 !== TOTAL) throw new Error('the three blocks do not sum to dec14_total');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "December 14th", counter: "09 / 09", src: "c118 c138 c137", fit: { min: 66, max: 86, maxLines: 2 } });
+  CH.follow();
+
+  /* the lot geometry, computed from the count */
+  const S = CH.STALL, PAIR = 2 * S.l + S.aisle;
+  const fullPairs = Math.floor(TOTAL / (2 * COLS)), rem = TOTAL - fullPairs * 2 * COLS;
+  const lastRowCars = rem - COLS;                         /* cars in the last row, past a full first row of the pair */
+  if (!(lastRowCars > 0 && lastRowCars < COLS)) throw new Error('layout: the last row must be part filled, got ' + lastRowCars);
+  const TAIL = (COLS - lastRowCars) + TAIL_ROWS_AFTER * 2 * COLS;
+  const lastPair = fullPairs, tailEndZ = (lastPair + 1) * PAIR + 2 * S.l;   /* the back of the last striped row */
+  const KERB_Z = tailEndZ + 0.35;
+  CAM[2] = KERB_Z + 1.4;
+
+  const P = (x, y, z) => [-x, y, -z];
+  const place = (o, x, y, z, yaw) => { o.position.set(-x, y, -z); o.rotation.y = Math.PI + (yaw || 0); return o; };
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 4000 });
+  const look = [CAM[0] + 100 * Math.tan(2.5 * Math.PI / 180), CAM[1] - 100 * Math.tan(4.4 * Math.PI / 180), CAM[2] - 100];
+  TXT.frame(R, { fov: FOV, from: P(...CAM), look: P(...look) });
+  TXT.sky(R, W);
+  const focal = [6, 0, KERB_Z - 26];
+  TXT.deckRig(R, CH.rigSpec(W, 80, 4096), Object.assign(CH.rigOpts(P(...focal), { distance: 160, shadowFar: 340, normalBias: 0.03 }), { light: { az: -60, el: 14 } }));
+  CH.unacne(R, 0.03);
+  TXT.ground(R, { surface: 'asphalt', color: CH.ASPHALT, size: 3200, tile: 3.2, seed: 1214 });
+
+  /* ---- THE LOT: every vehicle, block by block, from FIG ---- */
+  const blocks = [{ n: FIG.dec14_tesla, color: CH.TESLA }, { n: FIG.dec14_waymo, color: CH.WAYMO }, { n: FIG.others_total_dec14, color: CH.OTHERS }];
+  const lot = K.make('fleet_lot', { blocks, cols: COLS, tail: TAIL, wear: 0.42, fresh: null, seed: 9 });
+  if (lot.userData.count !== TOTAL || lot.userData.filled !== TOTAL) throw new Error('lot holds ' + lot.userData.count + ' cars for ' + TOTAL);
+  if (lot.userData.stalls !== TOTAL + TAIL) throw new Error('lot stripes ' + lot.userData.stalls + ' stalls');
+  place(lot, 0, 0, 0, 0);
+  TXT.add(R, lot);
+
+  /* the far field's cars, rounded: the chassis's box bodies take a rounded body and a tapered rounded cabin */
+  const bodiesBy = lot.children.filter((m) => m.isInstancedMesh && /^fl-cars-/.test(m.name));
+  const insts = lot.children.filter((m) => m.isInstancedMesh);
+  const cabs = insts[insts.length - 2], wheels = insts[insts.length - 1];
+  if (cabs.count !== TOTAL || wheels.count !== TOTAL * 4) throw new Error('lot instance layout changed: ' + cabs.count + ' ' + wheels.count);
+  const rb = (w, h, d, r) => { const m = TXT.roundedBox(w, h, d, r, new THREE.MeshStandardMaterial(), { segments: 2 });   /* 300 triangles a body: 4,678 of them stay cheap */ return (m.geometry || m.children[0].geometry).clone(); };
+  const bodyGeo = rb(1.86, 0.74, 4.6, 0.26); bodyGeo.translate(0, 0.63, 0);
+  const cabGeo = rb(1.58, 0.6, 2.5, 0.24); cabGeo.translate(0, 1.22, -0.25);
+  bodiesBy.forEach((b) => { b.geometry = bodyGeo; });
+  cabs.geometry = cabGeo;
+  cabs.material = cabs.material.clone(); cabs.material.color.set(0x2a3350);
+
+  /* the near cars become kit crossovers: hide their instances and stand a crossover in the same stall */
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+  const blockOf = (i) => { let a = 0; for (let b = 0; b < blocks.length; b++) { if (i < a + blocks[b].n) return [b, i - a]; a += blocks[b].n; } throw new Error('index ' + i); };
+  const upg = [];
+  for (let i = 0; i < TOTAL; i++) {
+    const pair = Math.floor(i / (2 * COLS)), col = i % COLS;
+    if (pair >= lastPair - UPG_PAIRS + 1 && col < UPG_COLS) upg.push(i);
+  }
+  const lastIndex = TOTAL - 1;
+  if (upg.indexOf(lastIndex) < 0) throw new Error('the last car must be a kit crossover');
+  let crossCount = 0;
+  upg.forEach((i) => {
+    const [b, li] = blockOf(i);
+    bodiesBy[b].setMatrixAt(li, zero); cabs.setMatrixAt(i, zero);
+    for (let k = 0; k < 4; k++) wheels.setMatrixAt(i * 4 + k, zero);
+    const side = Math.floor(i / COLS) % 2, s = lot.userData.stallAt(i), r = CH.rng(i * 7 + 3);
+    const car = K.make('crossover', { seed: 100 + i, color: blocks[b].color, metallic: true, sensors: false });
+    place(car, s[0] + (r() - 0.5) * 0.16, 0, s[2] + (r() - 0.5) * 0.2, (side ? Math.PI : 0) + (r() - 0.5) * 0.03);
+    TXT.add(R, car); if (Math.abs(s[2] - KERB_Z) < 45) TXT.contact(R, car);
+    crossCount++;
+  });
+  bodiesBy.forEach((b) => { b.instanceMatrix.needsUpdate = true; }); cabs.instanceMatrix.needsUpdate = true; wheels.instanceMatrix.needsUpdate = true;
+  /* every car is still present: instances left plus crossovers stood */
+  { let shown = 0; const m = new THREE.Matrix4(), v = new THREE.Vector3();
+    bodiesBy.forEach((b) => { for (let k = 0; k < b.count; k++) { b.getMatrixAt(k, m); v.setFromMatrixScale(m); if (v.x > 0) shown++; } });
+    if (shown + crossCount !== TOTAL) throw new Error('cars drawn ' + (shown + crossCount) + ' for ' + TOTAL); }
+
+  /* ---- THE NEW PAINT: the empty block past the last car is fresh sealcoat with raised bead white bars ---- */
+  { const tex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(1214);
+      g.fillStyle = '#5a4c6e'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 26000; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(30,24,54,0.55)' : (v < 0.85 ? 'rgba(98,90,130,0.45)' : 'rgba(170,160,190,0.5)');
+        const sz = 0.6 + r() * 2.2; g.fillRect(r() * w, r() * h, sz, sz); } }, [1, 1]);
+    const seal = new THREE.MeshStandardMaterial({ name: 'asphalt-seal', map: tex, color: 0xe6d6dc, roughness: 0.42, metalness: 0 });
+    const addSeal = (x0, x1, z0, z1) => { const w = x1 - x0, d = z1 - z0; const pg = new THREE.PlaneGeometry(w, d); pg.rotateX(-Math.PI / 2);
+      const t = tex.clone(); t.needsUpdate = true; t.repeat.set(w / 1.6, d / 1.6); const m = seal.clone(); m.map = t;
+      const pm = new THREE.Mesh(pg, m); pm.receiveShadow = true; pm.userData.txBevel = false; place(pm, (x0 + x1) / 2, 0.0015, (z0 + z1) / 2, 0); TXT.add(R, pm); };
+    const rowZ0 = lastPair * PAIR + S.l, W0 = COLS * S.w;
+    addSeal(lastRowCars * S.w, W0, rowZ0, rowZ0 + S.l);                 /* the empty end of the last row */
+    addSeal(0, W0, rowZ0 + S.l, tailEndZ + 0.2);                         /* the aisle and the whole empty double row */
+    /* the near tail lines become raised thermoplastic bars, the instanced ones under them hidden */
+    const tl = lot.children.find((m) => m.name === 'fl-lines-tail');
+    if (!tl) throw new Error('no tail lines in the lot');
+    const m4 = new THREE.Matrix4(), pv = new THREE.Vector3(); let raised = 0;
+    for (let j = 0; j < tl.count; j++) { tl.getMatrixAt(j, m4); pv.setFromMatrixPosition(m4);
+      if (pv.x < 46 && KERB_Z - pv.z < 40) { tl.setMatrixAt(j, zero);
+        const bar = K.make('pavement_bar', { w: 0.1, l: S.l - 0.04, t: 0.006, color: 'white', wear: 'fresh', seed: 500 + j });
+        place(bar, pv.x, 0.0015, pv.z, 0); TXT.add(R, bar); raised++; } }
+    tl.instanceMatrix.needsUpdate = true;
+    if (!raised) throw new Error('no near tail bars raised'); }
+
+  /* ---- THE KERB, the walk and the verge along the lot's left edge (x < 0) ---- */
+  const L = KERB_Z + 4, zc = L / 2 - 2;
+  const conc = new THREE.MeshStandardMaterial({ name: 'conc-kerb', color: 0xd9cfc0, roughness: 0.88 });
+  const walkM = new THREE.MeshStandardMaterial({ name: 'conc-walk', color: 0xcbbfae, roughness: 0.92 });
+  const turf = new THREE.MeshStandardMaterial({ name: 'turf-verge', color: 0x8c8a3e, roughness: 0.95 });
+  const kerb = TXT.roundedBox(0.3, 0.15, L, 0.05, conc); place(kerb, -0.3, 0.075, zc); TXT.add(R, kerb);
+  const walk = TXT.roundedBox(1.7, 0.13, L, 0.04, walkM); place(walk, -1.3, 0.065, zc); TXT.add(R, walk);
+  const verge = TXT.roundedBox(30, 0.1, L, 0.04, turf); place(verge, -17.2, 0.05, zc); TXT.add(R, verge);
+  /* the end kerb under the camera */
+  const ekerb = TXT.roundedBox(COLS * S.w + 1, 0.15, 0.3, 0.05, conc); place(ekerb, COLS * S.w / 2, 0.075, KERB_Z); TXT.add(R, ekerb);
+  const vz0 = KERB_Z - 420, vz1 = KERB_Z + 2;
+  TXT.scatter(R, { kind: 'grass', count: 2600, area: [2.3, -vz1, 32, -vz0], seed: 914, scale: [0.6, 1.1], colors: [0xa69a4c, 0x8f9a48, 0xc2a866] });
+  [[-9, 40, 7.5], [-14, 95, 8.5], [-8, 150, 6.5], [-16, 210, 9], [-10, 280, 8]].forEach((t, k) => {
+    const tr = K.make(k % 2 ? 'live_oak' : 'mesquite', { seed: 30 + k, height: t[2] }); place(tr, t[0], 0.1, KERB_Z - t[1], k); TXT.add(R, tr);
+  });
+
+  /* ---- THE LOT BOLLARDS along the walk, coming on one after another ---- */
+  const bron = new THREE.MeshStandardMaterial({ name: 'cast-bronze-bollard', color: 0x4b3f4e, metalness: 0.7, roughness: 0.42 });
+  const bollards = [];
+  for (let z = KERB_Z - 6, k = 0; z > KERB_Z - 240; z -= 11, k++) {
+    const g = new THREE.Group();
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.11, 0.8, 24), bron); post.position.y = 0.4; post.castShadow = true; g.add(post);
+    const lensM = new THREE.MeshStandardMaterial({ name: 'glass-lens', color: 0xfff0d0, emissive: 0xffc77a, emissiveIntensity: 2.6, roughness: 0.3 });
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.12, 24), lensM); lens.position.y = 0.86; g.add(lens);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), bron); cap.position.y = 0.92; cap.castShadow = true; g.add(cap);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: CH.glowTex(THREE), color: 0xffc98a, transparent: true, opacity: 0.95, depthWrite: false, fog: true }));
+    glow.scale.set(1.3, 1.3, 1); glow.position.y = 0.86; g.add(glow);
+    place(g, -0.95, 0.13, z, 0); TXT.add(R, g); TXT.contact(R, g);
+    bollards.push({ g, lensM, glow, k });
+  }
+
+  /* ---- THE WOMAN, walking the kerb away from the camera, three quarters away ---- */
+  const WZ = KERB_Z - 13.5;
+  const walker = new THREE.Group(); place(walker, -1.15, 0.13, WZ, 0); TXT.add(R, walker);
+  const bobber = new THREE.Group(); walker.add(bobber);
+  const woman = K.make('person', Object.assign({}, CH.WOMAN, { pose: 'walk' }));
+  woman.rotation.y = 0.18; bobber.add(woman);
+  /* her own soft contact, carried with her */
+  { const c = document.createElement('canvas'); c.width = c.height = 128; const g2 = c.getContext('2d'); const gr = g2.createRadialGradient(64, 64, 4, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(40,26,70,0.75)'); gr.addColorStop(0.5, 'rgba(40,26,70,0.35)'); gr.addColorStop(1, 'rgba(40,26,70,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, 128, 128);
+    const t = new THREE.CanvasTexture(c); const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }); m.userData.txSurface = false;
+    const pg = new THREE.PlaneGeometry(0.75, 0.95); pg.rotateX(-Math.PI / 2); const pm = new THREE.Mesh(pg, m); pm.position.y = 0.004; pm.userData.txBevel = false; walker.add(pm); }
+
+  TXT.weather(R, { grime: 0.08, height: 0.35, mottle: 0.03, skip: [lot] });
+
+  /* ---- THE ACT: the bollards come on in a run down the kerb, the woman walks on ---- */
+  bollards.forEach((b) => {
+    TXT.act(R, b.g, 'fn', { name: 'bollard-' + b.k, fn: (t) => {
+      /* a rabbit run down the kerb, like approach lights: a wave of lamps every 6 bollards, 12 bollards a second,
+         so a few lamps change state on every frame of the Reel; at rest every lamp is on */
+      const M = 6, V = 12, ph = ((t * V - b.k) % M + M) % M;
+      const on = t === 0 ? 1 : (ph < M * 0.5 ? 1 : 0.06);
+      b.lensM.emissiveIntensity = 2.6 * on; b.glow.material.opacity = 0.95 * on; } });
+  });
+  TXT.act(R, walker, 'drive', { name: 'woman-walks', dir: [0, 0, 1], speed: 0.32, span: 40 });
+  TXT.act(R, bobber, 'bob', { name: 'woman-stride', axis: 'y', amp: 0.018, period: 0.55 });
+  TXT.act(R, woman, 'swing', { name: 'woman-sway', axis: 'z', amp: 0.025, period: 1.1 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    const c = CH.develop({ ok: true }, gl);
+    CH.seat(c, { sel: '.hook, .dek', a: 0.44, fade: 240 });
+    CH.seat(c, { sel: '.hook', a: 0.2, fade: 90 });
+    CH.seat(c, { sel: '.dek', a: 0.26, fade: 80 });
+    TXLOOK.footWash(c, { tone: CH.TONE, a: 0.34, height: 200 });
+    TXDECK.finish(c);
+  }
+  await develop(null, 0);
+  TXT.film(R, { develop, seconds: 9.5 });
+  /* the motion plate draws at 1080 x 1350, so its frames after the first render the GL at that size: the still above
+     keeps the full 2160 x 2700 render, and a software rasteriser under nine artists' load renders a quarter the pixels */
+  { const f0 = window.txMotion.frame; let low = false;
+    window.txMotion.frame = async (t, o) => { if (!low) { low = true; R.renderer.setPixelRatio(1); R.renderer.setSize(CH.W, CH.H, false); } return f0(t, o); }; }
+  console.log('frame9 lot', TOTAL, 'lastRowCars', lastRowCars, 'tail', TAIL, 'crossovers', crossCount);
+  return true;
+})();
+</script>
+</body>
+</html>

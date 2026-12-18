@@ -1,0 +1,266 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 2 of 9, WHO HOLDS THEM (c119 c120 c117 c118). LOOK V2 wonder.
+     The whole lot, one stall and one low detail crossover per listed vehicle (K.make('fleet_lot'), every car present),
+     filled in report order: Tesla Robotaxi cobalt, Waymo limestone pearl, the 16 other companies mesquite. The newest
+     FIG.total_add_2wk stalls, the last in fill order, carry fresh dusk gold hairpin stripes along the fill edge.
+     A PARALLEL camera (OrthographicCamera) raked 35 degrees down and turned off the rows, so every car is the same size
+     on screen and each company's share reads as ground area. The lot runs off both sides; its far edge fades into the
+     honey haze where the type sits. Acts: two cloud shadows drift across the lot, the lot's pole lamps blink.
+     Every count is read from window.FIG and checked. No legible text, no logo, no plate in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<style>.src { max-width: 540px; white-space: normal !important; line-height: 1.45; }</style>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:900px; width:920px; text-align:left"><span style="display:block">Tesla Robotaxi lists 2,295.</span> <span style="display:block">Waymo lists 1,535.</span></h1>
+<p class="dek" id="dek" data-follow="20" style="left:82px; width:860px; font-size:28px; line-height:1.36">The other 16 companies list 848 together. Each stall is one vehicle. The 532 gold stalls show the net rise since December 1st.</p>
+<div class="lab plain" id="l-tesla" style="font-size:24px">Tesla Robotaxi</div>
+<div class="lab plain" id="l-waymo" style="font-size:24px">Waymo</div>
+<div class="lab plain" id="l-others" style="font-size:24px">16 other companies</div>
+<script>window.FIG = {"dec14_total": 4678, "dec14_tesla": 2295, "dec14_waymo": 1535, "total_add_2wk": 532, "others_total_dec14": 848};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const KEY = { az: -50, el: 34 };     /* the honey key from front left of the camera: lit roofs, lit flanks, casts up and right */
+const CAM_AZ = 20, CAM_EL = 35;       /* the parallel camera: raked 35 degrees down, turned 20 degrees off the rows so flanks show */
+const SPAN = 175;                     /* metres across the frame */
+const COLS = 260;                     /* stalls per row: 18 rows, 9 double rows, so the lot is 702 m wide and runs off both sides */
+const NEAR_X = 760, NEAR_Y = 845;     /* the lot's near edge passes through this screen point: the apron under it holds the type */
+const HORIZON_Y = 84;                 /* where the far plane clips the ground, behind the kicker line */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const want = ["dec14_tesla", "dec14_waymo", "others_total_dec14", "others_count", "total_add_2wk", "dec14_total"];
+  const NT = FIG.dec14_tesla, NW = FIG.dec14_waymo, NO = FIG.others_total_dec14, TOT = FIG.dec14_total, ADD = FIG.total_add_2wk;
+  if (NT + NW + NO !== TOT) throw new Error("the three blocks " + (NT + NW + NO) + " disagree with FIG.dec14_total " + TOT);
+  if (!(ADD > 0 && ADD < TOT)) throw new Error("FIG.total_add_2wk out of range");
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Who holds them", counter: "02 / 09",
+    src: "c119 c120 c117 c118 c36 c111 c121 to c136", fit: { min: 60, max: 80, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fog: 0 });
+  /* the parallel camera */
+  const hw = SPAN / 2, hh = hw * CH.H / CH.W;
+  R.camera = new THREE.OrthographicCamera(-hw, hw, hh, -hh, -3000, 1000);
+  const ca = CAM_AZ * Math.PI / 180, ce = CAM_EL * Math.PI / 180;
+  const toCam = new THREE.Vector3(Math.sin(ca) * Math.cos(ce), Math.sin(ce), Math.cos(ca) * Math.cos(ce));
+  const placeCam = (t) => { R.camera.position.copy(t); R.camera.lookAt(t.clone().sub(toCam)); R.camera.updateMatrixWorld(true); R.camera.updateProjectionMatrix(); };
+  placeCam(new THREE.Vector3(0, 0, 0));
+  const pxm = CH.W / SPAN;
+  const fwd = new THREE.Vector3(); R.camera.getWorldDirection(fwd);
+  const depthOf = (p) => new THREE.Vector3(p[0], p[1], p[2]).sub(R.camera.position).dot(fwd);
+  const groundAt = (sx, sy) => { const o = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0).unproject(R.camera);
+    const k = -o.y / fwd.y; return [o.x + fwd.x * k, 0, o.z + fwd.z * k]; };
+
+  /* THE LOT: one stall per listed vehicle, filled in report order from the far rows to the near ones, so the last ADD stalls,
+     the fresh ones, line the near edge beside the apron. The kit's box cars are off; the lot's cars are built below. */
+  const rows = Math.ceil(TOT / COLS), pairs = Math.ceil(rows / 2), stalls = pairs * 2 * COLS;
+  const lot = K.make('fleet_lot', { seed: 1217,
+    blocks: [{ n: NT, color: CH.TESLA }, { n: NW, color: CH.WAYMO }, { n: NO, color: CH.OTHERS }],
+    cols: COLS, fresh: [TOT - ADD, TOT], freshColor: CH.ACCENT, wear: 0.38, tail: stalls - TOT, stops: true, cars: false });
+  if (lot.userData.stalls !== stalls) throw new Error("the lot striped " + lot.userData.stalls + " stalls, wanted " + stalls);
+  const ext = lot.userData.extent, LW = ext[2], LD = ext[3];
+  lot.position.set(-LW / 2, 0, -LD / 2);   /* centred on the origin, stall 0 farthest from the camera, the fill edge nearest */
+  TXT.add(R, lot); lot.updateMatrixWorld(true);
+  const S = CH.STALL;
+  const toWorld = (p) => new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(lot.matrixWorld);
+
+  /* slide the camera along its own up so the near edge (z = +LD/2) passes through NEAR_X, NEAR_Y */
+  { const a = CH.project(THREE, R, [-400, 0, LD / 2]), b = CH.project(THREE, R, [400, 0, LD / 2]);
+    const y = a[1] + (b[1] - a[1]) * (NEAR_X - a[0]) / (b[0] - a[0]), up = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 1);
+    placeCam(R.camera.position.clone().addScaledVector(up, -(y - NEAR_Y) / pxm)); }
+  /* THE HORIZON. A parallel camera never sees above its dome's equator from far away, so the camera sits on the scene, the
+     far plane clips the ground in a level line at HORIZON_Y, and the dome (0.92 of far, on the camera) is sized so every
+     row above that line meets it above its equator. */
+  { const offH = (CH.H / 2 - HORIZON_Y) / pxm, rMin = Math.hypot(hw, hh) * 1.02, rMax = offH / Math.sin(ce) * 0.97;
+    if (!(rMin < rMax)) throw new Error("no dome radius puts sky above the horizon line: " + rMin + " vs " + rMax);
+    const rad = (rMin + rMax) / 2, far = rad / 0.92, k = depthOf(groundAt(CH.W / 2, HORIZON_Y)) - far;
+    placeCam(R.camera.position.clone().addScaledVector(fwd, k)); R.camera.far = far; R.camera.updateProjectionMatrix(); }
+  TXT.sky(R, TXT.V2_WORLD.wonder);
+
+  /* THE CARS: a low detail crossover drawn from the kit crossover's proportions (4.68 m, lofted body, raked glass, painted roof,
+     four wheels), extruded with rounded edges and instanced once per listed vehicle. Body and roof wear the block's coding paint. */
+  const extr = (pts, width, bev) => { const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((q) => sh.lineTo(q[0], q[1]));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: width - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev * 0.9, bevelSegments: 2, curveSegments: 3 });
+    g.translate(0, 0, -(width - 2 * bev) / 2); g.rotateY(-Math.PI / 2); return g.index ? g.toNonIndexed() : g; };
+  const merge = (gs) => { const out = new THREE.BufferGeometry(); ['position', 'normal'].forEach((nm) => {
+      const arrs = gs.map((g) => (g.index ? g.toNonIndexed() : g).getAttribute(nm).array), n = arrs.reduce((s, x) => s + x.length, 0), buf = new Float32Array(n);
+      let o = 0; arrs.forEach((x) => { buf.set(x, o); o += x.length; }); out.setAttribute(nm, new THREE.BufferAttribute(buf, 3)); }); return out; };
+  const bodyG = extr([[-2.30, 0.30], [-2.34, 0.62], [-2.26, 0.96], [-1.90, 1.03], [0.90, 1.00], [1.80, 0.88], [2.28, 0.74], [2.34, 0.50], [2.26, 0.30]], 1.9, 0.09);
+  const roofG = extr([[-1.52, 1.47], [-1.44, 1.56], [-0.02, 1.58], [0.10, 1.49]], 1.46, 0.04);
+  const carPaintG = merge([bodyG, roofG]);
+  const glassG = extr([[-2.00, 0.97], [-1.58, 1.48], [0.12, 1.50], [0.98, 0.99]], 1.62, 0.05);
+  const wheelG = merge([[-0.93, 1.45], [0.93, 1.45], [-0.93, -1.45], [0.93, -1.45]].map((w) => {
+    const c = new THREE.CylinderGeometry(0.36, 0.36, 0.24, 12); c.rotateZ(Math.PI / 2); c.translate(w[0], 0.36, w[1]); return c; }));
+  const glassM = new THREE.MeshPhysicalMaterial({ name: 'car-glass', color: 0x2b2944, metalness: 0.1, roughness: 0.22, clearcoat: 0.6 }); glassM.userData.txSurface = 'glass';
+  const tyreM = new THREE.MeshStandardMaterial({ name: 'car-tyre-rubber', color: 0x3a3346, roughness: 0.9 }); tyreM.userData.txSurface = 'rubber';
+  const paints = [CH.TESLA, CH.WAYMO, CH.OTHERS].map((c, b) => { const m = new THREE.MeshPhysicalMaterial({ name: 'car-paint-' + b, color: c, metalness: 0.35, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.2 }); m.userData.txSurface = 'paint'; return m; });
+  const glassI = new THREE.InstancedMesh(glassG, glassM, TOT), wheelI = new THREE.InstancedMesh(wheelG, tyreM, TOT);
+  const bodyI = [NT, NW, NO].map((n, b) => new THREE.InstancedMesh(carPaintG, paints[b], n));
+  { const rr = CH.rng(4678), m4 = new THREE.Matrix4(), rot = new THREE.Matrix4(); let at = 0;
+    [NT, NW, NO].forEach((n, b) => { for (let c = 0; c < n; c++, at++) {
+      const p = lot.userData.stallAt(at), side = Math.floor(at / COLS) % 2, yaw = (rr() - 0.5) * 0.04 + (side ? Math.PI : 0);
+      m4.makeTranslation(p[0] + (rr() - 0.5) * 0.2, 0, p[2] + (rr() - 0.5) * 0.3); rot.makeRotationY(yaw); m4.multiply(rot);
+      bodyI[b].setMatrixAt(c, m4); glassI.setMatrixAt(at, m4); wheelI.setMatrixAt(at, m4); } });
+    if (at !== TOT) throw new Error("placed " + at + " cars for FIG.dec14_total " + TOT); }
+  [glassI, wheelI].concat(bodyI).forEach((m, k) => { m.instanceMatrix.needsUpdate = true; m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; m.name = 'cars-' + k; lot.add(m); });
+  if (bodyI[0].count !== NT || bodyI[1].count !== NW || bodyI[2].count !== NO || glassI.count !== TOT) throw new Error("block counts disagree with FIG");
+
+  /* THE FRESH STALLS: fresh hot applied thermoplastic in dusk gold, a wide hairpin pair along each side and a head line, on the
+     last ADD stalls of the fill (the near rows) and nowhere else */
+  const gold = new THREE.MeshStandardMaterial({ name: 'thermo-paint-fresh', color: CH.ACCENT, roughness: 0.42, emissive: CH.ACCENT, emissiveIntensity: 0.3 });
+  gold.userData.txSurface = 'paint';
+  const legGeo = new THREE.BoxGeometry(0.7, 0.016, S.l + 0.4), headGeo = new THREE.BoxGeometry(S.w, 0.016, 1.2);
+  const legs = new THREE.InstancedMesh(legGeo, gold, ADD * 2), heads = new THREE.InstancedMesh(headGeo, gold, ADD);
+  const m4 = new THREE.Matrix4(); let li = 0, hi = 0;
+  for (let i = TOT - ADD; i < TOT; i++) {
+    const p = lot.userData.stallAt(i), side = Math.floor(i / COLS) % 2, back = side ? 1 : -1;
+    [-1, 1].forEach((sg) => { m4.makeTranslation(p[0] + sg * (S.w / 2 - 0.36), 0.008, p[2]); legs.setMatrixAt(li++, m4); });
+    m4.makeTranslation(p[0], 0.008, p[2] + back * (S.l / 2 - 0.6)); heads.setMatrixAt(hi++, m4);
+  }
+  if (hi !== ADD || li !== 2 * ADD) throw new Error("striped " + hi + " fresh stalls for FIG.total_add_2wk " + ADD);
+  [legs, heads].forEach((m) => { m.instanceMatrix.needsUpdate = true; m.receiveShadow = true; m.castShadow = false; m.userData.txBevel = false; lot.add(m); });
+
+  /* THE POLES: a cobra head on each double row's head line, every 26 stalls, only where the frame sees them */
+  const poles = [], glows = [];
+  for (let pr = 0; pr < pairs; pr++) for (let c = 13; c < COLS; c += 26) {
+    const wp = toWorld([c * S.w, 0, pr * (2 * S.l + S.aisle) + S.l]), q = CH.project(THREE, R, [wp.x, 0, wp.z]);
+    if (q[0] < -60 || q[0] > CH.W + 60 || q[1] < HORIZON_Y) continue;
+    const pole = K.make('streetlight', { seed: pr * 31 + c, height: 9.1 });
+    const yaw = (pr + c / 26) % 2 ? 0 : Math.PI; pole.position.copy(wp); pole.rotation.y = yaw; TXT.add(R, pole);
+    pole.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    const sz = pole.userData.size || [0.7, 9.1, 3.2], arm = Math.max(0.5, sz[2] - 0.55) * (yaw ? -1 : 1);
+    const g = CH.lampGlow(THREE, R, [wp.x, sz[1] - 0.35, wp.z + arm], 0xf2f4ff, 4.6, 0); g.material.opacity = 0.5;
+    poles.push(pole); glows.push(g);
+  }
+  if (!glows.length) throw new Error("no pole in frame");
+
+  /* THE GROUND: violet asphalt under and around the lot, ending at the horizon line */
+  const edge = groundAt(CH.W / 2, -400), GS = 1800;
+  const grd = TXT.ground(R, { surface: 'asphalt', color: CH.ASPHALT, size: GS, tile: 5, seed: 1702 });
+  if (grd && grd.position) grd.position.z = edge[2] + GS / 2;
+  /* a concrete curb and walk along the lot's near and far edges */
+  const conc = new THREE.MeshStandardMaterial({ name: 'conc-curb', color: 0xe6dccb, roughness: 0.88 });
+  [LD / 2 + 2.6, -LD / 2 - 2.6].forEach((z) => { const cb = TXT.roundedBox(LW + 30, 0.18, 1.8, 0.06, conc); cb.position.set(0, 0.09, z); TXT.add(R, cb); });
+
+  /* THE APRON below the fill edge, where the type stands: a concrete walk with its lamp line, a drive lane with a dashed centre
+     line and bead white arrows (no lettering), then the lot's open asphalt with years of rounded repair patches and oil stains */
+  { const Z0 = LD / 2 + 3.5, rr = CH.rng(2602);
+    const walkM = new THREE.MeshStandardMaterial({ name: 'conc-walk', color: 0xd9cdbb, roughness: 0.9 });
+    const walk = TXT.roundedBox(LW + 30, 0.12, 2.6, 0.04, walkM); walk.position.set(0, 0.06, Z0 + 1.3); TXT.add(R, walk);
+    const curb2 = TXT.roundedBox(LW + 30, 0.18, 0.5, 0.05, conc); curb2.position.set(0, 0.09, Z0 + 2.85); TXT.add(R, curb2);
+    const paintW = new THREE.MeshStandardMaterial({ name: 'thermo-paint-white', color: CH.PAINT, roughness: 0.6 }); paintW.userData.txSurface = 'paint';
+    const LZ = Z0 + 3.1 + 6.5;   /* the drive lane's centre line */
+    const dash = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.014, 0.3), paintW, 90); let nd = 0; const m = new THREE.Matrix4();
+    for (let x = -330; x < 330 && nd < 90; x += 7.5) { m.makeTranslation(x, 0.007, LZ); dash.setMatrixAt(nd++, m); }
+    dash.count = nd; dash.instanceMatrix.needsUpdate = true; dash.receiveShadow = true; dash.userData.txBevel = false; TXT.add(R, dash);
+    const ash = new THREE.Shape(); [[0, -0.25], [3.4, -0.25], [3.4, -0.7], [5, 0], [3.4, 0.7], [3.4, 0.25], [0, 0.25]].forEach((q, i) => i ? ash.lineTo(q[0], q[1]) : ash.moveTo(q[0], q[1]));
+    const arrowG = new THREE.ExtrudeGeometry(ash, { depth: 0.014, bevelEnabled: false }); arrowG.rotateX(-Math.PI / 2);
+    for (let x = -300; x < 300; x += 28) [-1, 1].forEach((sg) => { const a = new THREE.Mesh(arrowG, paintW); a.position.set(x + (sg > 0 ? 0 : 14), 0.004, LZ + sg * 3.3);
+      a.rotation.y = sg > 0 ? 0 : Math.PI; a.receiveShadow = true; a.userData.txBevel = false; R.scene.add(a); });
+    /* repair patches and stains, scattered over what the frame sees of the apron past the lane */
+    const tones = [0x3f3b57, 0x534d6b, 0x4c4663, 0x5a5472, 0x3a3650];
+    for (let k = 0; k < 150; k++) { const g = groundAt(-60 + rr() * (CH.W + 120), 560 + rr() * 860); if (g[2] < LZ + 9) continue;
+      const pm = new THREE.MeshStandardMaterial({ name: 'asphalt-patch-' + k, color: tones[k % tones.length], roughness: 0.93 }); pm.userData.txSurface = 'concrete';
+      const w = 3 + rr() * 11, d = 2 + rr() * 7, pt = TXT.roundedBox(w, 0.025, d, 0.012, pm); pt.position.set(g[0], 0.012, g[2]); pt.rotation.y = (rr() - 0.5) * 0.12;
+      pt.receiveShadow = true; TXT.add(R, pt); }
+    const stainM = new THREE.MeshStandardMaterial({ name: 'oil-stain', color: 0x2e2a42, roughness: 0.35, transparent: true, opacity: 0.55 }); stainM.userData.txSurface = false;
+    for (let k = 0; k < 40; k++) { const x = -150 + rr() * 300, st = new THREE.Mesh(new THREE.CircleGeometry(0.8 + rr() * 1.4, 18), stainM);
+      st.rotation.x = -Math.PI / 2; st.scale.set(1, 0.5 + rr() * 0.6, 1); st.position.set(x, 0.03, LZ + (rr() - 0.5) * 9); R.scene.add(st); }
+    /* the walk's lamp line, every 36 m, also cycling at dusk */
+    for (let x = -300; x < 300; x += 36) { const wp = new THREE.Vector3(x, 0.12, Z0 + 1.3), q = CH.project(THREE, R, [wp.x, 0, wp.z]);
+      if (q[0] < -40 || q[0] > CH.W + 40) continue;
+      const pole = K.make('streetlight', { seed: 700 + x, height: 9.1 }); pole.position.copy(wp); pole.rotation.y = Math.PI; TXT.add(R, pole);
+      pole.traverse((mm) => { if (mm.isMesh) { mm.castShadow = true; mm.receiveShadow = true; } });
+      const sz = pole.userData.size || [0.7, 9.1, 3.2], gl2 = CH.lampGlow(THREE, R, [wp.x, sz[1] - 0.35, wp.z - Math.max(0.5, sz[2] - 0.55)], 0xf2f4ff, 4.6, 0); gl2.material.opacity = 0.5;
+      poles.push(pole); glows.push(gl2); } }
+
+  /* the haze: linear fog from just past the lot's far edge to the horizon line, so the far apron dissolves into the sky's low colour */
+  { const fogC = new THREE.Color(CH.P.skyLow || 0xe7a98a).lerp(new THREE.Color(0x6a62b4), 0.55);
+    const edgePt = (z, sx) => { const a = CH.project(THREE, R, [-400, 0, z]), b = CH.project(THREE, R, [400, 0, z]); return [-400 + 800 * (sx - a[0]) / (b[0] - a[0]), 0, z]; };
+    const dNear = Math.max(depthOf(edgePt(-LD / 2, 0)), depthOf(edgePt(-LD / 2, CH.W))) + 6;
+    const dFar = depthOf(groundAt(CH.W / 2, HORIZON_Y + 6));
+    R.scene.fog = new THREE.Fog(fogC, Math.min(dNear, dFar - 20), dFar); }
+
+  /* THE KEY, wide enough to cast every car and pole in frame, fine enough for a car's shadow */
+  CH.KEY_SCALE = 2.1;
+  TXT.deckRig(R, CH.rigSpec(W, 260, 8192), Object.assign(CH.rigOpts([0, 0, 0], { distance: 900, shadowFar: 2000, normalBias: 0.05 }), { light: KEY }));
+  CH.unacne(R, 0.05);
+  let keyLight = null; R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow && !keyLight) keyLight = l; });
+  if (keyLight) { keyLight.shadow.camera.near = 100; keyLight.shadow.camera.updateProjectionMatrix(); }
+
+  /* TWO CLOUDS, seen only as their shadows: cast only, each placed so its shadow waits just past the right edge at rest */
+  const ka = KEY.az * Math.PI / 180, ke = KEY.el * Math.PI / 180;
+  const sd = new THREE.Vector3(Math.sin(ka) * Math.cos(ke), Math.sin(ke), Math.cos(ka) * Math.cos(ke)), H_CLOUD = 120, offX = -H_CLOUD * sd.x / sd.y, offZ = -H_CLOUD * sd.z / sd.y;
+  const right = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 0); right.y = 0; right.normalize();
+  const cloudMat = new THREE.MeshBasicMaterial({ name: 'cloud-blocker', colorWrite: false, depthWrite: false }); cloudMat.userData.txSurface = false;
+  const clouds = [];
+  [[0.30, 7, 13], [0.55, 11, 12]].forEach((q, k) => {
+    const g = new THREE.Group(), rr = CH.rng(880 + k * 17);
+    for (let i = 0; i < q[1]; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), cloudMat);
+      const r0 = 8 + rr() * 14; s.scale.set(r0 * (1.2 + rr() * 0.6), r0 * 0.35, r0);
+      s.position.set((rr() - 0.5) * 60, 0, (rr() - 0.5) * 36); s.castShadow = true; s.receiveShadow = false; s.userData.txBevel = false; s.frustumCulled = false; g.add(s); }
+    const gp = groundAt(CH.W + 10, CH.H * q[0]);
+    g.position.set(gp[0] - offX, H_CLOUD, gp[2] - offZ);
+    g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g);
+    let minX = 1e9; for (const x of [bb.min.x, bb.max.x]) for (const z of [bb.min.z, bb.max.z]) { const sx = CH.project(THREE, R, [x + offX, 0, z + offZ])[0]; minX = Math.min(minX, sx); }
+    const metres = (CH.W + 8 - minX) / pxm; g.position.addScaledVector(right, Math.max(0, metres));
+    R.scene.add(g); clouds.push(g);
+  });
+
+  /* THE ACTS: the clouds drift left over the lot, the pole lamps cycle, the fresh gold breathes as if just laid */
+  clouds.forEach((g, k) => TXT.act(R, g, 'drive', { name: 'cloud-shadow-' + k, dir: [-right.x, 0, -right.z], speed: 17 + k * 3 }));
+  glows.forEach((g, k) => TXT.act(R, g, 'blink', { name: 'pole-lamp-' + k, period: 1.1 + (k % 5) * 0.37, duty: 0.72, low: 0 }));
+  TXT.act(R, legs, 'fn', { name: 'fresh-gold', fn: (t, obj) => { obj.material.emissiveIntensity = 0.3 + 0.6 * (1 - Math.cos(t * Math.PI * 2 / 2.6)) / 2; } });
+
+  /* the labels, each seated in a drive aisle inside its own block, left of centre */
+  const aisleZ = (k) => k * (2 * S.l + S.aisle) - S.aisle / 2;            /* the aisle before double row k, lot coordinates */
+  const pairOf = (i) => Math.floor(i / (2 * COLS));
+  const midPair = (from, n) => Math.round((pairOf(from) + pairOf(from + n - 1) + 1) / 2);
+  const pinAt = (id, zl, sx) => { const el = document.getElementById(id), r = el.getBoundingClientRect();
+    let xl = LW / 2; for (let it = 0; it < 30; it++) { const p = toWorld([xl, 0.2, zl]), q = CH.project(THREE, R, [p.x, p.y, p.z]); xl += (sx - q[0]) / pxm * 0.8; }
+    const p = toWorld([xl, 0.2, zl]), q = CH.project(THREE, R, [p.x, p.y, p.z]);
+    el.style.left = Math.round(sx - r.width / 2) + "px"; el.style.top = Math.round(q[1] - r.height / 2) + "px"; return q; };
+  pinAt('l-tesla', aisleZ(midPair(0, NT)), 250); pinAt('l-waymo', aisleZ(midPair(NT, NW)), 230); pinAt('l-others', aisleZ(pairOf(TOT - 1)), 250);
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error("the GPU frame came back black: " + JSON.stringify(shot));
+  const P = CH.P;
+
+  async function develop(cx, t) {
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    /* the horizon: sample the sky just over the clip line and lay its colour across the seam, so haze and sky meet in light */
+    { const px = cx.getImageData(Math.round(CH.W), Math.round((HORIZON_Y - 10) * 2), 1, 1).data, c = 'rgba(' + px[0] + ',' + px[1] + ',' + px[2] + ',';
+      const hz = cx.createLinearGradient(0, HORIZON_Y - 40, 0, HORIZON_Y + 110); hz.addColorStop(0, c + '0)'); hz.addColorStop(0.3, c + '0.92)'); hz.addColorStop(1, c + '0)');
+      cx.fillStyle = hz; cx.fillRect(0, HORIZON_Y - 40, CH.W, 150);
+      const g = cx.createLinearGradient(0, 0, 0, HORIZON_Y); g.addColorStop(0, TXLOOK.rgba(P.skyTop, 0.45)); g.addColorStop(1, TXLOOK.rgba(P.skyTop, 0));
+      cx.fillStyle = g; cx.fillRect(0, 0, CH.W, HORIZON_Y); }
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.6, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 120 });
+    CH.seat(cx, { sel: '.hook', a: 0.3, fade: 70 });
+    CH.seat(cx, { sel: '.dek', a: 0.28, fade: 60 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 190 });
+    TXDECK.finish(cx);
+  }
+  await develop(document.getElementById('art').getContext('2d'), 0);
+  TXT.film(R, { develop, seconds: 8 });
+  return true;
+})();
+</script>
+</body>
+</html>

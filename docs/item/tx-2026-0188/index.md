@@ -1,6 +1,6 @@
 # Texas requires a state authorization to run driverless vehicles commercially, with no fee, no expiry and no crash history asked
 
-The Texas Department of Motor Vehicles now requires any company running automated vehicles commercially on Texas roads to hold an authorization, under Senate Bill 2807. The requirement became enforceable on May 28th, 2026, after the department's rules took effect on February 27th, 2026. An applicant acknowledges a written statement about the vehicle and certifies that it gave the Department of Public Safety a plan for how first responders should deal with the vehicle. There is no fee, and an authorization does not expire until the department revokes it. The department treats an operation as endangering the public when it has resulted, or is likely to result, in serious bodily injury. Below that standard it says administrative enforcement action is unlikely. The City of Dallas asked the department to require crash history and to make approved operators public. The department answered that the statute does not allow it to require crash history. The department's company and vehicle summary report, with data as of October 29th, 2026, lists 17 authorized companies and 3,164 automated vehicles. Waymo held 1,259 of them and Tesla Robotaxi 1,080. The report with data as of December 1st, 2026 lists 4,146 automated vehicles from the same 17 companies. Tesla Robotaxi holds 1,841 of them and Waymo 1,458, so Tesla now lists more than Waymo. On November 16th Waymo had listed 1,321 and Tesla 1,306.
+The Texas Department of Motor Vehicles now requires any company running automated vehicles commercially on Texas roads to hold an authorization, under Senate Bill 2807. The requirement became enforceable on May 28th, 2026, after the department's rules took effect on February 27th, 2026. An applicant acknowledges a written statement about the vehicle and certifies that it gave the Department of Public Safety a plan for how first responders should deal with the vehicle. There is no fee, and an authorization does not expire until the department revokes it. The department treats an operation as endangering the public when it has resulted, or is likely to result, in serious bodily injury. Below that standard it says administrative enforcement action is unlikely. The City of Dallas asked the department to require crash history and to make approved operators public. The department answered that the statute does not allow it to require crash history. The department's company and vehicle summary report, with data as of October 29th, 2026, lists 17 authorized companies and 3,164 automated vehicles. Waymo held 1,259 of them and Tesla Robotaxi 1,080. The report with data as of December 1st, 2026 lists 4,146 automated vehicles from the same 17 companies. Tesla Robotaxi holds 1,841 of them and Waymo 1,458, so Tesla now lists more than Waymo. On November 16th Waymo had listed 1,321 and Tesla 1,306. The report with data as of December 14th, 2026 lists 18 companies and 4,678 automated vehicles. Tesla Robotaxi holds 2,295 of them and Waymo 1,535, and a Volvo autonomous trucking unit is listed with 1.
 
 - Topic: state-policy
 - Decided by: Texas Department of Motor Vehicles (state-agency)
@@ -9,7 +9,7 @@ The Texas Department of Motor Vehicles now requires any company running automate
 - Public access: Write to the decider
 - Take part: https://txmccs.txdmv.gov/truckstop
 
-- Last checked: 2026-12-09
+- Last checked: 2026-12-17
 
 ## Dates
 
@@ -43,6 +43,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The state authorization for commercial driverless vehicles still reads as written, with no fee and no expiry.
 - 2026-12-09 · The department's December 1st report lists 4,146 automated vehicles under the same 17 authorized companies, up from 3,451 on November 16th. Tesla Robotaxi now lists 1,841 against Waymo's 1,458, after listing fewer than Waymo on November 16th.
+- 2026-12-17 · The department's December 14th report lists 4,678 automated vehicles from 18 companies, with a Volvo autonomous trucking unit added at 1 vehicle. Tesla Robotaxi lists 2,295 and Waymo 1,535. The authorization still carries no fee, no expiry and no crash history requirement.
 
 ## Evidence
 
@@ -173,4 +174,40 @@ Source (primary_official): https://www.txdmv.gov/sites/default/files/body-files/
 > Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 1,306
 
 Source (primary_official): https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf
+
+### The TxDMV report carries data as of December 14th, 2026.
+
+> Company and Vehicle Summary Report Data as of: 12/14/2026
+
+Source (primary_official): https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf
+
+### The December 14th report lists 18 authorized companies.
+
+> Total Companies: 18 Total Automated Vehicles: 4,678
+
+Source (primary_official): https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf
+
+### The December 14th report lists 4,678 automated vehicles in total.
+
+> Total Automated Vehicles: 4,678
+
+Source (primary_official): https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf
+
+### The December 14th report lists Tesla Robotaxi with 2,295 automated vehicles.
+
+> Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 2,295
+
+Source (primary_official): https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf
+
+### The December 14th report lists Waymo with 1,535 automated vehicles.
+
+> Waymo LLC dba Waymo LLC 1,535
+
+Source (primary_official): https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf
+
+### The December 14th report lists Volvo Autonomous Solutions with 1 automated vehicle.
+
+> Volvo Autonomous Solutions US, LLC 1
+
+Source (primary_official): https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf
 

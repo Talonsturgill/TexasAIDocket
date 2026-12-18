@@ -29367,5 +29367,86 @@
     "note": "Admitted from the city's own release."
    }
   ]
+ },
+ {
+  "id": "tx-2026-0428",
+  "title": "NIST asks forensic examiners and police how they handle deepfakes, with comments taken until February 16th, 2027",
+  "summary": "The National Institute of Standards and Technology has opened a request for information on how forensic examiners deal with deepfakes. It asks about real world experience with deepfakes and where current detection falls short of analysis that holds up in a courtroom. It also asks which tools and methods already exist. The institute says the work supports turning its Guardians of Forensic Evidence deepfake evaluation program into formal guidelines and a voluntary benchmark. It wants input from all levels of government, so Texas crime labs, prosecutors and police can answer. Comments are due by 5:00 p.m. Eastern Time on February 16th, 2027.",
+  "topic": "surveillance-and-policing",
+  "decider": {
+   "name": "National Institute of Standards and Technology",
+   "type": "federal"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "metro": null,
+   "on_ercot": false
+  },
+  "status": "open",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-17",
+    "kind": "comment_opens",
+    "note": "Request for information published in the Federal Register"
+   },
+   {
+    "date": "2027-02-16",
+    "kind": "comment_closes",
+    "note": "Comments due by 5:00 p.m. Eastern Time"
+   }
+  ],
+  "public_access": {
+   "room": "open_comment",
+   "how": "Written responses go to NIST under the request for information, as the notice describes.",
+   "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection",
+   "closes": "2027-02-16"
+  },
+  "claims": [
+   {
+    "id": "tx-2026-0428-c1",
+    "text": "NIST asks for information on the operational challenges these technologies create for forensic examiners, including experience with deepfakes and the limits of current detection.",
+    "verbatim_quote": "requests information from stakeholders in order to gain a better understanding of the operational challenges that super intelligence (SI) (NOTE: See executive order 14434) driven technologies create for forensic examiners, including real-world experience with deepfakes, the limitations of current detection processes in achieving courtroom-ready analysis, and potential or existing tools, methodologies, and solutions available in this space.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-25733.json",
+    "source_title": "Federal Register API, document 2026-25733, Forensic Practices in Deepfake Detection",
+    "source_type": "primary_official",
+    "fetched": "2026-12-17"
+   },
+   {
+    "id": "tx-2026-0428-c2",
+    "text": "Comments must arrive by 5:00 p.m. Eastern Time on February 16th, 2027.",
+    "verbatim_quote": "Comments must be received by 5:00 p.m. Eastern Time on February 16, 2027.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-25733.json",
+    "source_title": "Federal Register API, document 2026-25733, Forensic Practices in Deepfake Detection",
+    "source_type": "primary_official",
+    "fetched": "2026-12-17"
+   },
+   {
+    "id": "tx-2026-0428-c3",
+    "text": "The work supports developing the Guardians of Forensic Evidence deepfake evaluation program into formal guidelines and a voluntary forensic benchmark.",
+    "verbatim_quote": "this initiative supports the recommended task in the AI Action Plan for NIST to develop the \"Guardians of Forensic Evidence\" (GoFE) deepfake evaluation program into formal guidelines and a companion voluntary forensic benchmark.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-25733.json",
+    "source_title": "Federal Register API, document 2026-25733, Forensic Practices in Deepfake Detection",
+    "source_type": "primary_official",
+    "fetched": "2026-12-17"
+   },
+   {
+    "id": "tx-2026-0428-c4",
+    "text": "NIST seeks input from all levels of government and from non-governmental agencies.",
+    "verbatim_quote": "all levels of government and non-governmental agencies",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-25733.json",
+    "source_title": "Federal Register API, document 2026-25733, Forensic Practices in Deepfake Detection",
+    "source_type": "primary_official",
+    "fetched": "2026-12-17"
+   }
+  ],
+  "last_verified": "2026-12-17",
+  "history": [
+   {
+    "date": "2026-12-17",
+    "note": "Admitted on the day the request for information was published, with comments open until February 16th, 2027."
+   }
+  ]
  }
 ]

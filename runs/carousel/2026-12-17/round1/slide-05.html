@@ -1,0 +1,277 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 5 of 9, THE LAST TWO WEEKS (c37 c38 c119 c120 c36 c118 c111 c116). LOOK V2 wonder.
+     The striping frontier from a low drone: the newest block of the lot, FIG.total_add_2wk stalls striped in fresh dusk gold
+     (the accent: the net rise between the December 1st and December 14th reports), holding FIG.tesla_add_2wk cobalt and
+     FIG.waymo_add_2wk limestone cars shuffled through it and FIG.others_add_2wk mesquite car in the very last stall, where a
+     worker walks a line striper up the last stall line. Worn older rows fall away into the haze; the type sits in the cobalt
+     sky above a high horizon. Every count is read from window.FIG and checked against what the model drew. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:136px; width:900px; text-align:left">The list rose by 532 in 13 days. Tesla Robotaxi's line rose by 454.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:820px; font-size:27px; line-height:1.36">Waymo's line rose by 77. All the other lines together rose by a net 1. Tesla Robotaxi's line is 85 percent of that net rise.</p>
+<script>window.FIG = {"total_add_2wk": 532, "tesla_add_2wk": 454, "waymo_add_2wk": 77, "others_add_2wk": 1, "days_dec01_dec14": 13, "tesla_add_share_2wk_pct": 85};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the set, in metres, in the lot's own frame (rows along +x, double rows stepping +z, the newest nearest the camera) ---- */
+const COLS = 60;                      /* stalls per row */
+const OLDER = 60 + 120 * 5;           /* illustrative: the worn rows behind, lost in the haze; never a figure, never countable */
+const FOV = 56;                       /* vertical */
+const CAM_H = 9.4;                    /* the drone's height over the pavement */
+const NEAR = 24;                      /* stalls closer than this get a full kit crossover with its own contact */
+const FAR_KIT = 125;                  /* out to here the kit crossover is instanced; past it the lot's low detail cars stand in the haze */
+const BAR_NEAR = 34;                  /* fresh lines closer than this are kit thermoplastic bars */
+const FRAC0 = 0.42, FRAC1 = 0.84;     /* the share of the last stall line painted at t = 0 and at the end of the film */
+const FILM = 9.5;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const want = ['total_add_2wk', 'tesla_add_2wk', 'waymo_add_2wk', 'others_add_2wk', 'days_dec01_dec14', 'tesla_add_share_2wk_pct'];
+  if (Object.keys(FIG).length !== want.length || want.some((k) => !Number.isInteger(FIG[k]))) throw new Error('frame 5 FIG must carry exactly ' + want.join(', '));
+  const NEW = FIG.total_add_2wk, TES = FIG.tesla_add_2wk, WAY = FIG.waymo_add_2wk, OTH = FIG.others_add_2wk;
+  if (TES + WAY + OTH !== NEW) throw new Error('the three net rises ' + [TES, WAY, OTH] + ' do not sum to FIG.total_add_2wk ' + NEW);
+  if (OTH < 1) throw new Error('this picture puts the others\' net rise as cars; FIG.others_add_2wk must be at least 1');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The last two weeks", counter: "05 / 09", src: "c37 c38 c119 c120 c36 c118 c111 c116", fit: { min: 58, max: 74, maxLines: 3 } });
+
+  /* ---- who fills the fresh block: the cobalt and limestone cars shuffled by a seeded draw, the others' car(s) in the last stall(s) ---- */
+  const rnd = CH.rng(5170);
+  const fresh = []; for (let i = 0; i < TES; i++) fresh.push(CH.TESLA); for (let i = 0; i < WAY; i++) fresh.push(CH.WAYMO);
+  for (let i = fresh.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = fresh[i]; fresh[i] = fresh[j]; fresh[j] = t; }
+  for (let i = 0; i < OTH; i++) fresh.push(CH.OTHERS);
+  const older = []; const palette = [CH.TESLA, CH.TESLA, CH.WAYMO, CH.OTHERS, CH.WAYMO, CH.TESLA, CH.OTHERS];
+  for (let i = 0; i < OLDER; i++) older.push(palette[Math.floor(rnd() * palette.length)]);
+  const all = older.concat(fresh);
+  /* runs of one colour become the model's blocks; owner[s] = [block, index in block] */
+  const blocks = [], owner = [];
+  all.forEach((c, s) => { const b = blocks[blocks.length - 1]; if (b && b.color === c) { owner.push([blocks.length - 1, b.n]); b.n++; } else { owner.push([blocks.length, 0]); blocks.push({ n: 1, color: c }); } });
+
+  const lot = K.make('fleet_lot', { blocks, cols: COLS, fresh: [OLDER, OLDER + NEW], wear: 0.55, tail: 0, seed: 1217 });
+  const U = lot.userData;
+  if (U.count !== OLDER + NEW) throw new Error('fleet_lot placed ' + U.count + ' cars for ' + (OLDER + NEW));
+  const freshLines = lot.getObjectByName('fl-lines-fresh');
+  if (!freshLines || freshLines.count !== 2 * NEW) throw new Error('fresh stripes drawn for ' + (freshLines ? freshLines.count / 2 : 0) + ' stalls, FIG.total_add_2wk is ' + NEW);
+  const S = CH.STALL, LAST = OLDER + NEW - 1;
+  const lastAt = U.stallAt(LAST);
+  const LINE_X = lastAt[0] + S.w / 2;                    /* the last stall line, the one being laid */
+  const ROW_Z1 = lastAt[2] + S.l / 2;                    /* its aisle end, where the striper started */
+  const ROW_Z0 = lastAt[2] - S.l / 2;
+
+  /* ---- camera: behind the striper and to its lit left, over the empty aisle, the block running away up and left ---- */
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 1.0, far: 4000, fog: W.fogDensity * 0.7 });
+  const nozzleZ0 = ROW_Z1 - FRAC0 * S.l;
+  const FROM = [LINE_X - 5.2, CAM_H, ROW_Z1 + 14.7];
+  const look = CH.aim(THREE, R, TXT, FROM, [LINE_X + 0.4, 0.9, nozzleZ0 + 1.0], 640, 1035, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look });
+  const camPos = new THREE.Vector3(...FROM);
+
+  TXT.sky(R, 'v2wonder');
+  const tgt = [LINE_X - 40, 0, ROW_Z1 - 45];
+  TXT.deckRig(R, CH.rigSpec(W, 110, 4096), CH.rigOpts(tgt, { distance: 220, shadowFar: 520, normalBias: 0.03 }));
+  CH.unacne(R, 0.03);
+  CH.pool(THREE, TXT, R, [LINE_X, 0, nozzleZ0 + 1], { radius: 7, i: 2.4, color: 0xffcf9a, normalBias: 0.01 });
+
+  /* ---- the pavement: violet leaned asphalt to the haze ---- */
+  const gnd = TXT.ground(R, { surface: 'asphalt', color: 0x7a6aa0, size: 1200, tile: 2.4, seed: 1217 });
+  if (gnd && gnd.position) gnd.position.set(80, 0, 90);
+  /* THE NEW BLOCK'S SEALCOAT: a deep navy violet coat over the fresh rows and their aisle, ending in a clean seam at the old pavement */
+  const sealTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#2f2a55'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(20,16,44,' + (0.25 + r() * 0.4).toFixed(2) + ')' : 'rgba(118,104,160,' + (0.12 + r() * 0.3).toFixed(2) + ')';
+      g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 1.8, 0, 6.283); g.fill(); } }, null);
+  sealTex.wrapS = sealTex.wrapT = THREE.RepeatWrapping;
+  const firstFresh = U.stallAt(OLDER), SEAL_Z0 = firstFresh[2] - S.l / 2 - 0.15, SEAL_Z1 = ROW_Z1 + S.aisle;
+  const sealGeo = new THREE.PlaneGeometry(U.extent[2] + 3, SEAL_Z1 - SEAL_Z0); sealGeo.rotateX(-Math.PI / 2);
+  sealTex.repeat.set((U.extent[2] + 3) / 2.2, (SEAL_Z1 - SEAL_Z0) / 2.2);
+  const seal = new THREE.Mesh(sealGeo, new THREE.MeshStandardMaterial({ name: 'asphalt-seal', map: sealTex, roughness: 0.82, metalness: 0 }));
+  seal.position.set(U.extent[2] / 2, 0.0025, (SEAL_Z0 + SEAL_Z1) / 2); seal.receiveShadow = true; seal.userData.txBevel = false; R.scene.add(seal);
+
+  TXT.add(R, lot);
+
+  /* ---- near the camera the low detail lot gives way to the kit: crossovers in the near stalls, kit paint bars on the near lines ---- */
+  lot.updateMatrixWorld(true);
+  const bodies = (bi) => lot.getObjectByName('fl-cars-' + bi);
+  const inst = lot.children.filter((m) => m.isInstancedMesh && !m.name);
+  const cabs = inst.find((m) => m.count === OLDER + NEW), wheels = inst.find((m) => m.count === 4 * (OLDER + NEW));
+  if (!cabs || !wheels) throw new Error('fleet_lot cabins or wheels not found');
+  const ZERO = new THREE.Matrix4().makeScale(0, 0, 0), M = new THREE.Matrix4();
+  const proto = {}, protoOf = (c) => proto[c] || (proto[c] = K.make('crossover', { seed: c === CH.TESLA ? 3 : c === CH.WAYMO ? 5 : 8, color: c, metallic: c !== CH.OTHERS, sensors: false }));
+  let swapped = 0, kitInst = 0; const swappedFresh = { [CH.TESLA]: 0, [CH.WAYMO]: 0, [CH.OTHERS]: 0 };
+  const nearCars = [], band = {};
+  for (let s = 0; s < OLDER + NEW; s++) {
+    const p = U.stallAt(s), d = Math.hypot(p[0] - FROM[0], p[2] - FROM[2]);
+    if (d > FAR_KIT) continue;
+    const [bi, li] = owner[s], bm = bodies(bi), col = blocks[bi].color;
+    bm.getMatrixAt(li, M);
+    if (d <= NEAR) {
+      const car = protoOf(col).clone();
+      M.decompose(car.position, car.quaternion, car.scale); car.scale.set(1, 1, 1);
+      TXT.add(R, car); nearCars.push([d, car]);
+    } else { (band[col] = band[col] || []).push(M.clone()); kitInst++; }
+    bm.setMatrixAt(li, ZERO); cabs.setMatrixAt(s, ZERO); for (let w = 0; w < 4; w++) wheels.setMatrixAt(4 * s + w, ZERO);
+    swapped++; if (s >= OLDER) swappedFresh[col]++;
+  }
+  blocks.forEach((b, bi) => { bodies(bi).instanceMatrix.needsUpdate = true; }); cabs.instanceMatrix.needsUpdate = true; wheels.instanceMatrix.needsUpdate = true;
+  nearCars.sort((a, b) => a[0] - b[0]).slice(0, 14).forEach(([, c]) => TXT.contact(R, c));
+  /* the middle distance: the same kit crossover, instanced part by part, so no stall between the near cars and the haze holds a box */
+  Object.keys(band).forEach((ck) => {
+    const list = band[ck], pr = protoOf(+ck); pr.updateMatrixWorld(true);
+    pr.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || !m.visible) return;
+      const im = new THREE.InstancedMesh(m.geometry, m.material, list.length);
+      list.forEach((cm, i) => im.setMatrixAt(i, cm.clone().multiply(m.matrixWorld)));
+      im.instanceMatrix.needsUpdate = true; im.castShadow = true; im.receiveShadow = true; im.name = 'kit-car-' + ck; R.scene.add(im); });
+  });
+  /* the wheel stops belong at the head of each stall, in front of the nose */
+  { const stops = lot.getObjectByName('fl-stops');
+    if (stops) for (let s = 0; s < U.stalls; s++) { const p = U.stallAt(s), side = Math.floor(s / COLS) % 2, back = side ? -1 : 1;
+      M.makeTranslation(p[0], 0.06, p[2] + back * (S.l / 2 - 0.45)); stops.setMatrixAt(s, M); }
+    if (stops) stops.instanceMatrix.needsUpdate = true; }
+
+  /* near fresh lines: kit thermoplastic bars in the accent, one per line position; the instanced box lines there are retired */
+  const seen = new Set(); let bars = 0;
+  for (let k = 0; k < NEW; k++) {
+    const p = U.stallAt(OLDER + k);
+    [-1, 1].forEach((sd, e) => {
+      const x = p[0] + sd * S.w / 2, d = Math.hypot(x - FROM[0], p[2] - FROM[2]);
+      if (d > BAR_NEAR || p[2] > FROM[2]) return;
+      freshLines.setMatrixAt(2 * k + e, ZERO);
+      const key = x.toFixed(2) + ':' + p[2].toFixed(2);
+      if (seen.has(key) || (OLDER + k === LAST && sd > 0)) return; seen.add(key);
+      const b = K.make('pavement_bar', { w: 0.1, l: S.l, t: 0.007, color: CH.ACCENT, wear: 'fresh', seed: 300 + bars });
+      b.position.set(x, 0.001, p[2]); TXT.add(R, b, { cast: false }); bars++;
+    });
+  }
+  /* THE HEAD LINES of the fresh rows: one long bar where each double row meets nose to nose, and one at the head of the first fresh row */
+  const heads = [];
+  for (let k = 0; k < NEW; k += COLS) { const p = U.stallAt(OLDER + k), side = Math.floor((OLDER + k) / COLS) % 2;
+    const z = p[2] + (side ? -1 : 1) * S.l / 2, key = z.toFixed(2); if (heads.indexOf(key) < 0) heads.push(key); }
+  heads.forEach((key, i) => { const z = +key, d = Math.abs(z - FROM[2]);
+    const len = U.extent[2] + 0.1, b = d < BAR_NEAR + 20 ? K.make('pavement_bar', { w: 0.1, l: len, t: 0.007, color: CH.ACCENT, wear: 'fresh', seed: 500 + i })
+      : new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.007, len), freshLines.material);
+    b.rotation.y = Math.PI / 2; b.position.set(U.extent[2] / 2, b.isMesh ? 0.0035 : 0.001, z); TXT.add(R, b, { cast: false }); });
+  /* fresh paint reads fresh: the accent stripes carry a faint glow of their own colour, the worn ones none */
+  const glowUp = (m) => { if (m && m.color && m.color.getHex() === new THREE.Color(CH.ACCENT).getHex()) { m.emissive = new THREE.Color(CH.ACCENT); m.emissiveIntensity = 0.34; } };
+  glowUp(freshLines.material);
+  { const st = lot.getObjectByName('fl-stops'); if (st) st.material.color.set(0xa596b8); }
+
+  /* THE LAST LINE, being laid: hidden in the model, laid here from its aisle end toward the head, grown by the film */
+  freshLines.setMatrixAt(2 * (NEW - 1) + 1, ZERO);
+  freshLines.instanceMatrix.needsUpdate = true;
+  const laying = new THREE.Group(); laying.position.set(LINE_X, 0.001, ROW_Z1); laying.name = 'last-line';
+  const wet = K.make('pavement_bar', { w: 0.1, l: S.l, t: 0.007, color: CH.ACCENT, wear: 'fresh', seed: 99 });
+  wet.position.set(0, 0, -S.l / 2); laying.add(wet); laying.scale.z = FRAC0; TXT.add(R, laying, { cast: false });
+
+  R.scene.traverse((m) => { if (m.isMesh && !m.isInstancedMesh && m.material && !Array.isArray(m.material)) glowUp(m.material); });
+
+  /* ---- THE LINE STRIPER, a walk behind thermoplastic cart, front toward -z, its gun on the left over the line ---- */
+  const teal = new THREE.MeshPhysicalMaterial({ name: 'teal-powder-paint', color: 0x1f8f8a, roughness: 0.42, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+  const steel = new THREE.MeshStandardMaterial({ name: 'brushed-steel', color: 0xc9ccd6, roughness: 0.32, metalness: 0.9 });
+  const rubber = new THREE.MeshStandardMaterial({ name: 'tyre-rubber', color: 0x2b2733, roughness: 0.88 });
+  const dark = new THREE.MeshStandardMaterial({ name: 'engine-cast-metal', color: 0x2c3348, roughness: 0.55, metalness: 0.5 });
+  const cart = new THREE.Group(); cart.name = 'striper';
+  const addTo = (g, m, x, y, z) => { m.position.set(x, y, z); g.add(m); return m; };
+  addTo(cart, TXT.roundedBox(0.62, 0.07, 1.02, 0.03, teal), 0, 0.33, 0);
+  addTo(cart, TXT.roundedBox(0.56, 0.16, 0.08, 0.03, teal), 0, 0.26, -0.5);         /* nose bumper */
+  /* the kettle: a lathed steel pot with a rolled lip, and a lid */
+  const pot = TXT.lathe([[0, 0], [0.2, 0], [0.215, 0.02], [0.215, 0.4], [0.235, 0.42], [0.235, 0.45], [0, 0.45]], steel, { segments: 40 });
+  addTo(cart, pot, 0, 0.365, -0.14);
+  addTo(cart, TXT.lathe([[0, 0], [0.24, 0], [0.24, 0.02], [0.12, 0.06], [0.04, 0.07], [0, 0.07]], dark, { segments: 32 }), 0, 0.815, -0.14);
+  /* the burner and engine block behind it */
+  addTo(cart, TXT.roundedBox(0.34, 0.24, 0.28, 0.04, dark), 0.04, 0.49, 0.27);
+  const pull = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 24), dark); pull.rotation.z = Math.PI / 2; addTo(cart, pull, 0.24, 0.5, 0.27);
+  addTo(cart, TXT.roundedBox(0.16, 0.1, 0.12, 0.03, teal), -0.12, 0.66, 0.27);
+  /* the handlebar: two steel tubes up and back to a crossbar with rubber grips */
+  K.bar([0.22, 0.36, 0.42], [0.25, 1.0, 0.86], 0.016, steel, 12, cart); K.bar([-0.22, 0.36, 0.42], [-0.25, 1.0, 0.86], 0.016, steel, 12, cart);
+  K.bar([-0.27, 1.0, 0.86], [0.27, 1.0, 0.86], 0.016, steel, 12, cart);
+  [-1, 1].forEach((sd) => { const g = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.12, 16), rubber); g.rotation.z = Math.PI / 2; addTo(cart, g, sd * 0.3, 1.0, 0.86); });
+  /* the gun arm out to the left, down to a bead dispenser shroud over the line */
+  K.bar([-0.3, 0.36, -0.42], [-0.45, 0.36, -0.42], 0.018, steel, 12, cart); K.bar([-0.45, 0.36, -0.42], [-0.45, 0.13, -0.42], 0.018, steel, 12, cart);
+  addTo(cart, TXT.roundedBox(0.16, 0.1, 0.2, 0.025, dark), -0.45, 0.09, -0.42);
+  const hose = TXT.tube([[-0.18, 0.42, -0.2], [-0.34, 0.3, -0.3], [-0.44, 0.24, -0.4]], 0.016, rubber, { segments: 24 }); cart.add(hose);
+  /* wheels: two pneumatic rears and a front caster, each a tyre and a hub on its axle */
+  const wheel = (r, w) => { const g = new THREE.Group(); const ty = new THREE.Mesh(new THREE.TorusGeometry(r - w * 0.45, w * 0.45, 14, 36), rubber); ty.rotation.y = Math.PI / 2; g.add(ty);
+    const hb = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.55, r * 0.55, w * 0.9, 24), steel); hb.rotation.z = Math.PI / 2; g.add(hb);
+    const sp = new THREE.Mesh(new THREE.BoxGeometry(w * 0.95, r * 1.0, 0.025), dark); g.add(sp); return g; };
+  const wheelR = 0.17, wL = wheel(wheelR, 0.09), wR = wheel(wheelR, 0.09), wF = wheel(0.09, 0.05);
+  addTo(cart, wL, -0.37, wheelR, 0.3); addTo(cart, wR, 0.37, wheelR, 0.3); addTo(cart, wF, 0, 0.09, -0.44);
+  K.bar([0, 0.3, -0.44], [0, 0.12, -0.44], 0.014, steel, 10, cart);
+  /* a cool white strobe on a short mast: work lighting, never the accent */
+  const strobeMat = new THREE.MeshStandardMaterial({ name: 'strobe-lens', color: 0xe8f0ff, emissive: 0xdfe9ff, emissiveIntensity: 2.2, roughness: 0.2 });
+  strobeMat.userData.txSurface = false;
+  K.bar([0.2, 0.36, 0.1], [0.2, 1.12, 0.1], 0.012, steel, 10, cart);
+  const strobe = addTo(cart, new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.08, 20), strobeMat), 0.2, 1.16, 0.1); strobe.name = 'strobe';
+  const CART_X = LINE_X + 0.45, cartZ0 = nozzleZ0 + 0.42;
+  cart.position.set(CART_X, 0, cartZ0);
+
+  /* ---- the worker, walking the cart away from the camera, both hands on the bar ---- */
+  const crew = new THREE.Group(); crew.name = 'crew';
+  const man = K.make('person', { role: 'worker', pose: 'walk', seed: 23, height: 1.8, hat: 'cap', hatColor: 0x26345e, vest: true, shirt: 0x34507e, trousers: 0x2a2c3e,
+    hands: [[0.27, 1.0, 0.44], [-0.27, 1.0, 0.44]] });
+  man.traverse((m) => { if (m.isMesh && m.material && /hivis/.test(m.material.name || '')) { m.material = m.material.clone(); m.material.color.set(0xc8f02a); } });
+  man.rotation.y = Math.PI; man.position.set(CART_X, 0, cartZ0 + 0.86 + 0.44);
+  crew.add(cart); cart.position.set(CART_X, 0, cartZ0); crew.add(man);
+  TXT.add(R, crew); TXT.contact(R, cart); TXT.contact(R, man);
+
+  /* ---- the world past the lot: a live oak line along the far edge and down the right side ---- */
+  const ext = U.extent;
+  for (let x = 8, i = 0; x < ext[2]; x += 26, i++) { const t = K.make('live_oak', { seed: 40 + i, height: 9, spread: 14 }); t.position.set(x, 0, -14); TXT.add(R, t); }
+  for (let z = 10, i = 0; z < ROW_Z1 + 10; z += 24, i++) { const t = K.make('live_oak', { seed: 60 + i, height: 8.5, spread: 13 }); t.position.set(ext[2] + 12, 0, z); TXT.add(R, t); }
+
+  /* ---- HONEST: the fresh block is the figure, its colours are the three lines' net rises ---- */
+  let fT = 0, fW = 0, fO = 0; for (let s = OLDER; s < OLDER + NEW; s++) { const c = blocks[owner[s][0]].color; if (c === CH.TESLA) fT++; else if (c === CH.WAYMO) fW++; else if (c === CH.OTHERS) fO++; }
+  if (fT !== TES || fW !== WAY || fO !== OTH) throw new Error('fresh block holds ' + [fT, fW, fO] + ' for FIG ' + [TES, WAY, OTH]);
+  if (U.count - OLDER !== NEW) throw new Error('fresh stalls ' + (U.count - OLDER) + ' for FIG.total_add_2wk ' + NEW);
+  if (blocks[owner[LAST][0]].color !== CH.OTHERS) throw new Error('the last stall should hold the others\' car');
+
+  /* the worker's height on the frame */
+  const head = CH.project(THREE, R, [man.position.x, 1.8, man.position.z]), foot = CH.project(THREE, R, [man.position.x, 0, man.position.z]);
+  const hz = CH.project(THREE, R, [FROM[0] - 2000 * Math.sin(0), 0, FROM[2] - 4000]);
+  if (foot[1] - head[1] < 110) throw new Error('the worker stands only ' + Math.round(foot[1] - head[1]) + ' px tall');
+  if (hz[1] > 520) throw new Error('the horizon fell to y ' + Math.round(hz[1]) + ', under the type');
+
+  /* ---- THE ACT: the striper rolls up the line, its wheels turn, the wet line grows behind the gun, the strobe flashes ---- */
+  const SPEED = (FRAC1 - FRAC0) * S.l / FILM;
+  TXT.act(R, crew, 'drive', { name: 'striper-walk', dir: [0, 0, -1], speed: SPEED });
+  [wL, wR].forEach((w, i) => TXT.act(R, w, 'spin', { name: 'rear-wheel-' + i, axis: 'x', speed: -SPEED / wheelR }));
+  TXT.act(R, wF, 'spin', { name: 'caster', axis: 'x', speed: -SPEED / 0.09 });
+  TXT.act(R, laying, 'fn', { name: 'line-laid', fn: (t, o, rest) => { o.scale.z = FRAC0 + (FRAC1 - FRAC0) * Math.min(1, t / FILM); } });
+  TXT.act(R, strobe, 'blink', { name: 'strobe', period: 0.9, duty: 0.35, low: 0.08 });
+  /* the striper's rotating work beacon: dark in the still (t = 0), then sweeping a cool white pool across the wet line, the
+     mesquite car and the aisle every 1.6 s, so the frontier acts in every frame. Cool white, never the accent. */
+  const bhead = new THREE.Object3D(); bhead.name = 'beacon-head'; bhead.position.set(0.2, 1.16, 0.1); cart.add(bhead);
+  const beam = new THREE.SpotLight(0xe6eeff, 0, 16, 0.42, 0.5, 2); beam.castShadow = false; beam.position.set(0, 0, 0);
+  beam.target.position.set(0, -1.1, -4.5); bhead.add(beam); bhead.add(beam.target);
+  TXT.act(R, bhead, 'spin', { name: 'beacon-sweep', axis: 'y', speed: 3.9 });
+  TXT.act(R, beam, 'fn', { name: 'beacon-lamp', fn: (t, o) => { o.intensity = t > 0 ? 160 : 0; } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  async function develop(cx, t) {
+    cx = CH.develop(shot, gl);
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 150 });
+    CH.seat(cx, { sel: '.dek', a: 0.38, fade: 80 });
+    TXLOOK.footWash(cx, { tone: 'wonder', a: 0.4, height: 220 });
+    TXDECK.finish(cx);
+  }
+  await develop(null, 0);
+  TXT.film(R, { develop, seconds: FILM });
+  return true;
+})();
+</script>
+</body>
+</html>

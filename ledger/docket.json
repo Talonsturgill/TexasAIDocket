@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "gates": [
    "banned words",
    "claims",
@@ -3320,7 +3320,7 @@
   {
    "id": "tx-2026-0024",
    "title": "PUCT open meeting calendar published as a live feed through mid 2027",
-   "summary": "The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the ERCOT meetings of December 7th and the December 8th workshop have gone. The next open meeting the public may attend is Thursday, December 17th, 2026 in the commissioners hearing room. The feed carries public comment deadlines on January 11th, January 22nd and January 28th, 2027. Most feed entries name no docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.",
+   "summary": "The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the ERCOT meetings of December 7th and the December 8th workshop have gone. The commission sat in open session on Thursday, December 17th, 2026. The next open meeting the public may attend is Thursday, January 14th, 2027 in the commissioners hearing room. The feed carries public comment deadlines on January 11th, January 22nd and January 28th, 2027. Most feed entries name no docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.",
    "topic": "power-and-the-grid",
    "decider": {
     "name": "Public Utility Commission of Texas",
@@ -3443,11 +3443,11 @@
     {
      "id": "tx-2026-0024-c3",
      "text": "The feed dates the next open meeting the public may attend and names its room in the same entry.",
-     "verbatim_quote": "Open Meeting - Friday, December 11, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
+     "verbatim_quote": "Open Meeting - Thursday, January 14, 2027 Commissioners Hearing Room 7-100 ( Open To Public )",
      "source_url": "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx",
      "source_title": "PUCT calendar RSS, entry title and description",
      "source_type": "primary_official",
-     "fetched": "2026-12-10"
+     "fetched": "2026-12-17"
     },
     {
      "id": "tx-2026-0024-c4",
@@ -3505,12 +3505,12 @@
     },
     {
      "id": "tx-2026-0024-c10",
-     "text": "The feed lists an open meeting on Friday, December 11th, in the hearing room.",
-     "verbatim_quote": "Open Meeting - Friday, December 11, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
+     "text": "The feed lists an open meeting on Thursday, December 17th, in the hearing room.",
+     "verbatim_quote": "Open Meeting - Thursday, December 17, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
      "source_url": "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx",
      "source_title": "PUCT calendar RSS, entry title and description",
      "source_type": "primary_official",
-     "fetched": "2026-11-22"
+     "fetched": "2026-12-17"
     },
     {
      "id": "tx-2026-0024-c11",
@@ -3532,15 +3532,15 @@
     },
     {
      "id": "tx-2026-0024-c13",
-     "text": "The commission's next open meeting on the feed is Friday, December 11th, in its hearing room, open to the public.",
-     "verbatim_quote": "Open Meeting - Friday, December 11, 2026 Commissioners Hearing Room 7-100 ( Open To Public )",
+     "text": "The commission's next open meeting on the feed after December 17th is Thursday, January 14th, 2027, in its hearing room, open to the public.",
+     "verbatim_quote": "Open Meeting - Thursday, January 14, 2027 Commissioners Hearing Room 7-100 ( Open To Public )",
      "source_url": "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx",
      "source_title": "PUCT calendar RSS, entry title and description",
      "source_type": "primary_official",
-     "fetched": "2026-12-10"
+     "fetched": "2026-12-17"
     }
    ],
-   "last_verified": "2026-12-16",
+   "last_verified": "2026-12-17",
    "confidence": "high",
    "notes_for_editor": "This is an infrastructure item rather than a decision, and the docket may prefer to use the feed as a collector and not publish it as an item. Keeping it has one strong argument: it tells a reader where the calendar actually lives, which is the single most useful thing this docket can hand someone who wants to participate. Its dates are the spine of the recurring collector.",
    "history": [
@@ -3871,6 +3871,11 @@
     {
      "date": "2026-12-16",
      "note": "The commission still publishes its open meeting calendar as a live feed, with sessions listed into mid 2027.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-17",
+     "note": "The Friday, December 11th open meeting has left the feed now that it has passed. The December 17th session is still listed, and the next public meeting after it is Thursday, January 14th, 2027 in the hearing room.",
      "checked": true
     }
    ]
@@ -7089,7 +7094,7 @@
     }
    ],
    "id": "tx-2026-0037",
-   "last_verified": "2026-12-11",
+   "last_verified": "2026-12-17",
    "history": [
     {
      "date": "2026-08-18",
@@ -7291,6 +7296,11 @@
     {
      "date": "2026-12-16",
      "note": "The council's decision is still reported as recorded, while the city's own legislative record on the matter is unconfirmed on this reading."
+    },
+    {
+     "date": "2026-12-17",
+     "note": "Laredo still has no moratorium on data center permits, and the city's record shows no permanent standards adopted. The news accounts of the July vote stay as they were first read.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -16639,7 +16649,7 @@
      "fetched": "2026-12-11"
     }
    ],
-   "last_verified": "2026-12-16",
+   "last_verified": "2026-12-17",
    "confidence": "high",
    "notes_for_editor": "Raw HTML fetched with a browser User-Agent, quotes checked character for character.",
    "history": [
@@ -16867,6 +16877,11 @@
     {
      "date": "2026-12-16",
      "note": "ERCOT's two December 10th reports and the commission's filings in Project No. 59142 still read as recorded. The commission takes up the reports at its December 17th open meeting."
+    },
+    {
+     "date": "2026-12-17",
+     "note": "ERCOT's December 10th Batch Zero audit report still says 234 large loads in the process are qualified, and its November updates to the commission still stand as quoted. ERCOT staff were set to take the commission's questions at its December 17th open meeting.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -27420,7 +27435,7 @@
    "confidence": "high",
    "notes_for_editor": "The city's Legistar record shows MatterPassedDate as null and the status as agenda ready, so this item deliberately does not say the council adopted anything. A local broadcaster reported the item adopted as amended without objection. That is worth chasing to the approved minutes on a later run rather than publishing as a vote now.",
    "id": "tx-2026-0115",
-   "last_verified": "2026-12-11",
+   "last_verified": "2026-12-17",
    "history": [
     {
      "date": "2026-09-03",
@@ -27587,6 +27602,11 @@
     {
      "date": "2026-12-16",
      "note": "The council's meeting page still lists the resolution, while the matter's own legislative history is unconfirmed on this reading."
+    },
+    {
+     "date": "2026-12-17",
+     "note": "The resolution to write data center rules into the land code still shows no recorded vote. The one news account of it stays as it was first read.",
+     "checked": true
     }
    ],
    "unreachable": {
@@ -42941,7 +42961,7 @@
   },
   {
    "title": "Texas requires a state authorization to run driverless vehicles commercially, with no fee, no expiry and no crash history asked",
-   "summary": "The Texas Department of Motor Vehicles now requires any company running automated vehicles commercially on Texas roads to hold an authorization, under Senate Bill 2807. The requirement became enforceable on May 28th, 2026, after the department's rules took effect on February 27th, 2026. An applicant acknowledges a written statement about the vehicle and certifies that it gave the Department of Public Safety a plan for how first responders should deal with the vehicle. There is no fee, and an authorization does not expire until the department revokes it. The department treats an operation as endangering the public when it has resulted, or is likely to result, in serious bodily injury. Below that standard it says administrative enforcement action is unlikely. The City of Dallas asked the department to require crash history and to make approved operators public. The department answered that the statute does not allow it to require crash history. The department's company and vehicle summary report, with data as of October 29th, 2026, lists 17 authorized companies and 3,164 automated vehicles. Waymo held 1,259 of them and Tesla Robotaxi 1,080. The report with data as of December 1st, 2026 lists 4,146 automated vehicles from the same 17 companies. Tesla Robotaxi holds 1,841 of them and Waymo 1,458, so Tesla now lists more than Waymo. On November 16th Waymo had listed 1,321 and Tesla 1,306.",
+   "summary": "The Texas Department of Motor Vehicles now requires any company running automated vehicles commercially on Texas roads to hold an authorization, under Senate Bill 2807. The requirement became enforceable on May 28th, 2026, after the department's rules took effect on February 27th, 2026. An applicant acknowledges a written statement about the vehicle and certifies that it gave the Department of Public Safety a plan for how first responders should deal with the vehicle. There is no fee, and an authorization does not expire until the department revokes it. The department treats an operation as endangering the public when it has resulted, or is likely to result, in serious bodily injury. Below that standard it says administrative enforcement action is unlikely. The City of Dallas asked the department to require crash history and to make approved operators public. The department answered that the statute does not allow it to require crash history. The department's company and vehicle summary report, with data as of October 29th, 2026, lists 17 authorized companies and 3,164 automated vehicles. Waymo held 1,259 of them and Tesla Robotaxi 1,080. The report with data as of December 1st, 2026 lists 4,146 automated vehicles from the same 17 companies. Tesla Robotaxi holds 1,841 of them and Waymo 1,458, so Tesla now lists more than Waymo. On November 16th Waymo had listed 1,321 and Tesla 1,306. The report with data as of December 14th, 2026 lists 18 companies and 4,678 automated vehicles. Tesla Robotaxi holds 2,295 of them and Waymo 1,535, and a Volvo autonomous trucking unit is listed with 1.",
    "topic": "state-policy",
    "decider": {
     "name": "Texas Department of Motor Vehicles",
@@ -43162,6 +43182,60 @@
      "source_type": "primary_official",
      "id": "tx-2026-0188-c21",
      "fetched": "2026-12-09"
+    },
+    {
+     "id": "tx-2026-0188-c22",
+     "text": "The TxDMV report carries data as of December 14th, 2026.",
+     "verbatim_quote": "Company and Vehicle Summary Report Data as of: 12/14/2026",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+     "source_title": "TxDMV company and vehicle summary report, data as of December 14th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    },
+    {
+     "id": "tx-2026-0188-c23",
+     "text": "The December 14th report lists 18 authorized companies.",
+     "verbatim_quote": "Total Companies: 18 Total Automated Vehicles: 4,678",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+     "source_title": "TxDMV company and vehicle summary report, data as of December 14th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    },
+    {
+     "id": "tx-2026-0188-c24",
+     "text": "The December 14th report lists 4,678 automated vehicles in total.",
+     "verbatim_quote": "Total Automated Vehicles: 4,678",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+     "source_title": "TxDMV company and vehicle summary report, data as of December 14th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    },
+    {
+     "id": "tx-2026-0188-c25",
+     "text": "The December 14th report lists Tesla Robotaxi with 2,295 automated vehicles.",
+     "verbatim_quote": "Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 2,295",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+     "source_title": "TxDMV company and vehicle summary report, data as of December 14th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    },
+    {
+     "id": "tx-2026-0188-c26",
+     "text": "The December 14th report lists Waymo with 1,535 automated vehicles.",
+     "verbatim_quote": "Waymo LLC dba Waymo LLC 1,535",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+     "source_title": "TxDMV company and vehicle summary report, data as of December 14th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    },
+    {
+     "id": "tx-2026-0188-c27",
+     "text": "The December 14th report lists Volvo Autonomous Solutions with 1 automated vehicle.",
+     "verbatim_quote": "Volvo Autonomous Solutions US, LLC 1",
+     "source_url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+     "source_title": "TxDMV company and vehicle summary report, data as of December 14th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
     }
    ],
    "notes_for_editor": "Admitted as statewide because the authorization governs every commercial automated vehicle on Texas roads. The department's company and vehicle summary report, with data as of October 29th, 2026, is now read and cited.",
@@ -43277,10 +43351,14 @@
     {
      "date": "2026-12-09",
      "note": "The department's December 1st report lists 4,146 automated vehicles under the same 17 authorized companies, up from 3,451 on November 16th. Tesla Robotaxi now lists 1,841 against Waymo's 1,458, after listing fewer than Waymo on November 16th."
+    },
+    {
+     "date": "2026-12-17",
+     "note": "The department's December 14th report lists 4,678 automated vehicles from 18 companies, with a Volvo autonomous trucking unit added at 1 vehicle. Tesla Robotaxi lists 2,295 and Waymo 1,535. The authorization still carries no fee, no expiry and no crash history requirement."
     }
    ],
    "id": "tx-2026-0188",
-   "last_verified": "2026-12-09"
+   "last_verified": "2026-12-17"
   },
   {
    "title": "Justice Department takes comment on a judgment barring a Frisco apartment manager from rent software fed by rivals' data",
@@ -58536,7 +58614,7 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-16",
+   "last_verified": "2026-12-17",
    "history": [
     {
      "date": "2026-11-21",
@@ -58583,6 +58661,11 @@
     {
      "date": "2026-12-16",
      "note": "The comptroller's proposed rule on hosted services is still out for comment, and the window closes December 20th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-17",
+     "note": "The comptroller's proposal to treat cloud and AI services as hosted services is still out for comment, and the window closes December 20th.",
      "checked": true
     }
    ],
@@ -73209,7 +73292,7 @@
      "fetched": "2026-12-03"
     }
    ],
-   "last_verified": "2026-12-16",
+   "last_verified": "2026-12-17",
    "history": [
     {
      "date": "2026-12-03",
@@ -73238,6 +73321,11 @@
     {
      "date": "2026-12-16",
      "note": "The survey questions on artificial intelligence are still open for public comment until December 18th.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-17",
+     "note": "The survey's new questions on artificial intelligence are still before the budget office, and comments close December 18th.",
      "checked": true
     }
    ]
@@ -75192,6 +75280,87 @@
     {
      "date": "2026-12-16",
      "note": "Admitted from the city's own release."
+    }
+   ]
+  },
+  {
+   "id": "tx-2026-0428",
+   "title": "NIST asks forensic examiners and police how they handle deepfakes, with comments taken until February 16th, 2027",
+   "summary": "The National Institute of Standards and Technology has opened a request for information on how forensic examiners deal with deepfakes. It asks about real world experience with deepfakes and where current detection falls short of analysis that holds up in a courtroom. It also asks which tools and methods already exist. The institute says the work supports turning its Guardians of Forensic Evidence deepfake evaluation program into formal guidelines and a voluntary benchmark. It wants input from all levels of government, so Texas crime labs, prosecutors and police can answer. Comments are due by 5:00 p.m. Eastern Time on February 16th, 2027.",
+   "topic": "surveillance-and-policing",
+   "decider": {
+    "name": "National Institute of Standards and Technology",
+    "type": "federal"
+   },
+   "geography": {
+    "statewide": true,
+    "counties": [],
+    "metro": null,
+    "on_ercot": false
+   },
+   "status": "open",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-17",
+     "kind": "comment_opens",
+     "note": "Request for information published in the Federal Register"
+    },
+    {
+     "date": "2027-02-16",
+     "kind": "comment_closes",
+     "note": "Comments due by 5:00 p.m. Eastern Time"
+    }
+   ],
+   "public_access": {
+    "room": "open_comment",
+    "how": "Written responses go to NIST under the request for information, as the notice describes.",
+    "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection",
+    "closes": "2027-02-16"
+   },
+   "claims": [
+    {
+     "id": "tx-2026-0428-c1",
+     "text": "NIST asks for information on the operational challenges these technologies create for forensic examiners, including experience with deepfakes and the limits of current detection.",
+     "verbatim_quote": "requests information from stakeholders in order to gain a better understanding of the operational challenges that super intelligence (SI) (NOTE: See executive order 14434) driven technologies create for forensic examiners, including real-world experience with deepfakes, the limitations of current detection processes in achieving courtroom-ready analysis, and potential or existing tools, methodologies, and solutions available in this space.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-25733.json",
+     "source_title": "Federal Register API, document 2026-25733, Forensic Practices in Deepfake Detection",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    },
+    {
+     "id": "tx-2026-0428-c2",
+     "text": "Comments must arrive by 5:00 p.m. Eastern Time on February 16th, 2027.",
+     "verbatim_quote": "Comments must be received by 5:00 p.m. Eastern Time on February 16, 2027.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-25733.json",
+     "source_title": "Federal Register API, document 2026-25733, Forensic Practices in Deepfake Detection",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    },
+    {
+     "id": "tx-2026-0428-c3",
+     "text": "The work supports developing the Guardians of Forensic Evidence deepfake evaluation program into formal guidelines and a voluntary forensic benchmark.",
+     "verbatim_quote": "this initiative supports the recommended task in the AI Action Plan for NIST to develop the \"Guardians of Forensic Evidence\" (GoFE) deepfake evaluation program into formal guidelines and a companion voluntary forensic benchmark.",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-25733.json",
+     "source_title": "Federal Register API, document 2026-25733, Forensic Practices in Deepfake Detection",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    },
+    {
+     "id": "tx-2026-0428-c4",
+     "text": "NIST seeks input from all levels of government and from non-governmental agencies.",
+     "verbatim_quote": "all levels of government and non-governmental agencies",
+     "source_url": "https://www.federalregister.gov/api/v1/documents/2026-25733.json",
+     "source_title": "Federal Register API, document 2026-25733, Forensic Practices in Deepfake Detection",
+     "source_type": "primary_official",
+     "fetched": "2026-12-17"
+    }
+   ],
+   "last_verified": "2026-12-17",
+   "history": [
+    {
+     "date": "2026-12-17",
+     "note": "Admitted on the day the request for information was published, with comments open until February 16th, 2027."
     }
    ]
   }

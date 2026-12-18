@@ -1,0 +1,131 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.5168,
+        0.9139,
+        0.7445
+      ],
+      "band_ratio": 1.0256
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 75% of this slide's own average craft density (top 81% / mid 74% / bottom 51% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "busy art under text (bg edge density 0.04) beneath 'Waymo' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.03) beneath '16 other companies' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.813,
+        0.7416,
+        0.5147
+      ],
+      "band_ratio": 0.7549
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: FRAME03 plan 2492x3290 X 83..261 z 229..464 haze y 398 curbs 3164@y509-523 x546 3451@y595-612 x276 4146@y813-837 x101 4678@y1066-1100 x961",
+        "console error: TXBENCH: RELIEF {\"height_range\":18.819093388936295,\"materials\":8,\"cast_fraction\":0.5098375592168496,\"area\":1,\"render_ms\":7479}",
+        "console error: FRAME03 type [138,302,322,436,1198] pills [[562,448],[292,534],[116,749],[700,1122]] curbHits 693360"
+      ],
+      "bands": [
+        0.3782,
+        0.4664,
+        0.6195
+      ],
+      "band_ratio": 1.2541
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4454,
+        0.5084,
+        0.5
+      ],
+      "band_ratio": 1.0303
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.5273,
+        0.8887,
+        0.7665
+      ],
+      "band_ratio": 1.0511
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4265,
+        0.6261,
+        0.8585
+      ],
+      "band_ratio": 1.3267
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.3508,
+        0.7101,
+        0.7978
+      ],
+      "band_ratio": 1.271
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 75% of this slide's own average craft density (top 77% / mid 86% / bottom 54% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "busy art under text (bg edge density 0.05) beneath '08 / 09' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.771,
+        0.8592,
+        0.5368
+      ],
+      "band_ratio": 0.7519
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.4454,
+        0.9034,
+        0.8768
+      ],
+      "band_ratio": 1.1723
+    }
+  ],
+  "fails": 0,
+  "warns": 16,
+  "verdict": "WARN"
+}

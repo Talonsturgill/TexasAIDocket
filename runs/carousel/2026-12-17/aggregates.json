@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-17",
+  "_note": "Every count or duration the deck states that aggregate_check flagged, with the claim it was quoted from or the code that computed it.",
+  "aggregates": [
+    {
+      "phrase": "13 days",
+      "slide": "caption.txt",
+      "kind": "duration",
+      "value": 13,
+      "from_date": "2026-12-01",
+      "to_date": "2026-12-14",
+      "computed_by": "compute.py days_dec01_dec14, calendar days from c111's December 1st report date to c116's December 14th report date"
+    },
+    {
+      "phrase": "532 more vehicles across",
+      "slide": "caption.txt",
+      "kind": "count",
+      "value": 532,
+      "computed_by": "compute.py total_add_2wk, c118's 4,678 minus c113's 4,146, the net rise between the two report totals"
+    },
+    {
+      "phrase": "18 companies",
+      "slide": "caption.txt",
+      "kind": "count",
+      "value": 18,
+      "quoted_from": "c117",
+      "quote": "Total Companies: 18"
+    },
+    {
+      "phrase": "4,678 vehicles",
+      "slide": "caption.txt",
+      "kind": "count",
+      "value": 4678,
+      "quoted_from": "c118",
+      "quote": "Total Automated Vehicles: 4,678"
+    },
+    {
+      "phrase": "18 company lines",
+      "slide": "caption.txt",
+      "kind": "count",
+      "value": 18,
+      "quoted_from": "c117",
+      "quote": "Total Companies: 18"
+    },
+    {
+      "phrase": "4,678 automated vehicles",
+      "slide": "document_title",
+      "kind": "count",
+      "value": 4678,
+      "quoted_from": "c118",
+      "quote": "Total Automated Vehicles: 4,678"
+    },
+    {
+      "phrase": "16 companies",
+      "slide": "slide-06.html",
+      "kind": "count",
+      "value": 16,
+      "from_claims": [
+        "c121",
+        "c122",
+        "c123",
+        "c124",
+        "c125",
+        "c126",
+        "c127",
+        "c128",
+        "c129",
+        "c130",
+        "c131",
+        "c132",
+        "c133",
+        "c134",
+        "c135",
+        "c136"
+      ]
+    },
+    {
+      "phrase": "848 vehicles",
+      "slide": "slide-06.html",
+      "kind": "count",
+      "value": 848,
+      "computed_by": "compute.py others_total_dec14, the sum of the sixteen company lines c121 to c136 in the December 14th report"
+    },
+    {
+      "phrase": "532 gold stalls",
+      "slide": "slide-02.html",
+      "kind": "count",
+      "value": 532,
+      "computed_by": "compute.py total_add_2wk, c118's 4,678 minus c113's 4,146, the net rise between the two report totals"
+    },
+    {
+      "phrase": "16 other companies",
+      "slide": "slide-02.html",
+      "kind": "count",
+      "value": 16,
+      "from_claims": [
+        "c121",
+        "c122",
+        "c123",
+        "c124",
+        "c125",
+        "c126",
+        "c127",
+        "c128",
+        "c129",
+        "c130",
+        "c131",
+        "c132",
+        "c133",
+        "c134",
+        "c135",
+        "c136"
+      ]
+    },
+    {
+      "phrase": "46 days",
+      "slide": "slide-03.html",
+      "kind": "duration",
+      "value": 46,
+      "from_date": "2026-10-29",
+      "to_date": "2026-12-14",
+      "computed_by": "compute.py days_oct29_dec14, calendar days from c101's October 29th report date to c116's December 14th"
+    },
+    {
+      "phrase": "Four reports",
+      "slide": "slide-03.html",
+      "kind": "count",
+      "value": 4,
+      "from_claims": [
+        "c101",
+        "c106",
+        "c111",
+        "c116"
+      ]
+    },
+    {
+      "phrase": "46 days",
+      "slide": "slide-04.html",
+      "kind": "duration",
+      "value": 46,
+      "from_date": "2026-10-29",
+      "to_date": "2026-12-14",
+      "computed_by": "compute.py days_oct29_dec14, calendar days from c101's October 29th report date to c116's December 14th"
+    },
+    {
+      "phrase": "2.1 times",
+      "slide": "slide-04.html",
+      "kind": "count",
+      "value": 2.1,
+      "computed_by": "compute.py tesla_multiple_7wk, c119's 2,295 over c104's 1,080, one decimal half up"
+    },
+    {
+      "phrase": "454 gold plates",
+      "slide": "slide-04.html",
+      "kind": "count",
+      "value": 454,
+      "computed_by": "compute.py tesla_add_2wk, c119's 2,295 minus c114's 1,841, the net rise in Tesla Robotaxi's line"
+    },
+    {
+      "phrase": "December 1st to 14th",
+      "slide": "slide-05.html",
+      "kind": "span",
+      "value": 13,
+      "from_date": "2026-12-01",
+      "to_date": "2026-12-14",
+      "from_claims": [
+        "c111",
+        "c116"
+      ]
+    },
+    {
+      "phrase": "rose by 1,514 in 46 days",
+      "slide": "s3",
+      "kind": "count",
+      "value": 1514,
+      "computed_by": "compute.py total_add_7wk, c102's December 14th total minus c30's October 29th total"
+    },
+    {
+      "phrase": "Waymo's line rose by 77",
+      "slide": "s5",
+      "kind": "count",
+      "value": 77,
+      "computed_by": "compute.py waymo_add_2wk, c38's December 14th Waymo line minus c32's December 1st Waymo line"
+    },
+    {
+      "phrase": "85 percent of that net rise",
+      "slide": "s5",
+      "kind": "percent",
+      "value": 85,
+      "computed_by": "compute.py tesla_add_share_2wk_pct, Tesla's two week addition over all vehicles added, whole percent half up"
+    }
+  ]
+}

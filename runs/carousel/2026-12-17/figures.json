@@ -1,0 +1,415 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "oct29_date": {
+  "value": "2026-10-29",
+  "from": [
+   "c101"
+  ],
+  "basis": "report's Data as of date"
+ },
+ "oct29_companies": {
+  "value": 17,
+  "from": [
+   "c102"
+  ],
+  "basis": "companies listed, as printed"
+ },
+ "oct29_total": {
+  "value": 3164,
+  "from": [
+   "c102"
+  ],
+  "basis": "automated vehicles listed, as printed"
+ },
+ "oct29_tesla": {
+  "value": 1080,
+  "from": [
+   "c104"
+  ],
+  "basis": "Tesla Robotaxi vehicles, as printed"
+ },
+ "oct29_waymo": {
+  "value": 1259,
+  "from": [
+   "c105"
+  ],
+  "basis": "Waymo vehicles, as printed"
+ },
+ "nov16_date": {
+  "value": "2026-11-16",
+  "from": [
+   "c106"
+  ],
+  "basis": "report's Data as of date"
+ },
+ "nov16_companies": {
+  "value": 17,
+  "from": [
+   "c107"
+  ],
+  "basis": "companies listed, as printed"
+ },
+ "nov16_total": {
+  "value": 3451,
+  "from": [
+   "c107"
+  ],
+  "basis": "automated vehicles listed, as printed"
+ },
+ "nov16_tesla": {
+  "value": 1306,
+  "from": [
+   "c109"
+  ],
+  "basis": "Tesla Robotaxi vehicles, as printed"
+ },
+ "nov16_waymo": {
+  "value": 1321,
+  "from": [
+   "c110"
+  ],
+  "basis": "Waymo vehicles, as printed"
+ },
+ "dec01_date": {
+  "value": "2026-12-01",
+  "from": [
+   "c111"
+  ],
+  "basis": "report's Data as of date"
+ },
+ "dec01_companies": {
+  "value": 17,
+  "from": [
+   "c36"
+  ],
+  "basis": "companies listed, as printed"
+ },
+ "dec01_total": {
+  "value": 4146,
+  "from": [
+   "c36"
+  ],
+  "basis": "automated vehicles listed, as printed"
+ },
+ "dec01_tesla": {
+  "value": 1841,
+  "from": [
+   "c37"
+  ],
+  "basis": "Tesla Robotaxi vehicles, as printed"
+ },
+ "dec01_waymo": {
+  "value": 1458,
+  "from": [
+   "c38"
+  ],
+  "basis": "Waymo vehicles, as printed"
+ },
+ "dec14_date": {
+  "value": "2026-12-14",
+  "from": [
+   "c116"
+  ],
+  "basis": "report's Data as of date"
+ },
+ "dec14_companies": {
+  "value": 18,
+  "from": [
+   "c30"
+  ],
+  "basis": "companies listed, as printed"
+ },
+ "dec14_total": {
+  "value": 4678,
+  "from": [
+   "c30"
+  ],
+  "basis": "automated vehicles listed, as printed"
+ },
+ "dec14_tesla": {
+  "value": 2295,
+  "from": [
+   "c31"
+  ],
+  "basis": "Tesla Robotaxi vehicles, as printed"
+ },
+ "dec14_waymo": {
+  "value": 1535,
+  "from": [
+   "c32"
+  ],
+  "basis": "Waymo vehicles, as printed"
+ },
+ "days_oct29_dec14": {
+  "value": 46,
+  "from": [
+   "c101",
+   "c116"
+  ],
+  "basis": "calendar days between the two reports"
+ },
+ "days_dec01_dec14": {
+  "value": 13,
+  "from": [
+   "c111",
+   "c116"
+  ],
+  "basis": "calendar days between the two reports"
+ },
+ "tesla_add_2wk": {
+  "value": 454,
+  "from": [
+   "c37",
+   "c31"
+  ],
+  "basis": "Tesla Robotaxi December 14th minus December 1st"
+ },
+ "waymo_add_2wk": {
+  "value": 77,
+  "from": [
+   "c38",
+   "c32"
+  ],
+  "basis": "Waymo December 14th minus December 1st"
+ },
+ "total_add_2wk": {
+  "value": 532,
+  "from": [
+   "c36",
+   "c30"
+  ],
+  "basis": "all vehicles December 14th minus December 1st"
+ },
+ "tesla_add_7wk": {
+  "value": 1215,
+  "from": [
+   "c104",
+   "c31"
+  ],
+  "basis": "Tesla Robotaxi December 14th minus October 29th"
+ },
+ "waymo_add_7wk": {
+  "value": 276,
+  "from": [
+   "c105",
+   "c32"
+  ],
+  "basis": "Waymo December 14th minus October 29th"
+ },
+ "total_add_7wk": {
+  "value": 1514,
+  "from": [
+   "c102",
+   "c30"
+  ],
+  "basis": "all vehicles December 14th minus October 29th"
+ },
+ "companies_add_2wk": {
+  "value": 1,
+  "from": [
+   "c36",
+   "c30"
+  ],
+  "basis": "companies December 14th minus December 1st"
+ },
+ "others_add_2wk": {
+  "value": 1,
+  "from": [
+   "c36",
+   "c30",
+   "c37",
+   "c31",
+   "c38",
+   "c32"
+  ],
+  "basis": "two week change in all vehicles minus Tesla's and Waymo's"
+ },
+ "tesla_share_dec14_pct": {
+  "value": 49,
+  "from": [
+   "c31",
+   "c30"
+  ],
+  "basis": "Tesla over all vehicles, December 14th, whole percent half up"
+ },
+ "tesla_share_oct29_pct": {
+  "value": 34,
+  "from": [
+   "c104",
+   "c102"
+  ],
+  "basis": "Tesla over all vehicles, October 29th, whole percent half up"
+ },
+ "two_share_dec14_pct": {
+  "value": 82,
+  "from": [
+   "c31",
+   "c32",
+   "c30"
+  ],
+  "basis": "Tesla plus Waymo over all vehicles, December 14th, whole percent half up"
+ },
+ "tesla_add_share_2wk_pct": {
+  "value": 85,
+  "from": [
+   "c37",
+   "c31"
+  ],
+  "basis": "Tesla's two week addition over all vehicles added, whole percent half up"
+ },
+ "tesla_multiple_7wk": {
+  "value": 2.1,
+  "from": [
+   "c104",
+   "c31"
+  ],
+  "basis": "Tesla December 14th over October 29th, one decimal half up"
+ },
+ "others_dec14": {
+  "value": [
+   {
+    "name": "Avride",
+    "vehicles": 344,
+    "claim": "c122"
+   },
+   {
+    "name": "Aurora",
+    "vehicles": 91,
+    "claim": "c121"
+   },
+   {
+    "name": "Zoox",
+    "vehicles": 85,
+    "claim": "c136"
+   },
+   {
+    "name": "Gatik",
+    "vehicles": 64,
+    "claim": "c125"
+   },
+   {
+    "name": "Nuro",
+    "vehicles": 47,
+    "claim": "c130"
+   },
+   {
+    "name": "Atlas Energy Solutions",
+    "vehicles": 38,
+    "claim": "c124"
+   },
+   {
+    "name": "Kodiak",
+    "vehicles": 36,
+    "claim": "c127"
+   },
+   {
+    "name": "Torc",
+    "vehicles": 32,
+    "claim": "c133"
+   },
+   {
+    "name": "Stack",
+    "vehicles": 31,
+    "claim": "c132"
+   },
+   {
+    "name": "May Mobility",
+    "vehicles": 22,
+    "claim": "c128"
+   },
+   {
+    "name": "Bot Auto",
+    "vehicles": 13,
+    "claim": "c123"
+   },
+   {
+    "name": "Waabi",
+    "vehicles": 13,
+    "claim": "c135"
+   },
+   {
+    "name": "MOIA America",
+    "vehicles": 12,
+    "claim": "c129"
+   },
+   {
+    "name": "PlusAI",
+    "vehicles": 12,
+    "claim": "c131"
+   },
+   {
+    "name": "International Transport Engineering",
+    "vehicles": 7,
+    "claim": "c126"
+   },
+   {
+    "name": "Volvo Autonomous Solutions",
+    "vehicles": 1,
+    "claim": "c134"
+   }
+  ],
+  "from": [
+   "c122",
+   "c121",
+   "c136",
+   "c125",
+   "c130",
+   "c124",
+   "c127",
+   "c133",
+   "c132",
+   "c128",
+   "c123",
+   "c135",
+   "c129",
+   "c131",
+   "c126",
+   "c134"
+  ],
+  "basis": "every December 14th company but Tesla Robotaxi and Waymo, with its count as printed, largest first"
+ },
+ "others_count": {
+  "value": 16,
+  "from": [
+   "c122",
+   "c121",
+   "c136",
+   "c125",
+   "c130",
+   "c124",
+   "c127",
+   "c133",
+   "c132",
+   "c128",
+   "c123",
+   "c135",
+   "c129",
+   "c131",
+   "c126",
+   "c134"
+  ],
+  "basis": "count of the other companies listed"
+ },
+ "others_total_dec14": {
+  "value": 848,
+  "from": [
+   "c122",
+   "c121",
+   "c136",
+   "c125",
+   "c130",
+   "c124",
+   "c127",
+   "c133",
+   "c132",
+   "c128",
+   "c123",
+   "c135",
+   "c129",
+   "c131",
+   "c126",
+   "c134"
+  ],
+  "basis": "sum of the other companies' lines, equal to the total minus Tesla and Waymo"
+ }
+}
