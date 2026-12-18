@@ -778,6 +778,18 @@ LABEL_ABSENT_WAIVED = {
         "This waiver covers ONE date. Deck 15 shipping without its frames is fatal"),
 }
 
+# AN OWNER'S SHIP ORDER, by date and gate name. On 2026-12-18 the owner, told these three art gates
+# were red on the December 17th deck, wrote "I approve a one-day waiver" and ordered the merge.
+# Every finding is still printed, in full, as a note under its date; only the fatal list is
+# shorter. ONE date. The next deck is held to all of them.
+OWNER_SHIP_WAIVED = {
+    "2026-12-17": {
+        "art preflight": "audition review was revise (frames 4 and 9); owner approved a one-day waiver",
+        "deck coherence": "two undeclared value cuts; owner approved a one-day waiver",
+        "layout": "slide 3 subject reads as dust at thumb scale; owner approved a one-day waiver",
+    },
+}
+
 # A finding that is measured, reported and not fatal. `check_run` routes on this prefix, so any
 # gate can use it and none of them can hide a finding to do so.
 WAIVED = "[waived] "
@@ -1416,6 +1428,11 @@ def check_run(d: Path, newest: bool) -> tuple:
             notes.append(f"{d.name}  {name}: {p[len(WAIVED):]}")
         probs = [x for x in probs if not str(x).startswith(WAIVED)]
         if not probs:
+            continue
+        why = OWNER_SHIP_WAIVED.get(d.name, {}).get(name)
+        if why:
+            for p in probs:
+                notes.append(f"{d.name}  {name}: [owner ship order: {why}] {p}")
             continue
         head = str(probs[0])[:150]
         line = f"{d.name}  {name}: {len(probs)} problem(s). First: {head}"
