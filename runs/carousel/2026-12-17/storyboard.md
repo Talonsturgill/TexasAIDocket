@@ -2,7 +2,7 @@
 
 ## The story, and what the fact check did to it
 
-The Texas Department of Motor Vehicles' Automated Vehicle Authorization Program report, data as of December 14th (c116), lists 18 companies and 4,678 automated vehicles (c117, c118). Tesla Robotaxi lists 2,295 (c119) and Waymo 1,535 (c136). The October 29th report listed 3,164 (c102) with Tesla at 1,080 (c104). Between the December 1st and December 14th reports 532 vehicles were added, 454 of them Tesla Robotaxi. Authorization costs no fee and does not expire (c138). Dallas asked for crash history (c141) and TxDMV answered the Transportation Code does not allow it to require that (c142). Enforcement is unlikely below serious bodily injury (c139, c140).
+The Texas Department of Motor Vehicles' Automated Vehicle Authorization Program report, data as of December 14th (c116), lists 18 companies and 4,678 automated vehicles (c117, c118). Tesla Robotaxi lists 2,295 (c119) and Waymo 1,535 (c120). The October 29th report listed 3,164 (c102) with Tesla at 1,080 (c104). Between the December 1st and December 14th reports the total rose by 532, and Tesla Robotaxi rose by 454. Authorization costs no fee and does not expire (c138). Dallas asked for crash history (c141) and TxDMV answered the Transportation Code does not allow it to require that (c142). Enforcement is unlikely below serious bodily injury (c139, c140).
 
 The fact check dropped every claim drawn from robots-disallowed hosts. The deck passes no safety verdict on any company.
 
@@ -20,13 +20,13 @@ Base: THE COUNT. One vehicle is one parking stall and one plate, at one scale th
 
 `assets/js/deck/2026-12-17-fulllot-bespoke.js`. LOOK V2, tone WONDER, bespoke. Cobalt zenith over a peach horizon, honey key from the left, violet and navy shadows, never black.
 
-THE ACCENT is dusk gold #E0956A and means ONE thing: the vehicles added between the December 1st and December 14th reports. It appears only on slides 2, 3, 4 and 5, under 8 percent of each frame.
+THE ACCENT is dusk gold #E0956A and means ONE thing: the the net rise between the December 1st and December 14th reports. It appears only on slides 2, 3, 4 and 5, under 8 percent of each frame.
 
 ### Palette
 
 | token | hex | role |
 |---|---|---|
-| accent | #E0956A | dusk gold, vehicles added December 1st to December 14th, only |
+| accent | #E0956A | dusk gold, the net rise from December 1st to December 14th, only |
 | cobalt | #2F5DA8 | Tesla Robotaxi-coded paint (coding, not livery) |
 | limestone | #EDE6D6 | Waymo-coded paint and stall stripes |
 | mesquite | #5E7A4A | every other company's paint |
@@ -41,11 +41,11 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE, EDGE_TEASE
 ## THE NINE BEATS
 
 1. TEXAS, DECEMBER 14TH. Feel the size of the list before reading it. Know the state now lists this many authorized automated vehicles. c116 c117 c118 c137. Figure dec14_total. Picture: A sensor-roofed electric crossover, 4.68 m, nose toward the camera in a freshly striped stall, with parallel rows of identical crossovers receding across an asphalt lot to a peach horizon.
-2. WHO HOLDS THEM. Know the split at a glance. One company holds about half the lot. c119 c136 c117 c118. Figure dec14_tesla. Picture: The whole lot from above at a raking axonometric, about 210 m across, every stall holding one low-detail crossover, in three contiguous blocks in report order.
+2. WHO HOLDS THEM. Know the split at a glance. One company holds about half the lot. c119 c120 c117 c118. Figure dec14_tesla. Picture: The whole lot from above at a raking axonometric, about 210 m across, every stall holding one low-detail crossover, in three contiguous blocks in report order.
 3. FOUR REPORTS. Know how fast the lot filled, report by report. c101 c102 c106 c107. Figure dec14_total. Picture: A plan relief of the lot's striping, stall lines raised as thermoplastic, with four raised concrete curbs marking where the fill stood at each of four reports.
 4. TESLA ROBOTAXI. Feel 2.1 times in 46 days in the body. c104 c101 c119 c116. Figure dec14_tesla. Picture: A woman in a bluebonnet blue shirt between two stacks of blank license plates, one plate per vehicle at one millimetre a plate, the shorter at her hip and the taller above her head.
-5. THE LAST TWO WEEKS. Know that 85 percent of the newest additions were one company. c37 c38 c119 c136. Figure total_add_2wk. Picture: The newest block of the lot from a drone at 25 m, freshly striped stalls holding cobalt, limestone and one mesquite car, with a striping worker and a line cart on the last stall line.
-6. EVERYONE ELSE. Know that the other sixteen hold 848 together and barely moved. c117 c120 c121 c122. Figure others_total_dec14. Picture: The December 14th report's company lines stamped into a letter-size aluminium sheet, each line carrying a raised bar one unit per vehicle, the Tesla and Waymo bars running off the right edge.
+5. THE LAST TWO WEEKS. Know that 85 percent of the net rise in the last two weeks was one company. c37 c38 c119 c120. Figure total_add_2wk. Picture: The newest block of the lot from a drone at 25 m, freshly striped stalls holding cobalt, limestone and one mesquite car, with a striping worker and a line cart on the last stall line.
+6. EVERYONE ELSE. Know that the other sixteen hold 848 together and barely moved. c117 c119 c120 c121. Figure others_total_dec14. Picture: The December 14th report's company lines stamped into a letter-size aluminium sheet, each line carrying a raised bar one unit per vehicle, the Tesla and Waymo bars running off the right edge.
 7. THE AUTHORIZATION. Know that authorization costs nothing and never lapses. c137 c138. Figure dec14_total. Picture: The lot's entry checkpoint, a guard booth on its island with the barrier boom raised and the lane empty, the full lot beyond.
 8. WHAT THE LIST LEAVES OUT. Know what the list leaves out, crash history, and where the enforcement line sits. c141 c142 c139 c140. Figure none. Picture: One license plate drawn half out of a stack, seen at macro, its back face bare brushed aluminium.
 9. DECEMBER 14TH. Feel that the list has no end date. The record keeps counting. c118 c138 c137. Figure dec14_total. Picture: The whole lot from its far kerb at 3 m, the filled stalls receding, and in the foreground a block of freshly striped empty stalls past the last car, with the same woman walking the kerb.
@@ -96,7 +96,7 @@ claims:
 type:
   kicker: Texas, December 14th
   hook: Texas has authorized 4,678 automated vehicles. Whose are they?
-  dek: The state's December 14th report counts every automated vehicle authorized to run here. Each stall in this lot holds one of them.
+  dek: TxDMV's December 14th report lists them under 18 companies. Each stall in this lot stands for one vehicle.
 job: Feel the size of the list before reading it. Know the state now lists this many authorized automated vehicles.
 numerals:
 - value: 4,678
@@ -108,7 +108,7 @@ composition:
 art:
   technique: txthree
   why_this_technique: A real lot at stall level makes 4,678 a place a reader stands in before it is a number, so a spatial scene carries the cover.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
@@ -147,13 +147,31 @@ primary_image:
 accent: '#E0956A'
 claims:
 - c119
-- c136
+- c120
 - c117
 - c118
+- c36
+- c111
+- c121
+- c122
+- c123
+- c124
+- c125
+- c126
+- c127
+- c128
+- c129
+- c130
+- c131
+- c132
+- c133
+- c134
+- c135
+- c136
 type:
   kicker: Who holds them
   hook: Tesla Robotaxi lists 2,295. Waymo lists 1,535.
-  dek: The other 16 companies hold 848 together. One stall per vehicle at one scale. The 532 in gold joined after December 1st.
+  dek: The other 16 companies list 848 together. Each stall is one vehicle. The 532 gold stalls show the net rise since December 1st.
 job: Know the split at a glance. One company holds about half the lot.
 numerals:
 - value: 2,295
@@ -173,7 +191,7 @@ composition:
 art:
   technique: txthree
   why_this_technique: An axonometric lot keeps every vehicle the same size, so the share is read as area without a chart.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
@@ -220,10 +238,11 @@ claims:
 - c36
 - c116
 - c117
+- c118
 type:
   kicker: Four reports
-  hook: The list grew by 1,514 in 46 days.
-  dek: Each curb marks the total in a TxDMV report. 3,164 on October 29th, 3,451 on November 16th, 4,146 on December 1st and 4,678 on December 14th.
+  hook: The list's total rose by 1,514 in 46 days.
+  dek: Each curb marks the total in one TxDMV report. 3,164 on October 29th, 3,451 on November 16th, 4,146 on December 1st and 4,678 on December 14th.
 job: Know how fast the lot filled, report by report.
 numerals:
 - value: 1,514
@@ -245,7 +264,7 @@ composition:
 art:
   technique: txbench
   why_this_technique: A measured relief turns four totals into four distances on one strip, so the additions are read as lengths.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
@@ -286,10 +305,11 @@ claims:
 - c119
 - c116
 - c37
+- c111
 type:
   kicker: Tesla Robotaxi
-  hook: Tesla's count grew 2.1 times in 46 days.
-  dek: 1,080 on October 29th. 2,295 on December 14th. One plate per vehicle, one millimetre each. The top 454 joined in the last two weeks.
+  hook: Tesla Robotaxi's line rose to 2.1 times its size in 46 days.
+  dek: It read 1,080 on October 29th and 2,295 on December 14th. Each plate is one vehicle. The 454 gold plates on top are the net rise since December 1st.
 job: Feel 2.1 times in 46 days in the body.
 numerals:
 - value: '2.1'
@@ -309,7 +329,7 @@ composition:
 art:
   technique: txthree
   why_this_technique: Two stacks at one scale beside a person put a growth multiple in the body, which a bar chart can't.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
@@ -351,14 +371,16 @@ claims:
 - c37
 - c38
 - c119
-- c136
+- c120
+- c36
+- c118
 - c111
 - c116
 type:
   kicker: The last two weeks
-  hook: Of 532 added in 13 days, 454 were Tesla Robotaxi.
-  dek: Waymo added 77. All other companies together added 1. That's 85 percent from one company.
-job: Know that 85 percent of the newest additions were one company.
+  hook: The list rose by 532 in 13 days. Tesla Robotaxi's line rose by 454.
+  dek: Waymo's line rose by 77. All the other lines together rose by a net 1. Tesla Robotaxi's line is 85 percent of that net rise.
+job: Know that 85 percent of the net rise in the last two weeks was one company.
 numerals:
 - value: '532'
   value_from: figures.total_add_2wk
@@ -379,7 +401,7 @@ composition:
 art:
   technique: txthree
   why_this_technique: A drone oblique over the newest stalls makes the two weeks' additions a block a reader can count, with a worker for scale.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
@@ -418,6 +440,7 @@ primary_image:
 accent: none
 claims:
 - c117
+- c119
 - c120
 - c121
 - c122
@@ -437,8 +460,8 @@ claims:
 - c136
 type:
   kicker: Everyone else
-  hook: The other 16 companies hold 848 together.
-  dek: Avride lists 344. Aurora lists 91 and Zoox 85. A Volvo autonomous trucking unit lists 1. Tesla's and Waymo's bars run off this sheet.
+  hook: The other 16 companies list 848 vehicles together.
+  dek: Avride lists 344. Aurora lists 91 and Zoox 85. Volvo Autonomous Solutions lists 1. Tesla Robotaxi's and Waymo's bars run off this sheet.
 job: Know that the other sixteen hold 848 together and barely moved.
 numerals:
 - value: '16'
@@ -452,7 +475,7 @@ composition:
 art:
   technique: txbench
   why_this_technique: A stamped sheet at one unit per vehicle shows sixteen companies and the two that don't fit on one measured surface.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
@@ -494,7 +517,7 @@ claims:
 type:
   kicker: The authorization
   hook: No fee. No expiry.
-  dek: TxDMV says no fees are required, and an authorization stays valid until the department revokes it. Companies running commercially since May 28th must hold one.
+  dek: TxDMV says no fees are required and an authorization stays valid until the department revokes it. Every company running automated vehicles commercially on or after May 28th must hold one.
 job: Know that authorization costs nothing and never lapses.
 numerals: []
 composition:
@@ -504,7 +527,7 @@ composition:
 art:
   technique: txthree
   why_this_technique: An open gate with nobody at it shows a permission that charges nothing and never closes, without a verdict.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
@@ -548,8 +571,8 @@ claims:
 - c140
 type:
   kicker: What the list leaves out
-  hook: Dallas asked for crash history. The state says it can't require it.
-  dek: TxDMV answered that the Transportation Code doesn't let it require crash history from authorization holders. It says enforcement is unlikely below serious bodily injury.
+  hook: Dallas asked TxDMV to require crash history. TxDMV says it can't.
+  dek: TxDMV answered that the Transportation Code doesn't let it require crash history from authorization holders. It calls administrative enforcement unlikely unless an operation has resulted or is likely to result in serious bodily injury.
 job: Know what the list leaves out, crash history, and where the enforcement line sits.
 numerals: []
 composition:
@@ -559,7 +582,7 @@ composition:
 art:
   technique: txthree
   why_this_technique: A blank plate back at macro shows an absence as an object, which is what the record says is missing.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
@@ -600,8 +623,8 @@ claims:
 - c137
 type:
   kicker: December 14th
-  hook: 4,678 on the list. None of them expire.
-  dek: The empty stalls are illustrative. Every TxDMV report and the record of this program are at texasaidocket.com.
+  hook: 4,678 on the list. The authorizations don't expire.
+  dek: Each stays valid until TxDMV revokes it. The empty stalls are illustrative. The full record is at texasaidocket.com.
 job: Feel that the list has no end date. The record keeps counting.
 numerals:
 - value: 4,678
@@ -613,7 +636,7 @@ composition:
 art:
   technique: txthree
   why_this_technique: The cover's lot seen from its far end bookends the deck and shows the list as something that keeps growing into space already painted.
-  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports
+  palette: wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports
   value_structure: LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:

@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook">Smoke test</h1>
+<script>window.FIG = {"dec14_total": 4678, "dec14_tesla": 2295, "oct29_tesla": 1080, "tesla_add_2wk": 454};</script>
+<script src="@@ASSETS@@/js/noise.js"></script><script src="@@ASSETS@@/js/txtype.js"></script><script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script><script src="@@ASSETS@@/js/txdeck.js"></script><script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script><script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Smoke", counter: "01 / 09", src: "c118" });
+  const R = CH.stage(TXT, gl, W, {});
+  TXT.sky(R, TXT.V2_WORLD.wonder); TXT.ground(R, { surface: 'asphalt' });
+  const lot = K.make('fleet_lot', { blocks: [{ n: FIG.dec14_tesla, color: CH.TESLA }, { n: 1535, color: CH.WAYMO }, { n: 848, color: CH.OTHERS }], fresh: [4146, 4678], cols: 60 });
+  lot.position.set(-80, 0, -40); TXT.add(R, lot);
+  const st = K.make('plate_stack', { bands: [{ n: 1841, color: 0xc9ccd2 }, { n: 454, color: CH.ACCENT }], fan: { index: 1200, out: 0.15 } });
+  st.position.set(0, 0, 8); TXT.add(R, st);
+  const s2 = K.make('plate_stack', { bands: [{ n: FIG.oct29_tesla, color: 0xc9ccd2 }] }); s2.position.set(0.6, 0, 8); TXT.add(R, s2);
+  const p = K.make('person', CH.WOMAN); p.position.set(-0.6, 0, 8.2); TXT.add(R, p);
+  console.log('lot', lot.userData.count, 'stack', st.userData.count, st.userData.height);
+  R.camera.position.set(0, 1.4, 13); R.camera.lookAt(0, 1.2, 0);
+  TXT.deckRig(R, { size: 60 }, { target: [0, 0, 0] });
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  return true;
+})();
+</script></body></html>

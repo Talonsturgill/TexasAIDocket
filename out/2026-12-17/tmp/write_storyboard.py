@@ -5,7 +5,7 @@ def fv(k): return F[k]["value"]
 def n(k):  # display numeral with thousands separator, from figures
     v = fv(k); return f"{v:,}" if isinstance(v, int) else str(v)
 ACC = "#E0956A"
-PAL = "wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for vehicles added between the December 1st and December 14th reports"
+PAL = "wonder tone cobalt zenith over peach horizon, honey key from the left, violet-navy shadows; Tesla-coded cobalt satin, Waymo-coded limestone pearl, others mesquite green, dusk gold only for the net rise between the December 1st and December 14th reports"
 VAL = "LOOK V2 wonder tone. A honey key and a cobalt sky light the subject, shadows lean violet and navy, no near black field, the subject at least half the frame."
 BESP = "BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md)."
 def num(*keys): return [{"value": n(k), "value_from": f"figures.{k}"} for k in keys]
@@ -26,7 +26,7 @@ S.append(dict(slide=2, layout="GRID", shot="AERIAL",
   subject="The whole lot from above at a raking axonometric, about 210 m across, every stall holding one low-detail crossover, in three contiguous blocks in report order",
   model="kit model fleet_lot with three blocks (cobalt, limestone, mesquite) and the newest 532 stalls striped in the accent along the fill edge; orthographic camera at 35 degrees; a strip of wonder sky along the top edge",
   bleeds=["left","right"], accent=ACC, claims=["c119","c136","c117","c118"],
-  type=dict(kicker="Who holds them", hook=f"Tesla Robotaxi lists {n('dec14_tesla')}. Waymo lists {n('dec14_waymo')}.", dek=f"The other {n('others_count')} companies hold {n('others_total_dec14')} together. One stall per vehicle at one scale. The {n('total_add_2wk')} in gold joined after December 1st."),
+  type=dict(kicker="Who holds them", hook=f"Tesla Robotaxi lists {n('dec14_tesla')}. Waymo lists {n('dec14_waymo')}.", dek=f"The other {n('others_count')} companies hold {n('others_total_dec14')} together. One stall per vehicle at one scale. The {n('total_add_2wk')} in gold are the net rise since December 1st."),
   job="Know the split at a glance. One company holds about half the lot.",
   numerals=num("dec14_tesla","dec14_waymo","others_count","others_total_dec14","total_add_2wk"),
   bands="Top third, a thin band of cobalt sky and the far edge of the lot. Middle third, the three blocks of cars with lit roofs and cast shadows, the Tesla block largest. Bottom third, the nearest rows lit by the honey key, each car with a cast shadow on textured asphalt, and the gold-striped fill edge beside an open apron for the type.",
@@ -50,7 +50,7 @@ S.append(dict(slide=4, layout="FIGURE_SCALE", shot="MEDIUM",
   subject="A woman in a bluebonnet blue shirt between two stacks of blank license plates, one plate per vehicle at one millimetre a plate, the shorter at her hip and the taller above her head",
   model="K.make('person', { pose look up }) and kit model plate_stack (0.305 by 0.152 m blank plates, brushed aluminium back, white face, no text), TXT.studio wonder sweep, contact shadows",
   bleeds=["bottom"], accent=ACC, claims=["c104","c101","c119","c116","c37"],
-  type=dict(kicker="Tesla Robotaxi", hook=f"Tesla's count grew {n('tesla_multiple_7wk')} times in {n('days_oct29_dec14')} days.", dek=f"{n('oct29_tesla')} on October 29th. {n('dec14_tesla')} on December 14th. One plate per vehicle, one millimetre each. The top {n('tesla_add_2wk')} joined in the last two weeks."),
+  type=dict(kicker="Tesla Robotaxi", hook=f"Tesla's count grew {n('tesla_multiple_7wk')} times in {n('days_oct29_dec14')} days.", dek=f"{n('oct29_tesla')} on October 29th. {n('dec14_tesla')} on December 14th. One plate per vehicle, one millimetre each. The top {n('tesla_add_2wk')} are the net rise since December 1st."),
   job="Feel 2.1 times in 46 days in the body.",
   numerals=num("tesla_multiple_7wk","days_oct29_dec14","oct29_tesla","dec14_tesla","tesla_add_2wk"),
   bands="Top third, the top of the tall stack with its gold band above her head against the sweep. Middle third, her face turned up and the short stack's top at her hip. Bottom third, both stacks and her feet on the lit sweep, each with a soft contact shadow and the plate edge texture catching the key.",
@@ -62,8 +62,8 @@ S.append(dict(slide=5, layout="SPLIT_HORIZON", shot="WIDE",
   subject="The newest block of the lot from a drone at 25 m, freshly striped stalls holding cobalt, limestone and one mesquite car, with a striping worker and a line cart on the last stall line",
   model="kit model fleet_lot fresh rows only with older worn rows behind, K.make('pavement_bar') fresh lines in the accent, K.make('person', { worker, vest }), wonder sky band above a high horizon",
   bleeds=["left","right","bottom"], accent=ACC, claims=["c37","c38","c119","c136","c111","c116"],
-  type=dict(kicker="The last two weeks", hook=f"Of {n('total_add_2wk')} added in {n('days_dec01_dec14')} days, {n('tesla_add_2wk')} were Tesla Robotaxi.", dek=f"Waymo added {n('waymo_add_2wk')}. All other companies together added {n('others_add_2wk')}. That's {n('tesla_add_share_2wk_pct')} percent from one company."),
-  job="Know that 85 percent of the newest additions were one company.",
+  type=dict(kicker="The last two weeks", hook=f"The list rose by {n('total_add_2wk')} in {n('days_dec01_dec14')} days. Tesla Robotaxi rose by {n('tesla_add_2wk')}.", dek=f"Waymo rose by {n('waymo_add_2wk')}. All other companies together rose by {n('others_add_2wk')}. That's {n('tesla_add_share_2wk_pct')} percent of the net rise from one company."),
+  job="Know that 85 percent of the net rise in the last two weeks was one company.",
   numerals=num("total_add_2wk","days_dec01_dec14","tesla_add_2wk","waymo_add_2wk","others_add_2wk","tesla_add_share_2wk_pct"),
   bands="Top third, a cobalt band of sky above a high horizon with the type. Middle third, the worn older rows beyond the fresh block. Bottom third, the fresh gold-striped stalls lit by the key, the cars with their cast shadow on textured asphalt and the worker with the line cart on the last line.",
   focal="The striping worker on the last fresh line, lit from the camera side",
@@ -98,7 +98,7 @@ S.append(dict(slide=8, layout="CLOSE_CROP", shot="MACRO",
   subject="One license plate drawn half out of a stack, seen at macro, its back face bare brushed aluminium",
   model="kit model plate_stack with one plate fanned out, TXT.studio wonder sweep, edge striations, a long honey highlight on the bare back",
   bleeds=["top","right"], accent="none", claims=["c141","c142","c139","c140"],
-  type=dict(kicker="What the list leaves out", hook="Dallas asked for crash history. The state says it can't require it.", dek="TxDMV answered that the Transportation Code doesn't let it require crash history from authorization holders. It says enforcement is unlikely below serious bodily injury."),
+  type=dict(kicker="What the list leaves out", hook="Dallas asked for crash history. The state says it can't require it.", dek="TxDMV answered that the Transportation Code doesn't let it require crash history from authorization holders. It says enforcement is unlikely unless an operation has caused, or is likely to cause, serious bodily injury."),
   job="Know what the list leaves out, crash history, and where the enforcement line sits.",
   numerals=[],
   bands="Top third, the stack's edge striations cropped by the top edge. Middle third, the pulled plate's bare back with the honey highlight. Bottom third, the lit sweep's gradient falloff under the plate's soft shadow, with the type seated in it.",
@@ -119,11 +119,14 @@ S.append(dict(slide=9, layout="FULL_BLEED", shot="WIDE",
   dia=dict(figure="dec14_total", drives="filled stall count before the empty striped tail, which carries no figure"),
   acc=["the empty striped stalls fill the near ground","the woman reads as the same person as slide 4 at 432 px","the camera faces the opposite way from slide 1","no legible text or logo is drawn in the art"]))
 
+CP=json.load(open(f"out/{D}/copy.json"))["slides"]
+for s_ in S:
+    c_=CP[f"S{s_['slide']}"]; s_["type"]=dict(kicker=c_["kicker"], hook=c_["headline"], dek=c_["body"]); s_["claims"]=c_["claims"]
 head = f"""# Carousel, December 17th, 2026: the full lot
 
 ## The story, and what the fact check did to it
 
-The Texas Department of Motor Vehicles' Automated Vehicle Authorization Program report, data as of December 14th (c116), lists {n('dec14_companies')} companies and {n('dec14_total')} automated vehicles (c117, c118). Tesla Robotaxi lists {n('dec14_tesla')} (c119) and Waymo {n('dec14_waymo')} (c136). The October 29th report listed {n('oct29_total')} (c102) with Tesla at {n('oct29_tesla')} (c104). Between the December 1st and December 14th reports {n('total_add_2wk')} vehicles were added, {n('tesla_add_2wk')} of them Tesla Robotaxi. Authorization costs no fee and does not expire (c138). Dallas asked for crash history (c141) and TxDMV answered the Transportation Code does not allow it to require that (c142). Enforcement is unlikely below serious bodily injury (c139, c140).
+The Texas Department of Motor Vehicles' Automated Vehicle Authorization Program report, data as of December 14th (c116), lists {n('dec14_companies')} companies and {n('dec14_total')} automated vehicles (c117, c118). Tesla Robotaxi lists {n('dec14_tesla')} (c119) and Waymo {n('dec14_waymo')} (c120). The October 29th report listed {n('oct29_total')} (c102) with Tesla at {n('oct29_tesla')} (c104). Between the December 1st and December 14th reports the total rose by {n('total_add_2wk')}, and Tesla Robotaxi rose by {n('tesla_add_2wk')}. Authorization costs no fee and does not expire (c138). Dallas asked for crash history (c141) and TxDMV answered the Transportation Code does not allow it to require that (c142). Enforcement is unlikely below serious bodily injury (c139, c140).
 
 The fact check dropped every claim drawn from robots-disallowed hosts. The deck passes no safety verdict on any company.
 
@@ -141,13 +144,13 @@ Base: THE COUNT. One vehicle is one parking stall and one plate, at one scale th
 
 `assets/js/deck/2026-12-17-fulllot-bespoke.js`. LOOK V2, tone WONDER, bespoke. Cobalt zenith over a peach horizon, honey key from the left, violet and navy shadows, never black.
 
-THE ACCENT is dusk gold {ACC} and means ONE thing: the vehicles added between the December 1st and December 14th reports. It appears only on slides 2, 3, 4 and 5, under 8 percent of each frame.
+THE ACCENT is dusk gold {ACC} and means ONE thing: the the net rise between the December 1st and December 14th reports. It appears only on slides 2, 3, 4 and 5, under 8 percent of each frame.
 
 ### Palette
 
 | token | hex | role |
 |---|---|---|
-| accent | {ACC} | dusk gold, vehicles added December 1st to December 14th, only |
+| accent | {ACC} | dusk gold, the net rise from December 1st to December 14th, only |
 | cobalt | #2F5DA8 | Tesla Robotaxi-coded paint (coding, not livery) |
 | limestone | #EDE6D6 | Waymo-coded paint and stall stripes |
 | mesquite | #5E7A4A | every other company's paint |

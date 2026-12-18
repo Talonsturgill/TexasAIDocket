@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-17",
+ "document_title": "Texas lists 4,678 automated vehicles. Whose are they?",
+ "_note": "Slide strings from the copywriter. Caption carried verbatim from out/2026-12-17/caption.txt. Every numeral traces to out/2026-12-17/figures.json through the claim ids on its slide.",
+ "caption": "532 more vehicles across 18 companies.\n\nThat is the net rise on TxDMV's list between its December 1st and December 14th reports. Tesla Robotaxi's line alone rose by 454 in those 13 days. Waymo's rose by 77.\n\nTesla Robotaxi's line read 1,080 on October 29th and 2,295 on December 14th. The December 14th report lists 4,678 vehicles in all.\n\nEvery company running them commercially since May 28th must hold a TxDMV authorization. It costs no fee and doesn't expire until the department revokes it.\n\nThe City of Dallas asked TxDMV to require crash history. The agency answered that the Transportation Code doesn't let it. It calls enforcement unlikely unless an operation has resulted or is likely to result in serious bodily injury.\n\nThe December 14th report has 18 company lines and no crash history on any of them. Where would a Texan look for it?\n\n#TxDMV #TeslaRobotaxi #AutomatedVehicles",
+ "first_comment": "Sources\nc101 TxDMV report, data as of October 29th https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_10292026.pdf\nc102 October 29th report, 17 companies and 3,164 vehicles https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_10292026.pdf\nc104 October 29th report, Tesla Robotaxi 1,080 https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_10292026.pdf\nc106 TxDMV report, data as of November 16th https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf\nc107 November 16th report, 17 companies and 3,451 vehicles https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_11162026.pdf\nc111 TxDMV report, data as of December 1st https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf\nc36 December 1st report, 17 companies and 4,146 vehicles https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf\nc37 December 1st report, Tesla Robotaxi 1,841 https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf\nc38 December 1st report, Waymo 1,458 https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf\nc116 TxDMV report, data as of December 14th https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf\nc117 December 14th report, 18 companies https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf\nc118 December 14th report, 4,678 vehicles https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf\nc119 December 14th report, Tesla Robotaxi 2,295 https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf\nc120 December 14th report, Waymo 1,535 https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf\nc121 to c136 December 14th report, the other 16 company lines https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf\nc137 Commercial operators must hold an active authorization https://www.txdmv.gov/AVprogram\nc138 No fee, valid until revoked https://www.txdmv.gov/AVprogram\nc139 The serious bodily injury standard https://www.txdmv.gov/AVprogram\nc140 Enforcement unlikely below that standard https://www.txdmv.gov/AVprogram\nc141 Dallas asked TxDMV to require crash history https://www.txdmv.gov/sites/default/files/body-files/Chap_220_Final_-_Adopt.pdf\nc142 TxDMV's answer on crash history https://www.txdmv.gov/sites/default/files/body-files/Chap_220_Final_-_Adopt.pdf\nFull record https://texasaidocket.com/item/tx-2026-0188/\n",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "kicker": "Texas, December 14th",
+   "headline": "Texas has authorized 4,678 automated vehicles. Whose are they?",
+   "body": "TxDMV's December 14th report lists them under 18 companies. Each stall in this lot stands for one vehicle.",
+   "claims": ["c116", "c117", "c118", "c137"],
+   "labels": [],
+   "file": "slide-01.html",
+   "cite": "c116 c117 c118 c137"
+  },
+  "S2": {
+   "n": 2,
+   "kicker": "Who holds them",
+   "headline": "Tesla Robotaxi lists 2,295. Waymo lists 1,535.",
+   "body": "The other 16 companies list 848 together. Each stall is one vehicle. The 532 gold stalls show the net rise since December 1st.",
+   "claims": ["c119", "c120", "c117", "c118", "c36", "c111", "c121", "c122", "c123", "c124", "c125", "c126", "c127", "c128", "c129", "c130", "c131", "c132", "c133", "c134", "c135", "c136"],
+   "labels": ["Tesla Robotaxi", "Waymo", "16 other companies"],
+   "file": "slide-02.html",
+   "cite": "c119 c120 c117 c118 c36 c111 c121 to c136"
+  },
+  "S3": {
+   "n": 3,
+   "kicker": "Four reports",
+   "headline": "The list's total rose by 1,514 in 46 days.",
+   "body": "Each curb marks the total in one TxDMV report. 3,164 on October 29th, 3,451 on November 16th, 4,146 on December 1st and 4,678 on December 14th.",
+   "claims": ["c101", "c102", "c106", "c107", "c111", "c36", "c116", "c117", "c118"],
+   "labels": ["October 29th", "November 16th", "December 1st", "December 14th"],
+   "file": "slide-03.html",
+   "cite": "c101 c102 c106 c107 c111 c36 c116 c117 c118"
+  },
+  "S4": {
+   "n": 4,
+   "kicker": "Tesla Robotaxi",
+   "headline": "Tesla Robotaxi's line rose to 2.1 times its size in 46 days.",
+   "body": "It read 1,080 on October 29th and 2,295 on December 14th. Each plate is one vehicle. The 454 gold plates on top are the net rise since December 1st.",
+   "claims": ["c104", "c101", "c119", "c116", "c37", "c111"],
+   "labels": ["October 29th", "December 14th"],
+   "file": "slide-04.html",
+   "cite": "c104 c101 c119 c116 c37 c111"
+  },
+  "S5": {
+   "n": 5,
+   "kicker": "The last two weeks",
+   "headline": "The list rose by 532 in 13 days. Tesla Robotaxi's line rose by 454.",
+   "body": "Waymo's line rose by 77. All the other lines together rose by a net 1. Tesla Robotaxi's line is 85 percent of that net rise.",
+   "claims": ["c37", "c38", "c119", "c120", "c36", "c118", "c111", "c116"],
+   "labels": [],
+   "file": "slide-05.html",
+   "cite": "c37 c38 c119 c120 c36 c118 c111 c116"
+  },
+  "S6": {
+   "n": 6,
+   "kicker": "Everyone else",
+   "headline": "The other 16 companies list 848 vehicles together.",
+   "body": "Avride lists 344. Aurora lists 91 and Zoox 85. Volvo Autonomous Solutions lists 1. Tesla Robotaxi's and Waymo's bars run off this sheet.",
+   "claims": ["c117", "c119", "c120", "c121", "c122", "c123", "c124", "c125", "c126", "c127", "c128", "c129", "c130", "c131", "c132", "c133", "c134", "c135", "c136"],
+   "labels": [],
+   "file": "slide-06.html",
+   "cite": "c117 c119 c120 c121 to c136"
+  },
+  "S7": {
+   "n": 7,
+   "kicker": "The authorization",
+   "headline": "No fee. No expiry.",
+   "body": "TxDMV says no fees are required and an authorization stays valid until the department revokes it. Every company running automated vehicles commercially on or after May 28th must hold one.",
+   "claims": ["c137", "c138"],
+   "labels": [],
+   "file": "slide-07.html",
+   "cite": "c137 c138"
+  },
+  "S8": {
+   "n": 8,
+   "kicker": "What the list leaves out",
+   "headline": "Dallas asked TxDMV to require crash history. TxDMV says it can't.",
+   "body": "TxDMV answered that the Transportation Code doesn't let it require crash history from authorization holders. It calls administrative enforcement unlikely unless an operation has resulted or is likely to result in serious bodily injury.",
+   "claims": ["c141", "c142", "c139", "c140"],
+   "labels": [],
+   "file": "slide-08.html",
+   "cite": "c141 c142 c139 c140"
+  },
+  "S9": {
+   "n": 9,
+   "kicker": "December 14th",
+   "headline": "4,678 on the list. The authorizations don't expire.",
+   "body": "Each stays valid until TxDMV revokes it. The empty stalls are illustrative. The full record is at texasaidocket.com.",
+   "claims": ["c118", "c138", "c137"],
+   "labels": [],
+   "file": "slide-09.html",
+   "cite": "c118 c138 c137"
+  }
+ },
+ "concerns": [
+  "Storyboard cites c136 as Waymo 1,535 on slides 2 and 5. In claims.json c136 is Zoox 85 and Waymo 1,535 is c120 (figures cite c32). c120 is added to slides 2, 5 and 6 and c136 is kept where Zoox or the other 16 appear. The storyboard's story paragraph carries the same mislabel.",
+  "Caption carried verbatim. Line 1 '532 more vehicles across 18 companies' can read as the rise spread over all 18 lines when 454 of it is one company and the other lines net 1. 'since May 28th' is looser than c137's 'on or after May 28th'. Slide 7 uses the exact wording.",
+  "Caption and slide 8 set c139 without the commas ('has resulted or is likely to result') to keep a fenced pair of commas out. The meaning is unchanged.",
+  "Slide 9's storyboard headline 'None of them expire' put the expiry on the vehicles. Under c138 the authorizations don't expire, so the headline now says that.",
+  "Slide 6's storyboard 'A Volvo autonomous trucking unit' had no claim support for 'trucking'. It now uses the report's name from c134.",
+  "Slide 2 and slide 6 numerals 16 and 848 trace to figures.others_count and others_total_dec14 (claims c121 to c136), so those claims are listed in full on both slides."
+ ]
+}
