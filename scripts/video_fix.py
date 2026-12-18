@@ -671,8 +671,15 @@ def self_test() -> int:
 
         common = dict(day=Date(2026, 12, 9), voice_synth=read, lyria=True,
                       beat_generator=loud_bed)
-        first = deck_reel.build(slides, t / "reel.mp4", t / "copy.json", plates,
-                                mix={"duck_db": -2.0, "between_db": 0.0}, **common)
+        # deck_reel will not mix the bed this near the voice (DUCK_CEILING_DB, BETWEEN_CEILING_DB), so
+        # the ceilings are lifted for this one build: the check has to be shown going red on such a mix.
+        ceilings = deck_reel.DUCK_CEILING_DB, deck_reel.BETWEEN_CEILING_DB
+        deck_reel.DUCK_CEILING_DB = deck_reel.BETWEEN_CEILING_DB = 0.0
+        try:
+            first = deck_reel.build(slides, t / "reel.mp4", t / "copy.json", plates,
+                                    mix={"duck_db": -2.0, "between_db": 0.0}, **common)
+        finally:
+            deck_reel.DUCK_CEILING_DB, deck_reel.BETWEEN_CEILING_DB = ceilings
         (t / "reel.json").write_text(json.dumps(first))
         code, rec = check(t / "reel.mp4", t / "reel.json", t / "fix.json")
         ok("a slideshow Reel with the bed on the voice is refused", code == 1 and any(
