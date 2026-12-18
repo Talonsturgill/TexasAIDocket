@@ -788,7 +788,10 @@ def reel(slides, out, copy, plates_dir, track: dict, pinterest_out=None, mix: di
     gate = video_gate.check(Path(out), kind="main")
     later = {"director_room_before_render", "cut_review_ship"}
     result["upload_gate"] = {"blocking_now": [f"[{k}] {w}" for k, w in gate["problems"] if k not in later],
-                             "after_the_room_and_review": sorted({k for k, _ in gate["problems"] if k in later})}
+                             "after_the_room_and_review": sorted({k for k, _ in gate["problems"] if k in later}),
+                             # The finished file as the gate heard it: loudness, true peak, the loudest
+                             # short-term moment and the voice's lead over the music, in the run's own log.
+                             "finished_mix": (gate.get("facts") or {}).get("finished_mix")}
     music = result.get("music") if isinstance(result, dict) else None
     if isinstance(music, dict) and music.get("source") == "lyria" and track.get("lyria"):
         return result

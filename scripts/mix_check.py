@@ -139,6 +139,13 @@ def measure(video: Path, target: float = LUFS_DEFAULT, music: bool = True) -> di
             return {"measures": {}, "problems": ["the file has no audio that can be read"]}
         whole = ebur128(video, peak=True)
         m = {"lufs": round(whole["I"], 1), "true_peak": round(whole["peak"], 1), "lufs_target": target}
+        # How hot the loudest moments run beside the integrated figure: a file can sit at its target
+        # and still jump out of a feed if its dynamics swing (short-term from 3 s, when the window fills).
+        full = whole["t"] >= 2.95
+        if full.any():
+            m["short_term_max_lufs"] = round(float(np.max(whole["S"][full])), 1)
+        if len(whole["M"]):
+            m["momentary_max_lufs"] = round(float(np.max(whole["M"])), 1)
         if abs(whole["I"] - target) > LUFS_TOL:
             problems.append(f"loudness: the finished file is {whole['I']:.1f} LUFS; it posts at {target:.0f} "
                             f"+-{LUFS_TOL:.0f} LUFS ({'too loud' if whole['I'] > target else 'too quiet'})")
