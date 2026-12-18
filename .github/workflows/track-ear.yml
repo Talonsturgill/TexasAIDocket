@@ -1,0 +1,51 @@
+name: track-ear
+
+# T, December 18th, 2026: pick the velocity tracks by ear, keeping only those with a real drum groove
+# and a hook. This job downloads the velocity pool and prints scripts/velocity/track_ear.py's table
+# (measured, not listened to). It never blocks a merge and changes nothing; the pool is pruned by
+# hand from what it shows.
+
+on:
+  pull_request:
+    paths:
+      - assets/velocity/tracks.json
+      - scripts/velocity/track_ear.py
+      - .github/workflows/track-ear.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install dependencies
+        run: python -m pip install --quiet --no-deps --requirement requirements-ci.txt
+      - name: Install ffmpeg
+        timeout-minutes: 8
+        run: |
+          if command -v ffmpeg >/dev/null; then exit 0; fi
+          APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
+          for attempt in 1 2 3; do
+            if timeout 120 sudo apt-get $APT update -qq && timeout 180 sudo apt-get $APT install -y -qq ffmpeg; then
+              break
+            fi
+            sleep 5
+          done
+          command -v ffmpeg >/dev/null || { echo "ffmpeg could not be installed"; exit 1; }
+      - name: Self-test
+        run: python scripts/velocity/track_ear.py --self-test
+      - name: Measure the pool
+        run: python scripts/velocity/track_ear.py --cache .cache/velocity-tracks --json track-ear.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: track-ear
+          path: track-ear.json
