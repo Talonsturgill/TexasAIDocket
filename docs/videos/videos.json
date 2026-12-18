@@ -2,6 +2,26 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-18-the-last-step-is-human",
+      "date": "2026-12-18",
+      "title": "The last step is human",
+      "caption": "Near Barry in Navarro County, a field assembly line builds solar tables with robots and an AI-assisted check, and a crew still sets every table on its posts.",
+      "video": "/runs/2026-12-18/dispatch.mp4",
+      "poster": "/runs/2026-12-18/poster.png",
+      "video_mobile": "/runs/2026-12-18/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-18/poster-540.jpg",
+      "county": "Navarro",
+      "beat": "energy-build",
+      "entities": [
+        "Matrix Renewables",
+        "Terabase Energy",
+        "Terafab",
+        "Tormes Solar",
+        "Navarro County",
+        "Barry"
+      ]
+    },
+    {
       "id": "2026-12-17-the-ship-between-the-pings",
       "date": "2026-12-17",
       "title": "The ship between the pings",
