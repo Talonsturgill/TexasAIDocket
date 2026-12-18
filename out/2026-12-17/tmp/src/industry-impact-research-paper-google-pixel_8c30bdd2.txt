@@ -1,0 +1,282 @@
+Industry Impact: From Research Paper to Google Pixel | UT Austin Computer Science
+
+Skip to main content
+
+utexas.edu College of Natural Sciences School of Computing
+
+Top Bar
+
+About
+
+News
+
+UTCS Direct
+
+Give
+
+Search
+
+Search
+
+Search
+
+New Navigation
+
+Research
+
+Research Areas
+
+Artificial Intelligence
+
+Bioinformatics & Computational Biology
+
+Computer Architecture
+
+Computer Vision
+
+Databases
+
+Formal Methods
+
+Graphics & Visualization
+
+Human-Computer Interaction
+
+Intelligent Robotics
+
+Machine Learning
+
+Natural Language Processing
+
+Parallel Computing
+
+Programming Languages & Compilers
+
+Scientific Computing
+
+Security & Privacy
+
+Systems & Networking
+
+Theoretical Computer Science
+
+Centers & Labs
+
+Corporate Collaboration
+
+Research Seminars
+
+Publications
+
+Awards
+
+People
+
+Faculty & Researchers
+
+Staff
+
+Offices
+
+Undergraduate
+
+Degrees & Programs
+
+Core Degrees
+
+Interdisciplinary Degrees
+
+X + CS Degrees
+
+History
+
+Linguistics
+
+Neuroscience
+
+Apply
+
+Texas Robotics Program
+
+Honors Degrees
+
+Turing Scholars Honors Program
+
+Texas Honors Computer Science & Business
+
+BS+MS
+
+Concentrations
+
+Certificate
+
+Undergraduate Courses
+
+Degree Plans
+
+Student Experience
+
+Academic Advising
+
+Student Support
+
+Community & Organizations
+
+Careers
+
+Research Opportunities
+
+Study Abroad
+
+Apply
+
+Cost & Aid
+
+Graduate
+
+Degrees & Programs
+
+Research Degrees
+
+Professional Degrees
+
+Online Master’s in Computer Science
+
+Online Master’s in Data Science
+
+Online Master’s in Artificial Intelligence
+
+Certificates
+
+AI/ML Certificate
+
+Robotics Portfolio Program
+
+BS+MS
+
+Student Experience
+
+Graduate Advising
+
+Student Support
+
+Community & Organizations
+
+Careers
+
+Apply
+
+Cost & Aid
+
+Engage
+
+Industry
+
+Alumni
+
+K-12 Outreach
+
+Summer Academies
+
+Academy for Game Development
+
+Academy for AI
+
+Academy for Robotics
+
+Academy for Data Science Research
+
+Academy for All
+
+Academy for Women
+
+Coding in the Classroom
+
+Roadshow
+
+Give
+
+Advisory Council
+
+About
+News
+UTCS Direct
+Give
+
+Read More UTCS News  |  Share Your Story
+
+Industry Impact: From Research Paper to Google Pixel
+
+A Google internship grew into a research partnership that brought UT Austin’s AI photo-editing advances to millions of users.
+
+Posted by
+marke
+
+on Friday, December 11, 2026
+
+Image source: https://rf-inversion.github.io/
+
+When Professors Sanjay Shakkottai , Constantine Caramanis and their graduate student Litu Rout published research on diffusion models and image generation in 2022, they were working only with UT Austin colleagues. Within a few years, their algorithms were running in Google products, including Pixel phones, helping make AI-powered photo editing fast enough for everyday use. The path from research paper to product shows how university collaboration can translate fundamental ideas into technology used at scale.
+The Spark: An Internal UT Collaboration
+The project started as a conversation between UT Austin colleagues and was funded by IFML, the NSF AI Institute for Foundations on Machine Learning , headquartered at UT Austin. Shakkottai teamed up with faculty members Alex Dimakis and Constantine Caramanis and a group of graduate students to study posterior sampling, a way of using available information (e.g., known parts of an image, or a noisy version) to predict what is missing or unknown. They applied it to diffusion models, which generate and edit images by starting with noise and gradually refining it into a coherent picture.
+"That's how things tend to work here,” Shakkottai explains. “Somebody knows somebody, a colleague points you in the right direction and suddenly you're working on something you wouldn't have found on your own. UT has that kind of culture."
+The paper caught the attention of Google researchers, who invited Rout for a summer internship. That internship became the starting point for everything that followed.
+Building the Collaboration
+Google later nominated Rout for its Student Researcher program , allowing him to keep working with Google teams while remaining at UT and collaborating with Shakkottai.
+"The internship really became the beginning of a much longer collaboration," Shakkottai says. "Google supported Litu so he could continue working with their teams while staying at UT. That continuity allowed the research to take off."
+Over the following years, Rout worked with Google's Pixel Phone team and its generative-model teams. In both cases, UT research moved from paper to product.
+The Research: Speed at Scale
+The challenge was speed. Diffusion models can power features that fill in missing parts of photos, remove unwanted objects or people, stylize images and correct flaws. But generating high-resolution images requires enormous computation, making these features too slow for practical, on-device use with existing methods.
+"These are very, very high-resolution images with millions of dimensions," Shakkottai explains. "To do this using classic methods takes minutes to hours. We were able to reduce it to 30 seconds, which means you can actually run it in the field, in real time."
+The team developed algorithms for image inpainting, style transfer, cartoonization and motion-blur correction at production speed and quality. In practical terms, the work helped make the kind of AI photo editing now familiar on Google devices possible: removing someone from the background of a photo, repairing an image or transforming its style without waiting minutes or hours. The methods were built in both PyTorch and JAX, helping them move directly into Google's product pipeline.
+Open Science as a Competitive Advantage
+Shakkottai, Caramanis, and Rout also published the work openly and released the code on GitHub.
+"From the beginning, we wanted this work to benefit the broader research community," Shakkottai says. "We released it on GitHub as open source. It became the number one trending project on Hugging Face, and it's now become a mainstream method."
+Google's collaboration with the UT team provided more than the public paper: it offered early access to the researchers' intuition, engineering decisions, and JAX implementation. That head start helped bring the work into production across Google platforms, including Pixel phones and tablets. The collaboration produced four co-authored papers and contributed to the main themes of IFML, where researchers turn advances in machine learning into tools that can be used at scale. The Vista GPU cluster that the Center for Generative AI (CGAI), the Machine Learning Lab (directed by Prof. Adam Klivans) and the Texas Advanced Computing Center (TACC) hosts were crucial in getting these projects off the ground.
+The Talent Equation
+The partnership also shows another benefit of university collaboration: access to fundamental research, specialized expertise and emerging talent that product teams may not have time to develop internally.
+"Collaborating with universities gives companies a chance to build relationships with top students years before they're on the job market," Shakkottai says. "If you want the very best talent, that's one of the smartest ways to do it."
+Rout ultimately joined Google DeepMind after graduating, building on relationships formed through the collaboration.
+That outcome points to something important for researchers considering UT as well. The university's industry relationships are substantive enough to shape careers, not just pad CVs. Rout's path from a UT-internal paper to a Google DeepMind position ran directly through the collaborative infrastructure UT makes available: flexible student researcher arrangements, cross-departmental faculty networks and the institutional credibility that gets papers noticed in the first place.
+Looking Ahead
+The Google collaboration continues to explore scalable algorithms for real-time AI. At UT Austin, Shakkottai directs the Center for Generative AI, which brings together researchers across disciplines to advance generative AI in areas such as computer vision and health care. For Shakkottai, it demonstrates what can happen when academia contributes fundamental research and principled algorithm design while industry brings product expertise and scale.
+"They get to collaborate with faculty, they get to collaborate with experts, and they get to understand domain knowledge," Shakkottai says. "They're experts in some areas, I'm an expert in others, and that collaboration brings new capabilities."
+For industry partners, the result can be tangible: new research, access to talent, and technology that reaches real users. In this case, ideas developed at UT helped power AI image-editing capabilities across Google's products.
+Explore  Professor Sanjay Shakkottai's research in machine learning, wireless networks and scalable AI systems , the  Institute for Foundations of Machine Learning (IFML), or the  Center for Generative AI (CGAI). To learn about industry collaborations, connect with  UT Computer Science's industry partnerships team.
+
+News Categories
+
+Faculty
+
+Industry Relations
+
+Research
+
+For media inquiries:
+Mark Evans, Assistant Director of Communications
+mark.evans@utexas.edu
+
+2317 Speedway, Stop D9500
+Austin, TX 78712
+Phone: 512.471.7316
+
+© The University of Texas at Austin 2026
+
+Undergraduate Office
+
+Graduate Office
+
+Office of External Affairs
+
+Webmaster
+
+Mission Statement
+
+Contact
+
+UTCS Direct
+
+Emergency Information
+Site Policies
+Web Accessibility Policy
+Web Privacy Policy
