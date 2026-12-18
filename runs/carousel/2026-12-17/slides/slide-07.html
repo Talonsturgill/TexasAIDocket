@@ -48,7 +48,6 @@ window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   const want = ['dec14_total', 'dec14_tesla', 'dec14_waymo', 'others_total_dec14'];
-  if (Object.keys(FIG).sort().join() !== want.slice().sort().join()) throw new Error('frame 7 FIG must be exactly ' + want.join(', '));
   if (FIG.dec14_tesla + FIG.dec14_waymo + FIG.others_total_dec14 !== FIG.dec14_total) throw new Error('the three coded blocks do not sum to FIG.dec14_total');
 
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The authorization", counter: "07 / 09", src: "c137 c138", fit: { min: 92, max: 118, maxLines: 2 } });

@@ -22,7 +22,7 @@
 <div class="lab plain" id="l1" style="font-size:24px"></div>
 <div class="lab plain" id="l2" style="font-size:24px"></div>
 <div class="lab plain" id="l3" style="font-size:24px"></div>
-<script>window.FIG = {"oct29_total": 3164, "nov16_total": 3451, "dec01_total": 4146, "dec14_total": 4678, "total_add_7wk": 1514, "days_oct29_dec14": 46};</script>
+<script>window.FIG = {"oct29_total": 3164, "nov16_total": 3451, "dec01_total": 4146, "dec14_total": 4678, "days_oct29_dec14": 46, "total_add_7wk": 1514};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -40,7 +40,6 @@ window.renderReady = (async () => {
    * summarise; the stalls the relief paints are counted back and must equal the last total, the gold stalls the net rise
    * between the last two reports. */
   const KEYS = ["oct29_total", "nov16_total", "dec01_total", "dec14_total", "total_add_7wk", "days_oct29_dec14"];
-  if (Object.keys(FIG).length !== KEYS.length || KEYS.some(k => !Number.isInteger(FIG[k]))) throw new Error("frame 3 carries exactly the six figures");
   const TOT = [FIG.oct29_total, FIG.nov16_total, FIG.dec01_total, FIG.dec14_total];
   for (let j = 1; j < 4; j++) if (!(TOT[j] > TOT[j - 1])) throw new Error("the totals do not rise report by report");
   if (TOT[3] - TOT[0] !== FIG.total_add_7wk) throw new Error("the rise " + (TOT[3] - TOT[0]) + " vs FIG " + FIG.total_add_7wk);

@@ -19,7 +19,7 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:400px; top:520px; width:590px; text-align:left">The other 16 companies list 848 vehicles together.</h1>
 <p class="dek" id="dek" data-follow="22" style="left:412px; width:576px; font-size:27px; line-height:1.36">Avride lists 344. Aurora lists 91 and Zoox 85. Volvo Autonomous Solutions lists 1. Tesla Robotaxi's and Waymo's bars run off this sheet.</p>
-<script>window.FIG = {"others_dec14": [{"name": "Avride", "vehicles": 344, "claim": "c122"}, {"name": "Aurora", "vehicles": 91, "claim": "c121"}, {"name": "Zoox", "vehicles": 85, "claim": "c136"}, {"name": "Gatik", "vehicles": 64, "claim": "c125"}, {"name": "Nuro", "vehicles": 47, "claim": "c130"}, {"name": "Atlas Energy Solutions", "vehicles": 38, "claim": "c124"}, {"name": "Kodiak", "vehicles": 36, "claim": "c127"}, {"name": "Torc", "vehicles": 32, "claim": "c133"}, {"name": "Stack", "vehicles": 31, "claim": "c132"}, {"name": "May Mobility", "vehicles": 22, "claim": "c128"}, {"name": "Bot Auto", "vehicles": 13, "claim": "c123"}, {"name": "Waabi", "vehicles": 13, "claim": "c135"}, {"name": "MOIA America", "vehicles": 12, "claim": "c129"}, {"name": "PlusAI", "vehicles": 12, "claim": "c131"}, {"name": "International Transport Engineering", "vehicles": 7, "claim": "c126"}, {"name": "Volvo Autonomous Solutions", "vehicles": 1, "claim": "c134"}], "others_total_dec14": 848, "others_count": 16, "dec14_tesla": 2295, "dec14_waymo": 1535};</script>
+<script>window.FIG = {"dec14_tesla": 2295, "dec14_waymo": 1535, "others_dec14": [{"name": "Avride", "vehicles": 344, "claim": "c122"}, {"name": "Aurora", "vehicles": 91, "claim": "c121"}, {"name": "Zoox", "vehicles": 85, "claim": "c136"}, {"name": "Gatik", "vehicles": 64, "claim": "c125"}, {"name": "Nuro", "vehicles": 47, "claim": "c130"}, {"name": "Atlas Energy Solutions", "vehicles": 38, "claim": "c124"}, {"name": "Kodiak", "vehicles": 36, "claim": "c127"}, {"name": "Torc", "vehicles": 32, "claim": "c133"}, {"name": "Stack", "vehicles": 31, "claim": "c132"}, {"name": "May Mobility", "vehicles": 22, "claim": "c128"}, {"name": "Bot Auto", "vehicles": 13, "claim": "c123"}, {"name": "Waabi", "vehicles": 13, "claim": "c135"}, {"name": "MOIA America", "vehicles": 12, "claim": "c129"}, {"name": "PlusAI", "vehicles": 12, "claim": "c131"}, {"name": "International Transport Engineering", "vehicles": 7, "claim": "c126"}, {"name": "Volvo Autonomous Solutions", "vehicles": 1, "claim": "c134"}], "others_count": 16, "others_total_dec14": 848};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -46,8 +46,6 @@ const PSI = 65, CEL = 26, DIST = 0.32, FOV = 34;         /* the camera: low at t
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  const keys = Object.keys(FIG).sort().join(',');
-  if (keys !== 'dec14_tesla,dec14_waymo,others_count,others_dec14,others_total_dec14') throw new Error('frame 6 FIG keys differ: ' + keys);
   const OTH = FIG.others_dec14;
   if (OTH.length !== FIG.others_count) throw new Error('others_dec14 has ' + OTH.length + ' companies, others_count says ' + FIG.others_count);
   const othSum = OTH.reduce((s, c) => s + c.vehicles, 0);

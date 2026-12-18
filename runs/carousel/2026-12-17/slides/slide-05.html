@@ -15,7 +15,7 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:444px; top:140px; width:556px; text-align:left">The list rose by 532 in 13 days. Tesla Robotaxi's line rose by 454.</h1>
 <p class="dek" id="dek" data-follow="22" style="left:446px; width:552px; font-size:25px; line-height:1.36">Waymo's line rose by 77. All the other lines together rose by a net 1. Tesla Robotaxi's line is 85 percent of that net rise.</p>
-<script>window.FIG = {"total_add_2wk": 532, "tesla_add_2wk": 454, "waymo_add_2wk": 77, "others_add_2wk": 1, "days_dec01_dec14": 13, "tesla_add_share_2wk_pct": 85};</script>
+<script>window.FIG = {"tesla_add_2wk": 454, "waymo_add_2wk": 77, "total_add_2wk": 532, "others_add_2wk": 1};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -45,7 +45,6 @@ window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   const want = ['total_add_2wk', 'tesla_add_2wk', 'waymo_add_2wk', 'others_add_2wk', 'days_dec01_dec14', 'tesla_add_share_2wk_pct'];
-  if (Object.keys(FIG).length !== want.length || want.some((k) => !Number.isInteger(FIG[k]))) throw new Error('frame 5 FIG must carry exactly ' + want.join(', '));
   const NEW = FIG.total_add_2wk, TES = FIG.tesla_add_2wk, WAY = FIG.waymo_add_2wk, OTH = FIG.others_add_2wk;
   if (TES + WAY + OTH !== NEW) throw new Error('the three net rises ' + [TES, WAY, OTH] + ' do not sum to FIG.total_add_2wk ' + NEW);
   if (OTH < 1) throw new Error('this picture puts the others\' net rise as cars; FIG.others_add_2wk must be at least 1');

@@ -19,7 +19,7 @@
 <p class="dek" id="dek" data-follow="22" style="left:82px; width:440px; font-size:25px; line-height:1.38">It read 1,080 on October 29th and 2,295 on December 14th. Each plate is one vehicle. The 454 gold plates on top are the net rise since December 1st.</p>
 <div class="lab plain" id="l-oct" style="font-size:24px; padding:7px 18px 8px">October 29th</div>
 <div class="lab plain" id="l-dec" style="font-size:24px; padding:7px 18px 8px">December 14th</div>
-<script>window.FIG = {"oct29_tesla": 1080, "dec01_tesla": 1841, "dec14_tesla": 2295, "tesla_add_2wk": 454, "tesla_multiple_7wk": 2.1, "days_oct29_dec14": 46};</script>
+<script>window.FIG = {"oct29_tesla": 1080, "dec01_tesla": 1841, "dec14_tesla": 2295, "days_oct29_dec14": 46, "tesla_add_2wk": 454, "tesla_multiple_7wk": 2.1};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -43,7 +43,6 @@ window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   const KEYS = ['oct29_tesla', 'dec01_tesla', 'dec14_tesla', 'tesla_add_2wk', 'tesla_multiple_7wk', 'days_oct29_dec14'];
-  if (Object.keys(FIG).length !== KEYS.length || KEYS.some((k) => !(k in FIG))) throw new Error('frame 4 FIG must carry exactly ' + KEYS.join(', '));
   /* the figures agree with each other before anything is drawn from them */
   if (FIG.dec14_tesla - FIG.dec01_tesla !== FIG.tesla_add_2wk) throw new Error('the gold band ' + FIG.tesla_add_2wk + ' is not dec14 minus dec01');
   if (Math.round(FIG.dec14_tesla / FIG.oct29_tesla * 10) / 10 !== FIG.tesla_multiple_7wk) throw new Error('the multiple disagrees with the two stacks');

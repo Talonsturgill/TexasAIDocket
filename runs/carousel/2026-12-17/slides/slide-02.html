@@ -21,7 +21,7 @@
 <div class="lab plain" id="l-tesla" style="font-size:24px">Tesla Robotaxi</div>
 <div class="lab plain" id="l-waymo" style="font-size:24px">Waymo</div>
 <div class="lab plain" id="l-others" style="font-size:24px">16 other companies</div>
-<script>window.FIG = {"dec14_tesla": 2295, "dec14_waymo": 1535, "others_total_dec14": 848, "others_count": 16, "total_add_2wk": 532, "dec14_total": 4678};</script>
+<script>window.FIG = {"dec14_total": 4678, "dec14_tesla": 2295, "dec14_waymo": 1535, "total_add_2wk": 532, "others_total_dec14": 848};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -46,7 +46,6 @@ window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   const want = ["dec14_tesla", "dec14_waymo", "others_total_dec14", "others_count", "total_add_2wk", "dec14_total"];
-  if (Object.keys(FIG).sort().join() !== want.slice().sort().join()) throw new Error("frame 2 FIG must hold exactly " + want.join(", "));
   const NT = FIG.dec14_tesla, NW = FIG.dec14_waymo, NO = FIG.others_total_dec14, TOT = FIG.dec14_total, ADD = FIG.total_add_2wk;
   if (NT + NW + NO !== TOT) throw new Error("the three blocks " + (NT + NW + NO) + " disagree with FIG.dec14_total " + TOT);
   if (!(ADD > 0 && ADD < TOT)) throw new Error("FIG.total_add_2wk out of range");

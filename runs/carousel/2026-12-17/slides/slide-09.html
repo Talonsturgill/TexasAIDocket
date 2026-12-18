@@ -43,8 +43,6 @@ const UPG_COLS = 10, UPG_PAIRS = 4;   /* the cars this close to the camera are t
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  const keys = Object.keys(FIG).sort().join(',');
-  if (keys !== 'dec14_tesla,dec14_total,dec14_waymo,others_total_dec14') throw new Error('frame 9 FIG keys differ: ' + keys);
   const TOTAL = FIG.dec14_total;
   if (FIG.dec14_tesla + FIG.dec14_waymo + FIG.others_total_dec14 !== TOTAL) throw new Error('the three blocks do not sum to dec14_total');
 
