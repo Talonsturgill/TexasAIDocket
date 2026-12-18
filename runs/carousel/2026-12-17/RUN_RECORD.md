@@ -67,3 +67,13 @@ Threads SKIPPED (dropped platform).
 Cost options for the owner, from this run: retire the LOOK V2 vividness floor and bespoke mode, or keep them and drop the rebuild round (one repair round, plates rendered once, no art director pass, a wall clock cap). Each is queued as bespoke-art-loop-cost-owner-complaint.
 
 Permissions: the no-stall hook was armed at 05:05:53Z, judged the session unattended and refused nothing. prompt_audit exit 1 UNMEASURED: a log was read and no tool dispatch line parsed.
+
+## Velocity lane, final (written after the email draft)
+
+All three velocity editions for December 18th are scheduled, which supersedes the email's "one of three".
+- velocity-2026-12-18-1, video, scheduled on nine platforms.
+- velocity-2026-12-18-3, still (held_twice after three kept fix builds), scheduled on eight platforms; YouTube waits for a remade video. The Instagram opening sentence was split to fit 125 characters.
+- velocity-2026-12-18-2, still (cause render, the deck_reel.py credit overlay), scheduled on eight platforms; YouTube waits. Its hero was redrawn without the floating tray and passed an independent re-review; scenes 3 and 6 passed and ship, scenes 1, 2, 4 and 5 failed review for text spill and are left out.
+- `velocity.py owed` exit 0.
+
+The branch merged main (sitemap rebuilt with site_build --today 2026-12-17, site_fresh_check and article_check exit 0). The upgrade-lane backlog and queue entries were restored in a separate upgrade-actor commit.
