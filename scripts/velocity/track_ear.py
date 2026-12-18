@@ -12,8 +12,10 @@ hears as groove and hook, and the table it prints is labelled as measurement, no
   intro_s   seconds before the track is within 6 dB of its loud level
   drop      the strongest drop on a downbeat (full-band and sub-200 Hz rise), when there is one
 
-A track is kept when it has a grid, its kick sits on the beat (kick >= KICK_MIN) and it repeats
-(hook >= HOOK_MIN). The CI job (.github/workflows/track-ear.yml) downloads the pool and prints the
+A track is cut when it has no grid, when its kick or its repeats are plainly missing (kick under
+KICK_FLOOR, hook under HOOK_FLOOR), or when it is weak on both at once (kick under KICK_MIN and hook
+under HOOK_MIN). The first read of the pool (CI, December 18th, 2026) found every one of the 18 tracks
+with a grid, kick 2.4 to 5.3 and hook 0.57 to 0.93; the two weakest on both were cut. The CI job (.github/workflows/track-ear.yml) downloads the pool and prints the
 table; the pool itself is changed by hand in a separate commit from what the table shows.
 
   python scripts/velocity/track_ear.py --self-test
@@ -35,8 +37,10 @@ sys.path.insert(0, str(HERE))
 
 import deck_reel as dr  # noqa: E402
 
-KICK_MIN = 1.6
-HOOK_MIN = 0.5
+KICK_FLOOR = 2.0
+HOOK_FLOOR = 0.5
+KICK_MIN = 2.75
+HOOK_MIN = 0.70
 REPEAT_MIN = 0.8        # cosine similarity of two bars' normalised sound that counts as the same bar
 REPEAT_GAP_BARS = 4
 
@@ -131,10 +135,13 @@ def measure(path: Path) -> dict:
     why = []
     if not grid:
         why.append("no steady beat")
-    if out["kick"] < KICK_MIN:
-        why.append(f"kick off the beat ({out['kick']} < {KICK_MIN})")
-    if out["hook"] < HOOK_MIN:
-        why.append(f"little repeats ({out['hook']} < {HOOK_MIN})")
+    if out["kick"] < KICK_FLOOR:
+        why.append(f"kick off the beat ({out['kick']} < {KICK_FLOOR})")
+    if out["hook"] < HOOK_FLOOR:
+        why.append(f"little repeats ({out['hook']} < {HOOK_FLOOR})")
+    if grid and out["kick"] < KICK_MIN and out["hook"] < HOOK_MIN and not why:
+        why.append(f"weak groove and weak hook together (kick {out['kick']} < {KICK_MIN}, "
+                   f"hook {out['hook']} < {HOOK_MIN})")
     out["keep"] = not why
     out["why"] = "; ".join(why)
     return out
@@ -193,7 +200,7 @@ def main() -> int:
             continue
         rows.append({"id": t["id"], "title": t["title"], "artist": t["artist"], "mood": t.get("mood"),
                      **measure(got)})
-    print("Measured, not listened to. keep = has a beat grid, kick on the beat, and repeats.")
+    print("Measured, not listened to. keep = a beat grid, the kick on the beat, and bars that come back.")
     print(f"{'id':28} {'bpm':>6} {'grid':>5} {'kick':>5} {'hook':>5} {'intro':>6} {'drop':>6} keep  why")
     for r in rows:
         if "error" in r:
