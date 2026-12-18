@@ -60,8 +60,8 @@ import numpy as np
 W, H = 1080, 1920
 SR = 16000
 # Numbers are the video playbook's (knowledge/shared/video/PLAYBOOK.md), rule ids in brackets.
-LUFS_TARGET: dict[str, float] = {}   # [A1] every lane -14 LUFS integrated
-LUFS_DEFAULT = -14.0
+LUFS_TARGET: dict[str, float] = {}   # [A1] a lane's own target; the manifest's lufs_target wins over it
+LUFS_DEFAULT = -14.0                 # [A1] films and older files; deck_reel Reels declare -16 (December 18th, 2026)
 LUFS_TOL = 1.0
 PEAK_MAX = -1.0                      # [A1] true peak at or under -1 dBTP
 START_WINDOW = 0.5
@@ -468,12 +468,24 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
     voice_spans = (m or {}).get("voice_spans") or []
     if aus:
         lufs, peak = loudness(video)
-        target = LUFS_TARGET.get(lane, LUFS_DEFAULT)
+        declared = (m or {}).get("lufs_target")
+        target = float(declared) if declared is not None else LUFS_TARGET.get(lane, LUFS_DEFAULT)
         facts.update(lufs=round(lufs, 1), true_peak=round(peak, 1), lufs_target=target)
         if abs(lufs - target) > LUFS_TOL:
             problems.append(("sound_loudness", f"{lufs:.1f} LUFS, target {target:.0f} +-{LUFS_TOL}"))
         if peak > PEAK_MAX:
             problems.append(("sound_loudness", f"true peak {peak:.1f} dBTP, over {PEAK_MAX}"))
+        # T, December 17th, 2026: "the music is so loud... it's like over the voice". A file that declares its
+        # target was mixed by deck_reel, which keeps its stems; mix_check listens to the finished file against
+        # them, so a mix where the music climbs over the voice is held before it posts, not after.
+        if declared is not None and kind != "pinterest":
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import mix_check
+            heard = mix_check.measure(video, target)
+            facts["finished_mix"] = heard["measures"]
+            for why in heard["problems"]:
+                if not why.startswith("loudness"):
+                    problems.append(("voice_on_top_in_the_finished_file", why))
         fd = frame_db(audio)
         step = 0.1
         start_db = db(audio[int(FADE_IN_MAX * SR): int(START_WINDOW * SR)])

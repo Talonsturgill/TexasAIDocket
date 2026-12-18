@@ -61,6 +61,9 @@ ROUNDUP_NEAR = {3, 4, 5, 6, 0}  # Thursday to Monday: a roundup may post on Frid
 SWITCH = Date(2026, 12, 6)      # the first edition on this rotation; before it the deck took ORDER[day % 7]
 LYRIA = "lyria"                 # a fresh generated beat, made for one post (scripts/facebook_music.py)
 LYRIA_START = Date(2026, 12, 7)  # the first date a lane may take a Lyria turn
+# T, December 17th, 2026, on velocity: "they sound like computer generated bullshit instead of like publicly
+# attributable tracks". From the first velocity day planned after that, velocity plays licensed tracks only.
+VELOCITY_LYRIA_END = Date(2026, 12, 19)
 LYRIA_LANES = ("deck", "film", "roundup", "velocity")
 
 # Tracks Texas posts used outside the scheduled lanes, by UTC posting date, oldest first within a
@@ -136,7 +139,7 @@ def lyria_turn(lane: str, day, n: int = 1) -> bool:
     if lane == "roundup":
         return (week_friday(day).toordinal() // 7) % 2 == 0
     if lane == "velocity":
-        return int(n) == (k % 3) + 1
+        return day < VELOCITY_LYRIA_END and int(n) == (k % 3) + 1
     raise ValueError(f"unknown lane {lane!r}")
 
 
@@ -290,8 +293,10 @@ def self_test() -> int:
        not any(a and b for a, b in zip(deck_l, deck_l[1:])) and not any(a and b for a, b in zip(film_l, film_l[1:])))
     ok("the deck and the film never take a Lyria turn on the same date",
        not any(a and b for a, b in zip(deck_l, film_l)))
-    ok("velocity gives Lyria exactly one of its three posts a day",
-       all(sum(lyria_turn("velocity", d, n) for n in (1, 2, 3)) == 1 for d in span))
+    ok("velocity gave Lyria exactly one of its three posts a day until VELOCITY_LYRIA_END",
+       all(sum(lyria_turn("velocity", d, n) for n in (1, 2, 3)) == 1 for d in span if d < VELOCITY_LYRIA_END))
+    ok("from VELOCITY_LYRIA_END velocity plays licensed tracks only, never a generated beat",
+       not any(lyria_turn("velocity", d, n) for d in span if d >= VELOCITY_LYRIA_END for n in (1, 2, 3)))
     fridays = [d for d in span if d.weekday() == FRIDAY]
     rl = [lyria_turn("roundup", d) for d in fridays]
     ok("the roundup takes Lyria every other week, and its catch up days agree with its Friday",
@@ -321,7 +326,7 @@ def main() -> int:
     films = films_from(a.films_from) if a.films_from else {}
     allowed, blocked = film_choices(day, ORDER + ["lightless_dawn", "sallie_gooden_1923"], films)
     lyria = {lane: lyria_turn(lane, day) for lane in ("deck", "film", "roundup")}
-    lyria["velocity_post"] = next(n for n in (1, 2, 3) if lyria_turn("velocity", day, n)) if day >= LYRIA_START else None
+    lyria["velocity_post"] = next((n for n in (1, 2, 3) if lyria_turn("velocity", day, n)), None)
     print(json.dumps({"date": day.isoformat(), "lyria_turns": lyria, "deck_reel": slot("deck", day),
                       "roundup_reel": slot("roundup", day), "film_may_use": allowed,
                       "film_may_not_use": blocked, "oneoff_may_use": oneoff_choices(day, films)},

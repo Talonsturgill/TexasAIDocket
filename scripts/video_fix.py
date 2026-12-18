@@ -60,7 +60,8 @@ import sound_motion_check  # noqa: E402
 
 PORT = REPO / "config" / "sound_motion_check.json"
 DUCK_FLOOR_DB = -30.0        # deeper than this the bed is gone under the voice, which is its own failure
-DUCK_CEILING_DB = -8.0
+DUCK_CEILING_DB = -16.0      # deck_reel.DUCK_CEILING_DB: never louder than this under the voice (December 18th, 2026)
+BETWEEN_CEILING_DB = -8.0    # deck_reel.BETWEEN_CEILING_DB: between lines the bed stays this far under the voice
 MUSIC_FIRST_SOUND_S = 6 / 30   # playbook A2, the bed is in from frame 0, any fade in six frames at most
 FALLBACK = "fallback.json"
 PHOTO_PLATFORMS = ("instagram", "facebook", "tiktok", "linkedin")   # YouTube takes no photo post
@@ -82,8 +83,8 @@ def load_facts(path: Path | None) -> dict:
 def sound_orders(verdict: dict, facts: dict) -> tuple[dict, list[str]]:
     """The next build's mix, and the orders in words."""
     now = dict(facts.get("mix") or {})
-    duck = float(now.get("duck_db", -14.0))
-    mix = {"duck_db": duck, "between_db": float(now.get("between_db", -4.0)),
+    duck = float(now.get("duck_db", -20.0))
+    mix = {"duck_db": duck, "between_db": float(now.get("between_db", -10.0)),
            "fade_in": float(now.get("fade_in", 0.25))}
     music = facts.get("music") if isinstance(facts.get("music"), dict) else {}
     if music.get("source") == "lyria" and music.get("beat_file"):
@@ -106,14 +107,14 @@ def sound_orders(verdict: dict, facts: dict) -> tuple[dict, list[str]]:
                      "on a bar line so its final hit lands in the last 2 s (A9)")
     if "drops out" in problems:
         mix["duck_db"] = min(DUCK_CEILING_DB, mix["duck_db"] + 4.0)
-        mix["between_db"] = min(0.0, mix["between_db"] + 2.0)
+        mix["between_db"] = min(BETWEEN_CEILING_DB, mix["between_db"] + 2.0)
         words.append(f"keep the bed audible under the read: duck only to {mix['duck_db']:.0f} dB")
     for p in verdict.get("problems", []):
         if p.startswith("sound:") and any(k in p for k in ("voice speaks for only", "no voice", "no audio track")):
             words.append("the Reel has no read: it is narrated (scripts/reel_voice.py) before it posts, "
                          "so build it again with its voice")
         elif p.startswith("sound:") and any(k in p for k in ("dBFS while speaking", "clip")):
-            words.append("re-master the mix (deck_reel masters to -15 LUFS behind a limiter): build again")
+            words.append("re-master the mix (deck_reel masters to -16 LUFS behind a limiter, measured on the finished file): build again")
     return mix, words
 
 

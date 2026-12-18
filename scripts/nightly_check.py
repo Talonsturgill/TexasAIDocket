@@ -60,7 +60,8 @@ X_CAP = post_windows.X_ROLLING_CAP
 FEDERAL_WINDOW = "2027-01-19"   # the federal comment window the "Open now" panel must show while open
 IMAGE_TYPES = {"photo", "photos", "image", "images", "carousel"}
 VIDEO_TYPES = {"video", "reel", "reels", "short", "shorts"}
-CREDIT = re.compile(r"[\u201c\"]([^\u201d\"\n]{2,60})[\u201d\"]\s*by\s+Kevin MacLeod", re.I)
+# Velocity credits Broke For Free and Loyalty Freak Music from December 19th, 2026 (assets/velocity/tracks.json).
+CREDIT = re.compile(r"[\u201c\"]([^\u201d\"\n]{2,60})[\u201d\"]\s*by\s+(?:Kevin MacLeod|Broke For Free|Loyalty Freak Music)", re.I)
 COPYRIGHT = re.compile(r"copyright|rights manager|muted|audio removed|content id", re.I)
 DECK_EDITION = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 VELOCITY_EDITION = re.compile(r"^velocity-(\d{4}-\d{2}-\d{2})-(\d)$")
@@ -294,7 +295,7 @@ def check_deck_reels(d, v):
         else:
             line.eye(f"{r['platform']} Reel length not in history, {r.get('post_url') or short_id(r.get('request_id'))}")
         if not lyria_expected(r) and not credit_title(caption(r)):
-            line.flag(f"{r['platform']} Reel on a MacLeod turn carries no music credit ({short_id(r.get('request_id'))})")
+            line.flag(f"{r['platform']} Reel on a library turn carries no music credit ({short_id(r.get('request_id'))})")
     show = next((r for r in reels if r.get("platform") == "instagram" and is_video(r) and r.get("post_url")), None)
     line.eye("voice over ducked music, headline size, end credit card: " + (show["post_url"] if show else "the Instagram deck Reel"))
     return line
