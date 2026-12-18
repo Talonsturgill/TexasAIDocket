@@ -50,7 +50,7 @@
 ## Late run (after the gate block above)
 The run woke at 05:02 UTC on December 18th. The deck was not packaged until about 15:00 UTC. Most of that time went to the bespoke art loop: 26 artist spawns, three rounds and slow motion plates. The owner objected mid-run to the time, the cost, the number of agents and the bright gradient palette, and told the run to ship. The deck shipped at 7.37 under the 8.0 rung on that instruction, recorded as owner_override in score.json.
 
-THE DECK IS NOT MERGED. PR 714 is open. CI's decks job fails three art gates on this deck: the art preflight review was revise, not accept (frames 4 and 9 failed), the deck strobes (mean adjacent value jump 16.0 L* against a 14.9 ceiling), and slide 3's subject is dust at thumb scale. The run tried to add a one-date owner waiver for those three gates to scripts/carousel/shipped_check.py. Auto mode blocked that edit as undermining oversight, and the run did not work around it. Your call: approve the waiver, make the edit yourself, or order one repair round on frames 3, 4 and 9. Because it is not merged, the deck has not posted to social and the site rebuild has not landed.
+THE DECK IS NOT MERGED. PR 714 is open. CI's decks job fails three art gates on this deck: the art preflight review was revise, not accept (frames 4 and 9 failed), the deck strobes (two undeclared value cuts, on frames 4 and 6), and slide 3's subject is dust at thumb scale. The run tried to add a one-date owner waiver for those three gates to scripts/carousel/shipped_check.py. Auto mode blocked that edit as undermining oversight, and the run did not work around it. Your call: approve the waiver, make the edit yourself, or order one repair round on frames 3, 4 and 9. Because it is not merged, the deck has not posted to social and the site rebuild has not landed.
 
 CI's other failures on this deck were fixed on the branch: slide FIG lines now read statically, the first comment's sources block lists c121 to c136 one by one, and the caption ledger's closing move now uses a menu name.
 
@@ -77,3 +77,8 @@ All three velocity editions for December 18th are scheduled, which supersedes th
 - `velocity.py owed` exit 0.
 
 The branch merged main (sitemap rebuilt with site_build --today 2026-12-17, site_fresh_check and article_check exit 0). The upgrade-lane backlog and queue entries were restored in a separate upgrade-actor commit.
+
+
+## Owner ship order
+
+On December 18th the owner approved a one-day waiver for the art preflight, deck coherence and layout gates on this deck and ordered the merge. The waiver is the OWNER_SHIP_WAIVED table in scripts/carousel/shipped_check.py, keyed to 2026-12-17 only; every finding is still printed as a note.
