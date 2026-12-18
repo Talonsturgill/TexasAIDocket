@@ -7622,3 +7622,6 @@ drop slides to fit a platform's image cap" and its Bluesky line ("report Bluesky
 routine prompt is the owner's. Suggested wording for the Bluesky line: "If the Reel is held and the
 deck has more than four slides, post the cover, two evidence slides and the close as four images,
 with the alt text naming the full deck at the site link."
+
+## 2026-12-17 proposal: lift fleet_lot and plate_stack into the kit
+The December 17th chassis `assets/js/deck/2026-12-17-fulllot-bespoke.js` builds a parking lot of rounded vehicles and a stack of licence plates by hand. Both are reusable count encodings; the upgrade lane can lift them into `assets/js/kit/` so a later deck does not rebuild them. Proposed by the daily run, not made.

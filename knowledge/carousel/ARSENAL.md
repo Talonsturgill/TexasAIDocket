@@ -14,11 +14,11 @@
 
 | section | count |
 |---|---|
-| engine calls (`TXT.*`) | 31 |
+| engine calls (`TXT.*`) | 34 |
 | world presets | 13 |
 | kit models | 151 in 10 families |
 | asset libraries | 26 |
-| carousel and shared tools | 93 |
+| carousel and shared tools | 95 |
 | record and site tools the routine names | 22 |
 | agents | 26 |
 | knowledge files | 43 |
@@ -30,8 +30,8 @@
 |---|---|
 | one | `machine_due.py` |
 | daily | `motion_plates.py`, `reel_plates.py` |
-| costs | `render.py` |
-| nonnegotiables | `bespoke_check.py`, `caption_check.py`, `docket_build.py`, `gridwatch_page.py`, `house_style_check.py`, `shipped_check.py`, `waterwatch_page.py`, `word_ban.py` |
+| costs | `render.py`, `wait_for.py` |
+| nonnegotiables | `bespoke_check.py`, `caption_check.py`, `docket_build.py`, `gridwatch_page.py`, `house_style_check.py`, `shipped_check.py`, `spawn_budget.py`, `waterwatch_page.py`, `word_ban.py` |
 | context | `arsenal.py`, `crawl_boundary.py`, `dossier_check.py`, `fetch_doc.py` |
 | state | `checkpoint.py`, `deck_chassis.py`, `depth_floor.py`, `figure_bearing.py`, `panel_ready.py`, `print_ban.py`, `value_register.py` |
 | 0 | `article_check.py`, `bootstrap.sh`, `checkpoint.py`, `docket_build.py`, `guards_local.py`, `model_guard.py`, `model_pin.py`, `ownership_check.py`, `prompt_audit.py`, `push.sh`, `studio_clock.py` |
@@ -59,6 +59,7 @@
 | 17 | `arsenal.py`, `instincts.py`, `machine_due.py`, `prompt_audit.py`, `push.sh`, `week_digest.py` |
 | 18 | `guards_local.py`, `merge_ready.py`, `push.sh` |
 | 19 | `email_check.py`, `gate_status.py`, `gmail_draft.py`, `prompt_audit.py` |
+| 19b | `motion_plates.py`, `reel_plates.py` |
 | 20 | `push.sh` |
 | failure | `push.sh` |
 
@@ -87,6 +88,7 @@ const shot = await TXT.snapshot(R);
 
 | call | what it does (its own doc comment) |
 |---|---|
+| `TXT.act(R, obj, kind, o)` |  |
 | `TXT.add(R, obj, o)` |  |
 | `TXT.contact(R, obj, o)` | A soft falloff sized to the object's own footprint and turned with it. |
 | `TXT.deckRig(R, spec, o)` | THE DECK'S LIGHT, READ FROM THE CHASSIS AND NEVER RESTATED (2026-09-23). |
@@ -95,6 +97,7 @@ const shot = await TXT.snapshot(R);
 | `TXT.enclosure(R, reach)` | the share of the sky above the camera that the frame built covers within `reach` metres (12 by default): HEMI_RAYS rays spread evenly over the upper hemisphere by solid angle, each asking whether it meets something the ... |
 | `TXT.environment(R, opts)` | A tiny "photo studio" room rendered through PMREMGenerator: emissive panels give PBR materials real reflections without any texture files. intensity scales scene.environmentIntensity (r163+) or panel brightness. |
 | `TXT.extrude(outline, depth, mat, o)` | Extruded 2D shape (array of [x,y]), plaques, arrows, silhouettes with depth. |
+| `TXT.film(R, o)` | The slide's own 2D work after the GL frame (drawImage, washes, seats, TXDECK.finish) goes in develop(cx), which the slide calls once for its still and TXT.film calls again for every frame, on a canvas reset to identity ... |
 | `TXT.fitHeight(group, worldHeight)` | Raises the rendered-hero floor for a single foreground object that must read as a SILHOUETTE against a darker background (the backlit-machine case). |
 | `TXT.frame(R, o)` |  |
 | `TXT.ground(R, { surface:'caliche'\|'dirt'\|'asphalt'\|'concrete'\|'grass', tile:8, size:900, color, seed, joints })` | a seeded, tileable surface map + roughness + bump, and slow macro variation in vertex colour so the tile never shows. (defined twice, the later one wins) |
@@ -102,6 +105,7 @@ const shot = await TXT.snapshot(R);
 | `TXT.interior(R, { w:12, d:10, h:4.2, floor:'concrete', wall:0xb9b3a7, window:'left', ceiling:false, light:0.55 })` | A hearing room, an office or a desk is a real frame with no sky, and before this it had nothing to stand in but a flat colour, which is the void the world was built to end. |
 | `TXT.lathe(profile, mat, o)` | Lathe from a 2D profile (array of [x,y]), vessels, turbines, valves. |
 | `TXT.objectHero(R, group, o)` |  |
+| `TXT.pose(R, t)` |  |
 | `TXT.rig(R, spec)` | Illustration three-point: warm key with soft shadow, cool rim, low ambient. |
 | `TXT.rng(seed)` | seeded helpers (deterministic, never Math.random) |
 | `TXT.roomShare(R)` | the share of the frame the room TXT.interior built fills: a 17 by 17 grid of rays through the camera's own projection, each drawing what it meets among the things the camera draws, inside its near and far, in the ... |
@@ -501,7 +505,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/locator_trace.py` | where in a document a frame says something is, is itself a claim. | --date --run --all --self-test | shipped |  |
 | `scripts/carousel/machine_due.py` | is the weekly machine pass due today? | --date --self-test | CI self-test | one, 17 |
 | `scripts/carousel/measure_shipped.py` | write a run's measurements.json from the frames it SHIPPED. | --run --check --self-test | CI, shipped | 16 |
-| `scripts/carousel/motion_plates.py` | Render each scene's own animation as a moving plate for the Texas Reels. | <scenes> --slides-dir --out-dir --seconds --timeout-ms --height --self-test | CI self-test | daily |
+| `scripts/carousel/motion_plates.py` | Render each scene's own animation as a moving plate for the Texas Reels. | <scenes> --slides-dir --out-dir --seconds --timeout-ms --height --strict --self-test | CI self-test | daily, 19b |
 | `scripts/carousel/native_crops.py` | Cut and verify native-size review tiles without changing the full-frame pixels. |  |  |  |
 | `scripts/carousel/noun_trace.py` | a named thing on a slide has to come from a source. | --date --run --all --self-test | CI self-test, shipped | 12b |
 | `scripts/carousel/numeral_trace.py` | a numeral a frame prints has to be reachable from a claim that frame cites. | --self-test | gate table, shipped |  |
@@ -510,7 +514,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/carousel/plan_render_check.py` | the plan has to describe the frame that shipped. | --date --self-test | CI self-test, gate table, shipped | 12b |
 | `scripts/carousel/print_ban.py` | the print screen is DELETED, and this is what keeps it deleted. | --assets --run-dir --date --self-test | CI, shipped | state, artwork, 10.5, 11, 12b, 14b, 15 |
 | `scripts/carousel/quantifier_check.py` | A quantifier is a claim about a set, and this deck's sets are measurements. | --self-test | gate table, shipped |  |
-| `scripts/carousel/reel_plates.py` | Render each released slide again with its words hidden, as clean art for the deck Reel. | --slides-dir --out-dir --scale --timeout-ms | CI | daily |
+| `scripts/carousel/reel_plates.py` | Render each released slide again with its words hidden, as clean art for the deck Reel. | --slides-dir --out-dir --scale --timeout-ms | CI | daily, 19b |
 | `scripts/carousel/render_one.py` | render ONE slide privately, then merge it into the deck's render directory under a lock. | --slides-dir --out-dir --only --self-test |  |  |
 | `scripts/carousel/run_complete.py` | the run is not done until the deck ships. | --date --run-dir --all --self-test | CI self-test, gate table, shipped | 15 |
 | `scripts/carousel/scene_bounds.py` | the subject the plan named, and whether the camera put it in the frame. | --date --run --all --self-test | shipped |  |
@@ -552,6 +556,8 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `scripts/shared/routine_claims.py` | the routine's claims about published copy, checked against the copy. | --self-test | CI | 7 |
 | `scripts/shared/routine_parts.py` | The daily routine is one file to read at wake and named parts the run opens when it needs them. | --self-test | CI |  |
 | `scripts/shared/sensitive_paths.py` | no instruction file may tell a session to WRITE under `.claude/`. | --self-test | CI |  |
+| `scripts/shared/spawn_budget.py` | a PreToolUse hook that holds a deck run to its repair budget. |  | CI self-test | nonnegotiables |
+| `scripts/shared/wait_for.py` | block until files exist (or a log ends with a marker), in one tool call. | --self-test <paths> --any --timeout --marker | CI self-test | costs |
 | `scripts/shared/wait_guard.py` | a PreToolUse hook on Bash that keeps a helper agent from idling past its cache. | --self-test | CI self-test |  |
 | `.claude/skills/carousel-engine/assemble.py` | build the deliverables from rendered slides. | --slides-dir --render-dir --out-dir --title --width --height |  | 14 |
 | `.claude/skills/carousel-engine/bootstrap.sh` | idempotent dependency setup for the carousel engine. |  |  | 0 |
@@ -599,7 +605,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `carousel-scorer` | Read, Write, model claude-opus-5-5 | Grades the finished package against config/carousel/scoring_rubric.yaml. |
 | `carousel-scout` | WebSearch, WebFetch, Read, Write, model claude-opus-5-5 | Beat-specific researcher for the daily Texas AI carousel. |
 | `carousel-slide-artist` | Read, Write, Edit, Bash, Glob, Grep, model claude-opus-5-5 | The artist for ONE carousel slide on a bespoke run. |
-| `carousel-slide-critic` | Read, Bash, Write, model claude-opus-5-5 | Scores ONE finished slide cold against THE SLIDE BAR in knowledge/carousel/BESPOKE.md, from its brief and its rendered PNG only. |
+| `carousel-slide-critic` | Read, Bash, Write, model claude-opus-5-5 | Scores every finished slide its prompt names (the whole deck in round one, only the changed frames after a repair) cold against THE SLIDE BAR in knowledge/carousel/BESPOKE.md, each from its own brief and rendered PNG. |
 | `carousel-treatment-director` | Read, Write, model claude-opus-5-5 | One voice in the directors room. |
 | `carousel-upgrade-engineer` | Read, Edit, Write, Bash, Grep, Glob, WebSearch, WebFetch, model claude-opus-5-5 | The weekly machine pass. |
 | `film-critic-a` | Read, Bash, model claude-opus-5-5 | The swipe-away viewer. |
@@ -611,7 +617,7 @@ Run every gate by EXIT CODE, never by reading the last line. **Wired** says what
 | `film-naive-viewer` | Read, Bash, model claude-opus-5-5 | Watches the animatic cold and marks by timestamp every moment it got confused or stopped caring. |
 | `film-producer` | Read, Bash, Write, model claude-opus-5-5 | Writes the brief before any plan exists: one proposition in one sentence, who the viewer is, the payoff frame, mandatories, target runtime, and the source sheet with a quote for every claim. |
 | `film-timing-editor` | Read, Bash, Write, model claude-opus-5-5 | Owns the voice track, word timestamps, shot lengths, cut points and music edits, and runs the measured checks. |
-| `velocity-post` | Read, Bash, Write, Edit, Glob, Grep, WebFetch, WebSearch, model claude-opus-5-5 | Makes ONE Texas velocity post end to end, from its facts to an approved film, hero art, pin and every platform's copy. |
+| `velocity-post` | Read, Bash, Write, Edit, Glob, Grep, WebFetch, WebSearch, model claude-opus-5-5 | Makes ONE Texas velocity post end to end, from its facts to an animatic, hero art and every platform's copy, then hands back for good. |
 | `velocity-reviewer` | Read, Bash, Write, model claude-opus-5-5 | Reviews one finished velocity post in a single pass, as an agent that did not draw it - the final cut (reel.mp4.review.json for the upload gate) and every scene and the hero art at full size (review.json for velocity.py approve). |
 | `velocity-room-critic` | Read, Bash, Write, WebFetch, model claude-opus-5-5 | Writes round one of a velocity film's room in one pass, as all four critic seats (naive viewer, critic A, critic B, fact checker), each note tagged with its role. |
 | `velocity-room-judge` | Read, Bash, Write, model claude-opus-5-5 | Scores a velocity film's plan each round of the room, item by item against PLAYBOOK section 8, and keeps the room's record as moderator (merges notes, ends on pass or at the round three cap, seals the plan). |
