@@ -37,10 +37,21 @@ For each `check-` line, oldest first, at most five in a run:
 - Run the checks that cover the files you touched (`python3 scripts/shared/guards_local.py --fast
   --only "<step>"`, the scripts' own self-tests), and `python3 scripts/shared/ownership_check.py`
   before you commit, committing under the lane `ownership.yaml` gives those files.
-- Mark the line shipped: `[ ]` becomes `[x]` and ` | shipped <date> <commit>` is appended. One you
-  can't fix safely stays open with ` | escalated <date>: <why>`. One that needs a `human` file, the
-  engine (`assets/js/txthree.js`) or the kit registry (`assets/js/txkit.js`) is written up in
-  `knowledge/carousel/UPGRADE_BACKLOG.md` and stays open.
+- **This routine fixes; it never parks a fix for the owner to apply** (owner, December 18th, 2026:
+  "The purpose of this automation is to find things broken and to fix them, not to create some
+  bullshit arbitrary checkpoint for me to go look at."). A fix that needs a `human` file, the engine
+  (`assets/js/txthree.js`), the kit registry (`assets/js/txkit.js`) or a line of an owner prompt is
+  made here, committed under the `human` lane (`TXDOCKET_ACTOR=human git commit ...`; this
+  branch's prefix allows it), and ships once its tests and CI pass. When the fix contradicts a line
+  of an owner prompt, find the version that keeps both the fix and the rule's intent (2026-12-18: the
+  Bluesky deck goes as the Reel, never four of nine slides), update the prompt line to match, and
+  name the change in the report. Never write a tested patch into `knowledge/carousel/patches/` in
+  place of applying it.
+- Mark the line shipped: `[ ]` becomes `[x]` and ` | shipped <date> <commit>` is appended. Only two
+  things leave a line open with ` | escalated <date>: <why>`, each said in the report with what is
+  needed: a fix that would break a gate, a test, the public record, a model setting or one of the
+  Bounds below, and a file inside `.claude/` (a protected path no unattended run can write; the
+  report names the exact edit).
 
 Push once, when the list is done, with `scripts/shared/push.sh`, open a ready pull request, and merge
 it once CI is green on its head commit, naming the check runs on that SHA, exactly as CLAUDE.md's
@@ -67,8 +78,8 @@ green on its head commit.
   call).
 - Never write the public record (`ledger/docket.json` and the record's own files) or hand-edit
   `docs/`.
-- `prompts/daily_routine.md` and this file are the owner's: a change either needs is a proposal in
-  the report.
+- `prompts/daily_routine.md` and its parts may change only by the line a shipped fix needs, named in
+  the report. This file stays as the owner wrote it: a change it needs is a proposal in the report.
 - Five fixes and one weekly pass a run at most; what is left waits for tomorrow.
 
 ## Report

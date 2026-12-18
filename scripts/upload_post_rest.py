@@ -716,6 +716,10 @@ def telegram_caption(text, link):
     import html
     lines = text.strip().split('\n')
     head = lines[0].strip()
+    # The head is bolded here, so a writer's own Markdown bold would show its asterisks (December 16th, 2026).
+    for mark in ('**', '__'):
+        if len(head) > 2 * len(mark) and head.startswith(mark) and head.endswith(mark):
+            head = head[len(mark):-len(mark)].strip()
     rest = '\n'.join(lines[1:]).strip('\n')
     caption = '<b>' + html.escape(head, quote=False) + '</b>'
     visible = len(head)

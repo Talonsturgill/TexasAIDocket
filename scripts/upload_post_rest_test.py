@@ -1317,6 +1317,15 @@ class NewPlatformTests(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=option):
                     rest.build(self.new_manifest(repo, user, routine, 'telegram', **{option: 'HTML'}))
 
+    def test_telegram_caption_never_doubles_markdown_bold(self):
+        link = 'https://texasaidocket.com/'
+        for wrapped in ('**Texas votes Thursday on who pays for the power lines**',
+                        '__Texas votes Thursday on who pays for the power lines__'):
+            caption, visible = rest.telegram_caption(wrapped + '\nMore here', link)
+            self.assertTrue(caption.startswith('<b>Texas votes Thursday on who pays for the power lines</b>\n'))
+            self.assertNotIn('*', caption)
+            self.assertNotIn('__', caption)
+
     def test_new_platforms_are_texas_only(self):
         with self.assertRaises(ValueError):
             rest.read('pinterest-boards', {'profile': 'another_brand'}, self.sender())

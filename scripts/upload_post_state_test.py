@@ -107,11 +107,16 @@ class StateTests(unittest.TestCase):
     def race(self, same, initialized):
         if initialized: self.a.initialize()
         barrier = threading.Barrier(2)
-        for store in (self.a, self.b):
+        pushing = threading.Lock()   # both snapshots are taken before either push; the pushes then queue,
+        for store in (self.a, self.b):   # so the second meets a real non-fast-forward, never a local ref lock
             original = store._append
-            def sync(parent, value, original=original):
-                barrier.wait(timeout=10)
-                return original(parent, value)
+            first = []
+            def sync(parent, value, original=original, first=first):
+                if not first:      # both first pushes start from the same snapshot; a CAS retry goes alone
+                    first.append(1)
+                    barrier.wait(timeout=10)
+                with pushing:
+                    return original(parent, value)
             store._append = sync
         def run(store, ident):
             try: return store.claim(ident, 'a' * 64)
@@ -119,20 +124,39 @@ class StateTests(unittest.TestCase):
         with concurrent.futures.ThreadPoolExecutor(2) as pool:
             futures = [pool.submit(run, self.a, identity()), pool.submit(run, self.b, identity(0 if same else 1))]
             results = [f.result() for f in futures]
-        self.assertEqual(sum(r is not None for r in results), 1)
-        self.assertEqual(len(self.a.records()), 1)
+        # The same delivery has exactly one winner. Different deliveries both land: the loser of the
+        # CAS race retries on the advanced branch (December 16th, 2026, three refused uploads).
+        self.assertEqual(sum(r is not None for r in results), 1 if same else 2)
+        self.assertEqual(len(self.a.records()), 1 if same else 2)
         return results
 
     def test_same_delivery_initial_creation_race(self): self.race(True, False)
     def test_different_delivery_initial_creation_race(self): self.race(False, False)
     def test_existing_branch_cas_race(self): self.race(True, True)
+    def test_different_delivery_existing_branch_race_both_land(self): self.race(False, True)
 
-    def test_different_destination_contention_can_be_resumed_if_absent(self):
-        results = self.race(False, True)
-        absent = identity(0 if results[0] is None else 1)
-        new = LocalState(self.work, REPO)
-        new.claim(absent, 'b' * 64)
-        self.assertEqual(len(new.records()), 2)
+    def test_claim_conflict_without_remote_advance_is_not_retried(self):
+        self.a.initialize()
+        calls = []
+        def conflict(parent, value):
+            calls.append(1)
+            raise state.StateConflict('simulated conflict without observed advance')
+        with patch.object(self.a, '_append', side_effect=conflict):
+            with self.assertRaises(state.StateBlocked):
+                self.a.claim(identity(), 'a' * 64)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(self.b.records(), [])
+
+    def test_claim_conflict_never_takes_over_a_rival_claim(self):
+        self.a.initialize()
+        original = self.a._append
+        def rival(parent, value):
+            self.b.claim(identity(), 'b' * 64)
+            raise state.StateConflict('rival claimed the same delivery first')
+        with patch.object(self.a, '_append', side_effect=rival):
+            with self.assertRaises(state.StateBlocked):
+                self.a.claim(identity(), 'a' * 64)
+        self.assertEqual(self.b.lookup(identity())['fingerprint'], 'b' * 64)
 
     def test_receipt_cas_retries_merge_other_destination(self):
         claim = self.a.claim(identity(), 'a' * 64)

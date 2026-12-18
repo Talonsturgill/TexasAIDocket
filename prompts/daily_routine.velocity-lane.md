@@ -291,9 +291,10 @@ what its summary still lists as owed. One upload per platform, each with the pos
 ID and segment 0, through `scripts/upload_post_rest.py` exactly as the daily edition's (dry run, then
 upload, durable claims, receipts, reconciliation):
 - video `reel.mp4` to LinkedIn, Instagram (Reel), TikTok and YouTube (with `youtube_title` and
-  `youtube_description`, the reel JSON's `music.credit` in the description when it has one), and
-  `reel_facebook.mp4`, the Reel itself with its music and sidecar, to Facebook (Reel), crediting the
-  music only when `music.credit` is non-empty;
+  `youtube_description`), and `reel_facebook.mp4`, the Reel itself with its music and sidecar, to
+  Facebook (Reel). The reel JSON's `music.credit`, when it has one, goes at the foot of every video
+  caption (the YouTube description, and the Instagram, LinkedIn, TikTok and Facebook captions), since
+  the same CC BY track plays on all of them (2026-12-18, velocity-2026-12-17-1 credited it on two of five);
 - Telegram first (owner, December 6th, 2026): submit the Telegram post before every other platform
   of the post (the plan's `submit_order`); the helper gives it that part of the day's earliest slot;
 - the hero art to Telegram, X and Bluesky;

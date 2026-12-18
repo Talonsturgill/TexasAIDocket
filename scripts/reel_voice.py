@@ -100,9 +100,25 @@ class VoiceUnavailable(RuntimeError):
 
 # ---------------------------------------------------------------- the words
 
+# A period after a title or abbreviation never ends a sentence: no. 102's deck Reel stopped slide 8 at
+# "state Rep." because the split took "Rep. John Bucy" for two sentences (December 16th, 2026).
+ABBREVIATIONS = ("Rep", "Reps", "Sen", "Sens", "Gov", "Lt", "Dr", "Mr", "Mrs", "Ms", "St", "Jr", "Sr",
+                 "Co", "Corp", "Inc", "Ltd", "Mt", "Ft", "No", "Gen", "Col", "Capt", "Prof", "vs", "U.S",
+                 "U.K", "D.C")
+_NO_BREAK = re.compile(r"(?:^|(?<=[\s(\"“]))(?:" + "|".join(re.escape(a) for a in ABBREVIATIONS) + r")\.$")
+
+
 def sentences(text: str) -> list[str]:
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"“$])", (text or "").strip())
-    return [p.strip() for p in parts if p.strip()]
+    out: list[str] = []
+    for p in (q.strip() for q in parts):
+        if not p:
+            continue
+        if out and _NO_BREAK.search(out[-1]):
+            out[-1] = f"{out[-1]} {p}"
+        else:
+            out.append(p)
+    return out
 
 
 def house_style(text: str) -> str:
@@ -517,6 +533,12 @@ def self_test() -> int:
           and "two and a half words" not in PREAMBLE)
     check("the spoken text sits inside the fence, direction outside it",
           prompt_for("Hello.").split(FENCE_OPEN)[1].strip().startswith("Hello."))
+    rep = "One from Austin-Round Rock state Rep. John Bucy said the U.S. Department wants it. It passed."
+    check("a title or abbreviation never ends a sentence (no. 102, slide 8)",
+          sentences(rep) == ["One from Austin-Round Rock state Rep. John Bucy said the U.S. Department wants it.",
+                             "It passed."])
+    check("Sen., Gov., Dr. and Inc. hold too, and a real stop still splits",
+          len(sentences("Sen. Cruz met Gov. Abbott. Dr. Lee of Acme Inc. Spoke later.")) == 2)
     check("word accuracy is exact for an exact read", accuracy("The car reported it.", "the car reported it") == 1.0)
     check("a figure read as words matches the script's numerals and the transcript's",
           accuracy("ERCOT cut eighteen projects, two hundred thirty four passed.", "ERCOT cut 18 projects, 234 passed.") == 1.0)

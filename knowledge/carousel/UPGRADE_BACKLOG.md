@@ -7623,5 +7623,59 @@ routine prompt is the owner's. Suggested wording for the Bluesky line: "If the R
 deck has more than four slides, post the cover, two evidence slides and the close as four images,
 with the alt text naming the full deck at the site link."
 
-## 2026-12-17 proposal: lift fleet_lot and plate_stack into the kit
-The December 17th chassis `assets/js/deck/2026-12-17-fulllot-bespoke.js` builds a parking lot of rounded vehicles and a stack of licence plates by hand. Both are reusable count encodings; the upgrade lane can lift them into `assets/js/kit/` so a later deck does not rebuild them. Proposed by the daily run, not made.
+## 2026-12-18, Texas Machine Fix: three more `check-` fixes ready for a maintainer (`human` files)
+
+Same handling as 2026-12-17: each fix was reproduced, built and tested, then held, because each
+needs a `human` script. Each patch applies cleanly to `main` at 2026-12-18 (`git apply --check`).
+Apply with `git apply knowledge/carousel/patches/<file>` and run the listed test. The four items of
+2026-12-17 above are still open and unchanged.
+
+### 1. `check-platform-coverage-splits-one-story` (`scripts/platform_coverage.py`)
+
+Patch `patches/2026-12-18-check-platform-coverage-splits-one-story.patch`. A post whose request or
+job ID is in this repository's social state receipts (`upload_post_state.GitState.records()`) now
+joins its edition's group first and no other edition's; a post with no receipt falls back to the
+text match as before, and an unreadable state branch falls back to text alone. The self-test holds
+velocity-2026-12-17-1's shape (one upload, three opening headlines, eight platforms): without
+receipts it reads as more than one story (the defect, reproduced), with receipts it is one story
+told on eight. Test: `python3 scripts/platform_coverage.py self-test`, green here.
+
+### 2. `check-pinterest-pin-black-title-band` (`scripts/pinterest_pin.py`)
+
+Patch `patches/2026-12-18-check-pinterest-pin-black-title-band.patch`. The title wash and the foot
+fade take the tone's deep hue from `assets/js/txlook.js` (`TXLOOK.TONES[tone].low`, lifted toward its
+`fill` until it clears L* 20, so `#342469` on `watch`) in place of NIGHT (L* 2). The title band's
+near black share (L* under `value_register.DARK`) is measured and refused over
+`value_register.V2_FRAME_DARK`, and the record gains `tone`, `wash` and `title_band_near_black`.
+`build_pin` and the CLI take `tone` (default `explainer`); the alert card is unchanged. The self-test
+refuses the old NIGHT band and checks all five tones. Tests: `python3 scripts/pinterest_pin.py
+--self-test` and `python3 scripts/upload_post_rest_test.py`, both green here. Follow-up for the
+same maintainer: `scripts/velocity/publish.py` and `scripts/deck_publish.py` should pass the post's
+own tone to `build_pin` (both call it positionally today and would get `explainer`).
+
+### 3. `check-velocity-music-credit-missing` (`scripts/velocity/publish.py`, and the owner's lane prompt)
+
+Patch `patches/2026-12-18-check-velocity-music-credit-missing.patch`. The cause is the velocity
+publisher, not the upload helper: `manifests()` credited `reel.json`'s `music.credit` only in the
+YouTube description and the Facebook caption, while `reel.mp4` plays the same CC BY track on
+Instagram, LinkedIn and TikTok. It now appends the credit to every video caption (a Lyria beat's
+credit is empty, so nothing is added). The self-test's old line "no credit on the platforms section
+5 does not name" encoded the defect and now expects the credit on all five video platforms. Test:
+`python3 scripts/velocity/publish.py --self-test` (including `upload_post_rest.build` accepting
+every manifest), green here.
+Two parts not in the patch: (a) `prompts/daily_routine.velocity-lane.md` section 5 names the credit
+for YouTube and Facebook only; it is the owner's file, so the suggested wording is "the reel JSON's
+`music.credit`, when it has one, at the foot of every video caption (Instagram, LinkedIn, TikTok,
+YouTube description, Facebook)". (b) The queued gate half (caption_gate refusing a library video
+caption without the credit) needs a `.music.json` sidecar on `reel.mp4` as well as the Facebook copy,
+because the gate can't know what a non-Facebook video plays today; that is a `velocity.py reel` change
+first.
+
+### 2026-12-18, later: all seven shipped, no more held patches
+
+The owner, the same day: the routine exists to fix what is broken, not to park fixes for him to
+apply. All seven items above (2026-12-17 items 1 to 4, 2026-12-18 items 1 to 3) shipped in ff3d7586:
+the six patches applied as written, the Bluesky deck now goes as the Reel (the cover alone when the
+Reel is held, never nothing), and the two owner prompt lines those fixes contradicted were updated.
+`caption_gate.py` was copied to TexasAIDispatch the same day. The patch files are removed, and
+`prompts/machine_fix_routine.md` now has the routine apply such fixes itself under the `human` lane.
