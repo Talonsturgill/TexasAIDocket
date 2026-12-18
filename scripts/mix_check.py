@@ -46,6 +46,12 @@ PEAK_MAX = -1.0
 VMR_MEDIAN_MIN = 15.0
 VMR_P10_MIN = 13.0
 BETWEEN_MIN = 6.0
+# Velocity Reels (T, December 18th, 2026, evening: the music "just as loud as the voice"): the mixer holds
+# the bed 22 to 26 LU under speech and 18 dB under the voice in the gaps, so a velocity file is refused
+# under these, read from the finished file.
+VELOCITY_VMR_MEDIAN_MIN = 21.0
+VELOCITY_VMR_P10_MIN = 19.0
+VELOCITY_BETWEEN_MIN = 15.0
 VOICED_WITHIN = 8.0     # a 3 s window is voiced when the voice's short-term loudness is this near its own level
 QUIET_UNDER = 25.0      # a 0.4 s moment is a pause when the voice's momentary loudness is this far under it
 
@@ -126,8 +132,10 @@ def fitted(final: np.ndarray, stems: dict[str, np.ndarray]) -> dict[str, float]:
     return {k: float(max(c, 0.0)) for k, c in zip(keys, coef)}
 
 
-def measure(video: Path, target: float = LUFS_DEFAULT, music: bool = True) -> dict:
-    """{"measures", "problems"} for the finished file."""
+def measure(video: Path, target: float = LUFS_DEFAULT, music: bool = True, style: str | None = None) -> dict:
+    """{"measures", "problems"} for the finished file. `style` "velocity" holds it to the velocity mix."""
+    med_min, p10_min, between_min = ((VELOCITY_VMR_MEDIAN_MIN, VELOCITY_VMR_P10_MIN, VELOCITY_BETWEEN_MIN)
+                                     if style == "velocity" else (VMR_MEDIAN_MIN, VMR_P10_MIN, BETWEEN_MIN))
     video = Path(video)
     problems: list[str] = []
     with tempfile.TemporaryDirectory(prefix="mix_check_") as td:
@@ -186,22 +194,22 @@ def measure(video: Path, target: float = LUFS_DEFAULT, music: bool = True) -> di
         if len(vmr):
             med, p10 = float(np.median(vmr)), float(np.percentile(vmr, 10))
             m.update(voice_over_music_median_lu=round(med, 1), voice_over_music_p10_lu=round(p10, 1))
-            if med < VMR_MEDIAN_MIN or p10 < VMR_P10_MIN:
+            if med < med_min or p10 < p10_min:
                 worst = float(v["t"][:k][voiced][int(np.argmin(vmr))])
                 problems.append(f"voice_on_top: while the voice speaks it clears the music by {med:.1f} LU at the "
-                                f"median and {p10:.1f} LU in the worst tenth (needs {VMR_MEDIAN_MIN:.0f} and "
-                                f"{VMR_P10_MIN:.0f}), worst at {worst:.1f} s")
+                                f"median and {p10:.1f} LU in the worst tenth (needs {med_min:.0f} and "
+                                f"{p10_min:.0f}), worst at {worst:.1f} s")
         if len(between):
             low = float(np.percentile(between, 5))
             m["pause_music_under_voice_lu"] = round(low, 1)
-            if low < BETWEEN_MIN:
+            if low < between_min:
                 problems.append(f"pauses_stay_under: between lines the music comes up to {low:.1f} LU under the "
-                                f"voice's level (it stays {BETWEEN_MIN:.0f} LU or more under)")
+                                f"voice's level (it stays {between_min:.0f} LU or more under)")
     return {"measures": m, "problems": problems}
 
 
-def check(video: Path, target: float = LUFS_DEFAULT, music: bool = True) -> list[str]:
-    return measure(video, target, music)["problems"]
+def check(video: Path, target: float = LUFS_DEFAULT, music: bool = True, style: str | None = None) -> list[str]:
+    return measure(video, target, music, style)["problems"]
 
 
 # ---------------------------------------------------------------- self-test
@@ -275,6 +283,12 @@ def self_test() -> int:
         ok("the house mix (20 dB under speech, 10 between, -16 LUFS) passes", not new["problems"], new)
         ok("the fitted stems read the voice near its level in the finished file",
            new["measures"].get("voice_over_music_median_lu", 0) >= VMR_MEDIAN_MIN, new["measures"])
+        vel_old = measure(tmp / "new.mp4", style="velocity")
+        ok("a velocity file at the house mix (music about 18 LU under speech, 10 dB under in the gaps) is refused",
+           any(p.startswith("voice_on_top") for p in vel_old["problems"])
+           and any(p.startswith("pauses_stay_under") for p in vel_old["problems"]), vel_old)
+        vel = measure(_make(tmp, "vel", rng, 25.0, 19.0, -16.0), style="velocity")
+        ok("the velocity mix (25 dB under speech, 19 between, -16 LUFS) passes", not vel["problems"], vel)
         hot = measure(_make(tmp, "hot", rng, 20.0, 10.0, -12.0))
         ok("a good balance mastered hot is still refused for loudness",
            any("too loud" in p for p in hot["problems"]), hot)
@@ -293,13 +307,14 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("video", nargs="?")
     ap.add_argument("--lufs", type=float, default=LUFS_DEFAULT)
+    ap.add_argument("--style", choices=["velocity"], default=None)
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if a.self_test:
         return self_test()
     if not a.video:
         ap.error("give a video or --self-test")
-    res = measure(Path(a.video), a.lufs)
+    res = measure(Path(a.video), a.lufs, style=a.style)
     print(json.dumps(res, indent=1))
     return 1 if res["problems"] else 0
 

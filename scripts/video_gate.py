@@ -481,7 +481,7 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
         if declared is not None and kind != "pinterest":
             sys.path.insert(0, str(Path(__file__).resolve().parent))
             import mix_check
-            heard = mix_check.measure(video, target)
+            heard = mix_check.measure(video, target, style=(m or {}).get("mix_style"))
             facts["finished_mix"] = heard["measures"]
             for why in heard["problems"]:
                 if not why.startswith("loudness"):

@@ -204,6 +204,16 @@ BETWEEN_CEILING_DB = -8.0    # nor lets it come up nearer the voice than this be
 # A peaking cut in the music where speech is intelligible, faded in by the duck curve while the voice
 # speaks: (centre Hz, width in octaves, gain dB).
 SPEECH_CARVE = ((1000.0, 1.5, -3.0), (2800.0, 1.5, -6.0))
+# Velocity Reels only (T, December 18th, 2026, evening): "it feels like the music is just as loud as the
+# voice... it literally hurts my ears trying to listen to the voice". The house mix above left a dense
+# beat 16 to 20 LU under speech and let it rise to 10 dB under the voice in every gap, which on a phone
+# read as the music meeting the voice. A velocity bed now sits 22 to 26 LU under speech (hold_a3 holds
+# every voiced 3 s window there) and comes up only to 18 dB under the voice between lines and on the tail.
+# A work order may push it lower, never higher. scripts/mix_check.py refuses a velocity file under
+# VELOCITY_VMR_MEDIAN_MIN / VELOCITY_VMR_P10_MIN / VELOCITY_BETWEEN_MIN, read from the finished file.
+VELOCITY_DUCK_DB = -24.0
+VELOCITY_BETWEEN_DB = -18.0
+VELOCITY_A3_LU = (22.0, 26.0)
 
 # Layout, in frame pixels. Instagram and Facebook draw their own chrome over the top ~200 px, the
 # bottom ~450 px and down the right edge, so every word sits between y 230 and 700 and x 70 and
@@ -1087,12 +1097,12 @@ def a3_windows(voice: np.ndarray, music: np.ndarray, act: np.ndarray, rate: int,
 
 
 def hold_a3(voice: np.ndarray, music: np.ndarray, gain: np.ndarray, act: np.ndarray, rate: int,
-            tmp: Path, rounds: int = 8) -> tuple[np.ndarray, dict]:
+            tmp: Path, rounds: int = 8, target: tuple[float, float] = A3_TARGET_LU) -> tuple[np.ndarray, dict]:
     """Move the music's gain under speech until every voiced 3 s window sits 16 to 20 LU under the
     voice (A3), measured with ebur128 as the judge does. December 11th, 2026: one fixed duck under a bed
     whose own loudness swings about 7 LU left windows at 7.2 to 8.8 LU (a hard fail) on two films and
     up to 36 LU (the music buried) on the third."""
-    lo_t, hi_t = A3_TARGET_LU
+    lo_t, hi_t = target
     mid = (lo_t + hi_t) / 2
     fps = 10
     wins = []
@@ -1189,6 +1199,9 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
         raise SystemExit("deck_reel: the music bed was not rendered at 48 kHz")
     duck_db = min(float(duck_db), DUCK_CEILING_DB)
     between_db = min(float(between_db), BETWEEN_CEILING_DB)
+    if adaptive:    # the velocity mix: the bed well under the voice, never only near it
+        duck_db = min(duck_db, VELOCITY_DUCK_DB)
+        between_db = min(between_db, VELOCITY_BETWEEN_DB)
     n = min(len(music), len(voice))
     music, voice = music[:n], voice[:n]
     v_lufs = lufs_of(voice, rate, tmp)
@@ -1203,7 +1216,7 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     gain = 10 ** ((v_lufs - m_lufs + rel_db) / 20)
     a3 = {}
     if adaptive:
-        gain, a3 = hold_a3(voice, music, gain, voice_activity(voice, rate), rate, tmp)
+        gain, a3 = hold_a3(voice, music, gain, voice_activity(voice, rate), rate, tmp, target=VELOCITY_A3_LU)
     # Never louder than between_db under the voice's own level, whatever hold_a3 did.
     gain = np.minimum(gain, 10 ** ((v_lufs - m_lufs + between_db) / 20))
     fx = np.zeros(n)
@@ -2470,6 +2483,7 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
     manifest = render_manifest(lane, spoken, voice_spans, stems, pages,
                                rows if typeset and style != "velocity" else None, facts, room_plan, starts)
     manifest["sfx_cues"] = [c["at"] for c in cues]
+    manifest["mix_style"] = style     # scripts/video_gate.py reads it to hold a velocity file to the velocity mix
     manifest["sfx"] = cues
     for dest, kind in ((out, "main"), (facebook_out, "main"), (pinterest_out, "pinterest")):
         if dest and Path(dest).is_file():
