@@ -760,20 +760,159 @@ def join_plan(x: np.ndarray, rate: int, seconds: float, p: dict, outro: float, n
     return {"outro": outro, "body": body, "cut": cut, "factor": factor, "loops": loops, "miss": miss(cut)}
 
 
+# ---------------------------------------------------------------- the velocity edit: on the beat, the drop on the payoff
+# December 18th, 2026. T turned down a paid library ("I'm not paying $35 a month"), so the free tracks have
+# to earn the sound with the edit. A velocity bed now opens on a beat of the track itself (a 12 ms declick,
+# never a fade up), and when the track has a drop (two bars from a downbeat that come in well over the two
+# bars before them, with the kick rising too) the bed starts where that drop hits in the pause before the
+# payoff, just ahead of its first word, so the payoff lands on it. The duck under the voice and the track's
+# own ending (A9) are unchanged. A track with no drop, or a drop that cannot land there, keeps the plan
+# it had, opened on its beat.
+DROP_RISE_DB = 4.0          # the two bars from the drop sit at least this far over the two bars before it
+DROP_LOW_RISE_DB = 3.0      # and the kick and bass under 200 Hz rise at least this much with it
+DROP_FULL_DB = 6.0          # and the drop's two bars are within this of the track's loud level
+DROP_AHEAD_S = 0.3          # the drop hits this long before the payoff's first word, in the clear
+OPEN_DECLICK_S = 0.012      # a bed that opens on a beat starts at full level after this declick
+
+
+def low_power(y: np.ndarray, max_hz: float = 200.0) -> np.ndarray:
+    """Power under `max_hz` per 10 ms frame (the kick and the bass), on the same frames as frame_levels."""
+    n_fft = 512
+    top = max(2, int(max_hz * n_fft / ANALYSIS_RATE) + 1)
+    n = len(y) // ANALYSIS_HOP
+    out = np.zeros(n)
+    if len(y) < n_fft:
+        return out
+    win = np.hanning(n_fft).astype(np.float32)
+    yp = np.concatenate([np.asarray(y, dtype=np.float32), np.zeros(n_fft, dtype=np.float32)])
+    for a in range(0, n, 2048):
+        idx = (np.arange(a, min(n, a + 2048)) * ANALYSIS_HOP)[:, None] + np.arange(n_fft)[None, :]
+        out[a:a + len(idx)] = (np.abs(np.fft.rfft(yp[idx] * win, axis=1)[:, :top]) ** 2).sum(axis=1)
+    return out
+
+
+def find_drop(y: np.ndarray, grid: dict | None, lead: float, until: float, loud: float | None,
+              env: np.ndarray | None = None) -> dict | None:
+    """The track's strongest drop on a downbeat between `lead` + 2 bars and `until`, or None."""
+    if not grid or loud is None:
+        return None
+    fps = ANALYSIS_RATE / ANALYSIS_HOP
+    power = 10 ** (frame_levels(y) / 10)
+    low = low_power(y)
+    bar = grid["bar_s"]
+    best = None
+    for d in downbeats(grid, until):
+        if d < lead + 2 * bar:
+            continue
+        a, b, c = int(round((d - 2 * bar) * fps)), int(round(d * fps)), int(round((d + 2 * bar) * fps))
+        if c > min(len(power), len(low)):
+            break
+        before, after = float(power[a:b].mean()), float(power[b:c].mean())
+        rise = 10 * math.log10((after + 1e-12) / (before + 1e-12))
+        kick = 10 * math.log10((float(low[b:c].mean()) + 1e-12) / (float(low[a:b].mean()) + 1e-12))
+        full = 10 * math.log10(after + 1e-12) >= loud - DROP_FULL_DB
+        if rise >= DROP_RISE_DB and kick >= DROP_LOW_RISE_DB and full:
+            score = rise + kick
+            if best is None or score > best["score"]:
+                at = snap_to_onset(env, float(d)) if env is not None else float(d)
+                best = {"drop_s": round(at, 3), "rise_db": round(rise, 1), "low_rise_db": round(kick, 1),
+                        "score": score}
+    return best
+
+
+def beat_lines(grid: dict, a: float, b: float) -> np.ndarray:
+    first = grid["downbeat_s"] % grid["beat_s"]
+    k0 = max(0, int(math.ceil((a - first) / grid["beat_s"] - 1e-6)))
+    k1 = int(math.floor((b - first) / grid["beat_s"] + 1e-6))
+    return first + grid["beat_s"] * np.arange(k0, k1 + 1)
+
+
+def opens_loud(levels: np.ndarray, at: float, loud: float | None) -> bool:
+    """The bed's first second at `at` is within LOUD_LEAD_DB of the track's loud level (A2)."""
+    if loud is None:
+        return True
+    a = int(at * 100)
+    seg = levels[a:a + 100]
+    return bool(len(seg)) and 10 * np.log10(np.mean(10 ** (seg / 10)) + 1e-12) >= loud - LOUD_LEAD_DB
+
+
+def pick_join(plans: list[dict]) -> int:
+    return min(range(len(plans)), key=lambda i: (plans[i]["miss"][0] > 0, plans[i]["miss"][0], i))
+
+
+def fit_drop(x: np.ndarray, rate: int, seconds: float, p: dict, drop: dict, window: tuple,
+             levels: np.ndarray, n_xf: int) -> tuple[dict, dict, float] | None:
+    """The plan whose bed starts on a beat so the drop lands inside `window` (lo, target, hi, Reel
+    seconds) and before the join into the outro, or None. The body's tempo nudge (join_plan) moves the
+    drop too, so the start is chosen again with the nudge known, at most three times."""
+    lo, target, hi = window
+    grid, d = p["grid"], drop["drop_s"]
+    factor = 1.0
+    for _ in range(3):
+        want = d - target * factor
+        cands = [float(c) for c in beat_lines(grid, want - 1.5 * grid["beat_s"], want + 1.5 * grid["beat_s"])
+                 if c >= p["lead_s"] - 1e-6 and c < d - 1.0 and opens_loud(levels, c, p["loud_db"])]
+        if not cands:
+            return None
+        start = min(cands, key=lambda c: abs((d - c) / factor - target))
+        start = min(snap_to_onset(p["env"], start), d - 1.0)
+        q = dict(p, lead_s=round(start, 3))
+        land = (d - start) / factor
+        q["outros"] = [o for o in p["outros"] if o > d + 0.5
+                       and p["hit_at_s"] - (p["hit_s"] - o) >= land + 0.5 * grid["bar_s"]]
+        if not q["outros"]:
+            return None
+        plans = [join_plan(x, rate, seconds, q, o, n_xf) for o in q["outros"]]
+        jp = plans[pick_join(plans)]
+        land = (d - start) / jp["factor"]
+        if lo <= land <= hi and d - start < jp["cut"] and jp["miss"][0] == 0:
+            return q, jp, land
+        factor = jp["factor"]
+    return None
+
+
 def bed_with_ending(src: Path, seconds: float, tmp: Path, rate: int = 48000, bpm_hint: float | None = None,
-                    fade_in: float = 0.0) -> tuple[np.ndarray, dict]:
+                    fade_in: float = 0.0, on_beat: bool = False,
+                    drop_window: tuple | None = None) -> tuple[np.ndarray, dict]:
     """The bed for a Reel `seconds` long: the file from its first sound, joined at a bar line into its
     real outro so the final hit lands in the last 2 s and the bed's last seconds are the file's own
     ending (A9). A file shorter than the Reel loops its body on bar lines before the outro."""
     x = decode_audio(src, rate)
     p = plan_bed(x, rate, seconds, bpm_hint)
-    grid, lead = p["grid"], p["lead_s"]
+    grid = p["grid"]
     xf = SPLICE_XFADE_S if grid else SPLICE_XFADE_FREE_S
     n_xf = int(round(xf * rate))
-    # The longest outro that lands the hit in the last 2 s; a short Reel may need a shorter one.
-    plans = [join_plan(x, rate, seconds, p, o, n_xf) for o in p["outros"]]
-    j = min(range(len(plans)), key=lambda i: (plans[i]["miss"][0] > 0, plans[i]["miss"][0], i))
-    jp = plans[j]
+    jp, drop_facts, opened_on_beat = None, None, False
+    if (on_beat or drop_window) and grid:
+        y = analysis_mono(x, rate)
+        levels = frame_levels(y)
+        if drop_window:
+            drop = find_drop(y, grid, p["lead_s"], p["hit_s"] - 2 * grid["bar_s"], p["loud_db"], p["env"])
+            fit = fit_drop(x, rate, seconds, p, drop, drop_window, levels, n_xf) if drop else None
+            if fit:
+                p, jp, land = fit
+                opened_on_beat = True
+                drop_facts = {"source_s": drop["drop_s"], "rise_db": drop["rise_db"],
+                              "low_rise_db": drop["low_rise_db"], "lands_at_s": round(land, 3),
+                              "window_s": [round(v, 3) for v in drop_window]}
+            else:
+                drop_facts = {"lands_at_s": None, "why": "the track has no drop" if not drop
+                              else "the drop cannot land in the payoff pause"}
+        if not opened_on_beat:
+            # Open on the track's own beat: the first beat at or after the planned start, on its hit.
+            beats = beat_lines(grid, p["lead_s"] - 0.03, p["lead_s"] + grid["beat_s"] + 0.03)
+            if len(beats):
+                start = max(p["lead_s"], snap_to_onset(p["env"], beats[0]))
+                p = dict(p, lead_s=round(start, 3), outros=[o for o in p["outros"] if o >= start + 1.0]
+                         or p["outros"])
+                opened_on_beat = True
+    lead = p["lead_s"]
+    if jp is None:
+        # The longest outro that lands the hit in the last 2 s; a short Reel may need a shorter one.
+        plans = [join_plan(x, rate, seconds, p, o, n_xf) for o in p["outros"]]
+        jp = plans[pick_join(plans)]
+    if opened_on_beat and fade_in > 0:
+        fade_in = min(fade_in, OPEN_DECLICK_S)
     outro, body, cut, factor, loops = jp["outro"], jp["body"], jp["cut"], jp["factor"], jp["loops"]
     join_at = cut / factor                          # the Reel's second where the outro's downbeat plays
     head = stretch(body[:int(round(cut * rate))], rate, factor, int(round(join_at * rate)), tmp)
@@ -798,12 +937,13 @@ def bed_with_ending(src: Path, seconds: float, tmp: Path, rate: int = 48000, bpm
                       if grid else None),
              # real: the final hit in the last 2 s. early: a Reel too short to stretch to it, so the
              # ending plays out whole a little before the cut. Never late, where the hit would be lost.
-             "ending": "real" if seconds - 2.0 <= hit_at <= seconds else "early" if hit_at < seconds else "late"}
+             "ending": "real" if seconds - 2.0 <= hit_at <= seconds else "early" if hit_at < seconds else "late",
+             "opens_on_beat": opened_on_beat, "fade_in_s": round(fade_in, 3), "drop": drop_facts}
     return bed, facts
 
 
 def groove_fixture(path: Path, body: float = 30.0, bpm: float = 120.0, lead: float = 0.6, ring: float = 2.0,
-                   rate: int = 48000) -> dict:
+                   rate: int = 48000, drop: float | None = None) -> dict:
     """A test track with a real ending: `lead` s of silence, a steady groove (an accented kick on each
     downbeat, a kick on every beat, hats between, a held chord) for `body` s, then a final hit on a
     downbeat that rings out over `ring` s. Seeded, so every self-test hears the same file."""
@@ -822,8 +962,14 @@ def groove_fixture(path: Path, body: float = 30.0, bpm: float = 120.0, lead: flo
     hat = rng.standard_normal(int(0.03 * rate)) * np.exp(-np.arange(int(0.03 * rate)) / rate * 120) * 0.12
     k = 0
     while k * beat < body - 1e-6:
-        add(lead + k * beat, kick * (0.9 if k % 4 == 0 else 0.5))
+        # With `drop` (seconds into the body, on a downbeat) the bars before it carry a light kick under
+        # the hats and the chord, and the drop brings in the full kick and a bass: a build and its drop.
+        soft = drop is not None and k * beat < drop - 1e-6
+        add(lead + k * beat, kick * (0.9 if k % 4 == 0 else 0.5) * (0.4 if soft else 1.0))
         add(lead + k * beat + beat / 2, hat)
+        if drop is not None and not soft:
+            bt = np.arange(int(beat * rate)) / rate
+            add(lead + k * beat, np.sin(2 * np.pi * 55.0 * bt) * np.exp(-bt * 3) * 0.35)
         k += 1
     held = np.arange(int(body * rate)) / rate
     chord = sum(np.sin(2 * np.pi * f * held) for f in (220.0, 277.2, 329.6)) * 0.04
@@ -835,17 +981,18 @@ def groove_fixture(path: Path, body: float = 30.0, bpm: float = 120.0, lead: flo
     add(final, kick)
     x = np.stack([x, x], axis=1) * 0.8
     write_wav(path, x, rate)
-    return {"lead_s": lead, "hit_s": final, "end_s": final + ring, "bar_s": 4 * beat}
+    return {"lead_s": lead, "hit_s": final, "end_s": final + ring, "bar_s": 4 * beat, "beat_s": beat,
+            "drop_s": None if drop is None else lead + drop}
 
 
 def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float = 0.15,
-                 bpm_hint: float | None = None) -> dict:
+                 bpm_hint: float | None = None, on_beat: bool = False, drop_window: tuple | None = None) -> dict:
     """Render the bed for the Reel from the music file's first sound, so the music is in at frame 0
     (H2, A2), and ending on the file's own ending, joined into its outro on a bar line (A9).
     Returns the bed's facts: the seconds of leading silence cut, where the join and the final hit land."""
     raw = tmp / "music_raw.wav"
     # A fade in of 0 starts the bed at full level on frame 0 (a sound work order asks for it).
-    bed, facts = bed_with_ending(Path(src), seconds, tmp, 48000, bpm_hint, fade_in)
+    bed, facts = bed_with_ending(Path(src), seconds, tmp, 48000, bpm_hint, fade_in, on_beat, drop_window)
     write_wav(raw, bed.astype(np.float64), 48000)
     gain = LUFS - integrated_lufs(raw)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
@@ -1138,6 +1285,22 @@ def read_pace(v: dict, starts: list[float]) -> float | None:
         return None
     span = said[-1][1] - said[0][0]
     return round(sum(n for *_, n in said) / span * 60, 1) if span > 0 else None
+
+
+def payoff_window(v: dict, starts: list[float]) -> tuple | None:
+    """Where a velocity bed's drop may land: inside the pause before the payoff line, from just after
+    the line before it ends to just after the payoff's first word, aiming DROP_AHEAD_S ahead of it."""
+    takes = v.get("takes") or []
+    n = min(len(takes), len(starts))
+    if n < 2 or not len(takes[n - 1]) or not len(takes[n - 2]):
+        return None
+    rate = reel_voice.RATE
+    payoff = starts[n - 1] + line_lead(n - 1)
+    before_ends = starts[n - 2] + line_lead(n - 2) + len(takes[n - 2]) / rate
+    lo, hi = max(before_ends + 0.1, payoff - 0.9), payoff + 0.05
+    if lo >= hi:
+        return None
+    return (lo, min(max(lo, payoff - DROP_AHEAD_S), hi), hi)
 
 
 def voice_track(v: dict, starts: list[float], seconds: float) -> np.ndarray:
@@ -2124,7 +2287,9 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
         audio = tmp / "music.m4a"
         bed_src = Path(beat["file"]) if beat else REPO / track["file"] if track else music
         bed_facts = render_audio(bed_src, seconds, audio, tmp, fade_in,
-                                 bpm_from_prompt(beat.get("prompt")) if beat else None)
+                                 bpm_from_prompt(beat.get("prompt")) if beat else None,
+                                 on_beat=(style == "velocity"),
+                                 drop_window=payoff_window(spoken, starts) if (style == "velocity" and spoken) else None)
         music_lead = bed_facts["lead_s"]
         audio_p = None
         mix_facts = {}
@@ -2451,6 +2616,32 @@ def selftest() -> int:
               sf["loops"] >= 1 and 18.0 <= sf["hit_at_s"] <= 20.0 and abs(sf["source_hit_s"] - short["hit_s"]) < 0.03)
         check("a Lyria beat's own BPM guides its grid", bpm_from_prompt("An instrumental, 118 BPM, bright") == 118.0
               and bpm_from_prompt("no tempo given") is None)
+        # The velocity edit (December 18th, 2026): open on a beat with no fade up, and the drop on the payoff.
+        dfx = groove_fixture(at / "drop.wav", body=34.0, drop=20.0)
+        window = (14.1, 14.5, 14.85)
+        dbed, df = bed_with_ending(at / "drop.wav", 20.0, at, fade_in=0.15, on_beat=True, drop_window=window)
+        dd = df.get("drop") or {}
+        check(f"the velocity bed finds the track's drop ({dd.get('source_s')} s, file {dfx['drop_s']} s)",
+              dd.get("source_s") is not None and abs(dd["source_s"] - dfx["drop_s"]) < 0.05)
+        check(f"and lands it in the payoff pause ({dd.get('lands_at_s')} s, window {window[0]} to {window[2]})",
+              dd.get("lands_at_s") is not None and window[0] <= dd["lands_at_s"] <= window[2])
+        heard = dbed.mean(axis=1).astype(np.float64)
+        at_land = int(round(dd["lands_at_s"] * 48000)) if dd.get("lands_at_s") else 0
+        pre = float(np.sqrt(np.mean(heard[at_land - 96000:at_land] ** 2))) if at_land > 96000 else 0.0
+        post = float(np.sqrt(np.mean(heard[at_land:at_land + 96000] ** 2))) if at_land else 0.0
+        check(f"the bed itself comes in harder at that second ({20 * math.log10((post + 1e-12) / (pre + 1e-12)):.1f} dB)",
+              post > pre * 1.4)
+        off = (df["lead_s"] - dfx["lead_s"]) % dfx["beat_s"]
+        check(f"the velocity bed opens on a beat of the track ({df['lead_s']} s) with a {df['fade_in_s']} s declick, "
+              f"not a fade up", df["opens_on_beat"] and min(off, dfx["beat_s"] - off) < 0.03
+              and df["fade_in_s"] <= OPEN_DECLICK_S and music_onset(dbed, 48000) <= 2 / FPS)
+        check(f"the drop bed still ends on the track's own ending ({df['hit_at_s']} s of 20, {df['ending']})",
+              df["ending"] == "real" and len(dbed) == 20 * 48000)
+        flat, ff = bed_with_ending(at / "groove.wav", 17.3, at, fade_in=0.15, on_beat=True,
+                                   drop_window=(10.0, 10.4, 10.7))
+        check(f"a track with no drop keeps its plan, opened on its beat ({(ff.get('drop') or {}).get('why')})",
+              (ff.get("drop") or {}).get("lands_at_s") is None and ff["opens_on_beat"] and ff["ending"] == "real")
+        check("the deck's bed is untouched by the velocity edit", bf.get("drop") is None and not bf["opens_on_beat"])
     with tempfile.TemporaryDirectory(prefix="deck_reel_test_") as tmpd:
         t = Path(tmpd)
         slides, rows = [], {}
