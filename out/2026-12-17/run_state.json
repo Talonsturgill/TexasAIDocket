@@ -1,0 +1,36 @@
+{
+ "run_date": "2026-12-17",
+ "effort": "medium",
+ "phases": {
+  "wake": "done: out/2026-12-17/run_state.json, earlier_scheduled.json, caption_audit.jsonl, out/views/directive.json",
+  "craft": "pending",
+  "sweep": "pending",
+  "reverify": "pending",
+  "discover": "pending",
+  "admit": "pending",
+  "claims": "pending",
+  "instrument": "pending",
+  "selection": "pending",
+  "directors": "pending",
+  "copy": "pending",
+  "chassis": "pending",
+  "art": "pending",
+  "pixel": "pending",
+  "gates12b": "pending",
+  "aggregate": "pending",
+  "assembly": "pending",
+  "panel_ready": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "retro": "pending",
+  "email": "pending"
+ },
+ "notes": {
+  "social_preflight": "users ok; FB pin 113073681274871 ok; LI pin urn:li:organization:78748279 ok; threads dropped (reauth_required true too); discord not connected; state branch initialized",
+  "earlier_scheduled": "out/2026-12-17/earlier_scheduled.json: 42 slots passed in 36h, 41 completed, velocity-2026-12-17-3 youtube retryable",
+  "caption_audit_wake": "2 findings, 0 edited: telegram 146 opens on question (needs new copy), bluesky 3n4tdf5ahek2k opens on question (not editable)",
+  "paid_outputs": "PAID OUTPUTS CARRIED sim-2026-12-11 in out/paid/carried",
+  "off_table": "topics in ledger/carousel/topics.json last 30 days: Rule 3.308 tax, TACC Horizon, Rice skin sensor, TSMC JETI, Lubbock DC zoning, ERCOT ride-through, Firefly Blue Ghost, Foxconn DSX POD, Galveston Veritone, RoboTTT, TX Supreme Court Rule 13, SAFER Texas, Kodiak IKEA, Round Rock Flock",
+  "arsenal": "arsenal --check was stale; regenerated, commit in Phase 17"
+ }
+}
