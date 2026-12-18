@@ -7670,3 +7670,12 @@ YouTube description, Facebook)". (b) The queued gate half (caption_gate refusing
 caption without the credit) needs a `.music.json` sidecar on `reel.mp4` as well as the Facebook copy,
 because the gate can't know what a non-Facebook video plays today; that is a `velocity.py reel` change
 first.
+
+### 2026-12-18, later: all seven shipped, no more held patches
+
+The owner, the same day: the routine exists to fix what is broken, not to park fixes for him to
+apply. All seven items above (2026-12-17 items 1 to 4, 2026-12-18 items 1 to 3) shipped in ff3d7586:
+the six patches applied as written, the Bluesky deck now goes as the Reel (the cover alone when the
+Reel is held, never nothing), and the two owner prompt lines those fixes contradicted were updated.
+`caption_gate.py` was copied to TexasAIDispatch the same day. The patch files are removed, and
+`prompts/machine_fix_routine.md` now has the routine apply such fixes itself under the `human` lane.
