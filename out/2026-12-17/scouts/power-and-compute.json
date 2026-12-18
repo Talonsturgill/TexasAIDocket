@@ -1,0 +1,124 @@
+{
+  "beat": "power-and-compute",
+  "findings": [
+    {
+      "headline": "ERCOT's Batch Zero audit kept most large-load projects in the study and disqualified the rest",
+      "what_happened": "On December 10th ERCOT published its Batch Zero Eligibility Verification and Audit Report, ordered by the Governor's August 3rd letter. ERCOT says most proposed large-load facilities met the criteria for their chosen interconnection paths and the ones that did not are out of Batch Zero. The report was filed in PUCT Project No. 59142.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT)",
+      "when": "2026-12-10",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "ERCOT's report concludes that 234 (totaling 155,555 MW) of the 252 (overall peak demand capacity of 166,798 MW)",
+      "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "This audit decides which data center and industrial loads stay in line for a grid connection on the system that powers most Texas homes.",
+      "unverified": [
+        "The fetch tool returned the release quote in two fragments; the quote above is the first fragment only and the sentence continues with 'proposed large load facilities in the Batch Zero process met the criteria for proceeding under their selected interconnection paths.'",
+        "Journalism (sanangelolive.com) reports different counts, 344 qualified and 18 disqualified; those counts were not seen on an ERCOT page and the two sets were not reconciled",
+        "The full report PDF (Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf) was not opened",
+        "Which named projects were disqualified was not found"
+      ]
+    },
+    {
+      "headline": "ERCOT said it would brief the PUCT on both data center reports on December 17th and restart the Batch Zero study in January",
+      "what_happened": "ERCOT's legal market notice said it expected to tell every affected entity its result by 5 pm on Monday December 14th. It said it anticipated presenting both reports at the December 17th PUCT open meeting, and that the Batch Zero study begins in January 2027 when start cases are posted.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT)",
+      "when": "2026-12-10",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "ERCOT anticipates presenting an overview of both reports at the December 17, 2026, PUCT Open Meeting.",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-A121026-01",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The study that decides when new data centers can plug into the ERCOT grid resumes next month, after a pause the Governor ordered.",
+      "unverified": [
+        "What the PUCT said or did at the December 17th open meeting was not found",
+        "The notice lists no comment deadline"
+      ]
+    },
+    {
+      "headline": "ERCOT's data center impact report puts planned data center water withdrawals at about 0.1 percent of Texas use in 2024",
+      "what_happened": "ERCOT's Data Center State and Community Impact Report, published December 10th, drew on self-reported answers from data centers seeking to connect to the ERCOT grid. Most that reported a cooling method chose closed-loop designs, a handful of open-loop sites drive most cooling water use, and the Dallas-Fort Worth planning region carries the largest share of withdrawals. A quarter of facilities did not report water needs.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT)",
+      "when": "2026-12-10",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "a quarter of the 429 facilities analysed (104) did not report their water needs",
+      "url": "https://smartwatermagazine.com/news/smart-water-magazine/texas-grid-operator-says-planned-data-centres-would-withdraw-at-least-4-4-billion-gallons-of-water-a-year",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It is the first statewide tally of data center water plans, and it is a floor because a quarter of sites left the water line blank.",
+      "unverified": [
+        "The ERCOT report PDF (ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf) was fetched but its text layer was unreadable to the fetch tool, so no figure was checked against ERCOT's own words",
+        "Other verbatim lines from the same article: 'The volume equals roughly 0.1% of the water Texas used in 2024'; '89% of the 232 facilities that reported their cooling technology chose closed-loop designs'; 'Region C, the water planning area around Dallas-Fort Worth, accounts for 57% of planned withdrawal'",
+        "The Texas Tribune (texastribune.org/text/256695, fetched, December 10th) words it differently: 'That's equivalent to less than 1% of the state's total water use in 2024.'",
+        "Figures are self-reported by developers and not independently verified by ERCOT, per secondary coverage"
+      ]
+    },
+    {
+      "headline": "Eastland County commissioners approved a 10-year tax abatement for OpenAI's proposed Project Primrose campus",
+      "what_happened": "On December 14th the Eastland County Commissioners Court unanimously approved a 10-year property tax abatement agreement with East Prairie Ridge Holdings I, LLC for a proposed data center campus near Carbon. OpenAI is not a signatory. OpenAI's own project page says the campus would use closed-loop cooling but that its water source and ongoing demand have not been determined.",
+      "who_decided": "Eastland County Commissioners Court",
+      "when": "2026-12-14",
+      "where": {"counties": ["Eastland"], "statewide": false, "ercot": true},
+      "quote": "The agreement is with East Prairie Ridge Holdings I, LLC, not OpenAI directly. OpenAI hasn't signed it.",
+      "url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A rural county has granted a tax break for a multibillion dollar AI campus before the company has said where its water will come from.",
+      "unverified": [
+        "The county's own minutes or signed order were not found or opened",
+        "Vote count beyond 'unanimously' not confirmed",
+        "Counter-image from OpenAI's page (openai.com/compute-campus/project-primrose/, fetched): 'The final source, initial-fill requirement, and projected ongoing water demand have not yet been determined.'",
+        "Residents raised groundwater concerns at the meeting per the brief; their words were not captured"
+      ]
+    },
+    {
+      "headline": "Attorney General opinion KP-0545 says Hood County can't impose a moratorium on industrial development",
+      "what_happened": "On December 16th the outgoing Attorney General issued an opinion, requested by the Hood County Attorney, concluding that the county's special development authority does not imply power to impose a moratorium. Hood County commissioners had twice rejected a data center moratorium in February. Lawyers say the reasoning reaches other counties trying to slow data centers in unincorporated areas.",
+      "who_decided": "Office of the Texas Attorney General",
+      "when": "2026-12-16",
+      "where": {"counties": ["Hood"], "statewide": false, "ercot": true},
+      "quote": "does not carry with it the implied authority to impose a moratorium on industrial development",
+      "url": "https://natlawreview.com/article/paxtons-parthian-shot-outgoing-attorney-general-weighs-county-authority-halt-data",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Counties that hoped to pause data center construction while they write rules now have a state legal opinion against that route.",
+      "unverified": [
+        "The opinion PDF at texasattorneygeneral.gov returned HTTP 402 and was not read; the quote is the article's rendering, not confirmed against the opinion text",
+        "A search did not surface KP-0545 on the AG site; the opinion number comes from the article",
+        "A reported December 15th appellate hearing in a related developer case was not confirmed"
+      ]
+    },
+    {
+      "headline": "The comment window on PUCT staff's standard large-load interconnection agreement closed December 14th",
+      "what_happened": "PUCT staff proposed a Standard Large Load Interconnection Agreement in Project No. 59999, a form contract for data centers and other large loads connecting in ERCOT. Comments or requests for a public hearing were due December 14th.",
+      "who_decided": "Public Utility Commission of Texas staff",
+      "when": "2026-12-14",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "Interested parties have until December 14, 2026, to submit comments on the proposed SLLIA or request a public hearing.",
+      "url": "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "This form would set the standard terms every large data center signs to connect to the ERCOT grid.",
+      "unverified": [
+        "Source is a law firm alert dated November 23rd, not the PUCT filing; the Interchange docket 59999 was not opened",
+        "Who filed comments and whether a hearing was requested is unknown",
+        "This is a staff proposal, not a commission decision"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "ERCOT large load December 2026",
+    "Texas data center commissioners court December 2026",
+    "PUCT SB 6 large load interconnection rule December 2026",
+    "KP-0545 Hood County moratorium attorney general opinion",
+    "ERCOT news release Batch Zero eligibility verification audit report data center state and community impact report",
+    "PUCT open meeting December 17 2026 ERCOT data center report water",
+    "ERCOT data center impact report water 0.1 percent closed-loop Texas",
+    "Guadalupe County commissioners Palomino data center abatement terminated",
+    "Shackelford County tax abatement hyperscale AI campus public hearing December 28",
+    "Eastland County reinvestment zone OpenAI data center commissioners December 14",
+    "Tenth Court of Appeals data center hearing county December 15 2026 Texas developers",
+    "PUCT proposal for publication comments due January 2027 large load project"
+  ]
+}

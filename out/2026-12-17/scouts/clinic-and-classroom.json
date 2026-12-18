@@ -1,0 +1,98 @@
+{
+  "beat": "clinic-and-classroom",
+  "findings": [
+    {
+      "headline": "Nacogdoches County Hospital District says the AI tool Claude helped finish its recovery from a January cyberattack.",
+      "what_happened": "KTRE reported on December 16th that the Nacogdoches County Hospital District is nearly done recovering from the cyberattack on the former Nacogdoches Memorial Hospital 11 months ago. District CEO Rhonda McCabe put direct costs at more than $500,000, including the decryption key, and credited the IT staff and the AI tool Claude with helping wrap up the recovery. The district has finished scanning its paper records and is awaiting review from the HHS Office for Civil Rights.",
+      "who_decided": "Nacogdoches County Hospital District (CEO Rhonda McCabe)",
+      "when": "2026-12-16",
+      "where": {"counties": ["Nacogdoches"], "statewide": false, "ercot": false},
+      "quote": "McCabe credited the district's IT staff and the AI tool Claude with helping wrap up the recovery.",
+      "url": "https://www.ktre.com/2026/12/16/nacogdoches-hospital-district-nears-end-cyberattack-recovery/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A rural East Texas hospital district paid for a decryption key and spent most of a year rebuilding, and the AI it credits helped clean up after the attack, not stop it.",
+      "unverified": [
+        "The article does not say what tasks Claude performed in the recovery, so no specific use can be described.",
+        "WebFetch returned the quote with a straight apostrophe in district's; the page may use a curly one. Re-check the character before publishing.",
+        "The $500,000 figure appears only as the article's paraphrase and subhead wording; McCabe's full sentence was truncated by the fetch tool.",
+        "Claude is an Anthropic product; disclose that relationship if the deck uses this.",
+        "Becker's Hospital Review's version of the story returned 403 and was not read."
+      ]
+    },
+    {
+      "headline": "Lindale ISD's board adopted the state DIR Code of Ethics as part of its approach to AI.",
+      "what_happened": "The Tyler Morning Telegraph reported on December 15th that the Lindale ISD board approved the Texas Department of Information Resources Code of Ethics, which district officials described as part of the district's approach to artificial intelligence. The district is also developing an AI guidebook and a website with resources for teachers. A staff member said a team is reviewing guidelines, student data privacy and responsible use of AI tools.",
+      "who_decided": "Lindale ISD Board of Trustees",
+      "when": "2026-12-15",
+      "where": {"counties": ["Smith"], "statewide": false, "ercot": false},
+      "quote": "The district is also developing an AI guidebook and a website with resources for teachers.",
+      "url": "https://tylerpaper.com/2026/12/15/lindale-isd-moves-forward-with-superintendent-search-technology-upgrades/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A small East Texas district is writing its AI rules before putting a tool in front of students, and has not named any tool yet.",
+      "unverified": [
+        "The article names no specific AI tool in use in Lindale classrooms.",
+        "Board vote date not confirmed separately from the article date; the board agenda was not fetched.",
+        "Lindale ISD lies in Smith County; county not stated in the article. The area's grid operator was not confirmed and ercot is set false pending check."
+      ]
+    },
+    {
+      "headline": "Arlington ISD staff told the board they plan to move staff off unauthorized AI platforms to district-adopted Gemini next semester.",
+      "what_happened": "At a December board workshop, Arlington ISD staff outlined the district's AI framework and training, a planned Google guided-learning pilot at early college high schools, and a plan to redirect staff from unauthorized AI platforms to the district-adopted Gemini. Student access to Gemini is not enabled districtwide.",
+      "who_decided": "Arlington ISD staff, presenting to the Arlington ISD Board of Trustees",
+      "when": "2026-12-10",
+      "where": {"counties": ["Tarrant"], "statewide": false, "ercot": true},
+      "quote": "a planned next-semester redirection of staff from unauthorized AI platforms to district-adopted Gemini.",
+      "url": "https://app.govly.com/public/meetings/144741",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Teachers in a large Tarrant County district were already using AI tools the district had not approved, and the district is now steering them to one it chose.",
+      "unverified": [
+        "Source is a third-party meeting-summary page (Govly), not the district's own minutes or presentation; the quote is Govly's wording, not the district's.",
+        "Govly lists the meeting both as December 10th and December 11th, 2026.",
+        "The district's BoardDocs presentation was not located or fetched.",
+        "No result or usage data for the Gemini rollout or the Google pilot."
+      ]
+    },
+    {
+      "headline": "Texas 2036 published a model AI policy for Texas schools on December 17th.",
+      "what_happened": "Texas 2036, an Austin policy nonprofit, released The Lesson Plan for Navigating AI in Education, which offers a model policy to help districts carry out the AI governance policies Senate Bill 1964 (2025) requires. It evaluated AI guidance from other states against criteria in four areas.",
+      "who_decided": "Texas 2036",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "Texas 2036 evaluated state AI guidance against 20 criteria across four areas.",
+      "url": "https://www.einpresswire.com/article/963194274/new-report-offers-blueprint-to-responsibly-navigate-ai-use-in-texas-education",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Every Texas district now has to adopt an AI policy, and this is an outside template, not a state rule, aimed at the districts writing one.",
+      "unverified": [
+        "This is a nonprofit press release and recommendation, not a government action.",
+        "The report itself at https://texas2036.org/ai-in-classrooms/ was not fetched.",
+        "The release carries no data on how many Texas schools or students use AI.",
+        "Texas 2036's funders were not checked against knowledge/shared."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas hospital AI December 2026",
+    "Texas school district artificial intelligence December 2026",
+    "KTRE Nacogdoches hospital district cyberattack Claude AI $500,000",
+    "Texas 2036 model AI policy schools report December 2026",
+    "MD Anderson OR \"UT Southwestern\" OR \"Houston Methodist\" OR \"Baylor Scott\" AI deployed patients announced December 2026",
+    "Texas college university AI classroom students December 15 2026",
+    "Houston Methodist flu season AI stress test",
+    "Texas health system rolls out AI tool clinicians news \"December 2026\"",
+    "ISD teachers AI tool pilot Texas board meeting this week AI grading tutoring",
+    "North Texas school AI panel third graders read aloud AI feedback Dallas ISD December 2026",
+    "Nacogdoches County Hospital District Claude cyberattack recovery CEO",
+    "ktre.com Nacogdoches Memorial cyberattack cost AI December 2026",
+    "utsouthwestern.edu newsroom AI 2026 December study artificial intelligence patients",
+    "Houston ISD AI December 2026 Future 2 teachers students",
+    "fetch: texastribune.org wp-json search artificial intelligence (no in-window clinic or classroom item)",
+    "fetch: texasstandard.org/feed (no in-window clinic or classroom item in first 100000 chars)",
+    "fetch failed 403: kera.org 2026/12/11 north-texas-public-school-ai-panel (Dallas ISD panel, third-grade read-aloud feedback lead, unread)",
+    "fetch failed 403: kera.org/news.rss; beckershospitalreview.com Claude story"
+  ]
+}

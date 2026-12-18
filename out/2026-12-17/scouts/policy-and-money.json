@@ -1,0 +1,108 @@
+{
+  "beat": "policy-and-money",
+  "findings": [
+    {
+      "headline": "The Department of Information Resources opened its Public Sector AI Sandbox to government entities and vendors.",
+      "what_happened": "On December 16th DIR invited state agencies, local governments, school districts and public colleges to test AI systems in a controlled environment before deploying them, and opened applications for vendors on an active DIR Cooperative Contract to supply systems for testing. The release says Texas Government Code 2054.706 directs DIR to set up the program, and it also describes an AI Enablement Program giving approved small and medium agencies one-year licenses for generative AI projects.",
+      "who_decided": "Texas Department of Information Resources",
+      "when": "2026-12-16",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "This program provides a controlled environment to test AI systems and better understand their potential uses and risks",
+      "url": "https://dir.texas.gov/news/dir-invites-eligible-texas-government-entities-vendors-explore-public-sector-ai-sandbox",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A city hall, school district or state office can now try an AI tool on DIR's test bench before it touches a resident's case or a student's record.",
+      "unverified": [
+        "The fetch tool returned the release in excerpts, not the full text, so the quote is a sentence fragment taken from the page and the full sentence continues past it",
+        "No application deadline, budget or count of participating vendors appears in the release",
+        "Which agencies, if any, have already entered the sandbox is not stated"
+      ]
+    },
+    {
+      "headline": "Senator Rehmet prefiled SB 519 to regulate AI hiring tools in Texas.",
+      "what_happened": "SB 519 was filed and received by the Secretary of the Senate on December 11th for the 90th Legislature. The bill tracker's summary says it would bar employers from automated hiring tools that weigh protected-class status or ZIP code, require notice and written consent from applicants, and let applicants complain to the Texas Workforce Commission.",
+      "who_decided": "Texas Senate, bill authored by Sen. Rehmet (filing only, no committee action)",
+      "when": "2026-12-11",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "SB 519: The use of an automated employment decision tool by an employer to assess a job applicant's fitness for a position",
+      "url": "https://txbills.org/bills/90R/sb-519",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Anyone applying for a job in Texas whose resume is screened by software would have to be told and asked for consent first if this passes.",
+      "unverified": [
+        "Source is a third-party bill tracker (txbills.org), not the Legislature; the official bill page sits under capitol.texas.gov paths that are off limits to this scout",
+        "The bill details come from the tracker's automated summary, which itself says to check the official text",
+        "The quote is the tracker's shortened caption, and the official caption runs longer",
+        "The penalty amounts in the tracker summary were not checked against the bill text"
+      ]
+    },
+    {
+      "headline": "Senator Rehmet prefiled SB 517 on how public college faculty may use AI in teaching.",
+      "what_happened": "SB 517 was filed on December 11th. The tracker summary says each public college would adopt a policy disclosing AI use in courses, barring AI from making final decisions on material academic matters, and giving students a complaint process, with the Higher Education Coordinating Board writing model policy language.",
+      "who_decided": "Texas Senate, bill authored by Sen. Rehmet (filing only, no committee action)",
+      "when": "2026-12-11",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "SB 517: Regulation of the instructional use of artificial intelligence by a faculty member employed by a public institution",
+      "url": "https://txbills.org/bills/90R/sb-517",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A student at a Texas public college would be told when AI is used in a course and could file a complaint if it decided a grade.",
+      "unverified": [
+        "Third-party tracker, not the official record; official text not fetched because the host path is off limits",
+        "Summary is automated per the tracker",
+        "Quote is the opening of the caption only"
+      ]
+    },
+    {
+      "headline": "Senator Rehmet prefiled SB 526 requiring platforms to label posts from bot accounts.",
+      "what_happened": "SB 526 was filed on December 15th. The tracker summary says social media platforms would have to label content known to come from bot accounts, meaning automated software imitating people, and warn that it may contain misinformation.",
+      "who_decided": "Texas Senate, bill authored by Sen. Rehmet (filing only, no committee action)",
+      "when": "2026-12-15",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "SB 526: Disclosures about certain automated posts on social media platforms",
+      "url": "https://txbills.org/bills/90R/sb-526",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Texan scrolling a feed would see a label on posts the platform knows were written by automated accounts.",
+      "unverified": [
+        "Third-party tracker, not the official record",
+        "Whether the bill covers AI-generated content specifically, or only automated accounts, was not confirmed from bill text"
+      ]
+    },
+    {
+      "headline": "A Tribune reporter asked 20 Texas police agencies for Flock plate-reader images of his own car.",
+      "what_happened": "Under the Public Information Act the reporter requested Flock camera images of his car from 20 agencies; Cibolo and Round Rock police released images, while Temple, Dallas, DPS and others declined, and Fort Worth never answered. The released images were captured on networks run by other agencies and by two businesses, Academy and Lowe's.",
+      "who_decided": "The Texas Tribune (reporting); responding agencies include Cibolo Police, Round Rock Police, Temple Police, Dallas Police and the Texas Department of Public Safety",
+      "when": "2026-12-16",
+      "where": {"counties": ["Guadalupe", "Williamson", "Bell", "Dallas", "Tarrant"], "statewide": true, "ercot": false},
+      "quote": "impermissible use of the Flock system to access data for a non-law enforcement purpose.",
+      "url": "https://www.texastribune.org/2026/12/16/texas-flock-cameras-reporter-requests-images/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A plate-reader network fed by police and retailers logs where an ordinary driver goes, and whether that driver can see the record depends on which department he asks.",
+      "unverified": [
+        "This overlaps the off-the-table Round Rock Flock story; Round Rock's shutdown and discipline appear here only as part of a wider statewide account",
+        "It is reporting, not a government decision",
+        "The quote is Temple Police's wording as carried in the article, and the fetch tool returned it as an excerpt",
+        "County assignments are by city location and were not stated in the article"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas attorney general artificial intelligence December 2026",
+    "Texas prefiled bill artificial intelligence 2027 session December 2026",
+    "Texas city council approves AI contract police December 2026",
+    "Texas lawmaker files bill artificial intelligence \"December\" 2026 prefiled",
+    "Paxton AI investigation OR settlement OR lawsuit December 15 2026",
+    "Texas Department of Information Resources AI December 2026",
+    "texastribune.org wp-json search artificial intelligence; search AI after 2026-12-09",
+    "Texas county commissioners court artificial intelligence approved December 2026",
+    "Texas AI bill filed lawmaker December 2026 legislature chatbot OR deepfake OR data center",
+    "txbills.org 90R artificial intelligence bill filed December; txbills.org/topics/technology",
+    "\"Attorney General Ken Paxton\" AI chatbot OR \"artificial intelligence\" December 2026 release",
+    "Texas police drones OR facial recognition OR AI contract approved council December 15 2026 Texas",
+    "Texas Enterprise Fund OR Texas Semiconductor Innovation Fund grant announced December 2026",
+    "Texas school district OR university AI policy board vote December 2026"
+  ]
+}

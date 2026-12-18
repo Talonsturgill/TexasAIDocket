@@ -1,0 +1,76 @@
+{
+  "beat": "ai-in-the-field",
+  "findings": [
+    {
+      "headline": "TxDMV's December 14th report lists 18 companies authorized to run automated vehicles in Texas, with Tesla and Waymo holding the largest fleets.",
+      "what_happened": "The Texas Department of Motor Vehicles Motor Carrier Division posted its Automated Motor Vehicle Authorization Program Company and Vehicle Summary Report with data as of 12/14/2026. It lists 18 companies and 4,678 automated vehicles, including Tesla Robotaxi at 2,295, Waymo at 1,535, Avride at 344, Aurora at 91 and the Permian frac sand hauler Atlas Energy Solutions at 38. The December 1st report listed 17 companies and 4,146 vehicles, with Tesla Robotaxi at 1,841 and Waymo at 1,458, and Volvo Autonomous Solutions US, LLC appears on the December 14th list and not the December 1st list.",
+      "who_decided": "Texas Department of Motor Vehicles, Motor Carrier Division (Automated Motor Vehicle Authorization Program, under SB 2807)",
+      "when": "2026-12-14",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "Data as of: 12/14/2026 ... Tesla Robotaxi, LLC dba Tesla Robotaxi, LLC 2,295 ... Waymo LLC dba Waymo LLC 1,535 ... Volvo Autonomous Solutions US, LLC 1 ... Total Companies: 18 Total Automated Vehicles: 4,678",
+      "url": "https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "This is the state's own count of driverless cars, delivery bots and trucks cleared to run on Texas roads, and it shows who is actually putting vehicles out, from Austin robotaxis to sand trucks in the Permian.",
+      "unverified": [
+        "The report counts authorized vehicles, not vehicles in daily service or miles driven; nothing in it says how many are operating on a given day.",
+        "Comparison figures (17 companies, 4,146 vehicles, Tesla 1,841, Waymo 1,458) come from the December 1st report at https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf, which was also fetched; any change between the two must be computed downstream, not taken from this file.",
+        "Both PDFs were read from the fetcher's saved copy rather than via scripts/shared/fetch_doc.py, because this scout has no shell; a re-read with fetch_doc.py is advised before publishing a figure.",
+        "The report does not say where in Texas each fleet runs."
+      ]
+    },
+    {
+      "headline": "A driverless Tesla Cybercab with no passengers hit a barrier on RM 620 in Round Rock on December 15th, and riders report service there has stopped.",
+      "what_happened": "On Tuesday, December 15th, a Tesla Cybercab with nobody aboard crashed into a barrier westbound on RM 620 in Round Rock, in a service area Tesla had expanded into earlier in December; nobody was hurt. Round Rock police issued no citations and asked Tesla for video, and NHTSA said it is in contact with Tesla but has not opened a formal investigation. Riders and a third-party tracker show no Cybercab service in Round Rock since, while it continues in central Austin; Tesla has announced no suspension.",
+      "who_decided": "Tesla (operator); Round Rock Police Department and NHTSA responding",
+      "when": "2026-12-15",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": false},
+      "quote": "Tesla's robotaxi operations appear to have changed since the December 15 crash.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It is the counter-image to the state's driverless count, a car with no driver leaving the road on a suburban highway north of Austin and the service quietly pulling back afterward.",
+      "unverified": [
+        "Quote text came through the fetch tool's extraction; apostrophe style (straight or curly) should be checked against the page before it ships.",
+        "The suspension in Round Rock rests on rider reports and Robotaxi Tracker, not on a Tesla statement.",
+        "County is inferred from Round Rock's location on RM 620; the article names no county.",
+        "Police preliminary account says the car took evasive action; the cause is under investigation."
+      ]
+    },
+    {
+      "headline": "Electrek reads new NHTSA crash data as showing two Tesla Robotaxi injury crashes in Dallas that Tesla's own page counts as zero.",
+      "what_happened": "Electrek compared NHTSA's latest Standing General Order crash data, released December 15th, with Tesla's public claim that its Robotaxi fleet has injured nobody. It reports Texas incidents in Dallas and Austin and argues that under Waymo's counting rules Tesla's figure would be two injuries.",
+      "who_decided": "NHTSA (data release); Electrek (analysis)",
+      "when": "2026-12-17",
+      "where": {"counties": ["Dallas", "Travis"], "statewide": false, "ercot": false},
+      "quote": "Waymo counts every injury crash its cars are in, whoever caused it.",
+      "url": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Whether the robotaxis on Dallas and Austin streets are safe depends on how injuries are counted, and the federal data and the company page do not count the same way.",
+      "unverified": [
+        "The NHTSA SGO dataset itself was not fetched; the injury classification rests on Electrek's reading.",
+        "Electrek mentions a Waymo in a fatal Dallas crash; no detail or date was confirmed.",
+        "Quote passed through the fetch tool's extraction; check punctuation against the page."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas AI oilfield December 2026",
+    "Texas driverless trucks Aurora December 2026",
+    "Texas farmers AI irrigation December 2026",
+    "Texas autonomous drone OR robot deployment announced \"December 2026\"",
+    "Permian Basin AI operator news week of December 15 2026",
+    "Port of Houston OR Port of Corpus Christi OR Laredo AI technology December 2026",
+    "Waymo OR Zoox OR Tesla robotaxi Texas December 2026 launch Houston Dallas San Antonio",
+    "Texas ranch cattle AI OR drone OR \"virtual fencing\" news December 2026",
+    "Texas DMV autonomous vehicle authorization robotaxi December 2026",
+    "Aurora driverless trucks Texas new lane OR customer announcement December 2026",
+    "Waymo OR Tesla robotaxi Austin OR Houston OR Dallas crash OR incident OR complaint December 2026",
+    "Texas city water utility AI leak detection OR drone delivery Wing Zipline Texas December 2026",
+    "Volvo Autonomous Solutions Texas December 2026",
+    "Atlas Energy Solutions autonomous trucks Kodiak Permian December 2026",
+    "AgriLife AI OR machine learning crop OR cattle OR water tool Texas announced December 2026"
+  ]
+}

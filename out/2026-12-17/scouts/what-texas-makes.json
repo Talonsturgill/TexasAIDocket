@@ -1,0 +1,59 @@
+{
+  "beat": "what-texas-makes",
+  "findings": [
+    {
+      "headline": "Samsung says it will build three more chip fabs in Taylor and make HBM base dies there.",
+      "what_happened": "Samsung Austin Semiconductor said it will raise its Texas investment to US$133 billion, with about US$75 billion going to three more fabs in Taylor making logic on 2-nanometer and smaller nodes. The Taylor roadmap includes base dies for high-bandwidth memory, the memory stacked beside AI accelerators. Samsung says its first Taylor fab is running with mass production targeted for 2027 and the second fab is aimed at 2030.",
+      "who_decided": "Samsung Electronics, through Samsung Austin Semiconductor, LLC",
+      "when": "2026-12-16",
+      "where": {"counties": ["Williamson", "Travis"], "statewide": false, "ercot": true},
+      "quote": "Samsung's first fab in Taylor is now in operation, with mass production targeted for 2027.",
+      "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/",
+      "source_type": "primary_corporate",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Williamson County is set to make the memory base layer that sits under AI chips, though Samsung's own target puts the first Taylor fab's mass production in 2027.",
+      "unverified": [
+        "The Samsung page shows no release date; the date 2026-12-16 comes from CNBC's report of the announcement, which says Wednesday December 16",
+        "The fetch tool would only return the HBM sentence in part: \"such as base dies that are a critical part of advanced high-bandwidth memory (HBM)\"; the full sentence was not copied",
+        "Korean media reports that AMD and Nvidia will buy Taylor base dies are not confirmed by Samsung; Tesla is the only publicly named customer",
+        "Whether any of the new capital lands in Travis County (Austin) rather than Williamson is not stated in the fetched text beyond infrastructure for existing U.S. projects",
+        "The page also carried a stale banner reading the page 'is no longer available' dated July 31, 2025; the release body still loaded"
+      ]
+    },
+    {
+      "headline": "Samsung's own Austin executive says there are not enough technical workers for its Texas fabs.",
+      "what_happened": "CNBC's report on the Taylor expansion sets it against a U.S. shortage of up to 157,000 skilled workers by 2030, the year Fab 2 is supposed to start volume production. Samsung's Austin semiconductor executive told CNBC the pipeline of technical people is too thin, and Korean media report rivals TSMC and Terafab are bidding for Samsung's chip staff.",
+      "who_decided": "CNBC reporting; Samsung Austin Semiconductor executive Jon Taylor quoted",
+      "when": "2026-12-16",
+      "where": {"counties": ["Williamson", "Travis"], "statewide": false, "ercot": true},
+      "quote": "\"We just don't see that there's enough technical people in the pipeline,\" said Jon Taylor, Samsung's executive vice president of its Austin semiconductor division, in a September interview with CNBC.",
+      "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Three new fabs in Taylor, a TSMC campus in Brazos County and Musk's Terafab are all hiring from the same thin pool of Texas technicians and electricians.",
+      "unverified": [
+        "The Jon Taylor quote is from a September 2026 interview, re-used in the December 16th article, not a new statement this week",
+        "The 157,000 figure is CNBC's, with no underlying study named in the fetched text",
+        "Reports of $200,000 salary offers from TSMC and Terafab come from Korean media via CNBC and were not checked at source",
+        "Quote text was returned by the fetch tool's extraction; curly vs straight apostrophes in the original were not confirmed"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas semiconductor fab announcement December 2026",
+    "Samsung Taylor fab Tesla AI chip production December 2026",
+    "Texas Instruments Sherman SM1 news December 2026",
+    "Apptronik Austin humanoid robot news December 2026",
+    "Samsung newsroom Taylor Texas investment HBM base die announcement",
+    "news.samsung.com Samsung Texas $133 billion three new fabs Young Hyun Jun \"new chapter\"",
+    "Texas robot OR server OR chip manufacturing announced December 11-15 2026",
+    "Tesla Optimus production Giga Texas December 2026",
+    "Apple Houston AI server factory shipments December 2026",
+    "Texas factory AI robots plant floor automation announcement week of December 14 2026",
+    "Terafab Austin Musk chip fab update December 2026",
+    "Texas robotics company raises OR opens factory December 2026",
+    "GlobalWafers Sherman OR Coherent Sherman OR Micron Texas December 2026 wafer",
+    "Statesman Tesla Optimus factory construction Gigafactory Texas"
+  ]
+}
