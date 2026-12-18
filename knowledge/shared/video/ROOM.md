@@ -32,7 +32,7 @@ own full room. The agents are in `.claude/agents/film-*.md`, the rubric is `know
 8. **Final render.** The renderer writes `<video>.render.json` beside the cut: lane, script,
    voice_spans, stems {voice, music}, music, sfx_cues, plan, plan_sha256, beats from
    `director_room.py timing`, captions with their boxes, take {voice_sha256, transcript}.
-   Loudness -14 LUFS, true peak -1 dBTP, music from frame 0, no outro card.
+   Loudness -14 LUFS for films and -16 LUFS for narrated Reels, true peak -1 dBTP, music from frame 0, no outro card.
 9. **Dailies.** `python3 scripts/video_gate.py frames <video> <dir>`, then `film-judge` watches the
    frames and writes `<video>.review.json`. `python3 scripts/video_gate.py check <video>` must pass,
    and the Pinterest copy with `--kind pinterest`.

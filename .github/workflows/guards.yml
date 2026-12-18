@@ -2155,6 +2155,9 @@ jobs:
           python -m pip install --quiet --no-deps --requirement requirements-ci.txt --requirement requirements-carousel.txt
           python scripts/reel_voice.py --self-test
           python scripts/deck_reel.py --selftest
+          # Owner, December 17th, 2026: a velocity Reel played louder than the feed with the music over the voice.
+          # The finished-file check must refuse that mix and pass the house mix.
+          python scripts/mix_check.py --self-test
           # Lyria beats and the Facebook copy (owner, December 6th, 2026). Needs ffmpeg,
           # which this job installs and the social delivery job does not.
           python scripts/facebook_music.py --self-test

@@ -1,228 +1,276 @@
 {
- "note": "Fresh Kevin MacLeod tracks for the Texas velocity lane only (owner, December 6th, 2026: three velocity posts a day, and December 5th: \"no two posts ever should use like the same track back to back\"). None of these is in assets/reel/music.json or the film library, so a velocity Reel can never repeat the deck, roundup, film or another one-off track. Each is downloaded at render time from incompetech.com, then from the archive.org mirror item abook-music-incompetech-cc-by-4.0-b, and refused unless the file is exactly size_bytes long (sizes from that item's file list, December 5th, 2026), so the end-card credit can never name one track while another plays. scripts/velocity/velocity.py picks them in a fixed order; if none downloads it falls back to a local library track the rotation is not using that day. CC BY 4.0 needs the credit wherever the video is shown, so deck_reel.py renders it on the end card.",
+ "note": "Licensed beats for the Texas velocity lane only. T, December 17th, 2026: the old calm library and the AI beat turn sounded \"computer generated\"; he wants modern hip-hop, vibey, electro disco, EDC, boom bap and soul trap, real publicly usable tracks with the attribution in the end credits. Broke For Free (CC BY 3.0) and Loyalty Freak Music (CC0), each a file in an archive.org item whose metadata names that licence; sizes and md5 from the item's file list (read December 18th, 2026). Each is downloaded at render time and refused unless the file is exactly size_bytes long, so the on-screen credit can never name one track while another plays. None is in assets/reel/music.json or the film library. scripts/velocity/velocity.py picks them in a fixed order, never the same track on two posts in a row; if none downloads it falls back to a local library track. deck_reel.py renders the credit over the last 1.6 s of the video itself, so every platform's copy carries it (Pinterest posts silent and needs none). Kevin MacLeod tracks stay in the deck, roundup and film lanes.",
  "tracks": [
   {
-   "id": "cool_hard_facts",
-   "title": "Cool Hard Facts",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cool%20Hard%20Facts.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Cool%20Hard%20Facts.mp3",
-   "size_bytes": 5592090,
+   "id": "bff_night_owl",
+   "title": "Night Owl",
+   "artist": "Broke For Free",
+   "source": "archive.org",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://archive.org/download/Directionless_EP-8295/Broke_For_Free_-_01_-_Night_Owl.mp3",
+   "size_bytes": 8054458,
+   "md5": "ca3585425dfa2359b863758f0b966a71",
    "mood": [
-    "measured",
-    "newsy",
-    "motion-forward"
+    "vibey",
+    "electronic",
+    "lo-fi hip-hop"
    ]
   },
   {
-   "id": "covert_affair",
-   "title": "Covert Affair",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Covert%20Affair.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Covert%20Affair.mp3",
-   "size_bytes": 7769896,
+   "id": "lfm_roller_fever",
+   "title": "Roller Fever",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusic-ROLLERDISCODANCEDANCE/Loyalty%20Freak%20Music%20-%20ROLLER%20DISCO%20DANCE%20DANCE%20-%2001%20Roller%20Fever.mp3",
+   "size_bytes": 3503816,
+   "md5": "b920012c5844e2054b9e155a651faf08",
    "mood": [
-    "investigative",
-    "wry",
-    "public-records"
+    "electro disco",
+    "upbeat"
    ]
   },
   {
-   "id": "comfortable_mystery",
-   "title": "Comfortable Mystery",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Comfortable%20Mystery.mp3",
-   "size_bytes": 7808360,
+   "id": "bff_caught_in_the_beat",
+   "title": "Caught In The Beat",
+   "artist": "Broke For Free",
+   "source": "archive.org",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://archive.org/download/Slam_Funk-7603/Broke_For_Free_-_04_-_Caught_In_The_Beat.mp3",
+   "size_bytes": 10803543,
+   "md5": "9eea4b08f5cc931b69d57c64a13ebba2",
    "mood": [
-    "curious",
-    "investigative",
-    "light"
+    "hip-hop",
+    "funk",
+    "boom bap"
    ]
   },
   {
-   "id": "airport_lounge",
-   "title": "Airport Lounge",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Airport%20Lounge.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Airport%20Lounge.mp3",
-   "size_bytes": 12309016,
+   "id": "lfm_sunglasses",
+   "title": "Sunglasses",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON/Loyalty_Freak_Music_-_01_-_Sunglasses.mp3",
+   "size_bytes": 6884925,
+   "md5": "775c926a5bdf65acf2871b07a72f32f3",
    "mood": [
-    "calm",
-    "grooving",
-    "easy"
+    "r&b beat",
+    "soul trap"
    ]
   },
   {
-   "id": "clear_air",
-   "title": "Clear Air",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clear%20Air.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Clear%20Air.mp3",
-   "size_bytes": 7355998,
+   "id": "bff_hella",
+   "title": "Hella",
+   "artist": "Broke For Free",
+   "source": "archive.org",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://archive.org/download/Slam_Funk-7603/Broke_For_Free_-_05_-_Hella.mp3",
+   "size_bytes": 11037600,
+   "md5": "cedef698d8e0b28a2a33a2361722ce77",
    "mood": [
-    "calm",
-    "open",
-    "hopeful"
+    "hip-hop",
+    "funk"
    ]
   },
   {
-   "id": "bathed_in_the_light",
-   "title": "Bathed in the Light",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bathed%20in%20the%20Light.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Bathed%20in%20the%20Light.mp3",
-   "size_bytes": 6765750,
+   "id": "lfm_high_technologic_beat_explosion",
+   "title": "High Technologic Beat Explosion",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusicROBOTDANCE2017113032423755/Loyalty_Freak_Music_-_02_-_High_Technologic_Beat_Explosion.mp3",
+   "size_bytes": 8930354,
+   "md5": "9c9cfd373cf90514afcb7f450525e6a7",
    "mood": [
-    "hopeful",
-    "patient",
-    "cinematic"
+    "edm",
+    "electro"
    ]
   },
   {
-   "id": "autumn_day",
-   "title": "Autumn Day",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Autumn%20Day.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Autumn%20Day.mp3",
-   "size_bytes": 7395072,
+   "id": "bff_my_always_mood",
+   "title": "My Always Mood",
+   "artist": "Broke For Free",
+   "source": "archive.org",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://archive.org/download/Directionless_EP-8295/Broke_For_Free_-_02_-_My_Always_Mood.mp3",
+   "size_bytes": 7833985,
+   "md5": "e102c94ea45f2288f3c3abf2a1c4cc7c",
    "mood": [
-    "reflective",
-    "calm",
-    "patient"
+    "vibey",
+    "electronic"
    ]
   },
   {
-   "id": "as_i_figure",
-   "title": "As I Figure",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/As%20I%20Figure.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-As%20I%20Figure.mp3",
-   "size_bytes": 8813705,
+   "id": "lfm_im_on_fire",
+   "title": "I'M ON FIRE",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusic-ROLLERDISCODANCEDANCE/Loyalty%20Freak%20Music%20-%20ROLLER%20DISCO%20DANCE%20DANCE%20-%2003%20I%27M%20ON%20FIRE.mp3",
+   "size_bytes": 4317532,
+   "md5": "e580c8cd63639c62682d09f6721ccb96",
    "mood": [
-    "curious",
-    "light",
-    "thinking"
+    "electro disco",
+    "upbeat"
    ]
   },
   {
-   "id": "blue_feather",
-   "title": "Blue Feather",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Blue%20Feather.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Blue%20Feather.mp3",
-   "size_bytes": 11248061,
+   "id": "bff_simple_hop",
+   "title": "Simple Hop",
+   "artist": "Broke For Free",
+   "source": "archive.org",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://archive.org/download/Slam_Funk-7603/Broke_For_Free_-_11_-_Simple_Hop.mp3",
+   "size_bytes": 12561061,
+   "md5": "a21d5b4ffa38eb56e948e441f9bed471",
    "mood": [
-    "calm",
-    "light",
-    "easy"
+    "boom bap",
+    "hip-hop"
    ]
   },
   {
-   "id": "cipher2",
-   "title": "Cipher2",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher2.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Cipher2.mp3",
-   "size_bytes": 9252699,
+   "id": "lfm_dancing_fool",
+   "title": "Dancing Fool",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON/Loyalty_Freak_Music_-_09_-_Dancing_Fool.mp3",
+   "size_bytes": 10340402,
+   "md5": "2447acf41c78ab3cfa8673b501662939",
    "mood": [
-    "investigative",
-    "technical",
-    "motion-forward"
+    "r&b beat",
+    "groove"
    ]
   },
   {
-   "id": "backed_vibes_clean",
-   "title": "Backed Vibes Clean",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Backed%20Vibes%20Clean.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Backed%20Vibes%20Clean.mp3",
-   "size_bytes": 9277779,
+   "id": "bff_mells_parade",
+   "title": "Mell's Parade",
+   "artist": "Broke For Free",
+   "source": "archive.org",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://archive.org/download/Directionless_EP-8295/Broke_For_Free_-_05_-_Mells_Parade.mp3",
+   "size_bytes": 8215373,
+   "md5": "600c9a433032f4faa3210c49ef749b0a",
    "mood": [
-    "grooving",
-    "modern",
-    "easy"
+    "vibey",
+    "electronic"
    ]
   },
   {
-   "id": "at_launch",
-   "title": "At Launch",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/At%20Launch.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-At%20Launch.mp3",
-   "size_bytes": 7533048,
+   "id": "lfm_after_party",
+   "title": "After Party",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusicROBOTDANCE2017113032423755/Loyalty_Freak_Music_-_03_-_After_Party.mp3",
+   "size_bytes": 7152983,
+   "md5": "77c0cd6d688316998a70214234175c83",
    "mood": [
-    "building",
-    "hopeful",
-    "motion-forward"
+    "edm",
+    "electro"
    ]
   },
   {
-   "id": "calmant",
-   "title": "Calmant",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Calmant.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Calmant.mp3",
-   "size_bytes": 8164945,
+   "id": "bff_high_school_snaps",
+   "title": "High School Snaps",
+   "artist": "Broke For Free",
+   "source": "archive.org",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://archive.org/download/Slam_Funk-7603/Broke_For_Free_-_06_-_High_School_Snaps.mp3",
+   "size_bytes": 11151494,
+   "md5": "30c40080913c291913dd529a62522b2f",
    "mood": [
-    "calm",
-    "patient",
-    "reflective"
+    "hip-hop",
+    "boom bap"
    ]
   },
   {
-   "id": "cattails",
-   "title": "Cattails",
-   "artist": "Kevin MacLeod",
-   "source": "incompetech.com",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cattails.mp3",
-   "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Cattails.mp3",
-   "size_bytes": 6365435,
+   "id": "lfm_cant_stop_my_feet",
+   "title": "Can't Stop My Feet !",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusic-ROLLERDISCODANCEDANCE/Loyalty%20Freak%20Music%20-%20ROLLER%20DISCO%20DANCE%20DANCE%20-%2004%20Can%27t%20Stop%20My%20Feet%20%21.mp3",
+   "size_bytes": 4813782,
+   "md5": "694a188eebc78c781fd851145cfe1001",
    "mood": [
-    "light",
-    "warm",
-    "acoustic"
+    "electro disco",
+    "upbeat"
+   ]
+  },
+  {
+   "id": "bff_day_bird",
+   "title": "Day Bird",
+   "artist": "Broke For Free",
+   "source": "archive.org",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://archive.org/download/Directionless_EP-8295/Broke_For_Free_-_03_-_Day_Bird.mp3",
+   "size_bytes": 9221609,
+   "md5": "0574ea8bf3c93f867115a53f68471fed",
+   "mood": [
+    "vibey",
+    "electronic"
+   ]
+  },
+  {
+   "id": "lfm_summer_pride",
+   "title": "Summer Pride",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON/Loyalty_Freak_Music_-_17_-_Summer_Pride.mp3",
+   "size_bytes": 7030166,
+   "md5": "ca63abdaccbc3d212e1c965cb8144a96",
+   "mood": [
+    "r&b beat",
+    "soul trap"
+   ]
+  },
+  {
+   "id": "lfm_shoepop",
+   "title": "Shoepop",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusicMELODIESWITHABEAT2018030251947223/Loyalty_Freak_Music_-_09_-_Shoepop.mp3",
+   "size_bytes": 6630743,
+   "md5": "289783b17b2d70fdf755759d281a2c2a",
+   "mood": [
+    "electro pop",
+    "beat"
+   ]
+  },
+  {
+   "id": "lfm_friend_to_friend",
+   "title": "Friend to friend",
+   "artist": "Loyalty Freak Music",
+   "source": "archive.org",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url": "https://archive.org/download/LoyaltyFreakMusic-INSTRUMENTALRBBEATSTOSINGORRAPON/Loyalty_Freak_Music_-_02_-_Friend_to_friend.mp3",
+   "size_bytes": 6639374,
+   "md5": "0872f2e9a713a766d12395a798693afc",
+   "mood": [
+    "r&b beat",
+    "vibey"
    ]
   }
  ]

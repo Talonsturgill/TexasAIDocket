@@ -31,20 +31,18 @@ delivery, and this file holds the mechanical parts the run should never improvis
              with the stories config/oneoff_reserved.json holds for one-off posts
   --self-test prove the rules above can go red
 
-Tracks. assets/velocity/tracks.json lists fresh Kevin MacLeod tracks that no other Texas lane uses
-(the deck, the roundup, the film and earlier one-offs use the seven in assets/reel/music.json plus
-the film's own two). Post n on day d takes POOL[(3 * d + n - 1) % len(POOL)], so the three posts of a
-day differ, the last post of a day differs from the first of the next, and the pool is walked in full
-before any track comes round again. Because the pool is disjoint from every other lane, a velocity
-Reel can never sit next to another Texas post with the same track. When a pick will not download,
-the next pool track that the neighbouring posts are not using is tried, and only when none downloads
-does it fall back to a local track scripts/music_rotation.py allows for one-offs that day.
+Tracks. assets/velocity/tracks.json lists licensed beats that no other Texas lane uses (T, December
+17th, 2026: real publicly usable tracks, modern hip-hop, vibey, electro disco, boom bap, soul trap, with
+the attribution in the end credits). Post n on day d takes POOL[(3 * d + n - 1) % len(POOL)], so the
+three posts of a day differ, the last post of a day differs from the first of the next, and the pool is
+walked in full before any track comes round again. Because the pool is disjoint from every other lane,
+a velocity Reel can never sit next to another Texas post with the same track. When a pick will not
+download, the next pool track that the neighbouring posts are not using is tried, and only when none
+downloads does it fall back to a local track scripts/music_rotation.py allows for one-offs that day.
+deck_reel.py renders the credit over the video's last 1.6 s, so every platform's copy carries it.
 
-Lyria (owner, December 6th, 2026, on the first beat: "it's approved. I don't want to use it for
-every single post"). One of the day's three posts, the one scripts/music_rotation.py
-`lyria_turn("velocity", day, n)` names, plays a fresh beat made for that video alone instead of its
-MacLeod track, in a lane LinkedIn suits (velocity videos go to LinkedIn), with no credit. Its track
-record still names the MacLeod track, which plays if no beat can be made.
+Lyria. Velocity played one fresh Lyria beat a day until scripts/music_rotation.py VELOCITY_LYRIA_END
+(December 19th, 2026); from then every velocity post plays a licensed track.
 """
 from __future__ import annotations
 
@@ -354,7 +352,7 @@ def sha256(path: Path) -> str:
 
 
 def download(track: dict, cache: Path, fetch=None) -> Path | None:
-    """The track's exact bytes from incompetech.com or its archive.org mirror, or None."""
+    """The track's exact bytes from its URL, or its mirror when it has one, or None."""
     cache.mkdir(parents=True, exist_ok=True)
     dest = cache / f"{track['id']}.mp3"
     if dest.is_file() and dest.stat().st_size == track["size_bytes"]:
@@ -407,8 +405,11 @@ def resolve_track(day: Date, n: int, cache: Path, fetch=None) -> dict:
 
 
 def credit(track: dict) -> str:
-    return (f"Music “{track['title']}” by {track['artist']}, incompetech.com, "
-            "licensed under CC BY 4.0")
+    """One line naming the track, its author, where it is from and its licence (deck_reel.credit_lines
+    gives the two lines the video and the captions carry)."""
+    import deck_reel
+    first, second = deck_reel.credit_lines(track)
+    return f"{first}, {second[0].lower()}{second[1:]}"
 
 
 # ---------------------------------------------------------------- copy
@@ -944,10 +945,16 @@ def self_test() -> int:
     import music_rotation
     ok("the velocity pool shares no track with the deck, roundup, film or one-off library",
        not (set(ids) & (local | set(music_rotation.ORDER) | {"lightless_dawn", "sallie_gooden_1923"})))
-    ok("every pool track has an incompetech URL, a mirror, an exact size and the CC BY 4.0 licence",
-       all(t.get("url", "").startswith("https://incompetech.com/") and t.get("mirror", "").startswith("https://archive.org/")
-           and isinstance(t.get("size_bytes"), int) and t["size_bytes"] > 100000 and t.get("licence") == "CC BY 4.0"
-           and t.get("artist") == "Kevin MacLeod" for t in tracks))
+    import deck_reel
+    ok("every pool track has an https URL, an exact size, an artist and a licence the credit can name",
+       all(t.get("url", "").startswith("https://archive.org/download/") and isinstance(t.get("size_bytes"), int)
+           and t["size_bytes"] > 100000 and t.get("artist") and t.get("licence") in deck_reel.LICENCE_LINKS
+           and " " not in t["url"] for t in tracks))
+    ok("no pool track is a generated beat or a Kevin MacLeod track (velocity, December 18th, 2026)",
+       all(t.get("artist") != "Kevin MacLeod" and "lyria" not in t["id"] for t in tracks))
+    ok("every pool track's credit is two lines with the licence and its link, no colon or semicolon",
+       all(len(deck_reel.credit_lines(t)) == 2 and "creativecommons.org" in deck_reel.credit_lines(t)[1]
+           and not any(c in "".join(deck_reel.credit_lines(t)) for c in ":;") for t in tracks))
     ok("pool IDs are unique", len(set(ids)) == len(ids))
     seq = [picks(Date(2026, 12, 1) + timedelta(days=d), n)[0] for d in range(120) for n in range(1, POSTS + 1)]
     ok("no two velocity posts in a row ever share a track (120 days)", all(a != b for a, b in zip(seq, seq[1:])))
@@ -975,18 +982,20 @@ def self_test() -> int:
         ok("a download of the wrong size is refused", download(first, cache / "a", short) is None)
 
         def exact_mirror_only(url, dest):
-            if "archive.org" not in url:
+            if "mirror.example" not in url:
                 raise OSError("blocked")
             dest.write_bytes(b"\0" * first["size_bytes"])
 
-        got = download(first, cache / "b", exact_mirror_only)
-        ok("the mirror is used when incompetech is unreachable, at the exact size",
+        got = download(dict(first, mirror="https://mirror.example/x.mp3"), cache / "b", exact_mirror_only)
+        ok("a mirror is used when the main URL is unreachable, at the exact size",
            got is not None and got.stat().st_size == first["size_bytes"])
         second_id = picks(Date(2026, 12, 7), 1)[1]
         size = {x["id"]: x for x in tracks}[second_id]["size_bytes"]
 
+        second_url = {x["id"]: x for x in tracks}[second_id]["url"]
+
         def only_second(url, dest):
-            if second_id.replace("_", " ").lower() not in url.replace("%20", " ").lower():
+            if url != second_url:
                 raise OSError("blocked")
             dest.write_bytes(b"\0" * size)
 
@@ -1084,8 +1093,10 @@ def self_test() -> int:
 
     p = plan(datetime(2026, 12, 7, 5, 30, tzinfo=timezone.utc))
     ok("the plan names three posts with three different tracks", len({x["track"] for x in p["posts"]}) == POSTS)
-    ok("exactly one of the day's three posts plays a fresh Lyria beat",
+    ok("exactly one of the day's three posts played a fresh Lyria beat before December 19th, 2026",
        sum(x["lyria"] for x in p["posts"]) == 1)
+    later = plan(datetime(2026, 12, 19, 5, 30, tzinfo=timezone.utc))
+    ok("from December 19th, 2026 no velocity post plays a generated beat", not any(x["lyria"] for x in later["posts"]))
     ok("the plan routes every platform but Threads", "threads" not in json.dumps(p["routing"])
        and all(p["posts"][0]["planned_slots_before_pending_posts"][k] != "no slot" for k in PLATFORMS))
     ok("Telegram is submitted first", p["submit_order"][0] == "telegram" and sorted(p["submit_order"]) == sorted(PLATFORMS))

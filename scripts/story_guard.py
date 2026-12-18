@@ -108,7 +108,7 @@ CONCEPTS = {
 }
 CONCEPT_RE = {name: re.compile(pattern, re.IGNORECASE) for name, pattern in CONCEPTS.items()}
 BILL = re.compile(r'\b(H\.?\s?B|S\.?\s?B|H\.?\s?J\.?\s?R|S\.?\s?J\.?\s?R|H\.?\s?R|H\.?\s?C\.?\s?R|S\.?\s?C\.?\s?R)\.?\s?(\d{1,5})\b')
-MUSIC_LINE = re.compile(r'(?i)macleod|incompetech|licensed under|creative commons|^\s*(?:music|track|song)\s*[:\-]|♪|🎵')
+MUSIC_LINE = re.compile(r'(?i)macleod|incompetech|broke for free|loyalty freak|creativecommons|licensed under|creative commons|^\s*(?:music|track|song)\s*[:\-]|♪|🎵')
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9&'’.\-]*[A-Za-z0-9]|[A-Za-z]")
 _PLACES = []
 _PLACE_SET = set()

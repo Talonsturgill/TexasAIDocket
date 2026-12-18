@@ -853,7 +853,7 @@ def pinterest_music_cleared(path):
 # credit) or `none`. A caption may credit a library track only on a video that plays one, so a credit
 # never names music the video does not carry.
 FACEBOOK_MUSIC_SOURCES = {'library', 'lyria', 'none'}
-LIBRARY_CREDIT = re.compile(r'kevin\s+macleod|incompetech', re.I)
+LIBRARY_CREDIT = re.compile(r'kevin\s+macleod|incompetech|broke\s+for\s+free|loyalty\s+freak', re.I)
 
 
 def facebook_music_cleared(path):

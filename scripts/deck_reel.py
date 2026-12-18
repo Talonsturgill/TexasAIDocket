@@ -120,6 +120,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import math
 import os
@@ -157,7 +158,16 @@ MIN_HOLD, MAX_HOLD = 4.2, 8.0
 WORDS_PER_SECOND = 3.0      # relaxed reading pace for display type
 LOOK_SECONDS = 1.8          # plus time to take in the art
 COVER_EXTRA = 0.8
-LUFS = -14.0                # playbook A1, -14 LUFS integrated, true peak at or under -1 dBTP
+# FEED LOUDNESS (owner, December 18th, 2026: "when I go from a normal video... and I end up on one of our
+# posts, I have to turn my phone down because it's just so fucking loud", and "the music is so loud... it's
+# over the voice"). Every Reel was mastered to -14 LUFS, the music-streaming norm, and the upload gate held
+# it there. A voice-led post with a bed under every word sits hot at -14 next to the feed around it, so a
+# Reel is mastered to -16 LUFS integrated, the AES TD1008 figure for mixed programme, and the finished file
+# is measured after the encoder: off by more than LUFS_TOL it is re-gained, and if it still misses, or its
+# true peak is over TRUE_PEAK_MAX, the build stops rather than post a hot file.
+LUFS = -16.0                # playbook A1 as amended December 18th, 2026
+LUFS_TOL = 1.0
+TRUE_PEAK_MAX = -1.0        # dBTP, on the finished AAC, not on the mix before it
 VOICE_TARGET_SECONDS = 70.0   # a narrated Reel aims here; MAX_SECONDS is the hard platform cap
 VOICE_LEAD = 0.15           # the line starts this long after its slide begins (H2, first word by 0.3 s)
 # Playbook A11 (December 10th, 2026): the read runs 160 to 185 words a minute with a long pause
@@ -183,8 +193,17 @@ JCUT = 0.0                  # the velocity style: each line after the first star
 # over the music, measured the way the judge measures it.
 VELOCITY_STYLE = {"FADE": 1.0 / 30, "JCUT": 0.12, "VOICE_TAIL": 1.6, "PAYOFF_PAUSE": 0.75, "VOICE_GAP": 0.08,
                   "OPEN_PULL": 0.06, "VOICE_TARGET_SECONDS": 34.0}
-DUCK_UNDER_VOICE_DB = -14.0  # music under speech, relative to the voice
-MUSIC_BETWEEN_DB = -4.0      # music between lines and on the end card, relative to the voice
+# December 18th, 2026: the music came up to 4 dB under the voice between lines and on the 1.6 s tail, and
+# sat only 12 to 15 LU under it while it spoke, so on a phone it read as music over the voice. The bed now
+# sits 20 dB under speech, comes up only to 10 dB under the voice between lines, and is carved in the
+# speech band (SPEECH_CARVE) while the voice speaks. A remake may never lift it past the ceilings below.
+DUCK_UNDER_VOICE_DB = -20.0  # music under speech, relative to the voice
+MUSIC_BETWEEN_DB = -10.0     # music between lines and on the tail, relative to the voice
+DUCK_CEILING_DB = -16.0      # no work order ducks the music less than this under speech
+BETWEEN_CEILING_DB = -8.0    # nor lets it come up nearer the voice than this between lines
+# A peaking cut in the music where speech is intelligible, faded in by the duck curve while the voice
+# speaks: (centre Hz, width in octaves, gain dB).
+SPEECH_CARVE = ((1000.0, 1.5, -3.0), (2800.0, 1.5, -6.0))
 
 # Layout, in frame pixels. Instagram and Facebook draw their own chrome over the top ~200 px, the
 # bottom ~450 px and down the right edge, so every word sits between y 230 and 700 and x 70 and
@@ -344,13 +363,50 @@ def write_music_sidecar(video: Path, voice: bool = False) -> Path:
     return side
 
 
+LICENCE_LINKS = {"CC BY 4.0": "creativecommons.org/licenses/by/4.0",
+                 "CC BY 3.0": "creativecommons.org/licenses/by/3.0",
+                 "CC0": "creativecommons.org/publicdomain/zero/1.0"}
+
+
 def credit_lines(track: dict | None) -> list[str]:
-    # No colons or semicolons in outgoing copy (owner's house rule). CC BY 4.0 asks for the title,
-    # the author, the source and the licence with its link.
+    # No colons or semicolons in outgoing copy (owner's house rule). CC BY asks for the title, the
+    # author, the source and the licence with its link; a CC0 track is credited anyway, as a courtesy and
+    # so a platform's copyright flag can be answered from the video itself (T, December 18th, 2026).
     if not track or not track.get("artist"):
         return []
-    return [f"Music \u201c{track['title']}\u201d by {track['artist']}, incompetech.com",
-            "Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0"]
+    licence = track.get("licence", "CC BY 4.0")
+    # The MacLeod registry spells its licence as an id (cc-by-4.0), the velocity pool as its name.
+    licence = {"cc-by-4.0": "CC BY 4.0", "cc-by-3.0": "CC BY 3.0", "cc0": "CC0"}.get(licence.lower(), licence)
+    link = (track.get("licence_url") or LICENCE_LINKS.get(licence, "")).replace("https://", "").rstrip("/")
+    first = f"Music \u201c{track['title']}\u201d by {track['artist']}, {track.get('source', 'incompetech.com')}"
+    if licence == "CC0":
+        return [first, f"Free to use under CC0, {link}"]
+    return [first, f"Licensed under {licence}, {link}"]
+
+
+CREDIT_TAIL_S = 1.6         # velocity: the credit shows over the last 1.6 s, the tail after the payoff (no outro card, L1)
+CREDIT_Y = 1090             # inside the safe area (T4), under the art's headline space and over the platforms' own text
+
+
+def credit_overlay(track: dict | None) -> tuple[np.ndarray, np.ndarray, int, int] | None:
+    """The music credit as rgb, alpha and its corner, for the last CREDIT_TAIL_S of a velocity Reel. T,
+    December 18th, 2026: "we just got to put that attribution into the very end of the video, like the
+    credits". It rides the Reel itself, so every platform's copy carries it, Facebook's included."""
+    lines = credit_lines(track)
+    if not lines:
+        return None
+    f = font("Manrope-Var.ttf", 30, {"Weight": 600})
+    lh, pad = 42, 22
+    w = int(min(W - 2 * 60, max(f.getlength(l) for l in lines) + 2 * pad))
+    while max(f.getlength(l) for l in lines) + 2 * pad > w and f.size > 20:
+        f = font("Manrope-Var.ttf", f.size - 2, {"Weight": 600})
+    h = lh * len(lines) + 2 * pad - (lh - f.size)
+    im = Image.new("RGBA", (w, h), (8, 10, 16, 170))
+    d = ImageDraw.Draw(im)
+    for i, line in enumerate(lines):
+        d.text(((w - f.getlength(line)) / 2, pad + i * lh), line, font=f, fill=(236, 240, 248, 255))
+    a = np.asarray(im).astype(np.float32)
+    return a[:, :, :3], (a[:, :, 3:] / 255.0), (W - w) // 2, CREDIT_Y
 
 
 BED_FLOOR_DB = -70.0        # under this a 10 ms window of the bed is silence, whatever the track
@@ -793,7 +849,7 @@ def render_audio(src: Path, seconds: float, out: Path, tmp: Path, fade_in: float
     write_wav(raw, bed.astype(np.float64), 48000)
     gain = LUFS - integrated_lufs(raw)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
-         f"volume={gain:.2f}dB,alimiter=limit=0.70:level=false", "-c:a", "aac", "-b:a", "192k",
+         f"aformat=sample_fmts=dbl,volume={gain:.2f}dB,alimiter=limit=0.70:level=false", "-c:a", "aac", "-b:a", "192k",
          str(out)])
     # The bed as played, before any ducking, so scripts/video_fix.py can judge its ending (A9).
     shutil.copyfile(raw, tmp / "stem_bed.wav")
@@ -844,7 +900,8 @@ def voice_activity(v: np.ndarray, rate: int) -> np.ndarray:
 
 
 A3_WINDOW_S = 3.0            # playbook A3, judged on 3 s windows while the voice speaks
-A3_TARGET_LU = (12.0, 15.0)  # the voice over the music in every voiced window
+A3_TARGET_LU = (16.0, 20.0)  # the voice over the music in every voiced window (12 to 15 until Dec 18th, 2026)
+A3_RAISE_MAX_DB = 4.0        # hold_a3 lifts a buried bed by at most this (was 8)
 A3_PREROLL_S = 0.09          # A4, the dip starts 60 to 120 ms before the phrase
 
 
@@ -884,7 +941,7 @@ def a3_windows(voice: np.ndarray, music: np.ndarray, act: np.ndarray, rate: int,
 
 def hold_a3(voice: np.ndarray, music: np.ndarray, gain: np.ndarray, act: np.ndarray, rate: int,
             tmp: Path, rounds: int = 8) -> tuple[np.ndarray, dict]:
-    """Move the music's gain under speech until every voiced 3 s window sits 12 to 15 LU under the
+    """Move the music's gain under speech until every voiced 3 s window sits 16 to 20 LU under the
     voice (A3), measured with ebur128 as the judge does. December 11th, 2026: one fixed duck under a bed
     whose own loudness swings about 7 LU left windows at 7.2 to 8.8 LU (a hard fail) on two films and
     up to 36 LU (the music buried) on the third."""
@@ -905,7 +962,7 @@ def hold_a3(voice: np.ndarray, music: np.ndarray, gain: np.ndarray, act: np.ndar
             cnt[max(0, a):b] += 1
         corr = np.where(cnt > 0, acc / np.maximum(cnt, 1), 0.0)
         corr = np.convolve(corr, np.ones(3) / 3, mode="same")
-        corr = np.clip(corr, -10.0, 8.0)
+        corr = np.clip(corr, -10.0, A3_RAISE_MAX_DB)
         per_s = np.interp(np.arange(len(voice)) / rate, np.arange(n_grid) / fps, corr)
         gain = gain * 10 ** (per_s * np.clip(act, 0, 1) / 20)
     wins = wins or a3_windows(voice, music * gain[:, None], act, rate, tmp)
@@ -915,17 +972,76 @@ def hold_a3(voice: np.ndarray, music: np.ndarray, gain: np.ndarray, act: np.ndar
                   "a3_in_band": round(float(np.mean([lo_t <= d <= hi_t for d in ds])), 2) if ds else None}
 
 
+def final_loudness(path: Path) -> tuple[float, float]:
+    """(integrated LUFS, true peak dBTP) of a finished file, as the upload gate reads it."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    tail = err[err.rfind("Summary"):]
+    i = re.search(r"I:\s*(-?[\d.]+|-inf)\s*LUFS", tail)
+    p = re.search(r"Peak:\s*(-?[\d.]+|-inf)\s*dBFS", tail)
+    lufs = float(i.group(1)) if i and i.group(1) != "-inf" else -120.0
+    peak = float(p.group(1)) if p and p.group(1) != "-inf" else -120.0
+    return lufs, peak
+
+
+def master_to(x: np.ndarray, rate: int, out: Path, tmp: Path, name: str) -> dict:
+    """Gain `x` to LUFS, limit it, encode it to AAC, then measure the encoded file and correct it once.
+    Stops the build if the finished file is still off LUFS by more than LUFS_TOL or peaks over
+    TRUE_PEAK_MAX, so a hot file never reaches the upload."""
+    gain = LUFS - lufs_of(x, rate, tmp)
+    wav = tmp / f"{name}.wav"
+    lufs = peak = None
+    # The mix is written at a safe peak and the gain applied in floating point ahead of the limiter. Writing
+    # it pre-gained to 16-bit hard-clipped every word peak over full scale before the limiter saw it.
+    pk = float(np.max(np.abs(x))) or 1.0
+    head = 20 * math.log10(0.98 / pk)
+    write_wav(wav, x * 10 ** (head / 20), rate)
+    applied = gain
+    for _ in range(3):
+        applied = gain
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af",
+             f"aformat=sample_fmts=dbl,volume={applied - head:.3f}dB,alimiter=limit=0.70:level=false",
+             "-c:a", "aac", "-b:a", "192k", str(out)])
+        lufs, peak = final_loudness(out)
+        if abs(lufs - LUFS) <= 0.3 and peak <= TRUE_PEAK_MAX:
+            break
+        gain += LUFS - lufs
+        if peak > TRUE_PEAK_MAX:
+            gain -= peak - TRUE_PEAK_MAX + 0.2
+    if abs(lufs - LUFS) > LUFS_TOL or peak > TRUE_PEAK_MAX:
+        raise SystemExit(f"deck_reel: the finished {name} measures {lufs:.1f} LUFS and {peak:.1f} dBTP; it must be "
+                         f"{LUFS:.0f} +-{LUFS_TOL:.0f} LUFS with true peak at or under {TRUE_PEAK_MAX:.0f} dBTP")
+    return {"gain_db": applied, "lufs": round(lufs, 1), "true_peak": round(peak, 1)}
+
+
+def carve(music: np.ndarray, rate: int, tmp: Path) -> np.ndarray:
+    """The music with SPEECH_CARVE's peaking cuts, sample-aligned with the input."""
+    src, dst = tmp / "carve_in.wav", tmp / "carve_out.wav"
+    write_wav(src, music, rate)
+    eq = ",".join(f"equalizer=f={f:.0f}:t=o:w={w}:g={g}" for f, w, g in SPEECH_CARVE)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", eq, "-c:a", "pcm_s16le", str(dst)])
+    out, r = read_wav(dst)
+    if r != rate or out.shape[1:] != music.shape[1:]:
+        return music
+    if len(out) < len(music):
+        out = np.concatenate([out, np.zeros((len(music) - len(out),) + music.shape[1:])])
+    return out[:len(music)]
+
+
 def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
               pinterest_out: Path | None = None, duck_db: float = DUCK_UNDER_VOICE_DB,
               between_db: float = MUSIC_BETWEEN_DB, adaptive: bool = False,
               sfx_track: np.ndarray | None = None) -> dict:
-    """Voice on top, music ducked under it, mastered to LUFS behind a limiter. `duck_db` and
-    `between_db` default to the house mix; a sound work order (scripts/video_fix.py) lowers them.
-    `adaptive` (the velocity style) then holds every voiced 3 s window inside A3's 12 to 15 LU and starts
-    each dip A3_PREROLL_S early (A4). `sfx_track`, the placed designed effects, is mixed on its own stem."""
+    """Voice on top, music ducked and carved under it, mastered to LUFS and measured after the encoder.
+    `duck_db` and `between_db` default to the house mix; a sound work order (scripts/video_fix.py) lowers
+    them, and neither may rise past DUCK_CEILING_DB or BETWEEN_CEILING_DB. `adaptive` (the velocity style)
+    then holds every voiced 3 s window inside A3's 16 to 20 LU and starts each dip A3_PREROLL_S early (A4).
+    `sfx_track`, the placed designed effects, is mixed on its own stem."""
     music, rate = read_wav(music_raw)
     if rate != reel_voice.RATE:
         raise SystemExit("deck_reel: the music bed was not rendered at 48 kHz")
+    duck_db = min(float(duck_db), DUCK_CEILING_DB)
+    between_db = min(float(between_db), BETWEEN_CEILING_DB)
     n = min(len(music), len(voice))
     music, voice = music[:n], voice[:n]
     v_lufs = lufs_of(voice, rate, tmp)
@@ -934,35 +1050,34 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     if adaptive:
         k = int(A3_PREROLL_S * rate)
         duck = np.concatenate([duck[k:], np.full(k, duck[-1] if len(duck) else 0.0)])
+    carved = carve(music, rate, tmp)
+    music = music * (1 - duck[:, None]) + carved * duck[:, None]
     rel_db = between_db + (duck_db - between_db) * duck
     gain = 10 ** ((v_lufs - m_lufs + rel_db) / 20)
     a3 = {}
     if adaptive:
         gain, a3 = hold_a3(voice, music, gain, voice_activity(voice, rate), rate, tmp)
+    # Never louder than between_db under the voice's own level, whatever hold_a3 did.
+    gain = np.minimum(gain, 10 ** ((v_lufs - m_lufs + between_db) / 20))
     fx = np.zeros(n)
     if sfx_track is not None and len(sfx_track):
         m = min(n, len(sfx_track))
         fx[:m] = sfx_track[:m] * 0.5 * float(np.max(np.abs(voice)) or 1.0)   # each hit peaks 6 dB under the voice
     mixed = music * gain[:, None] + voice[:, None] + fx[:, None]
-    master = LUFS - lufs_of(mixed, rate, tmp)
-    wav = tmp / "mix.wav"
-    write_wav(wav, mixed * 10 ** (master / 20), rate)
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", "alimiter=limit=0.70:level=false",
-         "-c:a", "aac", "-b:a", "192k", str(out)])
-    # The stems as mixed, so scripts/video_gate.py can rebuild the master from them (A3, A5).
-    k = 10 ** (master / 20)
+    done = master_to(mixed, rate, out, tmp, "mix")
+    # The stems as mixed, so scripts/video_gate.py and scripts/mix_check.py can rebuild the master from them.
+    k = 10 ** (done["gain_db"] / 20)
     write_wav(tmp / "stem_voice.wav", np.repeat(voice[:, None], 2, axis=1) * k, rate)
     write_wav(tmp / "stem_music.wav", music * gain[:, None] * k, rate)
     if np.any(fx):
         write_wav(tmp / "stem_sfx.wav", np.repeat(fx[:, None], 2, axis=1) * k, rate)
+    facts = {"music_under_voice_db": duck_db, "music_between_lines_db": between_db,
+             "final_lufs": done["lufs"], "final_true_peak": done["true_peak"], **a3}
     if pinterest_out:
         vo = np.repeat((voice + fx)[:, None], 2, axis=1)
-        g = LUFS - lufs_of(vo, rate, tmp)
-        wav_p = tmp / "voice_only.wav"
-        write_wav(wav_p, vo * 10 ** (g / 20), rate)
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(wav_p), "-af", "alimiter=limit=0.70:level=false",
-             "-c:a", "aac", "-b:a", "192k", str(pinterest_out)])
-    return {"music_under_voice_db": duck_db, "music_between_lines_db": between_db, **a3}
+        p = master_to(vo, rate, pinterest_out, tmp, "voice_only")
+        facts.update(pinterest_lufs=p["lufs"], pinterest_true_peak=p["true_peak"])
+    return facts
 
 
 def narrate(rows: list[dict], read_holds: list[float], synth=None, transcribe=None) -> tuple[dict | None, list[float], str]:
@@ -2033,6 +2148,9 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
         enc = encoder(video)
         enc_p = encoder(video_p)
         last = None
+        # The Pinterest copy is silent, so its frames carry no music credit; every other copy is this one.
+        credit_card = credit_overlay(track) if (style == "velocity" and track and not beat) else None
+        credit_frames = 0
         for k in range(frames):
             t = k / FPS
             frame = None
@@ -2064,6 +2182,13 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
                 frame = last
             last = frame
             frame_p = frame
+            if credit_card is not None and t >= seconds - CREDIT_TAIL_S:
+                rgb, alpha, cx, cy = credit_card
+                alpha = alpha * min(1.0, (t - (seconds - CREDIT_TAIL_S)) / 0.2)
+                frame = frame.copy()
+                region = frame[cy:cy + rgb.shape[0], cx:cx + rgb.shape[1]]
+                frame[cy:cy + rgb.shape[0], cx:cx + rgb.shape[1]] = region * (1 - alpha) + rgb * alpha
+                credit_frames += 1
             enc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
             if enc_p:
                 enc_p.stdin.write(np.clip(frame_p, 0, 255).astype(np.uint8).tobytes())
@@ -2115,6 +2240,7 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
              "mix": {"duck_db": duck_db, "between_db": between_db, "fade_in": fade_in,
                      "music_lead_trimmed_s": music_lead},
              "style": style,
+             "credit_on_screen_s": round(credit_frames / FPS, 2),
              "sfx": cues,
              # A9: where the bed joins the music's own outro and where its final hit lands.
              "music_ending": {k: v for k, v in bed_facts.items() if k != "lead_s"},
@@ -2234,7 +2360,7 @@ def render_manifest(lane: str, spoken: dict | None, voice_spans: list, stems: di
         take = {"transcript": spoken["transcript"], "voice_sha256": sha256_file(Path(stems["voice"]))}
     music = facts.get("music")
     m = {"lane": lane, "script": script or None, "voice_spans": voice_spans, "stems": stems,
-         "take": take, "captions": caps, "text": text, "end_card_start": None,
+         "take": take, "captions": caps, "text": text, "end_card_start": None, "lufs_target": LUFS,
          "music": music.get("id", music.get("source")) if isinstance(music, dict) else str(music),
          "beats": [{"id": f"slide{i + 1}", "at_s": round(st, 2)} for i, st in enumerate(starts) if i],
          "text_boxes": "measured" if rows else "whole released slides, boxes not measured"}
@@ -2285,6 +2411,10 @@ def selftest() -> int:
     check("two deck Reels in a row never share a track",
           all(pick_track(Date.fromordinal(n))["id"] != pick_track(Date.fromordinal(n + 1))["id"]
               for n in range(Date(2026, 12, 6).toordinal(), Date(2027, 12, 6).toordinal())))
+    check("the MacLeod credit reads exactly as it always has",
+          credit_lines({"title": "Deep Haze", "artist": "Kevin MacLeod", "licence": "cc-by-4.0"})
+          == ["Music \u201cDeep Haze\u201d by Kevin MacLeod, incompetech.com",
+              "Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0"])
     check("credits carry no colon or semicolon outside the link",
           all(";" not in l and ":" not in l for t in tracks for l in credit_lines(t)))
     # A9 (December 10th, 2026): the bed ends on the music's own ending, joined into its outro on a bar
@@ -2345,6 +2475,18 @@ def selftest() -> int:
         silent = not any(s["codec_type"] == "audio" for s in probe(t / "reel3_pinterest.mp4")["streams"])
         check("the Pinterest copy has no audio and a sidecar that matches it",
               silent and side["source"] == "none" and side["video_sha256"] == sha256_file(t / "reel3_pinterest.mp4"))
+        # The velocity film credits its track on screen over its last seconds, on every copy but
+        # Pinterest, which posts silent (T, December 18th, 2026).
+        v = build(slides, t / "vel.mp4", t / "copy.json", plates, Date(2026, 12, 19), style="velocity",
+                  pinterest_out=t / "vel_pinterest.mp4", voice=False)
+        tail = lambda f: np.asarray(Image.open(io.BytesIO(subprocess.run(
+            ["ffmpeg", "-v", "error", "-sseof", "-0.3", "-i", str(f), "-frames:v", "1", "-f", "image2pipe",
+             "-vcodec", "png", "-"], capture_output=True, check=True).stdout)).convert("L"), dtype=np.float64)
+        main, pin = tail(t / "vel.mp4"), tail(t / "vel_pinterest.mp4")
+        band = slice(CREDIT_Y - 20, CREDIT_Y + 130)
+        check(f"a velocity Reel shows its music credit on screen for its last {v.get('credit_on_screen_s')} s, "
+              f"and the Pinterest copy does not", (v.get("credit_on_screen_s") or 0) >= CREDIT_TAIL_S - 0.05
+              and np.abs(main[band] - pin[band]).mean() > 3.0)
         check("the Facebook copy is the Reel itself, its library track included, and clears the check",
               Path(p["facebook"]["path"]) == t / "reel3_facebook.mp4"
               and facebook_music.cleared(t / "reel3_facebook.mp4") == []

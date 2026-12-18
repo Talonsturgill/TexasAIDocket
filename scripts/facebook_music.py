@@ -74,7 +74,7 @@ MODELS = ("lyria-3.5", "lyria-3-clip-preview")   # full song first; the 30 s cli
 SOURCES = {"library", "lyria", "none"}           # what a Facebook video's sidecar may say it plays
 RATE = 48000
 BED_UNDER_VOICE_DB = 11.0               # a beat between lines, below the voice's loudness
-LIBRARY_CREDIT = re.compile(r"kevin\s+macleod|incompetech", re.I)
+LIBRARY_CREDIT = re.compile(r"kevin\s+macleod|incompetech|broke\s+for\s+free|loyalty\s+freak", re.I)
 
 LANES = {
     "pop_dance": {

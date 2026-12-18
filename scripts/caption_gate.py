@@ -120,7 +120,7 @@ FOLLOW_LINE = re.compile(
     r'|.*\b(?:story|stories)\s+(?:every\s*day|daily|each\s+day)\b).*$', re.I)
 # The CC BY 4.0 credit for Kevin MacLeod tracks is a licence condition the owner keeps on every
 # platform (December 3rd, 2026). Its wording, link and colon stay exactly as the music code writes them.
-CREDIT_LINE = re.compile(r'kevin\s+macleod|incompetech|creativecommons|creative\s+commons|licen[cs]ed\s+under|'
+CREDIT_LINE = re.compile(r'kevin\s+macleod|incompetech|broke\s+for\s+free|loyalty\s+freak|creativecommons|creative\s+commons|licen[cs]ed\s+under|'
                          r'\bCC\s+BY\b|^\s*music\s*$', re.I)
 LINKS_ALLOWED = {'youtube', 'pinterest', 'bluesky'}  # link cards and descriptions are how these work
 # Telegram is where a reader taps through, so one line linking the full story on the site stays.
