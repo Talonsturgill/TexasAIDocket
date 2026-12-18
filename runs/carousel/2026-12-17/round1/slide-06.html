@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 6 of 9, EVERYONE ELSE (c117 c119 c120 c121 to c136). LOOK V2 wonder.
+     A letter-size brushed aluminium sheet lying on the wonder studio sweep, shot with a parallel camera at a raking three
+     quarter (52 degrees down, 14 degrees off square), so every rib shows a lit top, a front and a cast. The December 14th
+     report's company lines are stamped as raised bars from one datum rib, one 0.52 mm rib per vehicle, 1.5 mm proud, inside
+     a stamped border bead. Sixteen mesquite bars step down from Avride to Volvo's single rib; the cobalt (Tesla Robotaxi)
+     and limestone pearl (Waymo) bars leave the sheet's right edge on their own tongues and run out of frame. The honey key
+     is the chassis key (az -60, el 24), turned so it rakes in from behind the sheet's upper left and every bar casts to the
+     lower right. The type sits in the lower right on the empty metal no short bar reaches. Accent absent.
+     Every rib count is FIG's, checked in code. No text, logo or numeral in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:432px; top:590px; width:560px; text-align:left">The other 16 companies list 848 vehicles together.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:434px; width:530px; font-size:27px; line-height:1.36">Avride lists 344. Aurora lists 91 and Zoox 85. Volvo Autonomous Solutions lists 1. Tesla Robotaxi's and Waymo's bars run off this sheet.</p>
+<script>window.FIG = {"others_dec14": [{"name": "Avride", "vehicles": 344, "claim": "c122"}, {"name": "Aurora", "vehicles": 91, "claim": "c121"}, {"name": "Zoox", "vehicles": 85, "claim": "c136"}, {"name": "Gatik", "vehicles": 64, "claim": "c125"}, {"name": "Nuro", "vehicles": 47, "claim": "c130"}, {"name": "Atlas Energy Solutions", "vehicles": 38, "claim": "c124"}, {"name": "Kodiak", "vehicles": 36, "claim": "c127"}, {"name": "Torc", "vehicles": 32, "claim": "c133"}, {"name": "Stack", "vehicles": 31, "claim": "c132"}, {"name": "May Mobility", "vehicles": 22, "claim": "c128"}, {"name": "Bot Auto", "vehicles": 13, "claim": "c123"}, {"name": "Waabi", "vehicles": 13, "claim": "c135"}, {"name": "MOIA America", "vehicles": 12, "claim": "c129"}, {"name": "PlusAI", "vehicles": 12, "claim": "c131"}, {"name": "International Transport Engineering", "vehicles": 7, "claim": "c126"}, {"name": "Volvo Autonomous Solutions", "vehicles": 1, "claim": "c134"}], "others_total_dec14": 848, "others_count": 16, "dec14_tesla": 2295, "dec14_waymo": 1535};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the set, in metres; the sheet's local frame: x along the bars (right), z down the page toward the camera ---- */
+const MM = 0.001;
+const SHEET_W = 215.9 * MM, SHEET_D = 279.4 * MM;      /* US letter */
+const TOP = 44 * MM, PITCH = 11.5 * MM;                    /* the first line's centre below the top edge, line to line */
+const BAR_D = 7.2 * MM, BAR_H = 1.5 * MM;                  /* a bar's width across its line, and how proud it stands */
+const UNIT = 0.52 * MM, RIB = 0.44 * MM;                 /* ONE VEHICLE: one rib on a 0.52 mm pitch */
+const X0 = -SHEET_W / 2 + 18 * MM;                       /* every bar starts on one line, 18 mm in from the left edge */
+const BETA = 40, GAMMA = 12, ELEV = 56;                  /* key from behind the sheet's upper left; camera 14 deg off square, 52 deg down */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG).sort().join(',');
+  if (keys !== 'dec14_tesla,dec14_waymo,others_count,others_dec14,others_total_dec14') throw new Error('frame 6 FIG keys differ: ' + keys);
+  const OTH = FIG.others_dec14;
+  if (OTH.length !== FIG.others_count) throw new Error('others_dec14 has ' + OTH.length + ' companies, others_count says ' + FIG.others_count);
+  const othSum = OTH.reduce((s, c) => s + c.vehicles, 0);
+  if (othSum !== FIG.others_total_dec14) throw new Error('the sixteen lines sum to ' + othSum + ', others_total_dec14 is ' + FIG.others_total_dec14);
+  for (let i = 1; i < OTH.length; i++) if (OTH[i].vehicles > OTH[i - 1].vehicles) throw new Error('company lines must step down: ' + OTH[i].name);
+  /* the eighteen stamped lines, top to bottom: the two that leave the sheet, then the sixteen */
+  const LINES = [{ name: 'Tesla Robotaxi', n: FIG.dec14_tesla, paint: 'tesla' }, { name: 'Waymo', n: FIG.dec14_waymo, paint: 'waymo' }]
+    .concat(OTH.map((c) => ({ name: c.name, n: c.vehicles, paint: 'others' })));
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Everyone else", counter: "06 / 09", src: "c117 c119 c120 c121 to c136", fit: { min: 52, max: 68, maxLines: 3 } });
+
+  const R = CH.stage(TXT, gl, W, { fog: 0.00001, near: 0.1, far: 30 });
+  const sweep = TXT.studio(R, CH.studioOpts());
+
+  /* the sheet's frame, turned so the chassis key (az -60, el 24) comes from BETA degrees left of straight behind it */
+  const L = TXDECK.deck().light, a = L.az * Math.PI / 180;
+  const ang = (x, z) => Math.atan2(x, z);
+  const PHI = ang(Math.sin(a), Math.cos(a)) - ang(-Math.sin(BETA * Math.PI / 180), -Math.cos(BETA * Math.PI / 180));
+  const S = new THREE.Group(); S.rotation.y = PHI; S.name = 'sheet-frame';
+
+  /* ---- materials ---- */
+  /* the sheet's brushed grain, painted here: thousands of fine streaks along x, in albedo and in roughness */
+  const grain = (seed, paint, srgb) => { const c = document.createElement('canvas'); c.width = c.height = 1024; const k = c.getContext('2d'), r = CH.rng(seed);
+    paint(k, r); const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 16; return t; };
+  const streaks = (k, r, base, spread, n) => { k.fillStyle = base; k.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < n; i++) { const y = r() * 1024, x = r() * 1024, len = 60 + r() * 900, v = (r() - 0.5) * 2 * spread;
+      k.strokeStyle = v > 0 ? 'rgba(255,255,255,' + v.toFixed(3) + ')' : 'rgba(0,0,0,' + (-v).toFixed(3) + ')'; k.lineWidth = 0.3 + r() * 0.7;
+      k.beginPath(); k.moveTo(x, y); k.lineTo(x + len, y + (r() - 0.5) * 1.2); k.stroke();
+      if (x + len > 1024) { k.beginPath(); k.moveTo(x - 1024, y); k.lineTo(x + len - 1024, y); k.stroke(); } }
+  };
+  const aluMap = grain(61217, (k, r) => streaks(k, r, '#e6e1da', 0.06, 14000), true);
+  const aluRough = grain(61218, (k, r) => streaks(k, r, '#6e6e6e', 0.07, 9000), false);
+  const alu = new THREE.MeshPhysicalMaterial({ name: 'brushed-alu-sheet', color: 0xffffff, map: aluMap, roughnessMap: aluRough, roughness: 1, metalness: 0.62, clearcoat: 0 });
+  alu.userData.txSurface = false;                                        /* the grain is built here */
+  const aluEdge = new THREE.MeshPhysicalMaterial({ name: 'brushed-alu-bead', color: 0xece6de, metalness: 0.7, roughness: 0.3 });
+  aluEdge.userData.txSurface = 'brushed';
+  const paints = {
+    others: new THREE.MeshPhysicalMaterial({ name: 'anod-mesquite', color: CH.OTHERS, metalness: 0.5, roughness: 0.36, clearcoat: 0.3, clearcoatRoughness: 0.3 }),
+    tesla: new THREE.MeshPhysicalMaterial({ name: 'anod-cobalt', color: CH.TESLA, metalness: 0.5, roughness: 0.34, clearcoat: 0.3, clearcoatRoughness: 0.3 }),
+    waymo: new THREE.MeshPhysicalMaterial({ name: 'pearl-limestone', color: CH.WAYMO, metalness: 0.25, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.2 })
+  };
+  paints.waymo.userData.txSurface = 'paint';
+
+  /* ---- the sheet: 1 mm brushed aluminium with rolled edges, a stamped bead 5 mm in from every edge (broken on the right
+          where the two long bars leave), and a stamped datum rib every bar starts from ---- */
+  const SURF = 1.0 * MM;                                                 /* the sheet's face, where every bar stands */
+  const web = TXT.roundedBox(SHEET_W, SURF, SHEET_D, 0.42 * MM, alu, { segments: 3 });
+  /* the grain's UVs laid flat from above, in metres, so its streaks keep their true fineness: one tile every 72 mm */
+  const planarUV = (geo, x0, z0) => { const pp = geo.attributes.position, uv = geo.attributes.uv;
+    for (let k = 0; k < pp.count; k++) uv.setXY(k, (pp.getX(k) + x0) / 0.072, (pp.getZ(k) + z0) / 0.072); uv.needsUpdate = true; };
+  aluMap.wrapS = aluMap.wrapT = aluRough.wrapS = aluRough.wrapT = THREE.RepeatWrapping;
+  planarUV(web.geometry, 0, 0);
+  web.position.set(0, SURF / 2, 0); web.castShadow = web.receiveShadow = true; web.userData.txBevel = false; S.add(web);
+  const zLine = (i) => -SHEET_D / 2 + TOP + i * PITCH;
+  const BEAD_W = 1.3 * MM, BEAD_H = 0.42 * MM, IN = 5 * MM;
+  const bead = (x0, z0, x1, z1) => { const w = Math.max(BEAD_W, x1 - x0), d = Math.max(BEAD_W, z1 - z0);
+    const m = TXT.roundedBox(w, BEAD_H, d, 0.2 * MM, aluEdge, { segments: 3 }); m.position.set((x0 + x1) / 2, SURF + BEAD_H / 2 - 0.05 * MM, (z0 + z1) / 2);
+    m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; S.add(m); return m; };
+  const bx0 = -SHEET_W / 2 + IN, bx1 = SHEET_W / 2 - IN, bz0 = -SHEET_D / 2 + IN, bz1 = SHEET_D / 2 - IN;
+  bead(bx0, bz0, bx1, bz0); bead(bx0, bz1, bx1, bz1); bead(bx0, bz0, bx0, bz1);
+  const notch0 = zLine(0) - PITCH * 0.55, notch1 = zLine(1) + PITCH * 0.55;
+  bead(bx1, bz0, bx1, notch0); bead(bx1, notch1, bx1, bz1);
+  bead(X0 - 2.6 * MM, zLine(0) - PITCH * 0.6, X0 - 2.6 * MM, zLine(LINES.length - 1) + PITCH * 0.6);   /* the datum */
+
+  /* ---- the bars: one rib per vehicle, instanced, each line's ribs one InstancedMesh ---- */
+  const ribGeo = TXT.roundedBox(RIB, BAR_H, BAR_D, 0.17 * MM, paints.others, { segments: 2 }).geometry;
+  const m4 = new THREE.Matrix4();
+  const bars = LINES.map((ln, i) => {
+    const im = new THREE.InstancedMesh(ribGeo, paints[ln.paint], ln.n);
+    for (let k = 0; k < ln.n; k++) { m4.makeTranslation(X0 + (k + 0.5) * UNIT, SURF + BAR_H / 2, zLine(i)); im.setMatrixAt(k, m4); }
+    im.count = ln.n; im.instanceMatrix.needsUpdate = true; im.castShadow = im.receiveShadow = true;
+    im.userData.txBevel = false; im.name = 'bar-' + i; S.add(im);
+    return { ln, im, end: X0 + ln.n * UNIT };
+  });
+
+  /* the two lines the sheet can't hold leave it through the broken bead, on tongues of the same metal lying on the floor */
+  const EDGE = bx1 - BEAD_W;
+  bars.slice(0, 2).forEach((b, i) => {
+    const x0 = SHEET_W / 2 - 1.5 * MM, x1 = b.end + 6 * MM, w = BAR_D + 3 * MM;
+    const tg = TXT.roundedBox(x1 - x0, SURF, w, 0.3 * MM, alu, { segments: 2 });
+    planarUV(tg.geometry, (x0 + x1) / 2, zLine(i));
+    tg.position.set((x0 + x1) / 2, SURF / 2, zLine(i)); tg.castShadow = tg.receiveShadow = true; tg.userData.txBevel = false; S.add(tg);
+  });
+
+  /* HONEST: every rib drawn is one vehicle of FIG, the sixteen fit on the sheet, the two don't */
+  let othRibs = 0;
+  bars.forEach((b, i) => {
+    if (b.im.count !== b.ln.n) throw new Error(b.ln.name + ' drew ' + b.im.count + ' ribs for ' + b.ln.n + ' vehicles');
+    if (i >= 2) { othRibs += b.im.count; if (b.end > EDGE - 6 * MM) throw new Error(b.ln.name + "'s bar runs off the sheet"); }
+    else if (b.end <= SHEET_W / 2) throw new Error(b.ln.name + "'s bar stays on the sheet");
+  });
+  if (othRibs !== FIG.others_total_dec14) throw new Error('the sixteen bars carry ' + othRibs + ' ribs, others_total_dec14 is ' + FIG.others_total_dec14);
+  if (bars[0].im.count !== FIG.dec14_tesla || bars[1].im.count !== FIG.dec14_waymo) throw new Error('the two long bars disagree with FIG');
+
+  TXT.add(R, S);
+  S.updateMatrixWorld(true);
+  const Wp = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(S.matrixWorld);
+
+  /* ---- the camera: parallel, 52 deg down, 14 deg off square from the left; its frustum fitted to the sheet ---- */
+  const e = ELEV * Math.PI / 180, g = GAMMA * Math.PI / 180;
+  const dirL = new THREE.Vector3(-Math.sin(g) * Math.cos(e), Math.sin(e), Math.cos(g) * Math.cos(e)).applyAxisAngle(new THREE.Vector3(0, 1, 0), PHI);
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 30);
+  const aimAt = Wp(0, 0, 0);
+  cam.position.copy(aimAt).addScaledVector(dirL, 4); cam.lookAt(aimAt); cam.updateMatrixWorld(true);
+  R.camera = cam;
+  const V = (x, y, z) => Wp(x, y, z).applyMatrix4(cam.matrixWorldInverse);
+  const cTL = V(-SHEET_W / 2, 0, -SHEET_D / 2), cTR = V(SHEET_W / 2, 0, -SHEET_D / 2), cBL = V(-SHEET_W / 2, 0, SHEET_D / 2), cBR = V(SHEET_W / 2, 0, SHEET_D / 2);
+  const starts = [0, LINES.length - 1].map((i) => V(X0, 0, zLine(i)));
+  const left = Math.min(starts[0].x, starts[1].x) - 9 * MM;             /* the left margin bleeds, every bar's start shows */
+  const right = V(SHEET_W / 2, 0, zLine(1)).x + 10 * MM;                 /* the right edge shows where the two long bars leave */
+  const height = (right - left) * CH.H / CH.W;
+  const top = V(X0 + FIG.others_dec14[0].vehicles * UNIT, 0, zLine(2)).y + 300 / CH.H * height;   /* Avride's end 300 px down, under the counter */
+  cam.left = left; cam.right = right; cam.top = top; cam.bottom = top - height; cam.updateProjectionMatrix();
+
+  /* ---- the light: the chassis key, tight on the sheet, its shadow resolving a tenth of a millimetre ---- */
+  const tgt = Wp(0, 0, 0);
+  TXT.deckRig(R, CH.rigSpec(W, 0.24, 8192), CH.rigOpts([tgt.x, 0, tgt.z], { distance: 2.5, shadowFar: 6, normalBias: 0.00008 }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.000004; l.shadow.normalBias = 0.00008; l.shadow.camera.near = 0.5; l.shadow.camera.far = 5; l.shadow.radius = 2; l.shadow.camera.updateProjectionMatrix(); } });
+
+  /* THE SHADE: a studio flag out of frame toward the key lays a soft shade over the lower right of the sheet, the empty metal
+     no short bar reaches, so the type sits in the violet of the sheet's own shade rather than on a plate */
+  {
+    const elK = L.el * Math.PI / 180, H = 0.55, b = BETA * Math.PI / 180;
+    const sh = [-Math.sin(b) * H / Math.tan(elK), -Math.cos(b) * H / Math.tan(elK)];     /* toward the sun, in the sheet's frame */
+    /* the flag's corner, square to the sheet and hung high (55 cm) so its shade falls off softly: it covers the sheet right
+       of the short bars and below Avride's line */
+    const th = 0, C0 = [X0 + 54 * MM, zLine(2) + 6.5 * MM], e1 = [Math.cos(th), Math.sin(th)], e2 = [-Math.sin(th), Math.cos(th)], ext = 0.6;
+    const q = [C0, [C0[0] + e1[0] * ext, C0[1] + e1[1] * ext], [C0[0] + (e1[0] + e2[0]) * ext, C0[1] + (e1[1] + e2[1]) * ext], [C0[0] + e2[0] * ext, C0[1] + e2[1] * ext]]
+      .map((p) => [p[0] + sh[0], H, p[1] + sh[1]]);
+    const fg = new THREE.BufferGeometry();
+    fg.setAttribute('position', new THREE.Float32BufferAttribute([].concat(q[0], q[1], q[2], q[0], q[2], q[3]), 3)); fg.computeVertexNormals();
+    const flagMat = new THREE.MeshBasicMaterial({ name: 'flag-black-wrap', color: 0x222033, side: THREE.DoubleSide, colorWrite: false, depthWrite: false });   /* casts, never drawn */ flagMat.userData.txSurface = false;
+    const flag = new THREE.Mesh(fg, flagMat); flag.castShadow = true; flag.receiveShadow = false; flag.userData.txBevel = false; flag.name = 'studio-flag';
+    S.add(flag); S.updateMatrixWorld(true);
+  }
+
+  /* THE FOCAL: a small pool on the key's own bearing over Volvo's single rib and the short bars above it */
+  const vEnd = bars[LINES.length - 1];
+  const vAt = Wp(X0 + 6 * MM, SURF, zLine(LINES.length - 2));
+  const volvoPool = CH.pool(THREE, TXT, R, [vAt.x, vAt.y, vAt.z], { radius: 0.035, i: 1.4, color: 0xffd6a0, normalBias: 0.00008 });
+  volvoPool.shadow.bias = -0.00001;
+
+  /* THE GLINTS: two warm pins of the key. One runs along the two long bars toward the sheet's edge every 1.7 s; the other
+     reads down the sixteen lines from Avride to Volvo every 2.6 s */
+  const along = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), PHI);
+  const down = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), PHI);
+  const gAt = Wp(X0 + 60 * MM, SURF, (zLine(0) + zLine(1)) / 2);
+  const glint = CH.pool(THREE, TXT, R, [gAt.x, gAt.y, gAt.z], { radius: 0.013, i: 2.4, color: 0xffe2b8, penumbra: 0.5, normalBias: 0.00008 });
+  glint.shadow.bias = -0.00001;
+  const rAt = Wp(X0 + 14 * MM, SURF, zLine(3));
+  const reader = CH.pool(THREE, TXT, R, [rAt.x, rAt.y, rAt.z], { radius: 0.016, i: 2.6, color: 0xffe2b8, penumbra: 0.55, normalBias: 0.00008 });
+  reader.shadow.bias = -0.00001;
+
+  /* ---- THE ACTING ---- */
+  const slideLight = (light, dir, span, period) => { const tRest = light.target.position.clone();
+    return (t, obj, rest) => { const s = ((t / period) % 1) * span;
+      obj.position.copy(rest.position).addScaledVector(dir, s);
+      obj.target.position.copy(tRest).addScaledVector(dir, s); obj.target.updateMatrixWorld(); }; };
+  TXT.act(R, glint, 'fn', { name: 'glint-runs-off', fn: slideLight(glint, along, 0.15, 1.7) });
+  TXT.act(R, reader, 'fn', { name: 'reads-down-the-sixteen', fn: slideLight(reader, down, (LINES.length - 4) * PITCH, 2.6) });
+  const vRest = volvoPool.intensity;
+  TXT.act(R, volvoPool, 'fn', { name: 'volvo-breath', fn: (t, obj) => { obj.intensity = vRest * (1 + 0.8 * Math.sin(2 * Math.PI * t / 0.9)); } });
+
+  TXT.weather(R, { grime: 0.0, height: 0.001, mottle: 0.02, skip: [sweep] });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the long bars must leave the frame on the right */
+  const proj = (p) => { const v = p.clone().project(cam); return [(v.x + 1) / 2 * CH.W, (1 - v.y) / 2 * CH.H]; };
+  [0, 1].forEach((i) => { const q = proj(Wp(bars[i].end, SURF, zLine(i))); if (q[0] <= CH.W) throw new Error(bars[i].ln.name + "'s bar ends inside the frame at x " + Math.round(q[0])); });
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.6, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 180 });
+    CH.seat(cx, { sel: '.dek', a: 0.3, fade: 70 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

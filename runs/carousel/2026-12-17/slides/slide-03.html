@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 3 of 9, FOUR REPORTS (c101 c102 c106 c107). LOOK V2 wonder. Rework round 2: the lot's own
+     striping as a TXBENCH relief at one 2.7 x 5.5 m stall per vehicle, 100 stalls a row in double rows facing 7.3 m aisles,
+     lit by the chassis key (az -60, el 24) and then seen from a low raking camera (26 degrees down, long lens), so the rows
+     recede into the peach haze and every curb shows a lit top, a shaded face and a cast. Four chunky limestone curbs step
+     across the rows exactly at the stall where the list's total stood in each TxDMV report, nearest is December 14th. The
+     stalls between the December 1st and December 14th curbs carry a dusk gold thermoplastic fill (the accent's one meaning).
+     In front of the last curb the fresh asphalt is still unpainted. The type sits high in the haze over the oldest rows.
+     The Reel's motion: the four curbs catch the key one after another in report order, and the glass beads in the fresh gold
+     fill glint. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:138px; width:900px; text-align:center">The list's total rose by 1,514 in 46 days.</h1>
+<p class="dek" id="dek" data-follow="20" style="left:110px; width:860px; font-size:28px; line-height:1.36; text-align:center">Each curb marks the total in one TxDMV report. 3,164 on October 29th, 3,451 on November 16th, 4,146 on December 1st and 4,678 on December 14th.</p>
+<div class="lab plain" id="l0" style="font-size:24px"></div>
+<div class="lab plain" id="l1" style="font-size:24px"></div>
+<div class="lab plain" id="l2" style="font-size:24px"></div>
+<div class="lab plain" id="l3" style="font-size:24px"></div>
+<script>window.FIG = {"oct29_total": 3164, "nov16_total": 3451, "dec01_total": 4146, "dec14_total": 4678, "total_add_7wk": 1514, "days_oct29_dec14": 46};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  const LABELS = ["October 29th", "November 16th", "December 1st", "December 14th"];
+  /* HONEST. Four curbs at four totals, read from FIG. The rise and the day count are checked against the figures they
+   * summarise; the stalls the relief paints are counted back and must equal the last total, the gold stalls the net rise
+   * between the last two reports. */
+  const KEYS = ["oct29_total", "nov16_total", "dec01_total", "dec14_total", "total_add_7wk", "days_oct29_dec14"];
+  if (Object.keys(FIG).length !== KEYS.length || KEYS.some(k => !Number.isInteger(FIG[k]))) throw new Error("frame 3 carries exactly the six figures");
+  const TOT = [FIG.oct29_total, FIG.nov16_total, FIG.dec01_total, FIG.dec14_total];
+  for (let j = 1; j < 4; j++) if (!(TOT[j] > TOT[j - 1])) throw new Error("the totals do not rise report by report");
+  if (TOT[3] - TOT[0] !== FIG.total_add_7wk) throw new Error("the rise " + (TOT[3] - TOT[0]) + " vs FIG " + FIG.total_add_7wk);
+  { const d = Math.round((Date.UTC(2026, 11, 14) - Date.UTC(2026, 9, 29)) / 86400000);
+    if (d !== FIG.days_oct29_dec14) throw new Error("October 29th to December 14th is " + d + " days, FIG says " + FIG.days_oct29_dec14); }
+
+  const cx = await CH.bootFlat({ kicker: "Four reports", counter: "03 / 09", src: "c101 c102 c106 c107 c111 c36 c116 c117 c118", fit: { min: 62, max: 84, maxLines: 2 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 3);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const hash = (a, b) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+
+  /* THE LOT, in metres, the chassis scale: one 2.7 x 5.5 m stall per vehicle, double rows facing a 7.3 m aisle, filled in
+   * index order across K stalls a row exactly as CH fleet_lot fills (pair, side, column). z grows with the stall index, and
+   * the camera stands at high z, so the newest stalls are nearest. */
+  const SW = CH.STALL.w, SL = CH.STALL.l, AI = CH.STALL.aisle, PAIR = 2 * SL + AI, K = 100, ROW = K * SW;
+  const cellOf = i => { const P = Math.floor(i / (2 * K)), s = Math.floor(i / K) % 2, c = i % K; return { P, s, c, top: P * PAIR + s * SL }; };
+  const stallAt = (xm, z) => {
+    const P = Math.floor(z / PAIR), w = z - P * PAIR; if (P < 0 || w >= 2 * SL) return -1;
+    const s = w < SL ? 0 : 1, c = Math.floor(xm / SW); if (c < 0 || c >= K) return -1;
+    return P * 2 * K + s * K + c;
+  };
+  const N = TOT[3];
+  /* the curb at total n: the boundary between stall n-1 and stall n, a step across its row (metres) */
+  const CHM = 1.3, CWH = 0.9;           /* curb 1.3 m proud, 1.8 m wide, scaled for read: a marker, not a kerb to code */
+  const CURB = TOT.map(n => { const q = cellOf(n), zT = q.top, zB = q.top + SL, xs = q.c * SW;
+    return { n, q, zT, zB, xs, pts: q.c === 0 ? [[-60, zT], [ROW + 60, zT]] : [[-60, zB], [xs, zB], [xs, zT], [ROW + 60, zT]] }; });
+  /* count back what the relief paints: every stall below N is striped, the gold ones are [dec01, dec14) */
+  { let painted = 0, gold = 0;
+    for (let i = 0; i < N + 4 * K; i++) { const q = cellOf(i), k = stallAt((q.c + 0.5) * SW, q.top + SL / 2);
+      if (k !== i) throw new Error("stall " + i + " maps back to " + k);
+      if (k < N) painted++; if (k >= TOT[2] && k < TOT[3]) gold++; }
+    if (painted !== FIG.dec14_total) throw new Error("painted stalls " + painted + " vs FIG " + FIG.dec14_total);
+    if (gold !== FIG.dec14_total - FIG.dec01_total) throw new Error("gold stalls " + gold + " vs the net rise");
+    CURB.forEach((c, j) => { const before = c.q.P * 2 * K + c.q.s * K + c.q.c; if (before !== TOT[j]) throw new Error("curb " + j + " at " + before + " vs " + TOT[j]); }); }
+
+  /* THE CAMERA: a low raking long lens, 26 degrees down, aimed across the four curbs; Dec 14th's curb lands near y 1100 */
+  const TH = 26 * Math.PI / 180, DC = 300, ZT = 350, XC = 172, ct = Math.cos(TH), st = Math.sin(TH), ZC = ZT + DC * ct, HC = DC * st;
+  const FOC = 11 * ((ZC - 423) * ct + HC * st);
+  let YC = 0;
+  const proj = (X, z, h) => { const df = ZC - z, dz = (h || 0) - HC, dep = df * ct - dz * st, up = df * st + dz * ct; return [540 + FOC * (X - XC) / dep, YC - FOC * up / dep, FOC / dep]; };
+  YC = 1100 - proj(XC, CURB[3].zB, 0)[1];
+  const unproj = (x, y) => { const a = (x - 540) / FOC, b = (YC - y) / FOC, fw = ct + b * st, vt = -st + b * ct; if (vt >= -1e-6) return null; const t = HC / -vt; return [XC + t * a, ZC - t * fw]; };
+  const ZF0 = 232, ZF1 = 277;          /* the haze: clear nearer than ZF1, gone into the sky farther than ZF0 */
+  const yHaze = proj(XC, ZF0, 0)[1];
+  /* the plan the relief covers: everything the frame sees short of the haze, plus the curb rays' reach */
+  const corners = [[0, yHaze], [1080, yHaze], [0, 1350], [1080, 1350]].map(p => unproj(p[0], p[1]));
+  if (corners.some(c => !c)) throw new Error("the camera sees past the horizon inside the lot");
+  const MP = 14, XA = Math.floor(Math.min(...corners.map(c => c[0])) - 3), XB = Math.ceil(Math.max(...corners.map(c => c[0])) + 3);
+  const ZA = ZF0 - 3, ZB = Math.ceil(Math.max(...corners.map(c => c[1])) + 3);
+  const PW = Math.ceil((XB - XA) * MP), PH = Math.ceil((ZB - ZA) * MP);
+  if (PW * PH > 15e6) throw new Error("plan too large " + PW + "x" + PH);
+  /* every curb's step stands inside the frame, so the four stall indices are seen, not implied */
+  CURB.forEach((c, j) => { const a = proj(c.xs, c.zT, CHM), b = proj(c.xs, c.zB, 0);
+    if (c.q.c > 0 && (a[0] < 64 || a[0] > 1016)) throw new Error("curb " + j + " step leaves the frame at x " + a[0].toFixed(0));
+    if (b[1] > 1180 || a[1] < 470) throw new Error("curb " + j + " leaves the lot band at y " + a[1].toFixed(0) + "-" + b[1].toFixed(0)); });
+  console.error("FRAME03 plan " + PW + "x" + PH + " X " + XA + ".." + XB + " z " + ZA + ".." + ZB + " haze y " + yHaze.toFixed(0) + " curbs " +
+    CURB.map(c => c.n + "@y" + proj(c.xs, c.zT, 0)[1].toFixed(0) + "-" + proj(c.xs, c.zB, 0)[1].toFixed(0) + " x" + proj(c.xs, c.zT, 0)[0].toFixed(0)).join(" "));
+
+  /* MATERIALS */
+  const ASPH = 0, FRESH = 1, W0 = 2, W1 = 3, W2 = 4, W3 = 5, GOLD = 6, CURBM = 8;
+  const ageOf = i => i < TOT[0] ? W0 : i < TOT[1] ? W1 : i < TOT[2] ? W2 : W3;
+  const segD = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy; let t = l2 ? ((px - a[0]) * dx + (py - a[1]) * dy) / l2 : 0; t = clamp(t, 0, 1); return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy); };
+  /* the curb: a flat limestone top with a rounded shoulder, so its face reads as a face from the raking camera */
+  const curbH = (X, z) => { let best = 0;
+    for (let j = 0; j < 4; j++) { const cb = CURB[j]; if (z < cb.zT - CWH || z > cb.zB + CWH) continue;
+      let d = 1e9; for (let k = 0; k + 1 < cb.pts.length; k++) d = Math.min(d, segD(X, z, cb.pts[k], cb.pts[k + 1]));
+      if (d < CWH) { const u = d / CWH, p = u < 0.42 ? 1 : Math.sqrt(Math.max(0, 1 - ((u - 0.42) / 0.58) ** 2)); if (CHM * p > best) best = CHM * p; } }
+    return best; };
+  const LW = 0.1;                       /* a stall line 0.2 m wide, 6 cm proud (thermoplastic, scaled for read) */
+  const probeM = (X, z) => {
+    let h = 0.004 * F(X / 0.11, z / 0.11, 1) + 0.03 * F(X / 22, z / 18, 2), m = ASPH;
+    const i = stallAt(X, z), P = Math.floor(z / PAIR), w = z - P * PAIR;
+    const fresh = i >= N || (i < 0 && (P > CURB[3].q.P || (P === CURB[3].q.P && w >= 2 * SL)));
+    if (fresh) { h = 0.003 * F(X / 0.12, z / 0.12, 1) + 0.02 * F(X / 26, z / 20, 2); m = FRESH; }
+    if (i >= 0) {
+      const c = i % K, row = i - c;
+      if (i >= TOT[2] && i < TOT[3]) { const u = X - c * SW, v = w - (w < SL ? 0 : SL);
+        if (u > 0.2 && u < SW - 0.2 && v > 0.22 && v < SL - 0.22) { h = 0.045 + 0.006 * F(X / 0.25, z / 0.25, 1); m = GOLD; } }
+      const li = Math.round(X / SW), d = Math.abs(X - li * SW);
+      if (d < LW + 0.09 && w > 0.12 && w < 2 * SL - 0.12) {
+        const left = li - 1 >= 0 ? row + li - 1 : -1, right = li < K ? row + li : -1;
+        const own = (left >= 0 && left < N) ? left : ((right >= 0 && right < N) ? right : -1);
+        if (own >= 0) { const prof = d < LW ? 1 : Math.cos((d - LW) / 0.09 * Math.PI / 2);
+          const sh = 0.012 + 0.05 * prof + 0.006 * F(X / 0.2, z / 0.2, 1); if (sh > h) { h = sh; m = ageOf(own); } } }
+    }
+    const ch = curbH(X, z); if (ch > 0.01 && ch + 0.01 > h) { h = ch + 0.012 * F(X / 0.14, z / 0.14, 1); m = CURBM; }
+    return [h, m];
+  };
+  let cX = NaN, cY = NaN, cV = null;
+  const at = (px, py) => { if (px !== cX || py !== cY) { cX = px; cY = py; const v = probeM(XA + px / MP, ZA + py / MP); cV = [v[0] * MP, v[1]]; } return cV; };
+
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const C = {
+    asph: L("#4a3aa8"), asph2: L("#3c3496"), fleck: L("#9a88e6"), stain: L("#2c2878"),
+    fresh: L("#3a35a0"), fresh2: L("#4434a8"),
+    paint: L("#f4f1ea"), gold: L("#e0956a"), gold2: L("#f7bd86"), curb: L("#ede6d6"), curb2: L("#dccfb8")
+  };
+  const WEAR = { [W0]: 0.5, [W1]: 0.34, [W2]: 0.18, [W3]: 0.03 };
+  const albedoM = (X, z, m) => {
+    switch (m) {
+      case ASPH: { let a = mix(C.asph, C.asph2, 0.5 + 0.5 * F(X / 32, z / 26, 2));
+        const f = F(X / 0.13, z / 0.13, 1); if (f > 0.45) a = mix(a, C.fleck, (f - 0.45) * 1.2);
+        const i = stallAt(X, z); if (i >= 0 && i < TOT[1] && hash(i, 7) < 0.45) { const c = i % K, w = z % PAIR;
+          const u = (X - (c + 0.5) * SW) / 0.75, v = (w - (w < SL ? SL - 1.6 : SL + 1.6)) / 0.55, r = u * u + v * v;
+          if (r < 1) a = mix(a, C.stain, 0.45 * (1 - r) * (0.6 + 0.4 * F(X / 0.7, z / 0.7, 1))); }
+        { const w = z - Math.floor(z / PAIR) * PAIR; if (w > 2 * SL) { const v = (w - 2 * SL) / AI;
+          const lane = Math.exp(-(((v - 0.3) / 0.09) ** 2)) + Math.exp(-(((v - 0.7) / 0.09) ** 2)); a = sc(a, 1 - 0.13 * lane * (0.7 + 0.3 * F(X / 9, z / 2, 1))); } }
+        return sc(a, 0.97 + 0.05 * F(X / 1.4, z / 1.4, 1)); }
+      case FRESH: { let a = sc(mix(C.fresh, C.fresh2, 0.5 + 0.5 * F(X / 36, z / 28, 2)), 0.97 + 0.04 * F(X / 0.3, z / 0.3, 1));
+        const f = F(X / 0.12, z / 0.12, 1); if (f > 0.55) a = mix(a, C.fleck, (f - 0.55) * 0.8); return a; }
+      case W0: case W1: case W2: case W3: { const wear = clamp(WEAR[m] + (m === W3 ? 0.04 : 0.24) * (hash(Math.round(X / SW), Math.floor(z / SL)) - 0.5), 0, 0.8), n = F(X / 0.3, z / 0.55, 2);
+        const loss = clamp(wear + 0.35 * wear * n, 0, 0.9); return mix(C.paint, C.asph, loss); }
+      case GOLD: { const b = F(X / 0.16, z / 0.16, 1); return sc(mix(C.gold, C.gold2, 0.5 + 0.5 * F(X / 7, z / 7, 1)), 0.95 + 0.08 * b); }
+      case CURBM: { const t = F(X / 0.18, z / 0.18, 1); return sc(mix(C.curb, C.curb2, 0.4 + 0.4 * F(X / 6, z / 6, 1)), 0.93 + 0.08 * t); }
+    }
+    return C.asph;
+  };
+
+  /* THE PLAN RELIEF, lit by the chassis key, rendered once */
+  const plan = document.createElement("canvas"); plan.width = PW; plan.height = PH;
+  const pcx = plan.getContext("2d");
+  const RL = TXLOOK.reliefLight(CH.TONE);
+  TXBENCH.relief(pcx, { ...RL, x: 0, y: 0, w: PW, h: PH, scale: 1,
+    height: (px, py) => at(px, py)[0], material: (px, py) => at(px, py)[1], albedo: (px, py, m) => albedoM(XA + px / MP, ZA + py / MP, m),
+    spec: { [ASPH]: [0.14, 9], [FRESH]: [0.22, 12], [W0]: [0.35, 16], [W1]: [0.45, 18], [W2]: [0.55, 20], [W3]: [0.8, 26], [GOLD]: [0.95, 30], [CURBM]: [0.45, 14] },
+    ambient: 0.6, diffuse: 1.2, ao: 0.85, aoRadius: 7, shadow: 0.88, softness: 6, castLength: 120, dither: true });
+  const pd = pcx.getImageData(0, 0, PW, PH).data;
+
+  /* THE CAMERA PASS: each device pixel finds the ground under its ray, and a ray that passes a curb first takes the curb
+   * (its lit top, its shaded face); the far rows dissolve into the sky's own haze. */
+  const base = document.createElement("canvas"); base.width = 2160; base.height = 2700;
+  const bx = base.getContext("2d"); bx.scale(2, 2);
+  TXLOOK.sky2d(bx, { tone: CH.TONE, y1: proj(XC, ZF1, 0)[1] + 70 });
+  bx.setTransform(1, 0, 0, 1, 0, 0);
+  const img = bx.getImageData(0, 0, 2160, 2700), od = img.data;
+  const samp = (X, z, o) => { let u = (X - XA) * MP - 0.5, v = (z - ZA) * MP - 0.5; u = clamp(u, 0, PW - 1.001); v = clamp(v, 0, PH - 1.001);
+    const i0 = u | 0, j0 = v | 0, fu = u - i0, fv = v - j0, p = (j0 * PW + i0) * 4, q = p + PW * 4;
+    for (let k = 0; k < 3; k++) o[k] = (pd[p + k] * (1 - fu) + pd[p + 4 + k] * fu) * (1 - fv) + (pd[q + k] * (1 - fu) + pd[q + 4 + k] * fu) * fv; };
+  const col = [0, 0, 0];
+  let curbHits = 0;
+  for (let j = Math.max(0, Math.floor(yHaze * 2) - 2); j < 2700; j++) {
+    const y = (j + 0.5) / 2;
+    for (let i = 0; i < 2160; i++) {
+      const g = unproj((i + 0.5) / 2, y); if (!g) continue;
+      let X = g[0], z = g[1]; const fog = 1 - smooth(ZF0, ZF1, z); if (fog > 0.998) continue;
+      const reach = CHM * (ZC - z) / HC + 0.1;
+      if (CURB.some(cb => cb.zB + CWH >= z && cb.zT - CWH <= z + reach)) {
+        const smax = CHM / HC, n = Math.ceil(reach / 0.02);
+        for (let k = n; k >= 0; k--) { const s = smax * k / n, PX = X + s * (XC - X), PZ = z + s * (ZC - z);
+          if (curbH(PX, PZ) >= s * HC) { let lo = s, hi = Math.min(smax, s + smax / n);
+            for (let r = 0; r < 5; r++) { const m = (lo + hi) / 2; if (curbH(X + m * (XC - X), z + m * (ZC - z)) >= m * HC) lo = m; else hi = m; }
+            X = X + lo * (XC - X); z = z + lo * (ZC - z); curbHits++; break; } }
+      }
+      samp(X, z, col);
+      const gr = 1 + 0.05 * (hash(i, j) - 0.5), o = (j * 2160 + i) * 4;
+      for (let k = 0; k < 3; k++) od[o + k] = clamp(col[k] * gr, 0, 255) * (1 - fog) + od[o + k] * fog; od[o + 3] = 255;
+    }
+  }
+  bx.putImageData(img, 0, 0);
+  if (curbHits < 20000) throw new Error("the curbs barely show from the camera: " + curbHits);
+  bx.scale(2, 2);
+  /* THE KEY'S WARMTH from the upper left, cooling toward the lower right */
+  { const g = bx.createLinearGradient(0, 300, 1080, 1350);
+    g.addColorStop(0, "rgba(255,190,130,0.36)"); g.addColorStop(0.5, "rgba(255,175,130,0.12)"); g.addColorStop(1, "rgba(90,110,255,0.14)");
+    bx.save(); bx.globalCompositeOperation = "soft-light"; bx.fillStyle = g; bx.fillRect(0, 0, 1080, 1350); bx.restore(); }
+
+  /* THE PILLS, one per curb, at its step: right of the step, above the upper run, so no curb runs through a label; the last
+   * one stands on the unpainted lot in front of its curb */
+  const hook = document.getElementById("hook"), dek = document.getElementById("dek");
+  const pillRects = [];
+  CURB.forEach((c, j) => { const el = document.getElementById("l" + j); el.textContent = LABELS[j];
+    const r = el.getBoundingClientRect(), stepX = proj(c.xs, c.zT, CHM)[0];
+    let left, top;
+    if (j === 3) { const foot = proj(c.xs, c.zB + CWH, 0); left = stepX - 18 - r.width; top = foot[1] + 16; }
+    else { const run = proj(c.xs, c.zT - CWH, CHM); left = stepX + 16; top = run[1] - 4 - r.height; }
+    left = clamp(left, 72, 1008 - r.width);
+    el.style.left = Math.round(left) + "px"; el.style.top = Math.round(top) + "px";
+    pillRects.push(el.getBoundingClientRect()); });
+  { const sr = document.querySelector(".src"); sr.style.maxWidth = "470px"; sr.style.whiteSpace = "normal"; }
+  const hr = hook.getBoundingClientRect(), dr = dek.getBoundingClientRect(), srr = document.querySelector(".src").getBoundingClientRect(), sir = document.getElementById("site").getBoundingClientRect();
+  const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  pillRects.forEach((p, j) => { [dr, hr, srr, sir].forEach(o => { if (hit(p, o)) throw new Error("pill " + j + " meets the type"); });
+    pillRects.forEach((q, k) => { if (k !== j && hit(p, q)) throw new Error("pills " + j + " and " + k + " meet"); }); });
+  if (dr.bottom > proj(XC, CURB[0].zT, CHM)[1] - 30) throw new Error("the dek reaches the first curb: " + Math.round(dr.bottom));
+  if (hr.right > 1016 || dr.right > 1016 || hr.left < 64) throw new Error("the type leaves the safe margin");
+  console.error("FRAME03 type " + JSON.stringify([hr.top, hr.bottom, dr.top, dr.bottom, srr.top].map(Math.round)) + " pills " + JSON.stringify(pillRects.map(p => [Math.round(p.left), Math.round(p.top)])) + " curbHits " + curbHits);
+
+  /* THE MOTION. Curb pulses: the four curbs catch the key one after another in report order. Glints: glass beads in the
+   * fresh gold fill. Both are zero at t = 0, so the still is the Reel's first frame. */
+  const curbMask = CURB.map(c => { const pts = c.pts.map(p => [clamp(p[0], XA, XB), p[1]]), sp = pts.map(p => proj(p[0], p[1], CHM * 0.96));
+    const ys = sp.map(p => p[1]), y0 = Math.floor(Math.min(...ys) - 24), y1 = Math.ceil(Math.max(...ys) + 24), cv = document.createElement("canvas");
+    cv.width = 2160; cv.height = (y1 - y0) * 2; const g = cv.getContext("2d"); g.scale(2, 2); g.translate(0, -y0);
+    g.lineJoin = "round"; g.lineCap = "round"; g.strokeStyle = "rgba(255,236,206,0.9)"; g.shadowColor = "rgba(255,214,160,0.9)"; g.shadowBlur = 12;
+    for (let k = 0; k + 1 < sp.length; k++) { g.lineWidth = Math.max(2, 1.3 * CWH * Math.min(sp[k][2], sp[k + 1][2])); g.beginPath(); g.moveTo(sp[k][0], sp[k][1]); g.lineTo(sp[k + 1][0], sp[k + 1][1]); g.stroke(); }
+    return { cv, y0, y1 }; });
+  const rnd = CH.rng(CH.SEED + 33);
+  const glints = [];
+  for (let n = 0; glints.length < 640 && n < 20000; n++) {
+    const i = TOT[2] + Math.floor(rnd() * (TOT[3] - TOT[2])), q = cellOf(i);
+    const p = proj((q.c + 0.15 + 0.7 * rnd()) * SW, q.top + 0.4 + rnd() * (SL - 0.8), 0.05);
+    if (p[0] < 4 || p[0] > 1076) continue;
+    glints.push({ X: p[0], Y: p[1], f: 0.45 + 0.9 * rnd(), ph: rnd(), r: (6 + 7 * rnd()) * p[2] / 9 });
+  }
+  const star = (() => { const s = document.createElement("canvas"); s.width = s.height = 64; const g = s.getContext("2d");
+    const rg = g.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, "rgba(255,252,240,1)"); rg.addColorStop(0.18, "rgba(255,240,215,0.55)"); rg.addColorStop(1, "rgba(255,230,200,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, 64, 64); g.fillStyle = "rgba(255,250,235,0.9)"; g.fillRect(30.5, 4, 3, 56); g.fillRect(4, 30.5, 56, 3); return s; })();
+  /* the gold fill breathes under the key (a third actor, zero at t = 0) */
+  const goldMask = (() => { const cv = document.createElement("canvas"); cv.width = 2160; cv.height = 2700; const g = cv.getContext("2d"); g.scale(2, 2);
+    g.fillStyle = "rgba(255,214,150,1)";
+    for (let r = Math.floor(TOT[2] / K); r <= Math.floor((TOT[3] - 1) / K); r++) { const q = cellOf(r * K), c0 = Math.max(TOT[2], r * K) - r * K, c1 = Math.min(TOT[3], (r + 1) * K) - r * K;
+      const x0 = clamp(c0 * SW, XA, XB), x1 = clamp(c1 * SW, XA, XB); if (x1 <= x0) continue;
+      const pts = [[x0, q.top], [x1, q.top], [x1, q.top + SL], [x0, q.top + SL]].map(p => proj(p[0], p[1], 0.05));
+      g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
+    return cv; })();
+  const env = (t, t0, dur) => { const p = (t - t0) / dur; return p <= 0 || p >= 1 ? 0 : Math.sin(Math.PI * p) ** 2; };
+
+  async function develop(c, t) {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(base, 0, 0); c.scale(2, 2);
+    if (t > 0) {
+      c.save(); c.globalCompositeOperation = "screen";
+      curbMask.forEach((mk, j) => { const a = env(t, 0.25 + j * 1.75, 3.4); if (a > 0.002) { c.globalAlpha = 0.85 * a; c.drawImage(mk.cv, 0, mk.y0, 1080, mk.y1 - mk.y0); } });
+      const ramp = smooth(0, 0.6, t);
+      c.globalAlpha = 0.3 * ramp * Math.sin(Math.PI * t / 2) ** 2; if (c.globalAlpha > 0.003) c.drawImage(goldMask, 0, 0, 1080, 1350);
+      glints.forEach(g => { const s = Math.sin(2 * Math.PI * (g.f * t + g.ph)), a = ramp * Math.max(0, s) ** 10; if (a < 0.01) return;
+        const r = g.r * (0.6 + 0.4 * a); c.globalAlpha = a; c.drawImage(star, g.X - r, g.Y - r, 2 * r, 2 * r); });
+      c.restore();
+    }
+    CH.seat(c, { sel: ".hook, .dek", a: 0.56, fade: 140 });
+    CH.seat(c, { sel: ".lab", a: 0.24, fade: 50 });
+    [".kick", ".count", ".src", ".tx-site"].forEach(s => CH.seat(c, { sel: s, a: 0.4, fade: 80 }));
+    TXDECK.finish(c);
+  }
+  await develop(cx, 0);
+  window.txMotion = { seconds: 8, actors: ["curbs:pulse", "gold-beads:blink", "gold-fill:pulse"], frame: async (t) => { await develop(cx, t); } };
+  return true;
+})();
+</script>
+</body>
+</html>

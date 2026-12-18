@@ -1,0 +1,701 @@
+[
+ {
+  "slide": 1,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Fix the car glass and the stall: the side windows render as orange wood-grain panels and every windshield is a flat opaque navy slab, so the hero reads as a toy. Give the glass a real dielectric (dark tint, sky reflection, a honey streak across the lead windshield), and open the spacing so each car sits inside visible white stall lines with its own contact shadow; at present the near cars overlap and the dek's 'each stall' has no stall to point at.",
+   "Pull the camera back about 1.5 m and lift it slightly so the lead crossover's full nose, plate blank and wheels sit above the footer band; the source ids and site line now sit on its bumper and grille. Warm the key on the lead car (peach rim along the roof and sensor) so it separates from the uniform cobalt field behind it."
+  ],
+  "verdict": "rework",
+  "render_sha256": "0953492ba25c1a65ce524a9658bafe798e905e6a3dd05efb0cbfdf75f4a2e38d"
+ },
+ {
+  "slide": 2,
+  "score": 5.8,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 5,
+   "crafted": 5,
+   "unlike_neighbours": 7,
+   "honest": 5
+  },
+  "fixes": [
+   "Standing charge, tray from above: the camera is near top-down, not the 35 degree raking axonometric the brief planned, so the lot reads as a woven rug or bar chart and each car is two stacked boxes. Drop the camera to a true raking axonometric (about 35 degrees elevation, 30 degrees yaw) so roofs, glass and sides show and cars cast visible shadows; swap the box instances for the low-detail kit crossover, and let the three blocks read as masses (Tesla nearest and largest) rather than eighteen horizontal stripes. The mesquite block renders olive green; correct it to the mesquite albedo.",
+   "The 532 gold stalls the dek names are not findable at 432 px; stripe them in the accent along the fill edge so they read at a glance (still under 8 percent of the frame) and verify in code that the row counts per block come from figures.json. Gate fold: move the headline and dek out of the top-left cell to the lower third (an open apron below the Tesla block) so frames 1 to 3 stop sharing one type seat, and seat the three label pills on block edges rather than over the cars."
+  ],
+  "verdict": "rework",
+  "render_sha256": "8788118e169ae2a4550bea4e35d90cd07346470d5a24a010a19088faf8849631"
+ },
+ {
+  "slide": 3,
+  "score": 5.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 6,
+   "composed": 5,
+   "crafted": 5,
+   "unlike_neighbours": 6,
+   "honest": 7
+  },
+  "fixes": [
+   "Standing charge, plate from straight above: at 432 px the relief reads as a flat striped chart, the stall lines are hairline ticks with no measurable height and the four curbs are thin pale rules. Tilt to a low raking three-quarter view of the relief (or drop reliefLight to a grazing 15 to 20 degree key from the upper left) and scale the curbs up so each is a chunky rounded concrete kerb casting a long violet shadow across the striping; give the asphalt a coarse aggregate albedo and the thermoplastic a glossy raised bead, so it is a physical object, not a ruled sheet. Make the gold stretch (December 1st to December 14th) the honey accent rather than the current copper, so the eye lands there.",
+   "Gate fold: the four date pills carry opaque inline plates (rgba(20,32,94,0.9)); switch them to the TXLOOK.css accent or plain pill class and seat each pill on its curb's end where the striping is quietest, not over the stall ticks. Move the headline block off the top-left cell (frames 1 to 3 run three in a row there), for example into a right or centre column beside the strip, and mark the span from the October 29th curb to the December 14th curb as the 1,514 so the headline's number is the length the eye reads."
+  ],
+  "verdict": "rework",
+  "render_sha256": "0828a78ff7824534126b60e83d24a6cfecbec075f5210106994b616da85a525c"
+ },
+ {
+  "slide": 4,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 9,
+   "honest": 8
+  },
+  "fixes": [
+   "The stacks read as reams of pink copy paper, not licence plates: give each plate its 0.305 by 0.152 m proportion with the long edge toward camera, a visible embossed rim and rounded corners on the top plate, brushed aluminium edges catching the honey key in fine bright striations, and a slight per-plate jitter so the column is a stack, not an extruded block. The 454 top plates render orange-red; set them to the deck's gold accent so the dek's 'gold plates' is literally true.",
+   "Turn her about 40 degrees toward the tall stack so her upturned face and jaw line catch the key in profile (the brief's focal is the gold band against her upturned face; now only the back of her head shows) and lighten the navy wash behind the dek, which sits as a dark blob across the peach sweep; let the dek breathe on a softer typeWash in the open sky left of the tall stack."
+  ],
+  "verdict": "rework",
+  "render_sha256": "e484647c59c5b37593b4b4c6a3d1a465629a337ed1e5ce808e5859c5e9ad7414"
+ },
+ {
+  "slide": 5,
+  "score": 6.4,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 6,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 6
+  },
+  "fixes": [
+   "Make the two weeks the subject: the fresh block does not separate from the old lot, every stall line is the same peach and the limestone cars are scattered through the far rows, so this reads as frame 1's lot again. Paint only the newest block's lines in the bright gold accent and age every line behind it to a dull, cracked grey-violet; fill the fresh block in report proportion (about 85 percent cobalt, a few limestone, the one mesquite car, which now renders olive green and needs its true mesquite albedo), and stop the fresh block at an empty unpainted edge where the worker and line cart are still striping, so 'rose by 532' is a bounded block a stranger counts.",
+   "Gate fold and seat: move the headline out of the top-left cell (frames 1 to 3 already use it, and this one is flagged) into a right or centre seat in the sky band, lift the horizon so the dek no longer runs over the treeline, and give the car glass a reflective tint instead of the flat slate panels on every roof and rear window."
+  ],
+  "verdict": "rework",
+  "render_sha256": "4e7472e23607710ac3aa298ffa2ad0001e98b5d7030df869a9ed8c6371c1aed9"
+ },
+ {
+  "slide": 6,
+  "score": 6.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 5,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "The type sits on what reads as a plate: a hard-edged navy rectangle fills the sheet's right half behind the headline and dek, with a straight diagonal left edge that no object in the scene casts. Remove it and seat the type with CH.seat on the bare brushed sheet to the right of the short bars (the quiet the descending staircase already makes), on the standard typeWash only.",
+   "Standing charge, a plate from above that reads as a bar chart: drop the camera to a low grazing angle along the sheet (about 20 degrees, looking up the bars from the Volvo end) with a raking key, so the 1.5 mm bars become stamped ridges with long shadows and a bright edge highlight, the Volvo single unit a tiny raised bead in the foreground and Avride's ridge running away into depth; correct the bar albedo from olive green to the mesquite tone, and let the Tesla and Waymo bars leave the sheet over its edge with visible thickness and overhang."
+  ],
+  "verdict": "rework",
+  "render_sha256": "0f0202f4ceb50c523221033756b1088623f2f104c05199487c7f64aa506ce3d0"
+ },
+ {
+  "slide": 7,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "The full lot beyond is built from boxes: every car past the hedge is a navy block on a cobalt block, and at 432 px the whole middle band reads as a tray of bricks. Instance the kit crossover there (the same model frames 1 and 5 use, lower LOD is fine) with roof glints and haze toward the horizon, so 'the full lot beyond' reads as cars waiting behind an open gate.",
+   "Finish the checkpoint where the eye lands: the boom floats beside a thin post with no counterweight housing; seat it in a proper gate cabinet with a pivot hub and counterweight, add a door, a step and a blank (unlettered) payment window to the booth with some grime at the base, and put a long low honey key across the empty lane so the boom throws a striped shadow across the asphalt toward the camera, tying the open boom to the empty lane."
+  ],
+  "verdict": "rework",
+  "render_sha256": "f5f36943248c36795a78fcdbcb8b0698a163630c52596e945ae344e8e89ec5bf"
+ },
+ {
+  "slide": 8,
+  "score": 6.6,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "The plate shows its white embossed front, not the bare brushed aluminium back the brief makes the focal point, so it reads as a generic blank licence plate that could sit on any registration story. Flip the pulled plate so its back faces camera, brushed aluminium with fine directional striations and one long honey highlight across it, and pull it visibly out of the stack's middle (its far end still gripped between the plates above and below) so 'drawn from the list and nothing on the back' is the one idea.",
+   "The stack reads as copper-stained wood blocks in three slabs: give it individual plates with white enamel faces and bright aluminium edge lines, stacked with slight per-plate offsets, and cool its key so it sits behind the pulled plate in value. Trim the navy wash behind the headline so it does not cut across the stack's lit edge."
+  ],
+  "verdict": "rework",
+  "render_sha256": "e019356413075a7df413617a061dc6dab30b076582bb3469a52ed862a22766b9"
+ },
+ {
+  "slide": 9,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "The near ground is one row of two empty stalls on a broad featureless violet slab, so 'a block of freshly striped empty stalls' reads as an empty road. Extend the empty striping as a real block, three or four rows of fresh, slightly glossy thermoplastic stalls with wheel stops receding from the camera to the last parked car, a tire-mark-free fresh seal coat with aggregate texture, and a low honey key raking across so each stripe and wheel stop casts a short shadow.",
+   "Fix the cars and the woman: the parked fleet renders a muddy olive-mustard that matches no block colour in the deck; recolour it to the lot's cobalt, limestone and mesquite in report proportion so it is visibly the cover's lot from the far end. The woman wears a cowboy hat she did not wear on frame 4; drop it so she reads as the same person, and keep her bluebonnet shirt as the one saturated note on the kerb."
+  ],
+  "verdict": "rework",
+  "render_sha256": "5b1193a956d6c67c0c7f763ff06371ca40db007c499692f5e4d2cc771fad9648"
+ },
+ {
+  "slide": 1,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "r1_findings": [
+   {
+    "finding": "Side glass renders as orange wood-grain panels and windshields are flat opaque navy slabs",
+    "fixed": "no",
+    "note": "Side windows still read as peach panels with dark mullion stripes (crops r2c1, r2c2). The windshields are a shade glossier but still opaque cobalt with no sky reflection and no honey streak on the lead car."
+   },
+   {
+    "finding": "Open the spacing so each car sits in visible white stall lines with its own contact shadow",
+    "fixed": "partial",
+    "note": "Two bead-white stall lines now show in the foreground and the lead car has a contact shadow. From the second row on, the cars still overlap nose to roof, so 'each stall' still has only two stalls to point at."
+   },
+   {
+    "finding": "Pull the camera back so the nose, plate blank and wheels clear the footer",
+    "fixed": "yes",
+    "note": "The lead car's bumper, blank plate and front wheels now sit above the source ids and site line (crops r3c1, r3c2)."
+   },
+   {
+    "finding": "Warm rim on the lead car's roof and sensor to separate it from the field",
+    "fixed": "partial",
+    "note": "Peach light along the roofs, but it lands on every car in the same way. The lead car is separated only by size."
+   }
+  ],
+  "points_note": "The cover idea holds: a sea of identical sensor-roofed cars to the horizon under 'Whose are they?'. The car glass still breaks the craft. The mirrors are untextured pale cubes, the lidar bands alias into blocky steps at 100 percent, and at the horizon the far rows turn into a brown checker. Crafted stays capped at 6.",
+  "fixes": [
+   "Re-material all glass on the crossover model: dark tinted dielectric with a fresnel sky reflection, with a single long honey streak across the lead windshield. Turn the side windows from flat peach panels into dark glass with a thin bright pillar edge. Bevel the mirror cubes into rounded mirror housings and filter the lidar band texture so it doesn't alias.",
+   "Open a drive aisle about 6 m wide between the lead car's row and the next, and stripe the stall ends there, so the lead car stands whole in one painted stall with clear asphalt around it and the stall rhythm carries back several rows before the fog takes it."
+  ],
+  "verdict": "rework",
+  "render_sha256": "8676b10c49ddb7e2c9f7acdaa1e6de9cfbe17f48132b52da98466f42b241bd49"
+ },
+ {
+  "slide": 2,
+  "score": 6.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 5
+  },
+  "r1_findings": [
+   {
+    "finding": "Standing charge, tray from above: drop to a raking axonometric so roofs, glass and sides show and cars cast shadows; swap box instances for the kit crossover; blocks read as masses",
+    "fixed": "partial",
+    "note": "The camera now rakes. Roofs, dark glass and sides show, each car has a short cast shadow, and the lamp poles throw shadows (crops r1c1, r2c2). The three blocks separate by value at 432 px, with Tesla largest. At feed size the frame still reads as diagonal stripes, because each block is cut into many thin double rows by wide aisles, and the cars are still two-box instances."
+   },
+   {
+    "finding": "Mesquite block renders olive green; correct to the mesquite albedo",
+    "fixed": "yes",
+    "note": "The block now reads as mesquite green, within the palette."
+   },
+   {
+    "finding": "Make the 532 gold stalls findable at 432 px along the fill edge",
+    "fixed": "no",
+    "note": "The only accent is a thin peach line along the kerb under the mesquite rows (crops r2c1, r2c2). At 432 px it can't be found, and it doesn't read as stalls. The dek still promises '532 gold stalls' that the frame doesn't show, so point 6 stays at 5."
+   },
+   {
+    "finding": "Move the type out of the top-left cell into the lower third; seat the pills on block edges, not over cars",
+    "fixed": "partial",
+    "note": "The headline and dek now sit on the apron in the lower third, which is the right seat. The three pills still float over the cars in mid-block."
+   }
+  ],
+  "points_note": "The aerial is now a lot rather than a rug, and the split reads by value. The apron under the type is scattered with grey and lavender rectangles that read as stray floating slabs, not asphalt (crops r3c1, r3c2). The accent this frame exists to show is still missing in effect.",
+  "fixes": [
+   "Give the 532 newest stalls along the near fill edge (the row nearest the apron) gold stall lines and a gold kerb face, at a stroke width that survives 432 px. Use the count from FIG.total_add_2wk and keep it under 8 percent of the frame, so a reader finds the gold block before reading the dek. Close the aisles inside each company block to half their width, so that each block reads as one mass, not as stripes.",
+   "Clear the stray rectangles off the apron and replace them with continuous asphalt grain, a soft violet falloff and the road markings already there. Move the three pills to the block edges facing the apron, each sitting on its block's first row."
+  ],
+  "verdict": "rework",
+  "render_sha256": "1f76539baebc13127bfab9d7e51acb16dcd4a6d9cccb7d8545a5d69464a4b0e9"
+ },
+ {
+  "slide": 3,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 6,
+   "honest": 8
+  },
+  "r1_findings": [
+   {
+    "finding": "Standing charge, plate from straight above: tilt to a raking three-quarter view or grazing key, scale the curbs into chunky kerbs with long violet shadows, aggregate asphalt, glossy raised thermoplastic",
+    "fixed": "partial",
+    "note": "The camera now rakes in perspective, so the standing charge is lifted. The asphalt has grain, the thermoplastic bars are raised with lit edges, and the curbs are rounded rails that cast shadows (crops r2c1, r3c2). The curbs are still thin uniform extrusions, rods rather than 150 mm concrete kerbs, and the four stepped curbs still read as a stepped line chart at 432 px."
+   },
+   {
+    "finding": "Make the December 1st to December 14th stretch the honey accent so the eye lands there",
+    "fixed": "yes",
+    "note": "The gold stalls fill only the stretch between the last two curbs, and the eye goes there first."
+   },
+   {
+    "finding": "Date pills on opaque inline plates; restyle and seat each on its curb end",
+    "fixed": "yes",
+    "note": "The pills are translucent and each sits beside its own curb's step."
+   },
+   {
+    "finding": "Move the headline off the top-left cell",
+    "fixed": "yes",
+    "note": "The headline is now centred in the sky band above the relief, a seat no neighbour uses."
+   },
+   {
+    "finding": "Mark the span October 29th to December 14th as the 1,514",
+    "fixed": "no",
+    "note": "Nothing in the art reads as the headline's span, so the number is read only from the dek."
+   }
+  ],
+  "points_note": "This is now a lot seen at a rake, with four stepped kerbs and a gold last stretch. It reads in a second as 'filled in steps, fastest at the end'. Next to frame 2 it is still a second violet field of thin diagonal striping, and the relief fades into the sky haze at the top with no edge or horizon, so it floats.",
+  "fixes": [
+   "Rebuild the four curbs as real precast kerbs about three times their present width and height: a chamfered top face lit by the key, a shaded riser, coarse concrete aggregate, and a long soft violet cast shadow across the striping. Let the stepped joint be a visible kerb corner with a butt seam, so each curb reads as a placed object and not as a chart line.",
+   "Separate the frame from frame 2's striping. Thin the empty white stall bars to every other bay at reduced contrast, so the gold stretch and the curbs dominate, and end the relief at the top on a lit lot edge (a kerb line and a strip of verge) before the sky, instead of a haze dissolve."
+  ],
+  "verdict": "rework",
+  "render_sha256": "175c51223d203efc9b785f2fab4f49b694a77ab0979c9d5d4f72032f88f8af47"
+ },
+ {
+  "slide": 4,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "r1_findings": [
+   {
+    "finding": "Stacks read as reams of pink copy paper: plate proportion, embossed rim, rounded corners, brushed aluminium edges in bright striations, per-plate jitter",
+    "fixed": "no",
+    "note": "Both stacks are still matte lavender columns of thin sheets with faint white lines (crops r2c1, r2c2, r3c1). There is no rim, no rounded corner on the top plate and no metallic edge catching the key. The jitter is only a few pixels on the silhouette. They still read as copy paper."
+   },
+   {
+    "finding": "The 454 top plates render orange-red; set them to the deck gold",
+    "fixed": "yes",
+    "note": "The top band is now dusk gold, about a fifth of the tall stack's height, which is consistent with 454 of 2,295. A small red smear sits on its top face (crop r1c2)."
+   },
+   {
+    "finding": "Turn her about 40 degrees so her upturned face catches the key in profile",
+    "fixed": "partial",
+    "note": "She now looks up at the tall stack, with her face in a small lost profile, and the gesture reads. A jagged hair mesh artifact sits on her left shoulder (crop r2c2), and the skin is a flat orange with no modelling."
+   },
+   {
+    "finding": "Lighten the navy wash behind the dek",
+    "fixed": "no",
+    "note": "The dek still sits on a heavy violet-navy blob that spills across the peach sweep almost to her head."
+   }
+  ],
+  "points_note": "The idea is the strongest in the deck, and the scale is honest: the short stack sits near her waist and the tall one well above her head. A new fault, worse than anything noted in round 1, is three long parallel cast shadows that cross the sweep from the left with no object in frame to cast them (crop r3c1). The eye reads them as phantom bars.",
+  "fixes": [
+   "Re-material the plate_stack: a brushed aluminium edge on every plate with an anisotropic honey highlight, so each edge is a bright fine line against darker gaps, a white face visible only on the top plate with a pressed rim and rounded corners, and 1 to 2 mm random offsets per plate. Add a few plates fanned out of true near the top of each stack, so it reads as stacked metal plates, not a ream.",
+   "Remove or bring into frame whatever casts the three parallel shadows on the left of the sweep. Replace the dark blob behind the dek with the soft typeWash at about half its present density, so the peach and pink sky reads continuous from the headline down to the short stack. Clean the hair mesh tear on her shoulder."
+  ],
+  "verdict": "rework",
+  "render_sha256": "3c53f98b930aa5fe6d566f8536ce057b3a754d6d052057338b754d227d805f71"
+ },
+ {
+  "slide": 5,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 7
+  },
+  "r1_findings": {
+   "fresh_block_separates_from_old_lot": "partly fixed: the lines behind the near rows are now dull cobalt hairlines and the older rows are mixed limestone and mesquite, so the near cobalt heavy rows read as a newer block. The fresh stripes are still a salmon peach close to round 1 rather than a bright gold, and no unpainted edge bounds the block, so 'rose by 532' still isn't a block a stranger can count",
+   "fresh_block_in_report_proportion": "fixed: the near rows are mostly cobalt with a few limestone and the one mesquite car",
+   "mesquite_albedo": "partly fixed: the car is less lime than in round 1 but still renders yellow olive under the key",
+   "worker_still_striping_at_open_edge": "not fixed: the worker and cart stand at the end of a row beside open asphalt with no half painted stall and no wet stripe behind the cart, so nothing shows the striping is still going on",
+   "headline_out_of_top_left": "fixed: the headline and dek now sit right of centre in the sky band",
+   "horizon_lifted_dek_off_treeline": "fixed: the dek clears the trees",
+   "reflective_glass": "not fixed: every roof and rear window is still a flat saturated navy panel (crop r3c1)"
+  },
+  "new_faults": [
+   "The far rows near the horizon are brown topped boxes, and in crops r2c1 and r2c2 they read as primitives. Under the panel's standing charge (a vehicle built from boxes) this caps crafted at 6",
+   "The lower right quarter is empty navy asphalt with nothing in it. It carries the footer and nothing else"
+  ],
+  "fixes": [
+   "Make the two weeks a bounded block. Paint only the fresh block's stall lines in the true #E0956A at full value, with raised thermoplastic and a specular edge so they are clearly brighter than anything behind. End the block at the worker with one stall half striped: a wet gold line runs from the line cart's nozzle and stops mid length, and the next stalls are bare asphalt. Then push the camera so this bounded edge and the worker sit at the lower right third and fill the dead asphalt",
+   "Give the crossovers a glass material (dark tinted, with a sky reflection gradient and a roughness near 0.05) in place of the flat navy roof and rear window panels. Replace the box LOD at the horizon with the crossover instances at low detail, or let the fog take that band to sky value so no box silhouettes show"
+  ],
+  "verdict": "rework",
+  "render_sha256": "f1d837cc2e9089987857edb404c8d8395106c315850c383801db2826fbbe6ee0"
+ },
+ {
+  "slide": 6,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "r1_findings": [
+   {
+    "finding": "Type on a hard-edged navy rectangle cast by no object; seat it on the bare sheet with the standard typeWash",
+    "fixed": "partial",
+    "note": "The phantom hard-edged shadow is gone. The type now sits on a soft navy wash, but that wash is dense and large, and it reads as a dark stain spread across the brushed metal (crop r2c2). Meanwhile the top third of the frame is an empty peach field the type could have used."
+   },
+   {
+    "finding": "Standing charge, plate from above reading as a bar chart: low grazing camera, stamped ridges with long shadows and edge highlights, Volvo as a tiny bead in the foreground",
+    "fixed": "yes",
+    "note": "The camera now rakes across the sheet. Each bar is a run of raised ribs with lit tops and soft shadows, the Volvo single unit is a lone bead in the foreground (crop r3c1), and the sheet has brushed grain, an inset border groove and visible thickness. The standing charge is lifted."
+   },
+   {
+    "finding": "Correct the bar albedo from olive green to mesquite",
+    "fixed": "no",
+    "note": "The sixteen bars are khaki-olive yellow, still off the mesquite #5E7A4A coding used on frame 2."
+   },
+   {
+    "finding": "Tesla and Waymo bars leave the sheet over its edge with visible thickness and overhang",
+    "fixed": "yes",
+    "note": "Both run past the sheet's right edge with thickness (crop r1c2)."
+   }
+  ],
+  "points_note": "The single bead against the long Avride ridge is now a real object, and the story holds. A new cost of the raking camera is that the foreshortening flattens the comparison. The near bars of 12 and 13 vehicles draw about as long on screen as the far bar of 38, and the left edge crops the start of the Avride and Aurora bars, so the lengths no longer read in proportion.",
+  "fixes": [
+   "Re-aim the camera to look down the bar direction from the right side of the sheet (or keep the rake but use an orthographic camera), so that equal unit counts draw at equal screen length. Uncrop the left ends of the top bars, so that every one of the sixteen starts on the sheet's visible margin. Swing the sheet up to fill the empty peach top third.",
+   "Lift the type off the metal. Seat the headline and dek in the quiet peach field above the sheet with the light typeWash, and let the brushed sheet run clean under them. Then set the sixteen bars to the mesquite coding paint, CH.OTHERS."
+  ],
+  "verdict": "rework",
+  "render_sha256": "abcb8c3af4f96e3c484d014e36c085a0781299311ca883ded2ab8d7850b19867"
+ },
+ {
+  "slide": 7,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "r1_findings": [
+   {
+    "finding": "The full lot beyond is built from boxes; instance the kit crossover with roof glints and haze",
+    "fixed": "yes",
+    "note": "The lot beyond the hedge is now rows of modelled crossovers with glass, tail lamps, blank plates and wheels, fading to the peach horizon (crops r2c1, r2c2). It reads as a full lot at 432 px."
+   },
+   {
+    "finding": "Seat the boom in a gate cabinet with a pivot hub and counterweight; door, step, blank window and grime on the booth",
+    "fixed": "partial",
+    "note": "There is now a vented gate cabinet with a pivot hub, a step at the booth, a counter ledge and a blank card reader. The grime at the booth's base is a band of blocky, aliased vertical smears (crop r3c1) that reads as a texture error, not dirt."
+   },
+   {
+    "finding": "A long low honey key across the empty lane so the boom throws a striped shadow toward the camera",
+    "fixed": "no",
+    "note": "The boom casts no shadow on the lane. The right half of the frame is uniform pale asphalt with nothing tying the open boom to the empty lane (crop r3c2)."
+   }
+  ],
+  "points_note": "This is the clearest beat in the deck: an open boom, nobody at the booth, a lot full beyond. The boom now cuts the sky from the cabinet to the top right edge, and the headline has the quiet it wants. Every car in the far lot is painted cobalt. Under this deck's coding that reads as all Tesla, which frame 2's split contradicts.",
+  "fixes": [
+   "Lower the key and swing it so the raised boom throws one long red-and-white striped shadow down the empty lane toward the camera, across the pale asphalt on the right. Add faint tyre polish and an oil stain in the lane so it reads as a used entry with nobody in it now. Replace the aliased grime band at the booth base with a soft, filtered dirt gradient.",
+   "Paint the far lot in the deck's coding blocks (cobalt, limestone pearl and a mesquite band) in report order, as frame 2 does, so the full lot beyond the open gate is the same lot the deck has been counting."
+  ],
+  "verdict": "rework",
+  "render_sha256": "8cef318eb319bdd2459a09555d3c3fecb1001f0820685ee667969b345c94a66a"
+ },
+ {
+  "slide": 8,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 8,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "r1_findings": [
+   {
+    "finding": "Flip the pulled plate so its bare brushed aluminium back faces camera with a long honey highlight, pulled from the stack's middle with its far end still gripped",
+    "fixed": "yes",
+    "note": "The back is bare brushed metal with fine directional grain, cobalt sky in its reflection, one honey bloom and a rolled rim (crops r2c1, r2c2). It runs out from between the upper and lower plates of the stack, which still grip it."
+   },
+   {
+    "finding": "The stack reads as copper-stained wood blocks: individual plates, bright edge lines, per-plate offsets, cooler key",
+    "fixed": "yes",
+    "note": "The stack is now individual rounded plates with bright edge lines and small offsets, in the same lavender-white as frame 4's stacks, so the motif now carries across (crop r1c2)."
+   },
+   {
+    "finding": "Trim the navy wash behind the headline so it doesn't cut across the stack's lit edge",
+    "fixed": "partial",
+    "note": "The wash no longer crosses the stack, but it is still a dense mauve slab with rounded corners behind the headline (crop r1c1). The dek wash below is just as heavy, so both blocks of type read as sitting on soft plates over a sweep that is already quiet."
+   }
+  ],
+  "points_note": "The picture is now crafted where the eye lands: a bare plate back drawn out of the list. Point 1 is still the soft one. A blank plate back says 'nothing written here', but it doesn't say crash history, so the picture could sit on any plate or registration story. It leans on the headline. The flat brown shadow plane under the plate is the only weak surface.",
+  "fixes": [
+   "Cut both type washes to the light typeWash at about half density with a wider feather, so the peach sweep shows through behind the headline and the dek, and seat the headline a little higher so its last line clears the plate's top edge.",
+   "Make the absence specific to the list. Fan two or three plates just above the pulled one by a few millimetres, so the reader sees that every plate in the stack is equally bare. Then give the floor under the plate a soft violet contact shadow with a sharp core where the plate leaves the stack, in place of the flat brown plane."
+  ],
+  "verdict": "rework",
+  "render_sha256": "d280d7c4118edc77b149a0871062c8923e59053017e503f9ac122489f5eaece0"
+ },
+ {
+  "slide": 9,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "r1_findings": [
+   {
+    "finding": "Near ground is one row of two empty stalls on a featureless slab; extend the empty striping into a real block of three or four rows with wheel stops, fresh seal coat and a raking key",
+    "fixed": "no",
+    "note": "The near ground is still one row of empty stalls on a broad violet slab (crops r3c1, r3c2). The wheel stops are untextured flat boxes."
+   },
+   {
+    "finding": "Parked fleet renders olive-mustard; recolour to cobalt, limestone and mesquite in report proportion",
+    "fixed": "no",
+    "note": "The cars are still olive-mustard with teal shading (crop r2c2), a colour that matches no coding block in the deck."
+   },
+   {
+    "finding": "Drop the cowboy hat so she reads as frame 4's woman",
+    "fixed": "no",
+    "note": "She still wears the hat (crop r2c1), and at about a seventh of the frame height she doesn't read as the same person at 432 px."
+   },
+   {
+    "finding": "flow.json: walk her into the near empty tail at 25 to 30 percent of frame height; raise the camera so the horizon drops to about 30 percent",
+    "fixed": "no",
+    "note": "She is still on the kerb, and the horizon still sits at about 40 percent, the same line as frames 1 and 7."
+   }
+  ],
+  "points_note": "This render differs from the round 1 PNG in about 1 percent of its pixels, all in the kerb and grass region, and none of the requested changes is visible. The score holds at round 1's 7.4 on the same bar. The bookend idea works: the cover's lot seen from its far end, with painted room past the last car.",
+  "fixes": [
+   "Raise the camera to about 5 m so the horizon drops to about 30 percent of the frame, and fill the gained near ground with three or four rows of fresh, glossy thermoplastic stalls and chamfered concrete wheel stops with aggregate and contact shadows, receding to the last parked car. Recolour the parked fleet in the deck's coding blocks (cobalt, limestone pearl, mesquite) in report order.",
+   "Take the hat off the woman and walk her off the kerb into the empty stalls, standing on a fresh stall line at 25 to 30 percent of the frame height in the bluebonnet shirt from frame 4, with her contact shadow on the new paint, so the empty stalls read against her body as frame 4's stacks did."
+  ],
+  "verdict": "rework",
+  "render_sha256": "859508d7023fc7a9e29fe0c81775832b8ae4e3cfbdacf1d8da641874e4d040ae"
+ },
+ {
+  "slide": 1,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Glass is still the r1 and r2 fault and did not land. Every windshield is still a flat opaque navy slab, the mirrors are still raw cubes and the far rows past about y 900 turn into tan boxes with a lamp on top, so the field reads as cars built from boxes. Give the crossover material dark tinted dielectric glass with a fresnel sky reflection and one honey streak on the lead windshield, bevel the mirror housings, and replace the box LOD with the low detail crossover instance or let the peach fog swallow that band whole, so the far field is only roof lamps glowing in haze.",
+   "The rebuild lifted the camera and lost the hero. No car owns half the frame width at 432 px (the brief's acceptance line), and the lower left quarter is a bare flat violet slab with no asphalt grain. Drop the camera to about 1.5 m, bring one lead crossover forward into the empty lower left stall so it fills 50 to 60 percent of the width with its lit roof lamp as the nearest point of the travelling lamp wave, and give the ground aggregate, wear and a sharp contact core under each tyre."
+  ],
+  "verdict": "rework",
+  "render_sha256": "41e5c719dbaee4f5ab9d8565a7052bc3ee99f9b177e5349c92c6f8cac26ebfdb",
+  "vs_earlier": "Slightly worse than round 2 (7.2). The glowing lamps add a count read, but the hero is smaller, glass is unchanged and box cars now show in the far field."
+ },
+ {
+  "slide": 2,
+  "score": 6.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 4
+  },
+  "fixes": [
+   "Honesty, failed again in a new way. The dek still says 'Each stall is one vehicle. The 532 gold stalls', but the picture now holds key fobs on a pegboard, with no stall in it. The only gold is a peach glow behind the right edge of the mesquite block (crop r2c2), so it reads as the 16 other companies' rise and not as the net rise across the lot, and the gold tags can't be told apart or counted. Hang exactly FIG.total_add_2wk fobs on bright #E0956A tags as one bounded run at the fill end of the board, in the companies' report shares so most of the gold sits inside the cobalt block. Then have the artist change the dek's picture sentence to 'Each key is one vehicle. The 532 gold tags show the net rise since December 1st', with no new figure.",
+   "Standing charge. The board is shot nearly square on, and its fob grid reads as a waffle chart at 432 px. The cobalt block is also a noisy mix of three blues. Rake the camera to about 35 degrees across the board's face, with a low key from the left, so each fob hangs on its hook with a cast shadow and the near rows resolve as keys on rings while the far rows compress. Give each block one paint with only a small value jitter, and cut the stray wall box under the board, which reads as a light switch and carries no meaning."
+  ],
+  "verdict": "rework",
+  "render_sha256": "0eea1353086306a0504d28c96ab8d434ba660f56b1337c103b3d867c2f9964ce",
+  "vs_earlier": "The split reads faster than round 2 (6.6), but honesty is worse because the dek's stalls and gold stalls no longer match the drawing. Net worse."
+ },
+ {
+  "slide": 3,
+  "score": 6.6,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 6
+  },
+  "fixes": [
+   "The four curbs are plain rounded boxes on a bare violet floor, and the tape reel is a flat puck with a peg crank. With no striping, stall or lot edge in the frame, this could be any four-milestone growth story, and the deck's unit (one stall per vehicle) is gone. Lay the tape along a run of raised white stall lines on real asphalt, so each curb visibly closes off a count of stalls. Model the curbs as precast kerbs with a chamfered lit top, a shaded riser, aggregate and a butt seam. Give the reel a steel case, a wound tape edge and a brass hook at the zero end.",
+   "Tie the labels and the lengths to the curbs. Each date pill now sits on the tape a curb's width away from its curb, and the spacing doesn't read as 287 to 695 to 532. Seat each pill on its own curb's end face, place each curb at the tape distance read from FIG with an orthographic or low-distortion camera so equal counts draw at equal lengths, and keep the gold fill exactly between the December 1st and December 14th curbs."
+  ],
+  "verdict": "rework",
+  "render_sha256": "5c5073fdf4d644f177a45c662213811cee43a69f05fed83fe973ee10f512eebc",
+  "vs_earlier": "Worse than round 2 (7.3). The composition is cleaner and the type is better seated, but the subject is less specific, the curbs are primitives and the stall unit is lost."
+ },
+ {
+  "slide": 4,
+  "score": 6.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 6,
+   "honest": 8
+  },
+  "fixes": [
+   "Surface faults where the eye lands (crop r2c2). A yellow tube pokes out of the right car's roof like broken geometry, that car's paint is a mottled olive and yellow smear, the cobalt car's glass carries a streaky water texture, and a flat brown slab sits behind the cars at the horizon. The plate stacks still read as reams of pink paper, and the gold top is a flat orange block with no edge. Remove the stray tube and the slab, give each car one clean coding paint with tinted glass, and model the stacks as brushed aluminium edges with bright anisotropic lines between darker gaps, the gold band as #E0956A anodised edges carrying the same striations.",
+   "The rebuild trades the person for two parked cars, so the 2.1 times reads against a crowded hatchback that hides both stack bases, and the frame now shares frame 5's lot world. Pull back and lower the camera so both stacks stand whole and free on the striped asphalt, each in its own empty stall with one car beside it as the ruler. Crop the cars to the frame edges so neither competes with the stacks, and bring in the peach horizon between them so the tall stack's gold top stands against open sky."
+  ],
+  "verdict": "rework",
+  "render_sha256": "45b6f5a44050e5ff174baa18aaec69f4320a8f48cb7ed7c037a066466fef4bec",
+  "vs_earlier": "Worse than round 1 (7.5), the better of the two. The stack heights are honest (2.1 ratio and a 454 band measured on the frame), but losing the body scale and the new mesh and paint faults cost more than the stall tie gains."
+ },
+ {
+  "slide": 5,
+  "score": 5.2,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 5,
+   "composed": 6,
+   "crafted": 4,
+   "unlike_neighbours": 7,
+   "honest": 4
+  },
+  "fixes": [
+   "The two weeks aren't in the picture. No stall line is gold (every line is white), so the accent the brief places on FIG.total_add_2wk fresh stalls is absent. The right-hand row is a mix of mesquite, limestone and cobalt in near-equal parts, which contradicts 'a net 1' for the others and 85 percent for Tesla. The nearest cars are a mesquite SUV and a teal pickup. Stripe one bounded fresh block in #E0956A, fill it from FIG with 454 cobalt, 77 limestone and exactly one mesquite car at the frontier, and age every row behind it to dull, worn lines. The 'one company' then reads as a wall of one colour, which is this concept's only claim.",
+   "The long lens crushes the rows into interpenetrating shells. Car bodies pass through each other down both rows (crop r2c1), the line cart is a box trolley with a drum, and the lower 40 percent of the frame is bare navy asphalt. Space the instances at the true 2.7 m stall pitch with a gap between bodies, drop the camera into the aisle so the fresh gold lines ladder toward the vanishing point through that empty foreground, and replace the trolley with a walk-behind line striper with a wet gold line trailing from its gun."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "2495b8726a7158abc525f49a4a6cbd6d12ded04fa927f92575db07c09e260c06",
+  "vs_earlier": "Clearly worse than round 2 (6.9). The accent and the share encoding are both gone, and the car instances now collide."
+ },
+ {
+  "slide": 6,
+  "score": 6.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 5,
+   "honest": 5
+  },
+  "fixes": [
+   "Copy and picture disagree, and the frame now repeats its neighbour. The dek still ends 'Tesla Robotaxi's and Waymo's bars run off this sheet', but there is no sheet and no bar, only stacks, and frame 4 (per its brief, a plate-stack frame) stands directly before it on the same plate_stack device. Either have the artist rewrite that last sentence to describe what is drawn ('Tesla Robotaxi's and Waymo's stacks run out of this frame') with no new figure, or return to the stamped-sheet concept the brief planned. Then change the world from the open sweep to something frame 4 does not use, such as a low camera on a workbench with the two tall columns as blurred foreground pillars.",
+   "The mesquite stack reads as a block of green foam slabs, with the sixteen bands merged into about nine and every edge soft. The two columns at the right are smeared flat walls with no edge detail. Make the sixteen company bands countable as alternating mesquite values with a fine bright aluminium edge line between them, Volvo's single plate visible as one bright sliver on top, and give the cobalt and limestone columns crisp plate edges and a contact shadow, so all three read as the same metal object at three sizes."
+  ],
+  "verdict": "rework",
+  "render_sha256": "57ed1e285700455512da249862200893b74b8da1e416879f9570db2ece82fd9b",
+  "vs_earlier": "Worse than round 2 (7.0). It is better composed, but the dek no longer matches the picture and it repeats frame 4's medium."
+ },
+ {
+  "slide": 7,
+  "score": 6.4,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 6,
+   "honest": 6
+  },
+  "r2_findings": [
+   {
+    "finding": "A striped boom shadow down the empty lane, tyre polish and oil stain, and a filtered grime gradient at the booth base",
+    "fixed": "n/a",
+    "note": "The gate concept was dropped. This is a new picture, concept 2, a laminated card on a windscreen."
+   },
+   {
+    "finding": "Paint the far lot in the deck's coding blocks in report order",
+    "fixed": "partial",
+    "note": "The hero car is mesquite, but every car visible past it is cobalt again (crops r2c1, r2c2), so the lot behind still reads as all Tesla."
+   }
+  ],
+  "points_note": "Worse than round 2 (7.6). With the type covered at 432 px this is a big green-grey hood and a navy windscreen with a pale card on it, in front of a field of cobalt roofs. It reads as a parking permit on a car and would sit as easily on a story about campus parking or registration. Neither half of the headline is drawn. Nothing shows that the authorization costs nothing, and the 'thing that lapses' is a blank pale slip a third the size of the card, with no fade, curl or date to set against it, so 'never lapses' has no contrast to land on. The concepts file already warned that this idea needs text to read and sits at frame 8's macro scale. Here it is a close object frame right before 8's macro plate. Craft where the eye lands: the hood is a broad untextured field across the lower third, the mirror is a rounded block on a rod, the A-pillar is a plain tube, the leaves read as pink chips, and the far roofs carry streaky stretched noise (r2c1). Honesty: TxDMV authorizes the company, not each vehicle, so a card on every windscreen draws something the source doesn't say. The burnt-orange sunset in the side glass (r2c2, r3c2) sits close enough to the dusk gold to be read as the accent on a frame where the accent is absent. The type is in the same top-left sky cell as round 2, which the flow pass flagged across seven frames. Recommendation for the final pick: ship the round 2 render over this one.",
+  "fixes": [
+   "If this concept stays, make the contrast the picture. Put an old faded, sun-bleached and curled registration-style sticker at the same size beside the crisp card on the glass, both blank of text, and pull the camera back to a three-quarter view of the whole car at about 40 percent of the frame so the hood stops being a flat field. Then 'never lapses' reads in a second. Recolour the side-glass reflection to violet and peach so nothing near the dusk gold appears.",
+   "Better, return to the round 2 checkpoint and finish its two open fixes. Lower the honey key so the raised boom throws one long striped shadow down the empty lane toward the camera, and code the far lot in cobalt, limestone and mesquite blocks. That picture already carried both halves of the headline (nobody collecting, an arm that stays up)."
+  ],
+  "verdict": "rebuild",
+  "render_sha256": "8d1880c5b6a197bd796b33f49689d5faca61e916fff049978ef5820212f7f5d1"
+ },
+ {
+  "slide": 8,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 8,
+   "unlike_neighbours": 6,
+   "honest": 8
+  },
+  "fixes": [
+   "An open card drawer with one empty section fits any 'missing records' story, and the brief's do-not-repeat list names December 9th's card drawers with guide tabs, so this draws a recent deck's picture again. Tie it to this list. Make the full section's cards plate-sized aluminium blanks, one per vehicle in the deck's scale, and leave the empty section behind a guide whose tab is a blank raised rim where a second record would sit. Better, return to the bare plate back from concept 1, which round 2 had at 8 for craft and which belongs to this deck alone.",
+   "The counter '08 / 09' sits on the top right drawer handle, and the label plates on the drawer fronts glow like blank UI chips. Pull the cabinet down and left so the top right corner is quiet wall for the counter, and dull the label frames to aged brass with a cream card set a few millimetres in, so the eye lands on the empty section and not on twelve bright rectangles."
+  ],
+  "verdict": "rework",
+  "render_sha256": "a2612d36f82b0b649e7bb10b8e709a5fb1915c9c96aba37691b12a11646164bb",
+  "vs_earlier": "Worse than round 2 (7.6). The craft is the best of this round (wood, brass and cards are real), but the picture is generic and repeats a December 9th motif."
+ },
+ {
+  "slide": 9,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Round 2's fixes landed: the hat is off, she walks on a fresh stall line inside the empty stalls, and the camera is raised so rows of painted stalls recede to the horizon. Craft is still the soft point. The wheel stops are plain white bars, every stall line is the same flat white with no thermoplastic gloss or edge, and the asphalt is one even saturated violet across the bottom 40 percent. Give the stops a chamfer, aggregate and a contact shadow, the lines a slight raised bead with a honey glint where they face the key, and the ground a long warm falloff from the key with seal-coat variation, so the empty half reads as fresh pavement and not a flat field.",
+   "The fleet still reads as one thin strip, and its near cars are the muddy olive and mustard that both earlier critiques named (crop r2c1), with flat glass. Recolour the parked rows in the deck's coding paints in report order (cobalt, limestone pearl, mesquite at its true green), give the glass a tinted sky reflection, and let three or four filled rows step back on the left behind the near row, so 4,678 is felt behind her before the paint runs on empty."
+  ],
+  "verdict": "rework",
+  "render_sha256": "54513443a83e4383318dde3aec9abd49797887b7659ee453bad82f769c84d390",
+  "vs_earlier": "Level with rounds 1 and 2 (7.4) on score. The rebuild is the better picture, since the close now lands on room already painted for more, but the car paint and ground craft still hold it under 8."
+ }
+]

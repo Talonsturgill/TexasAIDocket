@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-17, frame 2 of 9, WHO HOLDS THEM (c119 c120 c117 c118). LOOK V2 wonder.
+     The whole lot, one stall and one low detail crossover per listed vehicle (K.make('fleet_lot'), every car present),
+     filled in report order: Tesla Robotaxi cobalt, Waymo limestone pearl, the 16 other companies mesquite. The newest
+     FIG.total_add_2wk stalls, the last in fill order, carry fresh dusk gold hairpin stripes along the fill edge.
+     A PARALLEL camera (OrthographicCamera) raked 35 degrees down and turned off the rows, so every car is the same size
+     on screen and each company's share reads as ground area. The lot runs off both sides; its far edge fades into the
+     honey haze where the type sits. Acts: two cloud shadows drift across the lot, the lot's pole lamps blink.
+     Every count is read from window.FIG and checked. No legible text, no logo, no plate in the art. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<style>.src { max-width: 540px; white-space: normal !important; line-height: 1.45; }</style>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:920px; text-align:left"><span style="display:block">Tesla Robotaxi lists 2,295.</span> <span style="display:block">Waymo lists 1,535.</span></h1>
+<p class="dek" id="dek" data-follow="20" style="left:82px; width:700px; font-size:28px; line-height:1.36">The other 16 companies list 848 together. Each stall is one vehicle. The 532 gold stalls show the net rise since December 1st.</p>
+<div class="lab plain" id="l-tesla" style="font-size:28px">Tesla Robotaxi</div>
+<div class="lab plain" id="l-waymo" style="font-size:28px">Waymo</div>
+<div class="lab plain" id="l-others" style="font-size:28px">16 other companies</div>
+<script>window.FIG = {"dec14_tesla": 2295, "dec14_waymo": 1535, "others_total_dec14": 848, "others_count": 16, "total_add_2wk": 532, "dec14_total": 4678};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const KEY = { az: -50, el: 34 };     /* the honey key from front left of the camera: lit roofs, lit near flanks, casts up and right */
+const CAM_AZ = -9, CAM_EL = 35;       /* the parallel camera: raked 35 degrees down, turned 9 degrees off the rows */
+const SPAN = 210;                     /* metres across the frame */
+const COLS = 195;                     /* stalls per row: 24 rows, 12 double rows, so the lot is 527 m wide and runs off both sides */
+const LOT_Y = 845;                    /* screen y of the lot's centre */
+const HORIZON_Y = 118;                /* where the far plane clips the ground: the haze meets the sky just over the headline */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const want = ["dec14_tesla", "dec14_waymo", "others_total_dec14", "others_count", "total_add_2wk", "dec14_total"];
+  if (Object.keys(FIG).sort().join() !== want.slice().sort().join()) throw new Error("frame 2 FIG must hold exactly " + want.join(", "));
+  const NT = FIG.dec14_tesla, NW = FIG.dec14_waymo, NO = FIG.others_total_dec14, TOT = FIG.dec14_total, ADD = FIG.total_add_2wk;
+  if (NT + NW + NO !== TOT) throw new Error("the three blocks " + (NT + NW + NO) + " disagree with FIG.dec14_total " + TOT);
+  if (!(ADD > 0 && ADD < TOT)) throw new Error("FIG.total_add_2wk out of range");
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Who holds them", counter: "02 / 09",
+    src: "c119 c120 c117 c118 c36 c111 c121 to c136", fit: { min: 60, max: 80, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fog: 0 });
+  /* the parallel camera */
+  const hw = SPAN / 2, hh = hw * CH.H / CH.W;
+  R.camera = new THREE.OrthographicCamera(-hw, hw, hh, -hh, -3000, 1000);
+  const ca = CAM_AZ * Math.PI / 180, ce = CAM_EL * Math.PI / 180;
+  const toCam = new THREE.Vector3(Math.sin(ca) * Math.cos(ce), Math.sin(ce), Math.cos(ca) * Math.cos(ce));
+  const placeCam = (t) => { R.camera.position.copy(t); R.camera.lookAt(t.clone().sub(toCam)); R.camera.updateMatrixWorld(true); R.camera.updateProjectionMatrix(); };
+  placeCam(new THREE.Vector3(0, 0, 0));
+  /* slide the camera along its own up so the lot's centre lands at LOT_Y */
+  const pxm = CH.W / SPAN;
+  { const q = CH.project(THREE, R, [0, 0, 0]), up = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 1);
+    placeCam(new THREE.Vector3(0, 0, 0).addScaledVector(up, -(q[1] - LOT_Y) / pxm)); }
+  const fwd = new THREE.Vector3(); R.camera.getWorldDirection(fwd);
+  const depthOf = (p) => new THREE.Vector3(p[0], p[1], p[2]).sub(R.camera.position).dot(fwd);
+  const groundAt = (sx, sy) => { const o = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0).unproject(R.camera);
+    const k = -o.y / fwd.y; return [o.x + fwd.x * k, 0, o.z + fwd.z * k]; };
+  /* THE HORIZON. A parallel camera never sees above its dome's equator from far away, so the camera sits on the scene, the
+     far plane clips the ground in a level line at HORIZON_Y, and the dome (0.92 of far, on the camera) is sized so every
+     row above that line meets it above its equator: the sky stands over the far apron, measured, not painted. */
+  { const offH = (CH.H / 2 - HORIZON_Y) / pxm, rMin = Math.hypot(hw, hh) * 1.02, rMax = offH / Math.sin(ce) * 0.97;
+    if (!(rMin < rMax)) throw new Error("no dome radius puts sky above the horizon line: " + rMin + " vs " + rMax);
+    const rad = (rMin + rMax) / 2, far = rad / 0.92, k = depthOf(groundAt(CH.W / 2, HORIZON_Y)) - far;
+    placeCam(R.camera.position.clone().addScaledVector(fwd, k)); R.camera.far = far; R.camera.updateProjectionMatrix(); }
+
+  TXT.sky(R, TXT.V2_WORLD.wonder);
+
+  /* THE LOT: one stall per listed vehicle, filled in report order; the last ADD stalls are the fresh ones */
+  const rows = Math.ceil(TOT / COLS), pairs = Math.ceil(rows / 2), stalls = pairs * 2 * COLS;
+  const lot = K.make('fleet_lot', { seed: 1217,
+    blocks: [{ n: NT, color: CH.TESLA }, { n: NW, color: CH.WAYMO }, { n: NO, color: CH.OTHERS }],
+    cols: COLS, fresh: [TOT - ADD, TOT], freshColor: CH.ACCENT, wear: 0.38, tail: stalls - TOT, stops: true, cars: true });
+  if (lot.userData.count !== TOT) throw new Error("the lot placed " + lot.userData.count + " cars for FIG.dec14_total " + TOT);
+  const ext = lot.userData.extent, LW = ext[2], LD = ext[3];
+  lot.rotation.y = Math.PI; lot.position.set(LW / 2, 0, LD / 2);   /* centred on the origin, stall 0 nearest the camera */
+  TXT.add(R, lot);
+  const S = CH.STALL;
+  const toWorld = (p) => { const v = new THREE.Vector3(p[0], p[1], p[2]); lot.updateMatrixWorld(true); return v.applyMatrix4(lot.matrixWorld); };
+  /* count the painted car instances by block, so the drawing and the figures cannot drift apart */
+  { const byBlock = [0, 1, 2].map((b) => { const m = lot.getObjectByName("fl-cars-" + b); return m ? m.count : -1; });
+    if (byBlock[0] !== NT || byBlock[1] !== NW || byBlock[2] !== NO) throw new Error("block counts " + byBlock.join("/") + " disagree with FIG"); }
+
+  /* ROOFS: each car's roof is painted in its block's coding paint over the glass, so the block reads by its lit tops */
+  { const roofGeo = TXT.roundedBox ? null : null;
+    const rg = new THREE.BoxGeometry(1.5, 0.06, 2.1); rg.translate(0, 1.56, -0.3);
+    const mm = new THREE.Matrix4();
+    [0, 1, 2].forEach((b) => { const bodies = lot.getObjectByName("fl-cars-" + b); if (!bodies) throw new Error("no block " + b);
+      const roofs = new THREE.InstancedMesh(rg, bodies.material, bodies.count); roofs.count = bodies.count;
+      for (let i = 0; i < bodies.count; i++) { bodies.getMatrixAt(i, mm); roofs.setMatrixAt(i, mm); }
+      roofs.instanceMatrix.needsUpdate = true; roofs.castShadow = true; roofs.receiveShadow = true; roofs.name = "roofs-" + b; lot.add(roofs);
+      if (roofs.count !== [NT, NW, NO][b]) throw new Error("roof count disagrees with FIG for block " + b); }); }
+
+  /* THE FRESH STALLS: fresh hot applied thermoplastic in dusk gold, a hairpin pair along each side and a head line, on the
+     last ADD stalls of the fill and nowhere else */
+  const gold = new THREE.MeshStandardMaterial({ name: 'thermo-paint-fresh', color: CH.ACCENT, roughness: 0.42, emissive: CH.ACCENT, emissiveIntensity: 1.7 });
+  gold.userData.txSurface = 'paint';
+  const legGeo = new THREE.BoxGeometry(0.4, 0.014, S.l), headGeo = new THREE.BoxGeometry(S.w, 0.014, 0.7);
+  const legs = new THREE.InstancedMesh(legGeo, gold, ADD * 2), heads = new THREE.InstancedMesh(headGeo, gold, ADD);
+  const m4 = new THREE.Matrix4(); let li = 0, hi = 0;
+  for (let i = TOT - ADD; i < TOT; i++) {
+    const p = lot.userData.stallAt(i), side = Math.floor(i / COLS) % 2, back = side ? 1 : -1;
+    [-1, 1].forEach((sg) => { m4.makeTranslation(p[0] + sg * (S.w / 2 - 0.22), 0.007, p[2]); legs.setMatrixAt(li++, m4); });
+    m4.makeTranslation(p[0], 0.007, p[2] + back * (S.l / 2 - 0.36)); heads.setMatrixAt(hi++, m4);
+  }
+  if (hi !== ADD) throw new Error("striped " + hi + " fresh stalls for FIG.total_add_2wk " + ADD);
+  [legs, heads].forEach((m) => { m.instanceMatrix.needsUpdate = true; m.receiveShadow = true; m.castShadow = false; m.userData.txBevel = false; lot.add(m); });
+
+  /* THE POLES: a cobra head on each double row's head line, every 30 stalls */
+  const poles = [], glows = [];
+  for (let pr = 0; pr < pairs; pr++) for (let c = 15; c < COLS; c += 30) {
+    const zl = pr * (2 * S.l + S.aisle) + S.l, xl = c * S.w;
+    const wp = toWorld([xl, 0, zl]); if (Math.abs(wp.x) > 230) continue;
+    const pole = K.make('streetlight', { seed: pr * 31 + c, height: 9.1 });
+    const yaw = (pr + c / 30) % 2 ? 0 : Math.PI; pole.position.copy(wp); pole.rotation.y = yaw; TXT.add(R, pole);
+    pole.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    const sz = pole.userData.size || [0.7, 9.1, 3.2], arm = Math.max(0.5, sz[2] - 0.55) * (yaw ? -1 : 1);
+    const g = CH.lampGlow(THREE, R, [wp.x, sz[1] - 0.35, wp.z + arm], 0xf2f4ff, 4.2, 0); g.material.opacity = 0.42;
+    poles.push(pole); glows.push(g);
+  }
+
+  /* THE GROUND: violet asphalt under and around the lot, ending in the haze above the far apron */
+  const edge = groundAt(CH.W / 2, -400), GS = 1800;
+  const grd = TXT.ground(R, { surface: 'asphalt', color: CH.ASPHALT, size: GS, tile: 5, seed: 1702 });
+  if (grd && grd.position) grd.position.z = edge[2] + GS / 2;   /* its far edge under the top of the frame, its near side far past the bottom */
+  /* a concrete curb and walk along the lot's near and far edges */
+  const conc = new THREE.MeshStandardMaterial({ name: 'conc-curb', color: 0xe6dccb, roughness: 0.88 });
+  [[LD / 2 + 2.2], [-LD / 2 - 2.2]].forEach((z) => { const cb = TXT.roundedBox(LW + 30, 0.16, 1.6, 0.05, conc); cb.position.set(0, 0.08, z[0]); TXT.add(R, cb); });
+
+  /* the haze: linear fog from just past the lot's far rows to the ground's end, in the dome's peach */
+  { const fogC = new THREE.Color(0x5b5aa8);   /* the far apron dissolves into a cobalt violet haze, the type's quiet */
+    const dNear = depthOf([0, 0, -LD / 2]) + 8, dFar = depthOf(groundAt(CH.W / 2, HORIZON_Y + 30));
+    R.scene.fog = new THREE.Fog(fogC, dNear, dFar); }
+
+  /* THE KEY, wide enough to cast every car and pole in frame, fine enough for a car's shadow */
+  CH.KEY_SCALE = 2.1;
+  TXT.deckRig(R, CH.rigSpec(W, 290, 8192), Object.assign(CH.rigOpts([0, 0, 0], { distance: 900, shadowFar: 2000, normalBias: 0.05 }), { light: KEY }));
+  CH.unacne(R, 0.05);
+  let keyLight = null; R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow && !keyLight) keyLight = l; });
+  if (keyLight) { keyLight.shadow.camera.near = 100; keyLight.shadow.camera.updateProjectionMatrix(); }
+
+  /* TWO CLOUDS, seen only as their shadows: cast only (no colour, no depth, so the camera draws nothing of them), each placed so its shadow
+     waits just past the frame's right edge at rest and drifts across the lot with the wind */
+  const ka = KEY.az * Math.PI / 180, ke = KEY.el * Math.PI / 180;   /* this frame's own key, not the chassis's */
+  const sd = new THREE.Vector3(Math.sin(ka) * Math.cos(ke), Math.sin(ke), Math.cos(ka) * Math.cos(ke)), H_CLOUD = 120, offX = -H_CLOUD * sd.x / sd.y, offZ = -H_CLOUD * sd.z / sd.y;
+  const right = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 0); right.y = 0; right.normalize();
+  const cloudMat = new THREE.MeshBasicMaterial({ name: 'cloud-blocker', colorWrite: false, depthWrite: false }); cloudMat.userData.txSurface = false;
+  const clouds = [];
+  [[0.46, 7, 13], [0.70, 11, 12]].forEach((q, k) => {
+    const g = new THREE.Group(), rr = CH.rng(880 + k * 17);
+    for (let i = 0; i < q[1]; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), cloudMat);
+      const r0 = 9 + rr() * 16; s.scale.set(r0 * (1.2 + rr() * 0.6), r0 * 0.35, r0);
+      s.position.set((rr() - 0.5) * 70, 0, (rr() - 0.5) * 40); s.castShadow = true; s.receiveShadow = false; s.userData.txBevel = false; s.frustumCulled = false; g.add(s); }
+    /* the ground point under the frame at screen height fraction q[0], just off the right edge */
+    const gp = groundAt(CH.W + 10, CH.H * q[0]);
+    g.position.set(gp[0] - offX, H_CLOUD, gp[2] - offZ);
+    /* push it right until its whole shadow is out of frame */
+    g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g);
+    let minX = 1e9; for (const x of [bb.min.x, bb.max.x]) for (const z of [bb.min.z, bb.max.z]) { const sx = CH.project(THREE, R, [x + offX, 0, z + offZ])[0]; minX = Math.min(minX, sx); }
+    const metres = (CH.W + 8 - minX) / (CH.W / SPAN); g.position.addScaledVector(right, Math.max(0, metres));
+    R.scene.add(g); clouds.push(g);
+  });
+
+  /* THE ACTS: the clouds drift left over the lot, the pole lamps cycle */
+  clouds.forEach((g, k) => TXT.act(R, g, 'drive', { name: 'cloud-shadow-' + k, dir: [-right.x, 0, -right.z], speed: 15 + k * 3 }));
+  glows.forEach((g, k) => TXT.act(R, g, 'blink', { name: 'pole-lamp-' + k, period: 1.1 + (k % 5) * 0.37, duty: 0.72, low: 0 }));
+
+  /* the labels, each pinned on its own block's middle row, right of centre */
+  const blockMid = (from, n) => { let z = 0; for (let i = from; i < from + n; i++) z += lot.userData.stallAt(i)[2]; return z / n; };
+  const mids = [blockMid(0, NT), blockMid(NT, NW), blockMid(NT + NW, NO)];
+  const pinAt = (id, zl, sx) => { const el = document.getElementById(id), r = el.getBoundingClientRect();
+    /* walk along the row until it projects at sx */
+    let xl = LW / 2; for (let it = 0; it < 30; it++) { const p = toWorld([xl, 1.6, zl]), q = CH.project(THREE, R, [p.x, p.y, p.z]); xl += (q[0] - sx) / (CH.W / SPAN); }
+    const p = toWorld([xl, 1.6, zl]), q = CH.project(THREE, R, [p.x, p.y, p.z]);
+    el.style.left = Math.round(sx - r.width / 2) + "px"; el.style.top = Math.round(q[1] - r.height / 2) + "px"; return q; };
+  pinAt('l-tesla', mids[0], 300); pinAt('l-waymo', mids[1], 300); { /* the others' pill stands on the open apron just past its block's far rows, clear of every stall line */
+    const q = pinAt('l-others', LD + 4, 300), el = document.getElementById('l-others'), h = el.getBoundingClientRect().height;
+    el.style.top = Math.round(q[1] - h - 18) + 'px'; }
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error("the GPU frame came back black: " + JSON.stringify(shot));
+  const P = CH.P;
+
+  async function develop(cx, t) {
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    /* the sky deepens toward the cobalt zenith at the top edge */
+    { const g = cx.createLinearGradient(0, 0, 0, HORIZON_Y); g.addColorStop(0, TXLOOK.rgba(P.skyTop, 0.5)); g.addColorStop(1, TXLOOK.rgba(P.skyTop, 0));
+      cx.fillStyle = g; cx.fillRect(0, 0, CH.W, HORIZON_Y);
+      /* the horizon's own glow, warm on the key's side, so haze and sky meet in light rather than at a seam */
+      const hz = cx.createLinearGradient(0, HORIZON_Y - 46, 0, HORIZON_Y + 70); hz.addColorStop(0, TXLOOK.rgba(P.skyLow, 0)); hz.addColorStop(0.4, TXLOOK.rgba(P.skyLow, 0.34)); hz.addColorStop(1, TXLOOK.rgba(P.skyLow, 0));
+      cx.fillStyle = hz; cx.fillRect(0, HORIZON_Y - 46, CH.W, 116); }
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 150 });
+    CH.seat(cx, { sel: '.hook', a: 0.32, fade: 90 });
+    CH.seat(cx, { sel: '.dek', a: 0.3, fade: 80 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.4, height: 190 });
+    TXDECK.finish(cx);
+  }
+  await develop(document.getElementById('art').getContext('2d'), 0);
+  TXT.film(R, { develop, seconds: 9.5 });
+  return true;
+})();
+</script>
+</body>
+</html>

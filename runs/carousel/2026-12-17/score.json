@@ -1,0 +1,169 @@
+{
+ "weighted_score": 7.37,
+ "judges": [
+  7.07,
+  7.48,
+  7.37
+ ],
+ "spread": 0.41,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.4,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    6.5,
+    7.5,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.5,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    7.5
+   ]
+  },
+  "variety": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    7.5,
+    7.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The body names 532 gold stalls that do not appear anywhere in the render, the aerial reads as stripes, and the lower third is empty asphalt under the type",
+     "fix": "Raise the camera tilt so the lot fills the lower two thirds, and paint the 532 newest stalls as one solid gold block at the fill edge nearest the camera"
+    },
+    {
+     "judge": 2,
+     "problem": "The 532 gold stalls the dek names are invisible at feed size, only a thin peach line along the green block. The lower 40 percent is flat dusty violet asphalt in the grey middle, and QA flags the frame top-loaded (bottom band 0.51).",
+     "fix": "Render the 532 newest stalls as a contiguous accent-painted block on the near fill edge, extend the lot down so cars occupy the lower third, and rake the honey key low across the apron so the type sits in a lit gradient rather than a flat plate."
+    },
+    {
+     "judge": 3,
+     "problem": "The '532 gold stalls' the body promises can't be found at feed size: the gold is a thin edge under the mesquite block, which also places the rise with the other companies instead of Tesla",
+     "fix": "Stripe 454 stalls at the fill end of the cobalt block and 77 at the limestone block in solid gold paint wide enough to read as a block, and drop the edge stripe under the mesquite rows"
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The stamped sheet reads as a flat bar chart, a navy wash blob covers its centre, and only one off-sheet blue bar is visible where the copy names two",
+     "fix": "Drop to a low raking angle from the right so the bars cast long shadows, seat the type in the empty lower right without a wash, and show both Tesla's and Waymo's bars leaving the sheet"
+    },
+    {
+     "judge": 2,
+     "problem": "The sheet floats in a flat lilac void, the headline and dek sit on a large blurred navy plate laid over the art, and Waymo's limestone bar is a hairline under Tesla's, so 'both bars run off this sheet' only half reads.",
+     "fix": "Drop the camera lower and crop tighter so the sheet fills the frame and bleeds three edges, widen and raise the Waymo limestone bar to match Tesla's so both visibly leave the right edge, and seat the type in the empty lower-right of the brushed sheet without the navy plate."
+    },
+    {
+     "judge": 3,
+     "problem": "The headline and body sit on a dark navy blurred plate over the sheet, and the 16 bars bunch into the left third while most of the sheet is empty",
+     "fix": "Lower the camera and rotate the sheet so the bars run the full width at a larger scale, then seat the type in the clean violet sweep above the sheet with no wash plate"
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The relief reads as a striped diagram in one mid violet band, with stripes and curbs barely casting shadows and no true light or dark area.",
+     "fix": "Lower the relief light to a raking angle from the left so the 150 mm curbs throw long navy shadows across the stripes, and let the key pool on the gold December stretch while the October end falls off darker."
+    },
+    {
+     "judge": 3,
+     "problem": "The serpentine curb relief reads as abstract striping, and the four fill levels only read through the date pills",
+     "fix": "Crop tighter on one continuous strip so each curb's step and cast shadow is large, and fill the Dec 1 to Dec 14 stretch as a single solid gold run"
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The walker wears a cowboy hat and a brighter shirt than slide 4, so the recurring ruler reads as a stranger, and the olive near rows break the cobalt lot of slide 1",
+     "fix": "Reuse slide 4's figure model and shirt with no hat, and colour the near rows by slide 2's company coding"
+    },
+    {
+     "judge": 2,
+     "problem": "The bottom half is empty flat asphalt with little light structure, and the woman wears a cowboy hat and royal blue shirt where slide 4 had none and a lavender shirt, so the declared recurring figure breaks. The foreground cars are mesquite, which codes 'other companies'.",
+     "fix": "Reuse slide 4's exact person model and shirt colour, move her onto the empty stalls nearer the camera with a long violet cast shadow, and repaint the last filled row in the cover's cobalt so the bookend matches slide 1."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared_note": "the cards carry a round number and it was not believed, because the cards carry [2, 1, 1] and a round is one number. `rounds` is this module's own count of 1",
+ "rounds_note": "2 of 3 judge card(s) in this invocation had already been scored, so this was a re-combination rather than a scoring round and the round count did not advance. Re-run the judges to score again",
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 7.37 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 2, 6, 3, 9 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first",
+ "owner_override": {
+  "instruction": "Dude, ship the goddamn deck.",
+  "date": "2026-12-18",
+  "context": "Said mid-run on December 18th at about 8 AM Central; the deck ships at its measured 7.37 under the 8.0 rung, round 1 judges plus a round 2 integrity re-check that cleared the web edition's hard fails."
+ }
+}

@@ -1,0 +1,102 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "bc46b08eca828b5b689722a96b6ba5f3c2b3514c01c27eb1403c5fe39975fcea",
+    "render/slide-01.png": "8676b10c49ddb7e2c9f7acdaa1e6de9cfbe17f48132b52da98466f42b241bd49",
+    "assets/js/deck/2026-12-17-fulllot-bespoke.js": "29bb88f9c2b38e937d39302f48a359a4dc8fa175b3935b5c540b1c47e6112956",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "0bc73611bd33efafe0bf66fb739c8b5a218cdbd43565831f71e0fa2aa3f9e37f",
+    "render/slide-04.png": "e484647c59c5b37593b4b4c6a3d1a465629a337ed1e5ce808e5859c5e9ad7414",
+    "slides/slide-09.html": "4530ac92fa6c74998359b956aa74b2de8f751e4033d8b3605a53c3195ef3c736",
+    "render/slide-09.png": "859508d7023fc7a9e29fe0c81775832b8ae4e3cfbdacf1d8da641874e4d040ae"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A cobalt sensor-roofed crossover nose on at stall level, with packed rows of identical crossovers receding to a peach horizon under the headline 'Texas has authorized 4,678 automated vehicles. Whose are they?'",
+      "visual_consequence": "Without the headline the reader sees a lot of robotaxis running to the horizon, so the quantity lands as a place before the number is read. The cover works as a hook.",
+      "weakness": "At native size the roof lidar pods carry stair-stepped, pixel-blocky edges and banding (tiles r2c1 and r2c2), and the headlight strips are dithered. Past about the tenth row the field turns into a brown grid of box tops with no cars, not a lot fogging into the haze. The cars sit bumper to bumper, so hardly any stall striping shows, even though the dek says 'each stall stands for one vehicle'. Every car is Tesla-coded cobalt, so in the deck's own colour code the lot reads as all Tesla. Slide 2 splits it about half Tesla, and slide 9 shows olive cars in the same lot. The lead car's mirrors are plain white cubes and its hood specular blows out to white. The lead car still reads as a modelled car with wheels, panel gaps and a contact shadow.",
+      "repair": "Park limestone and mesquite cars among the cobalt ones at the report's proportions, with visible striped aisles between rows. Render the sensor pods at full antialiasing so the far rows resolve as cars into the haze.",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "bc46b08eca828b5b689722a96b6ba5f3c2b3514c01c27eb1403c5fe39975fcea",
+        "render/slide-01.png": "8676b10c49ddb7e2c9f7acdaa1e6de9cfbe17f48132b52da98466f42b241bd49",
+        "assets/js/deck/2026-12-17-fulllot-bespoke.js": "29bb88f9c2b38e937d39302f48a359a4dc8fa175b3935b5c540b1c47e6112956",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 4,
+      "role": "evidence",
+      "subject": "A woman seen from behind in a periwinkle shirt and jeans between two stacks on a peach studio sweep. The short stack stops near her hip. The tall stack rises well above her head and carries an orange top band.",
+      "visual_consequence": "The tall stack is visibly about twice the short one, with roughly a fifth of it banded at the top, so 'doubled, and a fifth of it in the last two weeks' reads in the body without the type.",
+      "weakness": "The dominant subject, the tall stack, reads as a striped pink-lilac column or a bar on a chart, not as aluminium licence plates. Its faces are perfectly flush with faint pinstripe lines and look like a ream of paper. No brushed aluminium edge, rounded corner, stamped rim or white plate face is visible at native size (tiles r1c2, r2c2, r3c2). The 'gold' band renders as flat red-orange block. The kit woman fills about 55 percent of the frame height and reads as a game avatar. Her hair is a solid helmet with stringy strands, her arms are flat unshaded orange tubes, there is a pinched seam on her shoulder, and both jean cuffs break into skin-coloured mesh holes at the ankles (tile r3c2). A soft grey blotch sits on the tall stack's face near mid-height (tile r2c2).",
+      "repair": "Rebuild the stacks from the kit plate_stack as real plates, with rounded corners, a stamped rim and brushed aluminium edges catching the honey key, and a slight jog between plates. Recompose so the woman sits under a fifth of the frame, or crop to her shoulder and upturned head, which also hides the cuff clipping.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-17-fulllot-bespoke.js": "29bb88f9c2b38e937d39302f48a359a4dc8fa175b3935b5c540b1c47e6112956",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-04.html": "0bc73611bd33efafe0bf66fb739c8b5a218cdbd43565831f71e0fa2aa3f9e37f",
+        "render/slide-04.png": "e484647c59c5b37593b4b4c6a3d1a465629a337ed1e5ce808e5859c5e9ad7414"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "The lot from its far kerb. Rear-facing olive and cobalt crossovers recede to the horizon, two empty striped stalls with wheel stops fill the lower half, and a small woman in a blue shirt and cowboy hat walks the sidewalk past lit bollards and live oaks.",
+      "visual_consequence": "The filled rows stop at a line and empty painted stalls wait in front, so 'the list keeps growing into space already marked' reads as a reversed bookend to the cover.",
+      "weakness": "The dominant subject, the empty stalls, is a broad blank slab of flat saturated violet asphalt covering about 40 percent of the frame. It has only faint blotches, with no wear, oil staining, aggregate response to the key or thermoplastic relief on the stripes (tiles r3c1, r3c2). The wheel stops are untextured lilac boxes with barely any contact shadow. The left stall stripe breaks at a visible seam near the bottom edge. The car colours do not match the cover's all-cobalt lot. The tree canopies show jagged, aliased cut-out leaf cards at native size (tile r1c1).",
+      "repair": "Lower the camera toward the empty stalls and give the near asphalt real material: worn aggregate with key-light grazing, oil shadows in the stalls, raised fresh thermoplastic stripes, and concrete wheel stops with chamfers and attached contact shadows. That makes the blank foreground the finished subject.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-17-fulllot-bespoke.js": "29bb88f9c2b38e937d39302f48a359a4dc8fa175b3935b5c540b1c47e6112956",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "4530ac92fa6c74998359b956aa74b2de8f751e4033d8b3605a53c3195ef3c736",
+        "render/slide-09.png": "859508d7023fc7a9e29fe0c81775832b8ae4e3cfbdacf1d8da641874e4d040ae"
+      }
+    }
+  ]
+}

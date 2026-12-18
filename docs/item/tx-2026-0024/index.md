@@ -1,6 +1,6 @@
 # PUCT open meeting calendar published as a live feed through mid 2027
 
-The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the ERCOT meetings of December 7th and the December 8th workshop have gone. The next open meeting the public may attend is Thursday, December 17th, 2026 in the commissioners hearing room. The feed carries public comment deadlines on January 11th, January 22nd and January 28th, 2027. Most feed entries name no docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.
+The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the ERCOT meetings of December 7th and the December 8th workshop have gone. The commission sat in open session on Thursday, December 17th, 2026. The next open meeting the public may attend is Thursday, January 14th, 2027 in the commissioners hearing room. The feed carries public comment deadlines on January 11th, January 22nd and January 28th, 2027. Most feed entries name no docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.
 
 - Topic: power-and-the-grid
 - Decided by: Public Utility Commission of Texas (state-agency)
@@ -9,7 +9,7 @@ The Public Utility Commission publishes its open meetings and public comment dea
 - Public access: Public meeting
 - Take part: https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-- Last checked: 2026-12-16
+- Last checked: 2026-12-17
 
 ## Dates
 
@@ -104,6 +104,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-11 · Checked and unchanged. Still open, with no dated movement.
 - 2026-12-15 · The feed has dropped the ERCOT meetings of December 7th and the December 8th workshop now that both dates have passed. It adds comment deadlines in late January 2027. The December 17th open meeting is still listed.
 - 2026-12-16 · The commission still publishes its open meeting calendar as a live feed, with sessions listed into mid 2027.
+- 2026-12-17 · The Friday, December 11th open meeting has left the feed now that it has passed. The December 17th session is still listed, and the next public meeting after it is Thursday, January 14th, 2027 in the hearing room.
 
 ## Evidence
 
@@ -123,7 +124,7 @@ Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.
 
 ### The feed dates the next open meeting the public may attend and names its room in the same entry.
 
-> Open Meeting - Friday, December 11, 2026 Commissioners Hearing Room 7-100 ( Open To Public )
+> Open Meeting - Thursday, January 14, 2027 Commissioners Hearing Room 7-100 ( Open To Public )
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
@@ -163,9 +164,9 @@ Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-### The feed lists an open meeting on Friday, December 11th, in the hearing room.
+### The feed lists an open meeting on Thursday, December 17th, in the hearing room.
 
-> Open Meeting - Friday, December 11, 2026 Commissioners Hearing Room 7-100 ( Open To Public )
+> Open Meeting - Thursday, December 17, 2026 Commissioners Hearing Room 7-100 ( Open To Public )
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
@@ -181,9 +182,9 @@ Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-### The commission's next open meeting on the feed is Friday, December 11th, in its hearing room, open to the public.
+### The commission's next open meeting on the feed after December 17th is Thursday, January 14th, 2027, in its hearing room, open to the public.
 
-> Open Meeting - Friday, December 11, 2026 Commissioners Hearing Room 7-100 ( Open To Public )
+> Open Meeting - Thursday, January 14, 2027 Commissioners Hearing Room 7-100 ( Open To Public )
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 

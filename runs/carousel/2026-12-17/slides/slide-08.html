@@ -1,0 +1,176 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:560px; text-align:left;">Dallas asked TxDMV to require crash history. TxDMV says it can't.</h1>
+<div class="dek" id="dek" style="left:80px; top:1046px; width:900px; font-size:29px;">TxDMV answered that the Transportation Code doesn't let it require crash history from authorization holders. It calls administrative enforcement unlikely unless an operation has resulted or is likely to result in serious bodily injury.</div>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script><script src="@@ASSETS@@/js/txtype.js"></script><script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script><script src="@@ASSETS@@/js/txdeck.js"></script><script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-17-fulllot-bespoke.js"></script><script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* FRAME 8, WHAT THE LIST LEAVES OUT. A stack of blank plates lying face down on the wonder sweep, one plate drawn half out
+ * toward the camera, its back bare brushed aluminium: the side of the record that carries nothing. Macro, about 60 cm.
+ * The frame draws NO figure (window.FIG is empty): the stack runs out of the top of the frame on purpose so no count of
+ * plates can be read off it, and the code below throws if its top ever comes into frame. */
+window.renderReady = (async () => {
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 8 draws no figure; FIG must be empty');
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, {
+    kicker: 'What the list leaves out', counter: '08 / 09', src: 'c141 c142 c139 c140',
+    fit: { min: 58, max: 78, maxLines: 4 }
+  });
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.01, far: 60, fog: 0, exposure: 0.86 });
+  TXT.studio(R, CH.studioOpts());
+
+  /* ---- the stack: face down plates in loose lifts, each lift a plate_stack nudged a millimetre or two, as a real stack sits ---- */
+  const PITCH = 0.001, PW = 0.305, PD = 0.152, TOTAL = 1150, PULL = 72, OUT = 0.205;
+  const rnd = CH.rng(808);
+  /* the edge of a face down plate, one millimetre: a thin white enamel line (its painted face, underneath), the bright
+   * aluminium sheet edge, and a hairline navy gap to the next plate. Eight texels per plate, painted as sRGB. */
+  const edgeTex = (() => {
+    const c = document.createElement('canvas'); c.width = 8; c.height = 64; const x = c.getContext('2d');
+    const rows = ['#f4f1ea', '#e9e6e2', '#d7dbe6', '#e4e8f1', '#cfd4e2', '#b9bfd2', '#8f93ad', '#3d3c62'];
+    for (let r = 0; r < 64; r++) { x.fillStyle = rows[r % 8]; x.fillRect(0, r, 8, 1); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+    t.repeat.set(1, 1 / (8 * PITCH)); return t;
+  })();
+  const capMat = new THREE.MeshPhysicalMaterial({ color: 0xb9c0d4, metalness: 0.7, roughness: 0.34 }); capMat.name = 'stack-alu-back'; capMat.userData.txSurface = 'brushed';
+  const stack = new THREE.Group(); stack.name = 'stack';
+  let at = 0, lifts = 0;
+  while (at < TOTAL) {
+    /* loose plates near the pull, where the lens is: one to four to a lift, each nudged a millimetre or two; bigger lifts up out of frame */
+    const near = Math.abs(at - PULL) < 260;
+    let n = near ? 1 + Math.floor(rnd() * 4) : 20 + Math.floor(rnd() * 30); n = Math.min(n, TOTAL - at);
+    if (at < PULL && at + n > PULL) n = PULL - at;          /* a lift ends at the pulled plate's slot */
+    if (at === PULL) { at += 1; continue; }                 /* the slot itself: the pulled plate is out of the lift */
+    const lift = K.make('plate_stack', { seed: 800 + lifts, bands: [{ n, color: 0xffffff }], pitch: PITCH });
+    const jig = near ? 0.0032 : 0.0018;
+    lift.position.set((rnd() - 0.5) * jig, at * PITCH + (at > PULL ? 0.0005 : 0), (rnd() - 0.5) * jig * 0.8);
+    lift.rotation.y = (rnd() - 0.5) * (near ? 0.012 : 0.006);
+    /* the edges are enamel and rolled aluminium, cooled a touch lift to lift so the stack sits behind the pulled plate in value */
+    const cool = [0x9eaad4, 0x97a3cf, 0xa3abd2, 0x9ba6d6][lifts % 4];
+    lift.traverse((m) => { if (m.isMesh && Array.isArray(m.material)) {
+      const sd = new THREE.MeshPhysicalMaterial({ color: cool, map: edgeTex, metalness: 0.35, roughness: 0.3 + rnd() * 0.08, clearcoat: 0.15 });
+      sd.envMapIntensity = 0.45; sd.name = 'stack-enamel-alu-edge'; sd.userData.txSurface = 'brushed';
+      m.material = [capMat, sd]; } });
+    stack.add(lift); at += n; lifts++;
+  }
+  /* the stack and its plate turn as one: the plate is drawn out of the stack's short end, straight at the lens */
+  const rig = new THREE.Group(); rig.name = 'plate-rig'; rig.rotation.y = Math.PI / 2; rig.add(stack);
+
+  /* ---- the pulled plate, built here so its back is bare aluminium (the chassis fan plate wears its white face on both caps) ---- */
+  const shape = new THREE.Shape(), RC = 0.006;
+  shape.moveTo(-PW / 2 + RC, -PD / 2); shape.lineTo(PW / 2 - RC, -PD / 2); shape.quadraticCurveTo(PW / 2, -PD / 2, PW / 2, -PD / 2 + RC);
+  shape.lineTo(PW / 2, PD / 2 - RC); shape.quadraticCurveTo(PW / 2, PD / 2, PW / 2 - RC, PD / 2); shape.lineTo(-PW / 2 + RC, PD / 2);
+  shape.quadraticCurveTo(-PW / 2, PD / 2, -PW / 2, PD / 2 - RC); shape.lineTo(-PW / 2, -PD / 2 + RC); shape.quadraticCurveTo(-PW / 2, -PD / 2, -PW / 2 + RC, -PD / 2);
+  /* four mounting slots, 7 inch centres, as every Texas plate is punched; holes, not marks */
+  [[-0.0889, 0.0555], [0.0889, 0.0555], [-0.0889, -0.0555], [0.0889, -0.0555]].forEach(([sx, sy]) => {
+    const h = new THREE.Path(), hw = 0.0075, hr = 0.0034;
+    h.moveTo(sx - hw, sy - hr); h.absarc(sx - hw, sy, hr, -Math.PI / 2, Math.PI / 2, true); h.lineTo(sx + hw, sy + hr);
+    h.absarc(sx + hw, sy, hr, Math.PI / 2, -Math.PI / 2, true); h.lineTo(sx - hw, sy - hr);
+    shape.holes.push(h);
+  });
+  const pg = new THREE.ExtrudeGeometry(shape, { depth: 0.0008, bevelEnabled: true, bevelThickness: 0.0003, bevelSize: 0.0006, bevelSegments: 2, curveSegments: 10 });
+  pg.rotateX(-Math.PI / 2);
+  /* a little droop on the overhang: 0.8 mm aluminium held at one end sags a few millimetres at its tip */
+  { const p = pg.attributes.position, exitX = OUT - PW / 2 + 0.0015;
+    for (let i = 0; i < p.count; i++) { const d = Math.max(0, exitX - p.getX(i)) ; p.setY(i, p.getY(i) - 0.02 * d * d); }
+    pg.computeVertexNormals(); }
+
+  /* the embossed rim seen from behind: a shallow channel 9 mm in from the edge, as a normal map (no mark, no lettering) */
+  function rimNormal() {
+    const cw = 1024, chh = 512, c = document.createElement('canvas'); c.width = cw; c.height = chh; const g = c.getContext('2d');
+    const hgt = new Float32Array(cw * chh), mx = PW / cw, my = PD / chh, inset = 0.009, half = 0.0028, rr = 0.010;
+    for (let j = 0; j < chh; j++) for (let i = 0; i < cw; i++) {
+      const x = (i + 0.5) * mx - PW / 2, y = (j + 0.5) * my - PD / 2;
+      const qx = Math.abs(x) - (PW / 2 - inset - rr), qy = Math.abs(y) - (PD / 2 - inset - rr);
+      const dRect = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rr;
+      const t = Math.abs(dRect) / half; hgt[j * cw + i] = t < 1 ? -0.5 * (1 + Math.cos(Math.PI * t)) : 0;
+    }
+    const img = g.createImageData(cw, chh), s = 3.2;
+    for (let j = 0; j < chh; j++) for (let i = 0; i < cw; i++) {
+      const a = hgt[j * cw + Math.max(0, i - 1)], b = hgt[j * cw + Math.min(cw - 1, i + 1)];
+      const u = hgt[Math.max(0, j - 1) * cw + i], v = hgt[Math.min(chh - 1, j + 1) * cw + i];
+      let nx = (a - b) * s, ny = (u - v) * s, nz = 1; const L = Math.hypot(nx, ny, nz); nx /= L; ny /= L; nz /= L;
+      const k = (j * cw + i) * 4; img.data[k] = (nx * 0.5 + 0.5) * 255; img.data[k + 1] = (ny * 0.5 + 0.5) * 255; img.data[k + 2] = (nz * 0.5 + 0.5) * 255; img.data[k + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8;
+    t.repeat.set(1 / PW, 1 / PD); t.offset.set(0.5, 0.5); return t;
+  }
+  /* brushed grain: fine lines running the length of the sheet, as colour and roughness, so the bare back reads as rolled stock */
+  function brushTex(lo, hi, seed) {
+    const r2 = CH.rng(seed), c = document.createElement('canvas'); c.width = 16; c.height = 4096; const g = c.getContext('2d');
+    for (let j = 0; j < 4096; j++) { const v = lo + (hi - lo) * (0.8 * r2() + 0.2 * (0.5 + 0.5 * Math.sin(j * 1.3))); const b = Math.round(v * 255); g.fillStyle = 'rgb(' + b + ',' + b + ',' + b + ')'; g.fillRect(0, j, 16, 1); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16;
+    t.repeat.set(1 / PW, 1 / PD); t.offset.set(0.5, 0.5); return t;
+  }
+  const grainCol = brushTex(0.86, 1.0, 81); grainCol.colorSpace = THREE.SRGBColorSpace;
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xc0c4cf, map: grainCol, metalness: 1, roughness: 1, roughnessMap: brushTex(0.22, 0.34, 82),
+    anisotropy: 0.85, anisotropyRotation: Math.PI / 2, normalMap: rimNormal(), normalScale: new THREE.Vector2(0.6, 0.6), clearcoat: 0.0 });
+  alu.envMapIntensity = 0.42; alu.name = 'plate-alu-brushed'; alu.userData.txSurface = 'brushed';
+  const plate = new THREE.Mesh(pg, alu); plate.name = 'pulled-plate'; plate.castShadow = plate.receiveShadow = true;
+  /* the plate hangs on a hinge at the stack's end face, so the drawn sheet can flex there as aluminium does */
+  const hinge = new THREE.Group(); hinge.name = 'plate-hinge'; hinge.position.set(-0.1525, PULL * PITCH, 0); rig.add(hinge);
+  plate.position.set(-OUT + 0.1525, 0, 0.022); plate.rotation.y = 0.09;
+  hinge.add(plate); TXT.add(R, rig); rig.updateMatrixWorld(true); TXT.contact(R, stack);
+  const wp = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(rig.matrixWorld).toArray();
+
+  /* ---- camera: a shift lens. It looks level, so the stack's sides stay plumb and the tower stays a clean column on the right,
+   * and the frame is shifted down onto the plate (setViewOffset), the way a view camera is racked for a product shot.
+   * Fitted offline (out/2026-12-17/tmp/s08/fit.mjs): az 72, el 30, 0.5 m, 40 degrees, the plate's bare half centred at 420, 620 and racked up to 575 so the plate's near corner clears the dek. */
+  const P0 = wp(-0.1525 - OUT / 2, PULL * PITCH, 0.022);
+  const AZ = 72 * Math.PI / 180, EL = 30 * Math.PI / 180, DIST = 0.5;
+  const FROM = [P0[0] + DIST * Math.sin(AZ) * Math.cos(EL), P0[1] + DIST * Math.sin(EL), P0[2] + DIST * Math.cos(AZ) * Math.cos(EL)];
+  TXT.frame(R, { fov: 40, from: FROM, look: P0 });
+  R.camera.fov = 40; R.camera.position.set(...FROM); R.camera.lookAt(P0[0], FROM[1], P0[2]); R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true);
+  { const q = CH.project(THREE, R, P0); R.camera.setViewOffset(1080, 1350, q[0] - 470, q[1] - 575, 1080, 1350); R.camera.updateProjectionMatrix(); }
+  { const q = CH.project(THREE, R, P0); if (Math.abs(q[0] - 470) > 2 || Math.abs(q[1] - 575) > 2) throw new Error('lens shift missed: ' + q); }
+  /* the plate's exposed half owns at least a third of the frame's height, and stays clear of the dek */
+  { const ys = [[-0.1525 - OUT, -1], [-0.1525 - OUT, 1], [-0.1525, -1], [-0.1525, 1]].map(([x, b]) => CH.project(THREE, R, wp(x, PULL * PITCH, 0.022 + b * PD / 2))[1]);
+    const h = Math.max(...ys) - Math.min(...ys);
+    if (h < 1350 / 3) throw new Error('the pulled plate spans only ' + Math.round(h) + ' px of the frame height');
+    if (Math.max(...ys) > document.getElementById('dek').offsetTop - 70) throw new Error('the plate runs into the dek'); }
+
+  /* the stack runs out of the top of the frame: no count of plates can be read off it */
+  { const topY = Math.max(...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => CH.project(THREE, R, wp(a * PW / 2, TOTAL * PITCH, b * PD / 2))[1])), topY2 = topY;
+    if (Math.max(topY, topY2) > -20) throw new Error('the stack top is in frame at y ' + Math.round(Math.max(topY, topY2)) + '; it must run out of the top'); }
+
+  /* ---- light: the deck's honey key from the left, low, and a warm strip placed in the plate's mirror direction ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 1.4, 4096), Object.assign(CH.rigOpts([0, 0.12, 0.1], { distance: 6, shadowFar: 14, normalBias: 0.002 }), { light: { az: 28, el: 46 } }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.normalBias = 0.0015; } });
+  const cam = new THREE.Vector3(...FROM), pc = new THREE.Vector3(...wp(-0.1525 - OUT * 0.3, PULL * PITCH, 0.03));
+  const v = cam.clone().sub(pc).normalize(), mir = new THREE.Vector3(-v.x, v.y, -v.z);
+  const honey = new THREE.PointLight(0xffa850, 2.6, 0, 2); honey.position.copy(pc.clone().addScaledVector(mir, 1.4)); honey.name = 'honey-streak';
+  R.scene.add(honey);
+
+  /* ---- the slide acts: the plate slides a little further out and back, and the honey streak travels along its bare back ---- */
+  const prest = plate.position.clone();
+  TXT.act(R, plate, 'fn', { name: 'plate-draw', fn: (t, o) => { const k = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 9.5); o.position.x = prest.x - 0.014 * k; o.position.z = prest.z + 0.004 * k; } });
+  /* the drawn sheet flexes at the stack's end: a few milliradians up and down, the tip moving a few millimetres */
+  TXT.act(R, hinge, 'swing', { name: 'plate-flex', axis: 'z', amp: 0.03, period: 1.6 });
+  const hrest = honey.position.clone();
+  TXT.act(R, honey, 'fn', { name: 'honey-sweep', fn: (t, o) => { const s = Math.sin(2 * Math.PI * t / 2.375); o.position.set(hrest.x + 0.5 * s, hrest.y, hrest.z - 0.36 * s); o.intensity = 2.6 * (1 + 0.45 * Math.sin(2 * Math.PI * t / 1.9)); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  async function develop(cx, t) {
+    cx = CH.develop(shot, gl);
+    CH.seat(cx, { sel: '.hook', a: 0.54, fade: 80 });
+    CH.seat(cx, { sel: '.dek', a: 0.74, fade: 110 });
+    CH.seat(cx, { sel: '.kick', a: 0.72, fade: 90 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+    TXDECK.finish(cx);
+    return cx;
+  }
+  await develop(null, 0);
+  TXT.film(R, { develop, seconds: 9.5 });
+  return true;
+})();
+</script>
+</body></html>
