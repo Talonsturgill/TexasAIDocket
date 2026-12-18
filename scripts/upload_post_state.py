@@ -247,14 +247,29 @@ class GitState:
         identity = self._identity(identity)
         require(isinstance(fingerprint, str) and re.fullmatch('[a-f0-9]{64}', fingerprint), 'invalid delivery fingerprint')
         key = key_for(identity)
-        parent, state = self._snapshot()
-        require(key not in state['deliveries'], 'delivery already claimed; reconciliation only')
         entry = {'key': key, 'identity': identity, 'fingerprint': fingerprint,
                  'owner': uuid4().hex, 'started_at': datetime.now(timezone.utc).isoformat(), 'state': 'UNKNOWN'}
-        state['deliveries'][key] = entry
-        self._append(parent, state)  # Any rejection/timeout blocks this provider write.
-        require(self.lookup(identity) == entry, 'durable claim verification failed; do not publish')
-        return entry
+        # Two upload processes run side by side (the deck delivery and a velocity post, December 16th,
+        # 2026), so a claim retries a confirmed CAS conflict exactly as save_result does: only when the
+        # remote advanced monotonically and this key is still absent. Any other rejection blocks the write.
+        for _ in range(3):
+            parent, state = self._snapshot()
+            require(key not in state['deliveries'], 'delivery already claimed; reconciliation only')
+            state['deliveries'][key] = entry
+            try:
+                self._append(parent, state)
+            except StateConflict:
+                advanced, latest = self._snapshot()
+                require(key not in latest['deliveries'], 'delivery already claimed; reconciliation only')
+                require(advanced is not None and advanced != parent,
+                        'CAS conflict without an observed remote advance; do not publish')
+                require(parent is None or self._git('merge-base', '--is-ancestor',
+                        parent, advanced, check=False).returncode == 0,
+                        'social state history did not advance monotonically')
+                continue
+            require(self.lookup(identity) == entry, 'durable claim verification failed; do not publish')
+            return entry
+        raise StateBlocked('claim not confirmed after repeated CAS conflicts; do not publish')
 
     def save_result(self, claim, compact_receipt):
         result = validate_result(compact_receipt)

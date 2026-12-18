@@ -39,7 +39,7 @@ WHAT IT DOES, stopping before any upload when a step fails:
   3 manifests  <dir>/manifests/<platform>[-<n>].json: Telegram the slides; Instagram and Facebook the
                Reel (Facebook its own music cleared copy) or, held, the slides; LinkedIn the PDF;
                TikTok the slides; YouTube the Reel or, held, SKIPPED until it is fixed; X the slides
-               as a thread then each extra; Bluesky the cover; Pinterest the pin. caption.txt on
+               as a thread then each extra; Bluesky the Reel (the cover when it is held); Pinterest the pin. caption.txt on
                Instagram, Facebook, LinkedIn and TikTok; first_comment.txt on LinkedIn and Facebook;
                the article link is added by the helper
   4 claims     the durable social state and local receipts: a platform already claimed is reported,
@@ -295,7 +295,17 @@ def manifests(edition: str, deck: dict, jpgs: list[Path], s: dict, reel: Path | 
             out[key("x", n)] = base("x", "photos", media(jpgs[i]), text, segment=n)
         else:
             out[key("x", n)] = base("x", "text", [], text, segment=n)
-    out["bluesky"] = base("bluesky", "photos", slides[:1], s["bluesky"].strip())
+    # Bluesky shows at most four images, so the deck goes as the Reel (delivery rules); only when the
+    # Reel is held does it take the cover, never nothing (queue check-bluesky-deck-lost-when-reel-held,
+    # December 15th and 16th, 2026). The Reel's CC BY credit rides the post when it fits 300, else the alt text.
+    sky = s["bluesky"].strip()
+    if reel:
+        text, opts = with_credit(sky, credit), {}
+        if len(text) > 300:
+            text, opts = sky, {"bluesky_alt_text": "The deck as a Reel. " + " ".join(credit)}
+        out["bluesky"] = base("bluesky", "video", media(reel / "deck_reel.mp4"), text, opts)
+    else:
+        out["bluesky"] = base("bluesky", "photos", slides[:1], sky)
     if pin is None:
         skip["pinterest"] = ("FAILED", pin_note)
     else:
@@ -569,7 +579,7 @@ def self_test() -> int:
            ms["x"]["options"] == {"x_thread_image_layout": "1,4,4"} and len(ms["x"]["media"]) == 9
            and ms["x-1"]["media_type"] == "text" and ms["x-1"]["segment_index"] == 1
            and len(ms["x-2"]["media"]) == 1 and ms["x-2"]["media"][0]["path"].endswith("slide-03.jpg"))
-        ok("Bluesky takes the cover alone, Pinterest the pin", len(ms["bluesky"]["media"]) == 1
+        ok("held: Bluesky takes the cover alone, Pinterest the pin", len(ms["bluesky"]["media"]) == 1
            and ms["pinterest"]["media"][0]["path"].endswith("pin.png")
            and set(ms["pinterest"]["options"]) == {"pinterest_description", "pinterest_alt_text"})
         ups = [c for c in r.calls if "upload" in c and "--dry-run" not in c]
@@ -606,6 +616,9 @@ def self_test() -> int:
                                                                     ("youtube", "youtube_description")))
            and "Kevin MacLeod" not in ms["tiktok"]["options"]["description"])
         ok("a platform that is not connected is a legitimate skip", code == 0 and "bluesky" in text, text)
+        ok("reel: Bluesky takes the Reel with its music credited",
+           ms["bluesky"]["media_type"] == "video" and ms["bluesky"]["media"][0]["path"].endswith("deck_reel.mp4")
+           and "Kevin MacLeod" in ms["bluesky"]["title"] + json.dumps(ms["bluesky"]["options"]))
         (d / "deck_reel_facebook.mp4.music.json").write_text('{"source": "lyria"}')
         (d / "reel.json").write_text(json.dumps({"music": {"credit": []}}))
         publish(ed, d, d, None, runner=Runner(), records=[], run_dir=run, pin_fn=fake_pin)
