@@ -566,9 +566,10 @@ best Central-time window, so write for the reader who sees it then.
 Instagram (JPEG or PNG), all of them, in the released order, or the deck Reel where named below.
 Never drop slides to fit a platform's image cap.
 - **Threads**: every slide as one carousel (up to 20 images, each at most 8 MB).
-- **Bluesky**: the deck Reel. Bluesky shows at most 4 images, so photos would drop slides. If the
-  Reel failed to render, send the slides only when the deck has 4 or fewer, otherwise report
-  Bluesky BLOCKED with that reason.
+- **Bluesky**: the deck Reel, its music credit in the post when it fits 300, else in the alt text.
+  Bluesky shows at most 4 images, so photos would drop slides. When the Reel is held, Bluesky takes
+  the cover alone (one image, the deck's own first frame, so no slide is cut from a set), never
+  nothing (2026-12-18; on December 15th and 16th Bluesky got no deck at all).
 - **Pinterest**: the tall 2:3 pin (1000x1500) built over this edition's own cover art,
   `python3 scripts/pinterest_pin.py pin --art <edition-scratch>/plates/slide-01-plate.png --title "<on-pin hook>" --subtitle "<one short dek>" --accent "<deck accent>" --out <edition-scratch>/pin.png`.
   The hook is a short explainer line set large (it refuses a hook that only fits under 64 px, and

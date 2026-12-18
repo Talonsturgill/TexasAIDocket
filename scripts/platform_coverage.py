@@ -22,6 +22,12 @@ weekly roundup is a recap and is left out. Threads is not a Texas platform (owne
     python3 scripts/platform_coverage.py [--hours 24]                 # live, from Upload-Post
     python3 scripts/platform_coverage.py --files history.json sched.json  # saved MCP pages
     python3 scripts/platform_coverage.py self-test
+
+One upload's platform copies are one story even when each opens on its own headline: a post whose
+request or job ID is in the social state branch's receipts is grouped by that receipt's
+`edition_id` first, and only a post with no receipt falls back to the text match. Until December
+18th, 2026 grouping was by text alone, so velocity-2026-12-17-1 (the PUC power line vote, on eight
+of nine platforms) was reported as two stories, each short of platforms.
 """
 from __future__ import annotations
 
@@ -48,9 +54,21 @@ def title(text):
     return ' '.join(story_guard.clean(text.split('\n', 1)[0]).lower().split())[:80]
 
 
-def same_story(group, item, a, common):
+def edition_of(item, editions):
+    """The edition a post's receipt names, or None when the post has no receipt."""
+    for v in sorted(item.get('ids') or ()):
+        if v in (editions or {}):
+            return editions[v]
+    return None
+
+
+def same_story(group, item, a, common, editions=None):
     """One story retold per platform: the seven day rule's own STORY match, the same title line (one
-    upload's per-platform copies share it), a name no other day uses, or half the words in common."""
+    upload's per-platform copies share it), a name no other day uses, or half the words in common.
+    A post with a receipt joins the group of its edition and no other; text decides the rest."""
+    edition = edition_of(item, editions)
+    if edition is not None and group['editions']:
+        return edition in group['editions']
     if story_guard.compare(group['anchors'], a, common)[0] == 'STORY':
         return True
     if title(item['text']) in group['titles']:
@@ -74,7 +92,7 @@ def marks(a, common):
 RECAP = re.compile(r"(?i)\bwhat moved (?:in (?:texas )?ai )?this week\b|\bweekly roundup\b")
 
 
-def stories(items, now, hours=24):
+def stories(items, now, hours=24, editions=None):
     """Group the posts of the last `hours` into stories and say where each has not run."""
     now = now.astimezone(timezone.utc)
     since = now - timedelta(hours=hours)
@@ -93,22 +111,25 @@ def stories(items, now, hours=24):
                      and not RECAP.search(i['text'])), key=lambda r: r[0]['at'])
     groups = []
     for item, a in recent:
+        edition = edition_of(item, editions)
         for group in groups:
-            if same_story(group, item, a, common):
+            if same_story(group, item, a, common, editions):
                 group['items'].append(item)
+                group['editions'] |= {edition} - {None}
                 group['words'] |= words(item['text'])
                 group['titles'].add(title(item['text']))
                 group['entities'] |= marks(a, common)
                 break
         else:
             groups.append({'anchors': a, 'items': [item], 'words': words(item['text']),
-                           'titles': {title(item['text'])}, 'entities': marks(a, common)})
+                           'titles': {title(item['text'])}, 'entities': marks(a, common),
+                           'editions': {edition} - {None}})
     # A story's earlier tellings (a deck two days ago, a film last week) count too: any post of the
     # seven days that is the same story marks its platform as told.
     texas = [(i, a) for i, a in read if story_guard.norm_platform(i.get('platform')) in PLATFORMS]
     for group in groups:
         for item, a in texas:
-            if item not in group['items'] and same_story(group, item, a, common):
+            if item not in group['items'] and same_story(group, item, a, common, editions):
                 group['items'].append(item)
     out = []
     for group in groups:
@@ -126,8 +147,8 @@ def stories(items, now, hours=24):
     return out
 
 
-def report(items, now, hours=24):
-    found = stories(items, now, hours)
+def report(items, now, hours=24, editions=None):
+    found = stories(items, now, hours, editions)
     short = [s for s in found if s['missing']]
     return {'checked_at': now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'hours': hours,
             'stories': len(found), 'short_of_platforms': len(short), 'short': short,
@@ -137,6 +158,23 @@ def report(items, now, hours=24):
 def live_items(now):
     import upload_post_rest as rest
     return story_guard.coverage(lambda route, query: rest.read(route, query, rest.transport), now)
+
+
+def receipt_editions():
+    """{request or job ID: edition_id} from this repository's social state receipts. Empty when the
+    state can't be read, so the text match decides as before."""
+    try:
+        from upload_post_state import GitState
+        records = GitState(story_guard.REPO_ROOT, 'Talonsturgill/TexasAIDocket').records()
+    except Exception:  # noqa: BLE001 - no remote or no state yet: fall back to text
+        return {}
+    out = {}
+    for entry in records:
+        result = entry.get('result') or {}
+        for v in (result.get('request_id'), result.get('job_id')):
+            if isinstance(v, str) and v:
+                out[v] = entry['identity']['edition_id']
+    return out
 
 
 def self_test() -> int:
@@ -174,6 +212,27 @@ def self_test() -> int:
        tesla is not None and 'x' in tesla['blocked'] and 'x' not in tesla['missing'])
     ok('the weekly roundup is left out', not any('What moved' in s['headline'] for s in out['short']))
     ok('three stories found, two short', out['stories'] == 3 and out['short_of_platforms'] == 2)
+
+    # velocity-2026-12-17-1: one upload, each platform's copy on its own headline (December 17th).
+    vote = ['Texas votes Thursday on who pays for the power lines. The PUC takes up the transmission cost rule.',
+            'Who pays for new Texas transmission? Regulators decide this week how the bill is split.',
+            'A utility commission ruling on grid upgrade costs lands Thursday for big loads.']
+    split = [item(11, p, vote[n % 3]) for n, p in enumerate(p for p in PLATFORMS if p != 'pinterest')]
+    for n, row in enumerate(split):
+        row['ids'] = {f'req-vote-{n}'}
+    editions = {f'req-vote-{n}': 'velocity-2026-12-17-1' for n in range(len(split))}
+    loose = split + [item(12, 'x', vote[1] + '\nA second look at the vote.')]
+    by_text = stories(loose, now)
+    by_receipt = stories(loose, now, editions=editions)
+    ok('without receipts the three headlines of one upload read as more than one story', len(by_text) > 1)
+    ok('with receipts one edition is one story told on eight platforms',
+       len([s for s in by_receipt if len(s['told_on']) >= 8]) == 1
+       and next(s for s in by_receipt if len(s['told_on']) >= 8)['told_on']
+       == sorted(set(PLATFORMS) - {'pinterest'}))
+    ok('a post with no receipt still joins by text', len(by_receipt) == 1)
+    other = dict(split[0], ids={'req-other'}, text=vote[0])
+    two = stories(split + [other], now, editions={**editions, 'req-other': 'velocity-2026-12-17-3'})
+    ok('a different edition never joins on shared words', len(two) == 2)
     print('all passed' if not failed else f'{failed} failed')
     return 1 if failed else 0
 
@@ -187,7 +246,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     now = datetime.now(timezone.utc)
     items = story_guard.history_file_items(a.files, now) if a.files else live_items(now)
-    out = report(items, now, a.hours)
+    out = report(items, now, a.hours, receipt_editions())
     print(json.dumps(out, indent=1, ensure_ascii=False))
     return 1 if out['short'] else 0
 
