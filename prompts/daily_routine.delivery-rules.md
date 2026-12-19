@@ -133,7 +133,7 @@ Reel against its voice lines and run it through the room in `knowledge/shared/vi
 `.claude/agents/film-*.md` (producer, director, two critics, fact checker, timing editor, naive viewer,
 moderator), then seal it with `python3 scripts/director_room.py approve <plan.json>`. Render with
 `--plan <plan.json>` (`deck_reel.py`, `velocity.py reel` and `roundup.py render --reel` all take it).
-`deck_reel.py` now masters to -16 LUFS measured on the finished file, keeps the music 16 to 20 LU under the voice and checks it with
+`deck_reel.py` now masters to -16 LUFS measured on the finished file, keeps the music 16 to 20 LU under the voice (22 to 26 LU on velocity Reels, 18 dB under in their gaps) and checks it with
 `scripts/mix_check.py`, has no outro card (the credit rides in the caption, and on velocity Reels also over the last 1.6 s), opens the
 music at frame 0, starts the first line by 0.15 s, sets captions at 60 to 72 px inside x 120 to 900 and
 y 240 to 1248, and writes `<file>.render.json` beside the main, Facebook and Pinterest files with the

@@ -478,10 +478,19 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
         # T, December 17th, 2026: "the music is so loud... it's like over the voice". A file that declares its
         # target was mixed by deck_reel, which keeps its stems; mix_check listens to the finished file against
         # them, so a mix where the music climbs over the voice is held before it posts, not after.
+        # T, December 17th, 2026: real, publicly usable tracks with the attribution drawn into the video, never
+        # generated music. Enforced from December 19th, 2026 on every file deck_reel.py made (velocity, deck,
+        # roundup); a velocity Reel must also show its credit on screen over its last seconds.
+        if declared is not None and kind != "pinterest" and m.get("music_source") is not None:
+            if m.get("music_source") == "lyria":
+                problems.append(("real_track_only", "the music is a generated beat, not a real publicly usable track"))
+            if m.get("mix_style") == "velocity" and not (m.get("credit_on_screen_s") or 0) >= 1.5:
+                problems.append(("music_credit_drawn", "the velocity Reel does not draw its music credit on screen "
+                                                       f"(credit_on_screen_s {m.get('credit_on_screen_s')})"))
         if declared is not None and kind != "pinterest":
             sys.path.insert(0, str(Path(__file__).resolve().parent))
             import mix_check
-            heard = mix_check.measure(video, target)
+            heard = mix_check.measure(video, target, style=(m or {}).get("mix_style"))
             facts["finished_mix"] = heard["measures"]
             for why in heard["problems"]:
                 if not why.startswith("loudness"):
