@@ -2484,6 +2484,10 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
                                rows if typeset and style != "velocity" else None, facts, room_plan, starts)
     manifest["sfx_cues"] = [c["at"] for c in cues]
     manifest["mix_style"] = style     # scripts/video_gate.py reads it to hold a velocity file to the velocity mix
+    # What plays and whether its credit is drawn, so scripts/video_gate.py can refuse generated music or a
+    # velocity Reel whose credit is not on screen (T, December 17th and 18th, 2026).
+    manifest["music_source"] = (facts.get("music") or {}).get("source")
+    manifest["credit_on_screen_s"] = facts.get("credit_on_screen_s")
     manifest["sfx"] = cues
     for dest, kind in ((out, "main"), (facebook_out, "main"), (pinterest_out, "pinterest")):
         if dest and Path(dest).is_file():

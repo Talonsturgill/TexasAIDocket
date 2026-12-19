@@ -64,6 +64,10 @@ LYRIA_START = Date(2026, 12, 7)  # the first date a lane may take a Lyria turn
 # T, December 17th, 2026, on velocity: "they sound like computer generated bullshit instead of like publicly
 # attributable tracks". From the first velocity day planned after that, velocity plays licensed tracks only.
 VELOCITY_LYRIA_END = Date(2026, 12, 19)
+# T's December 17th rule, enforced December 18th, 2026: real, publicly usable tracks with the attribution
+# drawn into the video, never generated music. From this date no lane takes a Lyria turn. The schedule
+# before it stays as it was, so the records of posts already made still read right.
+LYRIA_END = Date(2026, 12, 19)
 LYRIA_LANES = ("deck", "film", "roundup", "velocity")
 
 # Tracks Texas posts used outside the scheduled lanes, by UTC posting date, oldest first within a
@@ -128,6 +132,14 @@ def lyria_turn(lane: str, day, n: int = 1) -> bool:
     Never every post: the deck and the film each take one date in three, on different dates, the
     roundup one week in two and velocity one post of its three. Pure date arithmetic, so the two
     repositories and any two routines agree without reading anything."""
+    day = as_date(day)
+    if day >= LYRIA_END:
+        return False
+    return _lyria_schedule(lane, day, n)
+
+
+def _lyria_schedule(lane: str, day, n: int = 1) -> bool:
+    """The Lyria rotation as it ran before LYRIA_END."""
     day = as_date(day)
     if day < LYRIA_START:
         return False
@@ -285,8 +297,14 @@ def self_test() -> int:
            len(free) >= 2 and newest not in free)
         ok(f"a one-off after those of {d} never repeats the newest", newest not in oneoff_choices(d))
     span = [LYRIA_START + timedelta(days=i) for i in range(900)]
-    deck_l = [lyria_turn("deck", d) for d in span]
-    film_l = [lyria_turn("film", d) for d in span]
+    ok("from LYRIA_END no lane takes a Lyria turn, every post plays a real track",
+       not any(lyria_turn(l, LYRIA_END + timedelta(days=i), n) for l in LYRIA_LANES for i in range(900)
+               for n in (1, 2, 3)))
+    ok("the schedule before LYRIA_END is unchanged, so earlier posts' records still read right",
+       all(lyria_turn(l, d, n) == _lyria_schedule(l, d, n) for l in LYRIA_LANES for n in (1, 2, 3)
+           for d in span if d < LYRIA_END))
+    deck_l = [_lyria_schedule("deck", d) for d in span]
+    film_l = [_lyria_schedule("film", d) for d in span]
     ok("Lyria never takes every post: a third of deck Reels and a third of films",
        abs(sum(deck_l) / len(span) - 1 / 3) < 0.01 and abs(sum(film_l) / len(span) - 1 / 3) < 0.01)
     ok("Lyria never takes two deck Reels or two films in a row",
@@ -294,16 +312,16 @@ def self_test() -> int:
     ok("the deck and the film never take a Lyria turn on the same date",
        not any(a and b for a, b in zip(deck_l, film_l)))
     ok("velocity gave Lyria exactly one of its three posts a day until VELOCITY_LYRIA_END",
-       all(sum(lyria_turn("velocity", d, n) for n in (1, 2, 3)) == 1 for d in span if d < VELOCITY_LYRIA_END))
+       all(sum(_lyria_schedule("velocity", d, n) for n in (1, 2, 3)) == 1 for d in span if d < VELOCITY_LYRIA_END))
     ok("from VELOCITY_LYRIA_END velocity plays licensed tracks only, never a generated beat",
-       not any(lyria_turn("velocity", d, n) for d in span if d >= VELOCITY_LYRIA_END for n in (1, 2, 3)))
+       not any(_lyria_schedule("velocity", d, n) for d in span if d >= VELOCITY_LYRIA_END for n in (1, 2, 3)))
     fridays = [d for d in span if d.weekday() == FRIDAY]
-    rl = [lyria_turn("roundup", d) for d in fridays]
+    rl = [_lyria_schedule("roundup", d) for d in fridays]
     ok("the roundup takes Lyria every other week, and its catch up days agree with its Friday",
        all(a != b for a, b in zip(rl, rl[1:]))
-       and all(lyria_turn("roundup", d) == lyria_turn("roundup", d + timedelta(days=o)) for d in fridays for o in (1, 2)))
+       and all(_lyria_schedule("roundup", d) == _lyria_schedule("roundup", d + timedelta(days=o)) for d in fridays for o in (1, 2)))
     ok("no lane takes a Lyria turn before LYRIA_START",
-       not any(lyria_turn(l, LYRIA_START - timedelta(days=i), n) for l in LYRIA_LANES for i in range(1, 30)
+       not any(_lyria_schedule(l, LYRIA_START - timedelta(days=i), n) for l in LYRIA_LANES for i in range(1, 30)
                for n in (1, 2, 3)))
     if fails:
         print(f"music_rotation: {len(fails)} failure(s)")
