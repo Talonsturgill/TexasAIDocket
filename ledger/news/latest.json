@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-19T13:28:15Z",
+  "checked_at": "2026-12-19T21:41:52Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "75cd0dae0574b2a99cbadfc2b2c2b67d598821e1731b5fb9f385c23a9dca6f49",
+  "response_sha256": "f185656c7748445e8eb3ab392bca483c328059168a90de33c3369e74e780df0b",
   "articles": [
     {
       "title": "AI, a giga coaster and a missile factory: Dallas Innovates’ 26 most-read stories of 2026",
@@ -54,6 +54,13 @@
       "feed": "https://feeds.texastribune.org/feeds/main/"
     },
     {
+      "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
+      "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
+      "first_seen_at": "2026-12-19T18:30:00Z",
+      "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
+      "feed": "https://feeds.texastribune.org/feeds/main/"
+    },
+    {
       "title": "Texas grid operator says most planned data centers don't even have a customer yet",
       "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
       "first_seen_at": "2026-12-14T19:19:00Z",
@@ -76,146 +83,20 @@
     }
   ],
   "selected": {
-    "title": "Kodiak's self-driving trucks are now hauling Ikea freight with no one behind the wheel",
-    "url": "https://www.techspot.com/news/114972-kodiak-self-driving-trucks-now-hauling-ikea-freight.html",
-    "first_seen_at": "2026-12-15T21:23:00Z",
-    "summary": "For now, the operation remains small. One driverless truck hauls Ikea goods each day along the Dallas – Houston corridor. Kodiak plans to have five driverless trucks operating on highways by the end of 2026, and some may carry freight for customers beyond Ikea. Read Entire Article",
-    "feed": "https://www.techspot.com/backend.xml",
-    "publisher": "TechSpot",
+    "title": "Kodiak AI starts daily driverless IKEA runs between Dallas and Houston",
+    "url": "https://dallasinnovates.com/kodiak-ai-starts-daily-driverless-ikea-runs-between-dallas-and-houston/",
+    "first_seen_at": "2026-12-16T21:32:28Z",
+    "summary": "The Mountain View, California-based company completed its first long-haul IKEA trip with no one in the cab on Dec. 5.",
+    "feed": "https://dallasinnovates.com/feed/",
+    "publisher": "Dallas Innovates",
     "coverage": 1,
-    "score": 0.078546,
-    "priority": 4
+    "score": 0.124436,
+    "priority": 3
   },
-  "expires_at": "2026-12-22T21:23:00Z",
+  "expires_at": "2026-12-23T21:32:28Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-19T13:23:00Z",
-      "selected": {
-        "title": "Kodiak's self-driving trucks are now hauling Ikea freight with no one behind the wheel",
-        "url": "https://www.techspot.com/news/114972-kodiak-self-driving-trucks-now-hauling-ikea-freight.html",
-        "first_seen_at": "2026-12-15T21:23:00Z",
-        "summary": "For now, the operation remains small. One driverless truck hauls Ikea goods each day along the Dallas – Houston corridor. Kodiak plans to have five driverless trucks operating on highways by the end of 2026, and some may carry freight for customers beyond Ikea. Read Entire Article",
-        "feed": "https://www.techspot.com/backend.xml",
-        "publisher": "TechSpot",
-        "coverage": 1,
-        "score": 0.078546,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Kodiak's self-driving trucks are now hauling Ikea freight with no one behind the wheel",
-          "url": "https://www.techspot.com/news/114972-kodiak-self-driving-trucks-now-hauling-ikea-freight.html",
-          "first_seen_at": "2026-12-15T21:23:00Z",
-          "summary": "For now, the operation remains small. One driverless truck hauls Ikea goods each day along the Dallas – Houston corridor. Kodiak plans to have five driverless trucks operating on highways by the end of 2026, and some may carry freight for customers beyond Ikea. Read Entire Article",
-          "feed": "https://www.techspot.com/backend.xml",
-          "publisher": "TechSpot",
-          "coverage": 1,
-          "score": 0.078546,
-          "priority": 4
-        },
-        {
-          "title": "AI, a giga coaster and a missile factory: Dallas Innovates’ 26 most-read stories of 2026",
-          "url": "https://dallasinnovates.com/ai-a-giga-coaster-and-a-missile-factory-dallas-innovates-26-most-read-stories-of-2026/",
-          "first_seen_at": "2026-12-17T19:59:34Z",
-          "summary": "From a No. 1 data center ranking to the first commercial flights out of McKinney, here’s what readers couldn’t stop clicking on in 2026.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.301817,
-          "priority": 0
-        },
-        {
-          "title": "Richardson’s Mavenir patents AI that wastes less 5G signal on empty areas",
-          "url": "https://dallasinnovates.com/richardsons-mavenir-patents-ai-that-wastes-less-5g-signal-on-empty-areas/",
-          "first_seen_at": "2026-12-17T15:32:45Z",
-          "summary": "The system learns where phones cluster and aims beams there. It’s one of 163 North Texas patents issued the week of Dec. 8.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.26544,
-          "priority": 0
-        },
-        {
-          "title": "Kodiak AI starts daily driverless IKEA runs between Dallas and Houston",
-          "url": "https://dallasinnovates.com/kodiak-ai-starts-daily-driverless-ikea-runs-between-dallas-and-houston/",
-          "first_seen_at": "2026-12-16T21:32:28Z",
-          "summary": "The Mountain View, California-based company completed its first long-haul IKEA trip with no one in the cab on Dec. 5.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.15781,
-          "priority": 0
-        },
-        {
-          "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
-          "url": "https://feeds.texastribune.org/link/16799/17572566/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
-          "first_seen_at": "2026-12-18T19:34:51Z",
-          "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.596496,
-          "priority": 1
-        },
-        {
-          "title": "Four data centers are coming to this drought-prone Texas county. How much water will they need?",
-          "url": "https://feeds.texastribune.org/link/16799/17571647/texas-data-center-water-use-power-closed-loop-cooling-caldwell",
-          "first_seen_at": "2026-12-17T11:00:00Z",
-          "summary": "Data center developers say “closed-loop” technology will fix their water problems. But that system can use more electricity, and power generation is one of the leading ways data centers consume water.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.232782,
-          "priority": 1
-        },
-        {
-          "title": "Fort Worth’s Paragon lands up to $6.3M for AI-powered nuclear-reactor digital twins",
-          "url": "https://dallasinnovates.com/fort-worths-paragon-lands-up-to-6-3m-for-ai-powered-nuclear-reactor-digital-twins/",
-          "first_seen_at": "2026-12-15T22:08:11Z",
-          "summary": "The Mirion-owned nuclear parts maker will work with UT Austin on the project, one of 14 in the state’s first round of advanced-nuclear grants.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.080273,
-          "priority": 3
-        },
-        {
-          "title": "Texas grid operator says most planned data centers don't even have a customer yet",
-          "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
-          "first_seen_at": "2026-12-14T19:19:00Z",
-          "summary": "The survey traces back to August, when Governor Greg Abbott paused new data center approvals until every project waiting for power could be audited. ERCOT, which runs most of the state's grid, published the results last week. Of the 429 facilities it analyzed, 286 said no one had signed on... Read Entire Article",
-          "feed": "https://www.techspot.com/backend.xml",
-          "publisher": "TechSpot",
-          "coverage": 1,
-          "score": 0.036998,
-          "priority": 4
-        },
-        {
-          "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
-          "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills",
-          "first_seen_at": "2026-12-14T11:00:00Z",
-          "summary": "As data centers drive demand for electricity in Texas, regulators are rethinking how households and large companies share power grid costs.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.029098,
-          "priority": 4
-        },
-        {
-          "title": "Military City USA? Military Medical City? San Antonio leaders set their eyes on Cybersecurity City title",
-          "url": "https://www.tpr.org/military-veterans-issues/2026-12-13/military-city-usa-military-medical-city-san-antonio-leaders-set-their-eyes-on-cybersecurity-city-title",
-          "first_seen_at": "2026-12-13T16:53:55Z",
-          "summary": "Military leaders are looking to cement the city as a key cybersecurity power as offensive and defensive cyber warfare efforts are shaping up.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
-          "coverage": 1,
-          "score": 0.017251,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-19T19:23:00Z",
       "selected": {
@@ -226,8 +107,8 @@
         "feed": "https://dallasinnovates.com/feed/",
         "publisher": "Dallas Innovates",
         "coverage": 1,
-        "score": 0.133038,
-        "priority": 0
+        "score": 0.124436,
+        "priority": 3
       },
       "stories": [
         {
@@ -238,8 +119,8 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.133038,
-          "priority": 0
+          "score": 0.124436,
+          "priority": 3
         },
         {
           "title": "AI, a giga coaster and a missile factory: Dallas Innovates’ 26 most-read stories of 2026",
@@ -249,7 +130,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.254439,
+          "score": 0.237988,
           "priority": 0
         },
         {
@@ -260,18 +141,18 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.223772,
+          "score": 0.209304,
           "priority": 0
         },
         {
           "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
-          "url": "https://feeds.texastribune.org/link/16799/17572566/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
-          "first_seen_at": "2026-12-18T19:34:51Z",
+          "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
+          "first_seen_at": "2026-12-19T18:30:00Z",
           "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.50286,
+          "score": 0.911781,
           "priority": 1
         },
         {
@@ -282,7 +163,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.19624,
+          "score": 0.183552,
           "priority": 1
         },
         {
@@ -293,7 +174,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.067672,
+          "score": 0.063297,
           "priority": 3
         },
         {
@@ -304,7 +185,7 @@
           "feed": "https://www.techspot.com/backend.xml",
           "publisher": "TechSpot",
           "coverage": 1,
-          "score": 0.066216,
+          "score": 0.061935,
           "priority": 4
         },
         {
@@ -315,7 +196,7 @@
           "feed": "https://www.techspot.com/backend.xml",
           "publisher": "TechSpot",
           "coverage": 1,
-          "score": 0.03119,
+          "score": 0.029173,
           "priority": 4
         },
         {
@@ -326,7 +207,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.02453,
+          "score": 0.022944,
           "priority": 4
         },
         {
@@ -337,7 +218,7 @@
           "feed": "https://www.tpr.org/index.rss",
           "publisher": "Texas Public Radio",
           "coverage": 1,
-          "score": 0.014543,
+          "score": 0.013603,
           "priority": 4
         }
       ]
@@ -391,13 +272,13 @@
         },
         {
           "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
-          "url": "https://feeds.texastribune.org/link/16799/17572566/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
-          "first_seen_at": "2026-12-18T19:34:51Z",
+          "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
+          "first_seen_at": "2026-12-19T18:30:00Z",
           "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.422853,
+          "score": 0.819715,
           "priority": 1
         },
         {
@@ -517,13 +398,13 @@
         },
         {
           "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
-          "url": "https://feeds.texastribune.org/link/16799/17572566/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
-          "first_seen_at": "2026-12-18T19:34:51Z",
+          "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
+          "first_seen_at": "2026-12-19T18:30:00Z",
           "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.355576,
+          "score": 0.689295,
           "priority": 1
         },
         {
@@ -593,14 +474,135 @@
           "priority": 4
         }
       ]
+    },
+    {
+      "starts_at": "2026-12-20T13:23:00Z",
+      "selected": {
+        "title": "Richardson’s Mavenir patents AI that wastes less 5G signal on empty areas",
+        "url": "https://dallasinnovates.com/richardsons-mavenir-patents-ai-that-wastes-less-5g-signal-on-empty-areas/",
+        "first_seen_at": "2026-12-17T15:32:45Z",
+        "summary": "The system learns where phones cluster and aims beams there. It’s one of 163 North Texas patents issued the week of Dec. 8.",
+        "feed": "https://dallasinnovates.com/feed/",
+        "publisher": "Dallas Innovates",
+        "coverage": 1,
+        "score": 0.133056,
+        "priority": 0
+      },
+      "stories": [
+        {
+          "title": "Richardson’s Mavenir patents AI that wastes less 5G signal on empty areas",
+          "url": "https://dallasinnovates.com/richardsons-mavenir-patents-ai-that-wastes-less-5g-signal-on-empty-areas/",
+          "first_seen_at": "2026-12-17T15:32:45Z",
+          "summary": "The system learns where phones cluster and aims beams there. It’s one of 163 North Texas patents issued the week of Dec. 8.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.133056,
+          "priority": 0
+        },
+        {
+          "title": "AI, a giga coaster and a missile factory: Dallas Innovates’ 26 most-read stories of 2026",
+          "url": "https://dallasinnovates.com/ai-a-giga-coaster-and-a-missile-factory-dallas-innovates-26-most-read-stories-of-2026/",
+          "first_seen_at": "2026-12-17T19:59:34Z",
+          "summary": "From a No. 1 data center ranking to the first commercial flights out of McKinney, here’s what readers couldn’t stop clicking on in 2026.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.151291,
+          "priority": 0
+        },
+        {
+          "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
+          "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
+          "first_seen_at": "2026-12-19T18:30:00Z",
+          "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.579626,
+          "priority": 1
+        },
+        {
+          "title": "Kodiak AI starts daily driverless IKEA runs between Dallas and Houston",
+          "url": "https://dallasinnovates.com/kodiak-ai-starts-daily-driverless-ikea-runs-between-dallas-and-houston/",
+          "first_seen_at": "2026-12-16T21:32:28Z",
+          "summary": "The Mountain View, California-based company completed its first long-haul IKEA trip with no one in the cab on Dec. 5.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.079105,
+          "priority": 3
+        },
+        {
+          "title": "Fort Worth’s Paragon lands up to $6.3M for AI-powered nuclear-reactor digital twins",
+          "url": "https://dallasinnovates.com/fort-worths-paragon-lands-up-to-6-3m-for-ai-powered-nuclear-reactor-digital-twins/",
+          "first_seen_at": "2026-12-15T22:08:11Z",
+          "summary": "The Mirion-owned nuclear parts maker will work with UT Austin on the project, one of 14 in the state’s first round of advanced-nuclear grants.",
+          "feed": "https://dallasinnovates.com/feed/",
+          "publisher": "Dallas Innovates",
+          "coverage": 1,
+          "score": 0.040238,
+          "priority": 3
+        },
+        {
+          "title": "Four data centers are coming to this drought-prone Texas county. How much water will they need?",
+          "url": "https://feeds.texastribune.org/link/16799/17571647/texas-data-center-water-use-power-closed-loop-cooling-caldwell",
+          "first_seen_at": "2026-12-17T11:00:00Z",
+          "summary": "Data center developers say “closed-loop” technology will fix their water problems. But that system can use more electricity, and power generation is one of the leading ways data centers consume water.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.116685,
+          "priority": 4
+        },
+        {
+          "title": "Kodiak's self-driving trucks are now hauling Ikea freight with no one behind the wheel",
+          "url": "https://www.techspot.com/news/114972-kodiak-self-driving-trucks-now-hauling-ikea-freight.html",
+          "first_seen_at": "2026-12-15T21:23:00Z",
+          "summary": "For now, the operation remains small. One driverless truck hauls Ikea goods each day along the Dallas – Houston corridor. Kodiak plans to have five driverless trucks operating on highways by the end of 2026, and some may carry freight for customers beyond Ikea. Read Entire Article",
+          "feed": "https://www.techspot.com/backend.xml",
+          "publisher": "TechSpot",
+          "coverage": 1,
+          "score": 0.039373,
+          "priority": 4
+        },
+        {
+          "title": "Texas grid operator says most planned data centers don't even have a customer yet",
+          "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
+          "first_seen_at": "2026-12-14T19:19:00Z",
+          "summary": "The survey traces back to August, when Governor Greg Abbott paused new data center approvals until every project waiting for power could be audited. ERCOT, which runs most of the state's grid, published the results last week. Of the 429 facilities it analyzed, 286 said no one had signed on... Read Entire Article",
+          "feed": "https://www.techspot.com/backend.xml",
+          "publisher": "TechSpot",
+          "coverage": 1,
+          "score": 0.018546,
+          "priority": 4
+        },
+        {
+          "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
+          "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills",
+          "first_seen_at": "2026-12-14T11:00:00Z",
+          "summary": "As data centers drive demand for electricity in Texas, regulators are rethinking how households and large companies share power grid costs.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.014586,
+          "priority": 4
+        },
+        {
+          "title": "Military City USA? Military Medical City? San Antonio leaders set their eyes on Cybersecurity City title",
+          "url": "https://www.tpr.org/military-veterans-issues/2026-12-13/military-city-usa-military-medical-city-san-antonio-leaders-set-their-eyes-on-cybersecurity-city-title",
+          "first_seen_at": "2026-12-13T16:53:55Z",
+          "summary": "Military leaders are looking to cement the city as a key cybersecurity power as offensive and defensive cyber warfare efforts are shaping up.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.008647,
+          "priority": 4
+        }
+      ]
     }
   ],
   "history": [
-    {
-      "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
-      "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
-      "shown_at": "2026-12-12T19:23:00Z"
-    },
     {
       "url": "https://dallasinnovates.com/dallas-based-spca-of-texas-pilots-ai-trainer-for-dog-and-cat-owners/",
       "title": "Dallas-based SPCA of Texas pilots AI ‘trainer’ for dog and cat owners",
@@ -735,25 +737,29 @@
       "url": "https://www.techspot.com/news/114972-kodiak-self-driving-trucks-now-hauling-ikea-freight.html",
       "title": "Kodiak's self-driving trucks are now hauling Ikea freight with no one behind the wheel",
       "shown_at": "2026-12-19T13:23:00Z"
+    },
+    {
+      "url": "https://dallasinnovates.com/kodiak-ai-starts-daily-driverless-ikea-runs-between-dallas-and-houston/",
+      "title": "Kodiak AI starts daily driverless IKEA runs between Dallas and Houston",
+      "shown_at": "2026-12-19T19:23:00Z"
     }
   ],
   "feeds": [
     {
       "url": "https://dallasinnovates.com/feed/",
-      "status": "ok",
-      "items": 20,
-      "sha256": "ac2a90d888cbcd459111915e5968f568d915d7aa22fbbfa4dcb50c29786efd63"
+      "status": "not_modified"
     },
     {
       "url": "https://feeds.texastribune.org/feeds/main/",
       "status": "ok",
       "items": 20,
-      "sha256": "c58edf15983bce58353cae7805d64d18079d3fc516fa7d3ea628591821dfca4e"
+      "sha256": "02e984637f0aaa37d493ba89f0bbcfa97e19563e59359793c6555778e19278b6"
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
-      "status": "backoff",
-      "retry_at": "2026-12-19T14:12:23Z"
+      "status": "unavailable",
+      "retry_at": "2026-12-20T21:41:50Z",
+      "reason": "feed disallowed by source robots policy"
     },
     {
       "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
@@ -765,7 +771,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "items": 1481,
-      "sha256": "c31060974f093f4d6b0535c1b2cd26dcf249fe784ccba7ca20e552d777d5a32e"
+      "sha256": "a774f39bf078794f1378eef33b6443c2477510acbf8b928c04687d533224d8cf"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
@@ -779,23 +785,27 @@
     },
     {
       "url": "https://siliconangle.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 30,
+      "sha256": "07e7571024a1bb470572edcab13589859b9a92ed477b7113bb25f4aaece79c23"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
-      "status": "backoff",
-      "retry_at": "2026-12-19T14:12:23Z"
+      "status": "unavailable",
+      "retry_at": "2026-12-20T21:41:50Z",
+      "reason": "syntax error: line 1, column 0"
     },
     {
       "url": "https://www.geekwire.com/tag/artificial-intelligence/feed/",
-      "status": "backoff",
-      "retry_at": "2026-12-19T14:12:23Z"
+      "status": "unavailable",
+      "retry_at": "2026-12-20T21:41:50Z",
+      "reason": "feed disallowed by source robots policy"
     },
     {
       "url": "https://www.techspot.com/backend.xml",
       "status": "ok",
       "items": 30,
-      "sha256": "85dc95283178adce6c60aaa16ded834f16c4694e721445ae2401f4ed4cefa3b3"
+      "sha256": "f23d8a809e7c74137fc69be0eba0137a2e94e1ce505672276f5903acb121d2c9"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
@@ -814,69 +824,69 @@
   ],
   "feed_state": {
     "https://dallasinnovates.com/feed/": {
-      "ok_at": "2026-12-19T13:28:14Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "ac2a90d888cbcd459111915e5968f568d915d7aa22fbbfa4dcb50c29786efd63",
       "etag": "\"7344141c12b4dac4f3407e222263fbf3\"",
-      "last_modified": "Sat, 19 Dec 2026 13:04:46 GMT"
+      "last_modified": "Sat, 19 Dec 2026 13:04:46 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-19T21:41:50Z",
+      "sha256": "ac2a90d888cbcd459111915e5968f568d915d7aa22fbbfa4dcb50c29786efd63",
+      "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "c58edf15983bce58353cae7805d64d18079d3fc516fa7d3ea628591821dfca4e",
-      "etag": "\"6b268177-a2fa\"",
-      "last_modified": "Sat, 19 Dec 2026 13:07:03 GMT"
+      "sha256": "02e984637f0aaa37d493ba89f0bbcfa97e19563e59359793c6555778e19278b6",
+      "etag": "\"6b26f5e8-a291\"",
+      "last_modified": "Sat, 19 Dec 2026 21:23:52 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
-      "retry_at": "2026-12-19T14:12:23Z",
+      "retry_at": "2026-12-20T21:41:50Z",
       "failures": 8,
       "ok_at": "2026-11-09T08:15:15Z",
       "sha256": "afda343724d4492645e57027a90163034f01e8b0c367b42d95d3113b60a95f01",
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "b4b22815d2503d83004b3cc612f7e3f1f3429aa60ba363ead2b909f143c09f7a",
-      "etag": "\"1797685617\"",
-      "last_modified": "Sat, 19 Dec 2026 13:06:57 GMT"
+      "etag": "\"1797716258\"",
+      "last_modified": "Sat, 19 Dec 2026 21:37:38 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "c31060974f093f4d6b0535c1b2cd26dcf249fe784ccba7ca20e552d777d5a32e"
+      "sha256": "a774f39bf078794f1378eef33b6443c2477510acbf8b928c04687d533224d8cf"
     },
     "https://blogs.nvidia.com/feed/": {
       "etag": "\"e3eec9554d43ee1c86de6ecf2eb9b926-gzip\"",
       "last_modified": "Thu, 17 Dec 2026 22:11:16 GMT",
       "failures": 0,
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "sha256": "b0f335ba7e1afbc3ceaa529bdc0cd93bc13fdcf418ee1e2c3fbfd198064a377d",
       "parser_version": 2
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "f8eefae9331568f3cba4715ef49e764ba2f8271c1773432b2ad04844e10697a9"
     },
     "https://siliconangle.com/feed/": {
-      "etag": "\"43fc2ca9c0bbc18e27511aea7a89b924\"",
-      "last_modified": "Sat, 19 Dec 2026 02:47:46 GMT",
+      "ok_at": "2026-12-19T21:41:50Z",
       "failures": 0,
-      "ok_at": "2026-12-19T13:28:14Z",
-      "sha256": "66aa9a935827b9116d18d71eb0efcd795f6cc021d4776b6f1d0595aee25aa87c",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "07e7571024a1bb470572edcab13589859b9a92ed477b7113bb25f4aaece79c23",
+      "etag": "\"1e716b0f4a8a4f86677f0fb7693bd7ae\"",
+      "last_modified": "Sat, 19 Dec 2026 18:10:45 GMT"
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
       "last_modified": "Thu, 24 Sep 2026 16:09:03 GMT",
-      "retry_at": "2026-12-19T14:12:23Z",
+      "retry_at": "2026-12-20T21:41:50Z",
       "failures": 8,
       "ok_at": "2026-09-25T06:15:30Z",
       "sha256": "5bc540c61a29cba5c140f729db0c656d52d41094c41b3832c30ed97cb3880e10",
@@ -885,28 +895,28 @@
     "https://www.geekwire.com/tag/artificial-intelligence/feed/": {
       "etag": "W/\"85e0df61a9e5ee867498eeb0a0e1e040\"",
       "last_modified": "Sun, 22 Nov 2026 16:00:11 GMT",
-      "retry_at": "2026-12-19T14:12:23Z",
+      "retry_at": "2026-12-20T21:41:50Z",
       "failures": 8,
       "ok_at": "2026-11-23T09:19:56Z",
       "sha256": "7857688cad97ac7e2b2c8739091e48a4678e1c74a22a69a1e09e0537d709425a",
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "85dc95283178adce6c60aaa16ded834f16c4694e721445ae2401f4ed4cefa3b3",
-      "etag": "W/\"684e7522ac0bd035097da87c541feb04\""
+      "sha256": "f23d8a809e7c74137fc69be0eba0137a2e94e1ce505672276f5903acb121d2c9",
+      "etag": "W/\"0eba468f0bd7918cd170937752c5989f\""
     },
     "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
       "last_modified": "Sat, 19 Dec 2026 04:19:00 GMT",
       "failures": 0,
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "sha256": "ad7b9382394daa2f5327de3076523685e9b3ce60098006b65bec96930a9b4c31",
       "parser_version": 2
     },
     "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "48940e6022189f5ed89071ae0241132f768cc510a969ed46b375fd17f139bc51"
@@ -915,7 +925,7 @@
       "etag": "\"6599df1dff24c9e30e43272f56f3184b\"",
       "last_modified": "Fri, 18 Dec 2026 19:29:34 GMT",
       "failures": 0,
-      "ok_at": "2026-12-19T13:28:14Z",
+      "ok_at": "2026-12-19T21:41:50Z",
       "sha256": "0c53ec2f0fcf3fcdbee41ee37bd7dd294bef16d2354ed71864f979f861d1207c",
       "parser_version": 2
     }
