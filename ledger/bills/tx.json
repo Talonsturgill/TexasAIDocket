@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "Every AI bill in the session, one record per bill, copied from the Legislature's bill history files on its bulk FTP. Rewritten in full on each reading."
@@ -11,9 +11,9 @@
   "name": "90th Legislature Regular Session"
  },
  "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
- "read_at": "2026-12-18T17:51:09Z",
- "bills_in_session": 2075,
- "files_read_today": 90,
+ "read_at": "2026-12-19T17:16:19Z",
+ "bills_in_session": 2110,
+ "files_read_today": 104,
  "bills": {
   "hb-1139": {
    "number": "HB 1139",
@@ -3794,6 +3794,65 @@
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00500_SB00599/SB%20519.xml",
    "last_update": "12/12/2026 2:00:09 AM",
    "fetched_at": "2026-12-13T04:50:41Z"
+  },
+  "sb-594": {
+   "number": "SB 594",
+   "slug": "sb-594",
+   "type": "Senate Bill",
+   "chamber": "Senate",
+   "caption": "Relating to the legal status of artificial intelligence systems and to civil liability for harm caused by artificial intelligence systems.",
+   "status": "Filed",
+   "status_date": "2026-12-18",
+   "last_action": {
+    "date": "2026-12-18",
+    "action": "Filed",
+    "comment": "",
+    "chamber": "Senate",
+    "code": "S001"
+   },
+   "authors": [
+    {
+     "name": "Paxton"
+    }
+   ],
+   "coauthors": [],
+   "sponsors": [],
+   "cosponsors": [],
+   "committee": "",
+   "committees": [],
+   "history": [
+    {
+     "date": "2026-12-18",
+     "action": "Received by the Secretary of the Senate",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S000"
+    },
+    {
+     "date": "2026-12-18",
+     "action": "Filed",
+     "comment": "",
+     "chamber": "Senate",
+     "code": "S001"
+    }
+   ],
+   "hearings": [],
+   "subjects": [
+    "Artificial Intelligence (IQ7C5)",
+    "Business & Commerce--General (I0050)",
+    "Civil Remedies & Liabilities (I0065)"
+   ],
+   "classification": {
+    "ai": true,
+    "tier": "core",
+    "reasons": [
+     "artificial intelligence"
+    ]
+   },
+   "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB594",
+   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00500_SB00599/SB%20594.xml",
+   "last_update": "12/19/2026 2:00:10 AM",
+   "fetched_at": "2026-12-19T17:16:19Z"
   }
  }
 }
