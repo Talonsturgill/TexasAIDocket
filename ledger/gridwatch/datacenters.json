@@ -1,8 +1,8 @@
 {
  "_spec": 1,
- "read": "2026-12-20",
+ "read": "2026-12-21",
  "source": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
- "digest": "4e790379c3989adb",
+ "digest": "ff1cc21414bd0f4b",
  "facilities": [
   {
    "name": "NADC",
@@ -2578,6 +2578,22 @@
    ]
   },
   {
+   "name": "DFW 37 & DFW 40",
+   "effective": "2026-11-18",
+   "owners": [
+    "Digital Garland Campbell, L.P.",
+    "Digital Garland 2B, L.P."
+   ],
+   "occupants": [
+    "LinkedIn Corporation"
+   ],
+   "operators": [
+    "Digital Realty Trust, L.P.",
+    "DLR, LLC",
+    "Digital Rover Manager, LLC"
+   ]
+  },
+  {
    "name": "East Prairie Ridge 1",
    "effective": "2026-11-19",
    "owners": [
@@ -2894,6 +2910,71 @@
    ],
    "operators": [
     "Exorcise Athena, LLC"
+   ]
+  },
+  {
+   "name": "Project Crosby",
+   "effective": "2026-12-11",
+   "owners": [
+    "Project Crosby LLC"
+   ],
+   "occupants": [
+    "The Constant Company, LLC"
+   ],
+   "operators": [
+    "The Constant Company, LLC"
+   ]
+  },
+  {
+   "name": "Project Sandpiper",
+   "effective": "2026-12-11",
+   "owners": [
+    "Project Sandpiper LLC"
+   ],
+   "occupants": [
+    "The Constant Company, LLC"
+   ],
+   "operators": [
+    "The Constant Company, LLC"
+   ]
+  },
+  {
+   "name": "Poolside Data Center, Pecos County III",
+   "effective": "2026-12-15",
+   "owners": [
+    "Poolside LF Phase 3 DC OPS LLC"
+   ],
+   "occupants": [
+    "Poolside LF Phase 3 DC OPS LLC"
+   ],
+   "operators": [
+    "Poolside LF Phase 3 DC OPS LLC"
+   ]
+  },
+  {
+   "name": "Poolside Data Center, Pecos County IV",
+   "effective": "2026-12-15",
+   "owners": [
+    "Poolside LF Phase 4 DC OPS LLC"
+   ],
+   "occupants": [
+    "Poolside LF Phase 4 DC OPS LLC"
+   ],
+   "operators": [
+    "Poolside LF Phase 4 DC OPS LLC"
+   ]
+  },
+  {
+   "name": "Poolside Data Center, Pecos County V",
+   "effective": "2026-12-15",
+   "owners": [
+    "Poolside LF Phase 5 DC OPS LLC"
+   ],
+   "occupants": [
+    "Poolside LF Phase 5 DC OPS LLC"
+   ],
+   "operators": [
+    "Poolside LF Phase 5 DC OPS LLC"
    ]
   }
  ]
