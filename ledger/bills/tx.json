@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 1,
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
   "writer": "scripts/bills/tlo_collect.py",
   "note": "Every AI bill in the session, one record per bill, copied from the Legislature's bill history files on its bulk FTP. Rewritten in full on each reading."
@@ -11,9 +11,9 @@
   "name": "90th Legislature Regular Session"
  },
  "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
- "read_at": "2026-12-21T21:16:47Z",
- "bills_in_session": 2136,
- "files_read_today": 33,
+ "read_at": "2026-12-22T19:35:51Z",
+ "bills_in_session": 2166,
+ "files_read_today": 76,
  "bills": {
   "hb-1139": {
    "number": "HB 1139",
@@ -483,7 +483,9 @@
    "hearings": [],
    "subjects": [
     "Data Centers (IC4MU)",
-    "Economic & Industrial Development--General (I0214)"
+    "Economic & Industrial Development--General (I0214)",
+    "PUBLIC NOTICE (S0264)",
+    "ATTORNEY GENERAL (V2811)"
    ],
    "classification": {
     "ai": true,
@@ -494,8 +496,8 @@
    },
    "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1272",
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201272.xml",
-   "last_update": "11/21/2026 2:00:07 AM",
-   "fetched_at": "2026-12-01T02:39:21Z"
+   "last_update": "12/22/2026 9:00:08 AM",
+   "fetched_at": "2026-12-22T19:35:51Z"
   },
   "hb-1273": {
    "number": "HB 1273",
@@ -538,6 +540,7 @@
     "County Government--General (I0096)",
     "Data Centers (IC4MU)",
     "Elections--General (I0310)",
+    "Elections--Initiative, Referendum & Recall (I0300)",
     "Political Subdivisions (I0588)",
     "State Agencies, Boards & Commissions (I0749)",
     "Utilities--Electric (I0831)",
@@ -557,8 +560,8 @@
    },
    "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=HB1273",
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/house_bills/HB01200_HB01299/HB%201273.xml",
-   "last_update": "11/21/2026 2:00:07 AM",
-   "fetched_at": "2026-12-01T02:39:21Z"
+   "last_update": "12/22/2026 9:00:08 AM",
+   "fetched_at": "2026-12-22T19:35:51Z"
   },
   "hb-1363": {
    "number": "HB 1363",
@@ -3044,9 +3047,14 @@
    "hearings": [],
    "subjects": [
     "Artificial Intelligence (IQ7C5)",
+    "City Government--General (I0060)",
+    "County Government--General (I0096)",
     "Data Centers (IC4MU)",
     "Elections--General (I0310)",
     "Elections--Initiative, Referendum & Recall (I0300)",
+    "Political Subdivisions (I0588)",
+    "State Agencies, Boards & Commissions (I0749)",
+    "Utilities--Electric (I0831)",
     "PERMITS (S0011)",
     "PUBLIC NOTICE (S0264)",
     "ENVIRONMENTAL QUALITY, TEXAS COMMISSION ON (V0334)",
@@ -3063,8 +3071,8 @@
    },
    "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=90R&Bill=SB296",
    "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/senate_bills/SB00200_SB00299/SB%20296.xml",
-   "last_update": "11/11/2026 2:00:27 AM",
-   "fetched_at": "2026-12-01T02:39:21Z"
+   "last_update": "12/22/2026 9:00:08 AM",
+   "fetched_at": "2026-12-22T19:35:51Z"
   },
   "sb-32": {
    "number": "SB 32",

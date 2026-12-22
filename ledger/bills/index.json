@@ -1,7 +1,7 @@
 {
 "_spec": {
 "version": 1,
-"generated": "2026-12-21",
+"generated": "2026-12-22",
 "source": "ftp://ftp.legis.state.tx.us/bills/90R/billhistory/",
 "writer": "scripts/bills/tlo_collect.py",
 "note": "Every bill history file in the session and its listing line, which is how a file is read again only when it changed. slug is set for the AI bills kept in tx.json."
@@ -3553,7 +3553,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB00900_HB00999/HB 996.xml": {
-"token": "2099 11-20-26  02:00AM",
+"token": "2178 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB00900_HB00999/HB 997.xml": {
@@ -4197,7 +4197,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01100_HB01199/HB 1158.xml": {
-"token": "1930 11-17-26  02:00AM",
+"token": "2104 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01100_HB01199/HB 1159.xml": {
@@ -4309,7 +4309,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01100_HB01199/HB 1186.xml": {
-"token": "1898 11-18-26  02:00AM",
+"token": "2056 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01100_HB01199/HB 1187.xml": {
@@ -4385,7 +4385,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01200_HB01299/HB 1205.xml": {
-"token": "1952 11-18-26  02:00AM",
+"token": "2044 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01200_HB01299/HB 1206.xml": {
@@ -4653,11 +4653,11 @@
 "slug": "hb-1271"
 },
 "bills/90R/billhistory/house_bills/HB01200_HB01299/HB 1272.xml": {
-"token": "1902 11-21-26  02:00AM",
+"token": "2032 12-22-26  09:00AM",
 "slug": "hb-1272"
 },
 "bills/90R/billhistory/house_bills/HB01200_HB01299/HB 1273.xml": {
-"token": "2613 11-21-26  02:00AM",
+"token": "2728 12-22-26  09:00AM",
 "slug": "hb-1273"
 },
 "bills/90R/billhistory/house_bills/HB01200_HB01299/HB 1274.xml": {
@@ -4953,7 +4953,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01300_HB01399/HB 1347.xml": {
-"token": "1943 12-04-26  02:00AM",
+"token": "2013 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01300_HB01399/HB 1348.xml": {
@@ -4961,7 +4961,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01300_HB01399/HB 1349.xml": {
-"token": "1964 12-04-26  02:00AM",
+"token": "2013 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01300_HB01399/HB 1350.xml": {
@@ -5221,7 +5221,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01400_HB01499/HB 1414.xml": {
-"token": "2027 12-09-26  02:00AM",
+"token": "2124 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01400_HB01499/HB 1415.xml": {
@@ -5725,7 +5725,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1551.xml": {
-"token": "2347 12-21-26  09:00AM",
+"token": "2347 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1552.xml": {
@@ -5761,103 +5761,191 @@
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1562.xml": {
-"token": "2004 12-21-26  09:00AM",
+"token": "2004 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1563.xml": {
-"token": "2016 12-21-26  08:00AM",
+"token": "2016 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1564.xml": {
-"token": "2231 12-21-26  10:00AM",
+"token": "2230 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1566.xml": {
-"token": "1901 12-21-26  11:00AM",
+"token": "1900 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1567.xml": {
-"token": "2073 12-21-26  11:00AM",
+"token": "2072 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1568.xml": {
-"token": "2164 12-21-26  11:00AM",
+"token": "2163 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1569.xml": {
-"token": "1982 12-21-26  01:00PM",
+"token": "1982 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1571.xml": {
-"token": "1891 12-21-26  02:00PM",
+"token": "1891 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1572.xml": {
-"token": "2101 12-21-26  12:00PM",
+"token": "2100 12-22-26  01:00PM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1573.xml": {
-"token": "1949 12-21-26  01:00PM",
+"token": "1949 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1574.xml": {
-"token": "1921 12-21-26  01:00PM",
+"token": "1921 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1576.xml": {
-"token": "1986 12-21-26  03:00PM",
+"token": "1986 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1577.xml": {
-"token": "2064 12-21-26  02:00PM",
+"token": "2064 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1578.xml": {
-"token": "1913 12-21-26  01:00PM",
+"token": "1913 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1579.xml": {
-"token": "2048 12-21-26  03:00PM",
+"token": "2048 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1581.xml": {
-"token": "2108 12-21-26  03:00PM",
+"token": "2108 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1582.xml": {
-"token": "1922 12-21-26  02:00PM",
+"token": "1922 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1583.xml": {
-"token": "1831 12-21-26  02:00PM",
+"token": "1831 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1584.xml": {
-"token": "1984 12-21-26  01:00PM",
+"token": "1984 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1586.xml": {
-"token": "2073 12-21-26  03:00PM",
+"token": "2073 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1587.xml": {
-"token": "1953 12-21-26  02:00PM",
+"token": "1953 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1588.xml": {
-"token": "1840 12-21-26  12:00PM",
+"token": "1839 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1589.xml": {
-"token": "2040 12-21-26  01:00PM",
+"token": "2040 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1591.xml": {
-"token": "1955 12-21-26  02:00PM",
+"token": "1955 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1592.xml": {
-"token": "2158 12-21-26  02:00PM",
+"token": "2158 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1593.xml": {
+"token": "1945 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1594.xml": {
+"token": "2152 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1596.xml": {
+"token": "2255 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1597.xml": {
+"token": "2041 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1598.xml": {
+"token": "2158 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01500_HB01599/HB 1599.xml": {
+"token": "2011 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1601.xml": {
+"token": "2205 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1602.xml": {
+"token": "1910 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1603.xml": {
+"token": "2258 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1604.xml": {
+"token": "2145 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1605.xml": {
+"token": "1961 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1606.xml": {
+"token": "1875 12-22-26  10:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1607.xml": {
+"token": "2305 12-22-26  10:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1608.xml": {
+"token": "2085 12-22-26  11:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1609.xml": {
+"token": "2047 12-22-26  11:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1610.xml": {
+"token": "2190 12-22-26  10:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1611.xml": {
+"token": "2024 12-22-26  10:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1612.xml": {
+"token": "1913 12-22-26  11:00AM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1613.xml": {
+"token": "2024 12-22-26  12:00PM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1614.xml": {
+"token": "1855 12-22-26  01:00PM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1615.xml": {
+"token": "1955 12-22-26  01:00PM",
+"slug": null
+},
+"bills/90R/billhistory/house_bills/HB01600_HB01699/HB 1616.xml": {
+"token": "2067 12-22-26  01:00PM",
 "slug": null
 },
 "bills/90R/billhistory/house_joint_resolutions/HJR00001_HJR00099/HJR 21.xml": {
@@ -6149,7 +6237,7 @@
 "slug": null
 },
 "bills/90R/billhistory/house_joint_resolutions/HJR00001_HJR00099/HJR 93.xml": {
-"token": "2226 12-21-26  03:00PM",
+"token": "2257 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00001_SB00099/SB 31.xml": {
@@ -6709,7 +6797,7 @@
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00100_SB00199/SB 170.xml": {
-"token": "2235 11-10-26  02:00AM",
+"token": "2337 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00100_SB00199/SB 171.xml": {
@@ -7213,7 +7301,7 @@
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00200_SB00299/SB 296.xml": {
-"token": "2587 11-11-26  02:00AM",
+"token": "2897 12-22-26  09:00AM",
 "slug": "sb-296"
 },
 "bills/90R/billhistory/senate_bills/SB00200_SB00299/SB 297.xml": {
@@ -7457,7 +7545,7 @@
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00300_SB00399/SB 357.xml": {
-"token": "2173 11-17-26  02:00AM",
+"token": "2285 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00300_SB00399/SB 358.xml": {
@@ -7729,7 +7817,7 @@
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00400_SB00499/SB 425.xml": {
-"token": "2015 11-20-26  02:00AM",
+"token": "2102 12-22-26  09:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00400_SB00499/SB 426.xml": {
@@ -8469,27 +8557,59 @@
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 610.xml": {
-"token": "2106 12-21-26  10:00AM",
+"token": "2105 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 611.xml": {
-"token": "2568 12-21-26  10:00AM",
+"token": "2567 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 612.xml": {
-"token": "2438 12-21-26  11:00AM",
+"token": "2437 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 613.xml": {
-"token": "2139 12-21-26  10:00AM",
+"token": "2138 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 614.xml": {
-"token": "2203 12-21-26  10:00AM",
+"token": "2202 12-22-26  02:00AM",
 "slug": null
 },
 "bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 615.xml": {
-"token": "2141 12-21-26  10:00AM",
+"token": "2140 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 616.xml": {
+"token": "2038 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 617.xml": {
+"token": "2323 12-22-26  02:00AM",
+"slug": null
+},
+"bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 618.xml": {
+"token": "1785 12-22-26  01:00PM",
+"slug": null
+},
+"bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 619.xml": {
+"token": "2519 12-22-26  01:00PM",
+"slug": null
+},
+"bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 620.xml": {
+"token": "1644 12-22-26  01:00PM",
+"slug": null
+},
+"bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 621.xml": {
+"token": "1766 12-22-26  01:00PM",
+"slug": null
+},
+"bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 622.xml": {
+"token": "1718 12-22-26  12:00PM",
+"slug": null
+},
+"bills/90R/billhistory/senate_bills/SB00600_SB00699/SB 623.xml": {
+"token": "1678 12-22-26  01:00PM",
 "slug": null
 },
 "bills/90R/billhistory/senate_joint_resolutions/SJR00001_SJR00099/SJR 10.xml": {
