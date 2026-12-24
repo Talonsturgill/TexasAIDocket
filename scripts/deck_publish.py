@@ -310,7 +310,10 @@ def manifests(edition: str, deck: dict, jpgs: list[Path], s: dict, reel: Path | 
     if reel:
         text, opts = with_credit(sky, credit), {}
         if len(text) > 300:
-            text, opts = sky, {"bluesky_alt_text": "The deck as a Reel. " + " ".join(credit)}
+            # Bluesky alt text carries no link or domain (the helper refuses one, December 24th, 2026),
+            # so the credit there keeps its names and licence and drops the addresses.
+            bare = [re.sub(r",?\s*\S+\.(?:com|org|net)\S*", "", c).strip() for c in credit]
+            text, opts = sky, {"bluesky_alt_text": "The deck as a Reel. " + " ".join(b for b in bare if b)}
         out["bluesky"] = base("bluesky", "video", media(reel / "deck_reel.mp4"), text, opts)
     else:
         out["bluesky"] = base("bluesky", "photos", slides[:1], sky)
