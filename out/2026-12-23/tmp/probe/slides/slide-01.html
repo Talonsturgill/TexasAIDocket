@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:900px">Probe of the chassis models</h1>
+<p class="dek" id="dek" data-follow="24">A test frame only.</p>
+<script>window.FIG = {"smartphones": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Probe", counter: "01 / 09", src: "c1", fit: { min: 60, max: 80, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.01, far: 50 });
+  TXT.frame(R, { fov: 30, from: [0.55, 0.5, 0.75], look: [0, 0.2, 0] });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 2, d: 2 }), { h: 1.6, radius: 0.4 }));
+  TXT.deckRig(R, CH.rigSpec(W, 1.2, 2048), CH.rigOpts([0, 0.2, 0], { distance: 4, shadowFar: 10 }));
+  const scope = K.make('microscope', { phone: true }); TXT.add(R, scope); TXT.contact(R, scope);
+  const p2 = K.make('smartphone', { seed: 9 }); p2.position.set(0.17, 0, 0.12); p2.rotation.y = 0.4; TXT.add(R, p2);
+  const box = K.make('slide_box', { slots: 25, filled: 12 }); box.position.set(-0.2, 0, 0.12); TXT.add(R, box);
+  const shot = await TXT.snapshot(R, { stage: false });
+  const cx = CH.develop(shot, gl);
+  CH.dress(cx);
+  TXDECK.finish(cx);
+})();
+</script></body></html>

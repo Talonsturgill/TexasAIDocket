@@ -11,7 +11,7 @@
   "claims": "done: claims.json 72 clean",
   "instrument": "done: out/2026-12-23/discoverability.md (pagechecks advisory, D1 unknown)",
   "selection": "done: tx-2026-0429, out/2026-12-23/selection.md",
-  "directors": "pending",
+  "directors": "done: slide-under-the-lens base, grafts; storyboard.md",
   "copy": "pending",
   "chassis": "pending",
   "art": "pending",
@@ -27,6 +27,7 @@
  },
  "notes": [
   "Dec 18 to 22 runs left no branch and no run record on main; last shipped deck 2026-12-17",
-  "social preflight ok: FB pin 113073681274871, LI pin 78748279, state branch init ok"
+  "social preflight ok: FB pin 113073681274871, LI pin 78748279, state branch init ok",
+  "social feedback: add_repo ok, read_social_feedback returned [] (unavailable)"
  ]
 }

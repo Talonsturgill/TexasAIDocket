@@ -1,0 +1,138 @@
+{
+  "lens": "the-slide-under-the-lens",
+  "tone": "explainer",
+  "tone_reason": "The story is a mechanism a reader can see: a phone photographs a stained smear, software boxes each lymphocyte and sorts it small or intermediate-to-large, and the share decides the call. Explainer's clear cerulean morning, near white key and indigo fill is also the light of a microscope field (bright, cool, honest), so the stain's violet and eosin pink read as vivid colour rather than grey. The last six decks were win, watch, wonder, explainer, watch, wonder, so wonder twice in three would be a rut and watch is barred. People is the runner-up, and it is carried inside the deck by a person on frames 1, 4 and 9 rather than as the tone.",
+  "concept": "Zoom from a vet's bench into one smartphone photo of a dog's lymph node, show the cells the AI sizes, then zoom back out to the dog it is for.",
+  "visual_argument": "The evidence is a size, so the deck is a zoom. A 75 by 25 mm glass slide is the one object that recurs, and the camera travels down a scale ladder (bench, slide, field, cell) to the frame where a reader sees with their own eyes what the model measures: small lymphocytes beside intermediate-to-large ones, each boxed. Then it climbs back up through the counts (images, dogs, scores) to the caveat and the dog. Every drawn count is read from figures.json, and every size relation between cells is drawn to illustrate and labelled once.",
+  "accent": {
+    "name": "dusk_gold #E0956A",
+    "meaning": "an intermediate-to-large lymphocyte, the cell whose share the AI measures",
+    "frames": [1, 3, 4, 7],
+    "why": "Gold sits opposite the stain's violet on the wheel, so a flagged large cell pops at 432 px against a field of purple nuclei and pink cytoplasm. It is never the flag red and never A&M maroon. It appears only on the cell, its box or its pill, never on a dog, a bar or a map."
+  },
+  "palette": "The material world of the slide and the Brazos County clinic: Wright-Giemsa violet nuclei (#5B3A8E family), eosin rose cytoplasm, the pale aqua of edge-lit soda glass, frosted slide-end white, brushed microscope enamel in cool ivory, stainless exam steel, and Brazos bottomland clay (brand rust #8C5A3C, dust #C9B393) as the warm ground under cool light on the map and the close. Shadows lean indigo per LOOK V2, never black.",
+  "continuity_devices": [
+    "MOTIF_EVOLUTION: the glass slide recurs on every frame and changes state with the argument. In the clip on frame 1, held smeared on 2, its field enlarged on 3, under a counter on 4, multiplied as image plates on 5, filed by dog on 6, carrying the scores on its frosted end on 7, absent beyond Brazos on 8, back in the clip beside the dog on 9.",
+    "CAMERA_MOVE: one continuous scale ladder, bench (about 1 m) to slide (about 8 cm) to field (a phone frame) to the cell, then back out through counts to the room. The reader always knows how close they are.",
+    "VALUE_ARC: the deck opens in a cool lab morning, turns most vivid in the stained field on frames 3 and 4, and warms toward Brazos clay and late light on the close."
+  ],
+  "beats": [
+    {
+      "n": 1,
+      "beat": "Cover. A phone clipped to a microscope eyepiece, its screen lit with a purple field of cells, a gloved hand on the focus knob. A second phone lies face up on the bench.",
+      "feel": "Curiosity. An everyday object in a serious place.",
+      "know": "Texas A&M trained an AI on smartphone photos of dog lymph node slides, taken through a microscope.",
+      "figure": "smartphones",
+      "claim_ids": ["c1", "c11"],
+      "picture_idea": "txthree studio sweep in explainer tone. A low three quarter camera at bench height, 50 mm feel. The microscope head and phone fill two thirds of the frame and bleed right and bottom. The phone screen is the brightest thing on the frame, showing cells with two or three large ones ringed in gold. The second phone on the bench makes the count of 2 honest without a label. The hand belongs to a full person whose shoulder and face lean in softly out of focus at the left edge. The head is never cut at the neck. Type seats in the calm cerulean sweep top left.",
+      "medium": "txthree",
+      "kit_models": ["person (role worker, pose read, hands, handDetail, gloves via shirt and skin colours)", "NEW KIT MODEL microscope: 0.24 w x 0.40 h x 0.30 d m, cast base, C arm, mechanical stage 0.14 x 0.14 m with slide clip, four objective nosepiece, binocular head, 23 mm eyepieces, coaxial coarse and fine knobs, LED condenser", "NEW KIT MODEL smartphone: 0.0715 x 0.147 x 0.008 m, rounded glass slab, camera island, lit screen texture", "NEW KIT MODEL eyepiece_adapter: a spring clamp 0.09 m that grips the phone over a 23 mm eyepiece", "NEW KIT MODEL glass_slide: 0.075 x 0.025 x 0.001 m soda glass, frosted 0.02 m end, optional smear", "desk"]
+    },
+    {
+      "n": 2,
+      "beat": "The sample. A glass slide pinched between thumb and finger, its feathered violet smear catching the light.",
+      "feel": "Smallness. The whole question lives on a strip of glass.",
+      "know": "The images came from aspirates of dog lymph nodes, stained and spread on slides.",
+      "figure": null,
+      "claim_ids": ["c11", "c1"],
+      "picture_idea": "txthree macro at about 30 cm, shallow depth of field, the slide raked across the frame corner to corner and bleeding left and right, so its true 75 mm length is set by the fingers holding it. Edge-lit glass with a cyan rim, the frosted end blank, the smear a feathered violet tongue. Background is the soft blue sweep. Type sits in the quiet lower third under the slide.",
+      "medium": "txthree",
+      "kit_models": ["person (hands only by a deliberate close crop at the wrist, handDetail full)", "NEW KIT MODEL glass_slide (smear on)", "TXT.studio"]
+    },
+    {
+      "n": 3,
+      "beat": "What the AI sees. One phone photo's field as a material relief: 38 stained cells domed on glass, each inside a raised box, the intermediate-to-large ones ringed in gold.",
+      "feel": "Oh, that is what it is doing.",
+      "know": "The tool finds every lymphocyte and sorts it by size, then measures the share of each size.",
+      "figure": "cells_per_image",
+      "claim_ids": ["c4", "c12", "c10"],
+      "picture_idea": "TXBENCH.relief in plan, which is honest because a smear is flat in life. Exactly cells_per_image cells, read in code. Each cell is a nucleus dome (violet, high specular) inside a lower cytoplasm cushion (rose, matte). A few red cells sit as shallow biconcave discs in pale salmon for scale. The YOLO boxes are thin raised rails a fraction of the nucleus height that cast hairline shadows. Large cells carry the gold rail and a gold accent pill reading the class name in the paper's own words. The field is cropped by all four edges as the phone frame would be. The size relation is drawn to illustrate, and this is the one frame that prints that phrase. The headline sits in a deliberately sparse lane of plasma (pale lilac glass) the field leaves on one side.",
+      "medium": "txbench",
+      "kit_models": ["TXBENCH.relief with height fn (nucleus domes, cytoplasm cushions, box rails), albedo fn (violet, rose, salmon, glass, gold), specular fn (wet nucleus high, glass medium, cytoplasm low)", "TXLOOK.sky2d", "TXLOOK.reliefLight()"]
+    },
+    {
+      "n": 4,
+      "beat": "By hand, or by image. A pathologist at the microscope clicks a tally counter. Beside her the phone holds a field crowded with far more cells than she can count in a sitting.",
+      "feel": "Respect for the hand count, and the weight of it.",
+      "know": "In uncertain cases a pathologist may count a few hundred cells by hand. The university says AI could read images holding thousands.",
+      "figure": null,
+      "claim_ids": ["c5"],
+      "picture_idea": "txthree TXT.interior, a lit pathology bench at eye height, window left. The person seated full figure from the waist up, head and face in frame, eye to the binocular head, thumb on a chrome tally counter, the counter large in the foreground and bleeding bottom. The phone on its stand is angled toward the camera, its screen a dense field with gold large cells visible. Two things at two scales, a human pace and a machine pace, no numeral drawn. Type seats on the pale wall above the window line.",
+      "medium": "txthree",
+      "kit_models": ["person (role worker, pose sit_read, headPitch down)", "office_chair", "desk", "NEW KIT MODEL microscope", "NEW KIT MODEL smartphone", "NEW KIT MODEL tally_counter: a 0.05 x 0.06 x 0.03 m chrome hand counter with a ring, plunger and four drum digits left blank", "classroom_window (as the lab window)", "TXT.interior"]
+    },
+    {
+      "n": 5,
+      "beat": "The dataset, measured. 680 thin glass image plates stacked into one column beside the two phones that took them.",
+      "feel": "Scale you can feel in your hand.",
+      "know": "The team annotated 25,761 intact cells across 680 images from 2 smartphones.",
+      "figure": "images",
+      "claim_ids": ["c10", "c11"],
+      "picture_idea": "txthree, a low perspective camera in the explainer studio. One column, one subject: images plates at one stated thickness, the height computed in code from images times plate thickness, so the column is a measured length rather than a pile of tiles. It stands taller than the two phones (smartphones, read in code) lying at its foot, and a hand resting on the bench beside it sets the scale. The top plate is lit and shows one field of violet cells. A slim engraved scale on the column's side reads only the images count. cells_annotated is printed as a pill on the column. The dek says each plate is one image. The column bleeds the top edge.",
+      "medium": "txthree",
+      "kit_models": ["NEW KIT MODEL image_plate: a 0.0715 x 0.147 x 0.002 m glass plate with a printed field (instanced images times)", "NEW KIT MODEL smartphone", "person (hand and forearm on the bench)", "TXT.studio", "TXT.contact"]
+    },
+    {
+      "n": 6,
+      "beat": "The dogs. Two slide folders open side by side, one filled with 11 slides and one with 34, each slide's frosted end blank.",
+      "feel": "These were real animals, counted.",
+      "know": "The aspirates came from 11 dogs without lymphoma and 34 with intermediate-to-large B-cell lymphoma.",
+      "figure": "dogs_lymphoma",
+      "claim_ids": ["c11"],
+      "picture_idea": "TXBENCH.relief in plan, honest because a slide folder lies flat in life. Two kraft cardboard folders with embossed slots. One holds dogs_non_lymphoma slides and the other dogs_lymphoma slides, both read in code, every slide a raised glass strip with a violet smear and its own cast shadow. Two scales are never mixed: one slide stands for one dog's aspirate in both folders. The folders fill the frame and bleed bottom and right. Each folder carries a pill with its number and the paper's own label. The summed total is never printed. No accent here, because the accent means a cell.",
+      "medium": "txbench",
+      "kit_models": ["TXBENCH.relief (kraft board, glass, violet smear, embossed slots)", "TXLOOK.sky2d", "TXLOOK.reliefLight()"]
+    },
+    {
+      "n": 7,
+      "beat": "Right at the dog, imperfect at the cell. A slide on the microscope stage whose frosted end carries two machined bars, the cell scores, while a field on the phone shows a few boxes that missed.",
+      "feel": "Fair. It got every sample right and still misread some cells.",
+      "know": "On the independent test set the system called every aspirate correctly as lymphoma or not, with cell-level mAP50 of 89.33 percent and F1 of 86.02 percent.",
+      "figure": "f1_pct",
+      "claim_ids": ["c2", "c3", "c13", "c14"],
+      "picture_idea": "txthree studio, an orthographic raking three quarter so the bars measure true. Two satin aluminium bars on a full-length rail, their lengths map50_pct and f1_pct of the rail, both read in code, one hue at one intensity, never a dial and never a red zone. The phone beside shows a field where most boxes sit right and two or three are open rings in gold that missed. One cleared verdict is a raised check pill on the slide label. The slide bleeds left and the phone bleeds right.",
+      "medium": "txthree",
+      "kit_models": ["NEW KIT MODEL glass_slide", "NEW KIT MODEL microscope (stage and clip only, close crop)", "NEW KIT MODEL smartphone", "TXT.roundedBox (the bars and rail)", "TXT.studio"]
+    },
+    {
+      "n": 8,
+      "beat": "The counter-image. Texas as a low clay relief, Brazos County raised and lit, College Station marked. The test so far stands on one place.",
+      "feel": "A sober turn. Promising is not proven.",
+      "know": "Dr. Candice Chu says the study does not show the system can diagnose every form of lymphoma. It needs testing on samples from multiple institutions and a broader range of diseases first.",
+      "figure": null,
+      "claim_ids": ["c6", "c7", "c15", "c9"],
+      "picture_idea": "TXBENCH.relief map from the committed assets/geo/tx-counties.topo.json and never an invented boundary. Brazos County is raised highest in violet glaze and carries one glass slide laid flat on it at map scale, an impossible size that is labelled as a marker. Every other county is low Brazos clay with a fine cavity line at each boundary. College Station is placed from the gazetteer. No other institution is drawn, because the claims name none. Chu's line sits in the open West Texas plain the map leaves, a quoted fragment in a verbatim slot.",
+      "medium": "txbench",
+      "kit_models": ["TXBENCH.relief (clay, glaze, glass)", "TXGeo.counties", "TXGeo.place", "TXLOOK.sky2d"]
+    },
+    {
+      "n": 9,
+      "beat": "Close. A dog on a stainless exam table, an owner's hand on its back, a vet behind with the phone microscope. The consequence is a faster read that is not ready for the clinic yet.",
+      "feel": "Why anyone should care, and patience.",
+      "know": "The paper ran in Veterinary Pathology online August 30th. The authors call for prospective validation built into the clinical workflow, including outside sites.",
+      "figure": "days_paper_to_story",
+      "claim_ids": ["c8", "c15", "c7"],
+      "picture_idea": "txthree TXT.interior, an exam room with a warm late-light window, the camera at the dog's eye height. The dog fills half the frame and bleeds left. The owner is a full person, head in frame, standing behind with a hand on the dog. The vet at the counter behind has the microscope and phone in soft focus, the slide in the clip, the motif home. Brazos clay and warm wood against the cool cerulean wall. The type and source line sit on the calm wall above the window line.",
+      "medium": "txthree",
+      "kit_models": ["person x2 (resident owner, pose stand, hand on dog; worker vet, pose read)", "NEW KIT MODEL dog: a medium retriever, 0.57 m at the shoulder, 0.95 m long, one smooth body from K.sdfMesh as cattle is built, short coat, ears, tail, seated or standing pose", "NEW KIT MODEL exam_table: stainless top 1.2 x 0.6 m at 0.9 m on a pedestal", "NEW KIT MODEL microscope", "NEW KIT MODEL smartphone", "classroom_window", "TXT.interior"]
+    }
+  ],
+  "the_one_image": "Frame 3. One phone photo's field as a lit relief. Exactly 38 violet nuclei domed in rose cytoplasm on pale aqua glass, each inside a thin raised box rail that casts a hairline shadow, the intermediate-to-large ones ringed in gold. A reader sees in one look that some cells are plainly bigger than others, and that counting that difference is the whole AI.",
+  "hardest_frame": 3,
+  "hardest_frame_why": "It is the evidence and has to carry the size distinction with no caption. The relief bench draws plan only under the chassis key, so the cells must read as round wet forms through form shading and cavity alone. The stain colours must stay vivid and off the grey middle against a pale glass carrier. Exactly cells_per_image cells must fill the frame without becoming the Dec 16 tray of tiny repeated tiles, so they are drawn large and cropped by all four edges. The size relation is illustrative with no micrometre numeral available, so it carries the deck's one 'drawn to illustrate'. If the audition cannot make a nucleus read as a dome at 432 px, the fallback is the same field in txthree as instanced lit spheres under an orthographic raking camera.",
+  "distinct_from_recent": {
+    "dec_15_kodiak": "Every person keeps a head in frame (frames 1, 4, 9). The one deliberate hand crop is frame 2, a macro where the hand is the scale, not the hero.",
+    "dec_16_flock": "No tray of tiny repeated tiles. Counts are drawn as one measured column (5), two folders of slides large enough to cast shadows (6), and one cropped field of large cells (3). No empty top band, because type sits in quiet the picture composes (sweep, wall, the West Texas plain).",
+    "dec_17_txdmv": "Every figure a dek names is drawn in that frame's code (38 cells, 680 plates, 2 phones, 11 and 34 slides, two bars). No aerial stripes. The lower thirds are filled by the slide, the counter, the folders and the dog.",
+    "recent_subjects": "Not a drone or aerial A&M survey, not a helicopter, and not a radiology clinic with gold beads on scans. The gold here rings a cell in a stained field, not a mark on a scan. Any echo of the Nov 25 frame is avoided by never drawing a scan, a monitor or a lightbox."
+  },
+  "risks": [
+    "The new kit models (microscope, smartphone, dog, exam table) are the build's biggest cost. A boxy microscope or a blob dog will read as primitives. The microscope must be built with lathe knobs and rounded castings, and the dog through K.sdfMesh like cattle. If the dog fails its audition, the close falls back to the owner's hands and a leash on the exam table, with the dog's head only, still in frame.",
+    "Cell sizes are not in the claims. Any micrometre scale bar or size numeral would break numeral_lint, so sizes stay relative and labelled once. A critic may ask for a scale bar and must be refused.",
+    "The plan-view relief locks camera and key on frames 3, 6 and 8. If a critic wants a raked view of the cell field, frame 3 moves to txthree ortho rather than fighting the bench.",
+    "The stain colours risk a monochrome purple deck. The cerulean sweep, Brazos clay on frames 8 and 9 and gold on four frames must keep vivid share up and frames distinct.",
+    "Frame 7 shows misread cells as open rings. The number of misses drawn is illustrative and must not read as a count. The dek has to say so in its own words without a second 'drawn to illustrate'.",
+    "Frame 8's single slide on Brazos County could be read as 'all samples came from one place', which no claim states outright. The copy should say where the study was done (c9) and what testing it still needs (c7), and never say the samples came from one clinic.",
+    "Frame 6 must never print the summed dogs total, per the c11 note and the rejected list."
+  ]
+}

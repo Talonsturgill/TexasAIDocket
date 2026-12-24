@@ -1,0 +1,134 @@
+{
+  "lens": "the-count",
+  "tone": "explainer",
+  "tone_reason": "This story is a measurement. The machine reads the share of small against intermediate-to-large lymphocytes, the people measured how far it can be trusted, and the clearest result (every test aspirate called right while single cells slipped) only makes sense once a reader has seen how a proportion survives a few wrong cells. Explainer's clear bright morning (v2explainer, cerulean over ice blue, a clean near white key, indigo fill) is lab light, and glass, stain and steel read best under it. The last six decks ran win, watch, wonder, explainer, watch, wonder, so explainer is three decks back and never two in a row. People was considered and set aside, because the only people the claims name are a pathologist counting by hand and Dr. Chu. Their beats are carried inside this explainer as a person at the bench and the close.",
+  "concept": "A pathologist counts a few hundred cells by hand. This model learned from 25,761, and the deck builds every one of those counts as a physical thing you could put your hand on.",
+  "visual_argument": "Every count in the study is built as an object at true scale, and the deck climbs a ladder of scale to get there. It starts at the microscope, drops to the stained cell where the measurement happens, then climbs to the stack, the drawer and the wall of collars. It ends on the limit, which is the empty slots where outside samples would go. The glass microscope slide (75 by 25 mm) recurs as the deck's ruler. Inside the microscopic frames the dog's own red blood cell is the ruler, so nothing small is drawn without something a reader can size it by.",
+  "accent": {
+    "name": "dusk_gold #E0956A",
+    "meaning": "an intermediate-to-large lymphocyte",
+    "frames": [1, 3, 5, 8],
+    "why_this_hex": "The Romanowsky stain that colours these smears is azure violet, methylene blue and eosin pink, so a warm gold is the one hue that can't be mistaken for stain. Flag red and every signal colour are excluded."
+  },
+  "palette": "The stain is the story's own ground. Azure violet nuclei, pale methylene blue cytoplasm, eosin pink red cells and clear borosilicate glass, set on explainer's cerulean, ice blue and indigo, with brushed steel and white lab laminate for the instruments. No A&M maroon, no Texas kitsch. Brazos County is carried by the footer coordinates and the copy.",
+  "continuity_devices": [
+    "Motif evolution. The 75 by 25 mm glass slide is on every frame and changes state with the argument. It sits under the objective (1), beside the hand counter (2), becomes the field the relief is cut from (3), lies as a scale against the stack (4), is printed on every card face (5), hangs as a frosted label beside the collars (6), becomes the engraved stage micrometer (7), is the sample in the balance's pan (8), and ends as empty slots in a slide box (9).",
+    "Camera move as a scale ladder. Each frame states its scale in kit metres and the ladder runs instrument (0.4 m), hand (0.2 m), cell (micrometres, red cell as ruler), person and stack (2.6 m), cabinet (1 m), wall (2 m), micrometer (75 mm), tabletop balance (0.5 m), and the room (4 m). The reader zooms in and back out the way a pathologist moves between objective and bench.",
+    "Edge tease from 3 to 4. The stained field on frame 3 runs off its right edge, and frame 4 opens on the same violet as the first sheet on the top of the stack."
+  ],
+  "beats": [
+    {
+      "n": 1,
+      "beat": "Cover. A smartphone clamped to a microscope eyepiece, its screen showing the stained lymph node field with detection boxes on the cells. The second of the study's two phones lies face up on the bench beside the slide.",
+      "feel": "Surprise that something this ordinary was the camera, and curiosity about what the screen is boxing.",
+      "know": "Texas A&M trained an AI on smartphone photos taken through a microscope of dog lymph node samples.",
+      "figure": "smartphones",
+      "claim_ids": ["c1", "c12"],
+      "picture_idea": "A low three quarter close crop in TXT.studio explainer sweep. The microscope's arm, objective and stage take half the frame, bleeding bottom and right. The phone on its eyepiece adapter is lit by its own screen. The screen shows a small Romanowsky field with a few boxes, and the large-cell boxes wear the accent. Two phones are drawn exactly, read from figures.json. The type seats in the bright sweep above the eyepiece.",
+      "medium": "txthree",
+      "kit_models": ["NEW KIT MODEL microscope: binocular compound, 0.25 w x 0.42 h x 0.38 d m, cast stand and arm, quadruple nosepiece with four objectives, mechanical stage with slide clips, condenser, coarse and fine knobs, LED base", "NEW KIT MODEL smartphone: 0.072 x 0.152 x 0.008 m, glass front, rounded frame, camera bump", "NEW KIT MODEL phone_eyepiece_adapter: spring clamp on a 30 mm eyepiece collar", "NEW KIT MODEL glass_slide: 0.075 x 0.025 x 0.001 m borosilicate with frosted label end and a stained smear", "TXT.studio", "TXT.contact", "TXT.roundedBox"]
+    },
+    {
+      "n": 2,
+      "beat": "The way it is done today. A pathologist's hand on a keyed differential cell counter beside the microscope, tallying cell by cell.",
+      "feel": "The patience of it, one key press per cell.",
+      "know": "In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI could read images holding thousands.",
+      "figure": null,
+      "claim_ids": ["c5"],
+      "picture_idea": "A lit lab interior (TXT.interior with a window on the key side). A CLOSE_CROP at bench height shows a forearm in a lab coat sleeve and a hand pressing one key of a brass and cream differential counter, with the microscope base and a slide out of focus behind. The counter's totaliser windows are greeked, so no number is drawn or implied. The person is cropped at the shoulder on purpose, because the face is the kit's open risk. The type sits on the window wall.",
+      "medium": "txthree",
+      "kit_models": ["person (role worker, pose sit_read, hands, handDetail, cropped at the shoulder)", "TXT.interior (floor concrete, window left)", "classroom_window (as the lab window, sky clear)", "NEW KIT MODEL differential_cell_counter: 0.24 x 0.06 x 0.13 m, eight sprung keys with cell legends greeked, a totaliser window, a cast body", "NEW KIT MODEL lab_bench: 1.8 x 0.9 x 0.75 m, white phenolic top, steel frame", "microscope (as frame 1)", "glass_slide"]
+    },
+    {
+      "n": 3,
+      "beat": "What the machine actually measures. A stained field at the size of the cells, where small lymphocytes and intermediate-to-large ones sit side by side with red cells as the ruler.",
+      "feel": "That a reader can see the difference with their own eyes. The big ones are plainly bigger.",
+      "know": "The system works by measuring the share of lymphocytes of different sizes. YOLOv11 finds each cell. An image held 38 annotated cells on average.",
+      "figure": "cells_per_image",
+      "claim_ids": ["c4", "c12", "c10"],
+      "picture_idea": "A plan material relief. A smear is flat in life, so plan is honest here. The field holds exactly cells_per_image lymphocytes as domed reliefs: nucleus raised with chromatin cavity, cytoplasm a lower rim, pale eosin red cells as shallow biconcave discs between them. Large lymphocytes wear a thin accent ring at their base, the accent's one meaning. The red cell is the scale bar, a row of three set in the lower margin with no micrometre number printed. The field bleeds left, right and bottom, and the right edge runs on into frame 4. The dek names the field as drawn at the average of 38 cells and says the small and large split shown is not a measured share.",
+      "medium": "txbench",
+      "kit_models": ["TXBENCH.relief with height = cell domes, albedo = stain (azure violet nucleus, methylene blue cytoplasm, eosin red cell), specular = wet mount glass", "TXLOOK.sky2d", "TXLOOK.reliefLight()"]
+    },
+    {
+      "n": 4,
+      "beat": "The training count, as a height. 25,761 annotated cells stacked as 25,761 sheets of paper, one sheet per cell, beside a person and a single glass slide.",
+      "feel": "Size. The stack stands taller than the person beside it.",
+      "know": "The researchers annotated 25,761 intact cells to teach the model.",
+      "figure": "cells_annotated",
+      "claim_ids": ["c10"],
+      "picture_idea": "FIGURE_SCALE in TXT.studio. A ream_pile with sheets read from figures.json cells_annotated. The code builds the wrapped reams and the torn top block, and its height comes from the kit's own 50 mm per 500. A whole kit person (head in frame, never cropped) stands beside it at true scale and looks up. A single glass slide lies on the top sheet, and that top sheet is printed in the stain violet carried over from frame 3. The camera sits low at three quarters, so the stack and the person fill two thirds of the frame height. The dek says each sheet is one cell the team annotated. No height is printed unless the code computes and publishes it.",
+      "medium": "txthree",
+      "kit_models": ["ream_pile (sheets from figures.json, top torn)", "wrapped_ream", "person (role worker, pose look_up, whole figure, lit from the camera side)", "glass_slide", "TXT.studio", "TXT.contact", "TXT.weather"]
+    },
+    {
+      "n": 5,
+      "beat": "The images, as a drawer you could pull. Each of the 680 smartphone photos is one printed card standing upright in a library card catalog.",
+      "feel": "A library of evidence. Thorough, but finite and hand-sized.",
+      "know": "Those cells were annotated across 680 images taken with 2 smartphones.",
+      "figure": "images",
+      "claim_ids": ["c10", "c11"],
+      "picture_idea": "An axonometric three quarter of a card_catalog that fills the frame, with three drawers pulled to different depths. Exactly images cards in total, divided across the drawers by code. Each card face carries a small violet stain field, and the frontmost pulled card shows its field large with one accent-ringed large cell. The two phones from frame 1 rest on the catalog top. The cabinet is one big object and never a flat tray of tiles, which was the December 16th charge.",
+      "medium": "txthree",
+      "kit_models": ["card_catalog (rows, cols, open, pull, per, fill computed from figures.json images)", "index_card_drawer", "smartphone (as frame 1)", "TXT.studio", "TXT.contact"]
+    },
+    {
+      "n": 6,
+      "beat": "The dogs. 45 collars on two rails of a clinic wall, 11 on one rail and 34 on the other.",
+      "feel": "Warmth. These were somebody's dogs, and the split is lopsided at a glance.",
+      "know": "The images came from aspirates of 11 dogs without lymphoma and 34 dogs with intermediate-to-large B-cell lymphoma.",
+      "figure": "dogs_total",
+      "claim_ids": ["c11"],
+      "picture_idea": "A close raking three quarter, axonometric so the count stays honest, across a pale pegboard wall in a lit clinic interior. Two steel rails, the short one holding dogs_non_lymphoma collars and the long one dogs_lymphoma, each collar a different seeded colour, width and buckle, with a round tag. The rails bleed right and the collars hang large enough that each one reads as a collar at 432 px. A leash hook and a frosted-end slide in a clip at the rail's end tie the frame to the motif. No accent here, because a collar isn't a cell. The dek counts the dogs and never sums aspirates.",
+      "medium": "txthree",
+      "kit_models": ["NEW KIT MODEL dog_collar: nylon band 0.25 to 0.6 m round, 15 to 38 mm wide, side release buckle, D ring, 25 mm round tag, seeded colour and wear", "NEW KIT MODEL pegboard_rail: 1.2 to 2.4 m powder coated steel rail with hooks on a perforated board", "TXT.interior (wall carries the board)", "glass_slide", "TXT.weather"]
+    },
+    {
+      "n": 7,
+      "beat": "How well it reads single cells, measured on the microscope's own ruler. A stage micrometer slide with two engraved tracks cut to the cell-level scores.",
+      "feel": "Precision. Good, and plainly short of the end of the scale.",
+      "know": "At the cell level on the independent test set the model reached an F1 of 86.02% and a mAP50 of 89.33%.",
+      "figure": "f1_pct",
+      "claim_ids": ["c13"],
+      "picture_idea": "A plan material relief of a real lab object. The stage micrometer is a glass slide with a chrome-ringed engraved scale of 100 graduations. Two engraved tracks run along it, filled to f1_pct and map50_pct graduations, both read from figures.json. Each is labelled with its own pill, and the unfilled remainder is plain etched glass. This is a bar, never a dial, with one hue at one intensity and no red zone. Glass, chrome and black anodised mount are the three materials, and the engraving casts real shadows. The slide fills the frame on a diagonal and bleeds both short ends.",
+      "medium": "txbench",
+      "kit_models": ["TXBENCH.relief: height = engraving depth and the chrome ring, albedo = glass, chrome, anodised black, the fill in indigo (not the accent)", "TXLOOK.sky2d", "TXLOOK.reliefLight()"]
+    },
+    {
+      "n": 8,
+      "beat": "Why every aspirate came out right anyway. A pan balance weighs small cells against large ones, and a few misread cells in the wrong pan don't tip it.",
+      "feel": "The click of understanding, and some trust in the result.",
+      "know": "On its independent test set the system called every aspirate correctly as lymphoma or not, even though it misclassified some individual cells. The paper reports near-perfect performance at the aspirate level.",
+      "figure": null,
+      "claim_ids": ["c2", "c3", "c14", "c4"],
+      "picture_idea": "OBJECT_AND_CAPTION in TXT.studio. A brass and white enamel laboratory pan balance at 0.5 m, close and large. One pan holds palm-sized cast resin models of small lymphocytes. The other holds the large ones, ringed in the accent, and the beam is tipped. Two or three resin cells sit in the wrong pans with a hairline crack through their glaze, which marks them as misread, and the beam is still tipped the same way. A glass slide lies on the balance base as the sample. This is the deck's one 'drawn to illustrate'. No counts are drawn as data and no threshold is implied. Resin cells, never gold beads, to stay clear of November 25th.",
+      "medium": "txthree",
+      "kit_models": ["NEW KIT MODEL pan_balance: 0.5 w x 0.35 h x 0.2 d m, cast base, pillar, beam with knife edge, two stainless pans on hangers, pointer over a plain arc with no marked zones", "NEW KIT MODEL resin_cell: 0.05 to 0.11 m disc with domed violet nucleus, glazed, crack option", "glass_slide", "TXT.studio", "TXT.contact", "TXT.roundedBox"]
+    },
+    {
+      "n": 9,
+      "beat": "The close and the limit. One full slide box from this study, and an open box beside it with every slot empty, waiting for samples from somewhere other than College Station.",
+      "feel": "Promise held at arm's length. Honest about what has not been shown yet.",
+      "know": "Dr. Candice Chu says the study does not show the system can diagnose every form of lymphoma. Before clinical use it would need testing on samples from multiple institutions and a wider range of diseases, and the authors call for outside validation.",
+      "figure": null,
+      "claim_ids": ["c6", "c7", "c15", "c8"],
+      "picture_idea": "FULL_BLEED, the lab from frame 2 under the same window at a wider camera. The microscope stands at the back with no phone on it now. In the foreground the full slide box shows frosted label ends. Beside it, nearer the camera, an open slide box with its empty grooved slots catches the window light, and a taped slide mailer sits ready to ship. A person (Dr. Chu's role, turned three quarters away, under a fifth of the frame) stands at the window end. No count is given to the slots and no institutions are named. The type sits in the bright window wall.",
+      "medium": "txthree",
+      "kit_models": ["TXT.interior (as frame 2, wider)", "classroom_window", "person (role worker, pose stand, three quarters away)", "microscope", "NEW KIT MODEL slide_box: 0.2 x 0.04 x 0.22 m grooved polypropylene box with hinged lid", "NEW KIT MODEL slide_mailer: 0.09 x 0.03 x 0.035 m five-slot mailer with tape", "lab_bench", "glass_slide"]
+    }
+  ],
+  "hardest_frame": 3,
+  "hardest_frame_why": "The whole explainer turns on a reader seeing that the large cells are larger, at 432 px, in a material relief. The relief has to read as a stained smear and not as bubbles, a waffle or a pastel chart. The nucleus needs chromatin cavity and the red cells their biconcave dish, and the size difference must survive the plan key. The red cell ruler can't print a micrometre figure the claims don't hold. If it fails, nothing after it explains why a proportion beats a few wrong cells. Audition it beside frame 1 (the cover microscope, which needs a convincing NEW microscope model) and frame 9.",
+  "distinct_from_recent": "December 15th was charged for a cropped mannequin and an empty sky. Here the one whole person (frame 4) is shown head to foot at true scale beside a measured stack, and the other two are deliberately cropped to the hand or turned away. December 16th was charged for 63 tiny tiles on a flat tray in a void. Here every count is one big object filling the frame: a stack, a cabinet with pulled drawers, a wall of individually built collars. December 17th was charged for a figure named in the dek and missing from the render, plus aerial stripes. Here every figure in a dek is geometry read from figures.json, and there is no aerial. The deck is also clear of the November 24th drone survey, the December 11th helicopter and the November 25th radiology clinic, because it has no scans and no gold beads, and the micro frames are reliefs of stained cells.",
+  "the_one_image": "Frame 4. A whole person at true scale looks up at a stack of 25,761 sheets of paper, one per annotated cell, built ream by ream from the figure and standing taller than them, with a single glass slide lying on the violet top sheet.",
+  "risks": [
+    "Nine NEW KIT MODELs (microscope, smartphone, adapter, glass slide, counter, collar, pegboard, balance, slide box and mailer). The microscope carries two frames and the cover. If it comes out as primitives it is the December 15th charge again, so it must be built and auditioned first.",
+    "The sheet-per-cell encoding is a metaphor. A reader may take the stack's height as a fact about the study, so the dek has to say plainly what one sheet stands for, and no height is printed unless code computes it.",
+    "'A few hundred' has no numeral. The hand count frame must draw no tally and no stack that implies a number. If an artist draws one, the frame fails the numbers law.",
+    "Frame 3's small and large split is illustrative. If a judge reads the drawn ratio as the study's measured share, it is a false figure, so the dek must say it.",
+    "Frames 5 and 6 are counts of many identical units. If the cabinet or the wall sits too far back they become the December 16th tiles. Camera close, each unit large, one object filling the frame.",
+    "The balance (frame 8) implies a threshold mechanism the abstract does not spell out. It must stay labelled 'drawn to illustrate' and show no zones, numbers or verdict marks.",
+    "Two plan reliefs (3 and 7) take the chassis key and can't move camera or light. If a critic asks for a raked view, both have to be rebuilt in txthree.",
+    "The accent gold sits near warm studio highlights. It must be measured on the probe against layout_check's Lab window and kept to 3 to 6 frames at under 8 percent of each."
+  ]
+}

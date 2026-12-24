@@ -1,0 +1,37 @@
+{
+  "winner": "neither",
+  "decision": "rewrite",
+  "base_candidate": "out/2026-12-23/captions/the-correction.json",
+  "why": "Both moves, both structures and both closes are legal against the exclusions (place and correction unspent in the last six, Zoom in and Ledger outside the three-run window, neither close is 'point at the record'). Every numeral in both traces to c10, c11, c13 or figures.json. Neither ships as written. A ('the place', Zoom in) is out on length and furniture. By hand count it runs about 1,550 characters against brand.yaml's 900 cap. Three of its lines narrate the deck's camera rather than state a fact: 'Step up to the bench and there are 2 phones.', 'Lean into the eyepiece and the job gets small.', 'That bench is also the limit.' The last of them welds c9's author addresses ('PubMed lists the authors at Texas A&M in College Station') to the limit, which implies a single-site sample that no claim states. Its close, 'Which other institution puts its slides under that phone first?', assumes a second institution is coming. B ('the correction', Ledger) is the better base because its Ledger is honest about the thin record and its close names a real absence, 'The abstract never gives the test set's size.' (c11 note, rejected finding on test set size). Four defects keep it from shipping as is. 'The deck runs from phone to cell and back to that limit.' narrates the deck, the defect cut on September 24th, 26th and 30th and on most runs since. 'The AI could read thousands.' drops c5's attribution and its 'images containing' and turns a general possibility into a claim about this system. 'Before clinical use it needs samples from multiple institutions and outside validation.' turns c7's 'would need' into 'needs' and drops c7's 'broader range of diseases'. The first line, 'A perfect test score isn't a finished cancer test.', is 9 words against the 4 to 7 target. It names no Texas place and is an aphorism that would open any AI accuracy story. It is also the 'X isn't Y' skeleton the November 16th critic refused against November 15th's '86% is not a share of teachers.'",
+  "reasons": [
+    "A fails the length band, roughly 1,550 characters against the 900 cap. caption_check would hard fail it, so it never ran through the gate.",
+    "A's lines 'Step up to the bench', 'Lean into the eyepiece' and 'That bench is also the limit' are the deck's own staging. They are deck narration, not facts.",
+    "A's 'That bench is also the limit' followed by c9's affiliations implies a single-institution sample that c9 doesn't carry.",
+    "A's close 'Which other institution puts its slides under that phone first?' assumes something no claim supports.",
+    "B's 'The deck runs from phone to cell and back to that limit.' narrates the deck.",
+    "B's 'The AI could read thousands.' strips c5's attribution and its object, 'images containing thousands of cells'.",
+    "B's 'it needs samples from multiple institutions and outside validation' changes c7's 'would need' to 'needs' and drops 'a broader range of diseases'.",
+    "B's first line is 9 words, names no place, would open any AI accuracy story with the nouns swapped, and reuses the 'X isn't Y' skeleton refused on November 16th."
+  ],
+  "violations": [
+    {"candidate": "a", "rule": "length band (brand.yaml 300 to 900 characters)", "line": "whole caption, about 1,550 characters by hand count"},
+    {"candidate": "a", "rule": "line narrating the deck", "line": "Step up to the bench and there are 2 phones."},
+    {"candidate": "a", "rule": "line narrating the deck", "line": "Lean into the eyepiece and the job gets small."},
+    {"candidate": "a", "rule": "claim weld (c9 affiliations presented as the study's limit)", "line": "That bench is also the limit. PubMed lists the authors at Texas A&M in College Station."},
+    {"candidate": "a", "rule": "close assumes what no claim supports", "line": "Which other institution puts its slides under that phone first?"},
+    {"candidate": "b", "rule": "line narrating the deck", "line": "The deck runs from phone to cell and back to that limit."},
+    {"candidate": "b", "rule": "stripped attribution and qualifier (c5)", "line": "The AI could read thousands."},
+    {"candidate": "b", "rule": "modality changed and clause dropped (c7)", "line": "Before clinical use it needs samples from multiple institutions and outside validation."},
+    {"candidate": "b", "rule": "first line length (4 to 7 words) and anti-template (generic X-isn't-Y aphorism, no place)", "line": "A perfect test score isn't a finished cancer test."}
+  ],
+  "rewrite_brief": "Rewrite B once and keep its move, structure and close: the correction, Ledger, and name what is still not public. Three things must change. (1) Write a new first line of 4 to 7 words that corrects the reading of 'correct in all samples' in terms only this story has. It must not use the 'X isn't Y' or 'X is not Y' skeleton. One example of the register is 'The perfect score has no denominator.' Keep Texas A&M in the next line so Texas shows above the fold. (2) Cut 'The deck runs from phone to cell and back to that limit.' Put back 'The university says an AI system could read images holding thousands of cells.' (c5). Put back c7 as 'would need testing on samples from multiple institutions and a broader range of diseases', and keep c15's outside validation as its own sentence. (3) Close on the absence in the form CAPTION_CRAFT gives that substance: 'The abstract gives no size for the test set.' followed by a question asking for the count, not a rhetorical one. Keep only the numerals 11 and 34 (c11), never publish 45 or a summed total, keep c6, c7 and c15 in, stay under 900 characters, and run caption_check.py --file to exit 0 before filing.",
+  "fixes": [
+    "New 4 to 7 word first line, specific to this study, not the X-isn't-Y skeleton.",
+    "Delete 'The deck runs from phone to cell and back to that limit.'",
+    "Replace 'The AI could read thousands.' with 'The university says an AI system could read images holding thousands of cells.'",
+    "Replace the c7 sentence with 'would need testing on samples from multiple institutions and a broader range of diseases'. Keep c15 outside validation as its own sentence.",
+    "Close with 'The abstract gives no size for the test set.' plus a question asking for that count.",
+    "Check that it is under 900 characters and that caption_check.py --file exits 0."
+  ],
+  "lint_note": "caption_check.py was not run. This critic has no shell tool in this session, so the house rules were checked by hand. Neither candidate has dashes, colons, semicolons, 'cannot', banned words, first person or And/But sentence openers, and all dates are in the ordinal form with no year. A's length failure means it never went through the gate. The rewrite must be run through it."
+}
