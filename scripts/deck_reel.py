@@ -1729,6 +1729,23 @@ def cap_lines(texts: list, f: ImageFont.FreeTypeFont) -> list:
     return out
 
 
+
+# Titles and abbreviations that end in a full stop without ending the sentence (December 24th, 2026:
+# "Dr." was paged alone for 0.22 s and the cues after it ran 21 to 23 characters a second, because the
+# pager read "Dr." as a sentence end and would neither break nor move words across it properly).
+ABBREVIATIONS = {"dr.", "mr.", "mrs.", "ms.", "st.", "sen.", "rep.", "gov.", "lt.", "gen.", "prof.",
+                 "jr.", "sr.", "no.", "vs.", "inc.", "co.", "corp.", "ft.", "mt.", "u.s.", "a.m.", "p.m."}
+
+
+def ends_sentence(text: str) -> bool:
+    """A word that ends a sentence: a closing . ! or ? (quotes and brackets after it allowed), never a
+    title or abbreviation such as "Dr."."""
+    t = text.strip()
+    if not re.search(r"[.!?][\"')\u201d]*$", t):
+        return False
+    return re.sub(r"[\"')\u201d]+$", "", t).lower() not in ABBREVIATIONS
+
+
 def paginate(words: list) -> list:
     f = cap_font()
     pages, cur = [], []
@@ -1744,7 +1761,7 @@ def paginate(words: list) -> list:
                     or len(cur) >= CAP_MAX_WORDS):
             flush()
         cur.append(i)
-        if re.search(r"[.!?]$", w.text) or (re.search(r",$", w.text) and len(cur) >= 4):
+        if ends_sentence(w.text) or (re.search(r",$", w.text) and len(cur) >= 4):
             flush()
     flush()
     for p in pages:
@@ -1791,7 +1808,7 @@ def snap_to_voice(words: list, voice: np.ndarray | None, rate: int) -> None:
         reach = SENTENCE_REACH if opens else WORD_REACH
         w.t0 = max(last, video_gate.word_onset(level, thr, w.t0, reach=reach, after=reach + 0.15))
         w.t1 = max(w.t1, w.t0)
-        last, opens = w.t0, bool(re.search(r"[.!?][\"')\u201d]*$", w.text))
+        last, opens = w.t0, ends_sentence(w.text)
 
 
 def hold_pages(pages: list, end: float) -> None:
@@ -1821,7 +1838,11 @@ def pace_pages(pages: list, end: float, cps: float, floor: float = 0.5) -> None:
     post of that day ended on "What should the / district get in writing" at 20.9 characters a second
     with "first?" alone on the last page, held 0.85 s to the cut: moving its last words right sped it
     up, and the one move with room, "first?" back on to it, made eight words and emptied a page."""
-    ends = re.compile(r"[.!?][\"')\u201d]*$")
+    class _Ends:
+        @staticmethod
+        def search(text: str) -> bool:
+            return ends_sentence(text)
+    ends = _Ends()
 
     def settle() -> None:
         hold_pages(pages, end)
@@ -2971,6 +2992,13 @@ def selftest() -> int:
             ("and", 21.5, 21.99), ("100", 21.99, 22.35), ("full-time", 22.35, 23.19), ("jobs.", 23.19, 23.5),
             ("Starbase's", 23.62, 24.41), ("side", 24.41, 24.69), ("of", 24.69, 24.85), ("the", 24.85, 25.13),
             ("deal.", 25.13, 25.5))]
+        # A title is not a sentence end (December 24th, 2026: "Dr." was paged alone for 0.22 s).
+        dw = [Word(w, 54.7 + 0.25 * k, 54.95 + 0.25 * k) for k, w in enumerate(
+            "Dr. Candice Chu of the Department says so.".split())]
+        dp = paginate(dw)
+        check("a title such as \"Dr.\" never ends a caption page",
+              not ends_sentence("Dr.") and ends_sentence("so.") and ends_sentence('"done."')
+              and dp[0].words[0].text == "Dr." and len(dp[0].words) > 1)
         jp = paginate(jw[:8]) + paginate(jw[8:])
         hold_pages(jp, 25.68)
         cut = [(" ".join(w.text for w in q.words), q.t1 - q.t0) for q in jp]
