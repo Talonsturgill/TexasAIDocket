@@ -9,7 +9,7 @@ The Electric Reliability Council of Texas put a list of emerging Large Load risk
 - Public access: Write to the decider
 - Take part: https://www.ercot.com/mktrules/issues/PGRR144
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -51,6 +51,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · ERCOT's interconnection update and the PGRR144 page both still carry every line quoted here, and the revision request reads as before.
 - 2026-12-08 · ERCOT's interconnection update still warns that AI training loads can fatigue generators, and the revision request that would limit them reads as before.
 - 2026-12-15 · ERCOT's board presentation still warns that AI training loads can swing fast enough to fatigue generator shafts, and the PGRR144 page still ends on the commission's November 5th approval. The draft limit on power swings is still unwritten.
+- 2026-12-23 · ERCOT's draft limit on fluctuating AI training loads is still a draft.
 
 ## Evidence
 

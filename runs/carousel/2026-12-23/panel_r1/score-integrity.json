@@ -1,0 +1,80 @@
+{
+  "lens": "integrity",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 6.6,
+      "why": "Bespoke frames really do differ in world, camera and scale. Cover (scope, phone screen, second phone on the bench), frame 3 (cell relief, I counted 11 gold-boxed and 27 violet-boxed cells, 38 in total, which matches figures.cells_per_image) and frame 5 (a tower about 1.54 person heights, roughly 2.5 m, consistent with 25,761 sheets at about 0.1 mm) are strong and tell the story. Four frames are weaker. Frame 4 uses a box-built microscope, the headline sits over the monitor stand and the bench edge (machine QA could not measure the rule crossing the glyph band), and the lower middle is a near-navy hole. Frame 6 puts the 11-slide row in front of the 34-slide row so it hides part of it, on a speckled blue void with no surface. In frame 7 the stage and the micrometer float like UI cards, and 'some cells wrong' can't be read in the loupe. In frame 9 a white window-jamb plank splits the frame, and the slides read as white tabs. The critic scored it 7.5 after nine rounds. Frame 5's kit woman has jagged black hair shards at the nape. The frames meet the 7 descriptor ('one frame leans on a default') more than once, so the score sits below 7."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.5,
+      "why": "The spine holds: one explainer violet, cobalt and rose palette, one serif headline with a sans dek and a mono kicker, counter, site line and claim row on every frame. The glass slide recurs as the unit object on frames 1, 2, 3, 6, 7 and 9, and the story zooms in from bench to cell and back out. One accent lapse: frame 7's loupe puts gold boxes on small cells, and the storyboard reserves gold for the intermediate-to-large lymphocyte only."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.5,
+      "why": "Every printed numeral traces to figures.json and a claim. 2, 11 and 34 come from c11, 25,761 and 680 from c10, 89.33 and 86.02 from c13, and 38 is computed from c10 with a stated half-up rule. No 45 is printed or drawn. Sources are primary (TAMU story and the PubMed efetch), and the missing test-set size is stated on frame 7 and in the caption. Three phrasings run looser than their sources. The caption says 'Perfect on one kind of lymphoma' and 'that perfect score' where the paper's own word (c14) is 'near-perfect', though c2 and c14 do support all test samples being correct. The frame 5 kicker 'The training count' and frame 3's 'training photos averaged 38' call all 680 annotated images training images, but c10 says only that they were annotated, and some likely formed the test set. The frame 9 hook 'Next, samples from other institutions.' reads as a plan, while c7 says the tool 'would need' that testing. None of these changes the headline fact, so none is a hard fail."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 6.5,
+      "why": "What, who and where are clear: Texas A&M veterinary researchers in College Station (frames 1 and 8), and Dr. Candice Chu named with her department. The limit is concrete (one lymphoma type, 34 samples). There is no decision, no deadline and nothing a Texan dog owner or vet can do next. Frame 9 lists research conditions, not an action, so this is a solid explainer with its stake stated generally."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The cover earns the swipe. The turn at frames 7 and 8 ('Every sample right. Some cells wrong.' then 'Not every form of lymphoma.') is the real change in understanding. Frame 2 (the sample) is slow to pay, frame 4 could swap places with frame 5 without loss, and the close repeats frame 8's limit more than it lands."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 6.5,
+      "why": "Clean, honest and no hype, and it follows the house rules (no colons or dashes, 'doesn't', dates without a year). Some lines read like a methods section: 'Cytologic interpretation confirmed each diagnosis' (frame 2), 'drawn to illustrate' (frame 3), 'prospective validation built into the clinical workflow' (frame 9). The only Texas texture is the place name, and nothing speaks to Texas dog owners or vets."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Microscopy in an explainer tone is new against December 15th to 17th (truck cab, camera tray, parking lot and plate stacks). The repeated moves are frame 5's kit person beside a measured pile, the house's standing count device, and the slide-rack count on frames 6 and 9, which echoes recent plate and tray counts."
+    }
+  ],
+  "weighted_score": 6.99,
+  "hard_fails": [],
+  "ship": false,
+  "notes_on_known_state": "art_preflight is at revise only because the close (frame 9) is bound to a slide critic at 7.5 against the 8.0 bar. That is not on the rubric's hard-fail list. machine_qa.json has 0 fails (verdict WARN, 13 warns), and no frame is a placeholder or unfinished. I couldn't open a deck ledger at the paths I tried, so I didn't verify the 30-day topic-repeat check myself. Nothing I read suggests a repeat. ship false here is a threshold dissent (6.99 under the round 1 bar of 8.0), not a fault.",
+  "one_sentence_fix": "Seat frames 6, 7 and 9 on one lit lab-bench laminate with contact shadows and real glass slides (clear body, edge highlight, smear visible), split frame 6 into two racks from one start line, and rebuild frame 4 around frame 1's detailed microscope with the headline on clear wall, because those four floating or box-built frames are what hold the art and the close under the bar.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "Box-built microscope (slab arm, square head) beside the hero hand. The headline sits across the monitor stand and the bench edge, and the lower middle is a near-navy dead hole.",
+      "fix": "Swap in frame 1's detailed microscope cropped to stage and focus knob, move the monitor up and right so the headline sits on clear lit wall, and rake a warm window key across the bench to light the lower third."
+    },
+    {
+      "slide": 6,
+      "problem": "The 11-slide row sits in front of the 34-slide row and hides its left third, so at 432 px the two counts blur into one comb. The tray floats on a speckled electric-blue void, and the slides read as white card tabs.",
+      "fix": "Split it into two racks with a clear gap, both starting at the same left line. Turn the camera more side-on, set the racks on a lit bench laminate with violet contact shadows, and show each slide as clear glass with its smear at mid height."
+    },
+    {
+      "slide": 9,
+      "problem": "A white window-jamb plank cuts the middle of the close. The 34 slides read as white tabs, and the light doesn't lead from the full box to the empty one.",
+      "fix": "Crop the jamb out or replace it with a slim moulded frame, give the slides glass bodies with a short frosted cap, and let the warm shaft fall across the wall onto the empty box."
+    },
+    {
+      "slide": 7,
+      "problem": "Stage and micrometer hover in a streaked violet void like UI cards. The loupe's misses ('some cells wrong') don't read, and gold boxes sit on small cells against the accent's one meaning.",
+      "fix": "Put both objects on one satin stage or bench with contact shadows. Leave one large cell plainly unboxed in the lens centre, put one gold box on empty glass, and thin the correct boxes so the two misses are the strongest marks."
+    },
+    {
+      "slide": 2,
+      "problem": "The gloved fingers read as two violet sausages, and the smear runs thick at the wrong end, under a navy wash.",
+      "fix": "Model the fingertip pads, the cuff and a flattened contact against the frost with its shadow, and turn the smear so it feathers away from the drop into a monolayer edge."
+    }
+  ]
+}

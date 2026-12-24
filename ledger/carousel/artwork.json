@@ -6444,6 +6444,50 @@
     "parallel camera for lengths",
     "drone oblique"
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "carousel_no": 104,
+   "written_from": "the slide critics' bound scores, the panel's round 2 cards and the shipped renders.",
+   "register": "BESPOKE, LOOK V2 explainer tone. A zoom down a scale ladder and back: a phone clamped on a microscope photo tube showing a stained field with large cells boxed in gold (1), a gloved pinch of a fresh smear on a crepe pad (2), the phone's field rebuilt at cell scale with satin anodised detection boxes ending at a coverslip edge (3), a gloved hand on a tally counter beside a monitor (4), a ream pile of one sheet per annotated cell beside a kit person (5), staining racks of 11 and 34 slides (6), a loupe over a stage and a micrometer (7), an archive cabinet with one drawer open (8), a full slide box beside an open empty box in a warm window shaft (9).",
+   "structural_laws": [],
+   "techniques": [
+    "txthree studio microscope with photo-tube adapter collar",
+    "instanced detection boxes counted in code",
+    "ream_pile kit at one sheet per annotated cell",
+    "glass slide boxes with frosted caps"
+   ],
+   "value": {
+    "per_frame_median_L": [
+     61.0,
+     62.8,
+     59.4,
+     47.7,
+     73.5,
+     38.0,
+     42.3,
+     44.2,
+     41.7
+    ],
+    "deck_median_L": 47.7,
+    "note": "Measured by measure_shipped at 432 px off the shipped renders.",
+    "max_adjacent_delta": 35.5
+   },
+   "accent": {
+    "hex": "#E0956A",
+    "name": "dusk_gold",
+    "frames": [
+     1,
+     3,
+     4,
+     7
+    ],
+    "note": "Dusk gold means an intermediate-to-large lymphocyte: the large cells boxed on the phone screen, the gold detection boxes, the ringed cell on the monitor and the boxed cells under the loupe."
+   },
+   "ground": {
+    "hex": "#3a4fb8",
+    "note": "Explainer tone cobalt and cerulean studio, violet and rose stain, lilac walls."
+   }
   }
  ]
 }

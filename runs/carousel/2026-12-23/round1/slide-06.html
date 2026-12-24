@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 6 of 9, THE SAMPLES (c11). LOOK V2 explainer.
+     Two kraft board slide folders lie on a cobalt resin lab bench, both columns starting at the same far edge: the left one
+     holds FIG.aspirates_non_lymphoma glass slides, the right one FIG.aspirates_lymphoma, one recess and one slide per lymph
+     node aspirate, at one pitch in both, so the two counts read as two lengths. The long folder's cover stands propped open on
+     its outer side; the short folder's cover lies folded flat to its left. A parallel camera at a raking three quarter (el 50)
+     keeps the two lengths honest and shows every slide's lit glass edge and its recess wall. The headline and dek sit on the
+     bench where the slides the short folder lacks would have lain. Every count is read from FIG and checked. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:700px; width:500px; text-align:left">11 samples <br>without lymphoma. <br>34 with it.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:470px; font-size:25px; line-height:1.4">Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma. The images were taken with 2 smartphones.</p>
+<div class="lab plain" id="l-no" style="font-size:24px; padding:7px 18px 8px">No lymphoma</div>
+<div class="lab plain" id="l-yes" style="font-size:24px; padding:7px 18px 8px">Lymphoma</div>
+<script>window.FIG = {"aspirates_non_lymphoma": 11, "aspirates_lymphoma": 34};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the plan, in metres ---- */
+const PITCH = 0.031;            /* one recess per aspirate, the same pitch in both folders */
+const RIM = 0.016;              /* the board's end rims */
+const FW = 0.106;               /* folder width across a slide's 75 mm length plus rims */
+const BASE_T = 0.0012, TOP_T = 0.0008;
+const YAW = 0.30;               /* the folders' axis turned off the camera line, so each slide shows a lit edge and a side */
+const GAPX = 0.05;              /* bench between the two folders */
+const EL = 44 * Math.PI / 180;  /* the parallel camera's elevation: raking three quarter, never plan */
+const SPAN = 0.86;              /* the ortho frame's width in metres */
+const KEY = { az: -122, el: 30 };   /* the key from the left and a little behind, so recess walls split lit and shaded */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const N_NO = FIG.aspirates_non_lymphoma, N_YES = FIG.aspirates_lymphoma;
+  if (!Number.isInteger(N_NO) || !Number.isInteger(N_YES) || N_NO <= 0 || N_YES <= 0) throw new Error('FIG counts are not positive integers');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The samples", counter: "06 / 09", src: "c11", fit: { min: 56, max: 66, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.01, far: 30, fog: 0.0001 });
+
+  /* THE ROOM: the explainer studio gives the bench its soft environment and cool rim; the camera only sees the bench */
+  const studio = TXT.studio(R, Object.assign(CH.studioOpts({ w: 3, d: 3 }), { h: 2.6, radius: 0.6 }));
+
+  /* ---- materials ---- */
+  const kraftTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(611);
+    g.fillStyle = '#c9864a'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1400; i++) { const x = r() * w, y = r() * h, rr = 20 + r() * 90; const a = 0.05 + r() * 0.06;
+      g.fillStyle = r() < 0.5 ? 'rgba(150,88,40,' + a + ')' : 'rgba(226,166,104,' + a + ')'; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); }
+    for (let i = 0; i < 9000; i++) { const x = r() * w, y = r() * h, l = 4 + r() * 16, an = r() * Math.PI;
+      g.strokeStyle = r() < 0.55 ? 'rgba(120,70,30,0.22)' : 'rgba(240,190,130,0.22)'; g.lineWidth = 0.6 + r();
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * l, y + Math.sin(an) * l); g.stroke(); }
+  }, [3, 3]);
+  const kraft = new THREE.MeshStandardMaterial({ name: 'kraft-board', color: 0xffffff, map: kraftTex, roughness: 0.88, metalness: 0 });
+  kraft.userData.txSurface = 'fabric';
+  const kraftIn = new THREE.MeshStandardMaterial({ name: 'kraft-liner', color: 0xe6c49a, map: kraftTex, roughness: 0.9, metalness: 0 });
+  kraftIn.userData.txSurface = 'fabric';
+  /* the bench: cobalt epoxy resin, a slow cloud in the pour and a fine speckle, so it reads as a lab top, not a colour field */
+  const resinTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(907);
+    g.fillStyle = '#2a3592'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60000; i++) { const x = r() * w, y = r() * h; g.fillStyle = r() < 0.6 ? 'rgba(14,26,92,0.14)' : 'rgba(140,165,250,0.10)'; g.fillRect(x, y, 1 + r(), 1 + r()); }
+  }, [26, 26]);
+  resinTex.minFilter = THREE.LinearMipmapLinearFilter;
+  const resin = new THREE.MeshPhysicalMaterial({ name: 'epoxy-resin-bench', color: 0xffffff, map: resinTex, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, metalness: 0 });
+  resin.userData.txSurface = false;   /* the pour's own speckle is its surface */
+
+  const frostMat = new THREE.MeshStandardMaterial({ name: 'bs-frost-ground-glass', color: 0xaab1c6, roughness: 0.96, metalness: 0 });
+  frostMat.userData.txSurface = 'glass';
+  /* ---- shapes ---- */
+  const rr = (s, x0, y0, w, h, r, hole) => {
+    const p = hole ? new THREE.Path() : s;
+    p.moveTo(x0 + r, y0); p.lineTo(x0 + w - r, y0); p.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r); p.lineTo(x0 + w, y0 + h - r);
+    p.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h); p.lineTo(x0 + r, y0 + h); p.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+    p.lineTo(x0, y0 + r); p.quadraticCurveTo(x0, y0, x0 + r, y0); return p;
+  };
+  /* a recess for one slide with a thumb notch on its right side, in shape coords (y runs to -z) */
+  const recess = (cy) => {
+    const hw = 0.0388, hh = 0.0135, rn = 0.0075, r = 0.0012, p = new THREE.Path();
+    p.moveTo(-hw + r, cy - hh); p.lineTo(hw - r, cy - hh); p.quadraticCurveTo(hw, cy - hh, hw, cy - hh + r);
+    p.lineTo(hw, cy - rn); p.absarc(hw, cy, rn, -Math.PI / 2, Math.PI / 2, false); p.lineTo(hw, cy + hh - r);
+    p.quadraticCurveTo(hw, cy + hh, hw - r, cy + hh); p.lineTo(-hw + r, cy + hh); p.quadraticCurveTo(-hw, cy + hh, -hw, cy + hh - r);
+    p.lineTo(-hw, cy - hh + r); p.quadraticCurveTo(-hw, cy - hh, -hw + r, cy - hh); return p;
+  };
+  const flat = (shape, depth, bevel) => {
+    const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: !!bevel, bevelThickness: bevel || 0, bevelSize: bevel || 0, bevelSegments: 2, curveSegments: 10 });
+    geo.rotateX(-Math.PI / 2); return geo;   /* shape y maps to world -z, extrude depth to world +y */
+  };
+
+  /* ---- ONE FOLDER: n recesses, n slides, far end at local z = 0, running toward +z ---- */
+  const folder = (n, seed, cover) => {
+    const g = new THREE.Group(), L = 2 * RIM + n * PITCH, slides = [];
+    const outer = rr(new THREE.Shape(), -FW / 2, -L, FW, L, 0.006);
+    const base = new THREE.Mesh(flat(outer, BASE_T, 0.0003), kraftIn); g.add(base);
+    const top = rr(new THREE.Shape(), -FW / 2, -L, FW, L, 0.006);
+    for (let i = 0; i < n; i++) top.holes.push(recess(-(RIM + (i + 0.5) * PITCH)));
+    const topM = new THREE.Mesh(flat(top, TOP_T, 0.0002), kraft); topM.position.y = BASE_T; g.add(topM);
+    const r = CH.rng(seed);
+    for (let i = 0; i < n; i++) {
+      const sl = K.make('glass_slide', { seed: seed + i * 7, stain: 1.5 + r() * 0.6 });
+      sl.position.set(-0.0045 + (r() - 0.5) * 0.0012, BASE_T + 0.00005, RIM + (i + 0.5) * PITCH + (r() - 0.5) * 0.0012);
+      sl.rotation.y = (r() - 0.5) * 0.02;
+      /* the frosted label end, matte and a shade warmer than paper, so it reads as ground glass and not a white tab */
+      sl.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'bs-frost') { m.material = frostMat; } });
+      sl.userData.isSample = true; g.add(sl); slides.push(sl);
+    }
+    /* the cover, the same board, hinged on the outer long edge */
+    const hinge = new THREE.Group(), side = cover.side;
+    hinge.position.set(side * FW / 2, BASE_T + TOP_T * 0.5, 0);
+    const lid = new THREE.Mesh(flat(rr(new THREE.Shape(), side > 0 ? -FW : 0, -L, FW, L, 0.006), 0.0013, 0.0003), kraft);
+    hinge.add(lid); hinge.rotation.z = -side * cover.open; g.add(hinge);
+    g.userData = { L, slides, hinge, count: slides.length };
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    return g;
+  };
+
+  const short = folder(N_NO, 101, { side: -1, open: Math.PI * 0.985 });     /* cover folded flat to the left */
+  const long = folder(N_YES, 501, { side: 1, open: Math.PI * 0.64 });       /* cover propped open on the right */
+  /* THE CHECK: the drawing and the figures agree, slide for slide, and the two lengths keep one pitch */
+  if (short.userData.count !== N_NO) throw new Error('short folder drew ' + short.userData.count + ' slides for FIG.aspirates_non_lymphoma ' + N_NO);
+  if (long.userData.count !== N_YES) throw new Error('long folder drew ' + long.userData.count + ' slides for FIG.aspirates_lymphoma ' + N_YES);
+  if (Math.abs((long.userData.L - 2 * RIM) / (short.userData.L - 2 * RIM) - N_YES / N_NO) > 1e-9) throw new Error('the two lengths are not in the ratio of the two counts');
+
+  /* the bed: both folders under one yaw, far ends on one line */
+  const bed = new THREE.Group();
+  short.position.set(-(FW / 2 + GAPX / 2), 0, 0); long.position.set(FW / 2 + GAPX / 2, 0, 0);
+  bed.add(short); bed.add(long);
+  const BENCH_T = 0.04;
+  bed.rotation.y = YAW;
+  const LL = long.userData.L;
+  /* centre the long folder's middle on the frame's working point */
+  bed.position.set(-Math.sin(YAW) * LL / 2 - Math.cos(YAW) * (FW / 2 + GAPX / 2) , BENCH_T, -Math.cos(YAW) * LL / 2 + Math.sin(YAW) * (FW / 2 + GAPX / 2));
+  bed.position.x += 0.085; bed.position.z += 0.0;
+  TXT.add(R, bed);
+
+  /* the bench: a cobalt epoxy resin top with a rounded front edge, filling the view */
+  const bench = TXT.roundedBox(3.2, BENCH_T, 3.2, 0.01, resin);
+  bench.position.set(0, BENCH_T / 2, 0); bench.receiveShadow = true; TXT.add(R, bench);
+
+  /* ---- THE CAMERA: parallel, raking three quarter ---- */
+  const cam = CH.ortho(THREE, R, SPAN);
+  const tgt = new THREE.Vector3(0.0, BENCH_T, -0.045), dist = 6;
+  cam.position.set(tgt.x, tgt.y + Math.sin(EL) * dist, tgt.z + Math.cos(EL) * dist); cam.up.set(0, 1, 0); cam.lookAt(tgt);
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+
+  TXT.deckRig(R, CH.rigSpec(W, 1.6, 4096), Object.assign(CH.rigOpts([0, BENCH_T, 0], { distance: 6, shadowFar: 14, normalBias: 0.0015 }), { light: KEY }));
+  CH.unacne(R, 0.0015);
+  /* the key's pool: a soft spot on the key's own bearing, no cast of its own, so the bench falls off to navy at the edges */
+  { const a = KEY.az * Math.PI / 180, e = KEY.el * Math.PI / 180, d = 7;
+    const kd = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+    const mid = new THREE.Vector3(0.02, BENCH_T, 0.0);
+    const sp = new THREE.SpotLight(0xf2f6ff, 4.5, 0, Math.atan(0.55 / d), 1.0, 0);
+    sp.position.copy(mid).addScaledVector(kd, d); sp.target.position.copy(mid); sp.castShadow = false;
+    R.scene.add(sp); R.scene.add(sp.target); }
+
+  /* ---- THE ACTING ---- */
+  /* a count runs down both folders at one speed, one slide lit after another, so the lymphoma column takes three times as long */
+  const glowOf = (sl) => { let m = null; sl.traverse((o) => { if (o.name === 'bs-smear') m = o; }); return m; };
+  const scan = (fold, name) => {
+    const list = fold.userData.slides.map(glowOf);
+    if (list.some((m) => !m)) throw new Error('a slide has no smear to light');
+    list.forEach((m) => { m.material = m.material.clone(); m.material.emissive = new THREE.Color(0xffffff); m.material.emissiveMap = m.material.map; m.material.emissiveIntensity = 0; });
+    const holder = new THREE.Object3D(); holder.name = name; fold.add(holder);
+    TXT.act(R, holder, 'fn', { name, fn: (t) => {
+      const ramp = Math.min(1, t / 0.5), step = 0.24, head = (t - 0.5) / step;
+      list.forEach((m, i) => { const d = head - i; m.material.emissiveIntensity = ramp * (d >= 0 ? 1.4 * Math.exp(-d * 0.35) : 0); });
+    } });
+  };
+  scan(short, 'count-no-lymphoma'); scan(long, 'count-lymphoma');
+  /* the propped cover sways on its crease */
+  TXT.act(R, long.userData.hinge, 'swing', { name: 'lymphoma-cover', axis: 'z', amp: 0.09, period: 4.2 });
+  /* the last aspirate in the short folder is lifted out of its recess and set back */
+  const lastNo = short.userData.slides[N_NO - 1];
+  TXT.act(R, lastNo, 'fn', { name: 'lift-sample', fn: (t, obj, rest) => {
+    const P = 4.6, u = (t % P) / P, a = u < 0.35 ? 0 : (u - 0.35) / 0.65, s = Math.sin(Math.PI * a);
+    obj.position.y = rest.position.y + 0.012 * s; obj.rotation.x = rest.rotation.x + 0.12 * s; obj.position.z = rest.position.z + 0.01 * s;
+  } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the pills at each folder's far end, read from the folders themselves */
+  const endOf = (fold) => { const v = new THREE.Vector3(0, 0.003, 0); fold.localToWorld(v); return [v.x, v.y, v.z]; };
+  const pin = (id, p, dy) => { const q = CH.project(THREE, R, p), el = document.getElementById(id);
+    el.style.left = Math.round(q[0] - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(q[1] - el.offsetHeight + dy) + 'px'; return q; };
+  bed.updateMatrixWorld(true);
+  pin('l-no', endOf(short), -14);
+  pin('l-yes', endOf(long), -14);
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 150 });
+    CH.seat(cx, { sel: '#l-no', a: 0.25, fade: 50 });
+    CH.seat(cx, { sel: '#l-yes', a: 0.25, fade: 50 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

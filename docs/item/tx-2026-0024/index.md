@@ -1,6 +1,6 @@
 # PUCT open meeting calendar published as a live feed through mid 2027
 
-The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the ERCOT meetings of December 7th and the December 8th workshop have gone. The commission sat in open session on Thursday, December 17th, 2026. The next open meeting the public may attend is Thursday, January 14th, 2027 in the commissioners hearing room. The feed carries public comment deadlines on January 11th, January 22nd and January 28th, 2027. Most feed entries name no docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.
+The Public Utility Commission publishes its open meetings and public comment deadlines as a machine readable feed. Every entry is marked open or closed to the public and names the room. The schedule runs into the summer of 2027, so a reader can see in advance when the commission will sit. An entry comes off the feed once its date has passed, and the December 17th open meeting has now gone from it. The next open meeting the public may attend is Thursday, January 14th, 2027 in the commissioners hearing room. The feed carries public comment deadlines on January 11th, January 22nd and January 28th, 2027. Most feed entries name no docket number, so the agenda published for each meeting is where a reader finds out what will be taken up.
 
 - Topic: power-and-the-grid
 - Decided by: Public Utility Commission of Texas (state-agency)
@@ -9,7 +9,7 @@ The Public Utility Commission publishes its open meetings and public comment dea
 - Public access: Public meeting
 - Take part: https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-- Last checked: 2026-12-17
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -105,6 +105,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The feed has dropped the ERCOT meetings of December 7th and the December 8th workshop now that both dates have passed. It adds comment deadlines in late January 2027. The December 17th open meeting is still listed.
 - 2026-12-16 · The commission still publishes its open meeting calendar as a live feed, with sessions listed into mid 2027.
 - 2026-12-17 · The Friday, December 11th open meeting has left the feed now that it has passed. The December 17th session is still listed, and the next public meeting after it is Thursday, January 14th, 2027 in the hearing room.
+- 2026-12-23 · The December 17th open meeting has left the feed now that it has passed. The next public meeting is Thursday, January 14th, 2027, and comment deadlines are listed for January 11th, January 22nd and January 28th.
 
 ## Evidence
 
@@ -158,27 +159,9 @@ Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-### The feed lists one more open meeting in December, on Thursday, December 17th, in the hearing room.
-
-> Open Meeting - Thursday, December 17, 2026 Commissioners Hearing Room 7-100 ( Open To Public )
-
-Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
-
-### The feed lists an open meeting on Thursday, December 17th, in the hearing room.
-
-> Open Meeting - Thursday, December 17, 2026 Commissioners Hearing Room 7-100 ( Open To Public )
-
-Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
-
 ### The feed lists another public comment deadline on Friday, January 22nd, 2027.
 
 > Public Comment Deadline - Friday, January 22, 2027
-
-Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
-
-### The feed lists a public comment deadline on Monday, December 14th.
-
-> Public Comment Deadline - Monday, December 14, 2026
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 

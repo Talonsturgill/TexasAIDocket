@@ -1,0 +1,155 @@
+{
+ "date": "2026-12-23",
+ "document_title": "An AI read dog lymphoma from phone photos. How far does it reach?",
+ "_note": "Slide strings from the copywriter. Caption carried verbatim from out/2026-12-23/caption.txt. Every numeral traces to out/2026-12-23/figures.json through the claim ids on its slide. Item tx-2026-0429.",
+ "caption": "Perfect on one kind of lymphoma.\n\nTexas A&M veterinary researchers trained an AI on smartphone microscope photos of dog lymph node samples. It told lymphoma from non-lymphoma in every sample of its test set.\n\nIt measures the share of small and larger lymphocytes. A pathologist in an uncertain case may count a few hundred cells by hand. The university says an AI system could read images holding thousands of cells. This one still misread some cells.\n\nThe 34 lymphoma samples had one type, intermediate-to-large B-cell lymphoma. Dr. Candice Chu says the study doesn't show it can diagnose every form. Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors want outside validation too.\n\nThe abstract gives no size for the test set. How many samples earned that perfect score?\n\n#TexasAM #CollegeStation #CanineLymphoma",
+ "first_comment": "Sources\nc1 Texas A&M story, AI trained on smartphone microscope images https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/\nc2 Every sample in the independent test set called correctly https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/\nc3 Some individual cells misclassified https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/\nc4 The tool measures the share of different-sized lymphocytes https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/\nc5 Hand counts of a few hundred cells, AI on thousands https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/\nc6 Dr. Candice Chu on what the study doesn't show https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/\nc7 Testing needed before clinical use https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/\nc9 PubMed record, title and author affiliations https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml\nc10 Annotated cells and images https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml\nc11 Smartphones and samples in the study https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml\nc12 The open-source object detection model https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml\nc13 Cell-level scores on the independent test set https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml\nc14 Correct diagnoses for all test aspirates https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml\nc15 Prospective and external validation still needed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml\nFull record https://texasaidocket.com/item/tx-2026-0429/\n",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "counter": "01 / 09",
+   "kicker": "College Station, December 23rd",
+   "headline": "Dog lymphoma, read from a phone photo.",
+   "body": "Texas A&M veterinary researchers trained an AI to help diagnose canine lymphoma. It learned from microscope photos taken with 2 smartphones.",
+   "claims": [
+    "c1",
+    "c11",
+    "c12"
+   ],
+   "labels": [],
+   "file": "slide-01.html",
+   "cite": "c1 c11 c12"
+  },
+  "S2": {
+   "n": 2,
+   "counter": "02 / 09",
+   "kicker": "The sample",
+   "headline": "Each smear came from a dog's lymph node.",
+   "body": "The slides hold aspirates from the peripheral lymph nodes of dogs. Cytologic interpretation confirmed each diagnosis.",
+   "claims": [
+    "c1",
+    "c11"
+   ],
+   "labels": [],
+   "file": "slide-02.html",
+   "cite": "c1 c11"
+  },
+  "S3": {
+   "n": 3,
+   "counter": "03 / 09",
+   "kicker": "What the AI sees",
+   "headline": "It sorts small cells from larger ones.",
+   "body": "The tool measures the share of small and intermediate-to-large lymphocytes. The annotated photos averaged 38 cells each. Gold marks the larger cells, drawn to illustrate.",
+   "claims": [
+    "c4",
+    "c9",
+    "c10",
+    "c12"
+   ],
+   "labels": [
+    "Intermediate-to-large lymphocyte",
+    "Small lymphocyte"
+   ],
+   "file": "slide-03.html",
+   "cite": "c4 c9 c10 c12"
+  },
+  "S4": {
+   "n": 4,
+   "counter": "04 / 09",
+   "kicker": "By hand",
+   "headline": "A pathologist counts a few hundred.",
+   "body": "In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI system could read images holding thousands of cells.",
+   "claims": [
+    "c5"
+   ],
+   "labels": [],
+   "file": "slide-04.html",
+   "cite": "c5"
+  },
+  "S5": {
+   "n": 5,
+   "counter": "05 / 09",
+   "kicker": "The annotated count",
+   "headline": "The team annotated 25,761 cells.",
+   "body": "They sat across 680 images. One sheet in this stack stands for one annotated cell.",
+   "claims": [
+    "c10"
+   ],
+   "labels": [],
+   "file": "slide-05.html",
+   "cite": "c10"
+  },
+  "S6": {
+   "n": 6,
+   "counter": "06 / 09",
+   "kicker": "The study set",
+   "headline": "11 samples without lymphoma. 34 with it.",
+   "body": "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma.",
+   "claims": [
+    "c11"
+   ],
+   "labels": [
+    "No lymphoma",
+    "Lymphoma"
+   ],
+   "file": "slide-06.html",
+   "cite": "c11"
+  },
+  "S7": {
+   "n": 7,
+   "counter": "07 / 09",
+   "kicker": "The score",
+   "headline": "Every sample right. Some cells wrong.",
+   "body": "The system called lymphoma or non-lymphoma correctly in all samples of its independent test set. At the cell level it scored 89.33 and 86.02 percent on two detection measures. The abstract gives no size for the test set.",
+   "claims": [
+    "c2",
+    "c3",
+    "c13",
+    "c14",
+    "c11"
+   ],
+   "labels": [],
+   "file": "slide-07.html",
+   "cite": "c2 c3 c13 c14 c11"
+  },
+  "S8": {
+   "n": 8,
+   "counter": "08 / 09",
+   "kicker": "The limit",
+   "headline": "Not every form of lymphoma.",
+   "body": "Dr. Candice Chu of the Department of Veterinary Pathobiology says the study doesn't show the system can diagnose every form. PubMed lists the authors at Texas A&M in College Station, with one coauthor at the University of Pennsylvania.",
+   "claims": [
+    "c6",
+    "c9"
+   ],
+   "labels": [
+    "College Station"
+   ],
+   "file": "slide-08.html",
+   "cite": "c6 c9"
+  },
+  "S9": {
+   "n": 9,
+   "counter": "09 / 09",
+   "kicker": "What comes next",
+   "headline": "Next, samples from other institutions.",
+   "body": "Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors also want prospective validation built into the clinical workflow, including outside sites. The full record is at texasaidocket.com.",
+   "claims": [
+    "c7",
+    "c15"
+   ],
+   "labels": [],
+   "file": "slide-09.html",
+   "cite": "c7 c15"
+  }
+ },
+ "concerns": [
+  "Caption carried verbatim. Its line 1 'Perfect on one kind of lymphoma' and 'every sample of its test set' rest on c2 and c14, and the abstract calls the aspirate-level result 'near-perfect performance' while also saying all test aspirates were correct. 'This one still misread some cells' is looser than c3 'misclassified'.",
+  "Frame 9 storyboard asks for a box holding dogs_total (45) slides. c11's note says not to publish a summed total of aspirates, and the rejected list names 45 as a sum. No slide string prints 45. The artist should not print or label 45 either. If the box is drawn with 45 slots, that is a sum carried in the picture, so the showrunner should decide.",
+  "Frame 8 storyboard calls Chu the 'lead researcher' and lights Brazos County. The rejected list says she is the corresponding author, and Kao is listed first. The slide names her by department only. No claim names Brazos County, and the rejected list warns against inferring a county. The slide label says College Station (c9), and the map should not print a county name.",
+  "Frame 7 names the cell scores as 'two detection measures' and leaves out the mAP50 and F1 labels, so the metric names add no stray numerals (50, 1) for the numeral gate. If the gate accepts them from c13, 'mAP50 of 89.33 percent and an F1 of 86.02 percent' would be more exact.",
+  "'Drawn to illustrate' is printed once, on frame 3. The 38 on frame 3 is figures.cells_per_image, an average computed from c10, and the dek says 'averaged' to match.",
+  "c12's model name YOLOv11 is left off every slide to keep its numeral out. c12 is cited for the model on frames 1 and 3.",
+  "Slide shape follows runs/carousel/2026-12-17/copy.json, so the dek is stored under 'body', with a 'counter' field added."
+ ]
+}

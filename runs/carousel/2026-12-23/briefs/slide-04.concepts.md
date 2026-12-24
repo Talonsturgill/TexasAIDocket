@@ -1,0 +1,9 @@
+# Slide 04 concepts, BY HAND ("A pathologist counts a few hundred.")
+
+1. **The bench at the window, the counter in front.** A lit pathology lab: a pathologist sits at the chassis microscope at mid distance, turned three quarters away from the camera, hands on the focus knobs and her head bowed to the eyepieces, while a chrome hand tally counter stands large on the bench edge in the foreground with its plunger mid click and its blank drums turning. Only this beat pairs the slow human instrument (one click per cell) with the person at the lens, so it reads as counting by hand before a word is read.
+
+2. **The counter alone, at macro.** A 30 cm macro of a chrome tally counter on a cream lab bench, ring and plunger and four blank drums filling the frame, a glass slide lying beside it and the microscope's enamel foot soft behind. It is the instrument of this sentence, but with no person it loses "a pathologist" and the human pace the beat asks for.
+
+3. **The pathologist's own view down the bench.** A low eye level shot along a long bench: a row of glass slides waiting in a line from the foreground to the microscope, one counted slide set aside, the person a small figure at the far end of the row under the window. It says workload more than counting, and a row of slides is frame 5's and frame 9's territory (piles and boxes).
+
+**Pick: 1.** It is the only one where a stranger sees a person counting cells by hand in one look: the counter in front says "count", the bowed head at the eyepieces says "cells", and the turned-away figure keeps the kit face out of the frame (standing charge 2). It differs from frame 3 (a plan relief) and frame 5 (a studio sweep, a whole standing person) in world (a lit interior), camera (a low perspective along a bench) and scale (hand scale foreground).

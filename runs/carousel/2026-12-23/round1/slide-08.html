@@ -1,0 +1,186 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 8 of 9, THE COUNTER-IMAGE (c6 c9). LOOK V2 explainer.
+     ONE COUNTY STANDING. All 254 Texas counties from the committed assets/geo/tx-counties.topo.json, through TXGeo's Texas
+     Albers, cut as separate low terracotta clay tiles whose bevelled edges meet in V seams, lying on a glazed cerulean Gulf
+     plane that bleeds past every edge. Brazos County alone (the county the gazetteer gives College Station) stands as a tall
+     violet-glazed column, its top carrying one stained glass slide laid flat as a marker. A high perspective camera over the
+     Gulf looks north west across the whole state, the key low from the south west so the column throws a long violet shadow
+     over the flat counties. The headline and dek sit low left over the open Gulf the camera leaves quiet. The only place
+     label is the copy's own, College Station, pinned to the column. No numeral is drawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:800px; width:620px; text-align:left">Not every form of lymphoma.</h1>
+<p class="dek" id="dek" data-follow="20" style="left:82px; width:640px; font-size:24px; line-height:1.4">Dr. Candice Chu of the Department of Veterinary Pathobiology says the study doesn't show the system can diagnose every form. PubMed lists the authors at Texas A&amp;M in College Station, with one coauthor at the University of Pennsylvania.</p>
+<div class="lab plain" id="l-cs" style="font-size:24px; padding:7px 18px 8px">College Station</div>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/topojson-client.min.js"></script>
+<script src="@@ASSETS@@/js/txgazetteer.js"></script>
+<script src="@@ASSETS@@/js/txgeo.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const PLAN = 1000;            /* the plan the state is fitted to, in px; 100 px is one world unit */
+const U = 1 / 100;
+const TILE = 0.10;            /* every county's clay tile, world units */
+const BEVEL = 0.018;
+const TOWER = 1.35;           /* Brazos stands this tall above the tiles */
+const KEY = { az: -62, el: 24 };   /* low from the south west: the column's long shadow lies over the flat counties */
+const FOV = 30;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('frame 8 draws no figure; FIG should be empty');
+
+  const topo = await new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('GET', '@@ASSETS@@/geo/tx-counties.topo.json'); x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(e); } }; x.onerror = () => rej(new Error('county topojson did not load')); x.send(); });
+  const counties = TXGeo.counties(topo), state = TXGeo.outline(topo);
+  if (counties.features.length !== 254) throw new Error('expected the 254 counties, got ' + counties.features.length);
+  const proj = TXGeo.texasProjection(state, [[-PLAN / 2, -PLAN / 2], [PLAN / 2, PLAN / 2]]);   /* a world-space plan, fitted outside the frame */
+  const CS = TXGeo.place('College Station');
+  const csPlan = TXGeo.mark(proj, 'College Station');
+  const brazos = counties.features.filter(f => f.properties.name === 'Brazos');
+  if (brazos.length !== 1) throw new Error('Brazos County not found once in the topology');
+  if (!d3.geoContains(brazos[0], CS)) throw new Error('College Station does not fall inside Brazos County');
+  const bc = d3.geoPath(proj).centroid(brazos[0]);
+  const OX = bc[0], OZ = bc[1];      /* the world origin is Brazos's centroid */
+  const toW = (p) => [(p[0] - OX) * U, (p[1] - OZ) * U];
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The limit', counter: '08 / 09', src: 'c6 c9', fit: { min: 78, max: 96, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0.0015 });
+  const LOOK = [-2.45, 0, 3.15], CAM = [LOOK[0] + 1.5, 15.3, LOOK[2] + 16.3];
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  /* the relief stands on a glazed table inside a wide studio sweep, far larger than the frame: the studio is its room and its light */
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 120, d: 120, h: 40, radius: 8, y: -0.06 }));
+  TXT.deckRig(R, CH.rigSpec(W, 16, 4096), Object.assign(CH.rigOpts([-1.5, 0, -1.2], { distance: 22, shadowFar: 60, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+
+  /* THE GULF: a glazed cerulean plane under the state, past every edge of the frame */
+  const seaTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    rg.addColorStop(0, '#5aa8f2'); rg.addColorStop(0.12, '#3a8be4'); rg.addColorStop(0.3, '#2564c6'); rg.addColorStop(0.6, '#2148a8'); rg.addColorStop(1, '#22409a');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    const r = CH.rng(4401);   /* the glaze's pooled mottle */
+    for (let i = 0; i < 26000; i++) { const x = r() * w, y = r() * h, s = 0.6 + r() * 1.8; g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.03)' : 'rgba(20,20,90,0.04)'; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }
+  });
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshPhysicalMaterial({ name: 'gulf-glaze', color: 0xffffff, map: seaTex, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.3 }));
+  sea.position.set(-2.8, 0, 0.5); sea.rotation.x = -Math.PI / 2;
+  const seaFar = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshPhysicalMaterial({ name: 'gulf-glaze-far', color: 0x22409a, roughness: 0.4 }));
+  seaFar.rotation.x = -Math.PI / 2; seaFar.position.y = -0.01; seaFar.material.userData.txSurface = 'paint'; TXT.add(R, seaFar); sea.receiveShadow = true; sea.material.userData.txSurface = 'paint'; TXT.add(R, sea);
+
+  /* THE COUNTIES: each its own clay tile, bevel inset so neighbours meet in a V seam with one lit and one shadowed wall */
+  const rnd = CH.rng(808);
+  const clayMats = [0, 1, 2, 3, 4].map(i => new THREE.MeshPhysicalMaterial({ name: 'terracotta-clay-' + i, color: new THREE.Color(0xf4b183).offsetHSL((i - 2) * 0.006, 0, (i - 2) * 0.012), roughness: 0.86, clearcoat: 0 }));
+  const glaze = new THREE.MeshPhysicalMaterial({ name: 'violet-glaze', color: 0x6a36a6, roughness: 0.42, clearcoat: 0.9, clearcoatRoughness: 0.2, sheen: 0.4, sheenColor: new THREE.Color(0xc9a6ff), emissive: new THREE.Color(CH.NUCLEUS), emissiveIntensity: 0.0 });
+  /* the column's wall is cut from the same ring, thinned by Douglas-Peucker to facets about a kilometre wide, so the glaze reads
+     as carved facets instead of hairline stripes; the tiles keep every vertex */
+  const dp = (pts, eps) => {
+    if (pts.length < 3) return pts;
+    let dmax = 0, idx = 0; const a = pts[0], b = pts[pts.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9;
+    for (let i = 1; i < pts.length - 1; i++) { const d = Math.abs((b[0] - a[0]) * (a[1] - pts[i][1]) - (a[0] - pts[i][0]) * (b[1] - a[1])) / L; if (d > dmax) { dmax = d; idx = i; } }
+    return dmax > eps ? dp(pts.slice(0, idx + 1), eps).slice(0, -1).concat(dp(pts.slice(idx), eps)) : [a, b];
+  };
+  const shapesOf = (f, eps) => {
+    const g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates, out = [];
+    polys.forEach(poly => {
+      const ring = (r) => { let pts = r.map(ll => toW(proj(ll))); if (eps) { const n = pts.length; pts = dp(pts.slice(0, Math.floor(n / 2) + 1), eps).concat(dp(pts.slice(Math.floor(n / 2)), eps).slice(1)); } return pts.map(p => new THREE.Vector2(p[0], -p[1])); };
+      const sh = new THREE.Shape(ring(poly[0]));
+      poly.slice(1).forEach(h => sh.holes.push(new THREE.Path(ring(h))));
+      out.push(sh);
+    });
+    return out;
+  };
+  let built = 0, tower = null;
+  counties.features.forEach((f, k) => {
+    const isB = f.properties.name === 'Brazos', depth = isB ? TILE + TOWER : TILE;
+    const geo = new THREE.ExtrudeGeometry(shapesOf(f, isB ? 0.012 : 0), { depth: depth - BEVEL, bevelEnabled: true, bevelThickness: BEVEL, bevelSize: BEVEL * 0.9, bevelOffset: -BEVEL * 0.9, bevelSegments: 2, curveSegments: 1 });
+    geo.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(geo, isB ? glaze : clayMats[Math.floor(rnd() * clayMats.length)]);
+    m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; m.name = isB ? 'brazos-county' : 'county';
+    TXT.add(R, m); built++;
+    if (isB) tower = m;
+  });
+  if (built !== 254 || !tower) throw new Error('built ' + built + ' county tiles');
+  tower.geometry.computeBoundingBox();
+  const TOP = tower.geometry.boundingBox.max.y;
+  if (Math.abs(TOP - (TILE + TOWER)) > 0.02) throw new Error('Brazos column top ' + TOP + ' is not tile plus tower');
+
+  /* THE MARKER: one stained glass slide laid flat on the column's top, far larger than life, as a marker */
+  const slide = K.make('glass_slide', { seed: 8, stain: 2.2 });
+  const SL = 14;
+  slide.scale.setScalar(SL);
+  slide.rotation.y = 0.12;
+  slide.position.set(0, TOP + 0.002, 0);
+  /* at this size soda lime glass shows its body: a faint green-cyan cast and bright polished edges, so it reads as glass on clay */
+  slide.traverse((m) => { if (m.isMesh && m.name === 'bs-slide') { m.material = m.material.clone(); Object.assign(m.material, { transmission: 0.35, opacity: 0.9, roughness: 0.05, envMapIntensity: 2.2 }); m.material.color.setHex(0xd4f1f2); } });
+  TXT.add(R, slide);
+
+  /* THE PING: a thin ring that spreads from Brazos over the flat state and fades, at rest (invisible) at t = 0 */
+  const ringMat = new THREE.MeshBasicMaterial({ name: 'ping', color: 0xe9e2ff, transparent: true, opacity: 0, depthWrite: false });
+  ringMat.userData.txSurface = false;
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.96, 1.0, 160), ringMat);
+  ring.rotation.x = -Math.PI / 2; ring.position.set(0, TILE + 0.006, 0); ring.scale.setScalar(0.2); ring.userData.txBevel = false;
+  TXT.add(R, ring);
+
+  /* ---- THE ACTING ---- */
+  TXT.act(R, ring, 'fn', { name: 'one-place-ping', fn: (t, obj) => {
+    const P = 3.1, u = (t % P) / P, ramp = Math.min(1, t / 0.5);
+    obj.scale.setScalar(0.2 + 6.5 * u);
+    obj.material.opacity = ramp * 0.75 * Math.pow(1 - u, 1.6) * Math.min(1, u * 8);
+  } });
+  TXT.act(R, slide, 'fn', { name: 'marker-slide', fn: (t, obj, rest) => {
+    const P = 4.7, a = Math.sin(2 * Math.PI * t / P);
+    obj.position.y = rest.position.y + 0.035 * (1 - Math.cos(2 * Math.PI * t / P)) * 0.5;
+    obj.rotation.y = rest.rotation.y + 0.22 * a;
+  } });
+  TXT.act(R, tower, 'fn', { name: 'brazos-glaze', fn: (t, obj) => {
+    obj.material.emissiveIntensity = 0.35 * (1 - Math.cos(2 * Math.PI * t / 2.4)) * 0.5;
+  } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the copy's one label, pinned beside the column's top */
+  const q = CH.project(THREE, R, [0, TOP, 0]);
+  const lab = document.getElementById('l-cs');
+  lab.style.left = Math.round(q[0] - lab.offsetWidth - 40) + 'px'; lab.style.top = Math.round(q[1] - lab.offsetHeight - 44) + 'px';
+
+  /* the seats depend only on where the type sits, so they are blurred once into their own layer and laid over every frame
+     (source-over is associative, so this is the same picture as drawing them on the frame, at a fraction of the cost) */
+  const seats = document.createElement('canvas'); seats.width = CH.W * 2; seats.height = CH.H * 2;
+  { const sx = seats.getContext('2d'); sx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(sx, { sel: '.hook, .dek', a: 0.5, fade: 160 });
+    CH.seat(sx, { sel: '.hook', a: 0.25, fade: 80 });
+    CH.seat(sx, { sel: '#l-cs', a: 0.3, fade: 50 });
+    TXLOOK.footWash(sx, { tone: CH.TONE, a: 0.3, height: 170 }); }
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    cx.drawImage(seats, 0, 0, CH.W, CH.H);
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

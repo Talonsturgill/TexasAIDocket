@@ -15,7 +15,7 @@ The Justice Department filed a proposed final judgment on September 4th, 2026 ag
 - Comment closes: 2026-11-17
 - Take part: https://www.federalregister.gov/documents/2026/09/18/2026-19100/united-states-of-america-et-al-v-realpage-inc-et-al-proposed-final-judgment-and-competitive-impact
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-08 · The comment window closed on November 17th.
 - 2026-12-11 · The comment window closed on November 17th.
 - 2026-12-15 · The comment window closed on November 17th.
+- 2026-12-23 · The proposed judgment on rent software has not moved since comments closed on November 17th.
 
 ## Evidence
 
