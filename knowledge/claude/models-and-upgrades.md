@@ -80,3 +80,20 @@ scores and recurring themes, by runs and by rounds, and works them in `prompts/m
 inside that day's run and before its merge. Before this, each run's upgrade engineer saw one run;
 the first week counted showed `artwork_craft` lowest on six decks of seven and four art defects
 named on six decks of seven.
+
+## The owner's Fable run (2026-12-24)
+
+The owner, December 24th, 2026: "I had previously put a lock on it to make sure that it didn't run Fable because it had burned me one time on the token usage. But I have some extra tokens since it's the holidays and it's double usage ... I want the automation to do an extra run on Fable so that I can see what kind of output we get when tokens aren't an issue ... You have my permission to do so."
+
+He had tried to lift the locks from inside a routine session and it refused, correctly: no run may change a model setting. The locks were opened for him from a maintainer session, as narrowly as they could be.
+
+- `config/model_override.json` is the grant: the model, its alias, and `expires`, the last day it is in force (America/Chicago). Only the owner adds or extends it. After that day it does nothing and nothing needs cleaning up for the locks to hold.
+- `.claude/settings.json` `availableModels` also lists Fable 5.2. Claude Code puts a session started on a model outside that list back on the default at startup (code.claude.com/docs/en/model-config), so without this no session could be on Fable at all. The nightly tasks are not started on Fable and `model` still says Opus 5.5, so they are unchanged.
+- `scripts/shared/model_guard.py` lets an Agent call name the granted alias only while the grant is in force and the run armed it with `python3 scripts/shared/model_pin.py --owner-run`, which writes `out/model_override/armed.json`. `out/` is never committed and a cloud run is a fresh clone, so one run's arming never reaches another. The per-call model outranks the agent file's pin (code.claude.com/docs/en/sub-agents, "Choose a model"), which is how the agents get onto Fable with no agent file edited.
+- Effort did not move. The grant names medium and the guard still denies any other level.
+- `scripts/shared/model_pin.py` accepts the allowlist with the granted model after Opus 5.5 while the grant file exists, and nothing else looser. It stays green after the grant ends on purpose: a check that turned red on a date would stop every nightly merge.
+
+- The extra edition takes an open date. The owner: "I want a true second edition" and "You could also just put it in the open slots, because I didn't run the automation for a few days." The pipeline keys one edition to one date, so the grant's `run_date` names an open slot (December 22nd; nothing ran from the 18th to the 22nd) and `--owner-run` prints it. The slot is identity only: story choice, freshness and every figure that depends on today use the real date. Once that slot has a shipped run record the command refuses, so the grant makes one edition.
+
+Not established: that a scheduled task set to Fable starts its session on Fable in the cloud runner. The docs say a startup model outranks the settings `model`. The run's own record of its model at wake is what proves it.
+

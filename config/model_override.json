@@ -1,0 +1,18 @@
+{
+  "$comment": [
+    "THE OWNER'S FABLE RUN. Only the owner writes this file, by name. It opens the model locks for a",
+    "session the owner himself starts on the model below, through the last day in `expires`",
+    "(America/Chicago). It changes nothing for the nightly runs, which stay on Opus 5.5 at medium.",
+    "After `expires` it does nothing. scripts/shared/model_guard.py reads it.",
+    "`run_date` is the open slot the owner gave this extra edition (he ran nothing from December 18th to",
+    "22nd), so it shares no date with any nightly run. It is the edition's identity only, never 'today'."
+  ],
+  "granted": "2026-12-24",
+  "granted_by": "owner",
+  "request": "I want the automation to do an extra run on Fable so that I can see what kind of output we get when tokens aren't an issue. You have my permission to do so. ... I want a true second edition ... You could also just put it in the open slots, because I didn't run the automation for a few days.",
+  "model": "claude-fable-5-2",
+  "alias": "fable",
+  "effort": "medium",
+  "expires": "2026-12-26",
+  "run_date": "2026-12-22"
+}
