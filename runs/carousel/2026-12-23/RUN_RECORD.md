@@ -55,7 +55,7 @@
 
 ## CI shipped_check on the archive (Phase 18)
 - Fixed on the branch: the storyboard's palette table (the plan_render_check calibration read none), the four dossier fields per slide that the archived storyboard lacked (job, bands, focal, why_this_technique, written from the shipped frames), slide 7's stale FIG line (fig_inject), the gmail payload and its thumbs, and a first comment line citing c8, which no frame prints.
-- Still red, and not cleared by the run itself: the art preflight (frame 9 at 7.8, needs_review [9]) and deck coherence (frame 6 arrives on a 34.7 L* value cut the storyboard never declared). Frame 6 isn't the deck's turn, so the run did not declare it after the fact. Both need the owner's one-day waiver, as December 17th's did, or a re-light of frame 6 and a frame 9 that a critic ships.
+- Still red, and not cleared by the run itself: the art preflight (frame 9 at 7.8, needs_review [9]) and deck coherence (frame 6 arrives on a value cut the storyboard never declared, as shipped_check measures it). Frame 6 isn't the deck's turn, so the run did not declare it after the fact. Both need the owner's one-day waiver, as December 17th's did, or a re-light of frame 6 and a frame 9 that a critic ships.
 
 ## Velocity lane, December 24th editions (held, not delivered)
 - Posts researched and built: 1 (Comptroller data center sales tax exemption cost), 2 (TCEQ portable turbine permit near Bishop), 3 (AG opinion on a Hood County data center pause).
