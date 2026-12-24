@@ -633,6 +633,7 @@ def self_test() -> int:
     # The clash is measured on the stems when they rebuild the mix (December 24th, 2026): a pause in
     # words.json that still holds the voice made the mix check read -100 dB over a bed 20 dB down.
     import wave
+    (REPO / "out").mkdir(exist_ok=True)     # gitignored scratch; a fresh CI checkout has none
     with tempfile.TemporaryDirectory(dir=REPO / "out") as td:
         td, sr = Path(td), sound_motion_check.SR
         rng = np.random.default_rng(7)
