@@ -52,3 +52,50 @@ verdict, not a defect". value_register ok (mid 0.700, grey mid 0.007, vivid 0.77
   still running when the coordinator stopped plate reruns (they rerun one at a time in Phase 19b). I started no further runs.
   Three actors rigged: one-place-ping (fn), marker-slide (fn), brazos-glaze (fn emissive).
 - Second strict plate run ended EXIT 143 (terminated by SIGTERM, no verdict printed). Motion still unmeasured; left for Phase 19b.
+
+## Round 2 rebuild (concept 2, fresh artist)
+Findings: r1 critic 4.6 rebuild (a county map with a pin reads as any Texas story, nothing says "not every form"; violet
+column read as a box chart); flow critic: the picture argues location while the headline argues one type.
+
+Concept built: ONE DRAWER OF ONE KIND. A bank of six violet enamel pathology slide cabinets (14 narrow drawers each, built
+in the slide from TXT.roundedBox parts: sides, overhanging top cap, recessed plinth, dark navy inner face, runner shelves,
+drawer fronts with a blank card in a holder, two pull posts and a hanging tube bail) stands on the studio sweep with its
+backs at the foot of the wall. One drawer (unit 0, row 6) is pulled 0.34 m: a steel tray with a slotted liner holding a
+4 x 12 grid of chassis glass_slide models, all the same violet and rose smear (seeds cycle over six, stain 1.6). Every other
+drawer shut (checked in code: one open of 84). The slide count is illustrative, not a figure; FIG stays {} and the code throws
+if it is not. Kept apart from frame 9: no bench, no window, no slide box, cool overhead light, standing furniture at room scale.
+
+Camera and light: perspective fov 36 from the front left, raking high three quarter down into the drawer (CH.aim puts the
+drawer at screen 330,960); TXT.studio(CH.studioOpts, wall 0x2456c4, top 0x1b2f8c); TXT.deckRig key az -38 el 52; CH.pool
+cool white i 1.1 on the drawer. A 2D lens in develop: two blurred copies of the still (10 px radial from the drawer, 24 px
+along the bank's run up and right) cut once from the rest pose, so the receding shut drawers go soft and the type sits on
+them quiet. The mask is zero over the drawer and bail, the only moving parts, so the film reuses the layers.
+Type: top right column, hook left 546 top 150 width 454 (3 lines, fit max 98), dek follows width 450 at 24 px. Seats:
+furniture seats a 0.5, hook+dek a 0.55 fade 170, footWash a 0.42.
+"College Station" label DROPPED (the picture no longer earns a place label): the .lab div is gone. Copy strings, kicker,
+counter and claim ids c6 c9 unchanged. The brief's map acceptance lines (Texas outline, Brazos raised) no longer apply.
+Acting: open-drawer-ease (fn, drawer eases 4.5 cm further out and back, period 4.6 s) and bail-swing (swing x, amp 0.55,
+period 1.7 s). Motion plate NOT run this round (showrunner's order).
+
+Renders (r2 numbering continues the render dir's attempt counter):
+1. camera too close, cabinet filled the frame, type over handles: qa REFUSED (seven "text struck by a drawn rule" on the dek).
+2. bank against the wall, camera back: bank still rises up right behind the type (any line below eye recedes upward); qa
+   REFUSED, same strike rules.
+3. added the lens layer: qa still refused (unit 1 behind the dek not blurred enough).
+4. radial plus linear lens, stronger seat: qa pass WARN; card holder rims read gold (accent breach risk), tray blown out.
+5. holders cool enamel, pool 1.1, blue liner, lilac floor: qa pass (WARN, only ROOM IN FRAME), value_register ok (grey mid
+   0.003, vivid 0.775). Weak: all violet, blue liner hid the smears, drawer small in frame.
+6. camera closer (CAM -0.86, 1.78, ZB+1.5), pale white liner (smears read violet and rose again), warm default floor back,
+   radial lens 340 to 700 px: better picture, but qa REFUSED four "text struck by a drawn rule" on the dek (unit 1's drawer
+   edges behind it were outside the blur).
+7. (one past the six, only to clear the qa refusal) linear lens from 0.0 to 0.3 along the bank, dek seat a 0.6, kicker seat
+   a 0.35: qa pass, WARN fails=0 warns=3 (ROOM IN FRAME verdict and two "COULD NOT BE MEASURED" rule notes on the dek);
+   value_register ok (mid 0.611, grey mid 0.082, vivid 0.645, near black 0). Final.
+
+Self score 7.0. Still weak, for the next hand:
+- The whole bank is one saturated violet enamel; at 432 px it leans candy or toy. A second, darker enamel on the carcass
+  or a satin grey steel would make it read as lab furniture.
+- The depth of field is a 2D masked blur, so the near drawers of unit 0 stay sharp while unit 1 at the same depth goes
+  soft; a real depth pass would be more honest optically.
+- The pale lilac wash top left is the foot of the sweep wall seen past the bank (kicker contrast once warned 3.7 to 3.9).
+- Motion plate unmeasured (not run this round by order); actors are open-drawer-ease (fn) and bail-swing (swing).

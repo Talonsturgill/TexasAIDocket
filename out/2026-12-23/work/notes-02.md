@@ -51,3 +51,46 @@ The plate mp4 was being written when the coordinator stopped plate runs (shared 
 If it reports the slide does not act, raise PUSH (0.9 mm/s) or add a blink on the glass edge light (edgeMat emissive).
 Debug renders (render_one, not counted) in out/2026-12-23/tmp/dbg02.
 Plate job ended with exit 143 (terminated, killed by a signal), so there is no verdict. It still needs the Phase 19b run.
+
+## Round 2 (rework, fresh artist)
+
+Findings fixed (r1-slide-02.json, flow.json craft slide 2): wireframe glass, spreader slicing the smear, bare needle,
+pink-ball drop, flat white frost card, flat noise smear with no relief, missing hand.
+
+What changed, in one pass:
+- Spreader slide REMOVED (and its bead). The smear now reads whole: violet head (#5b2a8c side) to rose body, rounded head
+  instead of a ruler-straight edge, a denser violet rim inside the feathered outline and a pale lit line, plus a bump map
+  (film a few microns proud, rim and head ridge higher, cell grain). bumpScale 3e-5.
+- Glass edges: emissive cyan boxes gone. Now a soft green physical side (transmission, green attenuation, emissive 0.1)
+  and a 45 deg polished chamfer strip on each long top edge; one additive specular streak (glint) on the clear glass.
+- Frosted end: chassis frost mesh's material swapped (found by geometry width 0.02, throws if not exactly one) for a
+  ground-glass grain colour + bump canvas, roughness 0.97. No marks, no text.
+- Gloved index fingertip: own LatheGeometry (tip round, DIP and PIP knuckle swells) bent at both joints (0.36, 0.42 rad),
+  nail plate flattened, pad squashed where it presses the frost; indigo nitrile physical material with sheen, mottle,
+  stretch lines and knuckle creases (bump 7e-5). Comes in from behind the slide (yaw -1.2), hand out of frame top left,
+  seated on the frost by measuring its lowest vertex. Soft contact patch under the tip. Not rigged (charge 2).
+- Needle: ground to a bevel (vertex cut on the cylinder end), steel cannula visible through a translucent blue hub
+  (transmission 0.72, blue attenuation) with luer lugs. Drop on the glass: lathe bead with a concave meniscus foot,
+  clearcoat 1, rose attenuation, own contact patch, past the smear's tongue; a smaller bead at the needle bevel.
+  Syringe laid (ry 1.8) so the tip is just above and short of the drop, barrel runs down to bottom right (fills the
+  lower right, blurred).
+- Camera pulled back to [0.0156, 0.152, 0.142] (about 21 cm), aim slide centre to (560, 400), so fingertip, whole smear,
+  drop and hub are in frame. Slide still spans >= 0.70 (the check passes).
+- Seats: counter a 0.62 (contrast warn cleared), hook+dek a 0.5 fade 220.
+- Film rig now: glint-travels (fn: moves along the glass and flickers opacity), bead-trembles (fn: meniscus flex),
+  needle-bead (pulse). spreader-push and smear-grows are gone with the spreader. Motion plate NOT run this round
+  (showrunner runs it); if it says the slide does not act, add a blink on the glint or a pulse on the drop on glass.
+
+No display string changed (kicker, counter, hook, dek, src all as before). FIG stays {}.
+
+Renders this round: 5 (attempts 7 to 11 in this dir).
+1. finger as two capsules read as blue pills; glint a cyan light sabre; syringe off frame.
+2. bent lathe finger but only its tip in frame; syringe still off right.
+3. finger from behind; needle visible, barrel off right.
+4. camera pulled back: finger, smear, drop, needle, hub all in frame. qa WARN 0 fails 2 warns, contrast warn gone.
+5. glove stretch lines and mottle, rounded smear head.
+Gates at the last render: qa WARN, fails 0, warns 2 (top-loaded composition: bottom third 76% of mean craft density;
+ROOM IN FRAME verdict). value_register ok (median L* 65.4, grey mid 0.000, vivid 0.860, near black 0.000).
+Self score 7.9. Still weak: the fingertip is still smoother and more uniform than a real glove (no cuff, no seam);
+the blurred white frost of the background slide at top is a bright patch near the kicker; the lower third is pad and
+blurred barrel (qa top-loaded warn).

@@ -49,3 +49,31 @@ plate png written). A second run is still going into out/2026-12-23/work/render-
 re-runs: plates are re-run one at a time in Phase 19b. Strict verdict NOT measured yet. Rigged: counter-plunger,
 counter-drum-0..3 (step per click), stage-fields, focus-knob-0/1 (swing), 7 actors.
 Second strict plate run ended with exit 144 (stopped, likely signal) before a verdict; not re-run per coordinator.
+
+## Round 2 (rework, fresh artist)
+Findings addressed: r1-slide-04 (counting not in the picture, mannequin from behind, flat room, plain counter, bare bench),
+flow.json must_fix accent (gold-ringed intermediate-to-large cell on a screen), craft (hair/collar clipping, featureless
+foreground slab, counter at a fifth of frame width, flat mid-blue field, no light event).
+Recomposed as the critic asked: over her LEFT shoulder at the bench (CAM [-0.7, 1.4, 0.35], FOV 42, CH.aim puts the counter
+at 0.56W, 0.69H). Her left index (kit person, handShape ['press','grip'], handDetail 'near') presses the plunger of the
+tally counter (scaled 1.3, about 64 mm, knurled rim of 90 ribs, dial window with four blank drums, finger ring foot) beside
+the microscope stage; her right hand stays on the right focus knob. Her head is out of frame (no face, no hair/collar
+tear); the scope's eyepieces sit at the right edge. Single bench along the back wall, violet epoxy top 0x7468ea, teal
+cabinets, a low instrument shelf (epoxy board on teal posts) carrying an 11 in kit `monitor` whose screen material is
+replaced with CH.cellField (n 18, large 5, boxes false) plus ONE dusk gold ring (CH.ACCENT) on the most central large
+cell: the accent's one meaning. Slide box, loose slides, a pen, reagent bottles. Room walls 0x7c8ff0, castShadow off.
+Key az -72 el 22, warm 0xffd2a0 x1.6 (a raking warm stripe across the bench is the light event).
+Press check: the solver lands the tip ~3 cm under its point at this reach, so the code aims 28 mm above the cap and throws
+if the measured fingertip is more than 12 mm from the plunger crown. FIG is {} and checked.
+Type: middle left now (hook left 80 top 500 width 450, dek width 430), the monitor above it; was top left. No copy string
+changed (kicker, headline, dek, counter, c5 all verbatim), so copy.json needs no sync.
+Acting: counter-plunger, counter-drum-0..3, stage-fields, display-field-walk (screen texture steps field to field and dips
+on each move), focus-knob-0/1. Motion plate NOT run (round rule).
+Renders (6 counted): 1 camera inside her back, finger pointing up (press solver degenerate when forearm points down);
+2 mirrored to left shoulder, head too big, monitor behind type; 3 closer, gold under headline, wall shadows black;
+4 shelf monitor, type middle left, kicker over monitor; 5 smaller monitor, brighter bench, counter x1.3; 6 counter face
+turned clear of the hand, view shifted to drop a hair sliver.
+Gates final: qa WARN fails=0 warns=3 (ROOM IN FRAME verdict and two others not printed in the tail); value_register ok
+(mid 0.413, grey 0.013, vivid 0.669, near black 0.142).
+Still weak: the kit hand is a smooth mitten at this range (fingers merged); the white microscope is a large plastic block
+on the right third; the lower bench under the dek is a dark band with soft shadow smears. Self score 7.3.

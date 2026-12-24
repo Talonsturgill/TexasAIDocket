@@ -16,6 +16,8 @@ explainer. The last six decks were win, watch, wonder, explainer, watch, wonder.
 dusk_gold #E0956A. Meaning (copy word for word into every brief): an intermediate-to-large lymphocyte, the cell whose share the AI measures
 
 ## Continuity devices
+CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
+(MOTIF_EVOLUTION is the glass slide recurring as the deck's unit object. CAMERA_MOVE is the zoom down the scale ladder from bench to cell and back out to the cabinet and the bench.)
 1. The glass microscope slide, 75 by 25 mm, recurs as the deck's unit object (frames 1, 2, 3, 6, 7, 9).
 2. The stain palette: Romanowsky violet nuclei and rose cytoplasm wherever cells are drawn, gold only on the large cell.
 3. A scale ladder: each frame names its distance from the cell, from 10 micrometres to the state of Texas and back.
@@ -44,13 +46,13 @@ layout: OBJECT_AND_CAPTION
 primary_image:
   subject: A microscope with a smartphone clipped to its eyepiece, the lit screen showing violet cells with the large ones boxed in gold, and a second phone lying lit on a blue bench
   rect:
-  - 0
-  - 0
-  - 1080
-  - 1350
+  - 54
+  - 54
+  - 1026
+  - 1296
   bleeds:
-  - left
   - right
+  - bottom
 accent: '#E0956A'
 claims: [c1, c11, c12]
 type:
@@ -87,15 +89,16 @@ data_in_art:
 slide: 2
 layout: CLOSE_CROP
 primary_image:
-  subject: A spreader slide at the wedge angle pushing a lymph node aspirate into a violet-to-rose smear on a frosted-end glass slide on a cerulean lab pad
+  subject: A finished violet-to-rose smear on a frosted-end glass slide on a cerulean lab pad, a gloved fingertip steadying the frost and a bead of aspirate under a needle tip
   rect:
   - 0
   - 0
   - 1080
-  - 1350
+  - 1242
   bleeds:
   - left
   - right
+  - top
 accent: none
 claims: [c1, c11]
 type:
@@ -111,8 +114,7 @@ art:
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- 'the subject is present and modelled with material and contact at 432 px: a spreader slide at the wedge angle pushing a lymph node aspirate into a violet-to-rose smear on a frosted-end glass slide on
-  a cerulean lab pad'
+- 'the subject is present and modelled with material and contact at 432 px: a finished violet-to-rose smear on a frosted-end glass slide on a cerulean lab pad'
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
@@ -137,6 +139,8 @@ primary_image:
   bleeds:
   - left
   - right
+  - top
+  - bottom
 accent: '#E0956A'
 claims: [c4, c9, c10, c12]
 type:
@@ -175,13 +179,13 @@ layout: FIGURE_SCALE
 primary_image:
   subject: A pathologist on a lab stool at the microscope, turned three quarters away, a chrome tally counter on the bench edge in front
   rect:
-  - 0
-  - 0
-  - 1080
-  - 1350
+  - 54
+  - 162
+  - 1026
+  - 1188
   bleeds:
-  - left
   - right
+  - bottom
 accent: '#E0956A'
 claims: [c5]
 type:
@@ -215,13 +219,11 @@ layout: FIGURE_SCALE
 primary_image:
   subject: A kraft ream tower of annotated-cell sheets on the studio sweep, far taller than the scientist standing at its foot, a glass slide on top and a phone at the base
   rect:
-  - 0
-  - 0
+  - 54
+  - 162
+  - 918
   - 1080
-  - 1350
-  bleeds:
-  - left
-  - right
+  bleeds: []
 accent: none
 claims: [c10]
 type:
@@ -263,25 +265,23 @@ primary_image:
   subject: Two kraft slide folders on a cobalt bench, 11 and 34 glass slides at one pitch from one start line, so the counts read as two lengths
   rect:
   - 0
-  - 0
+  - 54
   - 1080
-  - 1350
+  - 1242
   bleeds:
   - left
   - right
 accent: none
 claims: [c11]
 type:
-  kicker: "The samples"
+  kicker: "The study set"
   hook: "11 samples without lymphoma. 34 with it."
-  dek: "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma. The images were taken with 2 smartphones."
+  dek: "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma."
 numerals:
 - value: '11'
   value_from: figures.aspirates_non_lymphoma
 - value: '34'
   value_from: figures.aspirates_lymphoma
-- value: '2'
-  value_from: figures.smartphones
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
 art:
@@ -314,10 +314,11 @@ primary_image:
   - 0
   - 0
   - 1080
-  - 1350
+  - 1296
   bleeds:
   - left
   - right
+  - top
 accent: '#E0956A'
 claims: [c2, c3, c13, c14, c11]
 type:
@@ -354,9 +355,9 @@ data_in_art:
 
 ```yaml
 slide: 8
-layout: MAP
+layout: OBJECT_AND_CAPTION
 primary_image:
-  subject: All 254 Texas counties as low clay tiles on a glazed Gulf, Brazos County alone raised as a violet column with a glass slide on top
+  subject: A bank of violet enamel pathology slide cabinets, every drawer shut but one, pulled open on a tray of slides that all carry the same violet and rose smear
   rect:
   - 0
   - 0
@@ -365,6 +366,8 @@ primary_image:
   bleeds:
   - left
   - right
+  - top
+  - bottom
 accent: none
 claims: [c6, c9]
 type:
@@ -380,12 +383,12 @@ art:
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- 'the subject is present and modelled with material and contact at 432 px: all 254 texas counties as low clay tiles on a glazed gulf'
+- 'the subject is present and modelled with material and contact at 432 px: a bank of violet enamel pathology slide cabinets'
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
-  camera: aerial
-  eye: 900000
+  camera: high
+  eye: 1.9
   cues:
   - CAST_SHADOW
   - OCCLUSION
@@ -401,10 +404,11 @@ primary_image:
   - 0
   - 0
   - 1080
-  - 1350
+  - 1296
   bleeds:
   - left
   - right
+  - top
 accent: none
 claims: [c7, c15]
 type:

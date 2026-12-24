@@ -5,15 +5,15 @@
       "fails": [],
       "warns": [
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.4 on 'texasaidocket.com' (box mean 14.3) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.7 on 'c5' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "a drawn rule crosses the glyph band of 'A pathologist counts a few hundred.' (canvas edge .pixels at 80,577.5 399x7.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'A pathologist counts a few hundred.' (canvas edge .pixels at 80,654 301x20) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
       ],
       "bands": [
-        0.2269,
+        0.2962,
         0.5504,
-        0.3695
+        0.4816
       ],
-      "band_ratio": 0.968
+      "band_ratio": 1.0835
     }
   ],
   "fails": 0,

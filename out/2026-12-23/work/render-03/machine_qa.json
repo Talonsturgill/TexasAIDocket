@@ -4,20 +4,19 @@
       "file": "slide-03.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 88% / mid 87% / bottom 60% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior",
-        "worst-point contrast 4.2 on 'The tool measures the share of small and' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.3 on 'What the AI sees' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "a drawn rule crosses the glyph band of 'The tool measures the share of small and' (canvas edge .pixels at 80,1028 773x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'The tool measures the share of small and' (canvas edge .pixels at 80,1032.5 773x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
       ],
       "bands": [
-        0.8761,
-        0.8676,
-        0.6029
+        0.8971,
+        0.9034,
+        0.7059
       ],
-      "band_ratio": 0.7789
+      "band_ratio": 0.8509
     }
   ],
   "fails": 0,
-  "warns": 4,
+  "warns": 3,
   "verdict": "WARN"
 }

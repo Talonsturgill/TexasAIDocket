@@ -45,10 +45,10 @@
         {
           "text": "A pathologist counts a few hundred.",
           "x": 80,
-          "y": 160,
-          "w": 560,
-          "h": 263,
-          "font_px": 89.5,
+          "y": 500,
+          "w": 450,
+          "h": 234,
+          "font_px": 79.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,21 +57,21 @@
           "lines": [
             [
               80,
-              148,
               489,
-              111
+              434,
+              98
             ],
             [
               80,
-              236,
-              449,
-              111
+              567,
+              399,
+              98
             ],
             [
               80,
-              323,
-              338,
-              111
+              645,
+              301,
+              98
             ]
           ],
           "anc": []
@@ -79,8 +79,8 @@
         {
           "text": "In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI system could read images holding thousands of cells.",
           "x": 82,
-          "y": 445,
-          "w": 470,
+          "y": 756,
+          "w": 430,
           "h": 218,
           "font_px": 26,
           "weight": "600",
@@ -91,38 +91,38 @@
           "lines": [
             [
               82,
-              445,
-              452,
+              756,
+              395,
               36
             ],
             [
               82,
-              482,
-              469,
+              792,
+              407,
               36
             ],
             [
               82,
-              518,
-              367,
+              829,
+              275,
               36
             ],
             [
               82,
-              554,
-              419,
+              865,
+              396,
               36
             ],
             [
               82,
-              591,
-              418,
+              901,
+              385,
               36
             ],
             [
               82,
-              627,
-              65,
+              938,
+              332,
               36
             ]
           ],
@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 91497,
+      "render_ms": 22835,
       "ok": true,
-      "load_ms": 922,
+      "load_ms": 128,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 110.8,
-          "variance": 3054
+          "mean": 127.5,
+          "variance": 4617.3
         }
       ],
       "breather": false,

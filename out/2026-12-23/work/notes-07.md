@@ -45,3 +45,31 @@ out/2026-12-23/work/render-07/plate.log) was still rendering when the coordinato
 finish or time out, no verdict read. Plate is to be re-run one at a time in Phase 19b. Rigged parts: two riders (fn), two rod glows (fn), condenser lens (blink).
 Self score 7.8. Valid renders 5 (plus one failed render that threw on the rod length check).
 - Second strict plate run ended with EXIT 143 (terminated, no verdict printed). Phase 19b re-run still needed.
+
+## Round 2 (rework, fresh artist, 2026-12-24)
+Findings fixed (r1-slide-07.json and flow.json must_fix for 7):
+- Toy capsule rods and scroll-like clips removed. The micrometer is now a glass slide with a chrome rounded ring round the engraved
+  100 graduation scale, two channels with deep navy glass floors (the empty part, 'empty-channel-navy-glass') walled by violet
+  anodized lands (one lit wall, one shadowed), each inlaid with brushed satin aluminium from the shared engraved zero line to
+  FIG.map50_pct (back) and FIG.f1_pct (front). Engraved zero and hundred lines across both channels, chrome stops at each end.
+  Check: each inlay's bbox length equals TRACK_L*pct/100 (1e-6), starts at the zero line, exactly two inlays, else throws.
+- Tick mark (icon) removed. The aspirate now sits a step up on its own plane: a violet anodized slide holder block (HB 0.07 at
+  10x scale) with a back and left fence, the slide pushed square against it under a clean coverslip (50 x 22 mm, aqua edge).
+  The holder casts a real shadow on the stage; the micrometer sits a step down over the lit aperture with a contact shadow.
+- 'Some cells wrong' is visible: a stand magnifier (acrylic skirt, knurled chrome ring, dome) over the smear shows a CH.cellField
+  field (15 cells, 7 large, seed 723). Gold detection boxes (CH.ACCENT, painted in the field and on a blinking overlay) sit on 6 of
+  the large cells, the large cell nearest the centre is left unboxed (missed), and the small cell nearest the centre is boxed
+  (misread). Code checks the box list (7 boxes, missed cell not boxed, wrong cell small) and throws otherwise. Gold now appears on
+  this frame with the accent's one meaning (accent.json frame 7).
+- Plate edge removed from frame (it struck the kicker, qa fail on attempt 9); stage brushing made finer.
+Composition change: type moved to the TOP LEFT (hook top 156, left 72, width 900; dek follows 26) because qa failed the frame
+  top-loaded with the art above bottom type; the art now holds the lower two thirds. Neighbours: 6 middle left, 8 bottom, so 7 top
+  is fine; 4 and 9 are also top left (not neighbours). No display string changed (copy.json needs no sync).
+Camera: perspective fov 20 from [0.34, 2.85, 2.95] at [0.03, 0, -0.4]; key az -48 el 40, CH.pool at [0,0,-0.05].
+Motion (not run this round, per showrunner): inlays run out from zero and glow on stopping (fn, scale.x and emissive), gold boxes
+  blink (blink, emissive), condenser blink. t = 0 is the still.
+Renders this round: attempt 8 threw (float32 bbox tolerance 1e-9, loosened to 1e-6), 9 (qa fail: plate edge through kicker),
+  10 (qa fail: top-loaded), 11 (art too low over footer), 12, 13 final.
+Gates (attempt 13): qa WARN, fails 0, warns 1 (ROOM IN FRAME verdict). value_register ok (vivid 0.869, near black 0.000, grey mid 0.001).
+Still weak: the stand magnifier can read as a petri dish; the holder's top face is a plain violet field left of the slide; the
+  red cells barely show in the magnified field. Self score 7.6.

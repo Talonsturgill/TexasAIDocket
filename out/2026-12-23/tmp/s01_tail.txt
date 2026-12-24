@@ -1,0 +1,38 @@
+  TXT.weather(R, { grime: 0.03, height: 0.05, mottle: 0.02, skip: [sweep] });
+
+  /* ---- THE ACTING: the AI's gold boxes re-run, the capture flash, the focus rocks, the slide travels ---- */
+  /* every motion is at rest at t = 0, so the still is the plate's first frame; each one starts at once and keeps going */
+  const ease = (t) => Math.min(1, t / 0.3);
+  const boxRun = (t, obj) => { const P = 2.4, u = (t % P) / P; obj.material.opacity = 1 - ease(t) * 0.85 * Math.pow(Math.sin(Math.PI * u), 2); };
+  TXT.act(R, boxes1, 'fn', { name: 'ai-boxes-rerun', fn: boxRun });
+  TXT.act(R, boxes2, 'fn', { name: 'ai-boxes-phone2', fn: (t, o) => boxRun(t * 1.1, o) });
+  /* the AI's scan: a bright band sweeps down the clamped phone's field, invisible at rest */
+  const scanTex = CH.canvasTex(THREE, 64, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,250,240,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const scanMat = new THREE.MeshStandardMaterial({ map: scanTex, emissive: 0xffffff, emissiveMap: scanTex, emissiveIntensity: 1.2, transparent: true, opacity: 0, depthWrite: false }); scanMat.userData.txSurface = false;
+  const scan = new THREE.Mesh(new THREE.PlaneGeometry(0.062, 0.016), scanMat); scan.rotation.x = -Math.PI / 2; scan.position.set(0, 0.0088, -0.033); scan.name = 'ai-scan'; phone1.add(scan);
+  TXT.act(R, scan, 'fn', { name: 'ai-scan', fn: (t, o, rest) => { const P = 2.4, u = (t % P) / P; o.position.z = rest.position.z + u * 0.066; o.material.opacity = ease(t) * Math.sin(Math.PI * u); } });
+  TXT.act(R, screen1, 'fn', { name: 'capture-flash', fn: (t, o, rest) => { const P = 2.4, u = ((t + 1.0) % P) / P, f = u < 0.08 ? Math.sin(Math.PI * u / 0.08) : 0; o.material.emissiveIntensity = rest.emissive * (1 + 0.9 * f * ease(t)); } });
+  TXT.act(R, phone2.userData.screen, 'fn', { name: 'phone2-breathe', fn: (t, o, rest) => { o.material.emissiveIntensity = rest.emissive * (1 - 0.45 * ease(t) * Math.pow(Math.sin(Math.PI * t / 1.9), 2)); } });
+  TXT.act(R, glowDisc, 'fn', { name: 'stage-lamp', fn: (t, o, rest) => { o.material.emissiveIntensity = rest.emissive * (1 + 0.8 * Math.pow(Math.sin(Math.PI * t / 1.7), 2)); } });
+  knobs.forEach((k, i) => TXT.act(R, k, 'swing', { name: 'coarse-focus-' + i, axis: 'y', amp: 1.6, period: 2.6 }));
+  TXT.act(R, stageSlide, 'fn', { name: 'stage-travel', fn: (t, o, rest) => { o.position.x = rest.position.x + 0.02 * Math.sin(2 * Math.PI * t / 3.2); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.62 : 0.45, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 150 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

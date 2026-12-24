@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 1 of 9, COVER: A PHONE AT THE MICROSCOPE (c1 c11 c12). LOOK V2 explainer.
+     A raised three quarter at the researcher's own eye line in the explainer studio. The chassis microscope bleeds off the
+     right and bottom edges with a smartphone clamped to its right eyepiece; the phone's lit screen shows the stained field
+     (violet nuclei, rose cytoplasm, pale red cells) with the intermediate-to-large lymphocytes boxed in dusk gold, the
+     brightest thing in the frame. The second phone lies screen up on the bench beside two loose slides, so the count of
+     phones is FIG.smartphones, checked in code. The headline and dek sit in the quiet blue wall above the bench, in a
+     column left of the tall instrument. Acting: the gold detection boxes re-run on the clamped phone, a capture flash, the
+     coarse focus rocks, the stage slide travels. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:168px; width:480px; text-align:left">Dog lymphoma, read from a phone photo.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:430px; font-size:26px; line-height:1.38">Texas A&amp;M veterinary researchers trained an AI to help diagnose canine lymphoma. It learned from microscope photos taken with 2 smartphones.</p>
+<script>window.FIG = {"smartphones": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+

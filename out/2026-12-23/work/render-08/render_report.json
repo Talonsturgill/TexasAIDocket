@@ -44,11 +44,11 @@
         },
         {
           "text": "Not every form of lymphoma.",
-          "x": 80,
-          "y": 800,
-          "w": 620,
-          "h": 186,
-          "font_px": 95,
+          "x": 546,
+          "y": 150,
+          "w": 454,
+          "h": 278,
+          "font_px": 94.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -56,26 +56,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              788,
-              580,
-              117
+              546,
+              138,
+              369,
+              116
             ],
             [
-              80,
-              881,
-              536,
-              117
+              546,
+              231,
+              285,
+              116
+            ],
+            [
+              546,
+              323,
+              442,
+              116
             ]
           ],
           "anc": []
         },
         {
           "text": "Dr. Candice Chu of the Department of Veterinary Pathobiology says the study doesn't show the system can diagnose every form. PubMed lists the authors at Texas A&M in College Station, with one coauthor at the University of Pennsylvania.",
-          "x": 82,
-          "y": 1006,
-          "w": 640,
-          "h": 168,
+          "x": 548,
+          "y": 450,
+          "w": 450,
+          "h": 235,
           "font_px": 24,
           "weight": "600",
           "family": "Manrope",
@@ -84,56 +90,46 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              1006,
               548,
+              450,
+              425,
               33
             ],
             [
-              82,
-              1040,
-              612,
+              548,
+              483,
+              446,
               33
             ],
             [
-              82,
-              1073,
-              604,
+              548,
+              517,
+              441,
               33
             ],
             [
-              82,
-              1107,
-              624,
+              548,
+              551,
+              447,
               33
             ],
             [
-              82,
-              1141,
-              307,
+              548,
+              584,
+              442,
               33
-            ]
-          ],
-          "anc": []
-        },
-        {
-          "text": "College Station",
-          "x": 526,
-          "y": 261,
-          "w": 266,
-          "h": 44,
-          "font_px": 24,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(244, 251, 255)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
+            ],
             [
-              544,
-              266,
-              230,
-              31
+              548,
+              618,
+              327,
+              33
+            ],
+            [
+              548,
+              651,
+              158,
+              33
             ]
           ],
           "anc": []
@@ -212,9 +208,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 37563,
+      "render_ms": 20878,
       "ok": true,
-      "load_ms": 660,
+      "load_ms": 221,
       "canvases": [
         {
           "x": 0,
@@ -226,21 +222,19 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 145.4,
-          "variance": 1892.1
+          "mean": 145.3,
+          "variance": 2509.4
         }
       ],
       "breather": false,
       "leaders": [],
       "map": {
-        "map": true,
+        "map": false,
         "ok": true,
         "problems": [],
-        "notes": [
-          "'College Station': world-space map, held by gazetteer provenance only"
-        ],
+        "notes": [],
         "labels_checked": 0,
-        "marks": 1
+        "marks": 0
       },
       "native_crops": {
         "ok": true,

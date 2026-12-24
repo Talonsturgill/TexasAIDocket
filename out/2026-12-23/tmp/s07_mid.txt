@@ -1,0 +1,156 @@
+  /* ---- THE STAGE: a violet anodized plate with a round aperture over the condenser; its back edge is in frame so it reads as
+     an object standing in the studio, not a field ---- */
+  const brushTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(71); g.fillStyle = '#d8daff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const y = r() * h, x = r() * w, a = 0.006 + r() * 0.014; g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,' + a + ')' : 'rgba(40,30,120,' + a + ')'; g.fillRect(x - w * 0.2, y, w * (0.1 + r() * 0.3), 0.6); } }, [3, 3]);
+  const anod = mat('anodized-alu-stage', { color: 0x7c6cf2, map: brushTex, metalness: 0.18, roughness: 0.48 }, false, 'brushed');
+  const PLATE_Z0 = -0.66, PLATE_Z1 = 1.9, PLATE_W = 2.3;
+  const ap = new THREE.Path(); ap.absarc(0, -(MICRO_Z - (PLATE_Z0 + PLATE_Z1) / 2), 0.13, 0, Math.PI * 2, true);
+  const stage = flatMesh(slab(PLATE_W, 0.14, PLATE_Z1 - PLATE_Z0, 0.16, 0.022, [ap]), anod);
+  stage.position.set(0, -0.14, (PLATE_Z0 + PLATE_Z1) / 2); stage.name = 'stage-plate'; TXT.add(R, stage);
+  const apZ = MICRO_Z;
+  const chrome = mat('satin-steel-bezel', { color: 0xc4ccf2, metalness: 0.88, roughness: 0.22 }, false, 'metal');
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.133, 0.011, 16, 96), chrome); bezel.rotation.x = Math.PI / 2; bezel.position.set(0, 0.002, apZ); bezel.userData.txBevel = false; TXT.add(R, bezel);
+  const lensMat = mat('condenser-lens', { color: 0xdff6ff, emissive: 0xbfeaff, emissiveIntensity: 0.9, roughness: 0.2 }, false, false);
+  const lens = flatMesh(new THREE.CircleGeometry(0.128, 64), lensMat); lens.rotation.x = -Math.PI / 2; lens.position.set(0, -0.05, apZ); lens.name = 'condenser'; TXT.add(R, lens);
+  /* countersunk screws at the plate's back corners, where the stage is fixed to its carriage */
+  [[-0.98, -0.5], [0.98, -0.5]].forEach(([x, z]) => {
+    const hd = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.026, 0.006, 40), chrome); hd.position.set(x, 0.003, z); TXT.add(R, hd);
+    const slot = flatMesh(new THREE.BoxGeometry(0.044, 0.004, 0.006), mat('screw-slot', { color: 0x2a2f78, roughness: 0.6 }, false, false)); slot.position.set(x, 0.005, z); slot.rotation.y = 0.6; TXT.add(R, slot);
+  });
+  CH.pool(THREE, TXT, R, [0, 0, -0.05], { radius: 0.7, i: 3.4, penumbra: 0.95, color: 0xf4f7ff, normalBias: 0.002 });
+  const lamp = new THREE.PointLight(0xcff0ff, 0.4, 0.8, 2); lamp.position.set(0, -0.02, apZ); R.scene.add(lamp);
+
+  /* the polished soda-lime edge every slide shows: a thin aqua band round the kit glass, in the kit's own metres */
+  const edgeGlass = mat('glass-edge-polished', { color: 0x46c9b0, roughness: 0.08, metalness: 0, clearcoat: 1, emissive: 0x1f9e88, emissiveIntensity: 0.25 }, true, 'glass');
+  function edgeRing(slideGroup, w, d, t) {
+    w = w || 0.075; d = d || 0.025; t = t || 0.00102;
+    const o = rr(w + 0.0002, d + 0.0002, 0.0007), inner = new THREE.Path(); const iw = (w - 0.0008) / 2, id = (d - 0.0008) / 2;
+    inner.moveTo(-iw, -id); inner.lineTo(-iw, id); inner.lineTo(iw, id); inner.lineTo(iw, -id); inner.lineTo(-iw, -id); o.holes.push(inner);
+    const geo = new THREE.ExtrudeGeometry(o, { depth: t, bevelEnabled: false, curveSegments: 8 }); geo.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(geo, edgeGlass); m.userData.txBevel = false; m.castShadow = m.receiveShadow = true; slideGroup.add(m); return m;
+  }
+
+  /* ---- THE SAMPLE, a step up on its own plane: the slide holder block, the aspirate seated square in it under a clean coverslip,
+     and a stand magnifier over the smear showing the cells as the system boxed them ---- */
+  const HB = 0.1;                                             /* the holder's height: the sample sits on a separate plane */
+  const holderMat = mat('anodized-alu-holder', { color: 0x4b3fd0, map: brushTex, metalness: 0.2, roughness: 0.42 }, false, 'brushed');
+  const holder = flatMesh(slab(1.02, HB, 0.42, 0.05, 0.012), holderMat); holder.position.set(0.0, 0, ASP_Z); holder.name = 'slide-holder'; TXT.add(R, holder); TXT.contact(R, holder, { opacity: 0.5 });
+  /* the holder's fence: a low lip on the back and left that the slide is pushed square against */
+  const fenceB = flatMesh(slab(0.9, 0.022, 0.03, 0.01, 0.006), holderMat); fenceB.position.set(0.02, HB, ASP_Z - 0.155); TXT.add(R, fenceB);
+  const fenceL = flatMesh(slab(0.03, 0.022, 0.26, 0.01, 0.006), holderMat); fenceL.position.set(-0.415, HB, ASP_Z - 0.01); TXT.add(R, fenceL);
+  const asp = K.make('glass_slide', { smear: true, stain: 1.25, frost: true, seed: 7 });
+  edgeRing(asp); asp.scale.setScalar(10); asp.position.set(0.0, HB + 0.0005, ASP_Z); TXT.add(R, asp);
+  const grain = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(5); g.fillStyle = '#f1f0f6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26000; i++) { const v = 205 + Math.floor(r() * 50); g.fillStyle = 'rgb(' + v + ',' + v + ',' + (v + 6) + ')'; g.fillRect(r() * w, r() * h, 1.4, 1.4); } });
+  asp.traverse((m) => { if (m.isMesh && m.material && /frost/.test(m.material.name || '')) { m.material = m.material.clone(); m.material.map = grain; m.material.roughness = 0.92; m.material.userData.txSurface = 'concrete'; } });
+  /* the coverslip, 50 x 22 mm, 0.17 mm thick, laid square over the smear: the mounted, finished sample */
+  const cover = new THREE.Group();
+  const coverGlass = mat('coverslip-glass', { color: 0xf4fbff, roughness: 0.03, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.22 }, true, 'glass');
+  const cs = new THREE.Mesh(slab(0.05, 0.0004, 0.022, 0.0003, 0), coverGlass); cs.userData.txBevel = false; cover.add(cs);
+  edgeRing(cover, 0.05, 0.022, 0.00042);
+  cover.scale.setScalar(10); cover.position.set(0.09, HB + 0.0112, ASP_Z); TXT.add(R, cover);
+
+  /* the stand magnifier: an acrylic skirt standing on the coverslip, a knurled chrome ring and a domed lens. Under the lens, the
+     cells of this smear as CH.cellField paints them, and the system's gold boxes: on most large cells, missing one large cell, and
+     on one small cell. The sample is called right; some cells are not. */
+  const MAG_X = 0.2, MAG_R = 0.135, MAG_Y = HB + 0.0116 + 0.085;
+  const N_CELLS = 15, N_LARGE = 7;
+  let cells = null;
+  const fieldTex = CH.canvasTex(THREE, 640, 640, (g, w, h) => { cells = CH.cellField(g, w, h, { n: N_CELLS, large: N_LARGE, seed: 723, boxes: false }); });
+  if (!cells || cells.length !== N_CELLS) throw new Error('cell field placed ' + (cells && cells.length));
+  const cxy = 320, near = (c) => Math.hypot(c.x - cxy, c.y - cxy);
+  const larges = cells.filter((c) => c.large).sort((a, b) => near(a) - near(b));
+  const smalls = cells.filter((c) => !c.large).sort((a, b) => near(a) - near(b));
+  const missed = larges[0], wrongSmall = smalls[0];              /* the two misreads sit nearest the centre, where the eye lands */
+  const boxed = larges.slice(1).concat([wrongSmall]);
+  if (boxed.length !== N_LARGE || boxed.indexOf(missed) >= 0 || !wrongSmall || wrongSmall.large) throw new Error('the misread cells are not drawn as planned');
+  const boxTex = CH.canvasTex(THREE, 640, 640, (g, w, h) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff';
+    boxed.forEach((c) => { const b = c.r * 1.38; g.lineWidth = Math.max(5, c.r * 0.16); g.beginPath(); g.roundRect(c.x - b, c.y - b, 2 * b, 2 * b, b * 0.22); g.stroke(); });
+  });
+  const mag = new THREE.Group(); mag.name = 'stand-magnifier';
+  const skirtH = MAG_Y - (HB + 0.0116);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(MAG_R * 1.02, MAG_R * 1.08, skirtH, 72, 1, true),
+    mat('acrylic-skirt', { color: 0xe8f2ff, roughness: 0.12, metalness: 0, transparent: true, opacity: 0.2, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }, true, false));
+  skirt.position.y = -skirtH / 2; skirt.userData.txBevel = false; mag.add(skirt);
+  const footRing = new THREE.Mesh(new THREE.TorusGeometry(MAG_R * 1.08, 0.004, 10, 96), mat('acrylic-foot', { color: 0xbfe9ff, roughness: 0.2, transparent: true, opacity: 0.55 }, false, false));
+  footRing.rotation.x = Math.PI / 2; footRing.position.y = -skirtH + 0.003; footRing.userData.txBevel = false; mag.add(footRing);
+  const knurl = CH.canvasTex(THREE, 1024, 64, (g, w, h) => { g.fillStyle = '#c9d0f4'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(30,34,110,0.55)'; for (let i = 0; i < 180; i++) g.fillRect(i * w / 180, 0, w / 360, h); });
+  const ringMat = mat('knurled-chrome-ring', { color: 0xd6dcf8, map: knurl, bumpMap: knurl, bumpScale: 0.6, metalness: 0.9, roughness: 0.28 }, false, 'metal');
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(MAG_R + 0.014, MAG_R + 0.014, 0.034, 96, 1, true), ringMat); band.userData.txBevel = false; band.position.y = 0.006; mag.add(band);
+  [0.023, -0.011].forEach((y) => { const t = new THREE.Mesh(new THREE.TorusGeometry(MAG_R + 0.012, 0.0055, 14, 96), chrome); t.rotation.x = Math.PI / 2; t.position.y = y; t.userData.txBevel = false; mag.add(t); });
+  const fieldMat = mat('magnified-field', { map: fieldTex, emissive: 0xffffff, emissiveMap: fieldTex, emissiveIntensity: 0.32, roughness: 0.6 }, false, false);
+  const field = flatMesh(new THREE.CircleGeometry(MAG_R + 0.008, 96), fieldMat); field.rotation.x = -Math.PI / 2; field.position.y = 0.004; field.castShadow = false; mag.add(field);
+  const boxMat = mat('detection-boxes-gold', { color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.55, alphaMap: boxTex, transparent: true, depthWrite: false, roughness: 0.4 }, false, false);
+  const boxes = flatMesh(new THREE.CircleGeometry(MAG_R + 0.008, 96), boxMat); boxes.rotation.x = -Math.PI / 2; boxes.position.y = 0.0055; boxes.castShadow = false; boxes.name = 'detection-boxes'; mag.add(boxes);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(MAG_R + 0.01, 72, 24, 0, Math.PI * 2, 0, Math.PI / 2),
+    mat('lens-dome', { color: 0xffffff, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false }, true, false));
+  dome.scale.y = 0.16; dome.position.y = 0.007; dome.castShadow = false; dome.userData.txBevel = false; mag.add(dome);
+  mag.position.set(MAG_X, MAG_Y, ASP_Z + 0.005); TXT.add(R, mag);
+
+  /* ---- THE STAGE MICROMETER, a step down on the stage over the aperture: a glass slide carrying a chrome-ringed engraved scale
+     of 100 graduations, two channels, each inlaid with satin aluminium from the shared zero line to one cell-level score ---- */
+  const micro = K.make('glass_slide', { smear: false, frost: false, seed: 3 });
+  edgeRing(micro); micro.scale.setScalar(10); micro.position.set(0, 0.0005, MICRO_Z); TXT.add(R, micro); TXT.contact(R, micro, { opacity: 0.45 });
+  const TOP = 0.0105;                                         /* the glass's top face, scene units */
+  const enamel = mat('enamel-scale-floor', { roughness: 0.55, color: 0xffffff }, false, 'paint');
+  const gradTex = CH.canvasTex(THREE, 2048, 128, (g, w, h) => {
+    g.fillStyle = '#f3f6fb'; g.fillRect(0, 0, w, h);
+    const pad = w * (1 / 62), span = w - 2 * pad;               /* the strip is 62 mm long, its scale 60 mm */
+    for (let i = 0; i <= 100; i++) {
+      const x = pad + span * i / 100, major = i % 10 === 0, mid = i % 5 === 0;
+      g.fillStyle = major ? '#1b2366' : '#2a3488'; const L = major ? h * 0.9 : mid ? h * 0.6 : h * 0.4;
+      g.fillRect(x - (major ? 2.6 : 1.4), (h - L) / 2, major ? 5.2 : 2.8, L);
+    }
+  });
+  enamel.map = gradTex;
+  const scaleStrip = flatMesh(new THREE.BoxGeometry(62 * S, 0.004, 0.03), enamel); scaleStrip.position.set(0, TOP + 0.002, MICRO_Z); TXT.add(R, scaleStrip);
+  /* each channel: an engraved groove whose floor is deep navy glass (the empty part of the scale), walled by raised white enamel
+     lands, so each groove shows one lit wall and one shadowed wall */
+  const emptyGlass = mat('empty-channel-navy-glass', { color: 0x1d2a86, roughness: 0.1, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0x0e1a5e, emissiveIntensity: 0.3 }, true, 'glass');
+  const land = mat('enamel-land', { color: 0xeef2fc, roughness: 0.5 }, false, 'paint');
+  const alu = mat('satin-aluminium-inlay', { color: 0xf0f3ff, metalness: 0.86, roughness: 0.3, emissive: 0xbfd6ff, emissiveIntensity: 0.0 }, false, 'brushed');
+  const CH_D = 0.05, CH_H = 0.009;
+  const strips = [];
+  TRACK_DZ.forEach((dz, i) => {
+    const z = MICRO_Z + dz, [key, pct] = shares[i];
+    const floor = flatMesh(new THREE.BoxGeometry(62 * S, 0.002, CH_D), emptyGlass); floor.position.set(0, TOP + 0.001, z); TXT.add(R, floor);
+    [-1, 1].forEach((sd) => { const l = flatMesh(slab(62 * S, CH_H, 0.012, 0.003, 0.0025), land); l.position.set(0, TOP, z + sd * (CH_D / 2 + 0.006)); TXT.add(R, l); });
+    /* THE LENGTH: satin aluminium laid in the groove from graduation 0 to the score, read from FIG */
+    const len = TRACK_L * pct / 100;
+    const sg = slab(len, 0.0062, CH_D - 0.008, 0.004, 0.0018); sg.translate(len / 2, 0, 0);
+    const strip = flatMesh(sg, alu.clone()); strip.material.name = 'satin-aluminium-inlay';
+    strip.position.set(TRACK_X0, TOP + 0.002, z); strip.name = 'inlay-' + key; TXT.add(R, strip); strips.push(strip);
+    strip.geometry.computeBoundingBox(); const bb = strip.geometry.boundingBox, drawn = bb.max.x - bb.min.x;
+    if (Math.abs(drawn - len) > 1e-6 || Math.abs(drawn / TRACK_L * 100 - pct) > 1e-4 || Math.abs(bb.min.x) > 1e-9) throw new Error('inlay ' + key + ' drawn at ' + (drawn / TRACK_L * 100) + ' of the scale for FIG ' + pct);
+  });
+  if (strips.length !== 2) throw new Error('two lengths, drew ' + strips.length);
+  /* the zero line and the hundred line, engraved across both channels, and a chrome stop at each end */
+  const outerZ = Math.abs(TRACK_DZ[0]) + CH_D / 2 + 0.012;
+  const lineMat = mat('engraved-line', { color: 0x141a5c, roughness: 0.5 }, false, false);
+  [TRACK_X0, TRACK_X0 + TRACK_L].forEach((x) => { const ln = flatMesh(new THREE.BoxGeometry(0.0035, 0.0008, 2 * outerZ), lineMat); ln.position.set(x, TOP + CH_H + 0.0004, MICRO_Z); TXT.add(R, ln); });
+  [TRACK_X0 - 0.014, TRACK_X0 + TRACK_L + 0.014].forEach((x) => { const st = flatMesh(slab(0.014, 0.014, 2 * outerZ, 0.005, 0.003), chrome); st.position.set(x, TOP, MICRO_Z); TXT.add(R, st); });
+  /* the chrome ring round the whole engraved scale */
+  {
+    const ow = 68 * S, od = 2 * outerZ + 0.034, iw = 66 * S, id = 2 * outerZ + 0.012;
+    const sh = rr(ow, od, 0.02), hole = rr(iw, id, 0.012); sh.holes.push(new THREE.Path(hole.getPoints(24)));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.009, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.002, bevelSegments: 4, curveSegments: 24 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, 0.003, 0);
+    const ring = flatMesh(geo, chrome); ring.position.set(0, TOP, MICRO_Z); ring.name = 'scale-ring'; TXT.add(R, ring);
+  }
+
+  TXT.weather(R, { grime: 0.012, height: 0.015, mottle: 0.02, skip: [] });
+
+  /* ---- THE ACTING: the two inlays run out from the shared zero line to their scores and catch light as they stop; the gold
+     detection boxes under the lens flick as the system calls the cells; the condenser lamp breathes. t = 0 is the still. ---- */
+  const CYCLE = 4.75;
+  strips.forEach((strip, i) => {
+    TXT.act(R, strip, 'fn', { name: 'inlay-run-' + i, fn: (t, obj, rest) => {
+      let k = 1, glow = 0;
+      if (t > 0.01) { const u = (t % CYCLE) / CYCLE, a = Math.min(1, Math.max(0, (u - 0.06 - i * 0.07) / 0.5)); k = Math.max(0.002, a * a * (3 - 2 * a));
+        glow = 0.5 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (u - 0.56 - i * 0.07) / 0.3)))); }
+      obj.scale.x = rest.scale.x * k; obj.material.emissiveIntensity = glow;
+    } });
+  });
+  TXT.act(R, boxes, 'blink', { period: 1.3, duty: 0.62, low: 0.15 });
+  TXT.act(R, lens, 'blink', { period: 1.9, duty: 0.55, low: 0.45 });
+

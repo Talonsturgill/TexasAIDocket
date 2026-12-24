@@ -4,19 +4,17 @@
       "file": "slide-01.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.3 on 'Texas A&M veterinary researchers trained' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.5 on '01 / 09' (box mean 4.7) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.4517,
-        0.4223,
-        0.4191
+        0.4139,
+        0.4811,
+        0.3915
       ],
-      "band_ratio": 0.9736
+      "band_ratio": 0.9167
     }
   ],
   "fails": 0,
-  "warns": 3,
+  "warns": 1,
   "verdict": "WARN"
 }

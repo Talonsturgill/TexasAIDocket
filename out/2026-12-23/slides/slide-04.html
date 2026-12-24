@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-23, frame 4 of 9, BY HAND (c5). LOOK V2 explainer.
-     A lit pathology lab. A pathologist sits on a lab stool at the chassis microscope, turned three quarters away from the
-     camera, head bowed to the eyepieces, hands on the focus knobs. In the foreground a chrome hand tally counter stands
-     large on the bench edge, its plunger and its four blank drums (no numeral, no legible mark) the instrument of the
-     sentence. Low camera along the bench, the key raking in from the window wall behind the camera's left.
-     No figure is drawn (window.FIG is empty and checked). The type sits high on the quiet wall. -->
+<!-- BESPOKE, 2026-12-23, frame 4 of 9, BY HAND (c5). LOOK V2 explainer. Round 2 rework.
+     Over her right shoulder at the bench: the pathologist's right hand large in the foreground, its index finger pressing the
+     plunger of a knurled chrome hand tally counter beside the chassis microscope's stage; her hair and cheek at the frame edge
+     at the eyepieces. Beyond the scope a small display shows the field she is counting, one intermediate-to-large cell ringed
+     in dusk gold (the accent's one meaning). A warm window key rakes across a violet epoxy bench top that carries a slide box,
+     loose slides and a pen. No figure is drawn (window.FIG is empty and checked). -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -13,8 +13,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:160px; width:560px; text-align:left">A pathologist counts a few hundred.</h1>
-<p class="dek" id="dek" data-follow="22" style="left:82px; width:470px; font-size:26px; line-height:1.4; text-align:left">In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI system could read images holding thousands of cells.</p>
+<h1 class="hook" id="hook" style="left:80px; top:500px; width:450px; text-align:left">A pathologist counts a few hundred.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:430px; font-size:26px; line-height:1.4; text-align:left">In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI system could read images holding thousands of cells.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -29,89 +29,81 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 30;
-const BENCH_Y = 0.9, BENCH_D = 0.9;            /* standard 900 mm lab benches, an L: A along the back wall, B along the window wall */
-const A = { x0: -1.62, x1: 1.1, zBack: -0.9 };  /* bench A, she sits at it */
-const B = { x: -1.62, z0: -0.9 + 0.9, z1: 2.9 };  /* bench B, the return under the window, running toward the camera */
-const SCOPE = [0.5, -0.2];                     /* microscope x, z: near bench A's front edge */
-const YAW = 0.45;                               /* the scope and she turn a little toward the window, away from the camera */
-const CAM = [-1.2, 1.13, 2.95], LOOK = [0.05, 1.06, 0.3];
-const COUNTER_AT = [0.3, 0.89];                /* where the counter stands on screen, as a share of the frame */
-const KEY = { az: -100, el: 30 };              /* raking in from the window wall, on the side the camera sees */
+const FOV = 42;
+const BENCH_Y = 0.9, BENCH_D = 0.95, ZBACK = -0.91;       /* one 950 mm deep bench along the back wall */
+const SCOPE = [0, -0.16];                               /* microscope x, z */
+const YAW = 0;
+const CAM = [-0.7, 1.4, 0.35];                         /* behind and above her left shoulder */
+const COUNTER = [-0.21, -0.24];                           /* the counter's x, z on the bench, at her right hand */
+const COUNTER_SCREEN = [0.56, 0.69];                     /* where the counter lands in the frame, as a share */
+const MONITOR = [-0.02, -0.77];
+const SHELF_Y = 0.07;                                   /* a low instrument shelf along the back of the bench */
+const KEY = { az: -72, el: 22 };                        /* warm window light from the front left, raking the bench */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  /* this frame draws no count: the brief gives no figure, and the counter's drums are blank */
+  /* this frame draws no count: the brief gives no figure, the counter's drums are blank and the screen's field is illustrative */
   if (Object.keys(FIG).length !== 0) throw new Error('frame 4 draws no figure, but FIG carries ' + Object.keys(FIG).join(','));
 
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "By hand", counter: "04 / 09", src: "c5", fit: { min: 70, max: 90, maxLines: 3 } });
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 40, fog: 0.002 });
-  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [COUNTER[0], BENCH_Y + 0.03, COUNTER[1]] });
 
-  /* ---- THE ROOM: light cerulean walls, the window on the left wall over bench B ---- */
-  const RW = 5, RD = 5;
-  const room = TXT.interior(R, { w: RW, d: RD, h: 3.0, floor: 'concrete', wall: 0xd3e5fb, trim: 0x2c4fa0, window: 'left', windowW: 2.6, windowH: 1.5, ceiling: false, light: 0.7 });
-  room.position.set(A.x0 - 0.03 + RW / 2, 0, A.zBack - 0.03 + RD / 2);
-  room.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.roughness > 0.9) m.material.userData.txSurface = 'paint'; });   /* a smooth eggshell wall, not plaster mottle */
+  /* ---- THE ROOM: periwinkle walls, the window on the left wall ---- */
+  const RW = 4.2, RD = 4.4;
+  const room = TXT.interior(R, { w: RW, d: RD, h: 3.0, floor: 'concrete', wall: 0x7c8ff0, trim: 0x2c4fa0, window: 'left', windowW: 2.4, windowH: 1.5, ceiling: false, light: 0.7 });
+  room.position.set(-1.6 + RW / 2, 0, ZBACK - 0.03 + RD / 2);
+  room.traverse((m) => { if (!m.isMesh) return; m.castShadow = false; if (m.material && m.material.color && m.material.roughness > 0.9) m.material.userData.txSurface = 'paint'; });   /* the walls take light, never block the key */
 
-  TXT.deckRig(R, CH.rigSpec(W, 5, 4096), Object.assign(CH.rigOpts([-0.3, 1, 0.5], { distance: 10, shadowFar: 24, normalBias: 0.004 }), { light: KEY }));
-  CH.unacne(R, 0.004);
+  const rig = TXT.deckRig(R, CH.rigSpec(W, 3, 4096), Object.assign(CH.rigOpts([0.1, 1, -0.1], { distance: 8, shadowFar: 20, normalBias: 0.003 }), { light: KEY }));
+  rig[0].color.set(0xffd2a0); rig[0].intensity *= 1.6;       /* the window's late warm light: the frame's one bright edge */
+  CH.unacne(R, 0.003);
 
-  /* ---- THE BENCHES: a warm white phenolic top on teal drawer cabinets with chrome bar pulls ---- */
-  const topMat = K.mat('bench-laminate-top', { color: 0xf7f0e4, roughness: 0.4, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.4 }, true);
+  /* ---- THE BENCH: a violet epoxy resin top on teal drawer cabinets with chrome bar pulls ---- */
+  const topMat = K.mat('epoxy-resin-bench-top', { color: 0x7468ea, roughness: 0.34, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.35 }, true);
   const cabMat = K.mat('bench-cabinet-paint', { color: 0x16a39a, roughness: 0.48, metalness: 0.05, clearcoat: 0.3 }, true);
   const plinthMat = K.mat('bench-plinth-rubber', { color: 0x1c3f7a, roughness: 0.8 });
   const chrome = K.mat('chrome-pull', { color: 0xdfe3e8, metalness: 1, roughness: 0.16 }, true);
-  const makeBench = (L, knee) => {
-    const bench = new THREE.Group(); bench.name = 'lab-bench';
-    const top = TXT.roundedBox(L, 0.032, BENCH_D, 0.008, topMat); top.position.set(0, BENCH_Y - 0.016, 0); bench.add(top);
-    const CAB_H = BENCH_Y - 0.032 - 0.1, nCab = Math.max(1, Math.round(L / 0.72)), cabW = (L - 0.04) / nCab;
-    for (let i = 0; i < nCab; i++) {
-      if (knee != null && i === knee) continue;
-      const cxm = -L / 2 + 0.02 + cabW * (i + 0.5);
-      const body = TXT.roundedBox(cabW - 0.01, CAB_H, BENCH_D - 0.1, 0.006, cabMat); body.position.set(cxm, 0.1 + CAB_H / 2, -0.03); bench.add(body);
-      const rows = i % 2 ? [0.5, 0.5] : [0.22, 0.26, 0.52];
-      let y = 0.1 + CAB_H - 0.012;
-      rows.forEach((f) => {
-        const h = CAB_H * f - 0.012;
-        const df = TXT.roundedBox(cabW - 0.04, h, 0.02, 0.006, cabMat); df.position.set(cxm, y - h / 2, BENCH_D / 2 - 0.07); bench.add(df);
-        const pull = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.12, 4, 12), chrome); pull.rotation.z = Math.PI / 2; pull.position.set(cxm, y - Math.min(0.05, h * 0.3), BENCH_D / 2 - 0.045); bench.add(pull);
-        y -= h + 0.012;
-      });
-      const pl = TXT.roundedBox(cabW - 0.01, 0.1, BENCH_D - 0.16, 0.004, plinthMat); pl.position.set(cxm, 0.05, -0.06); bench.add(pl);
-    }
-    return bench;
-  };
-  const benchA = makeBench(A.x1 - A.x0, 2);
-  benchA.position.set((A.x0 + A.x1) / 2, 0, A.zBack + BENCH_D / 2);
-  TXT.add(R, benchA); TXT.contact(R, benchA);
-  const benchB = makeBench(B.z1 - B.z0, null);
-  benchB.rotation.y = Math.PI / 2;                /* its drawer fronts face +x, into the room */
-  benchB.position.set(B.x + BENCH_D / 2, 0, (B.z0 + B.z1) / 2);
-  TXT.add(R, benchB); TXT.contact(R, benchB);
-  const BENCH_Z = A.zBack + BENCH_D / 2;
+  const L = 3.0, bench = new THREE.Group(); bench.name = 'lab-bench';
+  const top = TXT.roundedBox(L, 0.03, BENCH_D, 0.009, topMat); top.position.set(0, BENCH_Y - 0.015, 0); bench.add(top);
+  const CAB_H = BENCH_Y - 0.03 - 0.1;
+  [-1.15, 1.15].forEach((cxm) => {
+    const body = TXT.roundedBox(0.66, CAB_H, BENCH_D - 0.1, 0.006, cabMat); body.position.set(cxm, 0.1 + CAB_H / 2, -0.04); bench.add(body);
+    let y = 0.1 + CAB_H - 0.012;
+    [0.22, 0.26, 0.52].forEach((f) => {
+      const h = CAB_H * f - 0.012;
+      const df = TXT.roundedBox(0.62, h, 0.02, 0.006, cabMat); df.position.set(cxm, y - h / 2, BENCH_D / 2 - 0.08); bench.add(df);
+      const pull = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.12, 4, 12), chrome); pull.rotation.z = Math.PI / 2; pull.position.set(cxm, y - Math.min(0.05, h * 0.3), BENCH_D / 2 - 0.055); bench.add(pull);
+      y -= h + 0.012;
+    });
+  });
+  bench.position.set(0, 0, ZBACK + BENCH_D / 2);
+  TXT.add(R, bench); TXT.contact(R, bench);
 
-  /* ---- a shelf on the back wall with reagent bottles (glass, coloured caps) ---- */
+  /* the instrument shelf: a violet epoxy board on two teal end posts, along the back of the bench */
+  const shelf = new THREE.Group(); shelf.name = 'instrument-shelf';
+  const sb = TXT.roundedBox(0.9, 0.022, 0.27, 0.006, topMat); sb.position.set(0, SHELF_Y - 0.011, 0); shelf.add(sb);
+  [-0.43, 0.43].forEach((x) => { const post = TXT.roundedBox(0.03, SHELF_Y - 0.022, 0.25, 0.006, cabMat); post.position.set(x, (SHELF_Y - 0.022) / 2, 0); shelf.add(post); });
+  shelf.position.set(-0.12, BENCH_Y, ZBACK + 0.15); TXT.add(R, shelf); TXT.contact(R, shelf);
+  /* reagent bottles at the back, out past the scope */
   const bottle = (x, z, h, r, glassC, capC) => {
     const g = new THREE.Group();
     const prof = [[0, 0], [r * 0.92, 0], [r, r * 0.12], [r, h * 0.72], [r * 0.55, h * 0.86], [r * 0.42, h * 0.9], [r * 0.42, h], [0, h]].map(([a, b]) => new THREE.Vector2(a, b));
-    const glass = new THREE.Mesh(new THREE.LatheGeometry(prof, 32), K.mat('glass-bottle-' + glassC.toString(16), { color: glassC, roughness: 0.08, metalness: 0, transmission: 0.55, thickness: 0.01, clearcoat: 1, transparent: true, opacity: 0.92 }, true));
-    g.add(glass);
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 32), K.mat('glass-bottle-' + glassC.toString(16), { color: glassC, roughness: 0.08, metalness: 0, transmission: 0.55, thickness: 0.01, clearcoat: 1, transparent: true, opacity: 0.92 }, true)));
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.5, r * 0.5, h * 0.12, 24), K.mat('plastic-cap-' + capC.toString(16), { color: capC, roughness: 0.4 }));
     cap.position.y = h * 1.04; g.add(cap);
     g.position.set(x, BENCH_Y, z); TXT.add(R, g); TXT.contact(R, g); return g;
   };
-  bottle(-1.3, BENCH_Z - BENCH_D / 2 + 0.14, 0.2, 0.045, 0x3a6fd0, 0x2f45b0);
-  bottle(-1.17, BENCH_Z - BENCH_D / 2 + 0.2, 0.15, 0.035, 0xe9f2f7, 0xd84b6b);
-  bottle(-1.05, BENCH_Z - BENCH_D / 2 + 0.12, 0.22, 0.05, 0x8a52c8, 0xf2efe6);
+  bottle(0.2, ZBACK + 0.12, 0.2, 0.045, 0x3a6fd0, 0x2f45b0);
+  bottle(-0.62, ZBACK + 0.18, 0.15, 0.035, 0xe9f2f7, 0xd84b6b);
 
   /* ---- THE MICROSCOPE (the chassis model) ---- */
   const scope = K.make('microscope', { slide: true, seed: 5 });
   scope.position.set(SCOPE[0], BENCH_Y, SCOPE[1]); scope.rotation.y = YAW;
   TXT.add(R, scope); TXT.contact(R, scope);
   scope.updateMatrixWorld(true);
-  const eyeL = new THREE.Vector3().fromArray(scope.userData.eyepiece);   /* right eyepiece top, scope frame */
+  const eyeL = new THREE.Vector3().fromArray(scope.userData.eyepiece);
   let stageSlide = null, knobs = [];
   scope.traverse((m) => {
     if (m.name === 'bs-slide' && m.parent) stageSlide = m.parent;
@@ -120,109 +112,134 @@ window.renderReady = (async () => {
   if (!stageSlide) throw new Error('the microscope carries no slide on its stage');
   if (knobs.length !== 2) throw new Error('found ' + knobs.length + ' coarse focus knobs, expected 2');
 
-  /* ---- glass slides waiting on the bench, and the chassis slide box ---- */
-  [[0.95, -0.3, 0.25], [0.99, -0.22, 0.1], [0.05, -0.15, -0.35]].forEach(([x, z, ry], i) => {
-    const s = K.make('glass_slide', { seed: 20 + i }); s.position.set(x, BENCH_Y + i * 0.0011 * (i < 2 ? 1 : 0), z); s.rotation.y = ry; TXT.add(R, s);
+  /* ---- THE DISPLAY: the scope camera's field, one intermediate-to-large cell ringed in gold (illustrative) ---- */
+  const mon = K.make('monitor', { inches: 11, screen: 'doc', finish: 'silver' });
+  mon.position.set(MONITOR[0], BENCH_Y + SHELF_Y, MONITOR[1]);
+  mon.rotation.y = Math.atan2(CAM[0] - MONITOR[0], CAM[2] - MONITOR[1]) * 0.8;
+  TXT.add(R, mon); TXT.contact(R, mon);
+  let scr = null;
+  mon.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry' && m.geometry.parameters.width > 0.15) scr = m; });
+  if (!scr) throw new Error('the monitor has no screen plane');
+  let ringed = null;
+  const fieldTex = CH.canvasTex(THREE, 1280, 800, (g, w, h) => {
+    const cells = CH.cellField(g, w, h, { n: 18, large: 5, seed: 41, boxes: false });
+    let best = 1e9;
+    cells.forEach((c) => { if (!c.large) return; const d = Math.hypot(c.x - w * 0.5, c.y - h * 0.5); if (d < best) { best = d; ringed = c; } });
+    if (!ringed) throw new Error('no intermediate-to-large cell on the display to ring');
+    g.lineWidth = Math.max(14, ringed.r * 0.2); g.strokeStyle = CH.hex(CH.ACCENT);
+    g.beginPath(); g.arc(ringed.x, ringed.y, ringed.r * 1.6, 0, Math.PI * 2); g.stroke();
+    const vg = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.62);
+    vg.addColorStop(0, 'rgba(40,20,70,0)'); vg.addColorStop(1, 'rgba(40,20,70,0.28)'); g.fillStyle = vg; g.fillRect(0, 0, w, h);
   });
+  const fieldMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2, emissive: 0xffffff, emissiveMap: fieldTex, emissiveIntensity: 0.95 });
+  fieldMat.userData.txSurface = false;
+  scr.material = fieldMat;
+
+  /* ---- what else is on a working bench: a slide box, loose slides, a pen ---- */
   const box = K.make('slide_box', { slots: 25, filled: 18, seed: 7 });
-  box.position.set(-0.05, BENCH_Y, -0.55); box.rotation.y = -0.35; TXT.add(R, box); TXT.contact(R, box);
+  box.position.set(0.14, BENCH_Y, -0.5); box.rotation.y = 0.5; TXT.add(R, box); TXT.contact(R, box);
+  [[-0.09, -0.33, 0.9], [-0.06, -0.3, 1.05], [-0.36, -0.42, -0.2]].forEach(([x, z, ry], i) => {
+    const s = K.make('glass_slide', { seed: 20 + i }); s.position.set(x, BENCH_Y + (i === 1 ? 0.0011 : 0), z); s.rotation.y = ry; TXT.add(R, s); TXT.contact(R, s);
+  });
+  const pen = new THREE.Group(); pen.name = 'ballpoint-pen';
+  const penBody = K.mat('pen-barrel-plastic', { color: 0xf1eee6, roughness: 0.35, clearcoat: 0.5 }, true);
+  const penCap = K.mat('pen-cap-plastic', { color: 0x2f45b0, roughness: 0.35 }, true);
+  const barrel = new THREE.Mesh(new THREE.CapsuleGeometry(0.0045, 0.12, 6, 20), penBody); barrel.rotation.z = Math.PI / 2; pen.add(barrel);
+  const pcap = new THREE.Mesh(new THREE.CapsuleGeometry(0.0049, 0.045, 6, 20), penCap); pcap.rotation.z = Math.PI / 2; pcap.position.x = 0.045; pen.add(pcap);
+  const clip = TXT.roundedBox(0.04, 0.0016, 0.0024, 0.0006, chrome); clip.position.set(0.045, 0.0055, 0); pen.add(clip);
+  pen.position.set(-0.36, BENCH_Y + 0.0046, -0.13); pen.rotation.y = -0.5; TXT.add(R, pen); TXT.contact(R, pen);
 
-  /* ---- THE PATHOLOGIST, eye to the eyepieces, hands on the focus knobs, turned away from the camera ---- */
-  const PROT = Math.PI + YAW;                   /* she faces the microscope's front */
-  const toLocal = (w, p) => { const dx = w.x - p.x, dz = w.z - p.z, c = Math.cos(-PROT), s = Math.sin(-PROT); return [dx * c + dz * s, w.y - p.y, -dx * s + dz * c]; };
-  const toWorld = (l, p) => { const c = Math.cos(PROT), s = Math.sin(PROT); return new THREE.Vector3(p.x + l[0] * c + l[2] * s, p.y + l[1], p.z - l[0] * s + l[2] * c); };
-  const PB = Object.assign({}, CH.PERSON, { pose: 'sit_read', headPitch: 0.45 });
-  let probe = K.make('person', Object.assign({}, PB, { hands: [[0.2, 1.0, 0.3], [-0.2, 1.0, 0.3]] }));
-  if (!probe.userData.attach) throw new Error('the person published no attach points');
-  const target = new THREE.Vector3(0, eyeL.y + 0.02, eyeL.z + 0.035).applyMatrix4(scope.matrixWorld);
-  const placeFor = (att) => { const e = att.eye; const c = Math.cos(PROT), s = Math.sin(PROT);
-    return new THREE.Vector3(target.x - (e[0] * c + e[2] * s), target.y - e[1], target.z - (-e[0] * s + e[2] * c)); };
-  let P = placeFor(probe.userData.attach);
-  /* her left hand (+x in her frame) takes the knob on world -x, her right the knob on world +x */
-  const kLoc = knobs.map((k) => k.position.clone()).sort((a, b) => a.x - b.x);   /* scope frame: [-x, +x] */
-  const kW = (v, dx) => new THREE.Vector3(v.x + dx, v.y, v.z).applyMatrix4(scope.matrixWorld);
-  const hands = [toLocal(kW(kLoc[0], -0.012), P), toLocal(kW(kLoc[1], 0.012), P)];
-  const person = K.make('person', Object.assign({}, PB, { hands }));
-  P = placeFor(person.userData.attach);
-  person.position.copy(P); person.rotation.y = PROT;
-  TXT.add(R, person);
-  const eyeNow = toWorld(person.userData.attach.eye, P);
-  if (eyeNow.distanceTo(target) > 0.01) throw new Error('her eye missed the eyepieces by ' + eyeNow.distanceTo(target).toFixed(3) + ' m');
-  if (P.y < -0.02) throw new Error('she would sit below the floor: ' + P.y.toFixed(3));
-
-  /* ---- HER STOOL, built to her measured seat: a violet vinyl pad, chrome column, foot ring, five star base ---- */
-  const seatW = toWorld(person.userData.attach.seat, P);
-  const stool = new THREE.Group(); stool.name = 'lab-stool';
-  const vinyl = K.mat('stool-vinyl-fabric', { color: 0x5a3fc4, roughness: 0.55, clearcoat: 0.2 }, true);
-  const SH = seatW.y;
-  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.18, 0.07, 40), vinyl); pad.position.y = SH - 0.035; stool.add(pad);
-  const pan = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.03, 32), chrome); pan.position.y = SH - 0.085; stool.add(pan);
-  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, SH - 0.17, 24), chrome); col.position.y = 0.07 + (SH - 0.17) / 2; stool.add(col);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.009, 12, 48), chrome); ring.rotation.x = Math.PI / 2; ring.position.y = 0.3; stool.add(ring);
-  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.4; stool.add(K.bar([0, 0.3, 0].map((v, j) => v), [Math.cos(a) * 0.2, 0.3, Math.sin(a) * 0.2], 0.006, chrome)); }
-  const base = K.mat('stool-base-cast-alu', { color: 0x9aa3b8, metalness: 0.8, roughness: 0.35 }, true);
-  for (let i = 0; i < 5; i++) {
-    const a = i * Math.PI * 2 / 5 + 0.2, leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.26, 4, 10), base);
-    leg.rotation.z = Math.PI / 2; const holder = new THREE.Group(); holder.rotation.y = a; leg.position.set(0.15, 0.06, 0); holder.add(leg);
-    const caster = new THREE.Mesh(new THREE.SphereGeometry(0.025, 16, 12), K.mat('caster-rubber', { color: 0x262a40, roughness: 0.7 })); caster.position.set(0.29, 0.025, 0); holder.add(caster);
-    stool.add(holder);
-  }
-  stool.position.set(seatW.x, 0, seatW.z + 0.02);
-  TXT.add(R, stool); TXT.contact(R, stool);
-
-  /* ---- THE TALLY COUNTER: a chrome drum with a plunger, a knurled reset, a finger ring and four blank drums ---- */
+  /* ---- THE TALLY COUNTER: a knurled chrome drum, a dial window with four blank drums, a plunger, a reset knob, a finger ring ---- */
   const counter = new THREE.Group(); counter.name = 'tally-counter';
-  const cChrome = K.mat('chrome-counter-body', { color: 0xf6f8fc, metalness: 0.85, roughness: 0.42, envMapIntensity: 3.8 }, true);
+  const cChrome = K.mat('chrome-counter-body', { color: 0xf4f6fa, metalness: 0.9, roughness: 0.3, envMapIntensity: 3.2 }, true);
   const cDark = K.mat('counter-bezel-plastic', { color: 0x1d2350, roughness: 0.45 });
   const prof = [[0, -0.011], [0.019, -0.011], [0.0228, -0.0098], [0.0242, -0.007], [0.0245, 0.0072], [0.0232, 0.0098], [0.02, 0.0112], [0.01, 0.0122], [0, 0.0124]].map(([a, b]) => new THREE.Vector2(a, b));
-  const bodyG = new THREE.LatheGeometry(prof, 64); bodyG.rotateX(Math.PI / 2);
+  const bodyG = new THREE.LatheGeometry(prof, 72); bodyG.rotateX(Math.PI / 2);
   const body = new THREE.Mesh(bodyG, cChrome); body.name = 'counter-body'; counter.add(body);
-  /* the face: a satin ring stamped round the rim, then the dial window */
+  /* knurling round the rim: fine raised ribs, skipped where the plunger neck and the ring neck leave the body */
+  const knurlMat = K.mat('chrome-knurl-cast', { color: 0xd9dee6, metalness: 1, roughness: 0.38 }, true);
+  for (let i = 0; i < 90; i++) {
+    const a = i * Math.PI * 2 / 90; if (Math.abs(Math.sin(a)) > 0.985) continue;
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.0011, 0.0011, 0.0118), knurlMat);
+    rib.position.set(Math.cos(a) * 0.0247, Math.sin(a) * 0.0247, 0); rib.rotation.z = a + Math.PI / 4; rib.userData.txBevel = false; counter.add(rib);
+  }
   const faceRing = new THREE.Mesh(new THREE.TorusGeometry(0.0205, 0.0007, 8, 64), K.mat('chrome-counter-satin', { color: 0xc9cfd8, metalness: 1, roughness: 0.35 }, true)); faceRing.position.z = 0.0116; counter.add(faceRing);
   const bezel = TXT.roundedBox(0.03, 0.011, 0.004, 0.0015, cDark); bezel.position.set(0, 0.006, 0.0115); counter.add(bezel);
   const drumTex = CH.canvasTex(THREE, 128, 256, (g, w, h) => {
     g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 10; i++) { g.fillStyle = 'rgba(40,44,80,0.28)'; g.fillRect(0, i * h / 10, w, 2); g.fillStyle = 'rgba(40,44,80,0.12)'; g.fillRect(w * 0.3, i * h / 10 + h / 20 - 1, w * 0.4, 2); }
   });
-  drumTex.userData = { txSurface: false };
-  const drumMat = new THREE.MeshStandardMaterial({ map: drumTex, roughness: 0.35, emissive: 0xffffff, emissiveMap: drumTex, emissiveIntensity: 0.35 }); drumMat.userData.txSurface = false;
+  const drumMat = new THREE.MeshStandardMaterial({ map: drumTex, roughness: 0.35, emissive: 0xffffff, emissiveMap: drumTex, emissiveIntensity: 0.3 }); drumMat.userData.txSurface = false;
   const drums = [];
   for (let i = 0; i < 4; i++) {
     const d = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 0.0054, 32), drumMat);
-    d.rotation.z = Math.PI / 2; const hold = new THREE.Group(); hold.position.set(-0.0093 + i * 0.0062, 0.006, 0.0094); hold.add(d); counter.add(hold); drums.push(hold);
-    d.userData.txBevel = false;
+    d.rotation.z = Math.PI / 2; d.userData.txBevel = false;
+    const hold = new THREE.Group(); hold.position.set(-0.0093 + i * 0.0062, 0.006, 0.0094); hold.add(d); counter.add(hold); drums.push(hold);
   }
-  const glassW = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 0.0078), K.mat('counter-window-glass', { color: 0xffffff, roughness: 0.02, metalness: 0, transmission: 0.95, transparent: true, opacity: 0.25, clearcoat: 1 }, true));
+  const glassW = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 0.0078), K.mat('counter-window-glass', { color: 0xffffff, roughness: 0.02, metalness: 0, transmission: 0.95, transparent: true, opacity: 0.22, clearcoat: 1 }, true));
   glassW.position.set(0, 0.006, 0.0138); counter.add(glassW);
-  /* the plunger on top */
   const plunger = new THREE.Group(); plunger.position.y = 0.0245; counter.add(plunger);
   const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, 0.008, 20), cChrome); stem.position.y = 0.004; plunger.add(stem);
   const capProf = [[0, 0], [0.0068, 0], [0.0072, 0.001], [0.0072, 0.0045], [0.006, 0.0062], [0.003, 0.007], [0, 0.0071]].map(([a, b]) => new THREE.Vector2(a, b));
   const cap = new THREE.Mesh(new THREE.LatheGeometry(capProf, 40), cChrome); cap.position.y = 0.008; plunger.add(cap);
-  /* the knurled reset knob on the right side */
-  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0048, 0.006, 24), K.mat('chrome-knurl-cast', { color: 0xcfd4dc, metalness: 1, roughness: 0.4 }, true));
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0048, 0.006, 24), knurlMat);
   knob.rotation.z = Math.PI / 2; knob.position.set(0.0268, 0.009, 0); counter.add(knob);
   for (let i = 0; i < 18; i++) { const a = i * Math.PI * 2 / 18; const k = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.0008, 0.0008), cChrome); k.position.set(0.0268, 0.009 + Math.cos(a) * 0.0049, Math.sin(a) * 0.0049); k.rotation.x = a; counter.add(k); }
-  /* the finger ring, folded flat under the body as the counter's foot */
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.005, 0.008, 16), cChrome); neck.position.y = -0.0275; counter.add(neck);
   const fring = new THREE.Mesh(new THREE.TorusGeometry(0.0115, 0.0022, 14, 48), cChrome); fring.rotation.x = Math.PI / 2; fring.position.y = -0.0322; counter.add(fring);
-  const FOOT = 0.0322 + 0.0022;
-  R.camera.updateMatrixWorld(true);
-  const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(COUNTER_AT[0] * 2 - 1, 1 - COUNTER_AT[1] * 2), R.camera);
-  const hitY = BENCH_Y + 0.012, tHit = (hitY - ray.ray.origin.y) / ray.ray.direction.y;
-  if (!(tHit > 0)) throw new Error('the counter ray never meets the bench');
-  const cp = ray.ray.origin.clone().addScaledVector(ray.ray.direction, tHit);
-  if (cp.x < B.x + 0.05 || cp.x > B.x + BENCH_D - 0.05 || cp.z < B.z0 || cp.z > B.z1) throw new Error('the counter would stand off bench B at ' + cp.x.toFixed(2) + ',' + cp.z.toFixed(2));
-  counter.position.set(cp.x, BENCH_Y + FOOT, cp.z);
-  counter.rotation.y = Math.atan2(CAM[0] - cp.x, CAM[2] - cp.z) + 0.35;   /* its face to the camera, turned a little toward her */                    /* its face turned to the camera, a little toward her */
-  counter.scale.setScalar(1.0);
-  TXT.add(R, counter);
+  const CS = 1.3;                                       /* a large bench counter, about 64 mm across */
+  counter.scale.setScalar(CS);
+  const FOOT = (0.0322 + 0.0022) * CS;
+  counter.position.set(COUNTER[0], BENCH_Y + FOOT, COUNTER[1]);
+  counter.rotation.y = Math.atan2(CAM[0] - COUNTER[0], CAM[2] - COUNTER[1]) - 0.6;   /* its face turned toward the camera's left, clear of her hand */
+  TXT.add(R, counter); TXT.contact(R, counter);
+  counter.updateMatrixWorld(true);
+  const pressAt = new THREE.Vector3(0, 0.0245 + 0.008 + 0.0071, 0).applyMatrix4(counter.matrixWorld);   /* the plunger cap's crown */
+
+  /* ---- THE PATHOLOGIST: eye to the eyepieces, right hand on the focus knob, left index pressing the counter ---- */
+  const PROT = Math.PI + YAW;
+  const toLocal = (w, p) => { const dx = w.x - p.x, dz = w.z - p.z, c = Math.cos(-PROT), s = Math.sin(-PROT); return [dx * c + dz * s, w.y - p.y, -dx * s + dz * c]; };
+  const toWorld = (l, p) => { const c = Math.cos(PROT), s = Math.sin(PROT); return new THREE.Vector3(p.x + l[0] * c + l[2] * s, p.y + l[1], p.z - l[0] * s + l[2] * c); };
+  const PB = Object.assign({}, CH.PERSON, { pose: 'sit_read', headPitch: 0.45, handDetail: 'near', handShape: ['press', 'grip'] });
+  const probe = K.make('person', Object.assign({}, PB, { hands: [[0.2, 1.0, 0.3], [-0.2, 1.0, 0.3]] }));
+  if (!probe.userData.attach) throw new Error('the person published no attach points');
+  const target = new THREE.Vector3(0, eyeL.y + 0.02, eyeL.z + 0.035).applyMatrix4(scope.matrixWorld);
+  const placeFor = (att) => { const e = att.eye; const c = Math.cos(PROT), s = Math.sin(PROT);
+    return new THREE.Vector3(target.x - (e[0] * c + e[2] * s), target.y - e[1], target.z - (-e[0] * s + e[2] * c)); };
+  let P = placeFor(probe.userData.attach);
+  const kLoc = knobs.map((k) => k.position.clone()).sort((a, b) => a.x - b.x);
+  const kW = (v, dx) => new THREE.Vector3(v.x + dx, v.y, v.z).applyMatrix4(scope.matrixWorld);
+  /* the press solver lands the fingertip about 3 cm under its point at this reach, so aim above the cap and measure the tip */
+  const hands = [toLocal(pressAt.clone().add(new THREE.Vector3(0, 0.028, 0)), P), toLocal(kW(kLoc[1], 0.012), P)];
+  const person = K.make('person', Object.assign({}, PB, { hands }));
+  P = placeFor(person.userData.attach);
+  person.position.copy(P); person.rotation.y = PROT;
+  TXT.add(R, person);
+  const eyeNow = toWorld(person.userData.attach.eye, P);
+  if (eyeNow.distanceTo(target) > 0.01) throw new Error('her eye missed the eyepieces by ' + eyeNow.distanceTo(target).toFixed(3) + ' m');
+  const rh = person.userData.attach.hands && person.userData.attach.hands[0];
+  const tipW = rh && rh.tip ? toWorld(rh.tip, P) : null;
+  if (!tipW || tipW.distanceTo(pressAt) > 0.012) throw new Error('her left index missed the plunger by ' + (tipW ? tipW.distanceTo(pressAt).toFixed(3) : 'n/a') + ' m');
+
+  /* her stool, to her measured seat (below the frame, there for her weight and the floor shadow) */
+  const seatW = toWorld(person.userData.attach.seat, P);
+  const stool = new THREE.Group(); stool.name = 'lab-stool';
+  const vinyl = K.mat('stool-vinyl-fabric', { color: 0x5a3fc4, roughness: 0.55, clearcoat: 0.2 }, true);
+  const SH = seatW.y;
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.18, 0.07, 40), vinyl); pad.position.y = SH - 0.035; stool.add(pad);
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, SH - 0.1, 24), chrome); col.position.y = (SH - 0.1) / 2 + 0.03; stool.add(col);
+  stool.position.set(seatW.x, 0, seatW.z + 0.02);
+  TXT.add(R, stool); TXT.contact(R, stool);
+
+  /* the frame: the counter placed in the picture where the composition wants it */
+  const look = CH.aim(THREE, R, TXT, CAM, [counter.position.x, counter.position.y, counter.position.z], COUNTER_SCREEN[0] * CH.W, COUNTER_SCREEN[1] * CH.H, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
 
   TXT.weather(R, { grime: 0.03, height: 0.12, mottle: 0.02, skip: [room] });
 
-  /* ---- THE ACTING: one click per cell. The plunger strokes, the units drum steps a tenth each click and the tens drum
-     each tenth click; on the stage the slide is walked field to field; the focus knobs rock under her hands. t = 0 is rest. */
-  const RATE = 2.2;                               /* clicks a second, a steady hand count */
+  /* ---- THE ACTING: one click per cell. The plunger strokes under her finger, the units drum steps each click and the tens
+     drum each tenth click; the display walks to the next field; the focus knobs rock. t = 0 is rest. ---- */
+  const RATE = 2.2;
   const ease = (u) => u * u * (3 - 2 * u);
   TXT.act(R, plunger, 'fn', { name: 'counter-plunger', fn: (t, obj, rest) => {
     const u = (t * RATE) % 1, press = u < 0.18 ? ease(u / 0.18) : u < 0.36 ? 1 - ease((u - 0.18) / 0.18) : 0;
@@ -238,6 +255,11 @@ window.renderReady = (async () => {
     const f = Math.floor(t / 1.6), u = ease(Math.min(1, (t % 1.6) / 0.5));
     obj.position.x = rest.position.x + 0.0018 * ((f + u) % 6);
   } });
+  TXT.act(R, scr, 'fn', { name: 'display-field-walk', fn: (t) => {
+    const f = Math.floor(t / 1.6), u = ease(Math.min(1, (t % 1.6) / 0.5));
+    fieldTex.offset.x = -0.035 * ((f + u) % 6);
+    fieldMat.emissiveIntensity = 0.95 * (1 - 0.25 * Math.max(0, 1 - Math.abs(((t % 1.6) - 0.25) / 0.25)));
+  } });
   knobs.forEach((k, i) => TXT.act(R, k, 'swing', { axis: 'x', amp: 0.35, period: 2.4 + i * 0.3, name: 'focus-knob-' + i }));
 
   const shot = await TXT.snapshot(R, { stage: false });
@@ -246,10 +268,11 @@ window.renderReady = (async () => {
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
     cx.drawImage(gl, 0, 0, CH.W, CH.H);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 150 });
+    [".kick", ".count", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 80 }); });
+    CH.seat(cx, { sel: '.tx-site', a: 0.62, fade: 80 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 150 });
     CH.seat(cx, { sel: '.dek', a: 0.25, fade: 70 });
-    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.25, height: 150 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

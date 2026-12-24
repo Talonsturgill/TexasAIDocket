@@ -1,3 +1,33 @@
-  warn  plan_render_check: the storyboard defines no `name #HEX` palette, so the declared-colour check could not run
-  warn  not one of this deck's 27 acceptance items asserts anything a render could contradict. They are written as prose about the frame rather than as claims about it, so no gate could check them even in principle and the pixel critic is the only reader they have. This is how 2026-08-18's slide 5 passed all five of its own items while reading as a Gantt chart that contradicted its own caption. knowledge/carousel/SLIDE_DOSSIER_SPEC.md says how to write a checkable one
-plan_render_check: 9 slide(s), 0 of 27 acceptance items carry a machine-checkable assertion, and every one holds. 27 of 27 declared display string(s) were found on their own frame. 18 claim set comparison(s) over 9 frame(s) that declare one, and every set agrees
+layout_check: BESPOKE run (knowledge/carousel/BESPOKE.md), the archetype rotation is reported and not blocking; every other finding still blocks
+  01  OBJECT_AND_CAPTION  area 0.912  bleeds ..RB  detail 0.28 of 4170 cells (1014 under type)  silhouette 0.663 one 1.00  accent 0.0000
+  02  CLOSE_CROP          area 0.920  bleeds TLR.  detail 0.28 of 4177 cells (982 under type)  silhouette 0.753 one 1.00  accent 0.0000
+  03  CLOSE_CROP          area 1.000  bleeds TLRB  detail 0.60 of 4295 cells (1333 under type)  silhouette 0.684 one 1.00  accent 0.0269
+  04  FIGURE_SCALE        area 0.836  bleeds ..RB  detail 0.28 of 3898 cells (838 under type)  silhouette 0.709 one 1.00  accent 0.0011
+  05  FIGURE_SCALE        area 0.680  bleeds ....  detail 0.28 of 3300 cells (519 under type)  silhouette 0.789 one 0.99  accent 0.0000
+  06  DIAGRAM             area 0.920  bleeds .LR.  detail 0.29 of 4373 cells (786 under type)  silhouette 0.325 one 0.38  accent 0.0000
+  07  DIAGRAM             area 0.960  bleeds TLR.  detail 0.28 of 4045 cells (1382 under type)  silhouette 0.350 one 0.89  accent 0.0000
+  08  OBJECT_AND_CAPTION  area 1.000  bleeds TLRB  detail 0.35 of 4641 cells (987 under type)  silhouette 0.777 one 1.00  accent 0.0000
+  09  OBJECT_AND_CAPTION  area 0.960  bleeds TLR.  detail 0.28 of 4457 cells (970 under type)  silhouette 0.414 one 0.92  accent 0.0000
+  warning: slide 1: the rect reaches the bottom edge and `bleeds` does not say so
+  warning: slide 2: the rect reaches the top edge and `bleeds` does not say so
+  warning: slide 3: the rect reaches the bottom edge and `bleeds` does not say so
+  warning: slide 3: the rect reaches the top edge and `bleeds` does not say so
+  warning: slide 4: the rect reaches the bottom edge and `bleeds` does not say so
+  warning: slide 7: the rect reaches the top edge and `bleeds` does not say so
+  warning: slide 8: the rect reaches the bottom edge and `bleeds` does not say so
+  warning: slide 8: the rect reaches the top edge and `bleeds` does not say so
+  warning: slide 9: the rect reaches the top edge and `bleeds` does not say so
+  warning: slide 1: the dossier says this frame uses the accent and 0.0000 of it is that colour
+  warning: slide 4: the dossier says this frame uses the accent and 0.0011 of it is that colour
+  warning: slide 7: the dossier says this frame uses the accent and 0.0000 of it is that colour
+
+layout_check: 8 problem(s)
+
+  the deck names 0 continuity device(s) and the rule is at least 2. Write 'CONTINUITY: <DEVICE>, <DEVICE>' in the storyboard, from PANORAMA_SPINE, EDGE_TEASE, MOTIF_EVOLUTION, CAMERA_MOVE, VALUE_ARC. A deck that turns the page nine different ways and runs nothing through it is what the owner called slides that do not flow together, and it is what this rule exists to stop
+  slide 1: `bleeds` declares left and the rect [54, 54, 1026, 1296] does not reach that edge. A bleed the plan claims and the frame does not have is a critic grading against the wrong plan
+  slide 4: `bleeds` declares left and the rect [54, 162, 1026, 1188] does not reach that edge. A bleed the plan claims and the frame does not have is a critic grading against the wrong plan
+  slide 5: `bleeds` declares left and the rect [54, 162, 918, 1080] does not reach that edge. A bleed the plan claims and the frame does not have is a critic grading against the wrong plan
+  slide 5: `bleeds` declares right and the rect [54, 162, 918, 1080] does not reach that edge. A bleed the plan claims and the frame does not have is a critic grading against the wrong plan
+  slide 6: at thumb scale the largest piece of the subject holds 0.38 of it, under 0.50. That is dust rather than one readable silhouette
+  the accent #E0956A is present on 1 frame(s) (3), under 3. One accent, used, is what makes a deck read as one deck
+  the accent #E0956A rendered nearest, on the frames where it is under 0.002, as: slide 1 #C9A9A5 (Lab 34.9); slide 2 #F3F3F4 (Lab 50.1); slide 4 #F5B088 (Lab 16.3); slide 5 #C08F84 (Lab 23.5); slide 6 #EFCAF1 (Lab 52.4); slide 7 #EECBC7 (Lab 38.7); slide 8 #C3B4AA (Lab 34.4); slide 9 #F8DEC9 (Lab 36.0). Within 12 Lab is the accent. A drift shared by the frames that should carry it is the light or the material moving the hue: give the accent material emissive or an unlit finish, or redeclare the hex it renders

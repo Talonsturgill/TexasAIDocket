@@ -1,12 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-23, frame 8 of 9, THE COUNTER-IMAGE (c6 c9). LOOK V2 explainer.
-     ONE COUNTY STANDING. All 254 Texas counties from the committed assets/geo/tx-counties.topo.json, through TXGeo's Texas
-     Albers, cut as separate low terracotta clay tiles whose bevelled edges meet in V seams, lying on a glazed cerulean Gulf
-     plane that bleeds past every edge. Brazos County alone (the county the gazetteer gives College Station) stands as a tall
-     violet-glazed column, its top carrying one stained glass slide laid flat as a marker. A high perspective camera over the
-     Gulf looks north west across the whole state, the key low from the south west so the column throws a long violet shadow
-     over the flat counties. The headline and dek sit low left over the open Gulf the camera leaves quiet. The only place
-     label is the copy's own, College Station, pinned to the column. No numeral is drawn. -->
+<!-- BESPOKE, 2026-12-23, frame 8 of 9, THE COUNTER-IMAGE (c6 c9). LOOK V2 explainer. Round 2 rebuild, concept 2.
+     ONE DRAWER OF ONE KIND. A bank of violet enamel pathology slide cabinets stands on the studio sweep, every narrow drawer
+     shut with a blank card in its holder, and one drawer of the nearest cabinet is pulled open: its tray holds slides of a
+     single kind, the same violet and rose smear on every glass. A raking high three quarter from the front left looks down
+     into the open drawer while the bank of shut drawers recedes to the right. The headline and dek sit top right over the
+     sweep's blue wall the receding bank leaves quiet. No place label, no numeral, no legible text in the art. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -15,15 +13,10 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:800px; width:620px; text-align:left">Not every form of lymphoma.</h1>
-<p class="dek" id="dek" data-follow="20" style="left:82px; width:640px; font-size:24px; line-height:1.4">Dr. Candice Chu of the Department of Veterinary Pathobiology says the study doesn't show the system can diagnose every form. PubMed lists the authors at Texas A&amp;M in College Station, with one coauthor at the University of Pennsylvania.</p>
-<div class="lab plain" id="l-cs" style="font-size:24px; padding:7px 18px 8px">College Station</div>
+<h1 class="hook" id="hook" style="left:546px; top:150px; width:454px; text-align:left">Not every form of lymphoma.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:548px; width:450px; font-size:24px; line-height:1.4">Dr. Candice Chu of the Department of Veterinary Pathobiology says the study doesn't show the system can diagnose every form. PubMed lists the authors at Texas A&amp;M in College Station, with one coauthor at the University of Pennsylvania.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
-<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
-<script src="@@ASSETS@@/js/topojson-client.min.js"></script>
-<script src="@@ASSETS@@/js/txgazetteer.js"></script>
-<script src="@@ASSETS@@/js/txgeo.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
 <script src="@@ASSETS@@/js/txpost.js"></script>
@@ -36,143 +29,150 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const PLAN = 1000;            /* the plan the state is fitted to, in px; 100 px is one world unit */
-const U = 1 / 100;
-const TILE = 0.10;            /* every county's clay tile, world units */
-const BEVEL = 0.018;
-const TOWER = 1.35;           /* Brazos stands this tall above the tiles */
-const KEY = { az: -62, el: 24 };   /* low from the south west: the column's long shadow lies over the flat counties */
-const FOV = 30;
+/* THE CABINET, metres: a pathology slide cabinet of narrow steel drawers on a recessed plinth */
+const UNITS = 6;              /* cabinets in the bank */
+const DRAWERS = 14;           /* drawers per cabinet */
+const UW = 0.46, UD = 0.55, PLINTH = 0.085, PITCH = 0.071, FRONT_H = 0.066, SIDE = 0.016, TOPCAP = 0.03;
+const UH = PLINTH + DRAWERS * PITCH + TOPCAP;
+const GAPX = 0.006;
+const OPEN_UNIT = 0, OPEN_ROW = 6;   /* the one drawer pulled */
+const OUT = 0.34;             /* how far it is pulled */
+const COLS = 4, ROWS = 12;    /* the open tray's slots: illustrative, not a figure */
+const KEY = { az: -38, el: 52 };
+const FOV = 36;
+const ZB = -0.6;              /* the bank's face; its backs touch the foot of the sweep's wall */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   if (Object.keys(FIG).length !== 0) throw new Error('frame 8 draws no figure; FIG should be empty');
 
-  const topo = await new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('GET', '@@ASSETS@@/geo/tx-counties.topo.json'); x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(e); } }; x.onerror = () => rej(new Error('county topojson did not load')); x.send(); });
-  const counties = TXGeo.counties(topo), state = TXGeo.outline(topo);
-  if (counties.features.length !== 254) throw new Error('expected the 254 counties, got ' + counties.features.length);
-  const proj = TXGeo.texasProjection(state, [[-PLAN / 2, -PLAN / 2], [PLAN / 2, PLAN / 2]]);   /* a world-space plan, fitted outside the frame */
-  const CS = TXGeo.place('College Station');
-  const csPlan = TXGeo.mark(proj, 'College Station');
-  const brazos = counties.features.filter(f => f.properties.name === 'Brazos');
-  if (brazos.length !== 1) throw new Error('Brazos County not found once in the topology');
-  if (!d3.geoContains(brazos[0], CS)) throw new Error('College Station does not fall inside Brazos County');
-  const bc = d3.geoPath(proj).centroid(brazos[0]);
-  const OX = bc[0], OZ = bc[1];      /* the world origin is Brazos's centroid */
-  const toW = (p) => [(p[0] - OX) * U, (p[1] - OZ) * U];
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The limit', counter: '08 / 09', src: 'c6 c9', fit: { min: 80, max: 98, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 60, fog: 0.012 });
+  const CAM = [-0.86, 1.78, ZB + 1.5];
+  const FOCUS = [0.0, PLINTH + OPEN_ROW * PITCH + 0.03, ZB + OUT * 0.5];
+  const look = CH.aim(THREE, R, TXT, CAM, FOCUS, 330, 960, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 6, d: (UD - ZB) * 2 / 1.4 }), { y: 0, radius: 0.7, h: 4, wall: 0x2456c4, top: 0x1b2f8c }));
+  TXT.deckRig(R, CH.rigSpec(W, 5, 4096), Object.assign(CH.rigOpts([0.9, 0.5, ZB - 0.2], { distance: 9, shadowFar: 24, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The limit', counter: '08 / 09', src: 'c6 c9', fit: { min: 78, max: 96, maxLines: 2 } });
-  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0.0015 });
-  const LOOK = [-2.45, 0, 3.15], CAM = [LOOK[0] + 1.5, 15.3, LOOK[2] + 16.3];
-  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
-  /* the relief stands on a glazed table inside a wide studio sweep, far larger than the frame: the studio is its room and its light */
-  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 120, d: 120, h: 40, radius: 8, y: -0.06 }));
-  TXT.deckRig(R, CH.rigSpec(W, 16, 4096), Object.assign(CH.rigOpts([-1.5, 0, -1.2], { distance: 22, shadowFar: 60, normalBias: 0.004 }), { light: KEY }));
-  CH.unacne(R, 0.004);
+  /* MATERIALS, named for what they are so the surface pass picks the right tooth */
+  const enamel = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-cabinet', color: 0x4a37b4, roughness: 0.38, clearcoat: 0.55, clearcoatRoughness: 0.28, metalness: 0.05 });
+  const enamelFront = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-drawer', color: 0x5642c8, roughness: 0.34, clearcoat: 0.6, clearcoatRoughness: 0.24, metalness: 0.05 });
+  const cavity = new THREE.MeshStandardMaterial({ name: 'painted-steel-cavity', color: 0x241a6e, roughness: 0.7 });
+  const plinthMat = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-plinth', color: 0x2c2384, roughness: 0.5, clearcoat: 0.3 });
+  const chrome = new THREE.MeshPhysicalMaterial({ name: 'chrome-pull', color: 0xe8ecf6, metalness: 1, roughness: 0.16, clearcoat: 0.4 });
+  const holderMat = new THREE.MeshPhysicalMaterial({ name: 'satin-steel-holder', color: 0xc4cbf2, metalness: 0.0, roughness: 0.4, clearcoat: 0.5 });
+  const card = new THREE.MeshStandardMaterial({ name: 'paper-card-blank', color: 0xf6f1e6, roughness: 0.9 });
+  card.userData.txSurface = 'paint';
+  const liner = new THREE.MeshPhysicalMaterial({ name: 'white-plastic-liner', color: 0xdfe3fa, roughness: 0.55, clearcoat: 0.2 });
+  const trayMat = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-tray', color: 0xb4a8ea, roughness: 0.42, clearcoat: 0.3 });
 
-  /* THE GULF: a glazed cerulean plane under the state, past every edge of the frame */
-  const seaTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
-    const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    rg.addColorStop(0, '#5aa8f2'); rg.addColorStop(0.12, '#3a8be4'); rg.addColorStop(0.3, '#2564c6'); rg.addColorStop(0.6, '#2148a8'); rg.addColorStop(1, '#22409a');
-    g.fillStyle = rg; g.fillRect(0, 0, w, h);
-    const r = CH.rng(4401);   /* the glaze's pooled mottle */
-    for (let i = 0; i < 26000; i++) { const x = r() * w, y = r() * h, s = 0.6 + r() * 1.8; g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.03)' : 'rgba(20,20,90,0.04)'; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }
-  });
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshPhysicalMaterial({ name: 'gulf-glaze', color: 0xffffff, map: seaTex, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.3 }));
-  sea.position.set(-2.8, 0, 0.5); sea.rotation.x = -Math.PI / 2;
-  const seaFar = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshPhysicalMaterial({ name: 'gulf-glaze-far', color: 0x22409a, roughness: 0.4 }));
-  seaFar.rotation.x = -Math.PI / 2; seaFar.position.y = -0.01; seaFar.material.userData.txSurface = 'paint'; TXT.add(R, seaFar); sea.receiveShadow = true; sea.material.userData.txSurface = 'paint'; TXT.add(R, sea);
+  const box = (w, h, d, r, mat, x, y, z) => { const m = TXT.roundedBox(w, h, d, r, mat, { segments: 3 }); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m; };
+  const bailPts = (hw) => [[-hw, 0, 0.003], [-hw, -0.007, 0.007], [-hw * 0.85, -0.016, 0.008], [hw * 0.85, -0.016, 0.008], [hw, -0.007, 0.007], [hw, 0, 0.003]];
 
-  /* THE COUNTIES: each its own clay tile, bevel inset so neighbours meet in a V seam with one lit and one shadowed wall */
-  const rnd = CH.rng(808);
-  const clayMats = [0, 1, 2, 3, 4].map(i => new THREE.MeshPhysicalMaterial({ name: 'terracotta-clay-' + i, color: new THREE.Color(0xf4b183).offsetHSL((i - 2) * 0.006, 0, (i - 2) * 0.012), roughness: 0.86, clearcoat: 0 }));
-  const glaze = new THREE.MeshPhysicalMaterial({ name: 'violet-glaze', color: 0x6a36a6, roughness: 0.42, clearcoat: 0.9, clearcoatRoughness: 0.2, sheen: 0.4, sheenColor: new THREE.Color(0xc9a6ff), emissive: new THREE.Color(CH.NUCLEUS), emissiveIntensity: 0.0 });
-  /* the column's wall is cut from the same ring, thinned by Douglas-Peucker to facets about a kilometre wide, so the glaze reads
-     as carved facets instead of hairline stripes; the tiles keep every vertex */
-  const dp = (pts, eps) => {
-    if (pts.length < 3) return pts;
-    let dmax = 0, idx = 0; const a = pts[0], b = pts[pts.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9;
-    for (let i = 1; i < pts.length - 1; i++) { const d = Math.abs((b[0] - a[0]) * (a[1] - pts[i][1]) - (a[0] - pts[i][0]) * (b[1] - a[1])) / L; if (d > dmax) { dmax = d; idx = i; } }
-    return dmax > eps ? dp(pts.slice(0, idx + 1), eps).slice(0, -1).concat(dp(pts.slice(idx), eps)) : [a, b];
-  };
-  const shapesOf = (f, eps) => {
-    const g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates, out = [];
-    polys.forEach(poly => {
-      const ring = (r) => { let pts = r.map(ll => toW(proj(ll))); if (eps) { const n = pts.length; pts = dp(pts.slice(0, Math.floor(n / 2) + 1), eps).concat(dp(pts.slice(Math.floor(n / 2)), eps).slice(1)); } return pts.map(p => new THREE.Vector2(p[0], -p[1])); };
-      const sh = new THREE.Shape(ring(poly[0]));
-      poly.slice(1).forEach(h => sh.holes.push(new THREE.Path(ring(h))));
-      out.push(sh);
-    });
-    return out;
-  };
-  let built = 0, tower = null;
-  counties.features.forEach((f, k) => {
-    const isB = f.properties.name === 'Brazos', depth = isB ? TILE + TOWER : TILE;
-    const geo = new THREE.ExtrudeGeometry(shapesOf(f, isB ? 0.012 : 0), { depth: depth - BEVEL, bevelEnabled: true, bevelThickness: BEVEL, bevelSize: BEVEL * 0.9, bevelOffset: -BEVEL * 0.9, bevelSegments: 2, curveSegments: 1 });
-    geo.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(geo, isB ? glaze : clayMats[Math.floor(rnd() * clayMats.length)]);
-    m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; m.name = isB ? 'brazos-county' : 'county';
-    TXT.add(R, m); built++;
-    if (isB) tower = m;
-  });
-  if (built !== 254 || !tower) throw new Error('built ' + built + ' county tiles');
-  tower.geometry.computeBoundingBox();
-  const TOP = tower.geometry.boundingBox.max.y;
-  if (Math.abs(TOP - (TILE + TOWER)) > 0.02) throw new Error('Brazos column top ' + TOP + ' is not tile plus tower');
+  /* one drawer front with its chrome card holder, blank card, two pull posts and a hanging bail; returns its parts and pivot */
+  function drawerFront(group) {
+    const fw = UW - 2 * SIDE - 0.004, parts = [];
+    const f = box(fw, FRONT_H, 0.018, 0.004, enamelFront, 0, FRONT_H / 2, 0.009); group.add(f); parts.push(f);
+    const holder = box(0.086, 0.034, 0.004, 0.0015, holderMat, -0.115, FRONT_H / 2 + 0.002, 0.020); group.add(holder);
+    const cd = box(0.076, 0.025, 0.002, 0.0008, card, -0.115, FRONT_H / 2 + 0.002, 0.0225); group.add(cd);
+    [-1, 1].forEach(s => { const p = box(0.007, 0.010, 0.010, 0.0025, chrome, 0.07 + s * 0.032, FRONT_H * 0.66, 0.024); group.add(p); });
+    const pivot = new THREE.Group(); pivot.position.set(0.07, FRONT_H * 0.66, 0.026); group.add(pivot);
+    const bail = TXT.tube(bailPts(0.032), 0.0021, chrome, { segments: 24 }); bail.castShadow = true; pivot.add(bail);
+    return { parts, pivot, holder, card: cd };
+  }
 
-  /* THE MARKER: one stained glass slide laid flat on the column's top, far larger than life, as a marker */
-  const slide = K.make('glass_slide', { seed: 8, stain: 2.2 });
-  const SL = 14;
-  slide.scale.setScalar(SL);
-  slide.rotation.y = 0.12;
-  slide.position.set(0, TOP + 0.002, 0);
-  /* at this size soda lime glass shows its body: a faint green-cyan cast and bright polished edges, so it reads as glass on clay */
-  slide.traverse((m) => { if (m.isMesh && m.name === 'bs-slide') { m.material = m.material.clone(); Object.assign(m.material, { transmission: 0.35, opacity: 0.9, roughness: 0.05, envMapIntensity: 2.2 }); m.material.color.setHex(0xd4f1f2); } });
-  TXT.add(R, slide);
+  let shutCount = 0, openDrawer = null, openBail = null;
+  const units = [];
+  for (let u = 0; u < UNITS; u++) {
+    const cab = new THREE.Group(); cab.name = 'slide-cabinet-' + u;
+    cab.position.set(u * (UW + GAPX), 0, ZB);
+    /* carcass: two sides, a top cap with a small overhang, a recessed plinth, a back, and the dark inner face */
+    [-1, 1].forEach(s => cab.add(box(SIDE, UH - PLINTH * 0.4, UD, 0.004, enamel, s * (UW / 2 - SIDE / 2), PLINTH * 0.4 + (UH - PLINTH * 0.4) / 2, -UD / 2)));
+    cab.add(box(UW + 0.008, TOPCAP, UD + 0.01, 0.008, enamel, 0, UH - TOPCAP / 2, -UD / 2 + 0.003));
+    cab.add(box(UW - 0.04, PLINTH * 0.9, UD - 0.05, 0.004, plinthMat, 0, PLINTH * 0.45, -UD / 2 - 0.01));
+    cab.add(box(UW - 2 * SIDE, UH - PLINTH - TOPCAP, 0.02, 0.002, cavity, 0, PLINTH + (UH - PLINTH - TOPCAP) / 2, -0.05));
+    cab.add(box(UW - 2 * SIDE, 0.012, UD, 0.002, enamel, 0, PLINTH + 0.006, -UD / 2));
+    for (let k = 0; k < DRAWERS; k++) {
+      const y0 = PLINTH + 0.012 + k * PITCH;
+      const dg = new THREE.Group(); dg.position.set(0, y0, -0.018);
+      /* a runner shelf under every slot, seen only where a drawer is out */
+      cab.add(box(UW - 2 * SIDE, 0.004, UD - 0.06, 0.001, cavity, 0, y0 - 0.002, -UD / 2 - 0.01));
+      const isOpen = (u === OPEN_UNIT && k === OPEN_ROW);
+      const fr = drawerFront(dg);
+      if (isOpen) {
+        dg.position.z = -0.018 + OUT; openDrawer = dg; openBail = fr.pivot; dg.name = 'open-drawer';
+        /* the tray behind the front: floor, sides, back, all steel with a rolled lip */
+        const tw = UW - 2 * SIDE - 0.014, td = UD - 0.07, sideH = 0.05;
+        dg.add(box(tw, 0.004, td, 0.0015, trayMat, 0, 0.006, -td / 2));
+        [-1, 1].forEach(s => dg.add(box(0.005, sideH, td, 0.002, trayMat, s * (tw / 2 - 0.0025), 0.006 + sideH / 2, -td / 2)));
+        dg.add(box(tw, sideH, 0.005, 0.002, trayMat, 0, 0.006 + sideH / 2, -td + 0.0025));
+        /* the liner, slotted: a rib between every row so each slide sits in its own groove */
+        const iw = tw - 0.012, rowPitch = (td - 0.03) / ROWS, colPitch = iw / COLS;
+        dg.add(box(iw, 0.003, td - 0.01, 0.001, liner, 0, 0.0095, -td / 2));
+        for (let r = 0; r <= ROWS; r++) dg.add(box(iw, 0.0035, 0.0022, 0.0008, liner, 0, 0.0128, -0.02 - r * rowPitch));
+        for (let c = 1; c < COLS; c++) dg.add(box(0.0022, 0.0035, td - 0.03, 0.0008, liner, -iw / 2 + c * colPitch, 0.0128, -0.02 - (td - 0.03) / 2));
+        let placed = 0;
+        const rs = CH.rng(8023);
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+          const sl = K.make('glass_slide', { seed: 31 + (r * COLS + c) % 6, stain: 1.6 });
+          sl.position.set(-iw / 2 + (c + 0.5) * colPitch + (rs() - 0.5) * 0.002, 0.0112, -0.02 - (r + 0.5) * rowPitch + (rs() - 0.5) * 0.0015);
+          sl.rotation.y = (rs() - 0.5) * 0.02;
+          sl.name = 'one-kind-slide'; dg.add(sl); placed++;
+        }
+        if (placed !== ROWS * COLS) throw new Error('tray holds ' + placed + ' slides');
+        dg.userData.slides = placed;
+      } else shutCount++;
+      cab.add(dg);
+    }
+    TXT.add(R, cab); units.push(cab);
+  }
+  if (!openDrawer || shutCount !== UNITS * DRAWERS - 1) throw new Error('expected one open drawer among ' + UNITS * DRAWERS + ', shut ' + shutCount);
+  units.forEach(c => TXT.contact(R, c, { opacity: 0.55 }));
 
-  /* THE PING: a thin ring that spreads from Brazos over the flat state and fades, at rest (invisible) at t = 0 */
-  const ringMat = new THREE.MeshBasicMaterial({ name: 'ping', color: 0xe9e2ff, transparent: true, opacity: 0, depthWrite: false });
-  ringMat.userData.txSurface = false;
-  const ring = new THREE.Mesh(new THREE.RingGeometry(0.96, 1.0, 160), ringMat);
-  ring.rotation.x = -Math.PI / 2; ring.position.set(0, TILE + 0.006, 0); ring.scale.setScalar(0.2); ring.userData.txBevel = false;
-  TXT.add(R, ring);
+  /* a cool overhead pool on the open drawer, hung on the key's own bearing */
+  CH.pool(THREE, TXT, R, [0.02, FOCUS[1], ZB + OUT * 0.4], { radius: 0.5, i: 1.1, color: 0xf2f0ff, penumbra: 0.8 });
 
   /* ---- THE ACTING ---- */
-  TXT.act(R, ring, 'fn', { name: 'one-place-ping', fn: (t, obj) => {
-    const P = 3.1, u = (t % P) / P, ramp = Math.min(1, t / 0.5);
-    obj.scale.setScalar(0.2 + 6.5 * u);
-    obj.material.opacity = ramp * 0.75 * Math.pow(1 - u, 1.6) * Math.min(1, u * 8);
+  /* the drawer settles: pulled a little further and eased back, at rest at t = 0 */
+  TXT.act(R, openDrawer, 'fn', { name: 'open-drawer-ease', fn: (t, obj, rest) => {
+    const P = 4.6, u = (t % P) / P, e = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);
+    obj.position.z = rest.position.z + 0.045 * e;
   } });
-  TXT.act(R, slide, 'fn', { name: 'marker-slide', fn: (t, obj, rest) => {
-    const P = 4.7, a = Math.sin(2 * Math.PI * t / P);
-    obj.position.y = rest.position.y + 0.035 * (1 - Math.cos(2 * Math.PI * t / P)) * 0.5;
-    obj.rotation.y = rest.rotation.y + 0.22 * a;
-  } });
-  TXT.act(R, tower, 'fn', { name: 'brazos-glaze', fn: (t, obj) => {
-    obj.material.emissiveIntensity = 0.35 * (1 - Math.cos(2 * Math.PI * t / 2.4)) * 0.5;
-  } });
+  /* the bail handle on the open drawer swings on its posts after the pull */
+  TXT.act(R, openBail, 'swing', { name: 'bail-swing', axis: 'x', amp: 0.55, period: 1.7 });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 
-  /* the copy's one label, pinned beside the column's top */
-  const q = CH.project(THREE, R, [0, TOP, 0]);
-  const lab = document.getElementById('l-cs');
-  lab.style.left = Math.round(q[0] - lab.offsetWidth - 40) + 'px'; lab.style.top = Math.round(q[1] - lab.offsetHeight - 44) + 'px';
-
-  /* the seats depend only on where the type sits, so they are blurred once into their own layer and laid over every frame
-     (source-over is associative, so this is the same picture as drawing them on the frame, at a fraction of the cost) */
+  /* the seats depend only on where the type sits, so they are blurred once into their own layer and laid over every frame */
   const seats = document.createElement('canvas'); seats.width = CH.W * 2; seats.height = CH.H * 2;
   { const sx = seats.getContext('2d'); sx.scale(2, 2);
     ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: 0.5, fade: 90 }); });
-    CH.seat(sx, { sel: '.hook, .dek', a: 0.5, fade: 160 });
-    CH.seat(sx, { sel: '.hook', a: 0.25, fade: 80 });
-    CH.seat(sx, { sel: '#l-cs', a: 0.3, fade: 50 });
-    TXLOOK.footWash(sx, { tone: CH.TONE, a: 0.3, height: 170 }); }
+    CH.seat(sx, { sel: '.hook, .dek', a: 0.6, fade: 170 });
+    CH.seat(sx, { sel: '.kick', a: 0.35, fade: 70 });
+    CH.seat(sx, { sel: '.hook', a: 0.2, fade: 80 });
+    TXLOOK.footWash(sx, { tone: CH.TONE, a: 0.42, height: 190 }); }
+  /* THE LENS: focus on the open drawer, the bank of shut drawers going soft as it recedes up and right. Two blurred copies of
+     the still are masked by a gradient along the bank's run and laid over it. The mask is zero over the open drawer and its
+     bail, the only parts that move, so the layers are cut once from the rest pose and reused on every frame of the film. */
+  const lens = document.createElement('canvas'); lens.width = CH.W * 2; lens.height = CH.H * 2;
+  { const lx = lens.getContext('2d'), tmp = document.createElement('canvas'); tmp.width = lens.width; tmp.height = lens.height; const tx = tmp.getContext('2d');
+    const A = CH.project(THREE, R, [UW * 0.5, FOCUS[1], ZB + 0.05]), B = CH.project(THREE, R, [(UNITS - 1) * (UW + GAPX), UH, ZB]);
+    const C = CH.project(THREE, R, [0, FOCUS[1], ZB + OUT * 0.55]);
+    [[10, 'r', 0, 1], [24, 'l', 0.0, 0.3]].forEach(([px, kind, s0, s1]) => {
+      tx.clearRect(0, 0, tmp.width, tmp.height); tx.filter = 'blur(' + px + 'px)'; tx.drawImage(gl, 0, 0); tx.filter = 'none';
+      const gr = kind === 'r' ? tx.createRadialGradient(C[0] * 2, C[1] * 2, 340 * 2, C[0] * 2, C[1] * 2, 700 * 2) : tx.createLinearGradient(A[0] * 2, A[1] * 2, B[0] * 2, B[1] * 2);
+      gr.addColorStop(s0, 'rgba(0,0,0,0)'); gr.addColorStop(s1, 'rgba(0,0,0,1)'); if (s1 < 1) gr.addColorStop(1, 'rgba(0,0,0,1)');
+      tx.globalCompositeOperation = 'destination-in'; tx.fillStyle = gr; tx.fillRect(0, 0, tmp.width, tmp.height); tx.globalCompositeOperation = 'source-over';
+      lx.drawImage(tmp, 0, 0);
+    }); }
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
     cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    cx.drawImage(lens, 0, 0, CH.W, CH.H);
     cx.drawImage(seats, 0, 0, CH.W, CH.H);
   }
   const cx = document.getElementById('art').getContext('2d');

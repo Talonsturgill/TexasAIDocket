@@ -36,3 +36,26 @@ Motion plate: strict run 1 hit its 900 s timeout (machine shared by nine artists
 running when the coordinator stopped plate re-runs (Phase 19b re-runs plates one at a time). Not measured by me.
 Rig: last-sheet fn (drift and land, 4.75 s loop), phone-images fn (screen field swaps every 0.45 s), slide-glint fn.
 Plate run 2 ended with exit 143 (terminated, no verdict printed). The plate is still unmeasured, so Phase 19b has to run it.
+
+## Round 2 (rework, fresh artist)
+
+Findings fixed (r1-slide-05.json; flow.json names frame 5 only as the scale payoff and the deck's breathing frame, no must_fix):
+1. Story where the eye lands: the loose sheet in the sky is gone. The last counted sheet (pile is still FIG.cells_annotated - 1,
+   the draped sheet makes FIG.cells_annotated, check kept) now lies on the torn top and drapes over the front end toward the
+   camera, its printed face showing one stained cell (violet nucleus, rose cytoplasm, eosin red cells round it) in a violet box,
+   no gold. Drape is a parametric bend (flat on top, 12 mm radius round the edge, 150 mm hang with an outward curl), drape(lift).
+   The glass slide (stain 1.6) is tucked into the fanned top sheets behind the fold, standing at a 1.2 rad lean, smear end up,
+   so it shows against the sky. The phone now gets TXT.contact (contact shadow) at the base.
+2. Void world: added a pale lab sheet vinyl floor (canvas texture, lilac and rose flecks, welded seams at 0.6 m, roughness 0.48,
+   material 'vinyl-floor', surface 'plastic') over the studio floor; it ends at the cove so the horizon reads as a line.
+   Key raked lower, el 26 -> 15 (longer shadow, crisper ream edges). Camera lower, [1.05,1.05,6.7] -> [0.95,0.62,6.5]; aim
+   pile mid at (410, 665).
+Also: hook/dek seat a 0.42 -> 0.48 (worst-point contrast warn cleared).
+Acts: last-sheet-draft (the hanging part lifts and falls in a draft, period 3.1 s, rest pose lift 0.12), phone-images (as
+before), slide-glint now on the slide's group. Motion plate not run this round (showrunner runs plates).
+No display string changed. Copy, FIG and c10 unchanged.
+
+Renders: 3 (r1 drape + floor + camera; r2 camera back to 6.5, slide lean; r3 slide at the fold, seat).
+Final gates: qa WARN 0 fails 1 warn (ROOM IN FRAME verdict note), value_register ok (grey mid 0.017, vivid 0.392, near black 0.008).
+Self score 8.0. Still weak: the front floor is a cool pale blue band with little detail; the slide is small (true scale) at
+1080; the kit person's hair curtain still reads heavy; the pile is a striped column at 432 px.

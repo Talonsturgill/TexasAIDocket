@@ -54,3 +54,47 @@ edge falls just under the dek (an earlier camera put it through the dek and qa r
   `python3 scripts/carousel/motion_plates.py out/2026-12-23/slides/slide-09.html --out-dir out/2026-12-23/work/render-09/plate --strict`.
 
 - UPDATE: the background strict run finished after hand back with exit 0 (passes). Log: out/2026-12-23/work/render-09/plate.log
+
+## Round 2 (rework, fresh artist, 2026-12-24)
+Findings addressed: r1-slide-09 (boxes plain extrusions, white plates with no smear, box-built microscope in focus, window
+missing), flow weakest_frames 9 (primitive boxes, hard wall/desk band, scope a lesser copy of 1's), flow cross_frame
+[5,8,9] (dark furniture smudges on a light peach desk), flow cross_frame [4,9] (no warm key, flat mid blue).
+No copy, figure or claim id changed. No display string changed (nothing to sync in copy.json).
+
+What changed (same concept 1, rebuilt staging):
+- Camera low and close over the full box: from [-0.1, 1.17, 0.78] at [0.08, 0.975, -0.08], fov 38. Full box at
+  [-0.03, 0.22] ry 0.5 is the lower-left hero, ~60% of the width, all 34 slides in frame (crop check: 34 caps countable).
+- Slides re-stood UPRIGHT, frosted end up, stained face toward the lens (basis x->-y, y->-x, z->-z): each shows a
+  violet/rose smear above the rim and a white frosted cap. Glass transparent 0.3, depthWrite false; smear opacity 1,
+  renderOrder 2. Checks throw unless bodies, frosted tabs and smears each equal FIG.aspirates_lymphoma, plus the old
+  userData.count / slots checks.
+- Both boxes remoulded around the chassis slide_box (its straight walls and flat lid hidden, floor/ribs/slides kept):
+  one translucent polypropylene shell (rounded corners r 7 mm, bevelled, transmission 0.35 cobalt / 0.55 milk), a rolled
+  rim lip, three hinge knuckles, a hinged lid on a pivot with an inner skirt, a front latch tab.
+- The window is IN SHOT, top right below the counter: a cast-shadowing plaster wall (z -0.42) with an opening
+  x 0.26..0.84, y bench+0.07..0.31, jambs, a sill, mullion and transom (rounded), a warm sky pane behind it (unlit,
+  casts nothing). Key az 135 el 18, colour 0xffcfa0, x0.75: the window's shape lies across the bench in warm patches.
+  A warm spot from the opening (no shadow) pools light on the empty box and its ribs.
+- Bench is now a plum-violet epoxy resin top (0x8a46d4, rough 0.62), so the footer sits on a mid-dark saturated field;
+  furniture seats lightened to a 0.28 fade 60, the footWash removed (no dark halo on a light ground).
+- Microscope pushed to [0.53, -0.34]: only its stage edge and base corner at the right edge, behind the window light.
+- Room: TXT.interior moved to z +0.25 (its back wall behind the sky pane).
+- Rig unchanged in kind (next-slide fn into the empty box's first slot, empty-lid swing on the new lid pivot, scope lamp
+  pulse, stage bob, knobs). The scope parts are now mostly out of frame; the plate still has next-slide and lid in view.
+  Plate NOT run this round (coordinator); showrunner to run motion_plates --strict.
+
+Renders this round: 6.
+1. too close, box cropped, bench blown white by a glossy backlit top; pane hidden inside the room wall. qa FAIL (site
+   contrast 1.9).
+2. pulled back a little; still cropped; lid crossed the dek. qa FAIL (site contrast).
+3. camera raised; window showed but filled the top right under the counter (counter contrast 1.8). qa pass WARN.
+4. camera back, window shortened below the counter: whole box in frame; qa WARN (bottom third dead).
+5. full box forward to fill the lower frame, plum bench; qa WARN room verdict only.
+6. key az 135, warm bounce spot on the empty box, key x0.75. qa WARN (fails 0, warns 1: ROOM IN FRAME verdict),
+   value_register ok (mid 0.375, grey mid 0.004, near black 0.003, vivid 0.857).
+
+Still weak:
+- The full box stands in cool shade; the window's warm patches fall beside it, not across its slides.
+- The smear is a speckle texture; at feed size the row reads as violet glass, not as cells.
+- The full box's open lid is a large flat cobalt panel behind it on the left.
+- Palette leans heavily blue/violet; the window is the only warm light event.

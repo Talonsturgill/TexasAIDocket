@@ -55,3 +55,46 @@ Plate: out/2026-12-23/work/render-06/plate/slide-06-plate.mp4
 ## Gates on the last render (6)
 qa WARN, fails 0, warns 1 (console verdict "TXT: ROOM IN FRAME [r1]", not a defect). value_register ok.
 Self score 7.5: one idea in a second and type composed into the missing-slides space; craft held down by the flat blue bench.
+
+## Round 2 (rework, fresh artist, 2026-12-24)
+Findings fixed: r1-slide-06 (top down chart read, flat kraft flap, sticker slides), flow must_fix 0 (no gold on tabs or
+folders), flow must_fix 2 (kicker echo of slide 2, "2 smartphones" repeat of slide 1).
+
+### Display strings changed (sync copy.json)
+- kicker: "The samples" -> "The study set"
+- dek: cut the last sentence "The images were taken with 2 smartphones." The dek now reads
+  "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma."
+- headline, labels ("No lymphoma", "Lymphoma"), counter, src c11, FIG unchanged.
+
+### What changed in the picture
+- Camera: ortho, el 44 -> 32 (low axonometric), span 0.86 -> 0.70, so slides are about 23 percent larger and show edges.
+- Bench: top raised to a real 0.9 m height, cobalt resin with a clearer coat (roughness 0.3, clearcoat 0.9), a rounded
+  bullnose front edge (r 18 mm) across the bottom of the frame, and a violet laminate cabinet set back under it, so the
+  folders sit on a real bench. Bench front at z 0.60; at 0.66 qa struck the site line (render 6), so it stays at 0.60.
+- Colour: kraft (read as gold) replaced by a rose pressboard (#a8436f, fine fibre, low mottle) and a rose liner
+  (#cf7c9e). No gold anywhere; thumb notches now show rose liner.
+- Folders thicker (base 3.5 mm + top 0.8 mm). Short folder's cover lies open on the bench left with a rolled crease
+  (half cylinder) and a free edge curled up 0.2 rad. Long folder's cover is folded back under (only its rolled crease shows
+  on the right), so no big flat plank and no wall.
+- Slides: frost end recoloured matte lilac (#a7a3c9) and thickened; smear swapped to a glossy physical film (clearcoat 1,
+  roughness 0.22) raised over the glass, stain 2.8 to 3.6 so the violet reads; two polished edge strips per slide catch a
+  highlight; slides stand 0.5 mm proud and cast onto the board. The short folder's last slide rests lifted by its thumb
+  notch (tilt 0.22 rad, frost end on the recess floor), showing glass thickness and a cast.
+- Light: key az -122 el 22 (was 30), directional key x1.5, hemisphere x0.75, and the pool spot now casts shadows
+  (4096 map), so every board edge and slide drops a navy shadow.
+- Acting: count-no-lymphoma and count-lymphoma (smear glow scan) kept; cover-curl swing now on the short folder's curled
+  edge; lift-sample rocks the lifted slide about its rest pose (t = 0 is rest). Motion plate not run this round (showrunner).
+- Checks unchanged: slide counts === FIG (throws), length ratio === 34/11 (throws); new: long folder must stay on bench.
+- Tried and removed: a stack of blood agar petri dishes at the right edge (read as a toy puck).
+
+### Renders this round
+1 recompose (hot pink blotchy board, white slides, cover plane bleeding right). 2 darker rose, long cover folded under,
+key el 22. 3 lifted slide + petri dishes. 4 dishes out, firmer key. 5 spot casts shadows. 6 qa FAIL (bench edge struck
+site line). 7 bench edge restored: qa WARN fails 0 warns 1 (ROOM IN FRAME verdict), value_register ok (median L* 33.2,
+grey mid 0.000, vivid 0.941, near black 0.011).
+
+### Still weak
+- The right upper third is empty cobalt; the two columns can still read as two diagonal bars to a cold critic.
+- Glass thickness only reads in a crop; at 1080 the slides read as glass tiles with violet smears, the lifted one helps.
+- Bench front edge is a set of horizontal bands behind the footer.
+Self score 7.5.

@@ -54,3 +54,19 @@ passes), gold rails pulse (amp 0.035). TXT.film with develop, 9.5 s.
   plate verdict is on record for this frame. Rigged actors: scan-bar:drive, detections:fn (rails flash as the bar
   passes), gold-rail-N:pulse.
 - The second plate run ended with exit 143 (terminated, no verdict). Phase 19b needs to run the plate for this frame.
+
+## Round 2 (rework, fresh artist)
+Findings fixed (r1-slide-03.json; flow.json has no must_fix on frame 3, it names 3 as the one frame where gold already means right):
+- Plate gone: `#l-small` lost its inline `background:rgba(15,31,92,0.86)` and now uses the chassis/TXLOOK `.lab.plain` style (notch rgba 0.55). The navy veil under the type is gone too: hook/dek seat a 0.55 to 0.36, the 34 px deep blur removed (one 6 px near and far soft focus only). deck_chassis: ok.
+- No sky, no void: `TXT.sky` removed; `TXT.studio(R, CH.studioOpts() + {w 140, d 140, h 44, radius 8, y -0.08})` is the room and light (render verdict "ROOM IN FRAME", print_ban's place_verdict reads it as `shown`). Fog pushed to 26 to 50 so the far field reads as cells, not haze; far indigo gradient 0.62 to 0.46.
+- Camera tipped toward plan: CAM [0, 19.5, 13.5] to LOOK [0, 0, -2.6], fov 30 (still raking: rails show top, front, cast).
+- Quiet made in the picture: the smear ends at a feathered edge (Z_EDGE solved in screen at BAND.y1 + 4) into bare glass where the stain pooled: `pooled-stain-margin` plane (2048 px canvas, wandering blurred tide front, dried clouds, drying rings, grain), red cells thin out past the edge and flow around the type boxes (screen space `clearOfType` against hook, dek, src, site, kicker, counter), plus 240 glossy `stain-droplet-glaze` beads that catch the key. This keeps qa's bottom third craft density (first try without them failed "top-loaded composition").
+- Pills off the boxes: each pill's screen rect is reserved first (large at 300,418; small at 600,232), its own cell is seated under its notch by unprojection, every other lymphocyte is rejected if it touches a reserved rect. All 38 countable by eye. New checks: large split == round(0.3 N), notch inside its pill.
+- Red cells: deeper biconcave lathe (centre 0.006, rim 0.086) and vertex colours, pale centre to rose rim.
+No copy, figure or claim id changed. Pill font stays 24 px. No display string changed.
+
+Renders (round 2): 7 fail (37 of 38 placed? no, 31 placed, camera too close), 8 qa FAIL (horizontal tide lines struck hook, bottom third dead), 9 qa FAIL (density), 10 qa WARN (strays + droplets), 11 fail (37 placed: gap 0.09 to 0.06), 12 WARN (23 px pills tiny-text), 13 WARN 1 (24 px), 14 WARN 3 (stronger mottle, wider tide front; a dek line "rule could not be measured" warn, nothing visible by eye).
+Gates at the end: qa WARN fails 0 warns 3 (ROOM IN FRAME verdict; two "drawn rule could not be measured" on dek line 1), value_register ok (vivid 0.726, grey mid 0.001, near black 0.001). deck_chassis ok.
+print_ban still FAILS as run, but only because it reads the stale deck report out/2026-12-23/render/render_report.json (round 1 render, 06:52). My render report (work/render-03) gives the verdict `shown`; it will clear when the showrunner re-renders the deck into render/.
+Motion: rig unchanged (scan-bar drive, detections fn, gold-rail pulse); plate NOT run this round, per the showrunner.
+Still weak: the pooled-stain margin reads as an even electric violet band under the type; its front wave is mostly hidden by the near soft focus. A next pass could let the field's last cells straggle deeper on the right and make the stain front visibly lobed.

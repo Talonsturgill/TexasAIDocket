@@ -45,10 +45,10 @@
         {
           "text": "11 samples without lymphoma. 34 with it.",
           "x": 80,
-          "y": 700,
-          "w": 500,
-          "h": 175,
-          "font_px": 59.5,
+          "y": 640,
+          "w": 560,
+          "h": 197,
+          "font_px": 67,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,32 +57,32 @@
           "lines": [
             [
               80,
-              692,
-              256,
-              73
+              631,
+              289,
+              83
             ],
             [
               80,
-              750,
-              478,
-              73
+              697,
+              539,
+              83
             ],
             [
               80,
-              809,
-              243,
-              73
+              762,
+              273,
+              83
             ]
           ],
           "anc": []
         },
         {
-          "text": "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma. The images were taken with 2 smartphones.",
+          "text": "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma.",
           "x": 82,
-          "y": 901,
-          "w": 470,
-          "h": 175,
-          "font_px": 25,
+          "y": 863,
+          "w": 500,
+          "h": 146,
+          "font_px": 26,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -91,41 +91,35 @@
           "lines": [
             [
               82,
-              901,
-              456,
-              35
+              863,
+              474,
+              36
+            ],
+            [
+              82,
+              899,
+              459,
+              36
             ],
             [
               82,
               936,
-              442,
-              35
+              488,
+              36
             ],
             [
               82,
-              971,
-              469,
-              35
-            ],
-            [
-              82,
-              1006,
-              467,
-              35
-            ],
-            [
-              82,
-              1041,
-              186,
-              35
+              972,
+              137,
+              36
             ]
           ],
           "anc": []
         },
         {
           "text": "No lymphoma",
-          "x": 156,
-          "y": 241,
+          "x": 161,
+          "y": 193,
           "w": 205,
           "h": 44,
           "font_px": 24,
@@ -136,8 +130,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              174,
-              246,
+              179,
+              198,
               169,
               31
             ]
@@ -146,8 +140,8 @@
         },
         {
           "text": "Lymphoma",
-          "x": 366,
-          "y": 201,
+          "x": 414,
+          "y": 154,
           "w": 159,
           "h": 44,
           "font_px": 24,
@@ -158,8 +152,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              384,
-              206,
+              432,
+              159,
               123,
               31
             ]
@@ -167,10 +161,10 @@
           "anc": []
         },
         {
-          "text": "The samples",
+          "text": "The study set",
           "x": 80,
           "y": 80,
-          "w": 182,
+          "w": 215,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -182,7 +176,7 @@
             [
               80,
               82,
-              182,
+              215,
               31
             ]
           ],
@@ -240,9 +234,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 36830,
+      "render_ms": 30507,
       "ok": true,
-      "load_ms": 711,
+      "load_ms": 403,
       "canvases": [
         {
           "x": 0,
@@ -254,8 +248,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 109.3,
-          "variance": 2421.7
+          "mean": 104,
+          "variance": 2053.4
         }
       ],
       "breather": false,

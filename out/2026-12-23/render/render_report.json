@@ -46,9 +46,9 @@
           "text": "Dog lymphoma, read from a phone photo.",
           "x": 80,
           "y": 168,
-          "w": 480,
-          "h": 327,
-          "font_px": 83.5,
+          "w": 460,
+          "h": 323,
+          "font_px": 82.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -58,26 +58,26 @@
             [
               80,
               157,
-              147,
-              103
+              145,
+              102
             ],
             [
               80,
-              239,
-              391,
-              103
+              238,
+              387,
+              102
             ],
             [
               80,
-              321,
-              394,
-              103
+              319,
+              389,
+              102
             ],
             [
               80,
-              402,
-              449,
-              103
+              400,
+              443,
+              102
             ]
           ],
           "anc": []
@@ -85,7 +85,7 @@
         {
           "text": "Texas A&M veterinary researchers trained an AI to help diagnose canine lymphoma. It learned from microscope photos taken with 2 smartphones.",
           "x": 82,
-          "y": 521,
+          "y": 517,
           "w": 430,
           "h": 179,
           "font_px": 26,
@@ -97,31 +97,31 @@
           "lines": [
             [
               82,
-              520,
+              516,
               418,
               36
             ],
             [
               82,
-              556,
+              552,
               365,
               36
             ],
             [
               82,
-              592,
+              588,
               412,
               36
             ],
             [
               82,
-              628,
+              624,
               394,
               36
             ],
             [
               82,
-              664,
+              660,
               173,
               36
             ]
@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 12537,
+      "render_ms": 13471,
       "ok": true,
-      "load_ms": 128,
+      "load_ms": 127,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 140.5,
-          "variance": 2365.5
+          "mean": 127.4,
+          "variance": 3926.1
         }
       ],
       "breather": false,
@@ -416,9 +416,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 11224,
+      "render_ms": 12507,
       "ok": true,
-      "load_ms": 113,
+      "load_ms": 107,
       "canvases": [
         {
           "x": 0,
@@ -430,8 +430,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 166.1,
-          "variance": 2036.5
+          "mean": 157.3,
+          "variance": 1812.1
         }
       ],
       "breather": false,
@@ -454,7 +454,7 @@
       "file": "slide-03.html",
       "png": "slide-03.png",
       "console_errors": [
-        "TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -552,8 +552,8 @@
         },
         {
           "text": "Intermediate-to-large lymphocyte",
-          "x": 84,
-          "y": 376,
+          "x": 300,
+          "y": 418,
           "w": 528,
           "h": 44,
           "font_px": 24,
@@ -564,8 +564,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              102,
-              381,
+              318,
+              423,
               492,
               31
             ]
@@ -574,8 +574,8 @@
         },
         {
           "text": "Small lymphocyte",
-          "x": 714,
-          "y": 575,
+          "x": 600,
+          "y": 232,
           "w": 282,
           "h": 44,
           "font_px": 24,
@@ -586,8 +586,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              732,
-              580,
+              618,
+              237,
               246,
               31
             ]
@@ -668,9 +668,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 10829,
+      "render_ms": 13126,
       "ok": true,
-      "load_ms": 120,
+      "load_ms": 113,
       "canvases": [
         {
           "x": 0,
@@ -682,8 +682,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 170.7,
-          "variance": 1574.8
+          "mean": 160.4,
+          "variance": 2294.7
         }
       ],
       "breather": false,
@@ -737,10 +737,10 @@
         {
           "text": "A pathologist counts a few hundred.",
           "x": 80,
-          "y": 160,
-          "w": 560,
-          "h": 263,
-          "font_px": 89.5,
+          "y": 500,
+          "w": 450,
+          "h": 234,
+          "font_px": 79.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -749,21 +749,21 @@
           "lines": [
             [
               80,
-              148,
               489,
-              111
+              434,
+              98
             ],
             [
               80,
-              236,
-              449,
-              111
+              567,
+              399,
+              98
             ],
             [
               80,
-              323,
-              338,
-              111
+              645,
+              301,
+              98
             ]
           ],
           "anc": []
@@ -771,8 +771,8 @@
         {
           "text": "In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI system could read images holding thousands of cells.",
           "x": 82,
-          "y": 445,
-          "w": 470,
+          "y": 756,
+          "w": 430,
           "h": 218,
           "font_px": 26,
           "weight": "600",
@@ -783,38 +783,38 @@
           "lines": [
             [
               82,
-              445,
-              452,
+              756,
+              395,
               36
             ],
             [
               82,
-              482,
-              469,
+              792,
+              407,
               36
             ],
             [
               82,
-              518,
-              367,
+              829,
+              275,
               36
             ],
             [
               82,
-              554,
-              419,
+              865,
+              396,
               36
             ],
             [
               82,
-              591,
-              418,
+              901,
+              385,
               36
             ],
             [
               82,
-              627,
-              65,
+              938,
+              332,
               36
             ]
           ],
@@ -894,9 +894,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21528,
+      "render_ms": 24985,
       "ok": true,
-      "load_ms": 111,
+      "load_ms": 118,
       "canvases": [
         {
           "x": 0,
@@ -908,8 +908,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 110.8,
-          "variance": 3054
+          "mean": 127.5,
+          "variance": 4617.3
         }
       ],
       "breather": false,
@@ -1102,9 +1102,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 18833,
+      "render_ms": 21122,
       "ok": true,
-      "load_ms": 110,
+      "load_ms": 106,
       "canvases": [
         {
           "x": 0,
@@ -1116,8 +1116,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 180.9,
-          "variance": 2657.6
+          "mean": 179.4,
+          "variance": 2813.6
         }
       ],
       "breather": false,
@@ -1171,10 +1171,10 @@
         {
           "text": "11 samples without lymphoma. 34 with it.",
           "x": 80,
-          "y": 700,
-          "w": 500,
-          "h": 175,
-          "font_px": 59.5,
+          "y": 640,
+          "w": 560,
+          "h": 197,
+          "font_px": 67,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -1183,32 +1183,32 @@
           "lines": [
             [
               80,
-              692,
-              256,
-              73
+              631,
+              289,
+              83
             ],
             [
               80,
-              750,
-              478,
-              73
+              697,
+              539,
+              83
             ],
             [
               80,
-              809,
-              243,
-              73
+              762,
+              273,
+              83
             ]
           ],
           "anc": []
         },
         {
-          "text": "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma. The images were taken with 2 smartphones.",
+          "text": "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma.",
           "x": 82,
-          "y": 901,
-          "w": 470,
-          "h": 175,
-          "font_px": 25,
+          "y": 863,
+          "w": 500,
+          "h": 146,
+          "font_px": 26,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -1217,41 +1217,35 @@
           "lines": [
             [
               82,
-              901,
-              456,
-              35
+              863,
+              474,
+              36
+            ],
+            [
+              82,
+              899,
+              459,
+              36
             ],
             [
               82,
               936,
-              442,
-              35
+              488,
+              36
             ],
             [
               82,
-              971,
-              469,
-              35
-            ],
-            [
-              82,
-              1006,
-              467,
-              35
-            ],
-            [
-              82,
-              1041,
-              186,
-              35
+              972,
+              137,
+              36
             ]
           ],
           "anc": []
         },
         {
           "text": "No lymphoma",
-          "x": 156,
-          "y": 241,
+          "x": 161,
+          "y": 193,
           "w": 205,
           "h": 44,
           "font_px": 24,
@@ -1262,8 +1256,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              174,
-              246,
+              179,
+              198,
               169,
               31
             ]
@@ -1272,8 +1266,8 @@
         },
         {
           "text": "Lymphoma",
-          "x": 366,
-          "y": 201,
+          "x": 414,
+          "y": 154,
           "w": 159,
           "h": 44,
           "font_px": 24,
@@ -1284,8 +1278,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              384,
-              206,
+              432,
+              159,
               123,
               31
             ]
@@ -1293,10 +1287,10 @@
           "anc": []
         },
         {
-          "text": "The samples",
+          "text": "The study set",
           "x": 80,
           "y": 80,
-          "w": 182,
+          "w": 215,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1308,7 +1302,7 @@
             [
               80,
               82,
-              182,
+              215,
               31
             ]
           ],
@@ -1366,9 +1360,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 12476,
+      "render_ms": 16900,
       "ok": true,
-      "load_ms": 109,
+      "load_ms": 106,
       "canvases": [
         {
           "x": 0,
@@ -1380,8 +1374,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 109.3,
-          "variance": 2421.7
+          "mean": 104,
+          "variance": 2053.4
         }
       ],
       "breather": false,
@@ -1435,7 +1429,7 @@
         {
           "text": "Every sample right. Some cells wrong.",
           "x": 72,
-          "y": 772,
+          "y": 156,
           "w": 900,
           "h": 187,
           "font_px": 95.5,
@@ -1447,13 +1441,13 @@
           "lines": [
             [
               72,
-              760,
+              144,
               759,
               117
             ],
             [
               72,
-              854,
+              238,
               711,
               117
             ]
@@ -1463,7 +1457,7 @@
         {
           "text": "The system called lymphoma or non-lymphoma correctly in all samples of its independent test set. At the cell level it scored 89.33 and 86.02 percent on two detection measures. The abstract gives no size for the test set.",
           "x": 74,
-          "y": 985,
+          "y": 369,
           "w": 880,
           "h": 171,
           "font_px": 31,
@@ -1475,25 +1469,25 @@
           "lines": [
             [
               74,
-              985,
+              369,
               867,
               42
             ],
             [
               74,
-              1028,
+              412,
               826,
               42
             ],
             [
               74,
-              1071,
+              455,
               723,
               42
             ],
             [
               74,
-              1113,
+              497,
               777,
               42
             ]
@@ -1574,9 +1568,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 14822,
+      "render_ms": 17587,
       "ok": true,
-      "load_ms": 118,
+      "load_ms": 120,
       "canvases": [
         {
           "x": 0,
@@ -1588,8 +1582,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 134.6,
-          "variance": 1332
+          "mean": 134.3,
+          "variance": 1355.5
         }
       ],
       "breather": false,
@@ -1642,11 +1636,11 @@
         },
         {
           "text": "Not every form of lymphoma.",
-          "x": 80,
-          "y": 800,
-          "w": 620,
-          "h": 186,
-          "font_px": 95,
+          "x": 546,
+          "y": 150,
+          "w": 454,
+          "h": 278,
+          "font_px": 94.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -1654,26 +1648,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              788,
-              580,
-              117
+              546,
+              138,
+              369,
+              116
             ],
             [
-              80,
-              881,
-              536,
-              117
+              546,
+              231,
+              285,
+              116
+            ],
+            [
+              546,
+              323,
+              442,
+              116
             ]
           ],
           "anc": []
         },
         {
           "text": "Dr. Candice Chu of the Department of Veterinary Pathobiology says the study doesn't show the system can diagnose every form. PubMed lists the authors at Texas A&M in College Station, with one coauthor at the University of Pennsylvania.",
-          "x": 82,
-          "y": 1006,
-          "w": 640,
-          "h": 168,
+          "x": 548,
+          "y": 450,
+          "w": 450,
+          "h": 235,
           "font_px": 24,
           "weight": "600",
           "family": "Manrope",
@@ -1682,56 +1682,46 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              1006,
               548,
+              450,
+              425,
               33
             ],
             [
-              82,
-              1040,
-              612,
+              548,
+              483,
+              446,
               33
             ],
             [
-              82,
-              1073,
-              604,
+              548,
+              517,
+              441,
               33
             ],
             [
-              82,
-              1107,
-              624,
+              548,
+              551,
+              447,
               33
             ],
             [
-              82,
-              1141,
-              307,
+              548,
+              584,
+              442,
               33
-            ]
-          ],
-          "anc": []
-        },
-        {
-          "text": "College Station",
-          "x": 526,
-          "y": 261,
-          "w": 266,
-          "h": 44,
-          "font_px": 24,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(244, 251, 255)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
+            ],
             [
-              544,
-              266,
-              230,
-              31
+              548,
+              618,
+              327,
+              33
+            ],
+            [
+              548,
+              651,
+              158,
+              33
             ]
           ],
           "anc": []
@@ -1810,9 +1800,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 10828,
+      "render_ms": 20872,
       "ok": true,
-      "load_ms": 135,
+      "load_ms": 105,
       "canvases": [
         {
           "x": 0,
@@ -1824,21 +1814,19 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 145.4,
-          "variance": 1892.1
+          "mean": 145.3,
+          "variance": 2509.4
         }
       ],
       "breather": false,
       "leaders": [],
       "map": {
-        "map": true,
+        "map": false,
         "ok": true,
         "problems": [],
-        "notes": [
-          "'College Station': world-space map, held by gazetteer provenance only"
-        ],
+        "notes": [],
         "labels_checked": 0,
-        "marks": 1
+        "marks": 0
       },
       "native_crops": {
         "ok": true,
@@ -2038,9 +2026,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 13350,
+      "render_ms": 18482,
       "ok": true,
-      "load_ms": 116,
+      "load_ms": 122,
       "canvases": [
         {
           "x": 0,
@@ -2052,8 +2040,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 114.9,
-          "variance": 3410.4
+          "mean": 103.2,
+          "variance": 2901.2
         }
       ],
       "breather": false,
