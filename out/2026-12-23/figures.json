@@ -21,26 +21,19 @@
   ],
   "basis": "smartphones, as printed"
  },
- "dogs_non_lymphoma": {
+ "aspirates_non_lymphoma": {
   "value": 11,
   "from": [
    "c11"
   ],
-  "basis": "non-lymphoma dogs, as printed"
+  "basis": "non-lymphoma lymph node aspirates, as printed"
  },
- "dogs_lymphoma": {
+ "aspirates_lymphoma": {
   "value": 34,
   "from": [
    "c11"
   ],
-  "basis": "lymphoma dogs, as printed"
- },
- "dogs_total": {
-  "value": 45,
-  "from": [
-   "c11"
-  ],
-  "basis": "non-lymphoma plus lymphoma dogs"
+  "basis": "intermediate-to-large B-cell lymphoma aspirates, as printed"
  },
  "map50_pct": {
   "value": "89.33",

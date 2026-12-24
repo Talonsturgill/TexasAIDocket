@@ -7,7 +7,7 @@ rule stated beside it. Nothing is typed.
 
 RULES:
 - Counts and percentages are read as printed in the abstract.
-- Dogs in the study are the non-lymphoma count plus the lymphoma count, by addition.
+- The 11 and 34 are aspirates as the abstract counts them; no total is published, because the abstract gives none.
 - Cells per image is annotated cells over images, rounded to a whole number, half up.
 - Days between the paper's online date and the university story are calendar days.
 """
@@ -30,11 +30,10 @@ def put(k, v, frm, basis): F[k] = {"value": v, "from": frm, "basis": basis}
 (g, cid) = find("c10", r"A total of ([\d,]+) intact cells were annotated across ([\d,]+) images")
 put("cells_annotated", num(g[0]), [cid], "intact cells annotated, as printed")
 put("images", num(g[1]), [cid], "images, as printed")
-(g, cid) = find("c11", r"captured using (\d+) smartphones from (\d+) non-lymphoma and (\d+)")
+(g, cid) = find("c11", r"captured using (\d+) smartphones from (\d+) non-lymphoma and (\d+) intermediate")
 put("smartphones", int(g[0]), [cid], "smartphones, as printed")
-put("dogs_non_lymphoma", int(g[1]), [cid], "non-lymphoma dogs, as printed")
-put("dogs_lymphoma", int(g[2]), [cid], "lymphoma dogs, as printed")
-put("dogs_total", int(g[1]) + int(g[2]), [cid], "non-lymphoma plus lymphoma dogs")
+put("aspirates_non_lymphoma", int(g[1]), [cid], "non-lymphoma lymph node aspirates, as printed")
+put("aspirates_lymphoma", int(g[2]), [cid], "intermediate-to-large B-cell lymphoma aspirates, as printed")
 (g, cid) = find("c13", r"\(mAP50\) of ([\d.]+)%, and an F1 score of ([\d.]+)%")
 put("map50_pct", g[0], [cid], "cell level mAP50 on the independent test set, as printed")
 put("f1_pct", g[1], [cid], "cell level F1 on the independent test set, as printed")
