@@ -7,3 +7,5 @@
 3. **The cell wall.** A long gallery wall tiled with gold and violet detection boxes drawn as raised enamel tiles, one per annotated cell, shot from a low raking angle down its length so it runs to a vanishing point. It reads the count as area, but a wall of tiles risks reading as a chart or a UI grid and gives no human scale.
 
 **Pick: 1.** The headline is one number of hand work; a single tower measured from the figure beside a person is the only picture where swapping in another headline stops making sense, and it is the directors room's plan. To stay clear of December 17th's woman between two plate stacks it is one column of paper, not metal, shot from a low camera with its long key shadow running across the floor under a right-hand type column; frame 4 is an interior and frame 6 an orthographic plan, so a low perspective studio shot is unlike both neighbours.
+
+Round 3 (rebuild): built concept 2 as the showrunner ordered, keeping one sheet per annotated cell (FIG.cells_annotated) as the stack beside the desk, with the chair and desk for scale instead of a person.

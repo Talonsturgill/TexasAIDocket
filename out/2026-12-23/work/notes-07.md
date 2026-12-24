@@ -73,3 +73,34 @@ Renders this round: attempt 8 threw (float32 bbox tolerance 1e-9, loosened to 1e
 Gates (attempt 13): qa WARN, fails 0, warns 1 (ROOM IN FRAME verdict). value_register ok (vivid 0.869, near black 0.000, grey mid 0.001).
 Still weak: the stand magnifier can read as a petri dish; the holder's top face is a plain violet field left of the slide; the
   red cells barely show in the magnified field. Self score 7.6.
+
+## Round 3 (rebuild, fresh artist, 2026-12-24)
+Concept: concept 2 of the concepts file, THE EYEPIECE RETICLE, rebuilt in place (round-2 file is in runs/carousel/2026-12-23/round2/).
+The frame is the view down the eyepiece: a lit round field of the stained aspirate inside a turned violet anodized eyepiece tube
+(a LatheGeometry funnel from a polished steel knife edge, rising 0.21 then easing flat, with a thin aqua glass fringe), so the
+key models one wall and leaves the other in navy shadow. Picked because the gate needs gold at size and the beat's turn lives in the
+cells; the field is flat in life (the image in the eyepiece) so the near-axis camera is legitimate, tilted 14 degrees so every cell
+shows a lit dome, a side and a cast.
+- Cells: 9 large lymphocytes (rose cytoplasm dome, flattened violet chromatin nucleus, sphere rotated so the pole pinch is hidden),
+  13 small, 70 biconcave red cells (LatheGeometry), all 3D meshes on an emissive plasma-mottled glass field.
+- Gold (CH.ACCENT meaning, large lymphocyte as called): bevelled extruded rounded-rect frames standing 0.05 over 8 cells: 7 large
+  and one SMALL cell (the misread, right of centre). The large cell under the crosshair centre is left unboxed (missed). Material
+  colour set to 0xc8622a unlit-ish so it RENDERS at the accent: layout_check accent at thumb measures 0.60 percent of the frame
+  (floor 0.2), nearest rendered #EC9F74, 6.2 Lab from #E0956A.
+- Reticle (navy engraving in the field stop's plane, casting onto the cells): crosshair through the missed cell; a 100-graduation
+  scale; three filled rows from the shared zero line. Top row, set apart, runs the whole scale = every sample called right (from the
+  copy's "all samples", no numeral); below, FIG.map50_pct and FIG.f1_pct. Code checks each row's bbox length = SC_L*pct/100 (1e-6)
+  from zero, exactly three rows, the sample row = full scale, the missed cell unboxed and large, the wrong cell boxed and small,
+  9 large + 13 small placed, and that no two detection boxes overlap; any mismatch throws.
+- Camera: perspective fov 24, look [0,0,-0.66], distance 10.8, tilt 14 deg. Key az -55 el 38 at CH.KEY_SCALE 0.7, CH.pool at
+  [0,0,-0.2] radius 1.6 i 1.9. TXT.studio far below for the environment only.
+- Type: top left (hook left 72 top 140 width 900, fit 74 to 92, 2 lines; dek follows 26), over the flat land of the tube. Seat a 0.5.
+  No copy string changed; copy.json needs no sync. fit max dropped 96 to 92 so the field rim clears the dek's descenders.
+- Motion (rigged, plate NOT run per showrunner): the 8 gold boxes land in sequence each cycle (fn: hidden then a gold flash), the two
+  cell-score rows run out from zero (fn scale.x) while the sample row stays whole. t = 0 is the still.
+Renders: r1 qa fail (chrome rings struck the dek; field too low); r2 pass but gold measured 0.0 (rendered pale #DFB0A0), stop streaky;
+  r3 funnel tube added, gold fixed (0.47 pct), outer step arc struck the dek; two failed renders (box overlap check threw, fixed by
+  respacing); r4 smooth funnel lost form, contrast fail; r5 to r6 dek last line struck by the field rim (field moved the wrong way);
+  r7 final: qa WARN fails 0 warns 1 (ROOM IN FRAME verdict), value_register ok (vivid 0.836, near black 0.000, grey mid 0.000).
+Still weak (self score 7.3): the three navy rows can read as a bar chart rather than reticle engraving; the gold frames are clean
+  flat orange squares a critic may call icons; red cells are pale ghosts; the surround is plain violet left and right of the field.

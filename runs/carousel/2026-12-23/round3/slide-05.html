@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 5 of 9, THE TRAINING COUNT (c10). LOOK V2 explainer. Round 3 rebuild, concept 2.
+     THE LABELLING DESK AT NIGHT'S END. A raking three quarter view from high on the sitter's side down onto a labelling
+     desk standing on a pale lab vinyl floor in the explainer studio, the first low morning key coming in from the left.
+     On the desk a monitor still glows with one stained field, its cells boxed as they are annotated, a slide box, a cold
+     mug. The office chair is pushed back and turned away, still turning: the work just ended. Beside the desk, on the
+     floor, the finished stack: one sheet per annotated cell, FIG.cells_annotated sheets at 0.1 mm a sheet (kit ream_pile
+     holds every sheet but the last; the last lies flat on the torn top, printed with one boxed stained cell, with one
+     stained glass slide across it). It stands more than three desks high. Every count is read from FIG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:596px; top:176px; width:404px; text-align:left">The team annotated 25,761 cells.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:598px; width:396px; font-size:26px; line-height:1.4">They sat across 680 images. One sheet in this stack stands for one annotated cell.</p>
+<script>window.FIG = {"cells_annotated": 25761, "images": 680};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 27;
+const CAM = [2.5, 3.35, 6.0];
+const KEY = { az: -70, el: 17 };
+const SHEET = 0.0001;                        /* the kit's ream: 500 sheets to 50 mm */
+const DESK = [0.36, -0.68], DESK_YAW = -0.62;
+const PILE = [-0.78, 0.12], PILE_YAW = 0.42;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.cells_annotated) || !Number.isInteger(FIG.images)) throw new Error('figures are not counts');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The training count", counter: "05 / 09", src: "c10", fit: { min: 58, max: 78, maxLines: 4 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0.003 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [0, 1.0, 0] });
+
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 16, d: 10, h: 7, radius: 1.6 }));
+  TXT.deckRig(R, CH.rigSpec(W, 7, 4096), Object.assign(CH.rigOpts([0, 1.0, 0], { distance: 16, shadowFar: 40, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+
+  /* ---- THE FLOOR: pale lab sheet vinyl, lilac and rose flecks, welded seams every 0.6 m ---- */
+  const TILE = 0.6, FW = 16, FD = 10;
+  const vinylTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#9ea8f0'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(305);
+    for (let i = 0; i < 9000; i++) { const k = r(); g.fillStyle = k < 0.45 ? 'rgba(120,96,170,' + (0.10 + r() * 0.14) + ')' : (k < 0.8 ? 'rgba(230,236,255,0.5)' : 'rgba(214,150,170,' + (0.10 + r() * 0.12) + ')');
+      g.fillRect(r() * w, r() * h, 1.5 + r() * 3.5, 1.5 + r() * 2.5); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(150,120,190,0.035)'; g.beginPath(); g.ellipse(r() * w, r() * h, 60 + r() * 160, 30 + r() * 90, r() * 3, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(112,84,160,0.5)'; g.fillRect(0, 0, w, 4); g.fillRect(0, 0, 4, h);
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(0, 4, w, 2); g.fillRect(4, 0, 2, h);
+  });
+  vinylTex.wrapS = vinylTex.wrapT = THREE.RepeatWrapping; vinylTex.repeat.set(FW / TILE, FD / TILE); vinylTex.anisotropy = 8; vinylTex.needsUpdate = true;
+  const vinylM = new THREE.MeshStandardMaterial({ map: vinylTex, roughness: 0.46, metalness: 0, name: 'vinyl-floor' });
+  vinylM.userData.txSurface = 'plastic';
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(FW, FD), vinylM);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.0012, 0); floor.receiveShadow = true; floor.userData.txGround = true; floor.userData.txBevel = false;
+  floor.name = 'vinyl-floor'; R.scene.add(floor);
+  R.scene.add(new THREE.HemisphereLight(0x8c7bf0, 0xf2d9c4, 0.42));    /* violet sky fill: cast shadows lean violet */
+
+  /* aim: the stack's middle sits left of centre, the desk falls to the lower right, the type takes the upper right */
+  CH.aim(THREE, R, TXT, CAM, [PILE[0], 1.29, PILE[1]], 296, 690, FOV);
+
+  /* ---- THE DESK, with the night's work still on it ---- */
+  const desk = K.make('desk', { pedestal: 'right', wood: 0x8a5a36, pulls: 'brushed', seed: 5 });
+  desk.position.set(DESK[0], 0, DESK[1]); desk.rotation.y = DESK_YAW;
+  TXT.add(R, desk); TXT.contact(R, desk);
+  const TOPY = 0.76;
+  const onDesk = (obj, x, z, yaw) => { const gq = new THREE.Group(); gq.position.set(DESK[0], 0, DESK[1]); gq.rotation.y = DESK_YAW; obj.position.set(x, TOPY + (obj.position.y || 0), z); if (yaw) obj.rotation.y = yaw; gq.add(obj); TXT.add(R, gq); return gq; };
+
+  /* the monitor: one image, its cells boxed one after another (the annotation), gold only on the large lymphocytes */
+  const mon = K.make('monitor', { inches: 27, screen: 'chart', dark: true, finish: 'black', seed: 3 });
+  onDesk(mon, -0.12, -0.2, 0.18);
+  let scr = null, best = 0;
+  mon.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry') { const a = m.geometry.parameters.width * m.geometry.parameters.height; if (a > best) { best = a; scr = m; } } });
+  if (!scr) throw new Error('no monitor screen found');
+  const SW = 1024, SH = 576, base = document.createElement('canvas'); base.width = SW; base.height = SH;
+  const cells = CH.cellField(base.getContext('2d'), SW, SH, { n: 16, large: 5, seed: 523, boxes: false });
+  const STEPS = 6, screens = [];
+  for (let k = 0; k <= STEPS; k++) {
+    const upto = Math.round(cells.length * (0.4 + 0.6 * k / STEPS));
+    screens.push(CH.canvasTex(THREE, SW, SH, (g) => {
+      g.drawImage(base, 0, 0);
+      for (let i = 0; i < upto; i++) { const c = cells[i], b = c.r * 1.35; g.lineWidth = Math.max(7, c.r * (c.large ? 0.24 : 0.12)); g.strokeStyle = c.large ? CH.hex(CH.ACCENT) : 'rgba(91,42,140,0.7)'; g.strokeRect(c.x - b, c.y - b, b * 2, b * 2); }
+      if (k < STEPS) { const c = cells[upto] || cells[0], b = c.r * 1.35; g.setLineDash([16, 12]); g.lineWidth = 7; g.strokeStyle = 'rgba(91,42,140,0.85)'; g.strokeRect(c.x - b, c.y - b, b * 2, b * 2); g.setLineDash([]); }
+    }));
+  }
+  const scrM = new THREE.MeshStandardMaterial({ map: screens[STEPS - 1], emissive: 0xffffff, emissiveMap: screens[STEPS - 1], emissiveIntensity: 0.8, roughness: 0.18, metalness: 0, name: 'monitor-screen' });
+  scrM.userData.txSurface = false; scr.material = scrM; scr.userData.txBevel = false;
+
+  /* the slide box the night's slides came out of, and one cold mug */
+  const sbox = K.make('slide_box', { slots: 25, filled: 25, lid: false, seed: 9, color: 0x3b4fa0 });
+  onDesk(sbox, 0.36, 0.02, -0.4);
+  const mugM = new THREE.MeshPhysicalMaterial({ color: 0x5b6fd8, roughness: 0.32, clearcoat: 0.6, name: 'glazed-ceramic-mug' });
+  mugM.userData.txSurface = 'plastic';
+  const mug = new THREE.Group();
+  const prof = [[0, 0], [0.036, 0], [0.039, 0.004], [0.041, 0.05], [0.042, 0.095], [0.0375, 0.095], [0.0365, 0.008], [0, 0.008]].map(([x, y]) => new THREE.Vector2(x, y));
+  const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), mugM); body.castShadow = true; body.receiveShadow = true; mug.add(body);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0065, 14, 32, Math.PI * 1.15), mugM); handle.rotation.z = -Math.PI * 0.575; handle.position.set(0.043, 0.05, 0); handle.castShadow = true; mug.add(handle);
+  const cof = new THREE.Mesh(new THREE.CircleGeometry(0.036, 40), new THREE.MeshStandardMaterial({ color: 0x4a2c1c, roughness: 0.12, name: 'cold-coffee' }));
+  cof.rotation.x = -Math.PI / 2; cof.position.y = 0.072; mug.add(cof);
+  onDesk(mug, 0.5, -0.18, 0.6);
+
+  /* the chair, pushed back from the desk and turned away: the sitter has just stood up */
+  const chair = K.make('office_chair', { style: 'mesh', color: 0x3a3f86, seed: 4 });
+  const chairG = new THREE.Group();   /* rolled back off the desk's open end toward the stack, turned away */
+  chairG.position.set(-0.28, 0, -0.34); chairG.add(chair); chair.rotation.y = 1.0;
+  TXT.add(R, chairG); TXT.contact(R, chairG);
+
+  /* ---- THE STACK: every annotated cell a sheet, every sheet but the last in the pile, read from FIG ---- */
+  const inPile = FIG.cells_annotated - 1;
+  const pile = K.make('ream_pile', { sheets: inPile, top: 'torn', face: 'end', jitter: 0.0025, seed: 23 });
+  const u = pile.userData;
+  if (u.sheets !== inPile || u.reams * 500 + u.loose !== inPile) throw new Error('pile drew ' + (u.reams * 500 + u.loose) + ' sheets for ' + inPile);
+  if (Math.abs(u.height - inPile * SHEET) > 1e-6) throw new Error('pile height ' + u.height + ' is not 0.1 mm a sheet');
+  pile.position.set(PILE[0], 0, PILE[1]); pile.rotation.y = PILE_YAW;
+  TXT.add(R, pile); TXT.contact(R, pile);
+  const TOP = u.height;
+  if (TOP < TOPY * 3) throw new Error('the stack does not stand three desks high');
+
+  /* the last sheet, lying flat on the torn top, printed with one stained cell in a violet box (no gold: a small cell) */
+  const sheetTex = CH.canvasTex(THREE, 432, 558, (g, w, h) => {
+    g.fillStyle = '#fbf5ea'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(77); for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(160,140,120,' + (0.03 + r() * 0.04) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    const fx = w * 0.5, fy = h * 0.5, fr = w * 0.38;
+    g.save(); g.beginPath(); g.arc(fx, fy, fr, 0, 7); g.clip();
+    g.fillStyle = '#f3dce6'; g.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
+    for (let i = 0; i < 30; i++) { const x = fx + (r() - 0.5) * 2 * fr, y = fy + (r() - 0.5) * 2 * fr, rr = w * (0.035 + r() * 0.012);
+      if (Math.hypot(x - fx, y - fy) < w * 0.13) continue;
+      const rg = g.createRadialGradient(x, y, rr * 0.2, x, y, rr); rg.addColorStop(0, 'rgba(236,170,178,0.7)'); rg.addColorStop(1, CH.hex(CH.RBC));
+      g.fillStyle = rg; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); }
+    g.restore();
+    g.lineWidth = 3; g.strokeStyle = 'rgba(91,42,140,0.35)'; g.beginPath(); g.arc(fx, fy, fr, 0, 7); g.stroke();
+    const cg = g.createRadialGradient(fx, fy, 2, fx, fy, w * 0.09); cg.addColorStop(0, CH.hex(CH.CYTO)); cg.addColorStop(1, 'rgba(214,140,170,0.9)');
+    g.fillStyle = cg; g.beginPath(); g.arc(fx, fy, w * 0.09, 0, 7); g.fill();
+    const nr = w * 0.064, ng = g.createRadialGradient(fx - nr * 0.3, fy - nr * 0.3, nr * 0.1, fx, fy, nr);
+    ng.addColorStop(0, CH.hex(CH.NUCLEUS_HI)); ng.addColorStop(1, CH.hex(CH.NUCLEUS));
+    g.fillStyle = ng; g.beginPath(); g.arc(fx + 2, fy, nr, 0, 7); g.fill();
+    g.lineWidth = 9; g.strokeStyle = 'rgba(91,42,140,0.92)'; const b = w * 0.14; g.strokeRect(fx - b, fy - b, b * 2, b * 2);
+  });
+  const paperM = new THREE.MeshStandardMaterial({ map: sheetTex, roughness: 0.88, side: THREE.DoubleSide, name: 'paper-sheet' });
+  paperM.userData.txSurface = false;
+  const SL = 0.279, SWD = 0.216, YT = TOP + 0.0012;
+  const sheetGeo = new THREE.PlaneGeometry(SWD, SL, 12, 24);
+  const uv0 = sheetGeo.attributes.uv.array.slice();
+  /* lay(lift): flat on the top, the front corner curling up by `lift` metres in a draft */
+  const lay = (lift) => {
+    const P = sheetGeo.attributes.position;
+    for (let i = 0; i < P.count; i++) {
+      const x = (uv0[i * 2] - 0.5) * SWD, z = (0.5 - uv0[i * 2 + 1]) * SL;
+      const cx0 = Math.max(0, (x / SWD + 0.5) - 0.55) / 0.45, cz0 = Math.max(0, (z / SL + 0.5) - 0.6) / 0.4;
+      const curl = 0.004 * Math.sin(z * 22) * 0.2 + lift * (cx0 * cz0) ** 1.6 + 0.0025 * cz0 * cz0;
+      P.setXYZ(i, x, YT + curl, z);
+    }
+    P.needsUpdate = true; sheetGeo.computeVertexNormals();
+  };
+  lay(0.012);
+  const last = new THREE.Mesh(sheetGeo, paperM); last.castShadow = true; last.receiveShadow = true; last.name = 'last-sheet'; last.userData.txBevel = false;
+  const topG = new THREE.Group(); topG.position.set(PILE[0], 0, PILE[1]); topG.rotation.y = PILE_YAW; topG.add(last);
+  last.rotation.y = 0.06;
+  TXT.add(R, topG);
+  if (u.sheets + 1 !== FIG.cells_annotated) throw new Error('pile plus the last sheet is not FIG.cells_annotated');
+
+  /* the glass slide lying across the printed sheet, its smear raked toward the key */
+  const slide = K.make('glass_slide', { seed: 5, stain: 1.7 });
+  const sGroup = new THREE.Group(); sGroup.add(slide);
+  sGroup.position.set(-0.02, YT + 0.0006, -0.07); sGroup.rotation.y = 0.5;
+  topG.add(sGroup);
+
+  TXT.weather(R, { grime: 0.03, height: 0.12, mottle: 0.02, skip: [sweep, floor] });
+
+  /* ---- THE ACTING: the chair still turning after its sitter stood, the boxes going onto the cells, the top sheet in a draft ---- */
+  TXT.act(R, chairG, 'swing', { axis: 'y', amp: 0.32, period: 3.6 });
+  TXT.act(R, scr, 'fn', { name: 'annotating', fn: (t, obj) => {
+    const k = Math.floor(t / 0.7) % (STEPS + 1), tex = t < 0.01 ? screens[STEPS - 1] : screens[k];
+    obj.material.map = tex; obj.material.emissiveMap = tex; obj.material.emissiveIntensity = 0.8 + 0.1 * Math.sin(t * 7.3); obj.material.needsUpdate = true;
+  } });
+  TXT.act(R, last, 'fn', { name: 'top-sheet-draft', fn: (t) => { lay(0.012 + 0.05 * Math.max(0, Math.sin(t * 2 * Math.PI / 2.9)) ** 2); } });
+  TXT.act(R, sGroup, 'fn', { name: 'slide-glint', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.06 * Math.sin(t * 1.3); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the stack must fill at least half the frame's height */
+  const yTop = CH.project(THREE, R, [PILE[0], TOP, PILE[1]])[1], yBase = CH.project(THREE, R, [PILE[0], 0, PILE[1]])[1];
+  if ((yBase - yTop) / CH.H < 0.5) throw new Error('stack spans ' + ((yBase - yTop) / CH.H).toFixed(2) + ' of the frame');
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.64, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.55, fade: 250 });
+    CH.seat(cx, { sel: '.dek', a: 0.3, fade: 90 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

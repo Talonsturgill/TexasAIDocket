@@ -45,10 +45,10 @@
         {
           "text": "Every sample right. Some cells wrong.",
           "x": 72,
-          "y": 156,
+          "y": 140,
           "w": 900,
-          "h": 187,
-          "font_px": 95.5,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,15 +57,15 @@
           "lines": [
             [
               72,
-              144,
-              759,
-              117
+              128,
+              727,
+              112
             ],
             [
               72,
-              238,
-              711,
-              117
+              218,
+              681,
+              112
             ]
           ],
           "anc": []
@@ -73,7 +73,7 @@
         {
           "text": "The system called lymphoma or non-lymphoma correctly in all samples of its independent test set. At the cell level it scored 89.33 and 86.02 percent on two detection measures. The abstract gives no size for the test set.",
           "x": 74,
-          "y": 369,
+          "y": 345,
           "w": 880,
           "h": 171,
           "font_px": 31,
@@ -85,25 +85,25 @@
           "lines": [
             [
               74,
-              369,
+              345,
               867,
               42
             ],
             [
               74,
-              412,
+              388,
               826,
               42
             ],
             [
               74,
-              455,
+              431,
               723,
               42
             ],
             [
               74,
-              497,
+              474,
               777,
               42
             ]
@@ -184,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 25639,
+      "render_ms": 12916,
       "ok": true,
-      "load_ms": 614,
+      "load_ms": 412,
       "canvases": [
         {
           "x": 0,
@@ -198,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 134.3,
-          "variance": 1355.5
+          "mean": 142.8,
+          "variance": 1868.1
         }
       ],
       "breather": false,

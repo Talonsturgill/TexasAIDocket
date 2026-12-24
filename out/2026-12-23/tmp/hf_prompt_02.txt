@@ -1,0 +1,13 @@
+Round: hard-fail repair of slide 02 of the bespoke deck dated 2026-12-23 (repo /home/user/TexasAIDocket). You are a fresh artist. panel_ready refuses the deck because this frame's ground is flat.
+Read these files, nothing is pasted:
+- brief: runs/carousel/2026-12-23/briefs/slide-02.md
+- concepts: runs/carousel/2026-12-23/briefs/slide-02.concepts.md
+- slide (rework IN PLACE, keep its current concept and composition, which is the deck's selected version; backup in runs/carousel/2026-12-23/round4pre/): out/2026-12-23/slides/slide-02.html
+- earlier artists' notes: out/2026-12-23/work/notes-02.md
+- findings, address every fix in the latest ones: out/2026-12-23/critiques/r1-slide-02.json, r2-slide-02.json, r3-slide-02.json and flow.json (entries naming slide 2)
+- render dir: out/2026-12-23/work/render-02
+- chassis (read only): assets/js/deck/2026-12-23-bluestain-bespoke.js
+Machine gate to meet (scripts/carousel/panel_ready.py check_ground): on the 1080x1350 render, three bands spanning x 10 to 85 percent at y 22 to 32, 46 to 56 and 64 to 74 percent each need a residual standard deviation (greyscale minus its 16px box blur) of at least 4.0. Today the quietest band measures 1.59. Give the ground real material grain (frosted glass tooth, mat fibre, laminate speckle) at a feature size of a few pixels, lit by the scene, never a screen or noise overlay laid on the finished frame, never halftone, line, hatch or stipple (print_ban). Measure it yourself with that exact formula before handing back. Also address the r2 critic's fixes if you can without breaking the rest (the opposing thumb, a lower camera).
+Keep the copy strings, figures and claim ids exactly. Keep the dusk gold accent #E0956A meaning (an intermediate-to-large lymphocyte) wherever the frame uses it now, and its coverage at least 0.2 percent where present. The panel's standing charges apply: no top-down tray or icon look, no mannequin at face scale, no box-built machine, no flat card where the eye lands. LOOK V2 value bounds (value_register) must still pass.
+Do NOT run motion_plates.py. Render, qa and value_register are as your agent file says.
+Append what you did to out/2026-12-23/work/notes-02.md under a "Round 4 hard-fail" heading, then hand back the short lines your agent file specifies. Scratch only under out/2026-12-23/tmp/ or your render dir.

@@ -45,10 +45,10 @@
         {
           "text": "11 samples without lymphoma. 34 with it.",
           "x": 80,
-          "y": 640,
-          "w": 560,
-          "h": 197,
-          "font_px": 67,
+          "y": 168,
+          "w": 600,
+          "h": 210,
+          "font_px": 71.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,21 +57,21 @@
           "lines": [
             [
               80,
-              631,
-              289,
-              83
+              159,
+              308,
+              88
             ],
             [
               80,
-              697,
-              539,
-              83
+              229,
+              575,
+              88
             ],
             [
               80,
-              762,
-              273,
-              83
+              299,
+              292,
+              88
             ]
           ],
           "anc": []
@@ -79,8 +79,8 @@
         {
           "text": "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma.",
           "x": 82,
-          "y": 863,
-          "w": 500,
+          "y": 402,
+          "w": 520,
           "h": 146,
           "font_px": 26,
           "weight": "600",
@@ -91,25 +91,25 @@
           "lines": [
             [
               82,
-              863,
+              402,
               474,
               36
             ],
             [
               82,
-              899,
+              439,
               459,
               36
             ],
             [
               82,
-              936,
+              475,
               488,
               36
             ],
             [
               82,
-              972,
+              511,
               137,
               36
             ]
@@ -118,8 +118,8 @@
         },
         {
           "text": "No lymphoma",
-          "x": 161,
-          "y": 193,
+          "x": 416,
+          "y": 1134,
           "w": 205,
           "h": 44,
           "font_px": 24,
@@ -130,8 +130,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              179,
-              198,
+              434,
+              1139,
               169,
               31
             ]
@@ -140,8 +140,8 @@
         },
         {
           "text": "Lymphoma",
-          "x": 414,
-          "y": 154,
+          "x": 785,
+          "y": 469,
           "w": 159,
           "h": 44,
           "font_px": 24,
@@ -152,8 +152,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              432,
-              159,
+              803,
+              474,
               123,
               31
             ]
@@ -234,9 +234,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 30507,
+      "render_ms": 24517,
       "ok": true,
-      "load_ms": 403,
+      "load_ms": 332,
       "canvases": [
         {
           "x": 0,
@@ -248,8 +248,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 104,
-          "variance": 2053.4
+          "mean": 114.4,
+          "variance": 1499.1
         }
       ],
       "breather": false,

@@ -4,19 +4,17 @@
       "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "a drawn rule crosses the glyph band of 'Dr. Candice Chu of the Department of Vet' (canvas edge .pixels at 548,622.5 327x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
-        "a drawn rule crosses the glyph band of 'Dr. Candice Chu of the Department of Vet' (canvas edge .pixels at 548,624 327x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.5,
-        0.6807,
-        0.6011
+        0.5168,
+        0.6996,
+        0.7482
       ],
-      "band_ratio": 1.0115
+      "band_ratio": 1.1351
     }
   ],
   "fails": 0,
-  "warns": 3,
+  "warns": 1,
   "verdict": "WARN"
 }

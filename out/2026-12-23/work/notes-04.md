@@ -77,3 +77,32 @@ Gates final: qa WARN fails=0 warns=3 (ROOM IN FRAME verdict and two others not p
 (mid 0.413, grey 0.013, vivid 0.669, near black 0.142).
 Still weak: the kit hand is a smooth mitten at this range (fingers merged); the white microscope is a large plastic block
 on the right third; the lower bench under the dek is a dark band with soft shadow smears. Self score 7.3.
+
+## Round 3 (rebuild, concept 2: the counter alone, at macro; fresh artist)
+Findings answered: r2 (box-built microscope beside the hero, mitten hand, type over hardware, near-black navy pool on the near
+bench), flow.json accent (frame 4 had no gold; layout_check wants dusk gold at 0.2% of the thumb with its one meaning).
+Picture: low macro camera just above a deep violet epoxy bench (CAM [0.04, BENCH+0.095, 0.42], FOV 34, CH.aim puts the counter
+at 0.72W, 0.60H). The round-2 lathe tally counter (knurled rim, dial window, four blank drums, mushroom plunger, reset knob,
+finger ring, now two face screws), x1.15, leaning back 0.12 rad on its ring, set on the bench by Box3 (throws if it floats).
+Behind it the kit `monitor` 11 in shows CH.cellField (n 13, large 5, boxes false) with a thick gold ring (lineWidth r*0.5,
+radius r*1.55) on EVERY intermediate-to-large cell; code throws if rings != large cells. Screen is MeshBasicMaterial,
+toneMapped false; ring hex is CH.ACCENT x0.9 per channel because the grade lifted the plain accent to #FAA377 (render 2).
+Measured: accent_coverage 0.0070 (floor 0.002), nearest #EB9671 at Lab 9.05 (tolerance 12). Two chassis glass slides lie
+right-front of the counter. No person, no microscope in frame (both were the standing-charge defects). Room: TXT.interior with
+ceiling, walls receive no shadow (crude wall shadows gone). Key az -62 el 38 warm 0xffd6a8 x1.5.
+DEFECT FOUND (machine queue candidate): at this grazing bench-top camera TXT.contact marks (holder and monitor) spread into a
+full-width near-black band across the bench top and a qa "text struck by a drawn rule" on the hook. Four diagnostic renders in
+out/2026-12-23/tmp/diag proved it was neither the shadows, the seat, nor reflection; it left only with the marks. Frame now
+uses no TXT.contact and no TXT.weather; blob() draws soft radial contacts (counter, monitor, bottles).
+Type: bottom left over the deep violet bench, hook left 80 top 740 width 520 (3 lines), dek width 520 under it, CH.seat a 0.32.
+Copy unchanged: kicker, headline, dek, counter, c5 verbatim. copy.json needs no sync. FIG {} checked.
+Acting (t = 0 rest): counter-plunger (fn, 2.2 clicks/s), counter-drum-0..3 (step per click), display-count (the first ringed
+cell's ring dims on each click, the field walks), reset-knob (fn rock). Motion plate NOT run (round rule).
+Renders 8 (over the six cap because three were spent finding the band): 1 too close, monitor cropped, dark pool;
+2 lower camera, gold present; 3 deep bench, calibrated gold; 4 matte, ceiling, wall shadows off, band still; 5 custom blobs;
+6 marks and weather off, band gone, dek contrast 2.6 on lit bench; 7 deeper bench, contrast ok; 8 slides moved in front, box off.
+Gates final: qa WARN fails=0 warns=1 (ROOM IN FRAME verdict only); value_register ok (mid 0.779, grey 0.019, vivid 0.822,
+near black 0.026).
+Self score 7.2. Still weak: the screen field is a flat 2D painting with thick rings that a stranger may read as an icon/UI
+graphic; there is no macro depth of field, so the monitor is as sharp as the counter; the glass slides at bottom right read as
+white cards cut by the edge; the upper right wall is empty.

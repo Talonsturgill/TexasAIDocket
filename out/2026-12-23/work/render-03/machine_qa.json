@@ -5,15 +5,15 @@
       "fails": [],
       "warns": [
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "a drawn rule crosses the glyph band of 'The tool measures the share of small and' (canvas edge .pixels at 80,1028 773x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
-        "a drawn rule crosses the glyph band of 'The tool measures the share of small and' (canvas edge .pixels at 80,1032.5 773x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
+        "worst-point contrast 4.4 on 'It sorts small cells from larger ones.' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.9 on 'The tool measures the share of small and' (box mean 4.3) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.8971,
-        0.9034,
-        0.7059
+        0.4916,
+        0.687,
+        0.693
       ],
-      "band_ratio": 0.8509
+      "band_ratio": 1.1053
     }
   ],
   "fails": 0,

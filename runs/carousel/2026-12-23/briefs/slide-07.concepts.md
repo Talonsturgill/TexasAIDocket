@@ -7,3 +7,5 @@
 3. THE VERNIER. The mechanical stage's two brass vernier scales seen edge on at macro, one carriage stopped at each score, with the aspirate slide clamped above them in its holder. A machinist's reading of precision, but two verniers read as instruments, not as "short of whole", and the slide becomes a side prop.
 
 Pick: 1. It is the planned picture made physical and it reads in a second as whole versus almost whole, with no invented count; it is a macro on the microscope stage, unlike frame 6's orthographic slide boxes and frame 8's clay map relief.
+
+Round 3 pick: concept 2 (the eyepiece reticle), because the micrometer tracks of rounds 1 and 2 were retired and the frame must carry gold on its large cells at size; the reticle adds a whole-scale top row for 'every sample right'.

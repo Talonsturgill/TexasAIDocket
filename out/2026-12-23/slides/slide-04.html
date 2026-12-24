@@ -126,12 +126,12 @@ window.renderReady = (async () => {
     let best = 1e9;
     cells.forEach((c) => { if (!c.large) return; const d = Math.hypot(c.x - w * 0.5, c.y - h * 0.5); if (d < best) { best = d; ringed = c; } });
     if (!ringed) throw new Error('no intermediate-to-large cell on the display to ring');
-    g.lineWidth = Math.max(14, ringed.r * 0.2); g.strokeStyle = CH.hex(CH.ACCENT);
+    g.lineWidth = Math.max(40, ringed.r * 0.5); g.strokeStyle = CH.hex(CH.ACCENT);
     g.beginPath(); g.arc(ringed.x, ringed.y, ringed.r * 1.6, 0, Math.PI * 2); g.stroke();
     const vg = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.62);
     vg.addColorStop(0, 'rgba(40,20,70,0)'); vg.addColorStop(1, 'rgba(40,20,70,0.28)'); g.fillStyle = vg; g.fillRect(0, 0, w, h);
   });
-  const fieldMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2, emissive: 0xffffff, emissiveMap: fieldTex, emissiveIntensity: 0.95 });
+  const fieldMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.2, emissive: 0xffffff, emissiveMap: fieldTex, emissiveIntensity: 0.62 });
   fieldMat.userData.txSurface = false;
   scr.material = fieldMat;
 

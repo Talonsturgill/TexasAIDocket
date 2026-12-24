@@ -1,0 +1,173 @@
+[
+ {
+  "slide": 1,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "The stage is still a flat blue plank where the eye drops from the screen. Give it a mechanical stage, with the X and Y vernier knobs hanging under the right edge, a round condenser aperture lit from below through the slide, and a bevelled edge, so it reads as machined metal rather than a tile.",
+   "The bench under the second phone falls into a murky navy pool in the lower left, the darkest area of the frame. Carry the key light across the bench there, with a lit laminate surface and a soft violet contact shadow, so the second phone sits on a surface instead of in a hole."
+  ],
+  "verdict": "rework",
+  "render_sha256": "9c5fb64cd883ea397d57739e66b8574ee2ae4276b3621400c31da748ea59bed8",
+  "round": 2
+ },
+ {
+  "slide": 2,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "The glove reads as a violet tube resting on the frost. Bring in the opposing thumb under the slide's edge so the slide is pinched, give the nitrile fingertip a pad crease, a nail ridge showing through and a few fine wrinkles at the knuckle, and drop its saturation a step so the smear stays the strongest violet on the frame.",
+   "The lower 45 percent is an empty grid mat under a heavy navy wash, so the type sits in fog rather than in quiet the picture made. Lower the camera and pull the slide down and larger so its feathered end and the bead sit closer to the headline, and let the mat fall into a lit soft-focus gradient instead of the wash carrying the whole lower half."
+  ],
+  "verdict": "rework",
+  "render_sha256": "5ed9df2e42d7fea098f2e22b532e78b123e3ccff13f553f3c0f3f18373d4c39c",
+  "round": 2
+ },
+ {
+  "slide": 3,
+  "score": 7.8,
+  "points": {
+   "only_this_sentence": 9,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "fixes": [
+   "Give the violet band a physical cause so it never reads as a gradient laid over the field: end the smear on a visible coverslip edge, a thin bevelled glass line with one specular streak running across the frame where the cells stop, with the thicker stain pooled under it.",
+   "The detection boxes are flat-coloured extrusions with identical square profiles. Give them a satin anodised finish with a soft bevel and a faint highlight along the top edge facing the key light, and let the gold ones stand a millimetre taller than the violet, so the sorting reads as two classes of object rather than two colours of UI frame."
+  ],
+  "verdict": "rework",
+  "render_sha256": "c30266708a21aa33f602513aadc3f228735a606318dca56d1d8cef4d455db373",
+  "round": 2
+ },
+ {
+  "slide": 4,
+  "score": 6.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 5,
+   "crafted": 5,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "The microscope in focus at the right is still the box-built chassis (slab arm, square stage, block head), a standing charge beside the hero hand. Swap in the detailed microscope from frame 1, with its curved cast arm, knurled objectives and stage clip, or crop it to the stage edge and one focus knob. Then turn the hand so the thumb presses down on a chrome tally counter held in the palm, the counter at twice its present size with its knurled wheel and blank dial window lit.",
+   "The headline is laid across the monitor stand and the bench edge, and the lower middle is a near-black navy hole. Put the window in on the left with a warm shaft raking across the bench, so the near surface is lit lavender laminate. Move the monitor up and right so the headline and dek sit on a clean wall and lit bench rather than over hardware."
+  ],
+  "verdict": "rework",
+  "render_sha256": "b5555c06d80114cef28924514e81617dfc1048dad4345f91f2d2cbcc2a9b6398",
+  "round": 4
+ },
+ {
+  "slide": 5,
+  "score": 7.1,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Lay the top sheet flat on the stack and put a real glass slide on it, a 75 mm chassis glass_slide with its violet smear raked toward the key light so one bright specular streak sits at the summit. The eye climbs the column to that highlight, and the stack becomes this study's annotations instead of any tall pile of paper.",
+   "The kit woman's hair still breaks into jagged black shards over the collar at the nape, a render artifact at full size, and she is lit flat white. Fix the hair clipping, or swap in a short or tied hairstyle, and give the shirt the same warm raking key as the stack so she shares its shadow side."
+  ],
+  "verdict": "rework",
+  "render_sha256": "698925b8ff6b1cb29efa4c6b27567d35b5a9b1928c763d754db19de4ec404543",
+  "round": 2
+ },
+ {
+  "slide": 6,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "The two runs overlap in depth. The short row of 11 sits in front of the long row of 34 and hides its left third, so at 432 px the groups blur into one comb, and the two lengths can't be compared from a common start. Split the rack into two clearly separated racks, or two rails with a clear gap between them, both starting at the same left end. Turn the camera a little more side-on so 34 against 11 reads as two lengths, with the 'No lymphoma' pill seated on the short row and not under the tray rim.",
+   "The slides read as white card tabs with the stain hidden low, and the tray floats on a speckled electric-blue field with no surface. Give every slide a clear glass body with a thin edge highlight, a matte frosted end at the top, and its violet smear visible through the glass at mid height. Set the tray on a lit lab bench laminate that runs back to a soft horizon, with a violet contact shadow under the tray. Drop the noise speckle on the field."
+  ],
+  "verdict": "rework",
+  "render_sha256": "022e72d40b5581f1dc15e0ee42276336fc368ab6c584403233cf6c002a0d1625",
+  "round": 3
+ },
+ {
+  "slide": 7,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 6,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Make 'some cells wrong' legible at 432 px inside the loupe. Leave one large violet cell plainly unboxed in the lens centre and put one gold box around empty glass or a small cell beside it. Then drop the correct boxes to a thinner stroke or lower opacity so the two misses are the strongest marks in the lens.",
+   "Put both objects on one surface: a satin aluminium microscope stage or a lit lab bench running back to a soft horizon, with real contact shadows under the tray and the micrometer. Replace the streaked violet void, which leaves both objects hovering like UI cards."
+  ],
+  "verdict": "rework",
+  "render_sha256": "adae8e4b546671c3392296fee63cf599ab473edb7de3684ed228261f4db0087c",
+  "round": 4
+ },
+ {
+  "slide": 8,
+  "score": 7.1,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Make the open drawer the only lit place on the frame. Put one warm key into it, raking along the rows, so each slide's glass edge glints and its violet smear shows through. Let the rest of the cabinet fall a full stop into cool violet shade. Close the second and third drawers to a finger-width gap, with a sliver of differently stained slides (rose, teal, ochre-free) in shade, so the open drawer is the one form tested against many held back.",
+   "Seen from above, the slides are bright white tops (frosted ends) packed into stripes. Drop the camera a little so the drawer's near rows show the slides' faces, clear glass with a raised violet smear at mid height. Give the front few slides depth of field and a specular edge, and keep the drawer's soft shadow onto the drawer below."
+  ],
+  "verdict": "rework",
+  "render_sha256": "3e6f5edd7874941fd07a34e14ec83014284f6d6f6e5bd52a05e0f7dc23266505",
+  "round": 3
+ },
+ {
+  "slide": 9,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Slide the empty box forward and right into the centre of the window's warm light pool, and open it toward the camera so its ribbed empty slots catch the light as a row of bright ridges. The frame's last idea, the room waiting for other samples, then becomes the brightest thing after the window.",
+   "The slide tops read as white cards and the smears as grainy noise. Give each slide a clear glass edge with a thin highlight, a matte frosted label end at the top, and a smoother feathered violet smear in the lower half, so the 34 read as glass slides of one stain rather than a comb of white tabs."
+  ],
+  "verdict": "rework",
+  "render_sha256": "5f35e824ebe5f07abf0336fde63fe13ac69875e3c2aa5a348222c654a96489b4",
+  "round": 2
+ }
+]

@@ -19,10 +19,10 @@ Suggested medium: txbench relief or txthree orthographic. The fuller pitch is be
 Type place: yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot.
 
 ## The copy (fixed)
-- kicker: `The samples`
+- kicker: `The study set`
 - counter: `06 / 09`
 - headline (verbatim): `11 samples without lymphoma. 34 with it.`
-- dek (verbatim): `Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma. The images were taken with 2 smartphones.`
+- dek (verbatim): `Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma.`
 - labels: ["No lymphoma", "Lymphoma"]
 - claim ids (the `src` furniture): `c11`
 

@@ -131,10 +131,10 @@ window.renderReady = (async () => {
   if (boxed.length !== N_LARGE || boxed.indexOf(missed) >= 0 || !wrongSmall || wrongSmall.large) throw new Error('the misread cells are not drawn as planned');
   const boxTex = CH.canvasTex(THREE, 640, 640, (g, w, h) => {
     g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff';
-    boxed.forEach((c) => { const b = c.r * 1.38; g.lineWidth = Math.max(8, c.r * 0.26); g.beginPath(); g.roundRect(c.x - b, c.y - b, 2 * b, 2 * b, b * 0.22); g.stroke(); });
+    boxed.forEach((c) => { const b = c.r * 1.38; g.lineWidth = Math.max(16, c.r * 0.46); g.beginPath(); g.roundRect(c.x - b, c.y - b, 2 * b, 2 * b, b * 0.22); g.stroke(); });
   });
   /* the boxes are also painted into the field itself in the accent, so they hold their gold under the lens's light */
-  if (drawBoxes) { const g = drawBoxes; g.strokeStyle = CH.hex(CH.ACCENT); boxed.forEach((c) => { const b = c.r * 1.38; g.lineWidth = Math.max(8, c.r * 0.26); g.beginPath(); g.roundRect(c.x - b, c.y - b, 2 * b, 2 * b, b * 0.22); g.stroke(); }); fieldTex.needsUpdate = true; }
+  if (drawBoxes) { const g = drawBoxes; g.strokeStyle = CH.hex(CH.ACCENT); boxed.forEach((c) => { const b = c.r * 1.38; g.lineWidth = Math.max(16, c.r * 0.46); g.beginPath(); g.roundRect(c.x - b, c.y - b, 2 * b, 2 * b, b * 0.22); g.stroke(); }); fieldTex.needsUpdate = true; }
   const mag = new THREE.Group(); mag.name = 'stand-magnifier';
   const skirtH = MAG_Y - (HB + 0.0116);
   const skirt = new THREE.Mesh(new THREE.CylinderGeometry(MAG_R * 1.02, MAG_R * 1.08, skirtH, 72, 1, true),
@@ -148,7 +148,7 @@ window.renderReady = (async () => {
   [0.023, -0.011].forEach((y) => { const t = new THREE.Mesh(new THREE.TorusGeometry(MAG_R + 0.012, 0.0055, 14, 96), chrome); t.rotation.x = Math.PI / 2; t.position.y = y; t.userData.txBevel = false; mag.add(t); });
   const fieldMat = mat('magnified-field', { color: 0xb4aed0, map: fieldTex, emissive: 0xffffff, emissiveMap: fieldTex, emissiveIntensity: 0.06, roughness: 0.8 }, false, false);
   const field = flatMesh(new THREE.CircleGeometry(MAG_R + 0.008, 96), fieldMat); field.rotation.x = -Math.PI / 2; field.position.y = 0.004; field.castShadow = false; mag.add(field);
-  const boxMat = mat('detection-boxes-gold', { color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.22, alphaMap: boxTex, transparent: true, depthWrite: false, roughness: 0.4 }, false, false);
+  const boxMat = new THREE.MeshBasicMaterial({ color: CH.ACCENT, alphaMap: boxTex, transparent: true, depthWrite: false, toneMapped: false }); boxMat.name = 'detection-boxes-gold'; boxMat.userData.txSurface = false;
   const boxes = flatMesh(new THREE.CircleGeometry(MAG_R + 0.008, 96), boxMat); boxes.rotation.x = -Math.PI / 2; boxes.position.y = 0.0055; boxes.castShadow = false; boxes.name = 'detection-boxes'; mag.add(boxes);
   const dome = new THREE.Mesh(new THREE.SphereGeometry(MAG_R + 0.01, 72, 24, 0, Math.PI * 2, 0, Math.PI / 2),
     mat('lens-dome', { color: 0xffffff, roughness: 0.02, metalness: 0, transparent: true, opacity: 0.05, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false }, true, false));

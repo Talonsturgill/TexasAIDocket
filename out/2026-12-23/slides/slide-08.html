@@ -4,7 +4,9 @@
      shut with a blank card in its holder, and one drawer of the nearest cabinet is pulled open: its tray holds slides of a
      single kind, the same violet and rose smear on every glass. A raking high three quarter from the front left looks down
      into the open drawer while the bank of shut drawers recedes to the right. The headline and dek sit top right over the
-     sweep's blue wall the receding bank leaves quiet. No place label, no numeral, no legible text in the art. -->
+     sweep's blue wall the receding bank leaves quiet. No place label, no numeral, no legible text in the art.
+     Round 3 rework: the open tray holds chassis glass_slides standing on edge in ribbed slots (five rows, illustrative), the shut
+     drawers carry blank cards in varied tints and three drawers sit ajar in shade on slides with other-coloured glass. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -37,7 +39,7 @@ const UH = PLINTH + DRAWERS * PITCH + TOPCAP;
 const GAPX = 0.006;
 const OPEN_UNIT = 0, OPEN_ROW = 6;   /* the one drawer pulled */
 const OUT = 0.34;             /* how far it is pulled */
-const COLS = 4, ROWS = 12;    /* the open tray's slots: illustrative, not a figure */
+const ROWS = 5;               /* rows of standing slides in the open tray: illustrative, not a figure */
 const KEY = { az: -38, el: 52 };
 const FOV = 36;
 const ZB = -0.6;              /* the bank's face; its backs touch the foot of the sweep's wall */
@@ -58,7 +60,7 @@ window.renderReady = (async () => {
   CH.unacne(R, 0.003);
 
   /* MATERIALS, named for what they are so the surface pass picks the right tooth */
-  const enamel = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-cabinet', color: 0x4a37b4, roughness: 0.38, clearcoat: 0.55, clearcoatRoughness: 0.28, metalness: 0.05 });
+  const enamel = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-cabinet', color: 0x3a2a9e, roughness: 0.38, clearcoat: 0.55, clearcoatRoughness: 0.28, metalness: 0.05 });
   const enamelFront = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-drawer', color: 0x5642c8, roughness: 0.34, clearcoat: 0.6, clearcoatRoughness: 0.24, metalness: 0.05 });
   const cavity = new THREE.MeshStandardMaterial({ name: 'painted-steel-cavity', color: 0x241a6e, roughness: 0.7 });
   const plinthMat = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-plinth', color: 0x2c2384, roughness: 0.5, clearcoat: 0.3 });
@@ -66,8 +68,8 @@ window.renderReady = (async () => {
   const holderMat = new THREE.MeshPhysicalMaterial({ name: 'satin-steel-holder', color: 0xc4cbf2, metalness: 0.0, roughness: 0.4, clearcoat: 0.5 });
   const card = new THREE.MeshStandardMaterial({ name: 'paper-card-blank', color: 0xf6f1e6, roughness: 0.9 });
   card.userData.txSurface = 'paint';
-  const liner = new THREE.MeshPhysicalMaterial({ name: 'white-plastic-liner', color: 0xdfe3fa, roughness: 0.55, clearcoat: 0.2 });
-  const trayMat = new THREE.MeshPhysicalMaterial({ name: 'enamel-steel-tray', color: 0xb4a8ea, roughness: 0.42, clearcoat: 0.3 });
+  const liner = new THREE.MeshPhysicalMaterial({ name: 'navy-plastic-liner', color: 0x2c2f86, roughness: 0.55, clearcoat: 0.2 });
+  const trayMat = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-tray', color: 0xa8acd8, metalness: 0.55, roughness: 0.34, clearcoat: 0.2 });
 
   const box = (w, h, d, r, mat, x, y, z) => { const m = TXT.roundedBox(w, h, d, r, mat, { segments: 3 }); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m; };
   const bailPts = (hw) => [[-hw, 0, 0.003], [-hw, -0.007, 0.007], [-hw * 0.85, -0.016, 0.008], [hw * 0.85, -0.016, 0.008], [hw, -0.007, 0.007], [hw, 0, 0.003]];
@@ -84,12 +86,57 @@ window.renderReady = (async () => {
     return { parts, pivot, holder, card: cd };
   }
 
-  let shutCount = 0, openDrawer = null, openBail = null;
+  /* THE SLIDES: six chassis glass_slide prototypes, cloned (a clone shares its glass, frost and smear texture), standing on
+     their long edge in ribbed slots, smear face toward the camera's side, frosted end to the front */
+  const protos = [0, 1, 2, 3, 4, 5].map(i => K.make('glass_slide', { seed: 31 + i, stain: 3.6 }));
+  /* the frosted ends in this drawer's pool would blow out to paper: their frost is taken down a stop to a pale lilac */
+  const frostDim = (p) => p.traverse(m => { if (m.isMesh && m.material && m.material.name === 'bs-frost') { m.material = m.material.clone(); m.material.color = new THREE.Color(0xb9b3e6); m.material.name = 'frosted-glass-label'; } });
+  protos.forEach(frostDim);
+  /* the shut drawers' other kinds: the same glass, its smear retinted (a different stain, a different form), seen only at a crack */
+  const otherTints = [0x22b39a, 0x9ccf4a, 0x3d8ef0, 0x2fc6e0];   /* cool and green only: nothing near the accent gold */
+  const otherProtos = otherTints.map((tint, i) => { const p = K.make('glass_slide', { seed: 51 + i, stain: 3.6 }); frostDim(p);
+    p.traverse(m => { if (!m.isMesh) return;
+      if (m.name === 'bs-smear') { m.material = m.material.clone(); m.material.color = new THREE.Color(tint); }
+      /* coloured frosted ends and a tinted edge glint: what shows at a crack is the top of the glass, so the other kinds carry their colour there */
+      else if (m.material && /frost/.test(m.material.name)) { m.material = m.material.clone(); m.material.color = new THREE.Color(tint).lerp(new THREE.Color(0xffffff), 0.25); m.material.name = 'frosted-glass-label-tint-' + i; }
+      else if (m.name === 'bs-slide') { m.material = m.material.clone(); m.material.color = new THREE.Color(tint).lerp(new THREE.Color(0xffffff), 0.35); m.material.name = 'slide-glass-tint-' + i; } }); return p; });
+  const SLOT = 0.0068, RIB_H = 0.004, DIV = 0.006, SL_L = 0.075;
+  /* a steel tray with a ribbed liner; fills `rows` rows of standing slides from `pick(row, col)` and returns the count placed */
+  function tray(dg, rows, pick, flip) {
+    const tw = UW - 2 * SIDE - 0.014, td = UD - 0.07, sideH = 0.05, iw = tw - 0.012;
+    dg.add(box(tw, 0.004, td, 0.0015, trayMat, 0, 0.006, -td / 2));
+    [-1, 1].forEach(s => dg.add(box(0.005, sideH, td, 0.002, trayMat, s * (tw / 2 - 0.0025), 0.006 + sideH / 2, -td / 2)));
+    dg.add(box(tw, sideH, 0.005, 0.002, trayMat, 0, 0.006 + sideH / 2, -td + 0.0025));
+    dg.add(box(iw, 0.003, td - 0.01, 0.001, liner, 0, 0.0095, -td / 2));
+    const per = Math.floor((iw - 0.004) / SLOT), x0 = -((per - 1) * SLOT) / 2;
+    const ribG = new THREE.BoxGeometry(0.0011, RIB_H, SL_L - 0.004), ribs = new THREE.InstancedMesh(ribG, liner, (per + 1) * rows), m4 = new THREE.Matrix4();
+    let placed = 0, ri = 0;
+    for (let r = 0; r < rows; r++) {
+      const zc = -DIV - SL_L / 2 - r * (SL_L + DIV);
+      /* a steel divider strip in front of every row, standing proud of the ribs */
+      dg.add(box(iw, 0.016, 0.0025, 0.001, trayMat, 0, 0.011 + 0.008, zc + SL_L / 2 + DIV / 2));
+      for (let c = 0; c <= per; c++) { m4.makeTranslation(x0 - SLOT / 2 + c * SLOT, 0.011 + RIB_H / 2, zc); ribs.setMatrixAt(ri++, m4); }
+      for (let c = 0; c < per; c++) {
+        const src = pick(r, c); if (!src) continue;
+        const sl = src.clone();
+        sl.rotation.set(flip ? Math.PI / 2 : -Math.PI / 2, (flip ? -1 : 1) * Math.PI / 2 + (rs() - 0.5) * 0.03, (rs() - 0.5) * 0.05, 'YXZ');
+        sl.position.set(x0 + c * SLOT - 0.0005, 0.011 + 0.0125, zc + (rs() - 0.5) * 0.002);
+        sl.name = 'standing-slide'; dg.add(sl); placed++;
+      }
+    }
+    ribs.count = ri; ribs.instanceMatrix.needsUpdate = true; ribs.castShadow = true; ribs.receiveShadow = true; dg.add(ribs);
+    return placed;
+  }
+  const rs = CH.rng(8023);
+  /* blank card tints: each shut drawer filed under some other heading, no text, never the accent's gold */
+  const tintMats = [0xf3efe6, 0x8fdcbc, 0xf09cc2, 0x92bcf2, 0xc2a6f0, 0xbfe39a].map((c, i) => { const m = new THREE.MeshStandardMaterial({ name: 'paper-card-tint-' + i, color: c, roughness: 0.9 }); m.userData.txSurface = 'paint'; return m; });
+  const AJAR = [[0, 2, 0.05, 0], [0, 10, 0.045, 1], [1, 4, 0.05, 2]];   /* unit, row, how far, which other kind */
+
+  let shutCount = 0, ajarCount = 0, openDrawer = null, openBail = null;
   const units = [];
   for (let u = 0; u < UNITS; u++) {
     const cab = new THREE.Group(); cab.name = 'slide-cabinet-' + u;
     cab.position.set(u * (UW + GAPX), 0, ZB);
-    /* carcass: two sides, a top cap with a small overhang, a recessed plinth, a back, and the dark inner face */
     [-1, 1].forEach(s => cab.add(box(SIDE, UH - PLINTH * 0.4, UD, 0.004, enamel, s * (UW / 2 - SIDE / 2), PLINTH * 0.4 + (UH - PLINTH * 0.4) / 2, -UD / 2)));
     cab.add(box(UW + 0.008, TOPCAP, UD + 0.01, 0.008, enamel, 0, UH - TOPCAP / 2, -UD / 2 + 0.003));
     cab.add(box(UW - 0.04, PLINTH * 0.9, UD - 0.05, 0.004, plinthMat, 0, PLINTH * 0.45, -UD / 2 - 0.01));
@@ -98,42 +145,32 @@ window.renderReady = (async () => {
     for (let k = 0; k < DRAWERS; k++) {
       const y0 = PLINTH + 0.012 + k * PITCH;
       const dg = new THREE.Group(); dg.position.set(0, y0, -0.018);
-      /* a runner shelf under every slot, seen only where a drawer is out */
       cab.add(box(UW - 2 * SIDE, 0.004, UD - 0.06, 0.001, cavity, 0, y0 - 0.002, -UD / 2 - 0.01));
       const isOpen = (u === OPEN_UNIT && k === OPEN_ROW);
+      const aj = AJAR.find(a => a[0] === u && a[1] === k);
       const fr = drawerFront(dg);
+      fr.card.material = isOpen ? tintMats[0] : tintMats[Math.floor(rs() * tintMats.length)];
       if (isOpen) {
         dg.position.z = -0.018 + OUT; openDrawer = dg; openBail = fr.pivot; dg.name = 'open-drawer';
-        /* the tray behind the front: floor, sides, back, all steel with a rolled lip */
-        const tw = UW - 2 * SIDE - 0.014, td = UD - 0.07, sideH = 0.05;
-        dg.add(box(tw, 0.004, td, 0.0015, trayMat, 0, 0.006, -td / 2));
-        [-1, 1].forEach(s => dg.add(box(0.005, sideH, td, 0.002, trayMat, s * (tw / 2 - 0.0025), 0.006 + sideH / 2, -td / 2)));
-        dg.add(box(tw, sideH, 0.005, 0.002, trayMat, 0, 0.006 + sideH / 2, -td + 0.0025));
-        /* the liner, slotted: a rib between every row so each slide sits in its own groove */
-        const iw = tw - 0.012, rowPitch = (td - 0.03) / ROWS, colPitch = iw / COLS;
-        dg.add(box(iw, 0.003, td - 0.01, 0.001, liner, 0, 0.0095, -td / 2));
-        for (let r = 0; r <= ROWS; r++) dg.add(box(iw, 0.0035, 0.0022, 0.0008, liner, 0, 0.0128, -0.02 - r * rowPitch));
-        for (let c = 1; c < COLS; c++) dg.add(box(0.0022, 0.0035, td - 0.03, 0.0008, liner, -iw / 2 + c * colPitch, 0.0128, -0.02 - (td - 0.03) / 2));
-        let placed = 0;
-        const rs = CH.rng(8023);
-        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-          const sl = K.make('glass_slide', { seed: 31 + (r * COLS + c) % 6, stain: 1.6 });
-          sl.position.set(-iw / 2 + (c + 0.5) * colPitch + (rs() - 0.5) * 0.002, 0.0112, -0.02 - (r + 0.5) * rowPitch + (rs() - 0.5) * 0.0015);
-          sl.rotation.y = (rs() - 0.5) * 0.02;
-          sl.name = 'one-kind-slide'; dg.add(sl); placed++;
-        }
-        if (placed !== ROWS * COLS) throw new Error('tray holds ' + placed + ' slides');
+        /* ONE KIND: every slot of every row holds the same violet and rose smear */
+        const placed = tray(dg, ROWS, (r, c) => protos[(r * 7 + c) % protos.length]);
+        if (placed < 60) throw new Error('the open tray holds only ' + placed + ' slides');
         dg.userData.slides = placed;
+      } else if (aj) {
+        /* a drawer left ajar a few cm in shade: its slides carry another stain */
+        dg.position.z = -0.018 + aj[2]; dg.name = 'ajar-drawer'; ajarCount++;
+        tray(dg, 1, (r, c) => otherProtos[(aj[3] + (c % 5 === 0 ? 1 : 0)) % otherProtos.length], false);
       } else shutCount++;
       cab.add(dg);
     }
     TXT.add(R, cab); units.push(cab);
   }
-  if (!openDrawer || shutCount !== UNITS * DRAWERS - 1) throw new Error('expected one open drawer among ' + UNITS * DRAWERS + ', shut ' + shutCount);
+  if (!openDrawer || ajarCount !== AJAR.length || shutCount !== UNITS * DRAWERS - 1 - AJAR.length) throw new Error('expected one open drawer and ' + AJAR.length + ' ajar among ' + UNITS * DRAWERS + ', shut ' + shutCount);
   units.forEach(c => TXT.contact(R, c, { opacity: 0.55 }));
 
   /* a cool overhead pool on the open drawer, hung on the key's own bearing */
-  CH.pool(THREE, TXT, R, [0.02, FOCUS[1], ZB + OUT * 0.4], { radius: 0.5, i: 1.1, color: 0xf2f0ff, penumbra: 0.8 });
+  CH.pool(THREE, TXT, R, [0.0, FOCUS[1], ZB + OUT * 0.35], { radius: 0.3, i: 1.25, color: 0xfff6ee, penumbra: 0.7 });
+  R.scene.traverse(l => { if (l.isDirectionalLight) l.intensity *= 0.78; });
 
   /* ---- THE ACTING ---- */
   /* the drawer settles: pulled a little further and eased back, at rest at t = 0 */

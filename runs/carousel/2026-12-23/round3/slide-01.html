@@ -1,0 +1,343 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 1 of 9, COVER: A PHONE AT THE MICROSCOPE (c1 c11 c12). LOOK V2 explainer. Round 3 rebuild, concept 2.
+     THE LIGHT PATH, CUT AWAY. A monocular microscope sliced down its optical axis, a cutaway model standing on the blue bench: the
+     cast body shows rose section faces, the glass shows its lens sections, and the lamp's light climbs as a beam through the
+     collector, the condenser and the slide, picks up the stain there, rises through the objective, turns in the prism and runs up
+     the eyepiece into the camera of the phone clamped on top. The phone's screen shows the photo it takes, the intermediate-to-large
+     lymphocytes boxed in dusk gold. The second phone lies on the bench in front with the same boxed field, so the count of phones
+     is FIG.smartphones, checked in code. Type: across the quiet blue wall above the instrument. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:142px; width:640px; text-align:left">Dog lymphoma, read from a phone photo.</h1>
+<p class="dek" id="dek" data-follow="24" style="left:82px; width:490px; font-size:26px; line-height:1.38">Texas A&amp;M veterinary researchers trained an AI to help diagnose canine lymphoma. It learned from microscope photos taken with 2 smartphones.</p>
+<script>window.FIG = {"smartphones": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 24;
+const VIEW = { az: -48, el: 28, dist: 1.7 };    /* the camera from the stage: front left of the cut face, a little above */
+const AXIS_AT = [705, 955];                       /* where the slide on the stage sits in the frame */
+const KEY = { az: -72, el: 42 };                  /* from the cut side and the front, so the section faces take the key */
+const PHONE2 = [320, 1180, 0.3];                 /* screen x, y where phone two lies on the bench, and its yaw */
+const GOLD_GAIN = [0.63, 0.67, 0.72];              /* the gold boxes' colour gain per channel, measured so they render as the accent */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.smartphones) || FIG.smartphones < 1) throw new Error('FIG.smartphones must be a positive count');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "College Station, December 23rd", counter: "01 / 09", src: "c1 c11 c12", fit: { min: 66, max: 92, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.01, far: 30, fog: 0.002 });
+  TXT.frame(R, { fov: FOV, from: [-0.8, 0.5, 0.8], look: [0, 0.2, 0] });
+
+  /* the studio sweep turned to face the camera, so its blue wall stands behind the type and the instrument */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 7, d: 3, h: 2.4, radius: 0.45, floor: 0x3d7fda, wall: 0x2a6fd0 }));
+  sweep.rotation.y = VIEW.az * Math.PI / 180;
+  CH.KEY_SCALE = 0.8;
+  TXT.deckRig(R, CH.rigSpec(W, 1.0, 4096), Object.assign(CH.rigOpts([0, 0.2, 0], { distance: 5, shadowFar: 12, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+
+  /* ---------------- materials ---------------- */
+  const DS = THREE.DoubleSide;
+  const enamel = K.mat('bs-cast-enamel-body', { color: 0xe9e6f3, roughness: 0.34, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.22 }, true);
+  enamel.userData.txSurface = 'paint';
+  const section = K.mat('bs-section-cast-paint', { color: 0xcf4f93, roughness: 0.62, metalness: 0.0 });
+  section.side = DS; section.userData.txSurface = 'paint';
+  const lining = K.mat('bs-interior-lining-paint', { color: 0x2b3478, roughness: 0.8 });
+  lining.side = DS;
+  const anod = K.mat('bs-navy-anodised-alu', { color: 0x30365e, roughness: 0.4, metalness: 0.4 });
+  anod.side = DS;
+  const alu = K.mat('bs-machined-alu-cut', { color: 0xd3d9e8, roughness: 0.28, metalness: 0.55 });
+  alu.side = DS;
+  const chromeK = K.mat('bs-chrome-satin', { color: 0xe2e6f0, metalness: 0.62, roughness: 0.24 }, true);
+  const knurlChrome = K.mat('bs-knurl-chrome', { color: 0xb4bacb, metalness: 0.6, roughness: 0.36 }, true);
+  const objChrome = K.mat('bs-chrome-objective', { color: 0x7f89a6, metalness: 0.6, roughness: 0.3 }, true);
+  const rubber = K.mat('bs-rubber-pad', { color: 0x262838, roughness: 0.9 });
+  const glass = new THREE.MeshPhysicalMaterial({ name: 'bs-lens-glass', color: 0xc6ecf6, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02,
+    emissive: 0x6cc6e2, emissiveIntensity: 0.14, transparent: true, opacity: 0.82, side: DS });
+  glass.userData.txSurface = 'glass';
+  const glassCut = new THREE.MeshPhysicalMaterial({ name: 'bs-lens-glass-section', color: 0xd9f6ff, roughness: 0.08, clearcoat: 1, emissive: 0x8fdcf2, emissiveIntensity: 0.2, side: DS });
+  glassCut.userData.txSurface = 'glass';
+
+  /* ---------------- builders for a cutaway: every solid is kept on x >= 0 and its cut face lies in the plane x = 0 ---------------- */
+  const V2 = (p) => new THREE.Vector2(p[0], p[1]);
+  /* a closed polygon with its corners rounded, radius per vertex (0 keeps the corner sharp) */
+  const roundPoly = (pts, rads, seg) => { seg = seg || 6; const out = [], n = pts.length;
+    for (let i = 0; i < n; i++) { const p0 = pts[(i + n - 1) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+      let r = Array.isArray(rads) ? rads[i] : rads; if (!r) { out.push(p1); continue; }
+      const l1 = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]), l2 = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]); r = Math.min(r, l1 * 0.45, l2 * 0.45);
+      const a = [p1[0] + (p0[0] - p1[0]) / l1 * r, p1[1] + (p0[1] - p1[1]) / l1 * r], b = [p1[0] + (p2[0] - p1[0]) / l2 * r, p1[1] + (p2[1] - p1[1]) / l2 * r];
+      for (let k = 0; k <= seg; k++) { const t = k / seg, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * p1[0] + t * t * b[0], u * u * a[1] + 2 * u * t * p1[1] + t * t * b[1]]); } }
+    return out; };
+  const shapeOf = (pts, holes, flip) => { const s = new THREE.Shape(pts.map((p) => V2([flip ? -p[0] : p[0], p[1]])));
+    (holes || []).forEach((h) => s.holes.push(new THREE.Path(h.map((p) => V2([flip ? -p[0] : p[0], p[1]]))))); return s; };
+  /* a cast body: an outline in (z, y) extruded from x0 to x1, its rounded edge on the outside, and its rose section face at x = 0 */
+  const body = (outline, holes, x0, x1, mat, o) => { o = o || {}; const g = new THREE.Group(), bt = o.bevel == null ? 0.003 : o.bevel;
+    const geo = new THREE.ExtrudeGeometry(shapeOf(outline, holes, true), { depth: Math.max(0.0005, x1 - x0 - 2 * bt), bevelEnabled: bt > 0, bevelThickness: bt, bevelSize: bt, bevelSegments: 4, curveSegments: 16 });
+    const m = new THREE.Mesh(geo, mat); m.rotation.y = Math.PI / 2; m.position.x = x0 + bt; m.castShadow = m.receiveShadow = true; g.add(m);
+    if (x0 === 0 && o.cut !== false) { const c = new THREE.Mesh(new THREE.ShapeGeometry(shapeOf(outline, holes, false), 16), o.cutMat || section);
+      c.rotation.y = -Math.PI / 2; c.position.x = -0.0002 - (o.lift || 0); c.receiveShadow = true; c.userData.txBevel = false; c.name = 'section-face'; g.add(c); }
+    return g; };
+  /* the inside of a hollow casting: the cavity's own walls drawn from inside (back faces only) in the navy lining, so the
+     light path reads against a dark interior instead of white walls */
+  const linerMat = new THREE.MeshStandardMaterial({ name: 'bs-cavity-liner-paint', color: 0x2a3276, roughness: 0.85, side: THREE.BackSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+  const liner = (poly, x0, x1) => { const geo = new THREE.ExtrudeGeometry(shapeOf(poly, null, true), { depth: x1 - x0, bevelEnabled: false, curveSegments: 16 });
+    const m = new THREE.Mesh(geo, linerMat); m.rotation.y = Math.PI / 2; m.position.x = x0; m.receiveShadow = true; m.userData.txBevel = false; m.name = 'cavity-liner'; return m; };
+  /* a part turned on a lathe, cut in half: profile [[r, h]] closed, the half on x >= 0, both cut faces in the plane x = 0 */
+  const halfLathe = (profile, mat, cutMat, seg) => { const g = new THREE.Group();
+    const pts = profile.concat([profile[0]]).map(V2);
+    const m = new THREE.Mesh(new THREE.LatheGeometry(pts, seg || 48, 0, Math.PI), mat); m.castShadow = m.receiveShadow = true; g.add(m);
+    [1, -1].forEach((s) => { const c = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(profile.map((p) => V2([s * p[0], p[1]])))), cutMat);
+      c.rotation.y = -Math.PI / 2; c.position.x = -0.0001; c.userData.txBevel = false; c.name = 'section-face'; g.add(c); });
+    return g; };
+  const lensProfile = (Rr, t, n) => { n = n || 10; const p = []; for (let i = 0; i <= n; i++) { const u = i / n; p.push([Rr * u, -t * (1 - u * u) - 0.0003]); }
+    for (let i = n; i >= 0; i--) { const u = i / n; p.push([Rr * u, t * (1 - u * u) + 0.0003]); } return p; };
+  const ring = (parent, n, r, h, w, y, m, half) => { for (let i = 0; i < n; i++) { const a = (half ? i / (n - 1) * Math.PI : i / n * Math.PI * 2), b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), m);
+    b.position.set(Math.sin(a) * r, y, Math.cos(a) * r); b.rotation.y = a; b.castShadow = true; b.userData.txBevel = false; parent.add(b); } };
+
+  const scope = new THREE.Group(); scope.name = 'cutaway-microscope';
+  const AX = 0.03;                                   /* the optical axis runs up z = 0.03 */
+  const onAxis = (obj, y) => { obj.position.set(0, y, AX); scope.add(obj); return obj; };
+
+  /* THE BASE: a cast foot with the lamp house inside, open at the top where the light leaves */
+  /* a hollow casting: the section is a wall about 7 mm thick round the lamp house, open at the top where the light leaves */
+  const baseOut = [[-0.13, 0], [0.14, 0], [0.14, 0.03], [0.122, 0.042], [AX + 0.013, 0.042], [AX + 0.013, 0.036], [0.124, 0.036], [0.132, 0.028], [0.132, 0.007], [-0.122, 0.007], [-0.122, 0.036], [AX - 0.013, 0.036], [AX - 0.013, 0.042], [-0.118, 0.042], [-0.13, 0.03]];
+  const baseR = [0.01, 0.01, 0.004, 0.006, 0, 0.0015, 0.003, 0.004, 0.004, 0.004, 0.004, 0.0015, 0, 0.006, 0.004];
+  scope.add(body(roundPoly(baseOut, baseR), null, 0, 0.048, enamel));
+  scope.add(body(roundPoly([[-0.13, 0], [0.14, 0], [0.14, 0.03], [0.122, 0.042], [-0.118, 0.042], [-0.13, 0.03]], [0.01, 0.01, 0.004, 0.006, 0.006, 0.004]), null, 0.047, 0.1, enamel, { cut: false }));
+  scope.add(liner(roundPoly([[-0.122, 0.007], [0.132, 0.007], [0.132, 0.028], [0.124, 0.036], [-0.122, 0.036]], 0.004), 0.0004, 0.047));
+  /* the lamp: a socket, a bulb with its filament, a collector lens and the field lens ring at the base's mouth */
+  onAxis(halfLathe([[0, 0.007], [0.009, 0.007], [0.009, 0.013], [0.006, 0.016], [0, 0.016]], anod, alu), 0);
+  const bulbMat = new THREE.MeshStandardMaterial({ color: 0xfffaf0, emissive: 0xfff6e6, emissiveIntensity: 2.6, roughness: 0.2 }); bulbMat.userData.txSurface = false;
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.0062, 32, 20), bulbMat); bulb.userData.txBevel = false; onAxis(bulb, 0.0215);
+  onAxis(halfLathe(lensProfile(0.0125, 0.0026), glass, glassCut, 40), 0.031);
+  onAxis(halfLathe([[0.0128, 0.0375], [0.0165, 0.0375], [0.0165, 0.0445], [0.0128, 0.0445]], alu, alu, 40), 0);
+  onAxis(halfLathe(lensProfile(0.0127, 0.0018), glass, glassCut, 40), 0.041);
+  /* the dimmer wheel on the base's front corner, outside the cut */
+  { const dimG = new THREE.Group(); dimG.position.set(0.072, 0.021, 0.128); dimG.rotation.x = Math.PI / 2; scope.add(dimG);
+    const dim = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.012, 40), anod); dimG.add(dim); ring(dimG, 30, 0.0131, 0.011, 0.0016, 0, knurlChrome); }
+
+  /* THE ARM: a cast column at the back, hollow where the focus pinion turns in its rack */
+  const armOut = [[-0.12, 0.04], [-0.056, 0.04], [-0.05, 0.12], [-0.056, 0.2], [-0.066, 0.262], [-0.106, 0.262], [-0.113, 0.18], [-0.12, 0.1]];
+  const armHole = roundPoly([[-0.113, 0.047], [-0.063, 0.047], [-0.0568, 0.12], [-0.0625, 0.2], [-0.072, 0.255], [-0.1, 0.255], [-0.1065, 0.18], [-0.113, 0.1]], 0.006).reverse();
+  scope.add(body(roundPoly(armOut, [0.006, 0.006, 0.01, 0.01, 0.004, 0.004, 0.01, 0.01]), [armHole], 0, 0.034, enamel));
+  scope.add(liner(armHole, 0.0004, 0.028));
+  { const back = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.215), lining); back.rotation.y = -Math.PI / 2; back.position.set(0.028, 0.151, -0.085); back.userData.txBevel = false; scope.add(back); }
+  /* the pinion, cut through its teeth, on the focus shaft; the rack it drives runs up to the stage carrier */
+  const gearPts = []; { const T = 14, ro = 0.0125, rr = 0.0098; for (let i = 0; i < T; i++) { const a0 = i / T * Math.PI * 2, s = Math.PI * 2 / T;
+    [[a0, rr], [a0 + s * 0.18, ro], [a0 + s * 0.5, ro], [a0 + s * 0.68, rr]].forEach(([a, r]) => gearPts.push([Math.cos(a) * r, Math.sin(a) * r])); } }
+  const pinion = new THREE.Group(); pinion.position.set(0, 0.109, -0.0835); scope.add(pinion);
+  pinion.add(body(gearPts, [roundPoly([[-0.0035, -0.0035], [0.0035, -0.0035], [0.0035, 0.0035], [-0.0035, 0.0035]], 0.001).reverse()], 0, 0.012, alu, { cutMat: alu, bevel: 0.0008, lift: 0.0006 }));
+  { const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, 0.05, 20), chromeK); shaft.rotation.z = Math.PI / 2; shaft.position.set(0.028, 0, 0); pinion.add(shaft);
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.012, 40), anod); knob.rotation.z = Math.PI / 2; knob.position.set(0.05, 0, 0); pinion.add(knob);
+    const kg = new THREE.Group(); kg.rotation.z = Math.PI / 2; kg.position.set(0.05, 0, 0); pinion.add(kg); ring(kg, 24, 0.0212, 0.011, 0.0028, 0, knurlChrome); }
+  const rackPts = [[-0.0688, 0.07], [-0.0638, 0.07]]; for (let i = 0; i < 12; i++) { const y = 0.074 + i * 0.0052; rackPts.push([-0.0638, y], [-0.0668, y + 0.0013], [-0.0668, y + 0.0026], [-0.0638, y + 0.0039]); }
+  rackPts.push([-0.0638, 0.14], [-0.0688, 0.14]);
+  scope.add(body(rackPts, null, 0, 0.012, alu, { cutMat: alu, bevel: 0.0006, lift: 0.0004 }));
+
+  /* THE STAGE: a carrier on the rack, the stage plate with its aperture, the slide held on it */
+  scope.add(body(roundPoly([[-0.064, 0.096], [-0.04, 0.096], [-0.04, 0.122], [-0.064, 0.138]], 0.004), null, 0, 0.03, enamel));
+  { const sh = new THREE.Shape(); const L = [0, 0.075], Z = [-0.048, 0.106], r = 0.006, hr = 0.0115;
+    sh.moveTo(0, Z[0]); sh.lineTo(L[1] - r, Z[0]); sh.quadraticCurveTo(L[1], Z[0], L[1], Z[0] + r); sh.lineTo(L[1], Z[1] - r); sh.quadraticCurveTo(L[1], Z[1], L[1] - r, Z[1]);
+    sh.lineTo(0, Z[1]); sh.lineTo(0, AX + hr); sh.absarc(0, AX, hr, Math.PI / 2, -Math.PI / 2, true); sh.lineTo(0, Z[0]);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.001, bevelSegments: 3, curveSegments: 24 });
+    const plate = new THREE.Mesh(geo, K.mat('bs-stage-anodised', { color: 0x3b3a7a, roughness: 0.5, metalness: 0.2 })); plate.rotation.x = Math.PI / 2; plate.position.y = 0.132; plate.castShadow = plate.receiveShadow = true; scope.add(plate);
+    [[Z[0], AX - hr], [AX + hr, Z[1]]].forEach(([a, b]) => { const c = new THREE.Mesh(new THREE.PlaneGeometry(b - a, 0.01), alu); c.rotation.y = -Math.PI / 2; c.position.set(-0.0012, 0.127, (a + b) / 2); c.userData.txBevel = false; scope.add(c); }); }
+  /* the slide, cut across its width with the stage, and its stained smear lit from below */
+  const slideG = new THREE.Group(); slideG.position.set(0, 0.1325, AX); scope.add(slideG);
+  { const sl = TXT.roundedBox(0.0375, 0.0011, 0.025, 0.0003, glass); sl.position.set(0.01875, 0, 0); slideG.add(sl);
+    const frost = TXT.roundedBox(0.012, 0.0013, 0.0248, 0.0003, K.mat('bs-frost-label-plastic', { color: 0xf4f2ee, roughness: 0.9 })); frost.position.set(0.031, 0, 0); slideG.add(frost);
+    const smearTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { CH.cellField(g, w, h, { n: 30, large: 12, seed: 7, boxes: false }); });
+    const smearMat = new THREE.MeshStandardMaterial({ map: smearTex, emissive: 0xffffff, emissiveMap: smearTex, emissiveIntensity: 0.5, transparent: true, opacity: 0.92, roughness: 0.3 }); smearMat.userData.txSurface = false;
+    const smear = new THREE.Mesh(new THREE.PlaneGeometry(0.022, 0.02), smearMat); smear.rotation.x = -Math.PI / 2; smear.position.set(0.012, 0.0007, 0); smear.userData.txBevel = false; slideG.add(smear);
+    const clip = TXT.tube([[0.07, 0.0012, -0.02], [0.05, 0.0016, -0.016], [0.034, 0.0014, -0.008]], 0.0012, chromeK, { segments: 30, radial: 10 }); clip.position.x = -0.01; slideG.add(clip);
+    const pivot = new THREE.Mesh(new THREE.CylinderGeometry(0.0036, 0.0036, 0.006, 24), anod); pivot.position.set(0.06, 0.0015, -0.02); slideG.add(pivot); }
+
+  /* THE CONDENSER under the stage: its housing, the iris and two lenses, held on a bracket from the carrier */
+  onAxis(halfLathe([[0.0125, 0.084], [0.019, 0.084], [0.019, 0.112], [0.0215, 0.114], [0.0215, 0.121], [0.0125, 0.121]], anod, alu), 0);
+  onAxis(halfLathe(lensProfile(0.012, 0.003), glass, glassCut, 40), 0.095);
+  onAxis(halfLathe(lensProfile(0.0115, 0.0038), glass, glassCut, 40), 0.1135);
+  onAxis(halfLathe([[0.004, 0.0875], [0.0125, 0.0875], [0.0125, 0.0889], [0.004, 0.0889]], anod, alu), 0);
+  scope.add(body(roundPoly([[-0.042, 0.1], [AX - 0.019, 0.1], [AX - 0.019, 0.108], [-0.042, 0.112]], 0.002), null, 0, 0.02, anod, { cutMat: alu, bevel: 0.001 }));
+
+  /* THE HEAD: a cast monocular head with a prism chamber; the light comes up the nosepiece bore and leaves by the inclined tube */
+  const S45 = Math.SQRT1_2, PR = [AX, 0.285], E = [AX + S45 * 0.03, 0.285 + S45 * 0.03];
+  const lobeFront = [[AX + 0.011, 0.25], [0.062, 0.25], [0.07, 0.262], [0.069, 0.288], [E[0] + S45 * 0.011, E[1] - S45 * 0.011], [0.046, 0.284], [AX + 0.011, 0.272]];
+  const lobeBack = [[-0.128, 0.25], [AX - 0.011, 0.25], [AX - 0.011, 0.29], [E[0] - S45 * 0.011, E[1] + S45 * 0.011], [0.033, 0.324], [0.0, 0.328], [-0.11, 0.324], [-0.128, 0.305]];
+  scope.add(body(roundPoly(lobeFront, [0, 0.004, 0.006, 0.004, 0, 0.002, 0.002]), null, 0, 0.026, enamel));
+  const headHole = roundPoly([[-0.12, 0.257], [AX - 0.019, 0.257], [AX - 0.019, 0.293], [0.027, 0.31], [0.022, 0.318], [-0.002, 0.321], [-0.106, 0.317], [-0.12, 0.302]], [0.004, 0.002, 0.002, 0.002, 0.004, 0.008, 0.008, 0.008]).reverse();
+  scope.add(body(roundPoly(lobeBack, [0.004, 0, 0.002, 0, 0.004, 0.01, 0.01, 0.01]), [headHole], 0, 0.026, enamel));
+  scope.add(liner(headHole, 0.0004, 0.0252));
+  scope.add(body(roundPoly([[-0.128, 0.25], [0.062, 0.25], [0.07, 0.262], [0.069, 0.288], [0.033, 0.324], [0.0, 0.328], [-0.11, 0.324], [-0.128, 0.305]], [0.004, 0.004, 0.006, 0.004, 0.004, 0.01, 0.01, 0.01]), null, 0.025, 0.042, enamel, { cut: false }));
+  { const back = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.08), lining); back.rotation.y = -Math.PI / 2; back.position.set(0.0245, 0.29, AX + 0.012); back.userData.txBevel = false; scope.add(back); }
+  /* the prism, cut through: its long face turns the beam forty five degrees up the tube */
+  { const n = [0.924, -0.383], d = [0.383, 0.924];
+    const tri = [[PR[0] - d[0] * 0.016, PR[1] - d[1] * 0.016], [PR[0] + d[0] * 0.016, PR[1] + d[1] * 0.016], [PR[0] + n[0] * 0.0145 + d[0] * 0.002, PR[1] + n[1] * 0.0145 + d[1] * 0.002]];
+    scope.add(body(tri, null, 0, 0.022, glass, { cutMat: glassCut, bevel: 0.0008 }));
+    /* the silvered back of the prism, a bright line where the beam turns */
+    const mir = TXT.roundedBox(0.022, 0.0012, 0.033, 0.0004, chromeK); mir.position.set(0.011, PR[1] - n[1] * 0.0008, PR[0] - n[0] * 0.0008); mir.rotation.x = Math.atan2(n[0], n[1]); scope.add(mir); }
+
+  /* THE NOSEPIECE and the working objective, cut through their lenses; a second objective stands whole behind */
+  onAxis(halfLathe([[0.0075, 0.212], [0.024, 0.212], [0.033, 0.219], [0.035, 0.228], [0.03, 0.24], [0.02, 0.25], [0.0075, 0.25]], objChrome, alu, 64), 0);
+  { const kn = new THREE.Group(); onAxis(kn, 0.222); ring(kn, 34, 0.0352, 0.006, 0.0016, 0, knurlChrome, true); }
+  onAxis(halfLathe([[0.0042, 0.142], [0.0058, 0.142], [0.0076, 0.147], [0.0076, 0.17], [0.0092, 0.172], [0.0092, 0.204], [0.0084, 0.206], [0.0084, 0.212], [0.0062, 0.212], [0.0062, 0.15], [0.0042, 0.146]], objChrome, alu, 48), 0);
+  { const band = halfLathe([[0.0092, 0.184], [0.0096, 0.184], [0.0096, 0.188], [0.0092, 0.188]], K.mat('bs-objective-band-red', { color: 0xd0443c, roughness: 0.35, metalness: 0.1 }), alu, 48); onAxis(band, 0);
+    const kg = new THREE.Group(); onAxis(kg, 0.196); ring(kg, 20, 0.0094, 0.012, 0.0013, 0, knurlChrome, true); }
+  onAxis(halfLathe(lensProfile(0.0036, 0.0012), glass, glassCut, 32), 0.1445);
+  onAxis(halfLathe(lensProfile(0.0055, 0.0022), glass, glassCut, 32), 0.158);
+  onAxis(halfLathe(lensProfile(0.006, 0.002), glass, glassCut, 32), 0.178);
+  { const o2 = new THREE.Group(); o2.position.set(0.021, 0.214, AX - 0.012); o2.rotation.set(0.18, 0, -0.32); scope.add(o2);
+    const pr = [[0, -0.05], [0.0045, -0.05], [0.0072, -0.045], [0.0072, -0.026], [0.0088, -0.024], [0.0088, -0.004], [0.0078, 0], [0, 0]];
+    const b2 = TXT.lathe(pr, chromeK, { segments: 48 }); b2.castShadow = true; o2.add(b2);
+    const bd = new THREE.Mesh(new THREE.CylinderGeometry(0.0091, 0.0091, 0.003, 40), K.mat('bs-objective-band-blue', { color: 0x3a64b8, roughness: 0.35, metalness: 0.1 })); bd.position.y = -0.014; o2.add(bd); }
+
+  /* THE EYEPIECE TUBE, inclined forty five degrees toward the user, cut through its two lenses, and the phone adapter on it */
+  const tube = new THREE.Group(); tube.position.set(0, E[1], E[0]); tube.rotation.x = Math.PI / 4; scope.add(tube);
+  tube.add(halfLathe([[0.0105, -0.006], [0.0128, -0.006], [0.0128, 0.074], [0.0105, 0.074]], anod, alu, 48));
+  tube.add(halfLathe([[0.0088, 0.07], [0.0145, 0.07], [0.0145, 0.1], [0.0088, 0.1], [0.0088, 0.096], [0.0105, 0.096], [0.0105, 0.074], [0.0088, 0.074]], chromeK, alu, 48));
+  { const kg = new THREE.Group(); kg.position.y = 0.079; tube.add(kg); ring(kg, 22, 0.0147, 0.008, 0.0015, 0, knurlChrome, true); }
+  { const l1 = halfLathe(lensProfile(0.0086, 0.0016), glass, glassCut, 32); l1.position.y = 0.075; tube.add(l1);
+    const l2 = halfLathe(lensProfile(0.0086, 0.0024), glass, glassCut, 32); l2.position.y = 0.0935; tube.add(l2); }
+  /* the adapter: a clamp collar round the eyepiece, a plate, two spring jaws and a tension knob; the phone's camera over the lens */
+  tube.add(halfLathe([[0.0146, 0.084], [0.0192, 0.084], [0.0192, 0.106], [0.0146, 0.106]], anod, alu, 48));
+  { const sg = new THREE.Group(); sg.position.set(0.021, 0.095, 0); sg.rotation.z = -Math.PI / 2; tube.add(sg);
+    const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, 0.012, 12), chromeK); sc.position.y = 0.004; sg.add(sc);
+    const th = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.005, 24), anod); th.position.y = 0.011; sg.add(th); ring(sg, 16, 0.0056, 0.0045, 0.0012, 0.011, knurlChrome); }
+  const phoneSeat = new THREE.Group(); phoneSeat.position.y = 0.106; tube.add(phoneSeat);
+  { const plate = TXT.roundedBox(0.052, 0.003, 0.11, 0.0012, anod); plate.position.set(0.016, 0.0015, 0.05); phoneSeat.add(plate);
+    [-1, 1].forEach((s) => { const x = 0.016 + s * 0.0395;
+      const j = TXT.roundedBox(0.006, 0.014, 0.026, 0.0022, anod); j.position.set(x, 0.006, 0.06); phoneSeat.add(j);
+      const lip = TXT.roundedBox(0.0055, 0.003, 0.026, 0.0012, rubber); lip.position.set(x - s * 0.0035, 0.0118, 0.06); phoneSeat.add(lip); });
+    const tg = new THREE.Group(); tg.position.set(0.062, 0.002, 0.06); tg.rotation.z = Math.PI / 2; phoneSeat.add(tg);
+    const tk = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.006, 24), anod); tk.position.y = -0.004; tg.add(tk); ring(tg, 18, 0.0066, 0.0055, 0.0013, -0.004, knurlChrome); }
+
+  /* ---------------- THE PHOTO ON THE SCREENS: the stained field, its large cells boxed in dusk gold on their own glass ---------------- */
+  const SW = 540, SH = 1140, CIRC = SW * 0.48;
+  /* a seed whose field puts at least four intermediate-to-large cells wholly inside the eyepiece circle, found the same way every time */
+  const pickSeed = (start, n, large) => { const c = document.createElement('canvas'); c.width = c.height = SW; const g = c.getContext('2d');
+    for (let s = start; s < start + 400; s++) { const cells = CH.cellField(g, SW, SW, { n, large, seed: s, boxes: false });
+      const inside = cells.filter((q) => q.large && Math.hypot(q.x - SW / 2, q.y - SW / 2) + q.r * 1.75 < CIRC);
+      if (inside.length >= 4) return s; }
+    throw new Error('no seed puts four large cells inside the circle'); };
+  const fields = {};
+  const fieldPaint = (key, seed, n, large) => (g, w, h) => { fields[key] = CH.cellField(g, w, h, { n, large, seed, boxes: false }); };
+  const gold = new THREE.Color(CH.ACCENT);
+  const boxLayer = (key) => CH.canvasTex(THREE, SW, SH, (g, w, h) => {
+    const cells = fields[key]; if (!cells) throw new Error('no field painted for ' + key);
+    g.clearRect(0, 0, w, h); g.save(); g.beginPath(); g.arc(w / 2, h / 2, CIRC, 0, 7); g.clip(); g.translate(0, h / 2 - w / 2);
+    cells.forEach((c) => { const b = c.r * 1.38;
+      if (c.large) { g.strokeStyle = g.fillStyle = CH.hex(CH.ACCENT); g.lineWidth = Math.max(22, c.r * 0.68); g.lineJoin = 'round'; g.strokeRect(c.x - b, c.y - b, b * 2, b * 2);
+        g.fillRect(c.x - b - g.lineWidth / 2, c.y - b - g.lineWidth / 2 - c.r * 0.42, c.r * 1.5, c.r * 0.56); }   /* the box and its pill tab, no text */
+      else { g.lineWidth = Math.max(3, c.r * 0.08); g.strokeStyle = 'rgba(91,42,140,0.55)'; g.strokeRect(c.x - b, c.y - b, b * 2, b * 2); } });
+    g.restore(); });
+  const addBoxes = (phone, key) => { const tex = boxLayer(key);
+    const m = new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(GOLD_GAIN[0], GOLD_GAIN[1], GOLD_GAIN[2]), transparent: true, depthWrite: false }); m.userData.txSurface = false;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.143), m); p.rotation.x = -Math.PI / 2; p.position.y = 0.0087; p.name = 'ai-boxes-' + key; p.userData.txBevel = false; phone.add(p); return p; };
+
+  const seedA = pickSeed(31, 9, 6), seedB = pickSeed(57, 10, 6);
+  const phone1 = K.make('smartphone', { glow: 1.25, paint: fieldPaint('a', seedA, 9, 6) });
+  phone1.position.set(0.016, 0.003, 0.054); phoneSeat.add(phone1);
+  phone1.userData.screen.material.userData.txSurface = false;
+  const boxes1 = addBoxes(phone1, 'a');
+  if (fields.a.filter((c) => c.large).length < 4) throw new Error('the clamped phone shows too few large cells to box');
+
+  /* ---------------- THE LIGHT PATH: lamp to phone, white below the slide, carrying the stain above it ---------------- */
+  const beams = [];
+  const beamSeg = (a, b, ra, rb, col, k) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), dir = B.clone().sub(A), len = dir.length(); dir.normalize();
+    [[0.3, 0.75], [0.62, 0.32], [1, 0.14], [1.9, 0.07]].forEach(([s, op]) => {
+      const m = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op * (k || 1), blending: THREE.AdditiveBlending, depthWrite: false, side: DS }); m.userData.txSurface = false;
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(rb * s, ra * s, len, 40, 1, true), m); c.userData.txBevel = false; c.name = 'light-path';
+      c.position.copy(A).addScaledVector(dir, len / 2); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); c.renderOrder = 5; scope.add(c); beams.push(c); }); };
+  const WHITE = 0xd6f2ff, STAIN = 0xc45cf2;
+  const P = (y) => [0, y, AX];
+  const axis = (h) => [0, E[1] + S45 * h, E[0] + S45 * h];   /* a point h along the tube's axis from where it leaves the head */
+  beamSeg(P(0.0215), P(0.031), 0.003, 0.011, WHITE, 0.7);
+  beamSeg(P(0.031), P(0.09), 0.011, 0.0105, WHITE, 0.7);
+  beamSeg(P(0.09), P(0.1325), 0.0105, 0.0012, WHITE, 0.8);
+  beamSeg(P(0.1325), P(0.145), 0.0012, 0.0055, STAIN, 1.1);
+  beamSeg(P(0.145), P(0.285), 0.0055, 0.0055, STAIN, 1.1);
+  beamSeg(P(0.285), axis(0.0), 0.0055, 0.0055, STAIN, 1.1);
+  beamSeg(axis(0.0), axis(0.094), 0.0055, 0.0072, STAIN, 1.1);
+  beamSeg(axis(0.094), axis(0.109), 0.0072, 0.0028, STAIN, 1.1);
+  /* soft glows where the light is made, meets the specimen, turns in the prism and enters the phone's camera */
+  { const gt = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    [[P(0.0215), WHITE, 0.05, 0.8], [P(0.1328), 0xfff0ff, 0.034, 0.9], [P(0.285), STAIN, 0.03, 0.75], [axis(0.105), STAIN, 0.034, 0.8]].forEach(([q, col, sz, op]) => {
+      const sm = new THREE.SpriteMaterial({ map: gt, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }); sm.userData.txSurface = false;
+      const sp = new THREE.Sprite(sm); sp.scale.set(sz, sz, 1); sp.position.set(...q); sp.renderOrder = 6; sp.name = 'light-glow'; scope.add(sp); }); }
+  /* a bright point where the light meets the specimen */
+  const spot = new THREE.Mesh(new THREE.SphereGeometry(0.0028, 24, 16), new THREE.MeshBasicMaterial({ color: 0xfff4ff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  spot.material.userData.txSurface = false; spot.userData.txBevel = false; spot.position.set(0, 0.1332, AX); scope.add(spot);
+
+  TXT.add(R, scope); TXT.contact(R, scope);
+  scope.updateMatrixWorld(true);
+
+  /* the camera: from the slide on the stage, front left of the cut face */
+  const az = VIEW.az * Math.PI / 180, el = VIEW.el * Math.PI / 180, aimP = [0, 0.1325, AX];
+  const CAM = [aimP[0] + Math.sin(az) * Math.cos(el) * VIEW.dist, aimP[1] + Math.sin(el) * VIEW.dist, aimP[2] + Math.cos(az) * Math.cos(el) * VIEW.dist];
+  CH.aim(THREE, R, TXT, CAM, aimP, AXIS_AT[0], AXIS_AT[1], FOV);
+
+  /* ---------------- PHONE TWO, lying screen up on the bench in front of the cut ---------------- */
+  const phone2 = K.make('smartphone', { color: 0x5a4fb0, glow: 1.1, seed: 9, paint: fieldPaint('b', seedB, 10, 6) });
+  const floorAt = (x, y) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(x / CH.W * 2 - 1, 1 - y / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); const k = -R.camera.position.y / v.y; return [R.camera.position.x + v.x * k, R.camera.position.z + v.z * k]; };
+  const p2 = floorAt(PHONE2[0], PHONE2[1]);
+  phone2.position.set(p2[0], 0, p2[1]); phone2.rotation.y = PHONE2[2]; TXT.add(R, phone2); TXT.contact(R, phone2);
+  phone2.userData.screen.material.userData.txSurface = false;
+  const boxes2 = addBoxes(phone2, 'b');
+
+  /* the count of phones drawn is the figure */
+  let screens = 0; R.scene.traverse((o) => { if (o.name === 'bs-screen') screens++; });
+  if (screens !== FIG.smartphones) throw new Error('drew ' + screens + ' phones for FIG.smartphones ' + FIG.smartphones);
+
+  /* ---------------- THE ACTING: light pulses up the path, the lamp breathes, the focus turns, the AI's boxes re-run ---------------- */
+  const ease = (t) => Math.min(1, t / 0.3);
+  /* a packet of light that climbs the whole path every 2.4 s, invisible at rest */
+  const path = [P(0.0215), P(0.1325), P(0.285), axis(0.109)].map((p) => new THREE.Vector3(...p));
+  const segL = [0]; for (let i = 1; i < path.length; i++) segL.push(segL[i - 1] + path[i].distanceTo(path[i - 1]));
+  const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }); pulseMat.userData.txSurface = false;
+  const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 24, 16), pulseMat); pulse.userData.txBevel = false; pulse.position.copy(path[0]); scope.add(pulse);
+  TXT.act(R, pulse, 'fn', { name: 'light-packet', fn: (t, o) => { const u = (t % 2.4) / 2.4, s = u * segL[segL.length - 1]; let i = 1; while (i < segL.length - 1 && segL[i] < s) i++;
+    const f = (s - segL[i - 1]) / (segL[i] - segL[i - 1]); o.position.lerpVectors(path[i - 1], path[i], Math.min(1, f)); o.material.opacity = ease(t) * Math.sin(Math.PI * u);
+    o.material.color.setHex(i > 1 ? STAIN : WHITE); } });
+  TXT.act(R, bulb, 'fn', { name: 'lamp', fn: (t, o, rest) => { o.material.emissiveIntensity = rest.emissive * (1 + 0.5 * ease(t) * Math.pow(Math.sin(Math.PI * t / 1.2), 2)); } });
+  TXT.act(R, pinion, 'swing', { name: 'focus-pinion', axis: 'x', amp: 0.9, period: 3.0 });
+  TXT.act(R, slideG, 'fn', { name: 'stage-focus', fn: (t, o, rest) => { o.position.y = rest.position.y + 0.0006 * Math.sin(2 * Math.PI * t / 3.0); } });
+  const boxRun = (t, obj) => { const u = (t % 2.4) / 2.4; obj.material.opacity = 1 - ease(t) * 0.85 * Math.pow(Math.sin(Math.PI * u), 2); };
+  TXT.act(R, boxes1, 'fn', { name: 'ai-boxes-rerun', fn: boxRun });
+  TXT.act(R, boxes2, 'fn', { name: 'ai-boxes-phone2', fn: (t, o) => boxRun(t + 1.2, o) });
+  TXT.act(R, phone1.userData.screen, 'fn', { name: 'capture-flash', fn: (t, o, rest) => { const u = ((t + 1.0) % 2.4) / 2.4, f = u < 0.08 ? Math.sin(Math.PI * u / 0.08) : 0; o.material.emissiveIntensity = rest.emissive * (1 + 0.9 * f * ease(t)); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.6 : (s === '.count' ? 0.6 : 0.4), fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.52, fade: 150 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.14, height: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

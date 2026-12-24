@@ -70,3 +70,37 @@ Gates at the end: qa WARN fails 0 warns 3 (ROOM IN FRAME verdict; two "drawn rul
 print_ban still FAILS as run, but only because it reads the stale deck report out/2026-12-23/render/render_report.json (round 1 render, 06:52). My render report (work/render-03) gives the verdict `shown`; it will clear when the showrunner re-renders the deck into render/.
 Motion: rig unchanged (scan-bar drive, detections fn, gold-rail pulse); plate NOT run this round, per the showrunner.
 Still weak: the pooled-stain margin reads as an even electric violet band under the type; its front wave is mostly hidden by the near soft focus. A next pass could let the field's last cells straggle deeper on the right and make the stain front visibly lobed.
+
+## Round 3 (rebuild, fresh artist): concept 3, THE SORTING SIEVE
+Built new at the same path (round-2 slide is in runs/carousel/2026-12-23/round2/slide-03.html).
+- Picture: a stainless test sieve (lathed frame with rolled lip, mesh clamp ring, plain-weave mesh built wire by wire as
+  TubeGeometry with over/under waviness) held in a retort stand ring (enamelled cast base, chrome rod, boss head, screw
+  knob, arm, support ring) over the kit `petri_dish` (open, scale 86, agar tinted eosin 0xeca4cb, colonies 0, lid removed
+  from the group because its cast stained the sweep). The 11 intermediate-to-large lymphocytes sit on the mesh, each with
+  a gold anodised torus ring; 17 small ones settled in the dish and 5 falling between, each with a thin violet ring.
+- Checks in code: N = FIG.cells_per_image; N_LARGE = round(0.3 N) (illustrative, dek says drawn to illustrate); aperture
+  (pitch - 2 wire) must lie between small and large diameters or throw; seated large == N_LARGE; dish + falling == N - N_LARGE;
+  scene groups *-lymphocyte-* == N; gold-ring-* == N_LARGE and every gold cell is on the mesh; pill notches inside pills;
+  small pill wholly over the agar (screen polygon test).
+- Pills: large pill auto-placed above a mesh cell (search over offsets, fewest cells hidden). Small pill's quiet is
+  reserved first on the agar's front middle, its own cell seated under the notch by ray to the agar plane, other dish
+  cells rejected under it, so all 38 stay countable.
+- Camera: perspective fov 34 from [2.2, 12.2, 23.5], aimed so [0.6,1.6,-0.9] lands at (560,880). Key az -55 el 38
+  (chassis), KEY_SCALE 1.25, env 0.85. Studio sweep w120 d70 h50 r14 with own colours floor 0x6a80e8 wall 0x3f52cc
+  top 0x2c3aa8, accentStrip 0 (the studio's accent strip reflected gold on the steel frame), softbox 3.0. No TXT.sky.
+- Type: top left on the quiet sweep wall, hook fit 78 to 96 over 2 lines, dek 28 px 880 wide, 3 lines. CH.seat a 0.44.
+- Acting: sieve-gyrate fn (shaker gyration, ramps from rest), falling-cell-0..4 fn (fall and loop, tumbling), gold-ring-N
+  pulse. TXT.film 9.5 s. Plate NOT run (per showrunner).
+- Renders: 1 pale cream sweep, steel read copper (value_register vivid 0.171 refused, contrast warns); 2 blue sweep,
+  bigger nuclei, qa FAIL dish edge through site line; 3 dish moved, metals cooled, same strike + c4; 4 dish scaled 86,
+  recomposed: qa WARN, vr ok; 5 falling cells moved to the visible front, nucleoli darkened (they read as eyes);
+  6 camera lowered to el ~28 and sieve raised so the fall reads; small pill struck dish rim (FAIL); 7 pill kept on agar
+  but hid cells, lid shadow; 8 lid removed, pill strike from cells (FAIL); 9 failed render (dish packing); 10 reserved
+  pill quiet: qa WARN fails 0 warns 3, value_register ok (vivid 0.869, grey mid 0.002, near black 0.000).
+  Renders went past six only to clear qa refusals.
+- Gold share measured on the png (hue 0.03 to 0.11, sat > 0.35, v > 0.55): about 1.7 percent of the frame (rings + pill).
+- qa warns left: hook worst point 4.4 (mean 5.0), dek worst point 3.9 (mean 4.3), ROOM IN FRAME verdict.
+- No copy, figure or claim id changed.
+- Still weak: the sieve frame wall reads as a plain lavender band (satin, little detail, no brushed grain visible at feed
+  size); the stand base is an electric blue slab; the dish cells pack a little evenly. A next pass could add a stamped
+  rim band and brushed streaks to the frame and make the base deep navy cast iron with a fillet.

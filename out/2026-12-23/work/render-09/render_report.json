@@ -44,11 +44,11 @@
         },
         {
           "text": "Next, samples from other institutions.",
-          "x": 80,
-          "y": 150,
+          "x": 72,
+          "y": 690,
           "w": 560,
-          "h": 222,
-          "font_px": 75.5,
+          "h": 234,
+          "font_px": 79.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -56,32 +56,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              140,
-              430,
-              93
+              72,
+              679,
+              453,
+              98
             ],
             [
-              80,
-              214,
-              336,
-              93
+              72,
+              757,
+              354,
+              98
             ],
             [
-              80,
-              288,
-              371,
-              93
+              72,
+              835,
+              390,
+              98
             ]
           ],
           "anc": []
         },
         {
           "text": "Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors also want prospective validation built into the clinical workflow, including outside sites. The full record is at texasaidocket.com.",
-          "x": 82,
-          "y": 398,
-          "w": 560,
-          "h": 199,
+          "x": 74,
+          "y": 946,
+          "w": 540,
+          "h": 196,
           "font_px": 24,
           "weight": "600",
           "family": "Manrope",
@@ -90,39 +90,39 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              398,
+              74,
+              945,
               487,
               33
             ],
             [
-              82,
-              431,
-              553,
+              74,
+              977,
+              458,
               33
             ],
             [
-              82,
-              464,
-              465,
+              74,
+              1010,
+              498,
               33
             ],
             [
-              82,
-              497,
-              491,
+              74,
+              1043,
+              467,
               33
             ],
             [
-              82,
-              530,
-              549,
+              74,
+              1075,
+              513,
               33
             ],
             [
-              82,
-              564,
-              278,
+              74,
+              1108,
+              399,
               33
             ]
           ],
@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21671,
+      "render_ms": 17762,
       "ok": true,
-      "load_ms": 168,
+      "load_ms": 128,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 103.2,
-          "variance": 2901.2
+          "mean": 121.2,
+          "variance": 1143.9
         }
       ],
       "breather": false,

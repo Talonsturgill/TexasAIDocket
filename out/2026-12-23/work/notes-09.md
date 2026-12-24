@@ -98,3 +98,48 @@ Still weak:
 - The smear is a speckle texture; at feed size the row reads as violet glass, not as cells.
 - The full box's open lid is a large flat cobalt panel behind it on the left.
 - Palette leans heavily blue/violet; the window is the only warm light event.
+
+## Round 3 (rebuild, concept 2, fresh artist, 2026-12-24)
+Built CONCEPT 2, the courier case at the door, as a new slide at the same path (round 2 backed up in
+runs/carousel/2026-12-23/round2/). No copy string, figure or claim id changed. Nothing to sync in copy.json.
+The dek is unchanged word for word; only its CSS changed (24px, width 540).
+
+Picture: a receiving counter (plum epoxy top on a cobalt cabinet) in the corner of the lab beside a door in the right
+wall. Hero: a teal moulded courier case (built in the slide at true size 40 x 30 cm, nothing in the kit fits): hollow
+shell from rounded extrusions, mould rib, gasket lip, a violet foam insert cut with 4 x 7 flat slide cutouts each with
+a finger notch, ALL EMPTY (check throws if any slide sits in the case at rest), an egg crate pad in the lid, two open
+latches, a rubber fold down handle on mounts. Beside it a white temperature logger (green LED) and a gel cold pack.
+In front of it, lower right, the study's own slide box (chassis slide_box remoulded as in round 2, lid now hidden so
+no flat lid panel) with exactly FIG.aspirates_lymphoma slides; checks throw on userData.count, slots, slide bodies,
+frosted tabs and smears. Smear texture replaced by a smoother feathered violet/rose canvas. No microscope (frame 1's
+bench; acceptance "the microscope carries no phone" is met by having none). No cabinet or drawer (frame 8).
+
+Camera: perspective fov 42 from [-0.78, 1.47, 0.98] at [0.06, 0.84, -0.24], standing three quarter, about 25 deg down.
+Light: TXT.deckRig key az -55 el 36 (the deck's own bearing), colour 0xffcf9e, map 4096, size 1.6; a warm non casting
+spot from the doorway onto the counter. Room: TXT.interior 3.0 x 3.0 x 2.8 at z -0.15, violet vinyl floor plane over it,
+my own extruded plaster right wall (x 0.45) with a door opening z -1.25..-0.4, painted jambs and head, aluminium
+threshold, a violet steel leaf swung out against the outside wall, an unlit courtyard pane outside at x 0.79.
+Type: bottom left column, hook left 72 top 690 width 560 (fit 62..80, 3 lines), dek 24px width 540 following, all on
+the quiet plum counter; the case sits upper right, the slide box lower right.
+Film rig (plate NOT run, per coordinator): next-slide fn drops a slide into one foam cutout (hidden at t=0), logger LED
+blink, two latches swing, case lid swing 0.06, door leaf swing (mostly hidden now).
+
+Renders this round: 6.
+1. case far too close, type struck by the case edge (qa FAIL "text struck by a drawn rule"), door wall built mirrored.
+2. pulled back, key moved to the deck bearing: case reads well; qa FAIL top-loaded (bottom third dead).
+3. type to a bottom left column, slide box brought forward lower right, door wall mapping fixed: qa WARN.
+4. door leaf rehung, box lid dropped. qa WARN (bottom third warn).
+5. courtyard pane brought inside the door's view, gel pack moved. qa WARN.
+6. leaf swung out against the outside wall, courtyard repainted warm, gel pack lower right. qa WARN, fails 0,
+   warns 4 (ROOM IN FRAME verdict; worst point contrast 4.3 hook, 4.1 kicker, 4.2 counter). value_register ok
+   (mid 0.765, grey mid 0.001, near black 0.012, vivid 0.924).
+
+Still weak (next artist start here):
+- THE DOORWAY: the opening behind the lid still reads as a lavender panel, not a bright warm door to outside. The
+  courtyard pane (MeshBasic, peach gradient) does not seem to show; the lavender may be the room's right wall (x 1.5)
+  or the grade. Crop slide-09.png x 900..1520, y 0..300 and check: the pane is at x RIGHT_X+0.34, rotated -PI/2.
+  If the outside showed warm and bright, "from other institutions" would read beyond the case.
+- The egg crate pad reads as polka dots; lower amplitude or a proper pyramid foam.
+- The 34 slides read as a white comb with blue stripes; smears only faintly violet at feed size.
+- The palette is cool (teal, violet, cobalt); the only warm is meant to be the doorway.
+Self score 7.3.

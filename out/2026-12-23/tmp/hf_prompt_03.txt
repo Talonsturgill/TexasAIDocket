@@ -1,0 +1,13 @@
+Round: hard-fail repair of slide 03 of the bespoke deck dated 2026-12-23 (repo /home/user/TexasAIDocket). You are a fresh artist. This is the hardest frame (the evidence frame). The art preflight needs it at 8.0 or better with a ship verdict; it stands at 7.8 (r2). Fix the r2 critic's two fixes (coverslip edge as the violet band's cause, satin anodised bevelled detection boxes). The 38 boxes stay 11 large plus 27 small, counted in code.
+Read these files, nothing is pasted:
+- brief: runs/carousel/2026-12-23/briefs/slide-03.md
+- concepts: runs/carousel/2026-12-23/briefs/slide-03.concepts.md
+- slide (rework IN PLACE, keep its current concept and composition, which is the deck's selected version; backup in runs/carousel/2026-12-23/round4pre/): out/2026-12-23/slides/slide-03.html
+- earlier artists' notes: out/2026-12-23/work/notes-03.md
+- findings, address every fix in the latest ones: out/2026-12-23/critiques/r1-slide-03.json, r2-slide-03.json, r3-slide-03.json and flow.json (entries naming slide 3)
+- render dir: out/2026-12-23/work/render-03
+- chassis (read only): assets/js/deck/2026-12-23-bluestain-bespoke.js
+
+Keep the copy strings, figures and claim ids exactly. Keep the dusk gold accent #E0956A meaning (an intermediate-to-large lymphocyte) wherever the frame uses it now, and its coverage at least 0.2 percent where present. The panel's standing charges apply: no top-down tray or icon look, no mannequin at face scale, no box-built machine, no flat card where the eye lands. LOOK V2 value bounds (value_register) must still pass.
+Do NOT run motion_plates.py. Render, qa and value_register are as your agent file says.
+Append what you did to out/2026-12-23/work/notes-03.md under a "Round 4 hard-fail" heading, then hand back the short lines your agent file specifies. Scratch only under out/2026-12-23/tmp/ or your render dir.

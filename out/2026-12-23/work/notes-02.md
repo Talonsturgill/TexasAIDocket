@@ -94,3 +94,44 @@ ROOM IN FRAME verdict). value_register ok (median L* 65.4, grey mid 0.000, vivid
 Self score 7.9. Still weak: the fingertip is still smoother and more uniform than a real glove (no cuff, no seam);
 the blurred white frost of the background slide at top is a bright patch near the kicker; the lower third is pad and
 blurred barrel (qa top-loaded warn).
+
+## Round 3 (rebuild, fresh artist)
+
+Concept: concepts file #3, THE DROP, built new at the same path (round-2 file kept in out/2026-12-23/tmp/slide-02.r2.html
+and runs/carousel/2026-12-23/round2/). Why #3, not #1: #1 (the pinch) puts two gloved fingers at the centre of the frame,
+and the glove was the named defect in round 2 (the "violet sausage") and charge 2's open kit defect. #3 needs no person,
+reads in one second (a needle has just set one drop from a node on bare glass), and its camera and scale (extreme macro at
+needle height, about 5.6 cm from the bead) differ from frame 1 (studio microscope) and frame 3 (plan relief).
+To keep the brief's acceptance ("the smear reads violet to rose"), finished smears lie behind it out of focus: what every
+such drop becomes, so "each smear came from" is drop in front and smears behind.
+
+Camera: perspective fov 26 from bead + [0.012, 0.023, 0.05] (about 24 deg above the glass), bead aimed at screen (500, 900)
+by CH.aim. No horizon in frame (it struck the headline at render 13). Key az -150 el 34 (behind left), so the bead takes a
+rim and throws its shade and caustic toward the lens. KEY_SCALE 1.1. Studio sweep (CH.studioOpts, y -0.002) for env only.
+Slide: chassis glass_slide (smear off, frost on, frost re-skinned as ground glass), rotation.y 0.42; bead on bare glass at
+local (-0.0085, 0.0062), 9 mm past the frost, 6 mm in from the near long edge so the green glass edge crosses the lower third.
+Bead: lathe (3.4 mm across, 1.35 mm tall, meniscus foot), physical fluid rose #f0809e, transmission 0.42, attenuation
+#e0466e, clearcoat 1, a soft map of suspended violet/rose cells (blurred, under the skin). Own shade (violet, offset away
+from the key by the key's own angle) and an additive rose caustic inside it. Needle: 22 G, 25 mm, bevel cut at the tip,
+bevel cap shows the dark lumen, cool brushed steel, translucent blue hub (mostly off frame top right), a small bevel bead.
+Background: three chassis slides (frost off) carrying the round-2 macro smear texture (violet head, rose body, feathered).
+Lens: develop draws the GL frame blurred 12 px (2x), a 6 px layer in a band around the bead (extended 260 px upward so the
+smears behind read), and a sharp band of +-70 px with 120 px feather.
+Type: TOP left, hook left 72 top 178 width 900, 2 lines (fit min 70 max 100 maxLines 2); dek data-follow 24 width 720,
+3 lines. Seats: furniture a 0.6/0.5, hook+dek a 0.52 fade 200, dek a 0.3. Type sits over the far, soft pad and smears.
+Film rig: bead-trembles (fn, meniscus flex), caustic-shimmers (fn, opacity and size with the bead), bevel-bead (pulse),
+glint-travels (fn). Motion plate NOT run (showrunner runs it).
+Checks: FIG must be {} (throws); slide spans >= 0.70 of frame width (throws). No copy string changed. FIG stays {}.
+
+Renders this round: 6 counted (attempts 13 to 16, 18, 19; 17 was a JS redeclare error, not counted).
+13. 9 cm camera: bead small and opaque violet, horizon line struck the headline (qa FAIL strikethrough, contrast 3.0).
+14. 5.6 cm camera, 24 deg: horizon gone, bead a hero, but the glass invisible and bg frost a white card. qa warn contrast.
+15. bead moved toward the near edge (green glass edge now crosses lower third), bg frost off, seats raised. qa clean.
+16. bead rose not violet, caustic softened (was a pink LED ring), smears behind brought into the mid-blur band.
+18. needle bevel was at the hub end (rotation sign): fixed, lumen cap, cells in the bead (read as sprinkles).
+19. cells blurred under the skin, plain fluid for the bevel bead.
+Gates at the last render: qa WARN, fails 0, warns 1 (ROOM IN FRAME verdict). value_register ok (median L* 64.4, grey mid
+0.005, vivid 0.730, near black 0.000).
+Self score 7.6. Still weak: the glass reads mostly by its near green edge, the top surface carries no reflection, so the
+bead can look as if it sits on the pad; the bead is close to a gel dome (no refracted grid seen through it); the bottom
+fifth is quiet pad under the footer; the needle's blurred upper half shows banded streaks.

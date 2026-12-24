@@ -14,7 +14,7 @@
       "file": "slide-04.html",
       "png": "slide-04.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -45,10 +45,10 @@
         {
           "text": "A pathologist counts a few hundred.",
           "x": 80,
-          "y": 500,
-          "w": 450,
-          "h": 234,
-          "font_px": 79.5,
+          "y": 740,
+          "w": 520,
+          "h": 257,
+          "font_px": 87.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,21 +57,21 @@
           "lines": [
             [
               80,
-              489,
-              434,
-              98
+              728,
+              478,
+              108
             ],
             [
               80,
-              567,
-              399,
-              98
+              814,
+              439,
+              108
             ],
             [
               80,
-              645,
-              301,
-              98
+              900,
+              331,
+              108
             ]
           ],
           "anc": []
@@ -79,9 +79,9 @@
         {
           "text": "In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI system could read images holding thousands of cells.",
           "x": 82,
-          "y": 756,
-          "w": 430,
-          "h": 218,
+          "y": 1019,
+          "w": 520,
+          "h": 182,
           "font_px": 26,
           "weight": "600",
           "family": "Manrope",
@@ -91,37 +91,31 @@
           "lines": [
             [
               82,
-              756,
-              395,
+              1019,
+              452,
               36
             ],
             [
               82,
-              792,
-              407,
+              1056,
+              469,
               36
             ],
             [
               82,
-              829,
-              275,
+              1092,
+              495,
               36
             ],
             [
               82,
-              865,
-              396,
+              1128,
+              447,
               36
             ],
             [
               82,
-              901,
-              385,
-              36
-            ],
-            [
-              82,
-              938,
+              1165,
               332,
               36
             ]
@@ -202,9 +196,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 22835,
+      "render_ms": 12441,
       "ok": true,
-      "load_ms": 128,
+      "load_ms": 179,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +210,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 127.5,
-          "variance": 4617.3
+          "mean": 140.7,
+          "variance": 2421
         }
       ],
       "breather": false,

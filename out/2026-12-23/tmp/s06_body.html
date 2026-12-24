@@ -1,0 +1,203 @@
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the plan, in metres ---- */
+const PITCH = 0.0085;           /* one slot per aspirate, the same pitch in both racks */
+const END = 0.011;              /* from an end plate to the first slot */
+const FOOT = 0.004;             /* the rack's feet lift the slides off the dish floor */
+const RW = 0.0145;              /* half the rack's width: the rails sit just outside the slide's 25 mm */
+const RACK_Z = 0.031;           /* the two racks' centres either side of the dish's axis */
+const WALL_H = 0.046, STAIN_H = 0.013;
+const TOPY = 0.9;               /* the bench top */
+const KEY = { az: -104, el: 34 };   /* the key from the left, a little in front, so every slide's frosted top lights and the racks cast to the right */
+const CAM = { az: -52, el: 31, dist: 1.22, fov: 21 };   /* a long lens at a raking three quarter, never plan */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const N_NO = FIG.aspirates_non_lymphoma, N_YES = FIG.aspirates_lymphoma;
+  if (!Number.isInteger(N_NO) || !Number.isInteger(N_YES) || N_NO <= 0 || N_YES <= 0) throw new Error('FIG counts are not positive integers');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The study set", counter: "06 / 09", src: "c11", fit: { min: 62, max: 76, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: CAM.fov, near: 0.02, far: 30, fog: 0.0001 });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 3, d: 3 }), { h: 2.6, radius: 0.6 }));
+
+  /* ---- materials ---- */
+  const brushTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const r = CH.rng(331); g.fillStyle = '#d9dfe9'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const y = r() * h; g.strokeStyle = (r() < 0.5 ? 'rgba(150,160,185,' : 'rgba(255,255,255,') + (0.05 + r() * 0.08) + ')'; g.lineWidth = 0.5 + r(); g.beginPath(); g.moveTo(r() * w, y); g.lineTo(r() * w + 60, y); g.stroke(); }
+  }, [2, 2]);
+  const steel = new THREE.MeshStandardMaterial({ name: 'brushed-stainless-steel', color: 0xffffff, map: brushTex, metalness: 1, roughness: 0.26 });
+  const dishSteel = new THREE.MeshStandardMaterial({ name: 'cast-stainless-dish', color: 0xe4e8f2, metalness: 1, roughness: 0.2 });
+  const stain = new THREE.MeshPhysicalMaterial({ name: 'violet-stain-liquid', color: 0x4a2196, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, metalness: 0, transparent: true, opacity: 0.93 });
+  stain.userData.txSurface = false;
+  const resinTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(907); g.fillStyle = '#2b37a0'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60000; i++) { const x = r() * w, y = r() * h; g.fillStyle = r() < 0.6 ? 'rgba(14,26,92,0.12)' : 'rgba(150,175,255,0.09)'; g.fillRect(x, y, 1 + r(), 1 + r()); }
+  }, [10, 10]);
+  const resin = new THREE.MeshPhysicalMaterial({ name: 'epoxy-resin-bench', color: 0xffffff, map: resinTex, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.14, metalness: 0 });
+  resin.userData.txSurface = false;
+  const frostMat = new THREE.MeshStandardMaterial({ name: 'bs-frost-ground-glass', color: 0xd9d4f0, roughness: 0.95, metalness: 0 });
+  frostMat.userData.txSurface = 'glass';
+  const edgeMat = new THREE.MeshPhysicalMaterial({ name: 'slide-polished-edge', color: 0xf2fbff, emissive: 0xa9cdf0, emissiveIntensity: 0.45, roughness: 0.04, clearcoat: 1, metalness: 0 });
+  edgeMat.userData.txSurface = false;
+
+  /* ---- shapes ---- */
+  const rrPath = (p, x0, y0, w, h, r) => {
+    p.moveTo(x0 + r, y0); p.lineTo(x0 + w - r, y0); p.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r); p.lineTo(x0 + w, y0 + h - r);
+    p.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h); p.lineTo(x0 + r, y0 + h); p.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+    p.lineTo(x0, y0 + r); p.quadraticCurveTo(x0, y0, x0 + r, y0); return p;
+  };
+  const ext = (shape, depth, bevel) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: !!bevel, bevelThickness: bevel || 0, bevelSize: bevel || 0, bevelSegments: 2, curveSegments: 12 });
+
+  /* ---- ONE STAINING RACK: n slots, n slides standing frosted end up, start plate at local x = 0, running to +x ---- */
+  const rack = (n, seed) => {
+    const g = new THREE.Group(), L = 2 * END + n * PITCH, slides = [];
+    const PH = 0.088;
+    /* the two end plates, stainless with a window, rounded corners */
+    const plateShape = rrPath(new THREE.Shape(), -RW - 0.003, 0, 2 * RW + 0.006, PH, 0.005);
+    plateShape.holes.push(rrPath(new THREE.Path(), -RW + 0.004, 0.016, 2 * RW - 0.008, 0.05, 0.004));
+    [0, L].forEach((x) => { const geo = ext(plateShape, 0.0016, 0.0003); geo.rotateY(Math.PI / 2); const m = new THREE.Mesh(geo, steel); m.position.x = x - 0.0008; g.add(m); });
+    /* four rails, each with a tine between every pair of slots */
+    const railGeo = new THREE.CylinderGeometry(0.0017, 0.0017, L, 14); railGeo.rotateZ(Math.PI / 2);
+    const tineGeo = new THREE.CylinderGeometry(0.0007, 0.0007, 0.0042, 8); tineGeo.rotateX(Math.PI / 2);
+    [[RW, 0.011], [-RW, 0.011], [RW, 0.062], [-RW, 0.062]].forEach(([z, y]) => {
+      const rail = new THREE.Mesh(railGeo, steel); rail.position.set(L / 2, y, z); g.add(rail);
+      for (let k = 0; k <= n; k++) { const t = new THREE.Mesh(tineGeo, steel); t.position.set(END + k * PITCH, y, z - Math.sign(z) * 0.0021); t.userData.txBevel = false; g.add(t); }
+    });
+    /* feet */
+    [0, L].forEach((x) => [RW, -RW].forEach((z) => { const f = TXT.roundedBox(0.006, FOOT, 0.006, 0.0015, steel); f.position.set(x, FOOT / 2, z); g.add(f); }));
+    /* the slides: the chassis glass_slide stood on its end, frosted end up, its smear facing the start plate */
+    const r = CH.rng(seed);
+    for (let i = 0; i < n; i++) {
+      const sl = K.make('glass_slide', { seed: seed + i * 7, stain: 2.6 + r() * 0.8 });
+      sl.traverse((m) => {
+        if (!m.isMesh || !m.material) return;
+        if (m.material.name === 'bs-frost') { m.material = frostMat; m.scale.y = 2.5; }
+        if (m.name === 'bs-smear') { const o = m.material; m.material = new THREE.MeshPhysicalMaterial({ map: o.map, transparent: true, depthWrite: false, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, metalness: 0, side: THREE.DoubleSide }); m.material.userData.txSurface = false; m.position.y += 0.00008; }
+      });
+      [0.01245, -0.01245].forEach((z) => { const e = new THREE.Mesh(new THREE.BoxGeometry(0.0735, 0.0006, 0.00035), edgeMat); e.position.set(0, 0.0005, z); e.userData.txBevel = false; sl.add(e); });
+      const inner = new THREE.Group(); inner.rotation.z = -Math.PI / 2; inner.add(sl);   /* long axis up, frosted end at the top */
+      const pivot = new THREE.Group(); pivot.rotation.y = Math.PI + (r() - 0.5) * 0.03; pivot.add(inner);   /* smear toward -x, the camera's side */
+      pivot.position.set(END + (i + 0.5) * PITCH, FOOT + 0.0376, (r() - 0.5) * 0.0008);
+      pivot.userData.isSample = true; g.add(pivot); slides.push(sl);
+    }
+    /* the wire bail handle hinged on the start plate */
+    const hPts = [[0, 0, -RW - 0.004], [0, 0.03, -RW - 0.004], [0, 0.052, -RW + 0.004], [0, 0.056, 0], [0, 0.052, RW - 0.004], [0, 0.03, RW + 0.004], [0, 0, RW + 0.004]].map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+    const handle = new THREE.Group(); handle.position.set(-0.002, PH - 0.006, 0); handle.rotation.z = 0.55;
+    handle.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hPts), 48, 0.0016, 10, false), steel));
+    [-1, 1].forEach((s) => { const k = new THREE.Mesh(new THREE.SphereGeometry(0.0026, 14, 10), steel); k.position.set(0, 0, s * (RW + 0.004)); handle.add(k); });
+    g.add(handle);
+    g.userData = { L, slides, handle, count: slides.length };
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    return g;
+  };
+
+  const front = rack(N_NO, 101);    /* the short rack, nearer the camera */
+  const back = rack(N_YES, 501);    /* the long rack, behind it */
+  /* THE CHECK: the drawing and the figures agree, slide for slide, and the two lengths keep one pitch */
+  if (front.userData.count !== N_NO) throw new Error('front rack drew ' + front.userData.count + ' slides for FIG.aspirates_non_lymphoma ' + N_NO);
+  if (back.userData.count !== N_YES) throw new Error('back rack drew ' + back.userData.count + ' slides for FIG.aspirates_lymphoma ' + N_YES);
+  if (Math.abs((back.userData.L - 2 * END) / (front.userData.L - 2 * END) - N_YES / N_NO) > 1e-9) throw new Error('the two rack lengths are not in the ratio of the two counts');
+
+  /* ---- THE DISH: one stainless staining dish holding both racks, a rolled rim, violet stain a finger deep ---- */
+  const X0 = -0.024, X1 = back.userData.L + 0.024, ZH = RACK_Z + RW + 0.012, CR = 0.014, WT = 0.0013;
+  const dish = new THREE.Group();
+  const outer = rrPath(new THREE.Shape(), X0, -ZH, X1 - X0, 2 * ZH, CR);
+  const floorGeo = ext(outer, 0.0015, 0.0004); floorGeo.rotateX(Math.PI / 2); floorGeo.translate(0, 0.0015, 0);
+  dish.add(new THREE.Mesh(floorGeo, dishSteel));
+  const wallShape = rrPath(new THREE.Shape(), X0, -ZH, X1 - X0, 2 * ZH, CR);
+  wallShape.holes.push(rrPath(new THREE.Path(), X0 + WT, -ZH + WT, X1 - X0 - 2 * WT, 2 * ZH - 2 * WT, CR - WT));
+  const wallGeo = ext(wallShape, WALL_H, 0); wallGeo.rotateX(-Math.PI / 2);
+  { const wm = new THREE.Mesh(wallGeo, dishSteel); dish.add(wm); }
+  { const rimPts = rrPath(new THREE.Path(), X0, -ZH, X1 - X0, 2 * ZH, CR).getSpacedPoints(400).map((p) => new THREE.Vector3(p.x, WALL_H, -p.y));
+    const rim = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rimPts, true), 600, 0.0026, 12, true), dishSteel); dish.add(rim); }
+  const stainShape = rrPath(new THREE.Shape(), X0 + WT, -ZH + WT, X1 - X0 - 2 * WT, 2 * ZH - 2 * WT, CR - WT);
+  const stainGeo = ext(stainShape, STAIN_H - 0.0015, 0); stainGeo.rotateX(-Math.PI / 2); stainGeo.translate(0, 0.0015, 0);
+  const stainM = new THREE.Mesh(stainGeo, stain); stainM.castShadow = false; dish.add(stainM);
+  front.position.set(0, 0.0015, RACK_Z); back.position.set(0, 0.0015, -RACK_Z);
+  dish.add(front); dish.add(back);
+  /* a ripple where the last slide of the short rack went back into the stain */
+  const ripMat = new THREE.MeshStandardMaterial({ name: 'stain-ripple', color: 0x8a6ad8, emissive: 0x6d4cc8, emissiveIntensity: 0.4, roughness: 0.05, transparent: true, opacity: 0.55 });
+  ripMat.userData.txSurface = false;
+  const ripple = new THREE.Mesh(new THREE.TorusGeometry(0.012, 0.0007, 8, 64), ripMat);
+  ripple.rotation.x = Math.PI / 2; ripple.position.set(front.userData.L + 0.03, STAIN_H + 0.0003, RACK_Z); ripple.castShadow = false; dish.add(ripple);
+  dish.traverse((m) => { if (m.isMesh && m !== stainM && m !== ripple) { m.castShadow = true; m.receiveShadow = true; } });
+  const DISH_C = new THREE.Vector3((X0 + X1) / 2, 0, 0);
+  dish.position.set(-DISH_C.x, TOPY, 0);
+  TXT.add(R, dish);
+  stainM.castShadow = false; ripple.castShadow = false;
+
+  /* the bench: cobalt epoxy resin, deep, rounded */
+  const bench = TXT.roundedBox(4, 0.04, 4, 0.018, resin);
+  bench.position.set(0, TOPY - 0.02, -1.2); bench.receiveShadow = true; TXT.add(R, bench);
+
+  /* ---- THE CAMERA: a long lens at a raking three quarter, the dish's centre placed low and right of centre ---- */
+  const a = CAM.az * Math.PI / 180, e = CAM.el * Math.PI / 180;
+  const look = [0, TOPY + 0.03, 0];
+  const from = [look[0] + Math.sin(a) * Math.cos(e) * CAM.dist, look[1] + Math.sin(e) * CAM.dist, look[2] + Math.cos(a) * Math.cos(e) * CAM.dist];
+  CH.aim(THREE, R, TXT, from, look, 600, 930, CAM.fov);
+
+  TXT.deckRig(R, CH.rigSpec(W, 0.8, 4096), Object.assign(CH.rigOpts([0, TOPY, 0], { distance: 5, shadowFar: 12, normalBias: 0.0008 }), { light: KEY }));
+  CH.unacne(R, 0.0008);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.intensity *= 1.35; else if (l.isHemisphereLight) l.intensity *= 0.8; });
+  /* the key's pool on the bench, so the cobalt falls off softly toward the edges */
+  { const ka = KEY.az * Math.PI / 180, ke = KEY.el * Math.PI / 180, d = 6;
+    const kd = new THREE.Vector3(Math.sin(ka) * Math.cos(ke), Math.sin(ke), Math.cos(ka) * Math.cos(ke));
+    const mid = new THREE.Vector3(0, TOPY, 0);
+    const sp = new THREE.SpotLight(0xf4f6ff, 2.4, 0, Math.atan(0.45 / d), 1.0, 0);
+    sp.position.copy(mid).addScaledVector(kd, d); sp.target.position.copy(mid);
+    sp.castShadow = true; sp.shadow.mapSize.set(4096, 4096); sp.shadow.bias = -0.0002; sp.shadow.normalBias = 0.0006; sp.shadow.camera.near = 4.5; sp.shadow.camera.far = 8; sp.shadow.radius = 2;
+    R.scene.add(sp); R.scene.add(sp.target); }
+
+  /* ---- THE ACTING ---- */
+  /* a count runs down both racks at one speed, one smear lit after another, so the lymphoma rack takes three times as long */
+  const glowOf = (sl) => { let m = null; sl.traverse((o) => { if (o.name === 'bs-smear') m = o; }); return m; };
+  const scan = (rk, name) => {
+    const list = rk.userData.slides.map(glowOf);
+    if (list.some((m) => !m)) throw new Error('a slide has no smear to light');
+    list.forEach((m) => { m.material = m.material.clone(); m.material.emissive = new THREE.Color(0xffffff); m.material.emissiveMap = m.material.map; m.material.emissiveIntensity = 0; });
+    const holder = new THREE.Object3D(); holder.name = name; rk.add(holder);
+    TXT.act(R, holder, 'fn', { name, fn: (t) => {
+      const ramp = Math.min(1, t / 0.5), step = 0.24, head = (t - 0.5) / step;
+      list.forEach((m, i) => { const d = head - i; m.material.emissiveIntensity = ramp * (d >= 0 ? 1.5 * Math.exp(-d * 0.35) : 0); });
+    } });
+  };
+  scan(front, 'count-no-lymphoma'); scan(back, 'count-lymphoma');
+  /* both wire bails rock on their hinges, the long rack's a beat behind */
+  TXT.act(R, front.userData.handle, 'swing', { name: 'bail-short', axis: 'z', amp: 0.22, period: 3.8 });
+  TXT.act(R, back.userData.handle, 'swing', { name: 'bail-long', axis: 'z', amp: 0.18, period: 4.6 });
+  /* the ripple spreads and fades in the stain */
+  TXT.act(R, ripple, 'fn', { name: 'stain-ripple', fn: (t, obj) => { const p = (t % 2.4) / 2.4; const s = 1 + 2.2 * p; obj.scale.set(s, s, s); obj.material.opacity = 0.55 * (1 - p); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the pills above each rack's far end plate, read from the racks themselves */
+  dish.updateMatrixWorld(true);
+  const endOf = (rk) => { const v = new THREE.Vector3(rk.userData.L, 0.094, 0); rk.localToWorld(v); return [v.x, v.y, v.z]; };
+  const pin = (id, p, dy) => { const q = CH.project(THREE, R, p), el = document.getElementById(id);
+    el.style.left = Math.round(q[0] - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(q[1] - el.offsetHeight + dy) + 'px'; return q; };
+  pin('l-no', endOf(front), -10);
+  pin('l-yes', endOf(back), -10);
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.4, fade: 70 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 140 });
+    CH.seat(cx, { sel: '#l-no', a: 0.2, fade: 40 });
+    CH.seat(cx, { sel: '#l-yes', a: 0.2, fade: 40 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.22, height: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

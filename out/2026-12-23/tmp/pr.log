@@ -1,0 +1,31 @@
+      (this storyboard declares no value arc this gate can read, so the deck's register was compared against nothing. SLIDE_DOSSIER_SPEC.md gives the form)
+  ok    nothing a reader needs is exempt from the gates
+  ok    no published text has a plate through it
+  ok    every slide number in published copy resolves
+  ok    the render report holds a record of every frame on disk
+  ok    every frame was rendered after its last edit
+  NOT READY  the three-frame art review matches the current compositions
+      - art preflight needs an accepted visual review; repair the named frames
+      - the review must cover the selected cover, evidence frame and close in order
+  NOT READY  every bespoke brief carries the copy its frame sets now
+      - briefs/slide-06.md: the brief's dek is not the frame's dek in copy.json (first difference 'The images were taken with 2 smartphones.'). Rewrite the brief's copy lines from copy.json before any critic reads it
+  ok    a bespoke deck's accent carries one meaning, in every brief
+  ok    machine QA measured the frames that are here now
+  ok    every line clears the rubric's 4.5 contrast floor
+  ok    every dossier describes the frame the run made
+  NOT READY  every ground a dossier calls worked is worked
+      - slide-02.png: quietest ground patch measures 1.59 residual against a 4.0 floor. A gradient is a promise of light, not of material
+  ok    every figure the plan placed is inside its own frame
+  ok    every bleed a dossier declares is one the frame draws
+  ok    every published address traces to a claim
+  ok    every claim's text says no more than its quote, and every acronym a surface explains is explained by a quote
+  ok    every frame that stands somewhere shows it: its sky, its room, or the inside of something built
+  ok    every universal on every published surface, the web edition included, names its set
+  ok    the deck comes out within one Munsell step (10 L*) of its own planned value arc
+  ok    no close and no two frames rest on a story a deck told in the last thirty days
+  ok    the generic 'drawn to illustrate' disclosure is printed once a deck, not on every dek
+
+panel_ready: 4 thing(s) a judge should never have to find.
+  The panel is a CHECK on a deck you already believe is finished. Fix these and
+  run this again. Every one of them was found by a scorer on 2026-08-26 and every
+  one of them is a measurement, not a matter of taste.

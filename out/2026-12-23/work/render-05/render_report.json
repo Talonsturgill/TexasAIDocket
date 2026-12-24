@@ -44,9 +44,9 @@
         },
         {
           "text": "The team annotated 25,761 cells.",
-          "x": 604,
-          "y": 178,
-          "w": 396,
+          "x": 596,
+          "y": 176,
+          "w": 404,
           "h": 228,
           "font_px": 77.5,
           "weight": "700",
@@ -56,20 +56,20 @@
           "overlap_ok": false,
           "lines": [
             [
-              604,
-              167,
+              596,
+              165,
               300,
               96
             ],
             [
-              604,
-              243,
+              596,
+              241,
               323,
               96
             ],
             [
-              604,
-              319,
+              596,
+              317,
               393,
               96
             ]
@@ -78,9 +78,9 @@
         },
         {
           "text": "They sat across 680 images. One sheet in this stack stands for one annotated cell.",
-          "x": 606,
-          "y": 432,
-          "w": 394,
+          "x": 598,
+          "y": 430,
+          "w": 396,
           "h": 109,
           "font_px": 26,
           "weight": "600",
@@ -90,20 +90,20 @@
           "overlap_ok": false,
           "lines": [
             [
-              606,
-              432,
+              598,
+              430,
               350,
               36
             ],
             [
-              606,
-              468,
+              598,
+              466,
               373,
               36
             ],
             [
-              606,
-              505,
+              598,
+              503,
               279,
               36
             ]
@@ -184,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 41455,
+      "render_ms": 37660,
       "ok": true,
-      "load_ms": 130,
+      "load_ms": 693,
       "canvases": [
         {
           "x": 0,
@@ -198,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 179.4,
-          "variance": 2813.6
+          "mean": 152.5,
+          "variance": 3129.9
         }
       ],
       "breather": false,

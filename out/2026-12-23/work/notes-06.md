@@ -98,3 +98,54 @@ grey mid 0.000, vivid 0.941, near black 0.011).
 - Glass thickness only reads in a crop; at 1080 the slides read as glass tiles with violet smears, the lifted one helps.
 - Bench front edge is a set of horizontal bands behind the footer.
 Self score 7.5.
+
+## Round 3 (rebuild, concept 2, fresh artist, 2026-12-24)
+Findings addressed: r2-slide-06 (top-down chart read, flat bench stripe, sticker slides), flow must_fix 0 (no gold anywhere),
+layout_check silhouette (largest piece 0.38 of the subject at thumb scale, under 0.50).
+
+### The picture
+Two stainless slide staining racks stand side by side in one stainless staining dish with a finger of violet stain, on a
+cobalt epoxy resin bench. Both racks start at the dish's left end. Front rack: FIG.aspirates_non_lymphoma slides; back rack:
+FIG.aspirates_lymphoma; one slot per aspirate at one pitch (8.5 mm), so the counts read as two lengths of standing glass. Each
+slide is the chassis `glass_slide` stood on end (frosted end up, lilac ground glass, smear facing the camera side, two
+polished edge strips). Racks built in the slide: windowed end plates, four rails with a tine between every slot, feet, a
+wire bail handle on the start plate. Dish: rounded-rect floor, walls, rolled rim tube, stain slab, a ripple ring.
+Pills: "Lymphoma" above the long rack's far end plate, "No lymphoma" on the dish's front wall under the short rack
+(at the short rack's far end the rail struck the pill, qa FAIL on render 1).
+
+### Camera and light
+Perspective long lens fov 21, az -44, el 38, dist 1.2, dish centre aimed at screen (610, 905). Key deckRig az -104 el 34
+x1.35, hemisphere x0.8, a shadowing spot pool on the key's bearing. Steel tinted cool (0xa6bbf2 dish with brush map,
+metalness 0.88, envMapIntensity 0.75; racks 0xbccaf0 envMapIntensity 0.45): the studio env reflected peach in render 1 to 3,
+which read as gold.
+
+### Type
+Hook top left (left 80, top 168, width 600, fit 62 to 76, three lines), dek follows at 24 px gap, over the open bench above
+the start line. Seats: hook+dek a 0.30 fade 140, furniture a 0.40, pills a 0.20, footWash a 0.22 (lighter seats keep the
+silhouette ground clean).
+
+### Checks in code
+counts === FIG (throws), length ratio === 34/11 (throws), FIG positive integers.
+
+### Acting (not plated, per showrunner)
+count-no-lymphoma / count-lymphoma smear glow scan (fn), bail-short and bail-long swings (axis z), stain-ripple (fn).
+
+### Silhouette measure
+out/2026-12-23/tmp/sil06.py reproduces layout_check's silhouette on rect [0,54,1080,1242]: round 2 frame 0.38;
+this frame cover 0.489, largest piece 0.95, 1 piece, detail 0.35.
+
+### Renders
+1 first build: steel read tan/gold, qa FAIL (rail through "No lymphoma" pill). 2 cooler steel, el 38, pill on front wall,
+qa pass; bench speckle blotchy. 3 finer speckle, mirror steel: outer wall still peach. 4 envMapIntensity down: lilac,
+plastic-ish. 5 brushed map on dish, more metal: reads as brushed steel. qa WARN fails 0 warns 1 (ROOM IN FRAME verdict),
+value_register ok (median L* 38.0, grey mid 0.013, vivid 0.829, near black 0).
+
+### Copy
+No string changed this round (kicker "The study set" and the shortened dek from round 2 stand).
+
+### Still weak
+- The short front rack overlaps the first third of the long rack, so at thumb the two runs touch; the long rack's far half
+  reads clean.
+- Smears read as pink feathers between slides, not strong violet films; frosted tops dominate.
+- The dish is a large plain steel wall across the lower frame; a critic may call it a tray.
+Self score 7.8.

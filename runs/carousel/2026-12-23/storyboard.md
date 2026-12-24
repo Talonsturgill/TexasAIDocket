@@ -265,12 +265,14 @@ primary_image:
   subject: Two kraft slide folders on a cobalt bench, 11 and 34 glass slides at one pitch from one start line, so the counts read as two lengths
   rect:
   - 0
-  - 54
+  - 0
   - 1080
-  - 1242
+  - 1350
   bleeds:
   - left
   - right
+  - top
+  - bottom
 accent: none
 claims: [c11]
 type:

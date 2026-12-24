@@ -45,10 +45,10 @@
         {
           "text": "Each smear came from a dog's lymph node.",
           "x": 72,
-          "y": 770,
-          "w": 640,
-          "h": 251,
-          "font_px": 85.5,
+          "y": 178,
+          "w": 900,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,21 +57,15 @@
           "lines": [
             [
               72,
-              758,
-              612,
-              106
+              166,
+              856,
+              112
             ],
             [
               72,
-              842,
-              425,
-              106
-            ],
-            [
-              72,
-              926,
-              433,
-              106
+              256,
+              730,
+              112
             ]
           ],
           "anc": []
@@ -79,9 +73,9 @@
         {
           "text": "The slides hold aspirates from the peripheral lymph nodes of dogs. Cytologic interpretation confirmed each diagnosis.",
           "x": 74,
-          "y": 1047,
-          "w": 600,
-          "h": 171,
+          "y": 381,
+          "w": 720,
+          "h": 128,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -91,26 +85,20 @@
           "lines": [
             [
               74,
-              1047,
-              497,
+              381,
+              655,
               42
             ],
             [
               74,
-              1090,
-              471,
+              424,
+              679,
               42
             ],
             [
               74,
-              1133,
-              596,
-              42
-            ],
-            [
-              74,
-              1176,
-              151,
+              467,
+              388,
               42
             ]
           ],
@@ -190,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 15678,
+      "render_ms": 31476,
       "ok": true,
-      "load_ms": 276,
+      "load_ms": 155,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 157.3,
-          "variance": 1812.1
+          "mean": 160,
+          "variance": 1705.5
         }
       ],
       "breather": false,

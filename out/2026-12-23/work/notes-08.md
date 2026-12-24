@@ -99,3 +99,31 @@ Self score 7.0. Still weak, for the next hand:
   soft; a real depth pass would be more honest optically.
 - The pale lilac wash top left is the foot of the sweep wall seen past the bank (kicker contrast once warned 3.7 to 3.9).
 - Motion plate unmeasured (not run this round by order); actors are open-drawer-ease (fn) and bail-swing (swing).
+
+## Round 3 rework (fresh artist, against r2-slide-08.json, 6.8)
+Findings fixed: (1) the open drawer's bed read as a flat white card printed with smears; (2) the shut drawers gave no sign
+they hold other kinds. Flow.json names frame 8 only to approve its place after 7; nothing to fix there.
+Changes, all in out/2026-12-23/slides/slide-08.html (concept, camera, type, copy, FIG {} and claim ids c6 c9 unchanged; no
+copy string changed, nothing to sync to copy.json):
+- New `tray(dg, rows, pick, flip)`: steel tray (now `brushed-steel-tray`, metalness 0.55), a navy ribbed liner
+  (`navy-plastic-liner` 0x2c2f86, InstancedMesh ribs 1.1 mm at a 6.8 mm slot pitch), a steel divider strip standing proud in
+  front of each row, and chassis glass_slides CLONED from six K.make prototypes (clones share glass, frost and smear texture,
+  so about 300 slides cost six textures) standing on their long edge, Euler 'YXZ' (-PI/2, PI/2), smear face toward the
+  camera side, frosted end to the front. ROWS 5, slides per row from the tray width; count illustrative, code throws if the
+  open tray holds fewer than 60. Smear stain 3.6 (denser), frost taken to lilac 0xb9b3e6 so it does not blow out.
+- Other kinds: blank cards in six tints (cream, mint, pink, sky, lilac, pale lime; no gold) on every shut drawer, open
+  drawer's card cream. Three drawers ajar 4.5 to 5 cm in shade (unit 0 rows 2 and 10, unit 1 row 4), one row of slides
+  each, their glass, frost and smear retinted teal, lime, blue, cyan (a warm pink tint was dropped: it read salmon, near
+  the accent). Count check now: one open, three ajar, the rest shut.
+- Light: carcass enamel deeper (0x3a2a9e); pool narrowed (radius 0.3, i 1.25, 0xfff6ee); directional key x0.78 so the
+  bank sits a little lower than the open drawer.
+Renders (attempts 17 to 22 in the render dir): 17 slides on edge on a pale liner, read white; 18 denser smear, frost
+dimmed, still pale; 19 navy liner and 6.8 mm pitch, smears read violet in rows; 20 card tints saturated, ajar slides flipped
+(only white top edges showed); 21 tinted glass and frost on the ajar slides, crack now shows colour (pink read salmon);
+22 pink swapped for lime. Final gates: qa pass WARN fails=0 warns=1 (ROOM IN FRAME verdict only); value_register ok
+(mid 0.625, grey mid 0.096, vivid 0.666, near black 0).
+Self score 7.6. Still weak: the bank is still one saturated violet enamel and leans toy at 432 px; at 432 the tray's
+slides read as white ribbing more than as stained glass (smears show at full size); the ajar drawers' colour is a sliver
+a stranger may miss; the shadow of the open tray on the drawers below is faint. Actors unchanged (open-drawer-ease fn,
+bail-swing swing); motion plate not run (showrunner's order). Round-2 file kept at out/2026-12-23/tmp/slide-08.r2.html
+and runs/carousel/2026-12-23/round2/slide-08.html.

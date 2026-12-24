@@ -59,3 +59,40 @@ Renders: 3 (r1 drape + floor + camera; r2 camera back to 6.5, slide lean; r3 sli
 Final gates: qa WARN 0 fails 1 warn (ROOM IN FRAME verdict note), value_register ok (grey mid 0.017, vivid 0.392, near black 0.008).
 Self score 8.0. Still weak: the front floor is a cool pale blue band with little detail; the slide is small (true scale) at
 1080; the kit person's hair curtain still reads heavy; the pile is a striped column at 432 px.
+
+## Round 3 (rebuild, fresh artist, concept 2: the labelling desk at night's end)
+
+Why: the showrunner ordered concept 2. Rebuilt it so FIG.cells_annotated still drives the drawn quantity (the dek's
+"One sheet in this stack stands for one annotated cell" stays true), and dropped the kit person entirely, which retires
+the r2 hair and flat-lit-shirt findings and standing charge 2. Scale now comes from an office chair and a desk.
+Departure from the brief's acceptance: no person in frame (the desk and chair give the scale). Showrunner please note.
+
+Picture: raking three quarter from high on the sitter's side (perspective fov 27, cam [2.5, 3.35, 6.0], CH.aim puts the
+stack's middle at (296, 690)). Explainer studio (TXT.studio, CH.studioOpts + w16 d10 h7 r1.6) with a saturated
+periwinkle lab vinyl floor (canvas texture, flecks, 0.6 m seams, 'vinyl-floor', surface plastic) and a violet hemisphere
+fill. Key TXT.deckRig az -70 el 17, a low first-morning light raking across the desk.
+- Stack: kit ream_pile of FIG.cells_annotated - 1 sheets on the floor at [-0.78, 0.12], plus the last sheet lying flat on
+  the torn top (printed one stained cell in a violet box, no gold) with a chassis glass_slide across it. Checks kept:
+  pile sheets == FIG-1, reams*500+loose, height == 0.1 mm a sheet, pile + last == FIG.cells_annotated, stack >= 3 desk
+  heights, stack spans >= 0.5 of frame height (after snapshot).
+- Desk: kit desk (wood 0x8a5a36) at [0.36, -0.68] yaw -0.62. On it a kit monitor 27 in whose screen is replaced with a
+  CH.cellField image (16 cells, 5 large), boxes drawn per step: gold boxes only on the large lymphocytes, violet on small,
+  a dashed box on the next cell. Chassis slide_box (25 slides), a lathed glazed mug with cold coffee.
+- Chair: kit office_chair mesh, rolled back off the desk toward the stack at [-0.28, -0.34], yaw 1.0.
+Type: unchanged place (top right column over the sweep), hook left 596 top 176 w 404 (3 lines), dek follows w 396.
+Seat a 0.55 fade 250; furniture seats a 0.64. No display string changed; FIG and c10 unchanged.
+Acts: chair swing (y, amp 0.32, period 3.6), monitor 'annotating' fn (boxes go on cell by cell every 0.7 s, slight
+flicker), top-sheet-draft fn (front corner lifts), slide-glint fn. Motion plate not run (showrunner runs plates).
+
+Renders (5):
+1. high camera: tower leaned hard, desk + chair cropped, monitor boxes invisible, vivid 0.145 (value_register refused),
+   qa fail: site line struck by a drawn edge.
+2. floor to saturated periwinkle, camera lower and back, bigger cells and thicker boxes: gates pass, tower top in the kicker.
+3. aim lower, desk moved, chair in front: chair blocked the desk.
+4. desk turned into depth: chair still in front of the desk.
+5. chair moved beside the stack (reads as scale, stack about 2.5 chairs) and turned three quarters. Final.
+Final gates: qa WARN 0 fails 2 warns (ROOM IN FRAME verdict note; worst-point contrast 4.5 on hook, box mean 5.5),
+value_register ok (grey mid 0.066, vivid 0.359, near black 0.035).
+Self score 7.5. Weak: the stack is still a striped column at 432 px and its top (printed sheet, slide) does not read
+from this height; the chair faces the camera rather than away; the desk's right end runs off the frame edge; the
+perspective leans the stack slightly.
