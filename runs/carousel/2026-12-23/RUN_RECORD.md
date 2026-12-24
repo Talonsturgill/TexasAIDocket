@@ -56,3 +56,14 @@
 ## CI shipped_check on the archive (Phase 18)
 - Fixed on the branch: the storyboard's palette table (the plan_render_check calibration read none), the four dossier fields per slide that the archived storyboard lacked (job, bands, focal, why_this_technique, written from the shipped frames), slide 7's stale FIG line (fig_inject), the gmail payload and its thumbs, and a first comment line citing c8, which no frame prints.
 - Still red, and not cleared by the run itself: the art preflight (frame 9 at 7.8, needs_review [9]) and deck coherence (frame 6 arrives on a 34.7 L* value cut the storyboard never declared). Frame 6 isn't the deck's turn, so the run did not declare it after the fact. Both need the owner's one-day waiver, as December 17th's did, or a re-light of frame 6 and a frame 9 that a critic ships.
+
+## Velocity lane, December 24th editions (held, not delivered)
+- Posts researched and built: 1 (Comptroller data center sales tax exemption cost), 2 (TCEQ portable turbine permit near Bishop), 3 (AG opinion on a Hood County data center pause).
+- Post 1's room scored 72 in round 1 and 93 in round 2. Post 2's scored 53 in round 1 and 83 in round 2. Both are held on hard fails T4 and T5: `scripts/deck_reel.py` draws the music credit at 30 px over the last caption. The reviewer held both cuts on the same fail. Post 3 is in its first director round with the same defect ahead of it.
+- No rung can deliver tonight. The judges ruled the hard fail can't be shipped or waived. `velocity.py still` refuses a post whose room hasn't ended. The fix is in a human-lane file. Recorded with `velocity.py short --cause held`, and the queue item `velocity-credit-covers-last-caption` was raised to name the change.
+- The permission system twice refused post 2's `velocity.py publish --captions-only` (check-copy) as undermining oversight. It was not routed around.
+- Picture reviews: post 1's scene 3 needs a redraw (its JAN 2025 label overflows its pill). Post 2's scenes 1, 2 and 7 need redraws (labels cut or overflowing).
+- video_fix's sound check disagrees with mix_check on posts 1 and 2. mix_check passes (voice 23.7 to 25.0 LU over the music), and video_fix reads silence where words.json has speech. Already queued as a tool defect.
+
+## Deck delivery (Phase 19b)
+- `deck_delivery.py owed` reports nothing owed, because the deck isn't released until PR 720 merges. The deck Reel's plates are being built so the Reel is ready the moment it is.
