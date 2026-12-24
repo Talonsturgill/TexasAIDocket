@@ -10,7 +10,7 @@
 | labels         | PASS   | 21 claim id(s) checked, every label beside one traces to the shape its claim proves |
 | quantifiers    | PASS   | 77 published string(s) read from one list, every universal names its set |
 | verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
-| dossiers       | PASS   | 19,651 chars planned |
+| dossiers       | PASS   | 25,430 chars planned |
 | caption        | PASS   | 143 words |
 | craft floor    | PASS   | 9 frame(s), median 2166, floor 390 |
 | plan vs render | WARN   | 0 of 27 acceptance item(s) checkable |
@@ -52,3 +52,7 @@
 
 ## Permissions (interim reading, Phase 17)
 - prompt_audit exit 1: 89 of 3,444 calls waited for a permission decision of more than 1 second. The longest were Agent spawns, 13 to 42 seconds. These are auto-mode decisions, not a human answer. The no-stall hook was armed at 05:08:53Z, judged the session unattended, and refused nothing. Phase 19 takes the reading that counts.
+
+## CI shipped_check on the archive (Phase 18)
+- Fixed on the branch: the storyboard's palette table (the plan_render_check calibration read none), the four dossier fields per slide that the archived storyboard lacked (job, bands, focal, why_this_technique, written from the shipped frames), slide 7's stale FIG line (fig_inject), the gmail payload and its thumbs, and a first comment line citing c8, which no frame prints.
+- Still red, and not cleared by the run itself: the art preflight (frame 9 at 7.8, needs_review [9]) and deck coherence (frame 6 arrives on a 34.7 L* value cut the storyboard never declared). Frame 6 isn't the deck's turn, so the run did not declare it after the fact. Both need the owner's one-day waiver, as December 17th's did, or a re-light of frame 6 and a frame 9 that a critic ships.

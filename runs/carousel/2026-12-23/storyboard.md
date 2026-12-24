@@ -22,6 +22,19 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 2. The stain palette: Romanowsky violet nuclei and rose cytoplasm wherever cells are drawn, gold only on the large cell.
 3. A scale ladder: each frame names its distance from the cell, from 10 micrometres to the state of Texas and back.
 
+### Palette
+
+| token | hex | role |
+|---|---|---|
+| accent | #E0956A | dusk gold, only on the intermediate-to-large lymphocyte and the accent frames |
+| stain_violet | #6B35A3 | Romanowsky violet nuclei |
+| stain_rose | #E4AEC6 | rose cytoplasm wash |
+| ground | #D9D4E6 | the chassis ground, violet-leaned |
+| material | #F1EEF6 | the chassis bench material |
+| sky_top | #123D8F | explainer studio cobalt |
+| sky_mid | #2F8FE0 | explainer studio cerulean |
+| shade | #2A1E78 | explainer shadows, violet and navy, never black |
+
 ## Beats
 1. COVER. A phone clipped to a microscope eyepiece, its screen the brightest thing on the frame, showing violet cells with the large ones ringed gold. A second phone lies on the bench. Feel: curiosity. Know: Texas A&M vets trained an AI on smartphone photos taken through a microscope. Figure: smartphones (2 phones drawn). Claims c1, c12. Medium txthree studio.
 2. THE SAMPLE. A glass slide pinched between thumb and finger at macro, its feathered violet smear catching an edge light. Feel: this is a real dog's sample. Know: the slides are lymph node aspirates from dogs. Figure: none. Claims c1, c11. Medium txthree macro.
@@ -59,13 +72,17 @@ type:
   kicker: "College Station, December 23rd"
   hook: "Dog lymphoma, read from a phone photo."
   dek: "Texas A&M veterinary researchers trained an AI to help diagnose canine lymphoma. It learned from microscope photos taken with 2 smartphones."
+job: Feel curiosity at a phone doing a lab's work. Know Texas A&M vets trained an AI on smartphone photos taken through a microscope.
 numerals:
 - value: '2'
   value_from: figures.smartphones
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, the kicker and hook on the cobalt sweep at left. Middle third, the dek at left and the phone on the eyepiece at right. Bottom third, the second phone on the bench and the microscope stage with its contact shadow.
+  focal: The lit phone screen on the eyepiece, violet cells with the large ones boxed in gold
 art:
   technique: txthree
+  why_this_technique: A real microscope with a phone clipped on makes the claim physical before it is read, so a spatial scene carries the cover.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
@@ -105,11 +122,15 @@ type:
   kicker: "The sample"
   hook: "Each smear came from a dog's lymph node."
   dek: "The slides hold aspirates from the peripheral lymph nodes of dogs. Cytologic interpretation confirmed each diagnosis."
+job: Feel that this is a real dog's sample. Know the slides are lymph node aspirates from dogs.
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, the gloved fingertip and the frosted end of the slide. Middle third, the violet smear and the needle bead. Bottom third, the hook and dek seated low left on the cerulean pad, over the soft shadow the glove casts across the lit grid.
+  focal: The violet-to-rose smear on the glass, lit along its feathered edge
 art:
   technique: txthree
+  why_this_technique: A macro of the glass and the gloved hand shows the sample as a held object, which a flat drawing can't do.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
@@ -147,13 +168,17 @@ type:
   kicker: "What the AI sees"
   hook: "It sorts small cells from larger ones."
   dek: "The tool measures the share of small and intermediate-to-large lymphocytes. The annotated photos averaged 38 cells each. Gold marks the larger cells, drawn to illustrate."
+job: Feel that the AI's view can be seen. Know the tool measures the share of small versus intermediate-to-large lymphocytes.
 numerals:
 - value: '38'
   value_from: figures.cells_per_image
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, domed cells and the Small lymphocyte pill on lilac glass. Middle third, the gold-railed boxes and the Intermediate-to-large pill, every box casting a shadow. Bottom third, the hook and dek on a violet wash over the field's out of focus foreground cells.
+  focal: The gold-railed boxes on the intermediate-to-large lymphocytes
 art:
   technique: txthree
+  why_this_technique: Cells built in depth at cell scale, each in a raised box, show what the detector marks as objects with height and shadow.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
@@ -192,11 +217,15 @@ type:
   kicker: "By hand"
   hook: "A pathologist counts a few hundred."
   dek: "In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI system could read images holding thousands of cells."
+job: Feel slow, careful human work. Know a pathologist in an uncertain case may count a few hundred cells by hand.
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, the kicker and the monitor of cells. Middle third, the hook and dek at left and the microscope at right. Bottom third, the hand and white sleeve in the foreground on the chrome tally counter, the pen lit on the bench with its contact shadow.
+  focal: The pathologist's hand on the chrome tally counter
 art:
   technique: txthree
+  why_this_technique: An interior at the bench puts a person's hand on the count, so the scale of hand work reads as labour.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
@@ -230,6 +259,7 @@ type:
   kicker: "The annotated count"
   hook: "The team annotated 25,761 cells."
   dek: "They sat across 680 images. One sheet in this stack stands for one annotated cell."
+job: Feel scale. Know the team annotated the cells across the study's images.
 numerals:
 - value: 25,761
   value_from: figures.cells_annotated
@@ -237,8 +267,11 @@ numerals:
   value_from: figures.images
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, the hook and dek at right on the peach sky. Middle third, the ream tower rising past the scientist. Bottom third, the scientist's feet and the phone at the tower's base, each with a contact shadow on the lit studio floor.
+  focal: The ream tower, one sheet per annotated cell, beside the standing scientist
 art:
   technique: txthree
+  why_this_technique: A pile measured sheet by sheet against a standing person turns the count into a height a reader can compare.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
@@ -279,6 +312,7 @@ type:
   kicker: "The study set"
   hook: "11 samples without lymphoma. 34 with it."
   dek: "Each was a lymph node aspirate from a dog. Every lymphoma sample was the same type, intermediate-to-large B-cell lymphoma."
+job: Feel that these were real patients. Know the images came from aspirates without lymphoma and aspirates with one type of lymphoma.
 numerals:
 - value: '11'
   value_from: figures.aspirates_non_lymphoma
@@ -286,8 +320,11 @@ numerals:
   value_from: figures.aspirates_lymphoma
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, the kicker, hook and dek at left on the cobalt bench. Middle third, the Lymphoma pill and the long rack of slides. Bottom third, the short rack with its No lymphoma pill and the tray edge in the foreground, casting shadow on the grained cobalt bench.
+  focal: The two slide racks at one pitch, read as two lengths
 art:
   technique: txthree
+  why_this_technique: Slides set at one pitch from one start line make the two counts readable as lengths, which a relief of real glass carries.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
@@ -327,6 +364,7 @@ type:
   kicker: "The score"
   hook: "Every sample right. Some cells wrong."
   dek: "The system called lymphoma or non-lymphoma correctly in all samples of its independent test set. At the cell level it scored 89.33 and 86.02 percent on two detection measures. The abstract gives no size for the test set."
+job: Feel honest precision. Know every test aspirate was called correctly while single cells still slipped.
 numerals:
 - value: '89.33'
   value_from: figures.map50_pct
@@ -334,8 +372,11 @@ numerals:
   value_from: figures.f1_pct
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, the kicker, hook and dek on the violet field. Middle third, the aspirate slide under the lens with its tick. Bottom third, the stage micrometer with the two filled tracks in the foreground, lit along its rails over a violet shadow.
+  focal: The two railed tracks on the stage micrometer, filled by cyan rods
 art:
   technique: txthree
+  why_this_technique: Tracks engraved on a real stage micrometer let the two cell-level scores read as filled lengths on lab glass.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
@@ -376,11 +417,15 @@ type:
   kicker: "The limit"
   hook: "Not every form of lymphoma."
   dek: "Dr. Candice Chu of the Department of Veterinary Pathobiology says the study doesn't show the system can diagnose every form. PubMed lists the authors at Texas A&M in College Station, with one coauthor at the University of Pennsylvania."
+job: Feel the honest limit. Know the study covers one type of lymphoma from one place, and Dr. Chu says it doesn't show every form.
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, the kicker and hook at right over the cabinet bank. Middle third, the dek at right and the receding drawers at left. Bottom third, the one open drawer in the foreground and its tray of identical smears, lit against the depth of the shut drawers.
+  focal: The one open drawer, its tray of slides all carrying the same smear
 art:
   technique: txthree
+  why_this_technique: A bank of shut cabinets with one drawer open shows how narrow the sample is as a physical archive.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
@@ -417,11 +462,15 @@ type:
   kicker: "What comes next"
   hook: "Next, samples from other institutions."
   dek: "Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors also want prospective validation built into the clinical workflow, including outside sites. The full record is at texasaidocket.com."
+job: Feel what comes next. Know clinical use would need samples from more institutions and a broader range of diseases.
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
+  bands: Top third, the kicker, hook and dek at left with the idle microscope at right. Middle third, the dek's end and the lit bench. Bottom third, the full cobalt slide box in the foreground beside the open milky box, both lit by the magenta bench light with soft contact shadows.
+  focal: The open milky slide box with its bare slots, beside the full one
 art:
   technique: txthree
+  why_this_technique: Two real boxes on a bench, one full and one empty, make the missing samples a visible absence.
   palette: explainer tone, violet and rose stain, cobalt and cerulean studio, dusk gold only on the intermediate-to-large lymphocyte
   value_structure: LOOK V2 explainer tone, shadows lean violet and navy, no near black field, subject at least half the frame.
 verbatim: []
