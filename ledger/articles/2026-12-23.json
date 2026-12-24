@@ -1,0 +1,77 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Veterinary research",
+ "dek": {
+  "text": "[Texas A&M veterinary researchers trained an AI on smartphone photos of dog lymph node samples](c1). [It sorted every test sample correctly](c2), though [it misread some single cells](c3).",
+  "claims": ["c1", "c2", "c3"]
+ },
+ "introduction": [
+  {
+   "text": "[Texas A&M University said on December 23rd that its veterinary researchers trained an AI system on smartphone microscope images of dog lymph node samples to help diagnose canine lymphoma](c1). [The study ran in the journal Veterinary Pathology](c8). [On its independent test set the system told lymphoma from non-lymphoma in all samples](c2), [even when it misclassified some individual cells](c3).",
+   "claims": ["c1", "c8", "c2", "c3"]
+  },
+  {
+   "text": "The result is a research finding on one university's samples. The researchers say themselves that it is not yet ready for a clinic, and the published summary leaves out the size of the test that produced the perfect score.",
+   "claims": ["c6", "c7", "c15"]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "What the tool measures",
+   "paragraphs": [
+    {
+     "text": "[The tool works by measuring the share of lymphocytes of different sizes in a sample](c4). [In uncertain cases a pathologist may count a few hundred cells by hand and calculate the proportions](c5). The university's case for software is volume, because an image can hold far more cells than a person counts in one sitting.",
+     "claims": ["c4", "c5"]
+    },
+    {
+     "text": "[The team tested YOLOv11, an open source object detection algorithm, to find the cells](c12). [The paper covers AI detection of small and intermediate-to-large lymphocytes for the cytologic diagnosis of canine lymphoma](c9).",
+     "claims": ["c12", "c9"]
+    }
+   ]
+  },
+  {
+   "heading": "What it learned from",
+   "paragraphs": [
+    {
+     "text": "[The researchers annotated 25,761 intact cells across 680 images](c10). [The images were captured with 2 smartphones from 11 non-lymphoma and 34 intermediate-to-large B-cell lymphoma lymph node aspirates in dogs](c11). Those counts are samples. The abstract does not say how many dogs they came from, and every lymphoma sample was of one type.",
+     "claims": ["c10", "c11"]
+    }
+   ]
+  },
+  {
+   "heading": "Two kinds of right",
+   "paragraphs": [
+    {
+     "text": "[At the level of each aspirate the paper reports near-perfect performance, with correct diagnoses for all test aspirates](c14). At the level of single cells the scores are lower. [On the independent test set the model reached a mAP50 of 89.33 percent and an F1 score of 86.02 percent](c13).",
+     "claims": ["c14", "c13"]
+    },
+    {
+     "text": "The two readings fit together. A diagnosis rests on the proportion of large to small cells across a whole sample. A model can misplace some single cells and still land on the right call for the sample.",
+     "claims": ["c3", "c4"]
+    }
+   ]
+  },
+  {
+   "heading": "How far the test reaches",
+   "paragraphs": [
+    {
+     "text": "[Dr. Candice Chu of the Department of Veterinary Pathobiology says the study does not show the system can diagnose every form of lymphoma](c6). [Before clinical use the tool would need testing on samples from multiple institutions and across a broader range of diseases](c7). [The authors call for prospective validation built into the clinical workflow, including validation at outside sites](c15).",
+     "claims": ["c6", "c7", "c15"]
+    },
+    {
+     "text": "The abstract gives no size for the independent test set, so a reader can't tell from it how many samples earned the perfect sample-level score.",
+     "claims": ["c11", "c14"]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {"id": "tx-2026-0429", "label": "Texas A&M trains an AI to read dog lymph node photos for lymphoma"},
+  {"id": "tx-2026-0430", "label": "Rice and Houston Methodist map when heart ultrasound AI misreads"}
+ ]
+}

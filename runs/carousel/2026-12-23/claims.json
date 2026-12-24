@@ -1,0 +1,774 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Texas A&M University said on December 23rd that its veterinary researchers trained an AI system on smartphone microscope images of dog lymph node samples to help diagnose canine lymphoma.",
+   "quote": "using images captured with a smartphone",
+   "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "page_date": "Dec. 23, 2026",
+   "byline": "Camryn Haines"
+  },
+  {
+   "id": "c2",
+   "text": "On its independent test set the Texas A&M system correctly distinguished lymphoma from non-lymphoma in all samples.",
+   "quote": "the system correctly distinguished lymphoma from non-lymphoma in all samples in its independent test set",
+   "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c3",
+   "text": "The university says the system got the sample-level call right even though it misclassified some individual cells.",
+   "quote": "even when it misclassified some individual cells.",
+   "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c4",
+   "text": "The tool works by measuring the share of lymphocytes of different sizes in a sample.",
+   "quote": "By calculating the proportions of different-sized lymphocytes",
+   "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c5",
+   "text": "In uncertain cases a pathologist may count a few hundred cells by hand, while the university says an AI system could read images holding thousands of cells.",
+   "quote": "In those situations, a pathologist may manually count a few hundred cells and calculate the proportions.",
+   "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "second_quote": "an AI system could potentially analyze images containing thousands of cells"
+  },
+  {
+   "id": "c6",
+   "text": "Dr. Candice Chu of the Department of Veterinary Pathobiology says the study does not show the system can diagnose every form of lymphoma.",
+   "quote": "it does not establish that the system can diagnose every form of lymphoma",
+   "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "department_string_found": "Department of Veterinary Pathobiology"
+  },
+  {
+   "id": "c7",
+   "text": "Before clinical use the tool would need testing on samples from multiple institutions and across a broader range of diseases.",
+   "quote": "it would need testing with samples from multiple institutions and a broader range of diseases",
+   "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c8",
+   "text": "The study ran in the journal Veterinary Pathology, with an online date of August 30th, 2026.",
+   "quote": "In a study published in Veterinary Pathology,",
+   "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "date_string_found_on_page": "August 30, 2026",
+   "doi": "10.1177/03009858261477051"
+  },
+  {
+   "id": "c9",
+   "text": "The paper is titled for AI detection of small and intermediate-to-large lymphocytes in canine lymphoma cytology, and PubMed lists its authors at Texas A&M University in College Station with one coauthor at the University of Pennsylvania.",
+   "quote": "Artificial intelligence-based detection of small and intermediate-to-large lymphocytes for cytologic diagnosis of canine lymphoma",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml",
+   "source_type": "data",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "authors_as_listed": "Wei-Chien Kao, Yui H Kam, Cheng Zhang, Kate Marciano (University of Pennsylvania), Jera'lyne Hyland, Candice P Chu",
+   "pmid": "42669833"
+  },
+  {
+   "id": "c10",
+   "text": "The researchers annotated 25,761 intact cells across 680 images.",
+   "quote": "A total of 25,761 intact cells were annotated across 680 images.",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml",
+   "source_type": "data",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c11",
+   "text": "Cytologic images were captured using 2 smartphones from 11 non-lymphoma and 34 intermediate-to-large B-cell lymphoma lymph node aspirates in dogs.",
+   "quote": "Cytologic images were captured using 2 smartphones from 11 non-lymphoma and 34 intermediate-to-large B-cell lymphoma peripheral lymph node aspirates in dogs, confirmed by cytologic interpretation",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml",
+   "source_type": "data",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "continuation_found": "intermediate-to-large B-cell lymphoma peripheral lymph node aspirates in dogs, confirmed by cytologic interpretation",
+   "note": "The fetch tool truncated the sentence; both fragments were read verbatim. The abstract gives no size for the independent test set. Do not publish a summed total of aspirates. The 11 and 34 count aspirates, not dogs; the number of dogs is not stated."
+  },
+  {
+   "id": "c12",
+   "text": "The team tested YOLOv11, an open-source object detection algorithm, to identify cells in canine lymph node cytology.",
+   "quote": "In this study, YOLOv11, an open-source object detection algorithm, was evaluated",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml",
+   "source_type": "data",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "continuation_found": "for cell-level identification in canine lymph node cytology to diagnose lymphoma."
+  },
+  {
+   "id": "c13",
+   "text": "At the cell level on the independent test set, the optimized model reached average precision of 87.60%, average recall of 84.71%, mAP50 of 89.33% and an F1 score of 86.02%.",
+   "quote": "a mean average precision 50 (mAP50) of 89.33%, and an F1 score of 86.02%",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml",
+   "source_type": "data",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "other_fragments_found": [
+    "In the optimized configuration, the model achieved an average precision of 87.60%,",
+    "an average recall of 84.71%"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "At the level of each aspirate the paper reports near-perfect performance, with correct diagnoses inferred for all test aspirates.",
+   "quote": "At the aspirate level, the model achieved near-perfect performance and correctly inferred diagnoses in all test aspirates",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml",
+   "source_type": "data",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c15",
+   "text": "The authors say the approach still needs prospective validation built into the clinical workflow, including validation at outside sites.",
+   "quote": "highlight the importance of prospective, workflow-integrated validation, including external validation",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42669833&rettype=abstract&retmode=xml",
+   "source_type": "data",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c16",
+   "text": "Apple said on December 15th that Mac mini final assembly has started in Houston, with the first units reaching U.S. customers the following week.",
+   "quote": "Mac mini final assembly has begun in Houston, with units reaching U.S. customers next week.",
+   "url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c17",
+   "text": "Apple says the same Houston facility already ships advanced AI servers to its data centers around the country.",
+   "quote": "the facility began shipping advanced AI servers for Apple data centers across the country.",
+   "url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c18",
+   "text": "Apple describes the Houston Mac mini as assembled locally from parts sourced worldwide, which makes this final assembly rather than chipmaking.",
+   "quote": "Assembled in Houston with components sourced from around the world",
+   "url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c19",
+   "text": "Apple says it plans to invest more than $60 billion in Texas between 2025 and 2028, a company pledge rather than spending on the record.",
+   "quote": "the company plans to invest more than $60 billion between 2025 and 2028.",
+   "url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c20",
+   "text": "Apple says its Advanced Manufacturing Center opened in August at the same Houston facility.",
+   "quote": "which opened in August at the same Houston facility",
+   "url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c21",
+   "text": "Rice University reported on December 21st that its researchers found AI models reading heart ultrasound videos erred most on cropped or zoomed views of the left ventricle and on contrast-enhanced videos.",
+   "quote": "cropped or zoomed-in views of the left ventricle and videos enhanced using an ultrasound contrast agent",
+   "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c22",
+   "text": "When the echocardiography models were wrong they tended to overestimate ejection fraction, which could hide weakened heart function.",
+   "quote": "when the models erred, they tended to overestimate ejection fraction",
+   "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c23",
+   "text": "The team proposes selective estimation, where a model withholds a reading when it is likely to be wrong.",
+   "quote": "deep features could be used for selective estimation",
+   "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c24",
+   "text": "First author Krish Kabra, a Rice doctoral student, said the aim is a model that knows when it does not know.",
+   "quote": "We know that they can fail, and what you would really like is a model that knows when it does not know something.",
+   "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "attribution_found": "said Krish Kabra,"
+  },
+  {
+   "id": "c25",
+   "text": "Dr. Sadeer Al-Kindi of Houston Methodist warned that a reassuring ejection fraction can change what clinicians do next for a patient.",
+   "quote": "An ejection fraction that looks reassuring can change what we do next for a patient,",
+   "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c26",
+   "text": "The work comes from the Houston Methodist-Rice Digital Health Institute, with Guha Balakrishnan of Rice electrical and computer engineering as corresponding author.",
+   "quote": "member of the Houston Methodist-Rice Digital Health Institute",
+   "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "title_found": "assistant professor in the Department of Electrical and Computer Engineering at Rice"
+  },
+  {
+   "id": "c27",
+   "text": "Rice says the next step is to investigate whether AI models make similar errors across hospitals with different patient populations.",
+   "quote": "investigate whether AI models exhibit similar patterns of error across hospitals with different patient populations",
+   "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c28",
+   "text": "The echocardiography paper is titled Algorithmic Guardrails for Echocardiography AI and ran in JACC Advances with Kabra, Al-Kindi and Balakrishnan as authors.",
+   "quote": "Algorithmic Guardrails for Echocardiography AI",
+   "url": "https://api.crossref.org/works/10.1016/j.jacadv.2026.103333",
+   "source_type": "data",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c29",
+   "text": "Texas State University said on December 22nd that it is setting up a Dell AI Innovation Lab in the Avery Building at its Round Rock Campus.",
+   "quote": "TXST is establishing its Dell AI Innovation Lab in the Avery Building at its Round Rock Campus.",
+   "url": "https://news.txst.edu/university-statements/2026/txst-expands-ai-enabled-career-readiness-with-dell-technologies.html",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c30",
+   "text": "Students at the Texas State lab will do mock interviews with real-time guidance and structured assessments.",
+   "quote": "students can complete mock interviews, receive real-time guidance and participate in structured assessments.",
+   "url": "https://news.txst.edu/university-statements/2026/txst-expands-ai-enabled-career-readiness-with-dell-technologies.html",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c31",
+   "text": "Texas State says the lab will widen workforce development, experiential learning and faculty experimentation with AI-integrated teaching, and the release gives no opening date or dollar figure.",
+   "quote": "expand workforce development, experiential learning and faculty experimentation with AI-integrated instruction.",
+   "url": "https://news.txst.edu/university-statements/2026/txst-expands-ai-enabled-career-readiness-with-dell-technologies.html",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c32",
+   "text": "UT Arlington said on December 21st that computer scientist Debashri Roy will use an Air Force Office of Scientific Research grant of $460,593 for AI that coordinates sensors.",
+   "quote": "will use a $460,593 grant from the Air Force Office of Scientific Research",
+   "url": "https://www.uta.edu/news/news-releases/2026/12/21/air-force-funds-uta-research-into-smarter-sensors",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c33",
+   "text": "The UTA project uses deep learning, active learning and reinforcement learning so sensors can track multiple types of moving targets, and no results exist yet.",
+   "quote": "AI learning models such as deep learning, active learning and reinforcement learning",
+   "url": "https://www.uta.edu/news/news-releases/2026/12/21/air-force-funds-uta-research-into-smarter-sensors",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "second_quote": "while tracking multiple types of moving targets"
+  },
+  {
+   "id": "c34",
+   "text": "Roy said the goal is a model that accounts for noise and uncertainty in the environment.",
+   "quote": "We want to design a model that can consider all the noise and uncertainties in a given environment.",
+   "url": "https://www.uta.edu/news/news-releases/2026/12/21/air-force-funds-uta-research-into-smarter-sensors",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c35",
+   "text": "CNBC reported on December 16th that Samsung will build three more chip fabs in Taylor and raise its planned Texas spending to up to $133 billion.",
+   "quote": "to up to $133 billion and will build three more chip fabrication plants",
+   "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "note": "A corporate announcement as reported by CNBC. Samsung's newsroom timed out on two hosts and was not read."
+  },
+  {
+   "id": "c36",
+   "text": "CNBC reported the increase takes Samsung's Texas spend from $37 billion to $133 billion.",
+   "quote": "increase its spend in Texas from $37 billion to $133 billion",
+   "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c37",
+   "text": "Samsung said the new Taylor fabs will make chips at the 2-nanometer node or better.",
+   "quote": "The new fabs will make advanced chips at the 2-nanometer node or better, the South Korean chipmaker said.",
+   "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c38",
+   "text": "CNBC reported that Fab 1 in Taylor is operating and Fab 2 is under construction with a goal of production by 2030.",
+   "quote": "Fab 1 is now operational, and Fab 2 is under construction with a goal of starting production by 2030.",
+   "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c39",
+   "text": "Samsung confirmed it will make base dies for HBM memory in Taylor.",
+   "quote": "it will make base dies for HBM in Taylor",
+   "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c40",
+   "text": "Rice researchers Lydia E. Kavraki and Thai Duong wrote a Viewpoint in Science Robotics on fast robot motion planning and laid out seven research frontiers, with no new benchmark result.",
+   "quote": "they outline seven research frontiers that build on these advances",
+   "url": "https://news.rice.edu/news/2026/rice-research-ultrafast-kinodynamic-planning-unfolds-exciting-opportunities-robotics",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "In a Viewpoint article in Science Robotics"
+  },
+  {
+   "id": "c41",
+   "text": "Thai Duong of Rice said kinodynamic planning has long been slow.",
+   "quote": "Traditionally, kinodynamic planning has been slow, despite its importance in planning dynamically feasible motions.",
+   "url": "https://news.rice.edu/news/2026/rice-research-ultrafast-kinodynamic-planning-unfolds-exciting-opportunities-robotics",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c42",
+   "text": "KLTV reported on December 16th that Nacogdoches County Hospital District CEO Rhonda McCabe credited the IT staff and the AI tool Claude with helping finish its cyberattack recovery.",
+   "quote": "the AI tool Claude with helping wrap up the recovery",
+   "url": "https://www.kltv.com/2026/12/16/nacogdoches-hospital-district-nears-end-cyberattack-recovery/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "note": "The page does not say what tasks Claude performed."
+  },
+  {
+   "id": "c43",
+   "text": "KLTV reported the attack cost the hospital district well over $500,000 in direct expenses.",
+   "quote": "cost the district well over $500,000 in direct expenses",
+   "url": "https://www.kltv.com/2026/12/16/nacogdoches-hospital-district-nears-end-cyberattack-recovery/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c44",
+   "text": "STAT reported on December 14th that Parkland Health in Dallas suspended a predictive AI tool, worked with its developer on a fix and then turned it back on.",
+   "quote": "Parkland temporarily suspended the tool, consulted with the developer, and made a fix before turning the tool back on.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c45",
+   "text": "Parkland chief health officer Brett Moran told STAT the hospital stopped using a tool on children once it learned of pediatric use.",
+   "quote": "we quickly went back and stopped using it on pediatric populations.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c46",
+   "text": "The Public Utility Commission of Texas approved a rule requiring large loads to pay transmission charges on at least 85% of contracted peak demand for at least 15 years, at its December 17th meeting.",
+   "quote": "at least 85% of their contracted peak demand for a minimum of 15 years",
+   "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "high",
+   "date_string_found": "The Public Utility Commission of Texas met Dec. 17, 2026, to address issues including large load minimum billing demand."
+  },
+  {
+   "id": "c47",
+   "text": "NBC DFW reported the commission also adopted a rule requiring data centers to pay for at least 85% of the power they sign up to use over 15 years.",
+   "quote": "It also adopted a rule requiring data centers to pay for at least 85% of the power they sign up to use over 15 years",
+   "url": "https://www.nbcdfw.com/investigations/texas-puc-approves-plan-to-shift-more-power-grid-costs-to-data-centers/4119557/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "high"
+  },
+  {
+   "id": "c48",
+   "text": "Community Impact reported on December 17th that ERCOT studied 429 planned data centers, audited 362 and found 344 passed.",
+   "quote": "ERCOT studied the state and local impacts of 429 planned data centers and audited 362, with 344 projects passing the audit.",
+   "url": "https://communityimpact.com/central-austin/texas-legislature/live-updates-ercot-presents-data-center-audit-to-state-regulators/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "note": "ERCOT's own report was not fetched; APPA cites a different set of counts for Batch Zero."
+  },
+  {
+   "id": "c49",
+   "text": "Officials plan to resume the batch approval process for new data centers in January.",
+   "quote": "In January, officials plan to resume a process designed to help ERCOT approve new data centers in batches.",
+   "url": "https://communityimpact.com/central-austin/texas-legislature/live-updates-ercot-presents-data-center-audit-to-state-regulators/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c50",
+   "text": "Community Impact reported the planned data centers would use about 4.4 billion gallons of water a year, a figure built on developer self-reports.",
+   "quote": "use about 4.4 billion gallons of water per year",
+   "url": "https://communityimpact.com/central-austin/texas-legislature/live-updates-ercot-presents-data-center-audit-to-state-regulators/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "low",
+   "note": "The scout reported ERCOT did not independently verify this water data; that caveat was not re-read on the page."
+  },
+  {
+   "id": "c51",
+   "text": "KTXS reported that Eastland County commissioners unanimously approved a tax abatement and reinvestment zone for proposed OpenAI data centers after a December 14th meeting.",
+   "quote": "Eastland County commissioners unanimously approved a tax abatement and reinvestment zone for proposed OpenAI data centers",
+   "url": "https://ktxs.com/news/eastland-county-commissioners-approve-openai-data-center-tax-break-after-dec-14-meeting",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c52",
+   "text": "Eastland County residents raised housing, traffic congestion and water line worries, and County Judge David Hullum did not comment.",
+   "quote": "Residents cited worries about housing, traffic congestion and water lines.",
+   "url": "https://ktxs.com/news/eastland-county-commissioners-approve-openai-data-center-tax-break-after-dec-14-meeting",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "Hullum did not comment."
+  },
+  {
+   "id": "c53",
+   "text": "A Texas Tribune analysis estimated four Caldwell County data center projects could drive about 25 million gallons of water a day for power generation, a modeled figure assuming 80% capacity.",
+   "quote": "could use an estimated 25 million gallons of water a day for power generation",
+   "url": "https://www.texastribune.org/2026/12/17/texas-data-center-water-use-power-closed-loop-cooling-caldwell/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "That estimate assumes the data centers will run at 80% capacity once completed"
+  },
+  {
+   "id": "c54",
+   "text": "Caldwell County Judge Hoppy Haden said the county has little power over the projects.",
+   "quote": "Our hands are tied,",
+   "url": "https://www.texastribune.org/2026/12/17/texas-data-center-water-use-power-closed-loop-cooling-caldwell/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c55",
+   "text": "CNBC reported on December 14th that an audit by ERCOT and the PUC found planned Texas data centers expect 184 gigawatts of peak demand by 2032.",
+   "quote": "The planned data centers expect total peak demand of 184 gigawatts by 2032",
+   "url": "https://www.cnbc.com/2026/12/14/texas-ai-articial-intelligence-data-center-electric-grid-demand.html",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "note": "Other coverage cites a different requested figure; ERCOT's document was not read."
+  },
+  {
+   "id": "c56",
+   "text": "CNBC reported two thirds of the planned facilities have no customers lined up for their compute.",
+   "quote": "two-thirds of the planned facilities do not have customers lined up for their compute yet",
+   "url": "https://www.cnbc.com/2026/12/14/texas-ai-articial-intelligence-data-center-electric-grid-demand.html",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c57",
+   "text": "The Texas Dispatch reported on December 12th that a data center developer asked Guadalupe County to end its tax abatement near Zorn in a December 2nd letter, with a vote set for December 15th.",
+   "quote": "no abatements are due under the Agreement",
+   "url": "https://thetexasdispatch.com/guadalupe-county-palomino-alpha-data-center-abatement-termination/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "low",
+   "second_quote": "Commissioners Court votes Dec. 15, 2026, agenda item 8A",
+   "note": "Vote outcome not found."
+  },
+  {
+   "id": "c58",
+   "text": "Geo TV reported that Sen. Angela Paxton filed Senate Bill 594, the AI Accountability Act, on December 18th to deny AI systems legal personhood under Texas law.",
+   "quote": "filed Senate Bill 594, which she calls the AI Accountability Act",
+   "url": "https://geo.tv/latest/696125-texas-republican-moves-to-bar-ai-from-marrying-what-we-know",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "deny AI systems legal personhood under Texas law",
+   "note": "Bill text not read; capitol.texas.gov tlodocs is off limits."
+  },
+  {
+   "id": "c59",
+   "text": "If passed as filed, SB 594 would take effect on September 1st, 2027.",
+   "quote": "the bill would take effect on September 1, 2027",
+   "url": "https://geo.tv/latest/696125-texas-republican-moves-to-bar-ai-from-marrying-what-we-know",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c60",
+   "text": "The Texas Tribune reported on December 22nd that Flock will keep letting Texas agencies use state grant-funded cameras for free, until July 31st, 2027 or October 1st, 2027 for agencies pursuing other funding.",
+   "quote": "pursuing alternative grants have until July 31, 2027",
+   "url": "https://www.texastribune.org/2026/12/22/texas-flock-law-enforcement-payment-extension-grant-freeze/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "will have an extension until Oct. 1, 2027.",
+   "note": "A company decision, not a government action."
+  },
+  {
+   "id": "c61",
+   "text": "Dallas Police Chief Daniel Comeaux spoke with Flock CEO Garrett Langley shortly before the extension was announced.",
+   "quote": "Dallas Police Chief Daniel Comeaux had a conversation with Flock CEO Garrett Langley shortly before the announcement.",
+   "url": "https://www.texastribune.org/2026/12/22/texas-flock-law-enforcement-payment-extension-grant-freeze/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c62",
+   "text": "The Texas Tribune reported on December 21st that the Governor's grant pause has blocked $19.1 million in promised state grants for license plate cameras to 127 recipients.",
+   "quote": "blocked $19.1 million in promised state grants",
+   "url": "https://www.texastribune.org/2026/12/21/texas-flock-grant-reimbursements-abbott-grant-pause/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "kept reimbursement money from 127 grant recipients"
+  },
+  {
+   "id": "c63",
+   "text": "Dallas and Laredo are each owed more than $1 million and Temple more than $900,000.",
+   "quote": "Dallas and Laredo have more than $1 million each in unpaid reimbursements",
+   "url": "https://www.texastribune.org/2026/12/21/texas-flock-grant-reimbursements-abbott-grant-pause/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "which is owed more than $900,000"
+  },
+  {
+   "id": "c64",
+   "text": "Motor Vehicle Crime Prevention Authority director William Diggs asked the Governor's office in a November 23rd letter to lift the pause.",
+   "quote": "in a Nov. 23 letter to lift his pause",
+   "url": "https://www.texastribune.org/2026/12/21/texas-flock-grant-reimbursements-abbott-grant-pause/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c65",
+   "text": "The Texas Tribune reported on December 19th that the Comptroller estimates the state will forgo $2.61 billion in data center sales tax in 2027 and $3.97 billion in 2028.",
+   "quote": "The state is estimated to forego $2.61 billion in sales tax revenue in 2027 and $3.97 billion in 2028.",
+   "url": "https://www.texastribune.org/2026/12/19/texas-data-centers-sales-tax-exemption-estimate-2027-2028/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "note": "The Comptroller report itself is outside the allowed /economy/ path and was not fetched. The Tribune headline total of $6.6 billion is the Tribune's own sum."
+  },
+  {
+   "id": "c66",
+   "text": "The previous estimate, published in January 2025, put the same two years at $3.2 billion.",
+   "quote": "The last report, published in January 2025, estimated the value would be $3.2 billion in 2027 and 2028.",
+   "url": "https://www.texastribune.org/2026/12/19/texas-data-centers-sales-tax-exemption-estimate-2027-2028/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c67",
+   "text": "Qualifying data centers rose from 121 in April to 230.",
+   "quote": "230 data centers in Texas have qualified for the tax exemption",
+   "url": "https://www.texastribune.org/2026/12/19/texas-data-centers-sales-tax-exemption-estimate-2027-2028/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "There were just 121 data centers qualifying for the exemption in April."
+  },
+  {
+   "id": "c68",
+   "text": "Sen. Joan Huffman of Houston has filed Senate Bill 293 on the data center exemption and drawn support from both parties.",
+   "quote": "State Sen. Joan Huffman, R-Houston, has found bipartisan support for her Senate Bill 293.",
+   "url": "https://www.texastribune.org/2026/12/19/texas-data-centers-sales-tax-exemption-estimate-2027-2028/",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c69",
+   "text": "Comptroller Don Huffines announced on December 8th a proposed Rule 16.307 under which rural law enforcement grant recipients would certify they will not buy or contract for automated license plate readers.",
+   "quote": "Will not purchase, or contract for, automated license plate readers",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/4332c13",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "Proposed new Rule 16.307 writes the provisions into the Texas Administrative Code"
+  },
+  {
+   "id": "c70",
+   "text": "Comments on Rule 16.307 are due within 30 days of its publication in the Texas Register, and the close date is not established.",
+   "quote": "no later than 30 days from the date of publication of the proposal",
+   "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/4332c13",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-23",
+   "confidence": "medium"
+  },
+  {
+   "id": "c71",
+   "text": "CBS Austin reported on December 18th that an empty Tesla Cybercab crashed on RM 620 in Round Rock, and police said it swerved to avoid a possible collision.",
+   "quote": "A Tesla Cybercab with no one aboard crashed on RM 620 in Round Rock on Tuesday, a city spokesperson said.",
+   "url": "https://cbsaustin.com/news/local/driverless-tesla-cybercab-crashes-on-rm-620-in-round-rock-no-one-hurt",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "second_quote": "A preliminary investigation indicates the Cybercab swerved to avoid a possible collision, according to police."
+  },
+  {
+   "id": "c72",
+   "text": "Yahoo Finance reported on December 23rd that Tesla delivered a Cybercab to Austin real estate agent Matt Holm.",
+   "quote": "was delivered to Matt Holm, a real estate agent and founder of the Tesla Owners Club of Austin",
+   "url": "https://finance.yahoo.com/markets/article/tesla-delivers-first-cybercab-to-private-individual-180521479.html",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-23",
+   "confidence": "medium",
+   "note": "The fetch tool confirmed the full sentence matches the scout's text but would not reproduce it past its length cap; the quote here is a confirmed substring."
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "Texas A&M Chu quote about the distance between the study and real-life use",
+   "reason": "The page reads \"There's still a gap between this study and taking this to real-life implementation.\" Apostrophe form unconfirmed across fetches, and the quote holds a banned word. Use c6 and c7 for the limits instead."
+  },
+  {
+   "finding": "Texas A&M test set size or total aspirate count",
+   "reason": "Neither the university story nor the PubMed abstract gives a test set size. A summary of the abstract gave 45 aspirates, but that is a sum. The abstract states 11 non-lymphoma and 34 lymphoma (c11)."
+  },
+  {
+   "finding": "Candice Chu as lead author",
+   "reason": "The page calls her the corresponding author. PubMed lists Wei-Chien Kao first and Chu last."
+  },
+  {
+   "finding": "Rice echocardiography error rates or performance figures",
+   "reason": "The Rice story has no study figures. Crossref has no abstract for the JACC Advances paper, and the paper itself was not opened."
+  },
+  {
+   "finding": "Samsung facts from Samsung's own newsroom",
+   "reason": "news.samsung.com/us and news.samsung.com/global both timed out after 30 seconds. Samsung claims c35 to c39 rest on CNBC only."
+  },
+  {
+   "finding": "Samsung 2022 filing of up to $192 billion, AMD and Nvidia as customers, jobs",
+   "reason": "Not checked on any fetched page."
+  },
+  {
+   "finding": "Tesla $40 million Texas Semiconductor Innovation Fund grant (Fox 7 Austin)",
+   "reason": "Not re-fetched this pass. The primary release is on gov.texas.gov, which is off limits. Needs a separate verification before use."
+  },
+  {
+   "finding": "Apple \"doubles the site's footprint\"",
+   "reason": "The page says \"doubles the footprint of Apple's Houston site\". It was not carried as a claim because the apostrophe form in that string is unconfirmed."
+  },
+  {
+   "finding": "Nacogdoches attack in January 2026",
+   "reason": "KLTV says the attack was \"11 months ago\" and never says January."
+  },
+  {
+   "finding": "PUCT rule details: 75 MW threshold, unanimous vote, Section 6 of SB 6, 4CP to 12CP replacement, Project 58000, 180 monthly payments, January 6th, 2027 effective date",
+   "reason": "None of these appear on Utility Dive or NBC DFW. The PUCT order on Interchange (402 to this client) was not read. NBC DFW does not mention SB 6 or the end-of-2026 deadline."
+  },
+  {
+   "finding": "ERCOT Batch Zero 234 of 252 facilities, 155,555 MW (APPA)",
+   "reason": "The APPA page and ERCOT's report were not fetched. The figures are not reconciled with Community Impact's 429/362/344."
+  },
+  {
+   "finding": "Gleeson remark that some data centers will not get power until 2032",
+   "reason": "Community Impact carries \"it won't be until 2032.\" Too short and without context to carry, and the apostrophe form is unconfirmed."
+  },
+  {
+   "finding": "Guadalupe County abatement lawsuit by residents represented by the Save Our Springs Alliance",
+   "reason": "The Texas Dispatch page does not mention Save Our Springs. It describes a July 20 lawsuit by the Data Center Action Coalition and area residents. The finding named the wrong party."
+  },
+  {
+   "finding": "Flock grant debts placed in Webb and Bell counties",
+   "reason": "The article names the cities Laredo and Temple, not counties. The counties were the scout's inference."
+  },
+  {
+   "finding": "SB 594 bars AI from marrying, owning property or suing",
+   "reason": "Bill text not read (tlodocs off limits). Only the headline framing supports it."
+  },
+  {
+   "finding": "SB 594 session opening January 12th",
+   "reason": "The page says \"Texas lawmakers return to Austin on January 12\". Not carried. Usable only in that wording if needed."
+  },
+  {
+   "finding": "Tesla Cybercab crash on December 15th, NHTSA in contact, service restricted in Round Rock",
+   "reason": "CBS Austin says only \"Tuesday\" and does not mention NHTSA. TechCrunch was not re-fetched. Only the crash and police account survive (c71)."
+  },
+  {
+   "finding": "Cybercab contract bars commercial use, NHTSA ordered Tesla to explain self-certification, works only in robotaxi zones",
+   "reason": "Electrek and the NHTSA order were not fetched. None of these was checked on the Yahoo page."
+  },
+  {
+   "finding": "UTSA off-grid TinyML flood warning prototype",
+   "reason": "The page's editor's note says the story \"was originally published on September 8, 2026\". It is a republish, not news in this window. The 98.82% validation figure was not re-checked."
+  },
+  {
+   "finding": "Caldwell County 25 million gallons as a measured withdrawal",
+   "reason": "The article says the estimate assumes 80% capacity. It is modeled, and c53 carries it that way."
+  }
+ ]
+}

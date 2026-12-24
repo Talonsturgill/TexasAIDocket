@@ -1,0 +1,279 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 3 of 9, WHAT THE AI SEES (c4 c9 c10 c12). LOOK V2 explainer. ROUND 3 REBUILD, concept 3, THE SORTING SIEVE.
+     A stainless test sieve held in a retort ring over an open dish on the explainer sweep, shot at a raking three quarter. Its
+     woven wire mesh is real geometry, its aperture sized between the two classes of cell: the intermediate-to-large lymphocytes
+     stay on the mesh, each ringed in dusk gold; the small ones have dropped through into the dish below, a few still falling.
+     Exactly FIG.cells_per_image lymphocytes in all, counted in code; the split is illustrative and the dek says "drawn to
+     illustrate". The type sits high on the quiet sweep, the sieve and dish own the lower two thirds. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>#l-large::after, #l-small::after { content:""; position:absolute; left:var(--nx, 50%); bottom:-11px; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; } #l-large::after { border-top:12px solid #cf7d52; } #l-small::after { border-top:12px solid rgba(34,40,132,0.55); }</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:900px; text-align:left">It sorts small cells from larger ones.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:880px; font-size:28px; line-height:1.4">The tool measures the share of small and intermediate-to-large lymphocytes. The training photos averaged 38 annotated cells each. Gold marks the larger cells, drawn to illustrate.</p>
+<div class="lab" id="l-large" style="font-size:24px; padding:7px 18px 8px; background:linear-gradient(180deg,#E0956A,#cf7d52); color:#2a1408">Intermediate-to-large lymphocyte</div>
+<div class="lab plain" id="l-small" style="font-size:24px; padding:7px 18px 8px">Small lymphocyte</div>
+<script>window.FIG = {"cells_per_image": 38};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* scene units are centimetres: the kit's 90 mm dish is scaled 100x, so it stands 8.7 units across */
+const FOV = 34;
+const CAM = [2.2, 12.2, 23.5];
+const AIM = { point: [0.6, 1.6, -0.9], at: [560, 880] };
+const KEY = { az: -55, el: 38 };
+const DISH_S = 86, DISH_Z = 0.3;
+const SIEVE = { x: 0.5, z: -2.3, y: 3.6, R: 4.0, mesh: 3.9, pitch: 0.95, wire: 0.055, amp: 0.05 };
+const R_SMALL = [0.26, 0.31], R_LARGE = [0.5, 0.57];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.cells_per_image) || FIG.cells_per_image < 1) throw new Error('FIG.cells_per_image is not a count');
+  const N_CELLS = FIG.cells_per_image;
+  const N_LARGE = Math.round(N_CELLS * 0.3);       /* illustrative split, labelled "drawn to illustrate" in the dek */
+  const N_SMALL = N_CELLS - N_LARGE;
+  const N_FALL = 5, N_DISH = N_SMALL - N_FALL;
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What the AI sees", counter: "03 / 09", src: "c4 c9 c10 c12", fit: { min: 78, max: 96, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 300 });
+  const look = CH.aim(THREE, R, TXT, CAM, AIM.point, AIM.at[0], AIM.at[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 120, d: 70, h: 50, radius: 14, y: 0, floor: 0x6a80e8, wall: 0x3f52cc, top: 0x2c3aa8, accentStrip: 0, softbox: 3.0 }));
+  R.scene.fog = null;
+  CH.KEY_SCALE = 1.25;
+  TXT.deckRig(R, CH.rigSpec(W, 24, 4096), Object.assign(CH.rigOpts([0.5, 0, -1.5], { distance: 40, shadowFar: 90, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+  R.scene.environmentIntensity = 0.85;
+
+  const rnd = CH.rng(20261233);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const shadeAll = (o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
+
+  /* ---- THE DISH (kit petri_dish, open, its lid set aside), the agar tinted to a pale eosin buffer ---- */
+  const dish = K.make('petri_dish', { seed: 3, open: true, lidAt: [-0.16, 0, 0.0], colonies: 0, agar: 0xeca4cb, marker: false });
+  dish.remove(dish.children[dish.children.length - 1]);   /* the open dish's lid is set out of shot; its cast would stain the sweep */
+  dish.scale.setScalar(DISH_S); dish.position.z = DISH_Z; TXT.add(R, dish); TXT.contact(R, dish);
+  const AGAR_Y = (0.0005 + 0.0008 + 0.004) * DISH_S, DISH_RIN = (0.0435 - 0.0008 - 0.003) * DISH_S;
+
+  /* ---- the stain textures ---- */
+  const chromatin = [0, 1, 2].map((v) => CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+    const r2 = CH.rng(300 + v);
+    g.fillStyle = '#6b35a3'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const x = r2() * w, y = r2() * h, r = 4 + r2() * 16; g.fillStyle = r2() < 0.62 ? 'rgba(52,16,96,' + (0.35 + r2() * 0.4) + ')' : 'rgba(150,98,200,' + (0.25 + r2() * 0.3) + ')'; g.beginPath(); g.ellipse(x, y, r, r * (0.5 + r2() * 0.6), r2() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(40,10,80,0.35)'; g.fillRect(r2() * w, r2() * h, 2, 2); }
+  }));
+  /* a lumpy sphere: seeded low waves on its radius, so no cell is a ball bearing */
+  const lumpy = (seed, lumps) => {
+    const geo = new THREE.SphereGeometry(1, 56, 40), p = geo.attributes.position, r2 = CH.rng(seed);
+    const waves = Array.from({ length: 5 }, () => [Math.floor(1 + r2() * 4), r2() * 6.28, (r2() - 0.3) * lumps, Math.floor(1 + r2() * 3)]);
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), b = Math.acos(Math.max(-1, Math.min(1, y)));
+      let k = 1; waves.forEach(([f, ph, amp, fb]) => { k += amp * Math.sin(f * a + ph) * Math.sin(fb * b + ph); });
+      p.setXYZ(i, x * k, y * k, z * k);
+    }
+    geo.computeVertexNormals(); return geo;
+  };
+  const cytoMat = new THREE.MeshPhysicalMaterial({ name: 'cytoplasm-stain', color: CH.CYTO, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.7, sheenColor: new THREE.Color(0xffc4dc), emissive: 0x8a2f5c, emissiveIntensity: 0.1 });
+  const goldMat = new THREE.MeshPhysicalMaterial({ name: 'gold-anodized-ring', color: CH.ACCENT, metalness: 0.6, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.18, emissive: CH.ACCENT, emissiveIntensity: 0.2 });
+  const violetMat = new THREE.MeshPhysicalMaterial({ name: 'violet-acrylic-ring', color: 0x7a62d4, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.15, emissive: 0x6a50d0, emissiveIntensity: 0.12 });
+
+  /* one lymphocyte: rose cytoplasm, a violet nucleus bulging through its top (eccentric and larger share of cytoplasm when large),
+     and its detection ring: dusk gold on the intermediate-to-large ones, quiet violet on the small */
+  const cells = [];
+  const makeCell = (large, r, i) => {
+    const grp = new THREE.Group(); grp.name = (large ? 'large' : 'small') + '-lymphocyte-' + i;
+    const cyto = new THREE.Mesh(lumpy(900 + i, large ? 0.035 : 0.025), cytoMat);
+    cyto.scale.set(r, r * (large ? 0.74 : 0.8), r * (0.94 + rnd() * 0.06)); cyto.rotation.y = rnd() * 6.28; grp.add(cyto);
+    const nm = new THREE.MeshPhysicalMaterial({ name: 'nucleus-stain', map: chromatin[i % 3], bumpMap: chromatin[i % 3], bumpScale: 1.2, color: large ? 0xffffff : 0xeadff6, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.45, envMapIntensity: 0.55, sheen: 0.3, sheenColor: new THREE.Color(0xb08ae0) });
+    nm.userData.txSurface = false;
+    const rn = r * (large ? 0.8 : 0.9), off = large ? 0.14 : 0.05, oa = rnd() * 6.28;
+    const nuc = new THREE.Mesh(lumpy(1300 + i, large ? 0.06 : 0.035), nm);
+    nuc.scale.set(rn, rn * 0.8, rn * 0.95); nuc.position.set(Math.cos(oa) * r * off, r * (large ? 0.3 : 0.22), Math.sin(oa) * r * off); nuc.rotation.y = rnd() * 6.28; grp.add(nuc);
+    if (large) for (let k = 0; k < 1; k++) {
+      const nl = new THREE.Mesh(new THREE.SphereGeometry(rn * 0.14, 18, 12), new THREE.MeshPhysicalMaterial({ name: 'nucleolus-stain', color: 0x7c5cbc, roughness: 0.6, clearcoat: 0 }));
+      const a = rnd() * 6.28, d = rn * (0.15 + rnd() * 0.3); nl.scale.y = 0.5; nl.position.set(nuc.position.x + Math.cos(a) * d, nuc.position.y + rn * 0.74, nuc.position.z + Math.sin(a) * d); grp.add(nl);
+    }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r * (large ? 1.13 : 1.16), r * (large ? 0.1 : 0.055), 18, 72), large ? goldMat.clone() : violetMat);
+    ring.rotation.x = Math.PI / 2; ring.position.y = -r * 0.08; ring.name = (large ? 'gold' : 'violet') + '-ring-' + i; grp.add(ring);
+    [cyto, nuc, ring].forEach((m) => { m.userData.txBevel = false; });
+    shadeAll(grp);
+    const c = { grp, large, r, ring, i }; cells.push(c); return c;
+  };
+
+  /* ---- THE SIEVE: a stainless test sieve, a lathed frame with a rolled lip, its plain woven mesh built wire by wire ---- */
+  const sieve = new THREE.Group(); sieve.name = 'test-sieve'; sieve.position.set(SIEVE.x, SIEVE.y, SIEVE.z);
+  const steel = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-sieve', color: 0xb4c0ee, metalness: 0.45, roughness: 0.36, clearcoat: 0.4, envMapIntensity: 0.5, side: THREE.DoubleSide });
+  const R0 = SIEVE.R;
+  const frameProf = [[R0 - 0.08, -0.32], [R0 + 0.02, -0.32], [R0 + 0.03, -0.26], [R0 + 0.03, 0.62], [R0 + 0.07, 0.7], [R0 + 0.16, 0.76], [R0 + 0.22, 0.73], [R0 + 0.23, 0.66], [R0 + 0.19, 0.61], [R0 + 0.13, 0.62], [R0 - 0.02, 0.66], [R0 - 0.03, 0.6], [R0 - 0.03, -0.02], [R0 - 0.08, -0.06], [R0 - 0.08, -0.32]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  const frame = new THREE.Mesh(new THREE.LatheGeometry(frameProf, 160), steel); frame.name = 'sieve-frame'; frame.userData.txBevel = false; sieve.add(frame);
+  /* the mesh clamp ring under the wires */
+  const clamp = new THREE.Mesh(new THREE.TorusGeometry(R0 - 0.09, 0.06, 12, 160), steel); clamp.rotation.x = Math.PI / 2; clamp.position.y = -0.04; sieve.add(clamp);
+  const wireMat = new THREE.MeshPhysicalMaterial({ name: 'stainless-wire-mesh', color: 0xccd4f0, metalness: 0.9, roughness: 0.32, envMapIntensity: 0.8 });
+  const P = SIEVE.pitch, RM = SIEVE.mesh, NW = Math.floor(RM / P);
+  let wires = 0;
+  for (let dir = 0; dir < 2; dir++) for (let j = -NW; j <= NW; j++) {
+    const c = j * P, half = Math.sqrt(Math.max(0, RM * RM - c * c)); if (half < 0.4) continue;
+    const pts = []; const n = Math.ceil(half * 2 / P * 10);
+    for (let k = 0; k <= n; k++) {
+      const u = -half + 2 * half * k / n, y = (dir ? -1 : 1) * SIEVE.amp * Math.cos(Math.PI * u / P + Math.PI * j);
+      pts.push(dir ? new THREE.Vector3(c, y, u) : new THREE.Vector3(u, y, c));
+    }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, SIEVE.wire, 8, false), wireMat); m.userData.txBevel = false; sieve.add(m); wires++;
+  }
+  if (wires < 10) throw new Error('the mesh is too coarse');
+  const APERTURE = P - 2 * SIEVE.wire;
+  if (!(2 * R_SMALL[1] < APERTURE && 2 * R_LARGE[0] > APERTURE)) throw new Error('the aperture does not sort the two classes');
+  shadeAll(sieve); R.scene.add(sieve);
+
+  /* the large cells stay on the mesh, each seated in an aperture; never two in neighbouring apertures */
+  const apert = [];
+  for (let i = -NW - 1; i <= NW; i++) for (let j = -NW - 1; j <= NW; j++) { const x = (i + 0.5) * P, z = (j + 0.5) * P; if (Math.hypot(x, z) < RM - 0.85) apert.push([x, z]); }
+  for (let i = apert.length - 1; i > 0; i--) { const k = Math.floor(rnd() * (i + 1)); [apert[i], apert[k]] = [apert[k], apert[i]]; }
+  const onMesh = [];
+  for (const [x, z] of apert) { if (onMesh.length >= N_LARGE) break; if (onMesh.some((q) => Math.hypot(q[0] - x, q[1] - z) < P * 1.35)) continue; onMesh.push([x, z]); }
+  if (onMesh.length !== N_LARGE) throw new Error('seated ' + onMesh.length + ' large cells for ' + N_LARGE);
+  onMesh.forEach(([x, z], k) => {
+    const c = makeCell(true, lerp(R_LARGE[0], R_LARGE[1], rnd()), k);
+    c.grp.position.set(x, SIEVE.wire + c.r * 0.5, z); c.where = 'mesh'; sieve.add(c.grp);
+  });
+
+  /* the small cells have dropped through into the dish, settling where the mesh let them fall; a few are still falling */
+  /* the small pill's quiet is reserved first, on the agar's front middle, and its own cell is seated under its notch,
+     so the pill hides no other cell and all FIG.cells_per_image stay countable by eye */
+  const elS = document.getElementById('l-small'), wS = elS.offsetWidth, hS = elS.offsetHeight;
+  const ctr = CH.project(THREE, R, [0, AGAR_Y, DISH_Z + 1.2]);
+  const PS = [Math.round(ctr[0] - wS * 0.5), Math.round(ctr[1] - hS - 10)]; PS.push(PS[0] + wS, PS[1] + hS);
+  const onAgar = (sx, sy) => { const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); const k = (AGAR_Y - R.camera.position.y) / v.y; return [R.camera.position.x + v.x * k, R.camera.position.z + v.z * k]; };
+  const inDish = [];
+  { const r = 0.29, [ax, az] = onAgar(PS[0] + wS * 0.5, PS[3] + 40); inDish.push([ax, az - DISH_Z, r, true]); }
+  const underPill = (x, z, r) => { const a = CH.project(THREE, R, [x, AGAR_Y + r * 1.6, z + DISH_Z]), b = CH.project(THREE, R, [x, AGAR_Y, z + DISH_Z + r]); return a[0] > PS[0] - 18 && a[0] < PS[2] + 18 && a[1] < PS[3] + 30 && b[1] > PS[1] - 18; };
+  for (let t = 0; t < 40000 && inDish.length < N_DISH; t++) {
+    const r = lerp(R_SMALL[0], R_SMALL[1], rnd()), a = rnd() * 6.28, d = Math.sqrt(rnd()) * (DISH_RIN - r - 0.15), x = Math.cos(a) * d, z = Math.sin(a) * d;
+    if (z < -1.3) continue;
+    if (Math.hypot(x, z) > DISH_RIN - r - 0.15) continue;                       /* the far half of the dish is under the sieve, out of sight */
+    if (inDish.some((q) => Math.hypot(q[0] - x, q[1] - z) < q[2] + r + 0.05)) continue;
+    if (underPill(x, z, r)) continue;
+    inDish.push([x, z, r]);
+  }
+  if (inDish.length !== N_DISH) throw new Error('settled ' + inDish.length + ' small cells for ' + N_DISH);
+  inDish.forEach(([x, z, r, anchor], k) => { const c = makeCell(false, r, N_LARGE + k); c.grp.position.set(x, AGAR_Y + r * 0.72, z + DISH_Z); c.where = 'dish'; c.anchor = !!anchor; R.scene.add(c.grp); });
+
+  const falling = [];
+  const FALL_TOP = SIEVE.y - 0.4, FALL_BOT = AGAR_Y + 0.3, FALL_SPAN = FALL_TOP - FALL_BOT, FALL_SEEN = SIEVE.y - 1.0;
+  for (let t = 0; t < 4000 && falling.length < N_FALL; t++) {
+    const dx = lerp(-2.4, 2.4, rnd()), x = SIEVE.x + dx, z = SIEVE.z + Math.sqrt(RM * RM - dx * dx) - lerp(0.35, 0.6, rnd());   /* the front of the mesh, where the camera sees under the frame */
+    if (Math.hypot(x, z - DISH_Z) > DISH_RIN - 0.6) continue;
+    if (falling.some((q) => Math.abs(q[0] - x) < 0.9)) continue;
+    falling.push([x, z, FALL_BOT + 0.35 + (FALL_SEEN - FALL_BOT - 0.35) * [0.15, 0.85, 0.5, 0.3, 0.7][falling.length]]);
+  }
+  if (falling.length !== N_FALL) throw new Error('placed ' + falling.length + ' falling cells for ' + N_FALL);
+  falling.forEach(([x, z, y], k) => { const c = makeCell(false, lerp(R_SMALL[0], R_SMALL[1], rnd()), N_LARGE + N_DISH + k); c.grp.position.set(x, y, z); c.grp.rotation.set(rnd() * 0.6, rnd() * 6, rnd() * 0.6); c.where = 'falling'; c.y0 = y; R.scene.add(c.grp); });
+
+  /* the counts, from FIG and from the scene itself */
+  if (cells.length !== N_CELLS) throw new Error('drew ' + cells.length + ' lymphocytes for FIG.cells_per_image ' + N_CELLS);
+  let counted = 0, goldRings = 0; R.scene.traverse((o) => { if (/-lymphocyte-/.test(o.name)) counted++; if (/^gold-ring-/.test(o.name)) goldRings++; });
+  if (counted !== N_CELLS) throw new Error('scene holds ' + counted + ' lymphocytes, FIG says ' + N_CELLS);
+  if (goldRings !== N_LARGE || cells.some((c) => c.large !== (c.where === 'mesh'))) throw new Error('gold is on something other than the larger cells on the mesh');
+  if (cells.filter((c) => !c.large).length !== N_SMALL) throw new Error('small count is off');
+
+  /* ---- THE RETORT STAND that holds the sieve: an enamelled cast base, a steel rod, a boss head and the support ring ---- */
+  const stand = new THREE.Group(); stand.name = 'retort-stand';
+  const th = Math.atan2(-0.72, 0.69), ROD = [SIEVE.x + Math.cos(th) * 5.5, SIEVE.z + Math.sin(th) * 5.5];
+  const enamel = new THREE.MeshPhysicalMaterial({ name: 'enamel-paint-cast-base', color: 0x2b2f8e, roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  const base = TXT.roundedBox(3.0, 0.42, 4.2, 0.16, enamel); base.position.set(ROD[0] + 0.3, 0.21, ROD[1] + 0.9); base.rotation.y = -0.5; stand.add(base);
+  const chrome = new THREE.MeshPhysicalMaterial({ name: 'chrome-steel-rod', color: 0xd0d8f4, metalness: 0.9, roughness: 0.2, envMapIntensity: 0.7 });
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 6.6, 32), chrome); rod.position.set(ROD[0], 3.3, ROD[1]); stand.add(rod);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 12, 0, 6.29, 0, Math.PI / 2), chrome); cap.position.set(ROD[0], 6.6, ROD[1]); stand.add(cap);
+  const RING_Y = SIEVE.y + 0.5;
+  const boss = TXT.roundedBox(0.62, 0.7, 0.62, 0.1, enamel); boss.position.set(ROD[0], RING_Y, ROD[1]); stand.add(boss);
+  const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.5, 16), chrome); screw.rotation.z = Math.PI / 2; screw.position.set(ROD[0] + 0.5, RING_Y + 0.12, ROD[1]); stand.add(screw);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 24), enamel); knob.rotation.z = Math.PI / 2; knob.position.set(ROD[0] + 0.78, RING_Y + 0.12, ROD[1]); stand.add(knob);
+  const ringR = R0 + 0.12, armA = [SIEVE.x + Math.cos(th) * (ringR + 0.06), RING_Y - 0.05, SIEVE.z + Math.sin(th) * (ringR + 0.06)];
+  const arm = TXT.tube([armA, [ROD[0], RING_Y - 0.05, ROD[1]]], 0.08, chrome); stand.add(arm);
+  const supp = new THREE.Mesh(new THREE.TorusGeometry(ringR, 0.085, 14, 180), chrome); supp.rotation.x = Math.PI / 2; supp.position.set(SIEVE.x, SIEVE.y + 0.52, SIEVE.z); stand.add(supp);
+  shadeAll(stand); R.scene.add(stand); TXT.contact(R, base);
+
+  /* ---- ACTING: the sieve gyrates as a shaker does, the falling cells fall, the gold rings breathe ---- */
+  const sx0 = sieve.position.x, sz0 = sieve.position.z;
+  TXT.act(R, sieve, 'fn', { name: 'sieve-gyrate', fn: (t, o) => { const k = Math.min(1, t / 0.6), w = 2 * Math.PI * t / 0.42; o.position.x = sx0 + k * 0.05 * Math.sin(w); o.position.z = sz0 + k * 0.05 * (1 - Math.cos(w)); o.rotation.y = k * 0.03 * Math.sin(w * 0.5); } });
+  cells.filter((c) => c.where === 'falling').forEach((c, k) => {
+    const v = 1.9 + 0.25 * k;
+    TXT.act(R, c.grp, 'fn', { name: 'falling-cell-' + k, fn: (t, o, rest) => { const y = c.y0 - FALL_BOT - v * t; o.position.y = FALL_BOT + (((y % FALL_SPAN) + FALL_SPAN) % FALL_SPAN); o.rotation.x = rest.rotation.x + t * 1.3; o.rotation.z = rest.rotation.z + t * 0.9; } });
+  });
+  cells.filter((c) => c.large).forEach((c, k) => TXT.act(R, c.ring, 'pulse', { name: 'gold-ring-' + k, amp: 0.05, period: 2.2 + (k % 3) * 0.35 }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* ---- the two pills, each on one cell of its class, kept off the type and the other cells ---- */
+  const wpos = (c) => { const v = new THREE.Vector3(); c.grp.updateMatrixWorld(true); c.grp.getWorldPosition(v); return v; };
+  const topOf = (c) => { const v = wpos(c); return CH.project(THREE, R, [v.x, v.y + c.r * 0.9, v.z]); };
+  const typeBottom = document.getElementById('dek').getBoundingClientRect().bottom + 24;
+  const pillEl = { large: document.getElementById('l-large'), small: document.getElementById('l-small') };
+  /* the agar's face on screen: the small pill must sit wholly over it, never across the dish's glass rim */
+  const agarPoly = Array.from({ length: 96 }, (_, k) => { const a = k / 96 * Math.PI * 2; return CH.project(THREE, R, [Math.cos(a) * (DISH_RIN - 0.25), AGAR_Y, DISH_Z + Math.sin(a) * (DISH_RIN - 0.25)]); });
+  const inPoly = (x, y) => { let inside = false; for (let i = 0, j = agarPoly.length - 1; i < agarPoly.length; j = i++) { const [xi, yi] = agarPoly[i], [xj, yj] = agarPoly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; } return inside; };
+  const place = (kind, pool) => {
+    const el = pillEl[kind], w = el.offsetWidth, h = el.offsetHeight;
+    let best = null;
+    pool.forEach((c) => [0.15, 0.3, 0.5, 0.7, 0.85].forEach((f) => {
+      const p = topOf(c); let x = p[0] - w * f; x = Math.max(84, Math.min(996 - w, x)); const y = p[1] - h - 18;
+      if (y < typeBottom || y + h > 1180) return;
+      const rect = [x - 8, y - 8, x + w + 8, y + h + 8];
+      if (kind === 'small' && ![[rect[0], rect[1]], [rect[2], rect[1]], [rect[0], rect[3]], [rect[2], rect[3]]].every(([a, b]) => inPoly(a, b))) return;
+      const hits = cells.filter((o) => o !== c).filter((o) => { const q = topOf(o), m = 26; return q[0] > rect[0] - m && q[0] < rect[2] + m && q[1] > rect[1] - m && q[1] < rect[3] + m + 20; }).length;
+      const score = hits * 1000 + Math.abs(p[0] - 540) * 0.2;
+      if (!best || score < best.score) best = { c, x, y, p, score };
+    }));
+    if (!best) throw new Error('no place for the ' + kind + ' pill');
+    el.style.left = Math.round(best.x) + 'px'; el.style.top = Math.round(best.y) + 'px';
+    el.style.setProperty('--nx', Math.round(best.p[0] - best.x - 9) + 'px');
+    if (best.p[0] < best.x + 16 || best.p[0] > best.x + w - 16) throw new Error('the ' + kind + ' pill notch misses its cell');
+    return best;
+  };
+  const bl = place('large', cells.filter((c) => c.large), 0.3);
+  const csA = cells.find((c) => c.anchor);
+  elS.style.left = PS[0] + 'px'; elS.style.top = PS[1] + 'px';
+  { const nx = topOf(csA)[0]; elS.style.setProperty('--nx', Math.round(nx - PS[0] - 9) + 'px'); if (nx < PS[0] + 16 || nx > PS[2] - 16) throw new Error('the small pill notch misses its cell'); }
+  if (![[PS[0], PS[1]], [PS[2], PS[1]], [PS[0], PS[3]], [PS[2], PS[3]]].every(([a, b]) => inPoly(a, b))) throw new Error('the small pill leaves the agar');
+  const bs = { c: csA };
+  if (!bl.c.large || bs.c.large) throw new Error('a pill sits on the wrong class of cell');
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, 2160, 2700);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => CH.seat(cx, { sel: s, a: 0.48, fade: 80 }));
+    [".tx-site", ".src"].forEach((s) => CH.seat(cx, { sel: s, a: 0.45, fade: 90 }));
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.44, fade: 150 });
+    CH.seat(cx, { sel: '#l-large', a: 0.24, fade: 40 });
+    CH.seat(cx, { sel: '#l-small', a: 0.24, fade: 40 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

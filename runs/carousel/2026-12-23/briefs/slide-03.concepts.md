@@ -1,0 +1,9 @@
+# Slide 03 concepts, What the AI sees
+
+1. **The field as a micro landscape (three.js, raking macro at cell scale).** The phone photo's field rebuilt as terrain a few hundredths of a millimetre across, shot at a low raking three quarter: exactly FIG.cells_per_image lymphocytes stand as glossy violet nucleus domes on rose cytoplasm cushions among pale biconcave red cells on lilac stained glass, each inside a raised detection rail that casts, the larger ones railed in dusk gold, with a shallow microscope focus falling off near and far. Only this beat shows the frame from the model's side, every cell already found and sorted by size, which is the sentence.
+2. **The planned plan relief (txbench, straight down).** The same field as a material bas relief in plan, domes and rails under the chassis key, cropped by four edges like the photo. It is honest because a smear is flat, but it can't move for the Reel, it reads as a tray or a chart in plan (standing charge 1), and frame 2's slide already looks straight at the smear.
+3. **The sorting sieve (studio object).** Two shallow glass dishes on the sweep, the field's small cells rolled into one and the larger ones, gold rimmed, into the other, as the measured share. It says "sorts" literally but invents a mechanism the tool doesn't have, it would read as a toy, and a studio object sits beside frame 2's handheld slide.
+
+**Pick: 1.** It is the one picture that could only carry "It sorts small cells from larger ones": the AI's own view, every cell boxed and the two sizes told apart by colour, and its scale (cell terrain) is unlike frame 2's 30 cm slide macro and frame 4's lit bench interior.
+
+Type: bottom left over the defocused near field, which the focus fall off keeps free of lymphocytes. The in-focus band of cells owns the middle and top of the frame.

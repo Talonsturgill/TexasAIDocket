@@ -1,0 +1,75 @@
+{
+  "lens": "reader",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.0,
+      "why": "Read frame by frame against the LOOK V2 bespoke slide bar. Strong frames: slide 1 (white rounded microscope bleeding right and bottom, lit phone screen as the brightest thing, second phone with a cast shadow on the bench) and slide 3 (a real relief of domed nuclei, raised boxes and biconcave red cells, gold only on the larger cells) both hold at 432 px and could only belong to their sentences. Slide 9 reads at feed size as a full box beside an empty one with a warm shaft, but the empty box is the same maker and shape, so 'other institutions' is carried by the type alone. Weak frames: slide 4 (box-built microscope, a rubbery mannequin hand on a small tally counter, the headline laid over the monitor stand and bench edge, which machine_qa flags as a rule crossing the glyph band it could not measure, and a near-black navy hole in the lower middle). Slide 6: the row of 11 sits in front of the row of 34 and hides its start, so at feed size the two counts merge into one comb on a speckled field with no surface. Slide 7: the loupe tray and the micrometer float in a streaked violet void with no shared surface, and the two filled tracks carry no label, so a reader can't tell which bar is which measure. Slide 5's height checks out (stack about 1.5 times the person, consistent with 25,761 thin sheets), but the woman is flat white kit. One clearly weak frame and three middling ones put this at the 7 descriptor, not above."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.5,
+      "why": "On the contact sheet the spine holds: one explainer palette of cobalt, cerulean and violet with rose stain, one serif headline face and mono kicker, the counter and site line in the same seats, and dusk gold meaning the larger lymphocyte on 1, 3, 4 and 7 and nowhere else. The glass slide recurs as the unit object on 1, 2, 6, 7, 8 and 9, and the camera zooms bench, slide, field, then back out to cabinet and bench, as storyboard CONTINUITY declares. Slide 5's peach and pink sky sits slightly outside the deck's stain palette, and slide 4 is visibly the darkest frame in a run of lit ones."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.5,
+      "why": "Every numeral traces. 2 (c11), 38 (figures.cells_per_image, 25,761 over 680 rounded half up), 25,761 and 680 (c10), 11 and 34 (c11), 89.33 and 86.02 (c13), and the caption's 34. Primary sources throughout (the university story and the PubMed abstract). No 45 is printed, honouring c11's note, and slide 7 and the caption both say the abstract gives no test-set size. Two phrasings are looser than their sources. Slide 3 says 'The training photos averaged 38' and slide 5's kicker is 'The training count', but c10 says only that 25,761 cells were annotated across 680 images. The abstract also reports an independent test set, so not every annotated image was a training photo. The caption's opening line 'Perfect on one kind of lymphoma' rounds c14's 'near-perfect performance' to perfect, although c2 and c14 both support 'all samples'. Neither changes what a reader believes about the headline result, which is the 7 descriptor plus a strong set of honest absences."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 6.5,
+      "why": "A Texan learns what happened (Texas A&M vets trained an AI on phone photos through a microscope), where (College Station on slides 1 and 8), what it measures (slide 3) and how far the result reaches (one lymphoma type on 6 and 8, test-set size unknown on 7, outside validation needed on 9). What they can't get from the deck is why a dog owner should care or what they can do with it. No frame says what this would change at a vet visit or that nothing has changed at a clinic yet, and no frame names a timeline or a next step a reader can take. The 'who decided' slot is a research team publishing, with no body acting. The stake is stated generally, at best by implication on slide 4 (a few hundred cells by hand against thousands)."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The cover earns the swipe ('Dog lymphoma, read from a phone photo.'), and the deck turns at slide 7 ('Every sample right. Some cells wrong.') then narrows through 8 to 9. Slide 2 slows the start: a smear frame tells a feed reader little that slide 1 hadn't, so frame 2 doesn't pay at once. Slide 8's cabinet and slide 6's count both restate the 'one type' limit, so one of them could move without loss. The close lands quietly, with no image of what changes."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "Clean and on register, with no house-rule breaks visible in the slide strings or the caption: no colons, dashes, banned words or first person, and 'doesn't' is used. The caption's hook 'Perfect on one kind of lymphoma.' and its closing question are good feed lines. The body copy is close to the abstract's own wording, though ('prospective validation built into the clinical workflow', 'Cytologic interpretation confirmed each diagnosis'), and nothing in it sounds like a Texan who knows vets or dogs. Texas specificity stops at Texas A&M and College Station."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "This is the first veterinary or microscopy deck in the ledger window. The last four (12-11 SAFER wildfire autonomy, 12-15 Kodiak trucks, 12-16 Round Rock Flock at night, 12-17 TxDMV AV counts) were vehicles, cameras and aircraft, and this deck's subject and scale ladder, from cell to bench, are new. Familiar moves: it opens on a hero object with headline top left, and it uses the same bespoke LOOK V2 studio vocabulary and a kit person beside a measured stack, a scale-against-person move the decks reuse often."
+    }
+  ],
+  "weighted_score": 7.13,
+  "hard_fails": [],
+  "ship": true,
+  "ship_note": "No rubric hard fail found. machine_qa has 0 fails (13 warns, including slide 4's unmeasured rule across the headline). No numeral lacks a trace, no unfetched source is cited, and no topic repeats in the 30 day ledger window. The art preflight sits at revise because frame 9's slide critic scored 7.8 against 8.0. That is a panel_ready gate state on a finished frame, not a placeholder or an unfinished frame, so it is not a rubric hard fail. This is round 2, the cap, and the score is under the 7.7 rung by 0.57.",
+  "one_sentence_fix": "Give the Texan dog owner the stake the deck never states: on slide 1 or slide 9, say in a c7-backed line that this isn't in clinical use yet and what it would replace at a vet visit (the hand count on slide 4), and rebuild slide 7's micrometer with the two tracks labelled so 'some cells wrong' can be read and not just asserted.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "Box-built microscope chassis, a rubbery mannequin hand on an undersized tally counter, the headline laid across the monitor stand and bench edge (machine_qa rule-crossing warn), and a near-black navy hole in the lower middle.",
+      "fix": "Swap in frame 1's detailed microscope cropped to stage and focus knob, double the chrome tally counter in the palm with the thumb pressing it, and move the monitor up and right so the headline sits on a clean lit wall with a warm shaft lighting the near bench."
+    },
+    {
+      "slide": 7,
+      "problem": "The loupe tray and the micrometer float in a streaked violet void with no shared surface, and the two filled tracks carry no label, so at feed size the 'some cells wrong' half of the headline has no picture.",
+      "fix": "Set both objects on one lit satin stage with contact shadows, put accent pills on the two tracks naming the two measures, and leave one large cell plainly unboxed in the loupe as the visible miss."
+    },
+    {
+      "slide": 6,
+      "problem": "The row of 11 sits in front of the row of 34 and hides its left third, so the two counts read as one comb, and the tray floats on a speckled blue field.",
+      "fix": "Split into two racks with a clear gap, both starting at one left line, turn the camera more side-on so 11 against 34 reads as two lengths, and seat the tray on a lit bench laminate."
+    },
+    {
+      "slide": 9,
+      "problem": "The empty box is the same maker and shape as the full one, so 'other institutions' depends on the type alone. The pink bloom at lower right washes the corner.",
+      "fix": "Make the empty box a different maker's case (different shell colour, hinge and slot pitch) set apart on the bench, and cast one hard-edged warm window parallelogram across both boxes in place of the pink bloom."
+    }
+  ]
+}

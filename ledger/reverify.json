@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-12-17",
+    "generated": "2026-12-23",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
@@ -350,7 +350,7 @@
     "https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=H&CmteCode=C410": {
       "etag": null,
       "last_modified": null,
-      "hash": "2c4f72f3d72578309170c33bd18422040e9a497910657312b28287c48f7604d3",
+      "hash": "5c6a25cb80b5207803dd2f9bbb206c6427f0a443ca740081a19cb59ac96a306b",
       "proven": [
         "tx-2026-0079-c1"
       ]
@@ -358,7 +358,7 @@
     "https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=H&CmteCode=C450": {
       "etag": null,
       "last_modified": null,
-      "hash": "f647c62e2e6497d4c482fafbbf82786a1fbf9fcbe41af5b24f069e7e92126ea4",
+      "hash": "897c3a8457960f973882620a4793e0bf588aa198de86a0daaf9b60187cb35d8e",
       "proven": [
         "tx-2026-0078-c1",
         "tx-2026-0078-c5",
@@ -368,8 +368,9 @@
     "https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=S&CmteCode=C525": {
       "etag": null,
       "last_modified": null,
-      "hash": "79e91b1053348a3cf9b9bdf0af3a8c3e8394f52ed6fea4d8f2e3e8eb72efeb45",
+      "hash": "3f2a778b88982a7cdd0fe66da972b815f144eab2c32f95513efff5148aeda5a4",
       "proven": [
+        "tx-2026-0109-c4",
         "tx-2026-0109-c7",
         "tx-2026-0109-c8"
       ]
@@ -377,7 +378,7 @@
     "https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=S&CmteCode=C640": {
       "etag": null,
       "last_modified": null,
-      "hash": "3f5618379563b632c0f79cbd68ea36adbe6ea364dc24deb5740538038e8ce5a9",
+      "hash": "465e5c66ff1cc24f39f0bd80df25ba6b524355c0b32347e257522cf371f3c234",
       "proven": [
         "tx-2026-0077-c5",
         "tx-2026-0077-c8"
@@ -386,7 +387,7 @@
     "https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=S&CmteCode=C700": {
       "etag": null,
       "last_modified": null,
-      "hash": "0a9f32a892420f603afa99b1ced468b47aba85ab9ef59cc8be8d0948036da55d",
+      "hash": "f0de75924a6e7ddc1e101ecc539a14cd071057e6d13eec9a84ca5e80e336cc42",
       "proven": [
         "tx-2026-0096-c3",
         "tx-2026-0096-c4",
@@ -458,9 +459,9 @@
       "proven": []
     },
     "https://city-of-temple.prowly.com/467476-upcoming-meeting-notice": {
-      "etag": "W/\"61d698319a2df9db2d9b839990e59a55\"",
+      "etag": "W/\"7a9dea7524be60e7988eee76c6d10d9a\"",
       "last_modified": null,
-      "hash": "61d698319a2df9db2d9b839990e59a55f6ac1c3bb888d510cab0b16996dda6c7",
+      "hash": "7a9dea7524be60e7988eee76c6d10d9aca005fb75fe81d6400496f93b1883a18",
       "proven": [
         "tx-2026-0026-c1",
         "tx-2026-0026-c2",
@@ -527,8 +528,8 @@
     },
     "https://communityimpact.com/keller-roanoke-northeast-fort-worth/government/fort-worth-city-council-approves-steps-to-start-moratorium-process-on-data-centers/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:07:22 GMT",
-      "hash": "4796b9fa6b324f6f96f23f707975b7b8e01879d2800450c782fa8da616fa6083",
+      "last_modified": "Thu, 24 Dec 2026 05:13:26 GMT",
+      "hash": "e48c16794672c371602f5785ed560240acefbbfca036b522962aaae53e4655a5",
       "proven": [
         "tx-2026-0062-c1"
       ]
@@ -543,8 +544,8 @@
     },
     "https://communityimpact.com/pflugerville-hutto/election/in-early-voting-pflugerville-voters-support-all-but-4-city-charter-amendments/": {
       "etag": null,
-      "last_modified": "Fri, 18 Dec 2026 05:11:41 GMT",
-      "hash": "1e5f869e2407043df46562e3bcd0b9b36f6a8e3abda7cbd685a06be4aff4af57",
+      "last_modified": "Thu, 24 Dec 2026 05:23:02 GMT",
+      "hash": "ad86e65a59d7a234f7903dd8584c6bb69ba06d2e226664b7931092523693ac48",
       "proven": [
         "tx-2026-0075-c6",
         "tx-2026-0075-c7"
@@ -593,7 +594,7 @@
     "https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0055": {
       "etag": null,
       "last_modified": null,
-      "hash": "fc6b4f690f39e6ab5e917d23e5a9cb982889b543310bb49578de0ec9ecfb1e49",
+      "hash": "46a2c3148c78c1c0b603ba34b727d8c95310a4319ec5b62bf0bbe50157da4bbd",
       "proven": [
         "tx-2026-0261-c1",
         "tx-2026-0261-c2",
@@ -614,7 +615,7 @@
     "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php": {
       "etag": null,
       "last_modified": null,
-      "hash": "11bdfb1ab6dfaa06e9d1e6a4bf548eba23a0ebc69e33fa030e4acd31ced57aef",
+      "hash": "ff1893a62b99eb1dfe2ba2743093efe103b38562e5294069f4b3e40662cb8012",
       "proven": [
         "tx-2026-0301-c8",
         "tx-2026-0301-c9"
@@ -675,8 +676,8 @@
     },
     "https://crusoe.ai/resources/newsroom/blue-energy-and-crusoe-partner-to-develop-nuclear-powered-ai-data-center": {
       "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 16:40:49 GMT",
-      "hash": "e52a94ed082ac42e1ad62f1831ad546bdac8a93422c32e5808c6d41bfbb9ef8c",
+      "last_modified": "Tue, 22 Dec 2026 22:50:15 GMT",
+      "hash": "85c2b15879ed28abddb0966dabd7497c09dad5c79c24b85a053a99d4436b61a1",
       "proven": [
         "tx-2026-0280-c5",
         "tx-2026-0280-c6"
@@ -709,8 +710,8 @@
     },
     "https://datacenterdynamics.com/en/news/crusoe-files-for-48bn-data-center-campus-in-jayton-texas": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 02:18:10 GMT",
-      "hash": "ee914fedb182af6a5370acfe3624d91da2d6d0a6853d10230b1ea63314412cd3",
+      "last_modified": "Thu, 24 Dec 2026 04:13:38 GMT",
+      "hash": "c9a36a05a20f71fa929786ecef5c49bb89a2535a62e0f38dc36cd9a9282feb9c",
       "proven": [
         "tx-2026-0302-c9"
       ]
@@ -782,8 +783,8 @@
     },
     "https://dronexl.co/2026/10/09/zipline-austin-round-rock-drone-delivery-launch/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:07:25 GMT",
-      "hash": "948a9837fa1300d4a68e31d29ebfda91e54d6f83e703b9cb7288fe359475038c",
+      "last_modified": "Thu, 24 Dec 2026 05:13:30 GMT",
+      "hash": "4eb147728cfed33c57748432cac8ce804bfa82c54c5e1e5681104c480087d9d4",
       "proven": [
         "tx-2026-0186-c18",
         "tx-2026-0232-c13"
@@ -988,8 +989,8 @@
     },
     "https://infohub.austincc.edu/blog/2026/10/09/help-shape-accs-ai-policy-development/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:07:26 GMT",
-      "hash": "5579844d2b909a402b39590b20526168ffc184038ecfb68f9bcef2cdd35b4e08",
+      "last_modified": "Thu, 24 Dec 2026 05:13:31 GMT",
+      "hash": "ad2402608584ce944a6b89080f7fbaba16f3428762f9e9cacc1dcaeccf719513",
       "proven": [
         "tx-2026-0212-c1",
         "tx-2026-0212-c10",
@@ -1142,7 +1143,7 @@
     "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending": {
       "etag": null,
       "last_modified": null,
-      "hash": "8657089f1c9a4e5a411782160cdaebe0ec1d8a98569bea20170e14c37a493ff7",
+      "hash": "6c84bb042c9e7055d891625d46ba5e162efd58e643613e73c49340c519486197",
       "proven": [
         "tx-2026-0001-c1",
         "tx-2026-0001-c10",
@@ -1282,7 +1283,7 @@
     "https://ir.aurora.tech/news-events/press-releases/detail/152/aurora-outlines-2030-vision-to-scale-to-30000-driverless-trucks-at-analyst-and-investor-day": {
       "etag": null,
       "last_modified": null,
-      "hash": "1cbae8de2128ef34fa704207951b496c9fcc929e9b3c8b75ea42a26af5647ade",
+      "hash": "66bf096585c35ecf07c093b643c85aa82547a86d1b2a7e9d1a8179e1adbf5931",
       "proven": [
         "tx-2026-0239-c14"
       ]
@@ -1411,8 +1412,8 @@
     },
     "https://lubbocklights.com/lubbock-council-delays-data-center-rules-advances-water-reservation-fee/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:07:31 GMT",
-      "hash": "6917ac6a3497afa9681d6a391f07df3a23e42fc93b5c88583ec3c255c3b15d57",
+      "last_modified": "Thu, 24 Dec 2026 05:13:36 GMT",
+      "hash": "8f9d46743e79cb4deb251c76e8b075dbc4db33958113625d02b90a1b04348c9c",
       "proven": [
         "tx-2026-0138-c10",
         "tx-2026-0138-c11",
@@ -1434,8 +1435,8 @@
     },
     "https://med.uth.edu/blog/2026/09/09/deans-dialogue-highlights-progress-plans-for-year-ahead/": {
       "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 19:54:27 GMT",
-      "hash": "15b51bcb23944a92c30b7caaf99a69ac8827c753462a68f1ed34c6238a01d7bc",
+      "last_modified": "Wed, 23 Dec 2026 22:16:48 GMT",
+      "hash": "eae58c93df95d4bada8612c14e0506bacf956846d4e4bd497196a1745207aafb",
       "proven": [
         "tx-2026-0160-c1",
         "tx-2026-0160-c2",
@@ -1868,7 +1869,7 @@
     "https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx": {
       "etag": null,
       "last_modified": null,
-      "hash": "3a979d6364814aa96e3bd7d8930eb6976a7defa404b11afef1dcc7a1baae3c64",
+      "hash": "736100981c95a1ba3dc8d6601ce9fccd04ddc069661aba232a6294414a60303e",
       "proven": [
         "tx-2026-0002-c12",
         "tx-2026-0002-c4",
@@ -1896,8 +1897,8 @@
     },
     "https://reason.org/testimony/preparing-the-texas-workforce-for-artificial-intelligence/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 04:46:23 GMT",
-      "hash": "182afdf2c459e64b8a56aa77c00f3dbdf19b3b37cdd00982e7f2069c26b48a6a",
+      "last_modified": "Wed, 23 Dec 2026 22:47:21 GMT",
+      "hash": "8b0df79e226622bde6dfd2300b205fd34d212ed30cfac824314f7002b322d2c8",
       "proven": [
         "tx-2026-0109-c9"
       ]
@@ -1981,8 +1982,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=525": {
       "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 12:00:00 GMT",
-      "hash": "77bf6ba9277ed38bcaf2bcfade1d62dfd2502e4ca6bf21c1abc149d8b56e175e",
+      "last_modified": "Wed, 23 Dec 2026 12:00:00 GMT",
+      "hash": "de60f260f320ebd9f8f6a518a079c2a0e4f990bd7e171e218f65bed7a2ed3763",
       "proven": [
         "tx-2026-0109-c1",
         "tx-2026-0109-c2",
@@ -1992,8 +1993,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=640": {
       "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 12:00:00 GMT",
-      "hash": "6957a4e7d8192548e964939645ecd7775b07a6ae7955d9af82827273567aa52a",
+      "last_modified": "Wed, 23 Dec 2026 12:00:00 GMT",
+      "hash": "ef746d40485a701e975b81b70548494c3ebfa03dd19eb38f875e015f8356afb4",
       "proven": [
         "tx-2026-0077-c10",
         "tx-2026-0077-c11",
@@ -2002,8 +2003,8 @@
     },
     "https://senate.texas.gov/cmte.php?c=700": {
       "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 12:00:00 GMT",
-      "hash": "bb564fc3bf6c5cef25a6297752ba5dc55dd9e2b430ac8194b8a80b678552d339",
+      "last_modified": "Wed, 23 Dec 2026 12:00:00 GMT",
+      "hash": "9466f18b89325a194ad313a323e7107510c1e73bc1719629a60ec4537f01541f",
       "proven": [
         "tx-2026-0096-c1",
         "tx-2026-0096-c2",
@@ -2013,7 +2014,7 @@
     "https://senate.texas.gov/videoplayer.php?vid=22662&lang=en": {
       "etag": null,
       "last_modified": null,
-      "hash": "be545c4f75908a96e97fdf467632c7a1dd140b8d2b70fbd77a216dcef170e161",
+      "hash": "3525e82ab940c7d6da9801868e6e127c1564d976300af9d264b14c21ad7639e9",
       "proven": [
         "tx-2026-0096-c8"
       ]
@@ -2049,7 +2050,7 @@
     },
     "https://sites.austincc.edu/ai-resource-hub/responsible-use-guidance/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:07:36 GMT",
+      "last_modified": "Thu, 24 Dec 2026 05:13:42 GMT",
       "hash": "d8daf73cc5a459cb4b0111e55b6c2d2180bcb5d3d7c2e3cd5f0d107de0a3dd30",
       "proven": [
         "tx-2026-0212-c15"
@@ -2251,8 +2252,8 @@
     },
     "https://texasscorecard.com/local/killeen-planning-zoning-votes-data-center-down/": {
       "etag": null,
-      "last_modified": "Thu, 17 Dec 2026 05:08:45 GMT",
-      "hash": "fd3bb2e9c19e33e9a2e8400f0715467266cbd3a05910a88fab9d14d0740d53ab",
+      "last_modified": "Thu, 24 Dec 2026 05:13:45 GMT",
+      "hash": "d55e579de29d060e459fc343548c38f666baf20da1a0ca8c69427ca3f6242339",
       "proven": [
         "tx-2026-0032-c2",
         "tx-2026-0032-c3",
@@ -2313,8 +2314,8 @@
     },
     "https://web.risd.org/home/september-2026-board-meeting/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:07:40 GMT",
-      "hash": "81039638970450a31fa912c1f748b0c8d87a0e275db48befbf73b4a13b357eee",
+      "last_modified": "Wed, 23 Dec 2026 21:12:06 GMT",
+      "hash": "d1eb49ee4ead6c2b0597f84c6687206cd9d080da74cc473cea181eb70a5f3c21",
       "proven": [
         "tx-2026-0177-c1",
         "tx-2026-0177-c2",
@@ -2727,8 +2728,8 @@
     },
     "https://www.austincc.edu/about-acc": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:07:42 GMT",
-      "hash": "435f3725902ec96295a829d1136780ddb31644f6348241e5966ec3882fe9eb41",
+      "last_modified": "Thu, 24 Dec 2026 05:13:41 GMT",
+      "hash": "8997fa3f98e9808789b68eadecf4d7917e1c37edbd520e675369473ec8c12802",
       "proven": [
         "tx-2026-0212-c16"
       ]
@@ -2759,9 +2760,9 @@
       ]
     },
     "https://www.austintexas.gov/council/2026/20260827-reg": {
-      "etag": "W/\"1797570707-gzip\"",
-      "last_modified": "Fri, 18 Dec 2026 05:11:47 GMT",
-      "hash": "d3b1605e58160d4ec8b8365e6934e907f36ae8921b8aa9f4ed85b51b9a911658",
+      "etag": "W/\"1798089230-gzip\"",
+      "last_modified": "Thu, 24 Dec 2026 05:13:50 GMT",
+      "hash": "a73c04f9934e8e59dcda934c5cee650a5a42fda9e9ba44afce05eba45f2a4e14",
       "proven": [
         "tx-2026-0106-c1",
         "tx-2026-0106-c2",
@@ -2859,8 +2860,8 @@
     },
     "https://www.cyrusone.com/data-centers/north-america/freestone-county-texas": {
       "etag": null,
-      "last_modified": "Tue, 03 Nov 2026 20:55:08 GMT",
-      "hash": "302a676e6e58114b31e06d04ce6aa33c3c27a0091e4b12fddd6836dd8148f5d6",
+      "last_modified": "Thu, 17 Dec 2026 08:02:19 GMT",
+      "hash": "e3e538368c58d206fc277b3464f0ee60792d88ee27d8b024162f465d3e9a240f",
       "proven": [
         "tx-2026-0301-c10",
         "tx-2026-0301-c11"
@@ -2868,8 +2869,8 @@
     },
     "https://www.cyrusone.com/data-centers/north-america/jack-county-tx": {
       "etag": null,
-      "last_modified": "Tue, 03 Nov 2026 20:55:13 GMT",
-      "hash": "8fde4140ee2cd0f9775b4fa563940ace08a2d5a36a12d1522016d85a33078b12",
+      "last_modified": "Thu, 17 Dec 2026 08:02:15 GMT",
+      "hash": "8962ec18b360137eebaa06bf0525e6908f404a2b6852f5f5d3c0777fc7652696",
       "proven": [
         "tx-2026-0269-c1",
         "tx-2026-0269-c2",
@@ -3033,7 +3034,7 @@
     "https://www.ercot.com/mktrules/issues/NOGRR289": {
       "etag": null,
       "last_modified": null,
-      "hash": "c60edc9f1193984be341e451b7ec0f8ba5bfb370092076873e519f92b1b59062",
+      "hash": "08fbdb9795afefc7e72fa52aee804eee2d81eeccaa97561fda15076b7d5ec569",
       "proven": [
         "tx-2026-0114-c1",
         "tx-2026-0114-c2"
@@ -3042,7 +3043,7 @@
     "https://www.ercot.com/mktrules/issues/PGRR144": {
       "etag": null,
       "last_modified": null,
-      "hash": "98dc9f1ed1b04cae6e20c7317a15c4bf4a64c922b960e5e2aa8727ce1c73d1af",
+      "hash": "0ecb7e5c084ebb70b198a2c6bd814a200585e021e215676ed5b0b738a651fabb",
       "proven": [
         "tx-2026-0159-c11",
         "tx-2026-0159-c12",
@@ -3064,7 +3065,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-A090226-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "0eb65dc7a6aebc63769fa7faba0bfa448749ad77de9bad4f4e1d3a0fa933e320",
+      "hash": "9623cdb0c14039b24392fc102ad08f2b566437148b9ab171be773dc3bb3bb001",
       "proven": [
         "tx-2026-0139-c1",
         "tx-2026-0139-c2",
@@ -3075,7 +3076,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-A090926-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "34e13a0a37c2c4919c84c713541b0f833cf2e48edd9fdf05858f3a788f8451af",
+      "hash": "b815b528f21b0da2394349ba1f150f8d07b49da85bce64c006d7746c8bba9ab2",
       "proven": [
         "tx-2026-0143-c1",
         "tx-2026-0143-c2"
@@ -3084,7 +3085,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B091426-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "5e7eaab98d077a1af0703eabddeca16e158460b89d87b183daa7e94c05bd1f88",
+      "hash": "d70d77758d816061b18e792339fca42e7d7648a5176ef567cd2db1a00b0fc588",
       "proven": [
         "tx-2026-0172-c1",
         "tx-2026-0172-c10",
@@ -3101,7 +3102,7 @@
     "https://www.ercot.com/services/comm/mkt_notices/M-B112026-01": {
       "etag": null,
       "last_modified": null,
-      "hash": "1db08b4601752bce356c3dfcdd89b24f1585728b09c03a0b00cce2b92bbb56bc",
+      "hash": "901a9b22ee88b608ac8882dbc449e7c7480ecd4a62bb01cd3b39a8743037e53c",
       "proven": [
         "tx-2026-0262-c1",
         "tx-2026-0262-c2",
@@ -3134,9 +3135,9 @@
       ]
     },
     "https://www.expansionsolutionsmagazine.com/texamericas-center-and-potentia-development-project-big-pine-texas/": {
-      "etag": "\"113229-1797545071;;;\"",
+      "etag": "\"2711-1798051865;;;\"",
       "last_modified": null,
-      "hash": "e1b74dadc308648ed3b01f21604f7a75bd116910574446fe03c6b9b8ab4c5cf2",
+      "hash": "6b1f51cb5ef12c9ea66845461d85c45b573864d86df3f853537b13e10fdaf6aa",
       "proven": [
         "tx-2026-0314-c5",
         "tx-2026-0314-c7"
@@ -3145,7 +3146,7 @@
     "https://www.federalregister.gov/api/v1/documents/2026-13928.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "d43fc00424cca14b62e7c16421d3e48966f5512c22d2b516bcb93b1931df7efa",
+      "hash": "55ae82ba3ec8df5831122f2145a76d0c0018b0904d0bb2e0614d1dce033c56d1",
       "proven": [
         "tx-2026-0016-c2"
       ]
@@ -3153,7 +3154,7 @@
     "https://www.federalregister.gov/api/v1/documents/2026-14341.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "96d1191d9d3a137fe71e4ebe9a18d46292c004901987c0986c6070d36319ff8c",
+      "hash": "eca774a9005d73d106ded45872fa3f82e87f62b617c85e53f4c3f9e5d8609f35",
       "proven": [
         "tx-2026-0015-c2",
         "tx-2026-0015-c9"
@@ -3162,7 +3163,7 @@
     "https://www.federalregister.gov/api/v1/documents/2026-23506.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "39541f54288b22f58c56736f6b130bc0344108b38c81b99fb21b9f9a2b5a006b",
+      "hash": "529e4f6a4f2f057b3fbdc6a669674526daa1ff71e936e3e2643138b378a2121b",
       "proven": [
         "tx-2026-0408-c1",
         "tx-2026-0408-c2",
@@ -3172,7 +3173,7 @@
     "https://www.federalregister.gov/api/v1/documents/2026-23529.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "3665e1facd749dbb0bb6626262cca46d0be657f685bc1c4cbd7199ecfd2329d0",
+      "hash": "3a75b54dea75a94422d610cf969415efac24dd4fd41e22039a016fb09cbd07a2",
       "proven": [
         "tx-2026-0407-c1",
         "tx-2026-0407-c2",
@@ -3186,7 +3187,7 @@
     "https://www.federalregister.gov/api/v1/documents/2026-24077.json": {
       "etag": null,
       "last_modified": null,
-      "hash": "cc2041d202be61c695d7cd7de1ee0a573c423b6638637347c93bd68c2dd2dcf3",
+      "hash": "1d55e07ef84535fbad6a0e5682654e393a2c05e6a976b94c229e6e2da6dc9388",
       "proven": [
         "tx-2026-0412-c1",
         "tx-2026-0412-c2",
@@ -3194,10 +3195,20 @@
         "tx-2026-0412-c4"
       ]
     },
+    "https://www.federalregister.gov/api/v1/documents/2026-25733.json": {
+      "etag": null,
+      "last_modified": null,
+      "hash": "098c6fbde42531ae81d33ddf1bcbe76e2bb79d7d8812f6da8e7448fcb7f3bbc7",
+      "proven": [
+        "tx-2026-0428-c1",
+        "tx-2026-0428-c2",
+        "tx-2026-0428-c4"
+      ]
+    },
     "https://www.federalregister.gov/documents/2026/07/10/2026-13928/proposed-information-collection-atus-artificial-intelligence-ai-questions": {
       "etag": null,
       "last_modified": null,
-      "hash": "7fa719e376d6ad7c3378b525ddc6067d52805c396f96611c94b2b93d7e22cf5a",
+      "hash": "9994beaa023c1cee49eae945fd253e4436a6c6d7c9f16d4e3cef89e3e0d4496c",
       "proven": []
     },
     "https://www.federalregister.gov/documents/2026/07/16/2026-14341/modernizing-reactor-licensing-safety-oversight-and-siting-practices": {
@@ -3228,7 +3239,7 @@
     "https://www.fortworthtexas.gov/government/top-govt-topics/data-centers": {
       "etag": null,
       "last_modified": null,
-      "hash": "54203df3bae453efa991171e2e59b8aeb980ca0330a7dd609e5bc3fa2fb58520",
+      "hash": "543a065a879648944b144eb6301afb58c145a3d36b1412a32d8e339bbe784599",
       "proven": [
         "tx-2026-0062-c10",
         "tx-2026-0062-c11",
@@ -3350,7 +3361,7 @@
     "https://www.govtech.com/artificial-intelligence/laredo-texas-moves-to-set-permanent-data-center-standards": {
       "etag": null,
       "last_modified": null,
-      "hash": "f6d7a07aa139041cee73ba2a890dacf1b6a324c9b7d5083343f86c8b9f710f2b",
+      "hash": "a50f09a0f964f41d84101fd12fa33be1ddf6ba608576b748d086d8d72681005c",
       "proven": [
         "tx-2026-0037-c1",
         "tx-2026-0037-c2",
@@ -3544,7 +3555,7 @@
     "https://www.kxxv.com/news/local-news/in-your-neighborhood/coryell-county/coryell-county-commissioners-vote-to-pause-proposed-ban-on-data-centers": {
       "etag": null,
       "last_modified": null,
-      "hash": "3f9294db6da982e48f25f484262030d5736381eb17e0063c32292fc00e5e1607",
+      "hash": "51c12eb2eb183a7524f92ebc30c7050be1b1e4ed395e330e332c44569b6de02a",
       "proven": [
         "tx-2026-0299-c3",
         "tx-2026-0299-c4",
@@ -3554,7 +3565,7 @@
     "https://www.lcra.org/energy/electric-transmission/transmission-line-routing/big-hill-to-sand-lake-765-kv-transmission-project/": {
       "etag": null,
       "last_modified": null,
-      "hash": "82428510f5bb85fb0d1928568b74cfa168d397fb49213c02466044214845a493",
+      "hash": "515c636cb9a1280d4a68e1c109221b7111b3241a33c495d5b907bfb7ed22849c",
       "proven": [
         "tx-2026-0293-c6",
         "tx-2026-0293-c7",
@@ -3781,8 +3792,8 @@
     },
     "https://www.roundrocktexas.gov/city-departments/administration/drone-delivery-in-round-rock/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:08:33 GMT",
-      "hash": "3714a8a1b43fe7c2ef864e8035aad9e64ec1aa7b5473d9271be386d8ec1056fe",
+      "last_modified": "Thu, 24 Dec 2026 05:14:44 GMT",
+      "hash": "4c614033d1f4c737ecd080ab7f34b66ee30c1eb284d44781b08b0cfabff91a17",
       "proven": [
         "tx-2026-0232-c1",
         "tx-2026-0232-c2",
@@ -3819,7 +3830,7 @@
     "https://www.sa.gov/Directory/News-Releases/D6-Councilmember-Calls-for-Stronger-Regulations-on-Data-Centers": {
       "etag": null,
       "last_modified": null,
-      "hash": "48893832a46000d97511ffef1e5bbd8452fe7a996cee7a5f740781172ead2b18",
+      "hash": "1691afd0dd5cd64266b4e3226b1f61ec2b838994f482652e2db616da0eca7a2b",
       "proven": [
         "tx-2026-0220-c1",
         "tx-2026-0220-c2",
@@ -3975,8 +3986,8 @@
     },
     "https://www.solunacomputing.com/news/q3-2026-results/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:08:37 GMT",
-      "hash": "23b074d884b665015ef726a01e1b38167a7180e0743b08c6da660fa02c2263c8",
+      "last_modified": "Thu, 24 Dec 2026 05:14:47 GMT",
+      "hash": "cd0b6e1d2ecb7d1e51a23195e38c59cbc29401ef63d5d64112fec166c4ca82d1",
       "proven": [
         "tx-2026-0233-c13",
         "tx-2026-0233-c14",
@@ -3985,8 +3996,8 @@
     },
     "https://www.solunacomputing.com/news/soluna-applied-digital-chronoscale/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:08:37 GMT",
-      "hash": "9b0b19f3ba2b76a2c76be85f856bf8abf52ad7c9c4027c0bad16950d833e7019",
+      "last_modified": "Thu, 24 Dec 2026 05:14:48 GMT",
+      "hash": "b75c8971d47c96ebde8ef987857817bdaea2e8ab0a81284b3ee6a88e269a0a61",
       "proven": [
         "tx-2026-0233-c1",
         "tx-2026-0233-c2",
@@ -4000,8 +4011,8 @@
     },
     "https://www.solunacomputing.com/news/soluna-secures-conditional-base-load-position-for-project-dorothys-100-mw-in-ercot-batch-zero/": {
       "etag": null,
-      "last_modified": "Wed, 16 Dec 2026 05:08:38 GMT",
-      "hash": "5f15b4eaff36a898239cf408da2e2b23d74fd475e5511624ba11b617c7d2f40b",
+      "last_modified": "Thu, 24 Dec 2026 05:14:48 GMT",
+      "hash": "d5760ae7533df5da42b8ec454927bec2caa578049280ec6248ec33ee4ca52c75",
       "proven": [
         "tx-2026-0233-c10",
         "tx-2026-0233-c11",
@@ -4055,8 +4066,8 @@
     },
     "https://www.sos.texas.gov/texas-register/previous-issue/69486/html": {
       "etag": null,
-      "last_modified": "Fri, 18 Dec 2026 04:17:54 GMT",
-      "hash": "489db483d2cfd1fbaab8c526fd78488705a85d3bb4a26b28c09e678345fb3c88",
+      "last_modified": "Thu, 24 Dec 2026 01:39:20 GMT",
+      "hash": "71f2f300192dab424a609dabce898d8c4970fd68ad6c3da6be30e29a9fb509b6",
       "proven": [
         "tx-2026-0255-c19"
       ]
@@ -4172,7 +4183,7 @@
     "https://www.tceq.texas.gov/agency/decisions/hearings/notice-and-comment-hearing-vantage-data-centers-tx11-llc-o4791": {
       "etag": null,
       "last_modified": null,
-      "hash": "29c7acc299a2ade331171a8452379b44a6380914acb900ab8f0fcdd69b9fe711",
+      "hash": "be4b77facc3696597b1cde939f7006ddbb69fe797fcda65c18ae099b41b4d8b5",
       "proven": [
         "tx-2026-0058-c1",
         "tx-2026-0058-c2"
@@ -4181,7 +4192,7 @@
     "https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271": {
       "etag": null,
       "last_modified": null,
-      "hash": "0b04c8f156a17d26b943a9afc4e851658ccde372061e1e14ec6efbe38bf67e66",
+      "hash": "71dfeb7e75d8ba07f3af983f01f9c0004c9f03f648ba33c1f25042136e8f0cfc",
       "proven": [
         "tx-2026-0057-c1",
         "tx-2026-0057-c2"
@@ -4202,7 +4213,7 @@
     "https://www.tceq.texas.gov/permitting/air/newsourcereview/airpermits-pendingpermit-apps": {
       "etag": null,
       "last_modified": null,
-      "hash": "0ab849f6ba36fbf7ea06865bd3486e079e9f7014cc726bba03c1d99a857fadbc",
+      "hash": "029125ba4b5ff8d1c7d48fa3d123c609f4516551c942677dd27686de9071b41b",
       "proven": [
         "tx-2026-0063-c2",
         "tx-2026-0063-c3"
@@ -4419,8 +4430,8 @@
     },
     "https://www.texastribune.org/2026/08/31/spacex-brownsville-deannex-land-water-projects/": {
       "etag": null,
-      "last_modified": "Sat, 12 Dec 2026 05:08:48 GMT",
-      "hash": "19afb568cdffaaa6a17742ef7dbfbcdba738d87afd62816998be1d9c3f26c844",
+      "last_modified": "Mon, 21 Dec 2026 14:04:14 GMT",
+      "hash": "c7a602a14d11c8ed690d8787d726a1483cec0c10c8b2e78fd8754c91724141a7",
       "proven": [
         "tx-2026-0246-c14",
         "tx-2026-0246-c15",
@@ -4521,8 +4532,8 @@
     },
     "https://www.texastribune.org/2026/11/10/texas-spacex-data-center-power-plant/": {
       "etag": null,
-      "last_modified": "Tue, 15 Dec 2026 20:40:03 GMT",
-      "hash": "cb7319b73588a48c17a659831b20b03f90860252f118ce7f47dd277defda3907",
+      "last_modified": "Tue, 22 Dec 2026 05:33:24 GMT",
+      "hash": "4b2fc9ed3b42f16e044401e88ce206ac9eabc3c269add1715d7eba6125fbad61",
       "proven": [
         "tx-2026-0128-c5",
         "tx-2026-0246-c10",
@@ -4585,7 +4596,7 @@
     "https://www.tpr.org/news/2026-09-23/lubbock-takes-first-step-toward-data-center-moratorium-questions-remain-with-approaching-legislative-session": {
       "etag": null,
       "last_modified": null,
-      "hash": "daf4a981bf26f2869373c8c450d9c07d612e58b850176e50829bf90f81e10e5f",
+      "hash": "7a9ea9c09b5478dc38682ffa25723b5cb0bffdbadfac74f9c49c4325b5d0b41d",
       "proven": [
         "tx-2026-0138-c4",
         "tx-2026-0138-c5",
@@ -4605,7 +4616,7 @@
     "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/": {
       "etag": null,
       "last_modified": null,
-      "hash": "bd5127a92afaf3b3fd903d007c84546dd96b610e578a6c274d953f4e5878f3e5",
+      "hash": "92f14e86f266b7fb227291dfa094727820d5dcfb74dc1f709bb68add50516552",
       "proven": [
         "tx-2026-0406-c2"
       ]
@@ -4903,9 +4914,9 @@
       ]
     },
     "https://www.utsystem.edu/board-of-regents/meetings/board-meeting-2026-08-12": {
-      "etag": "W/\"1797391022-gzip\"",
-      "last_modified": "Wed, 16 Dec 2026 03:17:02 GMT",
-      "hash": "e6a82e871155632bb4f99dfb96ef52deac4bb2aa3a4ddbc0405d88d2d92001c6",
+      "etag": "W/\"1797950012-gzip\"",
+      "last_modified": "Tue, 22 Dec 2026 14:33:32 GMT",
+      "hash": "dfb99ce8331f0203a229ac5c6b69b12300b4984adc62c93371814f04a15757ef",
       "proven": [
         "tx-2026-0094-c9"
       ]
@@ -4997,7 +5008,7 @@
     "https://www.zipline.com/about/zipline-safety-fact-sheet": {
       "etag": null,
       "last_modified": null,
-      "hash": "d0197408b754e2a82d0c40cbb037dbf37c639be8439467e9a25fe0613b636035",
+      "hash": "f2d38ae2ab7aacf3d68a45f3bedd76aa9485efce261f2b078372da84eebf5867",
       "proven": [
         "tx-2026-0232-c10",
         "tx-2026-0232-c11",
