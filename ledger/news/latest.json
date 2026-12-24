@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-24T07:37:40Z",
+  "checked_at": "2026-12-24T14:08:37Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "b848a67781016ef3e45766d0cffa01265ea872199a8742f520ae6b1778272f41",
+  "response_sha256": "4e94ccced0013bd0f3affc6f1ec08a7212733c4ad2d3e195ce7619d32892e936",
   "articles": [
     {
       "title": "AI, a giga coaster and a missile factory: Dallas Innovates’ 26 most-read stories of 2026",
@@ -17,13 +17,6 @@
       "first_seen_at": "2026-12-17T15:32:45Z",
       "summary": "The system learns where phones cluster and aims beams there. It’s one of 163 North Texas patents issued the week of Dec. 8.",
       "feed": "https://dallasinnovates.com/feed/"
-    },
-    {
-      "title": "Four data centers are coming to this drought-prone Texas county. How much water will they need?",
-      "url": "https://feeds.texastribune.org/link/16799/17571647/texas-data-center-water-use-power-closed-loop-cooling-caldwell",
-      "first_seen_at": "2026-12-17T11:00:00Z",
-      "summary": "Data center developers say “closed-loop” technology will fix their water problems. But that system can use more electricity, and power generation is one of the leading ways data centers consume water.",
-      "feed": "https://feeds.texastribune.org/feeds/main/"
     },
     {
       "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
@@ -69,124 +62,20 @@
     }
   ],
   "selected": {
-    "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
-    "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
-    "first_seen_at": "2026-12-19T18:30:00Z",
-    "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
+    "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
+    "url": "https://feeds.texastribune.org/link/16799/17576150/texas-cybersecurity-attacks-disruptions-health-environment-benefits",
+    "first_seen_at": "2026-12-23T21:20:00Z",
+    "summary": "The two agencies have restored major online portals, while Texas’ health agency announces communication outage.",
     "feed": "https://feeds.texastribune.org/feeds/main/",
     "publisher": "The Texas Tribune",
     "coverage": 1,
-    "score": 0.042778,
-    "priority": 4
+    "score": 0.61539,
+    "priority": 1
   },
-  "expires_at": "2026-12-26T18:30:00Z",
+  "expires_at": "2026-12-30T21:20:00Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-24T07:23:00Z",
-      "selected": {
-        "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
-        "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
-        "first_seen_at": "2026-12-19T18:30:00Z",
-        "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
-        "feed": "https://feeds.texastribune.org/feeds/main/",
-        "publisher": "The Texas Tribune",
-        "coverage": 1,
-        "score": 0.042778,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
-          "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
-          "first_seen_at": "2026-12-19T18:30:00Z",
-          "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.042778,
-          "priority": 4
-        },
-        {
-          "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
-          "url": "https://feeds.texastribune.org/link/16799/17576150/texas-cybersecurity-attacks-disruptions-health-environment-benefits",
-          "first_seen_at": "2026-12-23T21:20:00Z",
-          "summary": "The two agencies have restored major online portals, while Texas’ health agency announces communication outage.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.74281,
-          "priority": 1
-        },
-        {
-          "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
-          "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
-          "first_seen_at": "2026-12-23T11:00:00Z",
-          "summary": "Texas grid officials say they need more time to determine how much electricity proposed data centers will use — and how many will actually be built.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.551147,
-          "priority": 1
-        },
-        {
-          "title": "Texas Tech cuts women and gender studies minor, certificates",
-          "url": "https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies",
-          "first_seen_at": "2026-12-21T23:25:59Z",
-          "summary": "Colleges across Texas are eliminating or reducing such programs in the wake of the state’s ban on DEI at public universities.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.197312,
-          "priority": 1
-        },
-        {
-          "title": "AI, a giga coaster and a missile factory: Dallas Innovates’ 26 most-read stories of 2026",
-          "url": "https://dallasinnovates.com/ai-a-giga-coaster-and-a-missile-factory-dallas-innovates-26-most-read-stories-of-2026/",
-          "first_seen_at": "2026-12-17T19:59:34Z",
-          "summary": "From a No. 1 data center ranking to the first commercial flights out of McKinney, here’s what readers couldn’t stop clicking on in 2026.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.011166,
-          "priority": 3
-        },
-        {
-          "title": "Richardson’s Mavenir patents AI that wastes less 5G signal on empty areas",
-          "url": "https://dallasinnovates.com/richardsons-mavenir-patents-ai-that-wastes-less-5g-signal-on-empty-areas/",
-          "first_seen_at": "2026-12-17T15:32:45Z",
-          "summary": "The system learns where phones cluster and aims beams there. It’s one of 163 North Texas patents issued the week of Dec. 8.",
-          "feed": "https://dallasinnovates.com/feed/",
-          "publisher": "Dallas Innovates",
-          "coverage": 1,
-          "score": 0.00982,
-          "priority": 3
-        },
-        {
-          "title": "‘You have to be up-front’: Data centers change PR strategy in the face of public backlash",
-          "url": "https://www.tpr.org/economy-and-labor/2026-12-20/you-have-to-be-up-front-data-centers-change-pr-strategy-in-the-face-of-public-backlash",
-          "first_seen_at": "2026-12-20T17:46:48Z",
-          "summary": "Will communities accept data centers if they do a better job communicating? In Texas, it could be a trillion-dollar question.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
-          "coverage": 1,
-          "score": 0.083795,
-          "priority": 4
-        },
-        {
-          "title": "Four data centers are coming to this drought-prone Texas county. How much water will they need?",
-          "url": "https://feeds.texastribune.org/link/16799/17571647/texas-data-center-water-use-power-closed-loop-cooling-caldwell",
-          "first_seen_at": "2026-12-17T11:00:00Z",
-          "summary": "Data center developers say “closed-loop” technology will fix their water problems. But that system can use more electricity, and power generation is one of the leading ways data centers consume water.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.008612,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-24T13:23:00Z",
       "selected": {
@@ -197,7 +86,7 @@
         "feed": "https://feeds.texastribune.org/feeds/main/",
         "publisher": "The Texas Tribune",
         "coverage": 1,
-        "score": 0.629051,
+        "score": 0.61539,
         "priority": 1
       },
       "stories": [
@@ -209,7 +98,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.629051,
+          "score": 0.61539,
           "priority": 1
         },
         {
@@ -220,7 +109,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.466741,
+          "score": 0.456604,
           "priority": 1
         },
         {
@@ -231,7 +120,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.167095,
+          "score": 0.163466,
           "priority": 1
         },
         {
@@ -242,7 +131,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.009456,
+          "score": 0.00925,
           "priority": 3
         },
         {
@@ -253,7 +142,7 @@
           "feed": "https://dallasinnovates.com/feed/",
           "publisher": "Dallas Innovates",
           "coverage": 1,
-          "score": 0.008316,
+          "score": 0.008135,
           "priority": 3
         },
         {
@@ -264,7 +153,7 @@
           "feed": "https://www.tpr.org/index.rss",
           "publisher": "Texas Public Radio",
           "coverage": 1,
-          "score": 0.070962,
+          "score": 0.069421,
           "priority": 4
         },
         {
@@ -275,7 +164,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.036227,
+          "score": 0.03544,
           "priority": 4
         }
       ]
@@ -432,14 +321,80 @@
           "priority": 4
         }
       ]
+    },
+    {
+      "starts_at": "2026-12-25T07:23:00Z",
+      "selected": {
+        "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+        "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
+        "first_seen_at": "2026-12-23T11:00:00Z",
+        "summary": "Texas grid officials say they need more time to determine how much electricity proposed data centers will use — and how many will actually be built.",
+        "feed": "https://feeds.texastribune.org/feeds/main/",
+        "publisher": "The Texas Tribune",
+        "coverage": 1,
+        "score": 0.277526,
+        "priority": 1
+      },
+      "stories": [
+        {
+          "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+          "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
+          "first_seen_at": "2026-12-23T11:00:00Z",
+          "summary": "Texas grid officials say they need more time to determine how much electricity proposed data centers will use — and how many will actually be built.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.277526,
+          "priority": 1
+        },
+        {
+          "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
+          "url": "https://feeds.texastribune.org/link/16799/17576150/texas-cybersecurity-attacks-disruptions-health-environment-benefits",
+          "first_seen_at": "2026-12-23T21:20:00Z",
+          "summary": "The two agencies have restored major online portals, while Texas’ health agency announces communication outage.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.374036,
+          "priority": 1
+        },
+        {
+          "title": "Texas Tech cuts women and gender studies minor, certificates",
+          "url": "https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies",
+          "first_seen_at": "2026-12-21T23:25:59Z",
+          "summary": "Colleges across Texas are eliminating or reducing such programs in the wake of the state’s ban on DEI at public universities.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.099355,
+          "priority": 4
+        },
+        {
+          "title": "‘You have to be up-front’: Data centers change PR strategy in the face of public backlash",
+          "url": "https://www.tpr.org/economy-and-labor/2026-12-20/you-have-to-be-up-front-data-centers-change-pr-strategy-in-the-face-of-public-backlash",
+          "first_seen_at": "2026-12-20T17:46:48Z",
+          "summary": "Will communities accept data centers if they do a better job communicating? In Texas, it could be a trillion-dollar question.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.042194,
+          "priority": 4
+        },
+        {
+          "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
+          "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
+          "first_seen_at": "2026-12-19T18:30:00Z",
+          "summary": "Two years ago, the comptroller’s office had estimated that the data center sales tax break for 2027 and 2028 was going to be half as much, but the industry is growing faster than previously expected.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.02154,
+          "priority": 4
+        }
+      ]
     }
   ],
   "history": [
-    {
-      "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills",
-      "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
-      "shown_at": "2026-12-17T13:23:00Z"
-    },
     {
       "url": "https://dallasinnovates.com/richardsons-mavenir-patents-ai-that-wastes-less-5g-signal-on-empty-areas/",
       "title": "Richardson’s Mavenir patents AI that wastes less 5G signal on empty areas",
@@ -574,6 +529,11 @@
       "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
       "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
       "shown_at": "2026-12-24T07:23:00Z"
+    },
+    {
+      "url": "https://feeds.texastribune.org/link/16799/17576150/texas-cybersecurity-attacks-disruptions-health-environment-benefits",
+      "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
+      "shown_at": "2026-12-24T13:23:00Z"
     }
   ],
   "feeds": [
@@ -581,19 +541,18 @@
       "url": "https://dallasinnovates.com/feed/",
       "status": "ok",
       "items": 20,
-      "sha256": "994cf9716eeb9138625bdd8bce80e80865d14b9a42f27f34a4e1e2b135557a23"
+      "sha256": "c08e89289d76f3fe8087e69d1e4e67d272286cc34a46b3419b6ef8545aa14ac5"
     },
     {
       "url": "https://feeds.texastribune.org/feeds/main/",
       "status": "ok",
       "items": 20,
-      "sha256": "667752d3b53f974f43fbffdbac9be9c1b25ae7409a3f74229becb9becbc14eac"
+      "sha256": "a018feddd7d03346480060517e5a71e254f99ac4e51d547dd122b5d6e130dadf"
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
-      "status": "unavailable",
-      "retry_at": "2026-12-25T07:37:37Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-25T07:37:37Z"
     },
     {
       "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
@@ -605,7 +564,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "items": 1492,
-      "sha256": "aa6875bbafb0738278ae9ba868f15de3305d0b98e7195ae0cb45f9a65472011a"
+      "sha256": "c593e8971cc5ac1353a4e2dbd070d14f7755ea97ff0a672f3b3d59d8eca314f4"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
@@ -619,27 +578,23 @@
     },
     {
       "url": "https://siliconangle.com/feed/",
-      "status": "ok",
-      "items": 30,
-      "sha256": "22dda7162baffbcb4f1a6761051e8f22c6c35acd73f94e9861e44160f0798c47"
+      "status": "not_modified"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
-      "status": "unavailable",
-      "retry_at": "2026-12-25T07:37:37Z",
-      "reason": "syntax error: line 1, column 0"
+      "status": "backoff",
+      "retry_at": "2026-12-25T07:37:37Z"
     },
     {
       "url": "https://www.geekwire.com/tag/artificial-intelligence/feed/",
-      "status": "unavailable",
-      "retry_at": "2026-12-25T07:37:37Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-25T07:37:37Z"
     },
     {
       "url": "https://www.techspot.com/backend.xml",
       "status": "ok",
       "items": 30,
-      "sha256": "9a95b4d7c7e3d9f11cb9cf5e14b5a9b8c3dfd478bbf6dab09cb40ca6d429ab2b"
+      "sha256": "0d028d60fc2c1e05148c49da850fdbc13d65c94c149f7498d5d42fb67ca67fe5"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
@@ -649,7 +604,7 @@
       "url": "https://www.tpr.org/index.rss",
       "status": "ok",
       "items": 5,
-      "sha256": "22cdbb9ea4e6e46d5a5c512bd265d6487a8255b122597a65deffcc9edf782cc2"
+      "sha256": "bfa07e8a4dad4e33cfbbd275b6095194b646bc72fafec45416fbc31238fdce6a"
     },
     {
       "url": "https://www.texasobserver.org/feed/",
@@ -658,20 +613,20 @@
   ],
   "feed_state": {
     "https://dallasinnovates.com/feed/": {
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "994cf9716eeb9138625bdd8bce80e80865d14b9a42f27f34a4e1e2b135557a23",
-      "etag": "\"f3a3d443011b9298838cdd762588bc49\"",
-      "last_modified": "Wed, 23 Dec 2026 22:41:10 GMT"
+      "sha256": "c08e89289d76f3fe8087e69d1e4e67d272286cc34a46b3419b6ef8545aa14ac5",
+      "etag": "\"edf04c15f6d815409c4c60969a13b003\"",
+      "last_modified": "Thu, 24 Dec 2026 11:06:31 GMT"
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "667752d3b53f974f43fbffdbac9be9c1b25ae7409a3f74229becb9becbc14eac",
-      "etag": "\"6b2ccb08-9cbb\"",
-      "last_modified": "Thu, 24 Dec 2026 07:34:32 GMT"
+      "sha256": "a018feddd7d03346480060517e5a71e254f99ac4e51d547dd122b5d6e130dadf",
+      "etag": "\"6b2d2652-9ad6\"",
+      "last_modified": "Thu, 24 Dec 2026 14:04:02 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
@@ -682,40 +637,40 @@
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "d55cc7e6e3c8aebdc01a874e6f3c7e0ef961b0f0ae232adff015f5c961d715ae",
-      "etag": "\"1798097054\"",
-      "last_modified": "Thu, 24 Dec 2026 07:24:14 GMT"
+      "etag": "\"1798119584\"",
+      "last_modified": "Thu, 24 Dec 2026 13:39:44 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "aa6875bbafb0738278ae9ba868f15de3305d0b98e7195ae0cb45f9a65472011a"
+      "sha256": "c593e8971cc5ac1353a4e2dbd070d14f7755ea97ff0a672f3b3d59d8eca314f4"
     },
     "https://blogs.nvidia.com/feed/": {
       "etag": "\"e3eec9554d43ee1c86de6ecf2eb9b926-gzip\"",
       "last_modified": "Thu, 17 Dec 2026 22:11:16 GMT",
       "failures": 0,
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "sha256": "b0f335ba7e1afbc3ceaa529bdc0cd93bc13fdcf418ee1e2c3fbfd198064a377d",
       "parser_version": 2
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "0203643216b4a6fd216cf05c4a02b06894e58e976ccbad9dce50d3ff36e4d64e"
     },
     "https://siliconangle.com/feed/": {
-      "ok_at": "2026-12-24T07:37:37Z",
-      "failures": 0,
-      "parser_version": 2,
-      "sha256": "22dda7162baffbcb4f1a6761051e8f22c6c35acd73f94e9861e44160f0798c47",
       "etag": "\"885334ecd3b2a2e53ad876f851b19cc6\"",
-      "last_modified": "Thu, 24 Dec 2026 03:46:35 GMT"
+      "last_modified": "Thu, 24 Dec 2026 03:46:35 GMT",
+      "failures": 0,
+      "ok_at": "2026-12-24T14:08:36Z",
+      "sha256": "22dda7162baffbcb4f1a6761051e8f22c6c35acd73f94e9861e44160f0798c47",
+      "parser_version": 2
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
@@ -736,30 +691,30 @@
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "9a95b4d7c7e3d9f11cb9cf5e14b5a9b8c3dfd478bbf6dab09cb40ca6d429ab2b",
-      "etag": "W/\"0999282700e9f0f7502ea6ad480282e8\""
+      "sha256": "0d028d60fc2c1e05148c49da850fdbc13d65c94c149f7498d5d42fb67ca67fe5",
+      "etag": "W/\"76b286872dac7bf955620b7fb507b231\""
     },
     "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
       "last_modified": "Wed, 23 Dec 2026 17:36:02 GMT",
       "failures": 0,
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "sha256": "cc7e5f7ccb7bb3b9001eb9eb4fbde5797afe8f8247afaec15d0b034a633e5d4b",
       "parser_version": 2
     },
     "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "22cdbb9ea4e6e46d5a5c512bd265d6487a8255b122597a65deffcc9edf782cc2"
+      "sha256": "bfa07e8a4dad4e33cfbbd275b6095194b646bc72fafec45416fbc31238fdce6a"
     },
     "https://www.texasobserver.org/feed/": {
       "etag": "W/\"9997e0a27fe3e5aa0f0c8b27a9786c01\"",
       "last_modified": "Mon, 21 Dec 2026 13:00:00 GMT",
       "failures": 0,
-      "ok_at": "2026-12-24T07:37:37Z",
+      "ok_at": "2026-12-24T14:08:36Z",
       "sha256": "6efb3634181de17c539045566dfdae0b0a46e0af47dca368429a57d050ce910b",
       "parser_version": 2
     }
