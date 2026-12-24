@@ -17,8 +17,15 @@ WHAT IT DOES NOT READ. History and reference prose under knowledge/, test fixtur
 lines in Python, because those describe a model rather than select one. A fixture that names an
 old id to prove a cache key changes is a test of the code, not a pin.
 
+THE OWNER'S FABLE RUN, 2026-12-24. config/model_override.json is the owner's own grant for a run
+he starts on another model (model_guard.py has the account). With that file present the allowlist
+may also carry the granted model, and nothing else here loosens: `model`, the `env` pins, every
+agent file and the guard stay as they were, so a nightly run is on Opus 5.5 exactly as before.
+`--owner-run` arms the grant for this checkout and prints what the run does differently.
+
     python3 scripts/shared/model_pin.py
     python3 scripts/shared/model_pin.py --self-test
+    python3 scripts/shared/model_pin.py --owner-run   (only in a session the owner started on the granted model)
 """
 from __future__ import annotations
 
@@ -27,6 +34,9 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import model_guard  # noqa: E402  the owner's grant is read in one place
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "claude-opus-5-5"
@@ -58,7 +68,7 @@ def _is_fixture(rel: str) -> bool:
     name = rel.rsplit("/", 1)[-1]
     return (name in {"test.js", "bundled.js"} or name.startswith("test_")
             or name.endswith((".test.js", ".test.mjs", "_test.py")) or "/tests/" in f"/{rel}"
-            or rel in ("scripts/shared/model_pin.py", GUARD))
+            or rel in ("scripts/shared/model_pin.py", GUARD, model_guard.OVERRIDE))
 
 
 def _frontmatter(text: str) -> dict:
@@ -95,8 +105,11 @@ def check_settings(root: Path) -> list[str]:
     if "CLAUDE_CODE_EFFORT_LEVEL" in env and env["CLAUDE_CODE_EFFORT_LEVEL"] != EFFORT:
         bad.append(f".claude/settings.json env CLAUDE_CODE_EFFORT_LEVEL must be {EFFORT!r}")
     if REQUIRE_LOCKS:
-        if d.get("availableModels") != [MODEL]:
-            bad.append(f".claude/settings.json availableModels must be exactly [{MODEL!r}]")
+        own = model_guard.grant(root)
+        lists = [[MODEL]] + ([[MODEL, own["model"]]] if own else [])
+        if d.get("availableModels") not in lists:
+            bad.append(f".claude/settings.json availableModels must be exactly [{MODEL!r}]"
+                       + (f", or with the owner's granted {own['model']!r} after it" if own else ""))
         for k in ("ANTHROPIC_DEFAULT_OPUS_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL"):
             if env.get(k) != MODEL:
                 bad.append(f".claude/settings.json env {k} must be {MODEL!r}")
@@ -196,6 +209,27 @@ def self_test() -> int:
         **locked, "env": {"ANTHROPIC_DEFAULT_OPUS_MODEL": MODEL}})) != [])
     ok("settings with the Agent guard unregistered go red", check(build(settings={
         **locked, "hooks": {}})) != [])
+    granted = build(settings={**locked, "availableModels": [MODEL, "claude-fable-5-2"]}, files={
+        model_guard.OVERRIDE: json.dumps({"granted_by": "owner", "request": "an extra run on Fable",
+                                          "model": "claude-fable-5-2", "alias": "fable",
+                                          "expires": "2026-12-26"})})
+    ok("the owner's grant lets the allowlist carry his model", check(granted) == [])
+    ok("the same allowlist with no grant goes red", check(build(settings={
+        **locked, "availableModels": [MODEL, "claude-fable-5-2"]})) != [])
+    ok("the grant moves no other lock", check(build(settings={
+        **locked, "model": "claude-fable-5-2", "availableModels": [MODEL, "claude-fable-5-2"]},
+        files={model_guard.OVERRIDE: (granted / model_guard.OVERRIDE).read_text()})) != [])
+    ok("arming writes this checkout's marker", owner_run(granted, "2026-12-24") == 0
+       and model_guard.armed(granted, "2026-12-24") is not None)
+    ok("arming after the last day is refused", owner_run(granted, "2026-12-27") == 1)
+    slotted = build(settings={**locked, "availableModels": [MODEL, "claude-fable-5-2"]}, files={
+        model_guard.OVERRIDE: json.dumps({"granted_by": "owner", "request": "an extra run on Fable",
+                                          "model": "claude-fable-5-2", "alias": "fable",
+                                          "expires": "2026-12-26", "run_date": "2026-12-22"})})
+    ok("a grant with a slot arms while the slot is open", owner_run(slotted, "2026-12-24") == 0)
+    (slotted / "runs/carousel/2026-12-22").mkdir(parents=True)
+    (slotted / "runs/carousel/2026-12-22/RUN_RECORD.md").write_text("shipped")
+    ok("once its slot has shipped the grant is spent", owner_run(slotted, "2026-12-24") == 1)
     fixed = build(settings=locked, agents={"a": ("fable", "high"), "b": (None, None)})
     fix(fixed)
     ok("--fix puts drifted and missing agent pins back", check(fixed) == [])
@@ -265,9 +299,45 @@ def fix(root: Path = ROOT) -> list[str]:
     return changed
 
 
+def owner_note(own: dict) -> str:
+    return (f"OWNER'S RUN, ARMED: the owner granted this run {own['model']} through {own['expires']} "
+            f"(config/model_override.json). Pass model \"{own['alias']}\" on EVERY Agent call this run, "
+            "with no effort parameter, so every agent runs on it at medium. Change no setting and no "
+            "agent file. Everything else in the routine stands. Put this line at the top of the run record."
+            + (f"\nOWNER'S RUN, ITS DATE: this is an EXTRA edition and the owner gave it the open slot "
+               f"{own['run_date']}. Use {own['run_date']} as <date> everywhere the routine keys a run (the branch "
+               f"claude/daily-{own['run_date']}, out/, runs/, the ledgers, the run id), so it shares nothing with "
+               "tonight's nightly run. The slot is this edition's identity only. The real date is still the "
+               "America/Chicago date: choose the story, judge freshness and compute every figure that depends on "
+               "today from the real date, and publish nothing that presents the slot date as today. Deliver it to "
+               "every platform as the routine says. Where a ledger or gate expects dates in order, keep its order."
+               if own.get("run_date") else ""))
+
+
+def owner_run(root: Path = ROOT, today: str | None = None) -> int:
+    """Arm the owner's grant for this checkout. Only a session the owner started on the granted
+    model runs this. The marker is in out/, which is never committed."""
+    own = model_guard.override(root, today)
+    if not own:
+        print("MODEL PIN: no owner grant is in force, so this run stays on", MODEL, "at", EFFORT)
+        return 1
+    slot = own.get("run_date")
+    if slot and (root / "runs" / "carousel" / slot / "RUN_RECORD.md").exists():
+        print(f"MODEL PIN: the owner's extra edition already shipped in its slot {slot}, so the grant is spent. "
+              "This run stays on", MODEL, "at", EFFORT, "and takes the routine's own date.")
+        return 1
+    p = root / model_guard.ARMED
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"model": own["model"], "expires": own["expires"]}) + "\n")
+    print(owner_note(own))
+    return 0
+
+
 def main() -> int:
     if "--self-test" in sys.argv:
         return self_test()
+    if "--owner-run" in sys.argv:
+        return owner_run()
     if "--fix" in sys.argv:
         for c in fix():
             print("MODEL PIN: put back on", MODEL, EFFORT, ":", c)
@@ -278,6 +348,9 @@ def main() -> int:
         print(f"model_pin: {len(bad)} file(s) name a model or level other than {MODEL} at {EFFORT}")
         return 1
     print(f"model_pin: every agent, setting and instruction file is on {MODEL} at {EFFORT}")
+    own = model_guard.armed()
+    if own:
+        print(owner_note(own))
     return 0
 
 
