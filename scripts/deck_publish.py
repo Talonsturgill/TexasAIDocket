@@ -257,7 +257,13 @@ def manifests(edition: str, deck: dict, jpgs: list[Path], s: dict, reel: Path | 
                 "placement": "feed", "segment_index": segment, "media_type": kind, "media": items,
                 "title": text, "options": dict(options or {})}
 
-    out["telegram"] = base("telegram", "photos", slides, s["telegram"])
+    # Owner, December 24th, 2026: "we always want reels, not photos". With a Reel, every platform that
+    # takes a video gets the Reel; LinkedIn keeps the released PDF the helper requires, Pinterest its pin.
+    reel_media = media(reel / "deck_reel.mp4") if reel else None
+    if reel:
+        out["telegram"] = base("telegram", "video", reel_media, s["telegram"])
+    else:
+        out["telegram"] = base("telegram", "photos", slides, s["telegram"])
     for platform in ("instagram", "facebook"):
         opts = {"description": caption}
         if platform == "facebook":
@@ -272,7 +278,7 @@ def manifests(edition: str, deck: dict, jpgs: list[Path], s: dict, reel: Path | 
     out["linkedin"] = base("linkedin", "document", media(deck["pdf"]), title,
                            {"description": caption, "first_comment": comment,
                             "target_linkedin_page_id": LINKEDIN_PAGE, "visibility": "PUBLIC"})
-    out["tiktok"] = base("tiktok", "photos", slides, s["tiktok_title"].strip(),
+    out["tiktok"] = base("tiktok", "video" if reel else "photos", reel_media or slides, s["tiktok_title"].strip(),
                          {"description": caption, "post_mode": "DIRECT_POST", "privacy_level": "PUBLIC_TO_EVERYONE"})
     if reel:
         yt = s["youtube"]
@@ -283,7 +289,9 @@ def manifests(edition: str, deck: dict, jpgs: list[Path], s: dict, reel: Path | 
         skip["youtube"] = ("SKIPPED", "waits for the fixed Reel (YouTube takes no photo post)")
     for n, post in enumerate(s["x"]):
         text = post["text"].strip()
-        if n == 0:
+        if n == 0 and reel:
+            out["x"] = base("x", "video", reel_media, text)
+        elif n == 0:
             counts = [1] + [4] * ((len(slides) - 1) // 4) + ([(len(slides) - 1) % 4] if (len(slides) - 1) % 4 else [])
             opts = {"x_thread_image_layout": ",".join(map(str, counts))} if len(slides) > 4 else {}
             out["x"] = base("x", "photos", slides, text, opts)
@@ -302,7 +310,10 @@ def manifests(edition: str, deck: dict, jpgs: list[Path], s: dict, reel: Path | 
     if reel:
         text, opts = with_credit(sky, credit), {}
         if len(text) > 300:
-            text, opts = sky, {"bluesky_alt_text": "The deck as a Reel. " + " ".join(credit)}
+            # Bluesky alt text carries no link or domain (the helper refuses one, December 24th, 2026),
+            # so the credit there keeps its names and licence and drops the addresses.
+            bare = [re.sub(r",?\s*\S+\.(?:com|org|net)\S*", "", c).strip() for c in credit]
+            text, opts = sky, {"bluesky_alt_text": "The deck as a Reel. " + " ".join(b for b in bare if b)}
         out["bluesky"] = base("bluesky", "video", media(reel / "deck_reel.mp4"), text, opts)
     else:
         out["bluesky"] = base("bluesky", "photos", slides[:1], sky)
@@ -615,6 +626,9 @@ def self_test() -> int:
            all("Kevin MacLeod" in ms[k]["options"][f] for k, f in (("instagram", "description"), ("facebook", "description"),
                                                                     ("youtube", "youtube_description")))
            and "Kevin MacLeod" not in ms["tiktok"]["options"]["description"])
+        ok("reel: TikTok, Telegram and the main X post take the Reel, never photos",
+           all(ms[k]["media_type"] == "video" and ms[k]["media"][0]["path"].endswith("deck_reel.mp4")
+               for k in ("tiktok", "telegram", "x")), {k: ms[k]["media_type"] for k in ("tiktok", "telegram", "x")})
         ok("a platform that is not connected is a legitimate skip", code == 0 and "bluesky" in text, text)
         ok("reel: Bluesky takes the Reel with its music credited",
            ms["bluesky"]["media_type"] == "video" and ms["bluesky"]["media"][0]["path"].endswith("deck_reel.mp4")

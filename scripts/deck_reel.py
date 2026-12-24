@@ -1729,6 +1729,23 @@ def cap_lines(texts: list, f: ImageFont.FreeTypeFont) -> list:
     return out
 
 
+
+# Titles and abbreviations that end in a full stop without ending the sentence (December 24th, 2026:
+# "Dr." was paged alone for 0.22 s and the cues after it ran 21 to 23 characters a second, because the
+# pager read "Dr." as a sentence end and would neither break nor move words across it properly).
+ABBREVIATIONS = {"dr.", "mr.", "mrs.", "ms.", "st.", "sen.", "rep.", "gov.", "lt.", "gen.", "prof.",
+                 "jr.", "sr.", "no.", "vs.", "inc.", "co.", "corp.", "ft.", "mt.", "u.s.", "a.m.", "p.m."}
+
+
+def ends_sentence(text: str) -> bool:
+    """A word that ends a sentence: a closing . ! or ? (quotes and brackets after it allowed), never a
+    title or abbreviation such as "Dr."."""
+    t = text.strip()
+    if not re.search(r"[.!?][\"')\u201d]*$", t):
+        return False
+    return re.sub(r"[\"')\u201d]+$", "", t).lower() not in ABBREVIATIONS
+
+
 def paginate(words: list) -> list:
     f = cap_font()
     pages, cur = [], []
@@ -1744,9 +1761,22 @@ def paginate(words: list) -> list:
                     or len(cur) >= CAP_MAX_WORDS):
             flush()
         cur.append(i)
-        if re.search(r"[.!?]$", w.text) or (re.search(r",$", w.text) and len(cur) >= 4):
+        if ends_sentence(w.text) or (re.search(r",$", w.text) and len(cur) >= 4):
             flush()
     flush()
+    # A sentence's last word alone on a page is folded back on to the page before it when the two still
+    # fit (December 24th, 2026): December 23rd's deck Reel put "form." on its own page, the voice ran
+    # "every form" with no break, so no rise in the level marked the word and its page came up a quarter
+    # second late (T1) for a flash of 0.7 s.
+    k = 1
+    while k < len(pages):
+        a, b = pages[k - 1], pages[k]
+        if len(b.words) == 1 and not ends_sentence(a.words[-1].text):
+            ws = a.words + b.words
+            if len(cap_lines([w.text for w in ws], f)) <= CAP_MAX_LINES:
+                pages[k - 1:k + 1] = [Page(ws, cap_lines([w.text for w in ws], f), ws[0].t0, ws[-1].t1)]
+                continue
+        k += 1
     for p in pages:
         fit_page(p)
     return pages
@@ -1791,7 +1821,7 @@ def snap_to_voice(words: list, voice: np.ndarray | None, rate: int) -> None:
         reach = SENTENCE_REACH if opens else WORD_REACH
         w.t0 = max(last, video_gate.word_onset(level, thr, w.t0, reach=reach, after=reach + 0.15))
         w.t1 = max(w.t1, w.t0)
-        last, opens = w.t0, bool(re.search(r"[.!?][\"')\u201d]*$", w.text))
+        last, opens = w.t0, ends_sentence(w.text)
 
 
 def hold_pages(pages: list, end: float) -> None:
@@ -1821,7 +1851,11 @@ def pace_pages(pages: list, end: float, cps: float, floor: float = 0.5) -> None:
     post of that day ended on "What should the / district get in writing" at 20.9 characters a second
     with "first?" alone on the last page, held 0.85 s to the cut: moving its last words right sped it
     up, and the one move with room, "first?" back on to it, made eight words and emptied a page."""
-    ends = re.compile(r"[.!?][\"')\u201d]*$")
+    class _Ends:
+        @staticmethod
+        def search(text: str) -> bool:
+            return ends_sentence(text)
+    ends = _Ends()
 
     def settle() -> None:
         hold_pages(pages, end)
@@ -1867,7 +1901,81 @@ def pace_pages(pages: list, end: float, cps: float, floor: float = 0.5) -> None:
                 break
         if not moved:
             break
+    if any(page_cps(q) > cps for q in pages):
+        resplit_sentences(pages, end, cps, floor)
+        settle()
     floor_pages(pages, end, cps, floor, tries, settle)
+    fold_tails(pages, cps, settle)
+
+
+def fold_tails(pages: list, cps: float, settle) -> None:
+    """A sentence's last word left alone on a page by the moves above goes back on to the page before
+    it when the two fit the band and read no faster than `cps` (December 24th, 2026: build 5 of
+    December 23rd's deck Reel still showed "form." alone, a quarter second after the voice said it)."""
+    k = 1
+    while k < len(pages):
+        a, b = pages[k - 1], pages[k]
+        if len(b.words) == 1 and ends_sentence(b.words[0].text) and not ends_sentence(a.words[-1].text):
+            trial = Page(a.words + b.words, [], a.t0, b.t1)
+            if fit_page(trial) and page_cps(trial) <= cps:
+                keep = pages[k - 1:k + 1]
+                pages[k - 1:k + 1] = [trial]
+                settle()
+                if page_cps(pages[k - 1]) <= cps:
+                    continue
+                pages[k - 1:k] = keep
+                settle()
+        k += 1
+
+
+def resplit_sentences(pages: list, end: float, cps: float, floor: float) -> None:
+    """T2's last resort (December 24th, 2026). Word moves of up to three across one border could not
+    slow the cues of December 23rd's deck Reel (\"Veterinary Pathobiology / says the study doesn't\" at
+    23 characters a second, though the sentence as a whole read at 19). Each sentence that still holds
+    a fast page is split again from scratch: every page starts on its first word as the voice says it
+    (T1), fits the band (fit_page), is up at least `floor`, and the split chosen is the one whose
+    fastest page is slowest. A page is counted up until the next one comes up, as settle() holds a fast
+    page. Kept only when it beats the sentence's current fastest page."""
+    runs, cur = [], []
+    for q in pages:
+        cur.append(q)
+        if ends_sentence(q.words[-1].text):
+            runs.append(cur)
+            cur = []
+    if cur:
+        runs.append(cur)
+    out = []
+    for k, run in enumerate(runs):
+        if all(page_cps(q) <= cps for q in run):
+            out += run
+            continue
+        words = [w for q in run for w in q.words]
+        n = len(words)
+        after = runs[k + 1][0].words[0].t0 if k + 1 < len(runs) else end
+        best, pick = [math.inf] * (n + 1), [0] * (n + 1)
+        best[n] = 0.0
+        for i in range(n - 1, -1, -1):
+            for j in range(i + 1, n + 1):
+                trial = Page(words[i:j], [], 0.0, 0.0)
+                if not fit_page(trial):
+                    break
+                up = (words[j].t0 if j < n else after) - words[i].t0
+                if up < floor:
+                    continue
+                v = max(len(" ".join(w.text for w in words[i:j])) / up, best[j])
+                if v < best[i]:
+                    best[i], pick[i] = v, j
+        if best[0] >= max(page_cps(q) for q in run) - 1e-9:
+            out += run
+            continue
+        i = 0
+        while i < n:
+            j = pick[i]
+            q = Page(words[i:j], [], words[i].t0, words[j].t0 if j < n else after)
+            fit_page(q)
+            out.append(q)
+            i = j
+    pages[:] = out
 
 
 # A page is held this much past T2's floor, so the two-decimal times the manifest carries still read
@@ -2971,7 +3079,28 @@ def selftest() -> int:
             ("and", 21.5, 21.99), ("100", 21.99, 22.35), ("full-time", 22.35, 23.19), ("jobs.", 23.19, 23.5),
             ("Starbase's", 23.62, 24.41), ("side", 24.41, 24.69), ("of", 24.69, 24.85), ("the", 24.85, 25.13),
             ("deal.", 25.13, 25.5))]
-        jp = paginate(jw[:8]) + paginate(jw[8:])
+        # A title is not a sentence end (December 24th, 2026: "Dr." was paged alone for 0.22 s).
+        dw = [Word(w, 54.7 + 0.25 * k, 54.95 + 0.25 * k) for k, w in enumerate(
+            "Dr. Candice Chu of the Department says so.".split())]
+        dp = paginate(dw)
+        check("a title such as \"Dr.\" never ends a caption page",
+              not ends_sentence("Dr.") and ends_sentence("so.") and ends_sentence('"done."')
+              and dp[0].words[0].text == "Dr." and len(dp[0].words) > 1)
+        # A sentence's last word never stands alone on a page when it fits on the page before it
+        # (December 24th, 2026: "form." came up a quarter second late on its own page).
+        fw = [Word(w, 58.82 + 0.3 * k, 59.1 + 0.3 * k) for k, w in enumerate(
+            "show the system can diagnose every form.".split())]
+        fp = paginate(fw)
+        tp = [Page(fw[:6], [], 0.0, 0.0), Page(fw[6:], [], 0.0, 0.0)]
+        pace_pages(tp, 61.8, video_gate.CAPTION_CPS_MAX, video_gate.CAPTION_MIN_S)
+        check("a sentence's last word is folded back on to the page before it",
+              all(len(q.words) > 1 for q in fp) and fp[-1].words[-1].text == "form."
+              and len(tp) == 1 and tp[0].t0 == fw[0].t0)
+        # The cut as December 10th's CAP_MAX_WORDS split made it, "jobs." alone (paginate now folds it).
+        jp = [Page(ws, cap_lines([w.text for w in ws], cap_font()), ws[0].t0, ws[-1].t1)
+              for ws in (jw[:7], jw[7:8])] + paginate(jw[8:])
+        for q in jp:
+            fit_page(q)
         hold_pages(jp, 25.68)
         cut = [(" ".join(w.text for w in q.words), q.t1 - q.t0) for q in jp]
         cue = lambda q: {"text": "\n".join(" ".join(q.words[i].text for i in r) for r in q.lines),
