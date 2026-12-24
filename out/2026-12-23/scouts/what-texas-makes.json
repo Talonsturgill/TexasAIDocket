@@ -1,0 +1,74 @@
+{
+  "beat": "what-texas-makes",
+  "findings": [
+    {
+      "headline": "Samsung says it will build three more chip fabs in Taylor and raise its Texas investment to up to $133 billion.",
+      "what_happened": "Samsung announced three additional chip fabrication plants at its Taylor site, on top of the two already underway, targeting chips at the 2-nanometer node or better. Its planned Texas spending rises from $37 billion to as much as $133 billion. Fab 1 is operating and Fab 2 is under construction aiming at production by 2030, and Samsung confirmed it will make base dies for HBM memory in Taylor.",
+      "who_decided": "Samsung Electronics",
+      "when": "2026-12-16",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": true},
+      "quote": "Fab 1 is now operational, and Fab 2 is under construction with a goal of starting production by 2030.",
+      "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Taylor would host five fabs making AI memory parts, though the three new ones carry no public construction or production dates and the industry already reports a shortage of skilled workers.",
+      "unverified": [
+        "Samsung's own newsroom release was not fetched (news.samsung.com timed out); facts rest on CNBC",
+        "No build or production dates exist for the three new fabs",
+        "$133 billion is an 'up to' figure; a 2022 Samsung filing already outlined up to $192 billion over 20 years for Texas",
+        "AMD and Nvidia as customers rest on Korean media reports, not official confirmation; Tesla is the only announced anchor customer",
+        "No job count was given beyond 'thousands' from the U.S. Commerce Secretary",
+        "Quote text came through a fetch summarizer; re-check exact wording against the page"
+      ]
+    },
+    {
+      "headline": "Texas awards Tesla a $40 million semiconductor grant for a chip research fab at Giga Texas.",
+      "what_happened": "The Texas Semiconductor Innovation Fund awarded Tesla $40 million toward an $8 billion semiconductor research and fabrication facility at Gigafactory Texas in Austin, a two million square foot expansion. The governor's office said the site will support chip design, prototyping, process development, testing and validation, and create 500 jobs.",
+      "who_decided": "Texas Semiconductor Innovation Fund (Office of the Governor, Texas CHIPS Office)",
+      "when": "2026-12-18",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "It is expected to create 500 new jobs and represents $8 billion in capital investment, according to the governor's office.",
+      "url": "https://www.fox7austin.com/news/tesla-gets-40m-texas-grant-build-semiconductor-facility",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "State money is going to a Tesla chip lab in eastern Travis County where Travis County is already withholding part of a Tesla tax rebate over incomplete reporting.",
+      "unverified": [
+        "The governor's release is on gov.texas.gov, which is off limits to this fetcher; facts rest on Fox 7 Austin and Community Impact",
+        "Tesla spokesperson quote differs between outlets ('research lab' in Fox 7, 'research fab' in Community Impact)",
+        "No construction or start date in the state release; a later equipment start in 2027 is from secondary reporting only",
+        "Community Impact (https://communityimpact.com/east-austin/business/tesla-wins-40m-state-grant-for-8b-giga-texas-expansion-in-east-austin/) reports Travis County withholding 9% of a tax rebate; not checked against county records",
+        "Quote text came through a fetch summarizer; re-check exact wording against the page"
+      ]
+    },
+    {
+      "headline": "Apple begins Mac mini final assembly in Houston, at the site that already builds its AI servers.",
+      "what_happened": "Apple said it has begun shipping Mac mini from its Houston facility for the first time, with units reaching U.S. customers the following week. The same Houston site began shipping AI servers for Apple data centers in 2025, and the Mac mini line doubles the site's footprint.",
+      "who_decided": "Apple",
+      "when": "2026-12-15",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "Mac mini final assembly has begun in Houston, with units reaching U.S. customers next week.",
+      "url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
+      "source_type": "primary_corporate",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Houston now assembles both Apple's AI servers and a consumer computer, though Apple's own label says the parts are sourced from around the world, so this is final assembly rather than chipmaking.",
+      "unverified": [
+        "Apple's label wording 'Assembled in Houston with components sourced from around the world.' was read on the page but not checked against a product listing",
+        "Apple gives no job count for Houston beyond 'thousands of jobs altogether'",
+        "Houston county assumed Harris; the release names only Houston",
+        "The release date is December 15th, one day after the requested window start"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas semiconductor fab December 2026",
+    "Texas AI servers manufacturing plant announcement December 2026",
+    "Texas robot factory humanoid December 2026",
+    "Samsung newsroom Taylor Texas three additional fabs $133 billion",
+    "Tesla $40 million Texas Semiconductor Innovation Fund grant Gigafactory research fab Abbott",
+    "Texas manufacturing robots OR servers OR satellites plant opens December 2026 Houston Dallas Austin",
+    "Apple Houston Texas investment December 2026 newsroom servers Mac mini",
+    "\"Samsung\" \"Taylor\" \"base dies\" HBM December 16 2026 announcement Jun Young Hyun Lutnick",
+    "Skipped on purpose: TSMC Brazos County fab, treated as the excluded TSMC JETI College Station story"
+  ]
+}

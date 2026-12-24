@@ -1,0 +1,333 @@
+{
+ "tx-2026-0029": [
+  {
+   "host": "www.wilcotx.gov",
+   "kind": "blocks",
+   "url": "https://www.wilcotx.gov/m/newsflash/Home/Detail/789",
+   "status": 403
+  }
+ ],
+ "tx-2026-0032": [
+  {
+   "host": "www.kwtx.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 1
+  }
+ ],
+ "tx-2026-0036": [
+  {
+   "host": "guadalupe.granicus.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 0
+  },
+  {
+   "host": "seguingazette.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 3
+  },
+  {
+   "host": "www.ksat.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 4
+  }
+ ],
+ "tx-2026-0037": [
+  {
+   "host": "webapi.legistar.com",
+   "kind": "blocks",
+   "url": "https://webapi.legistar.com/v1/cityoflaredo/Matters/7693",
+   "status": 403
+  }
+ ],
+ "tx-2026-0041": [
+  {
+   "host": "www.wichitafallstx.gov",
+   "kind": "blocks",
+   "url": "https://www.wichitafallstx.gov/robots.txt",
+   "status": 403
+  }
+ ],
+ "tx-2026-0042": [
+  {
+   "host": "www.olneyenterprise.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 4
+  }
+ ],
+ "tx-2026-0043": [
+  {
+   "host": "www.newschannel6now.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 5
+  }
+ ],
+ "tx-2026-0044": [
+  {
+   "host": "lufkindailynews.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 1
+  },
+  {
+   "host": "www.kltv.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 4
+  }
+ ],
+ "tx-2026-0045": [
+  {
+   "host": "www.kcbd.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 5
+  }
+ ],
+ "tx-2026-0046": [
+  {
+   "host": "www.newschannel10.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 5
+  }
+ ],
+ "tx-2026-0053": [
+  {
+   "host": "webapi.legistar.com",
+   "kind": "blocks",
+   "url": "https://webapi.legistar.com/v1/houstonisd/matters?$filter=substringof(%27Future%202%27,MatterTitle)%20or%20substringof(%27Artificial%20Intelligence%27,MatterTitle)&$orderby=MatterIntroDate%20desc&$top=25",
+   "status": 403
+  }
+ ],
+ "tx-2026-0055": [
+  {
+   "host": "abc13.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 2
+  },
+  {
+   "host": "www.click2houston.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 2
+  }
+ ],
+ "tx-2026-0062": [
+  {
+   "host": "www.keranews.org",
+   "kind": "blocks",
+   "url": "https://www.keranews.org/news/2026-08-12/data-center-moratorium-takes-first-steps-after-fort-worth-city-councils-unanimous-vote",
+   "status": 403
+  }
+ ],
+ "tx-2026-0072": [
+  {
+   "host": "gov.texas.gov",
+   "kind": "robots",
+   "robots_status": "refused by registry",
+   "still_disallowed": null,
+   "n": 7
+  }
+ ],
+ "tx-2026-0073": [
+  {
+   "host": "lrl.texas.gov",
+   "kind": "robots",
+   "robots_status": "refused by registry",
+   "still_disallowed": null,
+   "n": 5
+  }
+ ],
+ "tx-2026-0075": [
+  {
+   "host": "legistar1.granicus.com",
+   "kind": "robots",
+   "robots_status": 403,
+   "still_disallowed": null,
+   "n": 4
+  }
+ ],
+ "tx-2026-0079": [
+  {
+   "host": "lrl.texas.gov",
+   "kind": "robots",
+   "robots_status": "refused by registry",
+   "still_disallowed": null,
+   "n": 2
+  }
+ ],
+ "tx-2026-0097": [
+  {
+   "host": "capitol.texas.gov",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": true,
+   "n": 4
+  }
+ ],
+ "tx-2026-0088": [
+  {
+   "host": "www.brazoscountytx.gov",
+   "kind": "blocks",
+   "url": "https://www.brazoscountytx.gov/m/newsflash/Home/Detail/388",
+   "status": 403
+  }
+ ],
+ "tx-2026-0113": [
+  {
+   "host": "dir.texas.gov",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": false,
+   "n": 3
+  }
+ ],
+ "tx-2026-0115": [
+  {
+   "host": "webapi.legistar.com",
+   "kind": "blocks",
+   "url": "https://webapi.legistar.com/v1/austintexas/matters/28845",
+   "status": 403
+  }
+ ],
+ "tx-2026-0116": [
+  {
+   "host": "webapi.legistar.com",
+   "kind": "blocks",
+   "url": "https://webapi.legistar.com/v1/cityofdallas/matters/25839",
+   "status": 403
+  }
+ ],
+ "tx-2026-0127": [
+  {
+   "host": "search.txcourts.gov",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": true,
+   "n": 4
+  }
+ ],
+ "tx-2026-0128": [
+  {
+   "host": "www.brownsvilletx.gov",
+   "kind": "blocks",
+   "url": "https://www.brownsvilletx.gov/m/newsflash/home/detail/3425",
+   "status": 403
+  }
+ ],
+ "tx-2026-0138": [
+  {
+   "host": "www.mylubbock.us",
+   "kind": "blocks",
+   "url": "https://www.mylubbock.us/AgendaCenter/ViewFile/Agenda/_09082026-225",
+   "status": 403
+  }
+ ],
+ "tx-2026-0168": [
+  {
+   "host": "public.destinyhosted.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": true,
+   "n": 4
+  }
+ ],
+ "tx-2026-0169": [
+  {
+   "host": "public.destinyhosted.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": true,
+   "n": 4
+  },
+  {
+   "host": "www.hayscountytx.gov",
+   "kind": "robots",
+   "robots_status": 403,
+   "still_disallowed": null,
+   "n": 1
+  }
+ ],
+ "tx-2026-0170": [
+  {
+   "host": "public.destinyhosted.com",
+   "kind": "robots",
+   "robots_status": 200,
+   "still_disallowed": true,
+   "n": 4
+  },
+  {
+   "host": "www.hayscountytx.gov",
+   "kind": "robots",
+   "robots_status": 403,
+   "still_disallowed": null,
+   "n": 1
+  }
+ ],
+ "tx-2026-0171": [
+  {
+   "host": "gov.texas.gov",
+   "kind": "robots",
+   "robots_status": "refused by registry",
+   "still_disallowed": null,
+   "n": 7
+  }
+ ],
+ "tx-2026-0180": [
+  {
+   "host": "www.leandertx.gov",
+   "kind": "blocks",
+   "url": "https://www.leandertx.gov/m/newsflash/Home/Detail/1347",
+   "status": 403
+  }
+ ],
+ "tx-2026-0181": [
+  {
+   "host": "www.globenewswire.com",
+   "kind": "blocks",
+   "url": "https://www.globenewswire.com/news-release/2026/09/08/3358243/18320/en/battalion-oil-corporation-announces-strategic-investment-in-collide-the-ai-native-operations-system-for-oil-and-gas.html",
+   "status": 403
+  }
+ ],
+ "tx-2026-0186": [
+  {
+   "host": "www.faa.gov",
+   "kind": "blocks",
+   "url": "https://www.faa.gov/uas/advanced_operations/nepa_and_drones",
+   "status": 403
+  }
+ ],
+ "tx-2026-0314": [
+  {
+   "host": "texamericascenter.com",
+   "kind": "blocks",
+   "url": "https://texamericascenter.com/document/resolution-20260127-08-resolution-tabled-authorizing-ed-to-negotiate-and-execute-contract-for-sale-of-approx-490-acres-but-not-less-than-280-acres-with-potentia-development-llc/",
+   "status": 403
+  },
+  {
+   "host": "www.texamericascenter.com",
+   "kind": "blocks",
+   "url": "https://www.texamericascenter.com/wp-content/uploads/2026/02/20260224-Board-Agenda.pdf",
+   "status": 403
+  }
+ ]
+}

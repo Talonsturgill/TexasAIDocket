@@ -1,0 +1,99 @@
+{
+  "beat": "research-and-machines",
+  "findings": [
+    {
+      "headline": "Texas A&M veterinary researchers trained an AI to tell canine lymphoma from non-lymphoma using smartphone microscope photos.",
+      "what_happened": "A team at the Texas A&M College of Veterinary Medicine and Biomedical Sciences photographed lymph node slides through a microscope with smartphones, labeled the cells and trained a system that measures the share of differently sized lymphocytes. On its independent test set it sorted every sample correctly, though it did not identify every individual cell correctly. The study ran in Veterinary Pathology on August 30th and the university published the story December 23rd.",
+      "who_decided": "Texas A&M University College of Veterinary Medicine and Biomedical Sciences (Dr. Candice Chu, Department of Veterinary Pathobiology)",
+      "when": "2026-12-23",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "the system correctly distinguished lymphoma from non-lymphoma in all samples in its independent test set",
+      "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A pathologist counting by eye checks a few hundred cells while the tool could read thousands, which could speed a hard call for a dog owner waiting on a cancer answer.",
+      "unverified": [
+        "Sample counts and test set size are not given in the university story; only the journal paper would carry them.",
+        "Counter-image from the same page: Chu says clinical use needs multi-institution samples and wider disease range, and is quoted saying there is still a distance between this study and real-life use. The apostrophe form in that quote (curly or straight) came back differently on two fetches, so it is not carried as the quote.",
+        "The page was fetched through a summarizing tool that caps verbatim excerpts; re-check the quote against the live page."
+      ]
+    },
+    {
+      "headline": "Rice and Houston Methodist researchers mapped which heart ultrasound videos make AI misread ejection fraction.",
+      "what_happened": "Rice engineers Guha Balakrishnan and Krish Kabra grouped echocardiography videos by the features AI models use and found the models erred most on cropped or zoomed views and contrast-enhanced videos. When the models were wrong they tended to overestimate ejection fraction, which could hide weakened heart function. The team proposes having a model withhold a reading when it is likely to be wrong.",
+      "who_decided": "Rice University, with Houston Methodist (Houston Methodist-Rice Digital Health Institute)",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "We know that they can fail, and what you would really like is a model that knows when it does not know something.",
+      "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "This is the counter-image to clinic AI, a Houston team showing when a heart-scan tool gives a reassuring number it should not have given.",
+      "unverified": [
+        "No error rates or performance figures appear in the Rice story; the paper in JACC Advances (DOI 10.1016/j.jacadv.2026.103333) was not opened.",
+        "Testing across other hospitals, equipment and patients is planned, not done.",
+        "Funders not stated on the page."
+      ]
+    },
+    {
+      "headline": "UT Arlington computer scientist won an Air Force grant for AI that coordinates sensors to track moving targets.",
+      "what_happened": "Debashri Roy of UTA's Department of Computer Science and Engineering received $460,593 from the Air Force Office of Scientific Research. The project builds an AI system using deep learning, active learning and reinforcement learning so sensors can track multiple moving targets and cope with missing or faulty sensor data.",
+      "who_decided": "Air Force Office of Scientific Research (funder); University of Texas at Arlington (researcher)",
+      "when": "2026-12-21",
+      "where": {"counties": ["Tarrant"], "statewide": false, "ercot": true},
+      "quote": "We want to design a model that can consider all the noise and uncertainties in a given environment.",
+      "url": "https://www.uta.edu/news/news-releases/2026/12/21/air-force-funds-uta-research-into-smarter-sensors",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Federal defense research money is landing in a Tarrant County computer science lab for AI sensor work.",
+      "unverified": [
+        "This is a grant award for research not yet done; no results exist.",
+        "Grant period and start date were not captured."
+      ]
+    },
+    {
+      "headline": "Rice roboticists argue in Science Robotics that cheap CPUs can now plan physically feasible robot motions in milliseconds.",
+      "what_happened": "Lydia Kavraki and Thai Duong of Rice's Ken Kennedy Institute and computer science department wrote a Viewpoint describing a planner that uses differential flatness and CPU parallelism for robot arms, ground robots and quadrotor drones. They lay out seven research frontiers. The piece reports no new benchmarks.",
+      "who_decided": "Rice University (Kavraki lab); funded by U.S. Army Engineer Research and Development Center and National Science Foundation",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "Traditionally, kinodynamic planning has been slow, despite its importance in planning dynamically feasible motions.",
+      "url": "https://news.rice.edu/news/2026/rice-research-ultrafast-kinodynamic-planning-unfolds-exciting-opportunities-robotics",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Robot motion planning that runs on inexpensive hardware lowers the cost of putting robots to work outside big labs.",
+      "unverified": [
+        "A Viewpoint outlining directions, not a new result; tasks such as carrying a cup of water without spilling are listed as opportunities, not demonstrations.",
+        "No field deployment in Texas named."
+      ]
+    },
+    {
+      "headline": "UT San Antonio republished its off-grid AI flood warning prototype built with Texas A&M-Corpus Christi.",
+      "what_happened": "Chen Pan of UTSA's Klesse College built solar-powered sensing stations that run a small TinyML model on a microcontroller to predict imminent local flooding without a central server, with a hub model drawing flood-spread maps. It is a field-ready prototype funded through a NOAA Texas Coastal Management Program grant. The page is dated December 23rd but its editor's note says it first ran September 8th.",
+      "who_decided": "The University of Texas at San Antonio, with Texas A&M University-Corpus Christi; funded via Texas Coastal Management Program grant awarded by NOAA",
+      "when": "2026-12-23",
+      "where": {"counties": ["Bexar", "Nueces"], "statewide": false, "ercot": true},
+      "quote": "Our system is an off-grid solution.",
+      "url": "https://news.utsa.edu/2026/12/ut-san-antonio-researcher-builds-self-powered-smart-warning-system-to-catch-local-floods-2/",
+      "source_type": "primary_official",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Low-water crossings flood fast in Texas, and a cheap station that warns without power or internet would reach rural counties that have no gauge.",
+      "unverified": [
+        "Originally published 2026-09-08 per the page's editor's note; this is a republish, not new news in the window.",
+        "The 98.82% figure is validation accuracy after training, not field performance; no test site, county or river is named.",
+        "No grant dollar amount given."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "TACC Horizon supercomputer December 2026",
+    "Texas university AI research news December 2026",
+    "TACC news AI December 2026",
+    "Texas A&M AI robotics research announcement December 2026",
+    "UT Austin OR \"UT Dallas\" OR Rice OR UTSA artificial intelligence study researchers December 2026",
+    "Texas Tech OR UTSA OR \"UT Arlington\" AI robotics research news December 2026",
+    "fetched: news.utexas.edu AI tag, news.rice.edu, stories.tamu.edu, news.utdallas.edu, news.utsa.edu; tacc.utexas.edu returned 403 (not retried with second client), ttu.edu news paths 404",
+    "dropped: UT Dallas indoor air machine learning study (Dec 15) because its data is from 119 buildings in South Korea; TACC ACSC feature (Dec 21) and Internet2/LEARN 400 Gbps Horizon link (Dec 11) seen only in search snippets, TACC page 403"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "beat": "power-and-compute",
+  "findings": [
+    {
+      "headline": "The PUCT voted to bill large loads on at least 85 percent of contracted peak demand for 15 years and moved transmission cost allocation from 4CP to 12CP.",
+      "what_happened": "At its December 17th open meeting the Public Utility Commission of Texas unanimously adopted a transmission cost rule implementing Section 6 of Senate Bill 6. Large loads of 75 MW or more pay transmission charges on a minimum billing demand, the highest of 85% of contracted peak, non-coincident peak or 12CP demand, for at least 15 years. The summer-only four coincident peak method is replaced with a year-round 12 coincident peak method.",
+      "who_decided": "Public Utility Commission of Texas",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "at least 85% of their contracted peak demand for a minimum of 15 years",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The rule is meant to keep residential ERCOT customers from paying for transmission built for data centers that later use less power or shut down, and whether it does depends on implementation.",
+      "unverified": [
+        "The PUCT filing Utility Dive links (interchange.puc.texas.gov/Documents/58000_89_1711275.PDF) returned HTTP 402 to WebFetch and was not read; a browser UA per SOURCES_REGISTRY should reach it",
+        "Project number 58000 comes from mgrid.org and search snippets, not from a fetched PUCT document",
+        "A January 6, 2027 effective date appeared only in a search summary; Community Impact said the effective date was unclear at press time",
+        "The 180 monthly payments and the 60 months of security terms came from secondary pages (mgrid.org, search snippets) and are not confirmed in the order",
+        "Counter-image: T&D World reports concern that retiring 4CP weakens behind-the-meter curtailment incentives; the article was truncated and not fully read",
+        "Second source fetched: NBC DFW (https://www.nbcdfw.com/investigations/texas-puc-approves-plan-to-shift-more-power-grid-costs-to-data-centers/4119557/) quotes Chairman Thomas Gleeson \"We're trying to strike this balance, right?\" and UH analyst Ed Hirs \"It's going to really hinge on how well it's implemented and overseen going forward.\""
+      ]
+    },
+    {
+      "headline": "ERCOT presented its data center audit to the PUCT and said the paused batch approval process resumes in January.",
+      "what_happened": "On December 17th ERCOT walked commissioners through the two reports it filed December 10th in response to Governor Abbott's August 3rd letter. Community Impact reports ERCOT studied the impacts of 429 planned data centers, audited 362, and 344 passed, with projects reporting about 4.4 billion gallons of water a year. ERCOT's Chad Seely said base load numbers would be finalized in April and the Batch One framework in the second quarter of next year.",
+      "who_decided": "Electric Reliability Council of Texas, presenting to the Public Utility Commission of Texas",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "In January, officials plan to resume a process designed to help ERCOT approve new data centers in batches.",
+      "url": "https://communityimpact.com/central-austin/texas-legislature/live-updates-ercot-presents-data-center-audit-to-state-regulators/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Hundreds of proposed data centers in ERCOT stay frozen in line until January, and Chairman Gleeson told developers some will not get power until 2032.",
+      "unverified": [
+        "ERCOT's own report (https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf) was not fetched; APPA (https://www.publicpower.org/periodical/article/ercot-publishes-data-center-state-and-community-impact-report-and-batch-zero-eligibility) quotes it as \"ERCOT's report concludes that 234 (totaling 155,555 MW) of the 252\" Batch Zero facilities met the criteria; the 429/362/344 counts in Community Impact cover a different set and were not reconciled",
+        "The 4.4 billion gallons figure is Community Impact's reading of self-reported developer data that ERCOT says it did not independently verify",
+        "Quotes in this finding were extracted by a summarizing fetch tool limited to 125 characters; character-for-character match should be rechecked",
+        "ERCOT Market Notice M-B112026-02 (December 3rd, fetched) says ERCOT anticipates posting developer-authorized project data, by county only, in January 2027",
+        "No PUCT order or minutes from the December 17th discussion were read"
+      ]
+    },
+    {
+      "headline": "Eastland County commissioners unanimously approved a tax abatement and reinvestment zone for proposed OpenAI data centers.",
+      "what_happened": "After a December 14th meeting the Eastland County Commissioners Court approved an abatement and reinvestment zone for data centers KTXS attributes to OpenAI. Residents raised housing, traffic and water line worries and some asked for a delay. County Judge David Hullum declined to comment.",
+      "who_decided": "Eastland County Commissioners Court",
+      "when": "2026-12-14",
+      "where": {"counties": ["Eastland"], "statewide": false, "ercot": true},
+      "quote": "Eastland County commissioners unanimously approved a tax abatement and reinvestment zone for proposed OpenAI data centers",
+      "url": "https://ktxs.com/news/eastland-county-commissioners-approve-openai-data-center-tax-break-after-dec-14-meeting",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A small West Texas county gave a property tax break to an AI company while its residents were still asking about water lines.",
+      "unverified": [
+        "The commissioners court agenda or order was not fetched; abatement value, term, site, megawatts and investment are not reported",
+        "OpenAI's role (owner, tenant or partner) is not explained in the article",
+        "Eastland County's grid (ERCOT) is assumed from geography, not stated in the source"
+      ]
+    },
+    {
+      "headline": "Texas Tribune and HARC estimate four Caldwell County data centers could drive about 25 million gallons of water a day at power plants.",
+      "what_happened": "A Texas Tribune analysis with the Houston Advanced Research Center estimates the power generation water tied to four projects in Caldwell County, from Tract, Edged Energy, PowerHouse and Prime Data Centers. Three developers point to closed-loop cooling, and experts say that shifts water use to power plants off site. County Judge Hoppy Haden said the county has little authority over the projects.",
+      "who_decided": "Texas Tribune and Houston Advanced Research Center (analysis, not a government action)",
+      "when": "2026-12-17",
+      "where": {"counties": ["Caldwell"], "statewide": false, "ercot": true},
+      "quote": "Our hands are tied.",
+      "url": "https://www.texastribune.org/2026/12/17/texas-data-center-water-use-power-closed-loop-cooling-caldwell/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Residents already under drought watering limits are told closed-loop cooling saves water while the water needed to make the power is used elsewhere on the grid.",
+      "unverified": [
+        "The estimate phrase reported by the fetch tool is \"an estimated 25 million gallons of water a day for power generation\"; it is modeled from HARC's calculator at an assumed 80% capacity, not a measured withdrawal and not confined to Caldwell County",
+        "Counter-image in the story: Data Center Coalition's Cameron Poursoltan said \"Context matters in this conversation.\"",
+        "The final 25,350 characters of the page were not read",
+        "Quotes came through a summarizing fetch tool and should be rechecked character for character"
+      ]
+    },
+    {
+      "headline": "CNBC reported the state audit found planned Texas data centers expect 184 gigawatts of peak demand by 2032.",
+      "what_happened": "CNBC's December 14th story on the ERCOT and PUC audit says the planned facilities would use more power than the whole grid, take about 150,000 acres, and two thirds have no customer lined up. It also reports about $214 billion in expected public support.",
+      "who_decided": "Electric Reliability Council of Texas and Public Utility Commission of Texas (audit), reported by CNBC",
+      "when": "2026-12-14",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "The planned data centers expect total peak demand of 184 gigawatts by 2032",
+      "url": "https://www.cnbc.com/2026/12/14/texas-ai-articial-intelligence-data-center-electric-grid-demand.html",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Most of what is proposed has no buyer yet, which makes the headline demand a ceiling rather than a forecast.",
+      "unverified": [
+        "Other coverage of the same ERCOT report cites 177.4 GW requested; the 184 figure was not matched to ERCOT's own document, which was not fetched",
+        "This is context for the December 17th findings, not a separate decision; the underlying ERCOT filing is dated December 10th, before the window"
+      ]
+    },
+    {
+      "headline": "Palomino Alpha asked Guadalupe County to end its data center tax abatement near Zorn, with a vote set for December 15th.",
+      "what_happened": "In a December 2nd letter the developer of a proposed campus near Zorn asked commissioners to end its Chapter 312 abatement by mutual consent and gave no reason. The item was scheduled as Agenda Item 8A on December 15th in Seguin. The abatement is also the subject of a lawsuit by residents represented by the Save Our Springs Alliance.",
+      "who_decided": "Palomino Alpha LLC (request); Guadalupe County Commissioners Court (vote pending)",
+      "when": "2026-12-12",
+      "where": {"counties": ["Guadalupe"], "statewide": false, "ercot": true},
+      "quote": "no abatements are due under the Agreement",
+      "url": "https://thetexasdispatch.com/guadalupe-county-palomino-alpha-data-center-abatement-termination/",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "A developer backing out of a contested tax break is a rare sign of local opposition changing a deal.",
+      "unverified": [
+        "The outcome of the December 15th vote was not found",
+        "The lawsuit detail comes from search results, not a fetched page",
+        "The county agenda was not fetched"
+      ]
+    }
+  ],
+  "open_comment_windows": [
+    {
+      "note": "No open PUCT, ERCOT or Texas Register comment window on large loads or data centers was found for late December 2026. PUCT Project 59999 (standard large load interconnection agreement) comments closed December 14, 2026 per a Troutman alert seen only in search results, not fetched. The December Texas Register issues were not read directly."
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas data center December 2026",
+    "PUCT large load interconnection rule SB 6 December 2026",
+    "ERCOT Batch Zero eligibility verification report community impact review PUCT December 17",
+    "Red Oak Compass data center expansion council December 17 2026",
+    "Lufkin data center gas plant 743 MW",
+    "PUC Texas open meeting December 17 2026 data center report commissioners ERCOT",
+    "Texas commissioners court data center tax abatement approved December 2026",
+    "PUC Texas adopts transmission cost allocation rule large loads 4CP December 2026",
+    "T&D World Texas PUC 12CP large load transmission cost rule adopted",
+    "Texas data center water groundwater district December 2026 vote",
+    "PUCT public comment deadline January 2027 large load data center project",
+    "Texas Register December 2026 Public Utility Commission proposed rule large load comments due",
+    "ERCOT data center news December 22 2026",
+    "Guadalupe County commissioners Palomino Alpha abatement terminated Zorn data center"
+  ]
+}

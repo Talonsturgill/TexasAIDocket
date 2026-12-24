@@ -1,0 +1,78 @@
+{
+  "beat": "clinic-and-classroom",
+  "findings": [
+    {
+      "headline": "Nacogdoches County Hospital District CEO credits the AI tool Claude with helping finish its cyberattack recovery.",
+      "what_happened": "KLTV reported on December 16th that the Nacogdoches County Hospital District is nearing the end of its recovery from a January 2026 attack on systems tied to the former Nacogdoches Memorial Hospital. CEO Rhonda McCabe said the attack cost the district well over $500,000 and credited the district's IT staff and the AI tool Claude with helping wrap up the recovery. The district has scanned its paper records, mailed patient notices and is awaiting HHS Office for Civil Rights reviews.",
+      "who_decided": "Nacogdoches County Hospital District",
+      "when": "2026-12-16",
+      "where": {"counties": ["Nacogdoches"], "statewide": false, "ercot": false},
+      "quote": "McCabe credited the district's IT staff and the AI tool Claude with helping wrap up the recovery.",
+      "url": "https://www.kltv.com/2026/12/16/nacogdoches-hospital-district-nears-end-cyberattack-recovery/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A small East Texas public hospital district paid a ransom-scale bill and leaned on a commercial AI tool to rebuild, which is what cyber recovery looks like outside the big Houston and Dallas systems.",
+      "unverified": [
+        "What tasks Claude actually performed. Neither KLTV nor the DistilINFO summary says, and DistilINFO states the district has not detailed them",
+        "Becker's Hospital Review version of the story returned HTTP 403 and was not read",
+        "Whether the quoted apostrophe in the KLTV page is straight or curly was not checked character by character",
+        "Anthropic is the maker of Claude; the district did not say whether it used a paid or free tier"
+      ]
+    },
+    {
+      "headline": "Parkland Health paused a predictive AI tool after a model update changed its output, then fixed and restored it.",
+      "what_happened": "STAT reported on December 14th, from an interview with Parkland chief health officer Brett Moran, how Dallas County's safety-net hospital monitors its AI tools. A manual review caught a predictive algorithm whose output shifted after a vendor model update, and Parkland suspended it until a fix. Monitoring also caught an adult-validated deterioration tool being used on a child, and Parkland stopped pediatric use until it revalidated the tool.",
+      "who_decided": "Parkland Health",
+      "when": "2026-12-14",
+      "where": {"counties": ["Dallas"], "statewide": false, "ercot": false},
+      "quote": "Parkland temporarily suspended the tool, consulted with the developer, and made a fix before turning the tool back on.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Dallas County's public hospital is the honest counter-image: hospital AI drifts and gets misused, and it took a human review to catch it.",
+      "unverified": [
+        "The name and vendor of the suspended predictive tool were not captured",
+        "The fetch tool returned the quote in fragments of at most 125 characters; the full sentence came back intact but the surrounding paragraph was summarised, not read verbatim",
+        "Second quote available from the same page: \"we quickly went back and stopped using it on pediatric populations.\"",
+        "D CEO's December 2026 piece on Parkland's radiology follow-up LLM returned HTTP 403 and was not read"
+      ]
+    },
+    {
+      "headline": "Texas State University is setting up a Dell AI Innovation Lab at its Round Rock Campus for career practice.",
+      "what_happened": "Texas State University said on December 22nd that it is establishing a Dell AI Innovation Lab in the Avery Building at its Round Rock Campus. The lab is meant for workforce development and faculty experimentation, and students can do mock interviews with real-time guidance and structured assessments.",
+      "who_decided": "Texas State University, with Dell Technologies",
+      "when": "2026-12-22",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": false},
+      "quote": "TXST is establishing its Dell AI Innovation Lab in the Avery Building at its Round Rock Campus.",
+      "url": "https://news.txst.edu/university-statements/2026/txst-expands-ai-enabled-career-readiness-with-dell-technologies.html",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Students at the Round Rock campus will rehearse job interviews against an AI tool from the company headquartered in the same city.",
+      "unverified": [
+        "No opening date given in the release",
+        "No dollar figure or who pays; the release carries no funding numbers",
+        "No evidence yet that the tool works; this is an announcement, not a result",
+        "Dell quote in the release contains an em dash, so it can't be used in published copy without exemption as a verbatim quote"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas hospital artificial intelligence December 2026",
+    "MD Anderson AI announcement December 2026",
+    "Texas school district AI policy December 2026",
+    "Texas hospital district credits Claude recovery cyberattack",
+    "Texas university AI announcement December 2026 students",
+    "Houston Methodist OR \"Baylor Scott\" OR \"UT Southwestern\" AI December 2026",
+    "Nacogdoches County Hospital District Claude KTRE",
+    "Texas ISD board artificial intelligence December 2026",
+    "Texas 2036 report AI guidance education December 2026",
+    "Houston ISD artificial intelligence schools December 2026",
+    "\"Texas Medical Center\" AI news December 2026",
+    "Texas college \"artificial intelligence\" launches December 2026 community college OR A&M OR \"Texas Tech\" OR UTSA",
+    "TCU $10 million AI initiative",
+    "Parkland OR \"Texas Children's\" OR \"Baylor Scott & White\" OR \"Memorial Hermann\" AI rollout December 2026",
+    "TEA STAAR automated scoring AI December 2026",
+    "Texas teachers AI grading OR tutoring district pilot December 2026 news"
+  ]
+}

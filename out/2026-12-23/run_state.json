@@ -1,0 +1,32 @@
+{
+ "run_date": "2026-12-23",
+ "effort": "medium",
+ "phases": {
+  "wake": "done: out/2026-12-23/tmp/*, earlier_scheduled.json",
+  "craft": "done: out/2026-12-23/craft_refresh.md",
+  "sweep": "done: scouts/*.json (6)",
+  "reverify": "done: 58+4 stamped, 0001 decided, boundaries re-measured; 0053 boundary-bound",
+  "discover": "pending",
+  "admit": "pending",
+  "claims": "pending",
+  "instrument": "pending",
+  "selection": "pending",
+  "directors": "pending",
+  "copy": "pending",
+  "chassis": "pending",
+  "art": "pending",
+  "pixel": "pending",
+  "gates12b": "pending",
+  "aggregate": "pending",
+  "assembly": "pending",
+  "panel_ready": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "retro": "pending",
+  "email": "pending"
+ },
+ "notes": [
+  "Dec 18 to 22 runs left no branch and no run record on main; last shipped deck 2026-12-17",
+  "social preflight ok: FB pin 113073681274871, LI pin 78748279, state branch init ok"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+  "beat": "policy-and-money",
+  "findings": [
+    {
+      "headline": "State Sen. Angela Paxton filed Senate Bill 594 to deny AI systems legal personhood in Texas.",
+      "what_happened": "Sen. Angela Paxton, a McKinney Republican, filed SB 594, which she calls the AI Accountability Act, on December 18th for the session that opens January 12th. The bill would deny AI systems legal personhood under Texas law and apply the state's product liability laws to them. If passed as filed it would take effect September 1st, 2027.",
+      "who_decided": "Texas Senate, Sen. Angela Paxton (bill filing only, no committee action)",
+      "when": "2026-12-18",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "It would deny AI systems legal personhood under Texas law and apply the state's product liability laws to them.",
+      "url": "https://geo.tv/latest/696125-texas-republican-moves-to-bar-ai-from-marrying-what-we-know",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "If it passes, a Texan hurt by an AI product would sue the people and companies behind it under ordinary product liability law, with no argument that the software itself is the responsible party.",
+      "unverified": [
+        "Bill text not read: capitol.texas.gov /tlodocs/ is off limits under robots.txt and fastdemocracy.com returned 403",
+        "Senator's own press release not found on senate.texas.gov; the Paxton quotes ('a product, not a person' per lawcommentary.com, and an X post per geo.tv) come from secondary outlets",
+        "Coverage claims the bill bars AI from marrying, owning property or suing; not confirmed against bill text",
+        "No Texas outlet fetched; both sources are national or aggregator sites (lawcommentary.com December 22nd also fetched and agrees on the December 18th filing date)"
+      ]
+    },
+    {
+      "headline": "Flock Safety extended free use of state grant-funded cameras for Texas police into 2027.",
+      "what_happened": "Flock Safety said on December 22nd that it will keep running license-plate cameras bought with Texas state grants after Gov. Abbott froze those grants in August. Agencies not pursuing other grants have until July 31st, 2027, and agencies pursuing other funding have until October 1st, 2027. The extension followed a talk between Dallas Police Chief Daniel Comeaux and Flock CEO Garrett Langley.",
+      "who_decided": "Flock Safety (company decision, not a government action)",
+      "when": "2026-12-22",
+      "where": {"counties": ["Dallas"], "statewide": true, "ercot": false},
+      "quote": "Local agencies that aren't pursuing alternative grants have until July 31, 2027,",
+      "url": "https://www.texastribune.org/2026/12/22/texas-flock-law-enforcement-payment-extension-grant-freeze/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The AI camera network reading Texas plates keeps running for months even though the state stopped paying for it, so whether it stays up is now a company's call and a city council's, not the state's.",
+      "unverified": [
+        "No Flock press release found; the terms come from the Tribune's account",
+        "Counter-image: local officials told the Tribune they saw the original 90-day pause as a way to wait out the freeze past the November election",
+        "Round Rock Flock is off the table; this is the statewide grant freeze, a different decision"
+      ]
+    },
+    {
+      "headline": "Texas has not paid $19.1 million in promised Flock camera grants to 127 cities and counties.",
+      "what_happened": "Gov. Abbott's August pause on state grants for license-plate readers left about $17.4 million in theft-fee grants and $1.7 million from a separate grant unpaid to 127 recipients that already bought cameras. Dallas and Laredo are each owed more than $1 million and Temple more than $900,000. The Motor Vehicle Crime Prevention Authority's director asked the Governor's office on November 23rd to lift the pause, and the authority says it remains in effect.",
+      "who_decided": "Office of the Governor (pause); Texas Motor Vehicle Crime Prevention Authority (grantor)",
+      "when": "2026-12-21",
+      "where": {"counties": ["Dallas", "Webb", "Bell"], "statewide": true, "ercot": false},
+      "quote": "would face great financial hardship by the MVCPA's inability to reimburse them",
+      "url": "https://www.texastribune.org/2026/12/21/texas-flock-grant-reimbursements-abbott-grant-pause/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Small towns that fronted the money for surveillance cameras on a state promise are carrying the bill, and the money came from a $1 fee on every Texas auto insurance policy.",
+      "unverified": [
+        "Quote is a fragment of Diggs' letter as excerpted by the fetch tool; full sentence not captured",
+        "Webb and Bell counties inferred from the cities Laredo and Temple; the article names cities, not counties",
+        "Governor's office did not say whether it answered the November 23rd letter; gov.texas.gov is off limits to this fetcher",
+        "Article also mentions a December comptroller restriction on grant funds for plate readers; see the Rule 16.307 finding"
+      ]
+    },
+    {
+      "headline": "The Comptroller estimates data centers will get $6.6 billion in sales tax breaks in 2027 and 2028.",
+      "what_happened": "The Comptroller's tax exemptions and tax incidence report puts forgone sales tax from the data center exemption at $2.61 billion in 2027 and $3.97 billion in 2028, against a January 2025 estimate of $3.2 billion for the same two years. Qualifying data centers rose from 121 in April to 230. Sen. Joan Huffman's SB 293 would repeal the exemption, and she has asked Gov.-elect Hinojosa to make it an emergency item.",
+      "who_decided": "Texas Comptroller of Public Accounts (estimate); Sen. Joan Huffman (SB 293 filing)",
+      "when": "2026-12-19",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "The state is estimated to forego $2.61 billion in sales tax revenue in 2027 and $3.97 billion in 2028.",
+      "url": "https://www.texastribune.org/2026/12/19/texas-data-centers-sales-tax-exemption-estimate-2027-2028/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The tax break for AI and cloud data centers is now a multi-billion line in the state budget that lawmakers vote on to keep or end in January, and only 20 centers had been audited for compliance by July, with six found out of compliance.",
+      "unverified": [
+        "Primary report at comptroller.texas.gov/transparency/reports/tax-exemptions-and-incidence/ not fetched: comptroller.texas.gov robots.txt disallows /*/ outside /economy/",
+        "Exact release day of the report (the article says Friday) not confirmed",
+        "The $6.6 billion headline figure is the Tribune's own sum; use the two annual figures in the quote and let code do any arithmetic",
+        "Counter-image: the Data Center Coalition argues the exemption is a small share of state exemptions and comes with investment and job requirements"
+      ]
+    },
+    {
+      "headline": "The PUCT adopted rules that shift more ERCOT transmission costs onto data centers and other large loads.",
+      "what_happened": "At an open meeting in Austin the Public Utility Commission approved a new transmission cost formula aimed at large load customers such as data centers. It also adopted a rule requiring data centers to pay for at least 85% of the power they sign up for over 15 years, even if they use less or shut down. SB 6 gave the commission until the end of 2026 to write these rules.",
+      "who_decided": "Public Utility Commission of Texas",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "It also adopted a rule requiring data centers to pay for at least 85% of the power they sign up to use over 15 years",
+      "url": "https://www.nbcdfw.com/investigations/texas-puc-approves-plan-to-shift-more-power-grid-costs-to-data-centers/4119557/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The commission is trying to keep household power bills in ERCOT from paying for lines built for AI data centers, and an analyst told NBC DFW it depends on how well the rule is enforced.",
+      "unverified": [
+        "Decision date inferred: both articles say 'Thursday'; December 17th, 2026 was a Thursday",
+        "Project No. 58000 comes from TDWorld (https://www.tdworld.com/policy/news/55426106/puct-enacts-new-ercot-large-load-transmission-cost-rules-raising-btm-flexibility-concerns-ahead-of-2028-demand-surge, fetched, dated Dec. 18, 2026), which also describes a 12 coincident peak formula and a 15-year take-or-pay minimum billing requirement",
+        "PUCT order and Interchange filing not fetched; the PUCT calendar RSS returned 402 to this client",
+        "Counter-image: the International District Energy Association's CEO told TDWorld the rule could weaken the incentive for large users to curtail at summer peaks",
+        "Applies to ERCOT only; El Paso (WECC) and SPP or MISO parts of Texas are outside it",
+        "May overlap with the power-and-compute beat"
+      ]
+    },
+    {
+      "headline": "The Comptroller proposed Rule 16.307, which bars rural law enforcement grantees from buying license plate readers.",
+      "what_happened": "Comptroller Don Huffines announced a proposed new Rule 16.307 that writes nine required conditions into the Rural Law Enforcement Grant Program. One requires applicants and recipients to certify they will not buy or contract for automated license plate readers during the grant term. Comments are due 30 days after the rule appears in the Texas Register.",
+      "who_decided": "Texas Comptroller of Public Accounts",
+      "when": "2026-12-08",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "Proposed new Rule 16.307 writes the provisions into the Texas Administrative Code",
+      "url": "https://content.govdelivery.com/accounts/TXCOMPT/bulletins/4332c13",
+      "source_type": "primary_official",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "A rural sheriff's office taking state grant money would have to stay off AI plate-reader cameras for the term of the grant, which writes the state's Flock pullback into rule.",
+      "unverified": [
+        "Announcement is dated December 8th, before the December 14th to 23rd window",
+        "OPEN COMMENT WINDOW, CLOSE DATE UNKNOWN: comments are due 30 days from Texas Register publication, and the Register issue was not found; the December 11th and December 18th Title 34 proposed-rules pages returned 404",
+        "Comptroller-elect Sarah Eckhardt told the Tribune on December 18th she will undo Huffines' rules; whether that reaches this proposal is not established",
+        "Quote is as excerpted by the fetch tool from the bulletin"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas artificial intelligence bill prefiled 2027 session December 2026",
+    "Texas Attorney General Paxton AI investigation December 2026",
+    "TRAIGA Texas Responsible AI Governance Act implementation December 2026",
+    "texastribune.org wp-json search=artificial intelligence",
+    "texastribune.org wp-json posts after 2026-12-13",
+    "Texas AI news December 2026 state agency DIR artificial intelligence (extended)",
+    "Flock Safety Texas extends 90-day commitment July 31, 2027 grant-funded cameras",
+    "Texas comptroller rule license plate reader grant funds December 2026",
+    "Texas Senate Bill 293 Huffman data center sales tax exemption repeal",
+    "Texas Register December 2026 16.307 Rural Law Enforcement Grant Program comptroller proposed rule",
+    "dir.texas.gov public sector AI sandbox invites eligible government entities vendors",
+    "Texas defense contract artificial intelligence awarded December 2026",
+    "PUCT large load rule SB 6 adopted December 2026 data centers",
+    "PUCT December 17 2026 transmission cost allocation large load 85% 15 years",
+    "Texas Artificial Intelligence Council OR TRAIGA enforcement attorney general 2026 December",
+    "Texas lawmaker files bill artificial intelligence December 2026 prefiled chatbot deepfake",
+    "Angela Paxton Senate Bill 594 AI Accountability Act personhood",
+    "senate.texas.gov Paxton a product, not a person AI Accountability Act press release"
+  ]
+}

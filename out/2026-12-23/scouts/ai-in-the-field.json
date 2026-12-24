@@ -1,0 +1,79 @@
+{
+  "beat": "ai-in-the-field",
+  "findings": [
+    {
+      "headline": "A driverless Tesla Cybercab with no one aboard crashed into a barrier on RM 620 in Round Rock.",
+      "what_happened": "On Tuesday, December 15th, an empty Tesla Cybercab crashed on RM 620 in Round Rock, north of Austin. Police said a preliminary investigation indicates it swerved to avoid a possible collision, and they asked Tesla for video. No one was hurt, NHTSA said it is in contact with Tesla but has not opened a formal investigation, and customers reported the service unavailable in the Round Rock area afterward.",
+      "who_decided": "Tesla (operator); Round Rock Police Department (investigating); NHTSA (gathering information)",
+      "when": "2026-12-15",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": false},
+      "quote": "A Tesla Cybercab with no one aboard crashed on RM 620 in Round Rock on Tuesday, a city spokesperson said.",
+      "url": "https://cbsaustin.com/news/local/driverless-tesla-cybercab-crashes-on-rm-620-in-round-rock-no-one-hurt",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Driverless cars with no steering wheel are now on Williamson County roads, and the police are the ones asking the company for the footage after a crash.",
+      "unverified": [
+        "Crash date of December 15th comes from TechCrunch (https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/, fetched), CBS Austin says only 'Tuesday'",
+        "The Round Rock service restriction is customer reports cited by TechCrunch, not a Tesla statement; Tesla did not respond to TechCrunch",
+        "No police report or Round Rock city release was fetched; the county is inferred from Round Rock's location, not stated by the source"
+      ]
+    },
+    {
+      "headline": "Tesla delivered its first Cybercab to a private buyer, an Austin real estate agent.",
+      "what_happened": "Tesla delivered a Cybercab, its two-seat car with no steering wheel or pedals, to Matt Holm, founder of the Tesla Owners Club of Austin, and he posted video of it driving itself to his home. Buyers pay a purchase price plus a monthly subscription, the car works only inside Tesla's robotaxi service areas, and the contract bars use beyond personal use without Tesla's authorization. Federal safety regulators have ordered Tesla to explain how it self-certified a car with no steering wheel or pedals.",
+      "who_decided": "Tesla",
+      "when": "2026-12-23",
+      "where": {"counties": [], "statewide": false, "ercot": false},
+      "quote": "The purpose-built Cybercab was delivered to Matt Holm, a real estate agent and founder of the Tesla Owners Club of Austin, Texas.",
+      "url": "https://finance.yahoo.com/markets/article/tesla-delivers-first-cybercab-to-private-individual-180521479.html",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Texan can now own a car with no steering wheel, but only inside the Austin, Dallas, Fort Worth, Houston and San Antonio zones Tesla draws, and Electrek reports it can't take the buyer to the ranches he sells outside Austin.",
+      "unverified": [
+        "No Tesla primary source (release or post) was fetched; the delivery is reported by Yahoo Finance citing Holm's video",
+        "The fetch tool returned the quote in two segments joined at 'Tesla' and 'Owners'; check the exact wording against the page",
+        "Contract terms come from Electrek (https://electrek.co/2026/12/21/tesla-first-cybercab-buyer-commercial-use-ban/, fetched December 21st): 'Anything beyond personal use needs Tesla’s authorization.'",
+        "The county is not stated; Holm's home address and county are not public in the source",
+        "The NHTSA order is described by Yahoo; NHTSA's own audit query page was not fetched"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas oilfield AI December 2026",
+    "Texas driverless trucks December 2026 Aurora",
+    "Texas farmers AI drones ranch December 2026",
+    "Texas autonomous December 2026 Waymo OR Zoox OR Avride OR Tesla robotaxi Houston San Antonio",
+    "Port Houston OR BNSF OR Union Pacific Texas AI December 2026",
+    "Texas water utility AI leak detection 2026 December",
+    "Texas AI news December 18 2026 autonomous OR drone OR robot",
+    "Permian Basin AI drilling announcement December 2026",
+    "Bot Auto OR Waabi OR Torc OR Plus driverless truck Texas December 2026",
+    "DFW Airport OR Houston airports AI technology December 2026",
+    "Devon Energy AI drilling rigs Bone Spring Financial Times",
+    "TxDOT artificial intelligence traffic cameras crash detection December 2026",
+    "Texas A&M AgriLife AI cattle cotton tool December 2026",
+    "Texas construction site robots AI December 2026",
+    "drone delivery Texas Wing Zipline Amazon Prime Air December 2026",
+    "Bedrock Robotics Texas autonomous excavator December 2026",
+    "Zoox Austin launch riders December 2026",
+    "Waymo Dallas OR Austin OR Houston expansion December 2026",
+    "Avride Dallas Uber robotaxi December 2026",
+    "Atlas Energy Solutions Kodiak Permian December 2026",
+    "Railroad Commission Texas AI tool inspections 2026",
+    "Texas agriculture AI news week of December 15 2026",
+    "Laredo border crossing AI cargo inspection December 2026",
+    "Port of Corpus Christi OR Port Freeport OR Port of Galveston AI December 2026",
+    "Texas oil gas company deploys AI agent field operations December 2026",
+    "Texas Tech University AI December 2026 cotton irrigation drones",
+    "Starbase SpaceX Texas AI December 2026",
+    "Tesla first Cybercab delivery private owner Austin Matt Holm",
+    "Aurora Innovation driverless trucks news December 2026",
+    "Texas wildfire OR flood AI warning system December 2026",
+    "screwworm Texas AI detection traps drones December 2026",
+    "Houston Waymo December 8 2026 expansion",
+    "Texas autonomous trucking Teamsters OR crash driverless truck December 2026",
+    "Tesla robotaxi Austin NHTSA December 2026 Cybercab",
+    "Texas ranchers OR farmers OR oilfield artificial intelligence December 2026"
+  ]
+}
