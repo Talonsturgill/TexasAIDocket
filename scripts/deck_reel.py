@@ -1905,6 +1905,27 @@ def pace_pages(pages: list, end: float, cps: float, floor: float = 0.5) -> None:
         resplit_sentences(pages, end, cps, floor)
         settle()
     floor_pages(pages, end, cps, floor, tries, settle)
+    fold_tails(pages, cps, settle)
+
+
+def fold_tails(pages: list, cps: float, settle) -> None:
+    """A sentence's last word left alone on a page by the moves above goes back on to the page before
+    it when the two fit the band and read no faster than `cps` (December 24th, 2026: build 5 of
+    December 23rd's deck Reel still showed "form." alone, a quarter second after the voice said it)."""
+    k = 1
+    while k < len(pages):
+        a, b = pages[k - 1], pages[k]
+        if len(b.words) == 1 and ends_sentence(b.words[0].text) and not ends_sentence(a.words[-1].text):
+            trial = Page(a.words + b.words, [], a.t0, b.t1)
+            if fit_page(trial) and page_cps(trial) <= cps:
+                keep = pages[k - 1:k + 1]
+                pages[k - 1:k + 1] = [trial]
+                settle()
+                if page_cps(pages[k - 1]) <= cps:
+                    continue
+                pages[k - 1:k] = keep
+                settle()
+        k += 1
 
 
 def resplit_sentences(pages: list, end: float, cps: float, floor: float) -> None:
@@ -3070,8 +3091,11 @@ def selftest() -> int:
         fw = [Word(w, 58.82 + 0.3 * k, 59.1 + 0.3 * k) for k, w in enumerate(
             "show the system can diagnose every form.".split())]
         fp = paginate(fw)
+        tp = [Page(fw[:6], [], 0.0, 0.0), Page(fw[6:], [], 0.0, 0.0)]
+        pace_pages(tp, 61.8, video_gate.CAPTION_CPS_MAX, video_gate.CAPTION_MIN_S)
         check("a sentence's last word is folded back on to the page before it",
-              all(len(q.words) > 1 for q in fp) and fp[-1].words[-1].text == "form.")
+              all(len(q.words) > 1 for q in fp) and fp[-1].words[-1].text == "form."
+              and len(tp) == 1 and tp[0].t0 == fw[0].t0)
         # The cut as December 10th's CAP_MAX_WORDS split made it, "jobs." alone (paginate now folds it).
         jp = [Page(ws, cap_lines([w.text for w in ws], cap_font()), ws[0].t0, ws[-1].t1)
               for ws in (jw[:7], jw[7:8])] + paginate(jw[8:])
