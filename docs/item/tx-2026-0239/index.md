@@ -14,7 +14,7 @@ Aurora Innovation filed its third quarter letter with the SEC on October 28th, 2
 - Public access: Write to the decider
 - Take part: https://www.sec.gov/Archives/edgar/data/0001828108/000182810826000092/aurora26q3shareholderlet.htm
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -38,6 +38,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-08 · Aurora's shareholder account of driverless trucks running straight to customer sites still reads as quoted, with no newer update.
 - 2026-12-11 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-15 · Aurora's account of driverless runs straight to customer sites still reads as quoted, with no later update on the sources cited here.
+- 2026-12-23 · Aurora's plan to run driverless trucks to customer sites stands as told to shareholders.
 
 ## Evidence
 

@@ -11,7 +11,7 @@ The City of San Antonio's Department of Development Services presented two propo
 - Public access: Public meeting
 - Take part: https://www.sa.gov/Directory/Departments/DSD/Boards-Commissions/Public-Input
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -45,6 +45,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-08 · San Antonio's record of its two data center zoning proposals still reads as quoted, and no later council action has been posted.
 - 2026-12-11 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-15 · San Antonio's two data center zoning proposals still read as quoted. No later council action has been posted.
+- 2026-12-23 · San Antonio's two data center zoning proposals stand as last read.
 
 ## Evidence
 

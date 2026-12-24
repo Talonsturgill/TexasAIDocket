@@ -9,7 +9,7 @@ C1 Freestone 1, LLC registered the DFW20B fit-out with the Texas Department of L
 - Public access: Write to the decider
 - Take part: https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026026905
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -25,6 +25,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-07 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-10 · The DFW20B fit out near Fairfield still reads as registered by C1 Freestone 1, and the state record shows no change.
 - 2026-12-15 · The state registration of the C1 Freestone 1 building near Fairfield still reads as filed.
+- 2026-12-23 · The Freestone data center building registration stands as filed.
 
 ## Evidence
 

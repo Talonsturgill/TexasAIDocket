@@ -10,7 +10,7 @@ The Texas Comptroller proposed amendments to Rule 3.308 on November 18th. They w
 - Comment closes: 2026-12-20
 - Take part: https://www.sos.texas.gov/sites/default/files/register/issue-482795b1-2026-11-20/html/November202026/Proposed%20Rules/34.PUBLIC%20FINANCE.html
 
-- Last checked: 2026-12-17
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -35,6 +35,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The comment window is still open, closing December 20th.
 - 2026-12-16 · The comptroller's proposed rule on hosted services is still out for comment, and the window closes December 20th.
 - 2026-12-17 · The comptroller's proposal to treat cloud and AI services as hosted services is still out for comment, and the window closes December 20th.
+- 2026-12-23 · The comptroller's hosted services rule has not moved since its comment window closed on December 20th.
 
 ## Evidence
 

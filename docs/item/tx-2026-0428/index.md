@@ -10,7 +10,7 @@ The National Institute of Standards and Technology has opened a request for info
 - Comment closes: 2027-02-16
 - Take part: https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection
 
-- Last checked: 2026-12-17
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -22,6 +22,7 @@ The National Institute of Standards and Technology has opened a request for info
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-17 · Admitted on the day the request for information was published, with comments open until February 16th, 2027.
+- 2026-12-23 · NIST's deepfake forensics request is still open, with comments due February 16th, 2027.
 
 ## Evidence
 

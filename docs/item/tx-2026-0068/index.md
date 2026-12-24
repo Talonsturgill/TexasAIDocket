@@ -11,7 +11,7 @@ A small emergency services district in Pecos noticed a public hearing to accept 
 - Public access: Public meeting
 - Take part: https://rcesd.org/app/uploads/2026/02/RCESD2_Notice-of-Public-Hearing-Energy-Forge-One-2026-03-25.pdf
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -63,6 +63,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-08 · The Reeves County district's abatement for the data center gas plant still sits without a recorded final vote.
 - 2026-12-11 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-15 · The emergency services district's abatement item for the Reeves County gas plant still reads as quoted, with no recorded vote posted since.
+- 2026-12-23 · The Reeves County district's abatement for the gas plant is still awaiting action.
 
 ## Evidence
 

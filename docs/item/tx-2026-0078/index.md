@@ -9,7 +9,7 @@ The Texas House Committee on State Affairs met on August 19th, 2026 on two inter
 - Public access: Write to the decider
 - Take part: https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=H&CmteCode=C450
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-07 · Checked and unchanged. Still pending, with no dated movement. One published account of the decision is closed to rereading, so what it reported stands on its earlier reading.
 - 2026-12-10 · House State Affairs still has its data center and 765 kV charges open, with no report on the sources the record cites. One news account of the hearing is closed to rereading.
 - 2026-12-15 · The House State Affairs hearing on data centers and the 765 kV lines still stands as held, with no committee report posted. One account of it is closed to rereading.
+- 2026-12-23 · The House State Affairs hearing on data centers and the 765 kV lines has no report on the record yet. One published account of it is closed to rereading.
 
 ## Evidence
 

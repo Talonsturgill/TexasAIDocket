@@ -10,7 +10,7 @@ The Department of Labor has asked the Office of Management and Budget to approve
 - Comment closes: 2026-12-18
 - Take part: https://www.federalregister.gov/documents/2026/11/18/2026-23506/agency-information-collection-activities-submission-for-omb-review-american-time-use-survey-atus
 
-- Last checked: 2026-12-17
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -28,6 +28,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The comment window is still open, closing December 18th.
 - 2026-12-16 · The survey questions on artificial intelligence are still open for public comment until December 18th.
 - 2026-12-17 · The survey's new questions on artificial intelligence are still before the budget office, and comments close December 18th.
+- 2026-12-23 · The time use survey's AI questions have not moved since comments closed on December 18th.
 
 ## Evidence
 

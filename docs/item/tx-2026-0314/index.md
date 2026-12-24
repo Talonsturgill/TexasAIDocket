@@ -11,7 +11,7 @@ The TexAmericas Center board of directors put Resolution 20260224-04 on its Febr
 - Public access: Public meeting
 - Take part: https://www.texamericascenter.com/wp-content/uploads/2026/02/20260224-Board-Agenda.pdf
 
-- Last checked: 2026-12-02
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -32,6 +32,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-11 · The trade press account of Project Big Pine still reads as quoted. The TexAmericas Center board agenda and resolutions did not open, so the board's own record of the sale is unconfirmed today.
 - 2026-12-15 · The TexAmericas Center board documents on the Potentia sale did not answer, so whether the board has acted on the sale is unconfirmed. The trade report on the project still reads as quoted.
 - 2026-12-16 · The trade press account of the land sale still reads as recorded, while the board's own agenda and resolutions are unconfirmed on this reading.
+- 2026-12-23 · No new board action on the TexAmericas Center land sale has been found. Its published resolutions are closed to rereading and stand as first read.
 
 ## Evidence
 
