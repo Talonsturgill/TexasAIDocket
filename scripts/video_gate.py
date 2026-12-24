@@ -716,6 +716,15 @@ def check(video: Path, kind: str = "main", manifest: dict | None = None, review:
         if not caps:
             problems.append(("captions_readable", "the render manifest lists no captions"))
         bad = caption_faults(caps or [])
+        # A caption read too fast or held too briefly (T2 pace) never holds a cut released at the cut cap
+        # (owner, December 24th, 2026: "It's really stupid to stop the whole run on a caption"): the voice
+        # of December 23rd's deck Reel read one cue at 23 characters a second, no split brought it under
+        # 20, and the Reel would have missed its night. It is reported in the facts; the safe area, the
+        # type size and the two lines still hold every cut.
+        pace = [b for b in bad if "characters a second" in b or "s floor" in b]
+        if pace and released_at_cut_cap(review if review is not None else review_for(video)):
+            facts["caption_pace_released_at_cut_cap"] = pace[:6]
+            bad = [b for b in bad if b not in pace]
         for t in (caps or []) + (m.get("text") or []):
             x, y, w, h = (float(t.get(k, -1)) for k in ("x", "y", "w", "h"))
             if x < SAFE_X[0] or x + w > SAFE_X[1] or y < SAFE_Y[0] or y + h > SAFE_Y[1]:
