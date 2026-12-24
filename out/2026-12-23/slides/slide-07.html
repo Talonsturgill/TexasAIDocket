@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:772px; width:900px; text-align:left">Every sample right. Some cells wrong.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:74px; width:880px">The system called lymphoma or non-lymphoma correctly in all samples of its independent test set. At the cell level it scored 89.33 and 86.02 percent on two detection measures. The abstract gives no size for the test set.</p>
+<script>window.FIG = {"map50_pct": "89.33", "f1_pct": "86.02"};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* FRAME 7, THE SCORE. A long-lens macro of a microscope stage. Behind, the aspirate slide lies whole with a wax-pencil tick on
+   its frosted end: the sample-level call. In front, clipped over the lit aperture, a stage micrometer with two engraved tracks of
+   100 graduations, each filled by an anodized rod to one cell-level score read from window.FIG. One hue, one intensity, no dial,
+   no red. The scene is modelled at ten times true size (one unit is a real decimetre) so lights, shadows and the surface pass
+   behave as on a tabletop; every true dimension below is millimetres times S. */
+const S = 0.01;                                  /* one real millimetre in scene units */
+const FOV = 16.5;
+const CAM = [0.34, 2.85, 3.55], LOOK = [0.02, 0, 0.35];
+const KEY = { az: -48, el: 40 };
+const TRACK_L = 60 * S;                          /* the micrometer's scale: 100 graduations over 60 mm */
+const TRACK_X0 = -TRACK_L / 2;
+const MICRO_Z = 0.17, ASP_Z = -0.21;             /* the micrometer in front, the aspirate behind */
+const TRACK_DZ = [-0.062, 0.062];                /* back track (mAP50), front track (F1) */
+const ROD = 0x2fb4ee;                            /* one hue at one intensity for both lengths */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const shares = [['map50_pct', Number(FIG.map50_pct)], ['f1_pct', Number(FIG.f1_pct)]];
+  shares.forEach(([k, v]) => { if (!(v > 0 && v < 100)) throw new Error('FIG.' + k + ' is not a share of the scale: ' + FIG[k]); });
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The score", counter: "07 / 09", src: "c2 c3 c13 c14 c11", fit: { min: 74, max: 96, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 60, fog: 0.0 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 22, d: 16, h: 9, radius: 2.4, y: -2.2 }));
+  CH.KEY_SCALE = 0.55;   /* the key held low so the pool over the two slides models the plate and falls off toward the type */
+  TXT.deckRig(R, CH.rigSpec(W, 3.2, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 9, shadowFar: 22, normalBias: 0.002 }), { light: KEY }));
+  CH.unacne(R, 0.002);
+
+  const mat = (name, p, phys, surf) => { const m = phys ? new THREE.MeshPhysicalMaterial(p) : new THREE.MeshStandardMaterial(p); m.name = name; if (surf !== undefined) m.userData.txSurface = surf; return m; };
+  const flatMesh = (geo, m) => { const me = new THREE.Mesh(geo, m); me.userData.txBevel = false; me.castShadow = me.receiveShadow = true; return me; };
+  function rr(w, d, r) {
+    const s = new THREE.Shape(), x = -w / 2, y = -d / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r);
+    s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+  }
+  /* a rounded slab lying flat, top at y = h, base at 0, with a real bevel */
+  function slab(w, h, d, r, bev, holes) {
+    const sh = rr(w, d, r); (holes || []).forEach((hp) => sh.holes.push(hp));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: h - 2 * bev, bevelEnabled: bev > 0, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: 24 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, bev, 0); return geo;
+  }
+
+  /* ---- THE STAGE: a cobalt anodized plate with a round aperture over the condenser ---- */
+  const brushTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(71); g.fillStyle = '#d4d6ff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 3200; i++) { const y = r() * h, x = r() * w, a = 0.015 + r() * 0.035; g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,' + a + ')' : 'rgba(40,30,120,' + a + ')'; g.fillRect(x - w * 0.4, y, w * (0.3 + r() * 0.6), 0.5 + r() * 0.8); } }, [16, 16]);
+  const anod = mat('anodized-alu-stage', { color: 0x7c6cf2, map: brushTex, metalness: 0.15, roughness: 0.52 }, false, 'brushed');
+  const ap = new THREE.Path(); ap.absarc(0, -MICRO_Z, 0.13, 0, Math.PI * 2, true);
+  const stage = flatMesh(slab(2.6, 0.14, 2.9, 0.12, 0.02, [ap]), anod);
+  stage.position.set(0, -0.14, 0.45); stage.name = 'stage-plate';
+  /* the hole sits at local z = +MICRO_Z after rotateX flips the shape's y into -z, and the plate is centred on z 0.45 */
+  stage.geometry.translate(0, 0, 0); TXT.add(R, stage);
+  const apZ = MICRO_Z;
+  /* the plate's centre is moved so the aperture lands under the micrometer */
+  stage.position.z = 0; stage.geometry.translate(0, 0, 0.45 - 0.45);
+  /* a chrome bezel round the aperture and the condenser's lit lens under it */
+  const chrome = mat('satin-steel-bezel', { color: 0xbcc6ee, metalness: 0.88, roughness: 0.24 }, false, 'metal');
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.133, 0.011, 16, 96), chrome); bezel.rotation.x = Math.PI / 2; bezel.position.set(0, 0.002, apZ); bezel.userData.txBevel = false; TXT.add(R, bezel);
+  const lensMat = mat('condenser-lens', { color: 0xdff6ff, emissive: 0xbfeaff, emissiveIntensity: 1.6, roughness: 0.2 }, false, false);
+  const lens = flatMesh(new THREE.CircleGeometry(0.128, 64), lensMat); lens.rotation.x = -Math.PI / 2; lens.position.set(0, -0.05, apZ); lens.name = 'condenser'; TXT.add(R, lens);
+  CH.pool(THREE, TXT, R, [0, 0, 0], { radius: 0.62, i: 3.6, penumbra: 0.95, color: 0xf4f7ff, normalBias: 0.002 });
+  const lamp = new THREE.PointLight(0xcff0ff, 0.6, 0.8, 2); lamp.position.set(0, -0.02, apZ); R.scene.add(lamp);
+
+  /* the polished soda-lime edge every slide shows: a thin aqua band round the kit glass, in the kit's own metres */
+  const edgeGlass = mat('glass-edge-polished', { color: 0x46c9b0, roughness: 0.08, metalness: 0, clearcoat: 1, emissive: 0x1f9e88, emissiveIntensity: 0.25 }, true, 'glass');
+  function edgeRing(slideGroup) {
+    const o = rr(0.0752, 0.0252, 0.0007), inner = new THREE.Path(); const iw = 0.0742 / 2, id = 0.0242 / 2;
+    inner.moveTo(-iw, -id); inner.lineTo(-iw, id); inner.lineTo(iw, id); inner.lineTo(iw, -id); inner.lineTo(-iw, -id); o.holes.push(inner);
+    const geo = new THREE.ExtrudeGeometry(o, { depth: 0.00102, bevelEnabled: false, curveSegments: 8 }); geo.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(geo, edgeGlass); m.userData.txBevel = false; m.castShadow = m.receiveShadow = true; slideGroup.add(m); return m;
+  }
+
+  /* ---- THE ASPIRATE SLIDE, whole, smeared, ticked on its frost ---- */
+  const asp = K.make('glass_slide', { smear: true, stain: 1.25, frost: true, seed: 7 });
+  edgeRing(asp); asp.scale.setScalar(10); asp.position.set(0, 0.0005, ASP_Z); asp.rotation.y = 0.025;
+  /* the frosted end is ground glass: a fine grain map on the kit's frost */
+  const grain = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(5); g.fillStyle = '#f1f0f6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26000; i++) { const v = 205 + Math.floor(r() * 50); g.fillStyle = 'rgb(' + v + ',' + v + ',' + (v + 6) + ')'; g.fillRect(r() * w, r() * h, 1.4, 1.4); } });
+  asp.traverse((m) => { if (m.isMesh && m.material && /frost/.test(m.material.name || '')) { m.material = m.material.clone(); m.material.map = grain; m.material.roughness = 0.92; m.material.userData.txSurface = 'concrete'; } }); TXT.add(R, asp); TXT.contact(R, asp, { opacity: 0.35 });
+  /* the tick: a wax-pencil stroke on the frosted end, a soft round tube lying on the frost */
+  const wax = mat('wax-pencil-mark', { color: 0x23307f, roughness: 0.7 }, false, 'paint');
+  const fx = -0.275, fz = ASP_Z, fy = 0.0128;
+  const tickPts = [[-0.045, 0.006], [-0.016, 0.044], [0.05, -0.058]].map(([dx, dz]) => new THREE.Vector3(fx + dx, fy, fz + dz));
+  const tickCurve = new THREE.CatmullRomCurve3([tickPts[0], new THREE.Vector3(fx - 0.029, fy, fz + 0.027), tickPts[1], new THREE.Vector3(fx + 0.012, fy, fz - 0.004), new THREE.Vector3(fx + 0.034, fy, fz - 0.036), tickPts[2]], false, 'centripetal');
+  const tick = new THREE.Mesh(new THREE.TubeGeometry(tickCurve, 96, 0.0042, 10, false), wax); tick.scale.y = 0.4; tick.position.y = fy * 0.65; tick.userData.txBevel = false; tick.name = 'sample-tick'; TXT.add(R, tick);
+
+  /* ---- THE STAGE MICROMETER, clipped over the aperture ---- */
+  const micro = K.make('glass_slide', { smear: false, frost: false, seed: 3 });
+  edgeRing(micro); micro.scale.setScalar(10); micro.position.set(0, 0.0005, MICRO_Z); TXT.add(R, micro); TXT.contact(R, micro, { opacity: 0.3 });
+  const TOP = 0.0105;                                         /* the glass's top face, scene units */
+  const enamel = mat('enamel-scale-floor', { roughness: 0.55, color: 0xffffff }, false, 'paint');
+  const gradTex = CH.canvasTex(THREE, 2048, 128, (g, w, h) => {
+    g.fillStyle = '#f3f6fb'; g.fillRect(0, 0, w, h);
+    const pad = w * (1 / 62), span = w - 2 * pad;               /* the strip is 62 mm long, its scale 60 mm */
+    for (let i = 0; i <= 100; i++) {
+      const x = pad + span * i / 100, major = i % 10 === 0, mid = i % 5 === 0;
+      g.fillStyle = major ? '#1b2366' : '#2a3488'; const L = major ? h * 0.86 : mid ? h * 0.6 : h * 0.4;
+      g.fillRect(x - (major ? 2.4 : 1.4), (h - L) / 2, major ? 4.8 : 2.8, L);
+    }
+  });
+  enamel.map = gradTex;
+  const plainEnamel = mat('enamel-channel', { color: 0xe8eefa, roughness: 0.5 }, false, 'paint');
+  const scaleStrip = flatMesh(new THREE.BoxGeometry(62 * S, 0.003, 0.034), enamel); scaleStrip.position.set(0, TOP + 0.0015, MICRO_Z); TXT.add(R, scaleStrip);
+  const rail = mat('satin-steel-rail', { color: 0xd2daf6, metalness: 0.8, roughness: 0.26 }, false, 'metal');
+  const rodMat = mat('anodized-alu-rod', { color: ROD, metalness: 0.8, roughness: 0.26, emissive: ROD, emissiveIntensity: 0.0 }, false, 'brushed');
+  const rods = [], riders = [];
+  TRACK_DZ.forEach((dz, i) => {
+    const z = MICRO_Z + dz, [key, pct] = shares[i];
+    const floor = flatMesh(new THREE.BoxGeometry(62 * S, 0.003, 0.064), plainEnamel); floor.position.set(0, TOP + 0.0015, z); TXT.add(R, floor);
+    [-1, 1].forEach((sd) => {
+      const r = flatMesh(slab(64 * S, 0.016, 0.009, 0.004, 0.003), rail); r.position.set(0, TOP, z + sd * 0.0365); TXT.add(R, r);
+    });
+    [TRACK_X0 - 0.012, TRACK_X0 + TRACK_L + 0.012].forEach((x) => {   /* end stops at 0 and at 100 */
+      const st = flatMesh(slab(0.012, 0.02, 0.082, 0.004, 0.003), rail); st.position.set(x, TOP, z); TXT.add(R, st);
+    });
+    /* THE LENGTH: the rod runs from graduation 0 to the score, read from FIG */
+    const len = TRACK_L * pct / 100;
+    const RR = 0.021, rodGeo = new THREE.CapsuleGeometry(RR, len - 2 * RR, 12, 48);   /* a turned rod, its rounded ends inside the length */
+    rodGeo.rotateZ(Math.PI / 2); rodGeo.translate(len / 2, RR, 0);
+    const rod = flatMesh(rodGeo, rodMat.clone()); rod.material.name = 'anodized-alu-rod';
+    rod.position.set(TRACK_X0, TOP + 0.003, z); rod.name = 'rod-' + key; TXT.add(R, rod); rods.push(rod);
+    rod.geometry.computeBoundingBox(); const bb = rod.geometry.boundingBox, drawn = bb.max.x - bb.min.x;
+    if (Math.abs(drawn - len) > 1e-6 || Math.abs(drawn / TRACK_L * 100 - pct) > 1e-4) throw new Error('rod ' + key + ' drawn at ' + (drawn / TRACK_L * 100) + ' of the scale for FIG ' + pct);
+    /* a chrome rider astride the rails, its hairline at the rod's end: the reading */
+    const rider = new THREE.Group(); rider.name = 'rider-' + key;
+    const bridge = flatMesh(slab(0.022, 0.008, 0.094, 0.005, 0.0025), rail); bridge.position.y = 0.019; rider.add(bridge);
+    [-1, 1].forEach((sd) => { const leg = flatMesh(slab(0.022, 0.019, 0.01, 0.003, 0.002), rail); leg.position.set(0, 0, sd * 0.047); rider.add(leg); });
+    const hair = flatMesh(new THREE.BoxGeometry(0.0022, 0.0012, 0.092), mat('hairline', { color: 0x1b2366, roughness: 0.5 }, false, false)); hair.position.y = 0.0272; rider.add(hair);
+    rider.position.set(TRACK_X0 + len, TOP, z); TXT.add(R, rider); riders.push({ rider, len });
+  });
+  if (rods.length !== 2) throw new Error('two lengths, drew ' + rods.length);
+
+  /* ---- TWO SPRING CLIPS holding the micrometer to the stage ---- */
+  function clip(x, sgn) {
+    const g = new THREE.Group();
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.06, 40), chrome); post.position.set(0, 0.03, 0); g.add(post);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.034, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), chrome); cap.scale.y = 0.32; cap.position.y = 0.06; g.add(cap);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.031, 0.004, 12, 48), chrome); collar.rotation.x = Math.PI / 2; collar.position.y = 0.004; collar.userData.txBevel = false; g.add(collar);
+    const sh = new THREE.Shape(); sh.moveTo(0, 0.05); sh.quadraticCurveTo(0.08, 0.06, 0.15, 0.016); sh.lineTo(0.17, 0.013); sh.lineTo(0.17, 0.006);
+    sh.quadraticCurveTo(0.08, 0.05, 0, 0.04); sh.lineTo(0, 0.05);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.002, bevelSegments: 3, curveSegments: 20 });
+    geo.translate(0, 0, -0.025);
+    const leaf = new THREE.Mesh(geo, mat('spring-steel-clip', { color: 0xc4cdf0, metalness: 0.88, roughness: 0.22 }, false, 'metal')); g.add(leaf);
+    g.position.set(x, 0, MICRO_Z); g.rotation.y = sgn > 0 ? Math.PI : 0;
+    return g;
+  }
+  [clip(-0.47, -1), clip(0.47, 1)].forEach((c) => { TXT.add(R, c); TXT.contact(R, c, { opacity: 0.4 }); });
+
+  TXT.weather(R, { grime: 0.015, height: 0.02, mottle: 0.02, skip: [] });
+
+  /* ---- THE ACTING: each rider runs out from graduation 0 and stops at its score; the rods glow as they are read; the condenser
+     lamp breathes; the traverse knob turns. At t = 0 every part rests at its reading. ---- */
+  const CYCLE = 4.75;
+  riders.forEach(({ rider, len }, i) => {
+    TXT.act(R, rider, 'fn', { name: 'reading-' + i, fn: (t, obj, rest) => {
+      const u = (t % CYCLE) / CYCLE; let k = 1;
+      if (t > 0.01) { const a = Math.min(1, Math.max(0, (u - 0.08 - i * 0.06) / 0.5)); k = u < 0.08 + i * 0.06 ? 0 : a * a * (3 - 2 * a); }
+      obj.position.x = rest.position.x - len * (1 - k);
+    } });
+    const rod = rods[i];
+    TXT.act(R, rod, 'fn', { name: 'rod-glow-' + i, fn: (t, obj) => {
+      const u = (t % CYCLE) / CYCLE; obj.material.emissiveIntensity = t < 0.01 ? 0 : 0.55 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (u - 0.55) / 0.4))));
+    } });
+  });
+  TXT.act(R, lens, 'blink', { period: 1.9, duty: 0.55, low: 0.45 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.32, fade: 80 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 170 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.3 on 'Texas A&M veterinary researchers trained' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.5 on '01 / 09' (box mean 4.7) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4517,
+        0.4223,
+        0.4099
+      ],
+      "band_ratio": 0.9597
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.4 on '02 / 09' (box mean 4.7) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.6723,
+        0.6723,
+        0.5239
+      ],
+      "band_ratio": 0.8473
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 77% of this slide's own average craft density (top 88% / mid 87% / bottom 60% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior",
+        "worst-point contrast 4.3 on 'The tool measures the share of small and' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.3 on 'What the AI sees' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.8761,
+        0.8676,
+        0.5956
+      ],
+      "band_ratio": 0.7721
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.4 on 'texasaidocket.com' (box mean 14.3) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.7 on 'c5' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.2269,
+        0.5504,
+        0.3695
+      ],
+      "band_ratio": 0.968
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.1 on 'The team annotated 25,761 cells.' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.4 on 'They sat across 680 images. One sheet in' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.479,
+        0.4853,
+        0.4632
+      ],
+      "band_ratio": 0.9747
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.8361,
+        0.8193,
+        0.7794
+      ],
+      "band_ratio": 0.962
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 62% of this slide's own average craft density (top 38% / mid 66% / bottom 26% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3782,
+        0.6576,
+        0.2647
+      ],
+      "band_ratio": 0.6217
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 73% of this slide's own average craft density (top 66% / mid 60% / bottom 40% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.6639,
+        0.6029,
+        0.4007
+      ],
+      "band_ratio": 0.7302
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4958,
+        0.6134,
+        0.5
+      ],
+      "band_ratio": 0.935
+    }
+  ],
+  "fails": 0,
+  "warns": 21,
+  "verdict": "WARN"
+}

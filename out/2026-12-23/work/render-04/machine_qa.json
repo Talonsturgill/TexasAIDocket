@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.4 on 'texasaidocket.com' (box mean 14.3) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.7 on 'c5' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.2269,
+        0.5504,
+        0.3695
+      ],
+      "band_ratio": 0.968
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
+}

@@ -1,0 +1,47 @@
+# Frame 07 notes (first build, 2026-12-23)
+
+## Concept (concept 1 of runs/carousel/2026-12-23/briefs/slide-07.concepts.md)
+A long-lens macro of a violet anodized microscope stage. Behind: the aspirate slide (chassis glass_slide, smear, frost) lying whole,
+with a navy wax-pencil tick on its ground-glass frosted end = the sample-level call. In front, clipped over the lit aperture: a stage
+micrometer (chassis glass_slide, no smear) carrying two satin-steel-railed channels of 100 graduations (60 mm scale, shared graduated
+enamel strip between them), each filled by a turned cyan anodized rod to FIG.map50_pct (back) and FIG.f1_pct (front), with a steel
+rider whose hairline sits at the rod end. Same hue, same intensity for both rods; no dial, no red, no gold (gold is cells only).
+Chosen because it reads as "whole vs almost whole" in a second, with no invented count. Unlike frame 6 (ortho slide boxes) and frame 8 (clay map relief).
+
+## Camera and light
+Perspective fov 16.5 from [0.34, 2.85, 3.55] at [0.02, 0, 0.35] (about 38 deg down, near-parallel long lens). Scene at 10x true
+size (S = 0.01 per real mm) so lights, shadows and the surface pass behave. Key az -48 el 40 at CH.KEY_SCALE 0.55, plus CH.pool
+(radius 0.62, i 3.6) over the slides. TXT.studio far below (y -2.2) for the environment only; never in frame.
+
+## Type
+Hook bottom left (left 72, top 772, width 900, 2 lines, fit 74 to 96), dek follows 26 px under it, over the plain lower half of the
+stage plate. Seated with CH.seat a 0.42 fade 170; furniture seats a 0.32.
+
+## Checks in code
+Each FIG share is checked 0 < v < 100; each rod's geometry x extent must equal TRACK_L * pct / 100 to 1e-6 (throws otherwise).
+Exactly two rods. No numeral in the art (ticks only, no digits).
+
+## Motion (TXT.act)
+Riders run out from graduation 0 and stop at the score (fn), rods glow as they are read (fn on emissive), condenser lens blinks
+(blink). t = 0 is the rest pose (riders at the reading, no glow).
+
+## Renders
+1. Rod check threw: extrude bevel grew the rod by 2x bevel. Fixed.
+2. Reads, but flat electric blue field, rods read as UI progress bars, clip leaves ran off frame, knob off frame.
+3. Rods turned capsules, central graduated strip, rails/clips; plate still electric blue; chrome reflected peach (looked gold).
+4. Matte violet plate with brushed map, key lowered + pool; satin steel. Brush streaks too coarse (qa flagged a rule in the dek).
+5. Fine brushing, aqua glass edge rings on both slides, low-dome clip caps, screws removed.
+6. Steel darkened and bluer, edge glass saturated, furniture seats lighter. Final still.
+
+## Still weak
+- Spring clip leaves are plain extruded ribbons; read a little toy-like.
+- Lower half is a plain violet plate under the type (qa top-loaded warn, not a fail).
+- The white frost square with a tick could read as a checkbox icon to a stranger.
+- Gates (render 6): qa pass, fails 0, warns 2 (top-loaded composition; ROOM IN FRAME verdict). value_register ok (vivid 0.888, near black 0.000, grey mid 0.002).
+
+## Motion plate
+First strict run was killed by my own 900 s timeout after writing an mp4 but before its verdict. A second strict run (log
+out/2026-12-23/work/render-07/plate.log) was still rendering when the coordinator stopped plate re-runs (GPU contention); left to
+finish or time out, no verdict read. Plate is to be re-run one at a time in Phase 19b. Rigged parts: two riders (fn), two rod glows (fn), condenser lens (blink).
+Self score 7.8. Valid renders 5 (plus one failed render that threw on the rod length check).
+- Second strict plate run ended with EXIT 143 (terminated, no verdict printed). Phase 19b re-run still needed.

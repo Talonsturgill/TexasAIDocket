@@ -1,0 +1,20 @@
+{
+  "slides": [
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.8361,
+        0.8193,
+        0.7794
+      ],
+      "band_ratio": 0.962
+    }
+  ],
+  "fails": 0,
+  "warns": 1,
+  "verdict": "WARN"
+}

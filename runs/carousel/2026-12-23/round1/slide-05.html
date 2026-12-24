@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 5 of 9, THE TRAINING COUNT (c10). LOOK V2 explainer.
+     One slender tower of kraft-wrapped reams on the explainer sweep, one sheet per annotated cell at 0.1 mm a sheet (kit
+     ream_pile): FIG.cells_annotated - 1 sheets in the pile and the last sheet still in the air above it, printed with one
+     boxed cell, about to land. The deck's scientist stands at its foot three quarters away, looking up; it stands far past
+     her head. One stained glass slide lies across the torn top. A phone leans on the bottom ream, its screen flicking
+     through fields of cells (the images). Low camera, key from the front left (az -55, el 30), the tower's long violet
+     shadow runs across the floor and up the sweep to the right, under the type column. Every count is read from FIG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:604px; top:178px; width:396px; text-align:left">The team annotated 25,761 cells.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:606px; width:394px; font-size:26px; line-height:1.4">They sat across 680 images. One sheet in this stack stands for one annotated cell.</p>
+<script>window.FIG = {"cells_annotated": 25761, "images": 680};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const CAM = [1.05, 1.05, 6.7];
+const KEY = { az: -55, el: 26 };
+const SHEET = 0.0001;                       /* the kit's ream: 500 sheets to 50 mm */
+const PILE = [0, 0], PILE_YAW = 0.52;
+const HER = [-0.62, 0.02];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.cells_annotated) || !Number.isInteger(FIG.images)) throw new Error('figures are not counts');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The training count", counter: "05 / 09", src: "c10", fit: { min: 58, max: 78, maxLines: 4 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0.003 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [0.6, 1.3, 0] });
+
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 16, d: 7.5, h: 8, radius: 1.5 }));
+  TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts([0, 1.2, 0], { distance: 16, shadowFar: 40, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+  /* a violet sky fill, so every cast shadow leans violet instead of grey */
+  R.scene.add(new THREE.HemisphereLight(0x8c7bf0, 0xf2d9c4, 0.45));
+
+  /* aim: the pile's middle lands left of centre, leaving the right column for the type */
+  const look = CH.aim(THREE, R, TXT, CAM, [0, 1.29, 0], 410, 690, FOV);
+
+  /* ---- THE PILE: every sheet but the last, read from FIG ---- */
+  const inPile = FIG.cells_annotated - 1;
+  const pile = K.make('ream_pile', { sheets: inPile, top: 'torn', face: 'end', jitter: 0.0025, seed: 23 });
+  const u = pile.userData;
+  if (u.sheets !== inPile || u.reams * 500 + u.loose !== inPile) throw new Error('pile drew ' + (u.reams * 500 + u.loose) + ' sheets for ' + inPile);
+  if (Math.abs(u.height - inPile * SHEET) > 1e-6) throw new Error('pile height ' + u.height + ' is not 0.1 mm a sheet');
+  pile.position.set(PILE[0], 0, PILE[1]); pile.rotation.y = PILE_YAW;
+  TXT.add(R, pile); TXT.contact(R, pile);
+  const TOP = u.height;
+
+  /* the glass slide laid across the torn top, its smeared end overhanging the front corner so it shows from below */
+  const slide = K.make('glass_slide', { seed: 5, stain: 1.2 });
+  slide.position.set(PILE[0] + 0.03, TOP + 0.0004, PILE[1] + 0.07); slide.rotation.y = PILE_YAW + 0.9;
+  TXT.add(R, slide);
+
+  /* ---- THE LAST SHEET, the one that makes the count, in the air above the pile ---- */
+  const sheetTex = CH.canvasTex(THREE, 432, 558, (g, w, h) => {
+    g.fillStyle = '#f6efe2'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(77); for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(160,140,120,' + (0.03 + r() * 0.04) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    const cx0 = w * 0.5, cy0 = h * 0.46, rr = w * 0.12;
+    const ng = g.createRadialGradient(cx0 - rr * 0.3, cy0 - rr * 0.3, rr * 0.1, cx0, cy0, rr);
+    ng.addColorStop(0, CH.hex(CH.NUCLEUS_HI)); ng.addColorStop(1, CH.hex(CH.NUCLEUS));
+    g.fillStyle = ng; g.beginPath(); g.arc(cx0, cy0, rr, 0, 7); g.fill();
+    g.lineWidth = 7; g.strokeStyle = 'rgba(91,42,140,0.75)'; const b = rr * 1.6; g.strokeRect(cx0 - b, cy0 - b, b * 2, b * 2);
+  });
+  const paperM = new THREE.MeshStandardMaterial({ map: sheetTex, roughness: 0.92, side: THREE.DoubleSide, name: 'paper-sheet' });
+  paperM.userData.txSurface = 'fabric';
+  const sheetGeo = new THREE.PlaneGeometry(0.216, 0.279, 12, 12);
+  { const P = sheetGeo.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, 0.018 * Math.sin((x / 0.216) * Math.PI) + 0.01 * (y / 0.279) ** 2); } sheetGeo.computeVertexNormals(); }
+  const last = new THREE.Mesh(sheetGeo, paperM); last.castShadow = true; last.name = 'last-sheet';
+  last.rotation.set(-1.15, 0.55, 0.32);
+  const LAST_REST = [PILE[0] - 0.24, TOP + 0.1, PILE[1] + 0.1];
+  last.position.set(...LAST_REST);
+  TXT.add(R, last);
+  if (u.sheets + 1 !== FIG.cells_annotated) throw new Error('pile plus the last sheet is not FIG.cells_annotated');
+
+  /* ---- THE PHONE, leaning on the bottom ream, its screen a field of cells ---- */
+  const fields = [0, 1, 2, 3, 4].map((k) => CH.canvasTex(THREE, 540, 1140, (c, w, h) => {
+    c.fillStyle = '#0b0d14'; c.fillRect(0, 0, w, h);
+    c.save(); c.beginPath(); c.arc(w / 2, h / 2, w * 0.48, 0, 7); c.clip(); c.translate(0, h / 2 - w / 2);
+    CH.cellField(c, w, w, { n: 30 + k * 3, large: 9 + k * 2, seed: 900 + k * 17 }); c.restore();
+  }));
+  const phone = K.make('smartphone', { seed: 900, n: 30, large: 9, glow: 1.3 });
+  const lean = new THREE.Group();
+  phone.rotation.x = 1.36; phone.position.set(0, 0.074, -0.004);
+  lean.add(phone);
+  const fwd = new THREE.Vector3(Math.sin(PILE_YAW), 0, Math.cos(PILE_YAW));
+  lean.position.set(PILE[0] + fwd.x * 0.168 + 0.035, 0, PILE[1] + fwd.z * 0.168 + 0.02); lean.rotation.y = PILE_YAW - 0.05;
+  TXT.add(R, lean);
+  const scr = phone.userData.screen;
+  scr.material.map = fields[0]; scr.material.emissiveMap = fields[0]; scr.material.emissiveIntensity = 1.3; scr.material.needsUpdate = true;
+
+  /* ---- THE SCIENTIST, three quarters away at the tower's foot, looking up at it ---- */
+  const her = K.make('person', Object.assign({}, CH.PERSON, { pose: 'stand', headPitch: -0.55 }));
+  her.position.set(HER[0], 0, HER[1]); her.rotation.y = 2.55;
+  /* the long hair curtain lies over her collar, not under it: its hanging part is eased back off the shirt */
+  { her.updateMatrixWorld(true); const hair = []; her.traverse((m) => { if (m.isMesh && m.material && !Array.isArray(m.material) && m.material.sheen === 0.3 && m.material.roughness === 0.58) hair.push(m); });
+    if (!hair.length) throw new Error('no hair mesh found on the scientist');
+    const inv = new THREE.Matrix4().copy(her.matrixWorld).invert(), v = new THREE.Vector3(); let moved = 0;
+    hair.forEach((m) => { const P = m.geometry.attributes.position, toHer = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld), back = new THREE.Matrix4().copy(toHer).invert();
+      for (let k = 0; k < P.count; k++) { v.fromBufferAttribute(P, k).applyMatrix4(toHer);
+        const hh = her.userData.size ? her.userData.size[1] : 1.66, below = Math.max(0, (hh * 0.865 - v.y) / 0.06);
+        if (below > 0) { v.z -= 0.02 * Math.min(1, below); v.x *= 1 + 0.06 * Math.min(1, below); v.applyMatrix4(back); P.setXYZ(k, v.x, v.y, v.z); moved++; } }
+      P.needsUpdate = true; m.geometry.computeVertexNormals(); });
+    if (!moved) throw new Error('no hanging hair to ease back'); }
+  TXT.add(R, her); TXT.contact(R, her);
+  if (u.height < her.userData.size[1] * 1.3) throw new Error('the pile does not stand well past her');
+
+  TXT.weather(R, { grime: 0.03, height: 0.12, mottle: 0.02, skip: [sweep] });
+
+  /* ---- THE ACTING: the last sheet drifts down and lands; the phone flicks through its images ---- */
+  TXT.act(R, last, 'fn', { name: 'last-sheet', fn: (t, obj, rest) => {
+    const P = 4.75, s = (t % P) / P, a = Math.min(1, s / 0.8), e = a * a * (3 - 2 * a);
+    obj.position.set(rest.position.x + (PILE[0] + 0.01 - rest.position.x) * e + 0.05 * Math.sin(a * 9) * (1 - e),
+      rest.position.y + (TOP + 0.002 - rest.position.y) * e,
+      rest.position.z + (PILE[1] + 0.005 - rest.position.z) * e);
+    obj.rotation.set(rest.rotation.x + (-Math.PI / 2 - rest.rotation.x) * e + 0.35 * Math.sin(a * 11) * (1 - e),
+      rest.rotation.y + (PILE_YAW - rest.rotation.y) * e, rest.rotation.z * (1 - e) + 0.3 * Math.sin(a * 7) * (1 - e));
+    obj.visible = s < 0.94;
+  } });
+  TXT.act(R, scr, 'fn', { name: 'phone-images', fn: (t, obj) => {
+    const k = Math.floor(t / 0.45) % fields.length; obj.material.map = fields[k]; obj.material.emissiveMap = fields[k];
+    obj.material.emissiveIntensity = (t / 0.45) % 1 < 0.12 && t > 0.4 ? 0.5 : 1.3; obj.material.needsUpdate = true;
+  } });
+  TXT.act(R, slide, 'fn', { name: 'slide-glint', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.06 * Math.sin(t * 1.3); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the pile must fill at least half the frame's height */
+  const yTop = CH.project(THREE, R, [0, TOP, 0])[1], yBase = CH.project(THREE, R, [0, 0, 0])[1];
+  if ((yBase - yTop) / CH.H < 0.5) throw new Error('pile spans ' + ((yBase - yTop) / CH.H).toFixed(2) + ' of the frame');
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.56, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 220 });
+    CH.seat(cx, { sel: '.dek', a: 0.3, fade: 90 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

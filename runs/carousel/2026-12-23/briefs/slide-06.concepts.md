@@ -1,0 +1,9 @@
+# Slide 06 concepts, THE SAMPLES (11 without lymphoma, 34 with it)
+
+1. **Two kraft slide folders as two lengths, on a cobalt lab bench.** Two custom kraft board folders lie side by side, their covers propped open, one recess per lymph node aspirate, 11 glass slides in one and 34 in the other, both columns starting at the same far edge, shot with a parallel camera at a raking three quarter so every slide shows a lit glass edge and its recess wall. Only this beat has two counts of samples that must read as two lengths of real glass, and the headline sits on the bench exactly where the 23 slides the short folder lacks would have been.
+
+2. **Two stainless staining racks, worm's eye along the glass.** Two slide staining racks stand in a shallow violet stain bath, 11 slides on edge in one and 34 in the other, shot from slide height with a long lens so the glass edges stack into two runs of light. It belongs to this beat because it shows the aspirates as stained samples at the moment they become evidence, but the long lens compresses the count and the 34 stop reading one by one.
+
+3. **A light box of slides, lit from beneath.** Every slide lies on a glowing light box in two blocks, 11 and 34, the violet smears glowing like small windows, the camera raking low across the box. It is the samples as luminous objects, but a light box reads as a screen or a UI panel and blurs into the cover's glowing phone.
+
+**Pick: concept 1.** It is the only one where the count is a length a stranger reads in one second and the type's quiet is made by the data itself (the short folder ends, the bench where its missing slides would lie holds the headline). Neighbours: frame 5 is a studio sweep with a ream pile and a person, frame 7 a micrometer or bars on a rail; this is a raking parallel view down onto a cobalt bench with kraft and glass, no studio, no person, no metal bars.

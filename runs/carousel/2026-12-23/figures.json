@@ -36,14 +36,14 @@
   "basis": "intermediate-to-large B-cell lymphoma aspirates, as printed"
  },
  "map50_pct": {
-  "value": "89.33",
+  "value": 89.33,
   "from": [
    "c13"
   ],
   "basis": "cell level mAP50 on the independent test set, as printed"
  },
  "f1_pct": {
-  "value": "86.02",
+  "value": 86.02,
   "from": [
    "c13"
   ],

@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.1 on 'The team annotated 25,761 cells.' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.4 on 'They sat across 680 images. One sheet in' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.479,
+        0.4853,
+        0.4632
+      ],
+      "band_ratio": 0.9747
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
+}

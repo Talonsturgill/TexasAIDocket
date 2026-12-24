@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 9 of 9, THE CLOSE (c7 c15). LOOK V2 explainer.
+     A lab bench at last light: the chassis slide_box standing full with exactly FIG.aspirates_lymphoma stained slides (the
+     study's one type of lymphoma), beside an open milky slide_box whose ribbed slots are bare, waiting for samples from other
+     institutions. The chassis microscope stands behind, idle, with no phone and no slide. A low warm key comes through a
+     window in the left wall (a real occluder with a mullion, so the window's shape falls across the bench and the cobalt
+     wall). Close three quarter camera at seated eye height. The headline and dek sit high on the left, on the quiet wall.
+     The film: a new slide comes down into the empty box's first slot, the empty box's lid settles, the scope's lamp breathes. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:560px; text-align:left">Next, samples from other institutions.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:560px; font-size:24px; line-height:1.38">Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors also want prospective validation built into the clinical workflow, including outside sites. The full record is at texasaidocket.com.</p>
+<script>window.FIG = {"aspirates_lymphoma": 34};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const CAM = [0.03, 1.2, 0.98], LOOK = [0.035, 1.0, -0.1];
+const KEY = { az: -76, el: 21 };             /* late sun through the left wall's window, grazing the bench and the wall */
+const BENCH_Y = 0.9;
+const FULL_AT = [-0.058, 0.05], EMPTY_AT = [0.125, 0.16], SCOPE_AT = [0.17, -0.5];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.aspirates_lymphoma) || FIG.aspirates_lymphoma <= 0) throw new Error('FIG.aspirates_lymphoma is not a count');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What comes next", counter: "09 / 09", src: "c7 c15", fit: { min: 60, max: 76, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 30, fog: 0.0 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+
+  /* THE ROOM: a small lab, its back wall painted cobalt, the camera standing inside it */
+  const room = TXT.interior(R, { w: 2.6, d: 2.6, h: 2.8, floor: 'concrete', wall: 0x2a74d0, trim: 0x23307a, window: null, ceiling: false, light: 0.62 });
+  room.position.z = 0.55;                      /* back wall at z -0.75, the camera well inside the room */
+
+  /* THE WINDOW, as a real thing the sun comes through: a wall slab with an opening and a cross mullion, out of frame on
+     the left, so the window's own shape lands on the bench and the wall. It casts and is never seen. */
+  {
+    const wallW = 3.2, wallH = 2.8, sh = new THREE.Shape();
+    sh.moveTo(-wallW / 2, 0); sh.lineTo(wallW / 2, 0); sh.lineTo(wallW / 2, wallH); sh.lineTo(-wallW / 2, wallH); sh.lineTo(-wallW / 2, 0);
+    const hole = new THREE.Path(), z0 = -0.75, z1 = 0.75, y0 = 1.05, y1 = 2.25;
+    hole.moveTo(z0, y0); hole.lineTo(z0, y1); hole.lineTo(z1, y1); hole.lineTo(z1, y0); hole.lineTo(z0, y0);
+    sh.holes.push(hole);
+    const occ = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.08, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: 0x2a74d0, roughness: 0.9 }));
+    occ.rotation.y = Math.PI / 2; occ.position.set(-1.22, 0, 0);
+    occ.castShadow = true; occ.receiveShadow = false; occ.userData.txBevel = false;
+    const bars = new THREE.Group();
+    const barM = new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: 0.6 });
+    const v = new THREE.Mesh(new THREE.BoxGeometry(0.05, y1 - y0, 0.05), barM); v.position.set(-1.2, (y0 + y1) / 2, 0.05);
+    const h = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, z1 - z0), barM); h.position.set(-1.2, 1.62, 0);
+    [v, h].forEach((m) => { m.castShadow = true; bars.add(m); });
+    R.scene.add(occ); R.scene.add(bars);
+  }
+
+  /* THE BENCH: a maple block top with a rounded nosing, on a cabinet body */
+  const grain = CH.canvasTex(THREE, 1024, 512, (g, w, h) => {
+    g.fillStyle = '#e7c294'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(923);
+    for (let i = 0; i < 60; i++) { const y = r() * h, bw = 6 + r() * 26; g.fillStyle = `rgba(${170 + r() * 40},${110 + r() * 30},${60 + r() * 20},${0.10 + r() * 0.12})`; g.fillRect(0, y, w, bw); }
+    for (let i = 0; i < 900; i++) { const y = r() * h, x = r() * w; g.strokeStyle = `rgba(150,86,40,${0.08 + r() * 0.14})`; g.lineWidth = 0.8 + r() * 1.8;
+      g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 60, y + (r() - 0.5) * 6, x + 120, y + (r() - 0.5) * 6, x + 260 + r() * 400, y + (r() - 0.5) * 4); g.stroke(); }
+  }, [2, 1]);
+  const topM = new THREE.MeshPhysicalMaterial({ map: grain, color: 0xffffff, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, name: 'maple-wood' });
+  topM.userData.txSurface = false;
+  const top = TXT.roundedBox(2.2, 0.04, 1.1, 0.012, topM); top.position.set(0, BENCH_Y - 0.02, -0.15);
+  top.castShadow = true; top.receiveShadow = true; R.scene.add(top);
+  const cab = TXT.roundedBox(2.1, BENCH_Y - 0.1, 1.0, 0.01, new THREE.MeshStandardMaterial({ color: 0x3c5fc4, roughness: 0.5, name: 'cabinet-paint' }));
+  cab.position.set(0, (BENCH_Y - 0.1) / 2 + 0.08, -0.17); cab.receiveShadow = true; R.scene.add(cab);
+
+  const onBench = (obj, x, z, ry) => { obj.position.set(x, BENCH_Y, z); obj.rotation.y = ry || 0; TXT.add(R, obj); TXT.contact(R, obj); return obj; };
+
+  /* THE FULL BOX: the study's slides, one per slot, exactly FIG.aspirates_lymphoma */
+  const full = K.make('slide_box', { slots: FIG.aspirates_lymphoma, filled: FIG.aspirates_lymphoma, color: 0x3448b8, seed: 41 });
+  if (full.userData.count !== FIG.aspirates_lymphoma) throw new Error('the full box holds ' + full.userData.count + ' slides, FIG says ' + FIG.aspirates_lymphoma);
+  if (full.userData.slots !== FIG.aspirates_lymphoma) throw new Error('the full box has ' + full.userData.slots + ' slots, FIG says ' + FIG.aspirates_lymphoma);
+  /* soda lime glass that reads at feed size: a faint green body, its polished edges catching the window */
+  const glassM = new THREE.MeshPhysicalMaterial({ color: 0xd8f0ea, metalness: 0, roughness: 0.06, transmission: 0.3, thickness: 0.003, ior: 1.52,
+    attenuationColor: new THREE.Color(0x7fcfb0), attenuationDistance: 0.02, clearcoat: 1, transparent: true, opacity: 0.9, name: 'slide-glass' });
+  glassM.userData.txSurface = 'glass';
+  let slidesIn = 0; full.traverse((m) => { if (m.name === 'bs-slide') { slidesIn++; m.material = glassM; } if (m.name === 'bs-smear') { m.material = m.material.clone(); m.material.opacity = 0.7; } });
+  if (slidesIn !== FIG.aspirates_lymphoma) throw new Error('drew ' + slidesIn + ' slide bodies in the full box for ' + FIG.aspirates_lymphoma);
+  /* the slides stand frosted end up, as they do in a real box, so the row of blank labels counts at a glance */
+  /* each slide stands on its long edge across the box, as in a real slide box: long axis front to back, frosted end
+     toward the front, faces square to the row, so the row reads as FIG.aspirates_lymphoma separate leaves of glass */
+  const STAND = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)));
+  const standUp = (c) => { c.rotation.copy(STAND); c.position.y = 0.003 + 0.0125 + 0.0005; c.position.z = 0; };
+  full.children.forEach((c) => { if (c.isGroup && c.getObjectByName('bs-slide')) standUp(c); });
+  /* the frosted label wraps the glass's whole thickness, opaque, so each slide shows one blank white tab */
+  const frostM = new THREE.MeshStandardMaterial({ color: 0xf7f4ee, roughness: 0.9, name: 'frosted-glass-label' });
+  frostM.userData.txSurface = 'paint';
+  let tabs = 0; full.traverse((m) => { if (m.isMesh && m.material && m.material.name && /frost/.test(m.material.name) && m !== null && m.parent && m.parent.getObjectByName('bs-slide')) { m.scale.y = 11; m.position.y = 0.0005; m.material = frostM; tabs++; } });
+  if (tabs !== FIG.aspirates_lymphoma) throw new Error('drew ' + tabs + ' frosted tabs for ' + FIG.aspirates_lymphoma + ' slides');
+  onBench(full, FULL_AT[0], FULL_AT[1], 1.12);
+
+  /* THE EMPTY BOX: open, milky polypropylene, every slot bare */
+  const empty = K.make('slide_box', { slots: 25, filled: 0, color: 0xe9eef6, seed: 77 });
+  if (empty.userData.count !== 0) throw new Error('the empty box holds ' + empty.userData.count + ' slides');
+  onBench(empty, EMPTY_AT[0], EMPTY_AT[1], -0.2);
+  const emptyLid = empty.children[empty.children.length - 1];
+
+  /* THE MICROSCOPE: idle, no phone, no slide */
+  const scope = K.make('microscope', { phone: false, slide: false, seed: 5 });
+  if (scope.userData.phone) throw new Error('the microscope carries a phone');
+  onBench(scope, SCOPE_AT[0], SCOPE_AT[1], -0.35);
+  let lamp = null; scope.traverse((m) => { if (m.isMesh && m.material && m.material.emissiveIntensity > 1) lamp = m; });
+
+  TXT.deckRig(R, Object.assign(CH.rigSpec(W, 1.4, 4096), {}), Object.assign(CH.rigOpts([0, BENCH_Y, -0.1], { distance: 5, shadowFar: 12, normalBias: 0.002 }), { light: KEY }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.color.setHex(0xffc58a); l.intensity *= 1.25; l.shadow.bias = -0.0003; } });
+
+  /* THE NEXT SLIDE, for the film only: hidden at rest, it comes down into the empty box's first slot and goes again */
+  const next = K.make('glass_slide', { seed: 303, stain: 0.6 });
+  const slotX = -(25 * 0.005 + 0.012) / 2 + 0.006 + 0.5 * 0.005;
+  next.position.x = slotX; standUp(next);
+  const carrier = new THREE.Group(); carrier.add(next); empty.add(carrier); carrier.visible = false;
+  TXT.act(R, carrier, 'fn', { name: 'next-slide', fn: (t, obj, rest) => {
+    /* hidden at rest; from a third of a second on, a slide comes down from above into the first bare slot, rests, and goes */
+    const P = 3.2, u = (t % P) / P;
+    obj.visible = t > 0.3 && u > 0.04 && u < 0.94;
+    const d = u < 0.04 ? 1 : u < 0.6 ? 1 - (u - 0.04) / 0.56 : 0;
+    const e = d * d * (3 - 2 * d);
+    obj.position.y = rest.position.y + 0.13 * e;
+    obj.rotation.z = rest.rotation.z + 0.25 * e;
+  } });
+  TXT.act(R, emptyLid, 'swing', { name: 'empty-lid', axis: 'x', amp: 0.32, period: 3.2 });
+  if (lamp) TXT.act(R, lamp, 'pulse', { name: 'scope-lamp', amp: 0.35, period: 1.6 });
+  if (lamp && lamp.material) TXT.act(R, lamp, 'fn', { name: 'scope-lamp-glow', fn: (t, obj) => { obj.material.emissiveIntensity = 1.2 * (1 + 0.6 * Math.sin(2 * Math.PI * t / 1.6)); } });
+  /* the focus: the stage rides up and down on its rack as if someone were finding the plane */
+  const stageParts = []; scope.children.forEach((m) => { if (m.isMesh && m.position.y > 0.1 && m.position.y < 0.15 && Math.abs(m.position.z - 0.03) < 0.03 && Math.abs(m.position.x) < 0.001) stageParts.push(m); });
+  const knobs = []; scope.children.forEach((m) => { if (m.isMesh && Math.abs(m.position.y - 0.1) < 0.001 && Math.abs(m.position.z + 0.06) < 0.001) knobs.push(m); });
+  stageParts.forEach((m, i) => TXT.act(R, m, 'bob', { name: 'scope-stage-' + i, axis: 'y', amp: 0.012, period: 3.2 }));
+  knobs.forEach((m, i) => TXT.act(R, m, 'fn', { name: 'focus-knob-' + i, fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x + 2.4 * Math.sin(2 * Math.PI * t / 3.2); } }));
+  if (!stageParts.length) throw new Error('found no stage on the microscope to rig');
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.45, fade: 160 });
+    CH.seat(cx, { sel: '.dek', a: 0.25, fade: 70 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
