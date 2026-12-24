@@ -7,9 +7,9 @@
 | aggregates     | PASS   | 7 declaration(s), 7 numeric phrase(s) in the render, all re-derived |
 | assembly       | PASS   | 9 slide(s), 14.58 MB, vector |
 | score          | WARN   | 7.35 at the round cap after 2 round(s), the finished deck ships; 8.0 top rung, shortfall named |
-| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
-| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
-| verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
+| labels         | PASS   | 21 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 77 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
 | dossiers       | PASS   | 19,651 chars planned |
 | caption        | PASS   | 143 words |
 | craft floor    | PASS   | 9 frame(s), median 2166, floor 390 |
