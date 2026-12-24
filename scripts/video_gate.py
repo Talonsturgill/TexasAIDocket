@@ -393,8 +393,25 @@ def manifest_for(video: Path) -> dict | None:
 
 
 def review_for(video: Path) -> dict | None:
+    """The judge's review of this file. A copy that is byte for byte a reviewed sibling (the Facebook
+    copy is the Reel itself, December 24th, 2026: post 1 was refused on Facebook only for want of a
+    review file named after it) is the cut the judge watched, so a sibling review whose video_sha256
+    is this file's hash counts. Any other file still has no review."""
     p = video.with_name(video.name + ".review.json")
-    return json.loads(p.read_text()) if p.is_file() else None
+    if p.is_file():
+        return json.loads(p.read_text())
+    sibs = sorted(video.parent.glob("*.review.json"))
+    if not sibs or not video.is_file():
+        return None
+    digest = hashlib.sha256(video.read_bytes()).hexdigest()
+    for s in sibs:
+        try:
+            r = json.loads(s.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(r, dict) and r.get("video_sha256") == digest:
+            return r
+    return None
 
 
 def spans_mask(spans: list, n: int, step: float) -> np.ndarray:

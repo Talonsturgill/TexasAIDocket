@@ -111,6 +111,43 @@ def read_json(path: Path, default=None):
     except (OSError, ValueError):
         return default
 
+VOICED_GAP_S = 0.15     # sound_motion_check.MIN_GAP_S: a pause that short or longer is read as the bed alone
+VOICED_GAP_DB = -20.0   # a "pause" whose voice stem sits within 20 dB of the read's level is still speech
+
+
+def close_voiced_gaps(folder: Path) -> list:
+    """Close every pause in words.json where the placed voice is still speaking (December 24th, 2026).
+    The timeline's word ends come from the TTS take, not the placed track, and on post 2 four 0.15 to
+    0.32 s "pauses" held the voice at full level; the upload's sound check measured the bed there and
+    read the voice against itself (4.7 dB, refused on every platform). Measured on reel.voice.wav,
+    the stem the render wrote; a real pause (the stem quiet) is kept."""
+    words_p, voice_p = folder / "words.json", folder / "reel.voice.wav"
+    data = read_json(words_p)
+    if not data or not voice_p.is_file():
+        return []
+    import wave
+    import numpy as np
+    with wave.open(str(voice_p)) as w:
+        sr, ch = w.getframerate(), w.getnchannels()
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float)
+    if ch > 1:
+        a = a.reshape(-1, ch).mean(1)
+    ref = float(np.sqrt((a ** 2).mean())) if a.size else 0.0
+    if ref <= 0:
+        return []
+    ws, closed = data.get("words") or [], []
+    for x, y in zip(ws, ws[1:]):
+        if y["start"] - x["end"] < VOICED_GAP_S:
+            continue
+        seg = a[int(x["end"] * sr):int(y["start"] * sr)]
+        if seg.size and 20 * np.log10(float(np.sqrt((seg ** 2).mean())) / ref + 1e-12) > VOICED_GAP_DB:
+            closed.append([x["word"], x["end"], y["start"]])
+            x["end"] = y["start"]
+    if closed:
+        words_p.write_text(json.dumps(data, indent=0) + "\n")
+    return closed
+
+
 
 def two(n) -> str:
     return f"{int(n):02d}"
@@ -717,6 +754,9 @@ def build(folder: Path, final: bool = False, edition: str | None = None, dry_run
         mode = ("final, with the sealed plan" if use_plan else "animatic") + (", fix.json mix" if "--fix" in map(str, cmd) else "")
         if not step("reel", c == 0, f"{facts.get('seconds', facts.get('duration', '?'))} s, {mode}" if c == 0 else _tail(err, 600)):
             raise _Stop()
+        closed = close_voiced_gaps(folder)
+        if closed:
+            extra.append(f"words.json: closed {len(closed)} pause(s) the voice stem still speaks through")
         step("upload_gate", not blocking, "blocking_now empty" if not blocking else f"{len(blocking)} blocking")
         extra += [f"gate: {b}"[:240] for b in blocking[:6]]
 
