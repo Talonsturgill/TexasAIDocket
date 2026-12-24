@@ -1888,7 +1888,60 @@ def pace_pages(pages: list, end: float, cps: float, floor: float = 0.5) -> None:
                 break
         if not moved:
             break
+    if any(page_cps(q) > cps for q in pages):
+        resplit_sentences(pages, end, cps, floor)
+        settle()
     floor_pages(pages, end, cps, floor, tries, settle)
+
+
+def resplit_sentences(pages: list, end: float, cps: float, floor: float) -> None:
+    """T2's last resort (December 24th, 2026). Word moves of up to three across one border could not
+    slow the cues of December 23rd's deck Reel (\"Veterinary Pathobiology / says the study doesn't\" at
+    23 characters a second, though the sentence as a whole read at 19). Each sentence that still holds
+    a fast page is split again from scratch: every page starts on its first word as the voice says it
+    (T1), fits the band (fit_page), is up at least `floor`, and the split chosen is the one whose
+    fastest page is slowest. A page is counted up until the next one comes up, as settle() holds a fast
+    page. Kept only when it beats the sentence's current fastest page."""
+    runs, cur = [], []
+    for q in pages:
+        cur.append(q)
+        if ends_sentence(q.words[-1].text):
+            runs.append(cur)
+            cur = []
+    if cur:
+        runs.append(cur)
+    out = []
+    for k, run in enumerate(runs):
+        if all(page_cps(q) <= cps for q in run):
+            out += run
+            continue
+        words = [w for q in run for w in q.words]
+        n = len(words)
+        after = runs[k + 1][0].words[0].t0 if k + 1 < len(runs) else end
+        best, pick = [math.inf] * (n + 1), [0] * (n + 1)
+        best[n] = 0.0
+        for i in range(n - 1, -1, -1):
+            for j in range(i + 1, n + 1):
+                trial = Page(words[i:j], [], 0.0, 0.0)
+                if not fit_page(trial):
+                    break
+                up = (words[j].t0 if j < n else after) - words[i].t0
+                if up < floor:
+                    continue
+                v = max(len(" ".join(w.text for w in words[i:j])) / up, best[j])
+                if v < best[i]:
+                    best[i], pick[i] = v, j
+        if best[0] >= max(page_cps(q) for q in run) - 1e-9:
+            out += run
+            continue
+        i = 0
+        while i < n:
+            j = pick[i]
+            q = Page(words[i:j], [], words[i].t0, words[j].t0 if j < n else after)
+            fit_page(q)
+            out.append(q)
+            i = j
+    pages[:] = out
 
 
 # A page is held this much past T2's floor, so the two-decimal times the manifest carries still read
