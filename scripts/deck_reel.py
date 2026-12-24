@@ -395,28 +395,75 @@ def credit_lines(track: dict | None) -> list[str]:
 
 
 CREDIT_TAIL_S = 1.6         # velocity: the credit shows over the last 1.6 s, the tail after the payoff (no outro card, L1)
-CREDIT_Y = 1090             # inside the safe area (T4), under the art's headline space and over the platforms' own text
+CREDIT_BOTTOM = 1240        # the credit's bottom edge sits on the caption band's, CAP_BOTTOM (T4, y 240 to 1248)
+CREDIT_SAFE_X = (120, 900)  # inside the feed safe area left to right (T4, video_gate SAFE_X)
+CREDIT_PX = 48              # T5: any text other than a caption is at least 48 px (video_gate CAPTION_PX)
+
+
+def credit_rows(lines: list[str], f, width: float) -> list[str]:
+    """Wrap the credit to `width`, breaking a licence link at its slashes when one word is too long.
+    December 24th, 2026: the credit was one 30 px line per sentence, about x 84 to 995, drawn over the
+    last caption page, so every velocity film that night failed T4 and T5 on the credit alone."""
+    words = []
+    for w in " ".join(lines).split(" "):
+        if f.getlength(w) <= width or "/" not in w:
+            words.append(w)
+            continue
+        parts = w.split("/")
+        chunk = parts[0]
+        for part in parts[1:]:
+            if f.getlength(chunk + "/" + part) <= width:
+                chunk += "/" + part
+            else:
+                words.append(chunk + "/")
+                chunk = part
+        words.append(chunk)
+    rows, row = [], ""
+    for w in words:
+        cand = (row + " " + w).strip() if row and not row.endswith("/") else row + w
+        if row and f.getlength(cand) > width:
+            rows.append(row)
+            row = w
+        else:
+            row = cand
+    if row:
+        rows.append(row)
+    return rows
 
 
 def credit_overlay(track: dict | None) -> tuple[np.ndarray, np.ndarray, int, int] | None:
     """The music credit as rgb, alpha and its corner, for the last CREDIT_TAIL_S of a velocity Reel. T,
     December 18th, 2026: "we just got to put that attribution into the very end of the video, like the
-    credits". It rides the Reel itself, so every platform's copy carries it, Facebook's included."""
+    credits". It rides the Reel itself, so every platform's copy carries it, Facebook's included.
+    Drawn at CREDIT_PX inside CREDIT_SAFE_X, so it meets T4 and T5 like any other text, and shown only
+    once the last caption page is down (the render clears the band first, see `credit_from`)."""
     lines = credit_lines(track)
     if not lines:
         return None
-    f = font("Manrope-Var.ttf", 30, {"Weight": 600})
-    lh, pad = 42, 22
-    w = int(min(W - 2 * 60, max(f.getlength(l) for l in lines) + 2 * pad))
-    while max(f.getlength(l) for l in lines) + 2 * pad > w and f.size > 20:
-        f = font("Manrope-Var.ttf", f.size - 2, {"Weight": 600})
-    h = lh * len(lines) + 2 * pad - (lh - f.size)
-    im = Image.new("RGBA", (w, h), (8, 10, 16, 170))
+    f = font("Manrope-Var.ttf", CREDIT_PX, {"Weight": 600})
+    pad = 20
+    inner = (CREDIT_SAFE_X[1] - CREDIT_SAFE_X[0]) - 2 * pad
+    rows = [r for line in lines for r in credit_rows([line], f, inner)]
+    lh = int(CREDIT_PX * 1.25)
+    w = int(min(CREDIT_SAFE_X[1] - CREDIT_SAFE_X[0], max(f.getlength(r) for r in rows) + 2 * pad))
+    h = lh * len(rows) + 2 * pad - (lh - CREDIT_PX)
+    im = Image.new("RGBA", (w, h), (8, 10, 16, 190))
     d = ImageDraw.Draw(im)
-    for i, line in enumerate(lines):
-        d.text(((w - f.getlength(line)) / 2, pad + i * lh), line, font=f, fill=(236, 240, 248, 255))
+    for i, row in enumerate(rows):
+        d.text(((w - f.getlength(row)) / 2, pad + i * lh), row, font=f, fill=(236, 240, 248, 255))
     a = np.asarray(im).astype(np.float32)
-    return a[:, :, :3], (a[:, :, 3:] / 255.0), (W - w) // 2, CREDIT_Y
+    return a[:, :, :3], (a[:, :, 3:] / 255.0), CREDIT_SAFE_X[0] + (CREDIT_SAFE_X[1] - CREDIT_SAFE_X[0] - w) // 2, CREDIT_BOTTOM - h
+
+
+def credit_from(pages: list, seconds: float) -> float:
+    """When the credit may come up: the last CREDIT_TAIL_S, and never while a caption page is on screen.
+    The last page is cut at the start of the tail unless its last word is still being said."""
+    start = seconds - CREDIT_TAIL_S
+    if pages:
+        last = pages[-1]
+        last.t1 = min(last.t1, max(last.words[-1].t1 + 0.04, start))
+        start = max(start, last.t1)
+    return start
 
 
 BED_FLOOR_DB = -70.0        # under this a 10 ms window of the bed is silence, whatever the track
@@ -2328,6 +2375,7 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
         last = None
         # The Pinterest copy is silent, so its frames carry no music credit; every other copy is this one.
         credit_card = credit_overlay(track) if (style == "velocity" and track and not beat) else None
+        credit_t0 = credit_from(pages, seconds) if credit_card is not None else seconds
         credit_frames = 0
         for k in range(frames):
             t = k / FPS
@@ -2360,9 +2408,9 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
                 frame = last
             last = frame
             frame_p = frame
-            if credit_card is not None and t >= seconds - CREDIT_TAIL_S:
+            if credit_card is not None and t >= credit_t0:
                 rgb, alpha, cx, cy = credit_card
-                alpha = alpha * min(1.0, (t - (seconds - CREDIT_TAIL_S)) / 0.2)
+                alpha = alpha * min(1.0, (t - credit_t0) / 0.2)
                 frame = frame.copy()
                 region = frame[cy:cy + rgb.shape[0], cx:cx + rgb.shape[1]]
                 frame[cy:cy + rgb.shape[0], cx:cx + rgb.shape[1]] = region * (1 - alpha) + rgb * alpha
@@ -2692,7 +2740,7 @@ def selftest() -> int:
             ["ffmpeg", "-v", "error", "-sseof", "-0.3", "-i", str(f), "-frames:v", "1", "-f", "image2pipe",
              "-vcodec", "png", "-"], capture_output=True, check=True).stdout)).convert("L"), dtype=np.float64)
         main, pin = tail(t / "vel.mp4"), tail(t / "vel_pinterest.mp4")
-        band = slice(CREDIT_Y - 20, CREDIT_Y + 130)
+        band = slice(CREDIT_BOTTOM - 340, CREDIT_BOTTOM)
         check(f"a velocity Reel shows its music credit on screen for its last {v.get('credit_on_screen_s')} s, "
               f"and the Pinterest copy does not", (v.get("credit_on_screen_s") or 0) >= CREDIT_TAIL_S - 0.05
               and np.abs(main[band] - pin[band]).mean() > 3.0)
