@@ -15,7 +15,7 @@ This file is that check. A deck counts as released when `runs/carousel/<date>/ca
 origin/main (the merge put it there). A released deck is owed until the durable delivery state
 (`upload_post_state.GitState`) holds a claim for it on every platform in `REQUIRED`: Instagram and
 Facebook (the Reel, or the photo carousel the same day when the Reel is held), LinkedIn (the PDF),
-TikTok (the photos) and X. A claim of any outcome counts, FAILED included, because a claim means the
+TikTok and X (the Reel when there is one). A claim of any outcome counts, FAILED included, because a claim means the
 run tried that platform and reported it; a platform left untried is what this refuses.
 
 Two editions are checked, never more: the run's own edition and the one released the day before
