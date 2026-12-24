@@ -159,12 +159,6 @@ Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.
 
 Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
 
-### The feed lists one more open meeting in December, on Thursday, December 17th, in the hearing room.
-
-> Open Meeting - Thursday, December 17, 2026 Commissioners Hearing Room 7-100 ( Open To Public )
-
-Source (primary_official): https://puc.texas.gov/agency/calendar/GetCalendarRss.aspx
-
 ### The feed lists another public comment deadline on Friday, January 22nd, 2027.
 
 > Public Comment Deadline - Friday, January 22, 2027

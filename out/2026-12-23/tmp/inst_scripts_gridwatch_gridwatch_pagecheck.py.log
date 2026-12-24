@@ -1,0 +1,7 @@
+gridwatch page: 1 finding(s)
+
+  advisory  1 day(s) missing from the series, first 2026-11-01; ERCOT cannot backfill these
+
+  ADVISORY. The routine may fix PRESENTATION only. The collector, the ledgers and
+  the model config are off limits to it: cron writes those. Anything else goes in
+  the run record as a proposal.
