@@ -19,3 +19,36 @@
 | numerals       | PASS   | 8 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+# Run record, December 23rd, 2026 (run woke December 24th at 05:08 UTC)
+
+## What shipped
+- Deck 104, "An AI read dog lymphoma from phone photos. How far does it reach?" (Texas A&M's smartphone microscope AI for canine lymphoma, item tx-2026-0429), nine frames, bespoke mode, LOOK V2 tone explainer.
+- Web article `ledger/articles/2026-12-23.json`.
+- Panel: round 1 median 7.23 (integrity 6.99, craft 7.45, reader 7.23); round 2, the cap, median 7.35 (integrity 7.27, craft 7.444, reader 7.13). No hard fail in either round. Round 2 beat round 1, so round 2's deck and score ship.
+- Record: tx-2026-0429 to tx-2026-0432 admitted. The tx-2026-0429 correction (aspirates, not dogs; Chu as corresponding author) was made before the deck was built.
+
+## Shortfall, named
+- The deck ships at 7.35, 0.65 under the 8.0 top rung. The craft floor stood down at the cap with the art median at 7.0.
+- **The art preflight is still at revise.** The cover (frame 1, round 7, 8.1 ship) and the evidence frame (frame 3, round 11, 8.1 ship) bind. The close (frame 9) took six hard-fail repairs and scored 7.3, 6.9 (reverted), 7.4, 7.5, 7.1 (a concept 2 recompose, reverted) and 7.8. It ships at 7.8 with `needs_review: [9]`. `panel_ready` was red on that line alone when the panel was spawned. CI's shipped_check art preflight gate is expected to fail on this deck. Merging needs an owner waiver like December 17th's.
+- The panel's round 1 work order named frames 4, 6, 7, 9, 5 and 2. The spawn budget (27 artists, all used by then) allowed only frame 9's hard-fail repair. Frames 4 (6.4), 6 (6.9), 7 (7.3), 5 (7.1) and 2 (7.6) ship as they were.
+- Frame 4's box-built microscope and dark lower middle were named by all three judges in both rounds. The round rule would recompose it, crop the microscope out or use frame 1's model. That work is queued, not done.
+- An integrity fix landed in round 2: "training" became "annotated" on frames 3 and 5, because c10 says the cells were annotated and the set includes test images. Re-rendered, re-critiqued and re-measured.
+- Late gate repairs: frame 9's site line seat raised from 0.5 to 0.78 alpha (contrast was 4.0, now passes 4.5). Frames 4 and 7 had gold coverage raised to 0.2 percent so the accent spans 3 frames. Frame 2 got material grain (ground residual 1.59, now 5.99). Brief 6's kicker and dek synced to copy.json. Nine long sentences split for house style (three record items, six claim statements on the article page).
+
+## Rounds and backups
+- Art rounds 1 to 3 (27 artists), then hard-fail repair rounds 4 to 11 under the spawn budget's `hard-fail:` exemption: frames 1, 2, 3 and 9 in round 4, then frames 1 and 9 in rounds 6 and 7, then frame 9 alone in rounds 8 and 10. Every version is backed up under `runs/carousel/2026-12-23/round*/` and `panel_r1/`. Two repairs that scored under their backup were reverted (frame 9 in rounds 5 and 8).
+- Engine note: nine concurrent `motion_plates.py --strict` runs in round 1 starved WebGL and broke renders. Plates now run one at a time in Phase 19b.
+
+## The night's record work
+- Selection: tx-2026-0429 chosen; tx-2026-0430 (Rice echo AI guardrails), tx-2026-0431 (UTA Air Force grant) and tx-2026-0432 (Texas State Dell lab) admitted but not decked. Apple Mac mini Houston was not admitted. Samsung Taylor was held because it rests on CNBC alone.
+- The December 18th to 22nd runs left no branch and no run record on main. The last shipped deck was December 17th.
+- Phase 7: the gridwatch and waterwatch page checks exited 2, advisory (missing days); presentation only, not blocking. Scanner D1 and DAILY_CAP read UNKNOWN.
+- Earlier scheduled posts reconciled: 72 published, 3 TikTok failures (velocity-2026-12-18-2, velocity-2026-12-18-3, and the December 17th deck's TikTok). Failed scheduled posts are reported, not re-posted.
+- Social feedback: unavailable (`read_social_feedback` returned `[]`).
+
+## Velocity lane, tool defect
+- `video_fix`'s sound check failed on velocity posts 1 and 2 with the same shape. The voice reads 6 dB or less over the music at fixed points, and three deeper ducks (-20 to -28 dB) left the numbers unmoved. Post 1's agent measured the delivered mix tracking the voice stem (0.99 correlation) and the bed file uncorrelated with it. The check appears to measure a bed the mix doesn't carry. Queued as a machine defect.
+
+## Permissions (interim reading, Phase 17)
+- prompt_audit exit 1: 89 of 3,444 calls waited for a permission decision of more than 1 second. The longest were Agent spawns, 13 to 42 seconds. These are auto-mode decisions, not a human answer. The no-stall hook was armed at 05:08:53Z, judged the session unattended, and refused nothing. Phase 19 takes the reading that counts.
