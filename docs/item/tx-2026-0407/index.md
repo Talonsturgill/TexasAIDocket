@@ -10,7 +10,7 @@ The Department of Commerce issued an interim final rule on November 19th, 2026 t
 - Comment closes: 2027-01-19
 - Take part: https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -25,6 +25,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-06 · The Commerce rule is still in force as published, and its comment window still closes January 19th.
 - 2026-12-09 · The Commerce rule on overseas data centers renting American AI chips is still in force as published. Comments still close January 19th.
 - 2026-12-15 · The comment window is still open, closing January 19th.
+- 2026-12-23 · The overseas data center license rule is still open to comment until January 19th.
 
 ## Evidence
 

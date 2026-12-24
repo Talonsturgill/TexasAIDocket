@@ -10,7 +10,7 @@ The Department of Energy published a request for information on September 9th, 2
 - Comment closes: 2026-10-09
 - Take part: https://www.federalregister.gov/documents/2026/09/09/2026-18370/securing-the-united-states-bulk-power-system
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -62,6 +62,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-08 · The comment window closed on October 9th.
 - 2026-12-11 · The comment window closed on October 9th.
 - 2026-12-15 · The comment window closed on October 9th.
+- 2026-12-23 · The grid security notice has not moved since its comment window closed on October 9th.
 
 ## Evidence
 

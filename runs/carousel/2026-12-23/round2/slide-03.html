@@ -1,0 +1,339 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 3 of 9, WHAT THE AI SEES (c4 c9 c10 c12). LOOK V2 explainer.
+     The phone photo's field rebuilt as terrain at cell scale and shot at a raking three quarter: exactly FIG.cells_per_image
+     lymphocytes, each a glossy violet nucleus dome on a rose cytoplasm cushion, among pale biconcave red cells on lilac stained
+     glass. Every lymphocyte stands inside a raised detection rail that casts; the intermediate-to-large ones are railed in
+     dusk gold, the small ones in quiet violet. The smear thins out at its feathered edge into bare glass where the stain
+     pooled, and the type sits bottom left on that quiet margin (round 2: no plate, no sky, the studio is the light). Every count is read from FIG and checked. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>#l-large::after, #l-small::after { content:""; position:absolute; left:var(--nx, 50%); bottom:-11px; width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; } #l-large::after { border-top:12px solid #cf7d52; } #l-small::after { border-top:12px solid rgba(34,40,132,0.55); }</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:820px; width:880px; text-align:left">It sorts small cells from larger ones.</h1>
+<p class="dek" id="dek" data-follow="24" style="left:80px; width:800px; font-size:28px; line-height:1.4">The tool measures the share of small and intermediate-to-large lymphocytes. The training photos averaged 38 annotated cells each. Gold marks the larger cells, drawn to illustrate.</p>
+<div class="lab" id="l-large" style="font-size:24px; padding:7px 18px 8px; background:linear-gradient(180deg,#E0956A,#cf7d52); color:#2a1408">Intermediate-to-large lymphocyte</div>
+<div class="lab plain" id="l-small" style="font-size:24px; padding:7px 18px 8px">Small lymphocyte</div>
+<script>window.FIG = {"cells_per_image": 38};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const CAM = [0, 19.5, 13.5], LOOK = [0, 0, -2.6];   /* tipped toward plan (a smear is flat) yet raking enough that every rail shows a lit top, a front and a cast */
+const KEY = { az: -55, el: 30 };                  /* the chassis bearing, a little lower so every dome throws a cast */
+const BAND = { x0: 70, x1: 1010, y0: 150, y1: 0 };  /* the lymphocytes live in this screen band; y1 is set above the type */
+const R_RBC = 0.30, R_SMALL = [0.26, 0.31], R_LARGE = [0.47, 0.55];
+const FOG = 0x5a5fd6;                              /* the focal plane falls away into the tone's indigo fill, never black */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.cells_per_image) || FIG.cells_per_image < 1) throw new Error('FIG.cells_per_image is not a count');
+  const N_CELLS = FIG.cells_per_image;
+  const N_LARGE = Math.round(N_CELLS * 0.3);       /* illustrative split, labelled "drawn to illustrate" in the dek */
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What the AI sees", counter: "03 / 09", src: "c4 c9 c10 c12", fit: { min: 74, max: 92, maxLines: 2 } });
+
+  /* the type sits bottom left: its dek ends above the footer band */
+  const hook = document.getElementById('hook'), dek = document.getElementById('dek');
+  const DEK_BOTTOM = 1168;
+  const blockH = () => dek.getBoundingClientRect().bottom - hook.getBoundingClientRect().top;
+  hook.style.top = Math.round(DEK_BOTTOM - blockH()) + 'px'; CH.follow();
+  BAND.y1 = hook.getBoundingClientRect().top - 46;
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 120 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  /* cell scale on glass: no horizon can exist here, so the explainer studio is the room and the light, never a sky */
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 140, d: 140, h: 44, radius: 8, y: -0.08 }));
+  R.scene.fog = new THREE.Fog(FOG, 26, 50);
+  CH.KEY_SCALE = 1.35;
+  TXT.deckRig(R, CH.rigSpec(W, 18, 4096), Object.assign(CH.rigOpts([0, 0, -2], { distance: 30, shadowFar: 70, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  R.scene.environmentIntensity = 0.7;
+
+  const rnd = CH.rng(20261203);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  /* ---- THE GLASS: lilac stained plasma, feathered along the smear's pull ---- */
+  const glassTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#e8c9ea'; g.fillRect(0, 0, w, h);
+    const r2 = CH.rng(77);
+    const blob = (x, y, r, c) => { for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(236,214,236,0)'); g.fillStyle = gr; g.fillRect(x + ox - r, y + oy - r, r * 2, r * 2); } };
+    for (let i = 0; i < 90; i++) blob(r2() * w, r2() * h, 60 + r2() * 220, r2() < 0.5 ? 'rgba(200,150,220,0.42)' : 'rgba(246,190,214,0.45)');
+    for (let i = 0; i < 1400; i++) { const x = r2() * w, y = r2() * h, l = 20 + r2() * 90; g.strokeStyle = 'rgba(190,140,205,' + (0.04 + r2() * 0.06) + ')'; g.lineWidth = 1 + r2() * 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + (r2() - 0.5) * 6); g.stroke(); }
+    for (let i = 0; i < 2600; i++) { g.fillStyle = 'rgba(150,100,190,' + (0.05 + r2() * 0.12) + ')'; g.fillRect(r2() * w, r2() * h, 1.5, 1.5); }
+  }, [7, 7]);
+  const glassMat = new THREE.MeshPhysicalMaterial({ name: 'stained-glass-smear', map: glassTex, bumpMap: glassTex, bumpScale: 0.6, roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.3, color: 0xffffff });
+  glassMat.userData.txSurface = false;
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), glassMat);
+  glass.rotation.x = -Math.PI / 2; glass.receiveShadow = true; glass.userData.txGround = true; glass.userData.txBevel = false; R.scene.add(glass);
+
+  /* ---- the chromatin: violet clumped nuclear texture, three variants ---- */
+  const chromatin = [0, 1, 2].map((v) => CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+    const r2 = CH.rng(300 + v);
+    g.fillStyle = '#6b35a3'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const x = r2() * w, y = r2() * h, r = 4 + r2() * 16; g.fillStyle = r2() < 0.62 ? 'rgba(52,16,96,' + (0.35 + r2() * 0.4) + ')' : 'rgba(150,98,200,' + (0.25 + r2() * 0.3) + ')'; g.beginPath(); g.ellipse(x, y, r, r * (0.5 + r2() * 0.6), r2() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(40,10,80,0.35)'; g.fillRect(r2() * w, r2() * h, 2, 2); }
+  }));
+
+  /* a lumpy dome: a sphere with a few seeded low waves on its radius, flattened, base on y = 0 */
+  const domeGeo = (seed, lumps) => {
+    const geo = new THREE.SphereGeometry(1, 72, 48, 0, Math.PI * 2, 0, Math.PI / 2), p = geo.attributes.position, r2 = CH.rng(seed);
+    const waves = Array.from({ length: 5 }, () => [Math.floor(1 + r2() * 4), r2() * 6.28, (r2() - 0.3) * lumps]);
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x);
+      let k = 1; waves.forEach(([f, ph, amp]) => { k += amp * Math.sin(f * a + ph) * (0.6 + 0.4 * (1 - y)); });
+      k += (r2() - 0.5) * 0.004;
+      p.setXYZ(i, x * k, y, z * k);
+    }
+    geo.computeVertexNormals(); return geo;
+  };
+
+  /* ---- THE RED CELL: a biconcave disc by lathe ---- */
+  const rbcProfile = [[0.001, 0.006], [0.08, 0.012], [0.15, 0.034], [0.21, 0.07], [0.255, 0.086], [0.285, 0.08], [0.3, 0.058], [0.302, 0.03], [0.292, 0.008], [0.26, 0.0], [0.001, 0.0]]
+    .map(([x, y]) => new THREE.Vector2(x / 0.3 * R_RBC, y / 0.3 * R_RBC * 0.9));
+  const rbcGeo = new THREE.LatheGeometry(rbcProfile, 56);
+  { /* the pale centre and the raised rose rim a pathologist reads as a red cell's dish */
+    const p = rbcGeo.attributes.position, col = new Float32Array(p.count * 3), pale = new THREE.Color(0xfff0ea), rim = new THREE.Color(0xec8e86), c = new THREE.Color();
+    for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)) / R_RBC, k = Math.min(1, Math.max(0, (r - 0.28) / 0.5)); c.copy(pale).lerp(rim, k * k * (3 - 2 * k)); col.set([c.r, c.g, c.b], i * 3); }
+    rbcGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  }
+  const rbcMat = new THREE.MeshPhysicalMaterial({ name: 'rbc-eosin-membrane', vertexColors: true, color: 0xffffff, roughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.5, sheen: 0.5, sheenColor: new THREE.Color(0xffc8bc), envMapIntensity: 0.3, emissive: 0xe88a7c, emissiveIntensity: 0.1, side: THREE.DoubleSide });
+
+  /* ---- placing the lymphocytes in the focal band, exactly N_CELLS, larger first ---- */
+  const proj = (x, y, z) => CH.project(THREE, R, [x, y, z]);
+  const cells = [];
+  /* the two pills get their own quiet first: each is reserved in screen space and its cell is seated right under its notch,
+     so no pill ever hides another lymphocyte and all FIG.cells_per_image stay countable by eye */
+  const pillEl = { large: document.getElementById('l-large'), small: document.getElementById('l-small') };
+  const PILL = { large: { x: 300, y: 418 }, small: { x: 600, y: 232 } };
+  const pillBox = {};
+  const unproj = (sx, sy, y) => { let x = 0, z = 0; for (let it = 0; it < 6; it++) { let a = -30, b = 20; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; if (proj(x, y, m)[1] < sy) a = m; else b = m; } z = (a + b) / 2; let c = -20, d = 20; for (let k = 0; k < 40; k++) { const m = (c + d) / 2; if (proj(m, y, z)[0] < sx) c = m; else d = m; } x = (c + d) / 2; } return [x, z]; };
+  for (const kind of ['large', 'small']) {
+    const el = pillEl[kind], P = PILL[kind], large = kind === 'large';
+    pillBox[kind] = [P.x, P.y, P.x + el.offsetWidth, P.y + el.offsetHeight];
+    const rn = large ? lerp(R_LARGE[0], R_LARGE[1], 0.6) : lerp(R_SMALL[0], R_SMALL[1], 0.6), rc = rn * (large ? 1.42 : 1.14), half = rc * 1.16, h = large ? 0.11 : 0.075;
+    const nx = P.x + el.offsetWidth * (large ? 0.3 : 0.62), [x, zTop] = unproj(nx, pillBox[kind][3] + 16, h);
+    cells.push({ x, z: zTop + half, rn, rc, half, large, anchor: kind, nx });
+  }
+  const pillHit = (bb) => Object.values(pillBox).some((t) => bb[0] < t[2] + 10 && bb[2] > t[0] - 10 && bb[1] < t[3] + 10 && bb[3] > t[1] - 10);
+  let tries = 0;
+  while (cells.length < N_CELLS && tries < 200000) {
+    tries++;
+    const large = cells.filter((c) => c.large).length < N_LARGE;
+    const rn = large ? lerp(R_LARGE[0], R_LARGE[1], rnd()) : lerp(R_SMALL[0], R_SMALL[1], rnd());
+    const rc = rn * (large ? 1.42 : 1.14), half = rc * 1.16;
+    const x = lerp(-12, 12, rnd()), z = lerp(-17, 8, rnd());
+    const corners = [[x - half, z - half], [x + half, z - half], [x - half, z + half], [x + half, z + half]].map(([a, b]) => proj(a, 0.1, b));
+    if (corners.some(([sx, sy]) => sx < BAND.x0 || sx > BAND.x1 || sy < BAND.y0 || sy > BAND.y1)) continue;
+    { const xs = corners.map((q) => q[0]), ys = corners.map((q) => q[1]); const up = proj(x, 0.6, z - half); if (pillHit([Math.min(...xs), Math.min(...ys, up[1]), Math.max(...xs), Math.max(...ys)])) continue; }
+    const gap = 0.06;
+    if (cells.some((c) => Math.abs(c.x - x) < c.half + half + gap && Math.abs(c.z - z) < c.half + half + gap)) continue;
+    cells.push({ x, z, rn, rc, half, large });
+  }
+  if (cells.filter((c) => c.large).length !== N_LARGE) throw new Error('large split is off');
+  if (cells.length !== N_CELLS) throw new Error('placed ' + cells.length + ' lymphocytes of FIG.cells_per_image ' + N_CELLS);
+
+  const cytoMat = new THREE.MeshPhysicalMaterial({ name: 'cytoplasm-stain', color: CH.CYTO, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5, sheen: 0.6, sheenColor: new THREE.Color(0xffc4dc), emissive: 0x7a2a52, emissiveIntensity: 0.08 });
+  const goldBase = new THREE.MeshPhysicalMaterial({ name: 'gold-anodized-rail', color: CH.ACCENT, metalness: 0.55, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2, emissive: CH.ACCENT, emissiveIntensity: 0.22 });
+  const violetBase = new THREE.MeshPhysicalMaterial({ name: 'violet-acrylic-rail', color: 0x7a62d4, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.15, emissive: 0x6a50d0, emissiveIntensity: 0.12 });
+
+  /* a detection rail: a rounded square frame, extruded and bevelled */
+  const railGeo = (half, t, h) => {
+    const rr = (s, w, r) => { s.moveTo(-w + r, -w); s.lineTo(w - r, -w); s.quadraticCurveTo(w, -w, w, -w + r); s.lineTo(w, w - r); s.quadraticCurveTo(w, w, w - r, w); s.lineTo(-w + r, w); s.quadraticCurveTo(-w, w, -w, w - r); s.lineTo(-w, -w + r); s.quadraticCurveTo(-w, -w, -w + r, -w); return s; };
+    const shape = rr(new THREE.Shape(), half, t * 1.6), hole = rr(new THREE.Path(), half - t, t * 0.6);
+    shape.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: true, bevelThickness: t * 0.3, bevelSize: t * 0.22, bevelSegments: 3, curveSegments: 6 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, t * 0.3, 0); return geo;
+  };
+
+  const rails = [];
+  let largeDrawn = 0, smallDrawn = 0;
+  cells.forEach((c, i) => {
+    const grp = new THREE.Group(); grp.name = (c.large ? 'large' : 'small') + '-lymphocyte-' + i; grp.position.set(c.x, 0, c.z);
+    /* cytoplasm cushion, a little eccentric, as a lymphocyte's thin rim is */
+    const cyto = new THREE.Mesh(domeGeo(900 + i, 0.05), cytoMat);
+    cyto.scale.set(c.rc, c.rc * (c.large ? 0.24 : 0.3), c.rc * (0.92 + rnd() * 0.08)); cyto.rotation.y = rnd() * 6.28; grp.add(cyto);
+    /* nucleus dome, clumped chromatin, wet */
+    const nm = new THREE.MeshPhysicalMaterial({ name: 'nucleus-stain', map: chromatin[i % 3], bumpMap: chromatin[i % 3], bumpScale: 1.4, color: c.large ? 0xffffff : 0xe8dcf4, roughness: 0.56, clearcoat: 0.28, clearcoatRoughness: 0.45, envMapIntensity: 0.5, sheen: 0.3, sheenColor: new THREE.Color(0xb08ae0) });
+    nm.userData.txSurface = false;
+    const nuc = new THREE.Mesh(domeGeo(1300 + i, c.large ? 0.08 : 0.04), nm);
+    const off = c.large ? 0.1 : 0.05, oa = rnd() * 6.28;
+    nuc.scale.set(c.rn, c.rn * (c.large ? 0.62 : 0.78), c.rn * (0.9 + rnd() * 0.1)); nuc.position.set(Math.cos(oa) * c.rc * off, c.rc * 0.04, Math.sin(oa) * c.rc * off); nuc.rotation.y = rnd() * 6.28;
+    nuc.userData.txBevel = false; cyto.userData.txBevel = false;
+    grp.add(nuc);
+    /* a nucleolus or two on the larger cells: the pale spot a pathologist reads */
+    if (c.large) for (let k = 0; k < 1 + (rnd() < 0.5 ? 1 : 0); k++) {
+      const nl = new THREE.Mesh(new THREE.SphereGeometry(c.rn * 0.13, 20, 14), new THREE.MeshPhysicalMaterial({ name: 'nucleolus-stain', color: 0x9b7bd0, roughness: 0.3, clearcoat: 0.8 }));
+      const a = rnd() * 6.28, d = c.rn * (0.2 + rnd() * 0.3); nl.scale.y = 0.45; nl.position.set(nuc.position.x + Math.cos(a) * d, nuc.position.y + c.rn * (c.large ? 0.6 : 0.76) - 0.012, nuc.position.z + Math.sin(a) * d); nl.userData.txBevel = false; grp.add(nl);
+    }
+    /* the rail */
+    const t = c.large ? 0.05 : 0.034, h = c.large ? 0.11 : 0.075;
+    const mat = (c.large ? goldBase : violetBase).clone();
+    const rail = new THREE.Mesh(railGeo(c.half, t, h), mat); rail.name = 'rail-' + i; rail.userData.txBevel = false;
+    grp.add(rail);
+    grp.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    R.scene.add(grp);
+    rails.push({ rail, mat, base: mat.emissiveIntensity, z: c.z, large: c.large });
+    c.group = grp; c.h = h;
+    if (c.large) largeDrawn++; else smallDrawn++;
+  });
+  if (largeDrawn + smallDrawn !== N_CELLS) throw new Error('drew ' + (largeDrawn + smallDrawn) + ' lymphocytes for FIG.cells_per_image ' + N_CELLS);
+  let counted = 0; R.scene.traverse((o) => { if (/-lymphocyte-/.test(o.name)) counted++; });
+  if (counted !== N_CELLS) throw new Error('scene holds ' + counted + ' lymphocytes, FIG says ' + N_CELLS);
+  if (rails.length !== N_CELLS) throw new Error('one rail a lymphocyte: ' + rails.length + ' rails for ' + N_CELLS);
+
+  /* ---- THE FEATHERED EDGE: where the smear thins out on the glass, just above the type, the cells run out ---- */
+  let za = -20, zb = 16;
+  for (let k = 0; k < 40; k++) { const zm = (za + zb) / 2; if (proj(0, 0, zm)[1] < BAND.y1 + 4) za = zm; else zb = zm; }
+  const Z_EDGE = (za + zb) / 2, FEATHER = 4.5;
+  const keepAt = (z) => z < Z_EDGE ? 1 : 0.06 + 0.94 * Math.max(0, 1 - (z - Z_EDGE) / 1.4) ** 2;
+  /* the strays past the edge flow around the words, never under them: every type box is kept clear in screen space */
+  const typeBoxes = ['#hook', '#dek', '.src', '.tx-site', '.kick', '.count'].map((q) => document.querySelector(q)).filter(Boolean).map((el) => { const b = el.getBoundingClientRect(); return [b.left - 22, b.top - 16, b.right + 22, b.bottom + 16]; });
+  const clearOfType = (x, z, r) => { const pts = [[x - r, z], [x + r, z], [x, z - r], [x, z + r]].map(([a, b]) => proj(a, 0.05, b)); const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]); const bb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; return !typeBoxes.some((t) => bb[0] < t[2] && bb[2] > t[0] && bb[1] < t[3] && bb[3] > t[1]); };
+  if (cells.some((c) => c.z + c.half > Z_EDGE + 0.2)) throw new Error('a lymphocyte sits past the smear edge');
+
+  /* past the edge, bare glass where the stain pooled and dried: a deep violet margin with faint tide lines, the type's quiet */
+  const M_FAR = Z_EDGE - 1.8, M_NEAR = Z_EDGE + 8, M_W = 26;
+  const marginTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
+    const L = M_NEAR - M_FAR, at = (z) => (z - M_FAR) / L;
+    const gr = g.createLinearGradient(0, 0, 0, h);
+    gr.addColorStop(0, 'rgba(122,78,198,0.6)'); gr.addColorStop(at(Z_EDGE + 0.6), 'rgba(110,74,200,0.9)');
+    gr.addColorStop(at(Z_EDGE + 1.4), 'rgba(104,74,200,0.94)'); gr.addColorStop(at(Z_EDGE + 4), 'rgba(90,72,198,0.96)'); gr.addColorStop(1, 'rgba(80,70,192,0.97)');
+    /* the stain's front is a wandering tide line, never a ruler edge: it reaches up between the last cells and stays clear of the type */
+    const wav = (x) => { const u = x / w * Math.PI * 2; return 0.5 * (0.55 * Math.sin(u * 1.3 + 0.7) + 0.3 * Math.sin(u * 3.1 + 2.1) + 0.15 * Math.sin(u * 7.3 + 4)) - 0.5; };
+    g.filter = 'blur(70px)'; g.fillStyle = gr; g.beginPath(); g.moveTo(-200, h + 200);
+    for (let x = -200; x <= w + 200; x += 16) g.lineTo(x, h * at(Z_EDGE + 0.25 + 1.3 * wav(x)));
+    g.lineTo(w + 200, h + 200); g.closePath(); g.fill(); g.filter = 'none';
+    const r2 = CH.rng(5303), y0 = h * at(Z_EDGE + 0.4);
+    /* the pooled stain dried unevenly: soft deeper and paler clouds, never a straight line */
+    for (let i = 0; i < 260; i++) { const x = r2() * w, y = y0 + r2() * (h - y0), r = 40 + r2() * 160, gr2 = g.createRadialGradient(x, y, 0, x, y, r);
+      const deep = r2() < 0.5; gr2.addColorStop(0, deep ? 'rgba(54,40,168,' + (0.26 + r2() * 0.2) + ')' : 'rgba(184,128,240,' + (0.2 + r2() * 0.18) + ')'); gr2.addColorStop(1, 'rgba(120,80,200,0)');
+      g.fillStyle = gr2; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    /* drying rings where droplets of stain shrank: small closed loops */
+    for (let i = 0; i < 120; i++) { const x = r2() * w, y = y0 + 20 + r2() * (h - y0 - 20), r = 8 + r2() * 30; g.strokeStyle = 'rgba(190,140,240,' + (0.12 + r2() * 0.14) + ')'; g.lineWidth = 1.5 + r2() * 2.5; g.beginPath(); g.ellipse(x, y, r, r * (0.35 + r2() * 0.25), 0, 0, 7); g.stroke(); }
+    /* stain grain and precipitate */
+    for (let i = 0; i < 30000; i++) { const y = y0 + r2() * (h - y0); g.fillStyle = r2() < 0.5 ? 'rgba(196,150,250,' + (0.06 + r2() * 0.12) + ')' : 'rgba(40,28,130,' + (0.06 + r2() * 0.12) + ')'; g.beginPath(); g.arc(r2() * w, y, 1 + r2() * 3, 0, 7); g.fill(); }
+  }, [1, 1]);
+  marginTex.wrapS = marginTex.wrapT = THREE.ClampToEdgeWrapping; marginTex.repeat.set(1, 1); marginTex.anisotropy = 8; marginTex.needsUpdate = true;
+  const marginMat = new THREE.MeshPhysicalMaterial({ name: 'pooled-stain-glass', map: marginTex, transparent: true, depthWrite: false, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.18, color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2 });
+  marginMat.userData.txSurface = false;
+  const margin = new THREE.Mesh(new THREE.PlaneGeometry(M_W, M_NEAR - M_FAR), marginMat);
+  margin.rotation.x = -Math.PI / 2; margin.position.set(0, 0.0015, (M_FAR + M_NEAR) / 2); margin.receiveShadow = true; margin.userData.txBevel = false; margin.name = 'pooled-stain-margin';
+  R.scene.add(margin);
+
+  /* ---- red cells everywhere else, bleeding past the far and side edges, thinning out at the feathered edge ---- */
+  const rbcs = [];
+  for (let k = 0; k < 60000 && rbcs.length < 1150; k++) {
+    const x = lerp(-15, 15, rnd()), z = lerp(-24, Z_EDGE + FEATHER, rnd()), s = 0.88 + rnd() * 0.24, rr = R_RBC * s;
+    if (rnd() > keepAt(z)) continue;
+    if (z > Z_EDGE - 0.4 && !clearOfType(x, z, rr + 0.05)) continue;
+    if (cells.some((c) => Math.abs(c.x - x) < c.half + rr + 0.04 && Math.abs(c.z - z) < c.half + rr + 0.04)) continue;
+    if (rbcs.some((b) => Math.hypot(b[0] - x, b[1] - z) < (b[2] + rr) * 0.98)) continue;
+    rbcs.push([x, z, rr]);
+  }
+  const rbcInst = new THREE.InstancedMesh(rbcGeo, rbcMat, rbcs.length);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  rbcs.forEach(([x, z, rr], i) => { const s = rr / R_RBC; e.set((rnd() - 0.5) * 0.08, rnd() * 6.28, (rnd() - 0.5) * 0.08); q.setFromEuler(e); m4.compose(new THREE.Vector3(x, 0.002, z), q, new THREE.Vector3(s, s * (0.9 + rnd() * 0.2), s)); rbcInst.setMatrixAt(i, m4); });
+  rbcInst.castShadow = true; rbcInst.receiveShadow = false;   /* its own rim's map shadow tears the dimple; the dimple is shaded by its form */ rbcInst.userData.txBevel = false; R.scene.add(rbcInst);
+
+  /* platelets and stain debris: small lilac flecks between */
+  const platGeo = new THREE.SphereGeometry(0.05, 12, 8), platMat = new THREE.MeshPhysicalMaterial({ name: 'platelet-stain', color: 0x9a6cc8, roughness: 0.4, clearcoat: 0.5 });
+  const plats = []; for (let k = 0; k < 4000 && plats.length < 260; k++) { const x = lerp(-15, 15, rnd()), z = lerp(-24, Z_EDGE + FEATHER, rnd()); if (rnd() > keepAt(z)) continue; if (z > Z_EDGE - 0.4 && !clearOfType(x, z, 0.1)) continue; if (cells.some((c) => Math.abs(c.x - x) < c.half && Math.abs(c.z - z) < c.half)) continue; if (rbcs.some((b) => Math.hypot(b[0] - x, b[1] - z) < b[2] + 0.04)) continue; plats.push([x, z]); }
+  const platInst = new THREE.InstancedMesh(platGeo, platMat, plats.length);
+  plats.forEach(([x, z], i) => { const s = 0.5 + rnd() * 0.9; m4.compose(new THREE.Vector3(x, 0, z), q.setFromEuler(e.set(0, rnd() * 6, 0)), new THREE.Vector3(s * (1 + rnd() * 0.6), s * 0.4, s)); platInst.setMatrixAt(i, m4); });
+  platInst.castShadow = true; platInst.userData.txBevel = false; R.scene.add(platInst);
+
+  /* beads of stain left on the bare glass past the edge: glossy violet lenses that catch the key, clear of the words */
+  const dropGeo = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), dropMat = new THREE.MeshPhysicalMaterial({ name: 'stain-droplet-glaze', color: 0x8a64e0, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06, sheen: 0.4, sheenColor: new THREE.Color(0xd6b8ff), emissive: 0x4a2ca8, emissiveIntensity: 0.12 });
+  dropMat.userData.txSurface = false;
+  const drops = []; for (let k = 0; k < 20000 && drops.length < 240; k++) { const x = lerp(-12, 12, rnd()), z = lerp(Z_EDGE + 0.2, M_NEAR - 0.5, rnd()), r = 0.03 + Math.pow(rnd(), 2.2) * 0.2; if (!clearOfType(x, z, r + 0.04)) continue; if (rbcs.some((b) => Math.hypot(b[0] - x, b[1] - z) < b[2] + r + 0.03) || drops.some((d) => Math.hypot(d[0] - x, d[1] - z) < d[2] + r + 0.04)) continue; drops.push([x, z, r]); }
+  const dropInst = new THREE.InstancedMesh(dropGeo, dropMat, drops.length);
+  drops.forEach(([x, z, r], i) => { m4.compose(new THREE.Vector3(x, 0.002, z), q.setFromEuler(e.set(0, rnd() * 6, 0)), new THREE.Vector3(r * (1 + rnd() * 0.5), r * 0.32, r)); dropInst.setMatrixAt(i, m4); });
+  dropInst.castShadow = true; dropInst.receiveShadow = true; dropInst.userData.txBevel = false; R.scene.add(dropInst);
+
+  /* ---- THE SCAN: a bar of cold light the model drags over the field; each rail flashes as it passes ---- */
+  const scanMat = new THREE.MeshStandardMaterial({ name: 'scan-light', color: 0xe8f6ff, emissive: 0xdff2ff, emissiveIntensity: 2.2, roughness: 0.4 });
+  scanMat.userData.txSurface = false;
+  const scan = TXT.roundedBox(34, 0.03, 0.09, 0.012, scanMat); scan.name = 'scan-bar'; scan.userData.txBevel = false;
+  const SCAN_Z0 = -24, SCAN_SPAN = 34, SCAN_V = 4.2;
+  scan.position.set(0, 0.03, SCAN_Z0); R.scene.add(scan);
+  TXT.act(R, scan, 'drive', { name: 'scan-bar', dir: [0, 0, 1], speed: SCAN_V, span: SCAN_SPAN });
+  const railHolder = new THREE.Object3D(); railHolder.name = 'detections'; R.scene.add(railHolder);
+  TXT.act(R, railHolder, 'fn', { name: 'detections', fn: (t) => {
+    const zs = SCAN_Z0 + ((SCAN_V * t) % SCAN_SPAN), ramp = Math.min(1, t / 0.5);
+    rails.forEach((r) => { const d = (r.z - zs) / 0.9; r.mat.emissiveIntensity = r.base + ramp * (r.large ? 1.6 : 1.1) * Math.exp(-d * d); });
+  } });
+  rails.filter((r) => r.large).forEach((r, i) => TXT.act(R, r.rail, 'pulse', { name: 'gold-rail-' + i, amp: 0.035, period: 2.4 + (i % 3) * 0.3 }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* ---- the two pills, each on one cell of its class in the focal band ---- */
+  const top = (c) => proj(c.x, c.h, c.z - c.half);
+  const rectOfCell = (c) => { const pts = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => proj(c.x + a * c.half, c.h, c.z + b * c.half)); const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+  const pillRect = (el, c, f) => { const p = top(c); let x = p[0] - el.offsetWidth * (f == null ? 0.5 : f); x = Math.max(84, Math.min(996 - el.offsetWidth, x)); const y = p[1] - el.offsetHeight - 16; return [x, y, x + el.offsetWidth, y + el.offsetHeight, p[0]]; };
+  const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const place = (kind) => {
+    const el = pillEl[kind], c = cells.find((o) => o.anchor === kind), bx0 = pillBox[kind];
+    el.style.left = bx0[0] + 'px'; el.style.top = bx0[1] + 'px';
+    const nx = top(c)[0]; el.style.setProperty('--nx', Math.round(nx - bx0[0] - 9) + 'px');
+    if (nx < bx0[0] + 20 || nx > bx0[2] - 20) throw new Error('the ' + kind + ' pill notch misses its cell');
+    return c;
+  };
+  const cl = place('large'), cs = place('small');
+  if (!cl.large || cs.large) throw new Error('a pill sits on the wrong class of cell');
+
+  /* the microscope's shallow focus: the near and far field fall soft, the band of cells stays sharp */
+  /* the blur runs at a quarter of the canvas, so every Reel frame develops in a blink; scaled back up it is the same soft focus */
+  const BQ = 4, blurC = document.createElement('canvas'); blurC.width = 2160 / BQ; blurC.height = 2700 / BQ; const bx = blurC.getContext('2d');
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, 2160, 2700);
+    /* two focus fall offs: a soft one at the far edge and under the kicker, a deep one under the type, where the near red
+       cells go to colour with no edge left to strike a line of type */
+    const yF0 = BAND.y0 * 2, yN0 = (BAND.y1 + 30) * 2;
+    const soft = (px, stops) => {
+      const w = blurC.width, h = blurC.height;
+      bx.globalCompositeOperation = 'source-over'; bx.clearRect(0, 0, w, h);
+      bx.filter = 'blur(' + (px / BQ) + 'px)'; bx.drawImage(gl, 0, 0, w, h); bx.filter = 'none';
+      const m = bx.createLinearGradient(0, 0, 0, h); stops.forEach(([y, a]) => m.addColorStop(Math.max(0, Math.min(1, y / 2700)), 'rgba(0,0,0,' + a + ')'));
+      bx.globalCompositeOperation = 'destination-in'; bx.fillStyle = m; bx.fillRect(0, 0, w, h);
+      cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(blurC, 0, 0, 2160, 2700);
+    };
+    soft(6, [[0, 1], [yF0 - 120, 0.7], [yF0, 0], [yN0 - 40, 0], [yN0 + 200, 0.8], [2700, 0.9]]);
+    cx.scale(2, 2);
+    /* the far field falls out of focus into the tone's indigo fill, so the kicker and counter sit on colour, never on a blot */
+    const far = cx.createLinearGradient(0, 0, 0, BAND.y0 + 60);
+    far.addColorStop(0, 'rgba(70,74,200,0.46)'); far.addColorStop(0.55, 'rgba(84,90,214,0.2)'); far.addColorStop(1, 'rgba(90,95,214,0)');
+    cx.fillStyle = far; cx.fillRect(0, 0, CH.W, BAND.y0 + 60);
+    [".kick", ".count"].forEach((s) => CH.seat(cx, { sel: s, a: 0.54, fade: 80 }));
+    [".tx-site", ".src"].forEach((s) => CH.seat(cx, { sel: s, a: 0.5, fade: 90 }));
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.36, fade: 150 });
+    CH.seat(cx, { sel: '#l-large', a: 0.28, fade: 46 });
+    CH.seat(cx, { sel: '#l-small', a: 0.28, fade: 46 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

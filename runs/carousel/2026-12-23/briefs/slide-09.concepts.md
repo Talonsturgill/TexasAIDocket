@@ -1,0 +1,7 @@
+# Slide 09 concepts (CLOSE, what comes next)
+
+1. **The bench at last light.** A close three quarter shot across a lab bench: a blue slide box standing full with exactly FIG.aspirates_lymphoma stained slides, beside an open milky box whose bare ribbed slots catch a raking window light, the microscope behind it idle, with no phone and no slide. Only the close has it, because only here does the deck set the study's whole tested set against the empty space the authors say still has to be filled.
+2. **The courier case at the door.** A foam lined shipping case open on a receiving counter, its slide cutouts empty, a blank address card and a cold pack beside it, seen low from the counter edge. It belongs to this beat because "samples from other institutions" is literally a delivery that has not come yet.
+3. **Inside the empty slots.** A macro worm's eye from the floor of the empty box, its ribs a corridor of lit walls running to the window, the full box out of focus beyond the last rib. The close alone could carry it because the empty slot is the subject of the headline, the next thing to fill.
+
+**Pick: 1.** It says both halves of the sentence in one picture (what was tested, what is missing) and keeps the count drawn and checkable; 3 loses the full box's count and 2 needs a new object the deck never set up. Neighbour frame 8 is a plan view clay map relief, so a lit three.js interior at eye level differs in world, camera and medium.

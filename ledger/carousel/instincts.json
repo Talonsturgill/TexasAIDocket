@@ -296,7 +296,8 @@
         "2026-11-13",
         "2026-11-24",
         "2026-11-29",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-23"
       ],
       "contradicted": []
     },
@@ -932,7 +933,8 @@
         "2026-11-05",
         "2026-12-06",
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-23"
       ],
       "contradicted": []
     },
@@ -2174,6 +2176,14 @@
       "learned": "2026-12-16",
       "instinct": "State a company's pre-launch plan as what it said before launch, never in the present tense.",
       "evidence": "2026-12-15 panel round 1: all three judges docked I-45 and 219 mile lines drawn from future-tense September quotes.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "renders-and-assembles-run-one-at-a-time",
+      "learned": "2026-12-23",
+      "instinct": "Run renders and assembles one at a time on a run folder, because two in flight overwrite each other and leave a stale PNG or a raster PDF.",
+      "evidence": "2026-12-23: a concurrent render skipped slide 5 and an overlapping assemble fell back to raster; both were found only by re-reading hashes and fixed by serial reruns",
       "confirmed": [],
       "contradicted": []
     }

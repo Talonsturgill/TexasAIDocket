@@ -788,6 +788,12 @@ OWNER_SHIP_WAIVED = {
         "deck coherence": "two undeclared value cuts; owner approved a one-day waiver",
         "layout": "slide 3 subject reads as dust at thumb scale; owner approved a one-day waiver",
     },
+    # On 2026-12-24 the owner, told these two gates were the only red left on the December 23rd
+    # deck, wrote "Get it done" and ordered the run finished. ONE date.
+    "2026-12-23": {
+        "art preflight": "audition review was revise (frame 9 at 7.8 after six repairs); owner ordered the ship",
+        "deck coherence": "one undeclared value cut at frame 6; owner ordered the ship",
+    },
 }
 
 # A finding that is measured, reported and not fatal. `check_run` routes on this prefix, so any

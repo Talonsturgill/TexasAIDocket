@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 4 of 9, BY HAND (c5). LOOK V2 explainer. Round 3 rebuild, concept 2: the counter alone, at macro.
+     A knurled chrome hand tally counter leans on its finger ring on a violet epoxy bench, filling the right of the frame at
+     about 30 cm, its plunger mid click and its four blank drums turning. A glass slide lies beside it. Behind, soft on the
+     back of the bench, the scope camera's display shows the stained field being counted, each intermediate-to-large cell
+     ringed in dusk gold (the accent's one meaning). A warm window key rakes in from the left. No figure is drawn
+     (window.FIG is empty and checked); the field on the screen is illustrative. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:740px; width:520px; text-align:left">A pathologist counts a few hundred.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:520px; font-size:26px; line-height:1.4; text-align:left">In uncertain cases a pathologist may count a few hundred cells by hand and work out the proportions. The university says an AI system could read images holding thousands of cells.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 34;
+const BENCH_Y = 0.9, BENCH_D = 1.4, ZBACK = -0.78;     /* a deep bench whose front edge runs past the lens */
+const CAM = [0.04, BENCH_Y + 0.095, 0.42];              /* a low macro camera about 40 cm off the counter, just above the bench top */
+const COUNTER_SCREEN = [0.72, 0.6];                      /* where the counter lands in the frame, as a share */
+const MONITOR = [-0.27, -0.7];
+const KEY = { az: -62, el: 38 };                         /* warm window light from the left, raking the bench */
+const TILT = -0.12;                                      /* the counter leans back on its ring, face up to the lens */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* this frame draws no count: the brief gives no figure, the drums are blank and the screen's field is illustrative */
+  if (Object.keys(FIG).length !== 0) throw new Error('frame 4 draws no figure, but FIG carries ' + Object.keys(FIG).join(','));
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "By hand", counter: "04 / 09", src: "c5", fit: { min: 70, max: 88, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.01, far: 30, fog: 0.004 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [0, BENCH_Y + 0.04, 0] });
+
+  /* ---- THE ROOM: periwinkle walls, the window on the left wall ---- */
+  const RW = 4.2, RD = 4.4;
+  const room = TXT.interior(R, { w: RW, d: RD, h: 3.0, floor: 'concrete', wall: 0x8796f2, trim: 0x2c4fa0, window: 'left', windowW: 2.4, windowH: 1.5, ceiling: true, light: 0.75 });
+  room.position.set(-1.6 + RW / 2, 0, ZBACK - 0.03 + RD / 2);
+  room.traverse((m) => { if (!m.isMesh) return; m.castShadow = false; if (m.position.y > 0.05 || (m.geometry && m.geometry.boundingBox == null && m.geometry.computeBoundingBox && (m.geometry.computeBoundingBox(), m.geometry.boundingBox.max.y - m.geometry.boundingBox.min.y > 0.5))) m.receiveShadow = false; if (m.material && m.material.color && m.material.roughness > 0.9) m.material.userData.txSurface = 'paint'; });
+
+  const rig = TXT.deckRig(R, CH.rigSpec(W, 1.6, 4096), Object.assign(CH.rigOpts([0, 1, -0.2], { distance: 6, shadowFar: 14, normalBias: 0.002 }), { light: KEY }));
+  rig[0].color.set(0xffd6a8); rig[0].intensity *= 1.5;
+  CH.unacne(R, 0.002);
+
+  /* ---- THE BENCH: a violet epoxy resin top on teal cabinets ---- */
+  const topMat = K.mat('epoxy-resin-bench-top', { color: 0x4a3cc6, roughness: 0.62, metalness: 0, clearcoat: 0.12, clearcoatRoughness: 0.5 }, true);
+  const cabMat = K.mat('bench-cabinet-paint', { color: 0x16a39a, roughness: 0.48, metalness: 0.05, clearcoat: 0.3 }, true);
+  const chrome = K.mat('chrome-pull', { color: 0xdfe3e8, metalness: 1, roughness: 0.16 }, true);
+  const bench = new THREE.Group(); bench.name = 'lab-bench';
+  const top = TXT.roundedBox(3.0, 0.03, BENCH_D, 0.009, topMat); top.position.set(0, BENCH_Y - 0.015, 0); bench.add(top);
+  const CAB_H = BENCH_Y - 0.13;
+  [-1.15, 1.15].forEach((x) => { const b = TXT.roundedBox(0.66, CAB_H, BENCH_D - 0.1, 0.006, cabMat); b.position.set(x, 0.1 + CAB_H / 2, -0.04); bench.add(b); });
+  bench.position.set(0, 0, ZBACK + BENCH_D / 2);
+  TXT.add(R, bench);                                     /* no contact mark: its floor is out of frame, and its mark read as a dark band across the top */
+
+  /* reagent bottles far back on the bench */
+  const bottle = (x, z, h, r, glassC, capC) => {
+    const g = new THREE.Group();
+    const prof = [[0, 0], [r * 0.92, 0], [r, r * 0.12], [r, h * 0.72], [r * 0.55, h * 0.86], [r * 0.42, h * 0.9], [r * 0.42, h], [0, h]].map(([a, b]) => new THREE.Vector2(a, b));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 40), K.mat('glass-bottle-' + glassC.toString(16), { color: glassC, roughness: 0.08, metalness: 0, transmission: 0.55, thickness: 0.01, clearcoat: 1, transparent: true, opacity: 0.92 }, true)));
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.5, r * 0.5, h * 0.12, 24), K.mat('plastic-cap-' + capC.toString(16), { color: capC, roughness: 0.4 }));
+    cap.position.y = h * 1.04; g.add(cap);
+    g.position.set(x, BENCH_Y, z); TXT.add(R, g); return g;
+  };
+  bottle(-0.62, ZBACK + 0.12, 0.2, 0.045, 0x3a6fd0, 0x2f45b0);
+  bottle(-0.52, ZBACK + 0.22, 0.14, 0.034, 0xe9f2f7, 0xd84b6b);
+
+  /* SOFT CONTACT under the counter and the display. TXT.contact's mark for these two spread into a dark band across the whole
+     bench at this grazing camera (measured: the band left only when these two marks were dropped), so each gets its own
+     small soft shadow on the bench top instead */
+  const blobTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+    const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    rg.addColorStop(0, 'rgba(30,18,90,0.85)'); rg.addColorStop(0.45, 'rgba(30,18,90,0.45)'); rg.addColorStop(1, 'rgba(30,18,90,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  });
+  const blob = (x, z, sx, sz, ry, a) => {
+    const m = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: a });
+    m.userData.txSurface = false;
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), m); pl.rotation.x = -Math.PI / 2; pl.rotation.z = ry || 0;
+    pl.position.set(x, BENCH_Y + 0.0004, z); pl.renderOrder = 2; pl.userData.txBevel = false; pl.receiveShadow = false; pl.castShadow = false;
+    TXT.add(R, pl); return pl;
+  };
+  /* ---- THE DISPLAY: the scope camera's field, every intermediate-to-large cell ringed in gold (illustrative) ---- */
+  const mon = K.make('monitor', { inches: 11, screen: 'doc', finish: 'silver' });
+  mon.position.set(MONITOR[0], BENCH_Y, MONITOR[1]);
+  mon.rotation.y = Math.atan2(CAM[0] - MONITOR[0], CAM[2] - MONITOR[1]) * 0.9;
+  TXT.add(R, mon);
+  let scr = null;
+  mon.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry' && m.geometry.parameters.width > 0.15) scr = m; });
+  if (!scr) throw new Error('the monitor has no screen plane');
+  /* the screen is unlit (toneMapped off) but the deck grade lifts it: measured render 2 drew CH.ACCENT as #FAA377, so the ring is
+     painted at the accent scaled by 0.9 per channel and lands on the accent's dusk gold in the finished frame */
+  const RING_HEX = '#' + [16, 8, 0].map((s) => ('0' + Math.round(((CH.ACCENT >> s) & 255) * 0.9).toString(16)).slice(-2)).join('');
+  let cells = [], rings = 0;
+  const RING = (g, c, a) => { g.lineWidth = c.r * 0.5; g.strokeStyle = RING_HEX; g.globalAlpha = a; g.beginPath(); g.arc(c.x, c.y, c.r * 1.55, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1; };
+  const fieldCanvas = document.createElement('canvas'); fieldCanvas.width = 1600; fieldCanvas.height = 1000;
+  const paintField = (pulse) => {
+    const g = fieldCanvas.getContext('2d'), w = fieldCanvas.width, h = fieldCanvas.height;
+    cells = CH.cellField(g, w, h, { n: 13, large: 5, seed: 41, boxes: false });
+    rings = 0;
+    cells.forEach((c, i) => { if (!c.large) return; RING(g, c, i === 0 ? 1 - 0.55 * pulse : 1); rings++; });
+  };
+  paintField(0);
+  const large = cells.filter((c) => c.large).length;
+  if (rings !== large || large < 1) throw new Error('the display rings ' + rings + ' cells but holds ' + large + ' intermediate-to-large cells');
+  const fieldTex = new THREE.CanvasTexture(fieldCanvas); fieldTex.colorSpace = THREE.SRGBColorSpace; fieldTex.anisotropy = 8;
+  const fieldMat = new THREE.MeshBasicMaterial({ map: fieldTex, toneMapped: false });
+  fieldMat.userData.txSurface = false;
+  scr.material = fieldMat;
+
+  /* ---- glass slides beside the counter, the one she is counting and the next ---- */
+  [[0.045, 0.075, 0.18], [0.058, 0.068, 0.32]].forEach(([x, z, ry], i) => {
+    const s = K.make('glass_slide', { seed: 30 + i }); s.position.set(x, BENCH_Y + i * 0.0011, z); s.rotation.y = ry; TXT.add(R, s);
+  });
+  const box = K.make('slide_box', { slots: 25, filled: 18, seed: 7 });
+  box.position.set(0.45, BENCH_Y, -0.3); box.rotation.y = 0.35;            /* the box stands off frame right; its shadow edge reaches the bench */ TXT.add(R, box);
+
+  /* ---- THE TALLY COUNTER: a knurled chrome drum, a dial window with four blank drums, a plunger, a reset knob, a finger ring ---- */
+  const counter = new THREE.Group(); counter.name = 'tally-counter';
+  const cChrome = K.mat('chrome-counter-body', { color: 0xf4f6fa, metalness: 0.9, roughness: 0.3, envMapIntensity: 3.2 }, true);
+  const cDark = K.mat('counter-bezel-plastic', { color: 0x1d2350, roughness: 0.45 });
+  const prof = [[0, -0.011], [0.019, -0.011], [0.0228, -0.0098], [0.0242, -0.007], [0.0245, 0.0072], [0.0232, 0.0098], [0.02, 0.0112], [0.01, 0.0122], [0, 0.0124]].map(([a, b]) => new THREE.Vector2(a, b));
+  const bodyG = new THREE.LatheGeometry(prof, 72); bodyG.rotateX(Math.PI / 2);
+  const body = new THREE.Mesh(bodyG, cChrome); body.name = 'counter-body'; counter.add(body);
+  /* knurling round the rim: fine raised ribs, skipped where the plunger neck and the ring neck leave the body */
+  const knurlMat = K.mat('chrome-knurl-cast', { color: 0xd9dee6, metalness: 1, roughness: 0.38 }, true);
+  for (let i = 0; i < 90; i++) {
+    const a = i * Math.PI * 2 / 90; if (Math.abs(Math.sin(a)) > 0.985) continue;
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.0011, 0.0011, 0.0118), knurlMat);
+    rib.position.set(Math.cos(a) * 0.0247, Math.sin(a) * 0.0247, 0); rib.rotation.z = a + Math.PI / 4; rib.userData.txBevel = false; counter.add(rib);
+  }
+  const faceRing = new THREE.Mesh(new THREE.TorusGeometry(0.0205, 0.0007, 8, 64), K.mat('chrome-counter-satin', { color: 0xc9cfd8, metalness: 1, roughness: 0.35 }, true)); faceRing.position.z = 0.0116; counter.add(faceRing);
+  const bezel = TXT.roundedBox(0.03, 0.011, 0.004, 0.0015, cDark); bezel.position.set(0, 0.006, 0.0115); counter.add(bezel);
+  const drumTex = CH.canvasTex(THREE, 128, 256, (g, w, h) => {
+    g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 10; i++) { g.fillStyle = 'rgba(40,44,80,0.28)'; g.fillRect(0, i * h / 10, w, 2); g.fillStyle = 'rgba(40,44,80,0.12)'; g.fillRect(w * 0.3, i * h / 10 + h / 20 - 1, w * 0.4, 2); }
+  });
+  const drumMat = new THREE.MeshStandardMaterial({ map: drumTex, roughness: 0.35, emissive: 0xffffff, emissiveMap: drumTex, emissiveIntensity: 0.3 }); drumMat.userData.txSurface = false;
+  const drums = [];
+  for (let i = 0; i < 4; i++) {
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 0.0054, 32), drumMat);
+    d.rotation.z = Math.PI / 2; d.userData.txBevel = false;
+    const hold = new THREE.Group(); hold.position.set(-0.0093 + i * 0.0062, 0.006, 0.0094); hold.add(d); counter.add(hold); drums.push(hold);
+  }
+  const glassW = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 0.0078), K.mat('counter-window-glass', { color: 0xffffff, roughness: 0.02, metalness: 0, transmission: 0.95, transparent: true, opacity: 0.22, clearcoat: 1 }, true));
+  glassW.position.set(0, 0.006, 0.0138); counter.add(glassW);
+  const plunger = new THREE.Group(); plunger.position.y = 0.0245; counter.add(plunger);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, 0.008, 20), cChrome); stem.position.y = 0.004; plunger.add(stem);
+  const capProf = [[0, 0], [0.0068, 0], [0.0072, 0.001], [0.0072, 0.0045], [0.006, 0.0062], [0.003, 0.007], [0, 0.0071]].map(([a, b]) => new THREE.Vector2(a, b));
+  const cap = new THREE.Mesh(new THREE.LatheGeometry(capProf, 40), cChrome); cap.position.y = 0.008; plunger.add(cap);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0048, 0.006, 24), knurlMat);
+  knob.rotation.z = Math.PI / 2; knob.position.set(0.0268, 0.009, 0); counter.add(knob);
+  for (let i = 0; i < 18; i++) { const a = i * Math.PI * 2 / 18; const k = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.0008, 0.0008), cChrome); k.position.set(0.0268, 0.009 + Math.cos(a) * 0.0049, Math.sin(a) * 0.0049); k.rotation.x = a; counter.add(k); }
+  [-1, 1].forEach((sx) => { const sc = new THREE.Mesh(new THREE.SphereGeometry(0.0016, 16, 10), knurlMat); sc.scale.z = 0.45; sc.position.set(sx * 0.011, -0.0125, 0.0118); counter.add(sc); });   /* two face screws */
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.005, 0.008, 16), cChrome); neck.position.y = -0.0275; counter.add(neck);
+  const fring = new THREE.Mesh(new THREE.TorusGeometry(0.0115, 0.0022, 14, 48), cChrome); fring.rotation.x = Math.PI / 2; fring.position.y = -0.0322; counter.add(fring);
+  const CS = 1.15;                                      /* a bench counter about 62 mm across */
+  counter.scale.setScalar(CS);
+  counter.rotation.x = TILT;
+  const holder = new THREE.Group(); holder.name = 'tally-counter-rest'; holder.add(counter);
+  holder.rotation.y = Math.atan2(CAM[0], CAM[2]) - 0.32;  /* its face turned a little toward the window */
+  holder.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(holder);
+  holder.position.set(0, BENCH_Y - bb.min.y, 0);
+  TXT.add(R, holder);
+  holder.updateMatrixWorld(true);
+  const bb2 = new THREE.Box3().setFromObject(holder);
+  if (Math.abs(bb2.min.y - BENCH_Y) > 0.0005) throw new Error('the counter floats ' + (bb2.min.y - BENCH_Y).toFixed(4) + ' m off the bench');
+
+  blob(0, 0.004, 0.11, 0.075, 0, 0.9);                     /* under the counter's ring and rim */
+  blob(MONITOR[0], MONITOR[1], 0.36, 0.24, mon.rotation.y, 0.8);
+  blob(0.45, -0.3, 0.2, 0.16, 0.35, 0.7);
+  blob(-0.62, ZBACK + 0.12, 0.13, 0.13, 0, 0.6); blob(-0.52, ZBACK + 0.22, 0.1, 0.1, 0, 0.6);
+  const look = CH.aim(THREE, R, TXT, CAM, [0, BENCH_Y + 0.04, 0], COUNTER_SCREEN[0] * CH.W, COUNTER_SCREEN[1] * CH.H, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+
+  /* no TXT.weather and no TXT.contact marks on this frame: at this grazing bench-top camera the marks spread into a dark band
+     across the whole top (measured in four diagnostic renders); the soft contacts are drawn by blob() instead */
+
+  /* ---- THE ACTING: one click per cell. The plunger strokes, the units drum steps each click and the tens drum each tenth;
+     the display's current cell pulses its ring and the field walks on. t = 0 is rest. ---- */
+  const RATE = 2.2;
+  const ease = (u) => u * u * (3 - 2 * u);
+  const pressOf = (t) => { const u = (t * RATE) % 1; return u < 0.18 ? ease(u / 0.18) : u < 0.36 ? 1 - ease((u - 0.18) / 0.18) : 0; };
+  TXT.act(R, plunger, 'fn', { name: 'counter-plunger', fn: (t, obj, rest) => { obj.position.y = rest.position.y - 0.0036 * pressOf(t); } });
+  drums.forEach((dr, i) => TXT.act(R, dr, 'fn', { name: 'counter-drum-' + i, fn: (t, obj, rest) => {
+    const clicks = t * RATE, whole = Math.floor(clicks), frac = Math.min(1, ((clicks % 1) - 0.18) / 0.18);
+    const step = (n) => Math.floor(n / Math.pow(10, 3 - i));
+    const a = step(whole) + (step(whole + 1) > step(whole) ? ease(Math.max(0, frac)) : 0);
+    obj.rotation.x = rest.rotation.x - a * Math.PI * 2 / 10;
+  } }));
+  TXT.act(R, scr, 'fn', { name: 'display-count', fn: (t) => {
+    paintField(pressOf(t)); fieldTex.needsUpdate = true;
+    const f = Math.floor(t / 2.2), u = ease(Math.min(1, (t % 2.2) / 0.6));
+    fieldTex.offset.x = -0.03 * ((f + u) % 5);
+  } });
+  TXT.act(R, knob, 'fn', { name: 'reset-knob', fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x + 0.25 * Math.sin(t * 1.3); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 80 }); });
+    CH.seat(cx, { sel: '.tx-site', a: 0.6, fade: 80 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.32, fade: 150 });
+    CH.seat(cx, { sel: '.dek', a: 0.12, fade: 70 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.16, height: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

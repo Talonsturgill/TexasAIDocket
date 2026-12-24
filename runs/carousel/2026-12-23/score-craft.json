@@ -1,0 +1,80 @@
+{
+  "lens": "craft",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 6.8,
+      "why": "The deck is uneven, and the 7 descriptor allows only one frame leaning on a default. Here three do (4, 7 and 6). Strong frames: frame 1 (cover), where the white cast microscope bleeds right and bottom, its knurled objectives and stage clip are modelled, the phone screen is the brightest thing on the frame and a second phone with a cast shadow carries the count of 2. Frame 3, a domed cell relief with real height, raised boxes, cast shadows and gold only on the large cells. It reads at 432 px, though the top third is grid-even. Frame 5, a person against a ream stack about 1.5 times her height on a lit floor, is true scale and checkable. Weak frames: frame 4 has a box-built microscope (slab arm, block head), a cartoon hand on a stopwatch-like counter and a near-black navy hole across the lower middle. Its headline sits over the monitor stand and bench edge, and machine QA flags two drawn rules crossing the glyph band that it could not measure. Frame 7 has two objects hovering like UI cards in a streaked violet void with no surface. Every box in the loupe is correct, so 'some cells wrong' is not drawn. Frame 6 has the 11 rack in front of the 34 rack hiding its left third, slides reading as white card tabs, and the tray floating on a speckled electric-blue field. Frame 5 has kit hair breaking into jagged black shards at the nape. Frame 9 (7.8) has a soft pink bloom and a shaft that does not read as a window. Frame 8 is legible but mostly soft focus. Grey-middle values are excellent on the probes (grey_mid 0.000 to 0.005, vivid 0.73 to 0.90)."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "Bespoke deck. The spine holds on the contact sheet. One serif headline face, mono kicker and counter, cite line bottom left and site line bottom right on all nine. The cobalt to violet explainer palette holds, and gold means only the intermediate-to-large lymphocyte (frames 1, 3, 4 and 7, as the storyboard declares). The glass slide motif runs through 1, 2, 3, 6, 7, 8 and 9 and the scale ladder zooms in then out. Two frames sit slightly outside: frame 5's pastel sky-to-peach gradient, and frame 9's hot magenta floor, which jumps from frame 8's cool violet."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.8,
+      "why": "Every slide numeral is in figures.json and traces to a claim: 2 (c11), 25,761 and 680 (c10), 38 = 25761/680 half up, 11 and 34 (c11), 89.33 and 86.02 (c13). Frame 7 says plainly that the abstract gives no test set size, and no 45 is printed. Frame 8 correctly avoids 'lead' author and a county. Two phrasings are looser than the source. The caption's 'Perfect on one kind of lymphoma' rests on c2 and c14, while the abstract's own word is 'near-perfect'. 'Misread some cells' stands for 'misclassified'. Neither changes what a reader believes. Frame 5's 'one sheet stands for one annotated cell' is stylized (far fewer than 25,761 sheets are visible), but the stack height reads plausibly at paper thickness against the person."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.3,
+      "why": "What, who and where are named: Texas A&M veterinary researchers, Dr. Candice Chu of Veterinary Pathobiology, College Station, Veterinary Pathology. The limit (frames 6 and 8) and the next step (frame 9, multi-institution testing) are concrete. The stake for a Texan is only implied. No dog owner or vet action is named, and no timeline is given, so a reader learns a result rather than what to do."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover hook 'Dog lymphoma, read from a phone photo.' earns the swipe, and frame 2 pays with the sample. Frame 7 'Every sample right. Some cells wrong.' is a real turn, followed by the limit on 8 and the close on 9. Frame 4 (by hand) could move or be cut without loss, and frame 9's close lands softly."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.3,
+      "why": "Clean and honest, with no boosterism. Lines like 'Every sample right. Some cells wrong.' and the caption's closing question are good. Several deks read as abstract paraphrase ('Cytologic interpretation confirmed each diagnosis.', 'prospective validation built into the clinical workflow'), and the Texas specificity stops at College Station."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.8,
+      "why": "Microscopy at macro, cell relief, person-scale stack and cabinet diverge from December 15th to 17th (truck cab, camera-head tray, parking lot and plate stacks), per the storyboard. The cobalt-violet explainer studio and pill labels are the familiar LOOK V2 move."
+    }
+  ],
+  "weighted_score": 7.444,
+  "hard_fails": [],
+  "ship": true,
+  "notes": "Art preflight is at revise because frame 9 is bound to a slide critic at 7.8 against the 8.0 bar. That is a process gate (panel_ready), and none of the rubric's hard fails covers it. Frame 9 is finished, rendered and passes machine QA (0 fails, 13 warns), so it is not a hard fail. Its hashes match slide_critics.json. Topic repeat inside 30 days was not independently checked against the ledger. This is the round cap, so the deck ships under the ladder at whatever the panel median is.",
+  "one_sentence_fix": "Rebuild frame 4 as the storyboard asked: swap the box-built microscope for frame 1's detailed cast model, put a large chrome tally counter under the pathologist's thumb in the foreground, and rake a warm window light across the bench so the headline sits on lit wall instead of over the monitor stand and the near-black hole.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "Box-built microscope (slab arm, block head), a cartoon hand on a small stopwatch-like counter, a near-black navy hole across the lower middle, and a headline laid over the monitor stand and bench edge.",
+      "fix": "Reuse frame 1's cast microscope cropped to stage and focus knob, put a twice-size chrome tally counter under the thumb in the foreground, and add a warm window key raking left to right so the bench reads lavender laminate. Move the monitor up and right so the type sits on clean wall."
+    },
+    {
+      "slide": 7,
+      "problem": "The slide tray and micrometer float like UI cards in a streaked violet void with no surface or contact, and every box in the loupe is correct, so 'some cells wrong' is not shown.",
+      "fix": "Seat both objects on one lit satin stage or bench with contact shadows running to a soft horizon. In the loupe, leave one large violet cell unboxed and put one gold box on empty glass, with the correct boxes thinned."
+    },
+    {
+      "slide": 6,
+      "problem": "The 11 rack sits in front of the 34 rack and hides its left third, so the two counts blur into one comb at 432 px. The slides read as white tabs, and the tray floats on a speckled electric-blue field.",
+      "fix": "Split the two racks with a clear gap, both starting at the same left end, and turn the camera more side-on. Give the slides clear glass bodies with a visible violet smear, and set the tray on a lit bench with a violet contact shadow instead of the noise field."
+    },
+    {
+      "slide": 5,
+      "problem": "The kit woman's hair breaks into jagged black shards at the nape, and she is lit flat white, unlike the stack.",
+      "fix": "Swap to a tied or short hairstyle that does not clip, and light her shirt with the same warm raking key as the stack so she shares its shadow side."
+    },
+    {
+      "slide": 9,
+      "problem": "The warm shaft reads as a pink bloom rather than a window, and the empty box does not read as coming from another lab.",
+      "fix": "Cast one hard-edged warm-white parallelogram from upper left across both boxes, and make the empty box a different maker's shell (teal resin, a different hinge) set apart on the bench."
+    }
+  ]
+}

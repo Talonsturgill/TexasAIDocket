@@ -1,0 +1,80 @@
+{
+  "lens": "craft",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.0,
+      "why": "Bespoke LOOK V2 deck, read frame by frame at full size and on the contact sheet. Strong frames: 1 (white microscope fills the right half and bleeds off two edges, lit phone screen is the focal, second phone lying on the bench has a real cast shadow, so the 2 phones are physical), 3 (I counted 11 gold-boxed and 27 violet-boxed lymphocytes, 38 total, which matches figures.cells_per_image. Domed nuclei with chromatin and biconcave red cells hold at 432 px) and 8 (cabinet bank in depth of field with one open drawer). Weak frames pull it down. Frame 4 has the box-built microscope (slab arm, square head), a near-black navy hole across the lower middle, a tally counter too small to read as one, and the headline set across the monitor stand and bench edge. machine_qa also flags two rules crossing that headline's glyph band that it could not measure. Frame 6 has the 11-slide row in front of the 34-slide row, hiding its left third, so at feed size the two lengths read as one comb. The slides are white cards and the tray floats on a speckled electric-blue field with no surface. In frame 7 the stage block and micrometer hover in a streaked violet void like UI cards, the loupe shows every box on a cell so 'some cells wrong' is not visible, and the two filled tracks carry no pill saying which is which. Frame 5 shows scale honestly (the stack is about 1.5 times the person, which fits about 2.6 m of sheets), but the kit woman's hair breaks into jagged shards at the nape and she is lit flat white. Frame 9's white window plank cuts the middle and its slides read as white tabs. Frame 2's lower half is a navy wash the type sits on (machine_qa: bottom third at 58% craft density). Frame 3's hard band edge reads like a plate under the type. Per frame I score about 8, 7.5, 8, 6, 7, 6.5, 6.5, 7.5, 7. That fits the 7 descriptor less one: more than one frame leans on a primitive model or a dead zone."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "Read as a bespoke deck. The spine holds on all nine: cobalt to violet palette with violet and navy shadows, the same display serif headline, mono kicker, counter top right, claim ids bottom left, texasaidocket.com bottom right. Dusk gold means the larger lymphocyte on every frame that uses it (1 phone screens, 3 boxes, 4 monitor ring, 7 loupe boxes). The glass slide recurs as the unit object on frames 1, 2, 3 (as its field), 6, 7, 8 and 9. The camera move bench to slide to cell and back out to cabinet and bench runs in order. Two things sit slightly outside. Frame 5's pale peach sky sweep is the one non-lab world. Frame 9's peach window glass sits close to the accent hue with no accent meaning."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.5,
+      "why": "Every slide numeral traces to figures.json: 2 (smartphones, c11), 38 (cells_per_image, a computed half-up average of c10, and the dek says 'averaged'), 25,761 and 680 (c10), 11 and 34 (c11), 89.33 and 86.02 (c13). No 45 is printed and frame 9 draws only the 34-slide box. Frame 3 says 'drawn to illustrate'. Frame 7 states that the abstract gives no test-set size. Frame 8 names Chu by department, not as lead author, which follows the rejected list. One phrasing is looser than its source: caption line 1 says 'Perfect', while c14's abstract calls the aspirate-level result 'near-perfect' (it also says all test aspirates were correct). The caption's 'misread some cells' is also softer than 'misclassified'. Sources are the university story and the PubMed abstract. The paper itself was not opened."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "What (an AI called lymphoma vs non-lymphoma from phone microscope photos), who (Texas A&M veterinary researchers, Dr. Candice Chu, Veterinary Pathobiology), where (College Station, frames 1 and 8) and what comes next (multi-institution and broader-disease testing, prospective validation, frame 9) are all named. The stake for a Texan dog owner or vet stays general. Nothing says whether a clinic can use it, when, or how to follow it, and there is no date or venue for what comes next."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover earns the swipe with the phone on the eyepiece. Frame 3 pays off what the AI sees, and frame 7's 'Every sample right. Some cells wrong.' is a real turn into frame 8's limit and frame 9's next step. Frames 4 (hand count) and 5 (25,761 annotations) both carry the count idea, and frame 2 could move or merge without loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "Clean and on register, honest about limits without doom ('Not every form of lymphoma.'). Headlines are tight. The deks lean on the press release ('Cytologic interpretation confirmed each diagnosis' on frame 2, 'prospective validation built into the clinical workflow' on frame 9). Beyond Texas A&M and College Station there is little Texas specificity."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "Microscopy at scales from cell to cabinet is a fresh world against Dec 15 (truck cab), Dec 16 (camera heads on a tray) and Dec 17 (aerial lot and plate stacks). One familiar move remains: frame 5's kit person beside a measured tower on a studio sweep is a standing kit device, and frames 6 and 9 repeat the tray-of-items count."
+    }
+  ],
+  "weighted_score": 7.45,
+  "hard_fails": [],
+  "ship": false,
+  "ship_note": "No hard fail found. This is a threshold dissent: 7.45 is under the round 1 rung of 8.0. The art preflight sits at revise on frame 9 (critic 7.5 against 8.0). That is not one of the rubric's hard fails: the frame is finished, and machine_qa has 0 fails and 13 warns. Topic-repeat ledger not independently re-checked by this lens.",
+  "one_sentence_fix": "Ground frames 4, 6 and 7 on one lit lab-bench surface with real contact shadows (frame 4 swaps in frame 1's detailed microscope and lights the navy hole, frame 6 separates the 11 and 34 rows on two rails from one start line, frame 7 sets stage and micrometer on that bench and shows one unboxed large cell plus one box on empty glass in the loupe), because those three frames sit at 6 to 6.5 and carry the deck's comparison and its turn.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "Box-built microscope (slab arm, square head) beside a toy-like hand. A near-black navy hole fills the lower middle. The tally counter is too small to read, and the headline sits across the monitor stand and bench edge, where machine_qa flags two rules in its glyph band.",
+      "fix": "Replace the microscope with frame 1's detailed model cropped to stage and focus knob. Put a warm window key raking across a lavender bench so the lower middle is lit. Enlarge the chrome tally counter under the thumb to about twice its size, and move the monitor up and right so the headline sits on clean wall."
+    },
+    {
+      "slide": 7,
+      "problem": "Stage block and micrometer float in a streaked violet void with no surface, like UI cards. The loupe boxes every cell correctly, so the headline's 'Some cells wrong' has no picture. The two filled tracks are unlabelled.",
+      "fix": "Set both objects on one satin aluminium stage or lit bench with contact shadows. In the loupe, leave one large violet cell plainly unboxed and put one gold box on empty glass, at full stroke, with the correct boxes thinned. Add accent pills to the two tracks."
+    },
+    {
+      "slide": 6,
+      "problem": "The 11-slide row stands in front of the 34-slide row and hides its left third, so the two lengths read as one comb at 432 px. The slides read as white cards, and the tray floats on a speckled blue field with no surface.",
+      "fix": "Put the 11 and 34 on two separate rails with a clear gap, both starting at the same left end, and turn the camera more side-on. Make each slide clear glass with a frosted cap and a visible smear. Seat the tray on a lit bench laminate with a violet contact shadow, and drop the speckle."
+    },
+    {
+      "slide": 5,
+      "problem": "The kit woman's hair breaks into jagged black shards at the nape, a render artifact, and she is lit flat white against the stack's warm key. The right half is empty sky behind a wash blob.",
+      "fix": "Swap to a tied or short hairstyle and light her with the stack's raking key, so she shares its shadow side. Lay a real glass slide flat on the summit with one specular streak so the eye climbs the tower."
+    },
+    {
+      "slide": 9,
+      "problem": "A white window-jamb plank cuts the middle of the frame, and the 34 slides read as white tabs rather than glass.",
+      "fix": "Crop the jamb out and let the warm shaft fall from the full box across to the empty one. Give the slides clear glass bodies with edge highlights and short frosted caps, and turn the box 15 degrees toward camera."
+    }
+  ]
+}

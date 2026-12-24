@@ -10,7 +10,7 @@ Staff of the Public Utility Commission of Texas asked for comments on November 5
 - Comment closes: 2026-12-14
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59999&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -27,6 +27,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-08 · The staff proposal for one standard large load contract is still open in Project No. 59999, and comments and hearing requests are still due December 14th, 2026.
 - 2026-12-09 · The staff proposal for one standard large load interconnection contract still reads as filed in Project No. 59999.
 - 2026-12-15 · The December 14th, 2026 deadline for comments and hearing requests has passed. The filing list in Project No. 59999 now carries comments from developers, power companies and members of the public, and the commission has not yet acted on the staff proposal.
+- 2026-12-23 · The staff's standard large load contract still awaits a commission decision in Project No. 59999. The comment and hearing request deadline of December 14th has passed.
 
 ## Evidence
 
@@ -46,7 +47,7 @@ Source (journalism): https://www.troutman.com/insights/puct-staff-proposes-a-sta
 
 ### Interested parties have until December 14th, 2026 to comment or request a public hearing.
 
-> Interested parties have until December 14, 2026, to submit comments on the proposed SLLIA or request a public hearing.
+> Interested parties have until December 14, 2026, to submit comments or request a public hearing on the Standard Large Load Interconnection Agreement (SLLIA) that Public Utility Commission of Texas (PUCT) Staff proposed in Project No. 59999.
 
 Source (journalism): https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/
 

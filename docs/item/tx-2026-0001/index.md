@@ -1,16 +1,15 @@
-# PUCT Project 58000, rulemaking to update ERCOT transmission cost recovery, comment deadline reached
+# PUCT Project 58000 adopts new ERCOT transmission cost recovery rules, effective January 6th, 2027
 
-The Public Utility Commission of Texas is amending its wholesale and investor owned utility retail transmission cost recovery rules for the ERCOT region. The commission published a proposal for publication amending Section 25.192 and Section 25.193 and adding a new Section 25.252, and set a comment deadline of August 11th, 2026. Utilities and data center developers filed comments on the deadline date. So did consumer advocates and ERCOT itself. Oncor filed an analysis of the residential rate impacts on November 19th, and commission staff filed a memo with proposed redline rule language on November 24th. The Office of Public Utility Counsel answered both with supplemental comments on December 1st. On December 10th staff filed a recommended order adopting the amended Sections 25.192 and 25.193 and the new Section 25.252, placed as item 19 for an open meeting. The project index now stands at 84 filings. Commissioners decide at that open meeting whether to adopt the rule.
+The Public Utility Commission of Texas is amending its wholesale and investor owned utility retail transmission cost recovery rules for the ERCOT region. The commission published a proposal for publication amending Section 25.192 and Section 25.193 and adding a new Section 25.252, and set a comment deadline of August 11th, 2026. Utilities and data center developers filed comments on the deadline date. So did consumer advocates and ERCOT itself. Oncor filed an analysis of the residential rate impacts on November 19th, and commission staff filed a memo with proposed redline rule language on November 24th. The Office of Public Utility Counsel answered both with supplemental comments on December 1st. On December 10th staff filed a recommended order adopting the amended Sections 25.192 and 25.193 and the new Section 25.252, placed as item 19 for an open meeting. The project index now counts 91 filings. On December 17th, 2026 the commission filed its order adopting the amendments and the new section. The adopted rule replaces the four coincident peak method with a twelve coincident peak method for assigning transmission costs. The Texas Register acknowledgement gives it an effective date of January 6th, 2027.
 
 - Topic: power-and-the-grid
 - Decided by: Public Utility Commission of Texas (state-agency)
 - Where: Statewide
-- Status: pending
-- Public access: Comment window open
-- Comment closes: 2026-08-11
+- Status: decided
+- Public access: Closed
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-15
+- Last checked: 2026-12-23
 
 ## Dates
 
@@ -18,6 +17,8 @@ The Public Utility Commission of Texas is amending its wholesale and investor ow
 - 2026-07-09 · comment opens: Proposal for publication filed and acknowledged by the Texas Register
 - 2026-08-11 · comment closes: Comment deadline stated in the Texas Register acknowledgement
 - 2026-12-10 · filed: Staff recommendation of an order adopting the rule filed as open meeting item 19
+- 2026-12-17 · decided: Commission filed its order adopting amended §25.192 and §25.193 and new §25.252
+- 2027-01-06 · effective: Effective date stated in the Texas Register acknowledgement
 
 ## How this decision moved
 
@@ -63,7 +64,8 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · A Texas Energy Buyers Alliance reply filed December 2nd is now the latest entry in Project 58000. The rulemaking is still open with no adopted rule shown in its filings.
 - 2026-12-08 · The comment window closed on August 11th.
 - 2026-12-11 · Staff filed a recommended order adopting the rule on December 10th, set as item 19 for an open meeting. No adopted rule appears on the index yet.
-- 2026-12-15 · The filing index for Project No. 58000 has grown since it was last read and now counts 84 filings. The transmission cost rule is still awaiting the commission's vote.
+- 2026-12-15 · The filing index for Project No. 58000 had grown since it was last read. The transmission cost rule was still awaiting the commission's vote.
+- 2026-12-23 · The commission adopted the rule. Its order, filed December 17th, swaps the four peak method for a twelve peak method, and the Texas Register lists the rule as effective January 6th, 2027.
 
 ## Evidence
 
@@ -75,9 +77,9 @@ Every fact above rests on one of these. The words are the source's own.
 
 Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-### The filing index records the number of filings in the project.
+### The project's filing index counts 91 filings.
 
-> 84 filing(s).
+> 91 filing(s).
 
 Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
@@ -144,6 +146,24 @@ Source (primary_official): https://interchange.puc.texas.gov/search/filings/?Uti
 ### Commission staff filed a recommended order adopting the amended rules and the new section on December 10th, 2026, as item 19 for an open meeting.
 
 > OM Item No. 19 - (Staff Recommendation) Order Adopting Amended §25.192, Amended §25.193, and New §25.252
+
+Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
+
+### The commission filed its order adopting the amended and new rules on December 17th, 2026.
+
+> ORDER ADOPTING AMENDMENTS TO 16 TAC §25.192 AND §25.193; AND NEW §25.252
+
+Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
+
+### The adopted rule replaces the summer four coincident peak method with a twelve coincident peak method for assigning transmission costs.
+
+> replaces the four coincident peak (4CP) methodology with a 12 coincidentpeak (12CP) methodology for assigning transmission costs
+
+Source (primary_official): https://interchange.puc.texas.gov/Documents/58000_89_1711275.PDF
+
+### The Texas Register acknowledgement filed the same day gives the rule an effective date of January 6th, 2027.
+
+> Texas Register Acknowledgement of Receipt - Effective 01.06.2027
 
 Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 

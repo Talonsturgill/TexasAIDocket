@@ -1,0 +1,80 @@
+{
+  "lens": "integrity",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.0,
+      "why": "Vivid and lit throughout, and every frame passes the v2 value read: preflight measures grey_mid 0.005, 0.001 and 0.0 on frames 1, 3 and 9. Frame 1 (microscope with a clipped phone, a second phone on the bench casting a shadow) and frame 3 (domed cells in raised boxes, gold on the large cells) are strong. Weak frames still charge the score. Frame 4: box-built microscope, a near-black navy hole lower middle, the headline laid over the monitor and bench hardware, and a tally counter too small to read (critic 6.4, rework). Frame 6: the 11 row sits in front of the 34 row and hides its start, and the tray floats on a speckled electric-blue field with no surface (6.9). Frame 7: the stage slide and the micrometer hover as UI cards in a streaked violet void, and 'some cells wrong' can't be seen in the loupe (7.3). Frame 5: kit woman lit flat with jagged hair at the nape (7.1). Frame 9: the close is still under the 8.0 slide bar at 7.8 after ten critic rounds, and the empty box reads as a lighter twin rather than another lab's box. Several frames lean on a void or a primitive, so this sits at 7, not 8."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "This is a bespoke deck, so the spine is what counts, and it holds. One cobalt-to-violet explainer palette runs through all nine. The serif headline, the mono kicker, the counter, the cite line and the site line sit in the same places. Gold means only the intermediate-to-large lymphocyte: the gold boxes on 1, 3 and 7 and the gold ring on the monitor in 4. The glass slide recurs as the motif on 1, 2, 3, 6, 7, 8 and 9. The story runs bench to slide to cell to counts to limit. Frame 5's peach-to-pink sky is the one frame outside the palette."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.0,
+      "why": "Every numeral traces. 2, 11 and 34 come from c11, 25,761 and 680 from c10, 89.33 and 86.02 from c13. 38 is computed as figures.cells_per_image (25761/680 rounded half up). The caption's 34 traces to c11, and no 45 appears anywhere, as c11's note requires. Sources are primary: the TAMU story and the PubMed abstract. Three phrasings run looser than their sources. (1) Frame 3 says 'The training photos averaged 38 annotated cells each' and frame 5's kicker is 'The training count'. c10 says only that 25,761 cells were annotated across 680 images. It never says all of them were training data, and the cell-level test metrics in c13 imply some annotated images were test images. That is an inference past the source, and it changes what a reader believes the 25,761 was. (2) The caption opens 'Perfect on one kind of lymphoma' and closes 'that perfect score'. The authors' own word in c14 is 'near-perfect performance'. All aspirates correct is supported, but the deck drops the authors' hedge in the hook. (3) Frame 9's headline 'Next, samples from other institutions' reads as a planned next step. c7 says only that the tool 'would need' that testing before clinical use. None of these is an unsupported figure or an unfetched source."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "What happened, who and where are clear: Texas A&M veterinary researchers in College Station (frames 1 and 8, c1 and c9), a model trained on smartphone microscope photos, all test samples right, cells imperfect. The limit is named concretely: one lymphoma type (frame 6) and Chu's quote (frame 8). The stake for a Texan stays general. Nothing says what this means for a dog owner or a vet clinic, or when a vet might see it, and there is no decision or deadline because this is a research result. Frame 9 names what has to happen next but not who will do it."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover earns the swipe ('Dog lymphoma, read from a phone photo.' over a phone on a microscope). Frame 2 pays with the sample. The turn sits at 7 ('Every sample right. Some cells wrong.') and runs into 8 ('Not every form of lymphoma.'), and the close lands on outside validation. Frame 5 (25,761 annotated cells as a paper tower) could be cut without loss to the argument. Frames 4 and 5 both make the 'how many cells' point."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "Clean, honest about the limits and not boosterish: 'The abstract gives no size for the test set' is printed on frame 7 and in the caption. The register is academic, though ('Cytologic interpretation confirmed each diagnosis', 'prospective validation built into the clinical workflow'). The only regional detail is College Station. No line reads as a Texan talking to Texas dog owners. House rules hold: no colons, dashes or banned words seen, and 'doesn't' is used."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "Microscopy macro glass and stained cells, a fresh subject and technique against December 17th (aerial parking lot and plate stacks), the 16th (camera heads on a tray) and the 15th (truck cab), per art_preflight distinct_from_recent. One familiar move: explainer is a recent tone in the last six (win, watch, wonder, explainer, watch, wonder), and the kit person beside a tall count on frame 5 is a recurring device."
+    }
+  ],
+  "weighted_score": 7.27,
+  "hard_fails": [],
+  "ship": true,
+  "known_state_assessment": "The art preflight is at revise because frame 9's critic is at 7.8 against the 8.0 slide bar (needs_review [9]), and panel_ready is red on that one line. That is a craft shortfall on a finished, rendered frame. It is not a rubric hard fail: no placeholder, unfinished frame, machine QA fail (machine_qa fails 0, verdict WARN) or untraced numeral. Not verified by this judge: the 30 day topic window ledger. No ledger was opened, and the claims cite a university story dated December 23rd.",
+  "one_sentence_fix": "Stop calling the 680 images and 25,761 cells 'training' on frames 3 and 5 (the abstract says only 'annotated', and the test metrics imply some were test images), keep the authors' 'near-perfect' hedge in the caption hook, and rebuild frame 4 with frame 1's detailed microscope and a lit bench under the type.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "Box-built microscope, a near-black navy hole lower middle, the headline laid over the monitor stand and bench hardware, and a tally counter too small to read at 432 px (critic 6.4).",
+      "fix": "Swap in frame 1's detailed microscope cropped to the stage edge and one focus knob, rake a warm window shaft from the left across a lavender bench, and move the monitor up and right so the type sits on clean wall and lit bench."
+    },
+    {
+      "slide": 6,
+      "problem": "The 11 row sits in front of the 34 row and hides its start, so the two lengths can't be compared, and the tray floats on a speckled electric-blue field with no surface.",
+      "fix": "Split the counts onto two separated rails that start at one left line, turn the camera more side-on, and set the tray on a lit bench laminate with a violet contact shadow."
+    },
+    {
+      "slide": 7,
+      "problem": "The stage slide and the micrometer hover as UI cards in a streaked violet void, and the miss ('some cells wrong') isn't visible in the loupe.",
+      "fix": "Seat both objects on one satin aluminium stage with contact shadows, and leave one large cell plainly unboxed in the loupe centre with one gold box on empty glass."
+    },
+    {
+      "slide": 5,
+      "problem": "The kit woman is lit flat white, with jagged hair shards at the nape, so she reads as a mannequin beside the tower.",
+      "fix": "Give her a tied hairstyle and the tower's warm raking key so she shares its shadow side, and lay a glass slide with a specular streak on the top sheet."
+    },
+    {
+      "slide": 9,
+      "problem": "The close is still at 7.8, under the slide bar. The empty box reads as a paler twin of the full one, not another institution's, and the pink bloom at lower right muddies the site line corner.",
+      "fix": "Make the empty box a different maker's (teal resin, different hinge and slot pitch) set apart on the bench, and cast one hard-edged warm window parallelogram across both boxes."
+    }
+  ]
+}

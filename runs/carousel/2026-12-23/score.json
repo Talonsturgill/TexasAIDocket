@@ -1,0 +1,191 @@
+{
+ "weighted_score": 7.35,
+ "judges": [
+  7.27,
+  7.444,
+  7.13
+ ],
+ "spread": 0.314,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.0,
+   "weight": 0.22,
+   "judges": [
+    7.0,
+    6.8,
+    7.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    7.0,
+    7.8,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.3,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.3,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.8,
+   "weight": 0.1,
+   "judges": [
+    8.0,
+    7.8,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Box-built microscope, a near-black navy hole lower middle, the headline laid over the monitor stand and bench hardware, and a tally counter too small to read at 432 px (critic 6.4).",
+     "fix": "Swap in frame 1's detailed microscope cropped to the stage edge and one focus knob, rake a warm window shaft from the left across a lavender bench, and move the monitor up and right so the type sits on clean wall and lit bench."
+    },
+    {
+     "judge": 2,
+     "problem": "Box-built microscope (slab arm, block head), a cartoon hand on a small stopwatch-like counter, a near-black navy hole across the lower middle, and a headline laid over the monitor stand and bench edge.",
+     "fix": "Reuse frame 1's cast microscope cropped to stage and focus knob, put a twice-size chrome tally counter under the thumb in the foreground, and add a warm window key raking left to right so the bench reads lavender laminate. Move the monitor up and right so the type sits on clean wall."
+    },
+    {
+     "judge": 3,
+     "problem": "Box-built microscope chassis, a rubbery mannequin hand on an undersized tally counter, the headline laid across the monitor stand and bench edge (machine_qa rule-crossing warn), and a near-black navy hole in the lower middle.",
+     "fix": "Swap in frame 1's detailed microscope cropped to stage and focus knob, double the chrome tally counter in the palm with the thumb pressing it, and move the monitor up and right so the headline sits on a clean lit wall with a warm shaft lighting the near bench."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The 11 row sits in front of the 34 row and hides its start, so the two lengths can't be compared, and the tray floats on a speckled electric-blue field with no surface.",
+     "fix": "Split the counts onto two separated rails that start at one left line, turn the camera more side-on, and set the tray on a lit bench laminate with a violet contact shadow."
+    },
+    {
+     "judge": 2,
+     "problem": "The 11 rack sits in front of the 34 rack and hides its left third, so the two counts blur into one comb at 432 px. The slides read as white tabs, and the tray floats on a speckled electric-blue field.",
+     "fix": "Split the two racks with a clear gap, both starting at the same left end, and turn the camera more side-on. Give the slides clear glass bodies with a visible violet smear, and set the tray on a lit bench with a violet contact shadow instead of the noise field."
+    },
+    {
+     "judge": 3,
+     "problem": "The row of 11 sits in front of the row of 34 and hides its left third, so the two counts read as one comb, and the tray floats on a speckled blue field.",
+     "fix": "Split into two racks with a clear gap, both starting at one left line, turn the camera more side-on so 11 against 34 reads as two lengths, and seat the tray on a lit bench laminate."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The stage slide and the micrometer hover as UI cards in a streaked violet void, and the miss ('some cells wrong') isn't visible in the loupe.",
+     "fix": "Seat both objects on one satin aluminium stage with contact shadows, and leave one large cell plainly unboxed in the loupe centre with one gold box on empty glass."
+    },
+    {
+     "judge": 2,
+     "problem": "The slide tray and micrometer float like UI cards in a streaked violet void with no surface or contact, and every box in the loupe is correct, so 'some cells wrong' is not shown.",
+     "fix": "Seat both objects on one lit satin stage or bench with contact shadows running to a soft horizon. In the loupe, leave one large violet cell unboxed and put one gold box on empty glass, with the correct boxes thinned."
+    },
+    {
+     "judge": 3,
+     "problem": "The loupe tray and the micrometer float in a streaked violet void with no shared surface, and the two filled tracks carry no label, so at feed size the 'some cells wrong' half of the headline has no picture.",
+     "fix": "Set both objects on one lit satin stage with contact shadows, put accent pills on the two tracks naming the two measures, and leave one large cell plainly unboxed in the loupe as the visible miss."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The close is still at 7.8, under the slide bar. The empty box reads as a paler twin of the full one, not another institution's, and the pink bloom at lower right muddies the site line corner.",
+     "fix": "Make the empty box a different maker's (teal resin, different hinge and slot pitch) set apart on the bench, and cast one hard-edged warm window parallelogram across both boxes."
+    },
+    {
+     "judge": 2,
+     "problem": "The warm shaft reads as a pink bloom rather than a window, and the empty box does not read as coming from another lab.",
+     "fix": "Cast one hard-edged warm-white parallelogram from upper left across both boxes, and make the empty box a different maker's shell (teal resin, a different hinge) set apart on the bench."
+    },
+    {
+     "judge": 3,
+     "problem": "The empty box is the same maker and shape as the full one, so 'other institutions' depends on the type alone. The pink bloom at lower right washes the corner.",
+     "fix": "Make the empty box a different maker's case (different shell colour, hinge and slot pitch) set apart on the bench, and cast one hard-edged warm window parallelogram across both boxes in place of the pink bloom."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The kit woman is lit flat white, with jagged hair shards at the nape, so she reads as a mannequin beside the tower.",
+     "fix": "Give her a tied hairstyle and the tower's warm raking key so she shares its shadow side, and lay a glass slide with a specular streak on the top sheet."
+    },
+    {
+     "judge": 2,
+     "problem": "The kit woman's hair breaks into jagged black shards at the nape, and she is lit flat white, unlike the stack.",
+     "fix": "Swap to a tied or short hairstyle that does not clip, and light her shirt with the same warm raking key as the stack so she shares its shadow side."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.35, 0.65 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.0 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

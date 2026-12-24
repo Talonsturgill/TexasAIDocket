@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 1 of 9, COVER: A PHONE AT THE MICROSCOPE (c1 c11 c12). LOOK V2 explainer. Round 2 rework.
+     A low, close three quarter from the front right in the explainer studio. The chassis microscope bleeds off the right and
+     bottom edges; its binocular block is swivelled toward the camera and a smartphone sits on a real eyepiece adapter (clamp
+     collar, plate, spring jaws) over the right eyepiece, its lit screen showing the stained field with the intermediate-to-large
+     lymphocytes boxed in dusk gold. The head, revolving nosepiece, objectives and slide holder are built here at close-up detail;
+     the slide is gripped on the stage and lit from below. The second phone lies screen up on the bench at lower left, so the
+     count of phones is FIG.smartphones, checked in code. Type: a column in the quiet blue wall, upper left. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:168px; width:460px; text-align:left">Dog lymphoma, read from a phone photo.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:430px; font-size:26px; line-height:1.38">Texas A&amp;M veterinary researchers trained an AI to help diagnose canine lymphoma. It learned from microscope photos taken with 2 smartphones.</p>
+<script>window.FIG = {"smartphones": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const VIEW = { az: 38, el: 25, dist: 0.72 };  /* the camera from the clamped phone's screen: front right, low, close */
+const PHONE_AT = [895, 450];            /* where the clamped phone's screen sits in the frame */
+const KEY = { az: -40, el: 40 };          /* front left, so the faces the camera sees take the key */
+const PHONE2 = [140, 930, 1.25];         /* screen x, y where phone two lies on the bench, and its yaw */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.smartphones) || FIG.smartphones < 1) throw new Error('FIG.smartphones must be a positive count');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "College Station, December 23rd", counter: "01 / 09", src: "c1 c11 c12", fit: { min: 62, max: 84, maxLines: 4 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.01, far: 30, fog: 0.002 });
+  TXT.frame(R, { fov: FOV, from: [0.4, 0.6, 0.8], look: [0, 0.3, 0] });
+
+  /* a short sweep, so the blue wall stands behind the type and the blue bench runs under the instrument */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 7, d: 3, h: 2.4, radius: 0.45, floor: 0x3d7fda, wall: 0x2a6fd0 }));
+  CH.KEY_SCALE = 0.74;
+  TXT.deckRig(R, CH.rigSpec(W, 1.0, 4096), Object.assign(CH.rigOpts([0, 0.2, 0], { distance: 5, shadowFar: 12, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+
+  /* ---- THE FIELD ON THE SCREENS: cells painted without boxes; the boxes go on their own glass so they can re-run ---- */
+  const SW = 540, SH = 1140;
+  const fields = {};
+  const fieldPaint = (key, seed, n, large) => (g, w, h) => { fields[key] = { cells: CH.cellField(g, w, h, { n, large, seed, boxes: false }), w }; };
+  const boxLayer = (key) => CH.canvasTex(THREE, SW, SH, (g, w, h) => {
+    const f = fields[key]; if (!f) throw new Error('no field painted for ' + key);
+    g.clearRect(0, 0, w, h); g.save(); g.beginPath(); g.arc(w / 2, h / 2, w * 0.48, 0, 7); g.clip(); g.translate(0, h / 2 - w / 2);
+    f.cells.forEach((c) => { const b = c.r * 1.35; g.lineWidth = c.large ? Math.max(11, c.r * 0.3) : Math.max(3, c.r * 0.07); g.strokeStyle = c.large ? CH.hex(CH.ACCENT) : 'rgba(91,42,140,0.5)'; g.strokeRect(c.x - b, c.y - b, b * 2, b * 2); });
+    g.restore();
+  });
+  const addBoxes = (phone, key, glow) => {
+    const tex = boxLayer(key);
+    const m = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: glow, transparent: true, depthWrite: false, roughness: 0.2 });
+    m.userData.txSurface = false;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.143), m); p.rotation.x = -Math.PI / 2; p.position.y = 0.0086; p.name = 'ai-boxes-' + key; phone.add(p);
+    return p;
+  };
+
+  /* ---- materials for the instrument's own detail ---- */
+  const enamel = K.mat('bs-cast-enamel-head', { color: 0xdcd8ea, roughness: 0.34, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.22 }, true);
+  enamel.userData.txSurface = 'paint';
+  const chromeK = K.mat('bs-chrome-k', { color: 0xe2e6f0, metalness: 0.62, roughness: 0.24 }, true);
+  const knurlChrome = K.mat('bs-knurl-chrome', { color: 0xb4bacb, metalness: 0.6, roughness: 0.36 }, true);
+  const anod = K.mat('bs-black-anodised', { color: 0x2a2c3a, roughness: 0.42, metalness: 0.35 });
+  const blackK = K.mat('bs-black-k', { color: 0x262836, roughness: 0.5, metalness: 0.2 });
+  const rubber = K.mat('bs-rubber-pad', { color: 0x1b1c24, roughness: 0.9 });
+  const ring = (parent, n, r, h, w, y, m, o) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), m);
+    b.position.set(Math.cos(a) * r + (o ? o[0] : 0), y, Math.sin(a) * r + (o ? o[2] : 0)); b.rotation.y = -a; b.castShadow = true; parent.add(b); } };
+
+  /* ---- THE MICROSCOPE, with phone one on its eyepiece ---- */
+  const scope = K.make('microscope', { phone: true, enamel: 0xdcd8ea, phoneOpts: { glow: 1.7, paint: fieldPaint('a', 31, 15, 6) } });
+  const phone1 = scope.userData.phone, screen1 = phone1.userData.screen, holder = phone1.parent;
+  screen1.material.userData.txSurface = false;
+
+  /* found before anything new is added: the two coarse focus knobs, the eyepiece tubes, the stage, the slide on it */
+  const knobs = [], tubesM = [];
+  scope.traverse((o) => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.radiusTop === 0.022) knobs.push(o);
+    if (o.isMesh && o.geometry.parameters && o.geometry.parameters.radiusTop === 0.012 && o.geometry.parameters.height === 0.07) tubesM.push(o); });
+  if (knobs.length !== 2) throw new Error('expected two coarse focus knobs, found ' + knobs.length);
+  if (tubesM.length !== 2) throw new Error('expected two eyepiece tubes, found ' + tubesM.length);
+  let stageMesh = null; scope.children.forEach((o) => { if (o.isMesh && Math.abs(o.position.y - 0.13) < 1e-6 && Math.abs(o.position.z - 0.03) < 1e-6) stageMesh = o; });
+  if (!stageMesh) throw new Error('no stage found on the microscope');
+  let stageSlide = null; scope.traverse((o) => { if (!stageSlide && o.isGroup && o.children.some((c) => c.name === 'bs-slide') && o.parent === scope) stageSlide = o; });
+  if (!stageSlide) throw new Error('no slide found on the stage');
+
+  /* the close crop shows the head, nosepiece, objectives, stage clips and the phone's seat at a size the study model does not
+     carry: those few parts are replaced here at the detail the frame needs; the base, arm, stage, tubes and knobs stay the model's */
+  const drop = [];
+  scope.children.forEach((o) => { const p = o.geometry && o.geometry.parameters;
+    if (o.isMesh && o.position.y > 0.19 && o.position.y < 0.27) drop.push(o);                         /* slab head, cone nosepiece, objectives */
+    else if (o.isMesh && p && p.radiusTop === 0.018 && p.height === 0.02) drop.push(o);                 /* the plain eyepiece puck */
+    else if (o.isMesh && p && p.width === 0.004 && p.depth === 0.045) drop.push(o); });                 /* the two flat clips */
+  if (drop.length < 8) throw new Error('expected to replace the head, nosepiece, objectives, puck and clips, found ' + drop.length);
+  drop.forEach((o) => scope.remove(o));
+
+  /* THE HEAD, a cast binocular head on the top of the arm: a rounded side profile with a raised prism housing behind the tubes */
+  { const sh = new THREE.Shape(); sh.moveTo(-0.168, 0.250); sh.lineTo(0.040, 0.250); sh.quadraticCurveTo(0.058, 0.252, 0.056, 0.268);
+    sh.quadraticCurveTo(0.052, 0.284, 0.030, 0.287); sh.lineTo(-0.052, 0.300); sh.quadraticCurveTo(-0.066, 0.304, -0.072, 0.335);
+    sh.quadraticCurveTo(-0.080, 0.374, -0.110, 0.376); sh.lineTo(-0.150, 0.372); sh.quadraticCurveTo(-0.172, 0.368, -0.174, 0.330); sh.lineTo(-0.168, 0.250);
+    const head = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.074, bevelEnabled: true, bevelThickness: 0.007, bevelSize: 0.006, bevelSegments: 5, curveSegments: 24 }), enamel);
+    head.rotation.y = -Math.PI / 2; head.position.x = 0.037; head.name = 'scope-head'; scope.add(head);
+    /* a chrome seam where the head turns on the arm, and its knurled lock screw */
+    const seam = TXT.roundedBox(0.092, 0.005, 0.226, 0.0024, anod); seam.position.set(0, 0.2495, -0.062); scope.add(seam);
+    const lock = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.012, 24), anod); lock.rotation.z = Math.PI / 2; lock.position.set(0.05, 0.268, -0.075); scope.add(lock);
+    const lockG = new THREE.Group(); lockG.rotation.z = Math.PI / 2; lockG.position.set(0.05, 0.268, -0.075); scope.add(lockG); ring(lockG, 20, 0.0077, 0.011, 0.0014, 0, knurlChrome);
+    /* the head's front face: a recessed anodised plate with a filter slider tab, where the eye drops from the phone to the turret */
+    const face = TXT.roundedBox(0.068, 0.024, 0.008, 0.0035, stageMesh.material); face.position.set(0, 0.2685, 0.0575); face.rotation.x = -0.18; scope.add(face);
+    const tab = TXT.roundedBox(0.012, 0.006, 0.01, 0.002, chromeK); tab.position.set(0.026, 0.2685, 0.0625); tab.rotation.x = -0.18; scope.add(tab);
+    /* the interpupillary bridge across the two tubes */
+    const tubes = tubesM[0].parent;
+    const bridge = TXT.roundedBox(0.074, 0.024, 0.032, 0.008, enamel); bridge.position.set(0, 0.006, 0); tubes.add(bridge);
+    const bridgeBand = TXT.roundedBox(0.076, 0.004, 0.034, 0.002, anod); bridgeBand.position.set(0, 0.016, 0); tubes.add(bridgeBand); }
+
+  /* THE NOSEPIECE, a revolving turret with a knurled skirt, and three stepped objectives, the working one over the aperture */
+  { const nose = new THREE.Group(); nose.position.set(0, 0.252, 0.022); scope.add(nose);
+    const turret = TXT.lathe([[0, -0.022], [0.022, -0.0215], [0.03, -0.017], [0.0345, -0.0125], [0.0345, -0.0065], [0.031, -0.003], [0.02, 0], [0, 0]], chromeK, { segments: 72 });
+    turret.castShadow = turret.receiveShadow = true; nose.add(turret);
+    ring(nose, 64, 0.0348, 0.0055, 0.0016, -0.0095, knurlChrome);
+    const bands = [0xd0443c, 0x3f8f5a, 0x3a64b8];
+    [[0, 0.013, 0.044], [2.1, 0.015, 0.034], [-2.1, 0.015, 0.038]].forEach(([ang, rad, L], i) => {
+      const o = new THREE.Group(); o.position.set(Math.sin(ang) * rad, -0.02, Math.cos(ang) * rad); o.rotation.set(-Math.cos(ang) * (i ? 0.24 : 0), 0, Math.sin(ang) * (i ? 0.24 : 0)); nose.add(o);
+      const pr = [[0, -L], [0.0042, -L], [0.0058, -0.965 * L], [0.0074, -0.93 * L], [0.0074, -0.72 * L], [0.0089, -0.70 * L], [0.0089, -0.58 * L], [0.0098, -0.56 * L], [0.0098, -0.006], [0.0084, -0.0045], [0.0084, 0], [0, 0]];
+      const body = TXT.lathe(pr, chromeK, { segments: 48 }); body.castShadow = body.receiveShadow = true; o.add(body);
+      ring(o, 30, 0.0091, 0.11 * L, 0.0013, -0.64 * L, knurlChrome);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.00995, 0.00995, 0.0028, 40), K.mat('bs-objective-band-' + i, { color: bands[i], roughness: 0.35, metalness: 0.1 })); band.position.y = -0.5 * L; o.add(band);
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.0034, 32), new THREE.MeshPhysicalMaterial({ color: 0x1d2a5a, roughness: 0.05, metalness: 0.2, clearcoat: 1, emissive: 0x6d5ad8, emissiveIntensity: i ? 0.05 : 0.35 }));
+      lens.material.userData.txSurface = false; lens.rotation.x = Math.PI / 2; lens.position.y = -L - 0.0002; o.add(lens);
+    }); }
+
+  /* THE STAGE: matte anodised, lit from below through its aperture, joined to the arm by a carrier block and a rack;
+     a mechanical slide holder (a fixed jaw and a curved spring arm) grips the slide and travels with it */
+  stageMesh.material = K.mat('bs-stage-anodised', { color: 0x3b3458, roughness: 0.55, metalness: 0.15 });
+  const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(0.016, 48), new THREE.MeshStandardMaterial({ color: 0xfff6e8, emissive: 0xfff1dc, emissiveIntensity: 2.2 }));
+  glowDisc.material.userData.txSurface = false; glowDisc.rotation.x = -Math.PI / 2; glowDisc.position.set(0, 0.1462, 0.035); scope.add(glowDisc);
+  { const carrier = TXT.roundedBox(0.058, 0.078, 0.062, 0.008, enamel); carrier.position.set(0, 0.095, -0.072); scope.add(carrier);
+    const rack = TXT.roundedBox(0.012, 0.09, 0.006, 0.002, chromeK); rack.position.set(0, 0.098, -0.1055); scope.add(rack);
+    for (let i = 0; i < 16; i++) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.0016, 0.002), knurlChrome); t.position.set(0, 0.058 + i * 0.005, -0.1022); scope.add(t); }
+    /* coaxial XY drive under the stage on the right, and its rod */
+    [[0.0095, 0.012, 0.112, anod], [0.0075, 0.012, 0.099, chromeK]].forEach(([r, h, y, m]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 32), m); c.position.set(0.062, y, 0.075); c.castShadow = true; scope.add(c);
+      const kg = new THREE.Group(); kg.position.set(0.062, y, 0.075); scope.add(kg); ring(kg, 24, r + 0.0002, h * 0.85, 0.0014, 0, m === anod ? knurlChrome : anod); });
+    const drive = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.034, 16), chromeK); drive.position.set(0.062, 0.123, 0.075); scope.add(drive);
+    /* the condenser's iris lever */
+    const lever = TXT.tube([[0.018, 0.118, 0.03], [0.03, 0.118, 0.045], [0.036, 0.117, 0.058]], 0.0013, chromeK, { segments: 20, radial: 10 }); scope.add(lever);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.003, 16, 12), anod); ball.position.set(0.036, 0.117, 0.058); scope.add(ball);
+    /* slide holder, in the slide's own frame (long axis x, top at y 0.001) */
+    const bar = TXT.roundedBox(0.112, 0.0045, 0.006, 0.0018, chromeK); bar.position.set(0.006, 0.0008, -0.0158); stageSlide.add(bar);
+    const jaw = TXT.roundedBox(0.006, 0.0045, 0.016, 0.0018, chromeK); jaw.position.set(-0.0408, 0.0008, -0.006); stageSlide.add(jaw);
+    const pivot = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0038, 0.0065, 24), anod); pivot.position.set(0.062, 0.0012, -0.0158); stageSlide.add(pivot);
+    const spring = TXT.tube([[0.062, 0.0018, -0.0158], [0.06, 0.0022, -0.003], [0.051, 0.0024, 0.006], [0.0395, 0.002, 0.003]], 0.0012, chromeK, { segments: 40, radial: 10 }); stageSlide.add(spring);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 16, 12), anod); tip.position.set(0.0395, 0.002, 0.003); stageSlide.add(tip);
+    stageSlide.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+
+  /* the cast arm's inset side panel in the stage's anodised violet, the lamp's field lens ring and the base's dimmer wheel */
+  { const ins = new THREE.Shape(); ins.moveTo(0.016, 0.03); ins.lineTo(0.05, 0.03); ins.quadraticCurveTo(0.063, 0.15, 0.05, 0.25); ins.lineTo(0.026, 0.25); ins.quadraticCurveTo(0.036, 0.14, 0.016, 0.03);
+    const panel = new THREE.Mesh(new THREE.ExtrudeGeometry(ins, { depth: 0.002, bevelEnabled: true, bevelThickness: 0.0012, bevelSize: 0.0015, bevelSegments: 3, curveSegments: 20 }), stageMesh.material);
+    panel.rotation.y = Math.PI / 2; panel.position.set(0.0312, 0.035, -0.09); scope.add(panel);
+    const lensRing = new THREE.Mesh(new THREE.TorusGeometry(0.0215, 0.0028, 12, 48), chromeK); lensRing.rotation.x = Math.PI / 2; lensRing.position.set(0, 0.0395, 0.03); scope.add(lensRing);
+    const dimG = new THREE.Group(); dimG.position.set(0.1, 0.019, 0.07); dimG.rotation.z = Math.PI / 2; scope.add(dimG);
+    const dim = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.01, 40), anod); dimG.add(dim); ring(dimG, 30, 0.0141, 0.009, 0.0016, 0, knurlChrome); }
+  /* knurled ridges on the coarse focus knobs and knurled chrome diopter rings on the eyepiece tubes */
+  const ridgeMat = K.mat('bs-knurl', { color: 0x2c2f3a, roughness: 0.5, metalness: 0.3 });
+  knobs.forEach((k) => { k.rotation.order = 'ZXY'; ring(k, 18, 0.0222, 0.0125, 0.003, 0, ridgeMat); });
+  tubesM.forEach((o) => { const rr = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.0135, 0.008, 32), chromeK); rr.position.y = 0.022; o.add(rr); ring(o, 24, 0.0137, 0.0075, 0.0016, 0.022, blackK); });
+
+  /* THE PHONE'S SEAT: a real eyepiece adapter. A clamp collar round the right eyepiece with a thumbscrew, an ocular cup, a
+     plate under the phone and two spring jaws gripping its long edges, the phone's camera square over the eyepiece */
+  { phone1.position.set(0.016, 0.0102, 0.054);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0182, 0.0182, 0.018, 40), anod); collar.position.y = -0.008; holder.add(collar);
+    const screwG = new THREE.Group(); screwG.position.set(0.024, -0.008, 0); screwG.rotation.z = Math.PI / 2; holder.add(screwG);
+    const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, 0.012, 12), chromeK); screwG.add(screw);
+    const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.005, 24), anod); thumb.position.y = 0.007; screwG.add(thumb); ring(screwG, 16, 0.0056, 0.0045, 0.0012, 0.007, knurlChrome);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.0135, 0.007, 32), anod); cup.position.y = 0.003; holder.add(cup);
+    const plate = TXT.roundedBox(0.052, 0.004, 0.112, 0.0018, anod); plate.position.set(0.016, 0.008, 0.052); holder.add(plate);
+    [-1, 1].forEach((s) => { const x = 0.016 + s * 0.0395;
+      const j = TXT.roundedBox(0.006, 0.016, 0.026, 0.0022, anod); j.position.set(x, 0.0135, 0.06); holder.add(j);
+      const lip = TXT.roundedBox(0.0055, 0.003, 0.026, 0.0012, rubber); lip.position.set(x - s * 0.0035, 0.0205, 0.06); holder.add(lip);
+      const arm = TXT.roundedBox(0.012, 0.003, 0.012, 0.001, chromeK); arm.position.set(0.016 + s * 0.031, 0.0065, 0.06); holder.add(arm); });
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, 0.092, 12), chromeK); rod.rotation.z = Math.PI / 2; rod.position.set(0.016, 0.0045, 0.06); holder.add(rod);
+    const tensG = new THREE.Group(); tensG.position.set(0.064, 0.0045, 0.06); tensG.rotation.z = Math.PI / 2; holder.add(tensG);
+    const tens = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.006, 24), anod); tens.position.y = 0.004; tensG.add(tens); ring(tensG, 18, 0.0066, 0.0055, 0.0013, 0.004, knurlChrome);
+    holder.traverse((o) => { if (o.isMesh && o.name !== 'bs-screen') { o.castShadow = true; o.receiveShadow = true; } }); }
+
+  const boxes1 = addBoxes(phone1, 'a', 0.55);
+  /* the camera app around the field: a shutter ring and a last-shot thumb, no text */
+  { const tex = CH.canvasTex(THREE, SW, SH, (g, w, h) => { g.clearRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(244,247,255,0.95)'; g.lineWidth = 10; g.beginPath(); g.arc(w / 2, h * 0.88, 52, 0, 7); g.stroke();
+      g.fillStyle = 'rgba(244,247,255,0.95)'; g.beginPath(); g.arc(w / 2, h * 0.88, 40, 0, 7); g.fill();
+      g.fillStyle = 'rgba(217,143,176,0.9)'; g.beginPath(); g.arc(w * 0.2, h * 0.88, 30, 0, 7); g.fill(); g.fillStyle = 'rgba(91,42,140,0.9)'; g.beginPath(); g.arc(w * 0.2 + 4, h * 0.88 - 3, 13, 0, 7); g.fill(); });
+    const m = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.8, transparent: true, depthWrite: false }); m.userData.txSurface = false;
+    const ui = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.143), m); ui.rotation.x = -Math.PI / 2; ui.position.y = 0.0085; ui.name = 'camera-ui'; phone1.add(ui); }
+
+  /* the binocular block swivels on the head, as a Siedentopf head does, so the eyepieces and the phone turn toward the camera */
+  { const piv = new THREE.Group(); piv.position.set(0, 0.296, -0.04); scope.add(piv); scope.updateMatrixWorld(true);
+    piv.attach(tubesM[0].parent); piv.attach(holder); piv.rotation.y = 0.5; }
+  /* the stage's surface pass stands its top a few millimetres proud, so the slide and the lit aperture are lifted to sit on it */
+  stageSlide.position.y += 0.004;
+  /* the study model's bright chrome mirrors the warm sky as gold, and gold means one thing on this deck: satin it */
+  scope.traverse((o) => { if (o.isMesh && o.material && o.material.metalness === 1) { o.material = chromeK; } });
+  /* the specimen glows where the condenser's light comes up through it */
+  stageSlide.traverse((o) => { if (o.name === 'bs-smear') { o.material.emissive = new THREE.Color(0xffffff); o.material.emissiveMap = o.material.map; o.material.emissiveIntensity = 0.7; o.material.needsUpdate = true; o.material.userData.txSurface = false; } });
+  TXT.add(R, scope); TXT.contact(R, scope);
+  scope.updateMatrixWorld(true);
+  const sp = new THREE.Vector3(); screen1.getWorldPosition(sp);
+  const az = VIEW.az * Math.PI / 180, el = VIEW.el * Math.PI / 180;
+  const CAM = [sp.x + Math.sin(az) * Math.cos(el) * VIEW.dist, sp.y + Math.sin(el) * VIEW.dist, sp.z + Math.cos(az) * Math.cos(el) * VIEW.dist];
+  CH.aim(THREE, R, TXT, CAM, [sp.x, sp.y, sp.z], PHONE_AT[0], PHONE_AT[1], FOV);
+
+  /* ---- PHONE TWO, lying screen up on the bench in front of the instrument ---- */
+  const phone2 = K.make('smartphone', { color: 0x5a4fb0, glow: 1.0, seed: 9, paint: fieldPaint('b', 57, 16, 6) });
+  const floorAt = (x, y) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(x / CH.W * 2 - 1, 1 - y / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); const k = -R.camera.position.y / v.y; return [R.camera.position.x + v.x * k, R.camera.position.z + v.z * k]; };
+  const p2 = floorAt(PHONE2[0], PHONE2[1]);
+  phone2.position.set(p2[0], 0, p2[1]); phone2.rotation.y = PHONE2[2]; TXT.add(R, phone2); TXT.contact(R, phone2);
+  phone2.userData.screen.material.userData.txSurface = false;
+  const boxes2 = addBoxes(phone2, 'b', 0.5);
+
+  /* the count of phones drawn is the figure */
+  let screens = 0; R.scene.traverse((o) => { if (o.name === 'bs-screen') screens++; });
+  if (screens !== FIG.smartphones) throw new Error('drew ' + screens + ' phones for FIG.smartphones ' + FIG.smartphones);
+
+  TXT.weather(R, { grime: 0.03, height: 0.05, mottle: 0.02, skip: [sweep] });
+
+  /* ---- THE ACTING: the AI's gold boxes re-run, the capture flash, the focus rocks, the slide travels ---- */
+  /* every motion is at rest at t = 0, so the still is the plate's first frame; each one starts at once and keeps going */
+  const ease = (t) => Math.min(1, t / 0.3);
+  const boxRun = (t, obj) => { const P = 2.4, u = (t % P) / P; obj.material.opacity = 1 - ease(t) * 0.85 * Math.pow(Math.sin(Math.PI * u), 2); };
+  TXT.act(R, boxes1, 'fn', { name: 'ai-boxes-rerun', fn: boxRun });
+  TXT.act(R, boxes2, 'fn', { name: 'ai-boxes-phone2', fn: (t, o) => boxRun(t * 1.1, o) });
+  /* the AI's scan: a bright band sweeps down the clamped phone's field, invisible at rest */
+  const scanTex = CH.canvasTex(THREE, 64, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,250,240,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const scanMat = new THREE.MeshStandardMaterial({ map: scanTex, emissive: 0xffffff, emissiveMap: scanTex, emissiveIntensity: 1.2, transparent: true, opacity: 0, depthWrite: false }); scanMat.userData.txSurface = false;
+  const scan = new THREE.Mesh(new THREE.PlaneGeometry(0.062, 0.016), scanMat); scan.rotation.x = -Math.PI / 2; scan.position.set(0, 0.0088, -0.033); scan.name = 'ai-scan'; phone1.add(scan);
+  TXT.act(R, scan, 'fn', { name: 'ai-scan', fn: (t, o, rest) => { const P = 2.4, u = (t % P) / P; o.position.z = rest.position.z + u * 0.066; o.material.opacity = ease(t) * Math.sin(Math.PI * u); } });
+  TXT.act(R, screen1, 'fn', { name: 'capture-flash', fn: (t, o, rest) => { const P = 2.4, u = ((t + 1.0) % P) / P, f = u < 0.08 ? Math.sin(Math.PI * u / 0.08) : 0; o.material.emissiveIntensity = rest.emissive * (1 + 0.9 * f * ease(t)); } });
+  TXT.act(R, phone2.userData.screen, 'fn', { name: 'phone2-breathe', fn: (t, o, rest) => { o.material.emissiveIntensity = rest.emissive * (1 - 0.45 * ease(t) * Math.pow(Math.sin(Math.PI * t / 1.9), 2)); } });
+  TXT.act(R, glowDisc, 'fn', { name: 'stage-lamp', fn: (t, o, rest) => { o.material.emissiveIntensity = rest.emissive * (1 + 0.8 * Math.pow(Math.sin(Math.PI * t / 1.7), 2)); } });
+  knobs.forEach((k, i) => TXT.act(R, k, 'swing', { name: 'coarse-focus-' + i, axis: 'y', amp: 1.6, period: 2.6 }));
+  TXT.act(R, stageSlide, 'fn', { name: 'stage-travel', fn: (t, o, rest) => { o.position.x = rest.position.x + 0.02 * Math.sin(2 * Math.PI * t / 3.2); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.62 : 0.45, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 150 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
