@@ -1764,6 +1764,19 @@ def paginate(words: list) -> list:
         if ends_sentence(w.text) or (re.search(r",$", w.text) and len(cur) >= 4):
             flush()
     flush()
+    # A sentence's last word alone on a page is folded back on to the page before it when the two still
+    # fit (December 24th, 2026): December 23rd's deck Reel put "form." on its own page, the voice ran
+    # "every form" with no break, so no rise in the level marked the word and its page came up a quarter
+    # second late (T1) for a flash of 0.7 s.
+    k = 1
+    while k < len(pages):
+        a, b = pages[k - 1], pages[k]
+        if len(b.words) == 1 and not ends_sentence(a.words[-1].text):
+            ws = a.words + b.words
+            if len(cap_lines([w.text for w in ws], f)) <= CAP_MAX_LINES:
+                pages[k - 1:k + 1] = [Page(ws, cap_lines([w.text for w in ws], f), ws[0].t0, ws[-1].t1)]
+                continue
+        k += 1
     for p in pages:
         fit_page(p)
     return pages
@@ -3052,7 +3065,18 @@ def selftest() -> int:
         check("a title such as \"Dr.\" never ends a caption page",
               not ends_sentence("Dr.") and ends_sentence("so.") and ends_sentence('"done."')
               and dp[0].words[0].text == "Dr." and len(dp[0].words) > 1)
-        jp = paginate(jw[:8]) + paginate(jw[8:])
+        # A sentence's last word never stands alone on a page when it fits on the page before it
+        # (December 24th, 2026: "form." came up a quarter second late on its own page).
+        fw = [Word(w, 58.82 + 0.3 * k, 59.1 + 0.3 * k) for k, w in enumerate(
+            "show the system can diagnose every form.".split())]
+        fp = paginate(fw)
+        check("a sentence's last word is folded back on to the page before it",
+              all(len(q.words) > 1 for q in fp) and fp[-1].words[-1].text == "form.")
+        # The cut as December 10th's CAP_MAX_WORDS split made it, "jobs." alone (paginate now folds it).
+        jp = [Page(ws, cap_lines([w.text for w in ws], cap_font()), ws[0].t0, ws[-1].t1)
+              for ws in (jw[:7], jw[7:8])] + paginate(jw[8:])
+        for q in jp:
+            fit_page(q)
         hold_pages(jp, 25.68)
         cut = [(" ".join(w.text for w in q.words), q.t1 - q.t0) for q in jp]
         cue = lambda q: {"text": "\n".join(" ".join(q.words[i].text for i in r) for r in q.lines),

@@ -512,8 +512,11 @@ class RestTests(unittest.TestCase):
         self.assertEqual(fields['privacyStatus'], 'public')
 
     def test_deck_reel_refused_elsewhere(self):
-        for platform in ('linkedin', 'tiktok'):
-            with self.assertRaises(ValueError): rest.build(manifest(platform, 'video', repo='TexasAIDocket'))
+        # Owner, December 24th, 2026: "we always want reels, not photos". TikTok and X take the deck
+        # Reel; LinkedIn keeps the released PDF.
+        with self.assertRaises(ValueError): rest.build(manifest('linkedin', 'video', repo='TexasAIDocket'))
+        _, fields, _, _ = rest.build(manifest('tiktok', 'video', repo='TexasAIDocket'))
+        self.assertEqual(fields['platform[]'], 'tiktok')
         with self.assertRaises(ValueError): rest.build(manifest('instagram', 'video', placement='story', repo='TexasAIDocket'))
 
     def test_film_facebook_stays_full_video(self):

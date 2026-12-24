@@ -1318,11 +1318,10 @@ def _build(manifest):
         require(kind in {'text', 'photos'}, 'an X extra is a text post or one image')
     else:
         rule(operator or (kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}), 'media does not match routine')
-    # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
-    # YouTube feed. LinkedIn keeps the PDF and TikTok keeps the photo carousel. The new platforms
-    # (December 1st, 2026) may take the Reel where their image cap would drop slides.
-    rule(operator or velocity or routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in {'instagram', 'facebook', 'youtube', *NEW_PLATFORMS}),
-            'a deck Reel goes only to the Instagram, Facebook, YouTube or a new platform feed')
+    # The deck also ships as a short Reel (owner, November 30th, 2026). Owner, December 24th, 2026: "we
+    # always want reels, not photos", so TikTok and X take the Reel too; LinkedIn keeps the PDF.
+    rule(operator or velocity or routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in {'instagram', 'facebook', 'youtube', 'tiktok', 'x', *NEW_PLATFORMS}),
+            'a deck Reel goes only to the Instagram, Facebook, YouTube, TikTok, X or a new platform feed')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
     rule(operator or velocity or routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
