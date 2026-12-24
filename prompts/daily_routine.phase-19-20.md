@@ -110,6 +110,12 @@ claims enforce DAILY SOCIAL DELIVERY's rules in code, so this phase does not rea
    own folder:
    - **Moving plates.** `python3 scripts/carousel/reel_plates.py --slides-dir $R/slides --out-dir $D/plates`,
      then `python3 scripts/carousel/motion_plates.py --slides-dir $R/slides --out-dir $D/plates --strict`.
+     **Run it in the foreground or wait on it, alone.** Nothing else renders on the machine while it runs:
+     no second plates run, no velocity build, no art render. On December 23rd two concurrent runs
+     starved WebGL, both hit their time limits and only four of nine plates existed by morning. If
+     one run would outlast the shell limit, render the slides one at a time (`motion_plates.py
+     --out-dir $D/plates --strict $R/slides/slide-NN.html`, about ten minutes each) in one background
+     loop.
      Each slide's artist rigged its story parts with `TXT.act` and `TXT.film`, so each plate acts; the
      strict run measures every plate with the sound and motion check and names a slide that is
      `unrigged` or `weak`. Send those slides, all at once, to ONE fresh `carousel-slide-artist` (brief:

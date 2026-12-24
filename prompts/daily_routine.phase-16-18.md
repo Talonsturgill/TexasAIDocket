@@ -60,6 +60,19 @@ standalone article is incomplete, even when the visual release gate passes.
    ```
    python3 scripts/carousel/measure_shipped.py --check
    ```
+
+   **Then run CI's own deck verdict here, before the pull request opens** (owner, December 24th,
+   2026). CI's `decks` job runs exactly this. On December 23rd the run found four of its red lines
+   (dossiers, FIG lines, a typed figure and the preflight) one CI cycle at a time, after midnight:
+
+   ```
+   python3 scripts/carousel/shipped_check.py --run <date>
+   ```
+
+   A fatal finding is repaired now while the spawn budget still has room. When a finding can't be
+   repaired (a frame at the round cap under the critic bar), say so in the first notification, at
+   once, with the exact gate line, so an owner decision arrives before the merge window rather
+   than after it.
 3. Update `ledger/carousel/{topics,artwork,captions}.json`.
    **Write the web edition at `ledger/articles/<date>.json` before rebuilding.** Read
    `ledger/articles/README.md` for the contract and the latest shipped edition for an example.

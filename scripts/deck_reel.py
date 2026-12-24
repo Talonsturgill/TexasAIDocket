@@ -455,13 +455,33 @@ def credit_overlay(track: dict | None) -> tuple[np.ndarray, np.ndarray, int, int
     return a[:, :, :3], (a[:, :, 3:] / 255.0), CREDIT_SAFE_X[0] + (CREDIT_SAFE_X[1] - CREDIT_SAFE_X[0] - w) // 2, CREDIT_BOTTOM - h
 
 
+def last_page_read(pages: list) -> float:
+    """The earliest the last caption page may go down: after its last word is said, after it has been
+    up long enough to read (T2's speed with a margin, and its floor). 0 with no pages."""
+    import video_gate
+    if not pages:
+        return 0.0
+    last = pages[-1]
+    chars = len(" ".join(w.text for w in last.words))
+    return max(last.words[-1].t1 + 0.04, last.t0 + chars / (video_gate.CAPTION_CPS_MAX * 0.9),
+               last.t0 + video_gate.CAPTION_MIN_S)
+
+
+def credit_room(pages: list, seconds: float) -> float:
+    """How much longer the film must run so the credit gets its whole CREDIT_TAIL_S after the last page
+    is read (December 24th, 2026: cutting the page short to make room read at 22 characters a second,
+    and the credit still got only 1.43 s). Whole frames, 0 when it already fits."""
+    need = last_page_read(pages) + CREDIT_TAIL_S + 1.0 / FPS - seconds
+    return 0.0 if need <= 0 else math.ceil(need * FPS) / FPS
+
+
 def credit_from(pages: list, seconds: float) -> float:
     """When the credit may come up: the last CREDIT_TAIL_S, and never while a caption page is on screen.
-    The last page is cut at the start of the tail unless its last word is still being said."""
+    The last page goes down at the start of the tail, never before it has been said and read."""
     start = seconds - CREDIT_TAIL_S
     if pages:
         last = pages[-1]
-        last.t1 = min(last.t1, max(last.words[-1].t1 + 0.04, start))
+        last.t1 = min(last.t1, max(last_page_read(pages), start))
         start = max(start, last.t1)
     return start
 
@@ -2339,6 +2359,18 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
         # T1: the band follows the voice as the aligner hears it, word by word, first word to last.
         heard, unheard = hear_words(vt, reel_voice.RATE, tmp) if spoken else (None, "")
         pages = caption_pages(spoken, starts, end, heard, vt)
+        # The credit's tail runs after the last page is read: the last scene holds a few frames longer
+        # when it must (the cut stays on the payoff picture, L1), and the voice track is padded to match.
+        if style == "velocity" and track and not beat and pages:
+            extra = credit_room(pages, seconds)
+            if extra > 0:
+                seconds = round(seconds + extra, 6)
+                end = seconds
+                scenes[-1].hold += extra
+                holds[-1] += extra
+                frames = int(round(seconds * FPS))
+                vt = voice_track(spoken, starts, seconds) if spoken else None
+                pages[-1].t1 = max(pages[-1].t1, end)
         bad = caption_problems(pages)
         if bad:
             raise SystemExit("deck_reel: the caption band breaks its rules, so nothing was rendered. " +
@@ -2977,6 +3009,21 @@ def selftest() -> int:
         band_area = px[CAP_BOTTOM - 60:CAP_BOTTOM - 10, 300:780].mean()
         above = px[ART_TOP + 200:ART_TOP + 250, 300:780].mean()
         check(f"the band is drawn on the frame (band {band_area:.0f} vs art {above:.0f})", band_area < above - 25)
+        import video_gate
+        # December 24th, 2026: velocity-2026-12-24-2's last page was cut at its last word to clear the
+        # credit (22 characters a second) and the credit still got 1.43 s. The film runs on instead.
+        ws = [Word("Who", 30.0, 30.2), Word("warns", 30.2, 30.5), Word("the", 30.5, 30.6), Word("next", 30.6, 30.8),
+              Word("town", 30.8, 31.0), Word("they're", 31.0, 31.2), Word("coming?", 31.2, 31.43)]
+        cp = Page(ws, [list(range(7))], 30.0, 32.7)
+        secs = 32.7
+        more = credit_room([cp], secs)
+        c0 = credit_from([cp], secs + more)
+        check(f"the credit gets its whole {CREDIT_TAIL_S} s after the last page is read, the film running "
+              f"{more:.2f} s longer, and the last page stays readable ({page_cps(cp):.1f} characters a second)",
+              more > 0 and (secs + more) - c0 >= CREDIT_TAIL_S and cp.t1 <= c0
+              and page_cps(cp) <= video_gate.CAPTION_CPS_MAX)
+        check("a film with room for the credit runs no longer",
+              credit_room([Page([Word("Done.", 20.0, 20.4)], [[0]], 20.0, 25.0)], 25.0) == 0.0)
         wide = Page([Word("W" * 40, 0.0, 1.0)], [[0]], 0.0, 1.0, CAP_MIN_SIZE)
         check("a page wider than the band is refused", any("wider" in p for p in caption_problems([wide])))
         keep = CAP_BOTTOM
