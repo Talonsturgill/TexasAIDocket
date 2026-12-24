@@ -395,28 +395,95 @@ def credit_lines(track: dict | None) -> list[str]:
 
 
 CREDIT_TAIL_S = 1.6         # velocity: the credit shows over the last 1.6 s, the tail after the payoff (no outro card, L1)
-CREDIT_Y = 1090             # inside the safe area (T4), under the art's headline space and over the platforms' own text
+CREDIT_BOTTOM = 1240        # the credit's bottom edge sits on the caption band's, CAP_BOTTOM (T4, y 240 to 1248)
+CREDIT_SAFE_X = (120, 900)  # inside the feed safe area left to right (T4, video_gate SAFE_X)
+CREDIT_PX = 48              # T5: any text other than a caption is at least 48 px (video_gate CAPTION_PX)
+
+
+def credit_rows(lines: list[str], f, width: float) -> list[str]:
+    """Wrap the credit to `width`, breaking a licence link at its slashes when one word is too long.
+    December 24th, 2026: the credit was one 30 px line per sentence, about x 84 to 995, drawn over the
+    last caption page, so every velocity film that night failed T4 and T5 on the credit alone."""
+    words = []
+    for w in " ".join(lines).split(" "):
+        if f.getlength(w) <= width or "/" not in w:
+            words.append(w)
+            continue
+        parts = w.split("/")
+        chunk = parts[0]
+        for part in parts[1:]:
+            if f.getlength(chunk + "/" + part) <= width:
+                chunk += "/" + part
+            else:
+                words.append(chunk + "/")
+                chunk = part
+        words.append(chunk)
+    rows, row = [], ""
+    for w in words:
+        cand = (row + " " + w).strip() if row and not row.endswith("/") else row + w
+        if row and f.getlength(cand) > width:
+            rows.append(row)
+            row = w
+        else:
+            row = cand
+    if row:
+        rows.append(row)
+    return rows
 
 
 def credit_overlay(track: dict | None) -> tuple[np.ndarray, np.ndarray, int, int] | None:
     """The music credit as rgb, alpha and its corner, for the last CREDIT_TAIL_S of a velocity Reel. T,
     December 18th, 2026: "we just got to put that attribution into the very end of the video, like the
-    credits". It rides the Reel itself, so every platform's copy carries it, Facebook's included."""
+    credits". It rides the Reel itself, so every platform's copy carries it, Facebook's included.
+    Drawn at CREDIT_PX inside CREDIT_SAFE_X, so it meets T4 and T5 like any other text, and shown only
+    once the last caption page is down (the render clears the band first, see `credit_from`)."""
     lines = credit_lines(track)
     if not lines:
         return None
-    f = font("Manrope-Var.ttf", 30, {"Weight": 600})
-    lh, pad = 42, 22
-    w = int(min(W - 2 * 60, max(f.getlength(l) for l in lines) + 2 * pad))
-    while max(f.getlength(l) for l in lines) + 2 * pad > w and f.size > 20:
-        f = font("Manrope-Var.ttf", f.size - 2, {"Weight": 600})
-    h = lh * len(lines) + 2 * pad - (lh - f.size)
-    im = Image.new("RGBA", (w, h), (8, 10, 16, 170))
+    f = font("Manrope-Var.ttf", CREDIT_PX, {"Weight": 600})
+    pad = 20
+    inner = (CREDIT_SAFE_X[1] - CREDIT_SAFE_X[0]) - 2 * pad
+    rows = [r for line in lines for r in credit_rows([line], f, inner)]
+    lh = int(CREDIT_PX * 1.25)
+    w = int(min(CREDIT_SAFE_X[1] - CREDIT_SAFE_X[0], max(f.getlength(r) for r in rows) + 2 * pad))
+    h = lh * len(rows) + 2 * pad - (lh - CREDIT_PX)
+    im = Image.new("RGBA", (w, h), (8, 10, 16, 190))
     d = ImageDraw.Draw(im)
-    for i, line in enumerate(lines):
-        d.text(((w - f.getlength(line)) / 2, pad + i * lh), line, font=f, fill=(236, 240, 248, 255))
+    for i, row in enumerate(rows):
+        d.text(((w - f.getlength(row)) / 2, pad + i * lh), row, font=f, fill=(236, 240, 248, 255))
     a = np.asarray(im).astype(np.float32)
-    return a[:, :, :3], (a[:, :, 3:] / 255.0), (W - w) // 2, CREDIT_Y
+    return a[:, :, :3], (a[:, :, 3:] / 255.0), CREDIT_SAFE_X[0] + (CREDIT_SAFE_X[1] - CREDIT_SAFE_X[0] - w) // 2, CREDIT_BOTTOM - h
+
+
+def last_page_read(pages: list) -> float:
+    """The earliest the last caption page may go down: after its last word is said, after it has been
+    up long enough to read (T2's speed with a margin, and its floor). 0 with no pages."""
+    import video_gate
+    if not pages:
+        return 0.0
+    last = pages[-1]
+    chars = len(" ".join(w.text for w in last.words))
+    return max(last.words[-1].t1 + 0.04, last.t0 + chars / (video_gate.CAPTION_CPS_MAX * 0.9),
+               last.t0 + video_gate.CAPTION_MIN_S)
+
+
+def credit_room(pages: list, seconds: float) -> float:
+    """How much longer the film must run so the credit gets its whole CREDIT_TAIL_S after the last page
+    is read (December 24th, 2026: cutting the page short to make room read at 22 characters a second,
+    and the credit still got only 1.43 s). Whole frames, 0 when it already fits."""
+    need = last_page_read(pages) + CREDIT_TAIL_S + 1.0 / FPS - seconds
+    return 0.0 if need <= 0 else math.ceil(need * FPS) / FPS
+
+
+def credit_from(pages: list, seconds: float) -> float:
+    """When the credit may come up: the last CREDIT_TAIL_S, and never while a caption page is on screen.
+    The last page goes down at the start of the tail, never before it has been said and read."""
+    start = seconds - CREDIT_TAIL_S
+    if pages:
+        last = pages[-1]
+        last.t1 = min(last.t1, max(last_page_read(pages), start))
+        start = max(start, last.t1)
+    return start
 
 
 BED_FLOOR_DB = -70.0        # under this a 10 ms window of the bed is silence, whatever the track
@@ -2292,6 +2359,18 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
         # T1: the band follows the voice as the aligner hears it, word by word, first word to last.
         heard, unheard = hear_words(vt, reel_voice.RATE, tmp) if spoken else (None, "")
         pages = caption_pages(spoken, starts, end, heard, vt)
+        # The credit's tail runs after the last page is read: the last scene holds a few frames longer
+        # when it must (the cut stays on the payoff picture, L1), and the voice track is padded to match.
+        if style == "velocity" and track and not beat and pages:
+            extra = credit_room(pages, seconds)
+            if extra > 0:
+                seconds = round(seconds + extra, 6)
+                end = seconds
+                scenes[-1].hold += extra
+                holds[-1] += extra
+                frames = int(round(seconds * FPS))
+                vt = voice_track(spoken, starts, seconds) if spoken else None
+                pages[-1].t1 = max(pages[-1].t1, end)
         bad = caption_problems(pages)
         if bad:
             raise SystemExit("deck_reel: the caption band breaks its rules, so nothing was rendered. " +
@@ -2328,6 +2407,7 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
         last = None
         # The Pinterest copy is silent, so its frames carry no music credit; every other copy is this one.
         credit_card = credit_overlay(track) if (style == "velocity" and track and not beat) else None
+        credit_t0 = credit_from(pages, seconds) if credit_card is not None else seconds
         credit_frames = 0
         for k in range(frames):
             t = k / FPS
@@ -2360,9 +2440,9 @@ def _build(slides: list[Path], out: Path, copy: Path | None = None, plates_dir: 
                 frame = last
             last = frame
             frame_p = frame
-            if credit_card is not None and t >= seconds - CREDIT_TAIL_S:
+            if credit_card is not None and t >= credit_t0:
                 rgb, alpha, cx, cy = credit_card
-                alpha = alpha * min(1.0, (t - (seconds - CREDIT_TAIL_S)) / 0.2)
+                alpha = alpha * min(1.0, (t - credit_t0) / 0.2)
                 frame = frame.copy()
                 region = frame[cy:cy + rgb.shape[0], cx:cx + rgb.shape[1]]
                 frame[cy:cy + rgb.shape[0], cx:cx + rgb.shape[1]] = region * (1 - alpha) + rgb * alpha
@@ -2692,7 +2772,7 @@ def selftest() -> int:
             ["ffmpeg", "-v", "error", "-sseof", "-0.3", "-i", str(f), "-frames:v", "1", "-f", "image2pipe",
              "-vcodec", "png", "-"], capture_output=True, check=True).stdout)).convert("L"), dtype=np.float64)
         main, pin = tail(t / "vel.mp4"), tail(t / "vel_pinterest.mp4")
-        band = slice(CREDIT_Y - 20, CREDIT_Y + 130)
+        band = slice(CREDIT_BOTTOM - 340, CREDIT_BOTTOM)
         check(f"a velocity Reel shows its music credit on screen for its last {v.get('credit_on_screen_s')} s, "
               f"and the Pinterest copy does not", (v.get("credit_on_screen_s") or 0) >= CREDIT_TAIL_S - 0.05
               and np.abs(main[band] - pin[band]).mean() > 3.0)
@@ -2929,6 +3009,21 @@ def selftest() -> int:
         band_area = px[CAP_BOTTOM - 60:CAP_BOTTOM - 10, 300:780].mean()
         above = px[ART_TOP + 200:ART_TOP + 250, 300:780].mean()
         check(f"the band is drawn on the frame (band {band_area:.0f} vs art {above:.0f})", band_area < above - 25)
+        import video_gate
+        # December 24th, 2026: velocity-2026-12-24-2's last page was cut at its last word to clear the
+        # credit (22 characters a second) and the credit still got 1.43 s. The film runs on instead.
+        ws = [Word("Who", 30.0, 30.2), Word("warns", 30.2, 30.5), Word("the", 30.5, 30.6), Word("next", 30.6, 30.8),
+              Word("town", 30.8, 31.0), Word("they're", 31.0, 31.2), Word("coming?", 31.2, 31.43)]
+        cp = Page(ws, [list(range(7))], 30.0, 32.7)
+        secs = 32.7
+        more = credit_room([cp], secs)
+        c0 = credit_from([cp], secs + more)
+        check(f"the credit gets its whole {CREDIT_TAIL_S} s after the last page is read, the film running "
+              f"{more:.2f} s longer, and the last page stays readable ({page_cps(cp):.1f} characters a second)",
+              more > 0 and (secs + more) - c0 >= CREDIT_TAIL_S and cp.t1 <= c0
+              and page_cps(cp) <= video_gate.CAPTION_CPS_MAX)
+        check("a film with room for the credit runs no longer",
+              credit_room([Page([Word("Done.", 20.0, 20.4)], [[0]], 20.0, 25.0)], 25.0) == 0.0)
         wide = Page([Word("W" * 40, 0.0, 1.0)], [[0]], 0.0, 1.0, CAP_MIN_SIZE)
         check("a page wider than the band is refused", any("wider" in p for p in caption_problems([wide])))
         keep = CAP_BOTTOM

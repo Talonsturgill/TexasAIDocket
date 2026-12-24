@@ -56,6 +56,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 
+import numpy as np  # noqa: E402
 import sound_motion_check  # noqa: E402
 
 PORT = REPO / "config" / "sound_motion_check.json"
@@ -190,6 +191,95 @@ def music_stem(video: Path, facts: dict) -> Path | None:
     return None
 
 
+def _stems(video: Path, facts: dict) -> dict:
+    """The stems deck_reel.py wrote for this cut, from its render manifest, only those on disk."""
+    man = (Path(facts["render_manifest"]) if facts.get("render_manifest")
+           else video.with_name(video.name + ".render.json"))
+    try:
+        stems = json.loads(man.read_text()).get("stems") or {}
+    except (OSError, ValueError):
+        return {}
+    return {k: Path(v) for k, v in stems.items() if k in ("voice", "music", "sfx") and v and Path(v).is_file()}
+
+
+STEM_MATCH_DB = 30.0   # the stems must rebuild the mix to this far under it, or the mix is measured
+
+
+def stem_ratio(video: Path, words: Path | None, facts: dict) -> dict | None:
+    """The voice to bed ratio measured on the stems themselves (December 24th, 2026).
+
+    The mix check finds the bed in the pauses words.json leaves between spoken runs. When the word
+    timings end before the voice does, a pause still holds the read, the "bed" is the voice itself,
+    and every nearby line reads about -100 dB over the music (velocity-2026-12-24-2: the voice stem
+    sat at -13.7 dB inside a pause whose music was -52 dB, and 56% of the read was called a clash
+    while the music never came within 20 dB of the voice). When the cut's own voice, music and
+    sfx stems rebuild its audio, the ratio is measured on them: same spoken runs, same speech band,
+    same bars (MIN_VMR_DB, LOW_VMR_DB, MAX_CLASH_SHARE). None when the stems are missing or do not
+    rebuild the mix, and the mix check stands."""
+    smc = sound_motion_check
+    stems = _stems(Path(video), facts)
+    if "voice" not in stems or not ({"music", "sfx"} & set(stems)):
+        return None
+    try:
+        mix = smc.decode_audio(Path(video))
+        parts = {k: smc.decode_audio(v) for k, v in stems.items()}
+    except (RuntimeError, OSError, ValueError):
+        return None
+    n = min([len(mix)] + [len(x) for x in parts.values()])
+    if n < smc.SR * 2:
+        return None
+    mix = mix[:n].astype(np.float64)
+    voice = parts["voice"][:n].astype(np.float64)
+    bed = sum(parts[k][:n].astype(np.float64) for k in ("music", "sfx") if k in parts)
+    rebuilt = voice + bed
+    # deck_reel masters the sum: one gain fits it back to the mix before the residual is read.
+    g = float(np.dot(rebuilt, mix) / max(np.dot(rebuilt, rebuilt), 1e-12))
+    resid = float(smc.db(np.mean((mix - g * rebuilt) ** 2)) - smc.db(np.mean(mix ** 2)))
+    if resid > -STEM_MATCH_DB:
+        return None
+    _, v_sp = smc.frame_powers(g * voice)
+    _, b_sp = smc.frame_powers(g * bed)
+    frames = min(len(v_sp), len(b_sp))
+    spans = smc.load_words(words) if words else None
+    mask = (smc.speech_mask_from_words(spans, frames) if spans
+            else smc.speech_mask_from_audio(v_sp[:frames]))
+    talk = smc._runs(mask)
+    if not talk:
+        return None
+    ratios = np.array([float(smc.db(np.mean(v_sp[a:b])) - smc.db(np.mean(b_sp[a:b]))) for a, b in talk])
+    weights = np.array([b - a for a, b in talk], dtype=float)
+    order = np.argsort(ratios)
+    cum = np.cumsum(weights[order]) / weights.sum()
+    vmr = float(ratios[order][np.searchsorted(cum, 0.5)])
+    clash = float(weights[ratios < smc.LOW_VMR_DB].sum() / weights.sum())
+    problems = []
+    if vmr < smc.MIN_VMR_DB:
+        problems.append(f"sound: the music fights the voice: the voice sits only {vmr:.1f} dB over the bed in the "
+                        f"speech band, measured on the stems (needs {smc.MIN_VMR_DB:.0f})")
+    if clash > smc.MAX_CLASH_SHARE:
+        worst = [(round(talk[i][0] * smc.HOP_S, 1), round(float(ratios[i]), 1)) for i in order[:3]]
+        problems.append(f"sound: {clash:.0%} of the read sits under {smc.LOW_VMR_DB:.0f} dB over the music, "
+                        "measured on the stems (worst at " + ", ".join(f"{t} s {r} dB" for t, r in worst) + ")")
+    return {"voice_to_music_db": round(vmr, 1), "clash_share": round(clash, 3),
+            "stem_residual_db": round(resid, 1), "problems": problems}
+
+
+def apply_stem_ratio(verdict: dict, stem: dict | None) -> dict:
+    """The mix check's clash findings give way to the stems' when the stems rebuild the mix."""
+    if not stem:
+        return verdict
+    clash_keys = ("fights the voice", "sits under")
+    kept = [p for p in verdict.get("problems", []) if not (p.startswith("sound:") and any(k in p for k in clash_keys))]
+    orders = [o for o in verdict.get("work_orders", [])
+              if not (o.startswith("sound:") and ("duck the music bed under the voice" in o or "re-mix those lines" in o))]
+    problems = kept + stem["problems"]
+    s = dict(verdict.get("sound") or {})
+    s.update(voice_to_music_db_mix=s.get("voice_to_music_db"), clash_share_mix=s.get("clash_share"),
+             voice_to_music_db=stem["voice_to_music_db"], clash_share=stem["clash_share"],
+             ratio_from="stems", stem_residual_db=stem["stem_residual_db"])
+    return dict(verdict, problems=problems, work_orders=orders, sound=s, passed=not problems)
+
+
 def music_problems(video: Path, facts: dict) -> tuple[list[str], dict]:
     """H2 and A2 judged on the music itself (December 10th, 2026). The sound and motion check measures
     the mix, where the voice at 0.2 s counts as the first sound, so a bed that was silent until 0.9 s
@@ -250,7 +340,7 @@ def music_source(video: Path, facts: dict) -> Path | None:
 
 
 def _mono(x, rate: int, to: int = 8000):
-    import numpy as np
+    pass  # numpy is imported at module level
     m = np.asarray(x, dtype=np.float64)
     m = m.mean(axis=1) if m.ndim == 2 else m
     k = max(1, rate // to)
@@ -262,7 +352,7 @@ def ending_against_file(bed, rate: int, src: Path, unducked: bool) -> tuple[list
     """A9 judged against the music file itself: find where the bed's last 2 s come from in the file.
     They must reach the file's own final hit (or its decay after it), and, on the un-ducked bed, play at
     the file's own level, not under a gain fade."""
-    import numpy as np
+    pass  # numpy is imported at module level
     import deck_reel
     x = deck_reel.decode_audio(src, rate)
     t, r = _mono(bed[-int(ENDING_WINDOW_S * rate):], rate)
@@ -319,7 +409,7 @@ def ending_against_file(bed, rate: int, src: Path, unducked: bool) -> tuple[list
 def ending_by_ear(bed, rate: int) -> tuple[list[str], dict]:
     """A9 with no music file to compare: a fade of a sustained section falls FADE_DROP_DB or more over
     the last 2.4 s while the beat keeps hitting to the end; a real ending stops hitting and decays."""
-    import numpy as np
+    pass  # numpy is imported at module level
     import deck_reel
     y = deck_reel.analysis_mono(bed, rate)
     fps = deck_reel.ANALYSIS_RATE / deck_reel.ANALYSIS_HOP
@@ -383,6 +473,8 @@ def check(video: Path, facts_path: Path | None, out: Path | None, words: Path | 
                "orders": ["build the Reel again: the file is unreadable, so it is never posted"]}
         _write(out, rec, None)
         return 2, rec
+    verdict = apply_stem_ratio(verdict, stem_ratio(Path(video), words or sound_motion_check.find_words(Path(video)),
+                                                   facts))
     late, heard = music_problems(Path(video), facts)
     tail, ear = ending_problems(Path(video), facts)
     late, heard = late + tail, dict(heard, **ear)
@@ -538,6 +630,52 @@ def self_test() -> int:
                             "motion: this is a slideshow"]}
     mix, words = sound_orders(verdict, facts)
     ok("a clash ducks the bed deeper, by what the ratio is short and a margin", mix["duck_db"] == -22.0, mix)
+    # The clash is measured on the stems when they rebuild the mix (December 24th, 2026): a pause in
+    # words.json that still holds the voice made the mix check read -100 dB over a bed 20 dB down.
+    import wave
+    (REPO / "out").mkdir(exist_ok=True)     # gitignored scratch; a fresh CI checkout has none
+    with tempfile.TemporaryDirectory(dir=REPO / "out") as td:
+        td, sr = Path(td), sound_motion_check.SR
+        rng = np.random.default_rng(7)
+        t = np.arange(sr * 6) / sr
+        voice = np.zeros_like(t)
+        for a in (0.3, 1.5, 2.7, 3.9):                 # four spoken runs of one second
+            seg = (t >= a) & (t < a + 1.0)
+            voice[seg] = 0.2 * np.sin(2 * np.pi * 700 * t[seg]) * (1 + 0.3 * np.sin(2 * np.pi * 3 * t[seg]))
+        tone = np.sin(2 * np.pi * 1100 * t) + 0.2 * rng.standard_normal(len(t))
+
+        def wav(name, x):
+            with wave.open(str(td / name), "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+                w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
+            return str(td / name)
+
+        # words.json ends each run 0.4 s early, so the "pauses" hold the voice.
+        (td / "words.json").write_text(json.dumps({"words": [{"start": a, "end": a + 0.6}
+                                                             for a in (0.3, 1.5, 2.7, 3.9)]}))
+        res = {}
+        for name, level in (("quiet", 0.004), ("loud", 0.15)):
+            music = level * tone
+            stems = {"voice": wav(f"{name}.voice.wav", voice), "music": wav(f"{name}.music.wav", music)}
+            mixf = Path(wav(f"{name}.wav", voice + music))
+            (td / f"{name}.wav.render.json").write_text(json.dumps({"stems": stems}))
+            r = stem_ratio(mixf, td / "words.json", {})
+            mixed = sound_motion_check.sound(mixf, td / "words.json")
+            res[name] = (r, mixed["problems"])
+        ok("a voice the word timings cut short is not read as a clash when the stems show the bed far under it",
+           res["quiet"][0] is not None and not res["quiet"][0]["problems"]
+           and res["quiet"][0]["voice_to_music_db"] >= sound_motion_check.MIN_VMR_DB, res["quiet"])
+        ok("a bed as loud as the voice is still a clash on the stems",
+           res["loud"][0] is not None and any("fights the voice" in q for q in res["loud"][0]["problems"]),
+           res["loud"][0])
+        v2 = apply_stem_ratio({"passed": False, "problems": ["sound: the music fights the voice: 4.0 dB",
+                                                             "motion: this is a slideshow"],
+                               "work_orders": [], "sound": {"voice_to_music_db": 4.0}}, res["quiet"][0])
+        ok("the stems' verdict replaces only the mix's clash findings",
+           v2["problems"] == ["motion: this is a slideshow"] and v2["sound"]["ratio_from"] == "stems"
+           and v2["passed"] is False, v2)
+        ok("missing stems leave the mix check standing", stem_ratio(td / "words.json", None, {}) is None)
+
     ok("a late bed starts at level on frame 0", mix["fade_in"] == 0.0)
     orders = motion_orders(verdict, facts)
     named = [o["name"] for o in orders]
@@ -557,7 +695,7 @@ def self_test() -> int:
     # H2 and A2 on the music itself (December 10th, 2026): a bed silent until 0.9 s under a voice that
     # starts at 0.2 s is refused, though the mix's first sound is the voice.
     try:
-        import numpy as np
+        pass  # numpy is imported at module level
         import deck_reel
     except ImportError as e:
         print(f"FAIL the music check needs deck_reel ({e})")
@@ -658,7 +796,7 @@ def self_test() -> int:
             return out
 
         def read(line):                # a stand-in read with its energy where speech has it (formants)
-            import numpy as np
+            pass  # numpy is imported at module level
             rate = 24000
             secs = max(0.6, len(line.split()) / reel_voice.WORDS_PER_SECOND)
             t = np.arange(int(rate * secs)) / rate

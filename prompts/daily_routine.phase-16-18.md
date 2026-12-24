@@ -60,6 +60,19 @@ standalone article is incomplete, even when the visual release gate passes.
    ```
    python3 scripts/carousel/measure_shipped.py --check
    ```
+
+   **Then run CI's own deck verdict here, before the pull request opens** (owner, December 24th,
+   2026). CI's `decks` job runs exactly this. On December 23rd the run found four of its red lines
+   (dossiers, FIG lines, a typed figure and the preflight) one CI cycle at a time, after midnight:
+
+   ```
+   python3 scripts/carousel/shipped_check.py --run <date>
+   ```
+
+   A fatal finding is repaired now while the spawn budget still has room. When a finding can't be
+   repaired (a frame at the round cap under the critic bar), say so in the first notification, at
+   once, with the exact gate line, so an owner decision arrives before the merge window rather
+   than after it.
 3. Update `ledger/carousel/{topics,artwork,captions}.json`.
    **Write the web edition at `ledger/articles/<date>.json` before rebuilding.** Read
    `ledger/articles/README.md` for the contract and the latest shipped edition for an example.
@@ -372,7 +385,11 @@ request. This phase lands it and nothing after it writes to the repository.
    `get_check_runs` gives the check runs for that head commit, each with its name, status and
    conclusion. Confirm the SHA the check runs name is the head you are merging. A failing job's
    log is `get_job_logs`. The merge itself is `merge_pull_request`, and only after every check
-   run on that head reads `completed` and `success`.
+   run on that head reads `completed` and `success`. **Merge method `merge`, never `squash` or
+   `rebase`** (owner, December 24th, 2026). The run branch holds `daily` and `upgrade` commits,
+   and each keeps its own `Actor:` lane only as its own commit. On December 24th a squash folded
+   both lanes into one `Actor: daily` commit on main (2dcdae48), and every pull request whose range
+   still held it failed `ownership_check --diff-per-commit` in `gates`.
 2. `total_count: 0` is a state to WAIT in or to SAY out loud, and never a state to merge in. A
    `cancelled` conclusion is not a pass.
 
