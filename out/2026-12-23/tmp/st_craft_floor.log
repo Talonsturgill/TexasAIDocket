@@ -1,0 +1,32 @@
+  ok    the frame nobody drew is CAUGHT
+  ok    ...and it is the only hard fail in that deck
+  ok    ...and the message names the measurement and the floor
+  ok    ...and it refuses the wrong fix by name
+  ok    the frames a reviewer never complained about all pass
+  ok    ...and the same frame passes once it is actually drawn
+  ok    a deck that is flat all the way through is CAUGHT, not normalised away
+  ok    a slide with no canvas at all is CAUGHT
+  ok    a quiet frame whose detail is spread is a WARN rather than a FAIL
+  ok    ...and the same frame with its craft in one band IS a fail
+  ok    an all SVG deck no longer crashes this gate
+  ok    ...and a drawn one passes
+  ok    ...measured on band density rather than on a canvas that is not there
+  ok    ...and an SVG frame nobody drew is STILL CAUGHT
+  ok    ...and a deck where nothing was drawn or nothing was measured is an error
+  ok    an empty report is an error rather than a pass
+  ok    the floor is fitted, not typed into a slide's own file
+  ok    ...and the measurement is returned so a reader sees the distribution
+  ok    qa.py PERSISTS the per-third bands this gate reads
+  ok    the 2026-09-23 defect, verbatim, is CAUGHT
+  ok    ...and the finding names the file, the line and the call
+  ok    ...and names the repair the run actually used
+  ok    a committed asset reached through src or href is not a render-time call
+  ok    a comment describing the trap does not trip it
+  ok    ...and a URL's own slashes do not hide a real call after them
+  ok    a static module import is not a render-time call
+  ok    ...and a dynamic import() is
+  ok    shipped decks with slide source exist to replay this against
+  ok    every deck after the XHR discovery is clean under this rule
+  ok    ...over a corpus big enough for the pass to mean something
+
+craft_floor self-test: all passed

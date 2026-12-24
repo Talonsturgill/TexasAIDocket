@@ -1,0 +1,13 @@
+Round: hard-fail repair of slide 09 of the bespoke deck dated 2026-12-23 (repo /home/user/TexasAIDocket). You are a fresh artist. This is the close. The art preflight needs it at 8.0 or better with a ship verdict; it stands at 7.4 (r6, the live version; crafted 7, only_this_sentence 7). Fix the r6 critic's two fixes: the full box turned about 20 degrees so 34 clear glass slides with short frosted caps fan and count at 432 px, and the empty box forward and larger as the second subject, with a warm window shaft raking across it and onto the blue wall behind the type.
+Read these files, nothing is pasted:
+- brief: runs/carousel/2026-12-23/briefs/slide-09.md
+- concepts: runs/carousel/2026-12-23/briefs/slide-09.concepts.md
+- slide (rework IN PLACE, keep its current concept and composition, which is the deck's selected version; backup in runs/carousel/2026-12-23/round6/): out/2026-12-23/slides/slide-09.html
+- earlier artists' notes: out/2026-12-23/work/notes-09.md
+- findings, address every fix in the latest ones: out/2026-12-23/critiques/r1-slide-09.json, r2-slide-09.json, r3-slide-09.json, r5-slide-09.json, r6-slide-09.json (the newest; its two fixes come first, and they repeat r5's, so the last artist's approach to them did not land: rebuild those parts, do not tweak them) and flow.json (entries naming slide 9)
+- render dir: out/2026-12-23/work/render-09
+- chassis (read only): assets/js/deck/2026-12-23-bluestain-bespoke.js
+
+Keep the copy strings, figures and claim ids exactly. Keep the dusk gold accent #E0956A meaning (an intermediate-to-large lymphocyte) wherever the frame uses it now, and its coverage at least 0.2 percent where present. The panel's standing charges apply: no top-down tray or icon look, no mannequin at face scale, no box-built machine, no flat card where the eye lands. LOOK V2 value bounds (value_register) must still pass.
+Do NOT run motion_plates.py. Render, qa and value_register are as your agent file says.
+Append what you did to out/2026-12-23/work/notes-09.md under a "Round 7 hard-fail" heading, then hand back the short lines your agent file specifies. Scratch only under out/2026-12-23/tmp/ or your render dir.

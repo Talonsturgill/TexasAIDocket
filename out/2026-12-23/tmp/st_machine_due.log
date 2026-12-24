@@ -1,0 +1,19 @@
+  ok    the format example and done items are not open items
+  ok    no pass ever run is due, even with nothing queued
+  ok    a pass seven days ago is due with nothing queued
+  ok    a pass three days ago with one ordinary item is not due
+  ok    a repeat offender a run met after the last pass makes it due early
+  ok    ...but never twice on one day
+  ok    open repeat offenders that only the last pass's week met do not make it due again
+  ok    ...the OLD rule (any open repeat offender) would have made it due, so this case can go red
+  ok    ...and the first run that meets one again and adds its date makes the next day due
+  ok    ...a bite dated the day of the last pass was in front of it and does not count
+  ok    the real repeat 2 line made the 2026-10-06 pass due
+  ok    ...and once that pass escalated it, it does not make the 7th due
+  ok    ...until a run meets it again and appends its date, which makes the 8th due
+  ok    an escalation dated after the last pass (a run's, not the pass's) still makes it due
+  ok    ...and the seven day schedule fires over a parked item
+  ok    a date that does not parse is treated as never run
+  ok    the live queue and state parse
+
+machine_due self-test: all passed

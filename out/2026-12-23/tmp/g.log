@@ -1,12 +1,2 @@
-  01  OBJECT_AND_CAPTION  area 0.912  bleeds ..RB  detail 0.28 of 4170 cells (1014 under type)  silhouette 0.663 one 1.00  accent 0.0000
-  02  CLOSE_CROP          area 0.920  bleeds TLR.  detail 0.28 of 4177 cells (982 under type)  silhouette 0.753 one 1.00  accent 0.0000
-  03  CLOSE_CROP          area 1.000  bleeds TLRB  detail 0.60 of 4295 cells (1333 under type)  silhouette 0.684 one 1.00  accent 0.0269
-  04  FIGURE_SCALE        area 0.836  bleeds ..RB  detail 0.28 of 3898 cells (838 under type)  silhouette 0.709 one 1.00  accent 0.0020
-  05  FIGURE_SCALE        area 0.680  bleeds ....  detail 0.28 of 3300 cells (519 under type)  silhouette 0.789 one 0.99  accent 0.0000
-  06  DIAGRAM             area 1.000  bleeds TLRB  detail 0.32 of 4792 cells (836 under type)  silhouette 0.455 one 0.93  accent 0.0000
-  07  DIAGRAM             area 0.960  bleeds TLR.  detail 0.28 of 4045 cells (1382 under type)  silhouette 0.350 one 0.89  accent 0.0022
-  08  OBJECT_AND_CAPTION  area 1.000  bleeds TLRB  detail 0.40 of 4641 cells (987 under type)  silhouette 0.773 one 1.00  accent 0.0000
-  09  OBJECT_AND_CAPTION  area 0.960  bleeds TLR.  detail 0.28 of 4457 cells (970 under type)  silhouette 0.414 one 0.92  accent 0.0000
-  warning: slide 1: the dossier says this frame uses the accent and 0.0000 of it is that colour
-
-layout_check: 9 frame(s) measured, the rotation holds, every rect carries an image and the accent is used with restraint
+coherence_check: 9 slides, reading load min 2 max 10 mean 4.0 (ceiling 65)
+coherence_check: the deck reads as one object

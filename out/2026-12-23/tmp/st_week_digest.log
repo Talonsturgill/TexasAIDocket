@@ -1,0 +1,33 @@
+  ok    a run outside the window is not read
+  ok    the week's mean is computed per criterion
+  ok    a theme named in every round of two runs counts two runs and four rounds
+  ok    the slab is its own theme
+  ok    a theme nobody named is not listed
+  ok    hard fails, fixes and the queue reach the digest verbatim
+  ok    a combined panel file is not read as a judge card
+  ok    a judge saying the value holds with no strobe names no strobe
+  ok    a strobe the judge names still counts, so the theme can still go red
+  ok    the deck's declared value cut is not an undeclared one
+  ok    an undeclared value cut counts
+  ok    'nothing floats in a void' names no void
+  ok    a defect whose own words carry a negator still counts ('no contact')
+  ok    the sources block is not a primitive block
+  ok    toy blocks are a primitive
+  ok    a glass seam is not a horizon band
+  ok    a strip on the horizon line is a horizon band
+  ok    a card carrying only artwork_weakest_frames reaches the ranked defects, slide and fix
+  ok    a run whose craft cards rank nothing is SAID rather than left as an empty heading
+  ok    a legacy key the corpus carries is still read
+  ok    flat r1-craft.json to r3-craft.json count three rounds, not one round 0
+  ok    the flat layout's evidence shows its first and last round and only the last round's fix
+  ok    a run with no scores/ is read from its final cards: ranked defect, fix and its last round
+  ok    ...and it is NAMED as final round only, so one round of evidence is never read as the run's
+  ok    a run with no card at all is NAMED, never a quiet week
+  ok    ...and the HEAD reader (scores/ only) drew nothing from the same run and said nothing, so this case can go red
+  ok    a run that ships scores/ never falls back to its final cards
+  ok    an empty week says so rather than failing
+  ok    the live corpus digests
+  ok    the week of October 9th has a ranked list from every run it scored
+  ok    the live week of 2026-12-16 reads all three runs' craft cards
+
+week_digest self-test: all passed

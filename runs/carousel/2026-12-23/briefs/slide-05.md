@@ -19,7 +19,7 @@ Suggested medium: txthree studio. The fuller pitch is beat 5 of `out/2026-12-23/
 Type place: yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot.
 
 ## The copy (fixed)
-- kicker: `The training count`
+- kicker: `The annotated count`
 - counter: `05 / 09`
 - headline (verbatim): `The team annotated 25,761 cells.`
 - dek (verbatim): `They sat across 680 images. One sheet in this stack stands for one annotated cell.`

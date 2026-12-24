@@ -15,7 +15,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:76px; top:820px; width:880px; text-align:left">It sorts small cells from larger ones.</h1>
-<p class="dek" id="dek" data-follow="24" style="left:80px; width:800px; font-size:28px; line-height:1.4">The tool measures the share of small and intermediate-to-large lymphocytes. The training photos averaged 38 annotated cells each. Gold marks the larger cells, drawn to illustrate.</p>
+<p class="dek" id="dek" data-follow="24" style="left:80px; width:800px; font-size:28px; line-height:1.4">The tool measures the share of small and intermediate-to-large lymphocytes. The annotated photos averaged 38 cells each. Gold marks the larger cells, drawn to illustrate.</p>
 <div class="lab" id="l-large" style="font-size:24px; padding:7px 18px 8px; background:linear-gradient(180deg,#E0956A,#cf7d52); color:#2a1408">Intermediate-to-large lymphocyte</div>
 <div class="lab plain" id="l-small" style="font-size:24px; padding:7px 18px 8px">Small lymphocyte</div>
 <script>window.FIG = {"cells_per_image": 38};</script>
@@ -37,6 +37,7 @@ const CAM = [0, 19.5, 13.5], LOOK = [0, 0, -2.6];   /* tipped toward plan (a sme
 const KEY = { az: -55, el: 30 };                  /* the chassis bearing, a little lower so every dome throws a cast */
 const BAND = { x0: 70, x1: 1010, y0: 150, y1: 0 };  /* the lymphocytes live in this screen band; y1 is set above the type */
 const R_RBC = 0.30, R_SMALL = [0.26, 0.31], R_LARGE = [0.47, 0.55];
+const H_LARGE = 0.17, H_SMALL = 0.08, T_LARGE = 0.056, T_SMALL = 0.034;  /* round 4: the gold boxes stand taller and thicker than the violet, two classes of object */
 const FOG = 0x5a5fd6;                              /* the focal plane falls away into the tone's indigo fill, never black */
 
 window.renderReady = (async () => {
@@ -50,10 +51,10 @@ window.renderReady = (async () => {
 
   /* the type sits bottom left: its dek ends above the footer band */
   const hook = document.getElementById('hook'), dek = document.getElementById('dek');
-  const DEK_BOTTOM = 1168;
+  const DEK_BOTTOM = 1184;
   const blockH = () => dek.getBoundingClientRect().bottom - hook.getBoundingClientRect().top;
   hook.style.top = Math.round(DEK_BOTTOM - blockH()) + 'px'; CH.follow();
-  BAND.y1 = hook.getBoundingClientRect().top - 46;
+  BAND.y1 = hook.getBoundingClientRect().top - 66;   /* round 4: the coverslip edge needs clear air above the headline */
 
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 120 });
   TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
@@ -126,7 +127,7 @@ window.renderReady = (async () => {
   for (const kind of ['large', 'small']) {
     const el = pillEl[kind], P = PILL[kind], large = kind === 'large';
     pillBox[kind] = [P.x, P.y, P.x + el.offsetWidth, P.y + el.offsetHeight];
-    const rn = large ? lerp(R_LARGE[0], R_LARGE[1], 0.6) : lerp(R_SMALL[0], R_SMALL[1], 0.6), rc = rn * (large ? 1.42 : 1.14), half = rc * 1.16, h = large ? 0.11 : 0.075;
+    const rn = large ? lerp(R_LARGE[0], R_LARGE[1], 0.6) : lerp(R_SMALL[0], R_SMALL[1], 0.6), rc = rn * (large ? 1.42 : 1.14), half = rc * 1.16, h = large ? H_LARGE : H_SMALL;
     const nx = P.x + el.offsetWidth * (large ? 0.3 : 0.62), [x, zTop] = unproj(nx, pillBox[kind][3] + 16, h);
     cells.push({ x, z: zTop + half, rn, rc, half, large, anchor: kind, nx });
   }
@@ -149,16 +150,30 @@ window.renderReady = (async () => {
   if (cells.length !== N_CELLS) throw new Error('placed ' + cells.length + ' lymphocytes of FIG.cells_per_image ' + N_CELLS);
 
   const cytoMat = new THREE.MeshPhysicalMaterial({ name: 'cytoplasm-stain', color: CH.CYTO, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5, sheen: 0.6, sheenColor: new THREE.Color(0xffc4dc), emissive: 0x7a2a52, emissiveIntensity: 0.08 });
-  const goldBase = new THREE.MeshPhysicalMaterial({ name: 'gold-anodized-rail', color: CH.ACCENT, metalness: 0.55, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2, emissive: CH.ACCENT, emissiveIntensity: 0.22 });
-  const violetBase = new THREE.MeshPhysicalMaterial({ name: 'violet-acrylic-rail', color: 0x7a62d4, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.15, emissive: 0x6a50d0, emissiveIntensity: 0.12 });
+  /* satin anodised aluminium, dyed: a soft sheen and fine grain, never a flat UI colour */
+  const goldBase = new THREE.MeshPhysicalMaterial({ name: 'gold-anodised-satin-alu', color: CH.ACCENT, metalness: 0.62, roughness: 0.38, clearcoat: 0.35, clearcoatRoughness: 0.42, emissive: CH.ACCENT, emissiveIntensity: 0.15 });
+  const violetBase = new THREE.MeshPhysicalMaterial({ name: 'violet-anodised-satin-alu', color: 0x8068da, metalness: 0.55, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.45, emissive: 0x6a50d0, emissiveIntensity: 0.1 });
+  goldBase.userData.txSurface = 'brushed'; violetBase.userData.txSurface = 'brushed';
+  /* the key (az -55: from the left and the camera side) glints along each box's left and near top edge */
+  const glintMat = { large: new THREE.MeshStandardMaterial({ name: 'rail-key-glint-gold', color: 0xffe6cc, emissive: 0xffdcb8, emissiveIntensity: 1.0, roughness: 0.3, transparent: true, opacity: 0.72, depthWrite: false }),
+                     small: new THREE.MeshStandardMaterial({ name: 'rail-key-glint-violet', color: 0xe6deff, emissive: 0xd8ccff, emissiveIntensity: 0.6, roughness: 0.3, transparent: true, opacity: 0.45, depthWrite: false }) };
+  glintMat.large.userData.txSurface = false; glintMat.small.userData.txSurface = false;
+  const glintGeo = (half, t, top) => {
+    const w = half - t * 0.12, y = top - t * 0.1, r = t * 1.4, path = new THREE.CurvePath();
+    path.add(new THREE.LineCurve3(new THREE.Vector3(-w, y, -w + r * 1.6), new THREE.Vector3(-w, y, w - r)));
+    path.add(new THREE.QuadraticBezierCurve3(new THREE.Vector3(-w, y, w - r), new THREE.Vector3(-w, y, w), new THREE.Vector3(-w + r, y, w)));
+    path.add(new THREE.LineCurve3(new THREE.Vector3(-w + r, y, w), new THREE.Vector3(w - r * 1.6, y, w)));
+    return new THREE.TubeGeometry(path, 64, t * 0.13, 6, false);
+  };
 
   /* a detection rail: a rounded square frame, extruded and bevelled */
   const railGeo = (half, t, h) => {
     const rr = (s, w, r) => { s.moveTo(-w + r, -w); s.lineTo(w - r, -w); s.quadraticCurveTo(w, -w, w, -w + r); s.lineTo(w, w - r); s.quadraticCurveTo(w, w, w - r, w); s.lineTo(-w + r, w); s.quadraticCurveTo(-w, w, -w, w - r); s.lineTo(-w, -w + r); s.quadraticCurveTo(-w, -w, -w + r, -w); return s; };
-    const shape = rr(new THREE.Shape(), half, t * 1.6), hole = rr(new THREE.Path(), half - t, t * 0.6);
+    const shape = rr(new THREE.Shape(), half, t * 2.2), hole = rr(new THREE.Path(), half - t, t * 1.1);
     shape.holes.push(hole);
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: true, bevelThickness: t * 0.3, bevelSize: t * 0.22, bevelSegments: 3, curveSegments: 6 });
-    geo.rotateX(-Math.PI / 2); geo.translate(0, t * 0.3, 0); return geo;
+    const bt = t * 0.45;   /* a soft, rounded bevel: the edge turns over in five steps and catches the key */
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: true, bevelThickness: bt, bevelSize: t * 0.4, bevelSegments: 6, curveSegments: 12 });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, bt, 0); geo.userData.top = h + 2 * bt; return geo;
   };
 
   const rails = [];
@@ -182,11 +197,13 @@ window.renderReady = (async () => {
       const a = rnd() * 6.28, d = c.rn * (0.2 + rnd() * 0.3); nl.scale.y = 0.45; nl.position.set(nuc.position.x + Math.cos(a) * d, nuc.position.y + c.rn * (c.large ? 0.6 : 0.76) - 0.012, nuc.position.z + Math.sin(a) * d); nl.userData.txBevel = false; grp.add(nl);
     }
     /* the rail */
-    const t = c.large ? 0.05 : 0.034, h = c.large ? 0.11 : 0.075;
+    const t = c.large ? T_LARGE : T_SMALL, h = c.large ? H_LARGE : H_SMALL;
     const mat = (c.large ? goldBase : violetBase).clone();
-    const rail = new THREE.Mesh(railGeo(c.half, t, h), mat); rail.name = 'rail-' + i; rail.userData.txBevel = false;
+    const rg = railGeo(c.half, t, h), rail = new THREE.Mesh(rg, mat); rail.name = 'rail-' + i; rail.userData.txBevel = false;
     grp.add(rail);
-    grp.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    const glint = new THREE.Mesh(glintGeo(c.half, t, rg.userData.top), glintMat[c.large ? 'large' : 'small']); glint.name = 'rail-glint-' + i; glint.userData.txBevel = false; glint.castShadow = false;
+    rail.add(glint);
+    grp.traverse((m) => { if (m.isMesh && !/glint/.test(m.name)) { m.castShadow = true; m.receiveShadow = true; } });
     R.scene.add(grp);
     rails.push({ rail, mat, base: mat.emissiveIntensity, z: c.z, large: c.large });
     c.group = grp; c.h = h;
@@ -208,18 +225,25 @@ window.renderReady = (async () => {
   if (cells.some((c) => c.z + c.half > Z_EDGE + 0.2)) throw new Error('a lymphocyte sits past the smear edge');
 
   /* past the edge, bare glass where the stain pooled and dried: a deep violet margin with faint tide lines, the type's quiet */
+  /* round 4: the band has a physical cause. A coverslip lies over the near end of the smear; its bevelled far edge runs
+     across the frame just past the last cell, and the stain pooled thick under the glass, deepest in the meniscus at the edge */
+  const CS_Z = Z_EDGE + 0.3;
+  if (cells.some((c) => c.z + c.half > CS_Z - 0.08)) throw new Error('a lymphocyte sits under the coverslip edge');
   const M_FAR = Z_EDGE - 1.8, M_NEAR = Z_EDGE + 8, M_W = 26;
   const marginTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
     const L = M_NEAR - M_FAR, at = (z) => (z - M_FAR) / L;
     const gr = g.createLinearGradient(0, 0, 0, h);
-    gr.addColorStop(0, 'rgba(122,78,198,0.6)'); gr.addColorStop(at(Z_EDGE + 0.6), 'rgba(110,74,200,0.9)');
-    gr.addColorStop(at(Z_EDGE + 1.4), 'rgba(104,74,200,0.94)'); gr.addColorStop(at(Z_EDGE + 4), 'rgba(90,72,198,0.96)'); gr.addColorStop(1, 'rgba(80,70,192,0.97)');
-    /* the stain's front is a wandering tide line, never a ruler edge: it reaches up between the last cells and stays clear of the type */
-    const wav = (x) => { const u = x / w * Math.PI * 2; return 0.5 * (0.55 * Math.sin(u * 1.3 + 0.7) + 0.3 * Math.sin(u * 3.1 + 2.1) + 0.15 * Math.sin(u * 7.3 + 4)) - 0.5; };
-    g.filter = 'blur(70px)'; g.fillStyle = gr; g.beginPath(); g.moveTo(-200, h + 200);
-    for (let x = -200; x <= w + 200; x += 16) g.lineTo(x, h * at(Z_EDGE + 0.25 + 1.3 * wav(x)));
-    g.lineTo(w + 200, h + 200); g.closePath(); g.fill(); g.filter = 'none';
-    const r2 = CH.rng(5303), y0 = h * at(Z_EDGE + 0.4);
+    /* a faint wicked fringe just outside the glass, then the meniscus: stain drawn thick into the wedge under the edge */
+    const fr = g.createLinearGradient(0, h * at(CS_Z - 0.45), 0, h * at(CS_Z - 0.12));
+    fr.addColorStop(0, 'rgba(120,80,204,0)'); fr.addColorStop(1, 'rgba(112,74,204,0.5)');
+    g.fillStyle = fr; g.fillRect(0, h * at(CS_Z - 0.45), w, h * (at(CS_Z - 0.12) - at(CS_Z - 0.45)));
+    gr.addColorStop(0, 'rgba(64,40,172,1)'); gr.addColorStop(at(CS_Z - 0.12), 'rgba(64,40,172,1)'); gr.addColorStop(at(CS_Z + 0.22), 'rgba(58,36,166,0.99)');
+    gr.addColorStop(at(CS_Z + 0.7), 'rgba(98,70,204,0.95)'); gr.addColorStop(at(CS_Z + 4), 'rgba(90,72,198,0.96)'); gr.addColorStop(1, 'rgba(80,70,192,0.97)');
+    const wav = (x) => { const u = x / w * Math.PI * 2; return 0.6 * Math.sin(u * 2.3 + 0.7) + 0.4 * Math.sin(u * 9.1 + 2.1); };
+    g.filter = 'blur(5px)'; g.fillStyle = gr; g.beginPath(); g.moveTo(-20, h + 20);
+    for (let x = -20; x <= w + 20; x += 8) g.lineTo(x, h * at(CS_Z - 0.14 + 0.03 * wav(x)));   /* the edge holds the stain: it wicks right under the lip, a capillary ripple */
+    g.lineTo(w + 20, h + 20); g.closePath(); g.fill(); g.filter = 'none';
+    const r2 = CH.rng(5303), y0 = h * at(CS_Z + 0.5);
     /* the pooled stain dried unevenly: soft deeper and paler clouds, never a straight line */
     for (let i = 0; i < 260; i++) { const x = r2() * w, y = y0 + r2() * (h - y0), r = 40 + r2() * 160, gr2 = g.createRadialGradient(x, y, 0, x, y, r);
       const deep = r2() < 0.5; gr2.addColorStop(0, deep ? 'rgba(54,40,168,' + (0.26 + r2() * 0.2) + ')' : 'rgba(184,128,240,' + (0.2 + r2() * 0.18) + ')'); gr2.addColorStop(1, 'rgba(120,80,200,0)');
@@ -236,12 +260,30 @@ window.renderReady = (async () => {
   margin.rotation.x = -Math.PI / 2; margin.position.set(0, 0.0015, (M_FAR + M_NEAR) / 2); margin.receiveShadow = true; margin.userData.txBevel = false; margin.name = 'pooled-stain-margin';
   R.scene.add(margin);
 
+  /* the coverslip itself: a thin bevelled glass sheet over the pooled stain, lifted clear of the red cells under it */
+  const csMat = new THREE.MeshPhysicalMaterial({ name: 'coverslip-glass', color: 0xf0eaff, transparent: true, opacity: 0.12, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.3, depthWrite: false });
+  const CS_T = 0.1, CS_Y = 0.11, CS_D = 22;
+  const cover = TXT.roundedBox(46, CS_T, CS_D, 0.045, csMat); cover.name = 'coverslip'; cover.position.set(0, CS_Y + CS_T / 2, CS_Z + CS_D / 2);
+  cover.renderOrder = 3; cover.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; m.renderOrder = 3; } }); R.scene.add(cover);
+  /* the ground edge of the glass, seen end on: a lit lip with one specular streak across the frame, broken where the bevel wanders */
+  const streakTex = CH.canvasTex(THREE, 8, 2048, (g, w, h) => {   /* the cylinder's v runs along its length */
+    const r3 = CH.rng(4401), gr = g.createLinearGradient(0, 0, 0, h);
+    for (let k = 0; k <= 40; k++) { const u = k / 40, peak = Math.exp(-(((u - 0.4) / 0.09) ** 2)), a = 0.2 + 0.8 * peak * (0.8 + 0.2 * r3()); gr.addColorStop(u, 'rgba(255,255,255,' + a.toFixed(3) + ')'); }
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }, [1, 1]);
+  const lipMat = new THREE.MeshPhysicalMaterial({ name: 'coverslip-edge-glass', color: 0xd8ccff, transparent: true, opacity: 0.55, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0xb4a6ff, emissiveIntensity: 0.32, depthWrite: false });
+  const lip = new THREE.Mesh(new THREE.CylinderGeometry(CS_T * 0.5, CS_T * 0.5, 46, 16), lipMat); lip.rotation.z = Math.PI / 2; lip.position.set(0, CS_Y + CS_T * 0.5, CS_Z + CS_T * 0.5); lip.name = 'coverslip-edge'; lip.renderOrder = 4; lip.userData.txBevel = false; R.scene.add(lip);
+  const streakMat = new THREE.MeshBasicMaterial({ name: 'coverslip-edge-streak', color: 0xffffff, map: streakTex, transparent: true, depthWrite: false });
+  streakMat.userData.txSurface = false; lipMat.userData.txSurface = 'glass';
+  const streak = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 46, 8), streakMat); streak.rotation.z = Math.PI / 2; streak.position.set(0, CS_Y + CS_T * 0.93, CS_Z + CS_T * 0.32); streak.name = 'coverslip-streak'; streak.renderOrder = 5; streak.userData.txBevel = false; R.scene.add(streak);
+
   /* ---- red cells everywhere else, bleeding past the far and side edges, thinning out at the feathered edge ---- */
   const rbcs = [];
   for (let k = 0; k < 60000 && rbcs.length < 1150; k++) {
     const x = lerp(-15, 15, rnd()), z = lerp(-24, Z_EDGE + FEATHER, rnd()), s = 0.88 + rnd() * 0.24, rr = R_RBC * s;
     if (rnd() > keepAt(z)) continue;
     if (z > Z_EDGE - 0.4 && !clearOfType(x, z, rr + 0.05)) continue;
+    if (z > CS_Z - rr - 0.06 && z < CS_Z + rr * 0.35) continue;   /* the glass edge itself runs unbroken: no cell straddles the lip */
     if (cells.some((c) => Math.abs(c.x - x) < c.half + rr + 0.04 && Math.abs(c.z - z) < c.half + rr + 0.04)) continue;
     if (rbcs.some((b) => Math.hypot(b[0] - x, b[1] - z) < (b[2] + rr) * 0.98)) continue;
     rbcs.push([x, z, rr]);
@@ -253,7 +295,7 @@ window.renderReady = (async () => {
 
   /* platelets and stain debris: small lilac flecks between */
   const platGeo = new THREE.SphereGeometry(0.05, 12, 8), platMat = new THREE.MeshPhysicalMaterial({ name: 'platelet-stain', color: 0x9a6cc8, roughness: 0.4, clearcoat: 0.5 });
-  const plats = []; for (let k = 0; k < 4000 && plats.length < 260; k++) { const x = lerp(-15, 15, rnd()), z = lerp(-24, Z_EDGE + FEATHER, rnd()); if (rnd() > keepAt(z)) continue; if (z > Z_EDGE - 0.4 && !clearOfType(x, z, 0.1)) continue; if (cells.some((c) => Math.abs(c.x - x) < c.half && Math.abs(c.z - z) < c.half)) continue; if (rbcs.some((b) => Math.hypot(b[0] - x, b[1] - z) < b[2] + 0.04)) continue; plats.push([x, z]); }
+  const plats = []; for (let k = 0; k < 4000 && plats.length < 260; k++) { const x = lerp(-15, 15, rnd()), z = lerp(-24, Z_EDGE + FEATHER, rnd()); if (rnd() > keepAt(z)) continue; if (z > Z_EDGE - 0.4 && !clearOfType(x, z, 0.1)) continue; if (Math.abs(z - CS_Z) < 0.12) continue; if (cells.some((c) => Math.abs(c.x - x) < c.half && Math.abs(c.z - z) < c.half)) continue; if (rbcs.some((b) => Math.hypot(b[0] - x, b[1] - z) < b[2] + 0.04)) continue; plats.push([x, z]); }
   const platInst = new THREE.InstancedMesh(platGeo, platMat, plats.length);
   plats.forEach(([x, z], i) => { const s = 0.5 + rnd() * 0.9; m4.compose(new THREE.Vector3(x, 0, z), q.setFromEuler(e.set(0, rnd() * 6, 0)), new THREE.Vector3(s * (1 + rnd() * 0.6), s * 0.4, s)); platInst.setMatrixAt(i, m4); });
   platInst.castShadow = true; platInst.userData.txBevel = false; R.scene.add(platInst);

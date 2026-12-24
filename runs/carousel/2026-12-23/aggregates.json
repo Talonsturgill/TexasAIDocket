@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-23",
+ "_note": "Every count the deck states that aggregate_check flagged, with the claim it was quoted from or the code that computed it.",
+ "aggregates": [
+  {
+   "phrase": "2 smartphones",
+   "slide": "slide-01.html",
+   "kind": "count",
+   "value": 2,
+   "quoted_from": "c11",
+   "quote": "Cytologic images were captured using 2 smartphones from 11 non-lymphoma and 34 intermediate-to-large B-cell lymphoma peripheral lymph node aspirates in dogs, confirmed by cytologic interpretation"
+  },
+  {
+   "phrase": "38 cells",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 38,
+   "computed_by": "compute.py cells_per_image, c10's 25,761 annotated cells divided by its 680 images, rounded half up to a whole cell"
+  },
+  {
+   "phrase": "25,761 cells",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 25761,
+   "quoted_from": "c10",
+   "quote": "A total of 25,761 intact cells were annotated across 680 images."
+  },
+  {
+   "phrase": "680 images",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 680,
+   "quoted_from": "c10",
+   "quote": "A total of 25,761 intact cells were annotated across 680 images."
+  },
+  {
+   "phrase": "11 samples",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 11,
+   "quoted_from": "c11",
+   "quote": "Cytologic images were captured using 2 smartphones from 11 non-lymphoma and 34 intermediate-to-large B-cell lymphoma peripheral lymph node aspirates in dogs, confirmed by cytologic interpretation"
+  },
+  {
+   "phrase": "2 smartphones",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 2,
+   "quoted_from": "c11",
+   "quote": "Cytologic images were captured using 2 smartphones from 11 non-lymphoma and 34 intermediate-to-large B-cell lymphoma peripheral lymph node aspirates in dogs, confirmed by cytologic interpretation"
+  },
+  {
+   "phrase": "two detection measures",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "count of the measures c13 names, mAP50 and F1"
+  },
+  {
+   "phrase": "34 lymphoma samples",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 34,
+   "quoted_from": "c11",
+   "quote": "Cytologic images were captured using 2 smartphones from 11 non-lymphoma and 34 intermediate-to-large B-cell lymphoma peripheral lymph node aspirates in dogs, confirmed by cytologic interpretation"
+  }
+ ]
+}

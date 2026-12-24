@@ -44,11 +44,11 @@
         },
         {
           "text": "It sorts small cells from larger ones.",
-          "x": 80,
-          "y": 150,
-          "w": 900,
-          "h": 187,
-          "font_px": 95.5,
+          "x": 76,
+          "y": 824,
+          "w": 880,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -56,26 +56,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              138,
-              698,
-              117
+              76,
+              812,
+              870,
+              112
             ],
             [
-              80,
-              232,
-              673,
-              117
+              76,
+              902,
+              443,
+              112
             ]
           ],
           "anc": []
         },
         {
           "text": "The tool measures the share of small and intermediate-to-large lymphocytes. The training photos averaged 38 annotated cells each. Gold marks the larger cells, drawn to illustrate.",
-          "x": 82,
-          "y": 359,
-          "w": 880,
-          "h": 118,
+          "x": 80,
+          "y": 1027,
+          "w": 800,
+          "h": 157,
           "font_px": 28,
           "weight": "600",
           "family": "Manrope",
@@ -84,21 +84,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              359,
-              841,
+              80,
+              1027,
+              773,
               38
             ],
             [
-              82,
-              398,
-              829,
+              80,
+              1067,
+              688,
               38
             ],
             [
-              82,
-              438,
-              693,
+              80,
+              1106,
+              773,
+              38
+            ],
+            [
+              80,
+              1145,
+              128,
               38
             ]
           ],
@@ -106,8 +112,8 @@
         },
         {
           "text": "Intermediate-to-large lymphocyte",
-          "x": 457,
-          "y": 509,
+          "x": 300,
+          "y": 418,
           "w": 528,
           "h": 44,
           "font_px": 24,
@@ -118,8 +124,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              475,
-              514,
+              318,
+              423,
               492,
               31
             ]
@@ -128,8 +134,8 @@
         },
         {
           "text": "Small lymphocyte",
-          "x": 350,
-          "y": 1004,
+          "x": 600,
+          "y": 232,
           "w": 282,
           "h": 44,
           "font_px": 24,
@@ -140,8 +146,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              368,
-              1009,
+              618,
+              237,
               246,
               31
             ]
@@ -222,9 +228,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 10405,
+      "render_ms": 16618,
       "ok": true,
-      "load_ms": 162,
+      "load_ms": 168,
       "canvases": [
         {
           "x": 0,
@@ -236,8 +242,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 158,
-          "variance": 1334.4
+          "mean": 161,
+          "variance": 2077.5
         }
       ],
       "breather": false,

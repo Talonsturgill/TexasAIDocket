@@ -104,3 +104,14 @@ Built new at the same path (round-2 slide is in runs/carousel/2026-12-23/round2/
 - Still weak: the sieve frame wall reads as a plain lavender band (satin, little detail, no brushed grain visible at feed
   size); the stand base is an electric blue slab; the dish cells pack a little evenly. A next pass could add a stamped
   rim band and brushed streaks to the frame and make the base deep navy cast iron with a fillet.
+
+## Round 4 hard-fail (fresh artist, rework in place of the round-2 smear version; r3 sieve findings do not apply)
+Fixed both r2 fixes (r2-slide-03.json) in out/2026-12-23/slides/slide-03.html; copy, FIG, claim ids, pill text and the 11 + 27 split (N_LARGE = round(0.3 N), all checks kept) unchanged.
+- Coverslip edge is the band's cause: `coverslip` (TXT.roundedBox 46 x 0.1 x 22, r 0.045, `coverslip-glass` physical, opacity 0.12, clearcoat 1, lifted to y 0.11 clear of the red cells, no cast) whose far edge sits at CS_Z = Z_EDGE + 0.3; a glass lip cylinder (`coverslip-edge`) along that edge and one specular streak (`coverslip-streak`, MeshBasic with a canvas map peaking at u 0.4, narrow) across the frame. New check: throw if any lymphocyte reaches past CS_Z - 0.08.
+- Pooled stain: margin texture rewritten. The old blurred wandering front is gone; the stain now wicks right under the lip (front at CS_Z - 0.14, 5 px blur, small capillary ripple), deepest meniscus rgba(58 to 64, 36 to 40, 166 to 172) for 0.2 past the edge, then the band. Red cells and platelets that would straddle the lip are rejected, so the edge runs unbroken.
+- Type: DEK_BOTTOM 1168 to 1184, BAND.y1 = hook top - 66 (was 46) so the edge has clear air above the headline (the first try put the lip in the hook's glyph band: qa FAIL "text struck by a drawn rule").
+- Detection boxes: satin anodised aluminium (`gold-anodised-satin-alu` metal 0.62 rough 0.38, `violet-anodised-satin-alu` metal 0.55 rough 0.42, txSurface 'brushed'), softer bevel (bevelThickness 0.45 t, bevelSize 0.4 t, 6 segments, corner radius 2.2 t), gold taller and thicker (H 0.17, T 0.056) than violet (H 0.08, T 0.034), and a faint key glint tube along each box's left and near top edge (key az -55 is front left). Glints cast no shadow.
+- Renders this round: 1 baseline (round-2 state), 2 failed (JS `-x ** 2` syntax), 3 qa FAIL (lip struck hook), 4 pass, 5 streak sharpened and gold glint up, 6 final. Counted toward six: 5.
+- Gates at the end: qa WARN fails 0 warns 2 (top-loaded composition: bottom third 74 percent of craft density; ROOM IN FRAME verdict). value_register ok (vivid 0.730, grey mid 0.001, near black 0.001). Gold share measured on the png about 6 percent.
+- Motion: rig unchanged (scan-bar drive, detections fn, gold-rail pulse); plate NOT run, per the prompt.
+- Still weak: the band under the coverslip is still a large even violet field (now with a cause); the near-field strays under the glass are blurred and few, hence the top-loaded warn. Self score 8.1.

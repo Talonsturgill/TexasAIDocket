@@ -1,0 +1,41 @@
+  ok    a coherent deck passes
+  ok    a slide over the reading ceiling fails
+  ok    ...and the ceiling is above everything this product has shipped
+  ok    a deck with NO counters anywhere passes, because that is a real choice
+  ok    ...but a deck that numbers SOME slides fails
+  ok    a counter promising more slides than the deck has fails
+  ok    a counter with a gap or a repeat fails
+  ok    slide order is numeric, not lexicographic
+  ok    ...and an eleven slide deck with correct counters still passes
+  ok    the counter does not count toward the reading load
+  ok    ...but a real label does
+  ok    two slides leading with one line fails
+  ok    a long opening line warns rather than fails
+  ok    a shared furniture size across slides passes, even with different display sizes
+  ok    ...and a slide sharing NO size with the others fails
+  ok    chassis-sized furniture with no report FAILS on the HTML strings (the old reading)
+  ok    ...and PASSES once the report shows 24px furniture rendered on every slide
+  ok    furniture marked decorative (the first decks did) still holds the spine
+  ok    a rendered slide sharing no size FAILS
+  ok    a report missing a slide is not read, so the HTML decides and the deck FAILS
+  ok    the decision not to gate display type sizes is written down with its reason
+  ok    ...and the measurement that produced that decision is recorded
+  ok    brand.yaml resolves to a non-empty site string
+  ok    ...and it is the domain rather than a github.io host
+  ok    a frame printing the brand.yaml site passes
+  ok    a frame printing the old github.io host is CAUGHT
+  ok    a frame printing no site line at all is CAUGHT
+  ok    the shipped brand.yaml and constellation.yaml agree
+  ok    PyYAML is available, so the register was really parsed rather than skipped
+  ok    brand.yaml still declares the constellation this register answers for
+  ok    an element brand.yaml fixes with no register entry is CAUGHT (base_register)
+  ok    a register entry for an element brand.yaml no longer fixes is CAUGHT
+  ok    an entry with neither enforced_by nor unenforced is CAUGHT
+  ok    an enforced_by naming a function this module does not have is CAUGHT
+  ok    an unenforced entry with no since date is CAUGHT
+  ok    ...and one with an empty reason is CAUGHT
+  ok    ...and the unaltered register through the same path is still clean
+  ok    the register names at least one real enforcing function
+  ok    ...and every one of them resolves in this module
+
+coherence_check self-test: all passed

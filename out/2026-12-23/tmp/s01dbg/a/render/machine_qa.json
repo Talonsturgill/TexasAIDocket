@@ -1,0 +1,25 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [
+        "contrast 2.4 at WORST POINT on 'Dog lymphoma, read from a phone photo.' (box mean reads 2.8) -- the ground under this line is graded; give it a reserve or move it"
+      ],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "low contrast ~2.8 on 'Dog lymphoma, read from a phone photo.' (est.)",
+        "low contrast ~2.4 on 'Texas A&M veterinary researchers trained' (est.)",
+        "worst-point contrast 2.2 on 'Texas A&M veterinary researchers trained' (box mean 2.4) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4874,
+        0.4034,
+        0.5919
+      ],
+      "band_ratio": 1.187
+    }
+  ],
+  "fails": 1,
+  "warns": 4,
+  "verdict": "FAIL"
+}

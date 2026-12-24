@@ -1,0 +1,14 @@
+Round: panel round 2 repair of slide 06 of the bespoke deck dated 2026-12-23 (repo /home/user/TexasAIDocket). You are a fresh artist. The panel of three judges (median 7.23, round 1) named this frame; make ONE concrete change that answers what they agree on, without breaking what the slide critics liked. The judges' fixes, verbatim:
+- Split it into two racks with a clear gap, both starting at the same left line. Turn the camera more side-on, set the racks on a lit bench laminate with violet contact shadows, and show each slide as clear glass with its smear at mid height.
+- Put the 11 and 34 on two separate rails with a clear gap, both starting at the same left end, and turn the camera more side-on. Make each slide clear glass with a frosted cap and a visible smear. Seat the tray on a lit bench laminate with a violet contact shadow, and drop the speckle.
+- Split into two racks side by side from one start line, with the camera more side-on, standing on a lit bench laminate with a violet contact shadow and the speckle removed.
+Read these files, nothing is pasted:
+- brief: runs/carousel/2026-12-23/briefs/slide-06.md
+- slide (rework IN PLACE; the panel-round-1 version is backed up in runs/carousel/2026-12-23/panel_r1/): out/2026-12-23/slides/slide-06.html
+- earlier artists' notes: out/2026-12-23/work/notes-06.md
+- the latest slide critique bound to this frame: see out/2026-12-23/slide_critics.json (entry for slide 6)
+- render dir: out/2026-12-23/work/render-06
+- chassis (read only): assets/js/deck/2026-12-23-bluestain-bespoke.js
+Keep the copy strings, figures and claim ids exactly. Keep the dusk gold accent #E0956A meaning (an intermediate-to-large lymphocyte only) and its coverage at least 0.2 percent where the frame uses it now. Keep every site line at 4.5 contrast or better. The panel's standing charges apply: no top-down tray or icon look, no mannequin at face scale, no box-built machine, no flat card where the eye lands. LOOK V2 value bounds (value_register) and print_ban must pass. Each ground band (y 22 to 32, 46 to 56, 64 to 74 percent, x 10 to 85) needs residual std 4.0 or more after a 16 px box blur.
+Do NOT run motion_plates.py. Render, qa and value_register are as your agent file says.
+Append what you did to out/2026-12-23/work/notes-06.md under a "Panel round 2" heading, then hand back the short lines your agent file specifies. Scratch only under out/2026-12-23/tmp/ or your render dir.

@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 15711,
+      "render_ms": 34671,
       "ok": true,
-      "load_ms": 143,
+      "load_ms": 435,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 127.4,
-          "variance": 3926.1
+          "mean": 142.1,
+          "variance": 2578
         }
       ],
       "breather": false,
@@ -416,9 +416,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 15198,
+      "render_ms": 14034,
       "ok": true,
-      "load_ms": 122,
+      "load_ms": 119,
       "canvases": [
         {
           "x": 0,
@@ -430,8 +430,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 157.3,
-          "variance": 1812.1
+          "mean": 155.5,
+          "variance": 1701.1
         }
       ],
       "breather": false,
@@ -485,7 +485,7 @@
         {
           "text": "It sorts small cells from larger ones.",
           "x": 76,
-          "y": 808,
+          "y": 863,
           "w": 880,
           "h": 179,
           "font_px": 91.5,
@@ -497,13 +497,13 @@
           "lines": [
             [
               76,
-              796,
+              851,
               870,
               112
             ],
             [
               76,
-              886,
+              941,
               443,
               112
             ]
@@ -511,11 +511,11 @@
           "anc": []
         },
         {
-          "text": "The tool measures the share of small and intermediate-to-large lymphocytes. The training photos averaged 38 annotated cells each. Gold marks the larger cells, drawn to illustrate.",
+          "text": "The tool measures the share of small and intermediate-to-large lymphocytes. The annotated photos averaged 38 cells each. Gold marks the larger cells, drawn to illustrate.",
           "x": 80,
-          "y": 1011,
+          "y": 1066,
           "w": 800,
-          "h": 157,
+          "h": 118,
           "font_px": 28,
           "weight": "600",
           "family": "Manrope",
@@ -525,26 +525,20 @@
           "lines": [
             [
               80,
-              1011,
+              1066,
               773,
               38
             ],
             [
               80,
-              1051,
-              688,
+              1106,
+              792,
               38
             ],
             [
               80,
-              1090,
-              773,
-              38
-            ],
-            [
-              80,
-              1129,
-              128,
+              1145,
+              693,
               38
             ]
           ],
@@ -668,9 +662,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 15317,
+      "render_ms": 31776,
       "ok": true,
-      "load_ms": 152,
+      "load_ms": 652,
       "canvases": [
         {
           "x": 0,
@@ -682,8 +676,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 160.4,
-          "variance": 2294.7
+          "mean": 164.1,
+          "variance": 2165.7
         }
       ],
       "breather": false,
@@ -1029,10 +1023,10 @@
           "anc": []
         },
         {
-          "text": "The training count",
+          "text": "The annotated count",
           "x": 80,
           "y": 80,
-          "w": 298,
+          "w": 315,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1044,7 +1038,7 @@
             [
               80,
               82,
-              298,
+              315,
               31
             ]
           ],
@@ -1102,9 +1096,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 25999,
+      "render_ms": 48472,
       "ok": true,
-      "load_ms": 132,
+      "load_ms": 494,
       "canvases": [
         {
           "x": 0,
@@ -1116,8 +1110,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 179.4,
-          "variance": 2813.6
+          "mean": 179.3,
+          "variance": 2820.6
         }
       ],
       "breather": false,
@@ -1904,8 +1898,8 @@
           "text": "Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors also want prospective validation built into the clinical workflow, including outside sites. The full record is at texasaidocket.com.",
           "x": 82,
           "y": 398,
-          "w": 560,
-          "h": 199,
+          "w": 470,
+          "h": 232,
           "font_px": 24,
           "weight": "600",
           "family": "Manrope",
@@ -1916,37 +1910,43 @@
             [
               82,
               398,
-              487,
+              453,
               33
             ],
             [
               82,
               431,
-              553,
+              426,
               33
             ],
             [
               82,
               464,
-              465,
+              417,
               33
             ],
             [
               82,
               497,
-              491,
+              463,
               33
             ],
             [
               82,
               530,
-              549,
+              456,
               33
             ],
             [
               82,
               564,
-              278,
+              377,
+              33
+            ],
+            [
+              82,
+              597,
+              225,
               33
             ]
           ],
@@ -2026,9 +2026,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19920,
+      "render_ms": 52478,
       "ok": true,
-      "load_ms": 146,
+      "load_ms": 601,
       "canvases": [
         {
           "x": 0,
@@ -2040,8 +2040,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 103.2,
-          "variance": 2901.2
+          "mean": 138.9,
+          "variance": 2222.9
         }
       ],
       "breather": false,

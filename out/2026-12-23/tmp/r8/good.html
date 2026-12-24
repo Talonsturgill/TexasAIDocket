@@ -1,0 +1,373 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-23, frame 9 of 9, THE CLOSE (c7 c15). LOOK V2 explainer. ROUND 8 HARD-FAIL RECOMPOSE, concept 2:
+     THE COURIER CASE AT THE DOOR. A teal moulded courier case stands open on a receiving counter by the lab's back door, its
+     die cut foam insert cut for slides and every pocket empty, a blank tag hanging from its handle and a cold pack beside it:
+     the delivery from other institutions that has not come yet. In front of it on the counter, close to the lens, the study's
+     own box of exactly FIG.aspirates_lymphoma stained slides, the one set tested so far. Late warm light comes in through the
+     open door on the right and rakes across the counter. Camera low at the counter's front edge, three quarter, about twenty
+     degrees down. The headline and dek sit high on the left on the quiet painted wall.
+     The film: a slide comes down into one empty pocket, the tag swings on its string, the lid settles, the door moves. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:560px; text-align:left">Next, samples from other institutions.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:470px; font-size:24px; line-height:1.38">Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors also want prospective validation built into the clinical workflow, including outside sites. The full record is at texasaidocket.com.</p>
+<script>window.FIG = {"aspirates_lymphoma": 34};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-23-bluestain-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 40;
+const CAM = [-0.26, 1.40, 0.98], LOOK = [0.10, 0.93, -0.06];
+const KEY = { az: 105, el: 26 };              /* late sun through the open door on the right, raking across the counter */
+const BENCH_Y = 0.9, WALL_Z = -0.62;
+const DOOR = { x0: 0.56, x1: 1.4, h: 2.05 };
+const CASE_AT = [0.24, -0.26], CASE_RY = -0.34;
+const BOX_AT = [-0.1, 0.3], BOX_RY = -0.12;
+const CASE = { W: 0.40, D: 0.30, H: 0.125, LH: 0.05, R: 0.03, wall: 0.008 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.aspirates_lymphoma) || FIG.aspirates_lymphoma <= 0) throw new Error('FIG.aspirates_lymphoma is not a count');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What comes next", counter: "09 / 09", src: "c7 c15", fit: { min: 60, max: 76, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.01, far: 30, fog: 0.0 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+
+  /* THE ROOM: the lab's receiving corner, the camera standing at the counter */
+  const room = TXT.interior(R, { w: 3.0, d: 3.0, h: 2.8, floor: 'concrete', wall: 0x4658dc, trim: 0x23307a, window: null, ceiling: false, light: 0.8 });
+  room.position.z = 0.6;
+
+  /* a rounded rectangle, centred */
+  const rr = (w, d, r, path) => { const s = path || new THREE.Shape(), x = -w / 2, y = -d / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
+    s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+  /* extrude a shape upward: the shape's plane becomes the floor plane, depth runs up y from y0 */
+  const up = (shape, depth, y0, bev) => {
+    const b = bev || 0;
+    const g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.0005, depth - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b * 0.8, bevelSegments: 3, curveSegments: 12 });
+    g.rotateX(-Math.PI / 2); g.translate(0, y0 + b, 0); return g; };
+
+  /* THE BACK WALL with the open door on the right: flat painted plaster (no mottle under the type), a painted frame, the
+     steel leaf swung in against the wall, a warm late yard outside */
+  let doorPivot;
+  {
+    const t = 0.08, sh = new THREE.Shape();
+    sh.moveTo(-1.6, 0); sh.lineTo(DOOR.x0, 0); sh.lineTo(DOOR.x0, DOOR.h); sh.lineTo(DOOR.x1, DOOR.h); sh.lineTo(DOOR.x1, 0); sh.lineTo(1.6, 0); sh.lineTo(1.6, 2.8); sh.lineTo(-1.6, 2.8); sh.lineTo(-1.6, 0);
+    const plaster = new THREE.MeshStandardMaterial({ color: 0x6a5ade, roughness: 0.9, name: 'painted-plaster' });
+    plaster.userData.txSurface = false;
+    const wall = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false }), plaster);
+    wall.position.z = WALL_Z - t; wall.castShadow = true; wall.receiveShadow = true; wall.userData.txBevel = false; R.scene.add(wall);
+    const trimM = new THREE.MeshStandardMaterial({ color: 0xece6fb, roughness: 0.5, name: 'door-frame-paint' });
+    const bar = (w, h, d, x, y, z) => { const m = TXT.roundedBox(w, h, d, Math.min(w, h, d) * 0.3, trimM); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; R.scene.add(m); return m; };
+    bar(0.05, DOOR.h + 0.05, t + 0.03, DOOR.x0 - 0.02, (DOOR.h + 0.05) / 2, WALL_Z - t / 2);
+    bar(0.05, DOOR.h + 0.05, t + 0.03, DOOR.x1 + 0.02, (DOOR.h + 0.05) / 2, WALL_Z - t / 2);
+    bar(DOOR.x1 - DOOR.x0 + 0.09, 0.05, t + 0.03, (DOOR.x0 + DOOR.x1) / 2, DOOR.h + 0.025, WALL_Z - t / 2);
+    doorPivot = new THREE.Group(); doorPivot.position.set(DOOR.x1, 0, WALL_Z + 0.01); doorPivot.name = 'door-leaf';
+    const leafM = new THREE.MeshStandardMaterial({ color: 0x6a4be0, roughness: 0.45, metalness: 0.1, name: 'door-paint' });
+    const L = DOOR.x1 - DOOR.x0 - 0.02;
+    const leaf = TXT.roundedBox(L, DOOR.h - 0.02, 0.045, 0.006, leafM); leaf.position.set(-L / 2, (DOOR.h - 0.02) / 2 + 0.008, 0); doorPivot.add(leaf);
+    doorPivot.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    doorPivot.rotation.y = 1.9; R.scene.add(doorPivot);
+    const outside = CH.canvasTex(THREE, 512, 900, (cg, w, h) => {
+      const gr = cg.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#ffb9a2'); gr.addColorStop(0.35, '#ffd6b4'); gr.addColorStop(0.55, '#ffe6c8'); gr.addColorStop(1, '#f3b49c');
+      cg.fillStyle = gr; cg.fillRect(0, 0, w, h);
+      const r = CH.rng(907); cg.filter = 'blur(10px)';
+      for (let i = 0; i < 26; i++) { const x = r() * w, y = h * (0.52 + r() * 0.05), rad = 30 + r() * 50; cg.fillStyle = `rgba(${120 + r() * 30},${96 + r() * 24},${206 + r() * 30},0.8)`; cg.beginPath(); cg.arc(x, y, rad, 0, 7); cg.fill(); }
+      cg.fillStyle = 'rgba(126,104,210,0.85)'; cg.fillRect(0, h * 0.56, w, h * 0.12); cg.filter = 'none';
+    });
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.9), new THREE.MeshBasicMaterial({ map: outside, toneMapped: false, name: 'outside-view' }));
+    pane.material.userData.txSurface = false; pane.position.set((DOOR.x0 + DOOR.x1) / 2 + 0.3, 1.3, WALL_Z - 0.9); R.scene.add(pane);
+  }
+
+  /* THE RECEIVING COUNTER: a lilac laminate top with a rounded nosing and a coved upstand against the wall */
+  const topM = new THREE.MeshPhysicalMaterial({ color: 0x8c62dc, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.45, name: 'laminate-counter' });
+  topM.userData.txSurface = 'plastic';
+  const top = TXT.roundedBox(1.76, 0.032, 1.35, 0.012, topM); top.position.set(-0.38, BENCH_Y - 0.016, WALL_Z + 0.675);
+  top.castShadow = true; top.receiveShadow = true; R.scene.add(top);
+  { const ups = TXT.roundedBox(1.76, 0.09, 0.02, 0.008, topM); ups.position.set(-0.38, BENCH_Y + 0.045, WALL_Z + 0.01); ups.castShadow = true; ups.receiveShadow = true; R.scene.add(ups); }
+
+  const onBench = (obj, x, z, ry) => { obj.position.set(x, BENCH_Y, z); obj.rotation.y = ry || 0; TXT.add(R, obj); TXT.contact(R, obj); return obj; };
+  /* THE COURIER CASE: a moulded teal hard case at true size (40 x 30 cm), its base a hollow shell with a rolled rim, two
+     moulded flank ribs and a gasket lip, recessed draw latches thrown open, a fold down handle on bosses, a pressure valve,
+     a full length piano hinge at the back, and a die cut violet foam insert with slide pockets, every pocket EMPTY.
+     The lid carries a convoluted foam pad, lit from the side so its peaks cast. */
+  const C = CASE;
+  const shellM = new THREE.MeshPhysicalMaterial({ color: 0x16c4b4, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.4, name: 'polypropylene-courier-case' });
+  shellM.userData.txSurface = 'plastic';
+  const shellDk = shellM.clone(); shellDk.color.setHex(0x0b8f96); shellDk.name = 'polypropylene-courier-recess';
+  const foamM = new THREE.MeshStandardMaterial({ color: 0x4e3cc8, roughness: 1, name: 'foam-insert' }); foamM.userData.txSurface = 'mineral';
+  const foamDeep = new THREE.MeshStandardMaterial({ color: 0x3a2aa8, roughness: 1, name: 'foam-floor' }); foamDeep.userData.txSurface = 'mineral';
+  const nylonM = new THREE.MeshStandardMaterial({ color: 0x2f2a78, roughness: 0.5, name: 'nylon-latch' }); nylonM.userData.txSurface = 'plastic';
+  const rubberM = new THREE.MeshStandardMaterial({ color: 0x2e2768, roughness: 0.85, name: 'rubber-grip' }); rubberM.userData.txSurface = 'rubber';
+  const steelM = new THREE.MeshStandardMaterial({ color: 0xd8dcf0, metalness: 0.9, roughness: 0.3, name: 'brushed-steel' });
+  const courier = new THREE.Group(); courier.name = 'courier-case';
+  const innerW = C.W - 2 * C.wall, innerD = C.D - 2 * C.wall;
+  const ringOf = (w, d, r, t) => { const s = rr(w, d, r); s.holes.push(rr(w - 2 * t, d - 2 * t, Math.max(0.002, r - t), new THREE.Path())); return s; };
+  courier.add(new THREE.Mesh(up(ringOf(C.W, C.D, C.R, C.wall), C.H, 0, 0.003), shellM));
+  courier.add(new THREE.Mesh(up(rr(C.W, C.D, C.R), 0.01, 0, 0.003), shellM));                                   /* floor */
+  [0.3, 0.55].forEach((f) => courier.add(new THREE.Mesh(up(ringOf(C.W + 0.008, C.D + 0.008, C.R + 0.004, 0.006), 0.007, C.H * f, 0.0025), shellM)));   /* flank ribs */
+  courier.add(new THREE.Mesh(up(ringOf(C.W + 0.006, C.D + 0.006, C.R + 0.003, 0.012), 0.008, C.H - 0.008, 0.003), shellM));   /* rolled rim */
+  courier.add(new THREE.Mesh(up(rr(innerW - 0.001, innerD - 0.001, C.R - C.wall), C.H - 0.04, 0.01), foamDeep));          /* lower foam */
+  /* the die cut layer: COLS x ROWS pockets for 75 x 25 mm slides lying flat, each with a finger notch, crisp walls */
+  const COLS = 4, ROWS = 7, CW = 0.079, CD = 0.028, FT = 0.024;
+  const gx = (innerW - COLS * CW) / (COLS + 1), gz = (innerD - ROWS * CD) / (ROWS + 1);
+  const cut = [];
+  {
+    const sh = rr(innerW - 0.001, innerD - 0.001, C.R - C.wall);
+    for (let i = 0; i < COLS; i++) for (let j = 0; j < ROWS; j++) {
+      const x0 = -innerW / 2 + gx + i * (CW + gx), y0 = -innerD / 2 + gz + j * (CD + gz), x1 = x0 + CW, y1 = y0 + CD, r = 0.0018, nr = 0.006, cxn = (x0 + x1) / 2;
+      const p = new THREE.Path();
+      p.moveTo(x0 + r, y0); p.lineTo(x1 - r, y0); p.quadraticCurveTo(x1, y0, x1, y0 + r); p.lineTo(x1, y1 - r); p.quadraticCurveTo(x1, y1, x1 - r, y1);
+      p.lineTo(cxn + nr, y1); p.absarc(cxn, y1, nr, 0, Math.PI, false); p.lineTo(x0 + r, y1); p.quadraticCurveTo(x0, y1, x0, y1 - r); p.lineTo(x0, y0 + r); p.quadraticCurveTo(x0, y0, x0 + r, y0);
+      sh.holes.push(p); cut.push([(x0 + x1) / 2, -(y0 + y1) / 2]);
+    }
+    const foamTop = new THREE.Mesh(up(sh, FT, C.H - FT - 0.006, 0.0012), foamM); foamTop.name = 'foam-cut-layer'; courier.add(foamTop);
+  }
+  if (cut.length !== COLS * ROWS) throw new Error('the foam has ' + cut.length + ' pockets');
+  /* front: two recessed draw latches thrown open, a handle on two bosses, a pressure valve */
+  const latches = [];
+  [-0.125, 0.125].forEach((x) => {
+    const pocket = TXT.roundedBox(0.056, 0.07, 0.006, 0.004, shellDk); pocket.position.set(x, C.H - 0.045, C.D / 2 + 0.001); courier.add(pocket);
+    const p = new THREE.Group(); p.position.set(x, C.H - 0.075, C.D / 2 + 0.006); p.name = 'latch';
+    const body = TXT.roundedBox(0.046, 0.06, 0.009, 0.004, nylonM); body.position.set(0, 0.03, 0.004); p.add(body);
+    [-1, 1].forEach((s) => { const g = TXT.roundedBox(0.004, 0.05, 0.003, 0.0012, rubberM); g.position.set(s * 0.012, 0.03, 0.0095); p.add(g); });
+    const hook = TXT.roundedBox(0.03, 0.007, 0.014, 0.003, steelM); hook.position.set(0, 0.062, 0.002); p.add(hook);
+    p.rotation.x = 0.62; courier.add(p); latches.push(p);
+  });
+  const handleG = new THREE.Group(); handleG.position.set(0, C.H - 0.03, C.D / 2 + 0.012); handleG.name = 'handle';
+  { const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.058, 0, 0), new THREE.Vector3(-0.055, -0.026, 0.01), new THREE.Vector3(0, -0.036, 0.016), new THREE.Vector3(0.055, -0.026, 0.01), new THREE.Vector3(0.058, 0, 0)]);
+    handleG.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.008, 16, false), rubberM));
+    courier.add(handleG);
+    [-0.058, 0.058].forEach((x) => { const m = TXT.roundedBox(0.022, 0.026, 0.02, 0.005, shellM); m.position.set(x, C.H - 0.03, C.D / 2 + 0.008); courier.add(m); }); }
+  { const v = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.01, 0.006, 28), nylonM); v.rotation.x = Math.PI / 2; v.position.set(0.17, C.H * 0.42, C.D / 2 + 0.004); courier.add(v);
+    const vc = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.004, 20), steelM); vc.rotation.x = Math.PI / 2; vc.position.set(0.17, C.H * 0.42, C.D / 2 + 0.008); courier.add(vc); }
+  /* the lid on a full length piano hinge, open past upright, a convoluted foam pad on its inside face */
+  const lidPivot = new THREE.Group(); lidPivot.position.set(0, C.H, -C.D / 2); lidPivot.name = 'case-lid';
+  { const lshell = new THREE.Mesh(up(rr(C.W, C.D, C.R), C.LH, 0, 0.005), shellM); lshell.position.z = C.D / 2; lidPivot.add(lshell);
+    const lr = new THREE.Mesh(up(ringOf(C.W + 0.006, C.D + 0.006, C.R + 0.003, 0.012), 0.008, 0, 0.003), shellM); lr.position.z = C.D / 2; lidPivot.add(lr);
+    const lr2 = new THREE.Mesh(up(ringOf(C.W + 0.008, C.D + 0.008, C.R + 0.004, 0.006), 0.006, C.LH * 0.55, 0.0025), shellM); lr2.position.z = C.D / 2; lidPivot.add(lr2);
+    const pw = C.W - 0.03, pd = C.D - 0.03, P = 0.042, pg = new THREE.PlaneGeometry(pw, pd, 200, 150);
+    const pos = pg.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i);
+      const edge = Math.min(1, Math.min(pw / 2 - Math.abs(x), pd / 2 - Math.abs(y)) / 0.008);
+      const a = 0.5 + 0.5 * Math.cos(x * 2 * Math.PI / P), b = 0.5 + 0.5 * Math.cos(y * 2 * Math.PI / P), c = 0.5 + 0.5 * Math.cos((x + P / 2) * 2 * Math.PI / P) * Math.cos((y + P / 2) * 2 * Math.PI / P);
+      pos.setZ(i, 0.003 + 0.011 * edge * Math.pow(a * b, 0.8) + 0.004 * edge * (c - 0.5)); }
+    pg.computeVertexNormals(); pg.rotateX(Math.PI / 2);
+    const pad = new THREE.Mesh(pg, foamM); pad.position.set(0, -0.001, C.D / 2); pad.userData.txBevel = false; pad.name = 'lid-foam'; lidPivot.add(pad);
+    const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, C.W - 0.04, 20), steelM); hinge.rotation.z = Math.PI / 2; hinge.position.set(0, 0, -0.004); lidPivot.add(hinge);
+    for (let k = 0; k < 9; k++) { const kw = (C.W - 0.04) / 9, kn = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, kw - 0.003, 20), shellM); kn.rotation.z = Math.PI / 2;
+      const kx = -(C.W - 0.04) / 2 + (k + 0.5) * kw; if (k % 2) { kn.position.set(kx, 0, -0.004); lidPivot.add(kn); } else { kn.position.set(kx, C.H, -C.D / 2 - 0.004); courier.add(kn); } }
+  }
+  lidPivot.rotation.x = -2.0; courier.add(lidPivot);
+  /* the blank tag hanging from the handle on a loop of string: a card with thickness, an eyelet, no writing */
+  const tagPivot = new THREE.Group(); tagPivot.position.set(-0.03, -0.034, 0.016); tagPivot.name = 'tag';
+  { const tagM = new THREE.MeshStandardMaterial({ color: 0xf7f3ee, roughness: 0.85, name: 'card-stock-tag' }); tagM.userData.txSurface = 'paint';
+    const s = new THREE.Shape(); const tw = 0.05, th = 0.085, ch = 0.012;
+    s.moveTo(-tw / 2, 0); s.lineTo(tw / 2, 0); s.lineTo(tw / 2, th - ch); s.lineTo(tw / 2 - ch, th); s.lineTo(-tw / 2 + ch, th); s.lineTo(-tw / 2, th - ch); s.lineTo(-tw / 2, 0);
+    const hole = new THREE.Path(); hole.absarc(0, th - 0.011, 0.0035, 0, Math.PI * 2, true); s.holes.push(hole);
+    const tg = new THREE.ExtrudeGeometry(s, { depth: 0.0008, bevelEnabled: true, bevelThickness: 0.0003, bevelSize: 0.0003, bevelSegments: 2, curveSegments: 16 });
+    tg.translate(0, -th - 0.03, 0);
+    const tag = new THREE.Mesh(tg, tagM); tag.rotation.y = 0.25; tagPivot.add(tag);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0055, 0.0018, 10, 28), new THREE.MeshStandardMaterial({ color: 0xb9a6f4, roughness: 0.6, name: 'card-eyelet' }));
+    ring.position.set(0, -0.03 - 0.011, 0.0009); ring.rotation.y = 0.25; tagPivot.add(ring);
+    const str = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.004, 0.006, -0.006), new THREE.Vector3(0, -0.012, 0.002), new THREE.Vector3(0, -0.036, 0.0004)]);
+    tagPivot.add(new THREE.Mesh(new THREE.TubeGeometry(str, 24, 0.0008, 8, false), new THREE.MeshStandardMaterial({ color: 0xf1ece6, roughness: 0.95, name: 'cotton-string' })));
+  }
+  handleG.add(tagPivot);
+  courier.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  onBench(courier, CASE_AT[0], CASE_AT[1], CASE_RY);
+
+  /* the cold pack that rides with the samples, on the counter beside the case: a pillowed gel pouch with a welded seam */
+  const gelM = new THREE.MeshPhysicalMaterial({ color: 0x7fd2ff, roughness: 0.25, transmission: 0.3, thickness: 0.02, clearcoat: 1, clearcoatRoughness: 0.15, name: 'gel-pack-plastic' });
+  gelM.userData.txSurface = 'plastic';
+  const gel = new THREE.Group();
+  { const g = new THREE.SphereGeometry(1, 48, 24), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const sx = Math.sign(x) * Math.pow(Math.abs(x), 0.45), sz = Math.sign(z) * Math.pow(Math.abs(z), 0.45);
+      p.setXYZ(i, sx * 0.075, y * 0.014 * (1 - 0.35 * Math.abs(sx * sz)), sz * 0.05); }
+    g.computeVertexNormals(); const b = new THREE.Mesh(g, gelM); b.position.y = 0.012; b.rotation.z = 0.0; gel.add(b);
+    gel.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); }
+  onBench(gel, 0.5, -0.42, -0.5);
+
+  /* A MOULDED BOX around the chassis slide_box: its straight walls and flat lid give way to one translucent polypropylene
+     shell with rounded corners and a rolled rim, a hinged lid on three knuckles, and a latch tab. The floor, ribs and slides
+     are the chassis's own. */
+  const remould = (box, color, o) => {
+    const L = box.userData.slots * box.userData.pitch + 0.012, D = 0.09, H = 0.032;
+    const shellM = new THREE.MeshPhysicalMaterial({ color, roughness: o.rough == null ? 0.32 : o.rough, metalness: 0, transmission: o.transmission, thickness: 0.003, ior: 1.49,
+      clearcoat: 0.5, clearcoatRoughness: 0.35, name: 'polypropylene-' + o.name });
+    shellM.userData.txSurface = 'plastic';
+    const ribM = new THREE.MeshStandardMaterial({ color: o.rib, roughness: 0.4, name: 'polypropylene-rib-' + o.name });
+    ribM.userData.txSurface = 'plastic';
+    const kids = box.children.slice();
+    const lidOld = kids[kids.length - 1];
+    kids.forEach((m) => {
+      if (m === lidOld) { m.visible = false; return; }
+      if (m.isMesh && m.geometry.type === 'BoxGeometry' && Math.abs(m.geometry.parameters.height - H) < 1e-6) m.visible = false;
+      if (m.isInstancedMesh) m.material = ribM;
+      else if (m.isMesh && m.geometry.type === 'ExtrudeGeometry') m.material = ribM;   /* the floor */
+    });
+    const ring = rr(L, D, 0.007); ring.holes.push(rr(L - 0.006, D - 0.006, 0.0045, new THREE.Path()));   /* 3 mm moulded walls */
+    const wallG = new THREE.ExtrudeGeometry(ring, { depth: H - 0.004, bevelEnabled: true, bevelThickness: 0.0008, bevelSize: 0.0006, bevelSegments: 3, curveSegments: 10 });
+    wallG.rotateX(-Math.PI / 2); wallG.translate(0, 0.0015, 0);
+    const walls = new THREE.Mesh(wallG, shellM); walls.name = 'box-shell'; box.add(walls);
+    const lip = rr(L + 0.003, D + 0.003, 0.008); lip.holes.push(rr(L - 0.003, D - 0.003, 0.005, new THREE.Path()));
+    const lipG = new THREE.ExtrudeGeometry(lip, { depth: 0.0025, bevelEnabled: true, bevelThickness: 0.0007, bevelSize: 0.0007, bevelSegments: 3, curveSegments: 10 });
+    lipG.rotateX(-Math.PI / 2); lipG.translate(0, H - 0.0032, 0);
+    const lipM = shellM.clone(); lipM.transmission = o.transmission * 0.5; lipM.name = 'polypropylene-rim-' + o.name;
+    if (o.rim) { lipM.color.setHex(o.rim); lipM.clearcoat = 1; lipM.clearcoatRoughness = 0.08; lipM.roughness = 0.2; }
+    box.add(new THREE.Mesh(lipG, lipM));
+    /* the hinge: three knuckles on the back rim, the lid on a pivot through them */
+    const knM = lipM;
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0012, L * 0.94, 10), new THREE.MeshStandardMaterial({ color: CH.STEEL, metalness: 1, roughness: 0.25, name: 'steel-hinge-pin' }));
+    pin.rotation.z = Math.PI / 2; pin.position.set(0, H + 0.0005, -D / 2 - 0.0015); box.add(pin);
+    [-0.36, 0, 0.36].forEach((f) => { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, L * 0.17, 20), knM); k.rotation.z = Math.PI / 2; k.position.set(f * L, H + 0.0005, -D / 2 - 0.0015); box.add(k); });
+    const pivot = new THREE.Group(); pivot.position.set(0, H + 0.0005, -D / 2 - 0.0015); pivot.name = 'lid-pivot';
+    const lidG = new THREE.ExtrudeGeometry(rr(L + 0.003, D + 0.003, 0.008), { depth: 0.003, bevelEnabled: true, bevelThickness: 0.0008, bevelSize: 0.0008, bevelSegments: 3, curveSegments: 10 });
+    lidG.rotateX(-Math.PI / 2); lidG.translate(0, -0.0015, (D + 0.003) / 2);
+    const lid = new THREE.Mesh(lidG, shellM); pivot.add(lid);
+    const skirtRing = rr(L - 0.001, D - 0.001, 0.006); skirtRing.holes.push(rr(L - 0.004, D - 0.004, 0.005, new THREE.Path()));
+    const skirtG = new THREE.ExtrudeGeometry(skirtRing, { depth: 0.004, bevelEnabled: false, curveSegments: 10 }); skirtG.rotateX(Math.PI / 2); skirtG.translate(0, -0.0015, (D + 0.003) / 2);
+    pivot.add(new THREE.Mesh(skirtG, lipM));
+    pivot.rotation.x = -(Math.PI / 2 + o.lean);
+    box.add(pivot);
+    const latch = TXT.roundedBox(0.016, 0.007, 0.003, 0.001, lipM); latch.position.set(0, H - 0.002, D / 2 + 0.0022); box.add(latch);
+    if (o.wallRibs) {
+      /* the slots proper: a full height rib comb moulded inside the front and back walls, one rib per slot edge */
+      const n = box.userData.slots + 1, rh = H - 0.006, wr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.0013, rh, 0.0024), o.wallRibs, n * 2), m4 = new THREE.Matrix4();
+      for (let i = 0; i < n; i++) [-1, 1].forEach((sd, j) => { m4.makeTranslation(-L / 2 + 0.006 + i * box.userData.pitch, 0.003 + rh / 2, sd * (D / 2 - 0.0042)); wr.setMatrixAt(i * 2 + j, m4); });
+      wr.instanceMatrix.needsUpdate = true; wr.name = 'slot-ribs'; box.add(wr);
+      if (wr.count !== 2 * n) throw new Error('rib comb count');
+    }
+    /* a soft violet contact shadow, wider than the box, darkest at the foot */
+    const shTex = CH.canvasTex(THREE, 256, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(9px)';
+      g.fillStyle = 'rgba(44,22,120,0.42)'; g.fillRect(w * 0.12, h * 0.16, w * 0.76, h * 0.68); g.filter = 'blur(3px)'; g.fillStyle = 'rgba(30,14,96,0.5)'; g.fillRect(w * 0.16, h * 0.26, w * 0.68, h * 0.48); });
+    const shM = new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, name: 'contact-shadow' }); shM.userData.txSurface = false;
+    const shP = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.32, D * 1.6), shM); shP.rotation.x = -Math.PI / 2; shP.position.y = 0.0007; shP.userData.txBevel = false; shP.renderOrder = 1; box.add(shP);
+    box.traverse((m) => { if (m.isMesh && m !== shP) { m.castShadow = true; m.receiveShadow = true; } });
+    return pivot;
+  };
+
+  /* each slide stands upright in its slot, frosted end up, its stained face toward the lens, so the row reads as
+     FIG.aspirates_lymphoma separate leaves: a violet smear above the rim and a white frosted cap */
+  const UPRIGHT = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, -1)));
+  const standUp = (c) => { c.rotation.copy(UPRIGHT); c.position.y = 0.003 + 0.0375; c.position.z = 0; };
+  /* clear glass, a bright polished edge on each long side, a matte frosted label end, a smooth feathered smear below it */
+  const glassM = new THREE.MeshPhysicalMaterial({ color: 0xe8f6f4, metalness: 0, roughness: 0.04, clearcoat: 1, transparent: true, opacity: 0.12, depthWrite: false, name: 'slide-glass' });
+  glassM.userData.txSurface = 'glass';
+  const frostM = new THREE.MeshStandardMaterial({ color: 0xf3eef6, roughness: 0.96, name: 'frosted-glass-label' });
+  frostM.userData.txSurface = 'paint';
+  const edgeM = new THREE.MeshPhysicalMaterial({ color: 0xf2fffb, roughness: 0.05, clearcoat: 1, emissive: 0xbfeee4, emissiveIntensity: 0.3, name: 'slide-glass-edge' });
+  edgeM.userData.txSurface = false;
+  const edgeG = new THREE.BoxGeometry(0.0745, 0.0013, 0.0011);
+  const hexA = (h, al) => 'rgba(' + ((h >> 16) & 255) + ',' + ((h >> 8) & 255) + ',' + (h & 255) + ',' + al + ')';
+  const smearMats = [0, 1, 2, 3, 4, 5].map((v) => {
+    const tex = CH.canvasTex(THREE, 512, 192, (g, w, h) => {
+      const r = CH.rng(901 + v * 37); g.clearRect(0, 0, w, h);
+      const x0 = w * 0.03, x1 = w * (0.86 + 0.1 * r());
+      const tongue = () => { g.beginPath(); g.moveTo(x0 + 14, h * 0.08); g.quadraticCurveTo(x0, h * 0.08, x0, h * 0.28); g.lineTo(x0, h * 0.72); g.quadraticCurveTo(x0, h * 0.92, x0 + 14, h * 0.92);
+        g.bezierCurveTo(w * 0.6, h * 0.94, x1 - 26, h * (0.86 - 0.05 * r()), x1, h * 0.5); g.bezierCurveTo(x1 - 26, h * (0.14 + 0.05 * r()), w * 0.6, h * 0.06, x0 + 14, h * 0.08); g.closePath(); };
+      g.filter = 'blur(3px)'; tongue(); const body = g.createLinearGradient(x0, 0, x1, 0);
+      body.addColorStop(0, hexA(CH.CYTO, 1)); body.addColorStop(0.55, hexA(CH.CYTO, 0.9)); body.addColorStop(1, hexA(CH.CYTO, 0.3));
+      g.fillStyle = body; g.fill();
+      g.filter = 'blur(6px)'; tongue(); const veil = g.createLinearGradient(x0, 0, x1, 0);
+      veil.addColorStop(0, hexA(CH.NUCLEUS, 0.95)); veil.addColorStop(0.5, hexA(CH.NUCLEUS_HI, 0.6)); veil.addColorStop(1, hexA(CH.NUCLEUS_HI, 0.05));
+      g.fillStyle = veil; g.fill();
+      g.filter = 'blur(1.6px)';
+      for (let i = 0; i < 300; i++) { const t = Math.pow(r(), 0.7), x = x0 + (x1 - x0) * t, sp = 0.4 * (1 - 0.5 * t), y = h * (0.5 + (r() - 0.5) * 2 * sp);
+        g.fillStyle = hexA(r() < 0.7 ? CH.NUCLEUS : CH.NUCLEUS_HI, (0.4 + 0.4 * r()) * (1 - 0.5 * t)); g.beginPath(); g.arc(x, y, 1.6 + r() * 2.2, 0, 7); g.fill(); }
+      g.filter = 'none';
+    });
+    const m = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.55, depthWrite: false, side: THREE.DoubleSide, name: 'stained-smear' });
+    m.userData.txSurface = false; return m;
+  });
+  let slideK = 0;
+  const dressSlide = (c) => {
+    let body = 0, tab = 0, smear = 0; const k = slideK++;
+    c.traverse((m) => {
+      if (m.name === 'bs-slide') { m.material = glassM; body++;
+        [-1, 1].forEach((sd) => { const e = new THREE.Mesh(edgeG, edgeM); e.position.set(0, 0, sd * 0.0122); e.name = 'slide-edge'; e.userData.txBevel = false; c.add(e); }); }
+      else if (m.name === 'bs-smear') { m.material = smearMats[k % smearMats.length]; m.renderOrder = 2; m.scale.set(0.8 * (0.94 + 0.12 * ((k * 7) % 5) / 4), 1.05, 1); m.position.x = 0.002 + 0.0025 * (((k * 3) % 4) / 3); smear++; }
+      else if (m.isMesh && m.material && /frost/.test(m.material.name || '')) { m.scale.set(0.55, 11, 1); m.position.set(-0.0375 + 0.0055, 0.0005, 0); m.material = frostM; tab++; }   /* a short 11 mm frosted cap */
+    });
+    return [body, tab, smear];
+  };
+
+  /* THE STUDY'S BOX, close to the lens on the counter: exactly FIG.aspirates_lymphoma slides, one per slot */
+  const full = K.make('slide_box', { slots: FIG.aspirates_lymphoma, filled: FIG.aspirates_lymphoma, color: 0x2457e6, seed: 41 });
+  if (full.userData.count !== FIG.aspirates_lymphoma) throw new Error('the full box holds ' + full.userData.count + ' slides, FIG says ' + FIG.aspirates_lymphoma);
+  if (full.userData.slots !== FIG.aspirates_lymphoma) throw new Error('the full box has ' + full.userData.slots + ' slots, FIG says ' + FIG.aspirates_lymphoma);
+  let bodies = 0, tabs = 0, smears = 0;
+  full.children.forEach((c) => { if (c.isGroup && c.getObjectByName('bs-slide')) { standUp(c); const n = dressSlide(c); bodies += n[0]; tabs += n[1]; smears += n[2]; } });
+  if (bodies !== FIG.aspirates_lymphoma || tabs !== FIG.aspirates_lymphoma || smears !== FIG.aspirates_lymphoma)
+    throw new Error('drew ' + bodies + ' slides, ' + tabs + ' frosted tabs, ' + smears + ' smears for ' + FIG.aspirates_lymphoma);
+  const fullLid = remould(full, 0x2f62f2, { name: 'cobalt', rib: 0x1d3aa8, rim: 0x7c9cff, transmission: 0.1, rough: 0.38, lean: 0.9 });
+  onBench(full, BOX_AT[0], BOX_AT[1], BOX_RY);
+
+  /* every pocket in the courier foam is empty at rest */
+  let inCut = 0; courier.traverse((m) => { if (m.name === 'bs-slide') inCut++; });
+  if (inCut !== 0) throw new Error('the courier foam holds ' + inCut + ' slides at rest');
+
+  TXT.deckRig(R, CH.rigSpec(W, 1.2, 4096), Object.assign(CH.rigOpts([0.05, BENCH_Y, -0.1], { distance: 5, shadowFar: 12, normalBias: 0.0015 }), { light: KEY }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.color.setHex(0xffcfa2); l.shadow.bias = -0.0002; } });
+  { const fill = new THREE.DirectionalLight(0xc0c8ff, 0.9); fill.position.set(-1.4, 2.0, 1.6); fill.castShadow = false; R.scene.add(fill); fill.target.position.set(0, BENCH_Y, 0); R.scene.add(fill.target); }
+  /* the doorway's spill: warm light from the yard across the counter's right end and the case, casting nothing */
+  { const sp = new THREE.SpotLight(0xffc49a, 2.0, 3.4, 0.55, 0.85, 1.0);
+    sp.position.set((DOOR.x0 + DOOR.x1) / 2, 1.6, WALL_Z - 0.3); sp.target.position.set(0.1, BENCH_Y, -0.1); sp.castShadow = false;
+    R.scene.add(sp); R.scene.add(sp.target); }
+
+  /* THE FILM. A slide from elsewhere comes down into one empty pocket (hidden at rest), the tag swings, the latches rock, the
+     lid settles, the door moves on the air, the study's box lid breathes. */
+  const next = K.make('glass_slide', { seed: 303, stain: 0.6 });
+  next.traverse((m) => { if (m.name === 'bs-smear') { m.material = smearMats[2]; m.renderOrder = 2; } });
+  const slot = cut[1 * ROWS + 3];
+  const carrier = new THREE.Group(); carrier.add(next); carrier.position.set(slot[0], C.H - 0.006 - FT + 0.002, slot[1]); courier.add(carrier); carrier.visible = false;
+  TXT.act(R, carrier, 'fn', { name: 'next-slide', fn: (t, obj, rest) => {
+    const P = 3.2, u = (t % P) / P;
+    obj.visible = t > 0.3 && u > 0.04 && u < 0.94;
+    const d = u < 0.04 ? 1 : u < 0.6 ? 1 - (u - 0.04) / 0.56 : 0, e = d * d * (3 - 2 * d);
+    obj.position.y = rest.position.y + 0.12 * e; obj.rotation.z = rest.rotation.z + 0.35 * e;
+  } });
+  TXT.act(R, tagPivot, 'swing', { name: 'tag', axis: 'x', amp: 0.28, period: 2.1 });
+  TXT.act(R, tagPivot, 'fn', { name: 'tag-turn', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.5 * Math.sin(2 * Math.PI * t / 2.9); } });
+  latches.forEach((p, i) => TXT.act(R, p, 'swing', { name: 'latch-' + i, axis: 'x', amp: 0.22, period: 1.6 + 0.3 * i }));
+  TXT.act(R, lidPivot, 'swing', { name: 'case-lid', axis: 'x', amp: 0.05, period: 3.2 });
+  TXT.act(R, doorPivot, 'swing', { name: 'door-leaf', axis: 'y', amp: 0.1, period: 4.75 });
+  TXT.act(R, fullLid, 'swing', { name: 'box-lid', axis: 'x', amp: 0.08, period: 3.6 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.28, fade: 60 }); });
+    CH.seat(cx, { sel: '.count', a: 0.34, fade: 80 });
+    CH.seat(cx, { sel: '.tx-site', a: 0.42, fade: 100 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.38, fade: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

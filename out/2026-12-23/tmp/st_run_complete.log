@@ -1,0 +1,74 @@
+  ok    a deck over the bar is a finished run
+  ok    a deck UNDER the bar is a FAILED run, not a finished one
+  ok    ...and the message says the deck did not ship
+  ok    ...and it names the number and the bar
+  ok    ...6.99 is under the bar and is still a failure
+  ok    ...6.9 is under the bar and is still a failure
+  ok    ...6.51 is under the bar and is still a failure
+  ok    a hard fail blocks a 9.0
+  ok    ship: false blocks a passing number
+  ok    a score.json with no score anywhere is CAUGHT
+  ok    ...the field name weighted_score is read
+  ok    ...the field name score is read
+  ok    ...the field name weighted_total is read
+  ok    ...the field name total is read
+  ok    ...the field name weighted is read
+  ok    a run that never scored its deck has not finished
+  ok    no command line flag can lower the bar
+  ok    ...and the bar is read from the rubric rather than written here
+  ok    ...and check() takes the bar as an argument the caller cannot invent, because main reads it from the rubric
+  ok    a deck under the bar below the cap is a failure without an override
+  ok    ...and the owner's instruction, recorded, ends the search
+  ok    an override with no instruction is not an override
+  ok    an override with no date is not an override
+  ok    AN OVERRIDE DOES NOT REACH A HARD FAIL
+  ok    ...and the deck still reports its real score, never the bar
+  ok    a deck under the bar ON the round cap is a finished run
+  ok    ...and with no cap in force it is still a failure
+  ok    a deck under the bar BELOW the cap is still a failed run
+  ok    ...and the message says the search has not run out
+  ok    a hard fail stops the deck at any number of rounds
+  ok    no round count means no cap, because the cap is a claim about work done
+  ok    the rubric's own threshold parses
+  ok    ...and it is the 8.0 this product is held to
+  ok    ...and the rubric declares the round cap beside it
+  ok    no floor without enough history
+  ok    a floor appears once three decks are scored
+  ok    ...and it is the median less one judge spread
+  ok    one great deck moves the floor by the median and not the mean
+  ok    the floor RISES on its own as the craft rises
+  ok    ...and decks shipping AT the floor do not pull it down
+  ok    ...and a run of bad decks does not lower it either
+  ok    ...and `before` reads only the history that preceded a run
+  ok    a deck at the recent norm still ships on the cap
+  ok    A DECK THAT WENT BACKWARDS IS REFUSED ON THE CAP
+  ok    ...and the message names the floor and what it is
+  ok    ...and `ship: false` under the floor is not waved through either
+  ok    the rubric declares where the ladder starts, and a cap
+  ok    the rungs step DOWN with the rounds and never up
+  ok    at the cap there is no bar: the finished deck ships
+  ok    round 1 at the top rung is done
+  ok    round 1 a hair under the top rung is KEEP EDITING, not a hold
+  ok    the round 1 rung is lower, and a deck on it is done
+  ok    AT THE CAP A LOW DECK SHIPS, no floor under it
+  ok    the 2026-09-24 deck itself, 6.418 on the cap, ships
+  ok    a hard fail still stops a deck on the cap, and says repair it
+  ok    an owner override still ends the search under the rung
+  ok    a RECORDED rung wins over the live rubric, so a later ladder cannot unpublish a deck
+  ok    ...and a recorded cap completion stays one
+  ok    a recorded rung keeps a run on the ladder whatever `ladder_from` says later
+  ok    a deck dated before the ladder keeps the rules it was judged under
+  ok    craft floor: over the rung with the art under the floor and rounds left is NOT done
+  ok    craft floor: the same deck with the art on the floor is done
+  ok    craft floor: a valid recorded cycle closes it
+  ok    craft floor: AT THE CAP it stands down and the deck ships
+  ok    craft floor: under the rung only KEEP EDITING is said, never both
+  ok    craft floor: a cycle whose art_after is not the score's own median is refused
+  ok    craft floor: a cycle naming a frame the run doesn't have is refused
+  ok    craft floor: a cycle opened and closed in one round is refused
+  ok    craft floor: a typed string is not a score
+  ok    craft floor: no art median fails closed rather than passing
+  ok    craft floor: a round after the closing one keeps the cycle valid at a new art median
+  ok    craft floor: a deck dated before it is never reached back for
+
+run_complete self-test: all passed

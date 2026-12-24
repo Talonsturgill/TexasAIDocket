@@ -1,0 +1,20 @@
+  ok    an absence naming no document is CAUGHT
+  ok    a scoped absence passes: 'It names no company, no county and no projec'
+  ok    a scoped absence passes: "Public comment deadline, on the commission's"
+  ok    a scoped absence passes: 'The campus page lists these pairings. It sta'
+  ok    a doc word that is the SUBJECT of the negation does not scope it
+  ok    a neighbouring sentence naming the opened document still scopes it
+  ok    a locator preposition on the doc word still scopes it
+  ok    an absence on a frame citing NO claim is a hard FAIL
+  ok    copy with no absence in it raises nothing
+  ok    a claim-id footer is not read as an absence
+  ok    an absence scoped by an attribution line in the RENDER passes
+  ok    ...and the same sentence scoped nowhere still warns
+  ok    2026-08-16: no hard fail on a shipped deck
+  ok    2026-08-16: warnings stay at or under 2
+  ok    2026-08-18: no hard fail on a shipped deck
+  ok    2026-08-18: warnings stay at or under 3
+  ok    2026-08-19: no hard fail on a shipped deck
+  ok    2026-08-19: warnings stay at or under 3
+
+absence_check self-test: all passed

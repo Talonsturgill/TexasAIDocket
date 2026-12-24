@@ -4,21 +4,17 @@
       "file": "slide-09.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 70% of this slide's own average craft density (top 88% / mid 72% / bottom 48% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.3 on 'Next, samples from other institutions.' (box mean 10.0) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.1 on 'What comes next' (box mean 7.6) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.2 on '09 / 09' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.8782,
-        0.7248,
-        0.4798
+        0.3025,
+        0.4496,
+        0.7371
       ],
-      "band_ratio": 0.7009
+      "band_ratio": 1.4529
     }
   ],
   "fails": 0,
-  "warns": 5,
+  "warns": 1,
   "verdict": "WARN"
 }

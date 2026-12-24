@@ -1,0 +1,13 @@
+Round: hard-fail RECOMPOSE of slide 09 (the close) of the bespoke deck dated 2026-12-23 (repo /home/user/TexasAIDocket). You are a fresh artist. The art preflight needs the close at 8.0 or better with a ship verdict from the slide critic. Concept 1 (the bench at last light) has been built four times and scored 7.3, 6.9, 7.4 and 7.5; the critic kept naming the same two defects (the slides don't read as glass or as a count; the empty box isn't the frame's last word). The round rule says a defect named twice is a composition problem, so do NOT rework concept 1. Build CONCEPT 2 from the concepts file (the courier case at the door: a foam-lined shipping case open on a receiving counter, its slide cutouts empty, a blank address card and a cold pack, seen low from the counter edge), and keep the drawn count FIG.aspirates_lymphoma checkable in it (for example the study's full slide box of that many slides set on the counter beside the empty case, its slides countable at 432 px). One clear subject, worked materials (foam, card, glass), lit studio, LOOK V2 explainer tone.
+Read these files, nothing is pasted:
+- brief: runs/carousel/2026-12-23/briefs/slide-09.md
+- concepts: runs/carousel/2026-12-23/briefs/slide-09.concepts.md
+- slide (rewrite in place): out/2026-12-23/slides/slide-09.html (every earlier version is backed up under runs/carousel/2026-12-23/round*/)
+- earlier artists' notes: out/2026-12-23/work/notes-09.md
+- findings: out/2026-12-23/critiques/r7-slide-09.json, r6-slide-09.json and flow.json (entries naming slide 9)
+- neighbour frame 8 is out/2026-12-23/render/slide-08.png (an archive cabinet with one drawer open): your frame must differ from it in camera and subject
+- render dir: out/2026-12-23/work/render-09
+- chassis (read only): assets/js/deck/2026-12-23-bluestain-bespoke.js
+Keep the copy strings, figures and claim ids exactly, and the type placement top left on a quiet field. The dusk gold accent #E0956A means an intermediate-to-large lymphocyte only; this frame does not need it. The panel's standing charges apply: no top-down tray or icon look, no mannequin at face scale, no box-built machine, no flat card where the eye lands. LOOK V2 value bounds (value_register) must pass; print_ban must pass.
+Do NOT run motion_plates.py. Render, qa and value_register are as your agent file says.
+Append what you did to out/2026-12-23/work/notes-09.md under a "Round 8 hard-fail recompose" heading, then hand back the short lines your agent file specifies. Scratch only under out/2026-12-23/tmp/ or your render dir.

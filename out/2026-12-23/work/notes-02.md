@@ -135,3 +135,38 @@ Gates at the last render: qa WARN, fails 0, warns 1 (ROOM IN FRAME verdict). val
 Self score 7.6. Still weak: the glass reads mostly by its near green edge, the top surface carries no reflection, so the
 bead can look as if it sits on the pad; the bead is close to a gel dome (no refracted grid seen through it); the bottom
 fifth is quiet pad under the footer; the needle's blurred upper half shows banded streaks.
+
+## Round 4 hard-fail (fresh artist)
+
+Why: panel_ready check_ground refused the frame (quietest band y 46 to 56 percent measured 1.59 residual std, floor 4.0).
+Kept the deck's selected round-2 file (concept, composition, copy, FIG {}, claim ids all unchanged; backup in
+runs/carousel/2026-12-23/round4pre/slide-02.html). Cause: the pad's grain was sub-pixel (512 px tile over 12 mm) and the
+develop pass blurred everything off the slide's band by 9 px, so the near pad was a smooth gradient.
+
+What changed, one pass plus two tuning renders:
+- THE PAD CREPE: the underpad's colour and bump canvases now carry wrapped radial pebbles (5200 per 12 mm tile, radius 5 to
+  13 tex px, so about 2 to 4 px at 1080), drawn in both the colour map (alpha 0.11/0.10) and the bump map (bumpScale 5e-5),
+  so the tooth is lit by the key (az -40 el 42), not laid on the frame. Wrapped across tile edges so no seam.
+- THE LENS, depth graded: full 9 px blur, then a 2.5 px soft layer over a +-560 px zone around the slide axis
+  (LENS_SOFT), then the sharp +-300 px band as before. The near pad reads as paper in soft focus; the far pad and barrel keep
+  the full blur.
+- r2 fixes: OPPOSING THUMB added (same lathe finger function, wider and shorter, one joint, rolled 1.15 rad so its pad
+  faces the glass, yaw 0.5, lying on the pad against the frosted end's near edge, hand out of frame left; seated by its
+  lowest vertex; own contact patch); the index and thumb now pinch the frosted end. Glove saturation down a step
+  (#4048c6 to #5257b4) so the smear stays the strongest violet. Nail free edge, side walls and cuticle fold in the bump
+  (blurred), and a pad crease at the last joint. Camera lowered from [0.0156, 0.152, 0.142] to [0.0156, 0.128, 0.165]
+  (same distance, about 38 deg elevation instead of 47).
+- Not rigged: the thumb (charge 2). Film rig unchanged. Motion plate not run (per prompt).
+
+Renders this round: 3 (attempts 21 to 23; attempt 20 was the baseline re-render of the unchanged file).
+21. crepe too strong (band 2 13.3, read as static), thumb a second sausage over the frost.
+22. crepe halved (7.2), thumb moved left and rolled, it reads as a thumb pad against the near edge.
+23. crepe trimmed (band 2 5.99 native), nail lines softened.
+
+Ground measure (exact panel_ready formula, native 2160x2700 as the gate reads it): bands 18.29 / 5.99 / 31.83.
+At 1080x1350: 15.19 / 6.99 / 43.06. Both clear 4.0.
+Gates at the last render: qa WARN, fails 0, warns 2 (top-loaded composition, bottom third 71% of mean craft density;
+ROOM IN FRAME verdict). value_register ok (median L* 62.8, grey mid 0.000, vivid 0.857, near black 0.000).
+Accent: this frame never used #E0956A (no lymphocyte drawn), still none.
+Self score 7.6. Still weak: the thumb and index are smooth nitrile tubes at the left edge (big, near the lens), the thumb's
+shade on the frost reads as a round grey disc; the lower third is pad under the navy type seat (qa top-loaded warn).

@@ -31,7 +31,7 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 const FOV = 26;
-const CAM = [0.0156, 0.152, 0.142];   /* about 21 cm: the fingertip, the whole smear and the needle's hub all in frame */
+const CAM = [0.0156, 0.128, 0.165];   /* about 21 cm: the fingertip, the whole smear and the needle's hub all in frame */
 const KEY = { az: -40, el: 42 };             /* front left: the smear's rim, the drop and the fingertips take the key */
 const ROT = 0.27;                              /* the work turned on the pad, so the slide rakes up to the right */
 const SLIDE_L = 0.075, SLIDE_W = 0.025, SLIDE_T = 0.001;
@@ -66,6 +66,20 @@ window.renderReady = (async () => {
       g.strokeStyle = bump ? `rgba(${r2() < 0.5 ? 255 : 0},${r2() < 0.5 ? 255 : 0},${r2() < 0.5 ? 255 : 0},0.10)` : (r2() < 0.5 ? 'rgba(160,210,255,0.16)' : 'rgba(20,60,150,0.14)');
       g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
     }
+    /* the crepe: the absorbent tissue's pressed pebble, a fraction of a millimetre across, lit by the key through the
+     * bump map and mottled in colour so the near pad reads as paper even in the lens's soft zone */
+    const r4 = CH.rng(bump ? 71 : 72);
+    for (let i = 0; i < 5200; i++) {
+      const x = r4() * w, y = r4() * h, rr = 5 + r4() * 8, up = r4() < 0.5;
+      const gr = g.createRadialGradient(x - rr * 0.25, y - rr * 0.25, 0, x, y, rr);
+      if (bump) { gr.addColorStop(0, up ? 'rgba(255,255,255,0.34)' : 'rgba(0,0,0,0.3)'); gr.addColorStop(1, 'rgba(128,128,128,0)'); }
+      else { gr.addColorStop(0, up ? 'rgba(200,232,255,0.11)' : 'rgba(12,44,140,0.10)'); gr.addColorStop(1, up ? 'rgba(200,232,255,0)' : 'rgba(12,44,140,0)'); }
+      g.fillStyle = gr;
+      for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {   /* wrapped, so the tile never shows a seam */
+        if (x + ox + rr < 0 || x + ox - rr > w || y + oy + rr < 0 || y + oy - rr > h) continue;
+        g.save(); g.translate(ox, oy); g.fillRect(x - rr, y - rr, rr * 2, rr * 2); g.restore();
+      }
+    }
     /* the quilting: pressed diamond lines, dark in the bump, a deeper blue in colour */
     g.lineWidth = bump ? 7 : 4; g.strokeStyle = bump ? 'rgba(0,0,0,0.85)' : 'rgba(18,52,140,0.35)';
     for (let k = -2; k <= 2; k++) {
@@ -78,7 +92,7 @@ window.renderReady = (async () => {
   const padCol = CH.canvasTex(THREE, 512, 512, (g, w, h) => padPaint(g, w, h, false), [PAD / CELL, PAD / CELL]);
   const padBump = CH.canvasTex(THREE, 512, 512, (g, w, h) => padPaint(g, w, h, true), [PAD / CELL, PAD / CELL]);
   padBump.colorSpace = THREE.NoColorSpace;
-  const padMat = new THREE.MeshStandardMaterial({ name: 'paper-pad', map: padCol, bumpMap: padBump, bumpScale: 0.00004, roughness: 0.92, metalness: 0 });
+  const padMat = new THREE.MeshStandardMaterial({ name: 'paper-pad', map: padCol, bumpMap: padBump, bumpScale: 0.00005, roughness: 0.92, metalness: 0 });
   padMat.userData.txSurface = false;   /* the pass's relief is sized for metre objects; at 30 cm the paper's own emboss is the relief */
   const pad = new THREE.Mesh(new THREE.PlaneGeometry(PAD, PAD), padMat);
   pad.rotation.x = -Math.PI / 2; pad.rotation.z = 0.785; pad.receiveShadow = true; pad.userData.txBevel = false; R.scene.add(pad);
@@ -213,7 +227,7 @@ window.renderReady = (async () => {
 
   /* THE GLOVED FINGERTIPS: index and middle finger in nitrile, steadying the frosted end, the hand out of frame left */
   const gloveTex = (bump) => (g, w, h) => {
-    g.fillStyle = bump ? '#808080' : '#4048c6'; g.fillRect(0, 0, w, h);
+    g.fillStyle = bump ? '#808080' : '#5257b4'; g.fillRect(0, 0, w, h);
     const rg = CH.rng(bump ? 51 : 52);
     for (let i = 0; i < 30000; i++) { const x = rg() * w, y = rg() * h; g.fillStyle = bump ? (rg() < 0.5 ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.28)') : (rg() < 0.5 ? 'rgba(120,140,255,0.10)' : 'rgba(30,30,120,0.10)'); g.fillRect(x, y, 2, 2); }
     for (let i = 0; i < 70; i++) {   /* stretch lines where the nitrile pulls over the tip and the pad (v near the tip) */
@@ -229,6 +243,22 @@ window.renderReady = (async () => {
       g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo((x0 + x1) / 2, y + (rg() - 0.5) * 30, x1, y + (rg() - 0.5) * 20); g.stroke();
       if (bump) { g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y + 5); g.quadraticCurveTo((x0 + x1) / 2, y + 5, x1, y + 5); g.stroke(); }
     }
+    /* the nail showing through the nitrile on the back of the tip (u near 0 and 1 is the back): a raised free edge, two
+     * side walls and a soft cuticle fold, and the pad crease across the front (u near 0.5) at the last joint */
+    const vy = (v) => h * (1 - v);
+    const nail = (ox) => {
+      g.save(); g.translate(ox, 0); g.lineCap = 'round';
+      g.strokeStyle = bump ? 'rgba(255,255,255,0.6)' : 'rgba(150,160,240,0.10)'; g.lineWidth = bump ? 9 : 6; g.filter = 'blur(3px)';
+      g.beginPath(); g.moveTo(-0.15 * w, vy(0.27)); g.quadraticCurveTo(0, vy(0.235), 0.15 * w, vy(0.27)); g.stroke();
+      g.lineWidth = bump ? 5 : 3; g.beginPath(); g.moveTo(-0.16 * w, vy(0.27)); g.lineTo(-0.15 * w, vy(0.4)); g.moveTo(0.16 * w, vy(0.27)); g.lineTo(0.15 * w, vy(0.4)); g.stroke();
+      g.strokeStyle = bump ? 'rgba(0,0,0,0.5)' : 'rgba(26,28,110,0.14)'; g.lineWidth = bump ? 10 : 6;
+      g.beginPath(); g.moveTo(-0.15 * w, vy(0.41)); g.quadraticCurveTo(0, vy(0.44), 0.15 * w, vy(0.41)); g.stroke();
+      g.restore(); g.filter = 'none';
+    };
+    nail(0); nail(w);
+    g.strokeStyle = bump ? 'rgba(0,0,0,0.8)' : 'rgba(26,28,110,0.4)'; g.lineWidth = bump ? 6 : 3;
+    g.beginPath(); g.moveTo(0.36 * w, vy(0.5)); g.quadraticCurveTo(0.5 * w, vy(0.53), 0.64 * w, vy(0.5)); g.stroke();
+    g.beginPath(); g.moveTo(0.4 * w, vy(0.47)); g.quadraticCurveTo(0.5 * w, vy(0.49), 0.6 * w, vy(0.47)); g.stroke();
   };
   const gCol = CH.canvasTex(THREE, 512, 512, gloveTex(false)), gBump = CH.canvasTex(THREE, 512, 512, gloveTex(true)); gBump.colorSpace = THREE.NoColorSpace;
   const gloveMat = new THREE.MeshPhysicalMaterial({ name: 'nitrile-glove', map: gCol, bumpMap: gBump, bumpScale: 0.00007, roughness: 0.56, metalness: 0, sheen: 0.7, sheenColor: new THREE.Color(0xa8b6ff), sheenRoughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.35 });
@@ -237,9 +267,9 @@ window.renderReady = (async () => {
    * pad lies on the frost and the finger climbs toward the hand out of frame; the pad squashes where it presses */
   const FL = 0.085;
   const prof = [[0, 0], [0.0032, 0.0005], [0.0052, 0.0016], [0.0064, 0.0034], [0.0071, 0.0062], [0.0073, 0.011], [0.0074, 0.017], [0.0079, 0.0215], [0.0076, 0.026], [0.0077, 0.034], [0.0081, 0.041], [0.0085, 0.046], [0.0082, 0.052], [0.0086, 0.065], [0.0092, FL]];
-  const fGeo = new THREE.LatheGeometry(prof.map(q => new THREE.Vector2(q[0], q[1])), 56);
   const smooth = (e0, e1, x) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-  const joints = [[0.0215, 0.36], [0.046, 0.42]];   /* [distance from the tip, flexion in radians] */
+  const fingerGeo = (prof, joints) => {
+  const fGeo = new THREE.LatheGeometry(prof.map(q => new THREE.Vector2(q[0], q[1])), 56);
   { const fp = fGeo.attributes.position;
     for (let i = 0; i < fp.count; i++) {
       let x = fp.getX(i), y = fp.getY(i), z = fp.getZ(i) * 0.84;
@@ -253,6 +283,8 @@ window.renderReady = (async () => {
       fp.setXYZ(i, x, y, z);
     }
     fGeo.computeVertexNormals(); fGeo.rotateX(-Math.PI / 2); fGeo.rotateY(Math.PI / 2); }
+  return fGeo; };
+  const fGeo = fingerGeo(prof, [[0.0215, 0.36], [0.046, 0.42]]);   /* [distance from the tip, flexion in radians] */
   const finger = new THREE.Mesh(fGeo, gloveMat); finger.name = 'gloved-index'; finger.castShadow = true; finger.receiveShadow = true; finger.userData.txBevel = false;
   const hand = new THREE.Group(); hand.name = 'gloved-fingertip'; hand.add(finger); work.add(hand);
   hand.rotation.y = -1.2;   /* the hand comes in from behind the slide, a little from the left */
@@ -261,6 +293,20 @@ window.renderReady = (async () => {
     for (let i = 0; i < fp.count; i++) { v.fromBufferAttribute(fp, i).applyMatrix4(M); lo = Math.min(lo, v.y); }
     hand.position.y += (SLIDE_T + 0.00012) - lo; }
   soft(work, 0.013, 0.016, -0.0238, SLIDE_T + 0.00016, -0.001, 0.4);
+
+  /* THE OPPOSING THUMB: wider and shorter, one joint, lying on the pad along the frosted end's near edge with its pad
+   * rolled against the glass, so the end is pinched between thumb and finger; the hand stays out of frame left */
+  const tProf = prof.filter(q => q[1] <= 0.05).map(q => [q[0] * 1.17, q[1] * 1.05]).concat([[0.0108, 0.06], [0.0118, 0.075]]);
+  const tGeo = fingerGeo(tProf, [[0.027, 0.22]]);
+  const thumbF = new THREE.Mesh(tGeo, gloveMat); thumbF.name = 'gloved-thumb'; thumbF.castShadow = true; thumbF.receiveShadow = true; thumbF.userData.txBevel = false;
+  const roll = new THREE.Group(); roll.rotation.x = 1.15; roll.add(thumbF);
+  const thumbH = new THREE.Group(); thumbH.name = 'gloved-thumb-hand'; thumbH.add(roll); thumbH.rotation.y = 0.5; work.add(thumbH);
+  { thumbH.position.set(0, 0, 0); thumbH.updateMatrixWorld(true); work.updateMatrixWorld(true);
+    const Minv = work.matrixWorld.clone().invert(), M = Minv.multiply(thumbF.matrixWorld), fp = tGeo.attributes.position, v = new THREE.Vector3();
+    let lo = Infinity, zmin = Infinity;
+    for (let i = 0; i < fp.count; i++) { v.fromBufferAttribute(fp, i).applyMatrix4(M); lo = Math.min(lo, v.y); if (v.x > -0.014) zmin = Math.min(zmin, v.z); }
+    thumbH.position.set(-0.0285, 0.00004 - lo, (SLIDE_W / 2 - 0.0006) - zmin); }
+  soft(work, 0.024, 0.014, -0.039, 0.00005, SLIDE_W / 2 + 0.006, 0.42);
 
   /* TWO FINISHED SMEARS behind, the chassis model with its own smear, out of focus */
   [[-0.03, -0.034, 0.62, 5], [0.012, -0.046, 0.12, 6]].forEach(([x, z, ry, seed]) => {
@@ -326,18 +372,25 @@ window.renderReady = (async () => {
   const A = CH.project(THREE, R, W3([-SLIDE_L / 2, 0, 0])), B = CH.project(THREE, R, W3([SLIDE_L / 2, 0, 0]));
   const mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], ax = [B[0] - A[0], B[1] - A[1]], al = Math.hypot(ax[0], ax[1]), nrm = [-ax[1] / al, ax[0] / al];
 
+  const LENS_SOFT = 560;   /* half width of the soft-focus zone, in 1080 px */
   const sharp = document.createElement('canvas'); sharp.width = CH.W * 2; sharp.height = CH.H * 2; const sk = sharp.getContext('2d');
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     /* THE LENS: a macro's shallow focus, everything off the slide's band softened */
     cx.filter = 'blur(9px)'; cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2); cx.filter = 'none';
-    sk.setTransform(1, 0, 0, 1, 0, 0); sk.globalCompositeOperation = 'source-over'; sk.clearRect(0, 0, sharp.width, sharp.height);
-    sk.drawImage(gl, 0, 0, sharp.width, sharp.height);
-    const D = 300 * 2, P0 = [mid[0] * 2 - nrm[0] * D, mid[1] * 2 - nrm[1] * D], P1 = [mid[0] * 2 + nrm[0] * D, mid[1] * 2 + nrm[1] * D];
-    const m = sk.createLinearGradient(P0[0], P0[1], P1[0], P1[1]);
-    m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(0.3, 'rgba(0,0,0,1)'); m.addColorStop(0.7, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
-    sk.globalCompositeOperation = 'destination-in'; sk.fillStyle = m; sk.fillRect(0, 0, sharp.width, sharp.height);
-    cx.drawImage(sharp, 0, 0);
+    /* depth graded: a wide zone a few millimetres off the focal plane only softens (the pad's crepe still reads), then
+     * the slide's own band is sharp; the far pad and the near barrel keep the full blur */
+    const layer = (blur, D, a0, a1) => {
+      sk.setTransform(1, 0, 0, 1, 0, 0); sk.globalCompositeOperation = 'source-over'; sk.clearRect(0, 0, sharp.width, sharp.height);
+      sk.filter = blur ? `blur(${blur}px)` : 'none'; sk.drawImage(gl, 0, 0, sharp.width, sharp.height); sk.filter = 'none';
+      const P0 = [mid[0] * 2 - nrm[0] * D, mid[1] * 2 - nrm[1] * D], P1 = [mid[0] * 2 + nrm[0] * D, mid[1] * 2 + nrm[1] * D];
+      const m = sk.createLinearGradient(P0[0], P0[1], P1[0], P1[1]);
+      m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(a0, 'rgba(0,0,0,1)'); m.addColorStop(a1, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+      sk.globalCompositeOperation = 'destination-in'; sk.fillStyle = m; sk.fillRect(0, 0, sharp.width, sharp.height);
+      cx.drawImage(sharp, 0, 0);
+    };
+    layer(2.5, LENS_SOFT * 2, 0.22, 0.78);
+    layer(0, 300 * 2, 0.3, 0.7);
     cx.scale(2, 2);
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.kick' || s === '.count' ? 0.62 : 0.5, fade: 90 }); });
     CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 220 });

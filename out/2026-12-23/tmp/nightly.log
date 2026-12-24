@@ -1,0 +1,23 @@
+Nightly check (code): 10 OK, 7 FLAG, 5 NEEDS EYES
+1 film: FLAG no film video in the window
+2 deck Reels: FLAG no deck post on Instagram, Facebook or YouTube in the window
+3 scheduling: OK 0 slots checked, 0 posts
+4 X: OK 0 of 10 by the live count
+5 Bluesky Pinterest Telegram: FLAG nothing landed on bluesky; nothing landed on pinterest; nothing landed on telegram
+6 BILLS: NEEDS EYES BILLS auto-DM rule active and every BILLS comment DMed (Upload-Post list_autodm_rules, get_autodm_logs)
+7 weekly roundup: OK not due
+8 coverage record: NEEDS EYES no covered lead presented as new, today's admitted items in ledger/docket.json
+9 Open now panel: OK 3 deadlines, all open
+10 view tracker: FLAG out/views/scorecard.json missing; directive confidence None, so it holds no real per-post views; eyes: the film run read the directive (TexasAIDisp...
+11 Pinterest silence: OK
+12 homepage freshness: OK
+13 fresh tracks: OK
+14 velocity lane: FLAG velocity-2026-12-24-1 has no delivery claim; velocity-2026-12-24-2 has no delivery claim; velocity-2026-12-24-3 has no delivery claim
+15 Facebook music: NEEDS EYES search Upload-Post Facebook data and the owner's mail since 12-22 23:08 CT for a copyright or Rights Manager notice
+16 Reel voice: NEEDS EYES pass --reel <edition-scratch>/deck_reel.mp4 to read tonight's render and gate records
+17 caption gate: OK every Texas post judged
+18 seven day story rule: NEEDS EYES receipts carry story_check, skips and story_major passes logged (run receipt dir, ledger/story_guard/overrides.jsonl)
+C every story on every platform: FLAG The AI wrote a lie into the police repor missing x,youtube,pinterest,bluesky; The lie in the report missing x,linkedin,tiktok,pinterest,bluesky,tel...
+T Threads: OK
+W workflow runs: OK
+P paid outputs and owed posts: FLAG PAID AND PUBLISHED NOTHING: 48 paid outputs, 0 published; velocity owed: velocity-2026-12-24-1,velocity-2026-12-24-2,velocity-2026-12-24-3

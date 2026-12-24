@@ -45,10 +45,10 @@
         {
           "text": "Dog lymphoma, read from a phone photo.",
           "x": 80,
-          "y": 142,
-          "w": 640,
-          "h": 269,
-          "font_px": 91.5,
+          "y": 168,
+          "w": 460,
+          "h": 323,
+          "font_px": 82.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,21 +57,27 @@
           "lines": [
             [
               80,
-              130,
-              604,
-              112
+              157,
+              145,
+              102
             ],
             [
               80,
-              220,
-              432,
-              112
+              238,
+              387,
+              102
             ],
             [
               80,
-              309,
-              492,
-              112
+              319,
+              389,
+              102
+            ],
+            [
+              80,
+              400,
+              443,
+              102
             ]
           ],
           "anc": []
@@ -79,9 +85,9 @@
         {
           "text": "Texas A&M veterinary researchers trained an AI to help diagnose canine lymphoma. It learned from microscope photos taken with 2 smartphones.",
           "x": 82,
-          "y": 435,
-          "w": 490,
-          "h": 144,
+          "y": 517,
+          "w": 430,
+          "h": 179,
           "font_px": 26,
           "weight": "600",
           "family": "Manrope",
@@ -91,26 +97,32 @@
           "lines": [
             [
               82,
-              434,
+              516,
               418,
               36
             ],
             [
               82,
-              470,
-              454,
+              552,
+              365,
               36
             ],
             [
               82,
-              506,
-              473,
+              588,
+              412,
               36
             ],
             [
               82,
-              542,
-              421,
+              624,
+              394,
+              36
+            ],
+            [
+              82,
+              660,
+              173,
               36
             ]
           ],
@@ -190,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 9804,
+      "render_ms": 25699,
       "ok": true,
-      "load_ms": 139,
+      "load_ms": 322,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 135.3,
-          "variance": 2709.6
+          "mean": 142.1,
+          "variance": 2578
         }
       ],
       "breather": false,

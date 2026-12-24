@@ -17,7 +17,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:150px; width:560px; text-align:left">Next, samples from other institutions.</h1>
-<p class="dek" id="dek" data-follow="26" style="left:82px; width:560px; font-size:24px; line-height:1.38">Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors also want prospective validation built into the clinical workflow, including outside sites. The full record is at texasaidocket.com.</p>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:470px; font-size:24px; line-height:1.38">Before clinical use it would need testing on samples from multiple institutions and a broader range of diseases. The authors also want prospective validation built into the clinical workflow, including outside sites. The full record is at texasaidocket.com.</p>
 <script>window.FIG = {"aspirates_lymphoma": 34};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -33,11 +33,14 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 const FOV = 38;
-const CAM = [-0.1, 1.17, 0.78], LOOK = [0.08, 0.975, -0.08];
+const CAM = [-0.1, 1.2, 0.92], LOOK = [0.07, 0.975, -0.06];   /* round 7: a step back so the empty box can come forward */
 const KEY = { az: 135, el: 18 };             /* late sun through the back wall's window, raking forward across the bench */
 const BENCH_Y = 0.9, WALL_Z = -0.42;
-const FULL_AT = [-0.03, 0.22], EMPTY_AT = [0.26, -0.22], SCOPE_AT = [0.53, -0.34];
-const WIN = { x0: 0.26, x1: 0.84, y0: BENCH_Y + 0.07, y1: BENCH_Y + 0.31 };
+const FULL_AT = [-0.05, 0.24], EMPTY_AT = [0.16, 0.12], SCOPE_AT = [0.4, -0.27];   /* round 7: the empty box forward, the second subject */   /* round 6: empty box in the pool, the scope under the window */
+const FULL_RY = 0.19;   /* panel round 2: turned about 15 degrees toward the camera so the faces and smears carry the count */
+  /* round 7: turned about 20 degrees more, so the row recedes and the slides fan */ const EMPTY_RY = 0.5;
+const SHAFT_I = 160;
+const WIN = { x0: 0.66, x1: 1.4,   /* panel round 2: the window pushed right, its jamb cropped out of frame */ y0: BENCH_Y + 0.07, y1: BENCH_Y + 0.31 };
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -64,26 +67,36 @@ window.renderReady = (async () => {
     sh.moveTo(-1.3, 0); sh.lineTo(1.3, 0); sh.lineTo(1.3, 2.8); sh.lineTo(-1.3, 2.8); sh.lineTo(-1.3, 0);
     const hole = new THREE.Path(); hole.moveTo(WIN.x0, WIN.y0); hole.lineTo(WIN.x1, WIN.y0); hole.lineTo(WIN.x1, WIN.y1); hole.lineTo(WIN.x0, WIN.y1); hole.lineTo(WIN.x0, WIN.y0);
     sh.holes.push(hole);
-    const plaster = new THREE.MeshStandardMaterial({ color: 0x3a7ce6, roughness: 0.92, name: 'painted-plaster' });
+    const plaster = new THREE.MeshStandardMaterial({ color: 0x5a60e2, roughness: 0.9, name: 'painted-plaster' });
+    plaster.userData.txSurface = false;   /* smooth flat paint: qa reads any surface mottle under the type as rules */
     const wall = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false }), plaster);
     wall.position.z = WALL_Z - t; wall.castShadow = true; wall.receiveShadow = true; wall.userData.txBevel = false; R.scene.add(wall);
     const trimM = new THREE.MeshStandardMaterial({ color: 0xf3f1fb, roughness: 0.55, name: 'window-paint' });
     const bar = (w, h, d, x, y, z) => { const m = TXT.roundedBox(w, h, d, Math.min(w, h, d) * 0.3, trimM); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; R.scene.add(m); return m; };
-    const zc = WALL_Z - t * 0.55;
-    bar(0.022, WIN.y1 - WIN.y0, 0.03, (WIN.x0 + WIN.x1) / 2 + 0.07, (WIN.y0 + WIN.y1) / 2, zc);       /* the mullion */
-    bar(WIN.x1 - WIN.x0, 0.022, 0.03, (WIN.x0 + WIN.x1) / 2, WIN.y0 + 0.15, zc);                       /* the transom */
-    [WIN.x0 + 0.008, WIN.x1 - 0.008].forEach((x) => bar(0.016, WIN.y1 - WIN.y0, t + 0.004, x, (WIN.y0 + WIN.y1) / 2, WALL_Z - t / 2)); /* jambs */
-    bar(WIN.x1 - WIN.x0 + 0.08, 0.018, t + 0.05, (WIN.x0 + WIN.x1) / 2, WIN.y0 - 0.006, WALL_Z - t / 2 + 0.02);                      /* the sill */
+    const zc = WALL_Z - t * 0.55, ww = WIN.x1 - WIN.x0, wh = WIN.y1 - WIN.y0, mx = (WIN.x0 + WIN.x1) / 2, my = (WIN.y0 + WIN.y1) / 2;
+    /* a real sash: an outer frame, two mullions into three lights, a transom, slim glazing bars, a casing on the wall face,
+       a sill with a rounded nose and an apron under it */
+    [WIN.x0 + 0.012, WIN.x1 - 0.012].forEach((x) => bar(0.024, wh, t + 0.006, x, my, WALL_Z - t / 2));          /* jambs */
+    bar(ww, 0.024, t + 0.006, mx, WIN.y1 - 0.012, WALL_Z - t / 2);                                                /* head */
+    [1, 2].forEach((k) => bar(0.026, wh, 0.036, WIN.x0 + ww * k / 3, my, zc));                                    /* mullions */
+    bar(ww, 0.022, 0.034, mx, WIN.y0 + wh * 0.58, zc);                                                           /* transom */
+    [0, 1, 2].forEach((k) => { const cx0 = WIN.x0 + ww * (k + 0.5) / 3; bar(0.009, wh * 0.56, 0.016, cx0, WIN.y0 + wh * 0.29, zc - 0.006); }); /* glazing bars */
+    const cas = 0.034;
+    bar(cas, wh + 2 * cas, 0.014, WIN.x0 - cas / 2, my + cas / 2, WALL_Z + 0.007);                                 /* casing */
+    bar(cas, wh + 2 * cas, 0.014, WIN.x1 + cas / 2, my + cas / 2, WALL_Z + 0.007);
+    bar(ww + 2 * cas, cas, 0.014, mx, WIN.y1 + cas / 2, WALL_Z + 0.007);
+    bar(ww + 2 * cas + 0.03, 0.02, t + 0.06, mx, WIN.y0 - 0.008, WALL_Z - t / 2 + 0.026);                           /* the sill */
+    bar(ww + 2 * cas, 0.03, 0.012, mx, WIN.y0 - 0.034, WALL_Z + 0.006);                                            /* the apron */
     /* outside: a warm late sky over a soft violet tree line, seen, never casting */
     const outside = CH.canvasTex(THREE, 512, 640, (g, w, h) => {
       const gr = g.createLinearGradient(0, 0, 0, h);
-      gr.addColorStop(0, '#9fc6ff'); gr.addColorStop(0.38, '#ffd7c4'); gr.addColorStop(0.72, '#fff1dc'); gr.addColorStop(1, '#ffe9cf');
+      gr.addColorStop(0, '#7fa8f4'); gr.addColorStop(0.34, '#f4b9b4'); gr.addColorStop(0.66, '#ffcf9c'); gr.addColorStop(1, '#ffd9a8');
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
       const r = CH.rng(611); g.filter = 'blur(10px)';
       for (let i = 0; i < 26; i++) { const x = r() * w, y = h * (0.8 + r() * 0.05), rad = 28 + r() * 46; g.fillStyle = `rgba(${96 + r() * 30},${92 + r() * 30},${190 + r() * 30},0.85)`; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill(); }
       g.fillStyle = 'rgba(110,104,200,0.9)'; g.fillRect(0, h * 0.84, w, h * 0.2); g.filter = 'none';
     });
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.6), new THREE.MeshBasicMaterial({ map: outside, toneMapped: false, name: 'window-sky' }));
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.6), new THREE.MeshBasicMaterial({ map: outside, color: 0xe2d6dc, toneMapped: false, name: 'window-sky' }));
     pane.material.userData.txSurface = false; pane.position.set((WIN.x0 + WIN.x1) / 2, (WIN.y0 + WIN.y1) / 2 + 0.02, WALL_Z - 0.12);
     pane.castShadow = false; pane.receiveShadow = false; R.scene.add(pane);
   }
@@ -101,7 +114,7 @@ window.renderReady = (async () => {
      are the chassis's own. */
   const remould = (box, color, o) => {
     const L = box.userData.slots * box.userData.pitch + 0.012, D = 0.09, H = 0.032;
-    const shellM = new THREE.MeshPhysicalMaterial({ color, roughness: 0.32, metalness: 0, transmission: o.transmission, thickness: 0.003, ior: 1.49,
+    const shellM = new THREE.MeshPhysicalMaterial({ color, roughness: o.rough == null ? 0.32 : o.rough, metalness: 0, transmission: o.transmission, thickness: 0.003, ior: 1.49,
       clearcoat: 0.5, clearcoatRoughness: 0.35, name: 'polypropylene-' + o.name });
     shellM.userData.txSurface = 'plastic';
     const ribM = new THREE.MeshStandardMaterial({ color: o.rib, roughness: 0.4, name: 'polypropylene-rib-' + o.name });
@@ -114,7 +127,7 @@ window.renderReady = (async () => {
       if (m.isInstancedMesh) m.material = ribM;
       else if (m.isMesh && m.geometry.type === 'ExtrudeGeometry') m.material = ribM;   /* the floor */
     });
-    const ring = rr(L, D, 0.007); ring.holes.push(rr(L - 0.004, D - 0.004, 0.005, new THREE.Path()));
+    const ring = rr(L, D, 0.007); ring.holes.push(rr(L - 0.006, D - 0.006, 0.0045, new THREE.Path()));   /* 3 mm moulded walls */
     const wallG = new THREE.ExtrudeGeometry(ring, { depth: H - 0.004, bevelEnabled: true, bevelThickness: 0.0008, bevelSize: 0.0006, bevelSegments: 3, curveSegments: 10 });
     wallG.rotateX(-Math.PI / 2); wallG.translate(0, 0.0015, 0);
     const walls = new THREE.Mesh(wallG, shellM); walls.name = 'box-shell'; box.add(walls);
@@ -122,10 +135,13 @@ window.renderReady = (async () => {
     const lipG = new THREE.ExtrudeGeometry(lip, { depth: 0.0025, bevelEnabled: true, bevelThickness: 0.0007, bevelSize: 0.0007, bevelSegments: 3, curveSegments: 10 });
     lipG.rotateX(-Math.PI / 2); lipG.translate(0, H - 0.0032, 0);
     const lipM = shellM.clone(); lipM.transmission = o.transmission * 0.5; lipM.name = 'polypropylene-rim-' + o.name;
+    if (o.rim) { lipM.color.setHex(o.rim); lipM.clearcoat = 1; lipM.clearcoatRoughness = 0.08; lipM.roughness = 0.2; }
     box.add(new THREE.Mesh(lipG, lipM));
     /* the hinge: three knuckles on the back rim, the lid on a pivot through them */
     const knM = lipM;
-    [-0.36, 0, 0.36].forEach((f) => { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, L * 0.16, 18), knM); k.rotation.z = Math.PI / 2; k.position.set(f * L, H + 0.0005, -D / 2 - 0.0015); box.add(k); });
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0012, L * 0.94, 10), new THREE.MeshStandardMaterial({ color: CH.STEEL, metalness: 1, roughness: 0.25, name: 'steel-hinge-pin' }));
+    pin.rotation.z = Math.PI / 2; pin.position.set(0, H + 0.0005, -D / 2 - 0.0015); box.add(pin);
+    [-0.36, 0, 0.36].forEach((f) => { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, L * 0.17, 20), knM); k.rotation.z = Math.PI / 2; k.position.set(f * L, H + 0.0005, -D / 2 - 0.0015); box.add(k); });
     const pivot = new THREE.Group(); pivot.position.set(0, H + 0.0005, -D / 2 - 0.0015); pivot.name = 'lid-pivot';
     const lidG = new THREE.ExtrudeGeometry(rr(L + 0.003, D + 0.003, 0.008), { depth: 0.003, bevelEnabled: true, bevelThickness: 0.0008, bevelSize: 0.0008, bevelSegments: 3, curveSegments: 10 });
     lidG.rotateX(-Math.PI / 2); lidG.translate(0, -0.0015, (D + 0.003) / 2);
@@ -136,7 +152,19 @@ window.renderReady = (async () => {
     pivot.rotation.x = -(Math.PI / 2 + o.lean);
     box.add(pivot);
     const latch = TXT.roundedBox(0.016, 0.007, 0.003, 0.001, lipM); latch.position.set(0, H - 0.002, D / 2 + 0.0022); box.add(latch);
-    box.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    if (o.wallRibs) {
+      /* the slots proper: a full height rib comb moulded inside the front and back walls, one rib per slot edge */
+      const n = box.userData.slots + 1, rh = H - 0.006, wr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.0013, rh, 0.0024), o.wallRibs, n * 2), m4 = new THREE.Matrix4();
+      for (let i = 0; i < n; i++) [-1, 1].forEach((sd, j) => { m4.makeTranslation(-L / 2 + 0.006 + i * box.userData.pitch, 0.003 + rh / 2, sd * (D / 2 - 0.0042)); wr.setMatrixAt(i * 2 + j, m4); });
+      wr.instanceMatrix.needsUpdate = true; wr.name = 'slot-ribs'; box.add(wr);
+      if (wr.count !== 2 * n) throw new Error('rib comb count');
+    }
+    /* a soft violet contact shadow, wider than the box, darkest at the foot */
+    const shTex = CH.canvasTex(THREE, 256, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(9px)';
+      g.fillStyle = 'rgba(44,22,120,0.42)'; g.fillRect(w * 0.12, h * 0.16, w * 0.76, h * 0.68); g.filter = 'blur(3px)'; g.fillStyle = 'rgba(30,14,96,0.5)'; g.fillRect(w * 0.16, h * 0.26, w * 0.68, h * 0.48); });
+    const shM = new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, name: 'contact-shadow' }); shM.userData.txSurface = false;
+    const shP = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.32, D * 1.6), shM); shP.rotation.x = -Math.PI / 2; shP.position.y = 0.0007; shP.userData.txBevel = false; shP.renderOrder = 1; box.add(shP);
+    box.traverse((m) => { if (m.isMesh && m !== shP) { m.castShadow = true; m.receiveShadow = true; } });
     return pivot;
   };
 
@@ -144,16 +172,43 @@ window.renderReady = (async () => {
      FIG.aspirates_lymphoma separate leaves: a violet smear above the rim and a white frosted cap */
   const UPRIGHT = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, -1)));
   const standUp = (c) => { c.rotation.copy(UPRIGHT); c.position.y = 0.003 + 0.0375; c.position.z = 0; };
-  const glassM = new THREE.MeshPhysicalMaterial({ color: 0xdff5ee, metalness: 0, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.3, depthWrite: false, name: 'slide-glass' });
+  /* clear glass, a bright polished edge on each long side, a matte frosted label end, a smooth feathered smear below it */
+  const glassM = new THREE.MeshPhysicalMaterial({ color: 0xc8f2ea, metalness: 0, roughness: 0.03, clearcoat: 1, transparent: true, opacity: 0.2, depthWrite: false, name: 'slide-glass' });
   glassM.userData.txSurface = 'glass';
-  const frostM = new THREE.MeshStandardMaterial({ color: 0xfbf8f2, roughness: 0.9, name: 'frosted-glass-label' });
+  const frostM = new THREE.MeshStandardMaterial({ color: 0xf3eef6, roughness: 0.96, name: 'frosted-glass-label' });
   frostM.userData.txSurface = 'paint';
+  const edgeM = new THREE.MeshPhysicalMaterial({ color: 0xb4f4e6, roughness: 0.05, clearcoat: 1, emissive: 0x7fdccb, emissiveIntensity: 0.22, transparent: true, opacity: 0.75, name: 'slide-glass-edge' });
+  edgeM.userData.txSurface = false;
+  const edgeG = new THREE.BoxGeometry(0.0745, 0.00105, 0.00045);   /* panel round 2: a hairline polished edge, not a white bar */
+  const hexA = (h, al) => 'rgba(' + ((h >> 16) & 255) + ',' + ((h >> 8) & 255) + ',' + (h & 255) + ',' + al + ')';
+  const smearMats = [0, 1, 2, 3, 4, 5].map((v) => {
+    const tex = CH.canvasTex(THREE, 512, 192, (g, w, h) => {
+      const r = CH.rng(901 + v * 37); g.clearRect(0, 0, w, h);
+      const x0 = w * 0.03, x1 = w * (0.86 + 0.1 * r());
+      const tongue = () => { g.beginPath(); g.moveTo(x0 + 14, h * 0.08); g.quadraticCurveTo(x0, h * 0.08, x0, h * 0.28); g.lineTo(x0, h * 0.72); g.quadraticCurveTo(x0, h * 0.92, x0 + 14, h * 0.92);
+        g.bezierCurveTo(w * 0.6, h * 0.94, x1 - 26, h * (0.86 - 0.05 * r()), x1, h * 0.5); g.bezierCurveTo(x1 - 26, h * (0.14 + 0.05 * r()), w * 0.6, h * 0.06, x0 + 14, h * 0.08); g.closePath(); };
+      g.filter = 'blur(3px)'; tongue(); const body = g.createLinearGradient(x0, 0, x1, 0);
+      body.addColorStop(0, hexA(CH.CYTO, 1)); body.addColorStop(0.55, hexA(CH.CYTO, 0.9)); body.addColorStop(1, hexA(CH.CYTO, 0.3));
+      g.fillStyle = body; g.fill();
+      g.filter = 'blur(6px)'; tongue(); const veil = g.createLinearGradient(x0, 0, x1, 0);
+      veil.addColorStop(0, hexA(CH.NUCLEUS, 0.95)); veil.addColorStop(0.5, hexA(CH.NUCLEUS_HI, 0.6)); veil.addColorStop(1, hexA(CH.NUCLEUS_HI, 0.05));
+      g.fillStyle = veil; g.fill();
+      g.filter = 'blur(1.6px)';
+      for (let i = 0; i < 300; i++) { const t = Math.pow(r(), 0.7), x = x0 + (x1 - x0) * t, sp = 0.4 * (1 - 0.5 * t), y = h * (0.5 + (r() - 0.5) * 2 * sp);
+        g.fillStyle = hexA(r() < 0.7 ? CH.NUCLEUS : CH.NUCLEUS_HI, (0.4 + 0.4 * r()) * (1 - 0.5 * t)); g.beginPath(); g.arc(x, y, 1.6 + r() * 2.2, 0, 7); g.fill(); }
+      g.filter = 'none';
+    });
+    const m = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.55, depthWrite: false, side: THREE.DoubleSide, name: 'stained-smear' });
+    m.userData.txSurface = false; return m;
+  });
+  let slideK = 0;
   const dressSlide = (c) => {
-    let body = 0, tab = 0, smear = 0;
+    let body = 0, tab = 0, smear = 0; const k = slideK++;
     c.traverse((m) => {
-      if (m.name === 'bs-slide') { m.material = glassM; body++; }
-      else if (m.name === 'bs-smear') { m.material = m.material.clone(); m.material.opacity = 1; m.material.roughness = 0.6; m.renderOrder = 2; m.scale.set(1.05, 1.15, 1); smear++; }
-      else if (m.isMesh && m.material && /frost/.test(m.material.name || '')) { m.scale.y = 11; m.position.y = 0.0005; m.material = frostM; tab++; }
+      if (m.name === 'bs-slide') { m.material = glassM; body++;
+        [-1, 1].forEach((sd) => { const e = new THREE.Mesh(edgeG, edgeM); e.position.set(0, 0, sd * 0.0122); e.name = 'slide-edge'; e.userData.txBevel = false; c.add(e); }); }
+      else if (m.name === 'bs-smear') { m.material = smearMats[k % smearMats.length]; m.renderOrder = 2; m.scale.set(0.8 * (0.94 + 0.12 * ((k * 7) % 5) / 4), 1.05, 1); m.position.x = 0.002 + 0.0025 * (((k * 3) % 4) / 3); smear++; }
+      else if (m.isMesh && m.material && /frost/.test(m.material.name || '')) { m.scale.set(0.55, 11, 1); m.position.set(-0.0375 + 0.0055, 0.0005, 0); m.material = frostM; tab++; }   /* a short 11 mm frosted cap */
     });
     return [body, tab, smear];
   };
@@ -166,27 +221,55 @@ window.renderReady = (async () => {
   full.children.forEach((c) => { if (c.isGroup && c.getObjectByName('bs-slide')) { standUp(c); const n = dressSlide(c); bodies += n[0]; tabs += n[1]; smears += n[2]; } });
   if (bodies !== FIG.aspirates_lymphoma || tabs !== FIG.aspirates_lymphoma || smears !== FIG.aspirates_lymphoma)
     throw new Error('drew ' + bodies + ' slides, ' + tabs + ' frosted tabs, ' + smears + ' smears for ' + FIG.aspirates_lymphoma);
-  remould(full, 0x2457e6, { name: 'cobalt', rib: 0x2a50c8, transmission: 0.35, lean: 0.85 });
-  onBench(full, FULL_AT[0], FULL_AT[1], 0.5);
+  remould(full, 0x2f62f2, { name: 'cobalt', rib: 0x2a50c8, rim: 0x7c9cff, transmission: 0.1, rough: 0.38, lean: 0.85 });
+  onBench(full, FULL_AT[0], FULL_AT[1], FULL_RY);
 
   /* THE EMPTY BOX: open, milky polypropylene, every slot bare, standing in the window's light */
   const empty = K.make('slide_box', { slots: 25, filled: 0, color: 0xf4f6ff, seed: 77 });
   if (empty.userData.count !== 0) throw new Error('the empty box holds ' + empty.userData.count + ' slides');
-  const emptyLid = remould(empty, 0xf6f4ff, { name: 'milk', rib: 0xfbfaff, transmission: 0.55, lean: 0.3 });
-  onBench(empty, EMPTY_AT[0], EMPTY_AT[1], 0.25);
+  const ribLit = new THREE.MeshStandardMaterial({ color: 0xffd4b0, roughness: 0.35, name: 'polypropylene-slot-rib' }); ribLit.userData.txSurface = 'plastic';
+  const emptyLid = remould(empty, 0xb9aef2, { name: 'clear', rib: 0xfbfaff, transmission: 0.45, rough: 0.24, lean: 0.3, wallRibs: ribLit });
+  onBench(empty, EMPTY_AT[0], EMPTY_AT[1], EMPTY_RY);
 
   /* THE MICROSCOPE: idle, no phone, no slide, cropped at the right edge behind the boxes */
-  const scope = K.make('microscope', { phone: false, slide: false, seed: 5 });
+  const scope = K.make('microscope', { phone: false, slide: false, seed: 5, enamel: 0x5446c8 });   /* idle, soft, under the window, cropped at the head */
   if (scope.userData.phone) throw new Error('the microscope carries a phone');
-  onBench(scope, SCOPE_AT[0], SCOPE_AT[1], -0.75);
+  onBench(scope, SCOPE_AT[0], SCOPE_AT[1], -0.45);
+  scope.traverse((m) => { if (m.isMesh) m.castShadow = false; });   /* soft background: it lets the side shaft through to the wall */
   let lamp = null; scope.traverse((m) => { if (m.isMesh && m.material && m.material.emissiveIntensity > 1) lamp = m; });
 
   TXT.deckRig(R, Object.assign(CH.rigSpec(W, 0.9, 4096), {}), Object.assign(CH.rigOpts([0.05, BENCH_Y, -0.05], { distance: 4, shadowFar: 10, normalBias: 0.0015 }), { light: KEY }));
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.color.setHex(0xffcfa0); l.intensity *= 0.75; l.shadow.bias = -0.0002; } });
 
   /* the window's light, bounced into the empty box: a soft warm spot from the opening onto its bare ribs, casting nothing */
-  { const sp = new THREE.SpotLight(0xffd2a8, 1.6, 1.6, 0.32, 0.8, 1.2);
-    sp.position.set(0.45, BENCH_Y + 0.24, WALL_Z - 0.02); sp.target.position.set(EMPTY_AT[0], BENCH_Y + 0.012, EMPTY_AT[1]); sp.castShadow = false;
+  { /* a cool front fill so the boxes model (a lit top, a shaded front) instead of reading flat */
+    const fill = new THREE.DirectionalLight(0xc4ccff, 1.1); fill.position.set(-1.2, 2.0, 1.6); fill.castShadow = false; R.scene.add(fill); fill.target.position.set(0, BENCH_Y, 0); R.scene.add(fill.target); }
+  { /* THE SHAFT, round 7: low late sun through a side window off frame right. One warm cone of six panes rakes across the
+       empty box on the bench and runs on up the back wall behind the type, so the light leads to the empty slots and the wall
+       carries the window's shape. The gobo is graded: the near (box) end of the cone softer than the far (wall) end. */
+    const gobo = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+      /* a tall casement of three lights, vertical mullions only, so no shadow edge lies along a line of type. Measured on
+         render 4: u 0.676 lands at screen x 195 and u 0.857 at x 600 on the back wall (about 2240 px per unit of u), so the
+         outer light is sized to span the whole type column (screen x 40 to 600) and its mullion falls in the left margin */
+      g.filter = 'blur(4px)';
+      [[0.06, 0.28], [0.33, 0.555], [0.605, 0.9]].forEach((p) => { const gr = g.createLinearGradient(0, 0, 0, h);
+        gr.addColorStop(0, '#fff'); gr.addColorStop(0.5, '#fff'); gr.addColorStop(0.8, '#b0b0b0'); gr.addColorStop(1, '#808080');
+        g.fillStyle = gr; g.fillRect(p[0] * w, -40, (p[1] - p[0]) * w, h + 80); });
+      g.filter = 'none'; });
+    /* panel round 2: the wall behind the type keeps only a soft warm wash (no panes, no cast), and THE SHAFT now comes low
+       from a window off frame left, laying its panes across the full box and on across the bench onto the empty box */
+    const sh = new THREE.SpotLight(0xff7a48, SHAFT_I * 0.45, 0, 0.2, 1.0, 2);
+    sh.position.set(2.4, 1.6, 1.2); sh.target.position.set(-0.1, 1.25, -0.42); sh.castShadow = false; R.scene.add(sh); R.scene.add(sh.target);
+    const pane = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'blur(3px)';
+      [[0.08, 0.3], [0.36, 0.62], [0.68, 0.92]].forEach((p) => { g.fillStyle = '#fff'; g.fillRect(p[0] * w, 0.1 * h, (p[1] - p[0]) * w, 0.8 * h); });
+      g.filter = 'none'; });
+    const shaft = new THREE.SpotLight(0xffb070, SHAFT_I * 0.42, 0, 0.17, 0.25, 2);
+    shaft.position.set(-1.75, 1.7, 0.5); shaft.target.position.set(0.1, BENCH_Y + 0.03, 0.06); shaft.map = pane; shaft.castShadow = true;
+    shaft.shadow.mapSize.set(2048, 2048); shaft.shadow.bias = -0.0004; shaft.shadow.camera.near = 0.5; R.scene.add(shaft); R.scene.add(shaft.target); }
+  { /* warm light off the lit bench, grading the full box's front from its lit right end to a cooler left */
+    const bo = new THREE.PointLight(0xffc4d4, 0.5, 0.7, 2); bo.position.set(0.22, BENCH_Y + 0.05, 0.36); bo.castShadow = false; R.scene.add(bo); }
+  { const sp = new THREE.SpotLight(0xffd2a8, 0.0, 2.2, 0.36, 0.8, 1.2);
+    sp.position.set(0.45, BENCH_Y + 0.24, WALL_Z - 0.02); sp.target.position.set(EMPTY_AT[0], BENCH_Y + 0.012, EMPTY_AT[1] - 0.05); sp.castShadow = false;
     R.scene.add(sp); R.scene.add(sp.target); }
 
   /* THE NEXT SLIDE, for the film only: hidden at rest, it comes down into the empty box's first slot and goes again */
@@ -215,12 +298,28 @@ window.renderReady = (async () => {
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 
+  /* the microscope sits behind the subject, out of focus: a blurred copy of the frame through a feathered mask on the scope,
+     with the empty box (in front of it, in focus) cut back out */
+  const sR = CH.rectOf(THREE, R, scope, 6), eR = CH.rectOf(THREE, R, empty, 2);
+  const softScope = (cx) => {
+    const bl = document.createElement('canvas'); bl.width = CH.W; bl.height = CH.H; const bg = bl.getContext('2d');
+    bg.filter = 'blur(4px)'; bg.drawImage(gl, 0, 0, CH.W, CH.H); bg.filter = 'none';
+    bg.fillStyle = 'rgba(70,80,200,0.10)'; bg.fillRect(0, 0, CH.W, CH.H);
+    const mk = document.createElement('canvas'); mk.width = CH.W; mk.height = CH.H; const mg = mk.getContext('2d');
+    mg.filter = 'blur(16px)'; mg.fillStyle = '#fff'; mg.fillRect(sR[0], sR[1], sR[2], sR[3]);
+    mg.filter = 'blur(3px)'; mg.globalCompositeOperation = 'destination-out'; mg.fillRect(eR[0], eR[1], eR[2], eR[3]);
+    bg.globalCompositeOperation = 'destination-in'; bg.drawImage(mk, 0, 0);
+    cx.drawImage(bl, 0, 0);
+  };
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
     cx.drawImage(gl, 0, 0, CH.W, CH.H);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.28, fade: 60 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.38, fade: 150 });
-    CH.seat(cx, { sel: '.dek', a: 0.2, fade: 60 });
+    softScope(cx);
+    if (document.querySelector(".kick")) CH.seat(cx, { sel: ".kick", a: 0.28, fade: 60 });
+    if (document.querySelector(".src")) CH.seat(cx, { sel: ".src", a: 0.55, fade: 80 });
+    CH.seat(cx, { sel: '.count', a: 0.38, fade: 80 });
+    CH.seat(cx, { sel: '.tx-site', a: 0.78, fade: 110 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 190 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

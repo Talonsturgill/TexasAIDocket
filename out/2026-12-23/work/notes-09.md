@@ -143,3 +143,172 @@ Still weak (next artist start here):
 - The 34 slides read as a white comb with blue stripes; smears only faintly violet at feed size.
 - The palette is cool (teal, violet, cobalt); the only warm is meant to be the doorway.
 Self score 7.3.
+
+## Round 4 hard-fail (fresh artist, 2026-12-24)
+Worked from the round 2 slide (the deck's selected version, identical to runs/carousel/2026-12-23/round4pre/slide-09.html),
+not the round 3 courier case. Fixed the two r2 fixes; copy, FIG, claim ids, camera, type and rig unchanged. No gold used
+(the frame had none before either).
+- Empty box moved forward into the window's warm pool: EMPTY_AT [0.26,-0.22] -> [0.18, 0.0], ry 0.35. Its shell is now
+  clear polypropylene (transmission 0.82, rough 0.14) and remould() takes `wallRibs`: a full height rib comb moulded on
+  the inside of the front and back walls (2 x (slots+1) instanced ribs, warm white 0xfff4ea, check throws on count), so
+  the bare slots read as a row of lit ridges behind the clear wall. The bounce spot is stronger (2.6, angle 0.36,
+  distance 2.2) and aimed 5 cm behind the box centre, so the box stands in the middle of the pool.
+- Slides: glass opacity 0.16 (34 stacked layers no longer go opaque lavender), a polished sea green edge strip on each
+  long edge ('slide-glass-edge'), the frosted end a matte slightly translucent physical material (not paper white),
+  and a new smear: four shared canvas variants of a smooth feathered tongue (rose CH.CYTO body, CH.NUCLEUS veil, soft
+  blurred cell fringe), placed below a clear glass band under the label. Counts of bodies, tabs, smears still checked.
+- Site line seat on its own (a 0.34 fade 110) after qa warned worst-point contrast 4.1 on the site over the pool.
+Renders this round: 4. Final: qa WARN fails 0 warns 1 (ROOM IN FRAME verdict only); value_register ok (mid 0.318,
+grey mid 0.004, near black 0.005, vivid 0.821). Motion plate not run (coordinator); rig unchanged in kind, the
+next-slide still drops into the empty box's first slot.
+Still weak: at feed size the smears read as a soft violet band through the row rather than 34 separate smears; the
+microscope corner at the right edge is still a pale slab; the full box's open lid is a large flat cobalt panel.
+Self score 8.0.
+
+## Round 6 hard-fail (fresh artist, 2026-12-24)
+Worked IN PLACE on the live r2 slide (same concept, camera, type corner, copy, FIG, claim ids, rig). The rejected r5 attempt
+(runs/carousel/2026-12-23/round5/) was read for what not to repeat: its opaque full-height white frost tabs and a merged
+violet smear band; its empty-box move and inner rib comb DID land with the r5 critic, so both were ported.
+No gold in this frame before or after (accent rule untouched). Motion plate NOT run (per prompt); rig unchanged in kind.
+
+What changed (r5 fix 1, the boxes and slides):
+- Full box turned to ry 0.2 (FULL_RY, was 0.5) so the row runs squarer to the lens and each slide gets its own strip.
+- Each slide: clear glass (opacity 0.12), a bright polished edge strip on both long edges ('slide-glass-edge', emissive
+  sea white), a matte frosted label end (20 mm, true size), and one of six feathered smear canvases (rose body, violet veil,
+  cell fringe) set just under the label, varying a little in length and seat per slide. The checks on bodies, tabs,
+  smears and userData.count/slots still throw on a mismatch with FIG.aspirates_lymphoma. At 1080 each slide reads as a
+  glass leaf with its own smear; the 34 can be counted by their bright edges.
+- Shell: 3 mm moulded walls, a lighter cobalt (0x2f62f2, transmission 0.1, rough 0.38), a clearcoated pale rim (rim 0x7c9cff)
+  as the key highlight, a steel hinge pin and bigger knuckles, a violet canvas contact shadow under each box (plus
+  TXT.contact). A cool front fill (dir light 1.1) and a warm bench bounce point light grade the box front.
+- Empty box at [0.18, 0.0] ry 0.35, clear shell (transmission 0.82) with the inner rib comb (wallRibs), in the warm pool.
+
+What changed (r5 fix 2, scope and window):
+- Chassis microscope at [0.37, -0.25] ry -0.45, enamel 0x5446c8, no phone, no slide, under/in front of the window, its
+  head cropped by the frame top under the counter. Soft focus in develop(): a blurred, slightly hazed copy of the frame
+  through a feathered mask on CH.rectOf(scope), with the empty box's rect cut back out so it stays sharp.
+- Window: 0.74 m wide, three lights by two (two mullions, a transom, glazing bars), jambs and head, a casing on the
+  wall face, a sill with nose and an apron. Outside pane toned down (colour 0xe2d6dc) so it reads peach sky, not blown.
+- Shaft: a SpotLight with a canvas gobo of six panes from off-frame right (1.05, 2.35, 0.35) at the wall behind the
+  headline. IT DOES NOT READ: on the saturated blue plaster a warm light barely registers and the type seat covers it;
+  it only lifts the top centre of the wall. A lighter, warmer plaster (0x5277e2) plus a lighter hook seat made qa refuse
+  "text struck by a drawn rule" (the plaster mottle under brighter light), so that render was reverted.
+- Dek width 560 -> 470 (copy unchanged, 7 lines) so it clears the window sill and empty lid (qa strike fail otherwise).
+- Seats: hook+dek a 0.4 fade 150, dek a 0.3; counter a 0.38; site a 0.5 fade 110.
+
+Renders this round: 6.
+1. scope in, slides re-dressed, shaft: qa FAIL (dek struck at the sill/lid line; scope shadow band across the wall).
+2. shaft raised over the scope: qa FAIL (dek strike, contrast 3.5).
+3. shaft warmer/softer: qa FAIL (dek struck by sill and lid edge, site 2.9).
+4. dek 470 wide, site seat up: qa WARN fails 0 warns 2; value_register ok.
+5. lighter plaster, shaft on the headline: qa FAIL (strikes from wall mottle). Reverted.
+6. = render 4: qa WARN fails 0 warns 2 (ROOM IN FRAME verdict; site worst point 3.9, box mean 5.4); value_register ok
+   (mid 0.575, grey mid 0.003, near black 0.016, vivid 0.806).
+
+Still weak (next artist start here):
+- The warm shaft on the wall behind the type is not visible; the upper left is still one blue field. A shaft needs a
+  less saturated wall where it lands, or a different light path, and qa's strike detector bites on the plaster mottle.
+- The full box's open lid is a big flat cobalt panel on the left.
+- At 432 px the slides read as a white comb of labels over violet; the count is clear only at 1080.
+- The microscope is large and saturated; it may compete with the boxes despite the blur.
+Self score 7.8.
+
+## Round 7 hard-fail (fresh artist, 2026-12-24)
+Worked IN PLACE on the live r6 slide (backup of the r6 file: out/2026-12-23/tmp/slide-09.r6.html; round 6 backup in
+runs/carousel/2026-12-23/round6/). Same concept 1, type top left (hook/dek CSS unchanged), copy, FIG, claim ids, checks and
+rig unchanged in kind. No gold in this frame before or after. Motion plate NOT run (per prompt).
+
+r6 fix 1 (full box fans, slides read as glass, count at 432):
+- FULL_RY 0.2 -> 0.45 (about 15 to 20 degrees more, the right end recedes) at FULL_AT [-0.05, 0.24]: the row now fans in
+  depth and each slide shows its face at an angle.
+- Frosted end cut from 20 mm to an 11 mm cap at the top (frost mesh scale.x 0.55, re-seated at the top end); the clear glass
+  band and the violet smear now show beneath it. Polished edge strips thicker (1.3 x 1.1 mm) and brighter (emissive 0.8).
+  At 432 the row reads as separate glass leaves with white caps; countable at 1080.
+r6 fix 2 (empty box forward and larger, warm shaft across it and onto the wall behind the type):
+- Camera stepped back: CAM [-0.1, 1.2, 0.92] LOOK [0.07, 0.975, -0.06] (fov 38). EMPTY_AT [0.18, 0.0] -> [0.16, 0.12],
+  ry 0.5: it is now about the full box's size on screen, the second subject. Shell 0xcfc4ec transmission 0.45 (was blown
+  white at 0.82), slot ribs peach 0xffd4b0 so the bare slots catch warm light. Old warm bounce spot set to 0.
+- THE SHAFT, rebuilt: a SpotLight from a side window off frame right, (2.4, 1.6, 1.2) -> (0, 1.05, -0.15), angle 0.17,
+  penumbra 0.12, colour 0xff7a48, intensity 160, casting, with a canvas gobo of three tall lights and VERTICAL mullions only.
+  The window wall is now blue violet 0x5a60e2 (warm light only reads as magenta on a wall with some red in it) and flat
+  (txSurface false). The microscope casts no shadow (soft background) so the shaft reaches the wall.
+- WHY vertical only and the measured gobo: qa canvas_rules (.claude/skills/carousel-engine/qa.py) flags any row in a text
+  line's glyph band with an unbroken one-em run more than 28 grey levels off the band median. A mullion shadow edge or a pane
+  edge inside the type column fails "text struck by a drawn rule" on every line (renders 1 to 4). Measured on render 4:
+  gobo u 0.676 lands at screen x 195, u 0.857 at x 600 (about 2240 px per u), so the outer light was sized to u 0.605..0.9:
+  one lit pane spans the whole type column, its mullion shadow falls in the left margin (x 0 to 40).
+- Seats: hook+dek one seat a 0.42 fade 190 (the extra dek seat removed).
+
+Renders this round: 6.
+1. fan + caps + empty forward, wide gobo cone: qa FAIL (transom shadow across the dek), empty box blown, full box cropped left.
+2. camera back, narrow cone: qa FAIL (pane edges in the type column).
+3. vertical mullions only, darker wall: qa FAIL (pane edge at x 195 inside the column).
+4. flat wall: same FAIL (it was the pane edge, not the surface).
+5. gobo re-sized from the measured mapping: qa WARN, fails 0.
+6. gobo lower panes brighter (more stripe on bench and box): qa WARN fails 0 warns 2 (ROOM IN FRAME verdict; site line
+   worst point 4.0, box mean 6.7); value_register ok (mid 0.723, grey mid 0.003, near black 0.007, vivid 0.814).
+
+Still weak (next artist start here):
+- The shaft on the wall reads as a soft magenta glow with a rounded top (the spot cone's circle) and one dark margin band, not
+  crisp window panes. Widening the angle moves the panes; re-measure the u mapping after any change to angle or target.
+- The empty box is pale and milky with a hot spot on its lid; the warm stripes across it and the bench are faint.
+- The full box's left end and lid touch the left edge; the microscope head is still blocky under its blur.
+Self score 7.8.
+
+## Round 8 hard-fail recompose (fresh artist, 2026-12-24)
+Built CONCEPT 2 (the courier case at the door) as a new slide at the same path, by order of the showrunner (concept 1 was
+stuck at 6.9 to 7.5 over four builds). Started from the round 3 courier case (runs/carousel/2026-12-23/round3/slide-09.html,
+critic 6.7) and its r3 findings, plus the round 7 remould/slide dressing. The r7 live file is backed up at
+out/2026-12-23/tmp/slide-09.r7-live.html. Copy, FIG, claim ids unchanged; hook/dek CSS identical to r7 (top left, hook
+left 80 top 150 width 560, fit 60..76 3 lines; dek width 470 24px). No gold anywhere. Motion plate NOT run (per prompt).
+
+Picture: a lilac laminate receiving counter against a lilac painted wall (flat, txSurface false, a soft warm non casting
+wash on it behind the type), an open doorway at the right edge with a warm yard pane outside. Hero, right half: a teal
+moulded courier case built in the slide at true size 40 x 30 x 12.5 cm: hollow shell, two flank ribs, rolled rim, recessed
+draw latches (dark pockets, nylon bodies with rubber grips, steel hooks) thrown open, a rubber handle on bosses, a pressure
+valve, a 9 knuckle piano hinge with steel pin, lid open past upright with a proper egg crate pad (no offset term, so no
+"scales"), a lighter lavender die cut foam insert with 4 x 7 slide pockets over a deep indigo floor, every pocket EMPTY
+(check throws). A blank card tag (extruded, chamfered, eyelet, string) hangs from the handle. A quilted gel pack (welded
+flange, 2 x 4 puffed cells) on the counter between. Foreground, lower centre: the chassis slide_box remoulded (r7 remould)
+with exactly FIG.aspirates_lymphoma slides upright, frosted caps 16 mm, glass edges tinted and dimmed so the caps read as a
+row of separate white tabs over the dark lid; checks throw on userData.count, slots, bodies, tabs, smears.
+Camera: perspective fov 42 from [-0.3, 1.28, 1.1] to [0.1, 1.02, -0.1] (38 cm above the counter, about 15 deg down).
+Placed with a small projection helper out/2026-12-23/tmp/r8/proj.py + search.py (keeps the case right of x 0.52 above the
+dek line, lid top below the counter, box clear of both footers, the counter's back edge below the dek).
+Light: deckRig key az 100 el 24 (through the doorway side), colour 0xffcfa2; the back wall, trim and door leaf cast NO
+shadow (otherwise the wall blacked out the key); cool front fill; door spill spot 1.2; wall wash spot 3.0 (pink, no edge).
+Film rig: next-slide fn into one pocket (hidden at t=0), tag swing + turn, latches swing, case lid, door leaf, box lid.
+
+Defects found: TXT.snapshot's surface pass rebuilds a plain SphereGeometry from its parameters (radius 1 m), so a sphere
+deformed in place became a 1 m translucent ball round the camera (frame washed blue). Set mesh.userData.txBevel = false on
+any deformed primitive. Also Object.assign(mesh, {position}) throws (read only).
+
+Renders this round (successful): 8 (one debug). Final: qa pass WARN fails 0 warns 1 (ROOM IN FRAME verdict only);
+value_register ok (median L* 42.3, mid 0.705, grey mid 0.001, near black 0.005, vivid 0.948).
+Self score 7.6.
+Still weak (next artist start here):
+- Palette is all blue/violet/teal; the warm door light is only a strip at the right edge, the key reads pink not warm.
+- The 34 slides are seen nearly edge on: countable white caps at 1080, a fine comb at 432; no violet smear shows.
+- The case front sits in fill light and reads a little flat; foam pockets are seen at a shallow angle.
+- Lower left counter is plain (the footer's quiet).
+
+## Panel round 2 (fresh artist, 2026-12-24)
+Live slide was the round 7 window version (same bytes as runs/carousel/2026-12-23/panel_r1/slide-09.html); the round 8
+courier case is not live. One change answering all three judges and the critic: crop the jamb, glass slides, shaft from
+the full box onto the empty box, box turned toward camera. Copy, FIG, claim ids, film rig untouched. No gold in this frame
+(none before either).
+- WIN x0 0.22 -> 0.66, x1 0.96 -> 1.4: the window and its white jamb/casing are now past the right edge (projected x0 at
+  about screen x 1150 of 1080). The wall behind the boxes is plain plaster with the blurred scope.
+- FULL_RY 0.45 -> 0.19 (about 15 deg toward camera): slide faces and smears show.
+- Slides: glass 0xc8f2ea opacity 0.2; edge highlight now a hairline (1.05 x 0.45 mm), aqua 0xb4f4e6, emissive 0.22,
+  opacity 0.75 (was a 1.3 mm white emissive bar, the "white tabs" picket). Frost cap unchanged (11 mm).
+- Light: the old right spot keeps only a soft warm wall wash (SHAFT_I*0.45, penumbra 1, no gobo, no cast, aimed at the wall
+  behind the type). New warm shaft SpotLight 0xffb070 SHAFT_I*0.42, angle 0.17, penumbra 0.25, from (-1.75, 1.7, 0.5)
+  (window off frame left) to (0.1, bench+0.03, 0.06), gobo of three vertical panes, casts: stripes run across the full box
+  and the bench onto the empty box. Empty box shell 0xcfc4ec -> 0xb9aef2 (was blown white).
+- .src seat a 0.28 -> 0.55 fade 80 (render 1 had c7 c15 at worst 3.1).
+Renders: baseline + 3. Final qa pass WARN fails 0 warns 1 (ROOM IN FRAME verdict only); value_register ok (median L* 41.7,
+mid 0.658, grey mid 0.000, near black 0.008, vivid 0.901). Ground band residual std (16 px box blur): 35.0 / 15.2 / 40.8.
+Self score 8.0.
+Still weak: the warm shaft reads pink on the violet bench rather than amber; lower right bench is a bright pink pool from the
+fill; the scope is soft and plain behind.

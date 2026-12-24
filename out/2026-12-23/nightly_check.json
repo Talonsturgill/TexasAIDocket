@@ -1,0 +1,231 @@
+{
+ "since": "2026-12-23T05:08:00Z",
+ "now": "2026-12-24T11:12:45Z",
+ "errors": {},
+ "lines": [
+  {
+   "key": "1",
+   "name": "film",
+   "status": "FLAG",
+   "flags": [
+    "no film video in the window"
+   ],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "2",
+   "name": "deck Reels",
+   "status": "FLAG",
+   "flags": [
+    "no deck post on Instagram, Facebook or YouTube in the window"
+   ],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "3",
+   "name": "scheduling",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": [
+    "0 slots checked, 0 posts"
+   ]
+  },
+  {
+   "key": "4",
+   "name": "X",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": [
+    "0 of 10 by the live count"
+   ]
+  },
+  {
+   "key": "5",
+   "name": "Bluesky Pinterest Telegram",
+   "status": "FLAG",
+   "flags": [
+    "nothing landed on bluesky",
+    "nothing landed on pinterest",
+    "nothing landed on telegram"
+   ],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "6",
+   "name": "BILLS",
+   "status": "NEEDS EYES",
+   "flags": [],
+   "eyes": [
+    "BILLS auto-DM rule active and every BILLS comment DMed (Upload-Post list_autodm_rules, get_autodm_logs)"
+   ],
+   "notes": [
+    "0 Instagram feed posts"
+   ]
+  },
+  {
+   "key": "7",
+   "name": "weekly roundup",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": [
+    "not due"
+   ]
+  },
+  {
+   "key": "8",
+   "name": "coverage record",
+   "status": "NEEDS EYES",
+   "flags": [],
+   "eyes": [
+    "no covered lead presented as new, today's admitted items in ledger/docket.json"
+   ],
+   "notes": []
+  },
+  {
+   "key": "9",
+   "name": "Open now panel",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": [
+    "3 deadlines, all open"
+   ]
+  },
+  {
+   "key": "10",
+   "name": "view tracker",
+   "status": "FLAG",
+   "flags": [
+    "out/views/scorecard.json missing",
+    "directive confidence None, so it holds no real per-post views"
+   ],
+   "eyes": [
+    "the film run read the directive (TexasAIDispatch run record)"
+   ],
+   "notes": []
+  },
+  {
+   "key": "11",
+   "name": "Pinterest silence",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "12",
+   "name": "homepage freshness",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "13",
+   "name": "fresh tracks",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": [
+    ""
+   ]
+  },
+  {
+   "key": "14",
+   "name": "velocity lane",
+   "status": "FLAG",
+   "flags": [
+    "velocity-2026-12-24-1 has no delivery claim",
+    "velocity-2026-12-24-2 has no delivery claim",
+    "velocity-2026-12-24-3 has no delivery claim"
+   ],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "15",
+   "name": "Facebook music",
+   "status": "NEEDS EYES",
+   "flags": [],
+   "eyes": [
+    "search Upload-Post Facebook data and the owner's mail since 12-22 23:08 CT for a copyright or Rights Manager notice"
+   ],
+   "notes": []
+  },
+  {
+   "key": "16",
+   "name": "Reel voice",
+   "status": "NEEDS EYES",
+   "flags": [],
+   "eyes": [
+    "pass --reel <edition-scratch>/deck_reel.mp4 to read tonight's render and gate records"
+   ],
+   "notes": []
+  },
+  {
+   "key": "17",
+   "name": "caption gate",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": [
+    "every Texas post judged"
+   ]
+  },
+  {
+   "key": "18",
+   "name": "seven day story rule",
+   "status": "NEEDS EYES",
+   "flags": [],
+   "eyes": [
+    "receipts carry story_check, skips and story_major passes logged (run receipt dir, ledger/story_guard/overrides.jsonl)"
+   ],
+   "notes": []
+  },
+  {
+   "key": "C",
+   "name": "every story on every platform",
+   "status": "FLAG",
+   "flags": [
+    "The AI wrote a lie into the police repor missing x,youtube,pinterest,bluesky",
+    "The lie in the report missing x,linkedin,tiktok,pinterest,bluesky,telegram",
+    "Why an AI police report plants a lie on  missing x,linkedin,facebook,instagram,tiktok,youtube,bluesky,telegram"
+   ],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "T",
+   "name": "Threads",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "W",
+   "name": "workflow runs",
+   "status": "OK",
+   "flags": [],
+   "eyes": [],
+   "notes": []
+  },
+  {
+   "key": "P",
+   "name": "paid outputs and owed posts",
+   "status": "FLAG",
+   "flags": [
+    "PAID AND PUBLISHED NOTHING: 48 paid outputs, 0 published",
+    "velocity owed: velocity-2026-12-24-1,velocity-2026-12-24-2,velocity-2026-12-24-3"
+   ],
+   "eyes": [],
+   "notes": []
+  }
+ ]
+}

@@ -6,8 +6,8 @@
     9
   ],
   "inputs": {
-    "slides/slide-01.html": "715c479d180f501a16a9eaffe9ffeb2c7db3f9360dcb3305cd9fcc68c203660d",
-    "render/slide-01.png": "9c5fb64cd883ea397d57739e66b8574ee2ae4276b3621400c31da748ea59bed8",
+    "slides/slide-01.html": "14e64325da5114703bea986adfefe70111fec1beb7827056ddb31545372fb5c6",
+    "render/slide-01.png": "2ca84c417dccfeced267aca15e3c69fe348f723860de2ac471997f317c462876",
     "assets/js/deck/2026-12-23-bluestain-bespoke.js": "22428a34f6ed07058379aa93e7dea1c1509375f4a6b1cf87e0260d39bb026fb2",
     "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
     "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -19,45 +19,45 @@
     "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
     "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-    "slides/slide-03.html": "cd1bf0015dbb5608b290530f293c0c40e6de36c3211ebede5a16a7fe3cbf0345",
-    "render/slide-03.png": "c30266708a21aa33f602513aadc3f228735a606318dca56d1d8cef4d455db373",
-    "slides/slide-09.html": "84b31244db85d8e2443931ec2c45628e3af2452e57d8974ca455a89943ba5590",
-    "render/slide-09.png": "5f35e824ebe5f07abf0336fde63fe13ac69875e3c2aa5a348222c654a96489b4"
+    "slides/slide-03.html": "b049c4614c0250e8232a981632ffdc1fed52fb25d4dc856083c3932c2bcc95ed",
+    "render/slide-03.png": "d82c8bcbcd762fbe6a402c67c1b85ec6f2f2dcf96cc6bc1a8fb2c2adf9c6566b",
+    "slides/slide-09.html": "8676949fd683dbd9145636d0270ebe2a6360b461bf0ac31636057c3e08250d0e",
+    "render/slide-09.png": "9bac47276e660ae9733178d5cec1acfc5c56c9e5530a4da4bbc38a6bdc8ca745"
   },
   "value_measurements": [
     {
       "frame": "slide-01.png",
-      "median_L": 45.3,
-      "mid": 0.541,
-      "dark": 0.076,
+      "median_L": 60.9,
+      "mid": 0.657,
+      "dark": 0.043,
       "grey_mid": 0.005,
-      "vivid": 0.606,
-      "median_C": 40.7
+      "vivid": 0.806,
+      "median_C": 47.5
     },
     {
       "frame": "slide-03.png",
-      "median_L": 56.9,
-      "mid": 0.616,
+      "median_L": 59.4,
+      "mid": 0.604,
       "dark": 0.001,
       "grey_mid": 0.001,
-      "vivid": 0.726,
-      "median_C": 55.4
+      "vivid": 0.706,
+      "median_C": 49.3
     },
     {
       "frame": "slide-09.png",
-      "median_L": 30.5,
-      "mid": 0.375,
-      "dark": 0.003,
-      "grey_mid": 0.004,
-      "vivid": 0.857,
-      "median_C": 94.7
+      "median_L": 41.7,
+      "mid": 0.658,
+      "dark": 0.008,
+      "grey_mid": 0.0,
+      "vivid": 0.901,
+      "median_C": 88.0
     }
   ],
   "review": {
     "decision": "revise",
     "inputs": {
-      "slides/slide-01.html": "715c479d180f501a16a9eaffe9ffeb2c7db3f9360dcb3305cd9fcc68c203660d",
-      "render/slide-01.png": "9c5fb64cd883ea397d57739e66b8574ee2ae4276b3621400c31da748ea59bed8",
+      "slides/slide-01.html": "14e64325da5114703bea986adfefe70111fec1beb7827056ddb31545372fb5c6",
+      "render/slide-01.png": "2ca84c417dccfeced267aca15e3c69fe348f723860de2ac471997f317c462876",
       "assets/js/deck/2026-12-23-bluestain-bespoke.js": "22428a34f6ed07058379aa93e7dea1c1509375f4a6b1cf87e0260d39bb026fb2",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
       "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -69,12 +69,91 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-03.html": "cd1bf0015dbb5608b290530f293c0c40e6de36c3211ebede5a16a7fe3cbf0345",
-      "render/slide-03.png": "c30266708a21aa33f602513aadc3f228735a606318dca56d1d8cef4d455db373",
-      "slides/slide-09.html": "84b31244db85d8e2443931ec2c45628e3af2452e57d8974ca455a89943ba5590",
-      "render/slide-09.png": "5f35e824ebe5f07abf0336fde63fe13ac69875e3c2aa5a348222c654a96489b4"
+      "slides/slide-03.html": "b049c4614c0250e8232a981632ffdc1fed52fb25d4dc856083c3932c2bcc95ed",
+      "render/slide-03.png": "d82c8bcbcd762fbe6a402c67c1b85ec6f2f2dcf96cc6bc1a8fb2c2adf9c6566b",
+      "slides/slide-09.html": "8676949fd683dbd9145636d0270ebe2a6360b461bf0ac31636057c3e08250d0e",
+      "render/slide-09.png": "9bac47276e660ae9733178d5cec1acfc5c56c9e5530a4da4bbc38a6bdc8ca745"
     },
-    "frames": []
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 1,
+          "score": 8.1,
+          "points": {
+            "only_this_sentence": 9,
+            "one_idea": 8,
+            "composed": 8,
+            "crafted": 7,
+            "unlike_neighbours": 7,
+            "honest": 8
+          },
+          "fixes": [
+            "Thin the gold detection boxes to a hairline stroke about a quarter of their current width, and box only the four or five large cells with clear space between boxes, so the screen reads as a detector picking out cells rather than an orange grid.",
+            "Cast a parting seam and a filleted joint where the white arm meets the base, and break up the rounded head with a seam and a recessed nosepiece ring, so the white body that fills the right third stops reading as smooth vinyl."
+          ],
+          "verdict": "ship",
+          "round": 7
+        },
+        "render_sha256": "2ca84c417dccfeced267aca15e3c69fe348f723860de2ac471997f317c462876",
+        "inputs": {
+          "slides/slide-01.html": "14e64325da5114703bea986adfefe70111fec1beb7827056ddb31545372fb5c6",
+          "render/slide-01.png": "2ca84c417dccfeced267aca15e3c69fe348f723860de2ac471997f317c462876",
+          "assets/js/deck/2026-12-23-bluestain-bespoke.js": "22428a34f6ed07058379aa93e7dea1c1509375f4a6b1cf87e0260d39bb026fb2",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 3,
+        "role": "evidence",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 3,
+          "score": 8.1,
+          "points": {
+            "only_this_sentence": 9,
+            "one_idea": 9,
+            "composed": 8,
+            "crafted": 8,
+            "unlike_neighbours": 8,
+            "honest": 8
+          },
+          "fixes": [
+            "Loosen the field so it reads as a smear, not a grid. Jitter the small lymphocytes' positions and rotations across the evenly spaced top third, let two or three boxes overlap neighbouring red cells, and vary the red cells' diameter by about 15 percent, with a few in rouleaux.",
+            "Carry one out-of-focus cell or a short smear streak over the edge lip into the violet pool behind the headline's right end, so the pool reads as the same slide falling away in depth."
+          ],
+          "verdict": "ship",
+          "round": 11
+        },
+        "render_sha256": "d82c8bcbcd762fbe6a402c67c1b85ec6f2f2dcf96cc6bc1a8fb2c2adf9c6566b",
+        "inputs": {
+          "assets/js/deck/2026-12-23-bluestain-bespoke.js": "22428a34f6ed07058379aa93e7dea1c1509375f4a6b1cf87e0260d39bb026fb2",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-03.html": "b049c4614c0250e8232a981632ffdc1fed52fb25d4dc856083c3932c2bcc95ed",
+          "render/slide-03.png": "d82c8bcbcd762fbe6a402c67c1b85ec6f2f2dcf96cc6bc1a8fb2c2adf9c6566b"
+        }
+      }
+    ]
   },
   "plan": {
     "hardest_frame": 3,
@@ -84,8 +163,8 @@
   },
   "frame_inputs": {
     "1": {
-      "slides/slide-01.html": "715c479d180f501a16a9eaffe9ffeb2c7db3f9360dcb3305cd9fcc68c203660d",
-      "render/slide-01.png": "9c5fb64cd883ea397d57739e66b8574ee2ae4276b3621400c31da748ea59bed8",
+      "slides/slide-01.html": "14e64325da5114703bea986adfefe70111fec1beb7827056ddb31545372fb5c6",
+      "render/slide-01.png": "2ca84c417dccfeced267aca15e3c69fe348f723860de2ac471997f317c462876",
       "assets/js/deck/2026-12-23-bluestain-bespoke.js": "22428a34f6ed07058379aa93e7dea1c1509375f4a6b1cf87e0260d39bb026fb2",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
       "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -110,8 +189,8 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-03.html": "cd1bf0015dbb5608b290530f293c0c40e6de36c3211ebede5a16a7fe3cbf0345",
-      "render/slide-03.png": "c30266708a21aa33f602513aadc3f228735a606318dca56d1d8cef4d455db373"
+      "slides/slide-03.html": "b049c4614c0250e8232a981632ffdc1fed52fb25d4dc856083c3932c2bcc95ed",
+      "render/slide-03.png": "d82c8bcbcd762fbe6a402c67c1b85ec6f2f2dcf96cc6bc1a8fb2c2adf9c6566b"
     },
     "9": {
       "assets/js/deck/2026-12-23-bluestain-bespoke.js": "22428a34f6ed07058379aa93e7dea1c1509375f4a6b1cf87e0260d39bb026fb2",
@@ -125,13 +204,11 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-09.html": "84b31244db85d8e2443931ec2c45628e3af2452e57d8974ca455a89943ba5590",
-      "render/slide-09.png": "5f35e824ebe5f07abf0336fde63fe13ac69875e3c2aa5a348222c654a96489b4"
+      "slides/slide-09.html": "8676949fd683dbd9145636d0270ebe2a6360b461bf0ac31636057c3e08250d0e",
+      "render/slide-09.png": "9bac47276e660ae9733178d5cec1acfc5c56c9e5530a4da4bbc38a6bdc8ca745"
     }
   },
   "needs_review": [
-    1,
-    3,
     9
   ]
 }

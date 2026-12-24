@@ -7,40 +7,38 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.4139,
-        0.4811,
-        0.3915
+        0.4097,
+        0.5042,
+        0.5386
       ],
-      "band_ratio": 0.9167
+      "band_ratio": 1.1068
     },
     {
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 76% of this slide's own average craft density (top 80% / mid 67% / bottom 50% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "top-loaded composition: the bottom third carries 71% of this slide's own average craft density (top 95% / mid 94% / bottom 58% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.8004,
-        0.6744,
-        0.4963
+        0.9454,
+        0.937,
+        0.5772
       ],
-      "band_ratio": 0.7639
+      "band_ratio": 0.7136
     },
     {
       "file": "slide-03.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "a drawn rule crosses the glyph band of 'The tool measures the share of small and' (canvas edge .pixels at 80,1028 773x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
-        "a drawn rule crosses the glyph band of 'The tool measures the share of small and' (canvas edge .pixels at 80,1032.5 773x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.8971,
-        0.9034,
-        0.7059
+        0.9013,
+        0.8866,
+        0.693
       ],
-      "band_ratio": 0.8509
+      "band_ratio": 0.8443
     },
     {
       "file": "slide-04.html",
@@ -64,11 +62,11 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.5063,
+        0.5084,
         0.5168,
         0.5221
       ],
-      "band_ratio": 1.013
+      "band_ratio": 1.0117
     },
     {
       "file": "slide-06.html",
@@ -116,14 +114,14 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.2815,
-        0.4412,
-        0.3989
+        0.3025,
+        0.4496,
+        0.7371
       ],
-      "band_ratio": 1.0637
+      "band_ratio": 1.4529
     }
   ],
   "fails": 0,
-  "warns": 14,
+  "warns": 12,
   "verdict": "WARN"
 }

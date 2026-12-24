@@ -22,7 +22,7 @@ Type place: yours to decide where this picture leaves quiet. The deck needs type
 - kicker: `What the AI sees`
 - counter: `03 / 09`
 - headline (verbatim): `It sorts small cells from larger ones.`
-- dek (verbatim): `The tool measures the share of small and intermediate-to-large lymphocytes. The training photos averaged 38 annotated cells each. Gold marks the larger cells, drawn to illustrate.`
+- dek (verbatim): `The tool measures the share of small and intermediate-to-large lymphocytes. The annotated photos averaged 38 cells each. Gold marks the larger cells, drawn to illustrate.`
 - labels: ["Intermediate-to-large lymphocyte", "Small lymphocyte"]
 - claim ids (the `src` furniture): `c4 c9 c10 c12`
 

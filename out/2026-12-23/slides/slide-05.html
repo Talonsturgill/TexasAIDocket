@@ -42,7 +42,7 @@ window.renderReady = (async () => {
   const FIG = window.FIG;
   if (!Number.isInteger(FIG.cells_annotated) || !Number.isInteger(FIG.images)) throw new Error('figures are not counts');
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The training count", counter: "05 / 09", src: "c10", fit: { min: 58, max: 78, maxLines: 4 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The annotated count", counter: "05 / 09", src: "c10", fit: { min: 58, max: 78, maxLines: 4 } });
 
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0.003 });
   TXT.frame(R, { fov: FOV, from: CAM, look: [0.6, 1.35, 0] });
