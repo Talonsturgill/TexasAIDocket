@@ -8,11 +8,11 @@
   "craft": "skipped: folded into directors, see run record",
   "sweep": "done out/2026-12-22/tmp/staleness.txt",
   "reverify": "done: 0032 stamped from the agenda PDF; 16 due items sit behind boundaries measured 2026-12-23; 0053 rotten behind webapi.legistar.com",
-  "discover": "pending",
-  "admit": "pending",
-  "claims": "pending",
-  "instrument": "pending",
-  "selection": "pending",
+  "discover": "done: nothing new from agency, bills, counties Lipscomb and Mason, PUCT, Federal Register; six scouts returned",
+  "admit": "done: tx-2026-0433 and tx-2026-0436 promoted; 0434 and 0435 held at medium confidence",
+  "claims": "done: 134 verified, 39 rejected, claims_check exit 0",
+  "instrument": "done: gridwatch and waterwatch pagechecks exit 2 advisory (collector's missing days); every other check exit 0",
+  "selection": "done: tx-2026-0436 Texas A&M DreAMS, story tamu-dreams; turtles refused by story_guard, heart ultrasound by dedupe",
   "directors": "pending",
   "copy": "pending",
   "chassis": "pending",
@@ -26,5 +26,10 @@
   "ship": "pending",
   "retro": "pending",
   "email": "pending"
+ },
+ "story": {
+  "item": "tx-2026-0436",
+  "story": "tamu-dreams",
+  "claims": "c89,c90,c99-c134"
  }
 }

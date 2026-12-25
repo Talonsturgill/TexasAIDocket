@@ -1,0 +1,5 @@
+claims: clean (134 verified claim(s), 39 rejected)
+claims_check: this file uses source_type words ledger/docket.json does not hold, so anything admitted to the record is renamed by hand
+  note  5 claim(s) carry 'data', the record has no word for a dataset at all. The 2026-09-03 run wrote `primary_official` for a TOP500 ranking table and that choice is not settled
+  note  51 claim(s) carry 'secondary_reported', renamed `journalism` at admission. Two words, one meaning, and neither file owns the other's
+claims_check: no sources/ beside this file, so no provision sweep was run

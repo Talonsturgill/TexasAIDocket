@@ -1,0 +1,120 @@
+Researchers develop AI tool to help doctors personalize treatment plans – Texas A&M Stories
+
+Skip to content
+
+Search this Site
+
+Search
+
+Texas A&M Stories
+
+Close
+
+Search
+
+Search
+
+All Stories
+Explore Topics
+Experts
+Press Center
+
+Menu & Search
+
+View All Stories
+
+Share this
+
+Health & Environment
+Researchers develop AI tool to help doctors personalize treatment plans
+The tool uses data from patients with similar health characteristics to help physicians identify achievable treatment goals for high-risk patients.
+
+Dec. 22, 2026
+By Caitlin Clark , Texas A&M University Division of Marketing and Communications
+
+5 min. read
+
+A patient in his early 50s walks into his doctor’s office with elevated blood pressure and cholesterol, putting him at high risk of a heart attack or stroke. By entering the patient’s information into an artificial intelligence tool, his doctor could search thousands of patient records for people with similar medical histories but a lower predicted risk of cardiovascular disease. Their health measurements and medications could help the doctor determine what treatment goals are realistic for his patient.
+That’s the idea behind a new AI tool developed by Dr. Esmaeil Keyvanshokooh , an associate professor in the Department of Information and Operations Management at Texas A&M University’s Mays Business School, and his colleagues. In a study published in Production and Operations Management, the researchers introduce a novel approach to personalized treatment planning centered on what they call “clinical role models.”
+These role models are patients who share similar medical histories, health characteristics and lifestyle factors with a high-risk patient but have a lower predicted risk of adverse health outcomes. Their health measurements and current treatments can help physicians establish realistic goals for their own patients.
+“A doctor may have treated many patients personally, but there can be useful information in thousands of other patient records,” Keyvanshokooh said. “The challenge is finding examples that fit the person sitting in front of the doctor. Two patients may have the same condition but different medical histories, different treatment needs and different health goals.”
+The AI tool, known as DreAMS (Data-driven Augmentation of Treatment Planning via Clinical Role Model Generation and Selection), combines machine learning and mathematical optimization to search existing patient data. Physicians begin by identifying potential treatment options based on existing clinical guidelines. The tool then estimates how a patient’s health measurements might change under each treatment option and identifies clinical role models who could help inform treatment goals.
+In selecting clinical role models, the tool considers how much a patient’s health measurements would need to change to reach the suggested targets, as well as whether certain treatments would be unsuitable for that patient. The goal is to identify targets that lower predicted health risks while minimizing the extent of the changes needed to achieve them.
+The tool also addresses a limitation of existing approaches to personalized treatment planning: uncertainty in the models used to predict a patient’s risk of developing disease. As these models are updated with new data, a patient previously considered low risk may no longer be classified as such. DreAMS accounts for this uncertainty when selecting clinical role models, helping identify treatment goals that are more likely to remain valid as risk assessments evolve.
+The effectiveness of the approach also depends on the patient data available. Keyvanshokooh said patients whose health characteristics are less well – represented in a database may have fewer suitable matches, underscoring the importance of using diverse patient data.
+To assess how effectively DreAMS could identify achievable treatment goals, Keyvanshokooh and his co-authors focused on atherosclerotic cardiovascular disease, which is associated with the buildup of plaque in the arteries and can lead to heart attacks and strokes.
+In a proof-of-concept case study using data from a clinical trial and a national health survey, the researchers found that meeting the treatment targets identified by DreAMS could reduce the predicted 10-year risk of a cardiovascular event to less than 20% for more than 60% of high-risk patients. This represents an improvement of at least 20% over alternative approaches.
+Rather than prescribing a specific course of treatment, the tool provides physicians with multiple options that can inform conversations with patients about their treatment goals and preferences. Keyvanshokooh said physicians can customize how the clinical role models are selected and how many are presented.
+“Ultimately, we want this AI tool to help doctors and patients choose practical health goals together, informed by real patient examples and guided by the doctor’s clinical judgment,” he said.
+Although the study focused on cardiovascular disease, Keyvanshokooh said future iterations of the tool could be particularly useful in treating patients with multiple chronic conditions, for whom following clinical guidelines for one condition may complicate the management of another.
+The researchers are also exploring ways to address patient privacy concerns raised by their medical collaborators. In a separate study , the team developed a large language model capable of generating synthetic clinical role models while accounting for patient privacy constraints. These computer-generated patient profiles could offer an alternative to using real patients as clinical role models.
+The researchers are now developing a survey to gather feedback from physicians on the usefulness of clinical role models and the practicality of the suggested treatment goals, with the ultimate goal of integrating the tool into clinical practice. That process will also involve connecting DreAMS to patient records, developing a way for physicians to easily review its suggestions during appointments and evaluating its impact on treatment decisions and patient health over time.
+The study is part of a larger research project funded by the National Institutes of Health’s AIM-AHEAD program focused on developing AI algorithms to generate clinical role models for patients with Type 2 diabetes and hypertension.
+Keyvanshokooh co-authored the study with Dr. Che-Yi Liao of the Georgia Institute of Technology, Dr. Francisco Pasquel of Emory University School of Medicine and Dr. Gian-Gabriel P. Garcia of the University of Washington.
+
+More Information
+Augmenting individualized treatment planning via data-driven clinical role model selection
+
+DOI: 10.1177/10591478261470667 , July 9, 2026
+Funders
+National Institutes of Health (NIH) AIM-AHEAD Program Agreement No. 1OT2OD032581
+Research Keywords
+artificial intelligence
+machine learning
+precision medicine
+healthcare
+personalized treatment planning
+
+Tags
+
+artificial intelligence
+Mays Business School
+research
+
+Media Contact
+
+Caitlin Clark
+Texas A&M University Division of Marketing and Communications
+
+caitlinclark@tamu.edu
+
+Share this News
+
+Related News
+
+Texas A&M is one of ‘America’s Best Colleges for Research’ for the second straight year
+
+Washington Monthly again ranks Texas A&M No. 1 in Texas and the Southeastern Conference.
+
+How swimming bacteria squeeze into the tightest spaces
+
+Researchers are uncovering how these tiny swimmers navigate confined spaces, offering new insight into the physics of bacterial movement.
+
+AI shows promise in diagnosing lymphoma in dogs
+
+Researchers trained a system using smartphone microscope images to distinguish lymphoma from non-lymphoma samples, offering a potential tool to support veterinary pathologists.
+
+View All News
+
+About this Site
+
+Read articles, watch videos and discover how Texas A&M University is shaping an innovative, more secure future for the citizens of Texas and the world.
+
+Find More Stories
+
+All Stories
+Explore Topics
+
+For the Media
+
+Press Center
+Contact the Newsroom
+Press Releases
+Resources for Journalists
+
+© 2026
+Texas A&M University
+
+Site Policies
+
+Accessibility

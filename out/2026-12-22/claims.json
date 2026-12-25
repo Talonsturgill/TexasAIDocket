@@ -1,0 +1,1708 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "story": "cold-stunning-model",
+      "text": "KRIS 6 News reports that the Conrad Blucher Institute model uses AI to predict water temperature in the Laguna Madre.",
+      "quote": "The model uses AI to predict the water temperature in the Laguna Madre.",
+      "url": "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "note": "The page prints no publication date. The Posted label is empty. The story date is unconfirmed."
+    },
+    {
+      "id": "c2",
+      "story": "cold-stunning-model",
+      "text": "When the forecast falls below the cold stunning temperature, Dr. Philippe Tissot and his team alert local and state agencies so their crews can prepare a sea turtle rescue, KRIS 6 News reports.",
+      "quote": "Tissot and his team will alert local and state agencies to prepare their teams for a sea turtle rescue.",
+      "url": "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "note": "The sentence opens with the clause 'If it's projected below the temperature for a cold-stunning event,'. No agency is named."
+    },
+    {
+      "id": "c3",
+      "story": "cold-stunning-model",
+      "text": "Tissot told KRIS 6 News the cold stunning tool started in 2009.",
+      "quote": "It's something that started in 2009.",
+      "url": "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "note": "The same article separately says the institute 'has been using AI since 1999 to help save cold-stunned sea turtles.' The lab's own page says 'Since the mid 2000's' and its workshop page says 'active since 2009'. The 1999 figure is not carried as a claim."
+    },
+    {
+      "id": "c4",
+      "story": "cold-stunning-model",
+      "text": "Tissot told KRIS 6 News the team uses AI because it performs better.",
+      "quote": "The main reason we're using AI is because it works better.",
+      "url": "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium"
+    },
+    {
+      "id": "c5",
+      "story": "cold-stunning-model",
+      "text": "The Coastal Dynamics Lab says a group of scientists and organizations developed AI predictive models and related processes to warn of coming cold water events.",
+      "quote": "has developed AI predictive models and related processes to alert of the upcoming events",
+      "url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "Lab page of the Conrad Blucher Institute, Texas A&M University-Corpus Christi. The sentence begins 'Since the mid 2000's a group of scientists and organizations, now known as the TCRC,'."
+    },
+    {
+      "id": "c6",
+      "story": "cold-stunning-model",
+      "text": "The lab says requests to interrupt coastal engineering activity apply only to the Laguna Madre.",
+      "quote": "interruptions of coastal engineering activities are requested only in place for the Laguna Madre",
+      "url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "The sentence continues 'where the intracoastal waterway overlaps with significant sea turtle and fisheries habitat.'"
+    },
+    {
+      "id": "c7",
+      "story": "cold-stunning-model",
+      "text": "The lab says the alerts help coordinate voluntary interruptions of navigation, dredging and other coastal engineering work in the Laguna Madre.",
+      "quote": "and help coordinate the response and the potential voluntary interruptions of navigation, dredging",
+      "url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "note": "Returned as one piece of a longer sentence that continues 'and other coastal engineering activities in the Laguna Madre.'"
+    },
+    {
+      "id": "c8",
+      "story": "cold-stunning-model",
+      "text": "The lab credits the newer model to funding and collaboration from one of the five inaugural National Science Foundation AI Institutes.",
+      "quote": "thanks to the funding and the collaborations from one of the five National Science Foundation",
+      "url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "note": "Continues 'inaugural AI Institutes, the AI2ES Institute (AI2ES.org).'"
+    },
+    {
+      "id": "c9",
+      "story": "cold-stunning-model",
+      "text": "The lab page names the Conrad Blucher Institute as an initiator of the long running cold water effort.",
+      "quote": "This impactful and long term effort was initiated by the Conrad Blucher Institute,",
+      "url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "The list continues with the Coastal Conservation Association (CCA) Texas, Texas Parks and Wildlife (TPWD) and the Gulf Intracoastal Canal Association (GICA)."
+    },
+    {
+      "id": "c10",
+      "story": "cold-stunning-model",
+      "text": "The lab's page links a new paper titled Machine Learning Uncertainty Quantification for Extreme Cold Water Events.",
+      "quote": "Machine Learning Uncertainty Quantification for Extreme Cold Water Events",
+      "url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "note": "Author line on the page reads 'White, Miranda et. al'. The paper itself (doi 10.1175/AIES-D-25-0058.1) returned HTTP 403 and was not read."
+    },
+    {
+      "id": "c11",
+      "story": "cold-stunning-model",
+      "text": "The lab held a workshop on March 18th, 2026 at Texas A&M University-Corpus Christi.",
+      "quote": "On March 18th, 2026, researchers at Texas A&M University",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "The quote stops before a dash the page prints in the university's name."
+    },
+    {
+      "id": "c12",
+      "story": "cold-stunning-model",
+      "text": "The one day workshop drew 40 members of the Texas Marine Cold Water Response Collaborative.",
+      "quote": "hosted a one-day workshop with 40 members of the Texas Marine Cold Water Response Collaborative (TCRC)",
+      "url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "The sentence adds 'and other stakeholders interested in cold stunning events.'"
+    },
+    {
+      "id": "c13",
+      "story": "cold-stunning-model",
+      "text": "The workshop page describes the model as predicting cold stunning events that leave sea turtles and fish lethargic along the Texas coast.",
+      "quote": "for predicting cold-stunning events that render sea turtles and fishes lethargic along the Texas coast.",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "The sentence opens 'The focus: a newly operational AI model' and says it is 'now equipped with full uncertainty quantification'."
+    },
+    {
+      "id": "c14",
+      "story": "cold-stunning-model",
+      "text": "The workshop page says rescue operations can involve thousands of animals in a single event.",
+      "quote": "accurate forecasts are central to preparation and rescue operations that can involve thousands of animals in a single event.",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "No exact rescue count is given on the page."
+    },
+    {
+      "id": "c15",
+      "story": "cold-stunning-model",
+      "text": "The workshop page reports that coordinated rescue, rehabilitation and release now save most stranded animals.",
+      "quote": "coordinated rescue, rehabilitation, and release into warmer Gulf waters now save the majority of stranded animals.",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "Attributed on the page to Dr. Shaver. The sentence opens 'Dr. Shaver described how outcomes have improved: whereas early responses recovered few live turtles,'."
+    },
+    {
+      "id": "c16",
+      "story": "cold-stunning-model",
+      "text": "The collaborative that the forecasts serve has been active since 2009, the workshop page says.",
+      "quote": "The collaborative that became the TCRC, active since 2009, coordinates state agencies",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "The sentence names Texas Parks and Wildlife, the Gulf Intracoastal Canal Association and the Coastal Conservation Association."
+    },
+    {
+      "id": "c17",
+      "story": "cold-stunning-model",
+      "text": "The workshop page says members can request a voluntary interruption of navigation and dredging in the Laguna Madre.",
+      "quote": "requesting for voluntary interruption of navigation and dredging in the Laguna Madre.",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high"
+    },
+    {
+      "id": "c18",
+      "story": "cold-stunning-model",
+      "text": "The model grew from a collaboration with the University of Oklahoma, NCAR, The Weather Company and other partners.",
+      "quote": "with the University of Oklahoma, NCAR, The Weather Company, and other partners that combines",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "Continues 'epistemic and aleatoric uncertainty into a single operational forecast.'"
+    },
+    {
+      "id": "c19",
+      "story": "cold-stunning-model",
+      "text": "An undergraduate researcher previewed a new model for Espiritu Santo Bay that extends the cold stunning forecasts.",
+      "quote": "a new model predicting water temperatures in Espiritu Santo Bay, extending cold-stunning forecasts",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "The page names Ayesha Khan and says the model arrives in time for the coming winter season."
+    },
+    {
+      "id": "c20",
+      "story": "cold-stunning-model",
+      "text": "Workshop members reported strong trust in the predictions.",
+      "quote": "Members reported strong trust in the predictions and a deep mutual understanding across groups",
+      "url": "https://www.coastaldynamicslab.org/tcrc",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "From the description of Dr. Miranda White's interview study. The page adds 'Interviewees also expressed a desire for uncertainty information alongside the existing water-temperature forecasts.'"
+    },
+    {
+      "id": "c21",
+      "story": "cold-stunning-model",
+      "text": "The Conrad Blucher Institute says the cold stunning prediction models were deployed operationally and are ready for the 2026-2027 cold season.",
+      "quote": "were deployed operationally and are ready for the 2026-2027 cold season.",
+      "url": "https://www.conradblucherinstitute.org/news/cbi-ai2es-legacy",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-11-23",
+      "note": "Institute news post dated 'November 23, 2026'. The sentence opens 'Thanks to the work of another group of CBI AI2ES students, the cold stunning prediction models'. The claim text keeps the source's hyphenated season so the numeral form matches. Reword as 2026 to 2027 only if the numeral gate allows."
+    },
+    {
+      "id": "c22",
+      "story": "cold-stunning-model",
+      "text": "The institute says its researchers advanced AI models to help address cold stunning events that threaten sea turtles and fish.",
+      "quote": "To help address cold-stunning events that threaten sea turtles and fish, researchers advanced AI models",
+      "url": "https://www.conradblucherinstitute.org/news/cbi-ai2es-legacy",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-11-23",
+      "note": "Continues 'that predict dangerous water-temperature conditions while developing estimates of forecasts uncertainty.'"
+    },
+    {
+      "id": "c23",
+      "story": "cold-stunning-model",
+      "text": "The institute describes the AI2ES research institute as a $20 million national initiative led by the University of Oklahoma.",
+      "quote": "a $20 million national initiative led by the University of Oklahoma",
+      "url": "https://www.conradblucherinstitute.org/news/cbi-ai2es-legacy",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-11-23",
+      "note": "The post says the institute 'recently concluded its participation' in AI2ES."
+    },
+    {
+      "id": "c24",
+      "story": "cold-stunning-model",
+      "text": "A report by Tissot and colleagues set out to predict cold water events, defined as water temperatures at or below 45F.",
+      "quote": "events resulting in water temperatures at or below 45F",
+      "url": "https://static1.squarespace.com/static/60ee26930d31b147a7fce6bc/t/61157e539721ec5c0c1c22a6/1749045450812/Laguna-Madre-Temp-Monitoring-Executive-Summary.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2007-11-09",
+      "note": "Executive summary dated 'November 9, 2007' by Philippe E. Tissot, Robyn Ball and John S. Adams, Texas A&M University-Corpus Christi. Read directly from the PDF text. Linked from the lab page at https://www.coastaldynamicslab.org/s/Laguna-Madre-Temp-Monitoring-Executive-Summary.pdf. The year 2007 in the claim text is on the title block, not inside this quote."
+    },
+    {
+      "id": "c25",
+      "story": "cold-stunning-model",
+      "text": "The original model produced forecasts 3, 12, 24 and 48 hours ahead.",
+      "quote": "A short term model was designed for 3 and 12 hour forecasts and a longer term model was constructed for 24 and 48 hour forecasts.",
+      "url": "https://static1.squarespace.com/static/60ee26930d31b147a7fce6bc/t/61157e539721ec5c0c1c22a6/1749045450812/Laguna-Madre-Temp-Monitoring-Executive-Summary.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2007-11-09",
+      "note": "This is the first model as documented at the time of the report. No reachable page states the lead time of the new version. The quote spans a line break in the PDF."
+    },
+    {
+      "id": "c26",
+      "story": "cold-stunning-model",
+      "text": "The original water temperature model was an artificial neural network.",
+      "quote": "The water temperature predictive model was designed and implemented using Artificial Neural Network (ANN) methodology.",
+      "url": "https://static1.squarespace.com/static/60ee26930d31b147a7fce6bc/t/61157e539721ec5c0c1c22a6/1749045450812/Laguna-Madre-Temp-Monitoring-Executive-Summary.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2007-11-09"
+    },
+    {
+      "id": "c27",
+      "story": "cold-stunning-model",
+      "text": "The report recorded a January 2007 event in which water fell from 22.5°C to 4.6°C in 60 hours.",
+      "quote": "2007 event with water temperatures decreasing from 22.5°C down to 4.6°C in 60 hours.",
+      "url": "https://static1.squarespace.com/static/60ee26930d31b147a7fce6bc/t/61157e539721ec5c0c1c22a6/1749045450812/Laguna-Madre-Temp-Monitoring-Executive-Summary.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2007-11-09",
+      "note": "The word January sits on the line above in the PDF, 'including a January' then a line break."
+    },
+    {
+      "id": "c28",
+      "story": "cold-stunning-model",
+      "text": "The report found air temperature is by far the main driver of water temperature in the Laguna Madre away from ship channels.",
+      "quote": "air temperature is by far the main forcing for water",
+      "url": "https://static1.squarespace.com/static/60ee26930d31b147a7fce6bc/t/61157e539721ec5c0c1c22a6/1749045450812/Laguna-Madre-Temp-Monitoring-Executive-Summary.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2007-11-09",
+      "note": "Continues on the next PDF line 'temperatures in the Laguna Madre away from ship channels.'"
+    },
+    {
+      "id": "c29",
+      "story": "cold-stunning-model",
+      "text": "The report put the chance that a real cold water event had been predicted at 70% to 80%.",
+      "quote": "there is a 70% to 80% chance that the",
+      "url": "https://static1.squarespace.com/static/60ee26930d31b147a7fce6bc/t/61157e539721ec5c0c1c22a6/1749045450812/Laguna-Madre-Temp-Monitoring-Executive-Summary.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2007-11-09",
+      "note": "Full sentence across PDF lines reads 'if a cold water event takes place there is a 70% to 80% chance that the event was indeed predicted.' This is the 2007 model's own evaluation and says nothing about the new version."
+    },
+    {
+      "id": "c30",
+      "story": "cold-stunning-model",
+      "text": "The report said that when the model predicts no cold event, the chance of one happening is virtually nil.",
+      "quote": "the model, the chances of such event taking place are virtually nil.",
+      "url": "https://static1.squarespace.com/static/60ee26930d31b147a7fce6bc/t/61157e539721ec5c0c1c22a6/1749045450812/Laguna-Madre-Temp-Monitoring-Executive-Summary.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2007-11-09",
+      "note": "The sentence opens 'Based on the available data if a cold event is not predicted by'. A 2007 finding on limited data."
+    },
+    {
+      "id": "c31",
+      "story": "cold-stunning-model",
+      "text": "A PLOS One study counted 8,107 stranded green turtles in Texas, of which 4,529 (55.9%) were victims of hypothermic stunning.",
+      "quote": "of the 8,107 green turtles found stranded, 4,529 (55.9%) were victims of hypothermic stunning.",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173920",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2017-03-17",
+      "note": "Peer reviewed paper, 'Hypothermic stunning of green sea turtles in a western Gulf of Mexico foraging habitat', Shaver, Tissot and others, 'Published: March 17, 2017'. The count covers 'from 1980 through 2015'. Not a government document. Relabel if the gate needs a stricter type. The year 2017 in the claim text is from the page's date line, not this quote."
+    },
+    {
+      "id": "c32",
+      "story": "cold-stunning-model",
+      "text": "The study found 63.9% of the 4,529 stunned turtles alive and said 92.0% of those survived rehabilitation.",
+      "quote": "Overall, 63.9% of 4,529 hypothermic stunned turtles were found alive, and 92.0% of those survived rehabilitation",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173920",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2017-03-17",
+      "note": "Continues 'and were released.'"
+    },
+    {
+      "id": "c33",
+      "story": "cold-stunning-model",
+      "text": "The study found a threshold mean water temperature of 8.0°C predicted large stunning events in the Laguna Madre.",
+      "quote": "a threshold mean water temperature of 8.0°C predicted large turtle",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173920",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2017-03-17",
+      "note": "Continues 'hypothermic stunning events.' This is the 2017 study's threshold. No reachable page says the 2026 model uses the same figure."
+    },
+    {
+      "id": "c34",
+      "story": "cold-stunning-model",
+      "text": "The study found stunning occurred statewide and was most prevalent in South Texas, particularly the Laguna Madre.",
+      "quote": "Hypothermic stunning occurred state-wide, but was most prevalent in South Texas, particularly the Laguna Madre.",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173920",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2017-03-17"
+    },
+    {
+      "id": "c35",
+      "story": "cold-stunning-model",
+      "text": "The study classed a large stunning event as one with more than 450 turtles documented.",
+      "quote": "Large hypothermic stunning events (with more than 450 turtles documented) occurred during the winters of",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0173920",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2017-03-17",
+      "note": "The list of winters that follows uses dashes in the source and is left out of the quote."
+    },
+    {
+      "id": "c36",
+      "story": "cold-stunning-model",
+      "text": "The institute's earlier prediction page says a cold front can lower air temperature over the Laguna Madre by more than 10°C in less than 24 hours.",
+      "quote": "the passage of cold fronts can lower air temperature by more than 10°C in less than 24 hours.",
+      "url": "https://cbigrid.tamucc.edu/tpw/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "note": "Page title 'Laguna Madre Water Temperature Prediction System for Mitigation of Cold-Water Events'. The lab calls this the historical model page. The same page calls the Laguna Madre 'the longest hypersaline lagoon in the United States'."
+    },
+    {
+      "id": "c37",
+      "story": "parkland-ai-pause",
+      "text": "STAT reports that Parkland Health temporarily suspended a predictive tool, consulted the developer and fixed it before switching it back on.",
+      "quote": "Parkland temporarily suspended the tool, consulted with the developer, and made a fix before turning the tool back on.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14",
+      "note": "STAT, Katie Palmer, 'Dec. 14, 2026'. The article names neither the tool nor the vendor and gives no date for the pause."
+    },
+    {
+      "id": "c38",
+      "story": "parkland-ai-pause",
+      "text": "The trigger was a model update after which the output of one of Parkland's predictive algorithms shifted.",
+      "quote": "After a model update, the output of one of their predictive algorithms shifted.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14",
+      "note": "The sentence opens 'Soon, they found an anomaly:'."
+    },
+    {
+      "id": "c39",
+      "story": "parkland-ai-pause",
+      "text": "Parkland began tracking its generative AI about two years before the article.",
+      "quote": "About two years ago, Parkland Health started tracking the pulse of generative AI.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "c40",
+      "story": "parkland-ai-pause",
+      "text": "Chief health officer Brett Moran said monitoring showed a tool had been accessed on a patient younger than the age it was validated for.",
+      "quote": "Because we were monitoring, we saw that it had been accessed on a patient that was younger than the [validated] age.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14",
+      "note": "The bracket is STAT's. Title confirmed by 'said Brett Moran, chief health officer at Parkland.'"
+    },
+    {
+      "id": "c41",
+      "story": "parkland-ai-pause",
+      "text": "Moran said Parkland quickly stopped using the tool on pediatric patients.",
+      "quote": "That prompted us, and we quickly went back and stopped using it on pediatric populations.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "c42",
+      "story": "parkland-ai-pause",
+      "text": "Moran said Parkland revalidated the tool and found it did work for pediatric patients.",
+      "quote": "We went and revalidated it, and, fortunately, it did work for that population.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14",
+      "note": "Followed by 'And then we reeducated everybody.'"
+    },
+    {
+      "id": "c43",
+      "story": "parkland-ai-pause",
+      "text": "Moran said Parkland's oversight includes an inventory of all AI models and monitoring across each model's life cycle.",
+      "quote": "That includes getting an inventory of all AI models and doing life cycle monitoring and management,",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "c44",
+      "story": "parkland-ai-pause",
+      "text": "Parkland built a generative AI that reads radiology notes for findings that need follow up.",
+      "quote": "we have developed a generative AI that reads those notes.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-14",
+      "note": "The sentence opens 'And so, with [the innovation center],'. That the notes are radiology notes comes from surrounding text returned as summary, not from this sentence."
+    },
+    {
+      "id": "c45",
+      "story": "parkland-ai-pause",
+      "text": "Moran said a public safety net hospital has to measure 10 times and cut once.",
+      "quote": "My guess is that because we are a public safety net, we have to measure 10 times and cut once.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14"
+    },
+    {
+      "id": "c46",
+      "story": "parkland-ai-pause",
+      "text": "STAT describes Parkland as a large public safety net health system in Dallas that was testing clinical tools.",
+      "quote": "The large public safety-net health system in Dallas was beginning to test clinical tools",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14",
+      "note": "The article names the city of Dallas and no county."
+    },
+    {
+      "id": "c47",
+      "story": "dallas-police-ai",
+      "text": "The Dallas Morning News reports that Dallas police sent drones to 911 calls and used artificial intelligence to help officers write police reports.",
+      "quote": "dispatching drones to 911 calls and using artificial intelligence to help officers write police reports",
+      "url": "https://www.yahoo.com/news/us/articles/five-big-issues-defined-dallas-120000596.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Yahoo syndication of the Dallas Morning News, Chase Rogers, 'Updated Tue, December 22, 2026 at 12:00 PM UTC'. The sentence opens 'Dallas police increasingly turned to technology in their efforts to shorten response times,' and ends 'and translate conversations through their body cameras.'"
+    },
+    {
+      "id": "c48",
+      "story": "dallas-police-ai",
+      "text": "Through Dec. 13 officers averaged eight minutes and 36 seconds to reach the most urgent calls.",
+      "quote": "Through Dec. 13, officers took an average of eight minutes and 36 seconds to reach the most urgent calls,",
+      "url": "https://www.yahoo.com/news/us/articles/five-big-issues-defined-dallas-120000596.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Claim text keeps the source's date form so the numeral matches. Rewrite as December 13th in copy."
+    },
+    {
+      "id": "c49",
+      "story": "dallas-police-ai",
+      "text": "That was down from nearly 11 minutes in the same period a year earlier.",
+      "quote": "down from nearly 11 minutes during the same period last year.",
+      "url": "https://www.yahoo.com/news/us/articles/five-big-issues-defined-dallas-120000596.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c50",
+      "story": "dallas-police-ai",
+      "text": "The department's target for the most urgent calls is eight minutes.",
+      "quote": "The goal is eight minutes.",
+      "url": "https://www.yahoo.com/news/us/articles/five-big-issues-defined-dallas-120000596.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c51",
+      "story": "dallas-police-ai",
+      "text": "Response times improved across all four priority levels and the department still missed its goals.",
+      "quote": "Average response times improved across all four priority levels this year, but the department still missed its goals.",
+      "url": "https://www.yahoo.com/news/us/articles/five-big-issues-defined-dallas-120000596.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c52",
+      "story": "dallas-police-ai",
+      "text": "The credit for shorter response times comes from the police themselves.",
+      "quote": "Police have credited their growing use of technology with helping shorten response times.",
+      "url": "https://www.yahoo.com/news/us/articles/five-big-issues-defined-dallas-120000596.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c53",
+      "story": "dallas-police-ai",
+      "text": "Dallas police are reviewing how they classify calls, with changes due in January.",
+      "quote": "Police are reviewing how they classify calls, with changes set to take effect in January.",
+      "url": "https://www.yahoo.com/news/us/articles/five-big-issues-defined-dallas-120000596.html",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c54",
+      "story": "ercot-batch-zero-audit",
+      "text": "ERCOT's audit report says 362 large loads were conditionally classified in the Batch Zero process.",
+      "quote": "A total of 362 Large Loads were conditionally classified in the Batch Zero Process",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-10",
+      "note": "Report cover reads 'Batch Zero Eligibility Verification and Audit Report' and 'December 10, 2026'. Pages 1 to 5 of the body were read from the PDF. The report names no Texas county for its findings. A footnote cites a company called Medina County Power NR I, LLC in Docket No. 60356."
+    },
+    {
+      "id": "c55",
+      "story": "ercot-batch-zero-audit",
+      "text": "Table 1 of the report totals 344 qualified loads at 180,072 MW and 18 disqualified at 11,237 MW.",
+      "quote": "Total 344 180,072 18 11,237",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-10",
+      "note": "The quote is the Total row of 'TABLE 1. SUMMARY OF BATCH ZERO VERIFICATION RESULTS AS OF DECEMBER 10, 2026' on page 4, read as table cells under the headers Qualified, Qualified MW, Disqualified, Disqualified MW. It is a row, not a sentence, and the spacing in the PDF text layer may differ."
+    },
+    {
+      "id": "c56",
+      "story": "ercot-batch-zero-audit",
+      "text": "The audit did not cover the 110 Batch Zero large loads that had already been energized.",
+      "quote": "the Batch Zero Verification was not applied to the 110 Batch Zero Large Loads that achieved Initial Energization",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-10",
+      "note": "The quote spans line breaks on page 3."
+    },
+    {
+      "id": "c57",
+      "story": "ercot-batch-zero-audit",
+      "text": "The report defines large loads as projects of 75 megawatts or more.",
+      "quote": "Large Loads (projects of 75 megawatts (MW) or more)",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "c58",
+      "story": "ercot-batch-zero-audit",
+      "text": "ERCOT says its findings were reached in consultation with Public Utility Commission staff.",
+      "quote": "were reached in consultation with Commission Staff.",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-10",
+      "note": "Split across two PDF lines after 'in'. The report adds 'Note, the findings in this report could change for various reasons separate from this Batch Zero Verification effort.'"
+    },
+    {
+      "id": "c59",
+      "story": "ercot-batch-zero-audit",
+      "text": "The Texas Tribune reports the audit disqualified 18 of 362 projects.",
+      "quote": "ERCOT released its audit results on Dec. 10, disqualifying 18 of 362 projects from the first grouping.",
+      "url": "https://www.texastribune.org/2026/12/23/how-many-data-centers-are-coming-to-texas/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-23"
+    },
+    {
+      "id": "c60",
+      "story": "ercot-batch-zero-audit",
+      "text": "The Tribune reports that the study timeline puts ERCOT six months behind an earlier schedule.",
+      "quote": "That puts ERCOT six months behind a previous schedule set by Gov. Greg Abbott before he paused the process last summer.",
+      "url": "https://www.texastribune.org/2026/12/23/how-many-data-centers-are-coming-to-texas/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-23",
+      "note": "The October target is in a sentence returned in three pieces, 'that they now aim to know by October how much power a first batch of data centers'."
+    },
+    {
+      "id": "c61",
+      "story": "ercot-batch-zero-audit",
+      "text": "ERCOT's market notice says it paused approvals to energize data centers that are large loads.",
+      "quote": "ERCOT paused approvals to energize for data centers that are Large Loads",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-18",
+      "note": "Notice header reads 'NOTICE DATE: December 18, 2026'. The sentence ends 'following Governor Greg Abbott's August 3, 2026 letter.'"
+    },
+    {
+      "id": "c62",
+      "story": "ercot-batch-zero-audit",
+      "text": "The notice says ERCOT will now resume processing requests for approval to energize a large load.",
+      "quote": "ERCOT will now resume processing requests for approval to energize a Large Load",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-18",
+      "note": "Conditions follow in the same sentence, including 'and has passed the Batch Zero eligibility verification.'"
+    },
+    {
+      "id": "c63",
+      "story": "ercot-batch-zero-audit",
+      "text": "Adjustments to Batch Zero projects are due on January 29th, 2027.",
+      "quote": "Central Prevailing Time (CPT) on January 29, 2027.",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-18",
+      "note": "The preceding piece ends 'by 5:00 p.m.'"
+    },
+    {
+      "id": "c64",
+      "story": "ercot-batch-zero-audit",
+      "text": "ERCOT says it won't take adjustments after that deadline or move it.",
+      "quote": "ERCOT will not accept adjustments after the deadline and will not extend it.",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-18"
+    },
+    {
+      "id": "c65",
+      "story": "puc-large-load-transmission",
+      "text": "Utility Dive reports the Public Utility Commission of Texas approved a rule making large loads pay transmission charges on at least 85% of contracted peak demand.",
+      "quote": "requiring large loads to pay transmission charges on at least 85% of their contracted peak demand",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-21",
+      "note": "Utility Dive, Diana DiGangi, 'Published Dec. 21, 2026'. The sentence opens 'The Public Utility Commission of Texas voted Thursday to approve a new rule' and ends 'for a minimum of 15 years.' NO PRIMARY OFFICIAL SOURCE was reached for this story."
+    },
+    {
+      "id": "c66",
+      "story": "puc-large-load-transmission",
+      "text": "The commission met on Dec. 17, 2026 to take up large load minimum billing demand, per the article's photo caption.",
+      "quote": "The Public Utility Commission of Texas met Dec. 17, 2026,",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-21",
+      "note": "Claim text keeps the source's date form. Rewrite as December 17th in copy. The body says only 'voted Thursday'."
+    },
+    {
+      "id": "c67",
+      "story": "puc-large-load-transmission",
+      "text": "The floor is the highest of three measures, one being 85% of contracted peak demand.",
+      "quote": "85% of contracted peak demand, the customer",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-21",
+      "note": "Preceded by 'The large load minimum billing demand will be based on whichever is highest:'. The quote stops before an apostrophe whose form could not be confirmed. The other two measures are the non-coincident peak demand and the 12CP demand."
+    },
+    {
+      "id": "c68",
+      "story": "puc-large-load-transmission",
+      "text": "The commission also moved transmission cost assignment from 4 coincident peaks to 12 coincident peaks.",
+      "quote": "for assigning transmission costs from 4 coincident peaks to 12 coincident peaks.",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "c69",
+      "story": "puc-large-load-transmission",
+      "text": "Chairman Thomas Gleeson called 85% a sensible first attempt.",
+      "quote": "As a first attempt, 85% makes a lot of sense.",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-21",
+      "note": "Attribution to Gleeson is by the article's 'he added' after naming him."
+    },
+    {
+      "id": "c70",
+      "story": "puc-large-load-transmission",
+      "text": "NBC 5 reports the rule requires data centers to pay for at least 85% of the power they sign up for over 15 years.",
+      "quote": "It also adopted a rule requiring data centers to pay for at least 85% of the power they sign up to use over 15 years,",
+      "url": "https://www.nbcdfw.com/investigations/texas-puc-approves-plan-to-shift-more-power-grid-costs-to-data-centers/4119557/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-17",
+      "note": "NBC 5 Dallas-Fort Worth, 'Published December 17, 2026'."
+    },
+    {
+      "id": "c71",
+      "story": "puc-large-load-transmission",
+      "text": "Utility Dive reports 344 projects remain in Batch Zero after the disqualifications.",
+      "quote": "After the disqualifications, 344 projects remain in Batch Zero.",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "c72",
+      "story": "eastland-openai-abatement",
+      "text": "KTXS reports Eastland County commissioners unanimously approved a tax abatement and reinvestment zone for proposed OpenAI data centers after a public meeting on Dec. 14.",
+      "quote": "Eastland County commissioners unanimously approved a tax abatement and reinvestment zone for proposed OpenAI data centers after public meeting Dec. 14",
+      "url": "https://ktxs.com/news/local/eastland-county-commissioners-approve-openai-data-center-tax-break-after-dec-14-meeting",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-15",
+      "note": "KTXS, Chandler Anderson, 'Tue, December 15, 2026 at 5:14 PM'. Returned in three consecutive pieces and joined. County named by the source is Eastland. NO PRIMARY OFFICIAL SOURCE was reached. The article gives no abatement terms and does not say on which day the vote was taken. Rewrite the date as December 14th in copy."
+    },
+    {
+      "id": "c73",
+      "story": "eastland-openai-abatement",
+      "text": "Residents raised housing, traffic and water line worries, and some asked for a delay.",
+      "quote": "Residents cited worries about housing, traffic congestion and water lines, and some pushed for a delay in the process.",
+      "url": "https://ktxs.com/news/local/eastland-county-commissioners-approve-openai-data-center-tax-break-after-dec-14-meeting",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "c74",
+      "story": "eastland-openai-abatement",
+      "text": "Several residents chose to speak off camera out of fear of backlash.",
+      "quote": "Several residents chose to speak off camera out of fear of facing backlash within their small town.",
+      "url": "https://ktxs.com/news/local/eastland-county-commissioners-approve-openai-data-center-tax-break-after-dec-14-meeting",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-15"
+    },
+    {
+      "id": "c75",
+      "story": "eastland-openai-abatement",
+      "text": "KTXS says it sought County Judge David Hullum's account of the decision and he did not comment.",
+      "quote": "KTXS attempted to speak with County Judge David Hullum about the decision to approve the tax abatement",
+      "url": "https://ktxs.com/news/local/eastland-county-commissioners-approve-openai-data-center-tax-break-after-dec-14-meeting",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-15",
+      "note": "A separate sentence reads 'Hullum did not comment.'"
+    },
+    {
+      "id": "c76",
+      "story": "tesla-tsif-grant",
+      "text": "Fox 4 reports Tesla is getting a $40 million grant from Texas to build a 2-million-square-foot semiconductor facility.",
+      "quote": "Tesla is getting a $40 million grant from Texas to build a 2-million-square-foot semiconductor facility",
+      "url": "https://www.fox4news.com/news/tesla-gets-40m-texas-grant-build-semiconductor-facility",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-18",
+      "note": "Fox 4, Sierra Rains, 'December 18, 2026 6:26 PM CST'. Continues 'at its Gigafactory in Austin.' NO PRIMARY OFFICIAL SOURCE. The Governor's release sits on gov.texas.gov, which disallows this fetcher, so it was not opened. The article does not mention AI."
+    },
+    {
+      "id": "c77",
+      "story": "tesla-tsif-grant",
+      "text": "The project is expected to create 500 new jobs and represents $8 billion in capital investment, per the governor's office as reported by Fox 4.",
+      "quote": "It is expected to create 500 new jobs and represents $8 billion in capital investment,",
+      "url": "https://www.fox4news.com/news/tesla-gets-40m-texas-grant-build-semiconductor-facility",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-18",
+      "note": "An announced figure, not a built one."
+    },
+    {
+      "id": "c78",
+      "story": "tesla-tsif-grant",
+      "text": "The money comes from the Texas Semiconductor Innovation Fund, according to a news release from the governor's office.",
+      "quote": "The grant is from the Texas Semiconductor Innovation Fund, according to a news release from Gov. Greg Abbott",
+      "url": "https://www.fox4news.com/news/tesla-gets-40m-texas-grant-build-semiconductor-facility",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-18"
+    },
+    {
+      "id": "c79",
+      "story": "tesla-tsif-grant",
+      "text": "Fox 4 notes that Travis County and local school districts earlier approved tax rebates for the plant.",
+      "quote": "Travis County and local school districts approved millions of dollars in tax rebates to secure the plant.",
+      "url": "https://www.fox4news.com/news/tesla-gets-40m-texas-grant-build-semiconductor-facility",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-18",
+      "note": "This is the only sentence in either Tesla source that names a county. County named is Travis."
+    },
+    {
+      "id": "c80",
+      "story": "tesla-tsif-grant",
+      "text": "Community Impact reports the grant supports an $8 billion semiconductor research and fabrication learning facility.",
+      "quote": "to support an $8 billion semiconductor research and fabrication learning facility, according to Abbott's office.",
+      "url": "https://communityimpact.com/east-austin/business/tesla-wins-40m-state-grant-for-8b-giga-texas-expansion-in-east-austin/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-21",
+      "note": "Community Impact, Ben Thompson, 'Published December 21, 2026 at 2:41 p.m. CT'. It dates the announcement with 'Gov. Greg Abbott said in a Dec. 18 announcement.' and says Tesla 'fell short of some reporting requirements under a county tax incentive deal.'"
+    },
+    {
+      "id": "c81",
+      "story": "sb-594",
+      "text": "Fox 4 reports that Texas Senate Bill 594 is also known as the AI Accountability Act.",
+      "quote": "Under Texas Senate Bill 594, also known as the AI Accountability Act,",
+      "url": "https://www.fox4news.com/news/texas-bill-would-bar-ai-from-marriage-property-ownership-legal-personhood",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Fox 4, Sierra Rains, 'Published December 22, 2026 6:03 PM CST'. NO PRIMARY OFFICIAL SOURCE. The bill text lives under capitol.texas.gov/tlodocs/, which is off limits, so it was not opened. A filed bill, nothing has passed. Statewide, no county named. Author per the article is 'Republican Sen. Angela Paxton, who authored the bill'."
+    },
+    {
+      "id": "c82",
+      "story": "sb-594",
+      "text": "The bill would bar AI systems from marrying, owning property and holding leadership positions.",
+      "quote": "artificial intelligence systems would be barred from marrying, owning property,",
+      "url": "https://www.fox4news.com/news/texas-bill-would-bar-ai-from-marriage-property-ownership-legal-personhood",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Continues 'holding leadership positions, and other natural rights normally afforded to human beings.'"
+    },
+    {
+      "id": "c83",
+      "story": "sb-594",
+      "text": "The bill would keep human developers and users legally responsible for harm an AI causes.",
+      "quote": "The legislation would also ensure human developers and users remain legally responsible for any harm caused by AI,",
+      "url": "https://www.fox4news.com/news/texas-bill-would-bar-ai-from-marriage-property-ownership-legal-personhood",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c84",
+      "story": "sb-594",
+      "text": "Fox 4 reports the bill leaves the development and training of AI models unregulated.",
+      "quote": "The bill does not regulate how AI models are developed or trained.",
+      "url": "https://www.fox4news.com/news/texas-bill-would-bar-ai-from-marriage-property-ownership-legal-personhood",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c85",
+      "story": "sb-594",
+      "text": "If passed, the bill would take effect on September 1st, 2027.",
+      "quote": "If passed, it would take effect on September 1, 2027.",
+      "url": "https://www.fox4news.com/news/texas-bill-would-bar-ai-from-marriage-property-ownership-legal-personhood",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c86",
+      "story": "uta-sensor-grant",
+      "text": "UT Arlington says Debashri Roy will use a $460,593 grant from the Air Force Office of Scientific Research.",
+      "quote": "will use a $460,593 grant from the Air Force Office of Scientific Research",
+      "url": "https://www.uta.edu/news/news-releases/2026/12/21/air-force-funds-uta-research-into-smarter-sensors",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-21",
+      "note": "University release 'Air Force funds UTA research into smarter sensors', 'Monday, Dec 21, 2026'. Planned work. The release states no grant length. No county named."
+    },
+    {
+      "id": "c87",
+      "story": "uta-sensor-grant",
+      "text": "Roy said the aim is a model that accounts for the noise and uncertainty in an environment.",
+      "quote": "We want to design a model that can consider all the noise and uncertainties in a given environment.",
+      "url": "https://www.uta.edu/news/news-releases/2026/12/21/air-force-funds-uta-research-into-smarter-sensors",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "c88",
+      "story": "ut-robot-viewpoint",
+      "text": "A UT Austin Computer Science article says robots are trained once and then updated only in occasional offline overhauls.",
+      "quote": "Today's robots are trained once, sent out into the world and updated only in occasional offline overhauls.",
+      "url": "https://www.cs.utexas.edu/news/2026/teaching-robots-be-taught",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-11",
+      "note": "'Posted by Karen Davidson on Friday, December 11, 2026'. The article says the Science Robotics Viewpoint was 'co-authored by Yuke Zhu, UTCS associate professor.' A position paper. The journal paper was not opened."
+    },
+    {
+      "id": "c89",
+      "story": "tamu-dreams",
+      "text": "Texas A&M says meeting the targets its DreAMS tool identified could cut predicted cardiovascular risk to less than 20% for more than 60% of high risk patients.",
+      "quote": "of a cardiovascular event to less than 20% for more than 60% of high-risk patients.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "University release dated 'Dec. 22, 2026'. The sentence opens 'In a proof-of-concept case study using data from a clinical trial and a national health survey,' and refers to 'the predicted 10-year risk'. Predicted risk, not outcomes. Not in clinical use. No county named."
+    },
+    {
+      "id": "c90",
+      "story": "tamu-dreams",
+      "text": "The researchers are now building a physician survey before any clinical use.",
+      "quote": "The researchers are now developing a survey to gather feedback from physicians on the usefulness",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c91",
+      "story": "tesla-cybercab-crash",
+      "text": "TechCrunch reports a self driving Tesla Cybercab with no passengers crashed into a barrier.",
+      "quote": "A self-driving Tesla Cybercab traveling without passengers crashed into a barrier on a stretch of road",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-17",
+      "note": "TechCrunch, Kirsten Korosec, 'December 17, 2026'. Location per the article is 'traveling westbound on RM 620 in Round Rock.' The crash date appears as 'the December 15 crash'. No county is named."
+    },
+    {
+      "id": "c92",
+      "story": "tesla-cybercab-crash",
+      "text": "No one was hurt and the crash drew the attention of federal regulators.",
+      "quote": "While no one was hurt in the single-vehicle crash, it has captured the attention of federal regulators.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-17"
+    },
+    {
+      "id": "c93",
+      "story": "tesla-cybercab-crash",
+      "text": "The federal agency has not opened a formal investigation.",
+      "quote": "The agency clarified that it has not opened a formal investigation.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-17"
+    },
+    {
+      "id": "c94",
+      "story": "tesla-cybercab-crash",
+      "text": "Police issued no citations and a Tesla representative was at the scene when officers arrived.",
+      "quote": "A Tesla representative was on-site when officers arrived, and no citations were issued, according to the spokesperson.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-17"
+    },
+    {
+      "id": "c95",
+      "story": "oracle-abilene",
+      "text": "Oracle says it has completed its AI datacenter campus in Abilene.",
+      "quote": "Oracle is also today announcing the completion of its gigawatt-scale AI datacenter campus in Abilene, Texas,",
+      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion",
+      "source_type": "primary_corporate",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-14",
+      "note": "Company release, dateline 'AUSTIN, Texas, Dec. 14, 2026 /PRNewswire/ --'. A corporate claim, not a permit or an energization record. A bullet reads 'Completed gigawatt-scale AI datacenter ahead of schedule in Abilene, Texas'. No county named. No megawatt or GPU figure appears in the release."
+    },
+    {
+      "id": "c96",
+      "story": "samsung-taylor",
+      "text": "The Korea Times reports Samsung plans to dedicate $75 billion to three additional fabs in Taylor.",
+      "quote": "As part of the commitment, Samsung plans to dedicate $75 billion to three additional fabs in Taylor.",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-17",
+      "note": "'Published Dec 17, 2026 8:22 am KST'. A company plan reported by a newspaper. Samsung's own release was not found. No county named."
+    },
+    {
+      "id": "c97",
+      "story": "samsung-taylor",
+      "text": "The paper reports an additional $96 billion investment in Texas.",
+      "quote": "Samsung Electronics announced Thursday an additional $96 billion investment in Texas,",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-17",
+      "note": "The sentence continues 'bringing its planned total there to $133 billion and adding three semiconductor fabs in Taylor.' The scout's wording for that second half did not match. 'Thursday' in Korea time against a December 17th timestamp is not reconciled."
+    },
+    {
+      "id": "c98",
+      "story": "samsung-taylor",
+      "text": "The second Taylor fab is under construction with production targeted for 2030.",
+      "quote": "The second fab is under construction, with production targeted to begin in 2030.",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil",
+      "source_type": "secondary_reported",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-17",
+      "note": "The companion sentence on the first fab reads 'in Taylor is now in operation, with mass production targeted for 2027.'"
+    },
+    {
+      "id": "c99",
+      "story": "tamu-dreams",
+      "text": "The university's article opens with a patient in his early 50s walking into a doctor's office.",
+      "quote": "A patient in his early 50s walks into his",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "An illustrative example in the article, not a real case. The quote stops before an apostrophe in the next word. The sentence goes on 'with elevated blood pressure and cholesterol,'."
+    },
+    {
+      "id": "c100",
+      "story": "tamu-dreams",
+      "text": "In the example the patient's blood pressure and cholesterol put him at high risk of a heart attack or stroke.",
+      "quote": "putting him at high risk of a heart attack or stroke.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c101",
+      "story": "tamu-dreams",
+      "text": "His doctor could search patient records for people with similar medical histories and a lower predicted risk of cardiovascular disease.",
+      "quote": "of patient records for people with similar medical histories but a lower predicted risk of cardiovascular disease.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The sentence says 'his doctor could search thousands' of records. A description of what the tool could do, not of use in a clinic."
+    },
+    {
+      "id": "c102",
+      "story": "tamu-dreams",
+      "text": "Clinical role models are patients who share similar medical histories, health characteristics and lifestyle factors with a high risk patient.",
+      "quote": "These role models are patients who share similar medical histories, health characteristics and lifestyle factors",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c103",
+      "story": "tamu-dreams",
+      "text": "Those role models have a lower predicted risk of adverse health outcomes than the patient they are matched to.",
+      "quote": "with a high-risk patient but have a lower predicted risk of adverse health outcomes.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c104",
+      "story": "tamu-dreams",
+      "text": "The tool is called DreAMS, short for Data-driven Augmentation of Treatment Planning via Clinical Role Model Generation and Selection.",
+      "quote": "The AI tool, known as DreAMS (Data-driven Augmentation of Treatment Planning via Clinical Role Model Generation",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The bracket closes with 'and Selection),'."
+    },
+    {
+      "id": "c105",
+      "story": "tamu-dreams",
+      "text": "DreAMS combines machine learning and mathematical optimization to search existing patient data.",
+      "quote": "combines machine learning and mathematical optimization to search existing patient data.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The claim restates the source in the record's voice and differs from the quote only by naming the tool."
+    },
+    {
+      "id": "c106",
+      "story": "tamu-dreams",
+      "text": "When it picks role models the tool weighs whether certain treatments would be unsuitable for the patient.",
+      "quote": "as well as whether certain treatments would be unsuitable for that patient.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The sentence opens 'In selecting clinical role models, the tool considers how much a patient' and covers how far health measurements would need to change to reach the suggested targets."
+    },
+    {
+      "id": "c107",
+      "story": "tamu-dreams",
+      "text": "The university says the tool also addresses a limitation of existing approaches to personalized treatment planning, which is uncertainty in the risk models.",
+      "quote": "The tool also addresses a limitation of existing approaches to personalized treatment planning:",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The sentence finishes 'uncertainty in the models used to predict a patient' and then the patient's risk of developing disease."
+    },
+    {
+      "id": "c108",
+      "story": "tamu-dreams",
+      "text": "Patients who are less well represented in a database may have fewer suitable matches.",
+      "quote": "may have fewer suitable matches, underscoring the importance of using diverse patient data.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Attributed to Keyvanshokooh. The first half of the sentence prints an odd dash, 'less well– represented in a database', and is left out of the quote. This is the story's stated limit."
+    },
+    {
+      "id": "c109",
+      "story": "tamu-dreams",
+      "text": "The test case was atherosclerotic cardiovascular disease, which is tied to the buildup of plaque in the arteries.",
+      "quote": "focused on atherosclerotic cardiovascular disease, which is associated with the buildup of plaque in the arteries",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Ends 'and can lead to heart attacks and strokes.'"
+    },
+    {
+      "id": "c110",
+      "story": "tamu-dreams",
+      "text": "The result comes from a proof of concept case study that used data from a clinical trial and a national health survey.",
+      "quote": "In a proof-of-concept case study using data from a clinical trial and a national health survey,",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "No patient was treated with the tool. The figure in c89 is a predicted risk."
+    },
+    {
+      "id": "c111",
+      "story": "tamu-dreams",
+      "text": "The university says the result is an improvement of at least 20% over alternative approaches.",
+      "quote": "This represents an improvement of at least 20% over alternative approaches.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The university's own comparison. The alternatives are not named on the page."
+    },
+    {
+      "id": "c112",
+      "story": "tamu-dreams",
+      "text": "Physicians can customize how the role models are selected and how many are shown.",
+      "quote": "Keyvanshokooh said physicians can customize how the clinical role models are selected and how many are presented.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c113",
+      "story": "tamu-dreams",
+      "text": "In a separate study the team built a large language model that can generate synthetic clinical role models.",
+      "quote": "In a separate study, the team developed a large language model capable of generating synthetic clinical role models",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Ends 'while accounting for patient privacy constraints.' The page links the separate study at papers.ssrn.com, which was not opened."
+    },
+    {
+      "id": "c114",
+      "story": "tamu-dreams",
+      "text": "DreAMS is not yet connected to patient records, a step the university lists as still ahead.",
+      "quote": "That process will also involve connecting DreAMS to patient records,",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The middle of the sentence reads 'developing a way for physicians to easily review its suggestions during appointments'."
+    },
+    {
+      "id": "c115",
+      "story": "tamu-dreams",
+      "text": "The team still has to evaluate the tool's effect on treatment decisions and patient health over time.",
+      "quote": "and evaluating its impact on treatment decisions and patient health over time.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c116",
+      "story": "tamu-dreams",
+      "text": "The study belongs to a larger research project funded by the National Institutes of Health.",
+      "quote": "The study is part of a larger research project funded by the National Institutes of Health",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The quote stops before an apostrophe. The sentence names the AIM-AHEAD program. The page's funders list reads 'National Institutes of Health (NIH) AIM-AHEAD Program Agreement No. 1OT2OD032581'."
+    },
+    {
+      "id": "c117",
+      "story": "tamu-dreams",
+      "text": "That larger project develops AI algorithms to generate clinical role models for patients with Type 2 diabetes and hypertension.",
+      "quote": "focused on developing AI algorithms to generate clinical role models for patients with Type 2 diabetes and hypertension.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c118",
+      "story": "tamu-dreams",
+      "text": "Keyvanshokooh wrote the study with Dr. Che-Yi Liao of the Georgia Institute of Technology.",
+      "quote": "Keyvanshokooh co-authored the study with Dr. Che-Yi Liao of the Georgia Institute of Technology,",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c119",
+      "story": "tamu-dreams",
+      "text": "A second co-author is Dr. Francisco Pasquel of Emory University School of Medicine.",
+      "quote": "Dr. Francisco Pasquel of Emory University School of Medicine and",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c120",
+      "story": "tamu-dreams",
+      "text": "A third co-author is Dr. Gian-Gabriel P. Garcia of the University of Washington.",
+      "quote": "Dr. Gian-Gabriel P. Garcia of the University of Washington.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The claim adds only the count word. The name is hyphenated in the source."
+    },
+    {
+      "id": "c121",
+      "story": "tamu-dreams",
+      "text": "The study ran in the journal Production and Operations Management.",
+      "quote": "In a study published in Production and Operations Management, the researchers introduce a novel approach",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "c122",
+      "story": "tamu-dreams",
+      "text": "The university's citation line dates the paper July 9th, 2026.",
+      "quote": "DOI: 10.1177/10591478261470667, July 9, 2026",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The paper predates the university article by months. Crossref gives the same date, 2026-07-09, as published online."
+    },
+    {
+      "id": "c123",
+      "story": "tamu-dreams",
+      "text": "The tool was developed by Dr. Esmaeil Keyvanshokooh, an associate professor at Texas A&M.",
+      "quote": "a new AI tool developed by Dr. Esmaeil Keyvanshokooh, an associate professor in the",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "The sentence continues 'Department of Information and Operations Management at Texas A&M University' and names Mays Business School, then 'and his colleagues.' No county is named on the page."
+    },
+    {
+      "id": "c124",
+      "story": "tamu-dreams",
+      "text": "Keyvanshokooh said the hard part is finding examples that fit the patient in front of the doctor.",
+      "quote": "The challenge is finding examples that fit the person sitting in front of the doctor.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-22",
+      "note": "Part of a longer direct quotation tagged 'Keyvanshokooh said'."
+    },
+    {
+      "id": "c125",
+      "story": "tamu-dreams",
+      "text": "He said two patients can share a condition and still differ in history, treatment needs and health goals.",
+      "quote": "Two patients may have the same condition but different medical histories, different treatment needs and different health goals.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-22",
+      "note": "Same quotation as c124."
+    },
+    {
+      "id": "c126",
+      "story": "tamu-dreams",
+      "text": "He said the aim is for doctors and patients to choose practical health goals together.",
+      "quote": "Ultimately, we want this AI tool to help doctors and patients choose practical health goals together,",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "published": "2026-12-22",
+      "note": "The quotation continues 'informed by real patient examples and guided by the doctor' and then the doctor's clinical judgment."
+    },
+    {
+      "id": "c127",
+      "story": "tamu-dreams",
+      "text": "The article's summary line says the tool is meant to help physicians find achievable treatment goals for high risk patients.",
+      "quote": "to help physicians identify achievable treatment goals for high-risk patients.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Subheadline. Byline reads 'Dec. 22, 2026 By Caitlin Clark, Texas A&M University Division of Marketing and Communications'."
+    },
+    {
+      "id": "c128",
+      "story": "tamu-dreams",
+      "text": "Crossref lists the paper under the title Augmenting individualized treatment planning via data-driven clinical role model selection, in Production and Operations Management.",
+      "quote": "Augmenting individualized treatment planning via data-driven clinical role model selection",
+      "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+      "source_type": "data",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-07-09",
+      "note": "Crossref record for DOI 10.1177/10591478261470667. Publisher SAGE Publications, type journal-article, published online 2026-07-09. Authors in the record are Che-Yi Liao (Georgia Tech), Esmaeil Keyvanshokooh (Texas A&M University), Francisco Pasquel (Emory University School of Medicine) and Gian-Gabriel P Garcia (University of Washington). The journal's own page was not opened."
+    },
+    {
+      "id": "c129",
+      "story": "tamu-dreams",
+      "text": "The paper's abstract says DreAMS selects role models whose predicted risk falls within acceptable levels in over 60% of high risk patients.",
+      "quote": "selecting role models whose predicted ASCVD risk falls within acceptable levels in over 60%",
+      "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+      "source_type": "data",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-07-09",
+      "note": "Abstract field of the Crossref record. Continues 'of high-risk patients and outperforming benchmarks by over 20%.' The abstract says 'over 60%' where the university says 'more than 60%'."
+    },
+    {
+      "id": "c130",
+      "story": "tamu-dreams",
+      "text": "The abstract says the method outperforms benchmarks by over 20%.",
+      "quote": "of high-risk patients and outperforming benchmarks by over 20%.",
+      "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+      "source_type": "data",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-07-09",
+      "note": "The university writes 'at least 20% over alternative approaches' (c111). The two wordings differ, so cite one or the other, never a blend."
+    },
+    {
+      "id": "c131",
+      "story": "tamu-dreams",
+      "text": "The abstract describes a case study on multiple datasets of patients at risk for atherosclerotic cardiovascular disease.",
+      "quote": "We present a case study using multiple datasets containing patients at risk for atherosclerotic cardiovascular disease",
+      "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+      "source_type": "data",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-07-09"
+    },
+    {
+      "id": "c132",
+      "story": "tamu-dreams",
+      "text": "The abstract says the tool holds up despite frequent updating of the risk scoring tools it relies on.",
+      "quote": "DreAMS effectively augments treatment planning for high-risk patients despite frequent updating of ASCVD risk-scoring",
+      "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+      "source_type": "data",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-07-09",
+      "note": "The authors' own conclusion. The next word in the abstract is 'tools,'."
+    },
+    {
+      "id": "c133",
+      "story": "tamu-dreams",
+      "text": "The AIM-AHEAD program describes itself as building partnerships that empower researchers and communities nationwide to advance responsible AI in healthcare.",
+      "quote": "AIM-AHEAD builds mutually beneficial partnerships that empower researchers and communities nationwide",
+      "url": "https://www.aim-ahead.net/what-is-aim-ahead/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "medium",
+      "note": "Program site of the AIM-AHEAD Coordinating Center. Continues 'to advance responsible AI/ML in healthcare.' The page does not spell out the acronym."
+    },
+    {
+      "id": "c134",
+      "story": "tamu-dreams",
+      "text": "The AIM-AHEAD Coordinating Center states that it is funded by NIH.",
+      "quote": "AIM-AHEAD Coordinating Center is funded by NIH, Agreement No.: 1OT2OD032581",
+      "url": "https://www.aim-ahead.net/what-is-aim-ahead/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "note": "The agreement number matches the one in the university's funders list. Do not print the agreement number as a figure."
+    }
+  ],
+  "rejected": [
+    {
+      "finding": "KRIS 6 cold stunning story dated 2026-12-22",
+      "reason": "The KRIS page prints no date. The Posted label is empty and no metadata date was returned. The scout's date was a guess from a search snippet and stays unconfirmed. Claims c1 to c4 stand without a story date."
+    },
+    {
+      "finding": "Conrad Blucher Institute has used AI since 1999",
+      "reason": "KRIS prints 'has been using AI since 1999 to help save cold-stunned sea turtles' and also quotes Tissot saying 2009. The lab's own pages say 'Since the mid 2000's' and 'active since 2009', and the first model report is dated 2007. 1999 conflicts with the primary pages and is not carried."
+    },
+    {
+      "finding": "How far ahead the new 2026 model predicts, and its temperature threshold",
+      "reason": "Not stated on any page reached. The live model page https://sherlock-prod.tamucc.edu/flare/crps returned only the title 'Flare' (a script rendered app). The paper at https://journals.ametsoc.org/view/journals/aies/5/3/AIES-D-25-0058.1.xml returned HTTP 403. The GICA slide PDF exceeded the fetch size limit. Only the 2007 model's lead times (c25) and the 2017 study's 8.0°C threshold (c33) are verified, and neither may be stated as the new model's."
+    },
+    {
+      "finding": "Turtle rescue counts tied to the model's alerts",
+      "reason": "No source reached gives a rescue count for any event the model warned of. The workshop page says only 'thousands of animals in a single event' (c14). The PLOS One totals (c31, c32) cover 1980 through 2015 and are strandings, not rescues credited to the forecast."
+    },
+    {
+      "finding": "Nueces County as the place for the cold stunning story",
+      "reason": "No fetched source names a county. They name Corpus Christi, the Laguna Madre and Espiritu Santo Bay."
+    },
+    {
+      "finding": "https://www.conradblucherinstitute.org/coldstunning and https://cbigrid.tamucc.edu/cold-stunning/",
+      "reason": "Both guessed addresses returned HTTP 404. The real primary pages are coastaldynamicslab.org/water-temperature-cold-stunning-predictions and /tcrc."
+    },
+    {
+      "finding": "A 10-Year Metocean Dataset for Laguna Madre (Data in Brief, doi 10.1016/j.dib.2023.109828)",
+      "reason": "The DOI redirected to a page that returned only 'Redirecting' and the ScienceDirect page returned HTTP 403. Not read."
+    },
+    {
+      "finding": "Parkland or PCCI primary page, and Moran's JAMA Health Forum perspective",
+      "reason": "No primary page was found. pccinnovation.org/news showed no item on the pause or on model monitoring in the first 100,000 characters read. The JAMA piece has no known address and was not opened. Every Parkland claim rests on STAT alone."
+    },
+    {
+      "finding": "Parkland tool that flags patients at risk of deterioration",
+      "reason": "The verbatim sentences returned do not name the tool's purpose. That description came only from a summary, so it is not carried."
+    },
+    {
+      "finding": "Dallas drone program launched May 2026 with eight Skydio drones, and $120 million approved in December 2025",
+      "reason": "Scout leads from search results. Neither appears in the fetched article and no Dallas Police Department primary page was opened."
+    },
+    {
+      "finding": "Dallas police primary source for response times",
+      "reason": "None fetched. The original dallasnews.com page was not opened. All Dallas claims rest on the Yahoo syndication of the Dallas Morning News."
+    },
+    {
+      "finding": "ERCOT audit, 136 studied loads at 107,296 MW",
+      "reason": "The figures are real cells in Table 1, page 4 (row 'Studied load' reads 136, 107,296, 6, 3,648). The row label carries a dash and there is no sentence stating them, so no clean verbatim quote was written. Usable only by quoting the table row."
+    },
+    {
+      "finding": "ERCOT told the PUC on December 7th it wants to energize nine Batch Zero data centers",
+      "reason": "Unfetched blog lead. Not opened."
+    },
+    {
+      "finding": "About half of 208 base load projects connected, and one third of 429 facilities naming an end-use customer",
+      "reason": "Tribune figures the scout reported. Not re-checked verbatim in this pass, so not carried."
+    },
+    {
+      "finding": "PUC order for the large load transmission rule, Project No. 58000, vote count 5 to 0, 75 megawatt threshold, sections 25.192, 25.193 and 25.252, effective January 6th, 2027",
+      "reason": "The order Utility Dive links, http://interchange.puc.texas.gov/Documents/58000_89_1711275.PDF, returned HTTP 402 to this fetcher, and the PUC news page returned HTTP 402. None of these details is in Utility Dive or NBC 5. The project number appears only inside the link address. No primary official source verified for this story."
+    },
+    {
+      "finding": "Staff recommended 100% and Gleeson proposed 85% in a memo",
+      "reason": "Memo not fetched. Unverified."
+    },
+    {
+      "finding": "Kathleen Jackson quote on 85% for 15 years",
+      "reason": "Present in Utility Dive but returned with curly quotation marks split across two pieces, so the exact string could not be fixed character for character. Not carried."
+    },
+    {
+      "finding": "Eastland County abatement terms, vote date, site, primary record",
+      "reason": "KTXS gives no percentage, term, dollar value, megawatts or acreage, and does not say on which day the vote happened. The court's agenda, minutes and agreement were not found. No primary official source."
+    },
+    {
+      "finding": "Governor's release on the Tesla grant at gov.texas.gov",
+      "reason": "gov.texas.gov disallows this fetcher for the whole host per the sources registry, so it was not opened and no quote from it is carried. The scout quote 'The expansion is expected to create 500 new jobs and represents $8 billion in capital investment.' could not be checked. Fox 4's wording is 'It is expected to create 500 new jobs and represents $8 billion in capital investment,'. No primary official source for the Tesla story."
+    },
+    {
+      "finding": "Tesla spokesperson quote, research fab",
+      "reason": "Fox 4 prints 'supporting our new research lab at Giga Texas,'. The scout's 'research fab' wording came from the Governor's release, which was not opened. The two differ and neither is carried as a claim."
+    },
+    {
+      "finding": "Any link between the Tesla facility and AI chips",
+      "reason": "Neither Fox 4 nor Community Impact says the chips are for AI."
+    },
+    {
+      "finding": "TSMC selected Brazos County, $22.6 billion, 2,099 jobs, $31,485,000 and $230 million grants",
+      "reason": "The only source is gov.texas.gov, which disallows this fetcher. No permitted outlet carrying the announcement was found (two Texas Tribune searches returned nothing on it). Nothing verified, so the whole finding is dead for this run. No primary official source and no county verified."
+    },
+    {
+      "finding": "SB 594 bill text quote, 'An artificial intelligence system is not an individual, a legal entity, or a person for any purpose under the law of this state.'",
+      "reason": "The address is under capitol.texas.gov/tlodocs/, which is off limits. Not opened. The bill is carried only through Fox 4 (c81 to c85). The filing date was not found. No primary official source."
+    },
+    {
+      "finding": "Paxton quote, 'Human-like' is not the same as human",
+      "reason": "Fox 4 prints it with curly inner quote marks, so the scout's straight quote string does not match character for character. Not carried."
+    },
+    {
+      "finding": "Tesla Cybercab crash in Williamson County",
+      "reason": "TechCrunch names Austin, Round Rock and Cedar Park and no county."
+    },
+    {
+      "finding": "Oracle Abilene campus at 455,000 GPUs, 832 megawatts, 1.2GW, 360 megawatts of gas turbines, Taylor County",
+      "reason": "None of these figures and no county appear in the Oracle release. They came from Baxtel and search summaries, which were not re-fetched."
+    },
+    {
+      "finding": "Samsung total Texas investment, scout wording 'increasing its total investment in the state to $133 billion.'",
+      "reason": "The page reads 'bringing its planned total there to $133 billion and adding three semiconductor fabs in Taylor.' The scout's string is not on the page."
+    },
+    {
+      "finding": "Samsung first Taylor fab in operation, mass production 2027",
+      "reason": "The sentence is on the page but carries an apostrophe whose form differs between the scout's string and the fetched one. Left as a note on c98 instead of a claim."
+    },
+    {
+      "finding": "Samsung Austin $3.3 million state grant (Fox 7) and Williamson County",
+      "reason": "Not re-fetched. The scout found conflicting investment figures in the story and no primary. No county is named by the Korea Times."
+    },
+    {
+      "finding": "Texas A&M University-Central Texas robot defense system, 98.77% accuracy",
+      "reason": "Not re-fetched in this pass. The scout's only source was an aggregator page that says it is summarised with AI tools, and the university page returned HTTP 403 to the scout. Not strong enough to carry."
+    },
+    {
+      "finding": "Bryan ISD AI vetting workflow and AI risk officer, December 7th",
+      "reason": "Not re-fetched in this pass. The scout's only source is a vendor's summary of a meeting video with dates the scout found inconsistent. No district record."
+    },
+    {
+      "finding": "UT Austin robotics Viewpoint as a current story",
+      "reason": "Kept as one low priority claim (c88) only. It is a position paper posted December 11th, outside the 10 day window, and the journal paper was not opened."
+    },
+    {
+      "finding": "DreAMS, the predicted 10-year risk figure as a standalone claim",
+      "reason": "The words 'the predicted 10-year risk' are on the university page, but two fetches split the sentence at different points, so no single piece carries the 10 together with the 20% and 60%. Carried only as a note on c89. Do not print the 10 year figure from this file."
+    },
+    {
+      "finding": "DreAMS, doctor could search thousands of patient records",
+      "reason": "The word thousands is on the page, but its piece carries an apostrophe whose form could not be fixed character for character. c101 quotes the second half of the sentence only, so 'thousands' is not a verified figure."
+    },
+    {
+      "finding": "DreAMS, clinical trials or electronic health records as named steps before clinical use",
+      "reason": "The page uses neither term. Its wording is 'connecting DreAMS to patient records' (c114) and evaluation over time (c115)."
+    },
+    {
+      "finding": "DreAMS, a statement that the tool does not replace doctors",
+      "reason": "No such sentence is on the university page."
+    },
+    {
+      "finding": "DreAMS in Brazos County",
+      "reason": "The university page names no county and no city for the work. Brazos was the scout's placement."
+    },
+    {
+      "finding": "DreAMS journal page at journals.sagepub.com and the synthetic role model study at papers.ssrn.com",
+      "reason": "Neither was opened. The paper is verified through the Crossref record only (c128 to c132)."
+    },
+    {
+      "finding": "What the AIM-AHEAD acronym stands for, and its community counts",
+      "reason": "Neither aim-ahead.net page spells out the acronym. The member counts on the home page are a live tally unrelated to the story and are not carried."
+    }
+  ]
+}
