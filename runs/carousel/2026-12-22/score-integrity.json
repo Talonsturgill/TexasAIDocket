@@ -1,0 +1,80 @@
+{
+  "lens": "integrity",
+  "round": 2,
+  "date": "2026-12-22",
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Nine different pictures, each made for its own sentence, saturated and lit with plum shadows and no black field. Strongest are 5 (two crowds either side of one roof band, long violet casts), 6 (standing among the backs, sunlit group through the door) and 3 (carpet relief, TXBENCH reports height_range 49.8, 9 materials, cast_fraction 0.47). Charged: slide 1's role model at the right edge has a bald featureless head and reads as a mannequin, the fix its own slide critic asked for and did not get. Slide 7's two shirts are stiff inflated cloth with no drape and machine_qa warns the bottom third carries 52% craft density. Slide 9's door leaves carry stretched grain and four label plates stacked over the floor. Slide 4's figures are small and the tape carries no reading a viewer can check. Slide 2 crops the patient under the footer. Soft seat clouds are findable behind the type on 3 and 4."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.8,
+      "why": "Bespoke spine holds on the contact sheet: Fraunces headline, Manrope dek, mono kicker, counter, claim ids and site line in one place on all nine, plum and violet shade with apricot light. Bluebonnet means a role model on 1, 2, 3, 4 and 7 and nothing else, and 5 and 6 carry none, as accent.json says. Story runs in order and the doorway recurs on 3, 4, 5, 6 and 9. Slide 3's emerald carpet and slide 8's brown oak sit slightly outside the palette."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 7.5,
+      "why": "Every slide and caption numeral traces: early 50s to c99 (patient_decade), 20% and 60% to c89 by regex in compute.py, 40 to remainder_per_hundred_ceiling (100 minus the floor), July 9th to c122, two, four and four to counted figures in aggregates.json. Sources are the university's own release plus the Crossref record. Absences are scoped ('The university describes no clinical use yet'), the result is called predicted on 4, 5 and 6, and frame 2 says the men are drawn to illustrate. Looser than source, none changing the main belief: (1) caption and slide 8 say Keyvanshokooh 'developed' the tool, while c123 and c136 read 'developed by ... and his colleagues' and Crossref lists Liao first. (2) 'The line' and 'The case study's mark' on 4 make a threshold of a figure the source only reports as an outcome, which copy.json's own concerns admit. (3) The release's 'predicted 10-year risk' horizon is dropped everywhere because the rejected list says no single fetched piece carries it. (4) Slide 5 says each figure is one patient in every hundred and the build draws exactly 60 and 40, the boundary case that 'more than 60' excludes. (5) c108's verified quote omits 'less well represented in a database', which slide 7 and the caption attribute to Keyvanshokooh from the claim text and note. (6) The paper was not opened, only its Crossref abstract. Not verified by me: the 60 and 40 figure count (not countable by eye, rests on the slide code's own check), caption_gate output and the review hashes."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A reader learns what the tool does, who made it, that the result is a modelled prediction on existing data, the researcher's own limit and four steps before any clinic. The stake is stated generally: the close asks 'Whose records will it be searching?' and names no hospital, no county, no date and nothing a Texan can do. The only place is Texas A&M and Mays Business School, since the release names no county."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "Cover question is answered by slide 2's lineup at once, 3 to 5 build to the count, and 6 turns it ('The result is a prediction.') from inside the shaded group. Slide 8's credits sit between the limit on 7 and the question on 9 that answers it, the order fault critiques/flow.json named and the run kept. Slide 9's headline is flat and its question is the smallest line on the frame."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.3,
+      "why": "Plain and honest, no boosterism, costs stated without doom ('Fewer than 40 in every hundred stayed above the line in the model'). Flat spots: the legend sentences ('Each door sill stands for one source.', 'The doorway stands at that mark on the floor.') and slide 9's 'The university describes ... The university says ...' back to back. Nothing in it sounds like Texas beyond the institution's name. No banned word, dash, colon or first person found by eye in the slides or caption."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.3,
+      "why": "People tone and a figure led deck are new against 12-15 to 12-23 in ledger/carousel/topics.json, and the exam room cover is a fresh opening. Familiar: a Texas A&M research result that is not yet in clinical use sits one slot from the 12-23 veterinary lymphoma deck with the same arc (result, limit, more testing first), it is the third Texas A&M deck since 12-11, and bluebonnet was the 12-07 accent. Different docket item and subject, so not a repeat inside the window."
+    }
+  ],
+  "weighted_score": 7.416,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Credit the tool the way the source does, 'Keyvanshokooh and his colleagues', in the caption and on slide 8, since sole credit to one named person is the one place the deck says less than c123 and c136 do.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 1,
+      "problem": "The bluebonnet role model at the right edge has a bald, featureless head at a large size on the cover and reads as a mannequin.",
+      "fix": "Lower him about 80 px so the top edge cuts him at the collar, or give him the patient's dark hair cap."
+    },
+    {
+      "slide": 7,
+      "problem": "The two shirts are stiff inflated shells with puffed sleeves and no drape, and the lower third is a flat dado under the type.",
+      "fix": "Flatten the sleeves so they hang, add folds from the hanger shoulders and a sag at the hem, and pull the camera back along the rail so more bare pegs and their shadows run to the left edge."
+    },
+    {
+      "slide": 9,
+      "problem": "The door leaves show stretched grain texture and the four step plates stack over the floor between the doors and the headline, crowding the close.",
+      "fix": "Remap the leaf grain at true scale and seat each step pill at its own door's foot on one receding line, leaving the floor spill clear above the headline."
+    },
+    {
+      "slide": 4,
+      "problem": "The frame that defines the 20 percent line shows a tape with unreadable ticks and figures about a tenth of the frame height.",
+      "fix": "Scale the door, tape and figures up about a third along the frame diagonal so the five equal bays and the door closing the first read at 432 px."
+    },
+    {
+      "slide": 2,
+      "problem": "The example patient is cut at the chest by the bottom edge and sits under the claim ids, so the man the frame is built on is its least complete figure.",
+      "fix": "Raise the row about 150 px so he stands whole to the knee clear of the footer."
+    }
+  ]
+}

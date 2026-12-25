@@ -1,0 +1,84 @@
+{
+  "lens": "craft",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.3,
+      "why": "Read all nine at full size and on the contact sheet. Each picture is made for its own sentence and no two share a world or camera, so the bespoke slide bar is met in kind. Strong: 6 (over the shoulder crowd at the frosted door, one focal, real light and dark, about 8), 2 (four backs and their cast shadows on a diagonal lit wall, about 8), 5 (the 60 and 40 read as two crowds without counting, long violet casts, about 8), 7 (two shirts on a peg rail with five bare pegs, clear at feed size, 7.5). Charged: 9, the close, is the thinnest frame. Door panels are cropped to a texture at the left, the cart is a small object in the top right corner, the lower 35 percent is empty violet carpet, four dark label plates float on the floor attached to nothing, and a lens flare dot sits on the left edge at the sill. 1, the cover, has no single owner: the white cabinet block is the largest and brightest mass, the mullion cuts the frame at x 1040 of 1600, the patient is a kit back with a ballooned hem, and the role model at the right edge shows a bare featureless head. 3 seats its headline on a dark teal cloud with a findable edge, plus blobs behind kicker, counter and both footer items, which is type on plates drawn soft, and the two ropes do not say 'search' without the dek. 4 has a superb tape measure but the cutaway slab still floats on a flat violet field with black pad contact shadows, figures about a tenth of frame height, and the fifth is not countable on the tape. 8 is a competent still life under four heavy dark name plates and two lines of claim ids, with streaky wood grain. 6 carries a torn collar notch on the nearest back. Five frames lean on a default, a dead zone or an artifact where the 7 descriptor allows one, held up by four frames near 8."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "Bespoke reading. The spine holds on the contact sheet: one serif headline face, one sans dek, mono kicker, counter and site line on all nine, violet and plum shade with apricot light throughout. The accent keeps one meaning: blue is a role model on 1 (figure at right edge), 2 (three shirts and pill), 3 (kept prints and ropes), 4 (pill and shirts) and 7 (shirt and pill), and orange is the patient on 1, 2, 4 and 7. The doorway motif changes state across 3, 4, 5, 6 and 9, and 5 to 6 is a real camera move into the same crowd. Story runs in order. Sits slightly outside: 3's saturated emerald carpet with green shadows where every other frame leans plum, and 8's brown oak, which is the only frame with almost no violet. The patient's shirt drifts from orange on 1 to rust on 2 to red on 4."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 8.0,
+      "why": "Every numeral I saw on a slide traces: 20% and 60% (slides 4, 5, caption) to c89 via figures.risk_ceiling_pct and patients_share_floor_pct, 'Fewer than 40' (slide 6) to remainder_per_hundred_ceiling, 'early 50s' (slide 1) to c99, July 9th (slide 8) to c122, the count words to figures.authors, institutions, data_sources and steps_before_clinic. The tape on 4 and the clock on 1 carry ticks and no numerals. Sources are the university release and Crossref, primary. Looser than source without changing belief: slide 6 'stayed above the line in the model' is a remainder inferred from a floor, slide 9 'the process will involve these four steps' folds the survey (c90, 'now developing') into c114's 'will also involve' list, and 'the line' is the deck's own word for a level the source never calls a threshold. A lead for the integrity judge, not a fail in my reading: slide 7's pills 'Another patient' and 'Her role model' draw a second, female patient the source does not contain, and the dek explains only the bare pegs. Slide 9's monitor draws a falling risk curve on an interface the source does not describe. machine_qa.json reports fails 0."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A reader learns what the tool does (2, 3), what the result is and that it is predicted (4, 5, 6), who made it (8) and that it is not in clinical use (9). The stake is stated generally: 'Whose records will it be searching?' on 9 and the limit on 7 name no Texas hospital, county, date or action a reader can take, which the source does not supply either. Clear and accurate with the stake general is the 7 descriptor."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "The cover's question is paid on 2 by the same man beside three more, 5 to 6 is the turn ('The result is a prediction.' from inside the forty), and 7 adds the author's own limit. 8, the credits frame, sits between the limit on 7 and the question on 9 that answers it and could move without loss. 9 lands as a list, with its question as the last line of the dek under a flat headline, 'Four named steps still ahead.'"
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.0,
+      "why": "Clean, plain and honest about limits: 'The result is a prediction.' and 'No patient was treated and no outcome was measured.' are the best lines. Nothing in it is regional beyond the institution's name, and 'Four researchers at four institutions.' and 'Four named steps still ahead.' are flat inventory headlines. Slide 4's dek explains its own picture ('The doorway stands at that mark on the floor'), as do 3 and 7."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "Judged from art_plan.json's distinct_from_recent block and the frames, since I did not open the ledger files themselves. Tone people has not run in the last six decks, the opening move is an exam room seen through a glass partition, and the objects (doorway, carpet relief, peg rail, tape measure) avoid the listed recent ones. The familiar move is the count of one hundred small units seen from above on 5, which the plan itself flags against December 17th, and the desk still life on 8."
+    }
+  ],
+  "weighted_score": 7.486,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild the close: on slide 9 pull the camera back on a longer lens so all four doors stand whole in one wall with the cart at the far end, seat each step label on its own door, and light the empty lower floor with a wedge from under the nearest sill so the last frame has a subject as large as the cover's.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 9,
+      "problem": "The close has no subject: doors cropped to orange panel texture on the left, the cart small in the top right corner, four dark label plates floating on the carpet tied to no door, the lower 35 percent empty violet floor, and a flare dot on the left edge at the sill.",
+      "fix": "Move the camera back and onto a longer lens so four whole doors run down one wall to the cart, pin one step label to each door at handle height, remove the flare dot and let a soft apricot wedge of light from under the nearest door fall across the floor toward the headline."
+    },
+    {
+      "slide": 1,
+      "problem": "The cover's largest and brightest mass is the white cabinet, the mullion splits the frame at about two thirds, the patient is a square kit back with a ballooned shirt hem, and the role model at the right edge shows a bare featureless head.",
+      "fix": "Turn the patient to three quarter front with hands on knees and legs over the table edge, crop in so he fills half the frame height with the cabinet cut by the left edge, and lower the right hand figure so the frame cuts him at the collar."
+    },
+    {
+      "slide": 3,
+      "problem": "The headline and dek sit on a dark teal cloud whose edge can be found, with further blobs behind the kicker, counter, claim ids and site line, so the type reads as on soft plates, and the print shadows go green against the deck's plum.",
+      "fix": "Replace the cloud with a real cast shadow of the wall and mullions falling across the right column in the key's direction, drop the footer seats to a third of their strength, and lean the print and mat shadows to plum."
+    },
+    {
+      "slide": 4,
+      "problem": "The cutaway slab floats on a flat violet field with black pad shadows under the figures, the three role models are about a tenth of the frame height, and the fifth the door marks can't be counted on the tape.",
+      "fix": "Lay one continuous lit floor under slab, tape and patient with plum contact shadows, scale the doorway group up by about a third along the diagonal, and give the tape five alternating bays with the door closing the first."
+    },
+    {
+      "slide": 8,
+      "problem": "Four heavy dark name plates and two lines of claim ids cover the bottom third and overlap the near folder, and the oak grain is a streaky noise field outside the light pool.",
+      "fix": "Raise the camera about 8 percent so the near folder clears the name block by 40 px, set the four names as half strength pills, and give each folder its own paper stock matched to its pen and mug."
+    },
+    {
+      "slide": 6,
+      "problem": "The nearest back, the largest object in the frame, carries a torn collar notch with a pale tab under a smooth helmet of hair.",
+      "fix": "Push that figure 20 cm further out of the left and bottom edges so the collar leaves the frame and only the shoulder slope and side of the head remain."
+    }
+  ]
+}

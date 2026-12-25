@@ -6446,6 +6446,51 @@
    ]
   },
   {
+   "date": "2026-12-22",
+   "carousel_no": 105,
+   "written_from": "the slide critics' bound scores, the panel's round 2 cards and the shipped renders.",
+   "register": "BESPOKE, LOOK V2 people tone. One patient followed through a clinic: the patient in rust on an exam table seen through a corridor glass wall as a bluebonnet role model walks out (1), four men from behind throwing one shadow four times on plaster (2), a carpet relief in plan with shoe print trails from two brass sills stitched to one pair of soles (3), a surveyor's tape in five bays on terrazzo with a doorway closing the first (4), a hundred people on a forecourt either side of one doorway in sun and plum shade (5), the same doorway from among the people in shade (6), two shirts of one cut on an oak peg rail beside bare pegs (7), a bound paper on an oak table with four pens, folders and mugs (8), four closed oak doors raking down a corridor to a lit workstation cart (9).",
+   "structural_laws": [],
+   "techniques": [
+    "txthree people studio with kit persons seen from behind",
+    "txbench loop pile carpet relief with pressed shoe prints",
+    "instanced crowd of one hundred counted in code",
+    "panelled oak doors with levers and a warm sill wedge"
+   ],
+   "value": {
+    "per_frame_median_L": [
+     36.3,
+     40.2,
+     54.0,
+     31.0,
+     44.2,
+     29.8,
+     43.5,
+     44.7,
+     41.1
+    ],
+    "deck_median_L": 41.1,
+    "note": "Measured by measure_shipped at 432 px off the shipped renders.",
+    "max_adjacent_delta": 23.0
+   },
+   "accent": {
+    "hex": "#4E5FA8",
+    "name": "bluebonnet",
+    "frames": [
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "note": "Bluebonnet means a clinical role model: the shirts on 1, 2 and 4, the kept prints and thread on 3 and the hung shirt on 7."
+   },
+   "ground": {
+    "hex": "#5b2a86",
+    "note": "People tone plum and violet shade with apricot light, rust on the patient."
+   }
+  },
+  {
    "date": "2026-12-23",
    "carousel_no": 104,
    "written_from": "the slide critics' bound scores, the panel's round 2 cards and the shipped renders.",

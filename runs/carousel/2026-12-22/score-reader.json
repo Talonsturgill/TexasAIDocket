@@ -1,0 +1,79 @@
+{
+  "lens": "reader",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.4,
+      "why": "Read at full size and on the contact sheet. Strong: slide 3 (carpet relief, two rope trails from two labelled door sills to one pair of rust shoes, the claim visible without the dek), slide 5 (a loose crowd in sun above the wall and a smaller one in shade at the door, the larger side readable at feed size), slide 6 (inside the shaded group looking through the door at the sunlit ones), slide 2 (four men from behind with their cast shadows on a lit wall, orange against blue). Charged: slide 9, the close, is four flat door slabs seen at a steep wide angle with four dark label plates stepping down across a large flat violet floor, and the picture does not tell a reader these doors are steps. Slide 8 is folders, pens and mugs that explain nothing the headline has not said, with four dark name plates, the dek set small for feed size and two rows of claim ids. Slide 1, the cover, shows its hero square from behind with no face, and the nearest figure at the right edge is a smooth bald kit body cut at the head. Slide 4's cutaway and tape sit on a flat purple field, saved by the warm pool of light and the cast shadows. More than one frame leans on a default, so under 8."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.8,
+      "why": "Bespoke reading. The spine holds on all nine: one serif headline face, one mono kicker and counter, the site line, plum and violet shade with apricot light, and the story runs in order from patient to role models to data to line to result to caveat to limit to authors to next steps. Orange means the patient on 1, 2, 3, 4 and 7 and blue means a role model on 2, 3, 4 and 7, and the doorway recurs on 3, 4, 5, 6 and 9. Two things sit slightly outside: the walking figure on the cover wears periwinkle blue before the deck has said what blue means, so the accent reads as two things for one frame, and slide 3's saturated emerald carpet is the one field outside the plum and orange palette on the sheet."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 8.0,
+      "why": "Every slide numeral traces: 20% and 60% to c89 with the Crossref abstract c129 beside it, 60 and 40 in every hundred to figures.json patients_per_hundred_floor and remainder_per_hundred_ceiling, early 50s to c99, four researchers and institutions to c118 c119 c120 c123, two sources to c110, four steps to c90 c114 c135 c115, July 9th to c122. Sources are the university's own page and the Crossref record, primary throughout. The prediction is hedged everywhere it appears (could, predicted, proof of concept) and slide 2 says the men in blue are drawn to illustrate. Looser than source in three places, none changing what a reader believes: slide 6 says fewer than 40 'stayed above the line in the model', a past tense complement of a 'could bring' sentence that the source never states. Slide 8 and the caption credit the tool to Keyvanshokooh alone where c123 and c136 say 'and his colleagues'. Slide 4 calls under 20% 'the line' and 'the case study's mark', which no quote does (c129 says 'acceptable levels'). The monitor on slide 9 draws a falling risk curve that no claim carries, with no numeral on it."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A Texan seeing this once comes away knowing what the tool does (finds patients like you with lower predicted risk), who built it (Keyvanshokooh, Mays Business School, slide 8), what the result is and is not (slide 6, a prediction on existing data), the limit its own author states (slide 7) and that it is not in any clinic (slide 9, four steps). That is clear and accurate. What they can do is nothing: no place, no body deciding, no date ahead, and the stake is carried by a question, 'Whose records will it be searching?', that the deck can't answer. The story does not offer more, and the deck is honest about it, but the descriptor's county, body, decision and deadline are absent, and the one stake is stated generally."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.6,
+      "why": "The cover's 'High risk. Who else is like him?' earns the swipe and slide 2 pays it at once with the same man beside three in blue. Slide 5 to 6 is the turn: the count, then 'The result is a prediction.' from inside the group still in the shade. Slide 7 keeps the pressure. Slide 8, the credits frame, then sits between the limit on 7 and the question on 9 that answers it, and it is the frame that could move without loss. The close lands softly: the headline 'Four named steps still ahead.' is flat and the question is the last line of the dek, though it does have its own line."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.0,
+      "why": "Plain, careful and free of boosterism or doom. The caption's 'The doctor says high risk. Then what?' is a person talking. Flat lines: slide 9's 'The university describes no clinical use yet. The university says the process will involve these four steps.' repeats its subject and reads as a compliance sentence. Slides 3, 4, 5 and 7 each spend a dek sentence as a picture legend ('Each door sill stands for one source.', 'The doorway stands at that mark on the floor.', 'The bare pegs stand for matches the data doesn't hold.'). Nothing in the copy is regional beyond the university's name. On register, more than one flat line, and not a 4."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 8.0,
+      "why": "People in sun and shade either side of one doorway, a carpet relief of footprints and a shirt rail are not objects from the recent decks that art_plan.json lists (microscope and tally counter, parking lot, pole and tags, cab and logbook), and the plan states the people tone has not run in the last six. The opening move, a named example patient and a question, is fresh. One familiar move: the paper covered desk on slide 8. I could read only the head of ledger/carousel/topics.json and found no visual ledger at the path I tried, so this rests on the plan's account and the frames."
+    }
+  ],
+  "weighted_score": 7.544,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild the close so the picture itself says four steps between the tool and a patient (four doors set in one corridor wall, one step label on each door, the example patient small beyond the last) with the question 'Whose records will it be searching?' as the headline, and move the credits frame ahead of the limit so 7 hands straight to 9.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 9,
+      "problem": "The four doors are flat slabs at a steep wide angle, the four step labels are dark plates stepping down across an empty violet floor with nothing tying each to a door, and the lower 40 percent is a flat fill.",
+      "fix": "Move the camera to face the corridor wall on a longer lens so all four doors stand whole in one wall, and seat one step label on each door at the same height."
+    },
+    {
+      "slide": 8,
+      "problem": "Folders, pens and mugs fill the frame without showing anything about four people at four institutions, and four dark name plates plus two rows of claim ids make it the densest type load in the deck with the dek too small at feed size.",
+      "fix": "Model the four folder tabs as the name carriers, one researcher and institution on each folder's tab or cover, and delete the four plates so the dek can be set one size larger."
+    },
+    {
+      "slide": 1,
+      "problem": "The cover's hero is seen square from behind with no face, and the nearest figure at the right edge is a smooth bald kit body cut at the head, in periwinkle that reads as the role model accent.",
+      "fix": "Turn the seated patient to three quarter front with his hands on his knees and crop the walking figure at the shoulder in a white coat."
+    },
+    {
+      "slide": 4,
+      "problem": "The door and tape float on a flat purple field with no room around them, and the tape's bands carry no mark that says the door stands at a fifth.",
+      "fix": "Model the corridor's two walls and floor edge around the tape so the cutaway is a place, and light the first band before the door in the patient's orange so the fifth reads without the headline."
+    }
+  ],
+  "not_verified": [
+    "caption_check was not run by this judge. The caption was read by eye against the house rules and no violation was found.",
+    "The 30 day topic window was not verified. Only the first entries of ledger/carousel/topics.json were read.",
+    "machine_qa.json reports 0 fails and 14 warns, verdict WARN. The three COULD NOT BE MEASURED rule warnings on slides 2 and 6 were judged by eye and no rule strikes through type."
+  ]
+}

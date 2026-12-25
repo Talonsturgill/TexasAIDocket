@@ -1,0 +1,162 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Health research",
+ "dek": {
+  "text": "[Texas A&M researchers built an AI tool that sets treatment goals from similar patients at lower risk](c123). [It is not yet connected to patient records](c114).",
+  "claims": [
+   "c114",
+   "c123"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[Texas A&M University describes a new AI tool developed by Dr. Esmaeil Keyvanshokooh, an associate professor there](c123), [and his colleagues at Mays Business School](c136). [The tool is called DreAMS, short for Data-driven Augmentation of Treatment Planning via Clinical Role Model Generation and Selection](c104). [Its purpose is to help physicians find achievable treatment goals for high risk patients](c127).",
+   "claims": [
+    "c104",
+    "c123",
+    "c127",
+    "c136"
+   ]
+  },
+  {
+   "text": "The headline result is a predicted risk drawn from existing data. The university describes no clinical use yet. It lists the steps that still stand between the study and clinical practice.",
+   "claims": [
+    "c110",
+    "c114",
+    "c115"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "A patient like the one in the room",
+   "paragraphs": [
+    {
+     "text": "[The university's account opens with a patient in his early fifties walking into a doctor's office](c99). [His elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke](c100). [His doctor could search patient records for people with similar medical histories and a lower predicted risk of cardiovascular disease](c101).",
+     "claims": [
+      "c99",
+      "c100",
+      "c101"
+     ]
+    },
+    {
+     "text": "[The researchers call those people clinical role models. They share similar medical histories, health characteristics and lifestyle factors with the high risk patient](c102), [and they carry a lower predicted risk of adverse health outcomes](c103). [Keyvanshokooh said the challenge is finding examples that fit the person sitting in front of the doctor](c124). [Two patients may have the same condition and still differ in medical history, treatment needs and health goals](c125).",
+     "claims": [
+      "c102",
+      "c103",
+      "c124",
+      "c125"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "How the search works",
+   "paragraphs": [
+    {
+     "text": "[DreAMS combines machine learning and mathematical optimization to search existing patient data](c105). [When it picks role models it weighs whether certain treatments would be unsuitable for the patient](c106). [Physicians can customize how the role models are selected and how many are shown](c112).",
+     "claims": [
+      "c105",
+      "c106",
+      "c112"
+     ]
+    },
+    {
+     "text": "[The university says the tool also addresses a limitation of existing approaches to personalized treatment planning, which is uncertainty in the risk models](c107). [DreAMS accounts for that uncertainty when it selects role models](c138). [The paper's abstract says the tool holds up despite frequent updating of the risk scoring tools it relies on](c132).",
+     "claims": [
+      "c107",
+      "c132",
+      "c138"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the case study found",
+   "paragraphs": [
+    {
+     "text": "[The test case was atherosclerotic cardiovascular disease, which is tied to the buildup of plaque in the arteries](c109). [The result comes from a proof of concept case study that used data from a clinical trial and a national health survey](c110). [The university says meeting the targets the tool identified could cut the predicted risk of a cardiovascular event to less than {{number:c89}} percent for more than {{number:c89:1}} percent of high risk patients](c89). [It calls that an improvement of at least {{number:c111}} percent over alternative approaches](c111).",
+     "claims": [
+      "c89",
+      "c109",
+      "c110",
+      "c111"
+     ]
+    },
+    {
+     "text": "Those figures are predicted risk, computed by a model over records that already existed. The university's account gives no count of heart attacks or strokes avoided and describes no patients treated toward the tool's targets.",
+     "claims": [
+      "c89",
+      "c110",
+      "c115"
+     ]
+    },
+    {
+     "text": "[The university adds a caution about who is in the data. Patients who are less well represented in a database may have fewer suitable matches](c108).",
+     "claims": [
+      "c108"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Who built it",
+   "paragraphs": [
+    {
+     "text": "[Keyvanshokooh wrote the study with Dr. Che-Yi Liao of the Georgia Institute of Technology](c118), [Dr. Francisco Pasquel of Emory University School of Medicine](c119) [and Dr. Gian-Gabriel P. Garcia of the University of Washington](c120). [The study ran in the journal Production and Operations Management](c121), [under the title Augmenting individualized treatment planning via data-driven clinical role model selection](c128).",
+     "claims": [
+      "c118",
+      "c119",
+      "c120",
+      "c121",
+      "c128"
+     ]
+    },
+    {
+     "text": "[The study belongs to a larger research project funded by the National Institutes of Health](c116). [That project develops AI algorithms to generate clinical role models for patients with Type 2 diabetes and hypertension](c117). [In a separate study the team built a large language model that can generate synthetic clinical role models](c113).",
+     "claims": [
+      "c113",
+      "c116",
+      "c117"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What stands before a clinic",
+   "paragraphs": [
+    {
+     "text": "[The researchers are now developing a survey to gather feedback from physicians](c90). [The university says the process will also involve connecting DreAMS to patient records](c114). [It names a way for physicians to review the tool's suggestions during appointments](c135). [It also names an evaluation of the tool's effect on treatment decisions and patient health over time](c115).",
+     "claims": [
+      "c90",
+      "c114",
+      "c115",
+      "c135"
+     ]
+    },
+    {
+     "text": "The university's account does not say which health system's records the tool would search once it is connected, or when any of those steps is due. [Keyvanshokooh said the aim is for doctors and patients to choose practical health goals together](c126).",
+     "claims": [
+      "c114",
+      "c126"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0436",
+   "label": "Texas A&M researchers build an AI tool that sets treatment goals from similar patients"
+  },
+  {
+   "id": "tx-2026-0429",
+   "label": "Texas A&M trains an AI to read dog lymph node photos for lymphoma"
+  }
+ ]
+}

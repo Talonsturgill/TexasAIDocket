@@ -1,0 +1,202 @@
+{
+ "date": "2026-12-22",
+ "document_title": "A Texas A&M research tool looks for patients like the patient. How far along is it?",
+ "_note": "Slide strings from the copywriter. Caption carried verbatim from out/2026-12-22/caption.txt. Every numeral traces to out/2026-12-22/figures.json through the claim ids on its slide. Item tx-2026-0436, story tamu-dreams. The dek is stored under 'dek' and repeated under 'body' for readers that follow runs/carousel/2026-12-23/copy.json.",
+ "caption": "The doctor says high risk. Then what?\nTexas A&M has a research answer. Dr. Esmaeil Keyvanshokooh developed a tool called DreAMS that searches existing patient data for clinical role models. Those are patients with a similar medical history and lifestyle whose predicted risk is lower.\n\nIn a proof of concept case study, meeting the treatment goals the tool identifies could bring the predicted risk of a cardiovascular event to less than 20% for more than 60% of high risk patients. The result is a predicted risk from existing data. Keyvanshokooh says patients less well represented in a database may have fewer suitable matches.\n\nThe university describes no clinical use yet. The researchers are developing a physician survey. The tool still has to be connected to patient records. Whose records will it be searching?\n\n#TexasAM #MaysBusinessSchool #AIMAHEAD",
+ "first_comment": "Sources\nThe example patient, c99 c100 https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/\nThe tool and its clinical role models, c102 c103 c104 c105 c106 c112 c127 https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/\nThe proof of concept result, c89 c110 https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/\nThe same result in the paper's abstract, c129 https://api.crossref.org/works/10.1177/10591478261470667\nThe limits the university states, c107 c108 c138 https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/\nThe researchers and their institutions, c118 c119 c120 c123 c136 https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/\nThe journal and the paper's date, c121 c122 https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/\nThe funding, c116 https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/\nThe steps still ahead, c90 c114 c115 c135 https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/\nFull record https://texasaidocket.com/item/tx-2026-0436/\n",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "counter": "01 / 09",
+   "kicker": "Texas A&M research",
+   "headline": "High risk. Who else is like him?",
+   "dek": "Texas A&M's example patient is in his early 50s. Elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke. A research tool looks for patients like him.",
+   "body": "Texas A&M's example patient is in his early 50s. Elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke. A research tool looks for patients like him.",
+   "labels": [],
+   "claims": [
+    "c99",
+    "c100",
+    "c102"
+   ],
+   "file": "slide-01.html",
+   "cite": "c99 c100 c102"
+  },
+  "S2": {
+   "n": 2,
+   "counter": "02 / 09",
+   "kicker": "The role models",
+   "headline": "Patients like him with lower predicted risk",
+   "dek": "DreAMS looks for clinical role models. They share a similar medical history and lifestyle with a high risk patient. Their predicted risk is lower. Physicians can set how many appear. The men in blue are drawn to illustrate.",
+   "body": "DreAMS looks for clinical role models. They share a similar medical history and lifestyle with a high risk patient. Their predicted risk is lower. Physicians can set how many appear. The men in blue are drawn to illustrate.",
+   "labels": [
+    "The example patient",
+    "Clinical role models"
+   ],
+   "claims": [
+    "c102",
+    "c103",
+    "c104",
+    "c112"
+   ],
+   "file": "slide-02.html",
+   "cite": "c102 c103 c104 c112"
+  },
+  "S3": {
+   "n": 3,
+   "counter": "03 / 09",
+   "kicker": "The search",
+   "headline": "It searches existing patient data.",
+   "dek": "DreAMS combines machine learning and mathematical optimization. The proof of concept case study used data from two sources, a clinical trial and a national health survey. Each door sill stands for one source.",
+   "body": "DreAMS combines machine learning and mathematical optimization. The proof of concept case study used data from two sources, a clinical trial and a national health survey. Each door sill stands for one source.",
+   "labels": [
+    "Clinical trial",
+    "National health survey"
+   ],
+   "claims": [
+    "c105",
+    "c110"
+   ],
+   "file": "slide-03.html",
+   "cite": "c105 c110"
+  },
+  "S4": {
+   "n": 4,
+   "counter": "04 / 09",
+   "kicker": "The line",
+   "headline": "The line is predicted risk under 20%.",
+   "dek": "The case study's mark is a predicted risk of a cardiovascular event of less than 20%. The doorway stands at that mark on the floor. In choosing role models the tool weighs whether certain treatments would be unsuitable for the patient.",
+   "body": "The case study's mark is a predicted risk of a cardiovascular event of less than 20%. The doorway stands at that mark on the floor. In choosing role models the tool weighs whether certain treatments would be unsuitable for the patient.",
+   "labels": [
+    "Predicted",
+    "Role models",
+    "The example patient"
+   ],
+   "claims": [
+    "c89",
+    "c103",
+    "c106",
+    "c110"
+   ],
+   "file": "slide-04.html",
+   "cite": "c89 c103 c106 c110"
+  },
+  "S5": {
+   "n": 5,
+   "counter": "05 / 09",
+   "kicker": "The result",
+   "headline": "More than 60 in every hundred could cross.",
+   "dek": "In the proof of concept case study, meeting the treatment goals the tool identifies could bring predicted risk to less than 20% for more than 60% of high risk patients. Each figure stands for one patient in every hundred.",
+   "body": "In the proof of concept case study, meeting the treatment goals the tool identifies could bring predicted risk to less than 20% for more than 60% of high risk patients. Each figure stands for one patient in every hundred.",
+   "labels": [
+    "Predicted risk under 20%",
+    "Still above the line"
+   ],
+   "claims": [
+    "c89",
+    "c110",
+    "c127",
+    "c129"
+   ],
+   "file": "slide-05.html",
+   "cite": "c89 c110 c127 c129"
+  },
+  "S6": {
+   "n": 6,
+   "counter": "06 / 09",
+   "kicker": "The rest",
+   "headline": "The result is a prediction.",
+   "dek": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a predicted risk. The university says DreAMS accounts for uncertainty in the risk models. The case study ran on existing patient data.",
+   "body": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a predicted risk. The university says DreAMS accounts for uncertainty in the risk models. The case study ran on existing patient data.",
+   "labels": [],
+   "claims": [
+    "c89",
+    "c107",
+    "c110",
+    "c138"
+   ],
+   "file": "slide-06.html",
+   "cite": "c89 c107 c110 c138"
+  },
+  "S7": {
+   "n": 7,
+   "counter": "07 / 09",
+   "kicker": "The limit",
+   "headline": "Less represented patients may have fewer matches.",
+   "dek": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold.",
+   "body": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold.",
+   "labels": [
+    "A patient",
+    "A role model"
+   ],
+   "claims": [
+    "c108"
+   ],
+   "file": "slide-07.html",
+   "cite": "c108"
+  },
+  "S8": {
+   "n": 8,
+   "counter": "08 / 09",
+   "kicker": "The study",
+   "headline": "Four researchers at four institutions.",
+   "dek": "Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.",
+   "body": "Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.",
+   "labels": [
+    "Esmaeil Keyvanshokooh, Texas A&M University",
+    "Che-Yi Liao, Georgia Institute of Technology",
+    "Francisco Pasquel, Emory University School of Medicine",
+    "Gian-Gabriel P. Garcia, University of Washington"
+   ],
+   "claims": [
+    "c123",
+    "c136",
+    "c118",
+    "c119",
+    "c120",
+    "c121",
+    "c122",
+    "c116"
+   ],
+   "file": "slide-08.html",
+   "cite": "c123 c136 c118 c119 c120 c121 c122 c116"
+  },
+  "S9": {
+   "n": 9,
+   "counter": "09 / 09",
+   "kicker": "Still ahead",
+   "headline": "Four named steps still ahead.",
+   "dek": "The university describes no clinical use yet. The university says the process will involve these four steps. Whose records will it be searching?",
+   "body": "The university describes no clinical use yet. The university says the process will involve these four steps. Whose records will it be searching?",
+   "labels": [
+    "A physician survey",
+    "Connecting DreAMS to patient records",
+    "A way for physicians to review its suggestions during appointments",
+    "Evaluating its impact on treatment decisions and patient health over time"
+   ],
+   "claims": [
+    "c90",
+    "c114",
+    "c135",
+    "c115",
+    "c108"
+   ],
+   "file": "slide-09.html",
+   "cite": "c90 c114 c135 c115 c108"
+  }
+ },
+ "concerns": [
+  "Caption carried verbatim from caption.txt, with no trailing newline added. 'DreAMS is not in clinical use' and 'No patient was treated and no outcome was measured' rest on fact checker notes (c89, c110) and the quotes about work still ahead (c90, c114, c115), which the critic recorded as sanctioned. The same two sentences are on frames 6 and 9 on the same footing.",
+  "Frame 6 'a risk model with its own uncertainty' is ordered by the brief on c107. c107's quote stops at the colon after 'personalized treatment planning' and the word uncertainty is in its note only. A refetch that extends the quote would close this.",
+  "Frame 4 leaves out 'how far a patient's measurements would have to move', which the storyboard carries. That half of the sentence is in c106's note only. The quote carries only the unsuitable treatments half, so only that is set.",
+  "Frame 5 leaves out c111 (an improvement of at least 20% over alternative approaches). The caption critic cut it because it puts a second 20% with a different meaning beside the first and the alternatives are unnamed. The first comment drops c111 for the same reason.",
+  "Frames 4 and 5 call the less than 20% level 'the line' and 'the mark'. No quote calls it a target or a threshold. c89 says the risk could be brought to less than 20% and c129 says 'within acceptable levels'. 'Could cross' in the frame 5 headline is the deck's doorway figure of speech, hedged by 'could' and by 'predicted' in the dek.",
+  "Frame 5 draws exactly 60 past the door and 40 before it, while the source gives a floor (more than 60%) and so a ceiling for the rest. The headline says 'more than 60' and frame 6 says 'fewer than 40'. The artist should not label either group with a bare count.",
+  "Frame 2 prints 'drawn to illustrate' once, the only use in the deck. No slide string gives a number of role models. Frames 2, 4 and 7 still draw three, three and one, which is the artists' illustration and should not be labelled with a count.",
+  "Frame 7 'A patient' and 'A role model' describe the picture. The source gives no second example patient. If a critic reads the labels as fact, drop them.",
+  "Frame 8 runs about 250 characters and carries four name labels because the brief asks for the developer, three co-authors with institutions, the journal, the date and the funder on one frame. 'Type 2 diabetes and hypertension' (c117) is left out to keep the stray numeral off the slide. The kicker is 'The study' and never 'Who built it', since c118 says the three co-authored the study and c123 credits the tool to Keyvanshokooh. The storyboard's 'lead researcher' is used nowhere. Crossref lists Liao first.",
+  "Frame 9 sets the four steps as labels, one per door, so the dek stays short. 'These four steps' with 'will involve' follows c114's 'will also involve' and never says the list is complete. The storyboard hook '4 doors before it reaches an exam room' is not used, because no claim carries an exam room and the phrase presupposes clinical use.",
+  "The brief asks frame 9 to end on 'the site line's question'. Read here as the dek ending on the caption's own closing question with texasaidocket.com named in the sentence before it. If the site line was meant to come last, swap the final two sentences.",
+  "Number words (two sources, three co-authors, four researchers, four institutions, four steps) are figures.data_sources, coauthors, authors, institutions and steps_before_clinic. 'Early 50s' is figures.patient_decade. 'Every hundred' is spelled out as the base of patients_per_hundred_floor and remainder_per_hundred_ceiling.",
+  "Slide shape follows runs/carousel/2026-12-23/copy.json (S1 to S9, counter, file, cite). The brief names the field 'dek' and that run used 'body', so each slide carries the same string under both. If a reader wants only one, delete the other. Never let them differ."
+ ]
+}

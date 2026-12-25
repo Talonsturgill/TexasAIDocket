@@ -1,0 +1,250 @@
+{
+ "weighted_score": 7.482,
+ "judges": [
+  7.304,
+  7.486,
+  7.492
+ ],
+ "spread": 0.188,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.3,
+   "weight": 0.22,
+   "judges": [
+    7.4,
+    7.3,
+    7.3
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.8,
+   "weight": 0.12,
+   "judges": [
+    7.8,
+    8.0,
+    7.8
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.8,
+   "weight": 0.2,
+   "judges": [
+    6.8,
+    8.0,
+    7.8
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.6,
+   "weight": 0.1,
+   "judges": [
+    7.6,
+    7.5,
+    7.6
+   ]
+  },
+  "voice": {
+   "score": 7.2,
+   "weight": 0.1,
+   "judges": [
+    7.2,
+    7.0,
+    7.3
+   ]
+  },
+  "variety": {
+   "score": 7.8,
+   "weight": 0.1,
+   "judges": [
+    7.8,
+    7.5,
+    7.8
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.304 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.486 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.492 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.304,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.304 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.486,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.486 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.492,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.492 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The tape, door and figures sit on a flat purple field cut by a hard diagonal light band, the grey slab under the role models floats with no ground, and the figures are about a tenth of the frame height, so the frame that defines the line reads as objects on a gradient.",
+     "fix": "Lay one continuous terrazzo floor under the whole scene lit by a single round light pool, drop the separate grey slab, and bring the camera in so the tape's five bays span the full frame width with the role models at least a fifth of the frame height."
+    },
+    {
+     "judge": 2,
+     "problem": "The cutaway slab floats on a flat violet field with black pad shadows under the figures, the three role models are about a tenth of the frame height, and the fifth the door marks can't be counted on the tape.",
+     "fix": "Lay one continuous lit floor under slab, tape and patient with plum contact shadows, scale the doorway group up by about a third along the diagonal, and give the tape five alternating bays with the door closing the first."
+    },
+    {
+     "judge": 3,
+     "problem": "A small slab floats on a diagonal gradient with figures about a tenth of the frame height and black pad shadows, and the door leaf hides the first bay so a reader can't see that the door stands at one fifth of the tape.",
+     "fix": "Scale the tape, door and figures up to run the full frame diagonal on one continuous lit floor, swing the leaf fully open so all five bays show from hook to case, and replace the black pads with plum contact shadows."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A lens flare dot sits on the left edge at the door sill, four dark label plates step down across an empty violet floor, and the door leaves read as flat panels with stretched grain on the nearest.",
+     "fix": "Remove the flare dot and replace it with a soft apricot wedge of light on the floor from under the nearest door, and seat each step label at the foot of its own door so the plates leave the open floor."
+    },
+    {
+     "judge": 2,
+     "problem": "The close has no subject: doors cropped to orange panel texture on the left, the cart small in the top right corner, four dark label plates floating on the carpet tied to no door, the lower 35 percent empty violet floor, and a flare dot on the left edge at the sill.",
+     "fix": "Move the camera back and onto a longer lens so four whole doors run down one wall to the cart, pin one step label to each door at handle height, remove the flare dot and let a soft apricot wedge of light from under the nearest door fall across the floor toward the headline."
+    },
+    {
+     "judge": 3,
+     "problem": "The close is four flat door slabs with stretched wood texture filling the left half, a small cart top right, and four dark label plates stepping diagonally across an empty violet floor, so the labels read as a list dropped on the picture and neither the patient nor the blue accent appears.",
+     "fix": "Pull the camera back on a longer lens so the four doors sit in one wall with a ceiling line, pin each step label to its own door at one height, and stand the orange patient small at the far end of the corridor."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The bluebonnet figure at the right edge shows a bald featureless kit head at full size on the cover, and the hero is seen square from behind with his legs collapsed into one mass on the table.",
+     "fix": "Lower or shift the role model so the top and right edges cut him at the collar, and turn the patient about 40 degrees toward camera so his profile, hands on knees and legs over the table edge are in the picture."
+    },
+    {
+     "judge": 2,
+     "problem": "The cover's largest and brightest mass is the white cabinet, the mullion splits the frame at about two thirds, the patient is a square kit back with a ballooned shirt hem, and the role model at the right edge shows a bare featureless head.",
+     "fix": "Turn the patient to three quarter front with hands on knees and legs over the table edge, crop in so he fills half the frame height with the cabinet cut by the left edge, and lower the right hand figure so the frame cuts him at the collar."
+    },
+    {
+     "judge": 3,
+     "problem": "The largest figure at the right edge is a bald, featureless kit head and torso, and the patient is seen square from behind with a ballooned shirt hem, so the cover of a people deck shows no person a reader can recognise.",
+     "fix": "Lower or shift the standing figure so the frame cuts him at the collar, and turn the patient a quarter toward camera so his profile and a hand on his knee are in the picture."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Both shirts hold their sleeves out stiff as if inflated, with no drape, and the lower third is a flat plum dado carrying only type (machine_qa bottom third at 52 percent craft density).",
+     "fix": "Model the sleeves hanging with folds from the hanger shoulders and a sag at the hem, and pull the camera back along the rail so more bare pegs and their shadows run to the left edge."
+    },
+    {
+     "judge": 3,
+     "problem": "The two shirts are stiff shells with inflated sleeves and only six bare pegs are in frame, so the missing matches are carried by the dek and not by the picture.",
+     "fix": "Pull the camera back along the rail so eight or more bare pegs and their shadows run to the left edge, with the shirts at about two thirds size at the right and their sleeves hanging flat with drape folds."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The patient, the one figure the frame is about, is cut at the thigh by the footer wash with the claim ids across his legs, and his label sits on a wall shadow rather than beside him.",
+     "fix": "Raise the row about 150 px so all four men stand whole above the footer and pin 'The example patient' beside his shoulder."
+    },
+    {
+     "judge": 3,
+     "problem": "Four identical kit backs with arms held off the body read as one mannequin four times, and 'The example patient' pill sits on a shadow and not beside the man it names.",
+     "fix": "Shift each man's weight and arm hang differently and move the patient pill to his shoulder with a short leader."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The headline and dek sit on a dark teal cloud whose edge can be found, with further blobs behind the kicker, counter, claim ids and site line, so the type reads as on soft plates, and the print shadows go green against the deck's plum.",
+     "fix": "Replace the cloud with a real cast shadow of the wall and mullions falling across the right column in the key's direction, drop the footer seats to a third of their strength, and lean the print and mat shadows to plum."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Four heavy dark name plates and two lines of claim ids cover the bottom third and overlap the near folder, and the oak grain is a streaky noise field outside the light pool.",
+     "fix": "Raise the camera about 8 percent so the near folder clears the name block by 40 px, set the four names as half strength pills, and give each folder its own paper stock matched to its pen and mug."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "At feed size the magenta canopy roof reads first as a title band, with its standing seams running through the headline letters.",
+     "fix": "Stop the seams short of the type block with a plain ridge panel and let the far eave cast a narrow shade edge onto the sunlit paving so the roof reads as built."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The nearest back, the largest object in the frame, carries a torn collar notch with a pale tab under a smooth helmet of hair.",
+     "fix": "Push that figure 20 cm further out of the left and bottom edges so the collar leaves the frame and only the shoulder slope and side of the head remain."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 7.482 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 4, 9, 1, 7, 2, 3, 8, 5, 6 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

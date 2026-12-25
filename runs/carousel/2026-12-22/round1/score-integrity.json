@@ -1,0 +1,84 @@
+{
+  "lens": "integrity",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.4,
+      "why": "Nine different pictures, each made for its own sentence, all rendered and lit with violet shade and no near black. Strongest: 5 (the hundred people either side of one door with long violet shadows), 6 (standing inside the shaded group looking through the door), 3 (carpet relief, machine report height_range 49.8, 9 materials, cast_fraction 0.47) and 8 (oak table still life, four pens, folders and mugs). Charged: 4 is a tape and door on a flat purple field with a hard diagonal light band and a grey slab that floats, figures about a tenth of frame height, lower 40 percent type on a fill. 1 puts a bald featureless kit head at the right edge of the cover and shows the hero square from behind. 9 has a lens flare dot at the left edge, a staircase of four dark label plates over an empty floor and doors that read as flat slabs. 7's sleeves stand out stiff rather than hang and machine_qa warns the bottom third carries 52 percent craft density. 2 runs the patient's legs under the footer wash and claim ids. 5's magenta roof reads first as a title band at feed size. slide_critics.json still records 'rework' as the last verdict on 2, 3, 4 and 7."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.8,
+      "why": "Bespoke reading. The spine holds on all nine: Fraunces headline, Manrope dek, JetBrains Mono kicker, counter, claim ids and site line in the same positions, plum and violet shade, apricot light. Bluebonnet means a role model everywhere it appears (shirts on 1, 2, 4, the kept prints and thread on 3, the hung shirt on 7) and is absent from 5, 6, 8, 9 as accent.json says. The doorway motif carries 3, 4, 5, 6 and 9 and the 5 to 6 camera move works. The story runs in order. One frame sits slightly outside: 3's saturated emerald carpet with green print shadows against a declared sage and a plum shade everywhere else. The patient's shirt drifts from orange on 1 to rust red on 2 and 4."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 6.8,
+      "why": "Every numeral traces: 'early 50s' to c99 and figures.patient_decade, '20%' and '60' and '60%' to c89 through compute.py's regex, 'Fewer than 40' to remainder_per_hundred_ceiling (100 minus 60), 'July 9th' to c122, and two, four, four, four to aggregates.json. Floors and ceilings are kept ('More than 60', 'Fewer than 40', 'could'), the pills on 5 carry no bare count, and 2 prints 'drawn to illustrate'. The source is the university's own release plus the Crossref abstract. No hard fail found. More than one phrasing is looser than its source, which is why this is under 7. (a) Frame 9 and the caption say 'DreAMS is not in clinical use' and the caption says 'No patient was treated and no outcome was measured'. No claim quote says either. They rest on the fact checker's notes on c89 and c110 and on inference from c90 and c114, as copy.json's own concerns admit, and they are unscoped where the ledger shows earlier decks refusing or scoping exactly this kind of absence (carousel 84 'any statement that no real patient was involved (no source says it)', carousel 86 'the absence is scoped to the two documents'). The inference is tight, so I read it as loose and not as unverified. (b) Frame 6 'a prediction from a risk model with its own uncertainty' cites c107 and c138, but c138's quote is 'DreAMS accounts for this uncertainty when selecting clinical role models'. The slide uses the uncertainty to discount the result and leaves out that the source says the tool accounts for it. (c) Frame 7 labels 'Another patient' and 'Her role model' under c108 alone. The source gives no second patient and says nothing about sex, and this frame has no 'drawn to illustrate'. (d) Caption and frame 8 credit the tool to Keyvanshokooh alone where c123 and c136 say 'and his colleagues' and Crossref lists Liao first. (e) The source's 'predicted 10-year risk' is printed as 'predicted risk' with no horizon on 4, 5 and the caption, because the 10 could not be fixed in a quote. (f) Frame 9 'the process will involve these four steps' folds the survey sentence (c90) into the 'will also involve' list of three (c114, c135, c115). The 60 and 40 drawn on frame 5 could not be confirmed by eye and render_report.json carries empty 'encodings' for that frame."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A reader learns what the tool does (2, 3), what the case study found (5), that it is a prediction (6), the limit its author states (7), who made it and where it was published (8) and what is still ahead (9). The stake is concrete on 7 and in the closing question 'Whose records will it be searching?'. It stays general on what a Texan can do: no place below 'Texas A&M', no body deciding anything, no date ahead and no action. The claims file correctly refuses a county, so that is honest, but the descriptor's 'what they can do next' is unanswered."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.6,
+      "why": "The cover's 'High risk. Who else is like him?' earns the swipe and frame 2 pays at once with the same man three more times. The deck turns on 6, 'The result is a prediction.', set up by 5's same crowd and door. 7 keeps the pressure. 8, the credits frame, sits between the limit on 7 and the question on 9 that answers it and could move without loss. The close lands as a picture but its question is the last line under a flat headline, 'Four named steps still ahead.'"
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.2,
+      "why": "Plain, restrained and honest about limits with no boosterism: 'The doctor says high risk. Then what?', 'The bare pegs stand for matches the data doesn't hold.' No house rule broken that I could find in the caption or slides (no dashes, colons, banned words, first person or year on July 9th). Flat or awkward lines: 'The line is predicted risk under 20%.', 'Four researchers at four institutions.', 'Four named steps still ahead.' Nothing in the copy is regionally specific beyond the school's name."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.8,
+      "why": "ledger/carousel/topics.json shows no people tone and no figure led deck in the recent run (ream piles, parking lot, roadside poles, truck cab, hangar). Technique, palette and opening move (a man on an exam table through glass) all differ. Familiar moves: the story shape matches carousel 104 on December 23rd (a Texas A&M research AI with a not yet clinical caveat), and bluebonnet was the accent on carousel 97 on December 7th. No topic repeat inside 30 days: tx-2026-0436 and DreAMS appear nowhere in the window."
+    }
+  ],
+  "weighted_score": 7.304,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Scope the three unquoted absences to the source on frame 9 and in the caption (for example 'Texas A&M describes no clinical use yet' and 'The result is a predicted risk from existing data'), add the source's own point that DreAMS accounts for risk model uncertainty to frame 6, and replace frame 7's 'Another patient' and 'Her role model' labels with an illustration line, since those are the places the deck says more than a quoted claim does.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "The tape, door and figures sit on a flat purple field cut by a hard diagonal light band, the grey slab under the role models floats with no ground, and the figures are about a tenth of the frame height, so the frame that defines the line reads as objects on a gradient.",
+      "fix": "Lay one continuous terrazzo floor under the whole scene lit by a single round light pool, drop the separate grey slab, and bring the camera in so the tape's five bays span the full frame width with the role models at least a fifth of the frame height."
+    },
+    {
+      "slide": 1,
+      "problem": "The bluebonnet figure at the right edge shows a bald featureless kit head at full size on the cover, and the hero is seen square from behind with his legs collapsed into one mass on the table.",
+      "fix": "Lower or shift the role model so the top and right edges cut him at the collar, and turn the patient about 40 degrees toward camera so his profile, hands on knees and legs over the table edge are in the picture."
+    },
+    {
+      "slide": 9,
+      "problem": "A lens flare dot sits on the left edge at the door sill, four dark label plates step down across an empty violet floor, and the door leaves read as flat panels with stretched grain on the nearest.",
+      "fix": "Remove the flare dot and replace it with a soft apricot wedge of light on the floor from under the nearest door, and seat each step label at the foot of its own door so the plates leave the open floor."
+    },
+    {
+      "slide": 7,
+      "problem": "Both shirts hold their sleeves out stiff as if inflated, with no drape, and the lower third is a flat plum dado carrying only type (machine_qa bottom third at 52 percent craft density).",
+      "fix": "Model the sleeves hanging with folds from the hanger shoulders and a sag at the hem, and pull the camera back along the rail so more bare pegs and their shadows run to the left edge."
+    },
+    {
+      "slide": 2,
+      "problem": "The patient, the one figure the frame is about, is cut at the thigh by the footer wash with the claim ids across his legs, and his label sits on a wall shadow rather than beside him.",
+      "fix": "Raise the row about 150 px so all four men stand whole above the footer and pin 'The example patient' beside his shoulder."
+    },
+    {
+      "slide": 5,
+      "problem": "At feed size the magenta canopy roof reads first as a title band, with its standing seams running through the headline letters.",
+      "fix": "Stop the seams short of the type block with a plain ridge panel and let the far eave cast a narrow shade edge onto the sunlit paving so the roof reads as built."
+    }
+  ]
+}

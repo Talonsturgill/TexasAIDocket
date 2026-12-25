@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 7 of 9, FEWER MATCHES (c108). LOOK V2 people. REBUILD, concept 2 of the concepts file:
+     THE ONE HOOK TAKEN. A long oak peg rail on a clinic wall, seen by a parallel raking camera. One apricot shirt on a
+     wooden hanger (another patient) and beside it exactly one bluebonnet shirt of the same cut and size (her role model).
+     Every other peg on the rail is bare, and the bare pegs run out of the frame to the left, each with its own long cast
+     on the plaster. No person is drawn. The type sits low on the plum dado under the bare pegs. FIG is empty. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:944px; width:700px; text-align:left">Less represented patients may have fewer matches.</h1>
+<p class="dek" id="dek" style="left:74px; top:1120px; width:700px; font-size:24px; line-height:1.33">Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold.</p>
+<div class="lab plain" id="lab-patient" style="font-size:24px">A patient</div>
+<div class="lab" id="lab-model" style="font-size:24px; background:#4E5FA8; color:#fff6ec">A role model</div>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const ROOM = { w: 18, d: 6, h: 3.2 };
+const WZ = -ROOM.d / 2 + 0.1;                 /* the face of the room's back wall */
+const RAIL_Y = 1.75, PITCH = 0.36;            /* the peg rail's height and the pegs' spacing, metres */
+const SPAN = 1.45;                            /* the parallel camera's width, metres */
+const CAM_AZ = 46, CAM_EL = 8;                /* raking, from the right, a little above */
+const KEY = { az: 60, el: 31 };               /* from the right and the camera's side: every peg casts left and down */
+const APRICOT = 0xE0956A;
+const WALLC = 0xf3c39c, DADO = 0x6d3f7c, DADO_CAP = 0x80508e, OAK = 0xba8c5e;
+const PEG_PATIENT = 0, PEG_MODEL = -1;        /* peg indexes: her shirt, and the one match on the next peg along */
+const PEG_FROM = -14, PEG_TO = 6;
+const AT = [842, 330];                        /* where the patient's peg lands on the 1080 by 1350 frame */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  if (Object.keys(window.FIG).length) throw new Error('this frame draws no figure and FIG must be empty');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The limit", counter: "07 / 09", src: "c108", fit: { min: 46, max: 54, maxLines: 3 } });
+  /* the dek sits under the headline's own glyphs (the h1 box can stand taller than its lines) */
+  { const hk = document.getElementById('hook'), rg = document.createRange(); rg.selectNodeContents(hk);
+    document.getElementById('dek').style.top = Math.round(rg.getBoundingClientRect().bottom + 14) + 'px'; }
+
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 80, fog: 0.0 });
+  TXT.frame(R, { fov: 30, from: [4, 1.6, 4], look: [0, 1.4, WZ] });
+  TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: WALLC, trim: 0x5a3568, window: null, light: 0.62 });
+
+  /* ---- THE WALL: painted plaster above, a plum dado standing proud below with its cap rail ---- */
+  const mk = (name, p, cls, phys) => { const m = K.mat(name, p, phys !== false); m.name = name; if (cls) m.userData.txSurface = cls; return m; };
+  const plaster = mk('plaster-wall-apricot', { color: WALLC, roughness: 0.94 }, 'mineral', false);
+  plaster.userData.txRelief = 1.5;
+  const dadoM = mk('painted-dado-plum', { color: DADO, roughness: 0.62 }, 'paint', false);
+  const capM = mk('painted-cap-plum', { color: DADO_CAP, roughness: 0.5, clearcoat: 0.2 }, 'paint');
+  const oak = mk('oak-peg-rail', { color: OAK, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.5 }, 'wood');
+  const oakDark = mk('oak-hanger', { color: 0x7a4a2c, roughness: 0.45, clearcoat: 0.35 }, 'wood');
+  const steel = mk('polished-steel-hook', { color: 0xdfe2ea, metalness: 0.95, roughness: 0.22 }, 'metal');
+  const brass = mk('brass-screw', { color: CH.BRASS, metalness: 0.95, roughness: 0.3 }, 'metal');
+  const pearl = mk('pearl-button', { color: 0xfbf1e4, roughness: 0.3, clearcoat: 0.6 }, 'plastic');
+  const sh = (m) => { m.traverse((x) => { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; } }); return m; };
+  const wall = new THREE.Group();
+  const slab = TXT.roundedBox(ROOM.w - 1, ROOM.h, 0.012, 0.002, plaster); slab.position.set(0, ROOM.h / 2, WZ + 0.006); slab.userData.txBevel = false; wall.add(slab);
+  const DADO_H = 0.9, DADO_T = 0.014;
+  const dado = TXT.roundedBox(ROOM.w - 1, DADO_H, DADO_T, 0.004, dadoM); dado.position.set(0, DADO_H / 2, WZ + 0.012 + DADO_T / 2); wall.add(dado);
+  const cap = TXT.roundedBox(ROOM.w - 1, 0.05, 0.034, 0.014, capM); cap.position.set(0, DADO_H + 0.012, WZ + 0.012 + 0.017); wall.add(cap);
+  const bead = TXT.roundedBox(ROOM.w - 1, 0.016, 0.02, 0.007, capM); bead.position.set(0, DADO_H - 0.035, WZ + 0.012 + 0.012); wall.add(bead);
+  /* the dado is framed: a stile every STILE metres and a low rail, each standing proud with a lit and a shadowed edge */
+  const STILE = 0.62;
+  for (let x = -ROOM.w / 2 + 1; x < ROOM.w / 2 - 1; x += STILE) { const st = TXT.roundedBox(0.1, DADO_H - 0.1, 0.022, 0.008, dadoM); st.position.set(x + 0.17, (DADO_H - 0.1) / 2 + 0.02, WZ + 0.012 + DADO_T + 0.01); wall.add(st); }
+  const lowRail = TXT.roundedBox(ROOM.w - 1, 0.12, 0.022, 0.008, dadoM); lowRail.position.set(0, 0.3, WZ + 0.012 + DADO_T + 0.01); wall.add(lowRail);
+  sh(wall); slab.castShadow = false; R.scene.add(wall);
+
+  /* ---- THE RAIL: an oak board with a turned Shaker peg every PITCH metres, a brass screw between ---- */
+  const RAIL_T = 0.024, RAIL_Z = WZ + 0.012 + RAIL_T;       /* the board's face */
+  const rail = new THREE.Group();
+  const board = TXT.roundedBox(ROOM.w - 1.2, 0.105, RAIL_T, 0.008, oak); board.position.set(0, RAIL_Y, RAIL_Z - RAIL_T / 2); rail.add(board);
+  const PEG_L = 0.098, PEG_TILT = 0.15;
+  const pegProfile = [[0, 0], [0.0125, 0], [0.0125, 0.008], [0.0095, 0.022], [0.0085, 0.05], [0.0095, 0.064], [0.014, 0.074], [0.0185, 0.081], [0.0195, 0.087], [0.017, 0.093], [0.01, 0.097], [0, PEG_L]];
+  const pegX = (k) => k * PITCH;
+  const pegs = [];
+  for (let k = PEG_FROM; k <= PEG_TO; k++) {
+    const p = TXT.lathe(pegProfile, oak, { segments: 40 }); p.rotation.x = Math.PI / 2 - PEG_TILT; p.position.set(pegX(k), RAIL_Y, RAIL_Z - 0.002);
+    p.userData.peg = k; rail.add(p); pegs.push(p);
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.004, 20), brass); s.rotation.x = Math.PI / 2; s.position.set(pegX(k) + PITCH / 2, RAIL_Y, RAIL_Z + 0.001); rail.add(s);
+  }
+  sh(rail); R.scene.add(rail);
+
+  /* ---- A SHIRT ON A HANGER, origin where the hook rides the peg. One cut, one size: only the cloth and the folds differ ---- */
+  const CUT = { shoulder: 0.205, len: 0.66, slope: 0.40, y0: -0.118 };
+  const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  function makeShirt(color, seed) {
+    const rnd = CH.rng(seed), ph = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28, rnd() * 6.28];
+    const g = new THREE.Group();
+    const c0 = new THREE.Color(color);
+    const cloth = mk('cotton-shirt-' + color.toString(16), { color, roughness: 0.92, sheen: 0.22, sheenRoughness: 0.9, sheenColor: c0.clone().lerp(new THREE.Color(0xffffff), 0.15), side: THREE.DoubleSide }, 'fabric');
+    const collarM = mk('cotton-collar-' + color.toString(16), { color: c0.clone().lerp(new THREE.Color(0xffffff), 0.06), roughness: 0.9, sheen: 0.2, sheenRoughness: 0.85, side: THREE.DoubleSide }, 'fabric');
+    const hw = (v) => CUT.shoulder - 0.02 * Math.sin(Math.PI * Math.min(1, v * 1.15)) + 0.024 * v * v;
+    const hd = (v) => 0.014 + 0.042 * sm(v / 0.18) - 0.008 * v;
+    const fold = (X, v) => Math.pow(v, 1.1) * (0.012 * Math.sin(X * 36 + ph[0] + 1.6 * v) + 0.006 * Math.sin(X * 19 + ph[1] + 4 * v)) + 0.004 * Math.sin(v * 13 + X * 8 + ph[2]) * sm(v / 0.2);
+    const yOf = (X, v) => CUT.y0 - CUT.len * v - CUT.slope * Math.abs(X) * (1 - v) * (1 - v) + 0.026 * v * Math.pow(X / hw(v), 2);
+    const grid = (NU, NV, f, closed) => {
+      const pos = [], uv = [], idx = [];
+      for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) { const p = f(i / NU, j / NV); pos.push(p[0], p[1], p[2]); uv.push(i / NU * 3, j / NV * 3); }
+      for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+      geo.computeVertexNormals();
+      if (closed) { const n = geo.attributes.normal; for (let j = 0; j <= NV; j++) { const a = j * (NU + 1), b = a + NU; const x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, y, z) || 1; n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l); } }
+      return geo;
+    };
+    /* the body: a flattened loop of cloth hung from the hanger's shoulders, the seam at the back against the wall */
+    const body = new THREE.Mesh(grid(144, 64, (u, v) => {
+      const th = 2 * Math.PI * u - Math.PI / 2, c = Math.cos(th), s = Math.sin(th);
+      const X = hw(v) * Math.sign(c) * Math.pow(Math.abs(c), 0.75);
+      const Z = hd(v) * Math.sign(s) * Math.pow(Math.abs(s), 0.85) + fold(X, v) * (s >= 0 ? 1 : -0.4) * Math.sqrt(Math.abs(s));
+      return [X + 0.006 * v * Math.sin(v * 9 + ph[3]) * (X / hw(v)), yOf(X, v), Z];
+    }, true), cloth);
+    g.add(body);
+    /* two short sleeves, hanging limp from the shoulder tips */
+    [-1, 1].forEach((sx) => {
+      const S = [sx * 0.15, -0.238], dl = Math.hypot(0.42, 0.9), dir = [sx * 0.42 / dl, -0.9 / dl], nn = [sx * 0.9 / dl, 0.42 / dl], LEN = 0.2;
+      const sl = new THREE.Mesh(grid(48, 14, (u, t) => {
+        const a = 2 * Math.PI * u - Math.PI / 2, rw = 0.076 - 0.012 * t, rz = 0.046 - 0.008 * t, w = 0.004 * Math.sin(t * 11 + a * 2 + ph[1] + sx);
+        return [S[0] + dir[0] * t * LEN + nn[0] * (rw + w) * Math.cos(a), S[1] + dir[1] * t * LEN + nn[1] * (rw + w) * Math.cos(a), (rz + w) * Math.sin(a) + 0.004];
+      }, true), cloth);
+      g.add(sl);
+      /* the sleeve's turned hem, a rolled edge of cloth so the open end is never a paper edge */
+      const hemPts = []; for (let i = 0; i <= 36; i++) { const a = 2 * Math.PI * i / 36, rw = 0.064, rz = 0.038; hemPts.push([S[0] + dir[0] * LEN + nn[0] * rw * Math.cos(a), S[1] + dir[1] * LEN + nn[1] * rw * Math.cos(a), rz * Math.sin(a) + 0.004]); }
+      g.add(TXT.tube(hemPts, 0.0035, collarM, { segments: 72, radial: 8 }));
+    });
+    /* the body's rolled hem */
+    { const pts = []; for (let i = 0; i <= 96; i++) { const th = 2 * Math.PI * i / 96 - Math.PI / 2, c = Math.cos(th), s = Math.sin(th), X = hw(1) * Math.sign(c) * Math.pow(Math.abs(c), 0.75);
+        pts.push([X, yOf(X, 1), hd(1) * Math.sign(s) * Math.pow(Math.abs(s), 0.85) + fold(X, 1) * (s >= 0 ? 1 : -0.4) * Math.sqrt(Math.abs(s))]); }
+      g.add(TXT.tube(pts, 0.0038, collarM, { segments: 220, radial: 8 })); }
+    /* the collar: a stand round the hanger's neck that rolls over and falls to two points at the front */
+    const GAP = 0.34, ex = 0.06, ez = 0.034;
+    const rows = (fr) => { const fall = 0.04 + 0.055 * fr * fr; return [[1.0, 0], [0.98, 0.02], [1.08, 0.027], [1.26, 0.02 - fall * 0.5], [1.42, 0.018 - fall]]; };
+    const collar = new THREE.Mesh(grid(72, 4, (u, w) => {
+      const phi = GAP + (2 * Math.PI - 2 * GAP) * u, fr = (1 + Math.cos(phi)) / 2, rw = rows(fr)[Math.round(w * 4)];
+      const yb = CUT.y0 - 0.012 - 0.03 * fr;
+      return [ex * rw[0] * Math.sin(phi) * (1 + 0.25 * fr * (rw[0] - 1) * 3), yb + rw[1], ez * rw[0] * Math.cos(phi) + 0.016 * fr + (rw[0] - 1) * 0.02 * fr];
+    }, false), collarM);
+    g.add(collar);
+    /* the placket and its buttons, following the cloth's own folds down the front */
+    const zFront = (X, v) => hd(v) + fold(X, v);
+    const placket = new THREE.Mesh(grid(2, 40, (u, v) => { const X = (u - 0.5) * 0.03, vv = 0.07 + v * 0.93; return [X, yOf(X, vv), zFront(X, vv) + 0.0035]; }, false), collarM);
+    g.add(placket);
+    for (let b = 0; b < 6; b++) { const vv = 0.12 + b * 0.155; const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.0062, 0.0062, 0.003, 18), pearl); bt.rotation.x = Math.PI / 2; bt.position.set(0, yOf(0, vv), zFront(0, vv) + 0.0055); g.add(bt); }
+    /* the hanger: a wooden bow under the shoulders, a steel hook over the peg */
+    const bow = TXT.tube([[-0.16, -0.196, 0], [-0.08, -0.16, 0], [0, -0.124, 0], [0.08, -0.16, 0], [0.16, -0.196, 0]], 0.007, oakDark, { segments: 60, radial: 12 }); bow.scale.z = 1.3; g.add(bow);
+    const hk = [], HR = 0.021, HC = -0.011; for (let a = -40; a <= 180; a += 10) hk.push([HR * Math.cos(a * Math.PI / 180), HC + HR * Math.sin(a * Math.PI / 180), 0]);
+    hk.push([-0.018, -0.03, 0], [-0.006, -0.046, 0], [0, -0.062, 0], [0, -0.112, 0]);
+    g.add(TXT.tube(hk, 0.0028, steel, { segments: 90, radial: 10 }));
+    g.userData.cut = { hw: hw(1), len: CUT.len, color };
+    return sh(g);
+  }
+  const hang = (shirt, k, out) => { shirt.position.set(pegX(k), RAIL_Y + 0.0095, RAIL_Z + 0.05 + (out || 0)); shirt.userData.peg = k; R.scene.add(shirt); return shirt; };
+  const hers = hang(makeShirt(APRICOT, 73), PEG_PATIENT, 0.012);
+  const model = hang(makeShirt(CH.ACCENT, 88), PEG_MODEL, 0);
+  hers.rotation.z = 0.012; model.rotation.z = -0.02;
+  /* the checks: two shirts and no more, the role model's of her own cut, and every other peg bare */
+  const hung = [hers, model];
+  if (hung.length !== 2 || PEG_PATIENT === PEG_MODEL || Math.abs(PEG_PATIENT - PEG_MODEL) !== 1) throw new Error('one patient shirt and one role model shirt hang on neighbouring pegs');
+  if (hers.userData.cut.hw !== model.userData.cut.hw || hers.userData.cut.len !== model.userData.cut.len) throw new Error('the role model shirt is not her cut and size');
+  if (model.userData.cut.color !== CH.ACCENT || hers.userData.cut.color === CH.ACCENT) throw new Error('the accent is the role model shirt and nothing else');
+  const bare = pegs.filter((p) => hung.every((s) => s.userData.peg !== p.userData.peg));
+  if (bare.length !== pegs.length - 2) throw new Error('every peg but two is bare');
+
+  /* ---- THE PARALLEL CAMERA, raking along the wall from the right, the patient's peg at AT ---- */
+  const cam = CH.ortho(THREE, R, SPAN); cam.near = 0.5; cam.far = 40;
+  { const az = CAM_AZ * Math.PI / 180, el = CAM_EL * Math.PI / 180, D = 8.5, ppm = CH.W / SPAN;
+    const right = [Math.cos(az), 0, -Math.sin(az)], up = [-Math.sin(el) * Math.sin(az), Math.cos(el), -Math.sin(el) * Math.cos(az)];
+    const A = [pegX(PEG_PATIENT), RAIL_Y, RAIL_Z + 0.05], dx = (AT[0] - CH.W / 2) / ppm, dy = (CH.H / 2 - AT[1]) / ppm;
+    const look = [0, 1, 2].map((i) => A[i] - right[i] * dx - up[i] * dy);
+    cam.position.set(look[0] + D * Math.sin(az) * Math.cos(el), look[1] + D * Math.sin(el), look[2] + D * Math.cos(az) * Math.cos(el));
+    cam.lookAt(look[0], look[1], look[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); }
+
+  TXT.deckRig(R, CH.rigSpec(W, 5, 4096), Object.assign(CH.rigOpts([-0.5, 1.3, WZ], { distance: 14, shadowFar: 40, normalBias: 0.0015 }), { light: KEY }));
+  CH.unacne(R, 0.0015);
+  R.scene.add(new THREE.HemisphereLight(0x9a86f2, 0xf0b89a, 0.34));   /* a violet fill, so every cast leans plum */
+
+  /* ---- THE ACTING: the two shirts sway on their pegs, and the key drifts so every bare peg's cast sweeps the plaster ---- */
+  TXT.act(R, hers, 'swing', { name: 'patient-shirt-sways', axis: 'z', amp: 0.07, period: 3.4 });
+  TXT.act(R, model, 'swing', { name: 'role-model-shirt-sways', axis: 'z', amp: 0.055, period: 4.3 });
+  let key = null; R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow && !key) key = l; });
+  if (!key) throw new Error('no shadow casting key in the rig');
+  { const kt = key.target.position.clone(), kd = key.position.clone().sub(kt), kr = Math.hypot(kd.x, kd.z), ka = Math.atan2(kd.x, kd.z);
+    TXT.act(R, key, 'fn', { name: 'key-drift', fn: (t, obj) => {
+      const a = ka + 0.2 * Math.sin(t * 2 * Math.PI / 9.5) + 0.05 * Math.sin(t * 2 * Math.PI / 3.1);
+      obj.position.set(kt.x + kr * Math.sin(a), kt.y + kd.y * (1 - 0.18 * Math.sin(t * 2 * Math.PI / 6.3)), kt.z + kr * Math.cos(a));
+    } }); }
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the two shirts hang in the right of the frame, and the bare pegs own the left */
+  hung.forEach((s) => { const r = CH.rectOf(THREE, R, s, 0); if (r[0] < 330) throw new Error('a shirt hangs in the bare side at x ' + r[0].toFixed(0)); if (r[3] / CH.H < 0.3) throw new Error('a shirt spans only ' + (r[3] / CH.H).toFixed(2) + ' of the frame'); });
+  const bareInFrame = bare.filter((p) => { const q = CH.project(THREE, R, [p.position.x, RAIL_Y, RAIL_Z + 0.05]); return q[0] > 0 && q[0] < CH.W; });
+  if (bareInFrame.length < 2) throw new Error('the frame shows fewer than two bare pegs');
+
+  /* the labels: one pill over each shirt above the rail, the role model's in the accent, each with a short leader to its hook */
+  const pm = document.getElementById('lab-patient'), mm = document.getElementById('lab-model');
+  const hp = CH.project(THREE, R, [hers.position.x, hers.position.y + 0.02, hers.position.z]), mp = CH.project(THREE, R, [model.position.x, model.position.y + 0.02, model.position.z]);
+  let px = hp[0] + 60, mx = mp[0] - 70; const need = (pm.offsetWidth + mm.offsetWidth) / 2 + 18;
+  px = Math.min(CH.W - 86 - pm.offsetWidth / 2, px); if (px - mx < need) mx = px - need;
+  const put = (el, x, y) => { el.style.left = Math.round(x - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(y) + 'px'; return [x, y + el.offsetHeight]; };
+  const pb = put(pm, px, hp[1] - 150), mb = put(mm, mx, mp[1] - 132);
+  CH.leader(THREE, R, [Math.min(pb[0], hp[0] + 30), pb[1] + 2], [hers.position.x, hers.position.y + 0.035, hers.position.z], 'the patient shirt');
+  CH.leader(THREE, R, [Math.max(mb[0], mp[0] - 30), mb[1] + 2], [model.position.x, model.position.y + 0.035, model.position.z], 'the role model shirt');
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    /* the type stands on the dado's own plum; one wide weak seat under it, one even fall at the top for the kicker and
+       counter and one at the foot, so no seat has an edge that can be found */
+    { const g = cx.createLinearGradient(0, 0, 0, 330), c = CH.lowRGB(); [[0, 0.68], [0.35, 0.54], [0.7, 0.2], [1, 0]].forEach((k) => g.addColorStop(k[0], 'rgba(' + c + ',' + k[1] + ')')); cx.fillStyle = g; cx.fillRect(0, 0, CH.W, 330); }
+    CH.seat(cx, { a: 0.26, fade: 220 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.5, height: 240 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

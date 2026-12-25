@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the plain question",
   "the who",
   "the before and after",
   "the two things",
   "the object",
-  "the number that is wrong"
+  "the number that is wrong",
+  "the plain question"
  ],
  "entries": [
   {
@@ -1911,6 +1911,25 @@
    "move_note": "Opens on the 532 net rise, climbs the four reports, closes on the no fee, no expiry authorization."
   },
   {
+   "date": "2026-12-22",
+   "carousel_no": 105,
+   "opening_move": "the plain question",
+   "structure": "Question and answer",
+   "closing_move": "ask the one question the decision leaves open",
+   "first_line": "The doctor says high risk. Then what?",
+   "words": 136,
+   "commas": 1,
+   "commas_per_100w": 0.7,
+   "chars": 859,
+   "hashtags": [
+    "#TexasAM",
+    "#MaysBusinessSchool",
+    "#AIMAHEAD"
+   ],
+   "critic_note": "Neither candidate shipped as written; the plain question candidate was cut to the band and two unscoped absences were reworded after panel round 1.",
+   "move_note": "Opens on the doctor's high risk call and the question after it, answers with the tool and its predicted result, closes on whose records it will search."
+  },
+  {
    "date": "2026-12-23",
    "carousel_no": 104,
    "opening_move": "the correction",
@@ -1931,12 +1950,12 @@
   }
  ],
  "structures_recent": [
-  "Pivot",
   "Zoom out",
-  "Ladder"
+  "Ladder",
+  "Question and answer"
  ],
  "closing_moves_recent": [
-  "point at the record, plainly, without a call to action"
+  "ask the one question the decision leaves open"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }
