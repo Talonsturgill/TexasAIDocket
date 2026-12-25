@@ -1,0 +1,76 @@
+{
+  "beat": "what-texas-makes",
+  "findings": [
+    {
+      "headline": "Texas gave Tesla a $40 million chip fund grant for a research fab at Gigafactory Texas in Austin",
+      "what_happened": "Governor Abbott announced on December 18th that the Texas Semiconductor Innovation Fund extended a grant of $40 million to Tesla for a semiconductor research and fabrication learning facility at Gigafactory Texas. The release describes a 2 million-square-foot expansion, 500 new jobs and $8 billion in capital investment, and says the work covers chip design, prototyping, process development, testing and validation. The release names no chip, no customer and no opening date, and it does not use the term AI.",
+      "who_decided": "Office of the Texas Governor, through the Texas CHIPS Office and the Texas Semiconductor Innovation Fund. Tesla, Inc. is the recipient.",
+      "when": "2026-12-18",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "The expansion is expected to create 500 new jobs and represents $8 billion in capital investment.",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A carmaker in Travis County is taking state money to learn to make its own chips, and the public record so far says what the building is for and not what it will produce or when.",
+      "unverified": [
+        "Travis County is this scout's placement of Gigafactory Texas. The release says Austin and names no county.",
+        "The release does not say the chips are for AI. Any link to Tesla's AI chips or robotaxi fleet is not in the source.",
+        "No construction or operating timeline is given in the release or in Community Impact's December 21st story.",
+        "Counter-image from Community Impact, https://communityimpact.com/east-austin/business/tesla-wins-40m-state-grant-for-8b-giga-texas-expansion-in-east-austin/ (fetched). It reports Tesla 'fell short of some reporting requirements' under a county tax incentive deal. Check that story's wording before use.",
+        "Other release fragments returned by the fetch, each verbatim as returned. 'The project supports activities related to chip design, prototyping, process-development, testing, and validation.' and 'Tesla is grateful to the Texas Semiconductor Innovation Fund for supporting our new research fab at Giga Texas,' (unnamed Tesla spokesperson).",
+        "Quotes were pulled through a fetch tool that returns short fragments. Re-read the page before a quote ships."
+      ]
+    },
+    {
+      "headline": "TSMC selected Brazos County for a chip campus and Texas extended two state grants",
+      "what_happened": "Governor Abbott announced on December 15th that TSMC selected Brazos County for a new semiconductor manufacturing campus, described as a $22.6 billion investment with 2,099 jobs in the first phase. The state extended a Texas Enterprise Fund grant of $31,485,000 and a Texas Semiconductor Innovation Fund grant of $230 million. This is the step after the JETI school tax application the deck covered on December 2nd, and the release still names no chip, no output and no start date.",
+      "who_decided": "Taiwan Semiconductor Manufacturing Company chose the site. The Office of the Texas Governor extended the Texas Enterprise Fund and Texas Semiconductor Innovation Fund grants.",
+      "when": "2026-12-15",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": true},
+      "quote": "and a Texas Semiconductor Innovation (TSIF) grant of $230 million have been extended to TSMC.",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-tsmc-expansion-in-brazos-county",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The largest contract chipmaker in the world has now committed to a named Texas county, with state grant money attached on top of the school tax limitation already applied for.",
+      "unverified": [
+        "OFF TABLE CHECK. The December 2nd deck covered the TSMC JETI application in Brazos County. This is the site selection and grant announcement, a new development on the same project. The showrunner decides whether it clears the 30 day rule.",
+        "The release does not mention AI and names no product or process node.",
+        "The quote is the second half of one sentence. The first half as returned by the fetch reads 'A Texas Enterprise Fund (TEF) grant of $31,485,000 with a $30,000 Veteran Created Job Bonus'. The join between the halves was not seen in one piece.",
+        "First sentence fragments as returned. 'Governor Greg Abbott today announced Taiwan Semiconductor Manufacturing Company (TSMC) has selected Brazos County' then 'for a new semiconductor manufacturing campus, representing a $22.6 billion investment' then 'that will create 2,099 new Texas jobs in the first phase.'",
+        "The exact site inside Brazos County is not named in the release. College Station appears only in a school superintendent's quote.",
+        "Brazos County on ERCOT is this scout's placement and is not stated in the release."
+      ]
+    },
+    {
+      "headline": "Samsung said it will add three fabs in Taylor and raise its Texas investment to $133 billion",
+      "what_happened": "The Korea Times reported on December 17th that Samsung Electronics announced an additional $96 billion investment in Texas, with $75 billion for three more fabs in Taylor making logic chips at 2 nanometers and below. The paper says the first Taylor fab is in operation with mass production targeted for 2027 and the second is under construction with production targeted for 2030. This is a company announcement of a plan and not a government action, and the three new fabs carry no reported dates.",
+      "who_decided": "Samsung Electronics",
+      "when": "2026-12-17",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": true},
+      "quote": "Samsung's first fab in Taylor is now in operation, with mass production targeted for 2027.",
+      "url": "https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Taylor's one fab has not yet reached mass production, and the company is now promising five on the same site, so the plan runs well ahead of anything the town can count today.",
+      "unverified": [
+        "Samsung's own release was not found or fetched. Every figure here is the Korea Times reporting it.",
+        "The date is the Korea Times publication date in Korea time, where the paper says 'announced Thursday'. US outlets in search results give December 16th. Not reconciled.",
+        "Other fragments as returned by the fetch. 'Samsung Electronics announced Thursday an additional $96 billion investment in Texas,' and 'increasing its total investment in the state to $133 billion.' and 'Samsung plans to dedicate $75 billion to three additional fabs in Taylor.' and 'The second fab is under construction, with production targeted to begin in 2030.'",
+        "The article does not use the term AI for the chips. It says Samsung used the term super intelligence.",
+        "Williamson County and ERCOT are this scout's placement of Taylor and are not in the article.",
+        "Related and smaller. Fox 7 Austin on December 23rd reported a $3.3 million state grant to Samsung's Austin fab, https://www.fox7austin.com/news/samsung-austin-fab-ramp-up-production-computer-chips-new-3-3m-grant (fetched). The story gives the company's investment as more than $300 million in one place and more than $330 million in another. The governor's release at the expected URL returned the September 2025 Taylor grant instead, so the primary was not confirmed. It carries a usable counter voice, Brian Smith of St. Edward's University, 'Governor Abbott realizes that the money's not spent; it may not be spent in the next administration,'"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas semiconductor fab announcement December 2026",
+    "Samsung Taylor fab production December 2026",
+    "Texas Semiconductor Innovation Fund grant Governor Abbott announces December 2026",
+    "Texas factory AI servers robots manufacturing Houston Fort Worth plant opens December 2026",
+    "gov.texas.gov Governor Abbott announces TSMC Brazos County Texas Semiconductor Innovation Fund",
+    "Governor Abbott Tesla Texas Semiconductor Innovation Fund grant Gigafactory Samsung Austin Semiconductor grant Samsung Taylor $133 billion",
+    "Samsung $133 billion Texas Taylor three additional fabs announcement Samsung newsroom",
+    "Governor Abbott Announces Texas Semiconductor Innovation Fund Grant To Tesla gov.texas.gov"
+  ]
+}

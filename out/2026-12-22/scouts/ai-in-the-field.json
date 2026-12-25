@@ -1,0 +1,61 @@
+{
+  "beat": "ai-in-the-field",
+  "findings": [
+    {
+      "headline": "A driverless Tesla Cybercab with no passengers hit a barrier in Round Rock on December 15th and federal regulators are in contact with Tesla.",
+      "what_happened": "TechCrunch reported that a Tesla Cybercab carrying no passengers was in a single vehicle crash on RM 620 in Round Rock, in a service area Tesla had recently added north of Austin. Nobody was hurt and Round Rock police issued no citations. NHTSA is in contact with Tesla and has not opened a formal investigation, and riders report the service is unavailable in the Round Rock area while Cybercab rides continue in central Austin.",
+      "who_decided": "Tesla (operator of the Cybercab robotaxi service). Round Rock Police Department is reviewing the crash. The National Highway Traffic Safety Administration is in contact with Tesla.",
+      "when": "2026-12-15",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": true},
+      "quote": "While no one was hurt in the single-vehicle crash, it has captured the attention of federal regulators.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The two seat car with no steering wheel is carrying paying riders on Central Texas roads, and the first reported crash drew a police review and a federal inquiry short of an investigation.",
+      "unverified": [
+        "No primary document was fetched. There is no Round Rock police report, NHTSA statement or Tesla statement in hand, only TechCrunch's account of them.",
+        "The fetch tool returned short verbatim sentences and paraphrased the rest. The details that the car swerved to avoid a possible collision, that police requested video from Tesla, and that service stopped in Round Rock come from the tool's paraphrase of the article and need a read of the page before they are quoted.",
+        "The service outage in Round Rock rests on customer reports and a tracking site cited by TechCrunch, not on a Tesla statement. TechCrunch says Tesla did not respond.",
+        "Round Rock is placed in Williamson County here. The exact crash location on RM 620 was not checked against the county line with Travis County.",
+        "Other supporting sentences the tool returned verbatim. 'The agency clarified that it has not opened a formal investigation.' 'According to the department's account, the Tesla Cybercab was traveling westbound on RM 620 in Round Rock.' 'A Tesla representative was on-site when officers arrived, and no citations were issued, according to the spokesperson.'",
+        "Overlap warning. The December 17th deck covered the TxDMV automated vehicle report, which counted Tesla Robotaxi vehicles, and the December 15th deck covered Kodiak driverless trucks. This crash is a new event but sits in the same topic family, so the 30 day topic rule needs a check.",
+        "Expansion figures from search snippets (service area square miles) were not confirmed in a fetched page and are left out."
+      ]
+    },
+    {
+      "headline": "Dallas police sent drones to 911 calls and used AI for report writing and body camera translation in 2026 and still missed their response time goals.",
+      "what_happened": "A Dallas Morning News year end review by Chase Rogers, published December 22nd, says Dallas police leaned on technology to shorten response times, including drones dispatched to 911 calls and artificial intelligence that helps officers write reports and translates conversations through body cameras. Average response times improved across all four priority levels and the department still missed its goals. Police credit the technology for the improvement, and they are also changing how they classify calls in January.",
+      "who_decided": "Dallas Police Department",
+      "when": "2026-12-22",
+      "where": {"counties": ["Dallas"], "statewide": false, "ercot": true},
+      "quote": "Average response times improved across all four priority levels this year, but the department still missed its goals.",
+      "url": "https://www.yahoo.com/news/us/articles/five-big-issues-defined-dallas-120000596.html",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Dallas resident calling 911 on the most urgent kind of call now waits less than a year ago, and the article offers only the department's own word that drones and AI are the reason.",
+      "unverified": [
+        "The page fetched is the Yahoo syndication of the Dallas Morning News story. The original at dallasnews.com redirected to a paywall host and was not read.",
+        "The claim that technology shortened response times is the police department's own credit, per the article ('Police have credited their growing use of technology with helping shorten response times.'). No independent measurement was found.",
+        "The fetch tool returned these as verbatim text. 'Through Dec. 13, officers took an average of eight minutes and 36 seconds to reach the most urgent calls' and 'The goal is eight minutes.' The first is a fragment of a longer sentence that continues 'down from nearly 11 minutes during the same period last year.' Read the page before quoting the full sentence.",
+        "The fragment 'dispatching drones to 911 calls and using artificial intelligence to help officers write police reports' is an excerpt of a longer sentence, not a complete one.",
+        "No primary Dallas Police Department document (response time dashboard, council briefing) was fetched.",
+        "Search results, not fetched, say the drone program launched in May 2026 with eight Skydio drones and that the city approved more than $120 million for the technology in December 2025. Both are leads only.",
+        "The same article says more than 300 Flock cameras in Dallas were put at risk by a state funding halt. The December 16th deck covered Round Rock switching off Flock, so keep the Flock angle out or check the topic rule."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas AI deployed December 2026 oilfield Permian artificial intelligence operators",
+    "Texas flood warning system AI sensors Hill Country December 2026",
+    "Texas A&M AgriLife artificial intelligence cotton cattle irrigation December 2026",
+    "Aurora driverless trucks Texas December 2026",
+    "Texas city deploys AI (police OR drones OR water leak OR 911 OR traffic) news this week December 2026",
+    "Port Houston OR Laredo OR TxDOT artificial intelligence system launched December 2026",
+    "Texas wildfire OR methane OR pipeline AI detection cameras deployed \"December 2026\"",
+    "Texas oil gas AI autonomous drilling OR \"artificial lift\" OR methane announcement Midland Houston December 2026",
+    "Texas farmers ranchers AI drones sprayer feedlot computer vision December 2026",
+    "Dallas police drone first responder AI report writing response times December 2026",
+    "Waymo OR Tesla robotaxi OR Zoox Texas Austin Dallas Houston incident OR expansion December 2026"
+  ]
+}

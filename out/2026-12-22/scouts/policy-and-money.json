@@ -1,0 +1,104 @@
+{
+  "beat": "policy-and-money",
+  "findings": [
+    {
+      "headline": "The Public Utility Commission of Texas voted to make large loads pay transmission charges on at least 85% of their contracted peak demand for a minimum of 15 years.",
+      "what_happened": "At its December 17th open meeting the Public Utility Commission of Texas approved a rule that bills large loads such as data centers for transmission on a floor tied to the demand they contracted for, whether or not they use it. Utility Dive reports the rule also moves transmission cost allocation from 4 coincident peaks to 12 coincident peaks. NBC 5 in Dallas reports the commission also approved a proposal to keep families from covering lines built for data centers that later shut down or leave.",
+      "who_decided": "Public Utility Commission of Texas",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "requiring large loads to pay transmission charges on at least 85% of their contracted peak demand",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A data center that reserves grid capacity and never shows up would still pay for most of it, which is the commission's answer to who covers a line built for a customer that leaves.",
+      "unverified": [
+        "The commission's own order was not opened. The PUC news page returned HTTP 402 and the order on the PUC Interchange was not fetched, so every term here rests on journalism.",
+        "The 5 to 0 vote count appears only in search summaries citing The Center Square and was not on either page fetched.",
+        "Project No. 58000, a 75 megawatt threshold, the rule sections 25.192, 25.193 and 25.252, and an effective date of January 6th, 2027 appeared only in search summaries and were not confirmed on a fetched page.",
+        "Utility Dive says the commission voted Thursday and its photo caption says the commission met Dec. 17, 2026. The article does not state the vote date in one sentence.",
+        "A pre-vote report said staff had recommended a 100% floor over 20 years. That page was not fetched.",
+        "The rule applies to the ERCOT region per the search summaries. This was not confirmed on a fetched page.",
+        "Second fetched source, NBC 5 Dallas, https://www.nbcdfw.com/investigations/texas-puc-approves-plan-to-shift-more-power-grid-costs-to-data-centers/4119557/ , carries the further quotes below.",
+        "Chairman Thomas Gleeson per Utility Dive, verbatim, \"As a first attempt, 85% makes a lot of sense.\"",
+        "Commissioner Kathleen Jackson per Utility Dive, verbatim, \"In my mind, 85% for 15 years still gives you some margin and some latitude, theoretically, if some of that load changes,\"",
+        "Counter-image per NBC 5, Ed Hirs of the University of Houston, verbatim, \"It's going to really hinge on how well it's implemented and overseen going forward,\"",
+        "Search summaries of T&D World say critics warn that retiring the summer only 4CP framework weakens the incentive for large users to curtail during grid strain. That page was not fetched."
+      ]
+    },
+    {
+      "headline": "Governor Abbott announced a $40 million Texas Semiconductor Innovation Fund grant to Tesla for a chip research and fabrication facility at Gigafactory Texas.",
+      "what_happened": "The Governor's office announced on December 18th that the state extended a Texas Semiconductor Innovation Fund grant of $40 million to Tesla for a semiconductor research and fabrication learning facility at Gigafactory Texas in Austin. The release says the project is expected to create 500 new jobs and represents $8 billion in capital investment, with a 2 million square foot expansion of the campus.",
+      "who_decided": "Office of the Texas Governor, through the Texas Semiconductor Innovation Fund administered by the Texas CHIPS Office",
+      "when": "2026-12-18",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "extended to Tesla, Inc. for a semiconductor research and fabrication learning facility at Gigafactory Texas in Austin.",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "State money is going to one of the largest companies in Texas for a chip facility, and the release ties the grant to 500 jobs and $8 billion of the company's own spending.",
+      "unverified": [
+        "The release does not mention AI. Any link between this facility and Tesla's AI chips is not in the source and must not be stated as fact.",
+        "The fetch tool returned the jobs, capital investment and square footage sentences as paraphrase, not verbatim. The figures 500, $8 billion and 2 million square feet match the Fox 4 report at https://www.fox4news.com/news/tesla-gets-40m-texas-grant-build-semiconductor-facility , which quotes \"It is expected to create 500 new jobs and represents $8 billion in capital investment, according to the governor's office.\"",
+        "The opening of the same sentence, verbatim, is \"Governor Greg Abbott today announced that a Texas Semiconductor Innovation Fund (TSIF) grant of $40 million has been\".",
+        "Gigafactory Texas sits in Travis County. The release says Austin and does not name the county.",
+        "Fox 4 quotes the Tesla spokesperson saying research lab and the Governor's release has research fab. The two fetches differ on that one word.",
+        "A separate Samsung Austin Semiconductor grant of $3,330,000 dated December 22nd appeared only in a Bloomberg Government search summary and was not fetched.",
+        "Grant conditions, payout schedule and any clawback terms were not on the page."
+      ]
+    },
+    {
+      "headline": "Eastland County commissioners unanimously approved a tax abatement and reinvestment zone for proposed OpenAI data centers.",
+      "what_happened": "After a public meeting on December 14th, the Eastland County Commissioners Court voted unanimously for a tax abatement and a reinvestment zone for proposed OpenAI data centers. KTXS reports residents raised concerns about housing, traffic congestion and water lines, that some pushed for a delay, and that several spoke off camera fearing backlash in their small town. County Judge David Hullum did not comment.",
+      "who_decided": "Eastland County Commissioners Court",
+      "when": "2026-12-14",
+      "where": {"counties": ["Eastland"], "statewide": false, "ercot": true},
+      "quote": "Eastland County commissioners unanimously approved a tax abatement and reinvestment zone for proposed OpenAI data centers after public meeting Dec. 14, where residents raised concerns about the project's potential impact on the community.",
+      "url": "https://ktxs.com/news/local/eastland-county-commissioners-approve-openai-data-center-tax-break-after-dec-14-meeting",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A rural county gave up property tax on a very large project while its own residents asked for more time and would not go on camera.",
+      "unverified": [
+        "The article gives no abatement percentage, term, dollar value, megawatts, acreage or job count.",
+        "The article does not say whether the vote was taken on December 14th or after it. The headline says after Dec. 14 meeting and the story ran December 15th.",
+        "The article does not name a developer other than OpenAI or the site within the county.",
+        "The court's agenda, minutes and the abatement agreement were not fetched.",
+        "Eastland County being on the ERCOT grid is this scout's own knowledge and is not in the source.",
+        "The quote was returned by the fetch tool in three consecutive pieces and joined here in order. Check it against the page before it ships."
+      ]
+    },
+    {
+      "headline": "State Senator Angela Paxton filed Senate Bill 594, which says an AI system is not a person under Texas law.",
+      "what_happened": "S.B. No. 594, filed for the 2027 session by Senator Paxton, relates to the legal status of artificial intelligence systems and to civil liability for harm they cause. Fox 4 reports it would bar AI systems from marrying, owning property and holding leadership positions, and would keep human developers and users legally responsible for harm. Fox 4 also reports the bill does not regulate how AI models are developed or trained. It is a filed bill and nothing has passed.",
+      "who_decided": "State Senator Angela Paxton, as author of a prefiled bill in the Texas Senate",
+      "when": "2026-12-22",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "An artificial intelligence system is not an individual, a legal entity, or a person for any purpose under the law of this state.",
+      "url": "https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00594I.htm",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "If it passed, a company whose AI system caused harm could not argue in a Texas court that the system acted on its own.",
+      "unverified": [
+        "The filing date of the bill was not found. The date given is the Fox 4 story date, December 22nd, 2026.",
+        "This is a prefiled bill, not a decision. The session convenes in January 2027 per search summaries.",
+        "The liability provisions are described from the Fox 4 report at https://www.fox4news.com/news/texas-bill-would-bar-ai-from-marriage-property-ownership-legal-personhood and were not read in the bill text itself.",
+        "The bill text gives the effective date verbatim as \"This Act takes effect September 1, 2027.\"",
+        "Senator Paxton per Fox 4, quoted with the inner quote marks as the fetch tool returned them and not checked against the page, \"'Human-like' is not the same as human, and our laws should reflect that.\""
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas artificial intelligence December 2026 state agency grant OR rule OR approves",
+    "Texas Legislature prefiled bill artificial intelligence 90th session data center December 2026",
+    "Public Utility Commission of Texas large load rule SB 6 adopted December 2026",
+    "Texas Attorney General artificial intelligence settlement OR lawsuit TRAIGA December 2026",
+    "Governor Abbott announces Texas Semiconductor Innovation Fund grant December 2026",
+    "PUC Texas open meeting December 17 2026 data center large load commissioners vote",
+    "Texas data center city council OR commissioners court vote tax abatement December 2026",
+    "Texas AI news this week Paxton OR Abbott OR Patrick \"artificial intelligence\" December 21 2026",
+    "gov.texas.gov Governor Abbott Announces Texas Semiconductor Innovation Fund Grant To Tesla",
+    "puc.texas.gov news release December 17 2026 commission adopts large load transmission cost rule Project 58000",
+    "Guadalupe County commissioners December 15 2026 Palomino Alpha abatement terminated vote"
+  ]
+}

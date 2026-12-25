@@ -1,0 +1,99 @@
+{
+  "beat": "power-and-compute",
+  "findings": [
+    {
+      "headline": "Oracle says its Abilene AI data center campus is complete",
+      "what_happened": "Oracle announced with its fiscal second quarter results on December 14th that the AI datacenter campus in Abilene is complete and that it finished ahead of schedule. The release credits early delivery of cloud capacity, Abilene included, for the quarter's cloud revenue growth. Trade coverage of the earnings call puts the campus at 455,000 Nvidia GB200 GPUs across 832 megawatts of IT load, built by Crusoe on Lancium's site and run by Oracle for OpenAI.",
+      "who_decided": "Oracle Corporation",
+      "when": "2026-12-14",
+      "where": {"counties": ["Taylor"], "statewide": false, "ercot": true},
+      "quote": "Oracle is also today announcing the completion of its gigawatt-scale AI datacenter campus in Abilene, Texas",
+      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The largest AI campus in West Texas is no longer a construction site, so its draw on the ERCOT grid and its permanent headcount in Abilene are now operating facts to be checked against what was promised.",
+      "unverified": [
+        "The release was read through a fetch tool that returned the Abilene sentences as excerpts, so the quote may be the opening of a longer sentence",
+        "The 455,000 GPU and 832 megawatt figures are not in the Oracle release as fetched. They come from Baxtel's December 16th report of the earnings call (https://baxtel.com/news/oracle-delivers-832mw-abilene-stargate-campus-to-openai-ahead-of-schedule), which itself flags the passage as garbled",
+        "Ahead of schedule is Oracle's own claim and the release gives no original handover date",
+        "Baxtel reports the campus is designed for 1.2GW of total power capacity, attributed to Benzinga and not confirmed against a primary document",
+        "A reported 360 megawatts of on-site gas turbines appeared only in a search summary and was not fetched",
+        "How many permanent jobs the finished campus carries was not found",
+        "The eWeek story on the same announcement returned HTTP 403 and was not read"
+      ]
+    },
+    {
+      "headline": "The PUC voted to bill large loads for transmission on at least 85% of contracted peak for 15 years",
+      "what_happened": "At its December 17th open meeting the Public Utility Commission of Texas approved a rule that bills a large load for transmission on the highest of three measures, one of which is 85% of its contracted peak demand, for a minimum of 15 years. Billing starts when the facilities or upgrades built to serve the load are energized, whether or not the customer is drawing power. The rule also moves ERCOT transmission cost allocation from four coincident peaks to twelve.",
+      "who_decided": "Public Utility Commission of Texas",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "The Public Utility Commission of Texas voted Thursday to approve a new rule requiring large loads to pay transmission charges on at least 85% of their contracted peak demand for a minimum of 15 years.",
+      "url": "https://utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "If a data center signs up for power lines and then uses less or leaves, the rule is meant to keep the cost of those lines on the data center and off household bills.",
+      "unverified": [
+        "The PUC order itself was not fetched. The project number is not confirmed, and search results point to Project 58000",
+        "The vote count was not confirmed. One outlet in search results said 5 to 0 and it was not fetched",
+        "The effective date was not confirmed. One outlet in search results said January 6th",
+        "Whether the rule applies only at 75 megawatts and above was not confirmed against the order",
+        "Staff had recommended 100% and Chairman Thomas Gleeson proposed 85%, per a search summary of his memo that was not fetched",
+        "Supporting voices fetched at NBC DFW (https://www.nbcdfw.com/investigations/texas-puc-approves-plan-to-shift-more-power-grid-costs-to-data-centers/4119557/) include Ed Hirs of the University of Houston, quoted as saying \"It's going to really hinge on how well it's implemented and overseen going forward\". No named consumer advocate or critic was found in either story",
+        "T&D World's headline raises concerns about behind the meter flexibility under the new rule. That story was not fetched"
+      ]
+    },
+    {
+      "headline": "ERCOT's audit qualified 344 large loads for Batch Zero and disqualified 18",
+      "what_happened": "ERCOT filed its Batch Zero Eligibility Verification and Audit Report on December 10th, the audit Governor Abbott ordered on August 3rd. Table 1 of the report lists 344 qualified large loads at 180,072 MW and 18 disqualified at 11,237 MW. Of the qualified, 136 at 107,296 MW are studied loads that ERCOT has not yet said it can serve, and the Texas Tribune reported on December 23rd that the study answer is now due in October, six months behind the earlier schedule.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT), in consultation with Public Utility Commission of Texas staff",
+      "when": "2026-12-10",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "A total of 362 Large Loads were conditionally classified in the Batch Zero Process (Batch Zero Large Loads) through either one of the available base-load pathways or the sole studied-load pathway.",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The audit was sold as the screen that separates real data centers from speculative ones, and it removed 18 of 362, so nearly all of the requested load is still in line for the ERCOT grid.",
+      "unverified": [
+        "Only pages 1 to 5 of the report body were read. The per pathway detail in section 4 and the internal audit section were not",
+        "The 344, 180,072, 18, 11,237, 136 and 107,296 figures are table cells in Table 1 on page 4, not sentences, so the quote carries only the 362",
+        "The report says its findings could change through withdrawals and pending contested cases, and names Docket No. 60356",
+        "Related to the December 4th deck on Batch Zero voltage ride-through tests. The new development is the eligibility audit result, the restart of energization approvals and the slipped study date",
+        "The October date and the six month slip come from the Texas Tribune (https://www.texastribune.org/2026/12/23/how-many-data-centers-are-coming-to-texas/), not from an ERCOT document. The Tribune's own words are \"That puts ERCOT six months behind a previous schedule set by Gov. Greg Abbott before he paused the process last summer.\"",
+        "Counter-view in the same Tribune story from Beth Garza of the R Street Institute, quoted as \"Does the existing transmission plan — is it big enough to actually serve 70 gigawatts of load?\"",
+        "The Tribune also reports that only a third of 429 surveyed facilities named an end-use customer. That comes from ERCOT's separate Data Center State and Community Impact Report, which was not read directly",
+        "The Tribune reports a governor-elect has promised to pause data center approvals. That was not checked against any other source"
+      ]
+    },
+    {
+      "headline": "ERCOT resumed approving data centers to energize after a pause that began in August",
+      "what_happened": "ERCOT's market notice of December 18th says it had paused approvals to energize data centers that are large loads after Governor Abbott's August 3rd letter, and that it will resume processing requests for loads classified as base load that passed the Batch Zero eligibility verification. The notice also gives Batch Zero projects until 5 p.m. on January 29th, 2027 to withdraw, cut their peak demand or change their end use, and says the deadline will not move.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT)",
+      "when": "2026-12-18",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "ERCOT will not accept adjustments after the deadline and will not extend it.",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Data centers that were built and waiting since August can now be switched on to the ERCOT grid, and the end of January is when the public learns how many of the rest back out.",
+      "unverified": [
+        "The notice was read through a fetch tool that summarised it and returned only short verbatim sentences. The sentence stating the resumption was returned as a paraphrase, not verbatim",
+        "The tool returned this fragment about the pause as verbatim, cut before its last word, and it should be checked against the page before use. \"ERCOT paused approvals to energize for data centers that are Large Loads following Governor Greg Abbott's August 3, 2026\"",
+        "How many loads have been approved to energize since December 18th was not found",
+        "A blog in search results said ERCOT told the PUC on December 7th it wants to energize nine Batch Zero data centers. That page was not fetched",
+        "The Texas Tribune reported on December 23rd that about half of the 208 base load projects are connected so far. That is the Tribune's figure, not the notice's"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "ERCOT large load data center December 2026",
+    "Texas data center power plant announcement this week December 2026",
+    "PUC Texas large load interconnection rule SB 6 adopted December 2026",
+    "Public Utility Commission of Texas news release December 17 2026 large load transmission cost rule 85%",
+    "Texas data center news December 20 2026 OR December 21 2026 OR December 22 2026 OR December 23 2026 gigawatt",
+    "Texas data center energized OR \"comes online\" OR \"begins operations\" December 2026 Abilene OR Midland OR Amarillo OR \"Hood County\" AI campus",
+    "Oracle Abilene Stargate campus complete ahead of schedule 832 megawatts 455,000 GB200 oracle.com announcement",
+    "Oracle fiscal 2027 second quarter results press release December 14 2026 Abilene Magouyrk"
+  ]
+}

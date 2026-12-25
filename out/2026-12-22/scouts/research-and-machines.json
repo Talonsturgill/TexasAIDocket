@@ -1,0 +1,110 @@
+{
+  "beat": "research-and-machines",
+  "findings": [
+    {
+      "headline": "The Air Force Office of Scientific Research funded a UT Arlington project to build an AI system that keeps tracking targets when sensors fail or fall out of sync",
+      "what_happened": "UT Arlington announced on December 21st that computer science assistant professor Debashri Roy received a $460,593 grant from the Air Force Office of Scientific Research. She plans an AI sensor fusion system that combines image, sound and seismic sensors, picks which sensors a task needs and holds up when one drops out. The release describes planned work. It reports no trained model, no test result and no finish date.",
+      "who_decided": "Air Force Office of Scientific Research (funder) and The University of Texas at Arlington (recipient)",
+      "when": "2026-12-21",
+      "where": {"counties": ["Tarrant"], "statewide": false, "ercot": true},
+      "quote": "We want to design a model that can consider all the noise and uncertainties in a given environment.",
+      "url": "https://www.uta.edu/news/news-releases/2026/12/21/air-force-funds-uta-research-into-smarter-sensors",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A public university in Arlington is being paid by the Air Force to build military tracking software, and so far the public record holds a plan and a dollar figure with no result to check.",
+      "unverified": [
+        "The fetch tool returned the page as a summary plus short exact quotes, so the full text was not read line by line",
+        "The grant sentence came back truncated. The exact fragment returned was 'Debashri Roy, an assistant professor in UTA’s Department of Computer Science and Engineering, will use a $460,593 grant' and the rest of the sentence was cut",
+        "The quote is attributed to Roy by the fetch tool and should be checked against the page before it ships",
+        "Grant length, start date and the Air Force Research Laboratory dataset details were not confirmed in exact words",
+        "No award record was pulled from a federal database"
+      ]
+    },
+    {
+      "headline": "A Science Robotics Viewpoint co-authored by UT Austin's Yuke Zhu says robots are trained once and rarely corrected afterward, and that everyday hand tasks remain out of reach",
+      "what_happened": "UT Austin Computer Science posted on December 11th about a Science Robotics Viewpoint titled Robot Learning: From the Decade of Action to the Decade of Interaction, co-authored by associate professor Yuke Zhu with researchers at Georgia Tech, Stanford, TU Darmstadt, UC Berkeley and Michigan. The authors argue a robot should be steerable in the middle of a task, should report its own confidence, should learn from a few new demonstrations and should pass skills to other robot bodies. The article lists shuffling cards, fastening a small button and dicing an onion as tasks no robot does reliably today.",
+      "who_decided": "The paper's six authors, including Yuke Zhu of The University of Texas at Austin. The article was published by UT Austin Computer Science",
+      "when": "2026-12-11",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "Today's robots are trained once, sent out into the world and updated only in occasional offline overhauls.",
+      "url": "https://www.cs.utexas.edu/news/2026/teaching-robots-be-taught",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Austin hosts humanoid robot makers and a new federal robotics center, and this is a UT robot learning researcher saying in print what the machines still fail at.",
+      "unverified": [
+        "This is a position paper and reports no new experiment or deployment",
+        "The story is 13 days old on December 24th, outside the 10 day window",
+        "Yuke Zhu also appears in the December 8th RoboTTT deck listed in off_table.md. This is a different paper, and the showrunner should judge whether it reads as a repeat",
+        "The Science Robotics paper itself (doi 10.1126/scirobotics.aej9312) was not fetched. Only the UT article about it was opened",
+        "The fetch tool returned a summary plus short exact quotes. A second exact fragment returned was 'Shuffling a deck of cards. Fastening a tiny button. Changing a diaper or finely dicing an onion.'",
+        "The article carries no direct quote from Zhu",
+        "The paper's publication date in the journal was not confirmed"
+      ]
+    },
+    {
+      "headline": "Texas A&M-Corpus Christi's Conrad Blucher Institute has a new version of its AI model that predicts Laguna Madre water temperature ahead of sea turtle cold stunning",
+      "what_happened": "KRIS 6 News reported that the Conrad Blucher Institute at Texas A&M-Corpus Christi runs an AI model that predicts air and water temperature in the Laguna Madre. When the forecast drops below the cold stunning threshold, Dr. Philippe Tissot's team alerts local and state agencies to ready turtle rescue crews. Tissot told the station the tool started in 2009 and that a new version comes from Dr. White and her team.",
+      "who_decided": "Conrad Blucher Institute, Texas A&M University-Corpus Christi",
+      "when": "2026-12-22",
+      "where": {"counties": ["Nueces"], "statewide": false, "ercot": true},
+      "quote": "The main reason we're using AI is because it works better.",
+      "url": "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "A forecast from a Corpus Christi lab decides when agencies on the Laguna Madre get crews ready before a freeze, and the story gives no figure for how often the forecast is right.",
+      "unverified": [
+        "The page showed no publication date. The date given here is a guess from a search result that called it about two days old, and it must be confirmed before use",
+        "The article gives no accuracy figure, no lead time and no account of a missed forecast",
+        "The article states the institute has used AI since 1999 and quotes Tissot saying the tool started in 2009. The two years were not reconciled",
+        "What changed in the new version was not stated",
+        "No Texas A&M-Corpus Christi release from 2026 was found to back the story",
+        "Other exact quotes returned by the fetch include 'It's something that started in 2009. This is the brand new version from Dr. White and her team' and 'When you build it (the model) together... that's where the trust is built,'",
+        "The Laguna Madre runs past Nueces County into Kleberg, Kenedy and counties farther south. Only the university's home county is listed",
+        "This story may sit better on the ai-in-the-field beat"
+      ]
+    },
+    {
+      "headline": "Texas A&M University-Central Texas researchers tested an AI system that keeps reassessing whether networked robots should stay connected",
+      "what_happened": "A NewsBreak brief out of Killeen says a Texas A&M University-Central Texas project led by Dr. Deepti Gupta built an AI system for defending connected robots and that it reached 98.77% overall accuracy in testing. The university's own article could not be opened. The result is a test on recorded data and no deployment on working robots was described.",
+      "who_decided": "Texas A&M University-Central Texas",
+      "when": "2026-12-14",
+      "where": {"counties": ["Bell"], "statewide": false, "ercot": true},
+      "quote": "achieving 98.77% overall accuracy in testing",
+      "url": "https://www.newsbreak.com/killeen-tx-daily-brief-375422502/5080815099750-a-m-central-texas-advances-robot-cyber-defense-ai",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Robots on a shared network are a way into a plant or a hospital, and this Killeen campus is testing a way to cut a compromised one off.",
+      "unverified": [
+        "The university's page at https://www.tamuct.edu/university-researchers-test-ways-to-protect-connected-robots/ returned HTTP 403 on two attempts and was never read",
+        "The NewsBreak page says it includes content summarized with AI tools, which can make mistakes",
+        "The NewsBreak page showed only '5 days ago' and no date. December 14th comes from a search snippet of the university page",
+        "A search snippet named the TON_IoT dataset and a 99.11% figure for flagged attack records. Neither was confirmed on a fetched page",
+        "No paper, venue or peer review status was confirmed",
+        "A second exact fragment from the fetched page was 'The project is led by Dr. Deepti Gupta'"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas university researchers AI robot December 2026",
+    "UT Austin news artificial intelligence research December 2026",
+    "Rice University news AI machine learning study December 2026",
+    "Texas A&M engineering news AI robotics December 2026",
+    "TACC supercomputer Horizon news December 2026",
+    "UT Austin NSF $30 million center human-robot co-adaptation Joydeep Biswas (found to be an August 27th announcement, left out as stale)",
+    "Texas A&M University-Central Texas Deepti Gupta robots zero trust TON_IoT 99.11%",
+    "Texas humanoid robot OR autonomous OR AI model study published Houston OR Dallas OR UT Dallas OR University of Houston December 2026",
+    "Apptronik Apollo news December 2026 (nothing dated December)",
+    "University of Houston researchers AI new study December 2026 (nothing dated December)",
+    "UT Dallas OR UTSA OR UT Arlington OR Texas Tech researchers artificial intelligence robot news release December 2026",
+    "Southwest Research Institute SwRI robotics OR machine learning OR autonomy news release December 2026 (nothing dated December)",
+    "A&M-Central Texas connected robots cyber defense Gupta December 2026",
+    "UT Dallas OR UTSA OR UTEP OR Texas State OR Baylor researchers develop AI robot Dec. 2026 news",
+    "Tesla Optimus Giga Texas production humanoid December 2026 (no reliable December update)",
+    "Texas researchers AI study finds published this week Texas A&M AgriLife OR UT Southwestern OR Rice OR Texas Tech robot drone autonomous",
+    "Texas A&M-Corpus Christi Conrad Blucher Institute AI cold stunning sea turtle prediction model December 2026",
+    "TAMU-CC Tissot cold-stunning new AI model Laguna Madre Dr. White 2026 tamucc.edu news",
+    "Listing pages read directly: news.rice.edu AI tag (newest item November 16th), news.engineering.tamu.edu (newest item November 30th), cs.utexas.edu news, news.utexas.edu AI tag, stories.tamu.edu",
+    "Also opened and left out: cs.utexas.edu Google Pixel photo editing story of December 11th (a look back at 2022 research with no new event)"
+  ]
+}

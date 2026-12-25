@@ -1,0 +1,78 @@
+{
+  "beat": "clinic-and-classroom",
+  "findings": [
+    {
+      "headline": "Parkland Health in Dallas paused one of its predictive AI tools after a model update shifted its output, and caught another being used on a child it was only validated for in adults.",
+      "what_happened": "STAT reported on December 14th that Parkland Health, the public safety-net system in Dallas, keeps an inventory of its AI models and tracks their output, and that the monitoring caught two problems. After a model update the output of one predictive algorithm shifted, so Parkland suspended it, worked with the developer and turned it back on after a fix. Separately a tool that flags patients at risk of deterioration, validated for adults, was accessed on a pediatric patient, and chief health officer Brett Moran said Parkland stopped pediatric use, revalidated the tool and retrained staff. Parkland also built a generative AI that reads radiology notes for incidental findings that need follow up.",
+      "who_decided": "Parkland Health (Dallas County Hospital District), per chief health officer Brett Moran",
+      "when": "2026-12-14",
+      "where": {"counties": ["Dallas"], "statewide": false, "ercot": true},
+      "quote": "Parkland temporarily suspended the tool, consulted with the developer, and made a fix before turning the tool back on.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Dallas County's public hospital is running AI on patients today, and the same watch that lets it run also caught the tool drifting and being used on a child outside its tested age range.",
+      "unverified": [
+        "The page was fetched, but the fetch tool returned only short excerpts and summarised the rest, so the full paragraphs were not read end to end",
+        "The article names neither the deterioration tool nor the vendor, and gives no date or patient count for either incident",
+        "Second verbatim excerpt returned by the fetch, attributed to Moran, reads \"Because we were monitoring, we saw that it had been accessed on a patient that was younger than the [validated] age.\" with the bracket as printed by STAT",
+        "Third excerpt attributed to Moran reads \"Historically, the people that fall through the cracks are women, two times more often than men, and minorities.\" and refers to follow up on incidental radiology findings, not to the AI tool's performance",
+        "Narration excerpt \"About two years ago, Parkland Health started tracking the pulse of generative AI.\" gives the only timing in the piece",
+        "The claim that the revalidated tool worked for children comes from the fetch tool's summary of Moran, not from a sentence copied verbatim",
+        "Moran's October perspective in JAMA Health Forum, the primary document behind the story, was not fetched",
+        "STAT carries subscription prompts on the page, so a reader may not be able to open the full text"
+      ]
+    },
+    {
+      "headline": "Texas A&M researchers built an AI tool called DreAMS that sets treatment targets from similar patients with lower risk, and it is not yet in clinical use.",
+      "what_happened": "Texas A&M published on December 22nd that a team led by Esmaeil Keyvanshokooh of Mays Business School built DreAMS, which pairs machine learning with optimization to find what it calls clinical role models, patients with a similar history and a lower predicted risk. The proof of concept covered atherosclerotic cardiovascular disease using a clinical trial and a national health survey, and the paper ran in Production and Operations Management. The university says the team is now building a physician survey and has not yet connected the tool to patient records.",
+      "who_decided": "Texas A&M University, Mays Business School (Esmaeil Keyvanshokooh), with co-authors at Georgia Institute of Technology, Emory University School of Medicine and the University of Washington",
+      "when": "2026-12-22",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": true},
+      "quote": "could reduce the predicted 10-year risk of a cardiovascular event to less than 20% for more than 60% of high-risk patients.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It is a College Station tool aimed at the heart disease conversation in an exam room, but no Texas doctor is using it on a patient yet and its figures are predicted risk, not outcomes.",
+      "unverified": [
+        "The quote is a sentence fragment as returned by the fetch tool, and the words before \"could reduce\" were not copied",
+        "The honest limit in the source reads \"patients whose health characteristics are less well\u2013 represented in a database may have fewer suitable matches\", copied as the fetch tool returned it, odd dash and spacing included",
+        "The source's next step reads \"The researchers are now developing a survey to gather feedback from physicians on the usefulness of clinical role models\"",
+        "The journal article itself (DOI 10.1177/10591478261470667, which the release dates to July 9th) was not fetched, so the result rests on the university's own release",
+        "A claimed improvement of at least 20% over other approaches appeared only in the fetch tool's summary and was not copied verbatim",
+        "This is research, not a deployment, and the paper predates the release by months"
+      ]
+    },
+    {
+      "headline": "A meeting summary says the Bryan ISD board adopted an AI vetting workflow and the state's AI code of ethics and named an AI risk officer on December 7th.",
+      "what_happened": "A third party summary of Bryan ISD's December 7th special board meeting says trustees adopted a workflow for vetting AI tools along with the Texas Department of Information Resources AI Code of Ethics. It says the district's executive director of technology services was designated AI risk officer. The summary cites only the district's meeting video.",
+      "who_decided": "Bryan Independent School District Board of Trustees",
+      "when": "2026-12-07",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": true},
+      "quote": "The board adopted an AI vetting workflow and the Texas Department of Information Resources\u2019 AI Code of Ethics",
+      "url": "https://app.govly.com/public/signals/270026",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "A Brazos County school district now has a named person and a written check that software with AI in it has to pass before it reaches a classroom.",
+      "unverified": [
+        "The source is a vendor's condensed summary of a meeting video, not district minutes or an agenda, and neither the minutes nor the video was fetched",
+        "The quote is the opening of a longer sentence that continues \"designated the executive director of technology services as the district\u2019s AI risk officer\"",
+        "A companion summary for the December 14th meeting carried dates that did not agree with each other, so dates on this site need checking against the district's own record",
+        "This is a decision about oversight, not evidence of any AI tool in use in a Bryan classroom",
+        "It is 17 days old against the real date, outside the preferred window"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas hospital AI tool patients December 2026",
+    "Texas school district AI classroom teachers students December 2026",
+    "UT Southwestern OR MD Anderson OR Houston Methodist OR Baylor artificial intelligence study news December 2026",
+    "Castleberry ISD AI reading tool third graders KERA panel North Texas public schools AI",
+    "Texas university AI health study announced December 2026 UTHealth Houston OR \"UT Health San Antonio\" OR \"Texas Tech Health\" OR \"Baylor College of Medicine\" AI",
+    "KERA \"Castleberry ISD\" AI panel December 2026 North Texas public schools leveraging AI",
+    "Texas ISD AI tutor OR \"AI policy\" OR \"AI grading\" school board vote December 2026",
+    "FETCH FAILED (HTTP 403), not cited: https://www.kera.org/2026/12/11/north-texas-public-school-ai-panel/ (a December 11th KERA panel on North Texas schools and AI, said in a search snippet to cover a Castleberry ISD reading tool, could not be opened or confirmed)",
+    "Fetched and left out as opinion, not use: https://medicalxpress.com/news/2026-12-ai-health-efficient.html (Texas A&M and Henry Ford Health perspective in Mayo Clinic Proceedings)"
+  ]
+}

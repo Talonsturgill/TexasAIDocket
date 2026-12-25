@@ -1,0 +1,30 @@
+{
+ "run_date": "2026-12-22",
+ "real_date": "2026-12-24",
+ "effort": "medium",
+ "owner_run": "OWNER'S RUN, ARMED: claude-fable-5-2 through 2026-12-26 (config/model_override.json); extra edition in open slot 2026-12-22; pass model fable on every Agent call",
+ "phases": {
+  "wake": "done",
+  "craft": "skipped: folded into directors, see run record",
+  "sweep": "done out/2026-12-22/tmp/staleness.txt",
+  "reverify": "done: 0032 stamped from the agenda PDF; 16 due items sit behind boundaries measured 2026-12-23; 0053 rotten behind webapi.legistar.com",
+  "discover": "pending",
+  "admit": "pending",
+  "claims": "pending",
+  "instrument": "pending",
+  "selection": "pending",
+  "directors": "pending",
+  "copy": "pending",
+  "chassis": "pending",
+  "art": "pending",
+  "pixel": "pending",
+  "gates12b": "pending",
+  "aggregate": "pending",
+  "assembly": "pending",
+  "panel_ready": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "retro": "pending",
+  "email": "pending"
+ }
+}
