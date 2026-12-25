@@ -1,0 +1,79 @@
+{
+  "lens": "reader",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.3,
+      "why": "Nine different pictures, each made for its own sentence, so the bespoke bar is met. Slide 5 (a hundred people either side of a roofed doorway, long violet casts), slide 6 (standing inside the shaded group looking through the door) and slide 3 (carpet relief with kept blue prints and two rope trails to one pair of shoes) read at feed size without the type. The score is charged by four frames. Slide 9, the close, is mostly four flat orange door slabs with stretched texture, a small cart, and four dark label plates stepping across the floor. Slide 4 is a small slab floating on a diagonal gradient with figures about a tenth of frame height and black pad shadows, and the 20% bay can't be read off the tape because the first bay hides behind the door leaf. Slide 1 puts a bald, featureless kit head at the right edge and shows the patient only from behind with a ballooned shirt hem. Slide 7's shirts are stiff shells with inflated sleeves and only six bare pegs, so absence is told by the dek more than shown. Slide 2's four backs read as one mannequin four times. Soft type seats are findable as smudges on slide 3 (teal cloud behind the headline, plum blobs behind kicker and counter)."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.8,
+      "why": "Reads as one post. Type faces, counter, claim id line and site line hold on all nine. The accent holds one meaning: blue is a role model on slides 1, 2, 4 and 7 and on the kept prints on 3, and orange is the patient on 1, 2, 3 (shoes), 4 and 7. The doorway motif carries 3, 4, 5, 6 and 9, and 5 to 6 is a real camera move on the same door. Story runs in order. Slide 3's saturated emerald carpet sits outside the plum, magenta and apricot palette of the other eight on the contact sheet, and slide 9 drops the patient and the blue accent entirely, so the close is tied to the deck by doors alone."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 7.8,
+      "why": "Every slide numeral traces: 20% and 60% to c89 and c129, 60 and 40 per hundred to figures.patients_per_hundred_floor and remainder_per_hundred_ceiling, early 50s to c99, July 9th to c122, four researchers, four institutions, two sources and four steps to counted figures. Sources are the university release, Crossref and the AIM-AHEAD site, all primary or data, all fetched. Hedges are kept (could, predicted, more than, fewer than, proof of concept). Looser than source in small ways that don't change belief: 'the line' and 'the mark' are the deck's words and no quote calls 20% a threshold (c129 says acceptable levels), slide 6 'stayed above the line in the model' states the derived remainder as a result, slide 7 labels an invented second patient 'Another patient' and 'Her role model' with no 'drawn to illustrate' on that frame, and 'No patient was treated and no outcome was measured' in the caption rests on claim notes, not quotes. I could not count the hundred figures on slide 5 by eye; the art plan says the code builds them from figures.json. machine_qa.json shows 0 fails, 15 warns."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "After one pass a Texan knows what the tool does (finds similar patients with lower predicted risk, slide 2), who made it (Keyvanshokooh, Mays Business School, slide 8), what the result is and is not (slides 5 and 6), the limit its author states (slide 7) and that it is not in clinical use with four named steps ahead (slide 9). That is clear and accurate. There is nothing the reader can do and no date to watch: no step has a timeline, no place is named beyond the university, and the stake is one general question, 'Whose records will it be searching?'. The 10 year horizon of the risk is absent, so 'under 20%' has no time base for a lay reader (the claims file could not verify it, which is the right reason, but the reader still lacks it)."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.6,
+      "why": "The cover question 'Who else is like him?' earns the swipe and slide 2 pays at once with the same man beside three in blue. Slide 6 is a real turn, 'The result is a prediction.', set up by slide 5's count. Slide 8, the credits, sits between the limit on 7 and the question on 9 that answers it, and could move ahead of 7 without loss. The close's headline 'Four named steps still ahead.' is flat and the question that should land is the last short line of the dek."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.3,
+      "why": "Plain, short, honest about limits without doom, no boosterism. The caption opener 'The doctor says high risk. Then what?' is a person talking. Several lines read as legend text a machine added: 'The men in blue are drawn to illustrate.', 'Each door sill stands for one source.', 'The doorway stands at that mark on the floor.', 'The bare pegs stand for matches the data doesn't hold.' That is four of nine deks ending on a key to the picture. Nothing in the copy is regionally Texan beyond the institution's name."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.8,
+      "why": "People tone, a doorway and bodies as the count, a carpet relief of footprints and a peg rail of shirts are a fresh set against what art_plan.json lists for December 15th, 16th, 17th and 23rd (cab and logbook, pole and tray, parking lot, microscope and tally counter). The crowd count on slide 5 is the familiar move, units standing for a percentage, though it is loose and human and not rows. I read the recent decks through the art plan's own list and the topic ledger's head only, not their renders, so this is scored on that evidence."
+    }
+  ],
+  "weighted_score": 7.492,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild slide 9 so the close shows the cover's patient small beyond the last of four doors set in a real corridor wall, with the four steps seated one per door and 'Whose records will it be searching?' as the headline, because the deck's weakest picture and flattest headline are both on the frame a reader leaves with.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 9,
+      "problem": "The close is four flat door slabs with stretched wood texture filling the left half, a small cart top right, and four dark label plates stepping diagonally across an empty violet floor, so the labels read as a list dropped on the picture and neither the patient nor the blue accent appears.",
+      "fix": "Pull the camera back on a longer lens so the four doors sit in one wall with a ceiling line, pin each step label to its own door at one height, and stand the orange patient small at the far end of the corridor."
+    },
+    {
+      "slide": 4,
+      "problem": "A small slab floats on a diagonal gradient with figures about a tenth of the frame height and black pad shadows, and the door leaf hides the first bay so a reader can't see that the door stands at one fifth of the tape.",
+      "fix": "Scale the tape, door and figures up to run the full frame diagonal on one continuous lit floor, swing the leaf fully open so all five bays show from hook to case, and replace the black pads with plum contact shadows."
+    },
+    {
+      "slide": 1,
+      "problem": "The largest figure at the right edge is a bald, featureless kit head and torso, and the patient is seen square from behind with a ballooned shirt hem, so the cover of a people deck shows no person a reader can recognise.",
+      "fix": "Lower or shift the standing figure so the frame cuts him at the collar, and turn the patient a quarter toward camera so his profile and a hand on his knee are in the picture."
+    },
+    {
+      "slide": 7,
+      "problem": "The two shirts are stiff shells with inflated sleeves and only six bare pegs are in frame, so the missing matches are carried by the dek and not by the picture.",
+      "fix": "Pull the camera back along the rail so eight or more bare pegs and their shadows run to the left edge, with the shirts at about two thirds size at the right and their sleeves hanging flat with drape folds."
+    },
+    {
+      "slide": 2,
+      "problem": "Four identical kit backs with arms held off the body read as one mannequin four times, and 'The example patient' pill sits on a shadow and not beside the man it names.",
+      "fix": "Shift each man's weight and arm hang differently and move the patient pill to his shoulder with a short leader."
+    }
+  ]
+}

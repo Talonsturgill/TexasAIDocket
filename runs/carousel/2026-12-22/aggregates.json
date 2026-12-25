@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-22",
+ "_note": "Counts over verified claims, each also a key in figures.json (data_sources, authors, institutions, steps_before_clinic).",
+ "aggregates": [
+  {
+   "phrase": "two sources",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 2,
+   "computed_by": "compute.py data_sources, count of the data sources c110 names in the proof of concept, a clinical trial and a national health survey"
+  },
+  {
+   "phrase": "Four researchers",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 4,
+   "from_claims": [
+    "c118",
+    "c119",
+    "c120",
+    "c123"
+   ]
+  },
+  {
+   "phrase": "four institutions",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 4,
+   "from_claims": [
+    "c118",
+    "c119",
+    "c120",
+    "c123"
+   ]
+  },
+  {
+   "phrase": "Four named steps",
+   "slide": "slide-09.html",
+   "kind": "count",
+   "value": 4,
+   "from_claims": [
+    "c90",
+    "c114",
+    "c135",
+    "c115"
+   ]
+  },
+  {
+   "phrase": "four steps",
+   "slide": "slide-09.html",
+   "kind": "count",
+   "value": 4,
+   "from_claims": [
+    "c90",
+    "c114",
+    "c135",
+    "c115"
+   ]
+  },
+  {
+   "phrase": "Fewer than 40",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 40,
+   "computed_by": "compute.py remainder_per_hundred_ceiling, 100 minus the more than 60% floor c89 prints, the most patients per hundred who stay above the line"
+  }
+ ]
+}

@@ -1,0 +1,2407 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "scale": 2.0,
+    "px": [
+      2160,
+      2700
+    ]
+  },
+  "text_window": 320,
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "png": "slide-01.png",
+      "console_errors": [
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "High risk. Who else is like him?",
+          "x": 80,
+          "y": 950,
+          "w": 920,
+          "h": 140,
+          "font_px": 71.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              941,
+              293,
+              88
+            ],
+            [
+              80,
+              1011,
+              612,
+              88
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Texas A&M's example patient is in his early 50s. Elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke. A research tool looks for patients like him.",
+          "x": 82,
+          "y": 1108,
+          "w": 900,
+          "h": 104,
+          "font_px": 26,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              1107,
+              880,
+              36
+            ],
+            [
+              82,
+              1142,
+              899,
+              36
+            ],
+            [
+              82,
+              1177,
+              376,
+              36
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Texas A&M research",
+          "x": 80,
+          "y": 80,
+          "w": 298,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              298,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "01 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c99 c100 c102",
+          "x": 80,
+          "y": 1234,
+          "w": 209,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              209,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 24251,
+      "ok": true,
+      "load_ms": 329,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 121.6,
+          "variance": 2924.8
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-02.html",
+      "png": "slide-02.png",
+      "console_errors": [
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Patients like him with lower predicted risk",
+          "x": 80,
+          "y": 136,
+          "w": 920,
+          "h": 148,
+          "font_px": 75.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              126,
+              857,
+              93
+            ],
+            [
+              80,
+              200,
+              431,
+              93
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "DreAMS looks for clinical role models. They share a similar medical history and lifestyle with a high risk patient. Their predicted risk is lower. Physicians can set how many appear. The men in blue are drawn to illustrate.",
+          "x": 82,
+          "y": 304,
+          "w": 700,
+          "h": 138,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              303,
+              682,
+              35
+            ],
+            [
+              82,
+              337,
+              680,
+              35
+            ],
+            [
+              82,
+              372,
+              614,
+              35
+            ],
+            [
+              82,
+              406,
+              551,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The example patient",
+          "x": 93,
+          "y": 723,
+          "w": 236,
+          "h": 73,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              127,
+              728,
+              169,
+              31
+            ],
+            [
+              157,
+              757,
+              108,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Clinical role models",
+          "x": 794,
+          "y": 450,
+          "w": 206,
+          "h": 73,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 234)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              836,
+              455,
+              123,
+              31
+            ],
+            [
+              813,
+              484,
+              169,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The role models",
+          "x": 80,
+          "y": 80,
+          "w": 248,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              248,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "02 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c102 c103 c104 c112",
+          "x": 80,
+          "y": 1234,
+          "w": 306,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              306,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 16857,
+      "ok": true,
+      "load_ms": 156,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 111,
+          "variance": 1312.8
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-03.html",
+      "png": "slide-03.png",
+      "console_errors": [
+        "TXBENCH: RELIEF {\"height_range\":49.82371469610356,\"materials\":9,\"cast_fraction\":0.46949022326984374,\"area\":1,\"render_ms\":12580.099999997765}",
+        "FRAME03 plan 2558x2704 prints 125 kept 16 yWall 237 type [598,628,1000,1120] shoeW432 66 shoeHits 40072 wallPx 2056008 corrPx 1887906"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "It searches existing patient data.",
+          "x": 598,
+          "y": 628,
+          "w": 402,
+          "h": 198,
+          "font_px": 67.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              598,
+              619,
+              300,
+              83
+            ],
+            [
+              598,
+              685,
+              218,
+              83
+            ],
+            [
+              598,
+              751,
+              344,
+              83
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "DreAMS combines machine learning and mathematical optimization. The proof of concept case study used data from two sources, a clinical trial and a national health survey. Each door sill stands for one source.",
+          "x": 600,
+          "y": 848,
+          "w": 400,
+          "h": 272,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              600,
+              847,
+              324,
+              35
+            ],
+            [
+              600,
+              881,
+              318,
+              35
+            ],
+            [
+              600,
+              915,
+              307,
+              35
+            ],
+            [
+              600,
+              949,
+              356,
+              35
+            ],
+            [
+              600,
+              983,
+              375,
+              35
+            ],
+            [
+              600,
+              1017,
+              339,
+              35
+            ],
+            [
+              600,
+              1051,
+              333,
+              35
+            ],
+            [
+              600,
+              1085,
+              89,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Clinical trial",
+          "x": 140,
+          "y": 139,
+          "w": 251,
+          "h": 42,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              158,
+              143,
+              215,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "National health survey",
+          "x": 627,
+          "y": 139,
+          "w": 374,
+          "h": 42,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              645,
+              143,
+              338,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The search",
+          "x": 80,
+          "y": 80,
+          "w": 166,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              166,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "03 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c105 c110",
+          "x": 80,
+          "y": 1234,
+          "w": 145,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              145,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 19419,
+      "ok": true,
+      "load_ms": 123,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 113.7,
+          "variance": 1099.6
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-04.html",
+      "png": "slide-04.png",
+      "console_errors": [
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The line is predicted risk under 20%.",
+          "x": 540,
+          "y": 160,
+          "w": 460,
+          "h": 193,
+          "font_px": 65.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              729,
+              151,
+              271,
+              81
+            ],
+            [
+              626,
+              215,
+              374,
+              81
+            ],
+            [
+              692,
+              279,
+              308,
+              81
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The case study's mark is a predicted risk of a cardiovascular event of less than 20%. The doorway stands at that mark on the floor. In choosing role models the tool weighs whether certain treatments would be unsuitable for the patient.",
+          "x": 82,
+          "y": 1030,
+          "w": 700,
+          "h": 175,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              1030,
+              523,
+              35
+            ],
+            [
+              82,
+              1065,
+              613,
+              35
+            ],
+            [
+              82,
+              1100,
+              666,
+              35
+            ],
+            [
+              82,
+              1135,
+              630,
+              35
+            ],
+            [
+              82,
+              1170,
+              311,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Predicted",
+          "x": 360,
+          "y": 322,
+          "w": 170,
+          "h": 42,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              376,
+              326,
+              138,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Role models",
+          "x": 81,
+          "y": 324,
+          "w": 201,
+          "h": 42,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 234)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              97,
+              328,
+              169,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The example patient",
+          "x": 676,
+          "y": 756,
+          "w": 324,
+          "h": 42,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              692,
+              760,
+              292,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The line",
+          "x": 80,
+          "y": 80,
+          "w": 132,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              132,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "04 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c89 c103 c106 c110",
+          "x": 80,
+          "y": 1234,
+          "w": 289,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              289,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 18725,
+      "ok": true,
+      "load_ms": 157,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 116.4,
+          "variance": 2026.2
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-05.html",
+      "png": "slide-05.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "More than 60 in every hundred could cross.",
+          "x": 80,
+          "y": 545,
+          "w": 920,
+          "h": 144,
+          "font_px": 73.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              210,
+              535,
+              660,
+              91
+            ],
+            [
+              226,
+              607,
+              628,
+              91
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "In the proof of concept case study, meeting the treatment goals the tool identifies could bring predicted risk to less than 20% for more than 60% of high risk patients. Each figure stands for one patient in every hundred.",
+          "x": 90,
+          "y": 705,
+          "w": 900,
+          "h": 98,
+          "font_px": 24,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              130,
+              704,
+              821,
+              33
+            ],
+            [
+              92,
+              737,
+              897,
+              33
+            ],
+            [
+              169,
+              769,
+              742,
+              33
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Predicted risk under 20%",
+          "x": 80,
+          "y": 124,
+          "w": 413,
+          "h": 46,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              102,
+              130,
+              369,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Still above the line",
+          "x": 80,
+          "y": 867,
+          "w": 351,
+          "h": 46,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              102,
+              873,
+              307,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The result",
+          "x": 80,
+          "y": 80,
+          "w": 166,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              166,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "05 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c89 c110 c127 c129",
+          "x": 80,
+          "y": 1234,
+          "w": 289,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              289,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 27277,
+      "ok": true,
+      "load_ms": 164,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 122.2,
+          "variance": 1851.1
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-06.html",
+      "png": "slide-06.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The result is a prediction.",
+          "x": 80,
+          "y": 150,
+          "w": 720,
+          "h": 183,
+          "font_px": 93.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              138,
+              529,
+              115
+            ],
+            [
+              80,
+              230,
+              420,
+              115
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a predicted risk. The university says DreAMS accounts for uncertainty in the risk models. The case study ran on existing patient data.",
+          "x": 82,
+          "y": 357,
+          "w": 740,
+          "h": 141,
+          "font_px": 26,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              356,
+              728,
+              36
+            ],
+            [
+              82,
+              392,
+              686,
+              36
+            ],
+            [
+              82,
+              427,
+              693,
+              36
+            ],
+            [
+              82,
+              462,
+              487,
+              36
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The rest",
+          "x": 80,
+          "y": 80,
+          "w": 132,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              132,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "06 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c89 c107 c110 c138",
+          "x": 80,
+          "y": 1234,
+          "w": 289,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              289,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 49699,
+      "ok": true,
+      "load_ms": 169,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 93.2,
+          "variance": 1761.9
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-07.html",
+      "png": "slide-07.png",
+      "console_errors": [
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Less represented patients may have fewer matches.",
+          "x": 72,
+          "y": 944,
+          "w": 700,
+          "h": 105,
+          "font_px": 53.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              72,
+              937,
+              662,
+              66
+            ],
+            [
+              72,
+              989,
+              439,
+              66
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold.",
+          "x": 74,
+          "y": 1066,
+          "w": 700,
+          "h": 128,
+          "font_px": 24,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              74,
+              1065,
+              630,
+              33
+            ],
+            [
+              74,
+              1097,
+              644,
+              33
+            ],
+            [
+              74,
+              1129,
+              662,
+              33
+            ],
+            [
+              74,
+              1161,
+              628,
+              33
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "A patient",
+          "x": 805,
+          "y": 159,
+          "w": 182,
+          "h": 46,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              827,
+              165,
+              138,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "A role model",
+          "x": 472,
+          "y": 149,
+          "w": 228,
+          "h": 46,
+          "font_px": 24,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              494,
+              155,
+              184,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The limit",
+          "x": 80,
+          "y": 80,
+          "w": 149,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              149,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "07 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c108",
+          "x": 80,
+          "y": 1234,
+          "w": 64,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              64,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 19641,
+      "ok": true,
+      "load_ms": 177,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 122.4,
+          "variance": 2460.9
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-08.html",
+      "png": "slide-08.png",
+      "console_errors": [
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Four researchers at four institutions.",
+          "x": 80,
+          "y": 134,
+          "w": 920,
+          "h": 148,
+          "font_px": 75.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              124,
+              750,
+              93
+            ],
+            [
+              80,
+              198,
+              371,
+              93
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.",
+          "x": 82,
+          "y": 298,
+          "w": 920,
+          "h": 96,
+          "font_px": 24,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              297,
+              909,
+              33
+            ],
+            [
+              82,
+              329,
+              913,
+              33
+            ],
+            [
+              82,
+              361,
+              305,
+              33
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Esmaeil Keyvanshokooh, Texas A&M University",
+          "x": 80,
+          "y": 1017,
+          "w": 452,
+          "h": 73,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              94,
+              1022,
+              395,
+              31
+            ],
+            [
+              94,
+              1051,
+              197,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Che-Yi Liao, Georgia Institute of Technology",
+          "x": 548,
+          "y": 1017,
+          "w": 452,
+          "h": 73,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              562,
+              1022,
+              423,
+              31
+            ],
+            [
+              562,
+              1051,
+              183,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Francisco Pasquel, Emory University School of Medicine",
+          "x": 80,
+          "y": 1099,
+          "w": 452,
+          "h": 73,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              94,
+              1104,
+              338,
+              31
+            ],
+            [
+              94,
+              1133,
+              409,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Gian-Gabriel P. Garcia, University of Washington",
+          "x": 548,
+          "y": 1099,
+          "w": 452,
+          "h": 73,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              562,
+              1104,
+              324,
+              31
+            ],
+            [
+              562,
+              1133,
+              338,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The study",
+          "x": 80,
+          "y": 80,
+          "w": 149,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              149,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "08 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c123 c136 c118 c119 c120 c121 c122 c116",
+          "x": 80,
+          "y": 1198,
+          "w": 400,
+          "h": 72,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1200,
+              386,
+              31
+            ],
+            [
+              80,
+              1236,
+              225,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 17244,
+      "ok": true,
+      "load_ms": 164,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 115.9,
+          "variance": 1652.8
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    },
+    {
+      "file": "slide-09.html",
+      "png": "slide-09.png",
+      "console_errors": [
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Four named steps still ahead.",
+          "x": 80,
+          "y": 968,
+          "w": 440,
+          "h": 105,
+          "font_px": 53.5,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              961,
+              388,
+              66
+            ],
+            [
+              80,
+              1013,
+              235,
+              66
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The university describes no clinical use yet. The university says the process will involve these four steps. Whose records will it be searching?",
+          "x": 82,
+          "y": 1089,
+          "w": 700,
+          "h": 113,
+          "font_px": 25,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              1088,
+              689,
+              35
+            ],
+            [
+              82,
+              1121,
+              541,
+              35
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Whose records will it be searching?",
+          "x": 82,
+          "y": 1168,
+          "w": 700,
+          "h": 34,
+          "font_px": 25,
+          "weight": "700",
+          "family": "Manrope",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              1167,
+              425,
+              35
+            ]
+          ],
+          "anc": [
+            2
+          ]
+        },
+        {
+          "text": "A physician survey",
+          "x": 639,
+          "y": 561,
+          "w": 280,
+          "h": 45,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              653,
+              567,
+              251,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Connecting DreAMS to patient records",
+          "x": 543,
+          "y": 612,
+          "w": 280,
+          "h": 75,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              557,
+              618,
+              237,
+              31
+            ],
+            [
+              557,
+              648,
+              251,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "A way for physicians to review its suggestions during appointments",
+          "x": 408,
+          "y": 693,
+          "w": 350,
+          "h": 104,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              422,
+              699,
+              320,
+              31
+            ],
+            [
+              422,
+              729,
+              306,
+              31
+            ],
+            [
+              422,
+              759,
+              264,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Evaluating its impact on treatment decisions and patient health over time",
+          "x": 201,
+          "y": 806,
+          "w": 559,
+          "h": 75,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              215,
+              812,
+              473,
+              31
+            ],
+            [
+              215,
+              842,
+              529,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Still ahead",
+          "x": 80,
+          "y": 80,
+          "w": 182,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              182,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "09 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c90 c114 c135 c115 c108",
+          "x": 80,
+          "y": 1234,
+          "w": 370,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(242, 232, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              370,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 18243,
+      "ok": true,
+      "load_ms": 161,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 119,
+          "variance": 2086.4
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    }
+  ]
+}

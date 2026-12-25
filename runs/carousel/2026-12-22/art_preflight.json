@@ -1,0 +1,279 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    5,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "8850f476f1bd1fe9e1596027fbfc391efbcce8939d2fc75e0ffe81e2dc54d917",
+    "render/slide-01.png": "af4a36aeb71f116f2b6c7420f62db6f603ba4291a85b86e1528357ec5e7b6026",
+    "assets/js/deck/2026-12-22-rolemodel-bespoke.js": "09ce1ae0d86ac6de287482935614e929f4342b4e095979b2f5f7fad732db8e3f",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-05.html": "10083c58f5c5aeabede52b85efb280b1634553f514f1411bcd6e6db17c7a74a7",
+    "render/slide-05.png": "ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1",
+    "slides/slide-09.html": "fc6e6c73c156abb0a510343adba182885e8a872eb0f4041c82dec4fcffbdb0b9",
+    "render/slide-09.png": "241ea7d83833fa3a6cb452996e8a844303efbcdd30224ac1534538878f3af63e"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 36.3,
+      "mid": 0.556,
+      "dark": 0.018,
+      "grey_mid": 0.035,
+      "vivid": 0.739,
+      "median_C": 42.0
+    },
+    {
+      "frame": "slide-05.png",
+      "median_L": 44.2,
+      "mid": 0.699,
+      "dark": 0.06,
+      "grey_mid": 0.027,
+      "vivid": 0.785,
+      "median_C": 40.3
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 41.1,
+      "mid": 0.394,
+      "dark": 0.005,
+      "grey_mid": 0.004,
+      "vivid": 0.841,
+      "median_C": 51.8
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "8850f476f1bd1fe9e1596027fbfc391efbcce8939d2fc75e0ffe81e2dc54d917",
+      "render/slide-01.png": "af4a36aeb71f116f2b6c7420f62db6f603ba4291a85b86e1528357ec5e7b6026",
+      "assets/js/deck/2026-12-22-rolemodel-bespoke.js": "09ce1ae0d86ac6de287482935614e929f4342b4e095979b2f5f7fad732db8e3f",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "10083c58f5c5aeabede52b85efb280b1634553f514f1411bcd6e6db17c7a74a7",
+      "render/slide-05.png": "ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1",
+      "slides/slide-09.html": "fc6e6c73c156abb0a510343adba182885e8a872eb0f4041c82dec4fcffbdb0b9",
+      "render/slide-09.png": "241ea7d83833fa3a6cb452996e8a844303efbcdd30224ac1534538878f3af63e"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 1,
+          "score": 8.0,
+          "points": {
+            "only_this_sentence": 9,
+            "one_idea": 8,
+            "composed": 8,
+            "crafted": 7,
+            "unlike_neighbours": 8,
+            "honest": 9
+          },
+          "fixes": [
+            "Give the role model the patient's hair (same dark cap, cropped by the frame edge) or lower him 80 px so the frame cuts him at the collar, so no bare featureless head shows.",
+            "Optional: tighten the shirt hem at the patient's waist where it balloons over the trousers."
+          ],
+          "verdict": "ship",
+          "round": 4
+        },
+        "render_sha256": "af4a36aeb71f116f2b6c7420f62db6f603ba4291a85b86e1528357ec5e7b6026",
+        "inputs": {
+          "slides/slide-01.html": "8850f476f1bd1fe9e1596027fbfc391efbcce8939d2fc75e0ffe81e2dc54d917",
+          "render/slide-01.png": "af4a36aeb71f116f2b6c7420f62db6f603ba4291a85b86e1528357ec5e7b6026",
+          "assets/js/deck/2026-12-22-rolemodel-bespoke.js": "09ce1ae0d86ac6de287482935614e929f4342b4e095979b2f5f7fad732db8e3f",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 5,
+        "role": "evidence",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 5,
+          "score": 8.2,
+          "points": {
+            "only_this_sentence": 9,
+            "one_idea": 9,
+            "composed": 8,
+            "crafted": 8,
+            "unlike_neighbours": 8,
+            "honest": 9
+          },
+          "fixes": [
+            "The one soft spot is the roof at 432 px, where it still reads first as a magenta title band and only second as a roof, and the standing seams run straight through the headline's letters. Stop the seams short of the type block's glyph band (a plain ridge flashing or a wide skylight panel under the two headline lines), and let the far eave throw a narrow shade edge onto the sunlit paving so the band is tied to both crowds as a built thing.",
+            "The sky is a flat blue violet strip that only seats the kicker. Either drop the horizon so the lawn and hedge run to the top edge, or give the strip a low warm gradient at the hedge line so it reads as evening sky."
+          ],
+          "verdict": "ship",
+          "round": 2
+        },
+        "render_sha256": "ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1",
+        "inputs": {
+          "assets/js/deck/2026-12-22-rolemodel-bespoke.js": "09ce1ae0d86ac6de287482935614e929f4342b4e095979b2f5f7fad732db8e3f",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-05.html": "10083c58f5c5aeabede52b85efb280b1634553f514f1411bcd6e6db17c7a74a7",
+          "render/slide-05.png": "ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 9,
+          "score": 8.1,
+          "points": {
+            "only_this_sentence": 8,
+            "one_idea": 8,
+            "composed": 8,
+            "crafted": 8,
+            "unlike_neighbours": 8,
+            "honest": 9
+          },
+          "fixes": [
+            "Lengthen the spill into a true wedge: let it rake about 1.2 m from the sill toward the headline with a firm near edge from the door leaf and a soft far edge, so it reads as light through a gap.",
+            "Finish the far corner: two wall brackets on the handrail and a softer, longer cart shadow on the return wall cast from the same key as the door frames."
+          ],
+          "verdict": "ship",
+          "round": 6
+        },
+        "render_sha256": "241ea7d83833fa3a6cb452996e8a844303efbcdd30224ac1534538878f3af63e",
+        "inputs": {
+          "assets/js/deck/2026-12-22-rolemodel-bespoke.js": "09ce1ae0d86ac6de287482935614e929f4342b4e095979b2f5f7fad732db8e3f",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "fc6e6c73c156abb0a510343adba182885e8a872eb0f4041c82dec4fcffbdb0b9",
+          "render/slide-09.png": "241ea7d83833fa3a6cb452996e8a844303efbcdd30224ac1534538878f3af63e"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 5,
+    "visual_argument": "Likeness is the evidence. A reader sees who matches the patient by body and stance before reading a word, and sees the claim's numbers as people standing either side of one doorway.",
+    "build_risk": "One hundred articulated people must each read as a person at 432 px, the split must read as 60 and 40 without counting, and the subject must still fill the frame rather than look like confetti. It also has to stay clear of the December 17th parking lot, so placement is loose and human, never rows. Build 100 `person` at `detail: 'low'` from one seeded list shared with frame 6. Frame so the group spans the full width and about 70 percent of the height, each figure near 55 px tall at 1080. Let the cast shadows do the reading, long and violet at el 24. Acceptance items that rendering nothing fails: the code builds exactly `patients_per_hundred_floor` figures with z past the portal and `remainder_per_hundred_ceiling` before it, both read from figures.json. At 432 px a stranger names which side is larger. No bluebonnet pixel in the frame. Vivid share at least 0.30.",
+    "distinct_from_recent": "No microscope, slides, tally counter or ream pile (December 23rd). No vehicles, lots or striping (December 17th). No pole, road, tray or tags (December 16th). No cab, logbook or columns against a staff, and frame 7's absence is an empty floor and never an empty seat (December 15th). No card drawers, cartons, hearing table or laptop hub. The count on frame 5 is people standing loose in sun and shade, not identical units in rows. The deck's own objects are a doorway, an exam table, a carpet and bodies. `people` has not run in the last six decks."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "8850f476f1bd1fe9e1596027fbfc391efbcce8939d2fc75e0ffe81e2dc54d917",
+      "render/slide-01.png": "af4a36aeb71f116f2b6c7420f62db6f603ba4291a85b86e1528357ec5e7b6026",
+      "assets/js/deck/2026-12-22-rolemodel-bespoke.js": "09ce1ae0d86ac6de287482935614e929f4342b4e095979b2f5f7fad732db8e3f",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "5": {
+      "assets/js/deck/2026-12-22-rolemodel-bespoke.js": "09ce1ae0d86ac6de287482935614e929f4342b4e095979b2f5f7fad732db8e3f",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "10083c58f5c5aeabede52b85efb280b1634553f514f1411bcd6e6db17c7a74a7",
+      "render/slide-05.png": "ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1"
+    },
+    "9": {
+      "assets/js/deck/2026-12-22-rolemodel-bespoke.js": "09ce1ae0d86ac6de287482935614e929f4342b4e095979b2f5f7fad732db8e3f",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "fc6e6c73c156abb0a510343adba182885e8a872eb0f4041c82dec4fcffbdb0b9",
+      "render/slide-09.png": "241ea7d83833fa3a6cb452996e8a844303efbcdd30224ac1534538878f3af63e"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "8850f476f1bd1fe9e1596027fbfc391efbcce8939d2fc75e0ffe81e2dc54d917",
+    "slide-01.webp": "4a75ef3e3ea8914e4afbcf35581ac7dd7d1e2efba8fd51b95514792382aa1f86",
+    "slides/slide-05.html": "10083c58f5c5aeabede52b85efb280b1634553f514f1411bcd6e6db17c7a74a7",
+    "slide-05.png": "ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1",
+    "slides/slide-09.html": "fc6e6c73c156abb0a510343adba182885e8a872eb0f4041c82dec4fcffbdb0b9",
+    "slide-09.webp": "764cbe39045e5c26481b2f3e1e42cf250478adad9603d5a4ed5b66f1d4bd795b"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.webp",
+      "to_sha256": "4a75ef3e3ea8914e4afbcf35581ac7dd7d1e2efba8fd51b95514792382aa1f86",
+      "from_sha256": "af4a36aeb71f116f2b6c7420f62db6f603ba4291a85b86e1528357ec5e7b6026",
+      "psnr_db": 40.623
+    },
+    {
+      "to": "slide-05.png",
+      "to_sha256": "ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1",
+      "from_sha256": "ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.webp",
+      "to_sha256": "764cbe39045e5c26481b2f3e1e42cf250478adad9603d5a4ed5b66f1d4bd795b",
+      "from_sha256": "241ea7d83833fa3a6cb452996e8a844303efbcdd30224ac1534538878f3af63e",
+      "psnr_db": 40.519
+    }
+  ]
+}

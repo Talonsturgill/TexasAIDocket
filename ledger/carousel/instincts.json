@@ -244,7 +244,8 @@
         "2026-12-04",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-25"
       ],
       "contradicted": []
     },
@@ -695,7 +696,8 @@
         "2026-11-30",
         "2026-12-03",
         "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-25"
       ],
       "contradicted": []
     },
@@ -805,7 +807,8 @@
         "2026-11-20",
         "2026-11-30",
         "2026-12-03",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-25"
       ],
       "contradicted": []
     },
@@ -934,7 +937,8 @@
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-25"
       ],
       "contradicted": []
     },
@@ -2184,6 +2188,22 @@
       "learned": "2026-12-23",
       "instinct": "Run renders and assembles one at a time on a run folder, because two in flight overwrite each other and leave a stale PNG or a raster PDF.",
       "evidence": "2026-12-23: a concurrent render skipped slide 5 and an overlapping assemble fell back to raster; both were found only by re-reading hashes and fixed by serial reruns",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "scope-an-absence-before-the-panel",
+      "learned": "2026-12-25",
+      "instinct": "Scope every absence on a slide and in the caption to the document that was read before the panel sees it, and say what the source says instead of what it leaves out.",
+      "evidence": "Slot 2026-12-22 no. 105: 'DreAMS is not in clinical use' and 'No patient was treated' passed absence_check on the slides, sat unscoped in the caption, and the round 1 integrity judge scored claim integrity 6.8 on them.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "bound-frames-take-small-repairs",
+      "learned": "2026-12-25",
+      "instinct": "Once a frame holds a critic ship that the art preflight binds, give it only small named changes and keep its backup, so a repair can be reverted to a render that still carries its verdict.",
+      "evidence": "Slot 2026-12-22 no. 105: frames 1 and 9 reached 8.0 by applying the critic's two named fixes to the current picture, after full rebuilds of 3 and 9 had scored under the frames they replaced.",
       "confirmed": [],
       "contradicted": []
     }

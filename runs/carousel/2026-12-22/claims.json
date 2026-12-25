@@ -1,0 +1,653 @@
+{
+ "claims": [
+  {
+   "id": "c89",
+   "story": "tamu-dreams",
+   "text": "Texas A&M says meeting the targets its DreAMS tool identified could cut predicted cardiovascular risk to less than 20% for more than 60% of high risk patients.",
+   "quote": "of a cardiovascular event to less than 20% for more than 60% of high-risk patients.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "University release dated 'Dec. 22, 2026'. The sentence opens 'In a proof-of-concept case study using data from a clinical trial and a national health survey,' and refers to 'the predicted 10-year risk'. Predicted risk, not outcomes. Not in clinical use. No county named."
+  },
+  {
+   "id": "c90",
+   "story": "tamu-dreams",
+   "text": "The researchers are now building a physician survey before any clinical use.",
+   "quote": "The researchers are now developing a survey to gather feedback from physicians on the usefulness",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c99",
+   "story": "tamu-dreams",
+   "text": "The university's article opens with a patient in his early 50s walking into a doctor's office.",
+   "quote": "A patient in his early 50s walks into his",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "An illustrative example in the article, not a real case. The quote stops before an apostrophe in the next word. The sentence goes on 'with elevated blood pressure and cholesterol,'."
+  },
+  {
+   "id": "c100",
+   "story": "tamu-dreams",
+   "text": "In the example the patient's elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke.",
+   "quote": "with elevated blood pressure and cholesterol, putting him at high risk of a heart attack or stroke.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c101",
+   "story": "tamu-dreams",
+   "text": "His doctor could search patient records for people with similar medical histories and a lower predicted risk of cardiovascular disease.",
+   "quote": "of patient records for people with similar medical histories but a lower predicted risk of cardiovascular disease.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The sentence says 'his doctor could search thousands' of records. A description of what the tool could do, not of use in a clinic."
+  },
+  {
+   "id": "c102",
+   "story": "tamu-dreams",
+   "text": "Clinical role models are patients who share similar medical histories, health characteristics and lifestyle factors with a high risk patient.",
+   "quote": "These role models are patients who share similar medical histories, health characteristics and lifestyle factors",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c103",
+   "story": "tamu-dreams",
+   "text": "Those role models have a lower predicted risk of adverse health outcomes than the patient they are matched to.",
+   "quote": "with a high-risk patient but have a lower predicted risk of adverse health outcomes.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c104",
+   "story": "tamu-dreams",
+   "text": "The tool is called DreAMS, short for Data-driven Augmentation of Treatment Planning via Clinical Role Model Generation and Selection.",
+   "quote": "The AI tool, known as DreAMS (Data-driven Augmentation of Treatment Planning via Clinical Role Model Generation",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The bracket closes with 'and Selection),'."
+  },
+  {
+   "id": "c105",
+   "story": "tamu-dreams",
+   "text": "DreAMS combines machine learning and mathematical optimization to search existing patient data.",
+   "quote": "combines machine learning and mathematical optimization to search existing patient data.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The claim restates the source in the record's voice and differs from the quote only by naming the tool."
+  },
+  {
+   "id": "c106",
+   "story": "tamu-dreams",
+   "text": "When it picks role models the tool weighs whether certain treatments would be unsuitable for the patient.",
+   "quote": "as well as whether certain treatments would be unsuitable for that patient.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The sentence opens 'In selecting clinical role models, the tool considers how much a patient' and covers how far health measurements would need to change to reach the suggested targets."
+  },
+  {
+   "id": "c107",
+   "story": "tamu-dreams",
+   "text": "The university says the tool also addresses a limitation of existing approaches to personalized treatment planning, which is uncertainty in the risk models.",
+   "quote": "The tool also addresses a limitation of existing approaches to personalized treatment planning:",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The sentence finishes 'uncertainty in the models used to predict a patient' and then the patient's risk of developing disease."
+  },
+  {
+   "id": "c108",
+   "story": "tamu-dreams",
+   "text": "Patients who are less well represented in a database may have fewer suitable matches.",
+   "quote": "may have fewer suitable matches, underscoring the importance of using diverse patient data.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "Attributed to Keyvanshokooh. The first half of the sentence prints an odd dash, 'less well– represented in a database', and is left out of the quote. This is the story's stated limit."
+  },
+  {
+   "id": "c109",
+   "story": "tamu-dreams",
+   "text": "The test case was atherosclerotic cardiovascular disease, which is tied to the buildup of plaque in the arteries.",
+   "quote": "focused on atherosclerotic cardiovascular disease, which is associated with the buildup of plaque in the arteries",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "Ends 'and can lead to heart attacks and strokes.'"
+  },
+  {
+   "id": "c110",
+   "story": "tamu-dreams",
+   "text": "The result comes from a proof of concept case study that used data from a clinical trial and a national health survey.",
+   "quote": "In a proof-of-concept case study using data from a clinical trial and a national health survey,",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "No patient was treated with the tool. The figure in c89 is a predicted risk."
+  },
+  {
+   "id": "c111",
+   "story": "tamu-dreams",
+   "text": "The university says the result is an improvement of at least 20% over alternative approaches.",
+   "quote": "This represents an improvement of at least 20% over alternative approaches.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The university's own comparison. The alternatives are not named on the page."
+  },
+  {
+   "id": "c112",
+   "story": "tamu-dreams",
+   "text": "Physicians can customize how the role models are selected and how many are shown.",
+   "quote": "Keyvanshokooh said physicians can customize how the clinical role models are selected and how many are presented.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c113",
+   "story": "tamu-dreams",
+   "text": "In a separate study the team built a large language model that can generate synthetic clinical role models.",
+   "quote": "In a separate study, the team developed a large language model capable of generating synthetic clinical role models",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "Ends 'while accounting for patient privacy constraints.' The page links the separate study at papers.ssrn.com, which was not opened."
+  },
+  {
+   "id": "c114",
+   "story": "tamu-dreams",
+   "text": "DreAMS is not yet connected to patient records, a step the university lists as still ahead.",
+   "quote": "That process will also involve connecting DreAMS to patient records,",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The middle of the sentence reads 'developing a way for physicians to easily review its suggestions during appointments'."
+  },
+  {
+   "id": "c115",
+   "story": "tamu-dreams",
+   "text": "The team still has to evaluate the tool's effect on treatment decisions and patient health over time.",
+   "quote": "and evaluating its impact on treatment decisions and patient health over time.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c116",
+   "story": "tamu-dreams",
+   "text": "The study belongs to a larger research project funded by the National Institutes of Health.",
+   "quote": "The study is part of a larger research project funded by the National Institutes of Health",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The quote stops before an apostrophe. The sentence names the AIM-AHEAD program. The page's funders list reads 'National Institutes of Health (NIH) AIM-AHEAD Program Agreement No. 1OT2OD032581'."
+  },
+  {
+   "id": "c117",
+   "story": "tamu-dreams",
+   "text": "That larger project develops AI algorithms to generate clinical role models for patients with Type 2 diabetes and hypertension.",
+   "quote": "focused on developing AI algorithms to generate clinical role models for patients with Type 2 diabetes and hypertension.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c118",
+   "story": "tamu-dreams",
+   "text": "Keyvanshokooh wrote the study with Dr. Che-Yi Liao of the Georgia Institute of Technology.",
+   "quote": "Keyvanshokooh co-authored the study with Dr. Che-Yi Liao of the Georgia Institute of Technology,",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c119",
+   "story": "tamu-dreams",
+   "text": "A second co-author is Dr. Francisco Pasquel of Emory University School of Medicine.",
+   "quote": "Dr. Francisco Pasquel of Emory University School of Medicine and",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c120",
+   "story": "tamu-dreams",
+   "text": "A third co-author is Dr. Gian-Gabriel P. Garcia of the University of Washington.",
+   "quote": "Dr. Gian-Gabriel P. Garcia of the University of Washington.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The claim adds only the count word. The name is hyphenated in the source."
+  },
+  {
+   "id": "c121",
+   "story": "tamu-dreams",
+   "text": "The study ran in the journal Production and Operations Management.",
+   "quote": "In a study published in Production and Operations Management, the researchers introduce a novel approach",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "c122",
+   "story": "tamu-dreams",
+   "text": "The university's citation line dates the paper July 9th, 2026.",
+   "quote": "DOI: 10.1177/10591478261470667, July 9, 2026",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The paper predates the university article by months. Crossref gives the same date, 2026-07-09, as published online."
+  },
+  {
+   "id": "c123",
+   "story": "tamu-dreams",
+   "text": "The tool was developed by Dr. Esmaeil Keyvanshokooh, an associate professor at Texas A&M.",
+   "quote": "a new AI tool developed by Dr. Esmaeil Keyvanshokooh, an associate professor in the",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "The sentence continues 'Department of Information and Operations Management at Texas A&M University' and names Mays Business School, then 'and his colleagues.' No county is named on the page."
+  },
+  {
+   "id": "c124",
+   "story": "tamu-dreams",
+   "text": "Keyvanshokooh said the hard part is finding examples that fit the patient in front of the doctor.",
+   "quote": "The challenge is finding examples that fit the person sitting in front of the doctor.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "medium",
+   "published": "2026-12-22",
+   "note": "Part of a longer direct quotation tagged 'Keyvanshokooh said'."
+  },
+  {
+   "id": "c125",
+   "story": "tamu-dreams",
+   "text": "He said two patients can share a condition and still differ in history, treatment needs and health goals.",
+   "quote": "Two patients may have the same condition but different medical histories, different treatment needs and different health goals.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "medium",
+   "published": "2026-12-22",
+   "note": "Same quotation as c124."
+  },
+  {
+   "id": "c126",
+   "story": "tamu-dreams",
+   "text": "He said the aim is for doctors and patients to choose practical health goals together.",
+   "quote": "Ultimately, we want this AI tool to help doctors and patients choose practical health goals together,",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "medium",
+   "published": "2026-12-22",
+   "note": "The quotation continues 'informed by real patient examples and guided by the doctor' and then the doctor's clinical judgment."
+  },
+  {
+   "id": "c127",
+   "story": "tamu-dreams",
+   "text": "The article's summary line says the tool is meant to help physicians find achievable treatment goals for high risk patients.",
+   "quote": "to help physicians identify achievable treatment goals for high-risk patients.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "Subheadline. Byline reads 'Dec. 22, 2026 By Caitlin Clark, Texas A&M University Division of Marketing and Communications'."
+  },
+  {
+   "id": "c128",
+   "story": "tamu-dreams",
+   "text": "Crossref lists the paper under the title Augmenting individualized treatment planning via data-driven clinical role model selection, in Production and Operations Management.",
+   "quote": "Augmenting individualized treatment planning via data-driven clinical role model selection",
+   "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+   "source_type": "data",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-07-09",
+   "note": "Crossref record for DOI 10.1177/10591478261470667. Publisher SAGE Publications, type journal-article, published online 2026-07-09. Authors in the record are Che-Yi Liao (Georgia Tech), Esmaeil Keyvanshokooh (Texas A&M University), Francisco Pasquel (Emory University School of Medicine) and Gian-Gabriel P Garcia (University of Washington). The journal's own page was not opened."
+  },
+  {
+   "id": "c129",
+   "story": "tamu-dreams",
+   "text": "The paper's abstract says DreAMS selects role models whose predicted risk falls within acceptable levels in over 60% of high risk patients.",
+   "quote": "selecting role models whose predicted ASCVD risk falls within acceptable levels in over 60%",
+   "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+   "source_type": "data",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-07-09",
+   "note": "Abstract field of the Crossref record. Continues 'of high-risk patients and outperforming benchmarks by over 20%.' The abstract says 'over 60%' where the university says 'more than 60%'."
+  },
+  {
+   "id": "c130",
+   "story": "tamu-dreams",
+   "text": "The abstract says the method outperforms benchmarks by over 20%.",
+   "quote": "of high-risk patients and outperforming benchmarks by over 20%.",
+   "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+   "source_type": "data",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-07-09",
+   "note": "The university writes 'at least 20% over alternative approaches' (c111). The two wordings differ, so cite one or the other, never a blend."
+  },
+  {
+   "id": "c131",
+   "story": "tamu-dreams",
+   "text": "The abstract describes a case study on multiple datasets of patients at risk for atherosclerotic cardiovascular disease.",
+   "quote": "We present a case study using multiple datasets containing patients at risk for atherosclerotic cardiovascular disease",
+   "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+   "source_type": "data",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-07-09"
+  },
+  {
+   "id": "c132",
+   "story": "tamu-dreams",
+   "text": "The abstract says the tool holds up despite frequent updating of the risk scoring tools it relies on.",
+   "quote": "DreAMS effectively augments treatment planning for high-risk patients despite frequent updating of ASCVD risk-scoring",
+   "url": "https://api.crossref.org/works/10.1177/10591478261470667",
+   "source_type": "data",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-07-09",
+   "note": "The authors' own conclusion. The next word in the abstract is 'tools,'."
+  },
+  {
+   "id": "c133",
+   "story": "tamu-dreams",
+   "text": "The AIM-AHEAD program describes itself as building partnerships that empower researchers and communities nationwide to advance responsible AI in healthcare.",
+   "quote": "AIM-AHEAD builds mutually beneficial partnerships that empower researchers and communities nationwide",
+   "url": "https://www.aim-ahead.net/what-is-aim-ahead/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "medium",
+   "note": "Program site of the AIM-AHEAD Coordinating Center. Continues 'to advance responsible AI/ML in healthcare.' The page does not spell out the acronym."
+  },
+  {
+   "id": "c134",
+   "story": "tamu-dreams",
+   "text": "The AIM-AHEAD Coordinating Center states that it is funded by NIH.",
+   "quote": "AIM-AHEAD Coordinating Center is funded by NIH, Agreement No.: 1OT2OD032581",
+   "url": "https://www.aim-ahead.net/what-is-aim-ahead/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "note": "The agreement number matches the one in the university's funders list. Do not print the agreement number as a figure."
+  },
+  {
+   "id": "c135",
+   "story": "tamu-dreams",
+   "text": "The university also lists developing a way for physicians to review the tool's suggestions during appointments.",
+   "quote": "developing a way for physicians to easily review its suggestions during appointments",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "Added by the showrunner from the same fetched page after the caption critic found the step missing. Quote string tested against the fetched text."
+  },
+  {
+   "id": "c136",
+   "story": "tamu-dreams",
+   "text": "The university places Keyvanshokooh at its Mays Business School and credits the tool to him and his colleagues.",
+   "quote": "Mays Business School, and his colleagues.",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "Added by the showrunner from the same fetched page after the caption critic found the step missing. Quote string tested against the fetched text."
+  },
+  {
+   "id": "c137",
+   "story": "tamu-dreams",
+   "text": "The larger project sits in the NIH AIM-AHEAD program.",
+   "quote": "AIM-AHEAD program focused on developing AI algorithms",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "Added by the showrunner from the same fetched page after the caption critic found the step missing. Quote string tested against the fetched text."
+  },
+  {
+   "id": "c138",
+   "story": "tamu-dreams",
+   "text": "The university says DreAMS accounts for uncertainty in the risk models when it selects clinical role models.",
+   "quote": "DreAMS accounts for this uncertainty when selecting clinical role models",
+   "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-24",
+   "confidence": "high",
+   "published": "2026-12-22",
+   "note": "Added by the showrunner from the same fetched page after the copywriter found the word uncertainty outside c107's quote. Quote string tested against the fetched text."
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "KRIS 6 cold stunning story dated 2026-12-22",
+   "reason": "The KRIS page prints no date. The Posted label is empty and no metadata date was returned. The scout's date was a guess from a search snippet and stays unconfirmed. Claims c1 to c4 stand without a story date."
+  },
+  {
+   "finding": "Conrad Blucher Institute has used AI since 1999",
+   "reason": "KRIS prints 'has been using AI since 1999 to help save cold-stunned sea turtles' and also quotes Tissot saying 2009. The lab's own pages say 'Since the mid 2000's' and 'active since 2009', and the first model report is dated 2007. 1999 conflicts with the primary pages and is not carried."
+  },
+  {
+   "finding": "How far ahead the new 2026 model predicts, and its temperature threshold",
+   "reason": "Not stated on any page reached. The live model page https://sherlock-prod.tamucc.edu/flare/crps returned only the title 'Flare' (a script rendered app). The paper at https://journals.ametsoc.org/view/journals/aies/5/3/AIES-D-25-0058.1.xml returned HTTP 403. The GICA slide PDF exceeded the fetch size limit. Only the 2007 model's lead times (c25) and the 2017 study's 8.0°C threshold (c33) are verified, and neither may be stated as the new model's."
+  },
+  {
+   "finding": "Turtle rescue counts tied to the model's alerts",
+   "reason": "No source reached gives a rescue count for any event the model warned of. The workshop page says only 'thousands of animals in a single event' (c14). The PLOS One totals (c31, c32) cover 1980 through 2015 and are strandings, not rescues credited to the forecast."
+  },
+  {
+   "finding": "Nueces County as the place for the cold stunning story",
+   "reason": "No fetched source names a county. They name Corpus Christi, the Laguna Madre and Espiritu Santo Bay."
+  },
+  {
+   "finding": "https://www.conradblucherinstitute.org/coldstunning and https://cbigrid.tamucc.edu/cold-stunning/",
+   "reason": "Both guessed addresses returned HTTP 404. The real primary pages are coastaldynamicslab.org/water-temperature-cold-stunning-predictions and /tcrc."
+  },
+  {
+   "finding": "A 10-Year Metocean Dataset for Laguna Madre (Data in Brief, doi 10.1016/j.dib.2023.109828)",
+   "reason": "The DOI redirected to a page that returned only 'Redirecting' and the ScienceDirect page returned HTTP 403. Not read."
+  },
+  {
+   "finding": "Parkland or PCCI primary page, and Moran's JAMA Health Forum perspective",
+   "reason": "No primary page was found. pccinnovation.org/news showed no item on the pause or on model monitoring in the first 100,000 characters read. The JAMA piece has no known address and was not opened. Every Parkland claim rests on STAT alone."
+  },
+  {
+   "finding": "Parkland tool that flags patients at risk of deterioration",
+   "reason": "The verbatim sentences returned do not name the tool's purpose. That description came only from a summary, so it is not carried."
+  },
+  {
+   "finding": "Dallas drone program launched May 2026 with eight Skydio drones, and $120 million approved in December 2025",
+   "reason": "Scout leads from search results. Neither appears in the fetched article and no Dallas Police Department primary page was opened."
+  },
+  {
+   "finding": "Dallas police primary source for response times",
+   "reason": "None fetched. The original dallasnews.com page was not opened. All Dallas claims rest on the Yahoo syndication of the Dallas Morning News."
+  },
+  {
+   "finding": "ERCOT audit, 136 studied loads at 107,296 MW",
+   "reason": "The figures are real cells in Table 1, page 4 (row 'Studied load' reads 136, 107,296, 6, 3,648). The row label carries a dash and there is no sentence stating them, so no clean verbatim quote was written. Usable only by quoting the table row."
+  },
+  {
+   "finding": "ERCOT told the PUC on December 7th it wants to energize nine Batch Zero data centers",
+   "reason": "Unfetched blog lead. Not opened."
+  },
+  {
+   "finding": "About half of 208 base load projects connected, and one third of 429 facilities naming an end-use customer",
+   "reason": "Tribune figures the scout reported. Not re-checked verbatim in this pass, so not carried."
+  },
+  {
+   "finding": "PUC order for the large load transmission rule, Project No. 58000, vote count 5 to 0, 75 megawatt threshold, sections 25.192, 25.193 and 25.252, effective January 6th, 2027",
+   "reason": "The order Utility Dive links, http://interchange.puc.texas.gov/Documents/58000_89_1711275.PDF, returned HTTP 402 to this fetcher, and the PUC news page returned HTTP 402. None of these details is in Utility Dive or NBC 5. The project number appears only inside the link address. No primary official source verified for this story."
+  },
+  {
+   "finding": "Staff recommended 100% and Gleeson proposed 85% in a memo",
+   "reason": "Memo not fetched. Unverified."
+  },
+  {
+   "finding": "Kathleen Jackson quote on 85% for 15 years",
+   "reason": "Present in Utility Dive but returned with curly quotation marks split across two pieces, so the exact string could not be fixed character for character. Not carried."
+  },
+  {
+   "finding": "Eastland County abatement terms, vote date, site, primary record",
+   "reason": "KTXS gives no percentage, term, dollar value, megawatts or acreage, and does not say on which day the vote happened. The court's agenda, minutes and agreement were not found. No primary official source."
+  },
+  {
+   "finding": "Governor's release on the Tesla grant at gov.texas.gov",
+   "reason": "gov.texas.gov disallows this fetcher for the whole host per the sources registry, so it was not opened and no quote from it is carried. The scout quote 'The expansion is expected to create 500 new jobs and represents $8 billion in capital investment.' could not be checked. Fox 4's wording is 'It is expected to create 500 new jobs and represents $8 billion in capital investment,'. No primary official source for the Tesla story."
+  },
+  {
+   "finding": "Tesla spokesperson quote, research fab",
+   "reason": "Fox 4 prints 'supporting our new research lab at Giga Texas,'. The scout's 'research fab' wording came from the Governor's release, which was not opened. The two differ and neither is carried as a claim."
+  },
+  {
+   "finding": "Any link between the Tesla facility and AI chips",
+   "reason": "Neither Fox 4 nor Community Impact says the chips are for AI."
+  },
+  {
+   "finding": "TSMC selected Brazos County, $22.6 billion, 2,099 jobs, $31,485,000 and $230 million grants",
+   "reason": "The only source is gov.texas.gov, which disallows this fetcher. No permitted outlet carrying the announcement was found (two Texas Tribune searches returned nothing on it). Nothing verified, so the whole finding is dead for this run. No primary official source and no county verified."
+  },
+  {
+   "finding": "SB 594 bill text quote, 'An artificial intelligence system is not an individual, a legal entity, or a person for any purpose under the law of this state.'",
+   "reason": "The address is under capitol.texas.gov/tlodocs/, which is off limits. Not opened. The bill is carried only through Fox 4 (c81 to c85). The filing date was not found. No primary official source."
+  },
+  {
+   "finding": "Paxton quote, 'Human-like' is not the same as human",
+   "reason": "Fox 4 prints it with curly inner quote marks, so the scout's straight quote string does not match character for character. Not carried."
+  },
+  {
+   "finding": "Tesla Cybercab crash in Williamson County",
+   "reason": "TechCrunch names Austin, Round Rock and Cedar Park and no county."
+  },
+  {
+   "finding": "Oracle Abilene campus at 455,000 GPUs, 832 megawatts, 1.2GW, 360 megawatts of gas turbines, Taylor County",
+   "reason": "None of these figures and no county appear in the Oracle release. They came from Baxtel and search summaries, which were not re-fetched."
+  },
+  {
+   "finding": "Samsung total Texas investment, scout wording 'increasing its total investment in the state to $133 billion.'",
+   "reason": "The page reads 'bringing its planned total there to $133 billion and adding three semiconductor fabs in Taylor.' The scout's string is not on the page."
+  },
+  {
+   "finding": "Samsung first Taylor fab in operation, mass production 2027",
+   "reason": "The sentence is on the page but carries an apostrophe whose form differs between the scout's string and the fetched one. Left as a note on c98 instead of a claim."
+  },
+  {
+   "finding": "Samsung Austin $3.3 million state grant (Fox 7) and Williamson County",
+   "reason": "Not re-fetched. The scout found conflicting investment figures in the story and no primary. No county is named by the Korea Times."
+  },
+  {
+   "finding": "Texas A&M University-Central Texas robot defense system, 98.77% accuracy",
+   "reason": "Not re-fetched in this pass. The scout's only source was an aggregator page that says it is summarised with AI tools, and the university page returned HTTP 403 to the scout. Not strong enough to carry."
+  },
+  {
+   "finding": "Bryan ISD AI vetting workflow and AI risk officer, December 7th",
+   "reason": "Not re-fetched in this pass. The scout's only source is a vendor's summary of a meeting video with dates the scout found inconsistent. No district record."
+  },
+  {
+   "finding": "UT Austin robotics Viewpoint as a current story",
+   "reason": "Kept as one low priority claim (c88) only. It is a position paper posted December 11th, outside the 10 day window, and the journal paper was not opened."
+  },
+  {
+   "finding": "DreAMS, the predicted 10-year risk figure as a standalone claim",
+   "reason": "The words 'the predicted 10-year risk' are on the university page, but two fetches split the sentence at different points, so no single piece carries the 10 together with the 20% and 60%. Carried only as a note on c89. Do not print the 10 year figure from this file."
+  },
+  {
+   "finding": "DreAMS, doctor could search thousands of patient records",
+   "reason": "The word thousands is on the page, but its piece carries an apostrophe whose form could not be fixed character for character. c101 quotes the second half of the sentence only, so 'thousands' is not a verified figure."
+  },
+  {
+   "finding": "DreAMS, clinical trials or electronic health records as named steps before clinical use",
+   "reason": "The page uses neither term. Its wording is 'connecting DreAMS to patient records' (c114) and evaluation over time (c115)."
+  },
+  {
+   "finding": "DreAMS, a statement that the tool does not replace doctors",
+   "reason": "No such sentence is on the university page."
+  },
+  {
+   "finding": "DreAMS in Brazos County",
+   "reason": "The university page names no county and no city for the work. Brazos was the scout's placement."
+  },
+  {
+   "finding": "DreAMS journal page at journals.sagepub.com and the synthetic role model study at papers.ssrn.com",
+   "reason": "Neither was opened. The paper is verified through the Crossref record only (c128 to c132)."
+  },
+  {
+   "finding": "What the AIM-AHEAD acronym stands for, and its community counts",
+   "reason": "Neither aim-ahead.net page spells out the acronym. The member counts on the home page are a live tally unrelated to the story and are not carried."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+  "lens": "craft",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.1,
+      "why": "Nine different pictures, each made for its own sentence, all lit and saturated with violet shadows and no near black field. Strong: slide 5 (two crowds either side of a wall that doubles as the type band, long violet casts, the larger side readable without counting), slide 6 (camera inside the shaded group looking through the frosted door at the sunlit ones), slide 3 (carpet relief, TXBENCH height_range 49.8, 9 materials, cast_fraction 0.47, blue rope trails from two door sills to one pair of shoes), slide 4 (door standing on the tape at four bands from the case and one beyond, so the fifth is drawn to scale, on a lit terrazzo pool with real casts). Charged: slide 1, the cover, where the hero is a back view at roughly 15 percent of the frame with trousers ending in one rounded mass, the blue figure at right is a bald faceless mannequin cut by the edge, and a foreground mullion splits the picture at 65 percent of the width. Slide 9, where the lower third is flat violet floor carrying type, the four step labels are dark rectangular plates stacked over the floor with nothing tying each to a door, and the doors are near-flat slabs with stretched grain. Slide 7, where the shirt meshes facet at the shoulders (a stray flap on the blue shirt's left shoulder, angular yoke on the orange) and machine_qa warns a dead lower zone (bottom band 0.52 against 0.86 mid). Slide 2, where the top 35 percent is flat crimson wall under type and the claim ids run across the patient's legs. Slides 3 and 1 show soft dark smudges behind kicker, counter and footer that read as plates drawn soft. Slide 6 has a mesh slit under the nearest collar. More than one frame leans on a default or a primitive model, so this sits at the 7 descriptor and not above it, lifted slightly by 5, 6 and 3."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.6,
+      "why": "Bespoke deck, so judged on spine and order. Type faces (Fraunces, Manrope, JetBrains Mono per render_report), counter, site line and claim id furniture hold on all nine. Plum and violet shade with warm apricot light holds on 1, 2, 4, 5, 6, 7, 9. Orange patient against blue role models holds on 1, 2, 4 and 7, and the doorway recurs on 3, 4, 5, 6 and 9 as a real motif. Two frames sit slightly outside: slide 3's emerald carpet is the one field outside the palette, and slide 8's amber desk carries no violet in its largest area. The accent is ambiguous once: on the cover the blue figure walks into an exam room and reads as the doctor, while everywhere else blue means role model. Order runs, with slide 8's credits sitting between the limit on 7 and the question on 9."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 7.8,
+      "why": "Every slide numeral traces: early 50s (figures.patient_decade, c99), 20% and 60% (c89), 60 and 40 in every hundred (patients_per_hundred_floor, remainder_per_hundred_ceiling), July 9th (c122), four researchers, institutions and steps (counted figures). All tamu-dreams claims rest on the university release with Crossref as a second source. Looser than source in two places without changing belief: the deck prints 'predicted risk under 20%' and drops the release's 10-year horizon (c89 note), and slide 5 says 'each figure stands for one patient in every hundred' while the source gives a floor, hedged by 'more than' and 'could'. Slide 9's 'The university describes no clinical use yet' is an absence read from the future tense of c90, c114, c115 and not a quoted sentence. I could not count slide 5's figures exactly from the render; art_plan says the code reads both counts from figures.json."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A reader learns what the tool does (slide 2), on what data (slide 3), the result and that it is a prediction (slides 5 and 6), the stated limit (slide 7), who made it (slide 8) and what is still ahead (slide 9). The body is named (Texas A&M, Mays Business School) but there is no place beyond that, no deadline and nothing a Texan can do. The stake stays general and ends as a question, 'Whose records will it be searching?'."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "Cover question 'Who else is like him?' is answered at once by slide 2's four backs and four shadows. Slide 5 to 6 is the turn and works because the same crowd and door are seen from above and then from inside. Slide 8 is the frame that could move without loss: credits between the researcher's own limit on 7 and the close on 9. Slide 9 lands as an idea but its headline 'Four named steps still ahead.' is flat, with the real closing line set small under the dek."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.0,
+      "why": "Clean, plain and honest about limits, with no boosterism. Flat lines: slide 9's 'The university describes no clinical use yet. The university says the process will involve these four steps.' repeats its subject, and slide 8's dek is a citation list. Nothing in it sounds regional beyond the institution's name. The caption opener 'The doctor says high risk. Then what?' is the best line."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 8.0,
+      "why": "People as the unit of count, a doorway as the measured line, a footprint carpet relief and shirts on a peg rail are not objects I see declared in recent decks, and art_plan.json states the tone 'people' has not run in the last six and lists the December 15th to 23rd objects it avoids. One familiar move: slide 8's desk still life with folders and mugs. I did not open the ledger files themselves, so this rests on art_plan.json and the renders."
+    }
+  ],
+  "weighted_score": 7.404,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild the cover so the patient is seen three quarter from the front at half the frame height with his legs over the table edge, with no foreground mullion and no faceless blue figure, because the weakest picture in the deck is the one the feed shows first.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 1,
+      "problem": "The hero is a back view at about 15 percent of the frame with trousers ending in one rounded mass, a bald faceless blue mannequin is cut by the right edge, and a foreground mullion splits the picture at 65 percent of the width.",
+      "fix": "Move the camera inside the room to a three quarter front on the seated patient so he fills half the frame height with both legs over the table edge, and drop the mullion and the blue figure, keeping only the cast shadow on the wall as the tease."
+    },
+    {
+      "slide": 9,
+      "problem": "The lower third is flat violet floor under type, the four step labels are dark plates stacked on the floor with nothing tying each to its door, and the doors are near-flat slabs with stretched grain.",
+      "fix": "Seat each of the four labels as a pill on its own door at handle height, and lower the camera so the door wall and the lit strip under the first door reach into the bottom third behind the headline."
+    },
+    {
+      "slide": 7,
+      "problem": "Shirt meshes facet at the shoulders, with a stray flap on the blue shirt's left shoulder, and the bottom band is a dead wainscot (machine_qa bottom 0.52 against mid 0.86).",
+      "fix": "Remodel the yokes and sleeves as rounded cloth with a soft fold at the armhole, and crop up so the peg rail and its row of bare peg shadows run the full width in the middle of the frame with the wainscot under a fifth of the height."
+    },
+    {
+      "slide": 2,
+      "problem": "The top 35 percent is flat crimson wall under type and the claim ids run across the patient's legs.",
+      "fix": "Raise the camera target so the four shadows climb into the top third behind the headline's right half, and shift the lineup right so the footer's left corner sits on bare terrazzo."
+    },
+    {
+      "slide": 3,
+      "problem": "Dark smudges behind the kicker, counter and both footer corners read as soft plates on the orange wall and green carpet.",
+      "fix": "Widen the feather and halve the strength of the four corner seats so no edge can be found, or deepen the wall's own shadow band behind the top furniture."
+    }
+  ]
+}

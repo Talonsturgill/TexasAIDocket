@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "gates": [
    "banned words",
    "claims",
@@ -5834,7 +5834,7 @@
     }
    ],
    "id": "tx-2026-0032",
-   "last_verified": "2026-12-16",
+   "last_verified": "2026-12-24",
    "history": [
     {
      "date": "2026-08-18",
@@ -6018,6 +6018,10 @@
     {
      "date": "2026-12-16",
      "note": "The Killeen agenda still shows the conditional use permit the commission voted against, and nothing later on the city's agenda center changes that vote."
+    },
+    {
+     "date": "2026-12-24",
+     "note": "Killeen's posted agenda for the commission meeting still lists the public hearing on the conditional use permit as the record describes it. The city's own page shows no later action that changes the commission's vote."
     }
    ],
    "unreachable": {
@@ -76181,6 +76185,257 @@
      "note": "Admitted from the university release and the paper's indexed abstract."
     }
    ]
+  },
+  {
+   "title": "Texas A&M University-Corpus Christi puts its AI cold stunning forecast into service for the 2026 to 2027 cold season",
+   "summary": "The Conrad Blucher Institute at Texas A&M University-Corpus Christi says its cold stunning prediction models were deployed operationally and are ready for the 2026 to 2027 cold season. The models predict the water temperatures in the Laguna Madre that leave sea turtles and fish lethargic. The institute's Coastal Dynamics Lab says the alerts help coordinate the response and voluntary interruptions of navigation and dredging in the Laguna Madre. The collaborative the forecasts serve has been active since 2009 and brings state agencies together with shipping and conservation groups. The lab says the newer model grew from work with the University of Oklahoma, NCAR and The Weather Company.",
+   "topic": "research-and-science",
+   "decider": {
+    "name": "Conrad Blucher Institute, Texas A&M University-Corpus Christi",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Nueces"
+    ],
+    "on_ercot": null,
+    "metro": "Corpus Christi, TX"
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-03-18",
+     "kind": "decided",
+     "note": "The lab hosts the cold water response collaborative's workshop at Texas A&M University-Corpus Christi"
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "decided",
+     "note": "The institute says the models are deployed and ready for the cold season"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "A university forecast carries no comment window or hearing. The Coastal Dynamics Lab publishes the predictions and names the researchers on its own pages.",
+    "url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "The Conrad Blucher Institute says the cold stunning prediction models were deployed operationally and are ready for the 2026 to 2027 cold season.",
+     "verbatim_quote": "were deployed operationally and are ready for the 2026-2027 cold season.",
+     "source_url": "https://www.conradblucherinstitute.org/news/cbi-ai2es-legacy",
+     "source_title": "Conrad Blucher Institute, news post on its AI2ES work",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c1"
+    },
+    {
+     "text": "The institute says its researchers advanced AI models to help address cold stunning events that threaten sea turtles and fish.",
+     "verbatim_quote": "To help address cold-stunning events that threaten sea turtles and fish, researchers advanced AI models",
+     "source_url": "https://www.conradblucherinstitute.org/news/cbi-ai2es-legacy",
+     "source_title": "Conrad Blucher Institute, news post on its AI2ES work",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c2"
+    },
+    {
+     "text": "The Coastal Dynamics Lab says a group of scientists and organizations developed AI predictive models and related processes to warn of coming cold water events.",
+     "verbatim_quote": "has developed AI predictive models and related processes to alert of the upcoming events",
+     "source_url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+     "source_title": "Coastal Dynamics Lab, Water Temperature and Cold Stunning Predictions",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c3"
+    },
+    {
+     "text": "The lab says the alerts help coordinate voluntary interruptions of navigation, dredging and other coastal engineering work in the Laguna Madre.",
+     "verbatim_quote": "and help coordinate the response and the potential voluntary interruptions of navigation, dredging",
+     "source_url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+     "source_title": "Coastal Dynamics Lab, Water Temperature and Cold Stunning Predictions",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c4"
+    },
+    {
+     "text": "The lab page names the Conrad Blucher Institute as an initiator of the long running cold water effort.",
+     "verbatim_quote": "This impactful and long term effort was initiated by the Conrad Blucher Institute,",
+     "source_url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+     "source_title": "Coastal Dynamics Lab, Water Temperature and Cold Stunning Predictions",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c5"
+    },
+    {
+     "text": "The workshop page describes the model as predicting cold stunning events that leave sea turtles and fish lethargic along the Texas coast.",
+     "verbatim_quote": "for predicting cold-stunning events that render sea turtles and fishes lethargic along the Texas coast.",
+     "source_url": "https://www.coastaldynamicslab.org/tcrc",
+     "source_title": "Coastal Dynamics Lab, Texas Marine Cold Water Response Collaborative workshop",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c6"
+    },
+    {
+     "text": "The one day workshop drew 40 members of the Texas Marine Cold Water Response Collaborative.",
+     "verbatim_quote": "hosted a one-day workshop with 40 members of the Texas Marine Cold Water Response Collaborative (TCRC)",
+     "source_url": "https://www.coastaldynamicslab.org/water-temperature-cold-stunning-predictions",
+     "source_title": "Coastal Dynamics Lab, Water Temperature and Cold Stunning Predictions",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c7"
+    },
+    {
+     "text": "The collaborative that the forecasts serve has been active since 2009, the workshop page says.",
+     "verbatim_quote": "The collaborative that became the TCRC, active since 2009, coordinates state agencies",
+     "source_url": "https://www.coastaldynamicslab.org/tcrc",
+     "source_title": "Coastal Dynamics Lab, Texas Marine Cold Water Response Collaborative workshop",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c8"
+    },
+    {
+     "text": "The model grew from a collaboration with the University of Oklahoma, NCAR, The Weather Company and other partners.",
+     "verbatim_quote": "with the University of Oklahoma, NCAR, The Weather Company, and other partners that combines",
+     "source_url": "https://www.coastaldynamicslab.org/tcrc",
+     "source_title": "Coastal Dynamics Lab, Texas Marine Cold Water Response Collaborative workshop",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c9"
+    },
+    {
+     "text": "When the forecast falls below the cold stunning temperature, Dr. Philippe Tissot and his team alert local and state agencies so their crews can prepare a sea turtle rescue, KRIS 6 News reports.",
+     "verbatim_quote": "Tissot and his team will alert local and state agencies to prepare their teams for a sea turtle rescue.",
+     "source_url": "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/texas-a-m-corpus-christi-researchers-use-ai-to-help-save-cold-stunned-sea-turtles",
+     "source_title": "KRIS 6 News, Texas A&M-Corpus Christi researchers use AI to help save cold-stunned sea turtles",
+     "source_type": "journalism",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0433-c10"
+    }
+   ],
+   "id": "tx-2026-0433",
+   "last_verified": "2026-12-24",
+   "history": [
+    {
+     "date": "2026-12-24",
+     "note": "The institute's own post says the models are deployed and ready for the cold season. The lab's prediction page still describes the alerts and who receives them."
+    }
+   ]
+  },
+  {
+   "title": "Texas A&M researchers build an AI tool that sets treatment goals from similar patients at lower risk",
+   "summary": "Dr. Esmaeil Keyvanshokooh of Texas A&M University's Mays Business School and his colleagues built an AI tool called DreAMS. A doctor enters a high risk patient's information and the tool searches patient records for people with similar histories and a lower predicted risk. The researchers call those people clinical role models. Their measurements and treatments help a doctor set goals a patient can reach. The result comes from a proof of concept case study. Meeting the tool's targets could reduce the predicted 10-year risk of a cardiovascular event to less than 20% for more than 60% of high risk patients. The university describes no clinical use yet. The researchers are developing a survey of physicians first. The study ran in Production and Operations Management.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Texas A&M University Mays Business School",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Brazos"
+    ],
+    "on_ercot": null,
+    "metro": "College Station-Bryan, TX"
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-22",
+     "kind": "decided",
+     "note": "Texas A&M publishes the university's account of the study"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "A published study carries no comment window or hearing. The university story names the researchers and the journal.",
+    "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+    "closes": null
+   },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "note": "The university's own account of the study reads as the record describes it. The tool is still described as research ahead of clinical use."
+    }
+   ],
+   "claims": [
+    {
+     "text": "Texas A&M University says a researcher at its Mays Business School and his colleagues developed an AI tool for personalized treatment planning built on what they call clinical role models.",
+     "verbatim_quote": "the researchers introduce a novel approach to personalized treatment planning centered on what they call",
+     "source_url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+     "source_title": "Texas A&M Stories, Researchers develop AI tool to help doctors personalize treatment plans",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0436-c1"
+    },
+    {
+     "text": "Clinical role models are patients who share a high risk patient's medical history, health characteristics and lifestyle factors and have a lower predicted risk.",
+     "verbatim_quote": "These role models are patients who share similar medical histories, health characteristics and lifestyle factors with a high-risk patient but have a lower predicted risk of adverse health outcomes.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+     "source_title": "Texas A&M Stories, Researchers develop AI tool to help doctors personalize treatment plans",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0436-c2"
+    },
+    {
+     "text": "The tool, known as DreAMS, combines machine learning and mathematical optimization to search existing patient data.",
+     "verbatim_quote": "combines machine learning and mathematical optimization to search existing patient data.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+     "source_title": "Texas A&M Stories, Researchers develop AI tool to help doctors personalize treatment plans",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0436-c3"
+    },
+    {
+     "text": "In a proof of concept case study, meeting the targets DreAMS identified could cut the predicted 10-year risk of a cardiovascular event to less than 20% for more than 60% of high risk patients.",
+     "verbatim_quote": "could reduce the predicted 10-year risk of a cardiovascular event to less than 20% for more than 60% of high-risk patients.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+     "source_title": "Texas A&M Stories, Researchers develop AI tool to help doctors personalize treatment plans",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0436-c4"
+    },
+    {
+     "text": "The university says that result is an improvement of at least 20% over alternative approaches.",
+     "verbatim_quote": "This represents an improvement of at least 20% over alternative approaches.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+     "source_title": "Texas A&M Stories, Researchers develop AI tool to help doctors personalize treatment plans",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0436-c5"
+    },
+    {
+     "text": "The tool gives physicians several options and does not prescribe a specific course of treatment.",
+     "verbatim_quote": "Rather than prescribing a specific course of treatment, the tool provides physicians with multiple options",
+     "source_url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+     "source_title": "Texas A&M Stories, Researchers develop AI tool to help doctors personalize treatment plans",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0436-c6"
+    },
+    {
+     "text": "The researchers are developing a physician survey, with the goal of bringing the tool into clinical practice.",
+     "verbatim_quote": "The researchers are now developing a survey to gather feedback from physicians on the usefulness of clinical role models",
+     "source_url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+     "source_title": "Texas A&M Stories, Researchers develop AI tool to help doctors personalize treatment plans",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0436-c7"
+    },
+    {
+     "text": "The study is part of a larger project funded by the National Institutes of Health's AIM-AHEAD program.",
+     "verbatim_quote": "The study is part of a larger research project funded by the National Institutes of Health",
+     "source_url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+     "source_title": "Texas A&M Stories, Researchers develop AI tool to help doctors personalize treatment plans",
+     "source_type": "primary_official",
+     "fetched": "2026-12-24",
+     "id": "tx-2026-0436-c8"
+    }
+   ],
+   "id": "tx-2026-0436",
+   "last_verified": "2026-12-24"
   }
  ]
 }
