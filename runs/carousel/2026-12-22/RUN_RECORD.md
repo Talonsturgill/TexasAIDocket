@@ -19,7 +19,7 @@ OWNER'S RUN, ARMED: the owner granted this run claude-fable-5-2 through 2026-12-
 - Frames still under a critic ship: 2 (7.8), 3 (7.8) and 7 (7.8). The panel's round 2 judges still charge the cover (patient seen from behind, a featureless role model head at the right edge) and the close (labels stepping down the floor). The spawn budget was spent, so they ship as they are.
 - Story and stakes scored 7.0 in both rounds. The deck names no county, no deciding body and no dated next step, because the source carries none.
 - Deck chassis notes on the archive (not fatal for this slot): frame 4 and frame 7 seat label pills on opaque plates.
-- Captions ledger: the opening move "the plain question" was last used December 8th. It was outside the six run window when the caption room was briefed from the newest entry and falls inside it at the slot's place in date order. `ledger_check` names it. The label is honest, so it was not relabelled.
+- Captions ledger: the caption room's opening move "the plain question" was last used December 8th. It was outside the six run window when the room was briefed from the newest entry and fell inside it at the slot's place in date order, which CI's shipped_check made fatal. The opening was rewritten after the panel to "the quiet decision" (the paper dated July 9th), with the question kept as its second line. The panel scored the earlier opening.
 
 ## Rounds and backups
 - Art round 1 (nine artists), critic 6.8 to 7.8. Round 2 (nine reworks), round 3 (seven rebuilds). The round 3 rebuilds of frames 3 and 9 scored under round 2 and were reverted. The first artists for frames 1 and 6 never handed back and were stopped, and their frames were taken as built.
@@ -40,6 +40,9 @@ OWNER'S RUN, ARMED: the owner granted this run claude-fable-5-2 through 2026-12-
 - Social feedback: unavailable (`read_social_feedback` returned `[]`).
 - Threads is skipped (reauthorisation required). Discord is not connected.
 
+## CI on the first push (Phase 18)
+- `gates` failed on the missing `gmail_payload.json` and `decks` failed on the captions ledger line above. Both were fixed on the branch and pushed once.
+
 ## Permissions (interim reading, Phase 17)
 - prompt_audit exit 1: 90 of 2,183 calls waited more than 1 second for a permission decision. The longest were Agent spawns, 20 to 40 seconds. These are auto-mode decisions, not a human answer. The no-stall hook was armed at 05:03:35Z, judged the session unattended, and refused nothing. Phase 19 takes the reading that counts.
 
@@ -52,11 +55,11 @@ OWNER'S RUN, ARMED: the owner granted this run claude-fable-5-2 through 2026-12-
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 6 warn(s) |
 | aggregates     | PASS   | 6 declaration(s), 5 numeric phrase(s) in the render, all re-derived |
-| assembly       | ABSENT | final/assemble_report.json not written yet |
-| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
-| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
-| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
-| verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
+| assembly       | PASS   | 9 slide(s), 9.13 MB, vector |
+| score          | WARN   | 7.494 at the round cap after 2 round(s), the finished deck ships; 8.0 top rung, shortfall named |
+| labels         | PASS   | 35 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 98 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
 | dossiers       | PASS   | 40,739 chars planned |
 | caption        | PASS   | 137 words |
 | craft floor    | PASS   | 9 frame(s), median 1851, floor 333 |
