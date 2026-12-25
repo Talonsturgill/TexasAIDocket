@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-22, frame 5 of 9, THE RESULT (c89 c110 c127 c129). LOOK V2 people.
+<!-- BESPOKE, 2026-12-22, frame 5 of 9, THE RESULT (c89 c110 c127 c129). LOOK V2 people. Reworked after round 1.
      A clinic forecourt from a PARALLEL camera raked 34 degrees down under a strip of late afternoon sky. A mono pitch canopy
      roof runs edge to edge across the middle with ONE clinic_portal in the wall under it. CH.hundred(FIG floor, FIG ceiling)
      stands the hundred counted patients: the floor count loose in the low sun beyond the canopy, the ceiling count in its plum
@@ -35,11 +35,11 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 /* the camera: parallel, straight on to the wall, raked down */
-const PITCH = 34, SPAN = 19.0, BASE_Y = 966, HORIZON_Y = 150;
+const PITCH = 34, SPAN = 19.0, BASE_Y = 966, HORIZON_Y = 116;
 /* the sun: far left, low. az is clockwise from +z toward +x, so -152 is behind the wall and 28 degrees to its left */
-const KEY = { az: -152, el: 26 };
+const KEY = { az: -152, el: 30 };
 /* the canopy: a mono pitch roof, low edge over the people who wait (z = +C), high edge toward the sun (z = -D) */
-const C = 3.0, D = 5.4, HN = 5.2, HF = 6.3, RT = 0.22, RW = 46;
+const C = 3.0, D = 5.4, HN = 5.05, HF = 6.3, RT = 0.22, RW = 46;
 const GAP = 1.2;                              /* CH.hundred's own clear strip either side of the doorway */
 
 window.renderReady = (async () => {
@@ -87,7 +87,14 @@ window.renderReady = (async () => {
   const sunA = KEY.az * Math.PI / 180, sunE = KEY.el * Math.PI / 180;
   const SUN = new THREE.Vector3(Math.sin(sunA) * Math.cos(sunE), Math.sin(sunE), Math.cos(sunA) * Math.cos(sunE)).normalize();
   /* a violet sky fill on every side the sun does not reach, so the canopy's shade and every cast lean plum, never brown */
-  R.scene.add(new THREE.HemisphereLight(0x6258ff, 0x7a68ff, 0.62));
+  R.scene.add(new THREE.HemisphereLight(0x6258ff, 0x7a68ff, 0.46));
+  /* the open sky on the camera's side: a soft violet fill from high on the near left with no cast of its own, so every back
+     and shoulder in the shade has a lit side and a dark side */
+  { const fill = new THREE.DirectionalLight(0xa99cff, 0.5); fill.position.set(-9, 9, 15); fill.target.position.set(0, 1, 4); fill.castShadow = false; R.scene.add(fill); R.scene.add(fill.target); }
+  /* the sun that comes through the doorway bounces off the paving: a warm pool around the wedge that reaches the nearest of
+     the forty and the wall beside the door */
+  const BOUNCE_AT = [0.6, 1.25, 1.8];
+  { const b = new THREE.PointLight(0xffc48a, 5, 10, 2); b.position.set(BOUNCE_AT[0], BOUNCE_AT[1], BOUNCE_AT[2]); b.castShadow = false; b.name = 'door-bounce'; R.scene.add(b); }
 
   if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.5;      /* a deeper, more violet shade under the canopy */
 
@@ -99,24 +106,36 @@ window.renderReady = (async () => {
   const topAt = (z) => HN + (C - z) * Math.tan(slope);      /* the roof's top surface height over world z */
   const alu = K.mat('rm5-coping-alu', { color: CH.ALU, metalness: 0.6, roughness: 0.36, clearcoat: 0.3 }, true);
   const fasciaM = K.mat('rm5-fascia-paint', { color: 0x6e3463, roughness: 0.6 });
-  const membraneTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => {
-    g.fillStyle = '#7c3a6c'; g.fillRect(0, 0, w, h);
+  const membraneTex = CH.canvasTex(THREE, 2048, 512, (g, w, h) => {
+    /* painted steel under a late sky: warmer and lighter toward the sun on the left and toward the high edge, deeper
+       and more violet toward the right and the eave */
+    { const gx = g.createLinearGradient(w * 0.28, 0, w * 0.72, 0); gx.addColorStop(0, '#cc6a8c'); gx.addColorStop(0.5, '#ac548c'); gx.addColorStop(1, '#8c4690'); g.fillStyle = gx; g.fillRect(0, 0, w, h);
+      const gy = g.createLinearGradient(0, 0, 0, h); gy.addColorStop(0, 'rgba(255,206,170,0.22)'); gy.addColorStop(0.5, 'rgba(255,206,170,0)'); gy.addColorStop(1, 'rgba(60,20,90,0.22)'); g.fillStyle = gy; g.fillRect(0, 0, w, h); }
     const r = CH.rng(511);
-    for (let i = 0; i < 90; i++) { g.fillStyle = r() < 0.5 ? 'rgba(170,96,150,0.05)' : 'rgba(60,22,70,0.05)'; g.beginPath(); g.ellipse(r() * w, r() * h, 40 + r() * 160, 20 + r() * 70, r() * 3, 0, 7); g.fill(); }
-    for (let i = 0; i < 5000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(190,120,170,0.10)' : 'rgba(56,20,66,0.10)'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
-  }, [RW / 7, 1]);
-  const membrane = new THREE.MeshStandardMaterial({ map: membraneTex, roughness: 0.5, metalness: 0.25, name: 'rm5-roof-steel-paint' });
+    for (let i = 0; i < 200; i++) { g.fillStyle = r() < 0.5 ? 'rgba(236,150,180,0.04)' : 'rgba(80,30,90,0.04)'; g.beginPath(); g.ellipse(r() * w, r() * h, 40 + r() * 160, 20 + r() * 70, r() * 3, 0, 7); g.fill(); }
+    /* what rain leaves on a painted pan: long faint streaks down the slope, and a fine tooth */
+    for (let i = 0; i < 900; i++) { const x = r() * w, y0 = r() * h * 0.7, len = h * (0.25 + r() * 0.7); const gr = g.createLinearGradient(0, y0, 0, y0 + len);
+      const c = r() < 0.55 ? '70,26,90' : '250,176,196'; gr.addColorStop(0, 'rgba(' + c + ',0)'); gr.addColorStop(0.3, 'rgba(' + c + ',0.07)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(x, y0, 1 + r() * 2.5, len); }
+    for (let i = 0; i < 5000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(240,160,190,0.05)' : 'rgba(70,26,90,0.05)'; g.fillRect(r() * w, r() * h, 1, 1 + r() * 2); }
+  }, [1, 1]);
+  const membrane = new THREE.MeshStandardMaterial({ map: membraneTex, roughness: 0.46, metalness: 0.3, name: 'rm5-roof-steel-paint' });
+  const seamM = new THREE.MeshStandardMaterial({ color: 0xc8688e, roughness: 0.42, metalness: 0.35, name: 'rm5-seam-steel-paint' });
+  const trimM = K.mat('rm5-eave-trim-paint', { color: 0xf2dccd, roughness: 0.55 });
+  const troughM = K.mat('rm5-gutter-trough-paint', { color: 0x5a2c72, roughness: 0.8 });
   const roof = new THREE.Group(); roof.name = 'canopy-roof';
   roof.position.set(0, (HN + HF) / 2, (C - D) / 2); roof.rotation.x = slope;
   K.box(RW, RT, LR, membrane, 0, -RT, 0, 0.02, roof);
   K.box(RW, 0.15, 0.2, alu, 0, -0.05, -LR / 2 + 0.1, 0.03, roof);                 /* the gravel stop along the high edge */
   K.box(RW, 0.07, 0.16, alu, 0, -0.02, LR / 2 - 0.08, 0.02, roof);                /* the drip edge along the low edge */
-  K.box(RW, 0.36, 0.07, fasciaM, 0, -RT - 0.3, LR / 2 - 0.035, 0.012, roof);      /* the fascia */
-  K.box(RW, 0.15, 0.17, alu, 0, -RT - 0.12, LR / 2 + 0.085, 0.035, roof);         /* the box gutter */
+  K.box(RW, 0.6, 0.09, trimM, 0, -RT - 0.5, LR / 2 - 0.02, 0.014, roof);          /* the fascia board, cream trim, the eave's face */
+  K.box(RW, 0.1, 0.03, fasciaM, 0, -RT - 0.5, LR / 2 + 0.04, 0.008, roof);        /* its drip moulding */
+  K.box(RW, 0.19, 0.22, alu, 0, -RT - 0.06, LR / 2 + 0.14, 0.04, roof);           /* the box gutter, hung proud of the fascia */
+  K.box(RW, 0.012, 0.13, troughM, 0, -RT + 0.126, LR / 2 + 0.14, 0, roof);        /* its open trough */
+  for (let x = -21.6; x <= 21.6; x += 1.2) K.box(0.05, 0.16, 0.035, alu, x, -RT - 0.1, LR / 2 + 0.262, 0.006, roof);   /* gutter straps */
   for (let x = -21; x <= 21; x += 3) K.box(0.14, 0.26, LR - 0.3, fasciaM, x, -RT - 0.26, 0, 0.01, roof);   /* rafters under the deck */
   /* standing seams, 40 mm ribs up the slope at 0.55 m, so the raking sun draws every pan */
-  { const ribs = []; for (let x = -RW / 2 + 0.3; x < RW / 2; x += 0.55) ribs.push([x, 0.022, 0, 0, 1]);
-    const rib = K.instances(new THREE.BoxGeometry(0.034, 0.044, LR - 0.34), membrane, ribs, roof); if (rib) rib.userData.txBevel = false; }
+  { const ribs = []; for (let x = -RW / 2 + 0.3; x < RW / 2; x += 0.6) ribs.push([x, 0.045, 0, 0, 1]);
+    const rib = K.instances(new THREE.BoxGeometry(0.055, 0.09, LR - 0.34), seamM, ribs, roof); if (rib) rib.userData.txBevel = false; }
   TXT.add(R, roof);
 
   const wallTop = topAt(0) - RT + 0.02;
@@ -137,7 +156,7 @@ window.renderReady = (async () => {
   const SHIFT = D + (HF - 0.6) / TANP - GAP;
   const posts = [];
   { const pm = K.mat('rm5-post-steel-paint', { color: 0xf3e7da, metalness: 0.3, roughness: 0.5 }, true), zP = C - 0.34, hP = topAt(zP) - RT - 0.26;
-    [-9.0, -3.1, 3.1, 9.0].forEach((x0) => {
+    [-9.3, -1.7, 1.7, 9.3].forEach((x0) => {
       let x = x0; const clear = (q) => list.every((e) => e.side !== 'before' || Math.hypot(e.x - q, e.z - zP) > 0.5);
       for (let n = 0; n < 40 && !clear(x); n++) x = x0 + (n % 2 ? 1 : -1) * 0.1 * (Math.floor(n / 2) + 1);
       if (!clear(x)) throw new Error('no clear place for a canopy post near x ' + x0);
@@ -151,13 +170,25 @@ window.renderReady = (async () => {
   blobM.userData.txSurface = false;
   const blobG = new THREE.PlaneGeometry(0.86, 0.6); blobG.rotateX(-Math.PI / 2);
 
+  /* the forty stand in the doorway's light: each throws a long soft cast straight away from it, and a deeper contact */
+  const blobShadeM = new THREE.MeshBasicMaterial({ map: blobTex, color: 0x24104a, transparent: true, opacity: 0.78, depthWrite: false, name: 'rm5-contact-shade' });
+  blobShadeM.userData.txSurface = false;
+  const fanTex = CH.canvasTex(THREE, 64, 256, (g, w, h) => { const im = g.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (x + 0.5) / w * 2 - 1, v = (y + 0.5) / h, spread = 0.55 + 0.45 * v;
+      const a = Math.max(0, 1 - Math.pow(Math.abs(u) / spread, 2)) * Math.pow(1 - v, 0.9) * Math.min(1, v * 14), k = (y * w + x) * 4;
+      im.data[k] = im.data[k + 1] = im.data[k + 2] = 255; im.data[k + 3] = Math.round(255 * a); }
+    g.putImageData(im, 0, 0); });
+  const FAN_L = 2.5, fanG = new THREE.PlaneGeometry(0.84, FAN_L); fanG.rotateX(-Math.PI / 2);
   const people = [];
   list.forEach((e, i) => {
     const p = K.make('person', e.opts);
     const z = e.side === 'past' ? e.z - SHIFT : e.z;
     p.position.set(e.x, 0, z); p.rotation.y = e.yaw; p.name = 'patient-' + e.side + '-' + i;
     TXT.add(R, p);
-    const b = new THREE.Mesh(blobG, blobM); b.position.set(e.x, 0.012, z); b.rotation.y = e.yaw; b.renderOrder = 2; b.userData.txBevel = false; R.scene.add(b);
+    if (e.side === 'before') { const dx = e.x - BOUNCE_AT[0], dz = z - BOUNCE_AT[2], dd = Math.hypot(dx, dz) || 1, near = Math.max(0.3, Math.min(1, 1.2 - dd / 9));
+      const fm = new THREE.MeshBasicMaterial({ map: fanTex, color: 0x24104a, transparent: true, opacity: 0.95 * near, depthWrite: false, name: 'rm5-door-cast' }); fm.userData.txSurface = false;
+      const f = new THREE.Mesh(fanG, fm); f.position.set(e.x + dx / dd * (FAN_L / 2 - 0.12), 0.014, z + dz / dd * (FAN_L / 2 - 0.12)); f.rotation.y = Math.atan2(dx, dz); f.renderOrder = 2; f.userData.txBevel = false; R.scene.add(f); }
+    const b = new THREE.Mesh(blobG, e.side === 'before' ? blobShadeM : blobM); b.position.set(e.x, 0.012, z); b.rotation.y = e.yaw; b.renderOrder = 2; b.userData.txBevel = false; R.scene.add(b);
     people.push({ g: p, e, x: e.x, z, h: (p.userData.size && p.userData.size[1]) || e.opts.height });
   });
 
@@ -173,16 +204,22 @@ window.renderReady = (async () => {
     const lawnM = new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.95, name: 'rm5-lawn-grass' }); lawnM.userData.txSurface = false;
     const lawn = new THREE.Mesh(new THREE.PlaneGeometry(84, 42), lawnM); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.035, zEdge - 21.1); lawn.receiveShadow = true; lawn.userData.txBevel = false; lawn.name = 'lawn'; R.scene.add(lawn);
     const kerb = new THREE.Group(); K.box(84, 0.15, 0.22, K.finish.concrete(), 0, 0, zEdge, 0.03, kerb); TXT.add(R, kerb);
-    [-6.9, 1.4, 7.6].forEach((x, i) => { const m = K.make('shrub', { kind: 'boxwood', form: 'mound', length: 1.3, height: 0.75, seed: 60 + i }); m.position.set(x, 0.03, zEdge - 1.15); TXT.add(R, m); }); }
+    [0.9, 4.5, 8.0].forEach((x, i) => { const m = K.make('shrub', { kind: 'boxwood', form: 'mound', length: 1.3, height: 0.75, seed: 60 + i }); m.position.set(x, 0.03, zEdge - 1.15); TXT.add(R, m); }); }
   /* two trees stand behind the canopy, where this camera sees only their crowns over the roof's high edge: a cedar elm up
      sun on the left, whose shadow lies across the roof and bends over its gutter, and one white crape myrtle on the right */
-  const elm = K.make('cedar_elm', { height: 9.6, spread: 6.6, seed: 4 });
-  elm.position.set(-12.3, 0, -(D + 5.2)); TXT.add(R, elm);
+  const elm = K.make('cedar_elm', { height: 10.6, spread: 7.0, seed: 4 });
+  elm.position.set(-11.3, 0, -(D + 3.6)); TXT.add(R, elm);
   /* its camera side is the shaded side: lift the leaves a step so the crown reads green, not a dark mass */
   { const seen = new Set(); elm.traverse((m) => { const mt = m.material; if (!m.isMesh || !mt || Array.isArray(mt) || !mt.color || seen.has(mt)) return; seen.add(mt);
-      if (mt.color.g > mt.color.r && mt.color.g > mt.color.b) { mt.color.offsetHSL(0.01, 0.08, 0.1); if ('envMapIntensity' in mt) mt.envMapIntensity = 1.6; } }); }
+      if (mt.color.g > mt.color.r && mt.color.g > mt.color.b) { mt.color.offsetHSL(0.01, 0.08, 0.1); if ('envMapIntensity' in mt) mt.envMapIntensity = 1.6; }
+      if (mt.map && mt.alphaTest > 0) { mt.emissive = new THREE.Color(0x4c7a2c); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.55; mt.needsUpdate = true; } }); }
   const myrtle = K.make('crape_myrtle', { bloom: 'white', height: 5.2, spread: 4.2, seed: 9 });
   myrtle.position.set(9.05, 0, -(D + 7.2)); TXT.add(R, myrtle);
+  /* its bloom is WHITE. This camera sees the tree's shaded side, where a violet sky turns white petals periwinkle, and no
+     blue belongs in this frame: the panicles carry their own warm white so they read cream in shade and white in sun */
+  { let n = 0; const seen = new Set(); myrtle.traverse((m) => { const mt = m.material; if (!m.isMesh || !mt || Array.isArray(mt) || seen.has(mt)) return; seen.add(mt);
+      if (mt.map && Math.abs((mt.alphaTest || 0) - 0.4) < 1e-6 && Math.abs(mt.roughness - 0.7) < 1e-6) { mt.emissive = new THREE.Color(0xfff1df); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.5; mt.needsUpdate = true; n++; } });
+    if (!n) throw new Error('the crape myrtle has no bloom material to whiten'); }
 
   /* ---- THE COUNT, CHECKED THREE WAYS: by the list, by which side of the doorway each figure stands, and by the sun ---- */
   R.scene.updateMatrixWorld(true);
@@ -202,15 +239,20 @@ window.renderReady = (async () => {
       if (q.e.side === 'past' && HF - (-D - q.z) * TANP > q.h - 0.75) throw new Error(q.g.name + ' is hidden behind the roof'); }); }
 
   /* ---- the type sits on the roof: centre the block in the band the roof makes ---- */
-  const yFar = CH.project(THREE, R, [0, HF + 0.1, -D])[1], yNear = CH.project(THREE, R, [0, HN - RT - 0.3, C + 0.17])[1];
+  const yFar = CH.project(THREE, R, [0, HF + 0.1, -D])[1], yNear = CH.project(THREE, R, [0, HN - RT - 0.1, C + 0.26])[1], yEave = CH.project(THREE, R, [0, HN - RT - 0.52, C + 0.05])[1];
   { const hook = document.getElementById('hook'), dek = document.getElementById('dek');
     const hh2 = hook.getBoundingClientRect().height, dh = dek.getBoundingClientRect().height, block = hh2 + (+dek.dataset.follow) + dh;
     if (block > yNear - yFar - 36) throw new Error('the type block is ' + block.toFixed(0) + ' px and the roof band ' + (yNear - yFar).toFixed(0));
     hook.style.top = Math.round(yFar + (yNear - yFar - block) / 2 + 4) + 'px'; CH.follow(); }
-  /* the two labels: one over the sunlit group, one under the shaded group, centred */
+  /* the two labels, each a caption at the upper left of its own group: one on the sunlit lawn's edge over the crowd in the
+     sun, one on the shaded wall over the crowd that waits, both clear of the furniture */
   { const a = document.getElementById('lab-sun'), b = document.getElementById('lab-shade');
-    a.style.left = Math.round(CH.W / 2 - a.getBoundingClientRect().width / 2) + 'px'; a.style.top = '76px';
-    b.style.left = Math.round(CH.W / 2 - b.getBoundingClientRect().width / 2) + 'px'; b.style.top = '1226px'; }
+    const yKerb = CH.project(THREE, R, [0, 0, zEdge])[1], yDado = CH.project(THREE, R, [0, 1.05, 0.08])[1];
+    const ah = a.getBoundingClientRect().height, bh = b.getBoundingClientRect().height;
+    a.style.left = '80px'; a.style.top = (HORIZON_Y + 8) + 'px'; if (HORIZON_Y + 8 + ah > yKerb) throw new Error('the sun label leaves the lawn');
+    b.style.left = '80px'; b.style.top = Math.round((yEave + yDado) / 2 - bh / 2) + 'px';
+    const fy = document.querySelector('.src').getBoundingClientRect().top;
+    if (b.getBoundingClientRect().bottom > fy - 40) throw new Error('the shade label sits on the footer'); }
 
   /* ---- THE ACTING: the sun drops and swings, so every cast and the wedge of light through the door move; people in the
      sun turn to each other; the crape myrtle moves in the air ---- */
@@ -233,10 +275,11 @@ window.renderReady = (async () => {
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
     cx.drawImage(gl, 0, 0, CH.W, CH.H);
-    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.52, fade: 80 }); });
+    /* the kicker and counter sit on the sky: one soft band the whole width, a deeper zenith, in place of two patches */
+    CH.seat(cx, { box: { x: -260, y: 34, w: CH.W + 520, h: 66 }, a: 0.56, fade: 100 });
     [".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.3, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 150 });
-    CH.seat(cx, { sel: '.dek', a: 0.2, fade: 80 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.2, fade: 170 });
+    CH.seat(cx, { sel: '.dek', a: 0.2, fade: 90 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

@@ -1,0 +1,25 @@
+[warn] slide-01.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-02.html  fails=0 warns=3
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+    warn: a drawn rule crosses the glyph band of 'The example patient' (canvas edge .pixels at 157,760.5 108x7) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass
+    warn: a drawn rule crosses the glyph band of 'The example patient' (canvas edge .pixels at 157,769.5 108x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass
+[warn] slide-03.html  fails=0 warns=2
+    warn: console error: TXBENCH: RELIEF {"height_range":49.82371469610356,"materials":9,"cast_fraction":0.46949022326984374,"area":1,"render_ms":10041.5}
+    warn: console error: FRAME03 plan 2558x2704 prints 125 kept 16 yWall 237 type [598,628,1000,1120] shoeW432 66 shoeHits 40072 wallPx 2056008 corrPx 1887906
+[warn] slide-04.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-05.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-06.html  fails=0 warns=3
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: a drawn rule crosses the glyph band of 'Fewer than 40 in every hundred stayed ab' (canvas edge .pixels at 82,397 658x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass
+    warn: a drawn rule crosses the glyph band of 'Fewer than 40 in every hundred stayed ab' (canvas edge .pixels at 82,398.5 658x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass
+[warn] slide-07.html  fails=0 warns=2
+    warn: top-loaded composition: the bottom third carries 73% of this slide's own average craft density (top 77% / mid 86% / bottom 52% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-08.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-09.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+verdict: WARN  (report -> out/2026-12-22/render/machine_qa.json)

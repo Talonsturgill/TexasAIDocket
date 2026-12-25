@@ -1,0 +1,258 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 6 of 9, PREDICTED, NOT LIVED (c89 c107 c110 c138). LOOK V2 people.
+     The forecourt of frame 5 from inside the canopy's plum shade, at eye height among the people who stayed above the
+     line. Three of them stand close, backs and shoulders to the camera, cropped by the side and bottom edges. Past them
+     the one clinic_portal in the plum wall frames the others in the sun: apricot concrete, lit shirts, lawn, a white
+     crape myrtle and sky. The people are CH.hundred(FIG.patients_per_hundred_floor, FIG.remainder_per_hundred_ceiling),
+     the same seeded list as frame 5; the code throws unless exactly FIG.remainder_per_hundred_ceiling stand on the
+     camera's side of the doorway. Ten of that list have stepped to marks in the view (the moves are logged).
+     REWORK (round 1): the doorway now carries a glazed leaf standing ajar. The others are soft through its frosted glass
+     and sharp only in the gap, so the far side is seen and not reached. The near three are cropped to shoulders, napes
+     and hair, seven more of the forty stand at mid depth, the wall is stucco with the doorway's warm spill on it.
+     No accent on this frame: nobody here is a role model. The type sits on the wall above the door head. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:720px; text-align:left">The result is a prediction.</h1>
+<p class="dek" id="dek" data-follow="24" style="left:82px; width:690px; font-size:26px; line-height:1.36">Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. The case study ran on existing patient data.</p>
+<script>window.FIG = {"remainder_per_hundred_ceiling": 40, "patients_per_hundred_floor": 60};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 40;
+const CAM = [-0.9, 1.6, 5.95];              /* eye height, inside the shade, a little left of the door's axis */
+const KEY = { az: -88, el: 24 };            /* frame 5's sun height, turned along the wall so the shade edge is the sill */
+const DOOR_AT = [626, 540];                 /* where the door head's middle lands, design px */
+const WALL_H = 5.0, PLUM = 0x7a4f9e;
+/* the three near figures: index into the shade side of the list, and a mark in camera space [metres ahead, metres right] */
+const NEAR = [
+  { i: 28, mark: [1.05, -0.40] },           /* left edge, closest: a shoulder, a nape and hair */
+  { i: 0, mark: [1.5, 0.47] },              /* right, cropped by the right edge at the shoulder */
+  { i: 3, mark: [1.32, -0.24] }             /* left of the door's line, a short haired man cropped under the shoulder blades */
+];
+/* seven more of the same list at mid depth between the near shoulders and the door, clear of the leaf's open edge */
+const MID = [
+  { i: 30, mark: [3.6, -0.33] }, { i: 7, mark: [4.9, -0.19] }, { i: 11, mark: [3.9, 0.77] }, { i: 15, mark: [4.7, -0.50] },
+  { i: 19, mark: [4.85, 1.10] }, { i: 22, mark: [4.4, 1.12] }, { i: 34, mark: [4.95, -0.78] }
+];
+const SWING = 33;                           /* degrees the glazed leaf stands open, inward */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const N_NEAR = FIG.remainder_per_hundred_ceiling, N_FAR = FIG.patients_per_hundred_floor;
+  if (!Number.isInteger(N_NEAR) || !Number.isInteger(N_FAR)) throw new Error('figures are not counts');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The rest", counter: "06 / 09", src: "c89 c107 c110 c138", fit: { min: 76, max: 94, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 900, fog: 0.004, exposure: 1.0 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [0, 1.8, 0] });
+  TXT.sky(R, W);
+  CH.KEY_SCALE = 1.5;                       /* a full afternoon sun on the far side, so the shade reads as shade */
+  TXT.deckRig(R, CH.rigSpec(W, 34, 4096), Object.assign(CH.rigOpts([0, 0, -2], { distance: 60, shadowFar: 160, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  TXT.ground(R, { surface: 'concrete', size: 400 });
+
+  /* the door head lands right of centre, so the wall above and left of it is the type's quiet */
+  const look = CH.aim(THREE, R, TXT, CAM, [0, 2.2, 0], DOOR_AT[0], DOOR_AT[1], FOV);
+  const ux0 = look[0] - CAM[0], uz0 = look[2] - CAM[2], un = Math.hypot(ux0, uz0), U = [ux0 / un, uz0 / un], RT = [-U[1], U[0]];
+  const markAt = (m) => [CAM[0] + m[0] * U[0] + m[1] * RT[0], CAM[2] + m[0] * U[1] + m[1] * RT[1]];
+  const markAt0 = markAt;
+
+  /* ---- THE WALL AND ITS ONE DOORWAY (the chassis portal, with its own wall), and the canopy that makes the shade ---- */
+  const portal = K.make('clinic_portal', { leaf: 'none', wall: 16, wallH: WALL_H, wallColor: PLUM });
+  TXT.add(R, portal);      /* no contact decal: the wall is 33 m long and its soft band ran behind the footer */
+  /* the wall is trowelled stucco: a mottle and a bump at one scale on every panel, so the door's spill has tooth to rake */
+  { const stucco = (bump) => (g, w, h) => {
+      g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h); const r = CH.rng(bump ? 414 : 415);
+      for (let i = 0; i < 2600; i++) { const x = r() * w, y = r() * h, a = 6 + r() * 26, b = 3 + r() * 9, v = r();
+        g.fillStyle = bump ? (v < 0.5 ? 'rgba(255,255,255,' + (0.1 + r() * 0.22) + ')' : 'rgba(0,0,0,' + (0.1 + r() * 0.22) + ')')
+                           : (v < 0.5 ? 'rgba(206,176,236,' + (0.05 + r() * 0.1) + ')' : 'rgba(255,255,255,0.06)');
+        g.beginPath(); g.ellipse(x, y, a, b, r() * 3.14, 0, 6.3); g.fill(); }
+    };
+    let n = 0;
+    portal.traverse((q) => {
+      if (!q.isMesh || !q.material || !q.material.color || q.material.color.getHex() !== PLUM) return;
+      q.geometry.computeBoundingBox(); const bb = q.geometry.boundingBox, rp = [(bb.max.x - bb.min.x) / 1.6, (bb.max.y - bb.min.y) / 1.6];
+      const m = q.material.clone(); m.name = 'stucco-wall-plum';
+      m.map = CH.canvasTex(THREE, 512, 512, stucco(false), rp);
+      m.bumpMap = CH.canvasTex(THREE, 512, 512, stucco(true), rp); m.bumpMap.colorSpace = THREE.NoColorSpace; m.bumpScale = 1.5;
+      m.roughness = 0.95; q.material = m; n++;
+    });
+    if (!n) throw new Error('no wall panel took the stucco'); }
+
+  /* THE LEAF: a narrow stile glazed door in the portal's own aluminium, hung on its three hinges and standing ajar.
+     Frosted glass: the sunlit side comes through it soft, and sharp only past its open edge. */
+  const leaf = new THREE.Group(); leaf.name = 'glazed-leaf';
+  { const cw = portal.userData.clear[0], ch = portal.userData.clear[1], lw = cw - 0.012, lh = ch - 0.012, lt = 0.045, st = 0.085;
+    const alu = K.mat('rm-leaf-alu', { color: CH.ALU, metalness: 0.55, roughness: 0.38, clearcoat: 0.4 }, true);
+    const steel = K.mat('rm-leaf-steel', { color: 0xc9ccd6, metalness: 0.9, roughness: 0.3 }, true);
+    const frost = new THREE.MeshPhysicalMaterial({ color: 0xfff1e2, transmission: 1, roughness: 0.62, thickness: 0.04, ior: 1.45, metalness: 0, name: 'frosted-glass' }); frost.userData.txSurface = false;
+    const kick = 0.26, midY = 1.0, midH = 0.07;
+    K.box(st, lh, lt, alu, st / 2, 0, 0, 0.008, leaf); K.box(st, lh, lt, alu, lw - st / 2, 0, 0, 0.008, leaf);         /* stiles */
+    K.box(lw - 2 * st, kick, lt, alu, lw / 2, 0, 0, 0.008, leaf);                                                       /* bottom rail */
+    K.box(lw - 2 * st, st, lt, alu, lw / 2, lh - st, 0, 0.008, leaf);                                                   /* top rail */
+    K.box(lw - 2 * st, midH, lt, alu, lw / 2, midY, 0, 0.008, leaf);                                                    /* lock rail */
+    [[kick, midY], [midY + midH, lh - st]].forEach((y) => {
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(lw - 2 * st + 0.01, y[1] - y[0] + 0.01, 0.01), frost);
+      pane.position.set(lw / 2, (y[0] + y[1]) / 2, 0); pane.userData.txBevel = false; pane.castShadow = false; leaf.add(pane);
+      /* glazing beads round each pane, both faces */
+      [-1, 1].forEach((s) => {
+        K.box(lw - 2 * st, 0.012, 0.008, alu, lw / 2, y[0], s * 0.012, 0, leaf); K.box(lw - 2 * st, 0.012, 0.008, alu, lw / 2, y[1] - 0.012, s * 0.012, 0, leaf);
+        K.box(0.012, y[1] - y[0], 0.008, alu, st + 0.006, y[0], s * 0.012, 0, leaf); K.box(0.012, y[1] - y[0], 0.008, alu, lw - st - 0.006, y[0], s * 0.012, 0, leaf);
+      });
+    });
+    K.box(lw - 0.03, kick - 0.05, 0.004, steel, lw / 2, 0.02, lt / 2 + 0.002, 0, leaf);                                 /* kick plate, shade side */
+    [-1, 1].forEach((s) => {                                                                                            /* lever on a rose, both faces */
+      const z = s * lt / 2, hx = lw - st / 2, hy = midY + midH / 2;
+      const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.01, 24), steel); rose.rotation.x = Math.PI / 2; rose.position.set(hx, hy, z + s * 0.005); leaf.add(rose);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.05, 16), steel); neck.rotation.x = Math.PI / 2; neck.position.set(hx, hy, z + s * 0.03); leaf.add(neck);
+      const bar = new THREE.Mesh(new THREE.CapsuleGeometry(0.0095, 0.11, 6, 14), steel); bar.rotation.z = Math.PI / 2; bar.position.set(hx - 0.055, hy, z + s * 0.055); leaf.add(bar);
+    });
+    leaf.traverse((q) => { if (q.isMesh && q.material !== frost) { q.castShadow = true; q.receiveShadow = true; } });
+    leaf.position.set(-cw / 2 + 0.006, 0.006, 0.02); leaf.rotation.y = SWING * Math.PI / 180;                          /* inward, toward the sun */
+    portal.add(leaf); }
+
+  /* no canopy post in the view: at the frame's edge it read as an indigo band, and blue is the role models' colour alone */
+  const roofM = new THREE.MeshStandardMaterial({ color: 0xb48ad6, roughness: 0.8, name: 'canopy-paint' });
+  const roof = K.box(46, 0.3, 14.4, roofM, -5, WALL_H, 6.9, 0.02); roof.castShadow = true; roof.receiveShadow = true; TXT.add(R, roof);
+  const postM = K.mat('rm-canopy-post', { color: 0xe9e6ee, metalness: 0.5, roughness: 0.4 }, true);
+  [[-5.5, 6.5], [5.5, 6.5], [-5.5, 13], [5.5, 13]].forEach((p) => { const c = K.cyl(0.08, 0.08, WALL_H, postM, p[0], 0, p[1], 20); c.castShadow = true; TXT.add(R, c); });
+  /* under the canopy the floor is one poured, honed slab with no joints, so no line runs behind the footer */
+  { const honedTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+      g.fillStyle = '#8e74ab'; g.fillRect(0, 0, w, h); const r = CH.rng(909);
+      for (let i = 0; i < 7000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(96,70,130,' + (0.05 + r() * 0.08) + ')' : 'rgba(236,222,244,0.28)'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); }
+    }, [24 / 1.5, 14 / 1.5]);
+    const honedM = new THREE.MeshStandardMaterial({ map: honedTex, roughness: 0.7, name: 'conc-floor-honed' });
+    const slab = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), honedM); slab.rotation.x = -Math.PI / 2; slab.position.set(0, 0.004, 7.09);
+    slab.receiveShadow = true; slab.userData.txBevel = false; slab.userData.txGround = true; R.scene.add(slab); }
+
+  /* the forecourt's paving past the door: pale warm concrete flags, so the sun has something to light */
+  { const flagTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+      g.fillStyle = '#f3d6b4'; g.fillRect(0, 0, w, h); const r = CH.rng(606);
+      for (let i = 0; i < 5000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(170,120,90,' + (0.05 + r() * 0.08) + ')' : 'rgba(255,244,228,0.35)'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); }
+      g.fillStyle = 'rgba(150,104,84,0.6)'; g.fillRect(0, 0, w, 4); g.fillRect(0, 0, 4, h);
+    }, [40 / 1.2, 10.8 / 1.2]);
+    const flagM = new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.86, name: 'conc-pad-flags' });
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(40, 10.8), flagM); pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.004, -5.47);
+    pad.receiveShadow = true; pad.userData.txBevel = false; pad.userData.txGround = true; R.scene.add(pad); }
+
+  /* ---- THE FAR SIDE'S EDGE: the lawn margin and the crape myrtle of frame 5 ---- */
+  const lawnM = new THREE.MeshStandardMaterial({ color: 0x86b25a, roughness: 0.95, name: 'lawn-grass' });
+  const lawn = K.box(120, 0.03, 40, lawnM, 0, 0, -31, 0); lawn.receiveShadow = true; TXT.add(R, lawn);
+  const kerb = K.box(120, 0.09, 0.16, K.finish.concrete(), 0, 0, -10.95, 0.02); kerb.castShadow = true; kerb.receiveShadow = true; TXT.add(R, kerb);
+  TXT.scatter(R, { kind: 'grass', count: 520, area: [-1.5, -22, 6.5, -11.2], seed: 61, colors: [0x7fae52, 0x93bf62, 0x6d9c48] });
+  const tree = K.make('crape_myrtle', { bloom: 'white', seed: 12 });
+  tree.position.set(2.1, 0, -13.2); TXT.add(R, tree); TXT.contact(R, tree);
+
+  /* ---- THE HUNDRED, the one seeded list frame 5 also stands on its forecourt ---- */
+  const list = CH.hundred(N_FAR, N_NEAR);
+  const shade = list.filter((p) => p.side === 'before'), sun = list.filter((p) => p.side === 'past');
+  if (shade.length !== N_NEAR || sun.length !== N_FAR) throw new Error('the list split ' + sun.length + ' and ' + shade.length);
+  const nearIdx = NEAR.map((n) => n.i), midIdx = MID.map((n) => n.i), people = [], nearObjs = [], midObjs = [];
+  if (new Set(nearIdx.concat(midIdx)).size !== nearIdx.length + midIdx.length) throw new Error('one of the list was given two marks');
+  shade.forEach((p, i) => {
+    const k = nearIdx.indexOf(i), j = midIdx.indexOf(i);
+    let x = p.x, z = p.z, yaw = p.yaw;
+    if (k >= 0 || j >= 0) {
+      const m = markAt(k >= 0 ? NEAR[k].mark : MID[j].mark);
+      console.log((k >= 0 ? 'near' : 'mid') + ' figure ' + i + ' (' + p.opts.build + ', ' + p.opts.height.toFixed(2) + ' m) stepped ' + Math.hypot(m[0] - x, m[1] - z).toFixed(2) + ' m to its mark');
+      x = m[0]; z = m[1]; yaw = Math.atan2(0 - x, 0 - z) + (k >= 0 ? [0.1, -0.16, 0.2][k] : [0.3, -0.25, -0.4, 0.15, 0.35, -0.2, 0.25][j]);      /* facing the doorway */
+      if (!(z > 0.45)) throw new Error('a mark fell on the wrong side of the wall');
+    }
+    const o = Object.assign({}, p.opts, { detail: (k >= 0 || j >= 0) ? 'full' : 'low', pose: 'stand' });
+    const m = K.make('person', o); m.position.set(x, 0, z); m.rotation.y = yaw;
+    m.userData.side = 'before'; TXT.add(R, m); TXT.contact(R, m); people.push(m);
+    if (j >= 0) midObjs[j] = m;
+    if (k >= 0) nearObjs[k] = m;
+    else m.traverse((q) => { if (q.isMesh) q.castShadow = false; });      /* under the roof: no sun reaches them, so no cast to draw */
+  });
+  const visibleFar = [];
+  sun.forEach((p) => {
+    /* seen through the opening from the camera? the ray to the person crosses z = 0 inside the clear width */
+    const tt = CAM[2] / (CAM[2] - p.z), xc = CAM[0] + (p.x - CAM[0]) * tt, seen = Math.abs(xc) < portal.userData.clear[0] / 2 + 0.1;
+    let yaw = p.yaw;
+    /* whoever shows in the opening stands turned away or in profile, walking on: no face is a subject on this frame */
+    if (seen) yaw = Math.atan2(p.x - CAM[0], p.z - CAM[2]) + (((p.opts.seed * 37) % 100) / 100 - 0.5) * 2.3;
+    /* only the ones past the leaf's open edge are sharp; the rest are behind frosted glass */
+    const m = K.make('person', Object.assign({}, p.opts, seen && xc > 0.1 ? { detail: 'full' } : {})); m.position.set(p.x, 0, p.z); m.rotation.y = yaw;
+    m.userData.side = 'past'; TXT.add(R, m); TXT.contact(R, m); people.push(m);
+    if (seen) visibleFar.push(m);
+    /* a far figure whose 4.4 m cast can't cross the opening as the camera sees it draws no cast (the film redraws every frame) */
+    const xc1 = CAM[0] + (p.x + 4.4 - CAM[0]) * tt;
+    if (!(xc < 0.7 && xc1 > -0.7)) m.traverse((q) => { if (q.isMesh) q.castShadow = false; });
+  });
+  /* THE COUNT THE PICTURE CARRIES: who stands on the camera's side of the doorway, counted from the scene itself */
+  const builtNear = people.filter((m) => m.position.z > 0).length, builtFar = people.filter((m) => m.position.z < 0).length;
+  if (builtNear !== FIG.remainder_per_hundred_ceiling) throw new Error('the shade holds ' + builtNear + ' people, the figure is ' + FIG.remainder_per_hundred_ceiling);
+  if (builtFar !== FIG.patients_per_hundred_floor) throw new Error('the sun holds ' + builtFar + ' people, the figure is ' + FIG.patients_per_hundred_floor);
+  if (CAM[2] <= 0) throw new Error('the camera is not on the shade side');
+  if (nearObjs.filter(Boolean).length !== 3) throw new Error('three near figures were not placed');
+  if (midObjs.filter(Boolean).length !== MID.length) throw new Error('the mid depth figures were not all placed');
+  if (!visibleFar.length) throw new Error('nobody shows through the doorway');
+
+  /* ---- THE SHADE'S OWN LIGHT: a violet sky fill so backs hold form, and the sunlit concrete bouncing in through the door ---- */
+  R.scene.environmentIntensity = 0.38;       /* the open sky's fill does not reach under the canopy */
+  R.scene.add(new THREE.HemisphereLight(0x9a84f0, 0xb884d8, 0.5));
+  { const side = new THREE.DirectionalLight(0xa890ff, 0.4); side.position.set(-7, 4.5, 4); side.target.position.set(0, 1.3, 3); R.scene.add(side); R.scene.add(side.target); }   /* open sky past the canopy's left edge: turns the backs */
+  const spill = new THREE.PointLight(0xffb880, 4.2, 6, 1.8); spill.position.set(0.1, 1.0, 0.9); R.scene.add(spill);   /* the sill's own spill up the wall and across the floor */
+  const wash = new THREE.PointLight(0xffa878, 4.2, 7, 1.8); wash.position.set(0.35, 2.45, 0.75); R.scene.add(wash);  /* the lit glass's spill raking the stucco over the door head */
+  const bounce = new THREE.SpotLight(0xffc08a, 30, 14, 1.05, 1, 1.6);
+  bounce.position.set(0, 1.2, -0.35); bounce.target.position.set(-0.4, 1.25, 5); R.scene.add(bounce); R.scene.add(bounce.target);
+
+  /* ---- THE ACTING: the waiting shift their weight, the others turn and one walks across the opening ---- */
+  nearObjs.forEach((m, k) => TXT.act(R, m, 'fn', { name: 'waiting-' + k, fn: (t, obj, rest) => {
+    const p = [4.3, 5.1, 3.7][k];
+    obj.rotation.z = rest.rotation.z + 0.011 * Math.sin(2 * Math.PI * t / p);
+    obj.rotation.y = rest.rotation.y + 0.07 * Math.sin(2 * Math.PI * t / (p * 1.7));
+  } }));
+  visibleFar.forEach((m, k) => {
+    if (k === 1) TXT.act(R, m, 'fn', { name: 'walker', fn: (t, obj, rest) => {
+      const s = Math.sin(2 * Math.PI * t / 6.4);
+      obj.position.x = rest.position.x + 0.85 * s; obj.rotation.y = rest.rotation.y + 0.9 * s; } });
+    else TXT.act(R, m, 'swing', { name: 'talking-' + k, axis: 'y', amp: 0.55, period: 2.6 + (k % 5) * 0.45 });
+  });
+  TXT.act(R, tree, 'fn', { name: 'crape-myrtle', fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z + 0.03 * Math.sin(t * 1.9); obj.rotation.y = rest.rotation.y + 0.12 * Math.sin(t * 1.1); } });
+  TXT.act(R, leaf, 'swing', { name: 'leaf-ajar', axis: 'y', amp: 0.09, period: 5.2 });
+  midObjs.forEach((m, k) => TXT.act(R, m, 'fn', { name: 'mid-waiting-' + k, fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.09 * Math.sin(2 * Math.PI * t / (3.9 + k * 0.6)); } }));
+  TXT.act(R, bounce, 'fn', { name: 'door-bounce', fn: (t, obj, rest) => { obj.intensity = rest.intensity * (1 + 0.22 * Math.sin(t * 2.3)); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the three near figures own at least half of the frame's height */
+  const tops = nearObjs.map((m) => CH.project(THREE, R, [m.position.x, m.userData.size ? m.userData.size[1] : 1.7, m.position.z])[1]);
+  const own = (CH.H - Math.min.apply(null, tops)) / CH.H;
+  console.log('near figures own ' + own.toFixed(2) + ' of the frame height; tops ' + tops.map((v) => Math.round(v)).join(' '));
+  if (own < 0.5) throw new Error('the near figures own ' + own.toFixed(2) + ' of the frame height');
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.62 : 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 200 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

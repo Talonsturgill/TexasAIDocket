@@ -82,16 +82,17 @@ window.renderReady = (async () => {
     return { x: q.x - side * o.gauge * q.td, d: q.d + side * o.gauge * q.tx, ca: q.tx * c - q.td * sn, sa: q.td * c + q.tx * sn, L: o.L, side, s: 1, kept: !!o.kept, trail: o.trail }; };
 
   /* the type's own line boxes, measured after the fit, so the walks thin out under it */
-  const lineRects = TXDECK.lineBoxes(".hook, .dek", 30), reserve = TXDECK.reserveMask(lineRects, 70);
+  const lineRects = TXDECK.lineBoxes(".hook, .dek", 30), reserve = TXDECK.reserveMask(lineRects, 125);
   const hookR = document.getElementById("hook").getBoundingClientRect(), dekR = document.getElementById("dek").getBoundingClientRect();
   const typeBox = { l: Math.min(hookR.left, dekR.left), t: hookR.top, r: Math.max(hookR.right, dekR.right), b: dekR.bottom };
 
   /* THE KEPT WALKS: one step length, one shoe size (the rust shoes' own), each ending in a standing pair behind the shoes */
-  const STEP = 0.68, HEELS = [[SHOE.x - SHOE.gap, SHOE.d - SHOE.L / 2 - 0.02], [SHOE.x + SHOE.gap, SHOE.d - SHOE.L / 2 - 0.01], [SHOE.x - SHOE.gap + 0.03, SHOE.d - SHOE.L / 2 - 0.025]];
+  const STEP = 0.68, HEELS = [[SHOE.x - SHOE.gap, SHOE.d - SHOE.L / 2 - 0.02], [SHOE.x - SHOE.gap + 0.03, SHOE.d - SHOE.L / 2 - 0.025], [SHOE.x + SHOE.gap, SHOE.d - SHOE.L / 2 - 0.01]];
   const KP = [
     [[DOOR[0].c - 0.35, 0.1], [DOOR[0].c - 0.66, 1.5], [-1.36, 2.7], [SHOE.x - 0.47, SHOE.d - 0.52]],
-    [[DOOR[NS - 1].c - 0.3, 0.1], [DOOR[NS - 1].c - 0.55, 1.0], [-0.22, 1.9], [SHOE.x + 0.43, SHOE.d - 0.46]],
-    [[DOOR[0].c + 0.2, 0.1], [DOOR[0].c + 0.6, 1.3], [-0.2, 2.4], [SHOE.x - 0.01, SHOE.d - 0.66]]
+    /* two of the kept walks start at the last sill, so every source is seen to feed the shoes */
+    [[DOOR[NS - 1].c - 0.34, 0.1], [DOOR[NS - 1].c - 0.6, 1.0], [-0.5, 1.9], [SHOE.x - 0.01, SHOE.d - 0.66]],
+    [[DOOR[NS - 1].c + 0.15, 0.1], [DOOR[NS - 1].c + 0.15, 0.8], [-0.3, 1.4], [SHOE.x + 0.43, SHOE.d - 0.46]]
   ];
   const STITCH = [];        /* running stitch polylines, one per kept walk */
   const keptPrints = [];
@@ -101,7 +102,9 @@ window.renderReady = (async () => {
     for (let i = 0; i <= n; i++) { const f = footAt(p, s0 + i * STEP, side, o); f.order = i; PRINTS.push(f); keptPrints.push(f); side = -side; }
     { const f = footAt(p, p.len, side, o); f.order = n + 1; PRINTS.push(f); keptPrints.push(f); }      /* feet together at the end */
     const pts = p.pts.filter(q => q[1] >= MAT1 + 0.06); const e = pts[pts.length - 1];
-    const hq = HEELS[k % HEELS.length], mid = [(e[0] + hq[0]) / 2 + (hq[1] - e[1]) * 0.12 * (k % 2 ? -1 : 1), (e[1] + hq[1]) / 2 + 0.05];
+    /* the tail leaves the walk along its own heading and bends into the heel, so the yarn never kinks */
+    const hq = HEELS[k % HEELS.length], e0 = pts[pts.length - 4], tl = Math.hypot(e[0] - e0[0], e[1] - e0[1]) || 1, hl = Math.hypot(hq[0] - e[0], hq[1] - e[1]);
+    const mid = [e[0] + (e[0] - e0[0]) / tl * hl * 0.5, e[1] + (e[1] - e0[1]) / tl * hl * 0.5];
     for (let j = 1; j <= 16; j++) { const t = j / 16, u = 1 - t; pts.push([u * u * e[0] + 2 * u * t * mid[0] + t * t * hq[0], u * u * e[1] + 2 * u * t * mid[1] + t * t * hq[1]]); }
     STITCH.push(mkPath(pts));
   }
@@ -137,7 +140,7 @@ window.renderReady = (async () => {
   PRINTS.forEach((f, i) => cells(f.x - 0.2, f.d - 0.2, f.x + 0.2, f.d + 0.2, c => GP[c].push(i)));
   const SEG = [];
   STITCH.forEach(p => { for (let k = 0; k + 1 < p.pts.length; k++) { const a = p.pts[k], b = p.pts[k + 1]; SEG.push([a[0], a[1], b[0], b[1], p.cum[k]]);
-    cells(Math.min(a[0], b[0]) - 0.012, Math.min(a[1], b[1]) - 0.012, Math.max(a[0], b[0]) + 0.012, Math.max(a[1], b[1]) + 0.012, c => GS[c].push(SEG.length - 1)); } });
+    cells(Math.min(a[0], b[0]) - 0.02, Math.min(a[1], b[1]) - 0.02, Math.max(a[0], b[0]) + 0.02, Math.max(a[1], b[1]) + 0.02, c => GS[c].push(SEG.length - 1)); } });
 
   /* a sole's outline, metres, for a 0.29 m shoe: negative inside. a runs heel to toe, b across. */
   const soleSD = (a, b) => {
@@ -150,8 +153,8 @@ window.renderReady = (async () => {
   /* ---- materials ---------------------------------------------------------------------------------------------- */
   const PILE = 0, THREAD = 1, RUBBER = 2, BRASS = 3, UPPER = 4, SOLE = 5, LACE = 6, INSIDE = 7, FLOOR = 8;
   const C = {
-    p1: L("#62bd86"), p2: L("#4aa97c"), pl: L("#b4e09a"), pd: L("#2c8f70"), crush: L("#257c7c"),
-    acc: L("#3a5fb6"), acc2: L("#5c86e0"),
+    p1: L("#62bd86"), p2: L("#4aa97c"), pl: L("#b4e09a"), pd: L("#2c8f70"), crush: L("#2f7480"), deep: L("#1f9a5e"),
+    acc: L("#3a5fb6"), acc2: L("#5c86e0"), dye: L("#4668c2"), dyeL: L("#86a2f2"), dyeD: L("#2c4193"), shade: L("#3a3668"),
     rub: L("#5a3a78"), rub2: L("#7a56a0"), dust: L("#c8a9c0"),
     brass: L("#e6b23c"), brass2: L("#ffd56e"),
     rust: L("#b4664f"), rust2: L("#8f4a3c"), sole: L("#f3dfbd"), lace: L("#f8eedb"), inside: L("#6a2f44"),
@@ -212,38 +215,44 @@ window.renderReady = (async () => {
           ev[0] = h; ev[1] = RUBBER; return; } }
     }
     if (Math.abs(X - SHOE.x) < 0.36 && Math.abs(D - SHOE.d) < 0.24) { const v = shoeAt(X, D); if (v) { ev[0] = v[0]; ev[1] = v[1]; ev[2] = v[2]; return; } }
-    let h = pileH(X, D), m = PILE, crush = 0, thr = -1, tstripe = 0;
+    let h = pileH(X, D), m = PILE, crush = 0, thr = -1, tstripe = 0, dye = 0;
     const cell = Math.floor((D - DMIN) / CS) * GW + Math.floor((X - XMIN) / CS);
     if (cell >= 0 && cell < GW * GH) {
       const gp = GP[cell];
       for (let n = 0; n < gp.length; n++) { const f = PRINTS[gp[n]], dx = X - f.x, dd = D - f.d; if (dx * dx + dd * dd > 0.04) continue;
         const k = 0.29 / f.L, a = (dx * f.ca + dd * f.sa) * k, b = (-dx * f.sa + dd * f.ca) * k * f.side, sd = soleSD(a, b) / k;
-        if (f.kept) { if (sd < 0.006) { const inn = clamp(-sd / 0.018, 0, 1), top = 0.0072 + 0.0034 * Math.sqrt(inn) + 0.0013 * Math.sin(6.2832 * a / k / 0.0072);
-            if (sd < 0) { if (top > thr) { thr = top; tstripe = 0.5 + 0.5 * Math.sin(6.2832 * a / k / 0.0072); } } else crush = Math.max(crush, 0.8 * (1 - sd / 0.006)); } }
+        /* a kept print is pressed into the pile like every other print, and its crushed loops are dyed */
+        if (f.kept) { if (sd < 0.005) { const e = smooth(0.005, -0.007, sd); if (e >= crush) { crush = e; tstripe = 0.5 + 0.5 * Math.sin(6.2832 * a / k / 0.021); } dye = Math.max(dye, smooth(0.003, -0.003, sd)); } }
         else if (sd < 0.005) { const e = smooth(0.005, -0.007, sd) * f.s; if (e > crush) { crush = e; tstripe = 0.5 + 0.5 * Math.sin(6.2832 * a / k / 0.021); } }
       }
-      if (thr < 0) { const gs = GS[cell];
+      /* THE THREAD: a whipstitch of yarn, each slanted stitch a rounded strand standing proud of the loops */
+      { const gs = GS[cell], HW = 0.0125, PITCH = 0.027;
         for (let n = 0; n < gs.length; n++) { const s = SEG[gs[n]], vx = s[2] - s[0], vd = s[3] - s[1], l2 = vx * vx + vd * vd || 1e-9, t = clamp(((X - s[0]) * vx + (D - s[1]) * vd) / l2, 0, 1);
-          const d = Math.hypot(X - s[0] - t * vx, D - s[1] - t * vd); if (d > 0.0062) continue;
-          const sa = s[4] + t * Math.sqrt(l2), fr = (sa % 0.058) / 0.058; if (fr > 0.64) continue;
-          const top = 0.0066 + 0.003 * Math.cos(d / 0.0062 * 1.5708) * Math.sin(fr / 0.64 * Math.PI); if (top > thr) { thr = top; tstripe = 0.6; } }
+          const ex = X - s[0] - t * vx, ed = D - s[1] - t * vd, d = Math.hypot(ex, ed); if (d > HW) continue;
+          const len = Math.sqrt(l2), dl = (ex * vd - ed * vx) / len, sa = s[4] + t * len, ph = (sa + 0.85 * dl) / PITCH, fr = ph - Math.floor(ph); if (fr > 0.7) continue;
+          const top = 0.0062 + 0.0072 * Math.sqrt(Math.max(0, Math.cos(d / HW * 1.5708))) * Math.sqrt(Math.sin(fr / 0.7 * Math.PI)); if (top > thr) { thr = top; tstripe = 0.25 + 0.75 * Math.sin(fr / 0.7 * Math.PI) * (0.6 + 0.4 * Math.sin(dl / 0.0016)); } }
       }
     }
     if (thr >= 0) { ev[0] = thr; ev[1] = THREAD; ev[2] = tstripe; return; }
-    if (crush > 0) { h = h * (1 - 0.62 * crush) - 0.0052 * crush + 0.0007 * crush * (tstripe - 0.5); ev[2] = crush; }
+    if (crush > 0) { h = h * (1 - 0.62 * crush) - (0.0052 + 0.0022 * dye) * crush + (0.0007 + 0.0009 * dye) * crush * (tstripe - 0.5); ev[2] = crush; ev[3] = dye; }
     ev[0] = h; ev[1] = m;
   };
 
   /* pass one fills the buffers the relief reads */
-  const MAT = new Uint8Array(PW * PH), A1 = new Float32Array(PW * PH);
-  const heightFn = (px, py) => { const D = DMAX - px / MP, X = XMIN + py / MP; evalAt(X, D); const k = (py | 0) * PW + (px | 0); MAT[k] = ev[1]; A1[k] = ev[2]; return ev[0] * MP; };
+  const MAT = new Uint8Array(PW * PH), A1 = new Float32Array(PW * PH), A2 = new Float32Array(PW * PH);
+  const heightFn = (px, py) => { const D = DMAX - px / MP, X = XMIN + py / MP; evalAt(X, D); const k = (py | 0) * PW + (px | 0); MAT[k] = ev[1]; A1[k] = ev[2]; A2[k] = ev[3]; return ev[0] * MP; };
   const albedoFn = (px, py, m) => {
     const D = DMAX - px / MP, X = XMIN + py / MP, a1 = A1[(py | 0) * PW + (px | 0)];
     switch (m) {
       case PILE: { let a = mix(C.p1, C.p2, 0.5 + 0.5 * F(X / 0.8, D / 0.8, 2)); const f = F(X / 0.0065, D / 0.0065, 1);
         if (f > 0.3) a = mix(a, C.pl, Math.min(0.75, (f - 0.3) * 1.7)); else if (f < -0.38) a = mix(a, C.pd, Math.min(0.8, (-f - 0.38) * 1.9));
         if (a1 > 0) a = mix(a, C.crush, 0.5 * a1);
+        { const dy = A2[(py | 0) * PW + (px | 0)]; if (dy > 0) { let dc = C.dye; if (f > 0.3) dc = mix(dc, C.dyeL, Math.min(0.7, (f - 0.3) * 1.7)); else if (f < -0.38) dc = mix(dc, C.dyeD, Math.min(0.8, (-f - 0.38) * 1.9)); a = mix(a, dc, dy); } }
+        /* the shoes' cast, marched toward the chassis key, so the pair stands in the same light as the floor */
+        if (Math.abs(X - SHOE.x) < 0.62 && Math.abs(D - SHOE.d) < 0.5) { let occ = 0; for (let n = 1; n <= 16; n++) { const tt = n * 0.0125, hh = shoeH(X - LX * tt, D + LD * tt) - tt * TANEL; if (hh > 0) occ = Math.max(occ, Math.min(1, hh / 0.01)); }
+          if (occ > 0) a = mix(a, C.shade, 0.62 * occ); }
         const ti = Math.floor(X / 0.5), tj = Math.floor(D / 0.5); a = sc(a, 0.96 + 0.08 * hash(ti, tj));
+        { const sh = shadeAt(X, D); if (sh > 0) a = mix(a, sc(C.deep, 0.5 + a[1]), 0.55 * sh); }      /* in the shade the loops stay green */
         if (D < 0.3) a = sc(a, 1 - 0.34 * Math.exp(-D / 0.06)); return a; }
       case THREAD: return sc(mix(C.acc, C.acc2, 0.55 * a1), 0.92 + 0.12 * F(X / 0.004, D / 0.004, 1));
       case RUBBER: { let a = mix(C.rub, C.rub2, 0.35 * a1); const du = F(X / 0.13, D / 0.06, 2); if (du > 0.2) a = mix(a, C.dust, Math.min(0.16, (du - 0.2) * 0.5)); return a; }
@@ -265,13 +274,16 @@ window.renderReady = (async () => {
   const paneLit = (X, D) => { if (D >= 0) return 1; const dr = doorOf(X), pl = -D / LD, xf = X - LX * pl, xb = X - LX * Math.max(0, -D - DP) / LD, pen = 0.008 + 0.035 * pl;
     return smooth(dr.l, dr.l + pen, xf) * smooth(dr.r, dr.r - pen, xb) * smooth(DOORH + pen, DOORH - pen, pl * TANEL); };
 
+  /* THE QUIET: the key falls off over the column the type stands in, so the pile there is in the room's own shade
+   * (ambient only, still green, still pile) and the seat on top can be light */
+  const shadeAt = (X, D) => { if (D < 0.9) return 0; const q = proj(X, D, 0), dx = Math.max(typeBox.l - q[0], q[0] - typeBox.r, 0), dy = Math.max(typeBox.t - q[1], q[1] - typeBox.b, 0); return smooth(190, 0, Math.hypot(dx, dy)); };
   /* THE PLAN RELIEF, lit by the chassis key, rendered once */
   const plan = document.createElement("canvas"); plan.width = PW; plan.height = PH;
   const pcx = plan.getContext("2d");
   const RL = TXLOOK.reliefLight(CH.TONE), AMB = 0.6, DIF = 1.25;
   TXBENCH.relief(pcx, { ...RL, x: 0, y: 0, w: PW, h: PH, scale: 1,
     height: heightFn, material: (px, py) => MAT[(py | 0) * PW + (px | 0)], albedo: albedoFn,
-    keyMask: (px, py) => paneLit(XMIN + py / MP, DMAX - px / MP),
+    keyMask: (px, py) => { const X = XMIN + py / MP, D = DMAX - px / MP; return paneLit(X, D) * (1 - 0.62 * shadeAt(X, D)); },
     spec: { [PILE]: [0.05, 6], [THREAD]: [0.5, 14], [RUBBER]: [0.3, 18], [BRASS]: [1.25, 34], [UPPER]: [0.08, 6], [SOLE]: [0.3, 16], [LACE]: [0.25, 12], [INSIDE]: [0.05, 6] },
     ambient: AMB, diffuse: DIF, ao: 0.9, aoRadius: 12, shadow: 0.86, softness: 7, castLength: 150, dither: true });
   const pd = pcx.getImageData(0, 0, PW, PH).data;
@@ -376,7 +388,7 @@ window.renderReady = (async () => {
   /* ---- THE MOTION, zero at t = 0 --------------------------------------------------------------------------------- */
   const outline = f => { const k = 0.29 / f.L, pts = []; for (let n = 0; n < 28; n++) { const an = n / 28 * 6.2832, ca = Math.cos(an), sa = Math.sin(an); let lo = 0, hi = 0.2;
       for (let r = 0; r < 14; r++) { const m = (lo + hi) / 2; if (soleSD(m * ca, m * sa) < 0) lo = m; else hi = m; }
-      const a = lo * ca / k, b = lo * sa / k * f.side, X = f.x + a * f.ca - b * f.sa, D = f.d + a * f.sa + b * f.ca; pts.push(proj(X, D, 0.008)); } return pts; };
+      const a = lo * ca / k, b = lo * sa / k * f.side, X = f.x + a * f.ca - b * f.sa, D = f.d + a * f.sa + b * f.ca; pts.push(proj(X, D, 0)); } return pts; };
   const keptShapes = keptPrints.map(f => ({ pts: outline(f), trail: f.trail, order: f.order }));
   const sillQuads = DOOR.map(dr => [proj(dr.l, -DP, SILLH), proj(dr.r, -DP, SILLH), proj(dr.r, SILLH, SILLH), proj(dr.l, SILLH, SILLH)]);
   const doorQuads = DOOR.map(dr => { const a = proj(dr.l, 0, 0), b = proj(dr.r, 0, 0); return [a[0], b[0], a[1]]; });
@@ -385,7 +397,7 @@ window.renderReady = (async () => {
   /* THE SEATS, drawn once with CH.seat on their own layer (the type never moves), so the Reel's frames do not pay the blur again */
   const seats = document.createElement("canvas"); seats.width = 2160; seats.height = 2700;
   { const sx = seats.getContext("2d"); sx.scale(2, 2);
-    CH.seat(sx, { sel: ".hook, .dek", a: 0.44, fade: 130 });
+    CH.seat(sx, { sel: ".hook, .dek", a: 0.2, fade: 90 });
     CH.seat(sx, { sel: ".lab", a: 0.2, fade: 40 });
     [".kick", ".count"].forEach(s => CH.seat(sx, { sel: s, a: 0.56, fade: 110 }));
     [".src", ".tx-site"].forEach(s => CH.seat(sx, { sel: s, a: 0.46, fade: 80 })); }

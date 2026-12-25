@@ -1,26 +1,26 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-22, frame 8 of 9, THE STUDY. LOOK V2 people.
-     The working table from the gallery: a raised three quarter camera looks down into a late afternoon seminar room.
-     FIG.authors researchers sit at an oak table on a plum carpet, FIG.institutions laptops, one before each, and one bound
-     paper in the middle, in window light from the left crossed by mullion and leaf shadows. A name pill is pinned to each
-     seat. No accent on this frame. Type high on the back wall, above the far two heads. Every count is read from window.FIG. -->
+<!-- BESPOKE, 2026-12-22, frame 8 of 9, THE STUDY. LOOK V2 people. Rebuild round: concept 2, the byline as a still life.
+     No figures at all. One bound paper lies open on a long oak table in a shaft of window light, FIG.authors pens laid at
+     its four edges, each pointing at it, each on one of FIG.institutions blank manila folders, a mug by every place.
+     The four names are ONE list under the picture: it captions the table, no name is pinned to any object or body.
+     No accent on this frame. Type high on the shaded far end of the oak. Every count is read from window.FIG. -->
 <html>
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
 <style>
-  .lab.plain.name { font-size:24px; line-height:1.26; letter-spacing:0; white-space:normal; text-align:left; padding:10px 18px 11px; border-radius:22px; font-weight:600; }
+  .lab.plain.name { font-size:24px; line-height:1.2; letter-spacing:-0.3px; white-space:normal; text-align:left; padding:7px 14px 8px; border-radius:18px; font-weight:600; }
 </style>
 </head>
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:138px; width:920px; text-align:left">Four researchers at four institutions.</h1>
-<p class="dek" id="dek" data-follow="16" style="left:82px; width:920px; font-size:24px; line-height:1.34; letter-spacing:-0.25px">Dr. Esmaeil Keyvanshokooh of Texas A&amp;M's Mays Business School developed the tool. Three co-authors share the study. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project in the AIM-AHEAD program.</p>
-<div class="lab plain name" id="lab0" style="width:420px">Dr. Esmaeil Keyvanshokooh, Texas A&amp;M University</div>
-<div class="lab plain name" id="lab1" style="width:391px">Dr. Che-Yi Liao, Georgia Institute of Technology</div>
-<div class="lab plain name" id="lab2" style="width:377px">Dr. Francisco Pasquel, Emory University School of Medicine</div>
-<div class="lab plain name" id="lab3" style="width:434px">Dr. Gian-Gabriel P. Garcia, University of Washington</div>
+<h1 class="hook" id="hook" style="left:80px; top:134px; width:920px; text-align:left">Four researchers at four institutions.</h1>
+<p class="dek" id="dek" data-follow="16" style="left:82px; width:920px; font-size:24px; line-height:1.34; letter-spacing:-0.25px">Esmaeil Keyvanshokooh of Texas A&amp;M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.</p>
+<div class="lab plain name" id="lab0">Esmaeil Keyvanshokooh, Texas A&amp;M University</div>
+<div class="lab plain name" id="lab1">Che-Yi Liao, Georgia Institute of Technology</div>
+<div class="lab plain name" id="lab2">Francisco Pasquel, Emory University School of Medicine</div>
+<div class="lab plain name" id="lab3">Gian-Gabriel P. Garcia, University of Washington</div>
 <script>window.FIG = {"authors": 4, "institutions": 4, "coauthors": 3};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -35,19 +35,21 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 35;
-const CAM = [3.5, 4.25, 7.55];
-const KEY = { az: -70, el: 22 };            /* through the left wall's window, a little from the camera's side */
-const ROOM = { w: 7.2, d: 6.4, h: 4.8 };
-const TABLE = [0.35, -0.55], YAW = -0.3, TOP = 0.741;
-const WIN = { z0: -2.2, z1: 3.0, y0: 0.6, y1: 3.8 };
-const CARPET = '#84445f', WALL = 0xf4b683, OAK = 0xc8964f, CHAIR = 0xe9dcc8;
-/* seats in the table's own frame: the two on -z face +z, the two on +z face -z */
-const SEATS = [
-  { x: -0.52, z: -1.0, ry: 0,       seed: 204, build: 'male',   shirt: 0x3f6b4f, trousers: 0x3f3a52, height: 1.80 },
-  { x:  0.52, z: -1.0, ry: 0,       seed: 317, build: 'male',   shirt: 0xc79a55, trousers: 0x4a4038, height: 1.74 },
-  { x:  0.52, z:  1.0, ry: Math.PI, seed: 431, build: 'male',   shirt: 0xefe2cc, trousers: 0x39435a, height: 1.77 },
-  { x: -0.52, z:  1.0, ry: Math.PI, seed: 568, build: 'male',   shirt: 0x2f7f7a, trousers: 0x4a4660, height: 1.83 }
+const FOV = 40;
+const TOP = 0.74;                           /* the oak's top face */
+const CAM = [0.27, TOP + 1.28, 1.42];         /* standing over the table's near end, a raking three quarter down its length */
+const AIM = [540, 706];                     /* the paper's centre in the frame */
+const KEY = { az: -70, el: 30 };            /* through a high window in the left wall, never in frame */
+const ROOM = { w: 7.2, d: 9.0, h: 4.8 };
+const SLAB = { x0: -2.4, x1: 2.2, z0: -4.2, z1: 1.9 };   /* the table top: it is the ground of this picture and bleeds past every edge */
+const WIN = { z0: 0.92, z1: 2.0, y0: 2.2, y1: 4.3 };     /* sized so the sun pools on the paper and leaves the far oak shaded for the type */
+const WALL = 0xf4b683;
+/* the four places round the paper, in the table's plane (x right, z toward the camera). Nothing here is blue. */
+const PLACES = [
+  { at: [-0.385, 0.01], rot: Math.PI / 2 + 0.12, pen: [-0.385, 0.03], jit: 0.26, mug: [-0.44, -0.24], card: 0xe6b66a, lac: 0x2f6b52, cer: 0xf6e6c8, tab: -0.08 },
+  { at: [0.02, -0.315],  rot: 0.07,               pen: [0.05, -0.31], jit: 0.34, mug: [0.35, -0.29],  card: 0xd9a05c, lac: 0xb8443a, cer: 0xe07a52, tab: 0.07 },
+  { at: [0.40, -0.02],  rot: Math.PI / 2 - 0.10, pen: [0.40, -0.01],  jit: -0.3, mug: [0.47, 0.21],   card: 0xf0cf8e, lac: 0x5a2f4a, cer: 0xc5cf8f, tab: 0.0 },
+  { at: [-0.03, 0.30], rot: -0.09,              pen: [-0.05, 0.295],  jit: -0.22, mug: [-0.32, 0.30], card: 0xe9be7c, lac: 0xd9a441, cer: 0xeab54a, tab: -0.05 }
 ];
 
 window.renderReady = (async () => {
@@ -55,182 +57,206 @@ window.renderReady = (async () => {
   const FIG = window.FIG;
   ['authors', 'institutions', 'coauthors'].forEach((k) => { if (!Number.isInteger(FIG[k])) throw new Error('FIG.' + k + ' is not a count'); });
   if (FIG.coauthors !== FIG.authors - 1) throw new Error('FIG.coauthors is not FIG.authors less the developer');
-  if (FIG.authors > SEATS.length) throw new Error('the table seats ' + SEATS.length + ', FIG.authors is ' + FIG.authors);
+  if (FIG.authors !== FIG.institutions) throw new Error('one folder under each pen needs FIG.authors === FIG.institutions');
+  if (FIG.authors > PLACES.length) throw new Error('the paper has ' + PLACES.length + ' edges, FIG.authors is ' + FIG.authors);
   const labs = Array.prototype.slice.call(document.querySelectorAll('.lab.name'));
   if (labs.length !== FIG.authors) throw new Error(labs.length + ' name labels for FIG.authors ' + FIG.authors);
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The study", counter: "08 / 09", src: "c123 c136 c118 c119 c120 c121 c122 c116 c137", fit: { min: 58, max: 76, maxLines: 2 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The study", counter: "08 / 09", src: "c123 c136 c118 c119 c120 c121 c122 c116", fit: { min: 58, max: 76, maxLines: 2 } });
 
-  CH.KEY_SCALE = 1.3;
-  /* nine claim ids run into the site line on one row, so the ids take two */
+  CH.KEY_SCALE = 1.7;
+  /* the claim ids take two rows, clear of the site line */
   { const src = document.querySelector('.src'); if (src) { src.style.whiteSpace = 'normal'; src.style.width = '400px'; } }
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 90, fog: 0.0015 });
-  TXT.frame(R, { fov: FOV, from: CAM, look: [TABLE[0], TOP, TABLE[1]] });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [0, TOP, 0] });
 
-  const room = TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: WALL, trim: 0x6a4673, window: null, light: 0.72 });
-  TXT.deckRig(R, CH.rigSpec(W, 18, 4096), Object.assign(CH.rigOpts([0, 1, 0], { distance: 30, shadowFar: 80, normalBias: 0.004 }), { light: KEY }));
+  const room = TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: WALL, trim: 0x6a4673, window: null, light: 0.5 });
+  TXT.deckRig(R, CH.rigSpec(W, 12, 4096), Object.assign(CH.rigOpts([0, 1, 0], { distance: 30, shadowFar: 80, normalBias: 0.004 }), { light: KEY }));
   CH.unacne(R, 0.004);
-  /* the plum fill: the sky side violet, the bounce off the carpet rose, so no shadow goes grey or black */
-  R.scene.add(new THREE.HemisphereLight(0xd3bdea, 0xf0b090, 0.6));
+  /* the plum fill: the sky side violet, the bounce rose, so no shadow on the oak goes grey or black */
+  R.scene.add(new THREE.HemisphereLight(0xc9b0ea, 0xf0a888, 0.36));
 
-  /* ---- THE CARPET: plum loop pile with a fleck, wall to wall and on past the room's open side ---- */
-  const carpetTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
-    g.fillStyle = CARPET; g.fillRect(0, 0, w, h);
-    const r = CH.rng(808);
-    for (let i = 0; i < 26000; i++) { const k = r(); g.fillStyle = k < 0.5 ? 'rgba(60,28,78,' + (0.10 + r() * 0.16) + ')' : (k < 0.85 ? 'rgba(214,150,170,' + (0.10 + r() * 0.14) + ')' : 'rgba(240,170,150,' + (0.08 + r() * 0.1) + ')');
-      g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
-  }, [60, 60]);
-  const carpetM = new THREE.MeshStandardMaterial({ map: carpetTex, roughness: 0.96, metalness: 0, name: 'carpet-wool' });
-  carpetM.userData.txSurface = 'fabric';
-  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), carpetM);
-  carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.006, 0); carpet.receiveShadow = true; carpet.userData.txGround = true; carpet.userData.txBevel = false; carpet.name = 'carpet';
-  R.scene.add(carpet);
+  /* ---- THE OAK: a long quarter sawn veneer top under lacquer, grain running away from the camera ---- */
+  const oakTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(8128), TAU = Math.PI * 2;
+    g.fillStyle = '#c98f4a'; g.fillRect(0, 0, w, h);
+    /* veneer leaves, each a shade its own */
+    const LEAF = w / 4;
+    for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? 'rgba(255,214,150,' + (0.05 + r() * 0.05) + ')' : 'rgba(70,30,20,' + (0.03 + r() * 0.05) + ')'; g.fillRect(i * LEAF, 0, LEAF, h); }
+    for (let i = 0; i < 26; i++) { const x0 = r() * w, bw = 8 + r() * 46; g.fillStyle = r() < 0.5 ? 'rgba(60,24,10,' + (0.03 + r() * 0.05) + ')' : 'rgba(255,220,160,' + (0.03 + r() * 0.05) + ')'; g.fillRect(x0, 0, bw, h); }
+    for (let i = 0; i < 300; i++) {
+      const x0 = r() * w, a = 0.6 + r() * 3.2, f = 1 + Math.floor(r() * 2), ph = r() * TAU;
+      g.strokeStyle = r() < 0.7 ? 'rgba(70,30,12,' + (0.05 + r() * 0.1) + ')' : 'rgba(255,226,176,' + (0.04 + r() * 0.07) + ')'; g.lineWidth = 0.6 + r() * 1.5;
+      g.beginPath(); for (let py = 0; py <= h; py += 8) { const x = x0 + a * Math.sin(py / h * TAU * f + ph); if (py) g.lineTo(x, py); else g.moveTo(x, py); } g.stroke();
+    }
+    /* the ray fleck of quarter sawn oak, and open pores */
+    for (let i = 0; i < 1500; i++) { g.fillStyle = 'rgba(255,232,190,' + (0.05 + r() * 0.12) + ')'; g.fillRect(r() * w, r() * h, 1.5 + r() * 3.5, 3 + r() * 12); }
+    for (let i = 0; i < 5200; i++) { g.fillStyle = 'rgba(60,26,10,' + (0.07 + r() * 0.13) + ')'; g.fillRect(r() * w, r() * h, 1, 2 + r() * 8); }
+    for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(70,32,14,0.2)'; g.fillRect(i * LEAF, 0, 1.2, h); }
+  }, [1, 1]);
+  const oakM = K.mat('rm8-oak-veneer-top', { color: 0xffffff, map: oakTex, roughness: 0.46, clearcoat: 0.45, clearcoatRoughness: 0.32 }, true);
+  oakM.userData.txSurface = 'wood';
+  const slab = TXT.roundedBox(SLAB.x1 - SLAB.x0, 0.043, SLAB.z1 - SLAB.z0, 0.008, oakM, { segments: 2 });
+  K.uvBox(slab.geometry, 1.6);
+  slab.position.set((SLAB.x0 + SLAB.x1) / 2, TOP - 0.0215, (SLAB.z0 + SLAB.z1) / 2); slab.receiveShadow = true; slab.castShadow = true; slab.name = 'oak-table-top';
+  R.scene.add(slab);
 
-  /* ---- THE WINDOW: a glazed band in the left wall, and outside it the wall the sun has to pass, so the key reaches the
-     room only through the opening and the mullions and a branch throw their shadows across the table ---- */
+  /* ---- THE WINDOW: an unseen wall outside the left wall with one tall opening, so the key reaches the oak only through it,
+     and leaves outside whose shadows break both edges of the pool ---- */
   const XW = -ROOM.w / 2;
-  const alu = K.mat('rm8-window-alu', { color: 0xf3ece4, metalness: 0.35, roughness: 0.45 }, true);
-  const paneM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffe9c8).multiplyScalar(2.1) }); paneM.userData.txSurface = false;
-  const pane = new THREE.Mesh(new THREE.PlaneGeometry(WIN.z1 - WIN.z0, WIN.y1 - WIN.y0), paneM);
-  pane.rotation.y = Math.PI / 2; pane.position.set(XW + 0.105, (WIN.y0 + WIN.y1) / 2, (WIN.z0 + WIN.z1) / 2); pane.userData.txBevel = false; R.scene.add(pane);
-  const MULL = [-0.9, 0.4, 1.7], TRANSOM = 2.95;
-  const winG = new THREE.Group();
-  K.box(0.07, 0.08, WIN.z1 - WIN.z0 + 0.16, alu, XW + 0.13, WIN.y1, (WIN.z0 + WIN.z1) / 2, 0.012, winG);
-  K.box(0.16, 0.05, WIN.z1 - WIN.z0 + 0.2, alu, XW + 0.16, WIN.y0 - 0.05, (WIN.z0 + WIN.z1) / 2, 0.012, winG);
-  K.box(0.06, 0.05, WIN.z1 - WIN.z0, alu, XW + 0.13, TRANSOM, (WIN.z0 + WIN.z1) / 2, 0.01, winG);
-  [WIN.z0 - 0.04, WIN.z1 + 0.04].concat(MULL).forEach((z) => K.box(0.07, WIN.y1 - WIN.y0, 0.08, alu, XW + 0.13, WIN.y0, z, 0.012, winG));
-  winG.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = true; } });
-  R.scene.add(winG);
   const hideM = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); hideM.userData.txSurface = false;
   const XB = XW - 0.3, outside = new THREE.Group();
   const block = (y0, y1, z0, z1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, y1 - y0, z1 - z0), hideM); m.position.set(XB, (y0 + y1) / 2, (z0 + z1) / 2); m.castShadow = true; m.userData.txBevel = false; outside.add(m); };
   block(-0.5, WIN.y0, -14, 20); block(WIN.y1, 12, -14, 20); block(WIN.y0, WIN.y1, -14, WIN.z0); block(WIN.y0, WIN.y1, WIN.z1, 20);
-  MULL.forEach((z) => block(WIN.y0, WIN.y1, z - 0.045, z + 0.045)); block(TRANSOM, TRANSOM + 0.06, WIN.z0, WIN.z1);
-  /* the branch outside the window's far upper corner: only its shadow enters the room */
-  const branch = new THREE.Group(), leafGeo = new THREE.SphereGeometry(1, 8, 6), br = CH.rng(4107);
-  for (let i = 0; i < 70; i++) {
-    const lf = new THREE.Mesh(leafGeo, hideM); const s = 0.07 + br() * 0.08;
-    lf.scale.set(s * 0.25, s * (0.5 + br() * 0.4), s * (1.2 + br() * 0.8)); lf.rotation.set(br() * 3, br() * 3, br() * 3);
-    const u = br(), v = br(); lf.position.set((br() - 0.5) * 0.5, -u * 1.5 + (br() - 0.5) * 0.3, -v * 2.4 * (1 - u * 0.5) + (br() - 0.5) * 0.3);
-    lf.castShadow = true; lf.userData.txBevel = false; branch.add(lf);
+  const leafGeo = new THREE.SphereGeometry(1, 8, 6), flutter = [];
+  function leaves(n, seed, zMid, zSpread, name) {
+    const g = new THREE.Group(), sr = CH.rng(seed);
+    for (let i = 0; i < n; i++) {
+      const lf = new THREE.Mesh(leafGeo, hideM), L = 0.17 + sr() * 0.15;
+      lf.scale.set(0.006, L * 0.55, L); lf.position.set((sr() - 0.5) * 0.4, WIN.y0 + sr() * (WIN.y1 - WIN.y0), zMid + (sr() + sr() - 1) * zSpread);
+      lf.rotation.set((sr() - 0.5) * 1.2, (sr() - 0.5) * 1.0, (sr() - 0.5) * 0.6);
+      lf.castShadow = true; lf.userData.txBevel = false; g.add(lf);
+      flutter.push({ m: lf, ry: lf.rotation.y, rx: lf.rotation.x, w: 6 + sr() * 6, ph: sr() * 6.28, a: 0.7 + sr() * 0.5 });
+    }
+    g.position.set(XB - 0.5, 0, 0); g.name = name; outside.add(g); return g;
   }
-  [[0, 0, 0, 0, -0.9, -1.6], [0, -0.3, -0.5, 0, -1.3, -0.9], [0, -0.1, -0.2, 0, -0.5, -2.3]].forEach((b) => { const m = K.bar([b[0], b[1], b[2]], [b[3], b[4], b[5]], 0.018, hideM, 6, branch); m.castShadow = true; m.userData.txBevel = false; });
-  branch.position.set(XB - 0.5, WIN.y1 + 0.1, WIN.z1 - 0.2); branch.name = 'branch-outside';
-  outside.add(branch);
-  /* a spray of leaves in front of the window's far panes: their shadows dapple the lit back wall to the right of the table */
-  const spray = new THREE.Group(), sr = CH.rng(5521), flutter = [];
-  for (let i = 0; i < 40; i++) {
-    const lf = new THREE.Mesh(leafGeo, hideM), L = 0.075 + sr() * 0.05;
-    lf.scale.set(0.006, L * 0.55, L); lf.position.set((sr() - 0.5) * 0.4, 3.0 + sr() * 0.78, -1.5 + sr() * 0.95);
-    lf.rotation.set((sr() - 0.5) * 1.2, (sr() - 0.5) * 1.0, (sr() - 0.5) * 0.6);
-    lf.castShadow = true; lf.userData.txBevel = false; spray.add(lf);
-    flutter.push({ m: lf, ry: lf.rotation.y, rx: lf.rotation.x, w: 6 + sr() * 6, ph: sr() * 6.28, a: 0.7 + sr() * 0.5 });
-  }
-  spray.position.set(XB - 0.5, 0, 0); spray.name = 'leaf-spray-outside'; outside.add(spray);
+  const sprayFar = leaves(34, 5521, WIN.z0 + 0.04, 0.26, 'leaves-far-edge');
+  const sprayNear = leaves(40, 6143, WIN.z1 - 0.04, 0.3, 'leaves-near-edge');
+  const sprayMid = leaves(9, 7001, (WIN.z0 + WIN.z1) / 2, 0.4, 'leaves-over-the-paper');
   R.scene.add(outside);
 
-  /* ---- THE BACK WALL: lateral files with the project's paperwork ---- */
-  const ZB = -ROOM.d / 2 + 0.1;
-  const files = [];
-  [-1.45, -0.52, 0.41].forEach((x, i) => {
-    const c = K.make('filing_cabinet', { seed: 61 + i, lateral: true, drawers: 2, color: 0xe7c9a4 });
-    c.position.set(x, 0, ZB + 0.27); TXT.add(R, c); TXT.contact(R, c); files.push(c);
+  /* ---- THE STILL LIFE: one paper, a pen at each of its edges, a folder under each pen, a mug by each place ---- */
+  const G = new THREE.Group(); G.name = 'byline-still-life';
+  const pm = (n, c, r) => K.mat('rm8-' + n, { color: c, roughness: r == null ? 0.7 : r }, true);
+  const sheet = pm('paper-sheet', 0xf6efe2, 0.85), steel = K.mat('rm8-pen-steel', { color: 0xd9d4cc, metalness: 0.8, roughness: 0.3 }, true);
+  const sticker = pm('paper-tab-sticker', 0xfbf6ea, 0.8);
+  /* a soft plum contact under whatever stands on the oak, so nothing floats where the sun does not reach */
+  const contactTex = (round) => CH.canvasTex(THREE, 128, 128, (g, w, h) => {
+    const im = g.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const u = Math.abs(x / (w - 1) * 2 - 1), v = Math.abs(y / (h - 1) * 2 - 1);
+      const d = round ? Math.hypot(u, v) : Math.max(u, v) * 0.75 + Math.hypot(u, v) * 0.25, k = Math.max(0, Math.min(1, (1 - d) / 0.3));
+      const i = (y * w + x) * 4; im.data[i] = 58; im.data[i + 1] = 22; im.data[i + 2] = 66; im.data[i + 3] = Math.round(255 * k * k * (3 - 2 * k));
+    }
+    g.putImageData(im, 0, 0);
   });
-  const fileTop = files[0].userData.size[1];
-  const docs = K.make('document_stack', { seed: 9, count: 3 }); docs.position.set(-0.6, fileTop, ZB + 0.27); TXT.add(R, docs);
-
-  /* ---- THE TABLE, and everything counted on it ---- */
-  const G = new THREE.Group(); G.position.set(TABLE[0], 0, TABLE[1]); G.rotation.y = YAW; G.name = 'working-table';
-  const table = K.make('conference_table', { seed: 8, seats: 4, shape: 'rect', wood: OAK, chairs: false }); G.add(table);
-  const people = [], laptops = [], screens = [], chairs = [], far = (s) => s.ry === 0;
-  const mugCols = [0xf4ead8, 0xe58f6a, 0x7fb3a4, 0xf0c26a];
-  SEATS.slice(0, FIG.authors).forEach((s, i) => {
-    const face = s.ry === 0 ? 1 : -1;      /* +1 looks toward +z */
-    const chair = K.make('office_chair', { seed: 40 + i, style: 'task', color: CHAIR });
-    chair.position.set(s.x, 0, s.z); chair.rotation.y = s.ry + [0.08, -0.12, 0.1, -0.06][i]; G.add(chair); chairs.push(chair);
-    const p = K.make('person', { seed: s.seed, role: 'official', pose: 'sit_read', build: s.build, hat: 'none', shirt: s.shirt, trousers: s.trousers, height: s.height, detail: 'full', headPitch: 0.62 });
-    p.position.set(s.x, 0, s.z + face * 0.25); p.rotation.y = s.ry; G.add(p); people.push(p);
-    const lap = K.make('laptop', { seed: 70 + i, open: 105, screen: 'chart' });
-    /* the near two have theirs set a little outboard and turned in, so the screens show past their shoulders */
-    const out = far(s) ? 0 : Math.sign(s.x) * 0.2;
-    lap.position.set(s.x + out + [0.03, -0.02, 0.02, -0.03][i], TOP, s.z + face * 0.6); lap.rotation.y = s.ry + Math.PI + (far(s) ? [0.06, -0.05][i] : Math.sign(s.x) * 0.3); G.add(lap); laptops.push(lap);
-    lap.traverse((m) => { if (m.isMesh && m.material && m.material.emissiveMap) screens.push(m); });
-    const cer = K.mat('rm8-mug-ceramic-' + mugCols[i].toString(16), { color: mugCols[i], roughness: 0.32, clearcoat: 0.6 }, true);
-    const mug = new THREE.Group(), body = TXT.lathe([[0, 0], [0.034, 0], [0.039, 0.005], [0.039, 0.088], [0.036, 0.092], [0.033, 0.088], [0.033, 0.01], [0, 0.01]], cer, { segments: 32 });
-    const ear = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 8, 20, Math.PI), cer); ear.rotation.z = -Math.PI / 2; ear.position.set(0.039, 0.047, 0);
-    const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.033, 24), K.mat('rm8-coffee', { color: 0x4a2a1c, roughness: 0.25 })); coffee.rotation.x = -Math.PI / 2; coffee.position.y = 0.078;
-    mug.add(body, ear, coffee); mug.position.set(s.x - Math.sign(s.x) * 0.3, TOP, s.z + face * 0.5); mug.rotation.y = i * 1.3; G.add(mug);
-  });
-  if (people.length !== FIG.authors) throw new Error('seated ' + people.length + ' researchers for FIG.authors ' + FIG.authors);
-  if (laptops.length !== FIG.institutions) throw new Error('set ' + laptops.length + ' laptops for FIG.institutions ' + FIG.institutions);
-  if (chairs.length !== FIG.authors) throw new Error('chairs and authors disagree');
-  /* the one paper, in the middle, turned a little toward the developer's seat */
-  const paper = K.make('bound_transcript', { seed: 3, leaves: 0.012, open: 1, curl: 0.6, back: 0x5a3a6a });
-  paper.position.set(0.16, TOP + 0.006, -0.06); paper.rotation.y = Math.PI + 0.35; paper.name = 'the-paper'; G.add(paper);
-  const papers = [paper];
-  if (papers.length !== 1) throw new Error('one paper');
-  G.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-  TXT.add(R, G); TXT.contact(R, G);
-
-  /* aim: the table sits in the lower half, the tall back wall above it left for the type */
-  CH.aim(THREE, R, TXT, CAM, [TABLE[0], TOP, TABLE[1]], 540, 768, FOV);
-
-  TXT.weather(R, { grime: 0.03, height: 0.1, mottle: 0.02, skip: [room, carpet, outside, pane] });
-
-  /* ---- THE NAMES: one pill to a seat, the far two above their heads, the near two beside their chairs ---- */
-  G.updateMatrixWorld(true);
-  const world = (x, y, z) => { const v = new THREE.Vector3(x, y, z).applyMatrix4(G.matrixWorld); return [v.x, v.y, v.z]; };
-  const pinned = SEATS.slice(0, FIG.authors).map((s, i) => {
-    const el = labs[i], far = s.ry === 0; /* shadows the helper on purpose */
-    el.style.background = TXLOOK.rgba(CH.P.low, 0.8);
-    const bb = el.getBoundingClientRect(), w = bb.width, h = bb.height;
-    const head = CH.project(THREE, R, world(s.x, 1.34, s.z)), foot = CH.project(THREE, R, world(s.x, 0, s.z + 0.34));
-    let x, y, to;
-    if (far) { x = i === 0 ? head[0] + 64 - w : head[0] - 64; y = head[1] - h - 30; to = world(s.x, 1.36, s.z); }
-    else if (i === 2) { x = CH.W - 80 - w; y = foot[1] - 36; to = world(s.x + 0.2, 0.52, s.z - 0.12); }   /* beside him, on the open carpet right of his chair */
-    else { x = foot[0] + 70 - w; y = foot[1] + 34; to = world(s.x, 0.06, s.z + 0.3); }
-    x = Math.max(80, Math.min(CH.W - 80 - w, x));
-    return { x, y, w, h, el, to, far, side: !far && i === 2 };
-  });
-  /* a pair that would touch after the safe margin clamp: the left one of the pair gives way */
-  [[0, 1]].forEach(([l, r]) => { const L = pinned[l], Rr = pinned[r]; if (L && Rr && L.x + L.w + 18 > Rr.x) { L.x = Math.max(80, Math.min(Rr.x - 18 - L.w, CH.W - 80 - L.w - 18 - Rr.w)); L.x = Math.max(80, L.x); Rr.x = Math.max(Rr.x, L.x + L.w + 18); } });
-  pinned.forEach((q, i) => {
-    q.el.style.left = Math.round(q.x) + 'px'; q.el.style.top = Math.round(q.y) + 'px';
-    const tp = CH.project(THREE, R, q.to), ax = Math.max(q.x + 30, Math.min(q.x + q.w - 30, tp[0]));
-    CH.leader(THREE, R, q.side ? [q.x, q.y + q.h / 2] : [ax, q.far ? q.y + q.h : q.y], q.to, 'author-' + i);
-  });
-  if (pinned.length !== FIG.authors) throw new Error('pinned ' + pinned.length + ' names for FIG.authors ' + FIG.authors);
-  for (let a = 0; a < pinned.length; a++) for (let b = a + 1; b < pinned.length; b++) {
-    const p = pinned[a], q = pinned[b];
-    if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h) throw new Error('name pills ' + a + ' and ' + b + ' overlap');
+  const ctRect = contactTex(false), ctRound = contactTex(true);
+  let lift = 0;
+  function contact(w, d, x, z, rot, a, round) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: round ? ctRound : ctRect, transparent: true, opacity: a, depthWrite: false }));
+    m.material.userData.txSurface = false; m.userData.txBevel = false; m.rotation.x = -Math.PI / 2; m.rotation.z = rot || 0; lift += 0.00004;
+    m.position.set(x, TOP + 0.0006 + lift, z); m.renderOrder = 2; G.add(m); return m;
   }
-  /* the table and its people own at least half the frame's width */
+
+  /* the one paper, laid open, its foot toward the reader */
+  const paper = K.make('bound_transcript', { seed: 3, leaves: 0.012, open: 1, curl: 0.6, back: 0x5a3a6a });
+  paper.rotation.y = 0.05; paper.name = 'the-paper';
+  { const bb = new THREE.Box3().setFromObject(paper); paper.position.set(-(bb.min.x + bb.max.x) / 2, TOP + 0.001 - bb.min.y, -(bb.min.z + bb.max.z) / 2);
+    contact((bb.max.x - bb.min.x) + 0.07, (bb.max.z - bb.min.z) + 0.07, 0, 0, 0.05, 0.5, false);
+    paper.userData.half = [(bb.max.x - bb.min.x) / 2, (bb.max.z - bb.min.z) / 2]; }
+  G.add(paper);
+  const papers = [paper];
+
+  const FW = 0.30, FD = 0.235, FT = 0.0185;   /* a letter folder, and how thick it lies with its sheets in */
+  function folder(q, i) {
+    const g = new THREE.Group(), card = pm('manila-card-' + q.card.toString(16), q.card, 0.82);
+    K.box(FW, 0.003, FD, card, 0, 0, 0, 0.0014, g);
+    const in1 = K.box(FW - 0.02, 0.005, FD - 0.012, sheet, 0.004, 0.003, 0.012, 0.001, g); in1.rotation.y = 0.02;
+    const in2 = K.box(FW - 0.024, 0.004, FD - 0.014, sheet, -0.003, 0.008, 0.008, 0.001, g); in2.rotation.y = -0.035;
+    const in3 = K.box(FW - 0.03, 0.0035, FD - 0.016, sheet, 0.006, 0.012, 0.015, 0.001, g); in3.rotation.y = 0.05;
+    const lid = new THREE.Group(); K.box(FW, 0.003, FD, card, 0, 0, 0, 0.0014, lid);
+    K.box(0.095, 0.003, 0.02, card, q.tab, 0, -FD / 2 - 0.007, 0.0014, lid); K.box(0.07, 0.0006, 0.011, sticker, q.tab, 0.003, -FD / 2 - 0.006, 0.0002, lid);
+    lid.position.y = 0.0155; lid.rotation.y = [0.035, -0.03, 0.025, -0.04][i]; g.add(lid);
+    g.position.set(q.at[0], TOP, q.at[1]); g.rotation.y = q.rot; g.name = 'folder-' + i; G.add(g);
+    contact(FW + 0.05, FD + 0.05, q.at[0], q.at[1], q.rot, 0.55, false);
+    return g;
+  }
+  function pen(q, i) {
+    let dx = -q.pen[0], dz = -q.pen[1]; const n = Math.hypot(dx, dz); dx /= n; dz /= n;       /* its point toward the paper */
+    const g = new THREE.Group(), body = new THREE.Group(), lac = K.mat('rm8-pen-lacquer-' + i, { color: q.lac, roughness: 0.26, clearcoat: 0.8 }, true), y = 0.0075;
+    K.bar([-0.072, y, 0], [0.012, y, 0], 0.0074, lac, 16, body);                                /* cap and barrel */
+    K.bar([0.012, y, 0], [0.046, y, 0], 0.0066, lac, 16, body);
+    K.bar([0.010, y, 0], [0.015, y, 0], 0.0078, steel, 16, body);                               /* the band */
+    K.bar([-0.076, y, 0], [-0.072, y, 0], 0.0068, steel, 14, body);                             /* the end cap */
+    K.bar([0.046, y, 0], [0.062, y, 0], 0.0052, steel, 12, body); K.bar([0.062, y, 0], [0.073, y, 0], 0.0017, steel, 8, body);
+    K.box(0.046, 0.0016, 0.0032, steel, -0.044, y + 0.0072, 0, 0.0007, body); K.box(0.006, 0.004, 0.0032, steel, -0.066, y + 0.004, 0, 0.0007, body);   /* the clip */
+    g.add(body); g.userData.body = body;
+    g.position.set(q.pen[0], TOP + FT, q.pen[1]); g.rotation.y = Math.atan2(-dz, dx) + q.jit; g.name = 'pen-' + i; G.add(g);
+    return g;
+  }
+  function mug(q, i) {
+    const cer = K.mat('rm8-mug-ceramic-' + q.cer.toString(16), { color: q.cer, roughness: 0.32, clearcoat: 0.6 }, true);
+    const g = new THREE.Group(), body = TXT.lathe([[0, 0], [0.034, 0], [0.039, 0.005], [0.039, 0.088], [0.036, 0.092], [0.033, 0.088], [0.033, 0.01], [0, 0.01]], cer, { segments: 40 });
+    const ear = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 10, 24, Math.PI), cer); ear.rotation.z = -Math.PI / 2; ear.position.set(0.039, 0.047, 0);
+    const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.033, 32), K.mat('rm8-coffee', { color: 0x4a2a1c, roughness: 0.2 })); coffee.rotation.x = -Math.PI / 2; coffee.position.y = 0.074; coffee.userData.txBevel = false;
+    g.add(body, ear, coffee); g.position.set(q.mug[0], TOP, q.mug[1]); g.rotation.y = 0.6 + i * 1.7; g.name = 'mug-' + i; G.add(g);
+    contact(0.14, 0.14, q.mug[0], q.mug[1], 0, 0.6, true);
+    return g;
+  }
+  const folders = [], pens = [], mugs = [];
+  PLACES.slice(0, FIG.institutions).forEach((q, i) => folders.push(folder(q, i)));
+  PLACES.slice(0, FIG.authors).forEach((q, i) => { pens.push(pen(q, i)); mugs.push(mug(q, i)); });
+  if (pens.length !== FIG.authors) throw new Error('laid ' + pens.length + ' pens for FIG.authors ' + FIG.authors);
+  if (folders.length !== FIG.institutions) throw new Error('laid ' + folders.length + ' folders for FIG.institutions ' + FIG.institutions);
+  if (mugs.length !== FIG.authors) throw new Error('set ' + mugs.length + ' mugs for FIG.authors ' + FIG.authors);
+  if (pens.length - 1 !== FIG.coauthors) throw new Error('the pens beside the developer\'s are not FIG.coauthors');
+  if (papers.length !== 1) throw new Error('one paper');
+  /* every pen lies outside the paper and on its own folder */
+  PLACES.slice(0, FIG.authors).forEach((q, i) => { const h = paper.userData.half;
+    if (Math.abs(q.pen[0]) < h[0] && Math.abs(q.pen[1]) < h[1]) throw new Error('pen ' + i + ' lies on the paper, not at its edge');
+    if (Math.hypot(q.pen[0] - q.at[0], q.pen[1] - q.at[1]) > 0.06) throw new Error('pen ' + i + ' is off its folder'); });
+  G.traverse((m) => { if (m.isMesh && !(m.material && m.material.transparent && m.material.map === ctRect) && !(m.material && m.material.map === ctRound)) { m.castShadow = true; m.receiveShadow = true; } });
+  TXT.add(R, G);
+
+  /* aim: the paper sits a little above the middle, the shaded far oak above it is the type's */
+  CH.aim(THREE, R, TXT, CAM, [0, TOP, 0], AIM[0], AIM[1], FOV);
+
+  /* the oak is the ground: every corner of the frame must land on it */
+  R.camera.updateMatrixWorld(true);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((c) => {
+    const p = new THREE.Vector3(c[0], c[1], 0.5).unproject(R.camera), o = R.camera.position, k = (TOP - o.y) / (p.y - o.y);
+    const x = o.x + (p.x - o.x) * k, z = o.z + (p.z - o.z) * k;
+    if (!(k > 0) || x < SLAB.x0 + 0.05 || x > SLAB.x1 - 0.05 || z < SLAB.z0 + 0.05 || z > SLAB.z1 - 0.05) throw new Error('a frame corner leaves the oak at ' + x.toFixed(2) + ', ' + z.toFixed(2));
+  });
+
+  /* ---- THE NAMES: one list under the picture, in the order the copy gives them. It captions the whole table:
+     every pill is the same width on one grid, none is pinned to a pen, a folder or a place ---- */
+  const srcTop = document.querySelector('.src').getBoundingClientRect().top;
+  const COLS = 2, GAPX = 16, GAPY = 10, X0 = 80, CW = (CH.W - 2 * X0 - GAPX * (COLS - 1)) / COLS;
+  labs.forEach((el) => { el.style.width = CW + 'px'; el.style.boxSizing = 'border-box'; el.style.background = TXLOOK.rgba(CH.P.low, 0.9); });
+  const rowH = Math.max.apply(null, labs.map((el) => el.getBoundingClientRect().height)), rows = Math.ceil(labs.length / COLS);
+  const Y0 = srcTop - 26 - rows * rowH - (rows - 1) * GAPY;
+  const listed = labs.map((el, i) => { const x = X0 + (i % COLS) * (CW + GAPX), y = Y0 + Math.floor(i / COLS) * (rowH + GAPY);
+    el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; el.style.minHeight = rowH + 'px'; return { x, y }; });
+  if (listed.length !== FIG.authors) throw new Error('listed ' + listed.length + ' names for FIG.authors ' + FIG.authors);
+  /* the list stands clear of the paper, and the dek clear of the still life */
+  { const foot = CH.project(THREE, R, [0, TOP, paper.userData.half[1]]); if (foot[1] > Y0 - 10) throw new Error('the name list rides onto the paper');
+    const dk = document.getElementById('dek').getBoundingClientRect(), far = CH.project(THREE, R, [0, TOP + 0.09, -0.45]);
+    console.log('dek bottom', Math.round(dk.bottom), 'far folder at', Math.round(far[1]), 'paper foot', Math.round(foot[1]), 'list top', Math.round(Y0)); }
   const rect = CH.rectOf(THREE, R, G, 0);
-  if (rect[2] / CH.W < 0.5) throw new Error('the table spans ' + (rect[2] / CH.W).toFixed(2) + ' of the frame width');
-  console.log('table rect', rect.map(Math.round).join(','), 'screens', screens.length);
+  if (rect[2] / CH.W < 0.5) throw new Error('the still life spans ' + (rect[2] / CH.W).toFixed(2) + ' of the frame width');
+  console.log('still life rect', rect.map(Math.round).join(','));
 
-  /* ---- THE ACTING: the screens work, the branch outside moves the light ---- */
-  screens.forEach((m, i) => { m.material = m.material.clone(); m.name = 'laptop-screen-' + i;
-    TXT.act(R, m, 'fn', { name: 'laptop-screen-' + i, fn: (t, obj) => { const p = 1.1 + i * 0.37, k = (t % p) / p; obj.material.emissiveIntensity = t === 0 ? 0.95 : (k < 0.14 ? 0.3 : 0.8 + 0.3 * Math.sin(t * (2.1 + i))); } }); });
-  TXT.act(R, branch, 'fn', { name: 'branch-in-the-wind', fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x + 0.07 * Math.sin(t * 1.7) + 0.03 * Math.sin(t * 4.3); obj.rotation.y = rest.rotation.y + 0.05 * Math.sin(t * 1.1); obj.position.z = rest.position.z + 0.12 * Math.sin(t * 0.9); } });
-
+  /* ---- THE ACTING: the leaves outside move the light across the paper, and two pens rock where they were put down ---- */
+  [pens[0], pens[2]].forEach((p, i) => { if (!p) return;
+    TXT.act(R, p, 'fn', { name: 'pen-rocking-' + i, fn: (t, obj, rest) => { const k = Math.exp(-t * 0.35) * Math.sin(t * (2.6 + i * 0.7));
+      obj.rotation.y = rest.rotation.y + 0.22 * k; obj.userData.body.rotation.x = 1.4 * k; } }); });
   /* the Reel's frames are 1080 px wide, so after the still (t = 0, the full 2x store) the GL frame is drawn at 1x */
   let ratio = 2;
-  TXT.act(R, spray, 'fn', { name: 'leaves-fluttering', fn: (t) => {
+  TXT.act(R, outside, 'fn', { name: 'leaves-fluttering', fn: (t) => {
     const want = t > 0 ? 1 : 2; if (want !== ratio) { R.renderer.setPixelRatio(want); ratio = want; }
     flutter.forEach((f) => { f.m.rotation.y = f.ry + f.a * (Math.sin(f.w * t + f.ph) - Math.sin(f.ph)); f.m.rotation.x = f.rx + 0.4 * (Math.sin(f.w * 0.7 * t + f.ph * 1.3) - Math.sin(f.ph * 1.3)); });
+    [sprayFar, sprayNear, sprayMid].forEach((g, i) => { g.position.z = 0.1 * Math.sin(t * (0.8 + i * 0.3)); });
   } });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 
-  /* the seats and the foot wash never move, so they are drawn once on their own layer and laid over every frame
-     (source over, the same result as drawing them on the frame, at a fraction of the cost per frame of the Reel) */
+  /* the seats and the foot wash never move, so they are drawn once on their own layer and laid over every frame */
   const seats = document.createElement('canvas'); seats.width = CH.W * 2; seats.height = CH.H * 2;
   { const sx = seats.getContext('2d'); sx.scale(2, 2);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: 0.52, fade: 90 }); });
-    CH.seat(sx, { sel: '.hook, .dek', a: 0.36, fade: 200 });
-    CH.seat(sx, { sel: '.dek', a: 0.26, fade: 90 });
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: 0.3, fade: 130 }); });
+    CH.seat(sx, { sel: '.hook, .dek', a: 0.22, fade: 280 });
     TXLOOK.footWash(sx, { tone: CH.TONE, a: 0.3, height: 170 }); }
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);

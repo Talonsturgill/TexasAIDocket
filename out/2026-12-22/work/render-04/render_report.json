@@ -44,11 +44,11 @@
         },
         {
           "text": "The line is predicted risk under 20%.",
-          "x": 80,
-          "y": 874,
-          "w": 720,
-          "h": 144,
-          "font_px": 73.5,
+          "x": 540,
+          "y": 160,
+          "w": 460,
+          "h": 193,
+          "font_px": 65.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 246, 236)",
@@ -56,16 +56,22 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              864,
-              605,
-              91
+              729,
+              151,
+              271,
+              81
             ],
             [
-              80,
-              936,
-              476,
-              91
+              626,
+              215,
+              374,
+              81
+            ],
+            [
+              692,
+              279,
+              308,
+              81
             ]
           ],
           "anc": []
@@ -73,9 +79,9 @@
         {
           "text": "The case study's mark is a predicted risk of a cardiovascular event of less than 20%. The doorway stands at that mark on the floor. In choosing role models the tool weighs whether certain treatments would be unsuitable for the patient.",
           "x": 82,
-          "y": 1042,
-          "w": 650,
-          "h": 175,
+          "y": 996,
+          "w": 530,
+          "h": 210,
           "font_px": 25,
           "weight": "600",
           "family": "Manrope",
@@ -85,32 +91,38 @@
           "lines": [
             [
               82,
-              1042,
+              996,
               523,
               35
             ],
             [
               82,
-              1077,
-              613,
+              1031,
+              507,
               35
             ],
             [
               82,
-              1112,
-              574,
+              1066,
+              514,
               35
             ],
             [
               82,
-              1147,
-              611,
+              1101,
+              441,
               35
             ],
             [
               82,
-              1182,
-              423,
+              1136,
+              443,
+              35
+            ],
+            [
+              82,
+              1171,
+              311,
               35
             ]
           ],
@@ -118,8 +130,8 @@
         },
         {
           "text": "Predicted",
-          "x": 272,
-          "y": 216,
+          "x": 324,
+          "y": 292,
           "w": 170,
           "h": 42,
           "font_px": 24,
@@ -130,8 +142,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              288,
-              220,
+              340,
+              296,
               138,
               31
             ]
@@ -140,8 +152,8 @@
         },
         {
           "text": "Role models",
-          "x": 80,
-          "y": 648,
+          "x": 81,
+          "y": 300,
           "w": 201,
           "h": 42,
           "font_px": 24,
@@ -152,8 +164,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              96,
-              652,
+              97,
+              304,
               169,
               31
             ]
@@ -163,7 +175,7 @@
         {
           "text": "The example patient",
           "x": 676,
-          "y": 987,
+          "y": 479,
           "w": 324,
           "h": 42,
           "font_px": 24,
@@ -175,7 +187,7 @@
           "lines": [
             [
               692,
-              991,
+              483,
               292,
               31
             ]
@@ -256,9 +268,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 50229,
+      "render_ms": 16040,
       "ok": true,
-      "load_ms": 794,
+      "load_ms": 195,
       "canvases": [
         {
           "x": 0,
@@ -270,8 +282,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 138.1,
-          "variance": 3373.4
+          "mean": 125,
+          "variance": 2666.2
         }
       ],
       "breather": false,

@@ -44,9 +44,9 @@
         },
         {
           "text": "Four named steps still ahead.",
-          "x": 500,
-          "y": 930,
-          "w": 450,
+          "x": 80,
+          "y": 968,
+          "w": 440,
           "h": 105,
           "font_px": 53.5,
           "weight": "700",
@@ -56,14 +56,14 @@
           "overlap_ok": false,
           "lines": [
             [
-              500,
-              923,
+              80,
+              961,
               388,
               66
             ],
             [
-              500,
-              975,
+              80,
+              1013,
               235,
               66
             ]
@@ -71,12 +71,12 @@
           "anc": []
         },
         {
-          "text": "DreAMS is not in clinical use. The university says the process will involve these four steps. Each door is one. The full record is at texasaidocket.com. Whose records will it be searching?",
-          "x": 502,
-          "y": 1055,
-          "w": 496,
-          "h": 163,
-          "font_px": 24,
+          "text": "DreAMS is not in clinical use. The university says the process will involve these four steps. Whose records will it be searching?",
+          "x": 82,
+          "y": 1089,
+          "w": 600,
+          "h": 113,
+          "font_px": 25,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(242, 232, 255)",
@@ -84,44 +84,50 @@
           "overlap_ok": false,
           "lines": [
             [
-              502,
-              1054,
-              491,
-              33
+              82,
+              1088,
+              570,
+              35
             ],
             [
-              502,
-              1086,
-              444,
-              33
-            ],
-            [
-              502,
-              1119,
-              490,
-              33
-            ],
-            [
-              502,
-              1152,
-              466,
-              33
-            ],
-            [
-              502,
-              1184,
-              161,
-              33
+              82,
+              1121,
+              482,
+              35
             ]
           ],
           "anc": []
         },
         {
+          "text": "Whose records will it be searching?",
+          "x": 82,
+          "y": 1168,
+          "w": 600,
+          "h": 34,
+          "font_px": 25,
+          "weight": "700",
+          "family": "Manrope",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              1167,
+              425,
+              35
+            ]
+          ],
+          "anc": [
+            2
+          ]
+        },
+        {
           "text": "A physician survey",
-          "x": 80,
-          "y": 305,
-          "w": 283,
-          "h": 52,
+          "x": 691,
+          "y": 559,
+          "w": 280,
+          "h": 45,
           "font_px": 24,
           "weight": "600",
           "family": "JetBrains Mono",
@@ -130,8 +136,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              96,
-              315,
+              705,
+              565,
               251,
               31
             ]
@@ -140,10 +146,10 @@
         },
         {
           "text": "Connecting DreAMS to patient records",
-          "x": 196,
-          "y": 149,
-          "w": 322,
-          "h": 83,
+          "x": 595,
+          "y": 618,
+          "w": 280,
+          "h": 75,
           "font_px": 24,
           "weight": "600",
           "family": "JetBrains Mono",
@@ -152,15 +158,15 @@
           "overlap_ok": false,
           "lines": [
             [
-              212,
-              159,
-              278,
+              609,
+              624,
+              237,
               31
             ],
             [
-              212,
-              190,
-              209,
+              609,
+              654,
+              251,
               31
             ]
           ],
@@ -168,10 +174,10 @@
         },
         {
           "text": "A way for physicians to review its suggestions during appointments",
-          "x": 470,
-          "y": 242,
-          "w": 356,
-          "h": 115,
+          "x": 460,
+          "y": 700,
+          "w": 350,
+          "h": 104,
           "font_px": 24,
           "weight": "600",
           "family": "JetBrains Mono",
@@ -180,20 +186,20 @@
           "overlap_ok": false,
           "lines": [
             [
-              486,
-              252,
+              474,
+              706,
               320,
               31
             ],
             [
-              486,
-              283,
+              474,
+              736,
               306,
               31
             ],
             [
-              486,
-              314,
+              474,
+              766,
               264,
               31
             ]
@@ -202,10 +208,10 @@
         },
         {
           "text": "Evaluating its impact on treatment decisions and patient health over time",
-          "x": 632,
-          "y": 118,
-          "w": 368,
-          "h": 115,
+          "x": 253,
+          "y": 826,
+          "w": 559,
+          "h": 75,
           "font_px": 24,
           "weight": "600",
           "family": "JetBrains Mono",
@@ -214,21 +220,15 @@
           "overlap_ok": false,
           "lines": [
             [
-              648,
-              128,
-              334,
+              267,
+              832,
+              473,
               31
             ],
             [
-              648,
-              159,
-              320,
-              31
-            ],
-            [
-              648,
-              190,
-              334,
+              267,
+              862,
+              529,
               31
             ]
           ],
@@ -308,9 +308,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 31646,
+      "render_ms": 16774,
       "ok": true,
-      "load_ms": 303,
+      "load_ms": 181,
       "canvases": [
         {
           "x": 0,
@@ -322,8 +322,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 145.3,
-          "variance": 2213.7
+          "mean": 120.1,
+          "variance": 2024.7
         }
       ],
       "breather": false,

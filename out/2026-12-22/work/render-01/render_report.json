@@ -45,10 +45,10 @@
         {
           "text": "High risk. Who else is like him?",
           "x": 80,
-          "y": 930,
+          "y": 950,
           "w": 920,
-          "h": 144,
-          "font_px": 73.5,
+          "h": 140,
+          "font_px": 71.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 246, 236)",
@@ -57,15 +57,15 @@
           "lines": [
             [
               80,
-              920,
-              301,
-              91
+              941,
+              293,
+              88
             ],
             [
               80,
-              992,
-              629,
-              91
+              1011,
+              612,
+              88
             ]
           ],
           "anc": []
@@ -73,7 +73,7 @@
         {
           "text": "Texas A&M's example patient is in his early 50s. Elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke. A research tool looks for patients like him.",
           "x": 82,
-          "y": 1092,
+          "y": 1108,
           "w": 900,
           "h": 104,
           "font_px": 26,
@@ -85,19 +85,19 @@
           "lines": [
             [
               82,
-              1091,
+              1107,
               880,
               36
             ],
             [
               82,
-              1126,
+              1142,
               899,
               36
             ],
             [
               82,
-              1161,
+              1177,
               376,
               36
             ]
@@ -178,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 27537,
+      "render_ms": 23887,
       "ok": true,
-      "load_ms": 342,
+      "load_ms": 164,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 137.3,
-          "variance": 2309.4
+          "mean": 121.6,
+          "variance": 2924.8
         }
       ],
       "breather": false,

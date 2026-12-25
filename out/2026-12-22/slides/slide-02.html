@@ -1,11 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-22, frame 2 of 9, THE ROLE MODELS (c102 c103 c104 c112). LOOK V2 people.
-     THE EYE LINE. Four men of one height, build and stance stand in echelon on the apricot sweep, three quarters away from
-     a camera set at their own eye height: the patient in rust nearest, three clinical role models in bluebonnet stepping
-     back to the right. Because the camera is at their eye height, perspective can't separate their heads, so all four
-     crowns sit on one level line. Two far walkers who are not like him (one taller, one shorter) break that line at the
-     left. Key from the right behind the camera, on the backs the camera sees; casts run back and left in violet.
-     No figure is drawn: window.FIG is empty and the three role models are an illustration the dek names. -->
+<!-- BESPOKE, 2026-12-22, frame 2 of 9, THE ROLE MODELS (c102 c103 c104 c112). LOOK V2 people. REBUILD round.
+     FOUR CASTS (concept 3 of the concepts file). A clinic corridor wall in low window light, seen by a parallel camera at a
+     raking three quarter from above. Four men of one height, build and stance stand in a line with their backs to the
+     camera, the patient in rust nearest and three clinical role models in bluebonnet beyond him, and the low key throws
+     the same plum shadow on the plaster four times. The window's head shades the upper wall, and the type sits in
+     that shade. Nothing is counted: window.FIG is empty and the role models are an illustration the dek names. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -15,9 +14,9 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:136px; width:920px; text-align:left">Patients like him with lower predicted risk</h1>
-<p class="dek" id="dek" data-follow="20" style="left:82px; width:918px; font-size:25px; line-height:1.38">DreAMS looks for clinical role models. They share a similar medical history and lifestyle with a high risk patient. Their predicted risk is lower. Physicians can set how many appear. The men in blue are drawn to illustrate.</p>
-<div class="lab plain" id="l-patient" style="font-size:24px; padding:7px 18px 8px">The example patient</div>
-<div class="lab" id="l-models" style="font-size:24px; padding:7px 18px 8px; background:linear-gradient(180deg,#5c6db6,#4E5FA8); color:#fff6ea">Clinical role models</div>
+<p class="dek" id="dek" data-follow="20" style="left:82px; width:700px; font-size:25px; line-height:1.38">DreAMS looks for clinical role models. They share a similar medical history and lifestyle with a high risk patient. Their predicted risk is lower. Physicians can set how many appear. The men in blue are drawn to illustrate.</p>
+<div class="lab plain" id="l-patient" style="font-size:24px; padding:7px 18px 8px; white-space:normal; width:236px">The example patient</div>
+<div class="lab" id="l-models" style="font-size:24px; padding:7px 18px 8px; white-space:normal; width:206px; background:linear-gradient(180deg,#5c6db6,#4E5FA8); color:#fff6ea">Clinical role models</div>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -32,99 +31,156 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 30;
-const EYE = 1.72;                            /* the camera stands at the men's own eye height: that is the level line */
-const CAM = [0, EYE, 5.5];
-const KEY = { az: 38, el: 33 };              /* from the right, behind the camera: the backs the camera sees are lit */
-const P0 = [-0.1, -0.9];                     /* the patient, nearest */
-const STEP = [0.45, -0.6];                   /* each role model stands 0.75 m on, right and back */
-const YAW = Math.PI + 0.52;                  /* all four face away and a little left: three quarters from behind */
-const POSE = 'hands_on_hips';
+const SPAN = 3.75;                            /* metres of scene across the frame, parallel camera */
+const CAM = { az: -45, el: 32, D: 30 };      /* behind the men and to their left, looking down the wall */
+const KEY = { az: -34, el: 9 };              /* a low sun through a window behind the camera's left: it lights the backs the camera sees */
+const ZM = 1.6;                              /* the men stand this far off the wall (the wall is z = 0) */
+const STEP = 0.85;                           /* one man to the next along the wall */
+const Y_EDGE = 1.74;                         /* where the window head's shade begins on the wall */
+const ZB = 4.5;                                /* the window head, far behind the camera's frame */
+const HOLD = { rust: 0x9a5538, blue: 0x2e4b7a };   /* shirt albedos held so the warm key lands at the cover's rust and the pill's bluebonnet */
+const POSE = 'stand';
+const rad = (d) => d * Math.PI / 180;
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   if (Object.keys(FIG).length !== 0) throw new Error('this frame draws no figure, FIG must be empty');
-  if (Math.abs(Math.hypot(STEP[0], STEP[1]) - 0.75) > 1e-9) throw new Error('the echelon step is not 0.75 m');
 
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The role models", counter: "02 / 09", src: "c102 c103 c104 c112", fit: { min: 62, max: 76, maxLines: 2 } });
 
-  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0.004 });
-  TXT.frame(R, { fov: FOV, from: CAM, look: [0, EYE, -1] });
-
-  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 22, d: 18, h: 8, radius: 1.8 }));
-  TXT.deckRig(R, CH.rigSpec(W, 9, 4096), Object.assign(CH.rigOpts([0.5, 1, -1.5], { distance: 18, shadowFar: 48, normalBias: 0.003 }), { light: KEY }));
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 200, fog: 0 });
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 60, d: 50, h: 10, radius: 1.8, y: -0.2, env: 0.3, hemi: 0.14 }));
+  TXT.deckRig(R, CH.rigSpec(W, 22, 4096), Object.assign(CH.rigOpts([1.5, 1.5, 2], { distance: 30, shadowFar: 80, normalBias: 0.003 }), { light: KEY }));
   CH.unacne(R, 0.003);
-  R.scene.add(new THREE.HemisphereLight(0x7a6cf5, 0xe9c8d8, 0.85));   /* a violet sky fill: casts lean violet, never grey */
+  R.scene.add(new THREE.HemisphereLight(0x5040ff, 0x8a5ad8, 0.68));   /* a plum fill: every shadow leans violet, never grey */
 
-  /* ---- THE CAST: the patient and three men like him, one pose, one yaw, one build ---- */
+  /* ---- THE CORRIDOR: plaster wall, terrazzo floor, baseboard, a timber handrail on brass brackets ---- */
+  const X0 = -16, X1 = 22, XL = X1 - X0, XC = (X0 + X1) / 2, XL0 = XL;
+  const named = (key, params, physical) => { const m = K.mat(key, params, physical); m.name = key; return m; };
+  const plaster = named('plaster-wall-apricot', { color: 0xe58a5c, roughness: 0.95 });
+  const terrazzo = named('terrazzo-floor-warm', { color: 0xffffff, roughness: 0.5 });
+  terrazzo.map = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {      /* terrazzo: warm binder with seeded marble chips */
+    const rnd = CH.rng(CH.SEED + 2); g.fillStyle = '#f0c9a6'; g.fillRect(0, 0, w, h);
+    const chips = ['#fbe6cf', '#e3a47e', '#c98a8e', '#a8748f', '#f6d8b8', '#d7b08f'];
+    for (let i = 0; i < 2600; i++) {
+      const x = rnd() * w, y = rnd() * h, r = 3 + rnd() * 9, n = 4 + Math.floor(rnd() * 3), a0 = rnd() * 6.28;
+      g.fillStyle = chips[Math.floor(rnd() * chips.length)]; g.globalAlpha = 0.55 + rnd() * 0.4; g.beginPath();
+      for (let j = 0; j < n; j++) { const a = a0 + j / n * 6.28, rr = r * (0.6 + rnd() * 0.5); g[j ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.8); }
+      g.closePath(); g.fill();
+    }
+    g.globalAlpha = 1;
+  }, [XL0 / 1.6, 30 / 1.6]);
+  const basePaint = named('wood-baseboard-cherry', { color: 0xb06a48, roughness: 0.5, clearcoat: 0.2 }, true);
+  const timber = named('wood-handrail-cherry', { color: 0xa8563a, roughness: 0.42, clearcoat: 0.35 }, true);
+  const brass = named('brass-bracket', { color: CH.BRASS, metalness: 0.95, roughness: 0.28 }, true);
+  const arch = new THREE.Group(); arch.name = 'corridor';
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(XL, 10, 0.3), plaster); wall.position.set(XC, 5 - 0.2, -0.15); wall.userData.txBevel = false; wall.name = 'wall'; arch.add(wall);
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(XL, 0.2, 30), terrazzo); floor.position.set(XC, -0.1, 15 - 0.3); floor.userData.txBevel = false; floor.userData.txGround = true; floor.name = 'floor'; arch.add(floor);
+  const base = TXT.roundedBox(XL, 0.13, 0.02, 0.006, basePaint); base.position.set(XC, 0.065, 0.01); arch.add(base);
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.023, 0.023, XL, 20), timber); rail.rotation.z = Math.PI / 2; rail.position.set(XC, 0.92, 0.09); rail.name = 'handrail'; arch.add(rail);
+  for (let x = -5.4; x <= 9; x += 1.2) {
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.075, 12), brass); stem.rotation.x = Math.PI / 2; stem.position.set(x, 0.89, 0.0375); arch.add(stem);
+    const up = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.03, 12), brass); up.position.set(x, 0.895, 0.079); arch.add(up);
+    const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.008, 20), brass); rose.rotation.x = Math.PI / 2; rose.position.set(x, 0.89, 0.004); arch.add(rose);
+  }
+  arch.traverse((m) => { if (m.isMesh) { m.castShadow = m !== wall && m !== floor; m.receiveShadow = true; } });
+  R.scene.add(arch);
+
+  /* the window head: an unseen lintel far behind the frame whose shade falls on the upper wall, where the type sits */
+  const Ld = [Math.sin(rad(KEY.az)) * Math.cos(rad(KEY.el)), Math.sin(rad(KEY.el)), Math.cos(rad(KEY.az)) * Math.cos(rad(KEY.el))];
+  const castOf = (p) => { const k = p[2] / Ld[2]; return [p[0] - Ld[0] * k, p[1] - Ld[1] * k, 0]; };
+  const yb = Y_EDGE + ZB * Ld[1] / Ld[2];
+  const head = new THREE.Mesh(new THREE.BoxGeometry(80, 14, 0.2), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+  head.position.set(0, yb + 7, ZB + 0.1); head.castShadow = true; head.userData.txBevel = false; head.material.userData.txSurface = false; head.name = 'window-head';
+  R.scene.add(head);
+
+  /* ---- THE CAST: the patient and three men like him, one pose, one facing, backs to the camera ---- */
+  const YAW = Math.PI + rad(KEY.az);          /* they face along the light, into the wall, so each cast is square on */
   const cast = [CH.PATIENT, CH.roleModel(0), CH.roleModel(1), CH.roleModel(2)].map((opts, i) => {
     const m = K.make('person', Object.assign({}, opts, { pose: POSE }));
-    m.position.set(P0[0] + i * STEP[0], 0, P0[1] + i * STEP[1]); m.rotation.y = YAW;
+    m.position.set(i * STEP, 0, ZM); m.rotation.y = YAW;
     m.name = i === 0 ? 'patient' : 'role-model-' + i;
-    TXT.add(R, m); TXT.contact(R, m, { opacity: 0.3 });
+    TXT.add(R, m); TXT.contact(R, m, { opacity: 0.16 });
     return m;
   });
   const heightOf = (m) => m.userData.height || m.userData.size[1];
-
-  /* aim: the patient's crown lands left of centre under the type band, so his feet stand near the bottom safe line */
-  const crown0 = [cast[0].position.x, heightOf(cast[0]), cast[0].position.z];
-  CH.aim(THREE, R, TXT, CAM, crown0, 492, 512, FOV);
-
-  /* a ground point under a screen point, for the far walkers */
-  const groundAt = (sx, sy) => {
-    R.camera.updateMatrixWorld(true);
-    const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position);
-    const k = -R.camera.position.y / v.y; if (!(k > 0)) throw new Error('screen point ' + sx + ',' + sy + ' is above the horizon');
-    return [R.camera.position.x + v.x * k, R.camera.position.z + v.z * k];
+  const holdShirt = (m, hex, held) => {
+    const want = new THREE.Color(hex), mats = new Set(); let n = 0;
+    m.traverse((o) => { if (o.isMesh && o.material && o.material.color && !o.material.map) mats.add(o.material); });
+    mats.forEach((mat) => {
+      if (!mat.userData.txShirt0) { const c = mat.color; if (Math.hypot(c.r - want.r, c.g - want.g, c.b - want.b) > 0.1) return; mat.userData.txShirt0 = c.clone(); mat.color.set(held); if (mat.sheenColor) mat.sheenColor.set(held); mat.needsUpdate = true; }
+      n++;
+    });
+    if (!n) throw new Error('no shirt cloth found for ' + m.name);
   };
+  cast.forEach((m, i) => holdShirt(m, i === 0 ? CH.RUST : CH.ACCENT, i === 0 ? HOLD.rust : HOLD.blue));
 
-  /* ---- NOT LIKE HIM: two far walkers leaving at the left, one taller and one shorter, in warm shirts ---- */
-  const others = [
-    { at: groundAt(250, 842), opts: { seed: 71, role: 'resident', height: 1.88, build: 'male', hat: 'none', shirt: CH.WARM_SHIRTS[3], trousers: 0x5a4a44, pose: 'walk', detail: 'full' }, yaw: Math.PI + 1.05 },
-    { at: groundAt(118, 872), opts: { seed: 83, role: 'resident', height: 1.62, build: 'female', hat: 'none', shirt: CH.WARM_SHIRTS[1], trousers: 0x4a4660, pose: 'walk', detail: 'full' }, yaw: Math.PI + 0.85 }
-  ].map((o, i) => {
-    const m = K.make('person', o.opts); m.position.set(o.at[0], 0, o.at[1]); m.rotation.y = o.yaw; m.name = 'not-like-him-' + i;
-    TXT.add(R, m); TXT.contact(R, m); return m;
-  });
+  /* ---- THE PARALLEL CAMERA, settled so the farthest man's feet stand at a chosen point ---- */
+  const cam = CH.ortho(THREE, R, SPAN); cam.near = 1; cam.far = 120;
+  const caz = rad(CAM.az), cel = rad(CAM.el);
+  const aimAt = (look) => { cam.position.set(look[0] + CAM.D * Math.sin(caz) * Math.cos(cel), look[1] + CAM.D * Math.sin(cel), look[2] + CAM.D * Math.cos(caz) * Math.cos(cel)); cam.lookAt(look[0], look[1], look[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); };
+  let look = [1.4, 1.2, 0.8]; aimAt(look);
+  const ANCHOR = { p: [3 * STEP, 0, ZM], at: [836, 1196] };
+  for (let it = 0; it < 4; it++) {
+    const q = CH.project(THREE, R, ANCHOR.p), k = SPAN / CH.W, ex = (q[0] - ANCHOR.at[0]) * k, ey = (q[1] - ANCHOR.at[1]) * k;
+    const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+    look = [look[0] + right.x * ex - up.x * ey, look[1] + right.y * ex - up.y * ey, look[2] + right.z * ex - up.z * ey]; aimAt(look);
+  }
+  const P = (p) => CH.project(THREE, R, p);
 
-  TXT.weather(R, { grime: 0.02, height: 0.1, mottle: 0.02, skip: [sweep] });
+  TXT.weather(R, { grime: 0.02, height: 0.1, mottle: 0.02 });
 
-  /* ---- THE CHECKS: one height, one line, half the frame ---- */
+  /* ---- THE CHECKS: one height, one cast four times, every cast whole and under the shade line, the wall past every edge ---- */
   const hs = cast.map(heightOf);
+  if (cast.length !== 1 + CH.ROLE_SEEDS.length) throw new Error('role models drawn differ from the cast');
   if (Math.max(...hs) - Math.min(...hs) > 0.025) throw new Error('the four men are not one height: ' + hs.join(', '));
-  const crownY = cast.map((m) => CH.project(THREE, R, [m.position.x, heightOf(m), m.position.z])[1]);
-  if (Math.max(...crownY) - Math.min(...crownY) > 14) throw new Error('the four heads are not on one level line: ' + crownY.map((v) => v.toFixed(0)).join(', '));
-  const otherY = others.map((m) => CH.project(THREE, R, [m.position.x, heightOf(m), m.position.z])[1]);
-  const lineY = crownY.reduce((a, b) => a + b, 0) / crownY.length;
-  if (!(otherY[0] < lineY - 6 && otherY[1] > lineY + 6)) throw new Error('the far walkers do not break the line: ' + otherY.join(', ') + ' against ' + lineY);
-  const feet = cast.map((m) => CH.project(THREE, R, [m.position.x, 0, m.position.z]));
-  const span = (Math.max(...feet.map((f) => f[1])) - Math.min(...crownY)) / CH.H;
-  if (span < 0.5) throw new Error('the men own ' + span.toFixed(3) + ' of the frame height');
-  if (cast.filter((m, i) => i > 0).length !== CH.ROLE_SEEDS.length) throw new Error('role models drawn differ from the cast');
-  console.log('crowns', crownY.map((v) => v.toFixed(0)).join(','), 'others', otherY.map((v) => v.toFixed(0)).join(','), 'feet', feet.map((f) => f.map((v) => v.toFixed(0)).join('/')).join(' '), 'span', span.toFixed(3));
+  const crowns = cast.map((m) => [m.position.x, heightOf(m), m.position.z]);
+  const casts = crowns.map(castOf);
+  const castY = casts.map((c) => c[1]);
+  if (Math.max(...castY) - Math.min(...castY) > 0.025) throw new Error('the four casts are not one height on the wall: ' + castY.join(', '));
+  if (Math.max(...castY) > Y_EDGE - 0.2) throw new Error('a cast reaches the shade line');
+  const gaps = casts.slice(1).map((c, i) => c[0] - casts[i][0]);
+  if (gaps.some((g) => Math.abs(g - STEP) > 1e-6)) throw new Error('the casts are not evenly one step apart');
+  const sCrown = crowns.map(P), sCast = casts.map(P), sFeet = cast.map((m) => P([m.position.x, 0, m.position.z]));
+  sCast.forEach((q, i) => { if (q[0] < 40 || q[0] > CH.W - 40 || q[1] < 0) throw new Error('cast ' + i + ' leaves the frame: ' + q); });
+  const groupSpan = (CH.H - Math.min(...sCast.map((q) => q[1]))) / CH.H;
+  if (groupSpan < 0.5) throw new Error('the men and their casts own ' + groupSpan.toFixed(3) + ' of the frame height');
+  /* the wall and the floor bleed past all four edges: every corner ray must land on one of them */
+  [[0, 0], [CH.W, 0], [0, CH.H], [CH.W, CH.H]].forEach((c) => {
+    const o = new THREE.Vector3(c[0] / CH.W * 2 - 1, 1 - c[1] / CH.H * 2, -1).unproject(cam), d = new THREE.Vector3(); cam.getWorldDirection(d);
+    const kw = -o.z / d.z, xw = o.x + d.x * kw, yw = o.y + d.y * kw;
+    const kf = -o.y / d.y, xf = o.x + d.x * kf, zf = o.z + d.z * kf;
+    const onWall = yw >= 0 && yw < 9.6 && xw > X0 + 0.5 && xw < X1 - 0.5, onFloor = zf >= 0 && zf < 29 && xf > X0 + 0.5 && xf < X1 - 0.5;
+    if (!onWall && !onFloor) throw new Error('corner ' + c + ' sees past the corridor');
+  });
+  const edgeAt = (sx) => { const a = P([0, Y_EDGE, 0]), b = P([4, Y_EDGE, 0]); return a[1] + (b[1] - a[1]) * (sx - a[0]) / (b[0] - a[0]); };
+  console.log('crowns', sCrown.map((q) => q.map((v) => v.toFixed(0)).join('/')).join(' '), 'casts', sCast.map((q) => q.map((v) => v.toFixed(0)).join('/')).join(' '),
+    'feet', sFeet.map((q) => q.map((v) => v.toFixed(0)).join('/')).join(' '), 'edge at 80/780/1000', [80, 780, 1000].map((x) => edgeAt(x).toFixed(0)).join(','), 'span', groupSpan.toFixed(3));
+  window.__geo = { sCrown, sCast, sFeet, edge: [80, 780, 1000].map(edgeAt) };
 
-  /* ---- THE LABELS: one plain pill by the patient's feet, one bluebonnet pill under the role models ---- */
+  /* the type must sit in the shade: the dek's and the hook's lower right corners stay above the shade line */
+  ['hook', 'dek'].forEach((id) => { const b = document.getElementById(id).getBoundingClientRect(); if (b.bottom > edgeAt(b.right) - 10) throw new Error(id + ' leaves the shade: bottom ' + b.bottom.toFixed(0) + ' against the line at ' + edgeAt(b.right).toFixed(0)); });
+
+  /* ---- THE LABELS ---- */
   const lp = document.getElementById('l-patient'), lm = document.getElementById('l-models');
-  lp.style.left = Math.max(80, Math.round(feet[0][0] - 92 - lp.offsetWidth)) + 'px'; lp.style.top = Math.round(feet[0][1] - 52) + 'px';
-  lm.style.left = Math.min(CH.W - 80 - lm.offsetWidth, Math.round(feet[1][0] + 70)) + 'px'; lm.style.top = Math.round(feet[1][1] + 22) + 'px';
+  lp.style.left = Math.max(80, Math.round(sCast[0][0] - lp.offsetWidth / 2)) + 'px'; lp.style.top = Math.round(sCast[0][1] - 26 - lp.offsetHeight) + 'px';
+  lm.style.left = (CH.W - 80 - lm.offsetWidth) + 'px'; lm.style.top = Math.round(sCast[3][1] - 24 - lm.offsetHeight) + 'px';
 
-  /* ---- THE ACTING: he turns to look down the line at the men like him; they shift their weight; the others walk off ---- */
+  /* ---- THE ACTING: he turns to look down the line at the men like him, they shift their weight, and all four casts move with them ---- */
   const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   TXT.act(R, cast[0], 'fn', { name: 'patient-turns', fn: (t, obj, rest) => {
-    obj.rotation.y = rest.rotation.y - 0.62 * (ease((t - 0.6) / 2.4) - 0.45 * ease((t - 6.2) / 2.6)) + 0.02 * Math.sin(t * 1.7) * Math.min(1, t);
+    obj.rotation.y = rest.rotation.y - 0.75 * (ease((t - 0.6) / 2.4) - 0.45 * ease((t - 6.2) / 2.6)) + 0.02 * Math.sin(t * 1.7) * Math.min(1, t);
   } });
   cast.slice(1).forEach((m, i) => TXT.act(R, m, 'fn', { name: 'role-model-shifts-' + i, fn: (t, obj, rest) => {
     const k = Math.min(1, t / 0.8);
-    obj.rotation.y = rest.rotation.y + k * 0.16 * Math.sin(t * 2 * Math.PI / (3.4 + i * 0.5) + i * 1.3);
-    obj.rotation.z = rest.rotation.z + k * 0.012 * Math.sin(t * 2 * Math.PI / (2.6 + i * 0.4) + i);
+    obj.rotation.y = rest.rotation.y + k * 0.2 * Math.sin(t * 2 * Math.PI / (3.4 + i * 0.5) + i * 1.3);
+    obj.rotation.z = rest.rotation.z + k * 0.014 * Math.sin(t * 2 * Math.PI / (2.6 + i * 0.4) + i);
   } }));
-  others.forEach((m, i) => TXT.act(R, m, 'fn', { name: 'walks-off-' + i, fn: (t, obj, rest) => {
-    const s = (0.5 + i * 0.08) * t, yaw = rest.rotation.y;
-    obj.position.set(rest.position.x + Math.sin(yaw) * s, rest.position.y + 0.02 * Math.abs(Math.sin(t * 5.4 + i)), rest.position.z + Math.cos(yaw) * s);
-    obj.rotation.z = 0.03 * Math.sin(t * 5.4 + i) * Math.min(1, t);
-    obj.rotation.y = yaw + 0.06 * Math.sin(t * 5.4 + i) * Math.min(1, t);
-  } }));
+  /* the window light breathes as a cloud passes: the key dims and returns */
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) TXT.act(R, l, 'fn', { name: 'cloud-passes', fn: (t, obj, rest) => {
+    if (rest.i0 == null) rest.i0 = obj.intensity; obj.intensity = rest.i0 * (1 - 0.22 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 3) / 4))) ** 2);
+  } }); });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
@@ -132,10 +188,9 @@ window.renderReady = (async () => {
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
     cx.drawImage(gl, 0, 0, CH.W, CH.H);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.52, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.46, fade: 200 });
-    CH.seat(cx, { sel: '.dek', a: 0.28, fade: 80 });
-    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+    /* the type stands in the window head's own shade, so the seat is one wide, light, even gradient */
+    CH.seat(cx, { sel: '.kick, .count, .hook, .dek', a: 0.3, fade: 320 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.74, height: 280 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

@@ -25,7 +25,7 @@ Type place as pitched: Left half, large, in the empty sweep the missing matches 
 - kicker: `The limit`
 - counter: `07 / 09`
 - headline (verbatim): `Less represented patients may have fewer matches.`
-- dek (verbatim): `Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The empty floor stands for matches the data doesn't hold.`
+- dek (verbatim): `Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold.`
 - labels: ["Another patient", "Her role model"]
 - claim ids (the `src` furniture): `c108`
 

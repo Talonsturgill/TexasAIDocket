@@ -1,0 +1,403 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 3 of 9, THE SEARCH (c105 c110). LOOK V2 people. The deck's one relief. REBUILD, concept 2.
+     THE CARD DRAWERS. Two oak index drawers lifted out onto a plum leather desk top, one per data source
+     (FIG.data_sources of them), each packed with thousands of cream record cards on edge. A few cards are pulled up
+     out of the pack in bluebonnet stock (the accent's one meaning, a role model's record), ruled the same way as
+     the one rust card that stands in a brass holder in front of the drawers (the patient's own record).
+     The whole still life is ONE TXBENCH relief in metres (desk grain, oak, card packs, guide tabs, pulled cards, the
+     rust card on its ramp, the brass holder), lit by the chassis key (az -55, el 30). A pinhole camera standing at the
+     desk then ray marches the relief's own height buffer, so every unit shows a lit top, a front and a cast. Tops and
+     the desk are the relief's own pixels. Faces steeper than the plan can hold are shaded with the same light, tone
+     curve and a cast marched through the same height buffer. The plan is laid out so the camera looks along plan +x,
+     which puts the declared key behind the camera's left shoulder.
+     The type stands in a right hand column on the quiet desk beside the drawers.
+     The Reel's motion: the pulled cards catch the light in turn, the brass pulls glint and a sheen crosses the rust
+     card. All three are zero at t = 0. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:690px; top:368px; width:310px; text-align:left">It searches existing patient data.</h1>
+<p class="dek" id="dek" data-follow="24" style="left:692px; width:308px; font-size:24px; line-height:1.38">DreAMS combines machine learning and mathematical optimization. The proof of concept case study used data from two sources, a clinical trial and a national health survey. Each drawer stands for one source.</p>
+<div class="lab plain" id="l0" style="font-size:24px; padding:6px 14px 7px"></div>
+<div class="lab plain" id="l1" style="font-size:24px; padding:6px 14px 7px"></div>
+<script>window.FIG = {"data_sources": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  const LABELS = ["Clinical trial", "National health survey"];
+  /* HONEST. The number of drawers and label pills is FIG.data_sources. Drawer fronts, pulled cards and the rust card
+   * are counted back from the relief's own material buffer after the render and the frame throws on a mismatch. */
+  const NS = FIG.data_sources;
+  if (!Number.isInteger(NS) || NS < 1) throw new Error("FIG.data_sources is not a count: " + NS);
+  if (LABELS.length !== NS) throw new Error("labels " + LABELS.length + " vs FIG.data_sources " + NS);
+  const KEPT = CH.ROLE_SEEDS.length;       /* the deck's cast of role models, one pulled card each */
+
+  const cx = await CH.bootFlat({ kicker: "The search", counter: "03 / 09", src: "c105 c110", fit: { min: 44, max: 62, maxLines: 3 } });
+  TX.reseed(CH.SEED + 3);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const hash = (a, b) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const bev = (e, r) => e >= r ? 0 : (e <= 0 ? r : r - Math.sqrt(r * r - (r - e) * (r - e)));
+  const RAD = Math.PI / 180;
+
+  /* THE CAMERA: standing at the desk, pitched 52 degrees down. World in metres: X right, D toward the camera, h up. */
+  const TH = 52 * RAD, RCAM = 1.5, FOC = 2200, YC = 640, ct = Math.cos(TH), st = Math.sin(TH);
+  const XC = 0, ZC = 0.45 + RCAM * ct, HC = 0.03 + RCAM * st;
+  const proj = (X, D, h) => { const df = ZC - D, dz = (h || 0) - HC, dep = df * ct - dz * st, up = df * st + dz * ct; return [540 + FOC * (X - XC) / dep, YC - FOC * up / dep, FOC / dep]; };
+  const deskAt = (x, y) => { const a = (x - 540) / FOC, b = (YC - y) / FOC, fw = ct + b * st, vt = -st + b * ct, t = -HC / vt; return [XC + t * a, ZC - t * fw]; };
+
+  /* THE PLAN the relief covers: every desk point the camera can see. Plan x is the camera's forward, plan y is X. */
+  const corners = [deskAt(0, 0), deskAt(1080, 0), deskAt(0, 1350), deskAt(1080, 1350)];
+  const XMIN = Math.min(...corners.map(c => c[0])) - 0.02, XMAX = Math.max(...corners.map(c => c[0])) + 0.02;
+  const DMIN = Math.min(...corners.map(c => c[1])) - 0.02, DMAX = Math.max(...corners.map(c => c[1])) + 0.02;
+  const MP = 2500, PW = Math.round((DMAX - DMIN) * MP), PH = Math.round((XMAX - XMIN) * MP);
+  if (PW * PH > 11e6) throw new Error("the plan is too large: " + PW + "x" + PH);
+
+  /* ---- THE STILL LIFE, metres ---------------------------------------------------------------------------------- */
+  const FT = 0.018, FWH = 0.0825, FH = 0.098, BWH = 0.076, WT = 0.010, BL = 0.52, SHT = 0.070, BKH = 0.076, BT = 0.012, FLR = 0.010;
+  const CWH = 0.0635, T0 = 0.086, CP = 4 / MP, PLEN = BL - BT - 0.005, NC = Math.floor(PLEN / CP), GI = 34;
+  const LEAN = 10 * RAD, TANL = Math.tan(LEAN), COSL = Math.cos(LEAN), SINL = Math.sin(LEAN), TH_UP = 0.0016, TABH = 0.011, TABW = 0.0185;
+  const XL = -0.224;
+  const DRAWER = []; for (let i = 0; i < NS; i++) { const psi = (-7 + 4 * i) * RAD; DRAWER.push({ xf: XL + i * 0.192, df: 0.615 + 0.016 * i, sp: Math.sin(psi), cp: Math.cos(psi) }); }
+  /* THE PULLED CARDS, one per role model in the cast, shared out over the drawers so every source feeds the search */
+  const RC_TAB = 0.030;      /* the tab sits in the same place on the rust card and on every pulled card */
+  const KC = DRAWER.map(() => []);
+  { const fr = [0.34, 0.52, 0.72, 0.2, 0.62, 0.44], rise = [0.050, 0.047, 0.053], ut = [RC_TAB, RC_TAB, RC_TAB];
+    for (let k = 0; k < KEPT; k++) { const d = k % NS, r = rise[k % 3]; KC[d].push({ vb: fr[k % 6] * PLEN, rise: r, ut: ut[k % 3], run: (r + TABH) * TANL, k }); } }
+  const keptDrawn = KC.reduce((n, a) => n + a.length, 0);
+  if (keptDrawn !== KEPT) throw new Error("pulled cards " + keptDrawn + " vs the cast " + KEPT);
+  /* every other card in each pack: its top, whether it rides a little high, whether it is a tabbed guide */
+  const CARDS = DRAWER.map((dr, k) => { const arr = [], g0 = (9 + 11 * k) % GI;
+    for (let ci = 0; ci <= NC; ci++) { const vc = (ci + 0.5) * CP, near = KC[k].some(c => vc > c.vb - 0.026 && vc < c.vb + c.run + 0.014);
+      let top = T0 - 0.0014 * hash(ci, 91 + k) - 0.0010 * (0.5 + 0.5 * F(vc / 0.035 + k * 9.3, 0.37, 2)), kind = 0, uc = 0;
+      if (!near && hash(ci, 17 + k * 5) > 0.972) { top += 0.005 + 0.010 * hash(ci, 33 + k); kind = 1; }
+      if (!near && ci % GI === g0) { kind = 2; uc = ((Math.floor(ci / GI) + k) % 3 - 1) * 0.040; }
+      arr.push({ top, kind, uc, col: hash(ci, 57 + k * 3) }); }
+    return arr; });
+  /* THE RUST CARD, the patient's own record, standing on a ramp in a brass holder in front of the drawers */
+  const RC = { x: DRAWER[0].xf + 0.125, d: 0.80, psi: 8 * RAD, lean: 28 * RAD, SL: 0.076, hb: 0.004, tabU: RC_TAB };
+  RC.sp = Math.sin(RC.psi); RC.cp = Math.cos(RC.psi); RC.sin = Math.sin(RC.lean); RC.cos = Math.cos(RC.lean); RC.tan = Math.tan(RC.lean);
+
+  const DESK = 0, OAK = 1, OAKF = 2, CARD = 3, GUIDE = 4, UP = 5, RUST = 6, BRASS = 7, INNER = 8;
+  const ev = [0, 0, 0, 0];      /* height m, material, aux1, aux2 */
+  const local = (dr, X, D) => { const rx = X - dr.xf, rd = D - dr.df; return [rx * dr.cp + rd * dr.sp, rx * dr.sp - rd * dr.cp]; };   /* u across, v behind the front face */
+  const upTop = (c, u) => { let top = T0 + c.rise - bev(CWH - Math.abs(u), 0.004); const et = TABW - Math.abs(u - c.ut); if (et > 0) top = Math.max(top, T0 + c.rise + TABH - bev(et, 0.003)); return top; };
+  const drawerAt = (k, u, v) => {
+    const au = Math.abs(u);
+    if (v <= FT) { ev[0] = FH - bev(Math.min(v, FT - v, FWH - au), 0.003); ev[1] = OAKF; ev[2] = u; ev[3] = k; return true; }
+    if (au > BWH) return false;
+    if (au > BWH - WT) { ev[0] = SHT - bev(Math.min(BWH - au, au - (BWH - WT)), 0.0025); ev[1] = OAK; ev[2] = v; ev[3] = k; return true; }
+    if (v > FT + BL - BT) { ev[0] = BKH - bev(Math.min(FT + BL - v, v - (FT + BL - BT)), 0.0025); ev[1] = OAK; ev[2] = u; ev[3] = k; return true; }
+    const vc = v - FT - 0.003;
+    if (au > CWH || vc < 0 || vc > PLEN) { ev[0] = FLR; ev[1] = INNER; return true; }
+    const kc = KC[k];
+    for (let n = 0; n < kc.length; n++) { const c = kc[n], dv = vc - c.vb; if (dv < 0 || dv > c.run + TH_UP) continue;
+      const top = upTop(c, u), run = (top - T0) * TANL; if (dv > run + TH_UP) continue;
+      ev[0] = dv < run ? T0 + dv / TANL : top; ev[1] = UP; ev[2] = dv < run ? 0 : 1; ev[3] = k; return true; }
+    const ci = Math.min(NC, Math.floor(vc / CP)), f = vc / CP - ci, c = CARDS[k][ci];
+    if (c.kind === 2) { const et = TABW - Math.abs(u - c.uc); if (et > 0) { ev[0] = T0 + 0.0105 - bev(et, 0.003); ev[1] = GUIDE; ev[2] = c.col; ev[3] = k; return true; } }
+    /* card tops run into one another smoothly, so the pack never beats against the plan's own pixels */
+    let top = c.top, colr = c.col; const nx = CARDS[k][Math.min(NC, ci + 1)];
+    if (c.kind === 0 && nx.kind === 0) { const w = smooth(0.62, 1, f); top += (nx.top - c.top) * w; }
+    const sn = Math.sin(Math.PI * f);
+    ev[0] = top - bev(CWH - au, 0.0035) - 0.0003 * (1 - sn) * (1 - sn); ev[1] = CARD; ev[2] = colr; ev[3] = sn; return true;
+  };
+  const rcLocal = (X, D) => { const rx = X - RC.x, rd = D - RC.d; return [rx * RC.cp + rd * RC.sp, rx * RC.sp - rd * RC.cp]; };
+  const rcSmax = u => { let s = RC.SL - bev(CWH - Math.abs(u), 0.005); const et = TABW - Math.abs(u - RC.tabU); if (et > 0) s = Math.max(s, RC.SL + TABH - bev(et, 0.003)); return s; };
+  const rustAt = (u, w) => {
+    const au = Math.abs(u);
+    if (w < 0) { if (w > -0.010 && au < 0.070) { const e = Math.min(w + 0.010, -w, 0.070 - au); ev[0] = 0.011 * (1 - bev(e, 0.004) / 0.004); ev[1] = BRASS; ev[2] = 1; return true; } return false; }
+    if (au < CWH) { const smax = rcSmax(u), wm = smax * RC.sin;
+      if (w <= wm) { ev[0] = RC.hb + w / RC.tan; ev[1] = RUST; ev[2] = 0; return true; }
+      if (w <= wm + 0.0014) { ev[0] = RC.hb + smax * RC.cos; ev[1] = RUST; ev[2] = 1; return true; } }
+    if (au < 0.070 && w < 0.046) { ev[0] = 0.003 * (1 - bev(Math.min(0.070 - au, 0.046 - w), 0.002) / 0.002); ev[1] = BRASS; ev[2] = 0; return true; }
+    return false;
+  };
+  const evalAt = (X, D) => {
+    ev[2] = 0; ev[3] = 0;
+    for (let k = 0; k < NS; k++) { const dr = DRAWER[k]; if (Math.abs(X - dr.xf) > 0.2 || D > dr.df + 0.02 || D < dr.df - 0.5) continue;
+      const q = local(dr, X, D); if (q[1] >= 0 && q[1] <= FT + BL && Math.abs(q[0]) <= FWH && drawerAt(k, q[0], q[1])) return; }
+    if (Math.abs(X - RC.x) < 0.09 && Math.abs(D - RC.d) < 0.08) { const q = rcLocal(X, D); if (q[1] > -0.011 && q[1] < 0.06 && Math.abs(q[0]) < 0.071 && rustAt(q[0], q[1])) return; }
+    /* THE DESK TOP: pebbled leather, a hand's width of slow roll */
+    ev[0] = 0.00016 * (0.5 + 0.5 * F(X / 0.0021, D / 0.0021, 1)) + 0.00012 * (0.5 + 0.5 * F(X / 0.009 + 40, D / 0.009, 2)); ev[1] = DESK;
+  };
+
+  /* ---- materials ---------------------------------------------------------------------------------------------- */
+  const C = {
+    d1: L("#7650a8"), d2: L("#684498"), dl: L("#9a78c8"), dd: L("#523282"),
+    o1: L("#c99255"), o2: L("#ad7a40"), o3: L("#855428"), oe: L("#986436"),
+    c1: L("#f6e4b4"), c2: L("#efd392"), c3: L("#fbeed0"), c4: L("#e8c47e"),
+    guide: L("#8cc48a"), guide2: L("#b3dba6"),
+    blue: L("#4866be"), blueL: L("#6282d6"), blueI: L("#2c4092"),
+    rust: L("#8c4a3a"), rustL: L("#a8604c"), rustI: L("#5e2b22"),
+    brass: L("#c9a24b"), brass2: L("#eccb78"), inner: L("#5c3626"), label: L("#f5e7c6")
+  };
+  const cardCol = c => c < 0.4 ? mix(C.c1, C.c3, c / 0.4) : c < 0.8 ? mix(C.c1, C.c2, (c - 0.4) / 0.4) : mix(C.c2, C.c4, (c - 0.8) / 0.2);
+  const oakCol = (along, across, k) => { const g = F(along / 0.06 + k * 5.1, across / 0.0032, 2), r = F(along / 0.3 + k, across / 0.02 + 7, 2);
+    let a = mix(C.o1, C.o2, 0.5 + 0.5 * r); if (g > 0.15) a = mix(a, C.o3, Math.min(0.55, (g - 0.15) * 1.4)); return a; };
+
+  const MAT = new Uint8Array(PW * PH), A1 = new Float32Array(PW * PH), A2 = new Float32Array(PW * PH), HF = new Float32Array(PW * PH);
+  const heightFn = (px, py) => { const D = DMAX - px / MP, X = XMIN + py / MP; evalAt(X, D); const k = (py | 0) * PW + (px | 0); MAT[k] = ev[1]; A1[k] = ev[2]; A2[k] = ev[3]; HF[k] = ev[0]; return ev[0] * MP; };
+  const albedoFn = (px, py, m) => {
+    const D = DMAX - px / MP, X = XMIN + py / MP, k = (py | 0) * PW + (px | 0), a1 = A1[k], a2 = A2[k];
+    switch (m) {
+      case DESK: { let a = mix(C.d1, C.d2, 0.5 + 0.3 * F(X / 0.3, D / 0.3, 2)); const f = F(X / 0.0021, D / 0.0021, 1);
+        if (f > 0.25) a = mix(a, C.dl, Math.min(0.4, (f - 0.25) * 0.9)); else if (f < -0.3) a = mix(a, C.dd, Math.min(0.5, (-f - 0.3) * 1.2)); return a; }
+      case OAK: return oakCol(local(DRAWER[a2 | 0], X, D)[1], local(DRAWER[a2 | 0], X, D)[0], a2);
+      case OAKF: return sc(oakCol(a1, D + X * 0.2, a2 + 3), 1.04);
+      case CARD: return sc(cardCol(a1), (0.8 + 0.2 * a2) * (0.96 + 0.06 * F(X / 0.03, D / 0.03, 2)));
+      case GUIDE: return mix(C.guide, C.guide2, a1);
+      case UP: return a1 > 0.5 ? C.blueL : C.blue;
+      case RUST: return a1 > 0.5 ? C.rustL : C.rust;
+      case BRASS: return sc(mix(C.brass, C.brass2, 0.5 + 0.5 * F(X / 0.05, D / 0.004, 1)), a1 > 0.5 ? 0.86 : 0.7);
+      case INNER: return C.inner;
+    }
+    return C.d1;
+  };
+
+  /* THE PLAN RELIEF, lit by the chassis key, rendered once */
+  const dl = TXDECK.deck().light; if (dl.az !== -55 || dl.el !== 30) throw new Error("the chassis key moved: " + JSON.stringify(dl));
+  const plan = document.createElement("canvas"); plan.width = PW; plan.height = PH;
+  const pcx = plan.getContext("2d");
+  const RL = TXLOOK.reliefLight(CH.TONE), AMB = 0.62, DIF = 1.25;
+  TXBENCH.relief(pcx, { ...RL, x: 0, y: 0, w: PW, h: PH, scale: 1,
+    height: heightFn, material: (px, py) => MAT[(py | 0) * PW + (px | 0)], albedo: albedoFn,
+    spec: { [DESK]: [0.07, 10], [OAK]: [0.22, 22], [OAKF]: [0.22, 22], [CARD]: [0.04, 6], [GUIDE]: [0.06, 8], [UP]: [0.06, 8], [RUST]: [0.06, 8], [BRASS]: [1.2, 30] },
+    ambient: AMB, diffuse: DIF, ao: 0.5, aoRadius: 30, shadow: 0.86, softness: 6, castLength: 760, dither: true });
+  const pd = pcx.getImageData(0, 0, PW, PH).data;
+
+  /* count back what the relief drew: connected islands of a material on a coarse grid */
+  const islands = (m, stepPx) => { const gw = Math.ceil(PW / stepPx), gh = Math.ceil(PH / stepPx), g = new Uint8Array(gw * gh);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { let on = 0; for (let b = 0; b < stepPx && !on; b++) for (let a = 0; a < stepPx; a++) { const x = i * stepPx + a, y = j * stepPx + b; if (x < PW && y < PH && MAT[y * PW + x] === m) { on = 1; break; } } g[j * gw + i] = on; }
+    let n = 0; const stack = [];
+    for (let s = 0; s < g.length; s++) { if (g[s] !== 1) continue; n++; g[s] = 2; stack.push(s);
+      while (stack.length) { const q = stack.pop(), qi = q % gw, qj = (q / gw) | 0;
+        for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const xi = qi + di, xj = qj + dj; if (xi < 0 || xj < 0 || xi >= gw || xj >= gh) continue; const r = xj * gw + xi; if (g[r] === 1) { g[r] = 2; stack.push(r); } } } }
+    return n; };
+  const nFronts = islands(OAKF, 6), nUp = islands(UP, 6), nRust = islands(RUST, 6);
+  if (nFronts !== FIG.data_sources) throw new Error("drawer fronts drawn " + nFronts + " vs FIG.data_sources " + FIG.data_sources);
+  if (DRAWER.length !== FIG.data_sources) throw new Error("drawers " + DRAWER.length + " vs FIG.data_sources " + FIG.data_sources);
+  if (nUp !== KEPT) throw new Error("pulled cards drawn " + nUp + " vs the cast " + KEPT);
+  if (nRust !== 1) throw new Error("rust cards drawn " + nRust);
+
+  /* ---- THE CAMERA PASS ------------------------------------------------------------------------------------------ */
+  const base = document.createElement("canvas"); base.width = 2160; base.height = 2700;
+  const bx = base.getContext("2d"); bx.scale(2, 2);
+  TXLOOK.sky2d(bx, { tone: CH.TONE });
+  bx.setTransform(1, 0, 0, 1, 0, 0);
+  const img = bx.getImageData(0, 0, 2160, 2700), od = img.data;
+  const Hb = (X, D) => { let u = (DMAX - D) * MP - 0.5, v = (X - XMIN) * MP - 0.5; if (u < 0) u = 0; else if (u > PW - 1.001) u = PW - 1.001; if (v < 0) v = 0; else if (v > PH - 1.001) v = PH - 1.001;
+    const i = u | 0, j = v | 0, fu = u - i, fv = v - j, p = j * PW + i; return (HF[p] * (1 - fu) + HF[p + 1] * fu) * (1 - fv) + (HF[p + PW] * (1 - fu) + HF[p + PW + 1] * fu) * fv; };
+  const samp = (X, D, o) => { let u = (DMAX - D) * MP - 0.5, v = (X - XMIN) * MP - 0.5; u = clamp(u, 0, PW - 1.001); v = clamp(v, 0, PH - 1.001);
+    const i0 = u | 0, j0 = v | 0, fu = u - i0, fv = v - j0, p = (j0 * PW + i0) * 4, q = p + PW * 4;
+    for (let k = 0; k < 3; k++) o[k] = (pd[p + k] * (1 - fu) + pd[p + 4 + k] * fu) * (1 - fv) + (pd[q + k] * (1 - fu) + pd[q + 4 + k] * fu) * fv; };
+  /* a coarse ceiling over the height buffer, so a ray only walks slowly where something stands */
+  const CSZ = 8, CWc = Math.ceil(PW / CSZ), CHc = Math.ceil(PH / CSZ), HM0 = new Float32Array(CWc * CHc), HMd = new Float32Array(CWc * CHc);
+  let HTOP = 0;
+  for (let j = 0; j < PH; j++) { const cj = (j / CSZ) | 0; for (let i = 0; i < PW; i++) { const h = HF[j * PW + i], c = cj * CWc + ((i / CSZ) | 0); if (h > HM0[c]) HM0[c] = h; if (h > HTOP) HTOP = h; } }
+  for (let j = 0; j < CHc; j++) for (let i = 0; i < CWc; i++) { let m = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const x = i + di, y = j + dj; if (x >= 0 && y >= 0 && x < CWc && y < CHc && HM0[y * CWc + x] > m) m = HM0[y * CWc + x]; } HMd[j * CWc + i] = m; }
+  HTOP += 0.002;
+
+  /* the key in world terms: plan x is -D, plan y is X */
+  const az = dl.az * RAD, el = dl.el * RAD, LW = [-Math.cos(az) * Math.cos(el), -Math.sin(az) * Math.cos(el), Math.sin(el)];   /* toward the key: X, D, h */
+  const KCOL = RL.keyColor, ACOL = RL.ambColor, DESKLIT = [0.16, 0.06, 0.26];
+  /* THE BRASS PULLS, one knob per drawer front, a sphere the camera ray meets exactly */
+  const KR = 0.0098, KH = 0.027, KNOB = DRAWER.map(dr => ({ x: dr.xf + 0.012 * dr.sp * -1, d: dr.df + 0.012 * dr.cp, h: KH }));
+  const knobShade = (X, D, h) => { let v = 1; for (let n = 0; n < KNOB.length; n++) { const k = KNOB[n], ox = k.x - X, od2 = k.d - D, oh = k.h - h, tc = ox * LW[0] + od2 * LW[1] + oh * LW[2]; if (tc <= 0) continue;
+      const dm = Math.sqrt(Math.max(0, ox * ox + od2 * od2 + oh * oh - tc * tc)); v = Math.min(v, smooth(KR * 0.8, KR * 1.25, dm)); } return v; };
+  /* the cast on a face: a march toward the key through the relief's own height buffer */
+  const castAt = (X, D, h) => { let vis = 1;
+    for (let s = 0.0025; s < 0.32; s = s * 1.13 + 0.0012) { const qh = h + s * LW[2]; if (qh > HTOP) break; const d = qh - Hb(X + s * LW[0], D + s * LW[1]); if (d < 0) { vis = 0; break; } const v = d / (0.05 * s + 0.0007); if (v < vis) vis = v; }
+    return vis * knobShade(X, D, h); };
+  const occAt = (X, D, h, nx, nd) => { let o = 0; const ds = [0.003, 0.008, 0.018]; for (let n = 0; n < 3; n++) { const d = ds[n], e = Hb(X + nx * d, D + nd * d) - h; o += clamp(0.5 + 0.5 * e / d, 0, 1); } return 1 - 0.55 * o / 3; };
+  const face = (alb, n, P, V, sp, shin, o) => {
+    const lam = Math.max(0, n[0] * LW[0] + n[1] * LW[1] + n[2] * LW[2]), vis = lam > 0 ? castAt(P[0] + n[0] * 0.0012, P[1] + n[1] * 0.0012, P[2] + n[2] * 0.0012) : 0;
+    const nh = Math.hypot(n[0], n[1]) || 1, ao = occAt(P[0], P[1], P[2], n[0] / nh, n[1] / nh), sh = 1 - 0.86 * (1 - vis);
+    let spec = 0; if (sp > 0 && lam > 0) { const hx = LW[0] + V[0], hd = LW[1] + V[1], hh = LW[2] + V[2], hl = Math.hypot(hx, hd, hh); spec = sp * Math.pow(Math.max(0, (n[0] * hx + n[1] * hd + n[2] * hh) / hl), shin) * sh; }
+    const bounce = 0.42 * (1 - Math.max(0, n[2])) * ao;      /* the desk top's own colour, thrown back up onto a standing face */
+    for (let k = 0; k < 3; k++) { let v = alb[k] * (AMB * ao * ACOL[k] + DIF * lam * sh * KCOL[k]) + (0.6 * alb[k] + 0.05) * bounce * DESKLIT[k] * 2.2 + spec * KCOL[k]; v = v / (1 + v * 0.35); o[k] = 255 * Math.pow(clamp(v, 0, 1), 1 / 2.2); } };
+  /* the record's ruling, the same on the rust card and on every pulled card: q from the card's top edge, u across */
+  const ink = (q, u) => { if (q < 0) return 4; if (q < 0.0098) return 3; if (Math.abs(q - 0.0112) < 0.0006) return 1;
+    const t = (q - 0.0165) / 0.0062, li = Math.floor(t), fq = t - li; if (li < 0 || li > 8) return 0; if (fq > 0.86) return 1;
+    if (fq > 0.26 && fq < 0.68 && Math.abs(u) < CWH - 0.008) { const g = (u + CWH) / 0.0105, sg = Math.floor(g); if (g - sg < 0.84 && hash(sg, li * 7 + 3) < 0.66 && (u + CWH) / (2 * CWH) < 0.32 + 0.62 * hash(li, 99)) return 2; }
+    return 0; };
+  const DT = []; DT[DESK] = 1e9; DT[INNER] = 1e9; DT[OAK] = 0.0012; DT[OAKF] = 0.0012; DT[BRASS] = 0.0012; DT[CARD] = 0.003; DT[GUIDE] = 0.003; DT[UP] = 0.0012; DT[RUST] = 0.0012;
+  let facePx = 0, planPx = 0, knobPx = 0, rustPx = 0, upPx = 0;
+  const nrm = [0, 0, 0], Pp = [0, 0, 0], Vv = [0, 0, 0];
+  const shadeHit = (X, D, h, o) => {
+    const pi = clamp(((DMAX - D) * MP) | 0, 2, PW - 3), pj = clamp(((X - XMIN) * MP) | 0, 2, PH - 3);
+    let bk = pj * PW + pi, bh = HF[bk]; const b0 = bk;
+    for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const c = b0 + dj * PW + di; if (HF[c] > bh + 1e-4) { bh = HF[c]; bk = c; } }
+    const m = MAT[bk], e = 1 / MP;
+    if (m === DESK || m === INNER) { samp(X, D, o); planPx++; return; }
+    const gX = (Hb(X + e, D) - Hb(X - e, D)) / (2 * e), gD = (Hb(X, D + e) - Hb(X, D - e)) / (2 * e), g = Math.hypot(gX, gD);
+    /* a face is a hit well under the top beside it, or on one of the two ramps the cards stand on */
+    if (!((bh - h > DT[m]) || ((m === UP || m === RUST) && g > 0.9))) { samp(X, D, o); planPx++; return; }
+    facePx++;
+    Pp[0] = X; Pp[1] = D; Pp[2] = h; { const vx = XC - X, vd = ZC - D, vh = HC - h, vl = Math.hypot(vx, vd, vh); Vv[0] = vx / vl; Vv[1] = vd / vl; Vv[2] = vh / vl; }
+    if (m === RUST) { rustPx++; const q = rcLocal(X, D), s = q[1] / RC.sin, kq = ink(RC.SL - s, q[0]);
+      nrm[0] = -RC.sp * RC.cos; nrm[1] = RC.cp * RC.cos; nrm[2] = RC.sin;
+      let a = sc(C.rust, 0.94 + 0.1 * F(q[0] / 0.004, s / 0.004, 1) + 0.05 * F(q[0] / 0.03, s / 0.03, 2));
+      if (kq === 3) a = mix(a, C.rustI, 0.42); else if (kq === 1) a = mix(a, C.rustI, 0.6); else if (kq === 2) a = mix(a, C.rustI, 0.8); else if (kq === 4) a = mix(a, C.rustL, 0.6);
+      if (Math.hypot(q[0], s - 0.0095) < 0.0031) a = sc(C.dd, 0.35);                       /* the rod hole every catalogue card has */
+      if (CWH - Math.abs(q[0]) < 0.0009 || s < 0.0009) a = mix(a, C.rustL, 0.7);
+      face(a, nrm, Pp, Vv, 0.05, 8, o); return; }
+    if (m === BRASS) { const gl = Math.hypot(gX, gD, 1); nrm[0] = -gX / gl; nrm[1] = -gD / gl; nrm[2] = 1 / gl; face(sc(C.brass, 0.95 + 0.1 * F(X / 0.03, h / 0.002, 1)), nrm, Pp, Vv, 1.1, 26, o); return; }
+    /* everything else stands in a drawer */
+    let k = 0, u = 0, v = 0, best = 1e9;
+    for (let n = 0; n < NS; n++) { const q = local(DRAWER[n], X, D), dd = Math.max(Math.abs(q[0]) - FWH, -q[1], q[1] - FT - BL); if (dd < best) { best = dd; k = n; u = q[0]; v = q[1]; } }
+    const dr = DRAWER[k], fx = -dr.sp, fd = dr.cp, bxx = dr.cp, bdd = dr.sp, su = u < 0 ? -1 : 1;   /* front normal (X, D) and the across axis */
+    if (m === UP) { upPx++; let c = KC[k][0]; const vc = v - FT - 0.003; KC[k].forEach(cc => { if (Math.abs(vc - cc.vb) < Math.abs(vc - c.vb)) c = cc; });
+      nrm[0] = fx * COSL; nrm[1] = fd * COSL; nrm[2] = SINL;
+      const q = (T0 + c.rise - h) / COSL, kq = ink(q, u);
+      let a = sc(C.blue, 0.95 + 0.08 * F(u / 0.004, h / 0.004, 1) + 0.05 * F(u / 0.03 + c.k * 3, h / 0.03, 2));
+      if (kq === 3) a = mix(a, C.blueI, 0.4); else if (kq === 1) a = mix(a, C.blueI, 0.6); else if (kq === 2) a = mix(a, C.blueI, 0.8); else if (kq === 4) a = mix(a, C.blueL, 0.6);
+      if (CWH - Math.abs(u) < 0.0009) a = mix(a, C.blueL, 0.7);
+      face(a, nrm, Pp, Vv, 0.05, 8, o); return; }
+    if (m === CARD || m === GUIDE) {
+      const side = CWH - Math.abs(u) < 0.0025;
+      if (side) { nrm[0] = su * bxx; nrm[1] = su * bdd; nrm[2] = 0; } else { nrm[0] = fx; nrm[1] = fd; nrm[2] = 0; }
+      let a = m === GUIDE ? mix(C.guide, C.guide2, A1[bk]) : sc(cardCol(A1[bk]), side ? 0.62 + 0.2 * hash(Math.floor(v / CP), 5) : 0.97 + 0.06 * F(u / 0.01, h / 0.003, 1));
+      face(a, nrm, Pp, Vv, 0.03, 6, o); return; }
+    if (m === OAKF) {
+      if (v < 0.006 && FWH - Math.abs(u) > 0.002) { nrm[0] = fx; nrm[1] = fd; nrm[2] = 0;
+        let a = sc(oakCol(u, h, k + 3), 1.04), sp = 0.2, shn = 20;
+        /* the brass label holder and its blank card, the rosette under the pull */
+        const fu = Math.abs(u), inF = fu < 0.043 && h > 0.052 && h < 0.086;
+        if (inF) { const eb = Math.min(0.043 - fu, h - 0.052, 0.086 - h);
+          if (eb < 0.0042) { const top = 0.086 - h < 0.0042, bot = h - 0.052 < 0.0042; a = sc(mix(C.brass, C.brass2, top ? 0.9 : 0.35), bot ? 0.7 : (eb < 0.0008 || eb > 0.0034 ? 0.82 : 1.08)); sp = 0.9; shn = 24; }
+          else { a = sc(C.label, 0.94 + 0.05 * F(u / 0.01, h / 0.01, 1)); if (eb < 0.0058) a = sc(a, 0.7); sp = 0.02; } }
+        else if (fu < 0.045 && h > 0.047 && h < 0.052) a = sc(a, 0.62);               /* the holder's own cast on the oak */
+        else { const rr = Math.hypot(u, h - KH); if (rr < 0.0155) { a = sc(mix(C.brass, C.brass2, 0.3 + 0.4 * (rr < 0.013 ? 1 : 0)), rr > 0.0135 ? 0.75 : 1); sp = 0.9; shn = 24; } else if (rr < 0.0172) a = sc(a, 0.7); }
+        if (h < 0.004 || FH - h < 0.0015) a = sc(a, 0.86);
+        face(a, nrm, Pp, Vv, sp, shn, o); return; }
+      if (FWH - Math.abs(u) <= 0.004) { nrm[0] = su * bxx; nrm[1] = su * bdd; nrm[2] = 0; } else { nrm[0] = -fx; nrm[1] = -fd; nrm[2] = 0; }
+      face(sc(mix(oakCol(h * 3, v, k + 5), C.oe, 0.45), 0.95), nrm, Pp, Vv, 0.12, 14, o); return; }
+    /* OAK: a side wall or the back */
+    if (v > FT + BL - 0.004) { nrm[0] = -fx; nrm[1] = -fd; nrm[2] = 0; }
+    else { const outer = BWH - Math.abs(u) < WT / 2 ? 1 : -1; nrm[0] = su * outer * bxx; nrm[1] = su * outer * bdd; nrm[2] = 0; }
+    { let a = oakCol(v, h, k); if (h < 0.004) a = sc(a, 0.85); face(a, nrm, Pp, Vv, 0.2, 20, o); }
+  };
+
+  const col = [0, 0, 0];
+  for (let j = 0; j < 2700; j++) {
+    const y = (j + 0.5) / 2, b = (YC - y) / FOC, fw = ct + b * st, vt = -st + b * ct, tTop = (HTOP - HC) / vt, tD = -HC / vt;
+    for (let i = 0; i < 2160; i++) {
+      const x = (i + 0.5) / 2, a = (x - 540) / FOC, dtc = (CSZ / MP) / Math.hypot(a, fw);
+      let t = tTop, th = -1;
+      while (t < tD) { const t2 = Math.min(t + dtc, tD), tm = (t + t2) * 0.5, gi = Math.floor((DMAX - (ZC - tm * fw)) * MP / CSZ), gj = Math.floor((XC + tm * a - XMIN) * MP / CSZ);
+        if (gi >= 0 && gi < CWc && gj >= 0 && gj < CHc && HMd[gj * CWc + gi] >= HC + t2 * vt) {
+          const dt = (t2 - t) / 8; let tp = t;
+          for (let k = 1; k <= 8; k++) { const tt = t + dt * k; if (Hb(XC + tt * a, ZC - tt * fw) >= HC + tt * vt) { let lo = tp, hi = tt;
+              for (let r = 0; r < 6; r++) { const md = (lo + hi) / 2; if (Hb(XC + md * a, ZC - md * fw) >= HC + md * vt) hi = md; else lo = md; } th = hi; break; } tp = tt; }
+          if (th >= 0) break; }
+        t = t2; }
+      if (th < 0) th = tD;
+      /* the pulls */
+      let kn = -1, tk = th;
+      for (let n = 0; n < KNOB.length; n++) { const kb = KNOB[n], ox = XC - kb.x, odd = ZC - kb.d, oh = HC - kb.h, A = a * a + fw * fw + vt * vt, B = ox * a - odd * fw + oh * vt, Cc = ox * ox + odd * odd + oh * oh - KR * KR, disc = B * B - A * Cc;
+        if (disc > 0) { const ts = (-B - Math.sqrt(disc)) / A; if (ts > 0 && ts < tk) { tk = ts; kn = n; } } }
+      if (kn >= 0) { knobPx++; const kb = KNOB[kn], X = XC + tk * a, D = ZC - tk * fw, h = HC + tk * vt; nrm[0] = (X - kb.x) / KR; nrm[1] = (D - kb.d) / KR; nrm[2] = (h - kb.h) / KR;
+        const vl = Math.hypot(a, fw, vt); Vv[0] = -a / vl; Vv[1] = fw / vl; Vv[2] = -vt / vl; Pp[0] = X; Pp[1] = D; Pp[2] = h;
+        const up = 0.5 + 0.5 * nrm[2]; face(mix(sc(C.brass, 0.6), C.brass2, up * up * up), nrm, Pp, Vv, 1.9, 60, col); }
+      else shadeHit(XC + th * a, ZC - th * fw, HC + th * vt, col);
+      const o = (j * 2160 + i) * 4, gr = 1 + 0.035 * (hash(i, j) - 0.5);
+      od[o] = clamp(col[0] * gr, 0, 255); od[o + 1] = clamp(col[1] * gr, 0, 255); od[o + 2] = clamp(col[2] * gr, 0, 255); od[o + 3] = 255;
+    }
+  }
+  bx.putImageData(img, 0, 0);
+  if (rustPx < 20000) throw new Error("the rust card barely shows its face: " + rustPx);
+  if (upPx < 20000) throw new Error("the pulled cards barely show their faces: " + upPx);
+  bx.scale(2, 2);
+  /* THE KEY'S WARMTH from the near left, the desk cooling toward the far right */
+  { const g = bx.createLinearGradient(0, 1350, 1080, 0);
+    g.addColorStop(0, "rgba(255,190,140,0.26)"); g.addColorStop(0.5, "rgba(255,180,150,0.06)"); g.addColorStop(1, "rgba(90,96,230,0.18)");
+    bx.save(); bx.globalCompositeOperation = "soft-light"; bx.fillStyle = g; bx.fillRect(0, 0, 1080, 1350);
+    /* the key pools on the still life */
+    const pc = proj(DRAWER[0].xf + 0.1, 0.5, 0), rg = bx.createRadialGradient(pc[0], pc[1], 60, pc[0], pc[1], 700);
+    rg.addColorStop(0, "rgba(255,222,176,0.22)"); rg.addColorStop(0.6, "rgba(255,214,170,0.07)"); rg.addColorStop(1, "rgba(255,214,170,0)");
+    bx.fillStyle = rg; bx.fillRect(0, 0, 1080, 1350); bx.restore(); }
+
+  /* the rust card's measured width in the frame (acceptance: 60 px at 432) */
+  const rcW = (X0 => { const a = proj(RC.x - CWH * RC.cp, RC.d - CWH * RC.sp, RC.hb), b2 = proj(RC.x + CWH * RC.cp, RC.d + CWH * RC.sp, RC.hb); return (b2[0] - a[0]) * 432 / 1080; })();
+  if (rcW < 60) throw new Error("the rust card is " + rcW.toFixed(0) + " px wide at 432");
+
+  /* THE PILLS, one per drawer, on the desk under its front */
+  const pills = [];
+  DRAWER.forEach((dr, i) => { const el = document.getElementById("l" + i); el.textContent = LABELS[i]; const r = el.getBoundingClientRect(), p = proj(dr.xf, dr.df + 0.004, 0);
+    el.dataset.cx = p[0]; el.dataset.cy = p[1]; pills.push({ el, r, p }); });
+  /* lay them left to right without touching: each centred under its front, pushed apart only as far as needed */
+  { let prevR = 66; pills.forEach((q, i) => { let left = clamp(q.p[0] - q.r.width / 2, prevR + 14, 1010 - q.r.width); if (i === 0) left = Math.max(80, q.p[0] - q.r.width / 2);
+      q.el.style.left = Math.round(left) + "px"; q.el.style.top = Math.round(q.p[1] + 22) + "px"; prevR = left + q.r.width; }); }
+  if (document.querySelectorAll(".lab").length !== FIG.data_sources) throw new Error("label pills vs FIG.data_sources");
+  const hookR = document.getElementById("hook").getBoundingClientRect(), dekR = document.getElementById("dek").getBoundingClientRect();
+  const typeBox = { l: Math.min(hookR.left, dekR.left), t: hookR.top, r: Math.max(hookR.right, dekR.right), b: dekR.bottom };
+  const hit = (p, q) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom;
+  const pr = pills.map(q => q.el.getBoundingClientRect());
+  [".kick", ".count", ".hook", ".dek", ".src", ".tx-site"].forEach(s => { const r = document.querySelector(s).getBoundingClientRect(); pr.forEach((p, i) => { if (hit(p, r)) throw new Error("pill " + i + " meets " + s); }); });
+  for (let i = 1; i < pr.length; i++) if (hit(pr[i - 1], pr[i])) throw new Error("pills " + (i - 1) + " and " + i + " meet");
+  if (typeBox.r > 1000 || typeBox.l < 80) throw new Error("the type leaves the safe margin");
+  console.error("FRAME03 plan " + PW + "x" + PH + " fronts " + nFronts + " pulled " + nUp + " rust " + nRust + " type " + JSON.stringify([typeBox.l, typeBox.t, typeBox.r, typeBox.b].map(Math.round)) +
+    " rust432 " + rcW.toFixed(0) + " facePx " + facePx + " planPx " + planPx + " knobPx " + knobPx + " rustPx " + rustPx + " upPx " + upPx + " pills " + JSON.stringify(pr.map(p => [Math.round(p.left), Math.round(p.top), Math.round(p.right)])));
+
+  /* ---- THE MOTION, zero at t = 0 --------------------------------------------------------------------------------- */
+  const wpt = (dr, u, v, h) => proj(dr.xf + u * dr.cp + v * dr.sp, dr.df + u * dr.sp - v * dr.cp, h);
+  const upQuads = []; KC.forEach((arr, k) => arr.forEach(c => { const dr = DRAWER[k], v0 = FT + 0.003 + c.vb, v1 = v0 + c.rise * TANL;
+    upQuads.push({ k: c.k, pts: [wpt(dr, -CWH, v0, T0), wpt(dr, CWH, v0, T0), wpt(dr, CWH, v1, T0 + c.rise), wpt(dr, -CWH, v1, T0 + c.rise)] }); }));
+  const rcPt = (u, s) => proj(RC.x + u * RC.cp + s * RC.sin * RC.sp, RC.d + u * RC.sp - s * RC.sin * RC.cp, RC.hb + s * RC.cos);
+  const rcQuad = [rcPt(-CWH, 0), rcPt(CWH, 0), rcPt(CWH, RC.SL), rcPt(-CWH, RC.SL)];
+  const knobPts = KNOB.map(k => proj(k.x, k.d, k.h + KR * 0.5));
+  const env = (t, t0, dur) => { const p = (t - t0) / dur; return p <= 0 || p >= 1 ? 0 : Math.pow(Math.sin(Math.PI * p), 2); };
+  const path = (c, pts) => { c.beginPath(); pts.forEach((p, n) => n ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
+
+  /* THE SEATS, drawn once on their own layer (the type never moves), so the Reel's frames do not pay the blur again */
+  const seats = document.createElement("canvas"); seats.width = 2160; seats.height = 2700;
+  { const sx = seats.getContext("2d"); sx.scale(2, 2);
+    CH.seat(sx, { sel: ".hook, .dek", a: 0.12, fade: 260 });
+    [".kick", ".count"].forEach(s => CH.seat(sx, { sel: s, a: 0.1, fade: 160 }));
+    [".src", ".tx-site"].forEach(s => CH.seat(sx, { sel: s, a: 0.1, fade: 160 })); }
+
+  async function develop(c, t) {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(base, 0, 0); c.scale(2, 2);
+    if (t > 0) {
+      const ramp = smooth(0, 0.5, t);
+      c.save(); c.globalCompositeOperation = "screen";
+      /* the pulled cards catch the light in turn */
+      upQuads.forEach(q => { const a = ramp * env((t + q.k * 1.05) % 3.15, 0, 1.3); if (a < 0.01) return; c.globalAlpha = 0.6 * a; c.fillStyle = "rgba(170,190,255,1)"; c.shadowColor = "rgba(170,186,255,0.9)"; c.shadowBlur = 14; path(c, q.pts); c.fill(); });
+      c.shadowBlur = 0;
+      /* a sheen crosses the rust card */
+      { const ph = (t / 2.4) % 1, x0 = rcQuad[0][0], x1 = rcQuad[1][0], xm = x0 - 60 + (x1 - x0 + 120) * ph; c.save(); path(c, rcQuad); c.clip();
+        const g = c.createLinearGradient(xm - 50, 0, xm + 50, 0); g.addColorStop(0, "rgba(255,226,200,0)"); g.addColorStop(0.5, "rgba(255,230,206,1)"); g.addColorStop(1, "rgba(255,226,200,0)");
+        c.globalAlpha = ramp * 0.55; c.fillStyle = g; c.fillRect(xm - 50, 0, 100, 1350); c.restore(); }
+      /* the brass pulls glint, out of step */
+      knobPts.forEach((p, i) => { const on = ((t / 1.1 + i * 0.5) % 1) < 0.45 ? 1 : 0.12, g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], 30);
+        g.addColorStop(0, "rgba(255,246,214,1)"); g.addColorStop(1, "rgba(255,240,200,0)"); c.globalAlpha = ramp * on * 0.95; c.fillStyle = g; c.fillRect(p[0] - 30, p[1] - 30, 60, 60); });
+      c.restore();
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(seats, 0, 0); c.scale(2, 2);
+    TXDECK.finish(c);
+  }
+  await develop(cx, 0);
+  window.txMotion = { seconds: 9.5, actors: ["pulled-cards:pulse", "brass-pulls:blink", "rust-card:pulse"], frame: async (t) => { await develop(cx, t); } };
+  return true;
+})();
+</script>
+</body>
+</html>

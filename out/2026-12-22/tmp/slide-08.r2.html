@@ -1,0 +1,277 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 8 of 9, THE STUDY. LOOK V2 people.
+     The working table from its open end: the reader stands at the head of an oak table in a late afternoon seminar room.
+     FIG.authors researchers sit two a side, FIG.institutions laptops, one before each, each place with its own chair, mug,
+     pen and paperwork, and one bound paper laid open in the near middle with the four pens pointing at it, in window light
+     from the left crossed by mullion and leaf shadows. A name pill tags each seat, no leader to a body. No accent on this
+     frame. Type high on the evenly shaded back wall. Every count is read from window.FIG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.plain.name { font-size:24px; line-height:1.2; letter-spacing:-0.3px; white-space:normal; text-align:left; padding:7px 14px 8px; border-radius:18px; font-weight:600; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:134px; width:920px; text-align:left">Four researchers at four institutions.</h1>
+<p class="dek" id="dek" data-follow="16" style="left:82px; width:920px; font-size:24px; line-height:1.34; letter-spacing:-0.25px">Esmaeil Keyvanshokooh of Texas A&amp;M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.</p>
+<div class="lab plain name" id="lab0" style="width:346px">Esmaeil Keyvanshokooh, Texas A&amp;M University</div>
+<div class="lab plain name" id="lab1" style="width:356px">Che-Yi Liao, Georgia Institute of Technology</div>
+<div class="lab plain name" id="lab2" style="width:440px">Francisco Pasquel, Emory University School of Medicine</div>
+<div class="lab plain name" id="lab3" style="width:370px">Gian-Gabriel P. Garcia, University of Washington</div>
+<script>window.FIG = {"authors": 4, "institutions": 4, "coauthors": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const PILL = { farUp: 10, nearUp: 24 };
+const FOV = 52;
+const CAM = [0.7, 2.0, 2.6];                /* standing at the table's open end, looking down its length */
+const KEY = { az: -70, el: 42 };            /* through a high window in the left wall (never in frame), steep enough to clear the near row and light the table top */
+const ROOM = { w: 7.2, d: 6.4, h: 4.8 };
+const TABLE = [0.2, -0.4], YAW = -Math.PI / 2 + 0.2, TOP = 0.741;   /* the table's +x end points at the camera */
+const WIN = { z0: -0.6, z1: 3.0, y0: 3.6, y1: 6.5 };   /* starts far enough forward that no direct sun reaches the back wall behind the type */
+const CARPET = '#84445f', WALL = 0xf4b683, OAK = 0xc8964f;
+/* each place is its own: chair, mug, pen and paperwork differ seat by seat (no blue anywhere, the accent is not on this frame) */
+const CHAIRS = [{ style: 'task', color: 0xe9dcc8 }, { style: 'mesh', color: 0x8aa27c }, { style: 'task', color: 0xd9a441 }, { style: 'exec', color: 0x9a5a78 }];
+/* seats in the table's own frame: the two on -z face +z, the two on +z face -z */
+const SEATS = [
+  { x: -0.52, z: -1.0, ry: 0,       seed: 204, build: 'male',   shirt: 0x3f6b4f, trousers: 0x3f3a52, height: 1.80 },
+  { x:  0.52, z: -1.0, ry: 0,       seed: 317, build: 'male',   shirt: 0x6a4384, trousers: 0x4a4038, height: 1.74 },
+  { x:  0.52, z:  1.0, ry: Math.PI, seed: 431, build: 'male',   shirt: 0x5a3a2c, trousers: 0x39435a, height: 1.77 },
+  { x: -0.52, z:  1.0, ry: Math.PI, seed: 568, build: 'male',   shirt: 0x2f7f7a, trousers: 0x4a4660, height: 1.83 }
+];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  ['authors', 'institutions', 'coauthors'].forEach((k) => { if (!Number.isInteger(FIG[k])) throw new Error('FIG.' + k + ' is not a count'); });
+  if (FIG.coauthors !== FIG.authors - 1) throw new Error('FIG.coauthors is not FIG.authors less the developer');
+  if (FIG.authors > SEATS.length) throw new Error('the table seats ' + SEATS.length + ', FIG.authors is ' + FIG.authors);
+  const labs = Array.prototype.slice.call(document.querySelectorAll('.lab.name'));
+  if (labs.length !== FIG.authors) throw new Error(labs.length + ' name labels for FIG.authors ' + FIG.authors);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The study", counter: "08 / 09", src: "c123 c136 c118 c119 c120 c121 c122 c116", fit: { min: 58, max: 76, maxLines: 2 } });
+
+  CH.KEY_SCALE = 1.3;
+  /* the claim ids take two rows, clear of the site line */
+  { const src = document.querySelector('.src'); if (src) { src.style.whiteSpace = 'normal'; src.style.width = '400px'; } }
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 90, fog: 0.0015 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [TABLE[0], TOP, TABLE[1]] });
+
+  const room = TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: WALL, trim: 0x6a4673, window: null, light: 0.72 });
+  TXT.deckRig(R, CH.rigSpec(W, 18, 4096), Object.assign(CH.rigOpts([0, 1, 0], { distance: 30, shadowFar: 80, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  /* the plum fill: the sky side violet, the bounce off the carpet rose, so no shadow goes grey or black */
+  R.scene.add(new THREE.HemisphereLight(0xd3bdea, 0xf0b090, 0.6));
+
+  /* ---- THE CARPET: plum loop pile with a fleck, wall to wall and on past the room's open side ---- */
+  const carpetTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = CARPET; g.fillRect(0, 0, w, h);
+    const r = CH.rng(808);
+    for (let i = 0; i < 26000; i++) { const k = r(); g.fillStyle = k < 0.5 ? 'rgba(60,28,78,' + (0.10 + r() * 0.16) + ')' : (k < 0.85 ? 'rgba(214,150,170,' + (0.10 + r() * 0.14) + ')' : 'rgba(240,170,150,' + (0.08 + r() * 0.1) + ')');
+      g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+  }, [60, 60]);
+  const carpetM = new THREE.MeshStandardMaterial({ map: carpetTex, roughness: 0.96, metalness: 0, name: 'carpet-wool' });
+  carpetM.userData.txSurface = 'fabric';
+  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), carpetM);
+  carpet.rotation.x = -Math.PI / 2; carpet.position.set(0, 0.006, 0); carpet.receiveShadow = true; carpet.userData.txGround = true; carpet.userData.txBevel = false; carpet.name = 'carpet';
+  R.scene.add(carpet);
+
+  /* ---- THE WINDOW: a glazed band in the left wall, and outside it the wall the sun has to pass, so the key reaches the
+     room only through the opening and the mullions and a branch throw their shadows across the table ---- */
+  const XW = -ROOM.w / 2;
+  const alu = K.mat('rm8-window-alu', { color: 0xf3ece4, metalness: 0.35, roughness: 0.45 }, true);
+  const paneM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffe9c8).multiplyScalar(2.1) }); paneM.userData.txSurface = false;
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(WIN.z1 - WIN.z0, WIN.y1 - WIN.y0), paneM);
+  pane.rotation.y = Math.PI / 2; pane.position.set(XW + 0.105, (WIN.y0 + WIN.y1) / 2, (WIN.z0 + WIN.z1) / 2); pane.userData.txBevel = false; R.scene.add(pane);
+  const MULL = [0.2, 2.6], TRANSOM = 6.0;
+  const winG = new THREE.Group();
+  K.box(0.07, 0.08, WIN.z1 - WIN.z0 + 0.16, alu, XW + 0.13, WIN.y1, (WIN.z0 + WIN.z1) / 2, 0.012, winG);
+  K.box(0.16, 0.05, WIN.z1 - WIN.z0 + 0.2, alu, XW + 0.16, WIN.y0 - 0.05, (WIN.z0 + WIN.z1) / 2, 0.012, winG);
+  K.box(0.06, 0.05, WIN.z1 - WIN.z0, alu, XW + 0.13, TRANSOM, (WIN.z0 + WIN.z1) / 2, 0.01, winG);
+  [WIN.z0 - 0.04, WIN.z1 + 0.04].concat(MULL).forEach((z) => K.box(0.07, WIN.y1 - WIN.y0, 0.08, alu, XW + 0.13, WIN.y0, z, 0.012, winG));
+  winG.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = true; } });
+  R.scene.add(winG);
+  const hideM = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); hideM.userData.txSurface = false;
+  const XB = XW - 0.3, outside = new THREE.Group();
+  const block = (y0, y1, z0, z1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, y1 - y0, z1 - z0), hideM); m.position.set(XB, (y0 + y1) / 2, (z0 + z1) / 2); m.castShadow = true; m.userData.txBevel = false; outside.add(m); };
+  block(-0.5, WIN.y0, -14, 20); block(WIN.y1, 12, -14, 20); block(WIN.y0, WIN.y1, -14, WIN.z0); block(WIN.y0, WIN.y1, WIN.z1, 20);
+  MULL.forEach((z) => block(WIN.y0, WIN.y1, z - 0.045, z + 0.045)); block(TRANSOM, TRANSOM + 0.06, WIN.z0, WIN.z1);
+  /* the branch outside the window's far upper corner: only its shadow enters the room */
+  const branch = new THREE.Group(), leafGeo = new THREE.SphereGeometry(1, 8, 6), br = CH.rng(4107);
+  for (let i = 0; i < 70; i++) {
+    const lf = new THREE.Mesh(leafGeo, hideM); const s = 0.07 + br() * 0.08;
+    lf.scale.set(s * 0.25, s * (0.5 + br() * 0.4), s * (1.2 + br() * 0.8)); lf.rotation.set(br() * 3, br() * 3, br() * 3);
+    const u = br(), v = br(); lf.position.set((br() - 0.5) * 0.5, -u * 1.5 + (br() - 0.5) * 0.3, -v * 2.4 * (1 - u * 0.5) + (br() - 0.5) * 0.3);
+    lf.castShadow = true; lf.userData.txBevel = false; branch.add(lf);
+  }
+  [[0, 0, 0, 0, -0.9, -1.6], [0, -0.3, -0.5, 0, -1.3, -0.9], [0, -0.1, -0.2, 0, -0.5, -2.3]].forEach((b) => { const m = K.bar([b[0], b[1], b[2]], [b[3], b[4], b[5]], 0.018, hideM, 6, branch); m.castShadow = true; m.userData.txBevel = false; });
+  branch.position.set(XB - 0.5, WIN.y1 + 0.1, WIN.z1 - 0.2); branch.name = 'branch-outside';
+  outside.add(branch);
+  /* a spray of leaves outside the window's middle panes: their shadows dapple the table top */
+  const spray = new THREE.Group(), sr = CH.rng(5521), flutter = [];
+  for (let i = 0; i < 64; i++) {
+    const lf = new THREE.Mesh(leafGeo, hideM), L = 0.11 + sr() * 0.08;
+    lf.scale.set(0.006, L * 0.55, L); lf.position.set((sr() - 0.5) * 0.4, 4.4 + sr() * 1.5, 0.2 + sr() * 2.2);
+    lf.rotation.set((sr() - 0.5) * 1.2, (sr() - 0.5) * 1.0, (sr() - 0.5) * 0.6);
+    lf.castShadow = true; lf.userData.txBevel = false; spray.add(lf);
+    flutter.push({ m: lf, ry: lf.rotation.y, rx: lf.rotation.x, w: 6 + sr() * 6, ph: sr() * 6.28, a: 0.7 + sr() * 0.5 });
+  }
+  spray.position.set(XB - 0.5, 0, 0); spray.name = 'leaf-spray-outside'; outside.add(spray);
+  R.scene.add(outside);
+
+  /* ---- THE TABLE, and everything counted on it ---- */
+  const G = new THREE.Group(); G.position.set(TABLE[0], 0, TABLE[1]); G.rotation.y = YAW; G.name = 'working-table';
+  const table = K.make('conference_table', { seed: 8, seats: 4, shape: 'rect', wood: OAK, chairs: false }); G.add(table);
+  const people = [], laptops = [], screens = [], chairs = [], places = [], far = (s) => s.x < 0;   /* the two at the table's far end */
+  /* every sitter is turned a little toward the paper: the near two show the camera their shoulders, not their faces */
+  const TURN = [0.12, -0.5, 0.26, -0.12];
+  const turned = (i, dx, dz) => { const c = Math.cos(TURN[i]), n = Math.sin(TURN[i]); return [dx * c + dz * n, -dx * n + dz * c]; };
+  const PAPER = [0.86, 0];                 /* the one paper, in the near middle of the oak */
+  const pm = (n, c, r) => K.mat('rm8-' + n, { color: c, roughness: r == null ? 0.7 : r }, true);
+  const sheet = pm('paper-sheet', 0xf6efe2, 0.85), steel = K.mat('rm8-pen-steel', { color: 0xd9d4cc, metalness: 0.8, roughness: 0.3 }, true);
+  const penCols = [0x2f6b52, 0xb8443a, 0x3a3340, 0xd9a441];
+  /* a place's own paperwork, outboard of the laptop, and its pen laid toward the paper */
+  function placeKit(i, s, face) {
+    const g = new THREE.Group();
+    if (i === 0) {          /* a manila folder with the sheets showing */
+      const man = pm('manila-card', 0xe3b56c, 0.8);
+      K.box(0.235, 0.004, 0.31, man, 0, 0, 0, 0.002, g); K.box(0.215, 0.007, 0.285, sheet, 0.012, 0.004, 0.004, 0.002, g);
+      const flap = K.box(0.235, 0.004, 0.31, man, -0.05, 0.011, 0, 0.002, g); flap.rotation.y = 0.22;
+    } else if (i === 1) {   /* a spiral notebook */
+      K.box(0.18, 0.012, 0.25, sheet, 0, 0, 0, 0.003, g); K.box(0.184, 0.004, 0.254, pm('notebook-cover-card', 0x8a4a6a, 0.6), 0, 0.012, 0, 0.002, g);
+      for (let k = 0; k < 14; k++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.009, 0.0016, 6, 14), steel); t.position.set(-0.09, 0.009, -0.11 + k * 0.017); g.add(t); }
+    } else if (i === 2) {   /* a yellow legal pad */
+      K.box(0.215, 0.012, 0.3, pm('legal-pad-paper', 0xf2d56b, 0.85), 0, 0, 0, 0.003, g); K.box(0.215, 0.014, 0.034, pm('legal-pad-binding-card', 0x7a4a3a, 0.7), 0, 0, -0.133, 0.003, g);
+    } else {                /* two books */
+      const book = (w, h, d, col, x, y, ry) => { const b = new THREE.Group();
+        K.box(w - 0.008, h - 0.006, d - 0.008, sheet, 0.002, 0.003, 0, 0.001, b); K.box(w, 0.003, d, pm('book-cloth-' + col.toString(16), col, 0.75), 0, 0, 0, 0.0015, b);
+        K.box(w, 0.003, d, pm('book-cloth-' + col.toString(16), col, 0.75), 0, h - 0.003, 0, 0.0015, b); K.box(0.004, h, d, pm('book-cloth-' + col.toString(16), col, 0.75), -w / 2 + 0.002, 0, 0, 0.0015, b);
+        b.position.set(x, y, 0); b.rotation.y = ry; g.add(b); };
+      book(0.18, 0.032, 0.245, 0x4f7d5c, 0, 0, 0); book(0.155, 0.024, 0.215, 0xc98a3a, 0.006, 0.032, 0.18);
+    }
+    g.position.set(s.x + Math.sign(s.x) * (far(s) ? 0.36 : 0.42), TOP, s.z + face * 0.56); g.rotation.y = s.ry + [0.12, -0.2, 0.16, -0.1][i]; G.add(g);
+    /* the pen, between this seat and the paper, its point toward the paper */
+    const at = far(s) ? [PAPER[0] - 0.34, s.z + face * 0.74] : [PAPER[0] - 0.2, s.z + face * 0.7];
+    let dx = PAPER[0] - at[0], dz = PAPER[1] - at[1]; const n = Math.hypot(dx, dz); dx /= n; dz /= n;
+    const pen = new THREE.Group(), lac = K.mat('rm8-pen-lacquer-' + i, { color: penCols[i], roughness: 0.3, clearcoat: 0.7 }, true);
+    K.bar([-0.07, 0.0062, 0], [0.04, 0.0062, 0], 0.006, lac, 12, pen); K.bar([0.04, 0.0062, 0], [0.058, 0.0062, 0], 0.0045, steel, 10, pen); K.bar([0.058, 0.0062, 0], [0.07, 0.0062, 0], 0.0018, steel, 8, pen);
+    K.bar([-0.074, 0.0062, 0], [-0.07, 0.0062, 0], 0.0064, steel, 12, pen); K.box(0.04, 0.002, 0.003, steel, -0.045, 0.012, 0, 0.0008, pen);
+    pen.position.set(at[0], TOP, at[1]); pen.rotation.y = Math.atan2(-dz, dx) + [0.1, -0.14, 0.12, -0.08][i]; G.add(pen);
+    return { kit: g, pen };
+  }
+  const mugCols = [0xf4ead8, 0xe58f6a, 0x7fb3a4, 0xf0c26a];
+  SEATS.slice(0, FIG.authors).forEach((s, i) => {
+    const face = s.ry === 0 ? 1 : -1;      /* +1 looks toward +z */
+    const chair = K.make('office_chair', { seed: 40 + i, style: CHAIRS[i].style, color: CHAIRS[i].color });
+    chair.position.set(s.x, 0, s.z); chair.rotation.y = s.ry + TURN[i]; G.add(chair); chairs.push(chair);
+    const p = K.make('person', { seed: s.seed, role: 'official', pose: 'sit_read', build: s.build, hat: 'none', shirt: s.shirt, trousers: s.trousers, height: s.height, detail: 'full', headPitch: 0.62 });
+    { const v = turned(i, 0, face * 0.25); p.position.set(s.x + v[0], 0, s.z + v[1]); } p.rotation.y = s.ry + TURN[i]; G.add(p); people.push(p);
+    const lap = K.make('laptop', { seed: 70 + i, open: 105, screen: 'chart' });
+    { const v = turned(i, [0.03, -0.02, 0.02, -0.03][i], face * 0.6); lap.position.set(s.x + v[0], TOP, s.z + v[1]); } lap.rotation.y = s.ry + Math.PI + TURN[i]; G.add(lap); laptops.push(lap);
+    lap.traverse((m) => { if (m.isMesh && m.material && m.material.emissiveMap) screens.push(m); });
+    const cer = K.mat('rm8-mug-ceramic-' + mugCols[i].toString(16), { color: mugCols[i], roughness: 0.32, clearcoat: 0.6 }, true);
+    const mug = new THREE.Group(), body = TXT.lathe([[0, 0], [0.034, 0], [0.039, 0.005], [0.039, 0.088], [0.036, 0.092], [0.033, 0.088], [0.033, 0.01], [0, 0.01]], cer, { segments: 32 });
+    const ear = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 8, 20, Math.PI), cer); ear.rotation.z = -Math.PI / 2; ear.position.set(0.039, 0.047, 0);
+    const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.033, 24), K.mat('rm8-coffee', { color: 0x4a2a1c, roughness: 0.25 })); coffee.rotation.x = -Math.PI / 2; coffee.position.y = 0.078;
+    mug.add(body, ear, coffee); mug.position.set(far(s) ? s.x + 0.3 : s.x + 0.1, TOP, s.z + face * (far(s) ? 0.5 : 0.42)); mug.rotation.y = i * 1.3; G.add(mug);
+    places.push(placeKit(i, s, face));
+  });
+  if (people.length !== FIG.authors) throw new Error('seated ' + people.length + ' researchers for FIG.authors ' + FIG.authors);
+  if (laptops.length !== FIG.institutions) throw new Error('set ' + laptops.length + ' laptops for FIG.institutions ' + FIG.institutions);
+  if (chairs.length !== FIG.authors) throw new Error('chairs and authors disagree');
+  if (places.length !== FIG.institutions) throw new Error('laid ' + places.length + ' places for FIG.institutions ' + FIG.institutions);
+  /* the one paper, laid open in the near middle, every pen pointing at it */
+  const paper = K.make('bound_transcript', { seed: 3, leaves: 0.012, open: 1, curl: 0.6, back: 0x5a3a6a });
+  paper.position.set(PAPER[0], TOP + 0.006, PAPER[1]); paper.rotation.y = -Math.PI / 2 + 0.08; paper.name = 'the-paper'; G.add(paper);
+  const papers = [paper];
+  if (papers.length !== 1) throw new Error('one paper');
+  G.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  TXT.add(R, G); TXT.contact(R, G);
+
+  /* aim: the table fills the lower half and runs toward the bottom edge, the shaded back wall above is the type's */
+  CH.aim(THREE, R, TXT, CAM, [TABLE[0], TOP, TABLE[1]], 540, 875, FOV);
+
+  TXT.weather(R, { grime: 0.03, height: 0.1, mottle: 0.02, skip: [room, carpet, outside, pane].concat(places.map((q) => q.kit), places.map((q) => q.pen), [paper]) });
+
+  /* ---- THE NAMES: one pill tags each seat, the far two on the wall over their places, the near two on their chairs.
+     No leader runs to a body: the names belong to the places at the table, the figures are stand-ins ---- */
+  G.updateMatrixWorld(true);
+  const world = (x, y, z) => { const v = new THREE.Vector3(x, y, z).applyMatrix4(G.matrixWorld); return [v.x, v.y, v.z]; };
+  const LABEL_AT = [0, 1, 3, 2];           /* which label tags which seat: the longest name takes the widest quiet */
+  if (LABEL_AT.slice().sort().join() !== labs.map((e, i) => i).join()) throw new Error('every label tags exactly one seat');
+  const srcTop = document.querySelector('.src').getBoundingClientRect().top;
+  const pinned = SEATS.slice(0, FIG.authors).map((s, i) => {
+    const el = labs[LABEL_AT[i]], isFar = s.x < 0, face = s.ry === 0 ? 1 : -1;
+    el.style.background = TXLOOK.rgba(CH.P.low, 0.9);
+    const bb = el.getBoundingClientRect(), w = bb.width, h = bb.height;
+    const head = CH.project(THREE, R, world(s.x, 1.42, s.z + face * 0.25)), back = CH.project(THREE, R, world(s.x, 0.5, s.z - face * 0.05));
+    let x, y;
+    if (isFar) { x = head[0] - w / 2; y = head[1] - h - PILL.farUp; }
+    else { x = back[0] < CH.W / 2 ? 80 : CH.W - 80 - w; y = srcTop - h - PILL.nearUp; }
+    x = Math.max(80, Math.min(CH.W - 80 - w, x));
+    return { x, y, w, h, el };
+  });
+  pinned.forEach((q) => { q.el.style.left = Math.round(q.x) + 'px'; q.el.style.top = Math.round(q.y) + 'px'; });
+  { const dk = document.getElementById('dek').getBoundingClientRect(); pinned.forEach((q, i) => { if (q.y < dk.bottom + 14) throw new Error('name pill ' + i + ' rides into the dek'); }); }
+  if (pinned.length !== FIG.authors) throw new Error('pinned ' + pinned.length + ' names for FIG.authors ' + FIG.authors);
+  for (let a = 0; a < pinned.length; a++) for (let b = a + 1; b < pinned.length; b++) {
+    const p = pinned[a], q = pinned[b];
+    if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h) throw new Error('name pills ' + a + ' and ' + b + ' overlap');
+  }
+  /* the table and its people own at least half the frame's width */
+  const rect = CH.rectOf(THREE, R, G, 0);
+  if (rect[2] / CH.W < 0.5) throw new Error('the table spans ' + (rect[2] / CH.W).toFixed(2) + ' of the frame width');
+  console.log('table rect', rect.map(Math.round).join(','), 'screens', screens.length);
+
+  /* ---- THE ACTING: the screens work, the branch outside moves the light ---- */
+  screens.forEach((m, i) => { m.material = m.material.clone(); m.name = 'laptop-screen-' + i;
+    TXT.act(R, m, 'fn', { name: 'laptop-screen-' + i, fn: (t, obj) => { const p = 1.1 + i * 0.37, k = (t % p) / p; obj.material.emissiveIntensity = t === 0 ? 0.95 : (k < 0.14 ? 0.3 : 0.8 + 0.3 * Math.sin(t * (2.1 + i))); } }); });
+  TXT.act(R, branch, 'fn', { name: 'branch-in-the-wind', fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x + 0.07 * Math.sin(t * 1.7) + 0.03 * Math.sin(t * 4.3); obj.rotation.y = rest.rotation.y + 0.05 * Math.sin(t * 1.1); obj.position.z = rest.position.z + 0.12 * Math.sin(t * 0.9); } });
+
+  /* the Reel's frames are 1080 px wide, so after the still (t = 0, the full 2x store) the GL frame is drawn at 1x */
+  let ratio = 2;
+  TXT.act(R, spray, 'fn', { name: 'leaves-fluttering', fn: (t) => {
+    const want = t > 0 ? 1 : 2; if (want !== ratio) { R.renderer.setPixelRatio(want); ratio = want; }
+    flutter.forEach((f) => { f.m.rotation.y = f.ry + f.a * (Math.sin(f.w * t + f.ph) - Math.sin(f.ph)); f.m.rotation.x = f.rx + 0.4 * (Math.sin(f.w * 0.7 * t + f.ph * 1.3) - Math.sin(f.ph * 1.3)); });
+  } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the seats and the foot wash never move, so they are drawn once on their own layer and laid over every frame
+     (source over, the same result as drawing them on the frame, at a fraction of the cost per frame of the Reel) */
+  const seats = document.createElement('canvas'); seats.width = CH.W * 2; seats.height = CH.H * 2;
+  { const sx = seats.getContext('2d'); sx.scale(2, 2);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: 0.52, fade: 90 }); });
+    CH.seat(sx, { sel: '.hook, .dek', a: 0.36, fade: 200 });
+    CH.seat(sx, { sel: '.dek', a: 0.26, fade: 90 });
+    TXLOOK.footWash(sx, { tone: CH.TONE, a: 0.3, height: 170 }); }
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.drawImage(seats, 0, 0);
+    cx.scale(2, 2);
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

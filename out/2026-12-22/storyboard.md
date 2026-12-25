@@ -52,48 +52,48 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE, EDGE_TEASE
 ## CRAFT PLAN
 | slide | shot | largest object, and how it is modelled |
 |---|---|---|
-| 01 | MEDIUM, seated eye level in a lit exam room | the patient, kit person at full detail in a rust shirt, apricot window key with a plum shadow side, contact shadows under him and the table |
-| 02 | WIDE, low on a studio sweep | the four men, kit person at full detail, one soft key from the right, each with a contact shadow and overlapping the next |
+| 01 | WIDE, from the corridor through a glass wall | the patient, kit person in a rust shirt seated on the exam table in a sun pool, plum corridor shade on the near side of the glass, contact shadows under him, the table and the empty chair |
+| 02 | WIDE, parallel camera down a corridor wall | the four men, kit person from behind on terrazzo, one low key throwing four matching cast shadows up the plaster, contact shadows under every shoe |
 | 03 | AERIAL, plan of a floor | the carpet, a loop pile relief with shoe prints pressed into it, raking light holding a shadow in every print, brass sills proud of the pile |
-| 04 | WIDE, parallel cutaway | the corridor, cream terrazzo and painted plaster with the front wall removed, lit by a window key through the cut with contact shadows under every figure, the doorway with lever handle, hinges and brass sill |
+| 04 | WIDE, orthographic over a studio floor | the surveyor's tape, a steel blade drawn from its case across five equal bays with brass marks, a doorway and clamp closing the first bay, an apricot light pool with contact shadows under the case, the door and every figure |
 | 05 | AERIAL, parallel axonometric over a forecourt | the hundred people, kit person each with a head, shoulders and a long violet cast shadow, sunlit concrete against a plum canopy shade |
 | 06 | CLOSE, among the people in shade | the three near figures, kit person at full detail from the waist up, saturated plum shade with apricot rim light from the doorway |
-| 07 | WIDE, high on an empty sweep | the slim patient, kit person at full detail in an apricot shirt, key from the left throwing her long shadow across the bare floor |
-| 08 | MEDIUM, seated at the table's open end | the conference table, kit oak with four task chairs and four seated people, window key with a plum fill and contact shadows |
-| 09 | CLOSE, beside the cart in a corridor | the workstation cart, kit model with a lit screen, cropped large, warm spill from three door vision panels on its edges |
+| 07 | CLOSE, parallel camera on a plaster wall | the two shirts, cloth models of one cut hung on neighbouring oak pegs, raking key with soft cast shadows on the plaster, a plum dado below and bare turned pegs along the rail |
+| 08 | MEDIUM, raking down a table top | the oak table, kit oak with grain under a window light pool, one open bound paper, four pens on four manila folders and four mugs, each with a contact shadow |
+| 09 | MEDIUM, raking along a corridor wall from lever height | the four oak doors, panelled timber leaves in their frames with levers, lock plates and kick plates, cropped by the top edge, a warm slit of light under the nearest, the lit cart whole at the far end with a contact shadow |
 Showstopper frame: 05, one hundred people either side of one doorway, sun against plum shade
 Tonal arc: warm and quiet on 01, opens on 02 to 04, lifts to the brightest on 05, drops into plum shade on 06 and 07, settles in a lit corridor on 09
 
 ## SLIDE DOSSIERS
 
-Bespoke: each artist composes its own picture and places its type. The type strings below are the directors' working lines until the copy chamber fixes them.
+Bespoke: each artist composes its own picture and places its type. The type strings below are the copy of record from copy.json, and the subjects are the frames as built after the critic rounds.
 
 ```yaml
 slide: 1
 layout: FULL_BLEED
 primary_image:
-  subject: "The patient, a heavy set man in a rust shirt, seated on the edge of an exam table with a glazed corridor behind him and one bluebonnet figure passing"
+  subject: "Through a full height glass wall, the patient in a rust shirt sits alone on the exam table in a sun pool with his back three quarters to the corridor, the doctor's chair empty, while one bluebonnet role model walks out past the right edge"
   rect:
   - 0
   - 0
   - 1080
   - 1242
   bleeds:
+  - top
   - left
   - right
-  - bottom
 accent: '#4E5FA8'
-claims: [c99, c100]
+claims: [c99, c100, c102]
 type:
-  kicker: "Cover"
-  hook: "Who like him already got there?"
-  dek: "A patient in his early 50s with elevated blood pressure and cholesterol is at high risk of a heart attack or stroke. The cover asks who like him already reached a safer number and holds the answer for later slides."
+  kicker: "Texas A&M research"
+  hook: "High risk. Who else is like him?"
+  dek: "Texas A&M's example patient is in his early 50s. Elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke. A research tool looks for patients like him."
 job: "Feel: The quiet after a doctor says the words high risk. One ordinary man, close enough to be someone the reader knows. Know: A patient in his early 50s with elevated blood pressure and cholesterol is at high risk of a heart attack or stroke. The cover asks who like him already reached a safer number and holds the answer for later slides."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   bands: Top third, the patient's head and shoulders against the glazed corridor with the bluebonnet figure passing at right. Middle third, his torso and hands on his knees on the exam table. Bottom third, his shoes on the pull out step and the table's laminate base lit apricot by the window with a plum contact shadow on the floor, the hook and dek seated low right over the shaded cabinet front.
-  focal: "The patient, a heavy set man in a rust shirt, seated on the edge of an exam table with a glazed corridor behind him and one bluebonnet figure passing"
+  focal: "Through a full height glass wall, the patient in a rust shirt sits alone on the exam table in a sun pool with his back three quarters to the corridor, the doctor's chair empty, while one bluebonnet role model walks out past the right edge"
 art:
   technique: txthree
   why_this_technique: "Bodies at human scale carry the likeness and the count, which needs a camera, a ground and cast shadows."
@@ -101,9 +101,9 @@ art:
   value_structure: LOOK V2 people tone, shadows lean plum and violet, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- "the subject is present and modelled with material and contact at 432 px: The patient, a heavy set man in a rust shirt, seated on the edge of an exam table with a glazed corridor behind him and one bluebonnet figure passing"
+- "the subject is present and modelled with material and contact at 432 px: Through a full height glass wall, the patient in a rust shirt sits alone on the exam table in a sun pool with his back three quarters to the corridor, the doctor's chair empty, while one bluebonnet role model walks out past the right edge"
 - the type is seated with CH.seat where the picture left quiet, never on a plate
-- the seated patient stands at least 240 px tall at 432px
+- the patient stands at least 180 px tall at 432px
 - no legible text, logo or brand mark is drawn in the art
 depth:
   camera: medium
@@ -119,27 +119,28 @@ depth:
 slide: 2
 layout: FIGURE_SCALE
 primary_image:
-  subject: "Four men of one height, build and stance on a studio sweep, the patient in rust and three role models in bluebonnet, heads on one level line"
+  subject: "Four men of one height seen from behind in a corridor, the patient in rust and three role models in bluebonnet, throwing the same shadow on the plaster four times"
   rect:
   - 0
   - 0
   - 1080
   - 1242
   bleeds:
-  - bottom
+  - top
   - left
+  - right
 accent: '#4E5FA8'
 claims: [c102, c103, c104, c112]
 type:
   kicker: "The role models"
-  hook: "Men like him, with a lower predicted risk"
-  dek: "The tool, DreAMS, looks for clinical role models. These are patients who share a similar medical history, health characteristics and lifestyle with the high risk patient and have a lower predicted risk."
+  hook: "Patients like him with lower predicted risk"
+  dek: "DreAMS looks for clinical role models. They share a similar medical history and lifestyle with a high risk patient. Their predicted risk is lower. Physicians can set how many appear. The men in blue are drawn to illustrate."
 job: "Feel: Recognition. The reader looks down a line of men and sees the same man three more times before reading anything. Know: The tool, DreAMS, looks for clinical role models. These are patients who share a similar medical history, health characteristics and lifestyle with the high risk patient and have a lower predicted risk."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   bands: Top third, the hook and dek on the sweep's upper wall above the heads. Middle third, four heads on one level line and four pairs of shoulders. Bottom third, four pairs of legs and shoes lit from the right, each casting a soft plum shadow that overlaps the next man's across the apricot sweep.
-  focal: "Four men of one height, build and stance on a studio sweep, the patient in rust and three role models in bluebonnet, heads on one level line"
+  focal: "Four men of one height seen from behind in a corridor, the patient in rust and three role models in bluebonnet, throwing the same shadow on the plaster four times"
 art:
   technique: txthree
   why_this_technique: "Bodies at human scale carry the likeness and the count, which needs a camera, a ground and cast shadows."
@@ -147,9 +148,9 @@ art:
   value_structure: LOOK V2 people tone, shadows lean plum and violet, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- "the subject is present and modelled with material and contact at 432 px: Four men of one height, build and stance on a studio sweep, the patient in rust and three role models in bluebonnet, heads on one level line"
+- "the subject is present and modelled with material and contact at 432 px: Four men of one height seen from behind in a corridor, the patient in rust and three role models in bluebonnet, throwing the same shadow on the plaster four times"
 - the type is seated with CH.seat where the picture left quiet, never on a plate
-- the four men own at least half of the frame height
+- the four men each stand at least 150 px tall at 432px
 - no legible text, logo or brand mark is drawn in the art
 depth:
   camera: wide
@@ -168,19 +169,18 @@ primary_image:
   subject: "A clinic carpet in plan as a material relief, shoe print trails fanning from two brass door sills, the few kept trails stitched in bluebonnet thread to one pair of rust shoe soles"
   rect:
   - 0
-  - 0
+  - 230
   - 1080
-  - 1242
+  - 1012
   bleeds:
-  - top
+  - left
   - right
-  - bottom
 accent: '#4E5FA8'
-claims: [c105, c110, c101, c131]
+claims: [c105, c110]
 type:
   kicker: "The search"
-  hook: "It searches the people already on record"
-  dek: "DreAMS combines machine learning and mathematical optimization to search existing patient data. The proof of concept drew on two sources, a clinical trial and a national health survey."
+  hook: "It searches existing patient data."
+  dek: "DreAMS combines machine learning and mathematical optimization. The proof of concept case study used data from two sources, a clinical trial and a national health survey. Each door sill stands for one source."
 job: "Feel: A crowd reduced to its traces. Thousands of ordinary walks, and a few that go the way his would. Know: DreAMS combines machine learning and mathematical optimization to search existing patient data. The proof of concept drew on two sources, a clinical trial and a national health survey."
 numerals: []
 composition:
@@ -214,29 +214,29 @@ data_in_art:
 
 ```yaml
 slide: 4
-layout: SPLIT_HORIZON
+layout: OBJECT_AND_CAPTION
 primary_image:
-  subject: "A cutaway corridor whose floor is the scale, one doorway standing a fifth of the way along, three role models in the room past it and the patient in the long run before it"
+  subject: "A surveyor's tape drawn across a studio floor in five equal bays, one doorway and a brass clamp on the end of the first bay, three bluebonnet role models at the hook end and the patient beyond the blade, cut by the right edge"
   rect:
   - 0
-  - 0
+  - 250
   - 1080
-  - 1242
+  - 780
   bleeds:
-  - right
   - left
+  - right
 accent: '#4E5FA8'
-claims: [c89, c103, c106]
+claims: [c89, c103, c106, c110]
 type:
   kicker: "The line"
-  hook: "The line is a predicted risk under 20%"
-  dek: "The target in the case study is a predicted risk of a cardiovascular event under 20%. The tool weighs how far a patient's measurements would have to move and whether a treatment would be unsuitable for him."
+  hook: "The line is predicted risk under 20%."
+  dek: "The case study's mark is a predicted risk of a cardiovascular event of less than 20%. The doorway stands at that mark on the floor. In choosing role models the tool weighs whether certain treatments would be unsuitable for the patient."
 job: "Feel: A distance a person could walk. The men like him are in a room he can see into. Know: The target in the case study is a predicted risk of a cardiovascular event under 20%. The tool weighs how far a patient's measurements would have to move and whether a treatment would be unsuitable for him."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   bands: Top third, the corridor's back wall and the doorway head. Middle third, the three role models in the short room and the patient in the long run. Bottom third, the lit edge of the terrazzo floor slab with its plum shadow falling below it, and the hook and dek seated under that edge on the tone's wash.
-  focal: "A cutaway corridor whose floor is the scale, one doorway standing a fifth of the way along, three role models in the room past it and the patient in the long run before it"
+  focal: "A surveyor's tape drawn across a studio floor in five equal bays, one doorway and a brass clamp on the end of the first bay, three bluebonnet role models at the hook end and the patient beyond the blade, cut by the right edge"
 art:
   technique: txthree
   why_this_technique: "Bodies at human scale carry the likeness and the count, which needs a camera, a ground and cast shadows."
@@ -244,9 +244,9 @@ art:
   value_structure: LOOK V2 people tone, shadows lean plum and violet, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- "the subject is present and modelled with material and contact at 432 px: A cutaway corridor whose floor is the scale, one doorway standing a fifth of the way along, three role models in the room past it and the patient in the long run before it"
+- "the subject is present and modelled with material and contact at 432 px: A surveyor's tape drawn across a studio floor in five equal bays, one doorway and a brass clamp on the end of the first bay, three bluebonnet role models at the hook end and the patient beyond the blade, cut by the right edge"
 - the type is seated with CH.seat where the picture left quiet, never on a plate
-- the corridor cutaway owns at least half of the frame width and each figure stands at least 60 px tall at 432px
+- the surveyor's tape runs at least half of the frame width at 432px
 - no legible text, logo or brand mark is drawn in the art
 - "the count or length the art draws is read from window.FIG.risk_ceiling_pct in the slide code, with a check that throws on a mismatch"
 depth:
@@ -264,7 +264,7 @@ data_in_art:
 
 ```yaml
 slide: 5
-layout: GRID
+layout: SPLIT_HORIZON
 primary_image:
   subject: "One hundred people on a clinic forecourt from above, the larger group loose in the sun past one doorway and the smaller group in plum canopy shade before it"
   rect:
@@ -273,16 +273,15 @@ primary_image:
   - 1080
   - 1242
   bleeds:
+  - top
   - left
   - right
-  - top
-  - bottom
 accent: none
-claims: [c89, c110, c111, c129]
+claims: [c89, c110, c127, c129]
 type:
   kicker: "The result"
-  hook: "More than 60 in every hundred cross it"
-  dek: "In the proof of concept, meeting the targets the tool found could bring predicted risk under 20% for more than 60% of high risk patients. The university puts that at least 20% ahead of alternative approaches."
+  hook: "More than 60 in every hundred could cross."
+  dek: "In the proof of concept case study, meeting the treatment goals the tool identifies could bring predicted risk to less than 20% for more than 60% of high risk patients. Each figure stands for one patient in every hundred."
 job: "Feel: Most of them made it into the sun. Not all. Know: In the proof of concept, meeting the targets the tool found could bring predicted risk under 20% for more than 60% of high risk patients. The university puts that at least 20% ahead of alternative approaches."
 numerals: []
 composition:
@@ -324,15 +323,15 @@ primary_image:
   - 1080
   - 1242
   bleeds:
+  - top
   - left
   - right
-  - bottom
 accent: none
-claims: [c89, c107, c110]
+claims: [c89, c107, c110, c138]
 type:
-  kicker: "Predicted, not lived"
-  hook: "Predicted, not yet lived"
-  dek: "Up to 40 in every hundred did not get under the line even in the model. The figure is a predicted risk from a risk model that carries its own uncertainty. No patient was treated and no outcome was measured."
+  kicker: "The rest"
+  hook: "The result is a prediction."
+  dek: "Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. The case study ran on existing patient data."
 job: "Feel: Standing among the ones still waiting, looking through at the others. Know: Up to 40 in every hundred did not get under the line even in the model. The figure is a predicted risk from a risk model that carries its own uncertainty. No patient was treated and no outcome was measured."
 numerals: []
 composition:
@@ -369,27 +368,28 @@ data_in_art:
 slide: 7
 layout: OBJECT_AND_CAPTION
 primary_image:
-  subject: "A slim patient in an apricot shirt beside exactly one bluebonnet role model of her own height, the rest of the studio sweep empty and long"
+  subject: "An oak peg rail with one apricot shirt and one bluebonnet shirt of the same cut on neighbouring pegs and every other peg bare"
   rect:
   - 0
   - 0
   - 1080
   - 1242
   bleeds:
+  - top
+  - left
   - right
-  - bottom
 accent: '#4E5FA8'
 claims: [c108]
 type:
-  kicker: "Fewer matches"
-  hook: "Fewer like you on file, fewer matches"
-  dek: "A patient who is less well represented in the data may get fewer suitable matches. The researcher says that is why diverse patient data is needed."
+  kicker: "The limit"
+  hook: "Less represented patients may have fewer matches."
+  dek: "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold."
 job: "Feel: The lineup again, and this time it is nearly empty. Know: A patient who is less well represented in the data may get fewer suitable matches. The researcher says that is why diverse patient data is needed."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   bands: Top third, the empty sweep wall above the two heads. Middle third, the patient and her one role model at right and the hook and dek large at left in the empty sweep. Bottom third, her long plum cast shadow raking across the lit apricot sweep floor toward the empty side, with both figures' shoes and contact shadows at right.
-  focal: "A slim patient in an apricot shirt beside exactly one bluebonnet role model of her own height, the rest of the studio sweep empty and long"
+  focal: "An oak peg rail with one apricot shirt and one bluebonnet shirt of the same cut on neighbouring pegs and every other peg bare"
 art:
   technique: txthree
   why_this_technique: "Bodies at human scale carry the likeness and the count, which needs a camera, a ground and cast shadows."
@@ -397,9 +397,9 @@ art:
   value_structure: LOOK V2 people tone, shadows lean plum and violet, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- "the subject is present and modelled with material and contact at 432 px: A slim patient in an apricot shirt beside exactly one bluebonnet role model of her own height, the rest of the studio sweep empty and long"
+- "the subject is present and modelled with material and contact at 432 px: An oak peg rail with one apricot shirt and one bluebonnet shirt of the same cut on neighbouring pegs and every other peg bare"
 - the type is seated with CH.seat where the picture left quiet, never on a plate
-- the patient and her one role model each stand at least 200 px tall at 432px
+- the two shirts own at least a third of the frame height
 - no legible text, logo or brand mark is drawn in the art
 depth:
   camera: wide
@@ -414,28 +414,28 @@ depth:
 slide: 8
 layout: FULL_BLEED
 primary_image:
-  subject: "Four researchers seated at an oak conference table, one laptop before each and one bound paper in the middle"
+  subject: "One bound paper open on a long oak table in a window light pool, four pens at its four edges on four blank manila folders and a mug by each place"
   rect:
   - 0
   - 0
   - 1080
   - 1242
   bleeds:
-  - bottom
+  - top
   - left
   - right
 accent: none
-claims: [c123, c118, c119, c120, c121, c122, c116, c117]
+claims: [c123, c136, c118, c119, c120, c121, c122, c116]
 type:
-  kicker: "Who built it"
-  hook: "4 researchers, 4 institutions"
-  dek: "Dr. Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool with three co-authors at Georgia Tech, Emory and the University of Washington. The paper ran in Production and Operations Management on July 9th, inside a larger NIH funded project on Type 2 diabetes and hypertension."
+  kicker: "The study"
+  hook: "Four researchers at four institutions."
+  dek: "Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project."
 job: "Feel: A working table. Real people built this and signed their names. Know: Dr. Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool with three co-authors at Georgia Tech, Emory and the University of Washington. The paper ran in Production and Operations Management on July 9th, inside a larger NIH funded project on Type 2 diabetes and hypertension."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   bands: Top third, the back wall with the hook and dek upper right above the far two heads. Middle third, four seated people and four open laptops. Bottom third, the oak table top lit by the window with the shadow of each laptop across it, the bound paper and the nearest seated shoulder in plum shade.
-  focal: "Four researchers seated at an oak conference table, one laptop before each and one bound paper in the middle"
+  focal: "One bound paper open on a long oak table in a window light pool, four pens at its four edges on four blank manila folders and a mug by each place"
 art:
   technique: txthree
   why_this_technique: "Bodies at human scale carry the likeness and the count, which needs a camera, a ground and cast shadows."
@@ -443,9 +443,9 @@ art:
   value_structure: LOOK V2 people tone, shadows lean plum and violet, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- "the subject is present and modelled with material and contact at 432 px: Four researchers seated at an oak conference table, one laptop before each and one bound paper in the middle"
+- "the subject is present and modelled with material and contact at 432 px: One bound paper open on a long oak table in a window light pool, four pens at its four edges on four blank manila folders and a mug by each place"
 - the type is seated with CH.seat where the picture left quiet, never on a plate
-- the table and its four seated people own at least half of the frame width
+- the oak table owns at least half of the frame and the open paper spans at least 120 px at 432px
 - no legible text, logo or brand mark is drawn in the art
 - "the count or length the art draws is read from window.FIG.authors in the slide code, with a check that throws on a mismatch"
 depth:
@@ -465,28 +465,28 @@ data_in_art:
 slide: 9
 layout: FULL_BLEED
 primary_image:
-  subject: "A lit workstation cart in the near corridor and four closed doors receding beyond it, the patient small on the exam table through the last vision panel"
+  subject: "Four full height panelled oak doors closed in one corridor wall, seen along it from lever height, receding to a lit workstation cart at the far end, with warm light under the nearest door"
   rect:
   - 0
   - 0
   - 1080
   - 1242
   bleeds:
+  - top
   - left
-  - bottom
   - right
 accent: none
-claims: [c90, c114, c115, c126]
+claims: [c90, c114, c135, c115, c108]
 type:
-  kicker: "Close"
-  hook: "4 doors before it reaches an exam room"
-  dek: "DreAMS is not in clinical use. The university names four steps on the way there. A physician survey, connecting the tool to patient records, a way for physicians to review its suggestions during appointments and evaluating its effect on decisions and patient health over time."
+  kicker: "Still ahead"
+  hook: "Four named steps still ahead."
+  dek: "DreAMS is not in clinical use. The university says the process will involve these four steps. Whose records will it be searching?"
 job: "Feel: It is close, and it is not in the room yet. Know: DreAMS is not in clinical use. The university names four steps on the way there. A physician survey, connecting the tool to patient records, a way for physicians to review its suggestions during appointments and evaluating its effect on decisions and patient health over time."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the corridor ceiling and the heads of four closed doors. Middle third, the lit cart screen at left and the four warm vision panels receding, with the type column on the right wall. Bottom third, the cart's lit base and casters casting a soft plum shadow on the corridor floor, with warm light from the door panels pooled along it.
-  focal: "A lit workstation cart in the near corridor and four closed doors receding beyond it, the patient small on the exam table through the last vision panel"
+  bands: Top third, the heads of four closed oak doors cropped by the top edge and the lit cart beyond the last frame. Middle third, the four lever handles and lock rails receding in a row along the wall. Bottom third, the kick plates and a warm slit of light under the nearest door casting a soft glow and plum contact shadows on the corridor floor, with the step pills at each door foot and the type at lower left.
+  focal: "Four full height panelled oak doors closed in one corridor wall, seen along it from lever height, receding to a lit workstation cart at the far end, with warm light under the nearest door"
 art:
   technique: txthree
   why_this_technique: "Bodies at human scale carry the likeness and the count, which needs a camera, a ground and cast shadows."
@@ -494,9 +494,9 @@ art:
   value_structure: LOOK V2 people tone, shadows lean plum and violet, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- "the subject is present and modelled with material and contact at 432 px: A lit workstation cart in the near corridor and four closed doors receding beyond it, the patient small on the exam table through the last vision panel"
+- "the subject is present and modelled with material and contact at 432 px: Four full height panelled oak doors closed in one corridor wall, seen along it from lever height, receding to a lit workstation cart at the far end, with warm light under the nearest door"
 - the type is seated with CH.seat where the picture left quiet, never on a plate
-- the workstation cart owns at least a third of the frame height and the nearest door stands at least 150 px tall at 432px
+- the nearest door owns at least half of the frame height and the workstation cart stands whole and lit at the far end
 - no legible text, logo or brand mark is drawn in the art
 - "the count or length the art draws is read from window.FIG.steps_before_clinic in the slide code, with a check that throws on a mismatch"
 depth:

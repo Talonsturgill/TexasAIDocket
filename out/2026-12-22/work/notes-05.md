@@ -77,3 +77,60 @@ sun-drops (fn on the key light: every cast and the door's wedge move), 20 sunlit
   -> ok true, 60 frames, acting_share 1.0, acting_shot_share 1.0, errors none, 861 s (14.4 s a frame under that load).
   Log: out/2026-12-22/work/render-05/plate-probe.log. That clip is a 2 second probe, not the Reel's plate.
 - Still to do by whoever builds the Reel: the strict command without --seconds, about 70 minutes at that load, far less alone.
+
+## ROUND 2 REWORK (fresh artist, same concept, same camera)
+Findings worked: r1-slide-05.json (roof a flat title band, shade half formless, pills misplaced), flow.json (periwinkle bloom,
+pill on the footer), gates-r1.md (layout_check GRID pieces, bloom).
+
+What changed in slide-05.html
+- ROOF. Texture is now one 2048 px sheet with no repeat: rose toward the sun on the left, violet toward the right, lighter at the
+  high edge, rain streaks down the slope. Standing seams are 55 by 90 mm in a lighter paint (rm5-seam-steel-paint) so each has a
+  lit flank and a cast. Eave rebuilt: 0.6 m cream fascia board, drip moulding, box gutter hung proud with an open trough and
+  straps every 1.2 m. The cedar elm moved to (-11.3, -(D + 3.6)), 10.6 m tall, so its shadow lies across the roof's upper left.
+  Its leaves carry a green emissive lift (it was a near black mass). Type seat on the roof down to a 0.2.
+- SHADE EDGE. Key el 26 to 30, HN 5.2 to 5.05: the eave's shade now ends on the paving about 45 px above the bottom edge, a
+  sunlit strip. The ray check still proves every one of the forty heads shaded; HN can't go lower (deepest head, z 7.7 m).
+- SHADE FORM. Hemisphere 0.62 to 0.46. A shadowless violet directional fill from the near left (0xa99cff, 0.5). A warm point
+  light at the door wedge (0xffc48a, 5, range 10, no shadow map). Each of the forty gets a soft cast fanning straight away from
+  the door (a 0.84 by 2.5 m gradient plane, opacity falling with distance) and a deeper contact disc (rm5-contact-shade).
+  These fans are drawn, not shadow mapped: a point light shadow over a hundred figures would cost the plate six more passes a frame.
+- BLOOM. Kit bloom 'white' rendered periwinkle on the tree's shaded side under the violet fill. The panicle material now
+  carries a warm white emissive through its own map (throws if the material is not found). No blue object in frame.
+- LABELS. "Predicted risk under 20%" at x 80 on the lawn's edge over the sun crowd (HORIZON_Y 150 to 116 to clear the heads,
+  boxwood mounds moved right). "Still above the line" at x 80 on the shaded wall over the forty, between eave and dado. Inner
+  posts moved to x -1.7 and 1.7 so none crosses it. Code throws if the shade label comes within 40 px of the footer.
+- SKY SEAT. Kicker and counter sit on one soft full width band (a deeper zenith) in place of two dark patches.
+
+Renders this round (render dir attempts 8 to 12)
+8. Baseline look, nothing changed.
+9. First pass. Pills placed, bloom white, door glow. Roof still a dark plum band, fans invisible, elm black, pill on two heads.
+10. Roof lighter with gradient and elm shadow, fans visible. qa FAIL: the elm shadow's edge ran through dek line 1 (rule strike).
+11. Elm moved up and left, sky band. qa pass. Band dulled the lawn's top edge.
+12. FINAL. Band lifted. qa pass, fails 0, warns 1 (the SKY IN FRAME verdict). value_register pass: median L* 44.2,
+    near black 0.060, grey mid 0.027, vivid 0.785. PNG sha256 ba77ffde128874c0e44d1ad1c3ace37a9f4e91d42f9767389e606d5841b83bb1.
+
+NOT MET: layout_check GRID pieces
+- Measured with layout_check.silhouette on the final PNG, rect [0,0,1080,1242]: still 1 piece of 2 percent or more (largest
+  component 0.985 of the subject). The gate wants 4.
+- Why: the rect is the full bleed, so the gate's ground is the frame's median colour, which is the shaded paving. Sky, lawn,
+  sunlit apron, roof and wall all differ from it and all touch, so they are one component whatever the figures do. Getting four
+  would take painting roof and wall the shaded paving's colour (within Lab 12) and breaking the forty into separate clumps,
+  which undoes the critic's roof and shade fixes. Probe script: out/2026-12-22/tmp/r05/sil.py.
+- The declaration is the storyboard's (layout GRID on a full bleed scene). That is the showrunner's to change (for example to
+  FULL_BLEED), not this artist's file. By eye at 432 px the two crowds do read as two groups either side of the roof.
+
+Still weak
+- The roof is still the largest single surface and seen straight on. It now reads as painted seamed steel with a tree's shadow
+  and a built eave, but a critic can still call the middle a band.
+- The fans under the forty are drawn gradients. They sit under the feet correctly but do not take the figure's outline.
+- The sunlit strip at the bottom is thin (about 45 px) and sits under the footer's seat.
+- Kit people at low detail, a few stiff arms in the sun crowd (unchanged).
+
+Motion plate, round 2: NOT FINISHED
+- One strict run, as told: `timeout 720 python3 scripts/carousel/motion_plates.py out/2026-12-22/slides/slide-05.html --out-dir
+  out/2026-12-22/work/render-05/plate --strict`. It had not finished at 12 minutes and was stopped (exit 124), with no output
+  in out/2026-12-22/work/render-05/plate-r2.log. Not retried. The rig is the first artist's, unchanged in kind (sun-drops fn on
+  the key, 20 sun figures and 8 shade figures swing on y, elm and myrtle sway), and its 2 second probe passed in round 1. The
+  door casts under the forty are static planes, so they do not follow the sun-drops move.
+- The stopped run left 76 of 285 frames encoded (2.5 s). Renamed to plate/slide-05-plate.PARTIAL-76-of-285.mp4 so nobody
+  takes it for the Reel's plate. plate/slide-05-plate.png there is from round 1 and predates this rework.

@@ -25,9 +25,9 @@ Type place as pitched: Top right on the back wall above the far two heads. It is
 - kicker: `The study`
 - counter: `08 / 09`
 - headline (verbatim): `Four researchers at four institutions.`
-- dek (verbatim): `Dr. Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. Three co-authors share the study. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project in the AIM-AHEAD program.`
-- labels: ["Dr. Esmaeil Keyvanshokooh, Texas A&M University", "Dr. Che-Yi Liao, Georgia Institute of Technology", "Dr. Francisco Pasquel, Emory University School of Medicine", "Dr. Gian-Gabriel P. Garcia, University of Washington"]
-- claim ids (the `src` furniture): `c123 c136 c118 c119 c120 c121 c122 c116 c137`
+- dek (verbatim): `Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.`
+- labels: ["Esmaeil Keyvanshokooh, Texas A&M University", "Che-Yi Liao, Georgia Institute of Technology", "Francisco Pasquel, Emory University School of Medicine", "Gian-Gabriel P. Garcia, University of Washington"]
+- claim ids (the `src` furniture): `c123 c136 c118 c119 c120 c121 c122 c116`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" is printed once a deck at most, and not by you unless this brief's dek already carries it. Labels are accent free pills from `TXLOOK.css` unless a label names a role model.
 

@@ -29,3 +29,22 @@ Concept 1 of `runs/carousel/2026-12-22/briefs/slide-06.concepts.md`: at eye heig
 7. No picture change intended: the first motion plate ran over half an hour under the shared load (a hundred people and 1400 grass tufts redrawn 285 times) and a second copy started by mistake clobbered its clip, so both were stopped. Casts are now off for the shade people under the roof and for far people whose shadow can't cross the opening, and the grass is scattered only where the door shows it. Render 7 is the check that the still did not change.
    Render 7: qa pass (0 fails, 1 warn), value_register ok with the same numbers as render 6 to three places (median L* 25.8, near black 0.077, grey mid 0.006, vivid 0.844), so the still did not change.
 - Motion plate, first clean run: stopped by the one hour background limit at frame 259 of 285 (the machine was at load 8 to 11 with the other frames rendering), so `--strict` printed no verdict. The 8.63 s clip it left was measured directly with `sound_motion_check.motion`: acting_share 1.0, slide_share 0.0, still_share 0.0, no problems. A second full run was started after that with a longer limit; its result is the last line of this file if it finished.
+
+## Rework, round 1 (fresh artist, December 25th)
+Findings met in one pass, same concept, same camera (fov 40, eye 1.6 m at [-0.9, 1.6, 5.95]) and key (az -88 el 24).
+- Dek now ends "The case study ran on existing patient data." as copy.json has it.
+- PREDICTION IN THE PICTURE: the doorway carries a glazed leaf standing ajar (SWING 33 degrees inward). It is built in the slide, not the chassis leaf (that one is solid wood with a 0.2 m vision panel and would hide the crowd): narrow aluminium stiles, lock rail, kick plate, lever on a rose, two frosted panes (MeshPhysicalMaterial transmission 1, roughness 0.62, txSurface false or the surface pass mottles it). The sunlit sixty are soft through the glass and sharp only in the gap at the latch edge.
+- NEAR FIGURES: all three within 1.05 to 1.5 m, cropped at shoulders and napes. NEAR is list 28 (left edge), list 0 (right edge), list 3 (a short haired man left of the door line). List 30 (braids, stray hair spikes at size) went to mid depth.
+- MID DEPTH: MID moves seven more of the forty to marks 3.6 to 5 m ahead, either side of the door, clear of the gap. Ten of the forty are in view; the count checks are unchanged (z > 0 equals FIG.remainder_per_hundred_ceiling) and a mark behind the wall throws.
+- FAR FIGURES: everyone seen in the opening is turned away or in profile; only those past the leaf's open edge are full detail.
+- WALL: stucco map and bump on every plum panel (cloned material 'stucco-wall-plum'), a warm point light raking it over the door head, hemisphere 0.5, environment 0.38 and a violet side light so backs turn. Type seat a 0.5.
+- Canopy post: tried at the right edge, read as an indigo band beside the counter (blue is the role models' colour alone), removed. That part of the critic's fix is not met.
+- Acting added: the leaf swings on its hinges (swing y, amp 0.09, period 5.2), the mid figures shift.
+
+Renders this round: 4 (attempts 8 to 11; 8 threw on a mark behind the wall).
+- 9: qa FAIL (dek worst-point contrast 4.4 from the wash light), glass mottled, pale post stripe, braided near figure with hair spikes.
+- 10: qa pass, 0 fails, 3 warns. Post indigo.
+- 11: post removed. qa pass, 0 fails, 3 warns (SKY IN FRAME verdict line, and two "drawn rule crosses the glyph band ... COULD NOT BE MEASURED" on the dek's first line at y 397, nothing visible by eye, it is stucco tooth). value_register ok: near black 0.065, grey mid 0.002, vivid 0.832.
+
+Still weak: the near man's collar has a small kit tab at the nape, backs are still smooth kit cloth, the wall above the door is stucco and falloff with no architecture in it.
+- Motion plate, the one strict run of this round: stopped by its 12 minute limit (timeout exit 124) with no verdict printed. It left `out/2026-12-22/work/render-06/plate/slide-06-plate.mp4` at 0 bytes, so the earlier clip is gone and the plate is NOT proven for the reworked frame. Not retried, as instructed. The rig has more acting parts than the one measured before (leaf swing, seven mid figures, three near, far figures, tree, door bounce); the frosted glass adds a transmission pass to every film frame, which makes the plate slower than the first build's.

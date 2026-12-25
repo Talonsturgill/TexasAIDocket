@@ -4,17 +4,19 @@
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "a drawn rule crosses the glyph band of 'Fewer than 40 in every hundred stayed ab' (canvas edge .pixels at 82,397 658x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Fewer than 40 in every hundred stayed ab' (canvas edge .pixels at 82,398.5 658x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
       ],
       "bands": [
-        0.2248,
-        0.3592,
-        0.6158
+        0.3214,
+        0.584,
+        0.6287
       ],
-      "band_ratio": 1.5029
+      "band_ratio": 1.2167
     }
   ],
   "fails": 0,
-  "warns": 1,
+  "warns": 3,
   "verdict": "WARN"
 }

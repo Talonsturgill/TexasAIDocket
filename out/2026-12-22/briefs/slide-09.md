@@ -25,7 +25,7 @@ Type place as pitched: Right wall of the corridor, a tall narrow column, with th
 - kicker: `Still ahead`
 - counter: `09 / 09`
 - headline (verbatim): `Four named steps still ahead.`
-- dek (verbatim): `DreAMS is not in clinical use. The university says the process will involve these four steps. Each door is one. The full record is at texasaidocket.com. Whose records will it be searching?`
+- dek (verbatim): `DreAMS is not in clinical use. The university says the process will involve these four steps. Whose records will it be searching?`
 - labels: ["A physician survey", "Connecting DreAMS to patient records", "A way for physicians to review its suggestions during appointments", "Evaluating its impact on treatment decisions and patient health over time"]
 - claim ids (the `src` furniture): `c90 c114 c135 c115 c108`
 

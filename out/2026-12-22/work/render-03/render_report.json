@@ -14,8 +14,8 @@
       "file": "slide-03.html",
       "png": "slide-03.png",
       "console_errors": [
-        "TXBENCH: RELIEF {\"height_range\":48.380686839340285,\"materials\":9,\"cast_fraction\":0.4717869394543629,\"area\":1,\"render_ms\":27801.900000000373}",
-        "FRAME03 plan 2558x2704 prints 125 kept 16 yWall 237 type [598,628,1000,1120] shoeW432 66 shoeHits 40072 wallPx 2056008 corrPx 1887906"
+        "TXBENCH: RELIEF {\"height_range\":374.9865143157094,\"materials\":9,\"cast_fraction\":0.41908334702583483,\"area\":1,\"render_ms\":32898.79999999702}",
+        "FRAME03 plan 3195x2543 fronts 2 pulled 3 rust 1 type [690,368,1000,892] rust432 84 facePx 564563 planPx 5261295 knobPx 6142 rustPx 96799 upPx 149046 pills [[80,897,324],[338,918,705]]"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -45,11 +45,11 @@
         },
         {
           "text": "It searches existing patient data.",
-          "x": 598,
-          "y": 628,
-          "w": 402,
-          "h": 198,
-          "font_px": 67.5,
+          "x": 690,
+          "y": 368,
+          "w": 310,
+          "h": 169,
+          "font_px": 57.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 246, 236)",
@@ -57,33 +57,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              598,
-              619,
-              300,
-              83
+              690,
+              360,
+              255,
+              71
             ],
             [
-              598,
-              685,
-              218,
-              83
+              690,
+              416,
+              186,
+              71
             ],
             [
-              598,
-              751,
-              344,
-              83
+              690,
+              473,
+              293,
+              71
             ]
           ],
           "anc": []
         },
         {
-          "text": "DreAMS combines machine learning and mathematical optimization. The proof of concept case study used data from two sources, a clinical trial and a national health survey. Each door sill stands for one source.",
-          "x": 600,
-          "y": 848,
-          "w": 400,
-          "h": 272,
-          "font_px": 25,
+          "text": "DreAMS combines machine learning and mathematical optimization. The proof of concept case study used data from two sources, a clinical trial and a national health survey. Each drawer stands for one source.",
+          "x": 692,
+          "y": 561,
+          "w": 308,
+          "h": 298,
+          "font_px": 24,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(242, 232, 255)",
@@ -91,61 +91,67 @@
           "overlap_ok": false,
           "lines": [
             [
-              600,
-              847,
-              324,
-              35
+              692,
+              561,
+              208,
+              33
             ],
             [
-              600,
-              881,
-              318,
-              35
+              692,
+              594,
+              245,
+              33
             ],
             [
-              600,
-              915,
-              307,
-              35
+              692,
+              627,
+              159,
+              33
             ],
             [
-              600,
-              949,
-              356,
-              35
+              692,
+              660,
+              295,
+              33
             ],
             [
-              600,
-              983,
-              375,
-              35
+              692,
+              693,
+              285,
+              33
             ],
             [
-              600,
-              1017,
-              339,
-              35
+              692,
+              727,
+              281,
+              33
             ],
             [
-              600,
-              1051,
-              333,
-              35
+              692,
+              760,
+              296,
+              33
             ],
             [
-              600,
-              1085,
-              89,
-              35
+              692,
+              793,
+              304,
+              33
+            ],
+            [
+              692,
+              826,
+              254,
+              33
             ]
           ],
           "anc": []
         },
         {
           "text": "Clinical trial",
-          "x": 140,
-          "y": 139,
-          "w": 251,
+          "x": 80,
+          "y": 897,
+          "w": 243,
           "h": 42,
           "font_px": 24,
           "weight": "700",
@@ -155,8 +161,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              158,
-              143,
+              94,
+              901,
               215,
               31
             ]
@@ -165,9 +171,9 @@
         },
         {
           "text": "National health survey",
-          "x": 627,
-          "y": 139,
-          "w": 374,
+          "x": 338,
+          "y": 918,
+          "w": 366,
           "h": 42,
           "font_px": 24,
           "weight": "700",
@@ -177,8 +183,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              645,
-              143,
+              352,
+              922,
               338,
               31
             ]
@@ -259,9 +265,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 45676,
+      "render_ms": 43898,
       "ok": true,
-      "load_ms": 693,
+      "load_ms": 148,
       "canvases": [
         {
           "x": 0,
@@ -273,8 +279,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 117.8,
-          "variance": 966.2
+          "mean": 116.9,
+          "variance": 763.5
         }
       ],
       "breather": false,

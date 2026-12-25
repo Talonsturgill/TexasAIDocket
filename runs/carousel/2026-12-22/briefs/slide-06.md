@@ -25,7 +25,7 @@ Type place as pitched: Upper left, on the underside of the canopy. It is yours t
 - kicker: `The rest`
 - counter: `06 / 09`
 - headline (verbatim): `The result is a prediction.`
-- dek (verbatim): `Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. No patient was treated and no outcome was measured.`
+- dek (verbatim): `Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. The case study ran on existing patient data.`
 - labels: []
 - claim ids (the `src` furniture): `c89 c107 c110 c138`
 

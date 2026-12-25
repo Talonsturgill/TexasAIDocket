@@ -4,19 +4,17 @@
       "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "a drawn rule crosses the glyph band of 'Dr. Esmaeil Keyvanshokooh of Texas A&M's' (canvas edge .pixels at 82,337.5 884x6.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
-        "a drawn rule crosses the glyph band of 'Dr. Esmaeil Keyvanshokooh of Texas A&M's' (canvas edge .pixels at 82,360.5 884x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.5483,
-        0.7416,
-        0.7426
+        0.8445,
+        0.9265,
+        0.7941
       ],
-      "band_ratio": 1.0914
+      "band_ratio": 0.9318
     }
   ],
   "fails": 0,
-  "warns": 3,
+  "warns": 1,
   "verdict": "WARN"
 }

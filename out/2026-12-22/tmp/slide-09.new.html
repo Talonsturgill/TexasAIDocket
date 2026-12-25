@@ -1,0 +1,264 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 9 of 9, THE CLOSE, STILL AHEAD (c90 c114 c135 c115 c108). LOOK V2 people.
+     Hard-fail repair, the recomposition the round 3 critique names. FIG.steps_before_clinic full height oak door leaves
+     stand closed in their aluminium frames in one plaster wall, seen along the wall from lock rail height and cropped by
+     the top edge, so the frame is a row of lever handles and lock rails receding. Each leaf has stiles, rails and raised
+     fields, a lever on a long plate with a lock cylinder, a kick plate, and a keeper on its jamb. The lit workstation
+     cart, standing in for the tool, stands whole at the far end of the row with nobody at it. The steps come toward
+     the viewer in order, one label at the foot of each door's latch jamb, and warm light shows under the last door,
+     the nearest, for the room the tool has not reached. No person is drawn. Every count is read from FIG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.step { font-size:24px; font-weight:600; letter-spacing:-0.02em; line-height:1.24; white-space:normal; text-align:left;
+              padding:7px 14px 8px; border-radius:16px; text-wrap:balance; }
+  .dek .q { display:block; margin-top:12px; color:#FFF6EC; font-weight:700; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:938px; width:520px; text-align:left">Four named steps still ahead.</h1>
+<p class="dek" id="dek" data-follow="16" style="left:82px; width:600px; font-size:25px; line-height:1.34">DreAMS is not in clinical use. The university says the process will involve these four steps. <span class="q">Whose records will it be searching?</span></p>
+<div class="lab plain step" id="l-0">A physician survey</div>
+<div class="lab plain step" id="l-1">Connecting DreAMS to patient records</div>
+<div class="lab plain step" id="l-2">A way for physicians to review its suggestions during appointments</div>
+<div class="lab plain step" id="l-3">Evaluating its impact on treatment decisions and patient health over time</div>
+<script>window.FIG = {"steps_before_clinic": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 27.9;
+const CAM = [-4.21, 1.19, 1.97], LOOK = [5.38, -0.5, -0.47];   /* lock rail height, looking along the wall: the levers recede in a row and the top edge crops every leaf */
+const KEY = { az: -55, el: 32 };                         /* the deck's declared key, from the camera's side: it rakes the door faces, every lever and stile casts along the wall */
+const PITCH = 1.48;                                      /* metres from one door's centre to the next, frames 1.3 m wide with a plaster pier between */
+const C_OAK = 0xb9793f, C_STILE = 0xd39a5a, C_FIELD = 0xc6894a, C_PLASTER = 0xf3c7a2, C_FLOOR = '#75508f';
+const SEAT = { furn: 0.3, type: 0.3 };
+const PILL_MAX = [330, 300, 345, 500];                   /* widest a step's pill may wrap, by step: the far door's is short, the near door's has the whole floor */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const N = FIG.steps_before_clinic;
+  if (!Number.isInteger(N) || N < 1) throw new Error('steps_before_clinic is not a count');
+  const pills = Array.prototype.slice.call(document.querySelectorAll('.lab.step'));
+  if (pills.length !== N) throw new Error('the slide carries ' + pills.length + ' step labels for ' + N + ' steps');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still ahead", counter: "09 / 09", src: "c90 c114 c135 c115 c108", fit: { min: 44, max: 54, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 300, fog: 0.004 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+
+  /* the sweep stands across the far end of the row: its cove rises behind the cart, so there is no horizon line */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 70, d: 44, h: 14, radius: 5, y: -0.02, env: 0.7, hemi: 0.4, floor: 0x75508f, wall: 0xf4ae8e }));
+  sweep.rotation.y = -Math.PI / 2; sweep.position.x = -5;
+  const spec = CH.rigSpec(W, 16, 4096); spec.key = Object.assign({}, spec.key, { i: spec.key.i * 0.9, radius: 4 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([2.6, 0.8, 0.6], { distance: 30, shadowFar: 90, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  R.scene.add(new THREE.HemisphereLight(0x9a86f2, 0xf6c8a6, 0.2));      /* a violet fill, so every cast leans plum */
+  const P = (p) => CH.project(THREE, R, p);
+  const lit = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
+  const xOf = (i) => i * PITCH;        /* door 0 is nearest the camera */
+
+  /* ---- THE FLOOR: one sheet of plum vinyl with a fleck, no seam, bleeding past every edge ---- */
+  const vinylTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = C_FLOOR; g.fillRect(0, 0, w, h);
+    const r = CH.rng(909);
+    for (let i = 0; i < 9000; i++) { const k = r(); g.fillStyle = k < 0.45 ? 'rgba(60,34,120,' + (0.10 + r() * 0.14) + ')' : (k < 0.8 ? 'rgba(236,196,226,0.26)' : 'rgba(240,150,120,' + (0.10 + r() * 0.14) + ')');
+      g.fillRect(r() * w, r() * h, 1.5 + r() * 3.5, 1.5 + r() * 2.5); }
+    for (let i = 0; i < 46; i++) { g.fillStyle = 'rgba(90,56,150,0.05)'; g.beginPath(); g.ellipse(r() * w, r() * h, 60 + r() * 170, 30 + r() * 90, r() * 3, 0, 7); g.fill(); }
+  }, [30 / 1.6, 26 / 1.6]);
+  const vinylM = new THREE.MeshStandardMaterial({ map: vinylTex, roughness: 0.7, metalness: 0, name: 'vinyl-floor' }); vinylM.userData.txSurface = 'plastic';
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(30, 0.02, 26), vinylM);
+  slab.position.set(1.8, -0.01, 6); slab.receiveShadow = true; slab.castShadow = false; slab.name = 'vinyl-floor'; slab.userData.txGround = true; slab.userData.txBevel = false;
+  R.scene.add(slab);
+
+  /* ---- THE WALL AND ITS DOORS: FIG.steps_before_clinic closed leaves, each in its own frame, one plaster wall ---- */
+  const plaster = new THREE.MeshStandardMaterial({ color: C_PLASTER, roughness: 0.92, name: 'plaster-wall' }); plaster.userData.txSurface = 'paint';
+  const skirt = new THREE.MeshStandardMaterial({ color: 0xf7efe6, roughness: 0.6, name: 'skirting-paint' }); skirt.userData.txSurface = 'paint';
+  const oakS = new THREE.MeshPhysicalMaterial({ color: C_STILE, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.45, name: 'oak-stile-wood' }); oakS.userData.txSurface = 'wood';
+  const oakF = new THREE.MeshPhysicalMaterial({ color: C_FIELD, roughness: 0.52, clearcoat: 0.3, clearcoatRoughness: 0.45, name: 'oak-field-wood' }); oakF.userData.txSurface = 'wood';
+  const steel = new THREE.MeshStandardMaterial({ color: 0xe4e4ee, metalness: 1, roughness: 0.26, name: 'steel-lever' }); steel.userData.txSurface = 'brushed';
+  const steelPlate = new THREE.MeshStandardMaterial({ color: 0xd4d3e0, metalness: 1, roughness: 0.42, name: 'steel-plate' }); steelPlate.userData.txSurface = 'brushed';
+  const brass = new THREE.MeshStandardMaterial({ color: 0xd9b658, metalness: 1, roughness: 0.3, name: 'brass-lock-plug' }); brass.userData.txSurface = 'brushed';
+  const slotM = new THREE.MeshStandardMaterial({ color: 0x2c1746, roughness: 0.8, name: 'keyway-shadow' }); slotM.userData.txSurface = false;
+  const kickM = new THREE.MeshStandardMaterial({ color: 0xd4d2e2, metalness: 0.8, roughness: 0.44, name: 'kick-plate-satin' }); kickM.userData.txSurface = false;
+
+  /* the lever's centre line in its own frame: out of the rose along +z, a filleted turn, the grip toward the hinge, a return toward the door */
+  function leverPath() {
+    const pts = [], add = (x, z) => pts.push(new THREE.Vector3(-x, 0, z));
+    for (let i = 0; i <= 4; i++) add(0, 0.010 + 0.032 * i / 4);
+    for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; add(0.016 - 0.016 * Math.cos(a), 0.042 + 0.016 * Math.sin(a)); }
+    for (let i = 1; i <= 8; i++) add(0.016 + (0.124 - 0.016) * i / 8, 0.058);
+    for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; add(0.124 + 0.013 * Math.sin(a), 0.045 + 0.013 * Math.cos(a)); }
+    for (let i = 1; i <= 3; i++) add(0.137, 0.045 - 0.014 * i / 3);
+    return new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  }
+  const disc = (r, t, mat) => {       /* a turned rose: a flat face, a rolled shoulder, standing off the door along +z */
+    const prof = [[0, t], [r * 0.74, t], [r * 0.9, t * 0.86], [r * 0.985, t * 0.55], [r, t * 0.2], [r, 0]].map((p) => new THREE.Vector2(p[0], p[1]));
+    const m = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), mat); m.rotation.x = Math.PI / 2; m.userData.txBevel = false; return lit(m);
+  };
+  const LW = 1.088, LH = 2.088, ZF = 0.0225, SW = 0.115, OV = 0.008;      /* the chassis leaf: width, height, half thickness; my stile width and how proud the stiles and rails stand */
+  const doors = [], levers = [];
+  for (let i = 0; i < N; i++) {
+    const last = i === 0;        /* the nearest door is the last step */
+    const d = K.make('clinic_portal', { leaf: 'closed', glow: last ? 0.35 : 0, door: C_OAK, wall: (PITCH - 1.3) / 2, wallH: 3.0, wallColor: C_PLASTER });
+    d.position.set(xOf(i), 0, 0);
+    const leaf = d.userData.leaf;
+    leaf.traverse((c) => { if (c.isMesh && /^rm-leaf/.test(c.material.name || '')) c.material.userData.txSurface = 'wood'; });
+    if (last) { const pm = d.userData.panel.material; pm.color = new THREE.Color(0x2a1408); pm.emissive = new THREE.Color(0xff9a44); pm.roughness = 0.5; }
+    leaf.children.slice().forEach((c) => {
+      if (!c.isMesh) return;
+      const t = c.geometry.type;
+      /* the chassis lever on the camera's face gives way to the lever set below, which stands on the right stile */
+      if ((t === 'CylinderGeometry' || t === 'CapsuleGeometry') && c.position.z > 0.02 && Math.abs(c.position.y - 1.02) < 0.02) c.visible = false;
+      const s = new THREE.Box3().setFromObject(c).getSize(new THREE.Vector3());
+      if (Math.abs(s.y - 0.22) < 0.02 && s.x > 0.9) c.material = kickM;      /* the kick plate, satin and clean */
+    });
+    /* stiles and rails stand proud of the leaf, so each leaf has a recessed lower panel and upper panel with a raised field */
+    const zo = ZF + OV / 2;
+    lit(K.box(SW, LH - 0.245, OV, oakS, SW / 2, 0.24, zo, 0.003, leaf));
+    lit(K.box(SW, LH - 0.245, OV, oakS, LW - SW / 2, 0.24, zo, 0.003, leaf));
+    lit(K.box(LW - 2 * SW, 0.13, OV, oakS, LW / 2, 0.24, zo, 0.003, leaf));
+    lit(K.box(LW - 2 * SW, 0.17, OV, oakS, LW / 2, 0.935, zo, 0.003, leaf));
+    lit(K.box(LW - 2 * SW, 0.12, OV, oakS, LW / 2, LH - 0.125, zo, 0.003, leaf));
+    lit(K.box(LW - 2 * SW - 0.1, 0.465, 0.006, oakF, LW / 2, 0.42, ZF + 0.003, 0.004, leaf));
+    lit(K.box(0.525, LH - 0.125 - 0.05 - 1.155, 0.006, oakF, SW + 0.05 + 0.2625, 1.155, ZF + 0.003, 0.004, leaf));
+    /* the lever set on the lock rail: a long plate with two screws, a lever on its rose, a lock cylinder above it */
+    const hw = new THREE.Group(); hw.name = 'lever-set'; hw.position.set(LW - SW / 2, 1.02, ZF + OV); hw.scale.setScalar(1.25); leaf.add(hw);
+    const plate = lit(TXT.roundedBox(0.05, 0.21, 0.005, 0.0022, steelPlate)); plate.position.set(0, 0.05, 0.0025); plate.userData.txBevel = false; hw.add(plate);
+    [-0.04, 0.14].forEach((y) => { const sc = lit(new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 0.002, 16), steel)); sc.rotation.x = Math.PI / 2; sc.position.set(0, y, 0.0058); sc.userData.txBevel = false; hw.add(sc); });
+    const rose = disc(0.0215, 0.009, steel); rose.position.set(0, 0, 0.005); hw.add(rose);
+    const pivot = new THREE.Group(); pivot.position.set(0, 0, 0.005); pivot.name = 'lever-pivot'; hw.add(pivot);
+    const collar = lit(new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.014, 0.012, 32), steel)); collar.rotation.x = Math.PI / 2; collar.position.set(0, 0, 0.013); collar.userData.txBevel = false; pivot.add(collar);
+    const path = leverPath();
+    const arm = lit(new THREE.Mesh(new THREE.TubeGeometry(path, 96, 0.0098, 20, false), steel)); arm.name = 'lever-arm'; arm.userData.txBevel = false; pivot.add(arm);
+    const tip = lit(new THREE.Mesh(new THREE.SphereGeometry(0.0098, 20, 14), steel)); tip.position.copy(path.getPoint(1)); tip.userData.txBevel = false; pivot.add(tip);
+    levers.push(pivot);
+    const lockRose = disc(0.0165, 0.008, steel); lockRose.position.set(0, 0.1, 0.005); hw.add(lockRose);
+    const plug = lit(new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.004, 28), brass)); plug.rotation.x = Math.PI / 2; plug.position.set(0, 0.1, 0.0145); plug.userData.txBevel = false; hw.add(plug);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.0028, 0.0115, 0.001), slotM); slot.position.set(0, 0.1, 0.0168); slot.userData.txBevel = false; hw.add(slot);
+    /* the keeper on the latch jamb, where the bolt goes home */
+    const keep = lit(TXT.roundedBox(0.03, 0.11, 0.004, 0.0015, steelPlate)); keep.position.set(0.6, 1.03, 0.072); keep.userData.txBevel = false; d.add(keep);
+    [0.99, 1.07].forEach((y) => { const sc = lit(new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.002, 12), steel)); sc.rotation.x = Math.PI / 2; sc.position.set(0.6, y, 0.075); sc.userData.txBevel = false; d.add(sc); });
+    TXT.add(R, d); doors.push(d);
+  }
+  /* the wall runs on behind the camera, and stops a pier past the first step's door */
+  const wallEnd = xOf(N - 1) + 0.74;
+  [[-7, -0.74], [wallEnd, wallEnd + 0.32]].forEach((s) => {
+    const w = s[1] - s[0], x = (s[0] + s[1]) / 2, g = new THREE.Group();
+    lit(K.box(w, 3.0, 0.11, plaster, x, 0, 0, 0.004, g)); lit(K.box(w + 0.01, 0.1, 0.13, skirt, x, 0, 0, 0.008, g)); TXT.add(R, g);
+  });
+  /* a narrow plum contact where the wall meets the floor, kept off the lit threshold of the last door */
+  { const ct = CH.canvasTex(THREE, 64, 64, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+    const x0 = 0.6, x1 = wallEnd + 0.32, m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, 0.2), new THREE.MeshBasicMaterial({ map: ct, color: 0x2a1246, transparent: true, opacity: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+    m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, 0.003, 0.075 + 0.1); m.renderOrder = 1; m.userData.txBevel = false; m.material.userData.txSurface = false; R.scene.add(m); }
+  let leaves = 0, arms = 0; R.scene.traverse((m) => { if (m.name === 'rm-leaf') leaves++; if (m.name === 'lever-arm') arms++; });
+  if (leaves !== FIG.steps_before_clinic || arms !== FIG.steps_before_clinic || doors.length !== FIG.steps_before_clinic) throw new Error('drew ' + leaves + ' closed doors and ' + arms + ' levers for ' + FIG.steps_before_clinic + ' steps');
+
+  /* ---- THE ROOM THE TOOL HAS NOT REACHED: warm light under the last door, the nearest, and its fall on the floor ---- */
+  const slitM = new THREE.MeshStandardMaterial({ color: 0x4a2a10, emissive: 0xffb25e, emissiveIntensity: 3.2, name: 'door-undercut-light' }); slitM.userData.txSurface = false;
+  const slit = new THREE.Mesh(new THREE.BoxGeometry(1.07, 0.02, 0.012), slitM); slit.position.set(xOf(0), 0.024, 0.02 + ZF + 0.008); slit.userData.txBevel = false; R.scene.add(slit);
+  const fallTex = CH.canvasTex(THREE, 256, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.42)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = 'destination-in'; const sd = c.createLinearGradient(0, 0, w, 0); sd.addColorStop(0, 'rgba(0,0,0,0)'); sd.addColorStop(0.14, 'rgba(0,0,0,1)'); sd.addColorStop(0.86, 'rgba(0,0,0,1)'); sd.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = sd; c.fillRect(0, 0, w, h); });
+  const fallM = new THREE.MeshBasicMaterial({ map: fallTex, color: 0xffa94e, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }); fallM.userData.txSurface = false;
+  const fall = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.62), fallM); fall.rotation.x = -Math.PI / 2; fall.position.set(xOf(0), 0.005, 0.06 + 0.31); fall.renderOrder = 2; fall.userData.txBevel = false; R.scene.add(fall);
+  const spill = new THREE.PointLight(0xffb060, 0.9, 1.7, 2); spill.position.set(xOf(0), 0.07, 0.3); R.scene.add(spill);
+
+  /* ---- THE TOOL: the lit workstation cart, whole, at the far end of the row by the first step's door, nobody at it ---- */
+  const screens = [0, 1, 2].map((k) => CH.canvasTex(THREE, 1280, 768, (c, w, h) => {
+    /* a greeked record search: a list of patients, one row lit in the patient's rust, and a risk line falling. No word, letter or numeral. */
+    c.fillStyle = '#fbf4ea'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#ead9c6'; c.fillRect(0, 0, w, 70); c.fillStyle = '#c9a98c'; c.fillRect(34, 24, 220, 22); c.fillStyle = '#d9c2aa'; c.fillRect(w - 300, 22, 260, 26);
+    const shirts = ['#d98a5f', '#e7a977', '#c9755a', '#f0c08a', '#bf6f4c'];
+    for (let r = 0; r < 5; r++) {
+      const y = 104 + r * 126, on = r === (1 + k) % 5;
+      c.fillStyle = on ? '#f6cdb8' : '#f3e7d8'; c.beginPath(); c.roundRect(30, y, 470, 104, 20); c.fill();
+      if (on) { c.strokeStyle = '#b4664f'; c.lineWidth = 6; c.stroke(); }
+      c.fillStyle = on ? '#b4664f' : shirts[r]; c.beginPath(); c.arc(86, y + 52, 30, 0, 7); c.fill();
+      c.fillStyle = '#8f7a6a'; c.fillRect(140, y + 28, 250 + (r * 37 % 70), 16); c.fillStyle = '#c1ae9c'; c.fillRect(140, y + 60, 170 + (r * 53 % 110), 13);
+    }
+    c.fillStyle = '#f3e7d8'; c.beginPath(); c.roundRect(540, 104, 706, 630, 24); c.fill();
+    c.strokeStyle = '#c1ae9c'; c.lineWidth = 4; c.beginPath(); c.moveTo(600, 150); c.lineTo(600, 670); c.lineTo(1200, 670); c.stroke();
+    for (let j = 0; j < 3; j++) { c.strokeStyle = 'rgba(193,174,156,0.9)'; c.lineWidth = 5; c.beginPath(); for (let s = 0; s <= 6; s++) { const x = 620 + s * 94, y = 250 + j * 70 + Math.sin(s * 1.3 + j * 2) * 26; if (s) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
+    c.strokeStyle = '#b4664f'; c.lineWidth = 12; c.lineJoin = 'round'; c.beginPath(); const pts = [];
+    for (let s = 0; s <= 6; s++) { const x = 620 + s * 94, y = 220 + s * 62 + Math.sin(s * 1.7) * 18; pts.push([x, y]); if (s) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke();
+    const q = pts[2 + k * 2]; c.fillStyle = '#b4664f'; c.beginPath(); c.arc(q[0], q[1], 22, 0, 7); c.fill(); c.fillStyle = '#fbf4ea'; c.beginPath(); c.arc(q[0], q[1], 9, 0, 7); c.fill();
+  }));
+  const cart = K.make('workstation_cart', { lit: true, screen: 'blank', yaw: 6, glow: 1.15 });
+  cart.position.set(xOf(N - 1) + 1.35, 0, 0.95); cart.rotation.y = -0.85;      /* nosed toward the wall's end, its screen turned to the row and the camera */
+  TXT.add(R, cart); TXT.contact(R, cart);
+  let screen = null; cart.traverse((m) => { if (m.userData && m.userData.screen) screen = m; });
+  if (!screen) throw new Error('the cart has no screen to light');
+  screen.material.map = screens[0]; screen.material.needsUpdate = true;
+  const scrGlow = new THREE.PointLight(0xfff0dc, 0.4, 2.4, 2); { const s = cart.userData.screenAt(); scrGlow.position.set(s[0] - 0.3, s[1] - 0.1, s[2] + 0.3); } R.scene.add(scrGlow);
+  const cartBox = CH.rectOf(THREE, R, cart, 0);
+  if (cartBox[0] < 0 || cartBox[1] < 0 || cartBox[0] + cartBox[2] > CH.W || cartBox[1] + cartBox[3] > CH.H) throw new Error('the cart is cropped: ' + cartBox.map(Math.round).join(','));
+  if (cartBox[3] / CH.H < 0.28) throw new Error('the cart owns ' + (cartBox[3] / CH.H).toFixed(2) + ' of the frame height');
+
+  TXT.weather(R, { grime: 0.03, height: 0.12, mottle: 0.02, skip: [sweep, slab, fall, slit] });
+
+  /* ---- THE LABELS: one plain pill a step at the foot of its own door's latch jamb. The first step's door is by the cart,
+     the last step's door is nearest, so the steps come down the frame toward the viewer in order. ---- */
+  const doorOf = (k) => N - 1 - k;        /* step k (0 is the first) stands at this door */
+  const placed = [];
+  pills.forEach((el, k) => {
+    const i = doorOf(k), foot = P([xOf(i) + 0.76, 0, 0.1]), left = Math.round(foot[0] + 8);
+    el.style.left = left + 'px'; el.style.maxWidth = Math.min(PILL_MAX[k] || 340, 1000 - left) + 'px'; el.style.width = 'max-content';
+    /* shrink the pill to its own wrapped lines, so it is no wider than its words */
+    { const h0 = el.getBoundingClientRect().height; let lo = 60, hi = Math.ceil(el.getBoundingClientRect().width);
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; el.style.width = mid + 'px'; if (el.getBoundingClientRect().height > h0 + 1) lo = mid; else hi = mid; }
+      el.style.width = hi + 'px'; }
+    const b = el.getBoundingClientRect(), top = Math.round(foot[1] + 8);
+    el.style.top = top + 'px'; placed.push([left, top, b.width, b.height]);
+  });
+  for (let k = 1; k < N; k++) if (placed[k][1] < placed[k - 1][1] + placed[k - 1][3] + 5) throw new Error('step label ' + (k + 1) + ' is not below step label ' + k + ': ' + placed.map((p) => p.map(Math.round).join(',')).join(' | '));
+  placed.forEach((p, k) => { if (p[0] < 80 || p[0] + p[2] > 1001 || p[1] + p[3] > 1215) throw new Error('step label ' + (k + 1) + ' leaves the safe area: ' + p.map(Math.round).join(',')); });
+  { const hb = document.getElementById('hook').getBoundingClientRect(), lp = placed[N - 1]; if (lp[1] + lp[3] > hb.top - 6 && lp[0] < hb.right) throw new Error('the last step label sits on the headline: ' + lp.map(Math.round).join(',') + ' hook top ' + Math.round(hb.top)); }
+
+  /* ---- THE ACTING: each lever is tried in turn and springs back, the light under the last door breathes, the cart's search runs ---- */
+  levers.forEach((pv, i) => {
+    const k = doorOf(i);        /* tried in step order, the first step's lever first */
+    TXT.act(R, pv, 'fn', { name: 'lever-' + (k + 1) + '-tried', fn: (t, obj) => { const u = ((t - 0.5 - k * 1.1) % 5.2 + 5.2) % 5.2; obj.rotation.z = t < 0.5 ? 0 : 0.42 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, u / 0.8))), 1.5); } });
+  });
+  TXT.act(R, slit, 'fn', { name: 'light-under-last-door', fn: (t) => { const k = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 3.1); slitM.emissiveIntensity = 3.2 * (1 + 0.6 * k); fallM.opacity = 0.6 * (1 + 0.45 * k); spill.intensity = 0.9 * (1 + 0.9 * k); } });
+  TXT.act(R, screen, 'fn', { name: 'cart-search', fn: (t, obj) => { const k = Math.floor(t / 0.9) % screens.length; obj.material.map = screens[k]; obj.material.needsUpdate = true; scrGlow.intensity = 0.4 * (1 + 0.5 * Math.sin(t * 7) * Math.min(1, t)); } });
+  if (cart.userData.monitor) TXT.act(R, cart.userData.monitor, 'swing', { name: 'cart-monitor', axis: 'x', amp: 0.035, period: 3.3 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  console.log('F9 feet ' + doors.map((d, i) => P([xOf(i) + 0.76, 0, 0.1]).map(Math.round).join(',')).join(' | ') + ' levers ' + doors.map((d, i) => P([xOf(i) + 0.49, 1.02, 0.1]).map(Math.round).join(',')).join(' | ') + ' pills ' + placed.map((r) => r.map(Math.round).join(',')).join(' | ') + ' cart ' + cartBox.map(Math.round).join(','));
+
+  let seats = null;
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    if (!seats) {
+      seats = document.createElement('canvas'); seats.width = CH.W * 2; seats.height = CH.H * 2;
+      const sx = seats.getContext('2d'); sx.scale(2, 2);
+      [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: SEAT.furn, fade: 150 }); });
+      CH.seat(sx, { sel: '.hook, .dek', a: SEAT.type, fade: 260 });
+    }
+    cx.drawImage(seats, 0, 0, CH.W, CH.H);
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 9 of 9, THE CLOSE, STILL AHEAD (c90 c114 c135 c115 c108). LOOK V2 people.
+     Rebuild round, concept 3 of the concepts file: door levers on a bench. FIG.steps_before_clinic cut sections of a
+     clinic door stand in a receding row on a stained bench, each with a brass lever on its rose and a lock cylinder
+     above it, none of them turned. Behind the bench the lit workstation cart, standing in for the tool, faces the row
+     with nobody at it. Each step label sits beside the lever it names, in the order the steps come, first by the cart.
+     No person is drawn. Every count is read from FIG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.step { font-size:24px; font-weight:600; letter-spacing:-0.02em; line-height:1.24; white-space:normal; text-align:left;
+              padding:7px 14px 8px; border-radius:16px; text-wrap:balance; }
+  .dek .q { display:block; margin-top:12px; color:#FFF6EC; font-weight:700; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:470px; text-align:left">Four named steps still ahead.</h1>
+<p class="dek" id="dek" data-follow="18" style="left:82px; width:440px; font-size:25px; line-height:1.34">DreAMS is not in clinical use. The university says the process will involve these four steps. <span class="q">Whose records will it be searching?</span></p>
+<div class="lab plain step" id="l-0">A physician survey</div>
+<div class="lab plain step" id="l-1">Connecting DreAMS to patient records</div>
+<div class="lab plain step" id="l-2">A way for physicians to review its suggestions during appointments</div>
+<div class="lab plain step" id="l-3">Evaluating its impact on treatment decisions and patient health over time</div>
+<script>window.FIG = {"steps_before_clinic": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const CAM = [0.45, 1.2, 2.7], LOOK = [0.15, 0.3, 0.1];   /* a raised three quarter over the bench: every section shows a lit face, a top and a cast */
+const KEY = { az: 40, el: 40 };                          /* from the camera's right shoulder: the faces and the latch edges take it, the casts run left and away, clear of the labels */
+const FLOOR = -0.92;                                     /* the bench top is y 0, the studio floor is this far below it */
+const P0 = [0.265, 0, -0.8], STEP = [-0.135, 0, 0.5];      /* the first step stands nearest the cart, each next one nearer the camera */
+const BW = 0.24, BH = 0.30, BT = 0.045;                  /* a cut section of a 45 mm door */
+const LEVER_Y = 0.112, LOCK_Y = 0.212, ROSE_X = 0.058, YAW = 0.34;  /* lever low, the lock cylinder above it, both by the latch edge, which is turned to the camera */
+const C_DOOR = 0x7f66d4, C_CORE = 0xe9bd86, C_BENCH = '#9a4a3e';
+const SEAT = { furn: 0.3, type: 0.16 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const N = FIG.steps_before_clinic;
+  if (!Number.isInteger(N) || N < 1) throw new Error('steps_before_clinic is not a count');
+  const pills = Array.prototype.slice.call(document.querySelectorAll('.lab.step'));
+  if (pills.length !== N) throw new Error('the slide carries ' + pills.length + ' step labels for ' + N + ' steps');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still ahead", counter: "09 / 09", src: "c90 c114 c135 c115 c108", fit: { min: 46, max: 60, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0.002 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 26, d: 9, h: 9, radius: 2.2, y: FLOOR, env: 0.75, hemi: 0.45, floor: 0x4450c8, wall: 0x3646b8 }));
+  const spec = CH.rigSpec(W, 5, 4096); spec.key = Object.assign({}, spec.key, { i: spec.key.i * 0.85, radius: 4 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0.1, 0], { distance: 14, shadowFar: 40, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+  R.scene.add(new THREE.HemisphereLight(0x9a86f2, 0xf6c8a6, 0.18));      /* a violet fill, so every cast leans plum */
+  const P = (p) => CH.project(THREE, R, p);
+
+  /* ---- THE BENCH: one stained hardwood top, staves running left to right, bleeding past three edges of the frame ---- */
+  const benchTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = C_BENCH; g.fillRect(0, 0, w, h);
+    const r = CH.rng(909), BD = 6, bw = w / BD;
+    for (let s = 0; s < BD; s++) {
+      const x = s * bw, k = r();
+      g.fillStyle = k < 0.5 ? 'rgba(70,22,60,' + (0.03 + r() * 0.09) + ')' : 'rgba(255,170,120,' + (0.02 + r() * 0.07) + ')'; g.fillRect(x, 0, bw, h);
+      for (let j = 0; j < 46; j++) { g.strokeStyle = 'rgba(60,20,50,' + (0.03 + r() * 0.06) + ')'; g.lineWidth = 0.8 + r() * 1.6; const xx = x + r() * bw, a = (r() - 0.5) * 14;
+        g.beginPath(); g.moveTo(xx, 0); g.bezierCurveTo(xx + a, h * 0.3, xx - a, h * 0.7, xx, h); g.stroke(); }
+      g.fillStyle = 'rgba(50,14,44,0.2)'; g.fillRect(x, 0, 2, h);
+    }
+  }, [8 / 1.2, 4.4 / 1.2]);
+  const benchM = new THREE.MeshStandardMaterial({ map: benchTex, roughness: 0.5, metalness: 0, name: 'stained-hardwood-bench' });
+  benchM.userData.txSurface = 'wood';
+  const bench = new THREE.Mesh(new THREE.BoxGeometry(8, 0.07, 4.4), benchM);
+  bench.position.set(0, -0.035, 1.05); bench.receiveShadow = true; bench.castShadow = true; bench.name = 'bench-top'; bench.userData.txGround = true; bench.userData.txBevel = false;
+  R.scene.add(bench);
+  /* the rail under the far edge, so the top reads as a thick bench and not a sheet */
+  const lipping = new THREE.MeshStandardMaterial({ color: 0xd49a62, roughness: 0.65, name: 'oak-lipping-wood' }); lipping.userData.txSurface = 'wood';
+  const railM = new THREE.MeshStandardMaterial({ color: 0x5e2a4a, roughness: 0.6, name: 'bench-rail-wood' }); railM.userData.txSurface = 'wood';
+  { const rail = K.box(8, 0.12, 0.05, railM, 0, -0.19, -1.09, 0.006, R.scene); rail.castShadow = true; rail.receiveShadow = true;
+    const nose = K.box(8, 0.076, 0.034, lipping, 0, -0.072, -1.167, 0.008, R.scene); nose.castShadow = true; nose.receiveShadow = true; }   /* an oak nosing on the far edge */
+
+  /* ---- THE STEPS: FIG.steps_before_clinic cut sections of a clinic door, each with a lever on its rose and a lock cylinder ---- */
+  const brass = new THREE.MeshStandardMaterial({ color: 0xd6b658, metalness: 1, roughness: 0.24, name: 'brass-lever' }); brass.userData.txSurface = 'brushed';
+  const brassRose = new THREE.MeshStandardMaterial({ color: 0xead072, metalness: 1, roughness: 0.4, name: 'brass-rose' }); brassRose.userData.txSurface = 'brushed';
+  const steelPlug = new THREE.MeshStandardMaterial({ color: 0xe6e2ea, metalness: 0.95, roughness: 0.3, name: 'steel-lock-plug' }); steelPlug.userData.txSurface = 'brushed';
+  const slotM = new THREE.MeshStandardMaterial({ color: 0x2c1746, roughness: 0.8, name: 'keyway-shadow' }); slotM.userData.txSurface = false;
+  const laminate = new THREE.MeshPhysicalMaterial({ color: C_DOOR, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.5, name: 'door-laminate-paint' }); laminate.userData.txSurface = 'paint';
+  const core = new THREE.MeshStandardMaterial({ color: C_CORE, roughness: 0.7, name: 'oak-core-wood' }); core.userData.txSurface = 'wood';
+  const lit = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
+
+  /* the lever's centre line in its own frame: out of the rose along +z, a filleted turn, the grip along +x, a return toward the door */
+  function leverPath() {
+    const pts = [], add = (x, z) => pts.push(new THREE.Vector3(-x, 0, z));      /* the grip runs toward the hinge side, away from the latch edge */
+    for (let i = 0; i <= 4; i++) add(0, 0.010 + 0.032 * i / 4);
+    for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; add(0.016 - 0.016 * Math.cos(a), 0.042 + 0.016 * Math.sin(a)); }
+    for (let i = 1; i <= 8; i++) add(0.016 + (0.124 - 0.016) * i / 8, 0.058);
+    for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; add(0.124 + 0.013 * Math.sin(a), 0.045 + 0.013 * Math.cos(a)); }
+    for (let i = 1; i <= 3; i++) add(0.137, 0.045 - 0.014 * i / 3);
+    return new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  }
+  const disc = (r, t, mat) => {       /* a turned rose: a flat face, a rolled shoulder, standing off the door along +z */
+    const prof = [[0, t], [r * 0.74, t], [r * 0.9, t * 0.86], [r * 0.985, t * 0.55], [r, t * 0.2], [r, 0]].map((p) => new THREE.Vector2(p[0], p[1]));
+    const m = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), mat); m.rotation.x = Math.PI / 2; m.userData.txBevel = false; return lit(m);
+  };
+  const contactTex = CH.canvasTex(THREE, 256, 96, (c, w, h) => { c.clearRect(0, 0, w, h); c.filter = 'blur(9px)'; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(26, 26, w - 52, h - 52, 10); c.fill(); });
+  const blocks = [], levers = [];
+  for (let i = 0; i < N; i++) {
+    const g = new THREE.Group(); g.name = 'door-section-' + (i + 1);
+    /* the section: an oak core between two laminate faces, an oak lipping on the latch edge */
+    lit(K.box(BW, BH, BT - 0.008, core, 0, 0, 0, 0.0015, g));
+    lit(K.box(BW + 0.001, BH + 0.0005, 0.004, laminate, 0, 0, BT / 2 - 0.002, 0.0012, g));
+    lit(K.box(BW + 0.001, BH + 0.0005, 0.004, laminate, 0, 0, -BT / 2 + 0.002, 0.0012, g));
+    lit(K.box(0.008, BH + 0.0006, BT - 0.008, lipping, BW / 2 - 0.004, 0, 0, 0.001, g));
+    const zf = BT / 2, xe = BW / 2;
+    /* the backplate carries both: a long brass plate with a screw at each end */
+    const plate = lit(TXT.roundedBox(0.046, 0.2, 0.005, 0.0022, brassRose)); plate.position.set(ROSE_X, (LEVER_Y + LOCK_Y) / 2, zf + 0.0025); plate.userData.txBevel = false; g.add(plate);
+    [LEVER_Y - 0.04, LOCK_Y + 0.04].forEach((y) => { const sc = lit(new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 0.002, 16), steelPlug)); sc.rotation.x = Math.PI / 2; sc.position.set(ROSE_X, y, zf + 0.0058); sc.userData.txBevel = false; g.add(sc); });
+    const zp = zf + 0.005;
+    /* the lever set */
+    const rose = disc(0.0215, 0.009, brass); rose.position.set(ROSE_X, LEVER_Y, zp); g.add(rose);
+    const pivot = new THREE.Group(); pivot.position.set(ROSE_X, LEVER_Y, zp); pivot.name = 'lever-pivot'; g.add(pivot);
+    const collar = lit(new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.014, 0.012, 32), brass)); collar.rotation.x = Math.PI / 2; collar.position.set(0, 0, 0.013); collar.userData.txBevel = false; pivot.add(collar);
+    const path = leverPath();
+    const arm = lit(new THREE.Mesh(new THREE.TubeGeometry(path, 96, 0.0098, 20, false), brass)); arm.name = 'lever-arm'; arm.userData.txBevel = false; pivot.add(arm);
+    const tip = lit(new THREE.Mesh(new THREE.SphereGeometry(0.0098, 20, 14), brass)); tip.position.copy(path.getPoint(1)); tip.userData.txBevel = false; pivot.add(tip);
+    levers.push(pivot);
+    /* the lock cylinder above it: a collar, a steel plug and a keyway standing upright */
+    const lockRose = disc(0.0165, 0.008, brass); lockRose.position.set(ROSE_X, LOCK_Y, zp); g.add(lockRose);
+    const plug = lit(new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.004, 28), steelPlug)); plug.rotation.x = Math.PI / 2; plug.position.set(ROSE_X, LOCK_Y, zp + 0.0095); plug.userData.txBevel = false; g.add(plug);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.0028, 0.0115, 0.001), slotM); slot.position.set(ROSE_X, LOCK_Y, zp + 0.0118); slot.userData.txBevel = false; g.add(slot);
+    /* the latch edge: two brass forends let into the lipping, the latch bolt and the deadbolt both thrown */
+    [[LEVER_Y, 0.075, 0.013, 0.024], [LOCK_Y, 0.06, 0.019, 0.03]].forEach((q) => {
+      const fp = lit(TXT.roundedBox(0.003, q[1], 0.024, 0.001, brassRose)); fp.position.set(xe + 0.001, q[0], 0); fp.userData.txBevel = false; g.add(fp);
+      const bolt = lit(TXT.roundedBox(q[2], q[3], 0.013, 0.0025, brass)); bolt.position.set(xe + 0.002 + q[2] / 2, q[0], 0); bolt.userData.txBevel = false; g.add(bolt);
+    });
+    g.position.set(P0[0] + STEP[0] * i, 0, P0[2] + STEP[2] * i); g.rotation.y = YAW;
+    /* its own contact: a narrow plum falloff under the foot (the engine's contact is sized for things a metre across) */
+    const ct = new THREE.Mesh(new THREE.PlaneGeometry(BW + 0.07, BT + 0.07), new THREE.MeshBasicMaterial({ map: contactTex, color: 0x2a1246, transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+    ct.rotation.x = -Math.PI / 2; ct.position.set(0, 0.0015, 0.004); ct.renderOrder = 1; ct.userData.txBevel = false; g.add(ct);
+    TXT.add(R, g); blocks.push(g);
+  }
+  let arms = 0; R.scene.traverse((m) => { if (m.name === 'lever-arm') arms++; });
+  if (arms !== FIG.steps_before_clinic || blocks.length !== FIG.steps_before_clinic) throw new Error('drew ' + arms + ' levers for ' + FIG.steps_before_clinic + ' steps');
+
+  /* ---- THE TOOL: the lit workstation cart behind the bench, facing the row, with nobody at it ---- */
+  const screens = [0, 1, 2].map((k) => CH.canvasTex(THREE, 1280, 768, (c, w, h) => {
+    /* a greeked record search: a list of patients, one row lit in the patient's rust, and a risk line falling. No word, letter or numeral. */
+    c.fillStyle = '#fbf4ea'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#ead9c6'; c.fillRect(0, 0, w, 70); c.fillStyle = '#c9a98c'; c.fillRect(34, 24, 220, 22); c.fillStyle = '#d9c2aa'; c.fillRect(w - 300, 22, 260, 26);
+    const shirts = ['#d98a5f', '#e7a977', '#c9755a', '#f0c08a', '#bf6f4c'];
+    for (let r = 0; r < 5; r++) {
+      const y = 104 + r * 126, on = r === (1 + k) % 5;
+      c.fillStyle = on ? '#f6cdb8' : '#f3e7d8'; c.beginPath(); c.roundRect(30, y, 470, 104, 20); c.fill();
+      if (on) { c.strokeStyle = '#b4664f'; c.lineWidth = 6; c.stroke(); }
+      c.fillStyle = on ? '#b4664f' : shirts[r]; c.beginPath(); c.arc(86, y + 52, 30, 0, 7); c.fill();
+      c.fillStyle = '#8f7a6a'; c.fillRect(140, y + 28, 250 + (r * 37 % 70), 16); c.fillStyle = '#c1ae9c'; c.fillRect(140, y + 60, 170 + (r * 53 % 110), 13);
+    }
+    c.fillStyle = '#f3e7d8'; c.beginPath(); c.roundRect(540, 104, 706, 630, 24); c.fill();
+    c.strokeStyle = '#c1ae9c'; c.lineWidth = 4; c.beginPath(); c.moveTo(600, 150); c.lineTo(600, 670); c.lineTo(1200, 670); c.stroke();
+    for (let j = 0; j < 3; j++) { c.strokeStyle = 'rgba(193,174,156,0.9)'; c.lineWidth = 5; c.beginPath(); for (let s = 0; s <= 6; s++) { const x = 620 + s * 94, y = 250 + j * 70 + Math.sin(s * 1.3 + j * 2) * 26; if (s) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
+    c.strokeStyle = '#b4664f'; c.lineWidth = 12; c.lineJoin = 'round'; c.beginPath(); const pts = [];
+    for (let s = 0; s <= 6; s++) { const x = 620 + s * 94, y = 220 + s * 62 + Math.sin(s * 1.7) * 18; pts.push([x, y]); if (s) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke();
+    const q = pts[2 + k * 2]; c.fillStyle = '#b4664f'; c.beginPath(); c.arc(q[0], q[1], 22, 0, 7); c.fill(); c.fillStyle = '#fbf4ea'; c.beginPath(); c.arc(q[0], q[1], 9, 0, 7); c.fill();
+  }));
+  const cart = K.make('workstation_cart', { lit: true, screen: 'blank', yaw: 6, glow: 1.15, height: 0.9 });
+  cart.position.set(0.66, FLOOR, -1.9); cart.rotation.y = -0.2;      /* turned to the row and a little to the camera */
+  TXT.add(R, cart); TXT.contact(R, cart, { y: FLOOR });      /* its contact lies on the studio floor it stands on, never on the bench plane */
+  let screen = null; cart.traverse((m) => { if (m.userData && m.userData.screen) screen = m; });
+  if (!screen) throw new Error('the cart has no screen to light');
+  screen.material.map = screens[0]; screen.material.needsUpdate = true;
+  const scrGlow = new THREE.PointLight(0xfff0dc, 0.35, 2.4, 2); { const s = cart.userData.screenAt(); scrGlow.position.set(s[0] - 0.06, s[1] - 0.1, s[2] + 0.4); } R.scene.add(scrGlow);
+
+  TXT.weather(R, { grime: 0.02, height: 0.1, mottle: 0.02, skip: [sweep, bench] });
+
+  /* ---- THE LABELS: one plain pill a step, beside its own lever's grip, in the order the steps come (first by the cart) ---- */
+  const world = (g, x, y, z) => { g.updateMatrixWorld(true); const v = new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); return [v.x, v.y, v.z]; };
+  const rects = blocks.map((g) => CH.rectOf(THREE, R, g, 0));
+  const placed = [];
+  pills.forEach((el, i) => {
+    /* the pill stands on the bench at the foot of its section's latch edge, under the thrown bolts */
+    const foot = P(world(blocks[i], BW / 2 + 0.035, 0, BT / 2)), left = Math.round(foot[0]);
+    el.style.left = left + 'px'; el.style.maxWidth = Math.max(150, 1000 - left) + 'px'; el.style.width = 'max-content';
+    /* shrink the pill to its own wrapped lines, so it is no wider than its words */
+    { const h0 = el.getBoundingClientRect().height; let lo = 60, hi = Math.ceil(el.getBoundingClientRect().width);
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; el.style.width = mid + 'px'; if (el.getBoundingClientRect().height > h0 + 1) lo = mid; else hi = mid; }
+      el.style.width = hi + 'px'; }
+    const b = el.getBoundingClientRect(), top = Math.round(foot[1] + 6 - b.height);
+    el.style.top = top + 'px'; placed.push([left, top, b.width, b.height]);
+    if (i > 0) { const pr = rects[i - 1]; if (left < pr[0] + pr[2] && top < pr[1] + pr[3] + 4) throw new Error('step label ' + (i + 1) + ' leans on section ' + i); }
+  });
+  for (let i = 1; i < N; i++) if (placed[i][1] < placed[i - 1][1] + placed[i - 1][3] + 6) throw new Error('step label ' + (i + 1) + ' is not below step label ' + i);
+  placed.forEach((p, i) => { if (p[0] + p[2] > 1001 || p[1] + p[3] > 1215) throw new Error('step label ' + (i + 1) + ' leaves the safe area: ' + p.map(Math.round).join(',')); });
+
+  /* ---- THE ACTING: each lever is tried in turn and springs back, the cart's search runs, its monitor nods ---- */
+  levers.forEach((pv, i) => {
+    TXT.act(R, pv, 'fn', { name: 'lever-' + (i + 1) + '-tried', fn: (t, obj) => { const u = ((t - 0.5 - i * 1.1) % 5.2 + 5.2) % 5.2; obj.rotation.z = t < 0.5 ? 0 : 0.42 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, u / 0.8))), 1.5); } });
+  });
+  TXT.act(R, screen, 'fn', { name: 'cart-search', fn: (t, obj) => { const k = Math.floor(t / 0.9) % screens.length; obj.material.map = screens[k]; obj.material.needsUpdate = true; scrGlow.intensity = 0.35 * (1 + 0.5 * Math.sin(t * 7) * Math.min(1, t)); } });
+  if (cart.userData.monitor) TXT.act(R, cart.userData.monitor, 'swing', { name: 'cart-monitor', axis: 'x', amp: 0.035, period: 3.3 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  console.log('F9 blocks ' + rects.map((r) => r.map(Math.round).join(',')).join(' | ') + ' pills ' + placed.map((r) => r.map(Math.round).join(',')).join(' | ') + ' cart ' + CH.rectOf(THREE, R, cart, 0).map(Math.round).join(','));
+
+  let seats = null;
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    if (!seats) {
+      seats = document.createElement('canvas'); seats.width = CH.W * 2; seats.height = CH.H * 2;
+      const sx = seats.getContext('2d'); sx.scale(2, 2);
+      [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: SEAT.furn, fade: 150 }); });
+      CH.seat(sx, { sel: '.hook, .dek', a: SEAT.type, fade: 320 });
+    }
+    cx.drawImage(seats, 0, 0, CH.W, CH.H);
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

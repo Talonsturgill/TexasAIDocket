@@ -4,16 +4,16 @@
       "file": "slide-03.html",
       "fails": [],
       "warns": [
-        "console error: TXBENCH: RELIEF {\"height_range\":48.380686839340285,\"materials\":9,\"cast_fraction\":0.4717869394543629,\"area\":1,\"render_ms\":27801.900000000373}",
-        "console error: FRAME03 plan 2558x2704 prints 125 kept 16 yWall 237 type [598,628,1000,1120] shoeW432 66 shoeHits 40072 wallPx 2056008 corrPx 1887906",
-        "busy art under text (bg edge density 0.03) beneath 'It searches existing patient data.' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "console error: TXBENCH: RELIEF {\"height_range\":374.9865143157094,\"materials\":9,\"cast_fraction\":0.41908334702583483,\"area\":1,\"render_ms\":32898.79999999702}",
+        "console error: FRAME03 plan 3195x2543 fronts 2 pulled 3 rust 1 type [690,368,1000,892] rust432 84 facePx 564563 planPx 5261295 knobPx 6142 rustPx 96799 upPx 149046 pills [[80,897,324],[338,918,705]]",
+        "a drawn rule crosses the glyph band of 'DreAMS combines machine learning and mat' (canvas edge .pixels at 692,741 281x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
       ],
       "bands": [
-        0.8908,
-        0.9328,
-        0.954
+        0.9202,
+        0.8256,
+        0.9081
       ],
-      "band_ratio": 1.029
+      "band_ratio": 1.0253
     }
   ],
   "fails": 0,

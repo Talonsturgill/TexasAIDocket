@@ -1,0 +1,266 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 9 of 9, THE CLOSE, STILL AHEAD (c90 c114 c135 c115 c108). LOOK V2 people.
+     A clinic corridor opened like a section: the near wall and the ceiling are cut away (a low curb of the same plaster marks the cut)
+     and a raised three quarter camera looks along it. The lit workstation cart, standing in for the tool, is parked large
+     in the lobby at the lower left with nobody at it. FIG.steps_before_clinic closed clinic_portal doors stand across the
+     corridor one after another, each vision panel and each bay behind it warmer than the last, and past the last door the
+     patient waits on the exam table in the warmest room. Each door carries one of the four step labels as a plain pill.
+     At eye height on the axis every closed leaf hides the next, so the cut wall is what lets the count be read.
+     Every count is read from FIG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.step { font-size:24px; font-weight:600; letter-spacing:-0.02em; line-height:1.3; white-space:normal; text-align:left;
+              padding:10px 16px 11px; border-radius:22px; background:rgba(36,22,78,0.8); }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:500px; top:930px; width:450px; text-align:left">Four named steps still ahead.</h1>
+<p class="dek" id="dek" data-follow="20" style="left:502px; width:496px; font-size:24px; line-height:1.36">DreAMS is not in clinical use. The university says the process will involve these four steps. Each door is one. The full record is at texasaidocket.com. Whose records will it be searching?</p>
+<div class="lab plain step" id="l-0">A physician survey</div>
+<div class="lab plain step" id="l-1">Connecting DreAMS to patient records</div>
+<div class="lab plain step" id="l-2">A way for physicians to review its suggestions during appointments</div>
+<div class="lab plain step" id="l-3">Evaluating its impact on treatment decisions and patient health over time</div>
+<script>window.FIG = {"steps_before_clinic": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 36;
+const CAM = [7.7, 2.55, 5.9];
+const KEY = { az: 28, el: 40 };              /* through the cut side and from the front: the door faces take it, the far wall grazes it, and every door lays a plum cast into the bay behind it */
+const Z0 = -3, PITCH = 2.42;                 /* the first door, and the metres between doors */
+const HALF = 1.0;                            /* the corridor is 2 m wide */
+const WALL_H = 4.1, STUB_H = 2.9;
+const C_WALL = 0x6e58c8, C_FLOOR = '#eeb48a';
+/* the pills' left edge, width and row in design px, by door: row 0 stands just over the door heads, row 1 above it */
+const PILL = [[80, 0, 0], [196, 322, 1], [470, 356, 0], [632, 368, 1]];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const N = FIG.steps_before_clinic;
+  if (!Number.isInteger(N) || N < 1) throw new Error('steps_before_clinic is not a count');
+  const pills = Array.prototype.slice.call(document.querySelectorAll('.lab.step'));
+  if (pills.length !== N) throw new Error('the slide carries ' + pills.length + ' step labels for ' + N + ' steps');
+  if (PILL.length < N) throw new Error('no pill seat for door ' + N);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still ahead", counter: "09 / 09", src: "c90 c114 c135 c115 c108", fit: { min: 46, max: 54, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 300, fog: 0.002 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [-0.81, 0.09, -6.97] });
+
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 90, d: 46, h: 18, radius: 3, y: -0.1, env: 0.42, hemi: 0.26 }));
+  const spec = CH.rigSpec(W, 24, 4096); spec.key = Object.assign({}, spec.key, { i: spec.key.i * 0.68, radius: 5 });
+  if (spec.ambient) spec.ambient = Object.assign({}, spec.ambient, { i: spec.ambient.i * 0.5 });
+  if (spec.fill) spec.fill = Object.assign({}, spec.fill, { i: spec.fill.i * 0.6 });   /* less fill, so the plum casts hold */   /* the lamps behind the doors have to show against the key */
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([1.5, 1, -4.5], { distance: 34, shadowFar: 90, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.004);
+  R.scene.add(new THREE.HemisphereLight(0x9a86f2, 0xf6c8a6, 0.18));     /* a violet fill, so every cast leans plum */
+
+  const zOf = (i) => Z0 - i * PITCH;
+  const ZN = zOf(N - 1), ZB = ZN - 3.4;        /* the last door, and the exam room's back wall */
+
+  /* aim: the second door's middle sits a little left of centre and above the middle, so the lobby floor is the quiet
+     at the lower right and the tall wall is the quiet behind the labels */
+  CH.aim(THREE, R, TXT, CAM, [0, 1.1, zOf(1)], 512, 554, FOV);
+  const P = (p) => CH.project(THREE, R, p);
+  const floorAt = (sx, sy) => {
+    R.camera.updateMatrixWorld(true);
+    const d = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+    const t = -R.camera.position.y / d.y; return [R.camera.position.x + d.x * t, 0, R.camera.position.z + d.z * t];
+  };
+
+  const arch = new THREE.Group(); arch.name = 'section';
+  const lit = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
+  const bx = (w, h, d, mat, x, y0, z, r) => lit(K.box(w, h, d, mat, x, y0, z, r == null ? 0.01 : r, arch));
+
+  /* ---- THE FLOOR: one sheet of warm vinyl under the lobby, the corridor and the exam room, bleeding past every edge ---- */
+  const TILE = 1.2;
+  const vinylTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = C_FLOOR; g.fillRect(0, 0, w, h);
+    const r = CH.rng(909);
+    for (let i = 0; i < 11000; i++) { const k = r(); g.fillStyle = k < 0.45 ? 'rgba(126,92,190,' + (0.10 + r() * 0.16) + ')' : (k < 0.8 ? 'rgba(255,248,244,0.5)' : 'rgba(240,150,120,' + (0.10 + r() * 0.14) + ')');
+      g.fillRect(r() * w, r() * h, 1.5 + r() * 3.5, 1.5 + r() * 2.5); }
+    for (let i = 0; i < 46; i++) { g.fillStyle = 'rgba(150,110,200,0.04)'; g.beginPath(); g.ellipse(r() * w, r() * h, 60 + r() * 170, 30 + r() * 90, r() * 3, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(104,74,168,0.5)'; g.fillRect(0, 0, w, 4); g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillRect(0, 4, w, 2);   /* one welded seam a tile */
+  }, [1 / TILE, 1 / TILE]);
+  const vinylM = new THREE.MeshStandardMaterial({ map: vinylTex, roughness: 0.72, metalness: 0, name: 'vinyl-floor' });
+  vinylM.userData.txSurface = 'plastic';
+  const outline = [[-HALF, 9], [34, 9], [34, ZB], [-HALF, ZB]];
+  const shp = new THREE.Shape(); outline.forEach((p, i) => { if (i) shp.lineTo(p[0], -p[1]); else shp.moveTo(p[0], -p[1]); }); shp.closePath();
+  const slabG = new THREE.ExtrudeGeometry(shp, { depth: 0.088, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3 });
+  slabG.rotateX(-Math.PI / 2); slabG.translate(0, -0.1, 0);
+  const slab = new THREE.Mesh(slabG, vinylM); slab.receiveShadow = true; slab.castShadow = true; slab.name = 'vinyl-floor'; slab.userData.txGround = true; slab.userData.txBevel = false;
+  R.scene.add(slab);
+
+  /* ---- THE WALLS LEFT STANDING: the far wall, the exam room's back wall, a stub from the far wall to each door frame ---- */
+  const plaster = new THREE.MeshStandardMaterial({ color: C_WALL, roughness: 0.9, name: 'plaster-wall' }); plaster.userData.txSurface = 'paint';
+  const base = new THREE.MeshStandardMaterial({ color: 0xf7ece2, roughness: 0.55, name: 'skirting-paint' }); base.userData.txSurface = 'paint';
+  const cut = plaster;
+  const oak = new THREE.MeshStandardMaterial({ color: 0xe0a868, roughness: 0.5, name: 'oak-rail' }); oak.userData.txSurface = 'wood';
+  const steel = new THREE.MeshStandardMaterial({ color: 0xcfd2dc, roughness: 0.3, metalness: 0.9, name: 'brushed-steel' });
+  const wallLen = 9 - ZB + 0.14;
+  bx(0.14, WALL_H, wallLen, plaster, -HALF - 0.07, 0, (9 + ZB - 0.14) / 2, 0.012);
+  bx(0.02, 0.11, wallLen - 0.2, base, -HALF + 0.01, 0, (9 + ZB) / 2, 0.006);
+  bx(2.9 + HALF, WALL_H, 0.14, plaster, (2.9 - HALF) / 2, 0, ZB - 0.07, 0.012);
+  bx(2.9 + HALF - 0.04, 0.11, 0.02, base, (2.9 - HALF) / 2, 0, ZB + 0.01, 0.006);
+  /* the handrail a clinic corridor has, in runs between the door stubs, on steel brackets */
+  const runs = [[8.4, Z0 + 0.3]]; for (let i = 0; i < N - 1; i++) runs.push([zOf(i) - 0.3, zOf(i + 1) + 0.3]);
+  runs.forEach((s) => {
+    lit(K.bar([-HALF + 0.085, 0.92, s[0]], [-HALF + 0.085, 0.92, s[1]], 0.022, oak, 14, arch));
+    const n = Math.max(2, Math.round((s[0] - s[1]) / 1.1));
+    for (let k = 0; k < n; k++) { const z = s[0] - 0.15 - (s[0] - s[1] - 0.3) * k / (n - 1); lit(K.bar([-HALF, 0.86, z], [-HALF + 0.085, 0.9, z], 0.008, steel, 8, arch)); }
+  });
+  /* THE CUT: a low curb of the same plaster where the corridor's near wall and the exam room's near walls were sliced off */
+  bx(0.12, 0.16, Z0 - ZN, cut, HALF + 0.06, 0, (Z0 + ZN) / 2, 0.012);
+  bx(2.9 - HALF, 0.16, 0.12, cut, (2.9 + HALF) / 2, 0, ZN - 0.06, 0.012);
+  bx(0.12, 0.16, ZN - ZB, cut, 2.9 - 0.06, 0, (ZN + ZB) / 2, 0.012);
+
+  /* ---- THE DOORS: FIG.steps_before_clinic closed leaves, each vision panel and each bay behind it warmer than the last ---- */
+  const doors = [], glows = [], spills = [];
+  const tOf = (i) => N > 1 ? i / (N - 1) : 1;
+  const warm = (i) => new THREE.Color(0xff8a30).lerp(new THREE.Color(0xffb866), tOf(i));
+  const lampOf = (i) => 0.16 + 0.84 * Math.pow(tOf(i), 1.2);       /* how lit the pane is: nearly dark at the first door, full at the last */
+  for (let i = 0; i < N; i++) {
+    const z = zOf(i), g = 1.0 + 0.6 * i;
+    const d = K.make('clinic_portal', { leaf: 'closed', glow: g, door: 0xcabfe0 });
+    d.position.set(0, 0, z); TXT.add(R, d); TXT.contact(R, d); doors.push(d);
+    d.userData.panel.material.emissive = warm(i); d.userData.panel.material.color = new THREE.Color(0x1a0d05); d.userData.panel.material.roughness = 0.6; d.userData.panel.material.emissiveIntensity = lampOf(i);
+    if (lampOf(i) > 0.3) { const pw = new THREE.Vector3(); d.updateMatrixWorld(true); d.userData.panel.getWorldPosition(pw); CH.lampGlow(THREE, R, [pw.x, pw.y, pw.z + 0.06], warm(i).getHex(), 1.5 * lampOf(i), 0).material.opacity = 0.55 * lampOf(i); }
+    bx(HALF - 0.65, STUB_H, 0.11, plaster, -(HALF + 0.65) / 2, 0, z, 0.01);
+    bx(HALF - 0.65, 0.11, 0.02, base, -(HALF + 0.65) / 2, 0, z + 0.065, 0.006);
+    bx(0.47, 0.16, 0.11, cut, 0.65 + 0.235, 0, z, 0.012);                 /* the near side of this cross wall, cut */
+    bx(0.15, 0.15, 0.012, base, -(HALF + 0.65) / 2, 1.42, z + 0.061, 0.004);   /* a blank room plate */
+    /* the light under the door, the panel's own spill on the leaf and the floor before it */
+    const under = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.008, 0.03), new THREE.MeshStandardMaterial({ color: 0x402a10, emissive: warm(i), emissiveIntensity: 0.3 + 2.4 * lampOf(i), name: 'door-undercut-light' }));
+    under.material.userData.txSurface = false; under.userData.txBevel = false; under.position.set(0, 0.006, z + 0.05); R.scene.add(under);
+    const spill = new THREE.PointLight(warm(i), 0.1 + 1.3 * lampOf(i), 3.2, 2); spill.position.set(0.1, 0.6, z + 0.62); R.scene.add(spill);
+    /* the bay behind this door, lit from above: the corridor warms as it nears the room */
+    const last = i === N - 1;
+    const bay = new THREE.PointLight(last ? new THREE.Color(0xfff0e2) : warm(i), last ? 3.0 : 1.0 + 1.1 * i, last ? 9 : 5.5, 2);
+    bay.position.set(last ? 0.9 : 0.1, 2.5, z - (last ? 1.6 : PITCH / 2)); R.scene.add(bay);
+    glows.push({ pane: d.userData.panel, under, spill, bay });
+    spills.push(spill);
+  }
+  TXT.add(R, arch);
+  let leaves = 0; R.scene.traverse((m) => { if (m.name === 'rm-leaf') leaves++; });
+  if (leaves !== FIG.steps_before_clinic || doors.length !== FIG.steps_before_clinic) throw new Error('drew ' + leaves + ' closed doors for ' + FIG.steps_before_clinic + ' steps');
+
+  /* ---- THE ROOM PAST THE LAST DOOR: the patient on the exam table, small, facing the door ---- */
+  const table = K.make('exam_table'); const TX = 0.25, TZ = ZN - 1.8;
+  table.position.set(TX, 0, TZ); TXT.add(R, table); TXT.contact(R, table);
+  const pat = K.make('person', Object.assign({}, CH.PATIENT, { pose: 'sit_read', headPitch: 0.12 }));   /* he looks at the last door */
+  pat.position.set(TX + 0.25, 0.81 - 0.45, TZ + 0.2); TXT.add(R, pat);
+
+  /* ---- THE TOOL: the lit workstation cart, parked in the lobby with nobody at it, headed for the first door ---- */
+  const screens = [0, 1, 2].map((k) => CH.canvasTex(THREE, 1280, 768, (c, w, h) => {
+    /* a greeked record search: a list of patients, one row lit in the patient's rust, and a risk line falling. No word, letter or numeral. */
+    c.fillStyle = '#fbf4ea'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#ead9c6'; c.fillRect(0, 0, w, 70); c.fillStyle = '#c9a98c'; c.fillRect(34, 24, 220, 22); c.fillStyle = '#d9c2aa'; c.fillRect(w - 300, 22, 260, 26);
+    const shirts = ['#d98a5f', '#e7a977', '#c9755a', '#f0c08a', '#bf6f4c'];
+    for (let r = 0; r < 5; r++) {
+      const y = 104 + r * 126, on = r === (1 + k) % 5;
+      c.fillStyle = on ? '#f6cdb8' : '#f3e7d8'; c.beginPath(); c.roundRect(30, y, 470, 104, 20); c.fill();
+      if (on) { c.strokeStyle = '#b4664f'; c.lineWidth = 6; c.stroke(); }
+      c.fillStyle = on ? '#b4664f' : shirts[r]; c.beginPath(); c.arc(86, y + 52, 30, 0, 7); c.fill();
+      c.fillStyle = '#8f7a6a'; c.fillRect(140, y + 28, 250 + (r * 37 % 70), 16); c.fillStyle = '#c1ae9c'; c.fillRect(140, y + 60, 170 + (r * 53 % 110), 13);
+    }
+    c.fillStyle = '#f3e7d8'; c.beginPath(); c.roundRect(540, 104, 706, 630, 24); c.fill();
+    c.strokeStyle = '#c1ae9c'; c.lineWidth = 4; c.beginPath(); c.moveTo(600, 150); c.lineTo(600, 670); c.lineTo(1200, 670); c.stroke();
+    for (let j = 0; j < 3; j++) { c.strokeStyle = 'rgba(193,174,156,0.9)'; c.lineWidth = 5; c.beginPath(); for (let s = 0; s <= 6; s++) { const x = 620 + s * 94, y = 250 + j * 70 + Math.sin(s * 1.3 + j * 2) * 26; if (s) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
+    c.strokeStyle = '#b4664f'; c.lineWidth = 12; c.lineJoin = 'round'; c.beginPath(); const pts = [];
+    for (let s = 0; s <= 6; s++) { const x = 620 + s * 94, y = 220 + s * 62 + Math.sin(s * 1.7) * 18; pts.push([x, y]); if (s) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke();
+    const q = pts[2 + k * 2]; c.fillStyle = '#b4664f'; c.beginPath(); c.arc(q[0], q[1], 22, 0, 7); c.fill(); c.fillStyle = '#fbf4ea'; c.beginPath(); c.arc(q[0], q[1], 9, 0, 7); c.fill();
+  }));
+  const cart = K.make('workstation_cart', { lit: true, screen: 'blank', yaw: 8, glow: 1.15 });
+  const cp = floorAt(205, 1455);
+  const hd = new THREE.Vector3(0 - cp[0], 0, Z0 - cp[2]).normalize();
+  cart.position.set(cp[0], 0, cp[2]); cart.rotation.y = Math.atan2(-hd.x, -hd.z);
+  TXT.add(R, cart); TXT.contact(R, cart);
+  let screen = null; cart.traverse((m) => { if (m.userData && m.userData.screen) screen = m; });
+  if (!screen) throw new Error('the cart has no screen to light');
+  screen.material.map = screens[0]; screen.material.needsUpdate = true;
+  const scrGlow = new THREE.PointLight(0xfff0dc, 0.5, 2.2, 2); { const s = cart.userData.screenAt(); scrGlow.position.set(s[0] + hd.x * -0.35, s[1] - 0.1, s[2] + hd.z * -0.35); } R.scene.add(scrGlow);
+
+  TXT.weather(R, { grime: 0.03, height: 0.12, mottle: 0.02, skip: [sweep, slab] });
+
+  /* ---- THE LABELS: one plain pill a door, two rows on the far wall, each on a leader to its own door head ---- */
+  const head = doors.map((d, i) => ({ l: P([-0.65, 2.2, zOf(i)]), c: P([0, 2.2, zOf(i)]), r: P([0.65, 2.2, zOf(i)]) }));
+  const topY = Math.min.apply(null, head.map((h) => Math.min(h.l[1], h.r[1])));
+  pills.forEach((el, i) => { el.style.left = PILL[i][0] + 'px'; if (PILL[i][1]) el.style.width = PILL[i][1] + 'px'; });
+  const hOf = (el) => el.getBoundingClientRect().height, wOf = (el) => el.getBoundingClientRect().width;
+  const lowH = Math.max.apply(null, pills.filter((e, i) => PILL[i][2] === 0).map(hOf));
+  const lowBottom = topY - 16, upBottom = lowBottom - lowH - 10;
+  pills.forEach((el, i) => {
+    const bottom = PILL[i][2] === 0 ? lowBottom : upBottom, x0 = PILL[i][0], x1 = x0 + wOf(el);
+    el.style.top = Math.round(bottom - hOf(el)) + 'px';
+    /* the leader drops straight from the pill to this door's head, clear of the lower row's pills */
+    let lo = Math.max(x0 + 22, head[i].l[0] + 8), hi = Math.min(x1 - 22, head[i].r[0] - 8);
+    if (PILL[i][2] === 1) pills.forEach((o, j) => { if (PILL[j][2] === 0) { const a = PILL[j][0] - 14, b = PILL[j][0] + wOf(o) + 14; if (a < hi && b > lo) { if (head[i].c[0] > (a + b) / 2) lo = Math.max(lo, b); else hi = Math.min(hi, a); } } });
+    if (lo > hi) throw new Error('no clear drop from label ' + i + ' to its door');
+    const sx = Math.min(hi, Math.max(lo, head[i].c[0])), k = (sx - head[i].l[0]) / (head[i].r[0] - head[i].l[0]);
+    CH.leader(THREE, R, [sx, bottom], [-0.65 + 1.3 * k, 2.2, zOf(i)], 'door ' + (i + 1) + ' head');
+  });
+  if (document.querySelectorAll('#over polyline').length !== FIG.steps_before_clinic) throw new Error('leaders and steps disagree');
+
+  /* ---- THE ACTING: the glow walks door to door toward the room, the cart's search runs and the cart noses at the first door ---- */
+  glows.forEach((gw, i) => {
+    const k = (t) => Math.pow(Math.max(0, Math.sin(2 * Math.PI * (t - i * 0.55) / 3.3)), 2);
+    const pe = gw.pane.material.emissiveIntensity, ue = gw.under.material.emissiveIntensity, si = gw.spill.intensity, bi = gw.bay.intensity;
+    TXT.act(R, gw.pane, 'fn', { name: 'door-' + (i + 1) + '-panel', fn: (t) => { gw.pane.material.emissiveIntensity = pe + 0.55 * k(t); gw.under.material.emissiveIntensity = ue * (1 + 1.4 * k(t)); } });
+    TXT.act(R, gw.spill, 'fn', { name: 'door-' + (i + 1) + '-spill', fn: (t) => { gw.spill.intensity = si * (1 + 1.6 * k(t)); gw.bay.intensity = bi * (1 + 0.5 * k(t)); } });
+  });
+  TXT.act(R, screen, 'fn', { name: 'cart-search', fn: (t, obj) => { const k = Math.floor(t / 0.9) % screens.length; obj.material.map = screens[k]; obj.material.needsUpdate = true; scrGlow.intensity = 0.5 * (1 + 0.5 * Math.sin(t * 7) * Math.min(1, t)); } });
+  TXT.act(R, cart, 'fn', { name: 'cart-noses-forward', fn: (t, obj, rest) => { const s = 0.16 * Math.pow(Math.sin(Math.PI * t / 3.3), 2); obj.position.set(rest.position.x + hd.x * s, rest.position.y, rest.position.z + hd.z * s); } });
+  if (cart.userData.monitor) TXT.act(R, cart.userData.monitor, 'swing', { name: 'cart-monitor', axis: 'x', amp: 0.035, period: 3.3 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the brief's sizes, measured on the frame: the cart owns a third of the height, the nearest door stands 150 px at 432 */
+  const cartBox = CH.rectOf(THREE, R, cart, 0), cartH = Math.min(CH.H, cartBox[1] + cartBox[3]) - Math.max(0, cartBox[1]);
+  if (cartH / CH.H < 1 / 3) throw new Error('the cart owns ' + (cartH / CH.H).toFixed(2) + ' of the frame height');
+  const d0 = P([0, 0, Z0])[1] - P([0, 2.2, Z0])[1];
+  if (d0 * 432 / CH.W < 150) throw new Error('the nearest door stands ' + Math.round(d0 * 432 / CH.W) + ' px at 432');
+  console.log('F9 cart ' + cartBox.map(Math.round).join(',') + ' door0 ' + Math.round(d0) + ' heads ' + head.map((h) => Math.round(h.c[0]) + ':' + Math.round(h.c[1])).join(' ') + ' patient ' + P([pat.position.x, 1.3, pat.position.z]).map(Math.round).join(','));
+
+  /* the seats never move, so they are drawn once on their own layer and laid over every frame of the film: eight
+     wide blurs a frame made the motion plate take most of an hour */
+  let seats = null;
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    if (!seats) {
+      seats = document.createElement('canvas'); seats.width = CH.W * 2; seats.height = CH.H * 2;
+      const sx = seats.getContext('2d'); sx.scale(2, 2);
+      [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(sx, { sel: s, a: 0.56, fade: 90 }); });
+      CH.seat(sx, { sel: '.hook, .dek', a: 0.56, fade: 200 });
+      CH.seat(sx, { sel: '.hook', a: 0.3, fade: 90 });
+      CH.seat(sx, { sel: '.dek', a: 0.3, fade: 90 });
+      TXLOOK.footWash(sx, { tone: CH.TONE, a: 0.3, height: 170 });
+    }
+    cx.drawImage(seats, 0, 0, CH.W, CH.H);
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

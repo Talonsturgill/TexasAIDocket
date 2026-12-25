@@ -44,11 +44,11 @@
         },
         {
           "text": "Less represented patients may have fewer matches.",
-          "x": 80,
-          "y": 384,
-          "w": 456,
-          "h": 181,
-          "font_px": 61.5,
+          "x": 72,
+          "y": 944,
+          "w": 700,
+          "h": 105,
+          "font_px": 53.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 246, 236)",
@@ -56,33 +56,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              376,
-              430,
-              76
+              72,
+              937,
+              662,
+              66
             ],
             [
-              80,
-              436,
-              447,
-              76
-            ],
-            [
-              80,
-              497,
-              379,
-              76
+              72,
+              989,
+              439,
+              66
             ]
           ],
           "anc": []
         },
         {
-          "text": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The empty floor stands for matches the data doesn't hold.",
-          "x": 82,
-          "y": 596,
-          "w": 462,
-          "h": 245,
-          "font_px": 25,
+          "text": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold.",
+          "x": 74,
+          "y": 1066,
+          "w": 700,
+          "h": 128,
+          "font_px": 24,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(242, 232, 255)",
@@ -90,54 +84,36 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              596,
-              458,
-              35
+              74,
+              1065,
+              630,
+              33
             ],
             [
-              82,
-              631,
-              426,
-              35
+              74,
+              1097,
+              644,
+              33
             ],
             [
-              82,
-              666,
-              438,
-              35
+              74,
+              1129,
+              662,
+              33
             ],
             [
-              82,
-              701,
-              439,
-              35
-            ],
-            [
-              82,
-              736,
-              439,
-              35
-            ],
-            [
-              82,
-              771,
-              430,
-              35
-            ],
-            [
-              82,
-              806,
-              60,
-              35
+              74,
+              1161,
+              628,
+              33
             ]
           ],
           "anc": []
         },
         {
           "text": "Another patient",
-          "x": 724,
-          "y": 1148,
+          "x": 720,
+          "y": 159,
           "w": 274,
           "h": 46,
           "font_px": 24,
@@ -148,8 +124,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              746,
-              1154,
+              742,
+              165,
               230,
               31
             ]
@@ -158,8 +134,8 @@
         },
         {
           "text": "Her role model",
-          "x": 580,
-          "y": 413,
+          "x": 443,
+          "y": 149,
           "w": 259,
           "h": 46,
           "font_px": 24,
@@ -170,8 +146,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              602,
-              419,
+              465,
+              155,
               215,
               31
             ]
@@ -252,9 +228,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 35495,
+      "render_ms": 18181,
       "ok": true,
-      "load_ms": 699,
+      "load_ms": 179,
       "canvases": [
         {
           "x": 0,
@@ -266,8 +242,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 137.3,
-          "variance": 886.3
+          "mean": 122.4,
+          "variance": 2460.9
         }
       ],
       "breather": false,

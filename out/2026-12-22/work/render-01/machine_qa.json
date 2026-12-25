@@ -4,18 +4,17 @@
       "file": "slide-01.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 84% / mid 77% / bottom 52% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.8382,
-        0.7668,
-        0.5202
+        0.458,
+        0.6282,
+        0.4596
       ],
-      "band_ratio": 0.7433
+      "band_ratio": 0.8963
     }
   ],
   "fails": 0,
-  "warns": 2,
+  "warns": 1,
   "verdict": "WARN"
 }

@@ -1,12 +1,13 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-22, frame 4 of 9, THE LINE (c89 c103 c106 c110). LOOK V2 people.
-     An architect's cutaway model of one clinic corridor on a violet studio sweep, front wall and ceiling lifted off, shot
-     by a parallel (orthographic) camera at a raking three quarter so the run is never foreshortened. The terrazzo floor
-     is the scale: its length stands for 100, brass strips split it into bays of FIG.risk_ceiling_pct, and the ONE doorway
-     (chassis clinic_portal) stands at FIG.risk_ceiling_pct of 100 from the room end. Three role models in bluebonnet stand
-     in the warm room past the door. The patient in rust stands far down the run, three quarters away, cut by the right
-     edge: the source gives no risk figure for him, so he is never placed at a mark. Type sits low left on the sweep the
-     model leaves quiet. Every length is read from window.FIG and checked on screen. -->
+<!-- BESPOKE, 2026-12-22, frame 4 of 9, THE LINE (c89 c103 c106 c110). LOOK V2 people. Rebuild round, concept 3.
+     THE SURVEYOR'S TAPE. One tape measure drawn out across a studio floor, blank of numerals, its blade printed in
+     equal bays of FIG.risk_ceiling_pct of 100. The ONE doorway (chassis clinic_portal) stands over the blade where the
+     first bay ends, with a brass bar clamped across the blade under it and a brass threshold running the room's edge.
+     Three role models in bluebonnet stand on the room's sage floor at the hook end. The patient in rust walks beside
+     the far end of the tape, off the blade and cut by the frame edge: the source gives no risk figure for him.
+     A parallel camera at a raking three quarter keeps the blade's length honest. A band of apricot light runs along
+     the tape and falls to plum in both corners, where the headline (upper right) and the dek (lower left) sit.
+     Every length is read from window.FIG and checked on screen. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -15,11 +16,11 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:874px; width:720px; text-align:left">The line is predicted risk under 20%.</h1>
-<p class="dek" id="dek" data-follow="24" style="left:82px; width:650px; font-size:25px; line-height:1.4">The case study's mark is a predicted risk of a cardiovascular event of less than 20%. The doorway stands at that mark on the floor. In choosing role models the tool weighs whether certain treatments would be unsuitable for the patient.</p>
-<div class="lab plain" id="l-pred" style="background:rgba(58,30,98,0.88); font-size:24px; padding:6px 16px 7px; transform:translate(-50%,-50%)">Predicted</div>
-<div class="lab" id="l-role" style="font-size:24px; padding:6px 16px 7px; background:#4E5FA8; color:#FFF6EA">Role models</div>
-<div class="lab plain" id="l-pat" style="background:rgba(58,30,98,0.88); font-size:24px; padding:6px 16px 7px; transform:translate(-100%,0)">The example patient</div>
+<h1 class="hook" id="hook" style="left:540px; top:160px; width:460px; text-align:right">The line is predicted risk under 20%.</h1>
+<p class="dek" id="dek" style="left:82px; top:996px; width:530px; font-size:25px; line-height:1.4">The case study's mark is a predicted risk of a cardiovascular event of less than 20%. The doorway stands at that mark on the floor. In choosing role models the tool weighs whether certain treatments would be unsuitable for the patient.</p>
+<div class="lab plain" id="l-pred" style="background:rgba(58,30,98,0.88); font-size:24px; padding:6px 16px 7px; transform:translate(-50%,-100%)">Predicted</div>
+<div class="lab" id="l-role" style="font-size:24px; padding:6px 16px 7px; background:#4E5FA8; color:#FFF6EA; transform:translate(-50%,-100%)">Role models</div>
+<div class="lab plain" id="l-pat" style="background:rgba(58,30,98,0.88); font-size:24px; padding:6px 16px 7px; transform:translate(-100%,-50%)">The example patient</div>
 <script>window.FIG = {"risk_ceiling_pct": 20};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -34,12 +35,15 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const L = 10.0, DEPTH = 1.8, WALL_H = 2.7, WT = 0.12, SLAB = 0.3;   /* the corridor, metres */
-const Y0 = SLAB;                                                   /* the finished floor, on top of the slab */
-const ZB = -DEPTH / 2, ZF = DEPTH / 2;
-const SCALE_UNITS = 100;                                           /* the floor's length stands for 100 */
-const CAM_AZ = 40, CAM_EL = 25, SPAN = 7.8;
-const KEY = { az: -20, el: 38 };
+const L = 5.3;                                   /* the blade drawn out, hook to the case's mouth, metres */
+const SCALE_UNITS = 100;                         /* that length stands for 100 */
+const BW = 0.5, CUP = 0.03;                      /* blade width and the cup of its section */
+const MAT = 0.05;                                /* the room's floor, proud of the sweep */
+const BLADE_Y = MAT + 0.03;                      /* the blade rides taut over the sill */
+const CASE = { l: 1.46, h: 1.32, d: 0.68 };
+const CAM_AZ = 50, CAM_EL = 30, PX_PER_M = 160;
+const HOOK_AT = [300, 584];                      /* where the blade's hook lands, design px */
+const KEY = { az: -15, el: 50 };                 /* camera left and high: casts run right, behind the blade */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -47,172 +51,200 @@ window.renderReady = (async () => {
   const PCT = FIG.risk_ceiling_pct;
   if (!Number.isFinite(PCT) || PCT <= 0 || PCT >= SCALE_UNITS) throw new Error('risk_ceiling_pct is not a share of 100: ' + PCT);
   const BAYS = SCALE_UNITS / PCT;
-  if (!Number.isInteger(BAYS)) throw new Error('the floor does not divide into whole bays of ' + PCT);
-  const DOOR_X = L * PCT / SCALE_UNITS;                            /* the doorway, from the room end */
+  if (!Number.isInteger(BAYS)) throw new Error('the blade does not divide into whole bays of ' + PCT);
+  const DOOR_X = L * PCT / SCALE_UNITS;            /* the doorway, from the hook */
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The line", counter: "04 / 09", src: "c89 c103 c106 c110", fit: { min: 60, max: 74, maxLines: 2 } });
-  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 300, fog: 0.0005 });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The line", counter: "04 / 09", src: "c89 c103 c106 c110", fit: { min: 52, max: 66, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 300, fog: 0.0004 });
 
-  /* ---- THE SWEEP: a violet studio floor the cream model glows against ---- */
-  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 60, d: 44, h: 16, radius: 4, floor: '#6a4794', wall: '#7c58a8', top: '#6a5cc0', env: 0.8, hemi: 0.55 }));
+  /* ---- THE SWEEP: plum studio, and a floor whose light runs along the tape and falls to plum either side ---- */
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 200, d: 180, h: 30, radius: 6, floor: '#4a3288', wall: '#4a3288', top: '#4a3a98', env: 0.8, hemi: 0.55 }));
+  const GZ = [-30, 30];
+  const groundTex = CH.canvasTex(THREE, 512, 2048, (g, w, h) => {
+    const at = (z) => (z - GZ[0]) / (GZ[1] - GZ[0]);
+    const lg = g.createLinearGradient(0, 0, 0, h);
+    [[-30, '#43307f'], [-4.0, '#4a3288'], [-3.4, '#6f4686'], [-2.8, '#b5687a'], [-2.1, '#f0a078'], [0.0, '#ffbc86'], [0.6, '#f4a878'],
+     [1.15, '#b5687a'], [1.7, '#6f4686'], [2.3, '#4a3288'], [30, '#43307f']].forEach((s) => lg.addColorStop(at(s[0]), s[1]));
+    g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    /* the pool is long, not endless: the light falls off along the tape too, past the room and past the case */
+    const GX = [3 - 45, 3 + 45], ax = (x) => (x - GX[0]) / (GX[1] - GX[0]);
+    const fx = g.createLinearGradient(0, 0, w, 0);
+    [[-42, 0.85], [-7, 0.8], [-3.6, 0.5], [-1.4, 0.14], [0.4, 0], [6.4, 0], [8.2, 0.3], [10.5, 0.7], [48, 0.85]].forEach((s) => fx.addColorStop(ax(s[0]), 'rgba(74,50,136,' + s[1] + ')'));
+    g.fillStyle = fx; g.fillRect(0, 0, w, h);
+  });
+  const groundM = new THREE.MeshStandardMaterial({ name: 'sweep-floor-paint', map: groundTex, roughness: 0.96 });
+  groundM.userData.txSurface = false;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, GZ[1] - GZ[0]), groundM);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(3, 0.004, 0); ground.receiveShadow = true; ground.userData.txGround = true; ground.userData.txBevel = false; ground.name = 'sweep-floor';
+  R.scene.add(ground);
 
   /* ---- THE PARALLEL CAMERA ---- */
+  const SPAN = CH.W / PX_PER_M;
   const cam = CH.ortho(THREE, R, SPAN); cam.near = 1; cam.far = 200;
   const az = CAM_AZ * Math.PI / 180, el = CAM_EL * Math.PI / 180, D = 60;
   const aimAt = (look) => { cam.position.set(look[0] + D * Math.sin(az) * Math.cos(el), look[1] + D * Math.sin(el), look[2] + D * Math.cos(az) * Math.cos(el)); cam.lookAt(look[0], look[1], look[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); };
-  let look = [3.72, Y0 + 0.08, 0];
+  let look = [L / 2, 0.6, 0];
   aimAt(look);
-  /* settle: the room's top back corner lands at design px (236, 150) */
   for (let i = 0; i < 6; i++) {
-    const q = CH.project(THREE, R, [0, Y0 + WALL_H, ZB - WT]);
-    const ex = (q[0] - 236) * SPAN / CH.W, ey = (q[1] - 150) * SPAN / CH.W;
+    const q = CH.project(THREE, R, [0, BLADE_Y, 0]);
+    const ex = (q[0] - HOOK_AT[0]) * SPAN / CH.W, ey = (q[1] - HOOK_AT[1]) * SPAN / CH.W;
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
     look = [look[0] + right.x * ex - up.x * ey, look[1] + right.y * ex - up.y * ey, look[2] + right.z * ex - up.z * ey];
     aimAt(look);
   }
 
-  CH.KEY_SCALE = 0.6;
-  TXT.deckRig(R, CH.rigSpec(W, 16, 4096), Object.assign(CH.rigOpts([5, Y0, 0], { distance: 30, shadowFar: 80, normalBias: 0.006 }), { light: KEY }));
+  CH.KEY_SCALE = 0.62;
+  TXT.deckRig(R, CH.rigSpec(W, 20, 4096), Object.assign(CH.rigOpts([L / 2, 0, 0], { distance: 34, shadowFar: 90, normalBias: 0.006 }), { light: KEY }));
   CH.unacne(R, 0.006);
-  R.scene.add(new THREE.HemisphereLight(0x9a86f2, 0xf2c9a8, 0.38));
+  R.scene.add(new THREE.HemisphereLight(0xa890f2, 0xf2c9a8, 0.36));
 
   /* ---- MATERIALS ---- */
   const mk = (name, p, cls) => { const m = new THREE.MeshStandardMaterial(Object.assign({ name }, p)); if (cls !== undefined) m.userData.txSurface = cls; return m; };
-  const plaster = mk('plaster-corridor', { color: 0xf6dcc6, roughness: 0.92 }, 'paint');
-  const roomPaint = mk('plaster-room', { color: 0xf6b874, roughness: 0.9 }, 'paint');
-  const board = mk('model-board-cut', { color: 0xfdf6ea, roughness: 0.8 }, 'paint');
-  const slabM = mk('conc-slab', { color: 0xeadbc8, roughness: 0.85 }, 'concrete');
-  const sageM = mk('wainscot-paint', { color: 0x8fb98c, roughness: 0.7 }, 'paint');
-  const baseM = mk('baseboard-paint', { color: 0xfaf1e6, roughness: 0.6 }, 'paint');
   const brass = K.mat('rm-portal-brass', { color: CH.BRASS, metalness: 0.95, roughness: 0.26 }, true);
-  const oak = mk('oak-rail', { color: 0xb9814f, roughness: 0.5 }, 'wood');
+  const satin = mk('brass-threshold-satin', { color: 0xd89a2c, metalness: 0.4, roughness: 0.45, emissive: 0x6a3a08, emissiveIntensity: 0.3 }, 'metal');
+  const steel = mk('tape-steel-brushed', { color: 0xd8dae6, metalness: 0.85, roughness: 0.34 }, 'metal');
+  const under = mk('tape-steel-underside', { color: 0x8a7fb0, metalness: 0.6, roughness: 0.5 }, 'metal');
+  const caseM = mk('abs-case-plum', { color: 0x622a76, roughness: 0.46 }, 'plastic');
+  const bandM = mk('rubber-bumper-cream', { color: 0xffe6c2, roughness: 0.8 }, 'rubber');
+  const lockM = mk('rubber-lock-apricot', { color: 0xff9a5c, roughness: 0.7 }, 'rubber');
+  const discM = mk('paint-face-disc', { color: 0xfff2dc, roughness: 0.5 }, 'paint');
 
-  /* terrazzo: cream matrix with warm, plum and sage chips, one tile per bay width */
-  const terrTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
-    g.fillStyle = '#f7ead8'; g.fillRect(0, 0, w, h);
-    const r = CH.rng(404), cols = ['#d98a5f', '#b98fcf', '#9db79a', '#fffaf2', '#e7a977', '#8c6fb0', '#f0c08a', '#cf8a70'];
-    for (let i = 0; i < 1100; i++) {
-      const x = r() * w, y = r() * h, s = 9 + r() * 26, a = r() * Math.PI, n = 3 + Math.floor(r() * 3);
-      g.fillStyle = cols[Math.floor(r() * cols.length)]; g.globalAlpha = 0.55 + r() * 0.4;
-      g.beginPath(); for (let k = 0; k < n; k++) { const t = a + k / n * Math.PI * 2, rr = s * (0.6 + r() * 0.5); g.lineTo(x + Math.cos(t) * rr, y + Math.sin(t) * rr); } g.closePath(); g.fill();
-    }
+  /* ---- THE ROOM'S FLOOR: sage sheet flooring on a low plinth, ending at the doorway ---- */
+  const ROOM = { x0: -1.05, x1: DOOR_X + 0.1, z0: -1.25, z1: 2.4 };
+  const G = new THREE.Group(); G.name = 'the-tape-and-the-room';
+  const plinthM = mk('rubber-floor-edge', { color: 0x6f9a78, roughness: 0.8 }, 'rubber');
+  K.box(ROOM.x1 - ROOM.x0, MAT, ROOM.z1 - ROOM.z0, plinthM, (ROOM.x0 + ROOM.x1) / 2, 0, (ROOM.z0 + ROOM.z1) / 2, 0.018, G);
+  const linoTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#93c79a'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(77), cols = ['#a9d6ab', '#7fb58a', '#b9e0b6', '#86bd98', '#9fd0b0'];
+    for (let i = 0; i < 2600; i++) { const x = r() * w, y = r() * h, s = 3 + r() * 16; g.globalAlpha = 0.18 + r() * 0.3; g.fillStyle = cols[Math.floor(r() * cols.length)]; g.beginPath(); g.ellipse(x, y, s * (1 + r() * 2.5), s * 0.5, r() * Math.PI, 0, 6.3); g.fill(); }
     g.globalAlpha = 1;
+  }, [(ROOM.x1 - ROOM.x0) / 1.6, (ROOM.z1 - ROOM.z0) / 1.6]);
+  const linoM = mk('lino-sheet-sage', { map: linoTex, roughness: 0.5 }, 'rubber');
+  const lino = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.x1 - ROOM.x0 - 0.04, ROOM.z1 - ROOM.z0 - 0.04), linoM);
+  lino.rotation.x = -Math.PI / 2; lino.position.set((ROOM.x0 + ROOM.x1) / 2, MAT + 0.002, (ROOM.z0 + ROOM.z1) / 2); lino.receiveShadow = true; lino.userData.txGround = true; lino.userData.txBevel = false; lino.name = 'room-floor';
+  R.scene.add(lino);
+  /* the threshold: a brass strip the whole depth of the room, on the line */
+  K.box(0.075, 0.026, ROOM.z1 - ROOM.z0 - 0.02, satin, DOOR_X, MAT - 0.01, (ROOM.z0 + ROOM.z1) / 2, 0.006, G);
+
+  /* ---- THE BLADE: a cupped steel tape, printed in bays of FIG.risk_ceiling_pct, no numerals ---- */
+  const TEX_LEN = L + 0.3, TW = 4096, TH = 384;
+  let ticks = 0, bays = 0;
+  const bladeTex = CH.canvasTex(THREE, TW, TH, (g, w, h) => {
+    const X = (u) => u / SCALE_UNITS * L / TEX_LEN * w;
+    g.fillStyle = '#fff3d0'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < BAYS; k++) { g.fillStyle = k % 2 === 0 ? '#ffc62e' : '#ffedc2'; g.fillRect(X(k * PCT), 0, X((k + 1) * PCT) - X(k * PCT), h); bays++; }
+    g.fillStyle = '#4a2670';
+    for (let u = 0; u <= SCALE_UNITS; u++) {
+      const bay = u % PCT === 0, ten = u % 10 === 0, five = u % 5 === 0;
+      const len = bay ? h : ten ? h * 0.5 : five ? h * 0.36 : h * 0.2, wd = bay ? 16 : ten ? 8 : 5;
+      g.fillRect(X(u) - wd / 2, 0, wd, len); ticks++;
+    }
+    /* the edge stripes a steel tape carries */
+    g.fillStyle = 'rgba(74,38,112,0.55)'; g.fillRect(0, h - 10, X(SCALE_UNITS), 5);
   });
-  terrTex.wrapS = terrTex.wrapT = THREE.RepeatWrapping; terrTex.repeat.set(L / DEPTH, 1); terrTex.needsUpdate = true;
-  const terrM = mk('terrazzo-floor', { map: terrTex, roughness: 0.34 }, 'concrete');
+  if (bays !== BAYS) throw new Error('printed ' + bays + ' bays, the figure makes ' + BAYS);
+  if (ticks !== SCALE_UNITS + 1) throw new Error('printed ' + ticks + ' marks for a scale of ' + SCALE_UNITS);
+  const bladeGeo = (dy) => {
+    const NX = 240, NZ = 12, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= NX; i++) for (let j = 0; j <= NZ; j++) {
+      const x = TEX_LEN * i / NX, z = -BW / 2 + BW * j / NZ, c = 2 * z / BW;
+      pos.push(x, BLADE_Y + dy + CUP * c * c, z); uv.push(i / NX, 1 - j / NZ);
+    }
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const a = i * (NZ + 1) + j, b = a + NZ + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  };
+  const bladeM = mk('tape-blade-enamel', { map: bladeTex, roughness: 0.36, metalness: 0.12, side: THREE.DoubleSide }, 'paint');
+  const blade = new THREE.Mesh(bladeGeo(0), bladeM); blade.name = 'tape-blade'; blade.userData.txBevel = false; G.add(blade);
+  under.side = THREE.DoubleSide;
+  const bladeUnder = new THREE.Mesh(bladeGeo(-0.012), under); bladeUnder.userData.txBevel = false; G.add(bladeUnder);
+  /* the hook: a riveted steel tab turned down over the blade's end */
+  const hook = new THREE.Group(); hook.name = 'tape-hook';
+  K.box(0.2, 0.014, BW * 0.8, steel, 0.09, BLADE_Y + 0.004, 0, 0.004, hook);
+  K.box(0.022, 0.085, BW * 0.92, steel, -0.011, MAT + 0.002, 0, 0.005, hook);
+  [-0.11, 0.11].forEach((z) => K.cyl(0.022, 0.026, 0.012, steel, 0.12, BLADE_Y + 0.017, z, 16, hook));
+  G.add(hook);
 
-  /* ---- THE MODEL ---- */
-  const G = new THREE.Group(); G.name = 'corridor-model';
-  const X0 = -WT, XL = L + 0.6;                                   /* the slab runs past the right edge of the frame */
-  K.box(XL - X0, SLAB, DEPTH + 2 * WT, slabM, (X0 + XL) / 2, 0, 0, 0.02, G);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(XL, DEPTH), terrM);
-  floor.rotation.x = -Math.PI / 2; floor.position.set(XL / 2, Y0 + 0.002, 0); floor.receiveShadow = true; floor.userData.txGround = true; floor.userData.txBevel = false; floor.name = 'terrazzo-floor';
-  R.scene.add(floor);
-  /* back wall, end wall, and the stub where the front wall was lifted off */
-  K.box(XL - X0, WALL_H, WT, plaster, (X0 + XL) / 2, Y0, ZB - WT / 2, 0.01, G);
-  K.box(WT, WALL_H, DEPTH, roomPaint, -WT / 2, Y0, 0, 0.01, G);
-  K.box(XL - X0, 0.07, WT, board, (X0 + XL) / 2, Y0, ZF + WT / 2, 0.008, G);
-  /* the cut: white board caps on every wall top */
-  K.box(XL - X0 + 0.01, 0.022, WT + 0.01, board, (X0 + XL) / 2, Y0 + WALL_H, ZB - WT / 2, 0.004, G);
-  K.box(WT + 0.01, 0.022, DEPTH + 0.01, board, -WT / 2, Y0 + WALL_H, 0, 0.004, G);
-  K.box(0.12, 0.022, DEPTH, board, DOOR_X, Y0 + WALL_H, 0, 0.004, G);
-  /* the room: its own warm paint on the back wall, floor to top */
-  K.box(DOOR_X - 0.055, WALL_H - 0.002, 0.016, roomPaint, (DOOR_X - 0.055) / 2, Y0, ZB + 0.008, 0, G);
-  K.box(DOOR_X - 0.06, 0.1, 0.03, baseM, (DOOR_X - 0.06) / 2, Y0, ZB + 0.015, 0.006, G);
-  K.box(0.03, 0.1, DEPTH, baseM, 0.015, Y0, 0, 0.006, G);
-  /* the corridor: sage wainscot, an oak bumper rail on brass brackets, a baseboard */
-  const cx0 = DOOR_X + 0.055, cLen = XL - cx0;
-  K.box(cLen, 0.95, 0.016, sageM, cx0 + cLen / 2, Y0, ZB + 0.008, 0, G);
-  K.box(cLen, 0.028, 0.03, baseM, cx0 + cLen / 2, Y0 + 0.95, ZB + 0.015, 0.006, G);
-  K.box(cLen, 0.1, 0.03, baseM, cx0 + cLen / 2, Y0, ZB + 0.015, 0.006, G);
-  const RAIL_X0 = DOOR_X + 1.35;                                   /* clear of the open leaf */
-  const rail = K.bar([RAIL_X0, Y0 + 0.92, ZB + 0.09], [XL, Y0 + 0.92, ZB + 0.09], 0.024, oak, 16, G); rail.name = 'oak-rail';
-  for (let x = RAIL_X0 + 0.15; x < XL; x += 0.9) K.bar([x, Y0 + 0.9, ZB + 0.01], [x, Y0 + 0.9, ZB + 0.09], 0.01, brass, 10, G);
-
-  /* the brass strips that make the floor a scale: one every FIG.risk_ceiling_pct of 100 */
-  const strips = [];
-  for (let k = 1; k < BAYS; k++) {
-    const x = L * (k * PCT) / SCALE_UNITS;
-    if (Math.abs(x - DOOR_X) < 1e-9) continue;                     /* the doorway's own brass sill is that mark */
-    strips.push(K.box(0.045, 0.008, DEPTH, brass, x, Y0, 0, 0.003, G));
-  }
-  if (strips.length !== BAYS - 2) throw new Error('drew ' + strips.length + ' strips for ' + BAYS + ' bays');
-
-  /* ---- THE ONE DOORWAY, at FIG.risk_ceiling_pct of 100 along the floor ---- */
-  const portal = K.make('clinic_portal', { leaf: 'open', swing: 80, wall: (DEPTH - 1.3) / 2, wallH: WALL_H, wallColor: 0xf6dcc6, door: 0xd8b48a });
-  portal.rotation.y = -Math.PI / 2; portal.position.set(DOOR_X, Y0, 0); portal.name = 'the-doorway';
+  /* ---- THE ONE DOORWAY, at FIG.risk_ceiling_pct of 100 along the blade ---- */
+  const portal = K.make('clinic_portal', { leaf: 'open', swing: 116, wall: 0, door: 0xfff0dc, glow: 1.3 });
+  portal.rotation.y = -Math.PI / 2; portal.position.set(DOOR_X, MAT, 0); portal.name = 'the-doorway';
   G.add(portal);
-  /* K.make recentres a model on its footprint, and the open leaf moves that centre: seat the portal by its own sill */
+  /* K.make recentres a model on its footprint and the open leaf moves that centre: seat the portal by its own sill */
   { portal.updateMatrixWorld(true); const s0 = new THREE.Vector3(); portal.userData.sill.getWorldPosition(s0);
     portal.position.x += DOOR_X - s0.x; portal.position.z += 0 - s0.z; portal.updateMatrixWorld(true); }
-  /* the sill is the mark: widen and lift it so it reads as the heavier line of the scale */
-  portal.userData.sill.scale.set(1, 1.6, 2.4);
+  /* the mark clamped across the blade: a brass bar on two knurled posts */
+  const clampY = BLADE_Y + CUP + 0.004;
+  const clampBar = K.box(0.085, 0.034, BW + 0.26, brass, DOOR_X, clampY, 0, 0.01, G); clampBar.name = 'sill-clamp';
+  [-1, 1].forEach((s) => { const z = s * (BW / 2 + 0.075);
+    K.cyl(0.03, 0.03, clampY - MAT, brass, DOOR_X, MAT, z, 18, G);
+    K.cyl(0.05, 0.05, 0.05, brass, DOOR_X, clampY + 0.034, z, 20, G); K.cyl(0.02, 0.02, 0.03, steel, DOOR_X, clampY + 0.084, z, 12, G); });
 
-  /* wall lights: a brass plate and an opal globe, one in the room (lit warm) and one per corridor bay */
-  const sconces = [];
-  const sconce = (x, on) => {
-    const s = new THREE.Group();
-    K.box(0.09, 0.16, 0.02, brass, 0, -0.08, 0.01, 0.006, s);
-    K.bar([0, 0, 0.02], [0, 0.02, 0.1], 0.009, brass, 10, s);
-    const gm = new THREE.MeshStandardMaterial({ name: 'opal-glass', color: 0xfff2dc, emissive: 0xffc88a, emissiveIntensity: on ? 2.4 : 0.5, roughness: 0.3 });
-    gm.userData.txSurface = false;
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.085, 24, 16), gm); globe.position.set(0, 0.07, 0.12); s.add(globe);
-    s.position.set(x, Y0 + 1.95, ZB); G.add(s); sconces.push({ x, globe, on });
-    return globe;
-  };
-  const roomGlobe = sconce(DOOR_X / 2, true);
-  for (let k = 1; k < BAYS; k++) sconce(DOOR_X + (L - DOOR_X) * k / BAYS + 0.35, false);
-  const roomLamp = new THREE.PointLight(0xffb870, 4, 4.5, 2); roomLamp.position.set(DOOR_X / 2, Y0 + 1.9, ZB + 0.45); R.scene.add(roomLamp);
-
+  /* ---- THE CASE the blade is drawn from ---- */
+  const tape = new THREE.Group(); tape.name = 'tape-case';
+  K.box(CASE.l, CASE.h, CASE.d, caseM, CASE.l / 2, 0, 0, 0.2, tape);
+  K.box(CASE.l + 0.05, CASE.h + 0.05, CASE.d * 0.36, bandM, CASE.l / 2, -0.012, 0, 0.17, tape);
+  [-1, 1].forEach((s) => {
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.024, 64), discM); disc.rotation.x = Math.PI / 2; disc.position.set(CASE.l / 2, CASE.h / 2, s * (CASE.d / 2 + 0.008)); tape.add(disc);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.022, 12, 64), steel); ring.position.set(CASE.l / 2, CASE.h / 2, s * (CASE.d / 2 + 0.014)); tape.add(ring);
+    const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.04, 32), steel); boss.rotation.x = Math.PI / 2; boss.position.set(CASE.l / 2, CASE.h / 2, s * (CASE.d / 2 + 0.03)); tape.add(boss);
+    [[0.16, 0.16], [CASE.l - 0.16, 0.16], [0.16, CASE.h - 0.16], [CASE.l - 0.16, CASE.h - 0.16]].forEach((p) => { const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.02, 20), steel); sc.rotation.x = Math.PI / 2; sc.position.set(p[0], p[1], s * (CASE.d / 2 + 0.004)); tape.add(sc); });
+  });
+  /* the mouth: a steel lip over the blade, and the slide lock on the case's shoulder */
+  K.box(0.07, 0.16, BW + 0.1, steel, 0.0, BLADE_Y + CUP + 0.006, 0, 0.02, tape);
+  const lock = K.box(0.3, 0.11, 0.3, lockM, 0.34, CASE.h - 0.03, 0, 0.045, tape); lock.name = 'slide-lock';
+  [0.26, 0.34, 0.42].forEach((x) => K.box(0.03, 0.02, 0.24, lockM, x, CASE.h + 0.076, 0, 0.008, tape));
+  /* the thumb grip: rubber ribs moulded across the case's back, and a wrist cord on a steel eye at its heel */
+  const ribM = mk('rubber-grip-plum', { color: 0x4a2466, roughness: 0.85 }, 'rubber');
+  for (let i = 0; i < 6; i++) K.box(0.05, 0.03, CASE.d * 0.72, ribM, 0.68 + i * 0.095, CASE.h - 0.008, 0, 0.012, tape);
+  const eye = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 10, 28), steel); eye.rotation.y = Math.PI / 2; eye.position.set(CASE.l - 0.2, 0.16, CASE.d / 2 + 0.03); tape.add(eye);
+  const cord = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.02, 10, 48), bandM); cord.rotation.x = Math.PI / 2 - 0.22; cord.position.set(CASE.l - 0.2, 0.07, CASE.d / 2 + 0.22); cord.name = 'wrist-cord'; tape.add(cord);
+  tape.position.set(L, 0, 0);
   G.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-  sconces.forEach((s) => { s.globe.castShadow = false; });
-  TXT.add(R, G);
-
-  /* three waiting chairs against the corridor wall, for scale and for the wait */
-  const seats = K.make('public_seating', { rows: 1, perRow: 3, aisle: false, color: CH.VINYL, frame: 'chrome', seed: 4 });
-  seats.position.set(L * 0.52, Y0, ZB + 0.42); TXT.add(R, seats); TXT.contact(R, seats);
+  tape.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  TXT.add(R, G); TXT.add(R, tape); TXT.contact(R, tape);
 
   /* ---- THE CAST ---- */
-  const stand = (opts, x, z, yaw) => { const p = K.make('person', opts); p.position.set(x, Y0, z); p.rotation.y = yaw; TXT.add(R, p); TXT.contact(R, p); return p; };
+  const stand = (opts, x, y, z, yaw) => { const p = K.make('person', opts); p.position.set(x, y, z); p.rotation.y = yaw; TXT.add(R, p); TXT.contact(R, p); return p; };
   const TOWARD_DOOR = Math.PI / 2;
+  /* the shirt albedo is held a step deeper than the pill so that under this key it lands on the bluebonnet, not lavender */
+  const ROLE_SHIRT = new THREE.Color(CH.ACCENT).multiplyScalar(0.6).getHex();
   const roles = [
-    stand(Object.assign({}, CH.roleModel(0), { pose: 'hands_on_hips' }), 0.28, 0.68, TOWARD_DOOR + 0.45),
-    stand(Object.assign({}, CH.roleModel(1), { pose: 'stand' }), 0.5, 0.0, TOWARD_DOOR - 0.12),
-    stand(Object.assign({}, CH.roleModel(2), { pose: 'stand' }), 1.15, 0.45, TOWARD_DOOR + 0.18)
+    stand(Object.assign({}, CH.roleModel(0), { pose: 'stand', shirt: ROLE_SHIRT }), 0.42, MAT, 1.12, TOWARD_DOOR + 0.5),
+    stand(Object.assign({}, CH.roleModel(1), { pose: 'hands_on_hips', shirt: ROLE_SHIRT }), -0.42, MAT, 0.92, TOWARD_DOOR + 0.2),
+    stand(Object.assign({}, CH.roleModel(2), { pose: 'stand', shirt: ROLE_SHIRT }), 0.22, MAT, 1.98, TOWARD_DOOR + 0.75)
   ];
-  const PAT_X = 8.72, PAT_Z = 0.22;
-  const patient = stand(Object.assign({}, CH.PATIENT, { pose: 'stand' }), PAT_X, PAT_Z, -Math.PI / 2 + 0.12);
-  roles.forEach((p) => { if (!(p.position.x < DOOR_X - 0.3)) throw new Error('a role model is not in the room past the door'); });
-  if (!(patient.position.x > DOOR_X + 1)) throw new Error('the patient is not in the long run before the door');
+  const PAT = [3.8, -3.0];
+  const patient = stand(Object.assign({}, CH.PATIENT, { pose: 'walk' }), PAT[0], 0, PAT[1], -Math.PI / 2 + 0.25);
+  roles.forEach((p) => { if (!(p.position.x < DOOR_X - 0.3)) throw new Error('a role model is not past the door'); });
+  if (!(patient.position.x > DOOR_X + 1)) throw new Error('the patient is not on the long side of the door');
+  if (!(Math.abs(patient.position.z) > BW / 2 + 1)) throw new Error('the patient stands on the blade: the source gives no figure for him');
 
   /* ---- THE CHECKS: the drawing against the figure, on screen ---- */
   const sillW = new THREE.Vector3(); portal.userData.sill.getWorldPosition(sillW);
-  if (Math.abs(sillW.x - DOOR_X) > 1e-6) throw new Error('the sill stands at ' + sillW.x + ' m, not ' + DOOR_X);
-  const p0 = CH.project(THREE, R, [0, Y0, ZF]), p1 = CH.project(THREE, R, [L, Y0, ZF]), ps = CH.project(THREE, R, [sillW.x, Y0, ZF]);
+  if (Math.abs(sillW.x - DOOR_X) > 1e-6 || Math.abs(clampBar.position.x - DOOR_X) > 1e-6) throw new Error('the sill stands at ' + sillW.x + ' m, not ' + DOOR_X);
+  const p0 = CH.project(THREE, R, [0, BLADE_Y, 0]), p1 = CH.project(THREE, R, [L, BLADE_Y, 0]), ps = CH.project(THREE, R, [sillW.x, BLADE_Y, 0]);
   const share = Math.hypot(ps[0] - p0[0], ps[1] - p0[1]) / Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
   if (Math.abs(share * SCALE_UNITS - PCT) > 0.05) throw new Error('the doorway draws at ' + (share * SCALE_UNITS).toFixed(2) + ' of 100, the figure is ' + PCT);
-  const tall = (p) => { const r = CH.rectOf(THREE, R, p, 0); return r; };
+  [p0, p1].forEach((q) => { if (q[0] < 64 || q[0] > CH.W - 64 || q[1] < 130 || q[1] > CH.H - 130) throw new Error('an end of the drawn blade is out of frame: ' + q.map((v) => v.toFixed(0)).join(',')); });
   [patient].concat(roles).forEach((p) => {
-    const hgt = p.userData.size[1], a = CH.project(THREE, R, [p.position.x, Y0, p.position.z]), b = CH.project(THREE, R, [p.position.x, Y0 + hgt, p.position.z]), px = a[1] - b[1];
+    const hgt = p.userData.size[1], a = CH.project(THREE, R, [p.position.x, p.position.y, p.position.z]), b = CH.project(THREE, R, [p.position.x, p.position.y + hgt, p.position.z]), px = a[1] - b[1];
     if (px < 150) throw new Error('a figure stands ' + px.toFixed(0) + ' px, under 60 px at 432'); if (px > CH.H / 5) throw new Error('a figure is ' + px.toFixed(0) + ' px, over a fifth of the frame'); });
-  const pr = tall(patient);
-  if (!(pr[0] < CH.W - 40 && pr[0] + pr[2] > CH.W)) throw new Error('the patient is not cut by the right edge: ' + pr.map((v) => v.toFixed(0)).join(','));
-  const mr = CH.rectOf(THREE, R, G, 0);
-  if ((Math.min(CH.W, mr[0] + mr[2]) - Math.max(0, mr[0])) / CH.W < 0.5) throw new Error('the cutaway owns under half the width');
+  { const pr = CH.rectOf(THREE, R, patient, 0); if (!(pr[0] < CH.W - 40 && pr[0] + pr[2] > CH.W)) throw new Error('the patient is not cut by the right edge: ' + pr.map((v) => v.toFixed(0)).join(',')); }
+  { const cr = CH.rectOf(THREE, R, tape, 0); if (cr[0] + cr[2] > CH.W - 30) throw new Error('the tape case runs out of frame: ' + cr.map((v) => v.toFixed(0)).join(',')); }
+  if ((p1[0] - p0[0]) / CH.W < 0.5) throw new Error('the drawn blade owns under half the width');
 
   /* ---- THE LABELS ---- */
-  CH.pin(THREE, R, 'l-pred', [DOOR_X, Y0 + WALL_H, 0], 0, -34);
-  CH.pin(THREE, R, 'l-role', [0.1, 0, ZF + WT], 0, 26);
-  { const e = document.getElementById('l-role'); if (parseFloat(e.style.left) < 80) e.style.left = '80px'; }
-  CH.pin(THREE, R, 'l-pat', [PAT_X + 0.3, 0, ZF + WT], 0, 30);
-  { const el2 = document.getElementById('l-pat'), b = el2.getBoundingClientRect(); if (b.right > CH.W - 80) el2.style.left = Math.round(parseFloat(el2.style.left) - (b.right - (CH.W - 80))) + 'px'; }
+  const clampLab = (id) => { const e = document.getElementById(id), b = e.getBoundingClientRect(); if (b.right > CH.W - 80) e.style.left = Math.round(parseFloat(e.style.left) - (b.right - (CH.W - 80))) + 'px'; if (b.left < 80) e.style.left = Math.round(parseFloat(e.style.left) + (80 - b.left)) + 'px'; };
+  CH.pin(THREE, R, 'l-pred', [DOOR_X, MAT + 2.2, 0], 0, -14); clampLab('l-pred');
+  CH.pin(THREE, R, 'l-role', [roles[1].position.x, MAT + roles[1].userData.size[1], roles[1].position.z], -30, -16); clampLab('l-role');
+  CH.pin(THREE, R, 'l-pat', [PAT[0], 1.25, PAT[1]], -52, 0); clampLab('l-pat');
 
-  /* ---- THE ACTING: the door swings on its hinges, the room's lamp breathes, the corridor's lamps come on toward the door ---- */
+  /* ---- THE ACTING: the door swings on its hinges, its vision panel flickers, the tape's lock slides ---- */
   const leaf = portal.userData.leaf;
-  TXT.act(R, leaf, 'fn', { name: 'door-leaf', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y - 0.62 * (0.5 - 0.5 * Math.cos(t * 2 * Math.PI / 4.2)); } });
-  TXT.act(R, roomLamp, 'fn', { name: 'room-lamp', fn: (t, obj, rest) => { const k = 1 + 0.45 * Math.sin(t * 2 * Math.PI / 2.4); obj.intensity = rest.intensity * k; roomGlobe.material.emissiveIntensity = 2.4 * k; } });
-  const hall = sconces.filter((s) => !s.on).sort((a, b) => b.x - a.x);
-  hall.forEach((s, i) => TXT.act(R, s.globe, 'fn', { name: 'hall-lamp-' + i, fn: (t, obj) => { const ph = ((t / 0.8) % (hall.length + 1)); obj.material.emissiveIntensity = t > 0 && ph >= i && ph < i + 1.2 ? 3.2 : 0.5; } }));
+  TXT.act(R, leaf, 'fn', { name: 'door-leaf', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y - 0.7 * (0.5 - 0.5 * Math.cos(t * 2 * Math.PI / 4.2)); } });
+  if (portal.userData.panel) TXT.act(R, portal.userData.panel, 'blink', { name: 'door-panel', period: 1.6, duty: 0.6, low: 0.3 });
+  TXT.act(R, lock, 'bob', { name: 'slide-lock', axis: 'x', amp: 0.07, period: 2.1 });
+  TXT.act(R, hook, 'swing', { name: 'tape-hook', axis: 'z', amp: 0.05, period: 1.3 });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
@@ -220,10 +252,10 @@ window.renderReady = (async () => {
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
     cx.drawImage(gl, 0, 0, CH.W, CH.H);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 200 });
-    CH.seat(cx, { sel: '.dek', a: 0.26, fade: 90 });
-    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.3, fade: 170 }); });
+    CH.seat(cx, { sel: '.hook', a: 0.14, fade: 280 });
+    CH.seat(cx, { sel: '.dek', a: 0.2, fade: 300 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.12, height: 150 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

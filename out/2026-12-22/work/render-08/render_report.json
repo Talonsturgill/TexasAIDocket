@@ -45,7 +45,7 @@
         {
           "text": "Four researchers at four institutions.",
           "x": 80,
-          "y": 138,
+          "y": 134,
           "w": 920,
           "h": 148,
           "font_px": 75.5,
@@ -57,13 +57,13 @@
           "lines": [
             [
               80,
-              128,
+              124,
               750,
               93
             ],
             [
               80,
-              202,
+              198,
               371,
               93
             ]
@@ -71,11 +71,11 @@
           "anc": []
         },
         {
-          "text": "Dr. Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. Three co-authors share the study. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project in the AIM-AHEAD program.",
+          "text": "Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.",
           "x": 82,
-          "y": 302,
+          "y": 298,
           "w": 920,
-          "h": 129,
+          "h": 96,
           "font_px": 24,
           "weight": "600",
           "family": "Manrope",
@@ -85,127 +85,31 @@
           "lines": [
             [
               82,
-              301,
-              889,
+              297,
+              909,
               33
             ],
             [
               82,
-              333,
-              884,
+              329,
+              913,
               33
             ],
             [
               82,
-              365,
-              891,
-              33
-            ],
-            [
-              82,
-              397,
-              184,
+              361,
+              305,
               33
             ]
           ],
           "anc": []
         },
         {
-          "text": "Dr. Esmaeil Keyvanshokooh, Texas A&M University",
-          "x": 171,
-          "y": 453,
-          "w": 420,
-          "h": 81,
-          "font_px": 24,
-          "weight": "600",
-          "family": "JetBrains Mono",
-          "color": "rgb(255, 246, 236)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              189,
-              462,
-              374,
-              31
-            ],
-            [
-              189,
-              492,
-              288,
-              31
-            ]
-          ],
-          "anc": []
-        },
-        {
-          "text": "Dr. Che-Yi Liao, Georgia Institute of Technology",
-          "x": 609,
-          "y": 494,
-          "w": 391,
-          "h": 81,
-          "font_px": 24,
-          "weight": "600",
-          "family": "JetBrains Mono",
-          "color": "rgb(255, 246, 236)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              627,
-              503,
-              346,
-              31
-            ],
-            [
-              627,
-              533,
-              331,
-              31
-            ]
-          ],
-          "anc": []
-        },
-        {
-          "text": "Dr. Francisco Pasquel, Emory University School of Medicine",
-          "x": 623,
-          "y": 1041,
-          "w": 377,
-          "h": 112,
-          "font_px": 24,
-          "weight": "600",
-          "family": "JetBrains Mono",
-          "color": "rgb(255, 246, 236)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              641,
-              1050,
-              317,
-              31
-            ],
-            [
-              641,
-              1080,
-              331,
-              31
-            ],
-            [
-              641,
-              1110,
-              158,
-              31
-            ]
-          ],
-          "anc": []
-        },
-        {
-          "text": "Dr. Gian-Gabriel P. Garcia, University of Washington",
+          "text": "Esmaeil Keyvanshokooh, Texas A&M University",
           "x": 80,
-          "y": 1032,
-          "w": 434,
-          "h": 81,
+          "y": 1017,
+          "w": 452,
+          "h": 73,
           "font_px": 24,
           "weight": "600",
           "family": "JetBrains Mono",
@@ -214,15 +118,99 @@
           "overlap_ok": false,
           "lines": [
             [
-              98,
-              1041,
-              389,
+              94,
+              1022,
+              395,
               31
             ],
             [
-              98,
-              1071,
-              346,
+              94,
+              1051,
+              197,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Che-Yi Liao, Georgia Institute of Technology",
+          "x": 548,
+          "y": 1017,
+          "w": 452,
+          "h": 73,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              562,
+              1022,
+              423,
+              31
+            ],
+            [
+              562,
+              1051,
+              183,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Francisco Pasquel, Emory University School of Medicine",
+          "x": 80,
+          "y": 1099,
+          "w": 452,
+          "h": 73,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              94,
+              1104,
+              338,
+              31
+            ],
+            [
+              94,
+              1133,
+              409,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Gian-Gabriel P. Garcia, University of Washington",
+          "x": 548,
+          "y": 1099,
+          "w": 452,
+          "h": 73,
+          "font_px": 24,
+          "weight": "600",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 246, 236)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              562,
+              1104,
+              324,
+              31
+            ],
+            [
+              562,
+              1133,
+              338,
               31
             ]
           ],
@@ -273,7 +261,7 @@
           "anc": []
         },
         {
-          "text": "c123 c136 c118 c119 c120 c121 c122 c116 c137",
+          "text": "c123 c136 c118 c119 c120 c121 c122 c116",
           "x": 80,
           "y": 1198,
           "w": 400,
@@ -294,7 +282,7 @@
             [
               80,
               1236,
-              306,
+              225,
               31
             ]
           ],
@@ -308,9 +296,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 52046,
+      "render_ms": 17945,
       "ok": true,
-      "load_ms": 681,
+      "load_ms": 261,
       "canvases": [
         {
           "x": 0,
@@ -322,8 +310,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 94.9,
-          "variance": 1394.6
+          "mean": 115.9,
+          "variance": 1652.8
         }
       ],
       "breather": false,

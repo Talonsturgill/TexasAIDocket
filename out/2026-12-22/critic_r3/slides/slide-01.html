@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 1 of 9, COVER (c99 c100 c102). LOOK V2 people. Round 3 rebuild, concept C.
+     FROM THE CORRIDOR. The camera stands in the corridor and looks through a full height glazed wall at the PATIENT, alone
+     on the foot end of the exam table in a pool of light, turned past profile with his head down, the doctor's chair empty
+     in front of him and a wall clock ticking. On the camera's side of the glass one ROLE MODEL in bluebonnet is walking out
+     past the right edge. The type sits on the corridor floor below the glass.
+     He is the university's example patient, an illustration. No count is drawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:950px; width:920px; text-align:left">High risk. <br>Who else is like him?</h1>
+<p class="dek" id="dek" data-follow="18" style="left:82px; width:900px; font-size:26px; line-height:1.34">Texas A&amp;M's example patient is in his early 50s. Elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke. A research tool looks for patients like him.</p>
+<script>window.FIG = {"patient_decade": 50};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 34;
+const CAM = [0.45, 1.2, 5.0];               /* in the corridor, a little under a standing eye, looking in through the glass */
+const KEY = { az: -30, el: 26 };            /* from behind the camera's left shoulder: through the glazing onto him */
+const ROOM_BACK = -3.3, ROOM_H = 2.95;      /* the exam room behind the glass (the glass stands at z = 0) */
+const TABLE_Z = -1.3;
+const PAT_SX = 500, ROLE_SX = 1096, ROLE_Z = 0.55, CHAIR_SX = 815, CLOCK_SX = 742;   /* where things land in the frame, design px */
+const BASE_AT = [540, 912];                 /* the foot of the glass lands here: the corridor floor below it is the type's field */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (!Number.isInteger(FIG.patient_decade)) throw new Error('FIG.patient_decade is not a count');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Texas A&M research", counter: "01 / 09", src: "c99 c100 c102", fit: { min: 58, max: 72, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 60, fog: 0.002 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [0.2, 0.9, 0] });
+
+  const room = TXT.interior(R, { w: 20, d: 14, h: ROOM_H, floor: 'concrete', wall: 0xf7c59c, trim: 0xb98a78, window: 'left', ceiling: true, light: 0.62 });
+  TXT.deckRig(R, CH.rigSpec(W, 9, 4096), Object.assign(CH.rigOpts([0.4, 1, -0.8], { distance: 16, shadowFar: 40, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+  R.scene.add(new THREE.HemisphereLight(0x9a86f2, 0xf6c49a, 0.42));   /* a violet fill from above: the shade leans plum, never grey */
+
+  /* a warm sheet vinyl floor with flecks, over the room's concrete */
+  const floorTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#8a4a5a'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(101);
+    for (let i = 0; i < 9000; i++) { const k = r(); g.fillStyle = k < 0.4 ? 'rgba(92,44,92,' + (0.10 + r() * 0.14) + ')' : (k < 0.8 ? 'rgba(214,128,140,0.22)' : 'rgba(122,92,170,' + (0.08 + r() * 0.1) + ')');
+      g.fillRect(r() * w, r() * h, 1.5 + r() * 3.5, 1.5 + r() * 2.5); }
+  }, [20 / 1.2, 14 / 1.2]);
+  const floorM = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.5, metalness: 0, name: 'vinyl-floor' });
+  floorM.userData.txSurface = 'plastic';
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 14), floorM);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.0015, 0); floor.receiveShadow = true; floor.userData.txGround = true; floor.userData.txBevel = false;
+  floor.name = 'vinyl-floor'; R.scene.add(floor);
+
+
+  CH.aim(THREE, R, TXT, CAM, [0.2, 0, 0], BASE_AT[0], BASE_AT[1], FOV);
+  const solveX = (y, z, sx) => { let a = -12, b = 12; for (let i = 0; i < 44; i++) { const m = (a + b) / 2; if (CH.project(THREE, R, [m, y, z])[0] < sx) a = m; else b = m; } return (a + b) / 2; };
+
+  /* ---- THE EXAM ROOM behind the glass: a deep plum wall in shade, an apricot wainscot, a ceiling that keeps the sun to a pool ---- */
+  const wallM = K.mat('rm01-room-wall-paint', { color: 0x96569e, roughness: 0.92 });
+  const back = K.box(20, ROOM_H, 0.12, wallM, 0, 0, ROOM_BACK - 0.06, 0, null); back.receiveShadow = true; back.userData.txBevel = false; R.scene.add(back);
+  const wainM = K.mat('rm01-wainscot-paint', { color: 0xf0a47c, roughness: 0.85 });
+  const oakM = K.mat('rm01-rail-oak', { color: 0xc98f5e, roughness: 0.5, clearcoat: 0.3 }, true);
+  const wn = K.box(20, 1.0, 0.03, wainM, 0, 0, ROOM_BACK + 0.015, 0.006, null); wn.receiveShadow = true; R.scene.add(wn);
+  const cap = K.box(20, 0.04, 0.055, oakM, 0, 1.0, ROOM_BACK + 0.03, 0.01, null); cap.castShadow = true; R.scene.add(cap);
+  const skirt = K.box(20, 0.1, 0.02, K.mat('rm01-skirting-paint', { color: 0xfaf0e4, roughness: 0.6 }), 0, 0, ROOM_BACK + 0.04, 0.006, null); R.scene.add(skirt);
+  const lid = K.box(20, 0.05, -ROOM_BACK + 0.1, K.mat('rm01-ceiling-paint', { color: 0xf3d9c8, roughness: 0.95 }), 0, ROOM_H - 0.06, ROOM_BACK / 2, 0, null); lid.castShadow = true; lid.userData.txBevel = false; R.scene.add(lid);
+
+  /* ---- THE EXAM TABLE, long side to the glass, and THE PATIENT on its foot end, turned past profile, head down ---- */
+  const patX = solveX(1.0, TABLE_Z, PAT_SX);
+  const TABLE = [patX - 0.77, TABLE_Z];
+  const table = K.make('exam_table', { head: 28 });
+  table.position.set(TABLE[0], 0, TABLE[1]); TXT.add(R, table); TXT.contact(R, table);
+  const toWorld = (lx, y, lz) => [TABLE[0] + lx, y, TABLE[1] + lz];
+  const TOP = table.userData.seat[1];
+  const pat = K.make('person', Object.assign({}, CH.PATIENT, { pose: 'sit_read', headPitch: 0.34 }));
+  pat.position.set(patX, TOP - 0.45, TABLE_Z + 0.02); pat.rotation.y = Math.PI / 2 + 1.28; TXT.add(R, pat);
+  let patients = 1;
+  pat.updateMatrixWorld(true);
+  const pb = new THREE.Box3().setFromObject(pat);
+
+  /* the doctor's chair, empty, still turned to him */
+  const chairX = solveX(0.5, TABLE_Z - 0.25, CHAIR_SX);
+  const chair = K.make('office_chair', { style: 'task', color: 0x5c4a8a, arms: false });
+  chair.position.set(chairX, 0, TABLE_Z - 0.25); chair.rotation.y = -Math.PI / 2 + 0.55; TXT.add(R, chair); TXT.contact(R, chair);
+
+  /* a sink counter against the back wall, left */
+  {
+    const lam = K.mat('rm01-counter-laminate', { color: 0xf3e3d2, roughness: 0.5, clearcoat: 0.3 }, true);
+    const topM = K.mat('rm01-counter-top-plastic', { color: 0x9a6aa8, roughness: 0.4, clearcoat: 0.4 }, true);
+    const steel = K.mat('rm01-sink-chrome-steel', { color: 0xdfe2ea, metalness: 0.95, roughness: 0.22 }, true);
+    const cxm = solveX(0.5, ROOM_BACK + 0.35, 170), g = new THREE.Group();
+    K.box(1.5, 0.1, 0.5, K.mat('rm01-counter-kick', { color: 0x54466a, roughness: 0.7 }), 0, 0, 0, 0, g);
+    K.box(1.56, 0.76, 0.58, lam, 0, 0.1, 0, 0.012, g);
+    [-0.52, 0, 0.52].forEach((x) => { K.box(0.48, 0.66, 0.018, lam, x, 0.15, 0.292, 0.008, g); const pull = new THREE.Mesh(new THREE.CapsuleGeometry(0.007, 0.14, 6, 12), steel); pull.position.set(x + 0.17, 0.62, 0.325); g.add(pull); });
+    K.box(1.62, 0.035, 0.64, topM, 0, 0.86, 0, 0.012, g);
+    K.box(1.62, 0.12, 0.02, topM, 0, 0.895, -0.3, 0.006, g);
+    const basin = K.box(0.42, 0.012, 0.34, steel, 0.4, 0.893, 0.02, 0.005, g);
+    const spout = TXT.tube([[0.4, 0.895, -0.2], [0.4, 1.12, -0.2], [0.4, 1.17, -0.15], [0.4, 1.13, -0.07]], 0.012, steel, { segments: 40 }); g.add(spout);
+    const soap = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.16, 20), K.mat('rm01-soap-plastic', { color: 0xf6b08a, roughness: 0.35 })); soap.position.set(-0.05, 0.975, -0.12); g.add(soap);
+    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.18, 24), K.mat('rm01-jar-plastic', { color: 0xfbf3e6, roughness: 0.3, clearcoat: 0.6 }, true)); jar.position.set(-0.5, 0.985, -0.05); g.add(jar);
+    const jl = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.02, 24), steel); jl.position.set(-0.5, 1.085, -0.05); g.add(jl);
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    g.position.set(cxm, 0, ROOM_BACK + 0.35); TXT.add(R, g); TXT.contact(R, g);
+  }
+
+  /* a wall clock with a blank ticked face: the second hand is the only thing moving in the room */
+  const clock = new THREE.Group();
+  const clockX = solveX(1.8, ROOM_BACK + 0.03, CLOCK_SX);
+  {
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.175, 0.045, 56), K.mat('rm01-clock-rim-plastic', { color: 0xf0a47c, roughness: 0.4, clearcoat: 0.4 }, true)); rim.rotation.x = Math.PI / 2; rim.castShadow = true; clock.add(rim);
+    const cfTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+      g.fillStyle = '#fbf1e2'; g.beginPath(); g.arc(w / 2, h / 2, w / 2, 0, 7); g.fill();
+      g.strokeStyle = '#5a3f72'; g.lineCap = 'round';
+      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.lineWidth = i % 3 ? 5 : 9; g.beginPath(); g.moveTo(w / 2 + Math.cos(a) * (i % 3 ? 100 : 90), h / 2 + Math.sin(a) * (i % 3 ? 100 : 90)); g.lineTo(w / 2 + Math.cos(a) * 114, h / 2 + Math.sin(a) * 114); g.stroke(); }
+    });
+    const cfM = new THREE.MeshStandardMaterial({ map: cfTex, roughness: 0.6, name: 'clock-face' }); cfM.userData.txSurface = false;
+    const cf = new THREE.Mesh(new THREE.CircleGeometry(0.152, 56), cfM); cf.position.z = 0.024; clock.add(cf);
+    const handM = K.mat('rm01-clock-hand-paint', { color: 0x4a3566, roughness: 0.5 });
+    const mk = (len, wd, rot, z) => { const p = new THREE.Group(); const hb = new THREE.Mesh(new THREE.BoxGeometry(wd, len, 0.004), handM); hb.position.y = len / 2 - 0.015; hb.userData.txBevel = false; p.add(hb); p.rotation.z = rot; p.position.z = z; clock.add(p); return p; };
+    mk(0.085, 0.014, -1.1, 0.028); mk(0.125, 0.01, 0.75, 0.031);
+    const sec = mk(0.135, 0.005, -2.4, 0.034); sec.children[0].material = K.mat('rm01-clock-second-paint', { color: 0xc8502c, roughness: 0.5 }); clock.userData.sec = sec;
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.012, 16), handM); hub.rotation.x = Math.PI / 2; hub.position.z = 0.034; clock.add(hub);
+  }
+  clock.position.set(clockX, 1.8, ROOM_BACK + 0.03); TXT.add(R, clock);
+
+  /* ---- THE GLAZING between the corridor and the room, floor to head, on a low aluminium kick rail ---- */
+  const alu = K.mat('rm01-brushed-aluminium', { color: CH.ALU, metalness: 0.6, roughness: 0.36, clearcoat: 0.35 }, true);
+  const part = new THREE.Group();
+  const KICK = 0.11, HEAD = 2.6, BAY = 1.62;
+  K.box(20, KICK, 0.1, alu, 0, 0, 0, 0.012, part);
+  K.box(20, ROOM_H - HEAD, 0.12, K.mat('rm01-partition-paint', { color: 0xeeb694, roughness: 0.9 }), 0, HEAD, 0, 0.01, part);
+  K.box(20, 0.05, 0.1, alu, 0, HEAD - 0.05, 0, 0.01, part);
+  /* the mullions keep their even bay, and the bay is phased so none stands behind the kicker, the counter or the patient */
+  const struck = (ph) => { let n = 0; for (let x = -9.72 + ph; x <= 9.9; x += BAY) { const q = CH.project(THREE, R, [x, 1.4, 0]); if ((q[0] > 10 && q[0] < 400) || (q[0] > 420 && q[0] < 640) || (q[0] > 840 && q[0] < 1075)) n++; } return n; };
+  let phase = 0, least = 99;
+  for (let ph = 0; ph < BAY; ph += 0.02) { const n = struck(ph); if (n < least) { least = n; phase = ph; } }
+  console.log('mullion phase', phase.toFixed(2), 'struck', least);
+  for (let x = -9.72 + phase; x <= 9.9; x += BAY) K.box(0.055, HEAD - KICK - 0.05, 0.09, alu, x, KICK, 0, 0.012, part);
+  part.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  const glassM = new THREE.MeshBasicMaterial({ color: 0xd9e4ff, transparent: true, opacity: 0.07, depthWrite: false, name: 'glass-pane' });
+  glassM.userData.txSurface = false;
+  const pane = new THREE.Mesh(new THREE.BoxGeometry(20, HEAD - KICK - 0.05, 0.012), glassM);
+  pane.position.set(0, (KICK + HEAD - 0.05) / 2, 0); pane.userData.txBevel = false; pane.renderOrder = 3; part.add(pane);
+  /* the safety marking a full height pane carries: two low rows of frosted squares */
+  const dotTex = CH.canvasTex(THREE, 64, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(255,244,236,1)'; g.beginPath(); g.arc(32, 64, 15, 0, 7); g.fill(); }, [20 / 0.07, 1]);
+  const dotM = new THREE.MeshBasicMaterial({ map: dotTex, transparent: true, opacity: 0.3, depthWrite: false, name: 'glass-marking' }); dotM.userData.txSurface = false;
+  const dots = new THREE.Mesh(new THREE.PlaneGeometry(20, 0.14), dotM); dots.position.set(0, 1.02, 0.008); dots.renderOrder = 4; dots.visible = false; dots.userData.txBevel = false; part.add(dots);
+  /* the corridor's light lying on the glass in two broad soft bands */
+  const sheenTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    [[0.2, 0.16, 0.5], [0.66, 0.08, 0.3]].forEach((b) => { const gr = g.createLinearGradient((b[0] - b[1]) * w, 0, (b[0] + b[1]) * w, 0); gr.addColorStop(0, 'rgba(255,238,226,0)'); gr.addColorStop(0.5, 'rgba(255,238,226,' + b[2] + ')'); gr.addColorStop(1, 'rgba(255,238,226,0)'); g.fillStyle = gr; g.setTransform(1, 0, -0.5, 1, 0.25 * w, 0); g.fillRect(-w, 0, 3 * w, h); g.setTransform(1, 0, 0, 1, 0, 0); });
+  }, [20 / (BAY * 2), 1]);
+  const sheenM = new THREE.MeshBasicMaterial({ map: sheenTex, transparent: true, opacity: 0.2, depthWrite: false, name: 'glass-sheen' }); sheenM.userData.txSurface = false;
+  const sheen = new THREE.Mesh(new THREE.PlaneGeometry(20, HEAD - KICK - 0.05), sheenM); sheen.position.set(phase + 0.5, (KICK + HEAD - 0.05) / 2, 0.01); sheen.renderOrder = 5; sheen.userData.txBevel = false; part.add(sheen);
+  TXT.add(R, part);
+  [pane, dots, sheen].forEach((m) => { m.castShadow = false; m.receiveShadow = false; });   /* glass lets the key through */
+
+  /* ---- THE ROLE MODEL, one, passing in the corridor on the camera's side of the glass, cut by the right edge ---- */
+  const role = K.make('person', Object.assign({}, CH.roleModel(0), { pose: 'walk', hands: [[0.2, 1.0, 0.3], [-0.2, 1.0, 0.3]] }));
+  const ROLE_YAW = Math.PI / 2 + 0.5;
+  role.position.set(solveX(1.3, ROLE_Z, ROLE_SX), 0, ROLE_Z); role.rotation.y = ROLE_YAW; TXT.add(R, role); TXT.contact(R, role);
+  let roleModels = 1;
+  if (patients !== 1 || roleModels !== 1) throw new Error('the cover draws one patient and one role model');
+  { const q = CH.project(THREE, R, [role.position.x, 1.3, ROLE_Z]); if (q[0] < CH.W) throw new Error('the role model is not cut by the right edge: x ' + Math.round(q[0]));
+    const hd = CH.project(THREE, R, [role.position.x, 1.74, ROLE_Z]), sh = CH.project(THREE, R, [role.position.x - 0.24, 1.48, ROLE_Z]); console.log('role head top y', Math.round(hd[1]), 'shoulder', Math.round(sh[0]), Math.round(sh[1])); }
+
+  /* ---- THE CUFF on the pad beside him: a rolled cuff, a coiled tube, a bulb and an aneroid gauge with a blank ticked face ---- */
+  const cuff = new THREE.Group();
+  const cuffM = K.mat('rm01-cuff-nylon-fabric', { color: 0x5b4a78, roughness: 0.88, sheen: 0.5 }, true);
+  const rubM = K.mat('rm01-bulb-rubber', { color: 0x3d3352, roughness: 0.62 });
+  const chromeM = K.mat('rm01-gauge-chrome-steel', { color: 0xdfe2ea, metalness: 0.95, roughness: 0.2 }, true);
+  const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.14, 40, 1), cuffM); roll.rotation.x = Math.PI / 2; roll.position.set(0, 0.052 * 0.86, 0); roll.userData.txBevel = false; roll.scale.y = 0.86; cuff.add(roll);
+  const spiralTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+    g.fillStyle = '#4a3c66'; g.beginPath(); g.arc(w / 2, h / 2, w / 2, 0, 7); g.fill();
+    g.strokeStyle = '#8672ad'; g.lineWidth = 7; g.beginPath();
+    for (let i = 0; i <= 400; i++) { const a = i / 400 * Math.PI * 2 * 5, r = 14 + i / 400 * 108; const x = w / 2 + Math.cos(a) * r, y = h / 2 + Math.sin(a) * r; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+    g.stroke();
+  });
+  const spiralM = new THREE.MeshStandardMaterial({ map: spiralTex, roughness: 0.9, name: 'cuff-end-fabric' }); spiralM.userData.txSurface = false;
+  [1, -1].forEach((sd) => { const e = new THREE.Mesh(new THREE.CircleGeometry(0.0515, 40), spiralM); e.scale.y = 0.86; e.position.set(0, 0.052 * 0.86, sd * 0.0705); if (sd < 0) e.rotation.y = Math.PI; cuff.add(e); });
+  const lap = K.box(0.2, 0.008, 0.14, cuffM, 0.1, 0, 0, 0.003, cuff); lap.name = 'cuff-tail';
+  const velcro = K.box(0.07, 0.003, 0.12, K.mat('rm01-velcro-fabric', { color: 0x2f2740, roughness: 1 }), 0.15, 0.008, 0, 0, cuff);
+  const tubePts = []; for (let i = 0; i <= 60; i++) { const u = i / 60, a = u * Math.PI * 2 * 3.5; tubePts.push([-0.06 - u * 0.16, 0.014 + 0.012 * Math.sin(a), 0.03 + 0.022 * Math.cos(a) + u * 0.03]); }
+  const tube = TXT.tube(tubePts, 0.0045, rubM, { segments: 160 }); cuff.add(tube);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.03, 28, 20), rubM); bulb.scale.set(1.6, 0.9, 1); bulb.position.set(-0.27, 0.028, 0.07); bulb.rotation.y = 0.5; cuff.add(bulb);
+  const gauge = new THREE.Group();
+  const bez = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.036, 0.022, 48), chromeM); gauge.add(bez);
+  const faceTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+    g.fillStyle = '#fbf3e6'; g.beginPath(); g.arc(w / 2, h / 2, w / 2, 0, 7); g.fill();
+    g.strokeStyle = '#4a3d63'; g.lineCap = 'round';
+    for (let i = 0; i <= 30; i++) { const a = Math.PI * 0.75 + i / 30 * Math.PI * 1.5, r0 = i % 5 ? 104 : 92; g.lineWidth = i % 5 ? 3 : 6; g.beginPath(); g.moveTo(w / 2 + Math.cos(a) * r0, h / 2 + Math.sin(a) * r0); g.lineTo(w / 2 + Math.cos(a) * 116, h / 2 + Math.sin(a) * 116); g.stroke(); }
+  });
+  const faceM = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.5, name: 'gauge-face' }); faceM.userData.txSurface = false;
+  const face = new THREE.Mesh(new THREE.CircleGeometry(0.031, 48), faceM); face.rotation.x = -Math.PI / 2; face.position.y = 0.0115; gauge.add(face);
+  const needle = new THREE.Group();
+  const nd = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.0012, 0.026), K.mat('rm01-needle-paint', { color: 0x8a2f3a, roughness: 0.4 })); nd.position.z = -0.011; nd.userData.txBevel = false; needle.add(nd);
+  needle.position.y = 0.0135; needle.rotation.y = -1.25; needle.name = 'gauge-needle'; gauge.add(needle);
+  gauge.rotation.set(1.05, 0, 0); gauge.position.set(0.02, 0.118, 0.0); cuff.add(gauge);
+  cuff.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  const cuffAt = toWorld(0.3, TOP + 0.003, 0.12);
+  cuff.position.set(cuffAt[0], cuffAt[1], cuffAt[2]); cuff.rotation.y = 0.3; TXT.add(R, cuff);
+
+  TXT.weather(R, { grime: 0.03, height: 0.12, mottle: 0.02, skip: [room, floor, pane, sheen, dots, back] });
+
+  /* ---- THE ACTING: the role model walks on out of the frame, the clock's second hand ticks, the empty chair
+     settles on its swivel, the gauge needle falls ---- */
+  TXT.act(R, role, 'fn', { name: 'role-model-walks', fn: (t, obj, rest) => {
+    obj.position.x = rest.position.x + 0.13 * Math.sin(ROLE_YAW) * t; obj.position.z = rest.position.z + 0.13 * Math.cos(ROLE_YAW) * t; obj.position.y = rest.position.y + 0.022 * Math.abs(Math.sin(t * Math.PI * 1.7));
+    obj.rotation.y = rest.rotation.y + 0.07 * Math.sin(t * Math.PI * 1.7); obj.rotation.z = 0.025 * Math.sin(t * Math.PI * 1.7);
+  } });
+  TXT.act(R, clock.userData.sec, 'fn', { name: 'second-hand', fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z - Math.floor(t * 2) / 2 * (Math.PI * 2 / 60) * 6; } });
+  TXT.act(R, chair, 'fn', { name: 'chair-swivel', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.5 * (1 - Math.exp(-t * 0.35)) + 0.06 * Math.sin(t * 2.1) * Math.exp(-t * 0.3) * Math.min(1, t); } });
+  TXT.act(R, needle, 'fn', { name: 'gauge-needle', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.9 * (1 - Math.exp(-t * 0.5)) + 0.12 * Math.sin(t * 7.3) * Math.min(1, t); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the patient's size in the frame, crown to shoe, at 432 px */
+  const yCrown = CH.project(THREE, R, [patX, pb.max.y, TABLE_Z])[1], yShoe = CH.project(THREE, R, [patX, pb.min.y, TABLE_Z])[1];
+  console.log('patient px at 432', Math.round((yShoe - yCrown) * 432 / CH.W), 'crown y', Math.round(yCrown), 'shoe y', Math.round(yShoe), 'x', Math.round(CH.project(THREE, R, [patX, 1, TABLE_Z])[0]));
+  if ((yShoe - yCrown) * 432 / CH.W < 150) throw new Error('the patient is ' + Math.round((yShoe - yCrown) * 432 / CH.W) + ' px tall at 432');
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    /* the floor and the corridor wall are already deep: one wide, weak seat each, no edge to find */
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.34, fade: 210 }); });
+    CH.seat(cx, { sel: '.hook, .dek, .tx-site, .src', a: 0.3, fade: 300 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -74,8 +74,8 @@
           "text": "DreAMS looks for clinical role models. They share a similar medical history and lifestyle with a high risk patient. Their predicted risk is lower. Physicians can set how many appear. The men in blue are drawn to illustrate.",
           "x": 82,
           "y": 304,
-          "w": 918,
-          "h": 104,
+          "w": 700,
+          "h": 138,
           "font_px": 25,
           "weight": "600",
           "family": "Manrope",
@@ -86,19 +86,25 @@
             [
               82,
               303,
-              869,
+              682,
               35
             ],
             [
               82,
               337,
-              895,
+              680,
               35
             ],
             [
               82,
               372,
-              768,
+              614,
+              35
+            ],
+            [
+              82,
+              406,
+              551,
               35
             ]
           ],
@@ -106,10 +112,10 @@
         },
         {
           "text": "The example patient",
-          "x": 80,
-          "y": 1153,
-          "w": 328,
-          "h": 44,
+          "x": 93,
+          "y": 723,
+          "w": 236,
+          "h": 73,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
@@ -118,9 +124,15 @@
           "overlap_ok": false,
           "lines": [
             [
-              98,
-              1158,
-              292,
+              127,
+              728,
+              169,
+              31
+            ],
+            [
+              157,
+              757,
+              108,
               31
             ]
           ],
@@ -128,10 +140,10 @@
         },
         {
           "text": "Clinical role models",
-          "x": 656,
-          "y": 1170,
-          "w": 343,
-          "h": 44,
+          "x": 794,
+          "y": 450,
+          "w": 206,
+          "h": 73,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
@@ -140,9 +152,15 @@
           "overlap_ok": false,
           "lines": [
             [
-              674,
-              1175,
-              307,
+              836,
+              455,
+              123,
+              31
+            ],
+            [
+              813,
+              484,
+              169,
               31
             ]
           ],
@@ -222,9 +240,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16030,
+      "render_ms": 21116,
       "ok": true,
-      "load_ms": 288,
+      "load_ms": 240,
       "canvases": [
         {
           "x": 0,
@@ -236,8 +254,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 152.3,
-          "variance": 1684.4
+          "mean": 111,
+          "variance": 1312.8
         }
       ],
       "breather": false,

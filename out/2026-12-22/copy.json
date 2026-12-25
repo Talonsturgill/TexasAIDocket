@@ -105,8 +105,8 @@
    "counter": "06 / 09",
    "kicker": "The rest",
    "headline": "The result is a prediction.",
-   "dek": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. No patient was treated and no outcome was measured.",
-   "body": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. No patient was treated and no outcome was measured.",
+   "dek": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. The case study ran on existing patient data.",
+   "body": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. The case study ran on existing patient data.",
    "labels": [],
    "claims": [
     "c89",
@@ -122,8 +122,8 @@
    "counter": "07 / 09",
    "kicker": "The limit",
    "headline": "Less represented patients may have fewer matches.",
-   "dek": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The empty floor stands for matches the data doesn't hold.",
-   "body": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The empty floor stands for matches the data doesn't hold.",
+   "dek": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold.",
+   "body": "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The bare pegs stand for matches the data doesn't hold.",
    "labels": [
     "Another patient",
     "Her role model"
@@ -139,13 +139,13 @@
    "counter": "08 / 09",
    "kicker": "The study",
    "headline": "Four researchers at four institutions.",
-   "dek": "Dr. Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. Three co-authors share the study. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project in the AIM-AHEAD program.",
-   "body": "Dr. Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. Three co-authors share the study. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project in the AIM-AHEAD program.",
+   "dek": "Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.",
+   "body": "Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool. The paper in Production and Operations Management is dated July 9th. It is part of a larger NIH funded project.",
    "labels": [
-    "Dr. Esmaeil Keyvanshokooh, Texas A&M University",
-    "Dr. Che-Yi Liao, Georgia Institute of Technology",
-    "Dr. Francisco Pasquel, Emory University School of Medicine",
-    "Dr. Gian-Gabriel P. Garcia, University of Washington"
+    "Esmaeil Keyvanshokooh, Texas A&M University",
+    "Che-Yi Liao, Georgia Institute of Technology",
+    "Francisco Pasquel, Emory University School of Medicine",
+    "Gian-Gabriel P. Garcia, University of Washington"
    ],
    "claims": [
     "c123",
@@ -155,19 +155,18 @@
     "c120",
     "c121",
     "c122",
-    "c116",
-    "c137"
+    "c116"
    ],
    "file": "slide-08.html",
-   "cite": "c123 c136 c118 c119 c120 c121 c122 c116 c137"
+   "cite": "c123 c136 c118 c119 c120 c121 c122 c116"
   },
   "S9": {
    "n": 9,
    "counter": "09 / 09",
    "kicker": "Still ahead",
    "headline": "Four named steps still ahead.",
-   "dek": "DreAMS is not in clinical use. The university says the process will involve these four steps. Each door is one. The full record is at texasaidocket.com. Whose records will it be searching?",
-   "body": "DreAMS is not in clinical use. The university says the process will involve these four steps. Each door is one. The full record is at texasaidocket.com. Whose records will it be searching?",
+   "dek": "DreAMS is not in clinical use. The university says the process will involve these four steps. Whose records will it be searching?",
+   "body": "DreAMS is not in clinical use. The university says the process will involve these four steps. Whose records will it be searching?",
    "labels": [
     "A physician survey",
     "Connecting DreAMS to patient records",

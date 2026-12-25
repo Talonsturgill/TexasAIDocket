@@ -71,7 +71,7 @@
           "anc": []
         },
         {
-          "text": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. No patient was treated and no outcome was measured.",
+          "text": "Fewer than 40 in every hundred stayed above the line in the model. The figure is a prediction from a risk model with its own uncertainty. The case study ran on existing patient data.",
           "x": 82,
           "y": 357,
           "w": 690,
@@ -98,13 +98,13 @@
             [
               82,
               427,
-              679,
+              684,
               36
             ],
             [
               82,
               462,
-              301,
+              160,
               36
             ]
           ],
@@ -184,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 123729,
+      "render_ms": 104830,
       "ok": true,
-      "load_ms": 1537,
+      "load_ms": 779,
       "canvases": [
         {
           "x": 0,
@@ -198,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 90.7,
-          "variance": 1858.1
+          "mean": 93.5,
+          "variance": 1771
         }
       ],
       "breather": false,

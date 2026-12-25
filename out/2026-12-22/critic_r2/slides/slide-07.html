@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 7 of 9, FEWER MATCHES (c108). LOOK V2 people. Reworked after round 1.
+     Frame 2's lineup again, mirrored and cooled, and it stops after one. A different patient, slim, in apricot, stands
+     nearest at the right of a studio sweep with exactly one role model of her own height and build in bluebonnet one place
+     on, left and back, at frame 2's line angle mirrored. Past that one match the line holds nobody: the apricot floor runs
+     bare to the left edge with only their two plum shadows lying long across it, and she has turned her head to look down
+     the places that are empty. The type sits high on the periwinkle wall, so the floor stays empty. FIG is empty. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:128px; width:920px; text-align:left">Less represented patients may have fewer matches.</h1>
+<p class="dek" id="dek" style="left:82px; top:270px; width:916px; font-size:24px; line-height:1.34">Keyvanshokooh says patients less well represented in a database may have fewer suitable matches. He says that underscores the importance of using diverse patient data. The empty floor stands for matches the data doesn't hold.</p>
+<div class="lab plain" id="lab-patient" style="font-size:24px">Another patient</div>
+<div class="lab" id="lab-model" style="font-size:24px; background:#4E5FA8; color:#fff6ec">Her role model</div>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 32;
+const HER = [0.1, -2.6];                      /* the patient, nearest */
+const STEP = [-0.55, -0.6];                   /* frame 2's step, mirrored: the one role model stands left and back */
+const MODEL = [HER[0] + STEP[0], HER[1] + STEP[1]];
+const CAM = [0, 1.85, 2.45];
+const KEY = { az: 70, el: 17 };               /* low, from the right, on the camera's side: backs lit, casts run left */
+const SW_D = 7.8, SW_H = 3.8, SW_R = 1.15;        /* the sweep: the cove starts 0.7 m behind the role model */
+const FACE = Math.PI + 0.6;                   /* both face away and left, down the line that isn't there */
+const APRICOT = 0xE0956A, TROUSER = 0x4a4660;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  if (Object.keys(window.FIG).length) throw new Error('this frame draws no figure and FIG must be empty');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The limit", counter: "07 / 09", src: "c108", fit: { min: 50, max: 58, maxLines: 2 } });
+  /* the dek sits under the headline's own glyphs (the h1 box can stand taller than its lines) */
+  { const hk = document.getElementById('hook'), rg = document.createRange(); rg.selectNodeContents(hk);
+    document.getElementById('dek').style.top = Math.round(rg.getBoundingClientRect().bottom + 10) + 'px'; }
+
+  CH.KEY_SCALE = 0.22;                        /* the parallel key is turned down and the pool below carries the light */
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 80, fog: 0.003 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: [0.4, 0.9, HER[1]] });
+
+  /* THE SWEEP, cooled: an apricot floor that turns up through the cove, a short way behind the two of them, into a
+     periwinkle wall that deepens toward the top, where the type sits */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 26, d: SW_D, h: SW_H, radius: SW_R, accentStrip: 0, floor: 0xf4a67c, wall: 0x7a84ec, top: 0x4248b4, hemi: 0.34, env: 0.5 }));
+  /* THE COVE, drawn so the room can be seen: the floor keeps its apricot to the foot of the curve, the curve itself
+     turns it to periwinkle by the time it stands upright, and the wall deepens from there to the top. Toward the
+     camera the floor falls off to plum, where the pool ends. Only the colours of the studio's own sweep are set. */
+  { const g = sweep.geometry, P = g.attributes.position, C = g.attributes.color, c = new THREE.Color(), e = new THREE.Color();
+    const cF = new THREE.Color(0xf4a67c), cW = new THREE.Color(0x6f78e6), cT = new THREE.Color(0x3d43b0), cP = new THREE.Color(0x9a4f7e);
+    const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), y = P.getY(i), z = P.getZ(i), edge = Math.abs(x) / 13, k = 1 - 0.16 * edge * edge;
+      if (y <= 1e-4) c.copy(cF).lerp(cP, 0.85 * sm((z + 2.6) / 0.6));
+      else if (y <= SW_R) c.copy(cF).lerp(cW, sm(y / SW_R));
+      else c.copy(cW).lerp(cT, sm((y - SW_R) / (SW_H - SW_R) / 0.8));
+      C.setXYZ(i, c.r * k, c.g * k, c.b * k);
+    }
+    C.needsUpdate = true; }
+  TXT.deckRig(R, CH.rigSpec(W, 13, 2048), Object.assign(CH.rigOpts([-1.6, 0.8, HER[1] - 0.6], { distance: 18, shadowFar: 50, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+  R.scene.add(new THREE.HemisphereLight(0x8c7bf0, 0xf0b89a, 0.3));   /* a violet fill, so the casts lean plum */
+  /* THE POOL: the same key, concentrated on the two of them. A spot far out on the key's own bearing, so its casts run
+     parallel to the key's, and the floor falls off into plum toward the camera and up the wall. */
+  const ka0 = KEY.az * Math.PI / 180, ke0 = KEY.el * Math.PI / 180, PD = 34, PAT = [-0.6, 0.6, HER[1] - 0.35];
+  const pool = new THREE.SpotLight(0xfff0e0, 5.0, 0, Math.atan(2.05 / PD), 1, 0);
+  pool.position.set(PAT[0] + PD * Math.sin(ka0) * Math.cos(ke0), PAT[1] + PD * Math.sin(ke0), PAT[2] + PD * Math.cos(ka0) * Math.cos(ke0));
+  pool.target.position.set(PAT[0], PAT[1], PAT[2]);
+  pool.castShadow = true; pool.shadow.mapSize.set(2048, 2048); pool.shadow.bias = -0.0004; pool.shadow.normalBias = 0.003;
+  pool.shadow.camera.near = PD * 0.6; pool.shadow.camera.far = PD * 1.6;
+  R.scene.add(pool); R.scene.add(pool.target);
+  /* THE FILL: a soft warm light from the camera's left with no cast, so the sides turned from the key keep their form
+     (the role model's near sleeve fell to a flat cobalt without it) */
+  const fill = new THREE.DirectionalLight(0xffe2cf, 0.62);
+  fill.position.set(-6, 3.4, 7); fill.target.position.set(0, 1, HER[1]); R.scene.add(fill); R.scene.add(fill.target);
+
+  /* ---- THE LINE: one patient, one match, and nobody else ---- */
+  const her = K.make('person', { seed: 73, role: 'resident', height: 1.60, build: 'female', hat: 'none', shirt: APRICOT, trousers: TROUSER, pose: 'stand', detail: 'full' });
+  her.position.set(HER[0], 0, HER[1]); her.rotation.y = FACE + 0.62;   /* she has turned to look down the empty places, so her profile is in the picture (the kit merges the head, so the turn is her whole stance) */
+  TXT.add(R, her); TXT.contact(R, her);
+  const model = K.make('person', { seed: 88, role: 'resident', height: 1.61, build: 'female', hat: 'none', shirt: CH.ACCENT, trousers: TROUSER, pose: 'stand', detail: 'full' });
+  model.position.set(MODEL[0], 0, MODEL[1]); model.rotation.y = FACE - 0.12;
+  TXT.add(R, model); TXT.contact(R, model);
+  const line = [her, model];
+  if (line.length !== 2) throw new Error('the line is one patient and one role model');
+  const hH = her.userData.size[1], mH = model.userData.size[1];
+  if (Math.abs(hH - mH) > 0.05) throw new Error('the role model is not her height: ' + hH + ' against ' + mH);
+
+  /* aim: her waist lands right of centre and low, so the wall above holds the type and the floor to the left stays bare */
+  CH.aim(THREE, R, TXT, CAM, [HER[0], 0.82, HER[1]], 838, 815, FOV);
+
+  /* the sweep is a painted plaster cyc, with the tooth and mottle a rolled floor has: the surface pass leaves a ground
+     alone, so it is run here by hand with the sweep let in, and the low key rakes across it */
+  sweep.material.name = 'plaster-cyc'; sweep.material.userData.txSurface = 'mineral'; sweep.material.userData.txRelief = 1.6;
+  sweep.userData.txGround = false; TXT.surface(R); sweep.userData.txGround = true;
+
+  TXT.weather(R, { grime: 0.02, height: 0.1, mottle: 0.02, skip: [sweep] });
+
+  /* ---- THE ACTING: the key drifts, so the two shadows sweep the bare floor; each of them turns to look down the empty line ---- */
+  let key = null; R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow && !key) key = l; });
+  if (!key) throw new Error('no shadow casting key in the rig');
+  const drift = (name, L) => {
+    const kt = L.target.position.clone(), kd = L.position.clone().sub(kt), kr = Math.hypot(kd.x, kd.z), ka = Math.atan2(kd.x, kd.z);
+    TXT.act(R, L, 'fn', { name, fn: (t, obj) => {
+      const a = ka + 0.24 * Math.sin(t * 2 * Math.PI / 9.5) + 0.07 * Math.sin(t * 2 * Math.PI / 3.1);
+      obj.position.set(kt.x + kr * Math.sin(a), kt.y + kd.y * (1 - 0.16 * Math.sin(t * 2 * Math.PI / 6.3)), kt.z + kr * Math.cos(a));
+    } });
+  };
+  drift('key-drift', key); drift('pool-drift', pool);
+  TXT.act(R, her, 'swing', { name: 'patient-turns', axis: 'y', amp: 0.3, period: 4.6 });
+  TXT.act(R, model, 'swing', { name: 'role-model-turns', axis: 'y', amp: 0.22, period: 5.8 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* each of the two stands at least 0.42 of the frame tall, and the left of the frame holds nobody */
+  const rects = line.map((p) => CH.rectOf(THREE, R, p, 0));
+  rects.forEach((r) => {
+    if (r[3] / CH.H < 0.42) throw new Error('a figure spans only ' + (r[3] / CH.H).toFixed(2) + ' of the frame');
+    if (r[0] < 430) throw new Error('a figure stands in the empty side at x ' + r[0].toFixed(0));
+  });
+
+  /* the labels: one pill over each head, the role model's in the accent; pushed apart if they would touch */
+  const pm = document.getElementById('lab-patient'), mm = document.getElementById('lab-model');
+  const hp = CH.project(THREE, R, [HER[0], hH, HER[1]]), mp = CH.project(THREE, R, [MODEL[0], mH, MODEL[1]]);
+  let px = hp[0] + 14, mx = mp[0] - 6; const need = (pm.offsetWidth + mm.offsetWidth) / 2 + 16;
+  if (px - mx < need) { const d = (need - (px - mx)) / 2; px += d; mx -= d; }
+  px = Math.min(CH.W - 82 - pm.offsetWidth / 2, px); mx = Math.min(px - need, mx);
+  const dekB = document.getElementById('dek').getBoundingClientRect().bottom;
+  const put = (el, x, y) => { el.style.left = Math.round(x - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(Math.max(dekB + 12, y)) + 'px'; };
+  put(pm, px, hp[1] - 60); put(mm, mx, mp[1] - 60);
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    /* the type stands on the wall's own deep periwinkle; one wide, weak seat under the whole top block and a full width
+       foot wash, so no furniture seat has an edge that can be found */
+    CH.seat(cx, { box: { x: 0, y: -40, w: CH.W, h: document.getElementById('dek').getBoundingClientRect().bottom + 20 }, a: 0.3, fade: 260 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.74, height: 230 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

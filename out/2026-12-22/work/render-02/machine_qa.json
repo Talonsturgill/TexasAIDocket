@@ -4,17 +4,19 @@
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "a drawn rule crosses the glyph band of 'The example patient' (canvas edge .pixels at 157,760.5 108x7) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'The example patient' (canvas edge .pixels at 157,769.5 108x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
       ],
       "bands": [
-        0.4496,
-        0.6176,
-        0.6489
+        0.3193,
+        0.75,
+        0.8438
       ],
-      "band_ratio": 1.1275
+      "band_ratio": 1.304
     }
   ],
   "fails": 0,
-  "warns": 1,
+  "warns": 3,
   "verdict": "WARN"
 }

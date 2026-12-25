@@ -65,3 +65,103 @@ Actors: laptop-screen-0..3 (fn), branch-in-the-wind (fn), leaves-fluttering (fn)
 Weakest: the top is heavy with words (headline, dek and two pills above the far heads) and the four 24 px pills are a
 lot of furniture; the carpet runs hot pink in the key. The leaf shadows on the wall are soft streaks rather than leaves.
 The 1x GL store for film frames is a slide level speed fix; if the Reel wants the 2x store, delete the two `ratio` lines.
+
+# Round 2 rework (fresh artist), against r1-slide-08.json, flow.json and gates-r1.md
+
+Same concept (the working table), new camera and light. The first build is kept at `out/2026-12-22/tmp/slide-08.r1.html`.
+
+## What changed
+- Copy to the record: dek without "Dr.", "Three co-authors share the study" and the AIM-AHEAD clause. Four labels without
+  "Dr.". c137 off the claim strip (eight ids, two rows).
+- Camera: standing at the table's open end, CAM [0.7, 2.0, 2.6], fov 52, table centre aimed at pixel (540, 875). The table
+  (yaw -pi/2 + 0.2, its +x end toward the camera) fills the lower half and runs off toward the footer. The near two are
+  cropped by the side edges and seen from behind and beside. No empty carpet, no filing cabinets.
+- The paper: `bound_transcript` open, at PAPER [0.86, 0] in the table's frame (near middle), four pens laid pointing at it.
+- Four places, four homes: chair style and colour differ per seat (CHAIRS), mug colour, pen colour, and paperwork
+  (manila folder, spiral notebook, legal pad, two books) built in `placeKit`. Every sitter is turned a little toward the
+  paper (TURN), the near right one by 0.5 rad so the camera sees his shoulder and the back of his head.
+- Names: 24 px pills (20 px tripped qa's tiny-text floor), tighter padding, 0.9 backs, NO leader lines. The far two sit on the
+  wall over their seats, the near two on the table's near corners by their places. LABEL_AT maps label to seat (the longest
+  name has the widest quiet). Checks: pills === FIG.authors, each label used once, no overlap, none rides into the dek.
+- Light: key az -70, el 42 through a high window that is never in frame (WIN y 3.6 to 6.5, z -0.6 to 3.0). No direct sun
+  reaches the back wall, so the wall behind the headline and dek is evenly shaded (the r1 "drawn rule in the dek" is gone).
+  At el 22 the window side row shaded the whole table. At 42 the sun pools on the table and the paper.
+- `far(s)` now means the table's far end (s.x < 0). In the first build it meant the -z row.
+
+## Renders this round
+1. New camera, table, places, 20 px pills. qa FAIL (src line "struck by a rule"), four tiny-text warns.
+2. 24 px pills, sitters turned, window longer. qa FAIL: a mullion's shadow under the site line, the table edge through a pill.
+3. Mullion out, pills 0.9, near right suit violet. qa FAIL: the src line again.
+4. Key el 35 through a high window. Same src fail. Cause found: the near left man's cream trouser leg stood behind the
+   second row of claim ids and bridged the glyph feet into one run.
+5. Key el 42, paper moved into the sun, near left suit chocolate. qa pass, 0 fails, 1 warn
+   ("console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room").
+   value_register pass: median L* 34.5, near black 0.146, grey mid 0.023, vivid 0.734.
+
+## Rig (unchanged in kind)
+laptop-screen-0..3 (fn, emissive dips), branch-in-the-wind (fn), leaves-fluttering (fn, 64 leaves outside the high window,
+their shadows on the table top; also drops the GL store to 1x for t > 0).
+
+## Still weak
+- The far two faces are in profile at about 100 px, heads down. Kit faces and hair at that size may read as mannequin.
+- Four 24 px two line pills are still large. The near two cover the table's near corners.
+- The back wall between the dek and the far heads is plain shaded wall.
+- The oak veneer's dark wavy grain is loud at full size.
+Self score 8.0.
+
+## Motion (strict), round 2: NOT FINISHED, no verdict
+One strict run of `motion_plates.py --strict` on the render 5 slide, started about 08:56 UTC on December 25th and stopped
+by its 12 minute limit about 09:08 UTC. It wrote no verdict (motion.log is empty). It was not retried, as the round's
+instructions say. `out/2026-12-22/work/render-08/plate/slide-08-plate.mp4` is the unfinished file that run left behind and
+`slide-08-plate.png` beside it is from the first build, so neither describes the reworked frame. The round 1 pass
+(acting_share 0.989) was measured on the old picture and does not carry over. Whether the new frame acts is unmeasured:
+the leaf shadows now fall on the table top instead of the back wall, and two laptop screens face the camera.
+
+# Rebuild round (fresh artist): concept 2, the byline as a still life
+
+The round 2 slide (the four seated researchers) is kept at `out/2026-12-22/tmp/slide-08.r2.html`.
+Built concept 2 of the concepts file, not the Pick, and not as a studio sweep (frame 7's medium): the table itself in window light.
+
+## The picture
+No figures at all. One bound paper (`bound_transcript`, open 1) lies open on a long oak table. FIG.authors pens lie at its
+four edges, each pointing at it, each on one of FIG.institutions blank manila folders, a mug by every place. A shaft of
+window light pools on the paper, the far oak is in plum shade and carries the type.
+Likeness gate (gates-r2.md, Frame 8): held. No body, no face. The four names are ONE list, a two by two grid of equal
+width plain pills in the copy's order above the claim strip. No leader, no pill pinned to a pen, folder or place.
+Folders are all manila (no school colours), tab stickers are blank, the paper's page is the kit's greeked ruling.
+No blue anywhere (the frame carries no accent).
+
+## Build
+- Camera: CAM [0.27, TOP + 1.28, 1.42], fov 40, about 41 degrees down the table's length, paper centre aimed at (540, 706).
+  A raking three quarter, never plan. The oak is the ground: a 4.6 x 6.1 m slab with its own quarter sawn veneer texture
+  (grain runs away from the camera, K.uvBox 1.6 m, lacquer clearcoat, txSurface wood). A check throws if any frame corner
+  leaves the slab.
+- Light: key az -70, el 30, CH.KEY_SCALE 1.7, hemisphere 0.36 violet over rose, interior light 0.5. The window is an unseen
+  blocker wall outside the left wall with one opening (WIN z 0.92 to 2.0, y 2.2 to 4.3), sized so the pool covers the
+  still life and stops short of the type. Big unseen leaves at both edges of the opening dapple the pool's edges.
+- Own models in the slide: folder (two cards, three sheets peeking, tab, blank sticker), pen (barrel, cap band, clip,
+  section, point), lathed mug with coffee, soft plum contact planes under paper, folders and mugs (TXT.contact not used,
+  the still life stands on the table, not the floor).
+- Checks that throw: pens === FIG.authors, folders === FIG.institutions, mugs === FIG.authors, pens - 1 === FIG.coauthors,
+  one paper, labels === FIG.authors, each pen outside the paper and on its own folder, the name list clear of the paper,
+  still life at least half the frame width, frame corners on the oak.
+- Type: headline and dek top left on the shaded far oak (seat a 0.22, fade 280), names list bottom, claim ids two rows.
+- Rig (motion plate NOT run, as instructed): `leaves-fluttering` (fn, every leaf flutters and the three sprays drift, so
+  the dapple moves over the paper, also the 1x GL store for t > 0), `pen-rocking-0` and `pen-rocking-1` (fn, two pens rock
+  and roll on their folders and settle). t = 0 is the rest pose.
+
+## Renders this round
+1. First build, key el 42. qa pass, 2 warns (dek worst-point contrast 4.4). Shade too bright, no pool, a blue-teal mug.
+2. Key el 30 x1.7, lower fill, bigger leaves, camera 12 percent closer, fatter pens, thicker folders with sheets peeking,
+   mug colours cream, terracotta, sage, mustard. qa pass 0 fails 1 warn. The far mug touched the dek.
+3. Camera back 5 percent, far mugs and far folder pulled in. qa pass, 0 fails, 1 warn
+   ("console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room").
+   value_register pass: median L* 44.7, near black 0.024, grey mid 0.020, vivid 0.737.
+
+## Still weak
+- The mugs are plain lathed cylinders and may read as simple. The folder tops carry a blotchy mottle from the surface pass.
+- The oak grain reads as soft streaks at full size rather than crisp figure.
+- The brief's acceptance line asks for four seated researchers at a table with laptops. This concept drops them on purpose
+  (the likeness gate allows "no figures at all"), so a critic grading that line literally will mark it.
+- Four two line pills are still a heavy block. The near folder's corner comes within a few px of the list.
+Self score 8.2.
