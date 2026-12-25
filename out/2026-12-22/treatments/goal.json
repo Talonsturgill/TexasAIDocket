@@ -1,0 +1,279 @@
+{
+  "lens": "THE REACHABLE GOAL",
+  "story": "tamu-dreams (record item tx-2026-0436)",
+  "mode": "BESPOKE, LOOK V2",
+  "tone": "win",
+  "tone_reason": "A method was tested and it cleared its own bar in a case study, which is the plain meaning of v2win (a sunny day it worked). Win has gone unused across the last six decks, and a third watch is refused. The story does not argue it down to watch, because nothing went wrong. It argues it down from triumph, so three of the nine frames (6, 7, 8) are given wholly to the limits and every figure frame carries a pill reading predicted risk, case study.",
+  "concept": "The goal is a string tied across a walking path, and somebody built like you is already standing on the far side of it.",
+  "why_this_story_this_way": "The whole finding is a distance and a headcount: a predicted risk line at less than 20 percent, and more than 60 of every 100 high risk patients on the right side of it. Both can be drawn in one physical world at one scale, a caliche path where half a metre is one point of predicted risk and one standing person is one patient of every 100, so the reader checks the claim by looking instead of reading. The same world then shows the limits without a change of voice: a far side that is nearly empty for a patient the database knows less well, and three concrete steps nobody has climbed yet.",
+  "visual_argument": "One measured path under a clear Texas sky. Lath stakes stand every 10 points of predicted risk. A lime string is tied between the two stakes at point 20. People are placed on the path by what the university printed, and nowhere else. Where the source gives no number for a person, that person stands between stakes and the dek says so.",
+  "one_true_scale": {
+    "length": "0.5 m of path is one percentage point of predicted risk. The zero stake stands under a live oak. The string is tied at risk_ceiling_pct times 0.5 m from it, which the slide code computes from figures.json.",
+    "count": "One articulated kit person is one of every 100 high risk patients. The slide code reads patients_per_hundred_floor and remainder_per_hundred_ceiling and makes exactly that many people on each side of the string.",
+    "what_is_never_drawn": "The example patient's own risk number, any count for the alternative approaches, the word thousands, the 10 year horizon as a numeral, any county or map pin."
+  },
+  "accent": "#a3e635, the win tone's own accent in TXLOOK.TONES.win (brand.yaml holds no lime token, so the showrunner should confirm the v2 tone accent is the accepted source, as on no. 90). Carried on frames 1, 3, 4, 7 and 9, always and only as the string and the flagging on its two stakes, far under eight percent of any frame.",
+  "accent_meaning": "Lime is the reachable target, the level of predicted risk a similar patient's record already shows.",
+  "continuity_devices": [
+    "MOTIF_EVOLUTION. The lime string between two lath stakes recurs and changes state with the argument. Far ahead of the man on 1, at shoe height with one pair of shoes past it on 3, with a counted crowd on both sides on 4, with a nearly empty far side on 7, and joined on 9 by two further stake pairs that carry no string yet.",
+    "CAMERA_MOVE. One path seen five ways: eye height behind the man (1), a 0.3 m macro at the string (3), a parallel axonometric at a raking three quarter (4), a 40 m aerial (7), eye height walking beside two people (9).",
+    "EDGE_TEASE. The string runs off the right edge of frame 3 and the first people of the crowd stand on it at the left edge of frame 4."
+  ],
+  "spine": [
+    "1 opens the question. A man on a path looks at somebody like him who is already past a lime string.",
+    "2 puts him in the exam room and says what the tool looks for, a patient like this one with a lower predicted risk.",
+    "3 names the line. The string is the less than 20 percent mark, read at shoe height.",
+    "4 pays off the cover. More than 60 of every 100 stand past the string, drawn at the floor, counted.",
+    "5 measures the margin over other approaches as one tape pulled a fifth further than another, with the rest still on the spool.",
+    "6 is the first limit. Two clipboards, a trial and a survey, are everything the result rests on.",
+    "7 is the second limit. For a patient the database knows less well the far side is nearly empty.",
+    "8 is the third limit. Three concrete steps to a clinic door, each named, none climbed.",
+    "9 closes on the consequence and the question. A doctor and a patient walk the path together, and two more stake pairs wait without string."
+  ],
+  "frames": [
+    {
+      "slide": 1,
+      "layout": "FULL_BLEED",
+      "medium": "txthree spatial scene, outdoor, TXT.V2_WORLD.win",
+      "render": "txthree",
+      "feel": "Curiosity with warmth. The reader wants to know who the second man is.",
+      "know": "A patient in his early 50s is at high risk of a heart attack or stroke, and a new Texas A&M tool looks for goals a patient like him could reach. The answer waits.",
+      "subject": "A man seen from behind at three quarter, filling the left two thirds of the frame from the knees up, standing on a pale caliche walking path. Ten metres on, past a lime string tied across the path between two lath stakes, a second man of the same build and the same straw hat has stopped and turned to look back.",
+      "hero_state": "The string far and whole, uncrossed by the near man. Butter key from the upper left, teal shade under the oak.",
+      "kit": [
+        "K.make('person', { seed: 51, role: 'resident', pose: 'stand', build: 'heavy', hat: true, hatColor: 0xe9d9a6, shirt: 0x2f97df })",
+        "K.make('person', { seed: 51, role: 'resident', pose: 'stand', build: 'heavy', hat: true, hatColor: 0xe9d9a6, shirt: 0xffd36a, toward: [0, 12] }) for the role model, the same seed so the body matches",
+        "K.make('caliche_road', { width: 3, length: 60, curve: 0.15, centerGrass: false })",
+        "K.make('lath_stake', { flag: 0xa3e635, tails: 2, flagGlow: 0.6 }) twice, and TXT.tube for the string, 4 mm, with K.cable sag of 3 cm",
+        "K.make('live_oak', { height: 9, spread: 18 }) at the zero end, K.make('yard', { size: [30, 60], dryness: 0.35 })",
+        "TXT.sky(R, TXT.V2_WORLD.win), TXT.ground(R, { surface: 'lawn' }), TXT.contact on both men and both stakes, TXT.weather"
+      ],
+      "camera": "Perspective, fov 32, eye 1.55 m, two metres behind the near man's left shoulder. Horizon on the upper third.",
+      "data_in_art": { "figure": "none", "drives": "none. The cover carries no quantity by choice, the string's distance is established on frame 3." },
+      "claims": ["c99", "c100", "c127"],
+      "type_seat": "In the sky, upper right, over the calm blue beside the oak. Three short lines.",
+      "copy_sketch": { "hook": "Who already got there?", "dek": "A patient in his early 50s is at high risk of a heart attack or stroke (c99, c100). A Texas A&M tool looks for a goal he could reach (c127)." },
+      "bleeds": ["left", "bottom", "right"]
+    },
+    {
+      "slide": 2,
+      "layout": "FIGURE_SCALE",
+      "medium": "txthree spatial scene, lit interior, TXT.interior",
+      "render": "txthree",
+      "feel": "Recognition. Everyone has sat on that paper.",
+      "know": "The tool is DreAMS, built by Dr. Esmaeil Keyvanshokooh at Texas A&M. It searches patient records for clinical role models, patients with similar medical histories, health characteristics and lifestyle and a lower predicted risk.",
+      "subject": "The same man seated on an exam table with a blood pressure cuff on his left arm, a doctor on a stool beside a rolling clinical workstation, both looking at the screen. The camera is at seated eye height across the room so the two people fill the frame.",
+      "hero_state": "Cuff on, screen lit with greeked rows, a tall window on the left throwing butter light across teal walls.",
+      "kit": [
+        "TXT.interior(R, { w: 4.2, d: 3.6, h: 2.8, floor: 'concrete', wall: 0x2fa58a, window: 'left', light: 0.6 })",
+        "K.make('person', { seed: 51, role: 'resident', pose: 'sit_read', build: 'heavy' }) and K.make('person', { seed: 12, role: 'official', pose: 'sit_read', shirt: 0xfbfff0 })",
+        "K.make('workstation_cart', { lit: true, screen: 'sheet', height: 1.0 })",
+        "K.make('office_chair', { style: 'task', arms: false }) for the doctor's stool",
+        "NEW KIT MODEL exam_table, 1.85 x 0.80 x 0.75 m: steel cabinet base with two drawers, a 6 cm vinyl pad on TXT.roundedBox, a raised head section at 30 degrees, a 0.5 m wide paper roll drawn down the pad with a curl at the foot, a pull out step 0.2 m high",
+        "NEW KIT MODEL bp_cuff, cuff 0.14 m wide wrapped to a 0.33 m girth: navy nylon sleeve with a hook and loop tail, a 1.2 m coiled rubber tube (TXT.tube), a 5 cm inflation bulb with a chrome valve. The gauge end runs out of frame so no dial is drawn"
+      ],
+      "camera": "Perspective, fov 42, eye 1.15 m, 3 m back, the window off frame left.",
+      "data_in_art": { "figure": "none", "drives": "none. This frame is the person the claim is about." },
+      "claims": ["c101", "c102", "c103", "c104", "c105", "c123", "c124"],
+      "type_seat": "A column down the right third, on the teal wall above the workstation.",
+      "copy_sketch": { "hook": "Patients like him, doing better", "dek": "DreAMS searches patient records for clinical role models (c104, c105). They share his history, health traits and lifestyle and carry a lower predicted risk (c102, c103)." },
+      "bleeds": ["left", "bottom"]
+    },
+    {
+      "slide": 3,
+      "layout": "CLOSE_CROP",
+      "medium": "txthree spatial scene, outdoor macro",
+      "render": "txthree",
+      "feel": "The goal turns out to be near and low. A string you could step over.",
+      "know": "The line is a predicted risk of less than 20 percent. The role model's shoes are past it. The patient's shoes are short of it, between stakes, because the source gives him no number.",
+      "subject": "The lime string at shin height, sharp, crossing the whole frame and running off the right edge. Just past it a pair of worn walking shoes on caliche gravel. In the soft foreground, short of the string, the toes of a second pair. One flagged lath stake fills the left edge, close enough to read the grain and the knot.",
+      "hero_state": "String taut with a small sag, flagging tails lifted, hard small shadows of string and stake on the gravel.",
+      "kit": [
+        "K.make('lath_stake', { flag: 0xa3e635, tails: 3, flagGlow: 0.7, mud: 0.04 }) at the left edge, a second out of frame right, plain K.make('lath_stake', { flag: 'none' }) at stake index 1 and 0 receding toward the oak",
+        "Two K.make('person', { seed: 51, detail: 'full' }) cropped at the shin, the far one pose 'stand', the near one pose 'walk'",
+        "K.make('caliche_road', { width: 3, length: 60 }) with TXT.scatter(R, { kind: 'rock', count: 400, scale: [0.01, 0.03] }) on the bed, TXT.contact under each shoe"
+      ],
+      "camera": "Perspective, fov 30, lens 0.3 m off the ground, 1.2 m short of the string, looking along the path toward the oak.",
+      "data_in_art": { "figure": "risk_ceiling_pct", "drives": "string distance from the zero stake, risk_ceiling_pct times 0.5 m, and the stake index it is tied at, risk_ceiling_pct divided by the 10 point stake pitch. The two plain stakes between string and oak are countable in frame." },
+      "claims": ["c89", "c103", "c106"],
+      "type_seat": "Low, across the bottom band on the out of focus gravel, with a lime pill on the string reading less than 20%.",
+      "copy_sketch": { "hook": "The line is less than 20%", "dek": "That is predicted risk of a cardiovascular event (c89). Each stake is 10 points. His own number is not on the page, so his shoes stand between stakes." },
+      "bleeds": ["left", "right", "bottom"]
+    },
+    {
+      "slide": 4,
+      "layout": "GRID",
+      "medium": "txthree spatial scene, OrthographicCamera, raking three quarter axonometric",
+      "render": "txthree",
+      "feel": "The payoff. A crowd you can count, most of it on the far side.",
+      "know": "Meeting the targets the tool found could bring predicted risk under the line for more than 60 of every 100 high risk patients. That is a floor. At most 40 stay short.",
+      "subject": "One hundred standing people on the path and its lawn verge, in loose knots of ten so the eye can count by tens. Six knots stand between the lime string and the oak. Four knots stand short of the string. The string cuts the frame on a diagonal, every person the same size with a lit top, a front and a cast shadow.",
+      "hero_state": "The crowd fills the frame corner to corner. The far side is denser because the scale puts 60 people into the first 10 m.",
+      "kit": [
+        "K.make('crowd', { n: F.patients_per_hundred_floor, area: [9, 9], roles: ['resident'], poses: ['stand', 'hands_on_hips', 'look_up'], face: [0, -30], detail: 'low' }) past the string, placed as six knots by six calls or one call with six sub areas, n summing to the figure",
+        "K.make('crowd', { n: F.remainder_per_hundred_ceiling, area: [9, 16], roles: ['resident'], poses: ['stand', 'walk'], face: [0, -30], detail: 'low' }) short of the string, four knots",
+        "The same caliche_road, lath stakes, string, live_oak and yard as frame 1, TXT.contact with a soft oval under every person"
+      ],
+      "camera": "Orthographic, elevation 38 degrees, azimuth 40 degrees off the path axis, frustum fitted to the 100 people so they hold at least half the frame.",
+      "data_in_art": { "figure": "patients_per_hundred_floor and remainder_per_hundred_ceiling", "drives": "person count past the string and person count short of it, both read in the slide code. An acceptance item counts people on each side in the scene graph, and an empty scene fails it." },
+      "claims": ["c89", "c110", "c129"],
+      "type_seat": "Top left corner on the lawn the diagonal leaves empty, with two pills, more than 60 past the string and at most 40 short of it.",
+      "copy_sketch": { "hook": "More than 60 of every 100", "dek": "One figure is one patient of every 100 at high risk (c89). The 60 is a floor, so the crowd past the string is drawn at its smallest. This is predicted risk in a case study (c110)." },
+      "bleeds": ["left", "right", "top", "bottom"]
+    },
+    {
+      "slide": 5,
+      "layout": "OBJECT_AND_CAPTION",
+      "medium": "txthree spatial scene, studio macro, TXT.studio(R, { tone: 'win' })",
+      "render": "txthree",
+      "feel": "A clean comparison with nothing oversold. One tape simply runs further.",
+      "know": "The university says the result is an improvement of at least 20 percent over alternative approaches. The alternatives are not named on its page.",
+      "subject": "Two butter yellow clinic tape measures pulled out side by side from the left edge across a teal sweep. The upper tape stops. The lower tape runs a fifth further and its spool, still fat with unpulled tape, sits at its end. Ticks are embossed and unnumbered.",
+      "hero_state": "Both tapes flat with a soft curl at the free end, steel end tabs catching the key, the spool on the longer tape casting toward the lower right.",
+      "kit": [
+        "NEW KIT MODEL cloth_tape, 16 mm wide, 0.5 mm thick vinyl coated fibreglass, length option in metres, embossed ticks every 10 mm with a longer tick every 100 mm and no numerals, a crimped steel end tab 12 x 16 mm, an optional spool end 55 mm across and 20 mm tall with the remaining tape wound on it (TXT.lathe for the spool, K.loft for the lifted curl)",
+        "TXT.studio(R, { tone: 'win', accentStrip: false }), TXT.contact under each tape end and the spool"
+      ],
+      "camera": "Perspective, fov 28, 0.45 m above the sweep at a raking 30 degrees, the tapes entering from the left edge on a shallow diagonal.",
+      "data_in_art": { "figure": "improvement_floor_pct", "drives": "length of the lower tape, the upper tape's length times one plus improvement_floor_pct over 100, computed in the slide code. The spool left on it is the words at least." },
+      "claims": ["c111", "c130"],
+      "type_seat": "Upper right, in the open sweep above the short tape's end.",
+      "copy_sketch": { "hook": "At least 20% further", "dek": "The university calls it an improvement of at least 20% over alternative approaches (c111). Its page does not name them. The tapes are drawn to illustrate that ratio and nothing else." },
+      "note": "This is the deck's one use of drawn to illustrate. Cite c111 or c130, never a blend of the two wordings.",
+      "bleeds": ["left"]
+    },
+    {
+      "slide": 6,
+      "layout": "DOCUMENT",
+      "medium": "txbench material relief, plan view, from TXLOOK.sky2d with TXLOOK.reliefLight()",
+      "render": "txbench",
+      "feel": "Sober. The sunny result turns out to rest on two clipboards.",
+      "know": "This is a proof of concept case study. It used data from a clinical trial and a national health survey. The risk is predicted by a model, and the tool is not in clinical use.",
+      "subject": "Two clipboards lying on a teal desk blotter, seen from straight above, filling the frame and cut by the left and bottom edges. One holds a trial case form with greeked rows and tick boxes. One holds a survey questionnaire with greeked questions and answer bubbles. A pen lies across the corner of the second. Nothing else is on the desk.",
+      "hero_state": "Raked by the chassis key, each clip and each paper edge throwing a measured shadow.",
+      "kit": [
+        "TXBENCH.relief with a height function in millimetres: blotter 0, hardboard clipboard 3, paper block 3 to 5 with a lifted corner at 9, spring clip 14 with a rolled lip, pen barrel 9, embossed tick boxes 0.3 proud",
+        "Albedo from TXLOOK.lin on win tone colours: blotter from fill 0x2fa58a, paper from ink 0xfbfff0 warmed toward key, hardboard a warm caliche brown, clip chrome with a high specular term, pen navy",
+        "Specular: paper matte, clip and pen ferrule tight and bright, blotter a soft leather sheen"
+      ],
+      "camera": "Plan, as the relief bench requires. Sheets are flat in life, so plan is honest here.",
+      "data_in_art": { "figure": "data_sources", "drives": "clipboard count, read in the slide code. The relief's height function is called once per source." },
+      "claims": ["c110", "c89", "c107", "c131"],
+      "type_seat": "Right column over the bare blotter, pills on each clipboard reading a clinical trial and a national health survey.",
+      "copy_sketch": { "hook": "Two data sources. No clinic.", "dek": "The result is a proof of concept case study using a clinical trial and a national health survey (c110). The risk is predicted by a model (c89)." },
+      "bleeds": ["left", "bottom"]
+    },
+    {
+      "slide": 7,
+      "layout": "SPLIT_HORIZON",
+      "medium": "txthree spatial scene, outdoor aerial",
+      "render": "txthree",
+      "feel": "A quiet drop. The same sunny lawn, and almost nobody to follow.",
+      "know": "Patients who are less well represented in a database may have fewer suitable matches. The researcher says that is why diverse patient data is needed.",
+      "subject": "From 40 m up, one woman in a red brown jacket stands short of the lime string with her long shadow across the path. Past the string, where frame 4 held a crowd, one single figure stands far off under the oak. The oak's crown fills the top third and the string crosses the lower third.",
+      "hero_state": "The string intact and bright, the far lawn open, two shadows only.",
+      "kit": [
+        "K.make('person', { seed: 77, role: 'resident', pose: 'look_up', build: 'slim', shirt: 0x9a5a3c, height: 1.62 })",
+        "K.make('person', { seed: 78, role: 'resident', pose: 'stand' }) alone past the string",
+        "The frame 1 path, stakes, string, K.make('live_oak', { height: 10, spread: 20 }) and yard, TXT.contact on both people"
+      ],
+      "camera": "Perspective, fov 26, 40 m up and 25 m back, looking down at 55 degrees so the horizon is out of frame and the oak crown is the top band.",
+      "data_in_art": { "figure": "none", "drives": "none. The source gives no count of matches, so the frame draws one far figure and the dek says the number is not on the page." },
+      "claims": ["c108"],
+      "type_seat": "Middle band on the open lawn past the string, where the crowd stood on frame 4.",
+      "copy_sketch": { "hook": "Fewer look like her", "dek": "Patients less well represented in a database may have fewer suitable matches (c108). The page gives no count of how many fewer." },
+      "note": "A woman here so the frame does not reuse the cover's man, and because the limit is about who the database holds. No race or group is named, since c108 names none.",
+      "bleeds": ["top", "left", "right"]
+    },
+    {
+      "slide": 8,
+      "layout": "CLOSE_CROP",
+      "medium": "txthree spatial scene, outdoor architecture close",
+      "render": "txthree",
+      "feel": "Honest distance. Close enough to touch the rail, and the door is shut.",
+      "know": "Three steps remain before any clinic uses it. A physician survey, a connection to patient records and an evaluation of its effect over time.",
+      "subject": "Three broad concrete steps rising to a closed glass clinic door in a limestone wall, shot from 0.6 m so the three risers stack up the frame and the steel handrail runs off the top right. Each riser carries one pill label. The cover's man stands at the bottom left, cropped at the shoulder, one hand not yet on the rail.",
+      "hero_state": "Treads clean and unclimbed, a hard butter key across the nosings, teal shade in each riser, the door glass reflecting sky.",
+      "kit": [
+        "NEW KIT MODEL clinic_stoop, treads option read from figures: each tread 1.6 m wide, 0.30 m run, 0.17 m rise in broom finished concrete (K.finish.concrete) with a 2 cm rounded nosing, a 1.6 x 1.2 m landing, a 38 mm steel pipe handrail at 0.9 m on two posts (K.finish.steelPaint), a 0.9 x 2.1 m aluminium storefront door with a pull bar and K.finish.glass, set in a 4 x 3 m limestone ashlar wall section (the ranch_house limestone material)",
+        "K.make('person', { seed: 51, role: 'resident', pose: 'stand', build: 'heavy', hat: true, hatColor: 0xe9d9a6 })",
+        "TXT.sky(R, TXT.V2_WORLD.win), TXT.ground(R, { surface: 'concrete' }), K.make('shrub', { kind: 'yaupon', form: 'mound' }) at the wall foot, TXT.contact, TXT.weather"
+      ],
+      "camera": "Perspective, fov 34, 0.6 m high, 2.2 m from the first riser, slightly left of the axis.",
+      "data_in_art": { "figure": "steps_before_clinic", "drives": "tread count of the stoop, read in the slide code and passed to K.make('clinic_stoop', { treads })." },
+      "claims": ["c90", "c114", "c115"],
+      "type_seat": "On the limestone wall, upper left, beside the door. Pills on the risers read physician survey, patient records, effect over time.",
+      "copy_sketch": { "hook": "3 steps before any clinic", "dek": "The team is building a physician survey (c90). DreAMS still has to be connected to patient records (c114). Its effect on decisions and health has to be evaluated over time (c115)." },
+      "bleeds": ["bottom", "right", "top"]
+    },
+    {
+      "slide": 9,
+      "layout": "FULL_BLEED",
+      "medium": "txthree spatial scene, outdoor, the cover's world from the other side",
+      "render": "txthree",
+      "feel": "Settled and open. The goal is still ahead and now two people are walking at it.",
+      "know": "The researcher wants doctors and patients to choose practical health goals together. The work sits inside an NIH funded project on role models for Type 2 diabetes and hypertension.",
+      "subject": "The man and his doctor walking side by side toward the lime string, seen from the front at three quarter so both faces are in the light and they fill the centre of the frame. Along the path behind them toward the camera's side stand two further pairs of bare lath stakes with no string tied.",
+      "hero_state": "The string a few paces ahead of them, still uncrossed. The two bare stake pairs cast long clean shadows.",
+      "kit": [
+        "K.make('person', { seed: 51, role: 'resident', pose: 'walk', build: 'heavy', hat: true, hatColor: 0xe9d9a6 }) and K.make('person', { seed: 12, role: 'official', pose: 'walk', shirt: 0xfbfff0 })",
+        "K.make('lath_stake', { flag: 0xa3e635, tails: 2, flagGlow: 0.6 }) twice with the string, and K.make('lath_stake', { flag: 'none' }) four times as two unstrung pairs, the pair count read from figures",
+        "The frame 1 path, live_oak and yard, plus K.make('bench', { length: 1.8 }) at the verge, TXT.contact, TXT.weather"
+      ],
+      "camera": "Perspective, fov 36, eye 1.5 m, standing past the string looking back up the path at them, the oak now behind the camera so its shade falls across the foreground.",
+      "data_in_art": { "figure": "project_conditions", "drives": "count of unstrung stake pairs, read in the slide code." },
+      "claims": ["c126", "c116", "c117"],
+      "type_seat": "Bottom band on the shaded foreground caliche, with the site line and the mark.",
+      "copy_sketch": { "hook": "Whose records hold your role model?", "dek": "The aim is for doctors and patients to choose practical health goals together (c126). The larger NIH funded project covers 2 more conditions, Type 2 diabetes and hypertension (c116, c117)." },
+      "note": "The bare stakes say role models are being developed for two more conditions. They must not read as results, so no string, no people past them and no pill with a figure.",
+      "bleeds": ["left", "right", "bottom"]
+    }
+  ],
+  "hero_object": "A measured scale that is also a place: a caliche walking path with a lath stake every 10 points of predicted risk and one lime string tied at point 20. It is the carrier of the evidence on frames 1, 3, 4, 7 and 9. Frames 2, 5, 6 and 8 are companion frames with the story's own indoor objects.",
+  "material_and_rig": "Spatial frames stand in TXT.V2_WORLD.win, a clean sky with a butter key and a teal fill, key from the upper left at about 40 degrees elevation so every person throws a readable shadow shorter than themself, except frame 7 where the artist drops the key to about 18 degrees for the long single shadow. Materials are pale caliche gravel with a warm rose cast, watered lawn, live oak bark and leaf, pine lath, lime flagging tape with a slight emissive lift, cotton shirts in sky blue and butter. The interior on 2 is teal painted drywall, vinyl and exam paper under window light. The studio on 5 is the win sweep. The relief on 6 is 0 to 14 mm of height, matte paper against chrome clip and leather blotter, under the chassis key through TXLOOK.reliefLight().",
+  "visual_system": {
+    "structure": "No fixed skeleton. The type goes where each picture is quiet: sky (1), wall column (2), bottom gravel (3), a lawn corner (4), open sweep (5), blotter column (6), mid lawn (7), limestone wall (8), shaded foreground (9). That is at least seven distinct seats and no two in a row alike.",
+    "techniques": [
+      "kit people at true scale as the unit of count (1, 2, 4, 7, 8, 9)",
+      "axonometric counted field with an OrthographicCamera (4)",
+      "macro with a shallow plane of focus at a measured mark (3)",
+      "lit interior with window key (2)",
+      "studio sweep object macro with a length ratio (5)",
+      "plan material relief of flat documents (6)",
+      "aerial with long cast shadow (7)",
+      "low architectural close crop with a counted stair (8)",
+      "motif evolution and camera move across the path frames"
+    ],
+    "palette": "A watered Texas park lawn at midday in winter light, with no region claimed because the source names none. Caliche path at a warm pale rose gold, live oak deep green with teal shadow (shade 0x0f4d4a), lawn green, clean sky from 0x0f6fb8 to 0xc8f0ff, butter key 0xfff3b8, pine lath, a straw hat. Indoors, clinic teal and exam paper white. One accent, lime 0xa3e635, only on the string and its flagging. No maroon and no red, so nothing drifts toward flag red.",
+    "world": "TXT.V2_WORLD.win for the six outdoor frames, because a sunny ordinary park is where a reachable health goal lives and it lets shadows do the counting. TXT.interior for the exam room, TXT.studio tone win for the tapes, a TXLOOK.sky2d relief for the clipboards. Colour in every shadow, nothing black.",
+    "camera": "Perspective at human heights for people frames, one parallel axonometric for the count on 4, one plan relief for the flat documents on 6, one aerial on 7. Each view is chosen for what that frame must make checkable."
+  },
+  "the_one_image": "Frame 4. One hundred people on a pale path and lawn seen at a raking three quarter, a lime string cutting the frame on a diagonal, six knots of ten standing past it toward a live oak and four knots of ten standing short of it, every figure with its own small shadow.",
+  "three_frame_audition": {
+    "cover": 1,
+    "evidence": 4,
+    "close": 9,
+    "why": "Three different compositions in one world. A two figure portrait, a counted axonometric field and a front facing walk. Frame 4 is the hardest frame and is in the audition."
+  },
+  "hardest_frame": {
+    "slide": 4,
+    "why": "One hundred articulated people must stay countable at 432 px, hold at least half the frame, pass the vivid and grey mid tone measures with a lot of lawn in view, and be exactly 60 and 40 from figures.json. The string has to read as the divider at feed size, and the knots of ten must not turn into a tray grid.",
+    "plan": "Knots of ten with a metre of lawn between knots. Shirts in three saturated win colours so the field is vivid. Frustum fitted to the people, lawn cropped off. If the crowd model's low detail figures go soft at this size, raise detail on the nearest two knots only. Probe this frame first."
+  },
+  "build_risk": [
+    "Four NEW KIT MODELS (exam_table, bp_cuff, cloth_tape, clinic_stoop). The stoop and the tape are simple. The exam table and cuff carry frame 2, and a primitive looking table would sink it. Fallback for 2 is to crop tighter on the two people and the workstation_cart, which the kit already has.",
+    "K.make('crowd') scatters by seed, so the knots of ten need either ten small crowd calls or a placement list. The count acceptance item must read the scene graph, never the pill.",
+    "The lime string is 4 mm in life. It needs a drawn thickness near 2 cm and an emissive lift to survive 432 px, which is a declared exaggeration of width only, never of position.",
+    "Six outdoor frames share one world. distinct_check could flag 1 against 9. The cure is already planned: opposite camera sides, the oak behind the camera on 9, two walkers facing the lens.",
+    "The relief on 6 takes the chassis key and plan view only. If the critic asks for a raked oblique, rebuild it in txthree on a desk rather than fight the bench.",
+    "The numeral 100 appears in copy as of every 100. It is the stated base of patients_per_hundred_floor. The showrunner should confirm numeral_lint holds it in the computed set, or word the line as 6 of every 10 only if compute.py emits that."
+  ],
+  "risks": [
+    "A string across a path can read as a race finish, which oversells a predicted figure. The fix is in the staging: nobody runs, nobody raises arms, the role model simply stands there, and every figure frame carries the pill predicted risk, case study.",
+    "The win tone can make a proof of concept look like a cure. Three full frames of limits and a closed door on 8 are the counterweight, and the copy never says lowers risk, saves lives or used by doctors.",
+    "Frame 5's tape ratio is the weakest tie to the story. If it reads as decoration, the showrunner could graft another director's margin frame and keep the path frames.",
+    "Frame 7 uses a woman to stand for a less represented patient. c108 names no group, so the picture must not imply one. The dek states only what c108 says.",
+    "The lens asked for a goal handed down from a guideline as the contrast. No claim mentions a guideline, so the deck does not draw one. The contrast it draws is the one in c124 and c125, a goal that fits the person in front of the doctor."
+  ],
+  "distinct_from_recent": "No card drawer, no ream pile, no columns against a staff, no rows of identical units on a tray, no microscope or slides, no cars or painted striping, no pole camera or road, no truck cab, no helicopter, no pen nib or hearing table. The carrier is a walking path with survey stakes and one string, which no deck since December 7th has drawn. The line is a tied string that casts a shadow, never paint on pavement, so it stays clear of the December 16th road and crosswalk bars and the December 17th striping relief. The count is standing people in knots, never units on a tray. The one sheet based frame (6) is two clipboards with forms, with no bars drawn on them. Tone is win after watch, wonder, explainer, watch, wonder, explainer. A stair last appeared on October 22nd, well outside the window."
+}

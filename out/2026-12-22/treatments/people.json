@@ -1,0 +1,261 @@
+{
+  "lens": "THE PEOPLE. Patients like you who got there.",
+  "story": "tamu-dreams (tx-2026-0436)",
+  "mode": "BESPOKE, LOOK V2",
+  "concept": "One man in a rust shirt is told he is high risk, and the deck goes looking for the men who are plainly like him and already stand on the other side of a doorway he has not walked through.",
+  "tone": "people",
+  "tone_reason": "The source itself opens on a person walking into a doctor's office (c99) and the researcher's own test is the person sitting in front of the doctor (c124). `people` has gone longest unused in the rotation with `win`, and `win` would overclaim a proof of concept with no measured outcome. World per frame is its own, with `TXT.V2_WORLD.people` (v2people, apricot key, plum fill, periwinkle sky) wherever a frame is outdoors and `TXT.studio(R, { tone: 'people' })` for object frames.",
+  "why_this_story_this_way": "A treatment target is an abstraction until it has a body, and this tool's whole idea is that the target arrives as a person who resembles you. So the deck never draws the algorithm. It draws the patient, then the men who share his height, build and stance, then a doorway that stands for the predicted risk line, and it counts people on either side of that doorway at one scale. The honest limits are drawn as people too: the ones still in the shade, the patient who gets one match, and three closed doors between the tool and any exam room.",
+  "visual_argument": "Likeness is the evidence. A reader sees who matches the patient by body and stance before reading a word, and sees the claim's numbers as people standing either side of one doorway.",
+  "accent": {
+    "hex": "#4E5FA8",
+    "token": "bluebonnet",
+    "meaning": "a clinical role model, a patient like this one whose predicted risk is lower",
+    "frames": [1, 2, 3, 4, 7],
+    "rule": "Worn only as a role model's shirt, or as the thread of a role model's trail on the relief. Never on the patient, never on the counted patients of frames 5 and 6, never on furniture or type. Under eight percent of any frame. The patient is dusk_ember rust (#B4664F family) on every frame he appears in, so the two colours are the two roles."
+  },
+  "continuity_devices": [
+    "Motif evolution. One doorway portal (NEW KIT MODEL `clinic_portal`) is the predicted risk line and changes state with the argument. Frame 1 it is a glazed corridor behind the patient with one bluebonnet figure passing. Frame 4 it is measured, set at 20 of 100 along a corridor. Frame 5 people stand either side of it. Frame 6 the camera stands on the near side looking through. Frame 9 it has become three closed doors.",
+    "Camera move. Frames 5 and 6 are the same forecourt and the same 100 people, first from a high axonometric and then from eye height inside the 40, so the swipe drops the reader from the count into the crowd.",
+    "Edge tease. Frame 1's bluebonnet figure is cut by the right edge and completes as the first man of frame 2's lineup. Frame 3's footprint trails run off the right edge toward frame 4's corridor.",
+    "Value and palette arc. Warm apricot interior, then open studio, then the brightest frame at 5, then plum shade at 6 and 7, then a quiet lit corridor at 9. Monotonic after the peak, never black."
+  ],
+  "shared_models_for_the_chassis": [
+    "PATIENT: `K.make('person', { seed: 22, role: 'resident', height: 1.78, build: 'heavy', shirt: 0xB4664F, trousers: 0x3a3550, detail: 'full' })`. One seed for the whole deck so he is the same man on frames 1, 2, 4 and 9.",
+    "ROLE MODEL x3: `K.make('person', { seed: 31|47|58, role: 'resident', height: 1.77 to 1.79, build: 'heavy', shirt: 0x4E5FA8, trousers: 0x3a3550, pose: same as the patient's in that frame })`. Same height band, build, trouser and stance as the patient. Seeds differ so faces and skin differ, which keeps the likeness about history, build and habit and never about one complexion.",
+    "NON MATCH: `person` at other heights (1.60 to 1.90), builds slim to medium, other poses (`walk`, `read`, `look_up`), shirts in pale apricot and sage. Never bluebonnet, never rust.",
+    "DOCTOR: `K.make('person', { seed: 9, role: 'official', shirt: 0xf4efe6, pose: 'sit_read' })`, a white coat read from the shirt colour only. No badge, no logo.",
+    "NEW KIT MODEL `clinic_portal`: a door frame 1.1 m clear width, 2.1 m clear height, 0.14 m deep, built from three `TXT.roundedBox` jamb and head members (r 0.02) in powder coated aluminium, a 0.012 m brass threshold bar across the floor, and an optional `leaf` (0.045 m solid door with a lever handle and a 0.2 x 0.6 m vision panel in `K.finish.glass`). Options: leaf open|closed|none, wall (metres of stud wall each side, 2.7 m high). Registered with `K.define` in the chassis and called with `K.make` on frames 4, 5, 6 and 9.",
+    "NEW KIT MODEL `exam_table`: 1.83 x 0.66 x 0.81 m. A laminate base cabinet with two drawer fronts and a toe kick (`K.box` with r 0.01), a 0.08 m upholstered top with a raised head section at 30 degrees, a pull out step 0.2 m high, a paper roll across the top. Frame 1 and frame 9 only."
+  ],
+  "beats": [
+    {
+      "slide": 1,
+      "role": "cover, audition frame",
+      "feel": "The quiet after a doctor says the words high risk. One ordinary man, close enough to be someone the reader knows.",
+      "know": "A patient in his early 50s with elevated blood pressure and cholesterol is at high risk of a heart attack or stroke. The cover asks who like him already reached a safer number and holds the answer for later slides.",
+      "proposed_hook": "Who like him already got there?",
+      "subject": "The PATIENT seated on the edge of `exam_table`, pose `sit_read` with `headPitch` down and hands on knees, three quarter from the front, filling the left two thirds of the frame from knee to crown. Room from `TXT.interior(R, { w: 3.6, d: 3.2, h: 2.7, floor: 'concrete', wall: 0xf2d9c4, window: 'left', light: 0.6 })`. Behind his shoulder a glazed corridor wall (`K.finish.glass(0xd9e4ff)` pane 2.4 x 1.4 m in a `clinic_portal` frame, leaf none) and in the corridor one ROLE MODEL (seed 31, pose `walk`) cut in half by the right edge. `TXT.contact` under the table, the step and both figures.",
+      "layout": "FULL_BLEED",
+      "medium": "txthree spatial scene, lit interior",
+      "camera_and_light": "Eye at 1.15 m, 2.4 m back, fov 34. Key turned to az -55, el 28 through the window so his face is modelled apricot with a plum shadow side.",
+      "type_seat": "Lower right, three short lines over the quiet floor and cabinet front, seated with `TXLOOK.typeSeat`.",
+      "data_in_art": null,
+      "data_note": "An honest cover with no quantity. The patient is the article's illustrative example, not a real case (c99 note).",
+      "claims": ["c99", "c100"],
+      "bleeds": ["left", "right", "bottom"]
+    },
+    {
+      "slide": 2,
+      "role": "the answer's first half, the definition",
+      "feel": "Recognition. The reader looks down a line of men and sees the same man three more times before reading anything.",
+      "know": "The tool, DreAMS, looks for clinical role models. These are patients who share a similar medical history, health characteristics and lifestyle with the high risk patient and have a lower predicted risk.",
+      "proposed_hook": "Men like him, with a lower predicted risk",
+      "subject": "Four full height figures in `TXT.studio(R, { tone: 'people', w: 9, d: 6, h: 4.5, radius: 1.8 })`. The PATIENT at left, pose `hands_on_hips`, then three ROLE MODELS (seeds 31, 47, 58) in the identical pose at 0.75 m spacing, stepping back in depth so they overlap. Two NON MATCH figures (slim 1.88 m `walk`, medium 1.62 m `read`) leave frame top right, small and in the sweep's soft falloff. The four heads sit on one level line, which is the likeness.",
+      "layout": "FIGURE_SCALE",
+      "medium": "txthree spatial scene, studio sweep",
+      "camera_and_light": "Low at 0.95 m, fov 30, looking slightly up so the four fill the frame height. Big soft key from the right, bluebonnet reads against the apricot sweep.",
+      "type_seat": "Top band across the sweep's upper wall above the heads.",
+      "data_in_art": null,
+      "data_note": "Three role models are drawn to illustrate. The source gives no number shown and says physicians can set how many (c112). This frame carries the deck's one printed 'drawn to illustrate'.",
+      "claims": ["c102", "c103", "c104", "c112"],
+      "bleeds": ["bottom", "left"]
+    },
+    {
+      "slide": 3,
+      "role": "how the search works",
+      "feel": "A crowd reduced to its traces. Thousands of ordinary walks, and a few that go the way his would.",
+      "know": "DreAMS combines machine learning and mathematical optimization to search existing patient data. The proof of concept drew on two sources, a clinical trial and a national health survey.",
+      "proposed_hook": "It searches the people already on record",
+      "subject": "A clinic carpet seen in plan, 4.0 x 5.0 m of ground filling the frame. `TXBENCH.relief` with a height function of loop pile carpet (0 to 6 mm, sage green albedo), shoe prints pressed 3 mm into the pile in many trails, two brass `clinic_portal` threshold bars 12 mm proud at the top edge (one per data source), each with an 8 mm ribbed rubber mat. From each threshold a fan of trails walks down the frame. Most fade into the pile. A handful that share one stride length and shoe size converge on a single pair of rust coloured shoe soles standing at the bottom, and those kept trails are picked out in bluebonnet thread. Lit by `TXLOOK.reliefLight()` from `TXLOOK.sky2d`, the chassis key raking the pile so every print holds a shadow.",
+      "layout": "DIAGRAM",
+      "medium": "txbench material relief (flat in life, so plan is the right view)",
+      "camera_and_light": "Plan, chassis key. Chosen as the deck's one relief because footprints on a floor are flat in life.",
+      "type_seat": "Right column beside the converging trails, on the quiet pile with prints masked by `TXDECK.reserveMask`.",
+      "data_in_art": {
+        "figure": "data_sources",
+        "drives": "threshold count, the number of brass door sills the trails enter from"
+      },
+      "claims": ["c105", "c110", "c101", "c131"],
+      "bleeds": ["top", "right", "bottom"]
+    },
+    {
+      "slide": 4,
+      "role": "the measured line",
+      "feel": "A distance a person could walk. The men like him are in a room he can see into.",
+      "know": "The target in the case study is a predicted risk of a cardiovascular event under 20%. The tool weighs how far a patient's measurements would have to move and whether a treatment would be unsuitable for him.",
+      "proposed_hook": "The line is a predicted risk under 20%",
+      "subject": "A dollhouse cutaway of one straight corridor, 10.0 m long, 1.8 m wide, 2.7 m high, front wall removed. Built from `K.box` wall and slab members with `TXT.roundedBox` edges, terrazzo floor in cream. The floor is the scale: its length is 100 units and ONE `clinic_portal` (leaf open, wall both sides) stands at 20 units from the left end, so the room left of it is one fifth of the run. The three ROLE MODELS stand inside that room, pose `stand`, turned toward the door. The PATIENT stands in the long part of the corridor, pose `stand`, facing the door, cut by the right frame edge so his own position reads as beyond the line and no number. A 'predicted' accent pill sits on the door head.",
+      "layout": "SPLIT_HORIZON",
+      "medium": "txthree spatial scene, orthographic cutaway",
+      "camera_and_light": "`OrthographicCamera` at a raking three quarter, 25 degrees down, so the measured run stays parallel. Key az -40, el 35 through the removed wall.",
+      "type_seat": "Bottom third, under the cutaway's floor slab edge.",
+      "data_in_art": {
+        "figure": "risk_ceiling_pct",
+        "drives": "portal position along the corridor, as a length out of 100 units of floor at one scale"
+      },
+      "data_note": "The figure is a ceiling, printed as less than 20%. The room is everything left of the door. The patient's own risk is not stated by the source, so he is cropped and unplaced.",
+      "claims": ["c89", "c103", "c106"],
+      "bleeds": ["right", "left"]
+    },
+    {
+      "slide": 5,
+      "role": "the evidence frame, audition frame, HARDEST FRAME",
+      "feel": "Most of them made it into the sun. Not all.",
+      "know": "In the proof of concept, meeting the targets the tool found could bring predicted risk under 20% for more than 60% of high risk patients. The university puts that at least 20% ahead of alternative approaches.",
+      "proposed_hook": "More than 60 in every hundred cross it",
+      "subject": "A clinic forecourt from above, 16 x 20 m of `TXT.ground(R, { surface: 'concrete' })` with a `lawn` margin and one `K.make('crape_myrtle', { bloom: 'white' })` at the top corner. A canopy wall runs across the frame with ONE `clinic_portal` (leaf none) in it. One hundred individual `K.make('person', { detail: 'low' })` figures, every one a high risk patient in the warm family (rust, ember, dust, apricot shirts, mixed heights and builds, seeded). Sixty stand loose and unranked on the sunlit side past the door, turned every which way, talking. Forty stand on the near side in the canopy's plum shade, facing the door. Loose placement at 0.9 m minimum spacing, never a grid. The door is the only thing between them. No bluebonnet in this frame: nobody here is a role model.",
+      "layout": "GRID",
+      "medium": "txthree spatial scene, outdoor, v2people world",
+      "camera_and_light": "`OrthographicCamera` axonometric, 50 degrees down, rotated 30 degrees, so each person shows a head, shoulders and a long cast shadow. `TXT.sky(R, TXT.V2_WORLD.people)`, key az -60, el 24 so shadows rake and the canopy shade edge is crisp.",
+      "type_seat": "Inside the shade band on the canopy roof, a wide two line seat across the middle of the frame, which also divides the two groups.",
+      "data_in_art": {
+        "figure": "patients_per_hundred_floor",
+        "drives": "count of people standing past the portal. `remainder_per_hundred_ceiling` sets the count before it. One person is one of every hundred high risk patients"
+      },
+      "data_note": "60 is a floor and 40 is a ceiling. The dek says so in words, 'more than' and 'at most', and the shade group carries an 'at most' pill. Predicted risk, not an outcome.",
+      "claims": ["c89", "c110", "c111", "c129"],
+      "bleeds": ["left", "right", "top", "bottom"]
+    },
+    {
+      "slide": 6,
+      "role": "the first honest limit",
+      "feel": "Standing among the ones still waiting, looking through at the others.",
+      "know": "Up to 40 in every hundred did not get under the line even in the model. The figure is a predicted risk from a risk model that carries its own uncertainty. No patient was treated and no outcome was measured.",
+      "proposed_hook": "Predicted, not yet lived",
+      "subject": "The same forecourt and the same seeded 100 people as frame 5, from inside the shade. Three near figures from the 40 fill the foreground from the waist up, backs and shoulders to camera, cropped by both side edges. Past them the `clinic_portal` frames the sunlit group beyond, bright apricot through a plum surround. The remaining shade figures stand at mid depth so the whole 40 is in the scene the code builds.",
+      "layout": "CLOSE_CROP",
+      "medium": "txthree spatial scene, outdoor in shade, v2people world",
+      "camera_and_light": "Eye at 1.6 m, fov 40, 1.2 m behind the nearest shoulder. Same sun as frame 5. Shade is violet and saturated, never grey. Hemisphere fill raised so backs hold form.",
+      "type_seat": "Upper left, on the underside of the canopy.",
+      "data_in_art": {
+        "figure": "remainder_per_hundred_ceiling",
+        "drives": "count of people on the camera's side of the portal, at the same one person scale as frame 5"
+      },
+      "claims": ["c89", "c107", "c110"],
+      "bleeds": ["left", "right", "bottom"]
+    },
+    {
+      "slide": 7,
+      "role": "the second honest limit",
+      "feel": "The lineup again, and this time it is nearly empty.",
+      "know": "A patient who is less well represented in the data may get fewer suitable matches. The researcher says that is why diverse patient data is needed.",
+      "proposed_hook": "Fewer like you on file, fewer matches",
+      "subject": "Frame 2's studio mirrored and cooled. A different patient at right, `K.make('person', { seed: 73, height: 1.60, build: 'slim', shirt: 0xE0956A, pose: 'stand' })`, facing left down the line. Beside her exactly one ROLE MODEL of HER height and build in bluebonnet (seed 88, height 1.61, build 'slim'). Beyond that match the sweep is empty and long, the floor running clean to the left edge with only her own cast shadow lying across it. No empty chairs and no floor marks, the emptiness is the studio itself.",
+      "layout": "OBJECT_AND_CAPTION",
+      "medium": "txthree spatial scene, studio sweep",
+      "camera_and_light": "Higher than frame 2 at 1.9 m and wider, fov 36, key from the left so her shadow runs into the empty side. `TXT.studio(R, { tone: 'people', accentStrip: false })` with the wall a step toward periwinkle.",
+      "type_seat": "Left half, large, in the empty sweep the missing matches would have filled.",
+      "data_in_art": null,
+      "data_note": "The source gives no figure for this limit. One match is illustrative, and the dek says the drawing stands for fewer matches without a number.",
+      "claims": ["c108"],
+      "bleeds": ["right", "bottom"]
+    },
+    {
+      "slide": 8,
+      "role": "who made it and who paid",
+      "feel": "A working table. Real people built this and signed their names.",
+      "know": "Dr. Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool with three co-authors at Georgia Tech, Emory and the University of Washington. The paper ran in Production and Operations Management on July 9th, inside a larger NIH funded project on Type 2 diabetes and hypertension.",
+      "proposed_hook": "4 researchers, 4 institutions",
+      "subject": "`TXT.interior(R, { w: 7, d: 5.5, h: 3, floor: 'concrete', wall: 0xead2bd, window: 'left', light: 0.6 })` with `K.make('conference_table', { seats: 4, shape: 'rect', wood: 'oak', chairs: true, chairStyle: 'task' })`. Four seated `person` figures, role 'official', pose `sit_read`, seeds and builds all different, one per author. Four `K.make('laptop', { open: 105, screen: 'chart' })`, one before each. One `K.make('bound_transcript', { leaves: 0.012 })` in the middle of the table as the paper. Nearest figure's shoulder cropped by the bottom edge so the reader sits at the table.",
+      "layout": "FULL_BLEED",
+      "medium": "txthree spatial scene, lit interior",
+      "camera_and_light": "Seated eye at 1.2 m from the table's open end, fov 46, key through the window at az -70, el 22 with a plum fill.",
+      "type_seat": "Top right on the back wall above the far two heads.",
+      "data_in_art": {
+        "figure": "authors",
+        "drives": "count of people seated at the table. `institutions` sets the count of laptops, one per seat"
+      },
+      "data_note": "No school colours, seals or logos anywhere. The page names no county, so no place is drawn.",
+      "claims": ["c123", "c118", "c119", "c120", "c121", "c122", "c116", "c117"],
+      "bleeds": ["bottom", "left", "right"]
+    },
+    {
+      "slide": 9,
+      "role": "the close, audition frame, the consequence",
+      "feel": "It is close, and it is not in the room yet.",
+      "know": "DreAMS is not in clinical use. Three steps remain. A physician survey, connecting the tool to patient records with a way to review it during appointments, and evaluating its effect on decisions and patient health over time.",
+      "proposed_hook": "3 doors before it reaches an exam room",
+      "proposed_question": "Would a number land differently if it came with people who reached it?",
+      "subject": "One corridor at eye height, 14 m long, built as frame 4's corridor in perspective. In the near left foreground, large and cropped by the left and bottom edges, `K.make('workstation_cart', { lit: true, screen: 'chart', yaw: 0.5 })` standing in for the tool. Down the corridor three `clinic_portal` models with `leaf: 'closed'` at 3.5, 7 and 10.5 m, each vision panel glowing warmer than the last. Through the third panel, small and lit, the PATIENT on the `exam_table` from frame 1. Nobody in the corridor.",
+      "layout": "FULL_BLEED",
+      "medium": "txthree spatial scene, lit interior corridor",
+      "camera_and_light": "Eye at 1.5 m, fov 32, slightly off axis so all three door leaves overlap in depth. Warm apricot spill from each vision panel, periwinkle corridor fill, plum floor shadow. No black.",
+      "type_seat": "Right wall of the corridor, a tall narrow column, with the question and the site line under it.",
+      "data_in_art": {
+        "figure": "steps_before_clinic",
+        "drives": "count of closed doors between the cart and the exam room"
+      },
+      "claims": ["c90", "c114", "c115", "c126"],
+      "bleeds": ["left", "bottom", "right"]
+    }
+  ],
+  "spine": [
+    "1 shows the patient alone in the exam room and asks who like him already got there",
+    "2 answers with three men of his height, build and stance in bluebonnet, and names them clinical role models",
+    "3 shows the search as footprints across a carpet entering from two door sills, the two data sources",
+    "4 measures the line as a doorway one fifth of the way along a corridor, role models inside, the patient outside",
+    "5 counts a hundred patients, 60 past the door in the sun and 40 before it in shade",
+    "6 drops to eye height among the 40 and says the number is predicted and nobody was treated",
+    "7 reruns the lineup for a patient the data knows less well, with one match and an empty room",
+    "8 seats the four authors at one table and names the journal, the date and the NIH project",
+    "9 parks the tool behind three closed doors with the patient waiting in the last room, and asks the question"
+  ],
+  "frames": [
+    {"slide": 1, "layout": "FULL_BLEED", "subject": "the patient seated on an exam table, a bluebonnet figure passing in the corridor glass", "hero_state": "the patient alone, the doorway glazed and behind him", "render": "txthree", "bleeds": ["left", "right", "bottom"]},
+    {"slide": 2, "layout": "FIGURE_SCALE", "subject": "the patient and three role models standing full height in a studio sweep", "hero_state": "four heads on one level line, three in bluebonnet", "render": "txthree", "bleeds": ["bottom", "left"]},
+    {"slide": 3, "layout": "DIAGRAM", "subject": "4 x 5 m of clinic carpet in plan with pressed shoe prints and two brass door sills", "hero_state": "the people as traces, a few trails kept in bluebonnet thread", "render": "txbench", "bleeds": ["top", "right", "bottom"]},
+    {"slide": 4, "layout": "SPLIT_HORIZON", "subject": "a 10 m corridor cutaway with one doorway at 20 of 100 along its floor", "hero_state": "the doorway measured, role models inside, the patient cropped outside", "render": "txthree", "bleeds": ["left", "right"]},
+    {"slide": 5, "layout": "GRID", "subject": "a hundred people on a clinic forecourt either side of one doorway", "hero_state": "60 in sun past the door, 40 in shade before it", "render": "txthree", "bleeds": ["left", "right", "top", "bottom"]},
+    {"slide": 6, "layout": "CLOSE_CROP", "subject": "three backs from the shade group at waist height, the doorway and the sunlit group beyond", "hero_state": "the doorway seen from the side still waiting", "render": "txthree", "bleeds": ["left", "right", "bottom"]},
+    {"slide": 7, "layout": "OBJECT_AND_CAPTION", "subject": "a smaller patient and her one match in a long empty studio sweep", "hero_state": "the lineup with one bluebonnet figure and the rest of the floor empty", "render": "txthree", "bleeds": ["right", "bottom"]},
+    {"slide": 8, "layout": "FULL_BLEED", "subject": "four researchers seated at a conference table with four laptops and one bound paper", "hero_state": "no doorway, the makers' room", "render": "txthree", "bleeds": ["bottom", "left", "right"]},
+    {"slide": 9, "layout": "FULL_BLEED", "subject": "a workstation cart in a corridor before three closed doors, the patient lit in the last room", "hero_state": "the doorway tripled and closed", "render": "txthree", "bleeds": ["left", "bottom", "right"]}
+  ],
+  "layout_sequence_check": "FULL_BLEED, FIGURE_SCALE, DIAGRAM, SPLIT_HORIZON, GRID, CLOSE_CROP, OBJECT_AND_CAPTION, FULL_BLEED, FULL_BLEED. Seven distinct, at most two alike in a row, no TYPE_AS_OBJECT, four FULL_BLEED or CLOSE_CROP, eight frames bleed. Archetype rotation is stood down on a bespoke run and the names are given only as shorthand. Type sits in eight different places with no repeat in a row.",
+  "hero_object": "Not an object. The carrier is the patient's own body as a template (1.78 m, heavy build, one stance) that the role models repeat, plus one doorway that stands for the predicted risk line and is measured once at 20 of 100.",
+  "material_and_rig": "Skin, cotton and denim on the kit `person` at full detail near camera. Clinic materials around them: cream terrazzo, sage loop pile carpet, powder coated aluminium door frames, brass sills, oak veneer, laminate. Each frame turns its own key with `TXT.deckRig(R, spec, { light: { az, el } })` except frame 3, which takes the chassis key through `TXLOOK.reliefLight()`. The chassis key should be declared near az -60, el 26 so the relief's pile rakes well and frame 5 can share it unchanged.",
+  "visual_system": {
+    "structure": "Every frame is organised around a body or a group of bodies at true scale, and the doorway decides which side of the frame they stand on. The story is about which people count as like you, so position relative to one line carries every number.",
+    "techniques": [
+      "1 figure in a lit interior with window key, edge tease through glass",
+      "2 studio sweep figure lineup, level line of heads as the likeness device",
+      "3 material relief, plan, pressed impressions in pile with raised brass sills",
+      "4 orthographic cutaway with the floor as a measured scale, a ratio driving a length",
+      "5 axonometric count of people, one person one unit, cast shadows as the readable mark",
+      "6 over the shoulder close crop, frame within a frame through the doorway",
+      "7 negative space as subject in a studio sweep, shadow as the only companion",
+      "8 seated eye level interior, the reader given a chair at the table",
+      "9 deep one point corridor with repeated closed doors and a lit far room"
+    ],
+    "palette": "A clinic in late afternoon, not a landscape. Apricot wall paint and skin in the key, plum and violet in every shadow, periwinkle sky and corridor fill, cream terrazzo, sage carpet, oak. Rust (dusk_ember) is the patient. Bluebonnet is the role model and nothing else. No school colours.",
+    "world": "No single world, by the bespoke rule. Two lit interiors, two studio sweeps, one outdoor forecourt under `v2people` seen twice, one corridor cutaway, one corridor in depth, one relief under `TXLOOK.sky2d`. The through line is the tone's light, warm key and plum fill, because the story is about people in a doctor's afternoon.",
+    "camera": "Perspective at human eye heights for frames 1, 2, 6, 7, 8 and 9. Orthographic for the two measured frames, 4 and 5, so a length and a count stay honest. Plan for the relief. The deliberate move is 5 to 6, from above the count to inside it."
+  },
+  "the_one_image": "Frame 5. A clinic forecourt from a raking height in late afternoon, one hundred individual people with long violet shadows, 60 scattered in apricot sun beyond a single doorway and 40 standing in the plum shade before it, with the headline lying across the shade band between them.",
+  "hardest_frame": {
+    "slide": 5,
+    "why": "One hundred articulated people must each read as a person at 432 px, the split must read as 60 and 40 without counting, and the subject must still fill the frame rather than look like confetti. It also has to stay clear of the December 17th parking lot, so placement is loose and human, never rows.",
+    "plan": "Build 100 `person` at `detail: 'low'` from one seeded list shared with frame 6. Frame so the group spans the full width and about 70 percent of the height, each figure near 55 px tall at 1080. Let the cast shadows do the reading, long and violet at el 24. Acceptance items that rendering nothing fails: the code builds exactly `patients_per_hundred_floor` figures with z past the portal and `remainder_per_hundred_ceiling` before it, both read from figures.json. At 432 px a stranger names which side is larger. No bluebonnet pixel in the frame. Vivid share at least 0.30."
+  },
+  "build_risk": [
+    "The kit `person` at low detail may read as pegs from above. If the first render does, raise to full detail for the nearest 30 and drop the camera to 40 degrees. Check `crowd` options before relying on it, since it may not accept per person shirt colours or exact positions. Individual `person` calls are the safe route.",
+    "Likeness has to survive the kit. If `build`, `height` and `pose` do not make three men read as the same man at feed size, the deck's argument fails on frame 2. Test frame 2 in the audition beside frame 5 even though it is not the hardest frame. A shared stance and a level head line are the fallback cue.",
+    "`person` has no documented plain sitting pose. Frames 1, 8 and 9 lean on `sit_read` with `headPitch` and `hands` options. If the hands hold an invisible book, frame 1 needs the patient holding a folded visit sheet, which is fine and should be decided early.",
+    "Two new kit models (`clinic_portal`, `exam_table`) are simple boxes with rounded edges. The risk is leaving them as primitives. The portal needs a real lever handle, hinges and a brass sill because it is on five frames.",
+    "Frame 3 is the only relief and the only frame without a body. It may feel like another deck. Its rust shoe soles and bluebonnet thread are what tie it in, and the artist should keep both large.",
+    "Frames 5 and 6 share a world and frames 2 and 7 share a studio. `distinct_check.py` could flag either pair. The camera, value and crop differ sharply in both, and 2 and 7 are five slides apart.",
+    "Honesty risks. Frame 5 must never read as people who were treated. The dek carries 'predicted' and 'proof of concept' and frame 6 follows at once. Frame 4 must keep the patient cropped so no risk number is implied for him. Frame 7 must not stand for any named group, since the source names none.",
+    "Interiors under LOOK V2 can go grey. Walls are painted apricot and floors cream on purpose, and shadows are filled plum, so `value_register.py --look v2` has chroma to find."
+  ],
+  "risks": [
+    "The kit person may not carry likeness at feed size, and likeness is the whole argument",
+    "A hundred small figures can read as a count rather than a subject unless the shadows and the framing make the group one mass",
+    "A warm clinic interior can drift into stock healthcare illustration. The specific doorway, the rust and bluebonnet rule and the measured frames are what keep it this story's",
+    "Three of nine frames carry no figure, which meets the floor of six exactly and leaves no slack if a data frame is cut"
+  ],
+  "distinct_from_recent": "No microscope, slides, tally counter or ream pile (December 23rd). No vehicles, lots or striping (December 17th). No pole, road, tray or tags (December 16th). No cab, logbook or columns against a staff, and frame 7's absence is an empty floor and never an empty seat (December 15th). No card drawers, cartons, hearing table or laptop hub. The count on frame 5 is people standing loose in sun and shade, not identical units in rows. The deck's own objects are a doorway, an exam table, a carpet and bodies. `people` has not run in the last six decks.",
+  "data_in_art_count": "Six of nine: frames 3, 4, 5, 6, 8 and 9. Frames 1, 2 and 7 carry none and say so.",
+  "physical_frames": "Nine of nine. Eight through txthree, one through txbench.",
+  "copy_cautions": "Never say the tool lowers risk, saves lives or is used by doctors. 'Thousands' of records is not a verified figure and stays out. The 10 year horizon is not printable from the claims file. Cite c111 or c130 for the comparison, never a blend. A hundred is written as a word, since no figure key holds that numeral."
+}

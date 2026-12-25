@@ -1,0 +1,133 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "risk_ceiling_pct": {
+  "value": 20,
+  "from": [
+   "c89"
+  ],
+  "basis": "predicted 10-year risk ceiling, printed as less than this percent"
+ },
+ "patients_share_floor_pct": {
+  "value": 60,
+  "from": [
+   "c89"
+  ],
+  "basis": "share of high risk patients, printed as more than this percent"
+ },
+ "patients_per_hundred_floor": {
+  "value": 60,
+  "from": [
+   "c89"
+  ],
+  "basis": "the printed floor applied to 100 patients, whole number"
+ },
+ "remainder_per_hundred_ceiling": {
+  "value": 40,
+  "from": [
+   "c89"
+  ],
+  "basis": "100 minus the printed floor, the most patients per hundred who miss the target"
+ },
+ "improvement_floor_pct": {
+  "value": 20,
+  "from": [
+   "c111"
+  ],
+  "basis": "improvement over alternative approaches, printed as at least this percent"
+ },
+ "abstract_share_floor_pct": {
+  "value": 60,
+  "from": [
+   "c129"
+  ],
+  "basis": "the abstract's share of high risk patients, printed as over this percent"
+ },
+ "abstract_improvement_floor_pct": {
+  "value": 20,
+  "from": [
+   "c130"
+  ],
+  "basis": "the abstract's margin over benchmarks, printed as over this percent"
+ },
+ "patient_decade": {
+  "value": 50,
+  "from": [
+   "c99"
+  ],
+  "basis": "the example patient's decade of age, printed as early in this decade"
+ },
+ "coauthors": {
+  "value": 3,
+  "from": [
+   "c118",
+   "c119",
+   "c120"
+  ],
+  "basis": "co-authors named beside the lead researcher, one claim each, counted"
+ },
+ "authors": {
+  "value": 4,
+  "from": [
+   "c118",
+   "c119",
+   "c120",
+   "c123"
+  ],
+  "basis": "co-authors plus the lead researcher"
+ },
+ "institutions": {
+  "value": 4,
+  "from": [
+   "c118",
+   "c119",
+   "c120",
+   "c123"
+  ],
+  "basis": "one institution per named author, counted"
+ },
+ "data_sources": {
+  "value": 2,
+  "from": [
+   "c110"
+  ],
+  "basis": "data sources named in the proof of concept, counted"
+ },
+ "project_conditions": {
+  "value": 2,
+  "from": [
+   "c117"
+  ],
+  "basis": "conditions the larger NIH project names, counted"
+ },
+ "steps_before_clinic": {
+  "value": 3,
+  "from": [
+   "c90",
+   "c114",
+   "c115"
+  ],
+  "basis": "steps the university lists before clinical use, one claim each, counted"
+ },
+ "paper_date": {
+  "value": "2026-07-09",
+  "from": [
+   "c122"
+  ],
+  "basis": "the paper's date as printed in the university's citation line"
+ },
+ "story_date": {
+  "value": "2026-12-22",
+  "from": [
+   "c89"
+  ],
+  "basis": "the university story's date, from its URL path"
+ },
+ "days_paper_to_story": {
+  "value": 166,
+  "from": [
+   "c122",
+   "c89"
+  ],
+  "basis": "calendar days from the paper's date to the story"
+ }
+}

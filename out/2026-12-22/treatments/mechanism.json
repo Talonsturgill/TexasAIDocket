@@ -1,0 +1,230 @@
+{
+  "lens": "THE MECHANISM. How a machine finds your match.",
+  "story": "tamu-dreams (tx-2026-0436)",
+  "mode": "BESPOKE, LOOK V2",
+  "concept": "The search is a set of laboratory sieves: every patient record is one glass bead, each thing the tool weighs is one mesh, and the few beads left in the bottom pan turn into people who started where this patient sits.",
+  "tone": "people",
+  "tone_reason": "The claim is about one man in a doctor's office and the strangers whose records resemble his, so the deck should leave a reader thinking about people rather than about software. `people` and `win` are the two longest unused tones. `win` would overstate a proof of concept that no clinic uses and that measured no patient outcome (c110, c114, c115). `people` keeps the late afternoon apricot key and plum shade of TXT.V2_WORLD.people on faces and on brass, and it lets five of nine frames carry a kit `person`.",
+  "why_this_story_this_way": "A reader already believes a computer can search records. What they have never seen is WHAT it weighs, and the university's page lists those things one by one (c102, c103, c106, c107, c108). A sieve stack is the one lab object whose whole job is narrowing many to few by a stated test per tier, so each claim gets its own mesh a reader can point at, and the honest limits (predicted risk, fewer matches, three steps left) become physical too instead of a disclaimer line.",
+  "visual_argument": "Many go in, few come out, and every mesh between is a thing the tool weighs. Bead scale explains the machine. Human scale shows what the result means and what it has not yet done.",
+  "accent": {
+    "hex": "#E0956A",
+    "token": "dusk_gold, config/brand.yaml (never flag red). On a look v2 people deck it sits beside the tone's own accent #ff9f1c from TXLOOK.TONES.people. Pick one of the two in accent.json and use only that one.",
+    "meaning": "a clinical role model the search kept",
+    "frames": [2, 3, 7, 9],
+    "note": "Never on the patient, never on the 60 in frame 5 (they are patients, not role models), never on the line at 20, never on a step. Label pills that are not naming a role model take the tone's cream on plum, so the accent does not pick up a second meaning through TXLOOK.css pills. Everything that is not a role model is periwinkle glass, brass, cream paper or plum vinyl so the gold reads against cool."
+  },
+  "continuity_devices": [
+    {"device": "MOTIF_EVOLUTION", "how": "One periwinkle glass bead is one patient record. It is poured (2), sieved (3), measured against the line (4), strung and counted (6). The gold bead kept in the pan on 3 becomes a gold shirted `person` on 7 and 9. The bead becoming a person is the deck's turn."},
+    {"device": "CAMERA_MOVE", "how": "A scale ladder. The exam room at seated eye height (1), a 30 cm macro (2), a bench axonometric (3), a plan macro relief (4), a plaza seen from 9 m up (5), a macro again (6), human scale (7, 8), and back to the exam room door from the floor (9). The last frame answers the first from the other side of the door."},
+    {"device": "EDGE_TEASE", "how": "The beads tipping out of the jar on 2 leave by the right edge and arrive from the left edge into the top sieve on 3. The bead strand on 6 runs off the right edge because the figure is a floor, not a total."}
+  ],
+  "spine": [
+    "1 opens the question. A man in his early 50s sits alone on an exam table. Who in the records is like him and better off?",
+    "2 shows what is searched. Two jars of beads, the two data sources, one tipping.",
+    "3 is the mechanism in one picture. An exploded sieve stack, three meshes, a few gold beads in the pan.",
+    "4 is the honest limit on the risk number. A brass rule with the line at 20 and one bead whose shadow falls on both sides of it.",
+    "5 is the answer. A hundred people, more than 60 across the line, up to 40 not.",
+    "6 is the comparison. A strand of beads, 100 for the alternatives and at least 20 more.",
+    "7 is the limit on who gets matched. One patient with a deep rank of role models, one with almost nobody.",
+    "8 is what comes next for the method. A researcher at the bench, one stack built and two more waiting.",
+    "9 is the consequence. The exam room door stands at the top of three steps and the tool is still at the bottom."
+  ],
+  "beats": [
+    {
+      "slide": 1,
+      "role": "cover, audition frame",
+      "feel": "Alone in the room with a number nobody has told him how to move. Curiosity, not alarm.",
+      "know": "The university's example is a patient in his early 50s at high risk of a heart attack or stroke (c99, c100). The cover asks who in the records looks like him with a lower predicted risk, and holds the answer for slide 5 (feed directive).",
+      "copy_hint": "A hook of four to seven words that asks and does not answer, such as a line about a machine looking for his match. Never 'got better', 'beat the odds' or any outcome. The risk is predicted.",
+      "subject": "K.make('person', { role: 'resident', pose: 'sit_read', build: 'heavy', headPitch: up, detail: 'full', seed }) seated on the edge of an exam table, filling the right two thirds. NEW KIT MODEL `exam_table`, 1.83 x 0.69 x 0.80 m: plum vinyl upholstered top with piped edge, a cream paper roll drawn down its length and creased, powder coated steel base with one drawer front and a pull out step, built with K.box and TXT.roundedBox (r 0.03). K.make('workstation_cart', { lit: true, screen: on, yaw }) stands at the left edge, cropped, turned toward him. Seated in TXT.interior(R, { w: 4, d: 3.6, h: 2.7, floor: 'concrete' tinted warm, wall periwinkle from the tone, window: 'left', light: 0.6 }), TXT.contact on table, man and cart.",
+      "camera": "txthree perspective, eye 1.1 m, fov 34, low three quarter from the cart side, window light raking across him. He bleeds bottom, the cart bleeds left.",
+      "type_seat": "top left, on the quiet periwinkle wall above the cart",
+      "layout": "FIGURE_SCALE",
+      "data_in_art": null,
+      "data_note": "A cover may honestly carry no quantity. `patient_decade` is copy only.",
+      "claims": ["c99", "c100", "c101"],
+      "medium": "txthree spatial scene (interior)",
+      "bleeds": ["left", "bottom"]
+    },
+    {
+      "slide": 2,
+      "feel": "Abundance. A lot of lives in a small jar.",
+      "know": "DreAMS combines machine learning and mathematical optimization to search existing patient data (c105). The proof of concept used two sources, a clinical trial and a national health survey (c110).",
+      "subject": "Two apothecary jars at true size (NEW, built per frame with TXT.lathe from a profile, K.finish.glass(tint) walls 3 mm, 0.10 m across and 0.17 m tall, turned brass lids lying beside them), filled with 8 mm frosted glass beads (instanced spheres, K.instances, periwinkle from TXLOOK.TONES.people.wall, physical material with transmission). The left jar stands. The right jar is tipped on a brass cradle and beads roll out along the bench and off the right edge. ONE bead inside the tipped jar is the accent gold. TXT.studio(R, { tone: 'people', wall cool, floor plum leaning }) so glass reads against colour, TXT.contact under each jar and under the leading beads.",
+      "camera": "txthree perspective macro, 30 cm from the jars, fov 30, eye 6 cm above the bench, shallow rake. Jars fill the left two thirds, the spill bleeds right.",
+      "type_seat": "bottom band on the plum bench in front of the jars",
+      "layout": "CLOSE_CROP",
+      "data_in_art": {"figure": "data_sources", "drives": "jar count (two jars, one per named source, each with its own label pill)"},
+      "claims": ["c105", "c110", "c101"],
+      "medium": "txthree spatial scene (studio macro)",
+      "bleeds": ["right", "bottom"]
+    },
+    {
+      "slide": 3,
+      "role": "middle evidence frame of the audition, THE ONE IMAGE, hardest frame",
+      "feel": "So that is how. Satisfaction at seeing the inside of a thing.",
+      "know": "A role model shares a similar medical history, health characteristics and lifestyle (c102), has a lower predicted risk (c103), and the tool weighs whether a treatment would be unsuitable for this patient (c106). Physicians can change how role models are selected and how many are shown (c112).",
+      "subject": "NEW KIT MODEL `test_sieve`, a 203 mm laboratory test sieve 50 mm tall: a lathe turned brass frame with a rolled top bead, a nesting skirt and a stamped blank label plate, and a woven wire cloth modelled as real over and under wire (instanced bent wires or a displaced mesh, never a texture on a disc), `mesh` option sets the aperture. NEW KIT MODEL `sieve_stack` = three sieves, a lid and a solid bottom pan, with an `explode` option that floats the tiers 60 mm apart on the same axis. Beads from slide 2 arrive from the left edge onto the top mesh in a dense heap. Fewer rest on the second, fewer on the third, and the pan holds a small scatter of accent gold beads. Each tier carries one label pill on a leader (similar history, lower predicted risk, a treatment he can take). TXT.studio(R, { tone: 'people' }), a soft contact under the pan, each tier casting onto the one below.",
+      "camera": "txthree OrthographicCamera at a raking three quarter (as N.ortho in assets/js/deck/2026-09-23-gensetyard.js), the stack a tall column filling the right 60 percent of the frame from near the top edge to the bottom edge.",
+      "type_seat": "a left column beside the stack, headline stacked in three short lines",
+      "layout": "DIAGRAM",
+      "data_in_art": null,
+      "data_note": "The tier count is three because three claims each name one thing weighed. No figure key holds that count today. Either compute.py adds a key counted from c102, c103 and c106 and this frame becomes a seventh figure frame, or no numeral for it appears anywhere on the slide. The bead counts per tier are not data and the dek must not give them one.",
+      "claims": ["c102", "c103", "c106", "c112"],
+      "medium": "txthree spatial scene (studio, parallel projection)",
+      "bleeds": ["left", "bottom"]
+    },
+    {
+      "slide": 4,
+      "feel": "A small doubt, set down precisely. The number is a forecast.",
+      "know": "The risk is PREDICTED by a model (c89, c103). The university says the tool addresses uncertainty in the models used to predict risk (c107), and the abstract says it holds up as risk scoring tools are updated (c132). The line in the study is a predicted risk under 20 percent (c89).",
+      "subject": "TXBENCH.relief, plan view, a thing flat in life: a brass clinical rule lying on cream exam table paper. Height field in millimetres: paper 0 with soft creases to 0.6, rule 2.0 with a chamfered edge, 100 engraved divisions cut 0.3 deep, the division at risk_ceiling_pct cut 0.9 deep and three times as wide, one 8 mm glass bead resting just on the low side of that groove. Albedo functions: brushed brass (warm, high specular along the grain), frosted periwinkle glass (soft specular), cream paper (matte). Under TXLOOK.reliefLight() the raking chassis key throws the bead's long shadow across the groove, so the bead sits on one side of the line and its shadow lies on both. That shadow is the uncertainty. Ground from TXLOOK.sky2d behind the type.",
+      "camera": "relief plan, the rule running corner to corner on a diagonal and bleeding both ends, the groove and the bead a little below centre",
+      "type_seat": "top band over the paper, two lines",
+      "layout": "OBJECT_AND_CAPTION",
+      "data_in_art": {"figure": "risk_ceiling_pct", "drives": "groove position along the 100 division rule (a length at one scale)"},
+      "claims": ["c89", "c103", "c107", "c132"],
+      "medium": "txbench material relief",
+      "bleeds": ["left", "right"]
+    },
+    {
+      "slide": 5,
+      "feel": "The answer lands, and it is a crowd of people in warm light. Hope with a visible remainder.",
+      "know": "In a proof of concept on a clinical trial and a national health survey, meeting the targets the tool identified could bring predicted risk under 20 percent for more than 60 percent of high risk patients (c89, c110, c129). No patient was treated. No outcome was measured.",
+      "subject": "The beads have become people. K.make('crowd', { n: patients_per_hundred_floor, area, face, detail: 'low', seed }) stands on the lit far side of a painted line, shirts in the tone's warm apricot and coral. A second K.make('crowd', { n: remainder_per_hundred_ceiling, ... }) stands on the near side in periwinkle and plum. The line is K.make('pavement_bar', { w: 0.15, l: 16 }) laid across the plaza. The cover's man, K.make('person', { pose: 'stand', detail: 'full', same seed and build as slide 1 }), stands large in the near left foreground with his back three quarters to camera, so the frame has one subject and the hundred have a size. TXT.sky(R, TXT.V2_WORLD.people), TXT.ground(R, { surface: 'concrete' }), TXT.deckRig with the key low so a hundred long violet shadows rake one way, TXT.contact on the foreground figure. Two pills only: more than 60, up to 40.",
+      "camera": "txthree, a high raking three quarter from about 9 m up behind the man, long lens (fov 26), both groups countable, every figure one size class",
+      "type_seat": "in the periwinkle sky across the top third",
+      "layout": "FULL_BLEED",
+      "data_in_art": {"figure": "patients_per_hundred_floor", "drives": "count of people standing past the line, with remainder_per_hundred_ceiling setting the count on the near side, one scale, one person per patient in a hundred"},
+      "claims": ["c89", "c110", "c129"],
+      "medium": "txthree spatial scene (outdoor, v2people)",
+      "bleeds": ["left", "right", "bottom"]
+    },
+    {
+      "slide": 6,
+      "feel": "A margin you can count with a fingertip.",
+      "know": "The university says the result is an improvement of at least 20 percent over alternative approaches, which the page does not name (c111). Use the university's wording or the abstract's (c130), never a blend.",
+      "subject": "One strand of the 8 mm beads threaded on a brass wire (TXT.tube along a slow S curve), a turned brass spacer after every tenth bead so the count can be checked. The first hundred are periwinkle glass. The next improvement_floor_pct beads are coral glass (TXLOOK.TONES.people.accent2 family, never the accent gold), and the wire keeps going off the right edge with nothing on it yet, because the figure is a floor. Lying on the cream exam paper of slide 4, now seen at a rake. TXT.studio(R, { tone: 'people', floor: cream }), TXT.contact along the strand.",
+      "camera": "txthree OrthographicCamera, raking three quarter macro, the S curve using the whole frame so each bead is at least 20 px at 1080. The strand enters top left and leaves bottom right.",
+      "type_seat": "lower left, in the bend of the S",
+      "layout": "CLOSE_CROP",
+      "data_in_art": {"figure": "improvement_floor_pct", "drives": "count of coral beads strung after a base run of one hundred (both counts computed in the slide from figures.json, no total printed)"},
+      "claims": ["c111"],
+      "medium": "txthree spatial scene (studio, parallel projection)",
+      "bleeds": ["left", "right"]
+    },
+    {
+      "slide": 7,
+      "feel": "Unfairness seen plainly, without a villain. One person has company and one does not.",
+      "know": "Patients who are less well represented in a database may have fewer suitable matches, which the researcher says underscores the need for diverse patient data (c108). Two patients with the same condition can differ in history, needs and goals (c125).",
+      "subject": "Two K.make('person', { pose: 'stand', detail: 'full' }) in the foreground, left and right, different seed, build, skin and height, each facing away from camera toward their own role models. Behind the left one a deep rank of accent gold shirted figures, K.make('crowd', { n: many, detail: 'low' }), recedes until the haze takes it, too many to count on purpose. Behind the right one stands a single gold shirted K.make('person') and then bare lit floor. TXT.studio(R, { tone: 'people', d: deep }) with the sweep running far back, contact under every near figure. This frame carries the deck's one 'drawn to illustrate' sentence, because the source gives no count for either side.",
+      "camera": "txthree perspective, eye 1.5 m, fov 32, centred between the two patients so the frame splits down the middle into full and empty",
+      "type_seat": "centre, low, in the open floor between the two patients",
+      "layout": "FIGURE_SCALE",
+      "data_in_art": null,
+      "data_note": "Illustrative by necessity. The left rank must be uncountable and the right side must be one figure, so no reader can lift a ratio from the picture.",
+      "claims": ["c108", "c125"],
+      "medium": "txthree spatial scene (studio, human scale)",
+      "bleeds": ["left", "right"]
+    },
+    {
+      "slide": 8,
+      "feel": "Work in progress, and somebody is doing it. Texas could win this.",
+      "know": "The tool was developed by Dr. Esmaeil Keyvanshokooh at Texas A&M's Mays Business School with co-authors at three other institutions (c123, c118, c119, c120). The study is part of a larger NIH funded project building role model algorithms for patients with Type 2 diabetes and hypertension (c116, c117).",
+      "subject": "A lab bench at standing height. On it, left, the finished `sieve_stack` from slide 3, closed. To its right stand project_conditions more stacks only begun: for each, a bottom pan and one sieve frame with its mesh not yet fitted, the remaining frames and a coil of wire cloth laid beside them, one pill each (Type 2 diabetes, hypertension). K.make('person', { role: 'worker', pose: 'point', detail: 'full' }), an unnamed researcher drawn to no one's likeness, stands at the right third reaching toward the second unbuilt stack. Bench is K.make('desk', { w: 2.4, d: 0.76, h: 0.92, pedestal: 'none', wood: pale }), in TXT.interior(R, { w: 6, d: 5, h: 3, window: 'right', wall warm apricot, light: 0.6 }), contact under bench and person.",
+      "camera": "txthree perspective, eye 1.35 m, fov 36, straight on to the bench with the researcher cropped at the knee",
+      "type_seat": "left column on the wall above the finished stack",
+      "layout": "OBJECT_AND_CAPTION",
+      "data_in_art": {"figure": "project_conditions", "drives": "count of unbuilt stacks on the bench beside the finished one"},
+      "claims": ["c116", "c117", "c123", "c118", "c119", "c120"],
+      "medium": "txthree spatial scene (interior)",
+      "bleeds": ["right", "bottom"]
+    },
+    {
+      "slide": 9,
+      "role": "close, audition frame",
+      "feel": "Close, and not there yet. A door a reader wants opened, with the work still visible.",
+      "know": "DreAMS is not in clinical use. Three steps remain: a physician survey (c90), connecting it to patient records and to a way for physicians to review it in an appointment (c114), and evaluating its effect on treatment decisions and patient health over time (c115). The stated aim is for doctors and patients to choose practical goals together (c126). The close ends on a real question.",
+      "subject": "The cover's exam room seen from outside its open door, which stands at the top of steps_before_clinic steps (NEW, three treads of TXT.roundedBox, 1.2 m wide, rise 0.17 m, run 0.30 m, terrazzo cream with a plum nosing strip, one pill on each riser naming its step). K.make('workstation_cart', { lit: true }) stands on its casters at the foot of the steps, large in the near left foreground, the thing that can't roll up a stair. Through the door, small and warm, the same man sits on the `exam_table`, and beside him stands one accent gold shirted K.make('person', { pose: 'stand' }), the role model he has not met. TXT.interior for the room beyond, TXT.studio(R, { tone: 'people' }) sweep for the landing, contact under cart and steps.",
+      "camera": "txthree perspective from 0.5 m off the floor behind the cart, fov 38, looking up the three steps into the lit door",
+      "type_seat": "top, on the wall above and beside the door frame, with the site line and star in the footer wash",
+      "layout": "FULL_BLEED",
+      "data_in_art": {"figure": "steps_before_clinic", "drives": "tread count between the cart and the exam room door"},
+      "claims": ["c90", "c114", "c115", "c126"],
+      "medium": "txthree spatial scene (interior and sweep)",
+      "bleeds": ["left", "bottom", "right"]
+    }
+  ],
+  "frames": [
+    {"slide": 1, "layout": "FIGURE_SCALE", "subject": "a man in his early 50s seated on an exam table beside a clinical workstation cart", "hero_state": "the patient before any search, alone", "render": "txthree", "bleeds": ["left", "bottom"]},
+    {"slide": 2, "layout": "CLOSE_CROP", "subject": "two glass jars of beads, one tipped and spilling", "hero_state": "the bead as raw record, uncounted", "render": "txthree", "bleeds": ["right", "bottom"]},
+    {"slide": 3, "layout": "DIAGRAM", "subject": "an exploded stack of three brass test sieves over a pan", "hero_state": "beads thinning tier by tier, gold in the pan", "render": "txthree", "bleeds": ["left", "bottom"]},
+    {"slide": 4, "layout": "OBJECT_AND_CAPTION", "subject": "a brass rule on exam paper with one bead at the line", "hero_state": "one bead measured, its shadow across the line", "render": "txbench", "bleeds": ["left", "right"]},
+    {"slide": 5, "layout": "FULL_BLEED", "subject": "a hundred people either side of a painted line, the patient in the foreground", "hero_state": "the bead become a person, counted", "render": "txthree", "bleeds": ["left", "right", "bottom"]},
+    {"slide": 6, "layout": "CLOSE_CROP", "subject": "a strand of beads on a brass wire", "hero_state": "beads strung and counted against the alternatives", "render": "txthree", "bleeds": ["left", "right"]},
+    {"slide": 7, "layout": "FIGURE_SCALE", "subject": "two patients, one with a rank of role models and one with a single figure", "hero_state": "the kept bead as gold shirted people, unevenly shared", "render": "txthree", "bleeds": ["left", "right"]},
+    {"slide": 8, "layout": "OBJECT_AND_CAPTION", "subject": "a researcher at a bench with one finished sieve stack and two begun", "hero_state": "the machine being built again", "render": "txthree", "bleeds": ["right", "bottom"]},
+    {"slide": 9, "layout": "FULL_BLEED", "subject": "a workstation cart at the foot of three steps below an open exam room door", "hero_state": "the role model in the room, the tool not yet", "render": "txthree", "bleeds": ["left", "bottom", "right"]}
+  ],
+  "hero_object": "A changing motif, not one object. An 8 mm glass bead is one patient record, and the bead the sieves keep turns into a person.",
+  "material_and_rig": "Spine only, each slide owns its light and camera. Materials: spun and brushed brass (sieve frames, rule, wire, lids), frosted borosilicate glass with transmission (beads, jars), cream exam table paper, plum vinyl, pale bench wood. Spatial frames stand in TXT.studio(R, { tone: 'people' }), TXT.interior or TXT.sky(R, TXT.V2_WORLD.people). The relief on 4 uses TXLOOK.reliefLight() and the chassis key, heights 0 to 8 mm, three albedo functions (brass, glass, paper). TXDECK.declare({ look: 'v2', tone: 'people', bespoke: true, grade: TXLOOK.grade('people') }), TXDECK.finish last on every canvas.",
+  "visual_system": {
+    "structure": "Bead scale and human scale alternate. Frames 2, 3, 4 and 6 are the inside of the machine at arm's length. Frames 1, 5, 7, 8 and 9 are people at true size. The story wants that because its claim is that a computation ends in a person a doctor can point to.",
+    "techniques": [
+      "1 figure at true scale in a lit interior (TXT.interior, kit person, new exam_table)",
+      "2 studio macro with glass transmission and instanced beads (TXT.lathe, K.instances, TXT.studio)",
+      "3 exploded axonometric with leaders and pills (OrthographicCamera, new test_sieve and sieve_stack)",
+      "4 material relief with a measured groove and a cast shadow carrying the idea (TXBENCH.relief, TXLOOK.reliefLight)",
+      "5 counted crowd at one scale under a low key (kit crowd twice, pavement_bar, TXT.sky v2people)",
+      "6 counted strand in parallel projection (TXT.tube, K.instances, brass spacers every tenth)",
+      "7 split field of full and empty with aerial falloff in a deep studio sweep (kit crowd, kit person)",
+      "8 object and maker at a bench in a lit interior (kit desk, kit person, sieve_stack built and unbuilt)",
+      "9 worm's eye through a doorway up a measured stair (TXT.roundedBox treads, kit workstation_cart)"
+    ],
+    "palette": "The clinic and the lab bench, since the page names no county and no landscape. Brass, periwinkle glass, cream exam paper, plum vinyl, apricot late light from TXLOOK.TONES.people, violet shadows. No maroon, which would read as flag red at feed size.",
+    "world": "No single world on a bespoke deck. Three places recur: the exam room (1, 9), the bench (2, 3, 4, 6, 8) and open ground under the v2people sky (5, 7 as studio). The light is always the people tone's warm key with a plum fill.",
+    "camera": "Perspective for rooms and people, parallel for anything counted (3, 6), plan for the one thing flat in life (4). The deliberate changes of view are the scale ladder named under CAMERA_MOVE."
+  },
+  "the_one_image": "Slide 3. A column of three brass laboratory sieves floating apart over a pan, seen at a raking parallel three quarter. A heap of periwinkle glass beads sits on the top mesh, a thinner layer on the second, a handful on the third, and in the pan a few gold beads alone. Each tier has one pill: similar history, lower predicted risk, a treatment he can take.",
+  "audition": {
+    "cover": 1,
+    "middle_evidence": 3,
+    "close": 9,
+    "why": "Three different compositions and all three new models (exam_table, test_sieve with sieve_stack, the stair) get built before the other six depend on them."
+  },
+  "hardest_frame": {
+    "slide": 3,
+    "why": "It is the whole argument and it rests on a model the kit does not have. Woven wire cloth has to be real geometry at macro or it reads as a grey disc, glass beads in a heap need transmission without going milky grey (value_register grey mid cap 0.30), and four floating tiers must read as one object at 432 px with the gold in the pan still visible.",
+    "acceptance": [
+      "At 432 px with type covered, three separate meshes and one pan can be counted, and rendering nothing fails this.",
+      "The bead mass visibly shrinks at every tier, top to pan.",
+      "Gold appears only in the pan and is seen at 432 px.",
+      "Wire cloth shows over and under weave at 1080 px, with each tier casting onto the next."
+    ]
+  },
+  "build_risk": [
+    "Three new models in one run (exam_table, test_sieve and sieve_stack, apothecary jar). BESPOKE.md records that craft scores are held down by the kit, so a plain cylinder for a sieve sinks the deck. Build them in the chassis first and lift them to the kit in the retro.",
+    "Slide 5 draws a hundred low detail people plus one full detail figure. At 432 px each figure is about 16 px tall, so the two groups must separate by colour and by the painted line, not by counting heads. If it reads as texture, pull the camera lower and let the far group bleed off the top.",
+    "Slide 6 is 120 small beads. If the count can't be checked at 1080 px the frame is decoration. The tenth bead spacers are the plan, and the fallback is a shorter base with the same ratio only if compute.py produces it.",
+    "Glass on a cool sweep can land in the grey middle. The cure is the light and a saturated tint in the glass, never the grade.",
+    "The relief on 4 is locked to plan view and the chassis key, so the chassis key must be low enough to throw the bead's shadow across the groove. Decide the chassis az and el with slide 4 open."
+  ],
+  "risks": [
+    "A sieve implies people are discarded. The dek on 3 has to say the beads that fall through are records that do not resemble this patient, not patients who failed.",
+    "Slide 5 could be read as sixty people who got healthier. The claim is predicted risk in a proof of concept, and the dek must say so in the same breath (c89, c110).",
+    "Slide 6 draws 'at least 20 percent' as twenty more per hundred, a relative reading. The source does not say what the measure is or name the alternatives (c111). If the fact checker can't support that reading the frame keeps the strand and loses the base count.",
+    "Slide 7 is illustrative. Any countable number of gold figures on the left becomes a statistic nobody published.",
+    "Slide 8 draws a researcher. It must be an unnamed figure, not a likeness of a named author.",
+    "Slide 9 shows a role model in the room. The dek must frame it as the aim (c126), since nothing is in clinical use.",
+    "Beads in a round pan sit near the 'identical units on a tray' exclusion, the brass rule sits near 'columns against a staff', and glass sits near December 23rd's glass slides. See distinct_from_recent for why each differs. If the showrunner disagrees, slide 4 is the one to graft away first."
+  ],
+  "distinct_from_recent": "No microscope, phone, glass slide, stained cell, tally counter, ream pile, staining rack or slide box (Dec 23). No cars, plate stacks, striping or bars on a sheet (Dec 17). No pole camera, road, specimen tray, crosswalk bars, enamel tags or county relief (Dec 16), and no map or county at all since the page names none. No truck cab, empty seat, logbook, machined column or acrylic sleeve (Dec 15). No helicopter, smoke or laptop (Dec 11). No pen, law reporter, card drawer or hearing table (Dec 9, Dec 7). This deck's own objects are a laboratory sieve stack, loose glass beads, apothecary jars, a brass rule, a bead strand, an exam table, a clinical workstation cart and a three tread stair. The beads are loose heaps and one strand, never rows on a tray. The rule is one horizontal scale with a single groove and one bead, with no columns standing against it. The glass is round frosted beads and jars under a warm key, where December 23rd was flat slides under a blue stain. Tone `people` has not run in the last six decks (watch, wonder, explainer, watch, wonder, explainer).",
+  "notes_for_showrunner": [
+    "Six frames carry a figure in the art: 2 data_sources, 4 risk_ceiling_pct, 5 patients_per_hundred_floor with remainder_per_hundred_ceiling, 6 improvement_floor_pct, 8 project_conditions, 9 steps_before_clinic. Slide 3 becomes a seventh if compute.py adds a counted key for the things weighed from c102, c103 and c106.",
+    "All nine frames are physical: eight txthree, one txbench.",
+    "Type sits in nine different places, no two neighbours alike.",
+    "The page says 'thousands' of records but that word is not a verified figure (rejected list). Nothing in this pitch draws or prints it.",
+    "The 10 year horizon of the risk is on the rejected list as a standalone figure. No frame prints it."
+  ]
+}
