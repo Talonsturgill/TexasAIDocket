@@ -1,0 +1,7 @@
+# Slide 06 concepts, 2026-12-22 (PREDICTED, NOT LIVED)
+
+1. **Among the ones still waiting.** The camera stands at eye height in the canopy's plum shade, shoulder to shoulder with three of the people who did not get under the line, and the one doorway in the wall ahead frames the others standing in the sun. Only this beat puts the reader on the near side of the line, where the result is something seen through a door and not something anyone has lived.
+2. **The sill.** A macro along the brass threshold bar at shoe height: a row of shoes stopped in shade on the near side of the bar, sunlit concrete and far ankles beyond it. Only this beat is about the edge of a model's line and who stays short of it.
+3. **The vision panel.** The closed clinic door seen close, its narrow glazed panel the only bright thing in a plum wall, the sunlit group small inside it like a picture of a place. Only this beat says the outcome is a view, a prediction, and nobody has opened the door.
+
+**Pick: 1.** It is the only one that shows both groups as people and puts the reader among the remainder, which is the whole sentence (frame 5 looked down on them, this one stands with them). Concept 2 loses the people to shoes, concept 3 closes a door frame 5 left open and reads too like frame 9's closed doors. Neighbours: 5 is a parallel aerial, 7 a studio sweep, so an eye height shot inside the shade differs from both.

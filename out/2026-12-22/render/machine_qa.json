@@ -1,0 +1,130 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 84% / mid 77% / bottom 52% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.8382,
+        0.7668,
+        0.5202
+      ],
+      "band_ratio": 0.7433
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4496,
+        0.6176,
+        0.6489
+      ],
+      "band_ratio": 1.1275
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXBENCH: RELIEF {\"height_range\":48.380686839340285,\"materials\":9,\"cast_fraction\":0.4717869394543629,\"area\":1,\"render_ms\":11367.199999999255}",
+        "console error: FRAME03 plan 2558x2704 prints 125 kept 16 yWall 237 type [598,628,1000,1120] shoeW432 66 shoeHits 40072 wallPx 2056008 corrPx 1887906",
+        "busy art under text (bg edge density 0.03) beneath 'It searches existing patient data.' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.8908,
+        0.9328,
+        0.954
+      ],
+      "band_ratio": 1.029
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2773,
+        0.5273,
+        0.364
+      ],
+      "band_ratio": 0.9372
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.8803,
+        0.6618,
+        0.8915
+      ],
+      "band_ratio": 1.0941
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.2248,
+        0.3592,
+        0.6158
+      ],
+      "band_ratio": 1.5029
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.4 on 'Keyvanshokooh says patients less well re' (box mean 6.3) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.1324,
+        0.4538,
+        0.5018
+      ],
+      "band_ratio": 1.3601
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "a drawn rule crosses the glyph band of 'Dr. Esmaeil Keyvanshokooh of Texas A&M's' (canvas edge .pixels at 82,337.5 884x6.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Dr. Esmaeil Keyvanshokooh of Texas A&M's' (canvas edge .pixels at 82,360.5 884x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
+      ],
+      "bands": [
+        0.5483,
+        0.7416,
+        0.7426
+      ],
+      "band_ratio": 1.0914
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3403,
+        0.5546,
+        0.6801
+      ],
+      "band_ratio": 1.2783
+    }
+  ],
+  "fails": 0,
+  "warns": 15,
+  "verdict": "WARN"
+}

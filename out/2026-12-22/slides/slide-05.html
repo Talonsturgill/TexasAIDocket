@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 5 of 9, THE RESULT (c89 c110 c127 c129). LOOK V2 people.
+     A clinic forecourt from a PARALLEL camera raked 34 degrees down under a strip of late afternoon sky. A mono pitch canopy
+     roof runs edge to edge across the middle with ONE clinic_portal in the wall under it. CH.hundred(FIG floor, FIG ceiling)
+     stands the hundred counted patients: the floor count loose in the low sun beyond the canopy, the ceiling count in its plum
+     shade on the near side with their backs to us, facing the door. The sun comes from the far left, so the canopy's shade
+     falls toward the camera, every sunlit figure throws a long violet cast, and one wedge of sun comes through the doorway.
+     The headline sits on the roof that divides them. No accent in this frame: nobody here is a role model.
+     The far group stands the list's own layout moved straight back by the depth the roof hides from this camera, so nobody
+     is lost behind it. Every count is read from window.FIG and checked against the scene, and against the sun itself. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:512px; width:920px; text-align:center">More than 60 in every hundred could cross.</h1>
+<p class="dek" id="dek" data-follow="16" style="left:90px; width:900px; font-size:24px; line-height:1.36; text-align:center">In the proof of concept case study, meeting the treatment goals the tool identifies could bring predicted risk to less than 20% for more than 60% of high risk patients. Each figure stands for one patient in every hundred.</p>
+<div class="lab plain" id="lab-sun" style="font-size:24px; left:360px; top:150px">Predicted risk under 20%</div>
+<div class="lab plain" id="lab-shade" style="font-size:24px; left:390px; top:1228px">Still above the line</div>
+<script>window.FIG = {"patients_per_hundred_floor": 60, "remainder_per_hundred_ceiling": 40, "risk_ceiling_pct": 20, "patients_share_floor_pct": 60};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* the camera: parallel, straight on to the wall, raked down */
+const PITCH = 34, SPAN = 19.0, BASE_Y = 966, HORIZON_Y = 150;
+/* the sun: far left, low. az is clockwise from +z toward +x, so -152 is behind the wall and 28 degrees to its left */
+const KEY = { az: -152, el: 26 };
+/* the canopy: a mono pitch roof, low edge over the people who wait (z = +C), high edge toward the sun (z = -D) */
+const C = 3.0, D = 5.4, HN = 5.2, HF = 6.3, RT = 0.22, RW = 46;
+const GAP = 1.2;                              /* CH.hundred's own clear strip either side of the doorway */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const NPAST = FIG.patients_per_hundred_floor, NBEFORE = FIG.remainder_per_hundred_ceiling;
+  if (!Number.isInteger(NPAST) || !Number.isInteger(NBEFORE)) throw new Error('figures are not counts');
+  if (NPAST + NBEFORE !== 100) throw new Error('the two groups are ' + (NPAST + NBEFORE) + ', not one hundred');
+  if (FIG.patients_share_floor_pct !== NPAST) throw new Error('the share floor and the per hundred floor disagree');
+  /* the copy carries the figures it draws */
+  { const hook = document.getElementById('hook').textContent, dek = document.getElementById('dek').textContent, lab = document.getElementById('lab-sun').textContent;
+    if (hook.indexOf('More than ' + NPAST + ' in every hundred') < 0) throw new Error('headline does not carry FIG.patients_per_hundred_floor');
+    if (dek.indexOf('less than ' + FIG.risk_ceiling_pct + '%') < 0 || dek.indexOf('more than ' + FIG.patients_share_floor_pct + '%') < 0) throw new Error('dek does not carry the figures');
+    if (lab.indexOf('under ' + FIG.risk_ceiling_pct + '%') < 0) throw new Error('label does not carry FIG.risk_ceiling_pct'); }
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The result", counter: "05 / 09", src: "c89 c110 c127 c129", fit: { min: 58, max: 74, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fog: 0 });
+
+  /* ---- THE PARALLEL CAMERA ---- */
+  const hw = SPAN / 2, hh = hw * CH.H / CH.W, pxm = CH.W / SPAN;
+  R.camera = new THREE.OrthographicCamera(-hw, hw, hh, -hh, -3000, 1000);
+  const ce = PITCH * Math.PI / 180, TANP = Math.tan(ce);
+  const toCam = new THREE.Vector3(0, Math.sin(ce), Math.cos(ce));
+  const placeCam = (t) => { R.camera.position.copy(t); R.camera.lookAt(t.clone().sub(toCam)); R.camera.updateMatrixWorld(true); R.camera.updateProjectionMatrix(); };
+  placeCam(new THREE.Vector3(0, 0, 0));
+  const fwd = new THREE.Vector3(); R.camera.getWorldDirection(fwd);
+  const depthOf = (p) => new THREE.Vector3(p[0], p[1], p[2]).sub(R.camera.position).dot(fwd);
+  const groundAt = (sx, sy) => { const o = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0).unproject(R.camera);
+    const k = -o.y / fwd.y; return [o.x + fwd.x * k, 0, o.z + fwd.z * k]; };
+  /* the foot of the doorway lands at BASE_Y */
+  { const a = CH.project(THREE, R, [0, 0, 0]), up = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 1);
+    placeCam(R.camera.position.clone().addScaledVector(up, (BASE_Y - a[1]) / pxm)); }
+  /* THE HORIZON. A parallel camera never sees above its dome's equator from far away, so the camera sits on the scene, the far
+     plane ends the paving in a level line at HORIZON_Y and the dome is sized so every row above that line meets the sky. */
+  { const offH = (CH.H / 2 - HORIZON_Y) / pxm, rMin = Math.hypot(hw, hh) * 1.02, rMax = offH / Math.sin(ce) * 0.97;
+    if (!(rMin < rMax)) throw new Error('no dome radius puts sky above the horizon line: ' + rMin.toFixed(2) + ' vs ' + rMax.toFixed(2));
+    const rad = (rMin + rMax) / 2, far = rad / 0.92, k = depthOf(groundAt(CH.W / 2, HORIZON_Y)) - far;
+    placeCam(R.camera.position.clone().addScaledVector(fwd, k)); R.camera.far = far; R.camera.updateProjectionMatrix(); }
+  const ZH = groundAt(CH.W / 2, HORIZON_Y)[2];             /* where the paving meets the sky, world z */
+  TXT.sky(R, W);
+
+  /* ---- THE LIGHT ---- */
+  const made = TXT.deckRig(R, CH.rigSpec(W, 48, 4096), Object.assign(CH.rigOpts([0, 0, -7], { distance: 70, shadowFar: 200, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  const sunA = KEY.az * Math.PI / 180, sunE = KEY.el * Math.PI / 180;
+  const SUN = new THREE.Vector3(Math.sin(sunA) * Math.cos(sunE), Math.sin(sunE), Math.cos(sunA) * Math.cos(sunE)).normalize();
+  /* a violet sky fill on every side the sun does not reach, so the canopy's shade and every cast lean plum, never brown */
+  R.scene.add(new THREE.HemisphereLight(0x6258ff, 0x7a68ff, 0.62));
+
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.5;      /* a deeper, more violet shade under the canopy */
+
+  /* ---- THE PAVING ---- */
+  const ground = TXT.ground(R, { surface: 'concrete', color: 0xfcc48c, size: 180, tile: 8, seed: 2205, wear: { joint: 0.1, jointW: 0.045, stain: 0.3, stainCol: [0.66, 0.5, 0.56] } });
+
+  /* ---- THE CANOPY: a mono pitch roof on a plastered wall with one doorway in it ---- */
+  const slope = Math.atan((HF - HN) / (C + D)), LR = Math.hypot(C + D, HF - HN);
+  const topAt = (z) => HN + (C - z) * Math.tan(slope);      /* the roof's top surface height over world z */
+  const alu = K.mat('rm5-coping-alu', { color: CH.ALU, metalness: 0.6, roughness: 0.36, clearcoat: 0.3 }, true);
+  const fasciaM = K.mat('rm5-fascia-paint', { color: 0x6e3463, roughness: 0.6 });
+  const membraneTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => {
+    g.fillStyle = '#7c3a6c'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(511);
+    for (let i = 0; i < 90; i++) { g.fillStyle = r() < 0.5 ? 'rgba(170,96,150,0.05)' : 'rgba(60,22,70,0.05)'; g.beginPath(); g.ellipse(r() * w, r() * h, 40 + r() * 160, 20 + r() * 70, r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 5000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(190,120,170,0.10)' : 'rgba(56,20,66,0.10)'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+  }, [RW / 7, 1]);
+  const membrane = new THREE.MeshStandardMaterial({ map: membraneTex, roughness: 0.5, metalness: 0.25, name: 'rm5-roof-steel-paint' });
+  const roof = new THREE.Group(); roof.name = 'canopy-roof';
+  roof.position.set(0, (HN + HF) / 2, (C - D) / 2); roof.rotation.x = slope;
+  K.box(RW, RT, LR, membrane, 0, -RT, 0, 0.02, roof);
+  K.box(RW, 0.15, 0.2, alu, 0, -0.05, -LR / 2 + 0.1, 0.03, roof);                 /* the gravel stop along the high edge */
+  K.box(RW, 0.07, 0.16, alu, 0, -0.02, LR / 2 - 0.08, 0.02, roof);                /* the drip edge along the low edge */
+  K.box(RW, 0.36, 0.07, fasciaM, 0, -RT - 0.3, LR / 2 - 0.035, 0.012, roof);      /* the fascia */
+  K.box(RW, 0.15, 0.17, alu, 0, -RT - 0.12, LR / 2 + 0.085, 0.035, roof);         /* the box gutter */
+  for (let x = -21; x <= 21; x += 3) K.box(0.14, 0.26, LR - 0.3, fasciaM, x, -RT - 0.26, 0, 0.01, roof);   /* rafters under the deck */
+  /* standing seams, 40 mm ribs up the slope at 0.55 m, so the raking sun draws every pan */
+  { const ribs = []; for (let x = -RW / 2 + 0.3; x < RW / 2; x += 0.55) ribs.push([x, 0.022, 0, 0, 1]);
+    const rib = K.instances(new THREE.BoxGeometry(0.034, 0.044, LR - 0.34), membrane, ribs, roof); if (rib) rib.userData.txBevel = false; }
+  TXT.add(R, roof);
+
+  const wallTop = topAt(0) - RT + 0.02;
+  const portal = K.make('clinic_portal', { leaf: 'none', wall: 21.5, wallH: wallTop, wallColor: CH.WALL });
+  TXT.add(R, portal);
+
+  /* where the wall meets the paving: a painted dado on the waiting side and the soft dark line every wall foot has */
+  { const dado = K.mat('rm5-dado-paint', { color: 0xe0bfae, roughness: 0.7 });
+    [-1, 1].forEach((sd) => K.box(21.5, 0.95, 0.03, dado, sd * (0.65 + 21.5 / 2), 0.1, 0.07, 0.008, portal));
+    const footTex = CH.canvasTex(THREE, 8, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const footM = new THREE.MeshBasicMaterial({ map: footTex, color: 0x2b1552, transparent: true, opacity: 0.5, depthWrite: false, name: 'rm5-wall-foot' }); footM.userData.txSurface = false;
+    [-1, 1].forEach((sd) => { const f = new THREE.Mesh(new THREE.PlaneGeometry(21.5, 0.6), footM); f.rotation.x = -Math.PI / 2; f.position.set(sd * (0.65 + 21.5 / 2), 0.011, 0.36); f.renderOrder = 1; f.userData.txBevel = false; R.scene.add(f); }); }
+
+  /* ---- THE HUNDRED, from the deck's one seeded list ---- */
+  const list = CH.hundred(NPAST, NBEFORE);
+  /* this camera can't see the paving just behind the roof's high edge, so the far group stands its own layout moved straight
+     back until its nearest figure shows from the knee up over the gravel stop */
+  const SHIFT = D + (HF - 0.6) / TANP - GAP;
+  const posts = [];
+  { const pm = K.mat('rm5-post-steel-paint', { color: 0xf3e7da, metalness: 0.3, roughness: 0.5 }, true), zP = C - 0.34, hP = topAt(zP) - RT - 0.26;
+    [-9.0, -3.1, 3.1, 9.0].forEach((x0) => {
+      let x = x0; const clear = (q) => list.every((e) => e.side !== 'before' || Math.hypot(e.x - q, e.z - zP) > 0.5);
+      for (let n = 0; n < 40 && !clear(x); n++) x = x0 + (n % 2 ? 1 : -1) * 0.1 * (Math.floor(n / 2) + 1);
+      if (!clear(x)) throw new Error('no clear place for a canopy post near x ' + x0);
+      const g = new THREE.Group(); K.cyl(0.07, 0.07, hP, pm, 0, 0, 0, 24, g); K.box(0.3, 0.03, 0.3, pm, 0, 0, 0, 0.008, g); K.box(0.22, 0.05, 0.22, pm, 0, hP - 0.05, 0, 0.01, g);
+      g.position.set(x, 0, zP); TXT.add(R, g); posts.push(g);
+    }); }
+
+  const blobTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const blobM = new THREE.MeshBasicMaterial({ map: blobTex, color: 0x2b1552, transparent: true, opacity: 0.5, depthWrite: false, name: 'rm5-contact' });
+  blobM.userData.txSurface = false;
+  const blobG = new THREE.PlaneGeometry(0.86, 0.6); blobG.rotateX(-Math.PI / 2);
+
+  const people = [];
+  list.forEach((e, i) => {
+    const p = K.make('person', e.opts);
+    const z = e.side === 'past' ? e.z - SHIFT : e.z;
+    p.position.set(e.x, 0, z); p.rotation.y = e.yaw; p.name = 'patient-' + e.side + '-' + i;
+    TXT.add(R, p);
+    const b = new THREE.Mesh(blobG, blobM); b.position.set(e.x, 0.012, z); b.rotation.y = e.yaw; b.renderOrder = 2; b.userData.txBevel = false; R.scene.add(b);
+    people.push({ g: p, e, x: e.x, z, h: (p.userData.size && p.userData.size[1]) || e.opts.height });
+  });
+
+  /* ---- what the waiting side has: two benches against the wall ---- */
+  [-5.6, 5.6].forEach((x, i) => { const b = K.make('bench', { length: 1.8, seed: 40 + i }); b.position.set(x, 0, 0.46); TXT.add(R, b); });
+
+  /* ---- the far edge of the forecourt: a kerb, then lawn running to the sky, with three clipped boxwood mounds ---- */
+  const zEdge = Math.min.apply(null, people.map((q) => q.z)) - 0.95;
+  if (!(zEdge > ZH + 1.2)) throw new Error('the paving edge ' + zEdge.toFixed(1) + ' is past the horizon ' + ZH.toFixed(1));
+  { const lawnTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#7fae4e'; g.fillRect(0, 0, w, h); const r = CH.rng(63);
+      for (let i = 0; i < 60; i++) { g.fillStyle = r() < 0.5 ? 'rgba(60,120,50,0.10)' : 'rgba(190,200,90,0.10)'; g.beginPath(); g.ellipse(r() * w, r() * h, 30 + r() * 80, 20 + r() * 50, r() * 3, 0, 7); g.fill(); }
+      for (let i = 0; i < 16000; i++) { g.strokeStyle = r() < 0.55 ? 'rgba(48,104,44,0.5)' : 'rgba(170,200,96,0.5)'; g.lineWidth = 1; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - 3 - r() * 5); g.stroke(); } }, [28, 14]);
+    const lawnM = new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.95, name: 'rm5-lawn-grass' }); lawnM.userData.txSurface = false;
+    const lawn = new THREE.Mesh(new THREE.PlaneGeometry(84, 42), lawnM); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.035, zEdge - 21.1); lawn.receiveShadow = true; lawn.userData.txBevel = false; lawn.name = 'lawn'; R.scene.add(lawn);
+    const kerb = new THREE.Group(); K.box(84, 0.15, 0.22, K.finish.concrete(), 0, 0, zEdge, 0.03, kerb); TXT.add(R, kerb);
+    [-6.9, 1.4, 7.6].forEach((x, i) => { const m = K.make('shrub', { kind: 'boxwood', form: 'mound', length: 1.3, height: 0.75, seed: 60 + i }); m.position.set(x, 0.03, zEdge - 1.15); TXT.add(R, m); }); }
+  /* two trees stand behind the canopy, where this camera sees only their crowns over the roof's high edge: a cedar elm up
+     sun on the left, whose shadow lies across the roof and bends over its gutter, and one white crape myrtle on the right */
+  const elm = K.make('cedar_elm', { height: 9.6, spread: 6.6, seed: 4 });
+  elm.position.set(-12.3, 0, -(D + 5.2)); TXT.add(R, elm);
+  /* its camera side is the shaded side: lift the leaves a step so the crown reads green, not a dark mass */
+  { const seen = new Set(); elm.traverse((m) => { const mt = m.material; if (!m.isMesh || !mt || Array.isArray(mt) || !mt.color || seen.has(mt)) return; seen.add(mt);
+      if (mt.color.g > mt.color.r && mt.color.g > mt.color.b) { mt.color.offsetHSL(0.01, 0.08, 0.1); if ('envMapIntensity' in mt) mt.envMapIntensity = 1.6; } }); }
+  const myrtle = K.make('crape_myrtle', { bloom: 'white', height: 5.2, spread: 4.2, seed: 9 });
+  myrtle.position.set(9.05, 0, -(D + 7.2)); TXT.add(R, myrtle);
+
+  /* ---- THE COUNT, CHECKED THREE WAYS: by the list, by which side of the doorway each figure stands, and by the sun ---- */
+  R.scene.updateMatrixWorld(true);
+  { const past = people.filter((q) => q.e.side === 'past'), before = people.filter((q) => q.e.side === 'before');
+    if (past.length !== FIG.patients_per_hundred_floor) throw new Error('the scene holds ' + past.length + ' figures past the doorway, FIG.patients_per_hundred_floor is ' + FIG.patients_per_hundred_floor);
+    if (before.length !== FIG.remainder_per_hundred_ceiling) throw new Error('the scene holds ' + before.length + ' figures before the doorway, FIG.remainder_per_hundred_ceiling is ' + FIG.remainder_per_hundred_ceiling);
+    if (past.some((q) => !(q.g.position.z < -D)) || before.some((q) => !(q.g.position.z > 0))) throw new Error('a figure stands on the wrong side of the canopy');
+    const rc = new THREE.Raycaster(); rc.far = 80; const casters = [roof, portal];
+    const shaded = (q) => { rc.set(new THREE.Vector3(q.x, q.h - 0.04, q.z), SUN); return rc.intersectObjects(casters, true).length > 0; };
+    const inSun = people.filter((q) => !shaded(q)).length;
+    if (inSun !== FIG.patients_per_hundred_floor || past.some(shaded) || !before.every(shaded))
+      throw new Error('the sun reaches ' + inSun + ' heads, FIG.patients_per_hundred_floor is ' + FIG.patients_per_hundred_floor);
+    /* every figure is in frame and stands tall enough to read at feed size */
+    people.forEach((q) => { const f = CH.project(THREE, R, [q.x, 0, q.z]), t = CH.project(THREE, R, [q.x, q.h, q.z]);
+      if (f[1] - t[1] < 46) throw new Error(q.g.name + ' stands ' + (f[1] - t[1]).toFixed(0) + ' px tall');
+      if (f[0] < 30 || f[0] > CH.W - 30 || t[1] < HORIZON_Y - 60 || f[1] > 1232) throw new Error(q.g.name + ' leaves the frame at ' + f.map(Math.round));
+      if (q.e.side === 'past' && HF - (-D - q.z) * TANP > q.h - 0.75) throw new Error(q.g.name + ' is hidden behind the roof'); }); }
+
+  /* ---- the type sits on the roof: centre the block in the band the roof makes ---- */
+  const yFar = CH.project(THREE, R, [0, HF + 0.1, -D])[1], yNear = CH.project(THREE, R, [0, HN - RT - 0.3, C + 0.17])[1];
+  { const hook = document.getElementById('hook'), dek = document.getElementById('dek');
+    const hh2 = hook.getBoundingClientRect().height, dh = dek.getBoundingClientRect().height, block = hh2 + (+dek.dataset.follow) + dh;
+    if (block > yNear - yFar - 36) throw new Error('the type block is ' + block.toFixed(0) + ' px and the roof band ' + (yNear - yFar).toFixed(0));
+    hook.style.top = Math.round(yFar + (yNear - yFar - block) / 2 + 4) + 'px'; CH.follow(); }
+  /* the two labels: one over the sunlit group, one under the shaded group, centred */
+  { const a = document.getElementById('lab-sun'), b = document.getElementById('lab-shade');
+    a.style.left = Math.round(CH.W / 2 - a.getBoundingClientRect().width / 2) + 'px'; a.style.top = '76px';
+    b.style.left = Math.round(CH.W / 2 - b.getBoundingClientRect().width / 2) + 'px'; b.style.top = '1226px'; }
+
+  /* ---- THE ACTING: the sun drops and swings, so every cast and the wedge of light through the door move; people in the
+     sun turn to each other; the crape myrtle moves in the air ---- */
+  const key = made[0], keyT = key.target.position.clone(), keyDist = key.position.distanceTo(keyT);
+  TXT.act(R, key, 'fn', { name: 'sun-drops', fn: (t, obj) => {
+    /* the Reel's plate is 1080 by 1350, so every frame after the still renders at that size: a hundred figures at four times
+       the pixels took over a minute a frame on the run's software GPU. t = 0, the still, keeps the full buffer. */
+    if (t > 0 && !R._rm5Lite) { R._rm5Lite = true; R.renderer.setPixelRatio(1); R.renderer.setSize(CH.W, CH.H, false); }
+    const u = t / 9.5, a = (KEY.az + 9 * Math.sin(u * Math.PI)) * Math.PI / 180, e = (KEY.el - 5 * Math.sin(u * Math.PI * 0.5)) * Math.PI / 180;
+    obj.position.set(keyT.x + keyDist * Math.sin(a) * Math.cos(e), keyT.y + keyDist * Math.sin(e), keyT.z + keyDist * Math.cos(a) * Math.cos(e)); } });
+  { const r = CH.rng(77);
+    people.filter((q) => q.e.side === 'past').forEach((q, i) => { if (i % 3 === 0) TXT.act(R, q.g, 'swing', { name: 'turns-' + i, axis: 'y', amp: 0.5 + r() * 0.5, period: 2.6 + r() * 2.4 }); });
+    people.filter((q) => q.e.side === 'before').forEach((q, i) => { if (i % 5 === 0) TXT.act(R, q.g, 'swing', { name: 'shifts-' + i, axis: 'y', amp: 0.22, period: 3.4 + r() * 2 }); }); }
+  TXT.act(R, elm, 'fn', { name: 'elm-air', fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z + 0.022 * Math.sin(t * 1.5); obj.rotation.x = rest.rotation.x + 0.016 * Math.sin(t * 1.1 + 2); } });
+  TXT.act(R, myrtle, 'fn', { name: 'myrtle-air', fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z + 0.03 * Math.sin(t * 1.9); obj.rotation.x = rest.rotation.x + 0.02 * Math.sin(t * 1.3 + 1); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(2, 2);
+    cx.drawImage(gl, 0, 0, CH.W, CH.H);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.52, fade: 80 }); });
+    [".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.3, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 150 });
+    CH.seat(cx, { sel: '.dek', a: 0.2, fade: 80 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

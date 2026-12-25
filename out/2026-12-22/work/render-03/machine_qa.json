@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXBENCH: RELIEF {\"height_range\":48.380686839340285,\"materials\":9,\"cast_fraction\":0.4717869394543629,\"area\":1,\"render_ms\":27801.900000000373}",
+        "console error: FRAME03 plan 2558x2704 prints 125 kept 16 yWall 237 type [598,628,1000,1120] shoeW432 66 shoeHits 40072 wallPx 2056008 corrPx 1887906",
+        "busy art under text (bg edge density 0.03) beneath 'It searches existing patient data.' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.8908,
+        0.9328,
+        0.954
+      ],
+      "band_ratio": 1.029
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
+}

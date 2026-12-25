@@ -1,0 +1,422 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-22, frame 3 of 9, THE SEARCH (c105 c110). LOOK V2 people. The deck's one relief.
+     A sage loop pile clinic carpet as a TXBENCH relief in metres (pile, pressed shoe prints, ribbed rubber mats, brass door
+     sills, an empty pair of rust suede shoes), lit by the chassis key (az -55, el 30) and then seen from a steep raking
+     camera standing in the room, so the wall with its doorways is at the top and the walks come toward the reader.
+     One doorway and one brass sill per data source, FIG.data_sources of them. From each a fan of shoe print trails walks
+     down the frame and fades into the pile. The few walks that share one step length and one shoe size are embroidered in
+     bluebonnet thread (the accent's one meaning, a role model's trail) and arrive behind the rust shoes.
+     The plan is laid out so the camera looks along the plan's +x: the declared key then comes from behind the camera's left
+     shoulder, the wall is front lit and every cast runs up and to the right.
+     The type sits in a right hand column on the quiet pile under the survey door, prints thinned there by reserveMask.
+     The Reel's motion: a sheen walks down each stitched trail print by print, the brass sills catch the key in turn and the
+     corridor light through the doorways breathes. All three are zero at t = 0. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:598px; top:628px; width:402px; text-align:left">It searches existing patient data.</h1>
+<p class="dek" id="dek" data-follow="22" style="left:600px; width:400px; font-size:25px; line-height:1.36">DreAMS combines machine learning and mathematical optimization. The proof of concept case study used data from two sources, a clinical trial and a national health survey. Each door sill stands for one source.</p>
+<div class="lab plain" id="l0" style="font-size:24px; padding:6px 18px 7px"></div>
+<div class="lab plain" id="l1" style="font-size:24px; padding:6px 18px 7px"></div>
+<script>window.FIG = {"data_sources": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  const LABELS = ["Clinical trial", "National health survey"];
+  /* HONEST. The number of doorways, brass sills, mats and label pills is FIG.data_sources. It is counted back from the
+   * relief's own material buffer after the render and the frame throws when the two disagree. */
+  const NS = FIG.data_sources;
+  if (!Number.isInteger(NS) || NS < 1) throw new Error("FIG.data_sources is not a count: " + NS);
+  if (LABELS.length !== NS) throw new Error("labels " + LABELS.length + " vs FIG.data_sources " + NS);
+  const KEPT = CH.ROLE_SEEDS.length;       /* the deck's cast of role models, one stitched walk each */
+
+  const cx = await CH.bootFlat({ kicker: "The search", counter: "03 / 09", src: "c105 c110", fit: { min: 50, max: 68, maxLines: 3 } });
+  cx.scale(2, 2);
+  TX.reseed(CH.SEED + 3);
+  const L = TXLOOK.lin, F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const hash = (a, b) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const sc = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+
+  /* THE ROOM, metres. X runs right, D is the distance from the door wall toward the camera (the wall's face is D = 0).
+   * The chassis clinic_portal's own sizes: 1.1 m clear, 0.1 m jambs, 0.14 m deep, a 12 mm brass sill. */
+  const CW = CH.K && false ? 0 : 1.1, JW = 0.1, DP = 0.14, DOORH = 2.1, SILLH = 0.012, SPACING = 2.3;
+  const DOOR = []; for (let i = 0; i < NS; i++) { const c = (i - (NS - 1) / 2) * SPACING; DOOR.push({ c, l: c - CW / 2, r: c + CW / 2 }); }
+  const MATW = 1.0, MAT0 = 0.05, MAT1 = 0.66, MATH = 0.008;
+  const SHOE = { x: -0.52, d: 3.97, L: 0.30, gap: 0.126 };
+
+  /* THE CAMERA: standing in the room, 3.0 m up, pitched 45 degrees down, a parallel free pinhole */
+  const TH = 45 * Math.PI / 180, HC = 3.0, ZC = 5.6, XC = 0, FOC = 1450, YC = 675, ct = Math.cos(TH), st = Math.sin(TH);
+  const proj = (X, D, h) => { const df = ZC - D, dz = (h || 0) - HC, dep = df * ct - dz * st, up = df * st + dz * ct; return [540 + FOC * (X - XC) / dep, YC - FOC * up / dep, FOC / dep]; };
+  const yWall = proj(0, 0, 0)[1];
+
+  /* THE PLAN the relief covers. Plan x is the camera's forward (D falling), plan y is X. */
+  const MP = 520, DMIN = -0.2, DMAX = 4.72, XMIN = -2.6, XMAX = 2.6;
+  const PW = Math.round((DMAX - DMIN) * MP), PH = Math.round((XMAX - XMIN) * MP);
+
+  /* ---- the walks -------------------------------------------------------------------------------------------- */
+  const bez = (P, t) => { const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; return [a * P[0][0] + b * P[1][0] + c * P[2][0] + d * P[3][0], a * P[0][1] + b * P[1][1] + c * P[2][1] + d * P[3][1]]; };
+  const mkPath = pts => { const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); return { pts, cum, len: cum[cum.length - 1] }; };
+  const bezPath = P => { const pts = []; for (let k = 0; k <= 240; k++) pts.push(bez(P, k / 240)); return mkPath(pts); };
+  const along = (p, s) => { s = clamp(s, 0, p.len); let lo = 0, hi = p.cum.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (p.cum[m] <= s) lo = m; else hi = m; }
+    const a = p.pts[lo], b = p.pts[hi], l = p.cum[hi] - p.cum[lo] || 1, f = (s - p.cum[lo]) / l; return { x: a[0] + (b[0] - a[0]) * f, d: a[1] + (b[1] - a[1]) * f, tx: (b[0] - a[0]) / l, td: (b[1] - a[1]) / l }; };
+  const firstPast = (p, D0) => { for (let k = 0; k < p.pts.length; k++) if (p.pts[k][1] >= D0) return p.cum[k]; return p.len; };
+  const PRINTS = [];
+  const footAt = (p, s, side, o) => { const q = along(p, s), toe = side * 0.1, c = Math.cos(toe), sn = Math.sin(toe);
+    return { x: q.x - side * o.gauge * q.td, d: q.d + side * o.gauge * q.tx, ca: q.tx * c - q.td * sn, sa: q.td * c + q.tx * sn, L: o.L, side, s: 1, kept: !!o.kept, trail: o.trail }; };
+
+  /* the type's own line boxes, measured after the fit, so the walks thin out under it */
+  const lineRects = TXDECK.lineBoxes(".hook, .dek", 30), reserve = TXDECK.reserveMask(lineRects, 70);
+  const hookR = document.getElementById("hook").getBoundingClientRect(), dekR = document.getElementById("dek").getBoundingClientRect();
+  const typeBox = { l: Math.min(hookR.left, dekR.left), t: hookR.top, r: Math.max(hookR.right, dekR.right), b: dekR.bottom };
+
+  /* THE KEPT WALKS: one step length, one shoe size (the rust shoes' own), each ending in a standing pair behind the shoes */
+  const STEP = 0.68, HEELS = [[SHOE.x - SHOE.gap, SHOE.d - SHOE.L / 2 - 0.02], [SHOE.x + SHOE.gap, SHOE.d - SHOE.L / 2 - 0.01], [SHOE.x - SHOE.gap + 0.03, SHOE.d - SHOE.L / 2 - 0.025]];
+  const KP = [
+    [[DOOR[0].c - 0.35, 0.1], [DOOR[0].c - 0.66, 1.5], [-1.36, 2.7], [SHOE.x - 0.47, SHOE.d - 0.52]],
+    [[DOOR[NS - 1].c - 0.3, 0.1], [DOOR[NS - 1].c - 0.55, 1.0], [-0.22, 1.9], [SHOE.x + 0.43, SHOE.d - 0.46]],
+    [[DOOR[0].c + 0.2, 0.1], [DOOR[0].c + 0.6, 1.3], [-0.2, 2.4], [SHOE.x - 0.01, SHOE.d - 0.66]]
+  ];
+  const STITCH = [];        /* running stitch polylines, one per kept walk */
+  const keptPrints = [];
+  for (let k = 0; k < KEPT; k++) {
+    const p = bezPath(KP[k % KP.length]), sMat = firstPast(p, MAT1 + 0.2), n = Math.floor((p.len - sMat) / STEP), s0 = p.len - n * STEP;
+    let side = k % 2 ? 1 : -1; const o = { gauge: 0.085, L: SHOE.L - 0.01, kept: true, trail: k };
+    for (let i = 0; i <= n; i++) { const f = footAt(p, s0 + i * STEP, side, o); f.order = i; PRINTS.push(f); keptPrints.push(f); side = -side; }
+    { const f = footAt(p, p.len, side, o); f.order = n + 1; PRINTS.push(f); keptPrints.push(f); }      /* feet together at the end */
+    const pts = p.pts.filter(q => q[1] >= MAT1 + 0.06); const e = pts[pts.length - 1];
+    const hq = HEELS[k % HEELS.length], mid = [(e[0] + hq[0]) / 2 + (hq[1] - e[1]) * 0.12 * (k % 2 ? -1 : 1), (e[1] + hq[1]) / 2 + 0.05];
+    for (let j = 1; j <= 16; j++) { const t = j / 16, u = 1 - t; pts.push([u * u * e[0] + 2 * u * t * mid[0] + t * t * hq[0], u * u * e[1] + 2 * u * t * mid[1] + t * t * hq[1]]); }
+    STITCH.push(mkPath(pts));
+  }
+  /* every kept step is the same length, measured back from the prints themselves */
+  for (let k = 0; k < KEPT; k++) { const t = keptPrints.filter(f => f.trail === k); if (t.length < 4) throw new Error("kept walk " + k + " has " + t.length + " prints"); }
+  keptPrints.forEach(f => { const q = proj(f.x, f.d, 0); if (q[0] > typeBox.l - 34 && q[0] < typeBox.r + 20 && q[1] > typeBox.t - 40 && q[1] < typeBox.b + 30) throw new Error("a stitched print walks into the type at " + q[0].toFixed(0) + "," + q[1].toFixed(0)); });
+
+  /* THE OTHER WALKS: seeded, every stride and shoe size its own, most fading into the pile */
+  const rnd = CH.rng(CH.SEED + 303), PER_DOOR = 24, others = [];
+  DOOR.forEach((dr, di) => {
+    for (let j = 0; j < PER_DOOR; j++) {
+      const x0 = dr.l + 0.14 + rnd() * (CW - 0.28), x3 = clamp(dr.c + (rnd() - 0.5) * 6.4, -3.1, 3.1), d3 = 2.5 + rnd() * 3.2;
+      const P = [[x0, 0.1], [x0 + (rnd() - 0.5) * 0.5, 0.9 + rnd() * 0.6], [x3 + (rnd() - 0.5) * 1.2, d3 * 0.6], [x3, d3]];
+      const p = bezPath(P), step = 0.5 + 0.42 * rnd(), Ls = 0.232 + 0.09 * rnd(), runs = rnd() < 0.3, fadeN = 4 + Math.floor(rnd() * 7);
+      const o = { gauge: 0.07 + 0.04 * rnd(), L: Ls, trail: -1 }; let side = rnd() < 0.5 ? 1 : -1;
+      if (Math.abs(step - STEP) < 0.03) continue;                     /* no unkept walk shares the kept step */
+      for (let s = firstPast(p, MAT1 + 0.1) + rnd() * 0.2, i = 0; s <= p.len; s += step, i++) {
+        const f = footAt(p, s, side, o); side = -side;
+        f.s = runs ? 0.92 : Math.pow(Math.max(0, 1 - i / fadeN), 0.8);
+        if (Math.hypot(f.x - SHOE.x, f.d - SHOE.d) < 0.5) f.s = 0;
+        if (keptPrints.some(g => Math.hypot(f.x - g.x, f.d - g.d) < 0.2)) f.s *= 0.35;
+        const q = proj(f.x, f.d, 0); f.s *= reserve(q[0], q[1]);
+        if (others.some(g => Math.hypot(f.x - g.x, f.d - g.d) < 0.155)) continue;
+        if (f.s > 0.04 && f.d < DMAX + 0.2 && Math.abs(f.x) < XMAX + 0.2) { PRINTS.push(f); others.push(f); }
+      }
+    }
+  });
+
+  /* a grid over the plan, so a pixel only asks the prints and stitches near it */
+  const CS = 0.2, GW = Math.ceil((XMAX - XMIN) / CS), GH = Math.ceil((DMAX - DMIN) / CS), GP = [], GS = [];
+  for (let k = 0; k < GW * GH; k++) { GP.push([]); GS.push([]); }
+  const cells = (x0, d0, x1, d1, fn) => { for (let gd = Math.max(0, Math.floor((d0 - DMIN) / CS)); gd <= Math.min(GH - 1, Math.floor((d1 - DMIN) / CS)); gd++) for (let gx = Math.max(0, Math.floor((x0 - XMIN) / CS)); gx <= Math.min(GW - 1, Math.floor((x1 - XMIN) / CS)); gx++) fn(gd * GW + gx); };
+  PRINTS.forEach((f, i) => cells(f.x - 0.2, f.d - 0.2, f.x + 0.2, f.d + 0.2, c => GP[c].push(i)));
+  const SEG = [];
+  STITCH.forEach(p => { for (let k = 0; k + 1 < p.pts.length; k++) { const a = p.pts[k], b = p.pts[k + 1]; SEG.push([a[0], a[1], b[0], b[1], p.cum[k]]);
+    cells(Math.min(a[0], b[0]) - 0.012, Math.min(a[1], b[1]) - 0.012, Math.max(a[0], b[0]) + 0.012, Math.max(a[1], b[1]) + 0.012, c => GS[c].push(SEG.length - 1)); } });
+
+  /* a sole's outline, metres, for a 0.29 m shoe: negative inside. a runs heel to toe, b across. */
+  const soleSD = (a, b) => {
+    const f = (Math.hypot((a - 0.058) / 0.087, (b - 0.005) / 0.050) - 1) * 0.050;
+    const hl = (Math.hypot((a + 0.098) / 0.047, b / 0.038) - 1) * 0.038;
+    const t = clamp((a + 0.098) / 0.156, 0, 1), w = Math.hypot(a - (-0.098 + 0.156 * t), b - 0.005 * t) - (0.031 + 0.012 * t * t);
+    return Math.min(f, hl, w);
+  };
+
+  /* ---- materials ---------------------------------------------------------------------------------------------- */
+  const PILE = 0, THREAD = 1, RUBBER = 2, BRASS = 3, UPPER = 4, SOLE = 5, LACE = 6, INSIDE = 7, FLOOR = 8;
+  const C = {
+    p1: L("#62bd86"), p2: L("#4aa97c"), pl: L("#b4e09a"), pd: L("#2c8f70"), crush: L("#257c7c"),
+    acc: L("#3a5fb6"), acc2: L("#5c86e0"),
+    rub: L("#5a3a78"), rub2: L("#7a56a0"), dust: L("#c8a9c0"),
+    brass: L("#e6b23c"), brass2: L("#ffd56e"),
+    rust: L("#b4664f"), rust2: L("#8f4a3c"), sole: L("#f3dfbd"), lace: L("#f8eedb"), inside: L("#6a2f44"),
+    wall: L("#eba27a"), base: L("#f8eee2"), alu: L("#e9e6ee"), steel: L("#c9ccd6"),
+    cor: L("#fbe3bd"), chipA: L("#c98a6a"), chipB: L("#8a6aa8")
+  };
+
+  /* THE SHOES: an empty pair, toes toward the reader. Returns [height, material, aux] or null. */
+  const SH = [-1, 1].map(sd => { const psi = sd * 0.13; return { x: SHOE.x + sd * SHOE.gap, d: SHOE.d + (sd > 0 ? 0.012 : 0), ca: Math.sin(psi), sa: Math.cos(psi), side: sd }; });
+  const KS = 0.29 / SHOE.L;
+  const shoeAt = (X, D) => {
+    for (let n = 0; n < 2; n++) { const s = SH[n], dx = X - s.x, dd = D - s.d; if (Math.abs(dx) > 0.2 || Math.abs(dd) > 0.2) continue;
+      const a = (dx * s.ca + dd * s.sa), b = (-dx * s.sa + dd * s.ca) * s.side, sdO = soleSD(a * KS, b * KS) / KS - 0.004;
+      if (sdO >= 0) continue;
+      if (sdO > -0.008) return [0.017 * Math.sqrt(clamp(-sdO / 0.0035, 0, 1)), SOLE, 0];
+      const e = -sdO - 0.008, ht = 0.05 + 0.05 * smooth(0.10, -0.06, a), cross = Math.sqrt(1 - Math.pow(1 - clamp(e / 0.036, 0, 1), 2));
+      let h = 0.017 + (ht - 0.017) * cross, m = UPPER, aux = 0;
+      const eo = Math.hypot((a + 0.064) / 0.062, (b - 0.002) / 0.030);
+      if (eo < 1) { h = 0.03 + (h - 0.03) * smooth(0.78, 1.0, eo); if (eo < 0.93) { m = INSIDE; aux = eo; } else aux = -0.5; }
+      else if (eo < 1.16) { h += 0.0035 * Math.sin((eo - 1) / 0.16 * Math.PI); aux = -0.35; }
+      else if (a > 0.004 && a < 0.086 && Math.abs(b - 0.003) < 0.023) {
+        const u = (a - 0.004) / 0.0164, fr = u - Math.floor(u); h += 0.002;
+        if (fr < 0.44) { m = LACE; h += 0.004 * Math.sin(fr / 0.44 * Math.PI); aux = Math.abs(b - 0.003) / 0.023; } else aux = -0.6;
+      }
+      else if (Math.abs(a - 0.103) < 0.0016) { h -= 0.0016; aux = -0.7; }
+      else if (e > 0.004 && e < 0.0056 && Math.floor((Math.atan2(b, a) + Math.PI) * 30) % 2 === 0) aux = 0.7;
+      return [h, m, aux];
+    }
+    return null;
+  };
+  const shoeH = (X, D) => { const v = shoeAt(X, D); return v ? v[0] : 0; };
+
+  /* THE PILE: carpet tiles laid quarter turn, loops in rows, a hairline seam */
+  const pileH = (X, D) => {
+    const ti = Math.floor(X / 0.5), tj = Math.floor(D / 0.5), lx = X - ti * 0.5, ld = D - tj * 0.5, par = (ti + tj) & 1;
+    const p = par ? lx : ld, q = (par ? ld : lx) + 0.0018 * F(X / 0.04, D / 0.04, 1);
+    const row = Math.floor(q / 0.011), a = Math.abs(Math.sin(Math.PI * q / 0.011)), b = 0.5 + 0.5 * Math.sin(6.2832 * (p / 0.0096 + hash(row, ti * 31 + tj)));
+    let h = 0.0018 + 0.0036 * a * (0.5 + 0.5 * b) + 0.0012 * F(X / 0.11, D / 0.11, 2);
+    const e = Math.min(lx, 0.5 - lx, ld, 0.5 - ld); if (e < 0.004) h -= 0.0022 * (1 - e / 0.004);
+    return h;
+  };
+
+  const ev = [0, 0, 0, 0];      /* height m, material, aux1, aux2 */
+  const evalAt = (X, D) => {
+    ev[2] = 0; ev[3] = 0;
+    if (D < SILLH) {
+      for (let i = 0; i < NS; i++) { const dr = DOOR[i]; if (X > dr.l - JW && X < dr.r + JW && D > -DP - 0.012) {
+        const w = (D + 0.07) / 0.082, aw = Math.abs(w); if (aw >= 1) break;
+        let h = SILLH * Math.pow(1 - Math.pow(aw, 5), 0.5); const g = Math.abs(aw - 0.5); if (g < 0.035) h -= 0.0022 * (1 - g / 0.035);
+        ev[0] = h + 0.00025 * F(X / 0.003, D / 0.06, 1); ev[1] = BRASS; return; } }
+      ev[0] = D < 0 ? 0 : pileH(X, D); ev[1] = D < 0 ? FLOOR : PILE; return;
+    }
+    if (D < MAT1 + 0.01) {
+      for (let i = 0; i < NS; i++) { const dr = DOOR[i], qx = Math.abs(X - dr.c) - (MATW / 2 - 0.04), qd = Math.abs(D - (MAT0 + MAT1) / 2) - ((MAT1 - MAT0) / 2 - 0.04);
+        const sd = Math.hypot(Math.max(qx, 0), Math.max(qd, 0)) + Math.min(Math.max(qx, qd), 0) - 0.04;
+        if (sd < 0) { let h = MATH * Math.sqrt(clamp(-sd / 0.006, 0, 1));
+          if (sd < -0.04) { const rib = 0.5 + 0.5 * Math.cos(6.2832 * X / 0.032); h += 0.0032 * rib * smooth(-0.04, -0.05, sd) - 0.0012; ev[2] = rib; }
+          ev[0] = h; ev[1] = RUBBER; return; } }
+    }
+    if (Math.abs(X - SHOE.x) < 0.36 && Math.abs(D - SHOE.d) < 0.24) { const v = shoeAt(X, D); if (v) { ev[0] = v[0]; ev[1] = v[1]; ev[2] = v[2]; return; } }
+    let h = pileH(X, D), m = PILE, crush = 0, thr = -1, tstripe = 0;
+    const cell = Math.floor((D - DMIN) / CS) * GW + Math.floor((X - XMIN) / CS);
+    if (cell >= 0 && cell < GW * GH) {
+      const gp = GP[cell];
+      for (let n = 0; n < gp.length; n++) { const f = PRINTS[gp[n]], dx = X - f.x, dd = D - f.d; if (dx * dx + dd * dd > 0.04) continue;
+        const k = 0.29 / f.L, a = (dx * f.ca + dd * f.sa) * k, b = (-dx * f.sa + dd * f.ca) * k * f.side, sd = soleSD(a, b) / k;
+        if (f.kept) { if (sd < 0.006) { const inn = clamp(-sd / 0.018, 0, 1), top = 0.0072 + 0.0034 * Math.sqrt(inn) + 0.0013 * Math.sin(6.2832 * a / k / 0.0072);
+            if (sd < 0) { if (top > thr) { thr = top; tstripe = 0.5 + 0.5 * Math.sin(6.2832 * a / k / 0.0072); } } else crush = Math.max(crush, 0.8 * (1 - sd / 0.006)); } }
+        else if (sd < 0.005) { const e = smooth(0.005, -0.007, sd) * f.s; if (e > crush) { crush = e; tstripe = 0.5 + 0.5 * Math.sin(6.2832 * a / k / 0.021); } }
+      }
+      if (thr < 0) { const gs = GS[cell];
+        for (let n = 0; n < gs.length; n++) { const s = SEG[gs[n]], vx = s[2] - s[0], vd = s[3] - s[1], l2 = vx * vx + vd * vd || 1e-9, t = clamp(((X - s[0]) * vx + (D - s[1]) * vd) / l2, 0, 1);
+          const d = Math.hypot(X - s[0] - t * vx, D - s[1] - t * vd); if (d > 0.0062) continue;
+          const sa = s[4] + t * Math.sqrt(l2), fr = (sa % 0.058) / 0.058; if (fr > 0.64) continue;
+          const top = 0.0066 + 0.003 * Math.cos(d / 0.0062 * 1.5708) * Math.sin(fr / 0.64 * Math.PI); if (top > thr) { thr = top; tstripe = 0.6; } }
+      }
+    }
+    if (thr >= 0) { ev[0] = thr; ev[1] = THREAD; ev[2] = tstripe; return; }
+    if (crush > 0) { h = h * (1 - 0.62 * crush) - 0.0052 * crush + 0.0007 * crush * (tstripe - 0.5); ev[2] = crush; }
+    ev[0] = h; ev[1] = m;
+  };
+
+  /* pass one fills the buffers the relief reads */
+  const MAT = new Uint8Array(PW * PH), A1 = new Float32Array(PW * PH);
+  const heightFn = (px, py) => { const D = DMAX - px / MP, X = XMIN + py / MP; evalAt(X, D); const k = (py | 0) * PW + (px | 0); MAT[k] = ev[1]; A1[k] = ev[2]; return ev[0] * MP; };
+  const albedoFn = (px, py, m) => {
+    const D = DMAX - px / MP, X = XMIN + py / MP, a1 = A1[(py | 0) * PW + (px | 0)];
+    switch (m) {
+      case PILE: { let a = mix(C.p1, C.p2, 0.5 + 0.5 * F(X / 0.8, D / 0.8, 2)); const f = F(X / 0.0065, D / 0.0065, 1);
+        if (f > 0.3) a = mix(a, C.pl, Math.min(0.75, (f - 0.3) * 1.7)); else if (f < -0.38) a = mix(a, C.pd, Math.min(0.8, (-f - 0.38) * 1.9));
+        if (a1 > 0) a = mix(a, C.crush, 0.5 * a1);
+        const ti = Math.floor(X / 0.5), tj = Math.floor(D / 0.5); a = sc(a, 0.96 + 0.08 * hash(ti, tj));
+        if (D < 0.3) a = sc(a, 1 - 0.34 * Math.exp(-D / 0.06)); return a; }
+      case THREAD: return sc(mix(C.acc, C.acc2, 0.55 * a1), 0.92 + 0.12 * F(X / 0.004, D / 0.004, 1));
+      case RUBBER: { let a = mix(C.rub, C.rub2, 0.35 * a1); const du = F(X / 0.13, D / 0.06, 2); if (du > 0.2) a = mix(a, C.dust, Math.min(0.16, (du - 0.2) * 0.5)); return a; }
+      case BRASS: return sc(mix(C.brass, C.brass2, 0.5 + 0.5 * F(X / 0.3, D / 0.02, 1)), 0.93 + 0.1 * F(X / 0.0028, D / 0.08, 1));
+      case UPPER: { let a = sc(mix(C.rust, C.rust2, 0.25 + 0.25 * F(X / 0.03, D / 0.03, 2)), 0.94 + 0.12 * F(X / 0.0035, D / 0.0035, 1));
+        if (a1 < 0) a = sc(a, 1 + 0.5 * a1); else if (a1 > 0) a = mix(a, C.lace, 0.6); return a; }
+      case SOLE: return sc(C.sole, 0.95 + 0.06 * F(X / 0.006, D / 0.006, 1));
+      case LACE: return sc(C.lace, 0.86 + 0.14 * (1 - a1));
+      case INSIDE: return sc(C.inside, 0.75 + 0.5 * a1 * a1);
+      case FLOOR: return C.cor;
+    }
+    return C.p1;
+  };
+
+  /* the key through the doorway: the sill's far part sits in the left jamb's shade */
+  const LX = Math.sin(55 * Math.PI / 180), LD = Math.cos(55 * Math.PI / 180), TANEL = Math.tan(30 * Math.PI / 180);   /* the key travels +X and away */
+  const dl = TXDECK.deck().light; if (dl.az !== -55 || dl.el !== 30) throw new Error("the chassis key moved: " + JSON.stringify(dl));
+  const doorOf = X => { let b = 0; for (let i = 1; i < NS; i++) if (Math.abs(X - DOOR[i].c) < Math.abs(X - DOOR[b].c)) b = i; return DOOR[b]; };
+  const paneLit = (X, D) => { if (D >= 0) return 1; const dr = doorOf(X), pl = -D / LD, xf = X - LX * pl, xb = X - LX * Math.max(0, -D - DP) / LD, pen = 0.008 + 0.035 * pl;
+    return smooth(dr.l, dr.l + pen, xf) * smooth(dr.r, dr.r - pen, xb) * smooth(DOORH + pen, DOORH - pen, pl * TANEL); };
+
+  /* THE PLAN RELIEF, lit by the chassis key, rendered once */
+  const plan = document.createElement("canvas"); plan.width = PW; plan.height = PH;
+  const pcx = plan.getContext("2d");
+  const RL = TXLOOK.reliefLight(CH.TONE), AMB = 0.6, DIF = 1.25;
+  TXBENCH.relief(pcx, { ...RL, x: 0, y: 0, w: PW, h: PH, scale: 1,
+    height: heightFn, material: (px, py) => MAT[(py | 0) * PW + (px | 0)], albedo: albedoFn,
+    keyMask: (px, py) => paneLit(XMIN + py / MP, DMAX - px / MP),
+    spec: { [PILE]: [0.05, 6], [THREAD]: [0.5, 14], [RUBBER]: [0.3, 18], [BRASS]: [1.25, 34], [UPPER]: [0.08, 6], [SOLE]: [0.3, 16], [LACE]: [0.25, 12], [INSIDE]: [0.05, 6] },
+    ambient: AMB, diffuse: DIF, ao: 0.9, aoRadius: 12, shadow: 0.86, softness: 7, castLength: 150, dither: true });
+  const pd = pcx.getImageData(0, 0, PW, PH).data;
+
+  /* count back what the relief drew: brass sills across the threshold line, rubber mats across the mat line */
+  const runs = (D, m) => { const px = Math.floor((DMAX - D) * MP); let n = 0, on = false; for (let py = 0; py < PH; py++) { const is = MAT[py * PW + px] === m; if (is && !on) n++; on = is; } return n; };
+  if (runs(-0.07, BRASS) !== FIG.data_sources) throw new Error("brass sills drawn " + runs(-0.07, BRASS) + " vs FIG.data_sources " + FIG.data_sources);
+  if (runs(0.35, RUBBER) !== FIG.data_sources) throw new Error("mats drawn " + runs(0.35, RUBBER) + " vs FIG.data_sources " + FIG.data_sources);
+  if (DOOR.length !== FIG.data_sources) throw new Error("doorways " + DOOR.length + " vs FIG.data_sources " + FIG.data_sources);
+
+  /* ---- THE CAMERA PASS ------------------------------------------------------------------------------------------ */
+  const base = document.createElement("canvas"); base.width = 2160; base.height = 2700;
+  const bx = base.getContext("2d"); bx.scale(2, 2);
+  TXLOOK.sky2d(bx, { tone: CH.TONE });
+  bx.setTransform(1, 0, 0, 1, 0, 0);
+  const img = bx.getImageData(0, 0, 2160, 2700), od = img.data;
+  const samp = (X, D, o) => { let u = (DMAX - D) * MP - 0.5, v = (X - XMIN) * MP - 0.5; u = clamp(u, 0, PW - 1.001); v = clamp(v, 0, PH - 1.001);
+    const i0 = u | 0, j0 = v | 0, fu = u - i0, fv = v - j0, p = (j0 * PW + i0) * 4, q = p + PW * 4;
+    for (let k = 0; k < 3; k++) o[k] = (pd[p + k] * (1 - fu) + pd[p + 4 + k] * fu) * (1 - fv) + (pd[q + k] * (1 - fu) + pd[q + 4 + k] * fu) * fv; };
+  const KC = RL.keyColor, AC = RL.ambColor;
+  const lit = (alb, lam, ao, o) => { for (let k = 0; k < 3; k++) { let v = alb[k] * (AMB * ao * AC[k] + DIF * lam * KC[k]); v = v / (1 + v * 0.35); o[k] = 255 * Math.pow(clamp(v, 0, 1), 1 / 2.2); } };
+  const WALL_LAM = Math.cos(30 * Math.PI / 180) * LD, REV_LAM = Math.cos(30 * Math.PI / 180) * LX, FLOOR_LAM = Math.sin(30 * Math.PI / 180);
+  const wallShade = (X, h, o) => {
+    let fr = false, u = 0, hinge = false;
+    for (let i = 0; i < NS; i++) { const dr = DOOR[i]; if (X > dr.l - JW && X <= dr.l) { fr = true; u = (X - dr.l + JW) / JW; if (X > dr.l - 0.016 && h > 0.2 && h < 0.3) hinge = true; } else if (X >= dr.r && X < dr.r + JW) { fr = true; u = (X - dr.r) / JW; } }
+    if (hinge) { const v = (h - 0.2) / 0.1; lit(C.steel, WALL_LAM * (v < 0.08 || v > 0.92 ? 0.5 : 1.15), 1, o); return; }
+    if (fr) { const edge = u < 0.07 || u > 0.93 ? 0.72 : 1, round = 0.86 + 0.26 * Math.sin(Math.PI * u) + 0.3 * Math.exp(-Math.pow((u - 0.3) / 0.07, 2)); lit(C.alu, WALL_LAM * round * edge, h < 0.05 ? 0.75 : 1, o); return; }
+    let cast = 1; for (let i = 0; i < NS; i++) { const dr = DOOR[i], e = X - (dr.r + JW); if (e >= 0 && e < 0.02) cast = 0.45 + 0.55 * e / 0.02; }
+    if (h < 0.1) { const top = h > 0.086 ? 1.12 : 1; lit(C.base, WALL_LAM * top * cast, h < 0.02 ? 0.7 : 1, o); return; }
+    const mott = (0.93 + 0.1 * F(X / 0.7, h / 0.7, 2) + 0.035 * F(X / 0.012, h / 0.012, 1)) * (1.06 - 0.05 * X) * (0.9 + 0.12 * Math.min(1, h / 0.9)), ao = 1 - 0.3 * Math.exp(-(h - 0.1) / 0.05) - 0.1 * Math.exp(-(h - 0.1) / 0.4);
+    lit(sc(C.wall, mott), WALL_LAM * cast, ao, o);
+  };
+  const CORW = 1.8, FARD = -DP - CORW;
+  const corridor = (X, D, o) => { let a = C.cor; const f = F(X / 0.04, D / 0.04, 1); if (f > 0.4) a = mix(a, C.chipA, Math.min(0.3, (f - 0.4) * 1.2)); else if (f < -0.45) a = mix(a, C.chipB, Math.min(0.25, (-f - 0.45) * 1.2));
+    { const gx = Math.abs(((X + 60.3) % 0.9) - 0.45), gd = Math.abs(((-D + 0.3) % 0.9) - 0.45), g = Math.min(gx, gd); if (g < 0.006) a = mix(a, C.brass, 0.75); }
+    if (D < FARD + 0.25) a = sc(a, 1 - 0.3 * Math.exp((FARD - D) / 0.07));
+    a = sc(a, 0.96 + 0.06 * F(X / 0.5, D / 0.5, 2)); lit(a, FLOOR_LAM * (1.15 + 0.75 * paneLit(X, D)), 1 - 0.3 * Math.exp((D + DP) / 0.09), o); };
+  let shoeHits = 0, wallPx = 0, corrPx = 0;
+  const col = [0, 0, 0];
+  const shade = (x, y, o) => {
+    const a = (x - 540) / FOC, b = (YC - y) / FOC, fw = ct + b * st, vt = -st + b * ct;
+    const tw = ZC / fw, hw = HC + tw * vt, Xw = XC + tw * a;
+    const tg = HC / -vt; let X = XC + tg * a, D = ZC - tg * fw;
+    if (hw > 0) {
+      let dr = null; for (let i = 0; i < NS; i++) if (Xw > DOOR[i].l && Xw < DOOR[i].r && hw < DOORH) dr = DOOR[i];
+      if (!dr) { wallShade(Xw, hw, o); wallPx++; return; }
+      if (Math.abs(a) > 1e-5) { const xs = a > 0 ? dr.r : dr.l, ts = (xs - XC) / a, Ds = ZC - ts * fw, hs = HC + ts * vt;
+        if (Ds < 0 && Ds > -DP && hs > SILLH * 0.6) { const lip = Ds > -0.075 && Ds < -0.03 ? 0.86 : 1, lam = a > 0 ? REV_LAM * (hs * TANEL < 9 ? 1 : 1) : 0;
+          lit(sc(C.alu, lip), lam, a > 0 ? 1 : 0.82, o); wallPx++; return; } }
+      { const tf = (ZC - FARD) / fw, hf = HC + tf * vt; if (hf > 0) { const Xf = XC + tf * a;
+          if (hf < 0.1) lit(C.base, WALL_LAM * (hf > 0.086 ? 1.2 : 1.05), hf < 0.02 ? 0.7 : 1, o);
+          else lit(sc(C.wall, 0.96 + 0.06 * F(Xf / 0.5, hf / 0.5, 2)), WALL_LAM * 0.9, 1 - 0.3 * Math.exp(-(hf - 0.1) / 0.05), o);
+          corrPx++; return; } }
+      if (D < -DP - 0.012) { corridor(X, D, o); corrPx++; return; }
+    }
+    if (Math.abs(X - SHOE.x) < 0.42 && D > SHOE.d - 0.34 && D < SHOE.d + 0.5) {
+      const smax = 0.105 / HC, n = 26;
+      for (let k = n; k >= 0; k--) { const s = smax * k / n, PX = X + s * (XC - X), PD = D + s * (ZC - D);
+        if (shoeH(PX, PD) >= s * HC && s > 0) { let lo = s, hi = Math.min(smax, s + smax / n);
+          for (let r = 0; r < 6; r++) { const m = (lo + hi) / 2; if (shoeH(X + m * (XC - X), D + m * (ZC - D)) >= m * HC) lo = m; else hi = m; }
+          X = X + lo * (XC - X); D = D + lo * (ZC - D); shoeHits++; break; } }
+    }
+    samp(X, D, o);
+  };
+  const jWall = Math.ceil((yWall + 10) * 2), SS = [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];
+  for (let j = 0; j < 2700; j++) {
+    for (let i = 0; i < 2160; i++) {
+      const o = (j * 2160 + i) * 4; let r = 0, g = 0, bl = 0;
+      if (j < jWall) { for (let s = 0; s < 4; s++) { shade((i + SS[s][0]) / 2, (j + SS[s][1]) / 2, col); r += col[0]; g += col[1]; bl += col[2]; } r /= 4; g /= 4; bl /= 4; }
+      else { shade((i + 0.5) / 2, (j + 0.5) / 2, col); r = col[0]; g = col[1]; bl = col[2]; }
+      const gr = 1 + 0.04 * (hash(i, j) - 0.5);
+      od[o] = clamp(r * gr, 0, 255); od[o + 1] = clamp(g * gr, 0, 255); od[o + 2] = clamp(bl * gr, 0, 255); od[o + 3] = 255;
+    }
+  }
+  bx.putImageData(img, 0, 0);
+  if (shoeHits < 12000) throw new Error("the shoes barely stand up from the camera: " + shoeHits);
+  bx.scale(2, 2);
+  /* THE KEY'S WARMTH from the left, the room cooling toward the lower right */
+  { const g = bx.createLinearGradient(0, 200, 1080, 1350);
+    g.addColorStop(0, "rgba(255,196,140,0.30)"); g.addColorStop(0.5, "rgba(255,180,140,0.10)"); g.addColorStop(1, "rgba(110,100,220,0.16)");
+    bx.save(); bx.globalCompositeOperation = "soft-light"; bx.fillStyle = g; bx.fillRect(0, 0, 1080, 1350);
+    /* the key pools where the walks arrive */
+    const sp = proj(SHOE.x, SHOE.d - 0.5, 0), rg = bx.createRadialGradient(sp[0], sp[1], 40, sp[0], sp[1], 620);
+    rg.addColorStop(0, "rgba(255,226,170,0.34)"); rg.addColorStop(0.55, "rgba(255,214,160,0.12)"); rg.addColorStop(1, "rgba(255,214,160,0)");
+    bx.fillStyle = rg; bx.fillRect(0, yWall + 14, 1080, 1350 - yWall - 14); bx.restore(); }
+
+  /* the shoes' measured width in the frame (acceptance: 60 px at 432) */
+  const shoeW = (proj(SH[1].x + 0.06, SH[1].d, 0)[0] - proj(SH[0].x - 0.06, SH[0].d, 0)[0]) * 432 / 1080;
+  if (shoeW < 60) throw new Error("the pair of shoes is " + shoeW.toFixed(0) + " px wide at 432");
+
+  /* THE PILLS, one per doorway, standing in the opening above its sill */
+  const pills = [];
+  DOOR.forEach((dr, i) => { const el = document.getElementById("l" + i); el.textContent = LABELS[i]; const r = el.getBoundingClientRect(), mid = proj(dr.c, 0, 0)[0];
+    el.style.left = Math.round(clamp(mid - r.width / 2, 70, 1010 - r.width)) + "px"; el.style.top = Math.round(yWall - 56 - r.height) + "px"; pills.push(el.getBoundingClientRect()); });
+  if (document.querySelectorAll(".lab").length !== FIG.data_sources) throw new Error("label pills vs FIG.data_sources");
+  const hit = (p, q) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom;
+  [".kick", ".count", ".hook", ".dek"].forEach(s => { const r = document.querySelector(s).getBoundingClientRect(); pills.forEach((p, i) => { if (hit(p, r)) throw new Error("pill " + i + " meets " + s); }); });
+  if (typeBox.r > 1000 || typeBox.l < 80) throw new Error("the type leaves the safe margin");
+  console.error("FRAME03 plan " + PW + "x" + PH + " prints " + PRINTS.length + " kept " + keptPrints.length + " yWall " + yWall.toFixed(0) + " type " + JSON.stringify([typeBox.l, typeBox.t, typeBox.r, typeBox.b].map(Math.round)) +
+    " shoeW432 " + shoeW.toFixed(0) + " shoeHits " + shoeHits + " wallPx " + wallPx + " corrPx " + corrPx);
+
+  /* ---- THE MOTION, zero at t = 0 --------------------------------------------------------------------------------- */
+  const outline = f => { const k = 0.29 / f.L, pts = []; for (let n = 0; n < 28; n++) { const an = n / 28 * 6.2832, ca = Math.cos(an), sa = Math.sin(an); let lo = 0, hi = 0.2;
+      for (let r = 0; r < 14; r++) { const m = (lo + hi) / 2; if (soleSD(m * ca, m * sa) < 0) lo = m; else hi = m; }
+      const a = lo * ca / k, b = lo * sa / k * f.side, X = f.x + a * f.ca - b * f.sa, D = f.d + a * f.sa + b * f.ca; pts.push(proj(X, D, 0.008)); } return pts; };
+  const keptShapes = keptPrints.map(f => ({ pts: outline(f), trail: f.trail, order: f.order }));
+  const sillQuads = DOOR.map(dr => [proj(dr.l, -DP, SILLH), proj(dr.r, -DP, SILLH), proj(dr.r, SILLH, SILLH), proj(dr.l, SILLH, SILLH)]);
+  const doorQuads = DOOR.map(dr => { const a = proj(dr.l, 0, 0), b = proj(dr.r, 0, 0); return [a[0], b[0], a[1]]; });
+  const env = (t, t0, dur) => { const p = (t - t0) / dur; return p <= 0 || p >= 1 ? 0 : Math.pow(Math.sin(Math.PI * p), 2); };
+
+  /* THE SEATS, drawn once with CH.seat on their own layer (the type never moves), so the Reel's frames do not pay the blur again */
+  const seats = document.createElement("canvas"); seats.width = 2160; seats.height = 2700;
+  { const sx = seats.getContext("2d"); sx.scale(2, 2);
+    CH.seat(sx, { sel: ".hook, .dek", a: 0.44, fade: 130 });
+    CH.seat(sx, { sel: ".lab", a: 0.2, fade: 40 });
+    [".kick", ".count"].forEach(s => CH.seat(sx, { sel: s, a: 0.56, fade: 110 }));
+    [".src", ".tx-site"].forEach(s => CH.seat(sx, { sel: s, a: 0.46, fade: 80 })); }
+
+  async function develop(c, t) {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(base, 0, 0); c.scale(2, 2);
+    if (t > 0) {
+      const ramp = smooth(0, 0.5, t);
+      c.save(); c.globalCompositeOperation = "screen";
+      /* the corridor light through each doorway breathes, out of step */
+      doorQuads.forEach((q, i) => { const a = ramp * 0.3 * Math.pow(Math.sin(Math.PI * (t / 2.6 + i * 0.5)), 2); if (a < 0.004) return;
+        const g = c.createLinearGradient(0, 0, 0, q[2]); g.addColorStop(0, "rgba(255,214,160,0.2)"); g.addColorStop(1, "rgba(255,206,150,1)");
+        c.globalAlpha = a; c.fillStyle = g; c.fillRect(q[0], 0, q[1] - q[0], q[2] - 4); });
+      /* the brass sills catch the key in turn */
+      sillQuads.forEach((q, i) => { const ph = ((t / 2.2 + i * 0.5) % 1), xm = q[0][0] + (q[1][0] - q[0][0]) * ph, w = 70;
+        c.save(); c.beginPath(); q.forEach((p, n) => n ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.clip();
+        const g = c.createLinearGradient(xm - w, 0, xm + w, 0); g.addColorStop(0, "rgba(255,240,200,0)"); g.addColorStop(0.5, "rgba(255,244,214,1)"); g.addColorStop(1, "rgba(255,240,200,0)");
+        c.globalAlpha = ramp * 0.9; c.fillStyle = g; c.fillRect(xm - w, q[0][1] - 6, 2 * w, q[3][1] - q[0][1] + 12); c.restore(); });
+      /* a sheen walks down each stitched walk, print by print, toward the shoes */
+      keptShapes.forEach(s => { const a = ramp * env(((t + s.trail * 0.9) % 3.1), s.order * 0.24, 0.9); if (a < 0.01) return;
+        c.globalAlpha = 0.85 * a; c.fillStyle = "rgba(196,206,255,1)"; c.shadowColor = "rgba(170,186,255,0.9)"; c.shadowBlur = 10;
+        c.beginPath(); s.pts.forEach((p, n) => n ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); });
+      c.restore();
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(seats, 0, 0); c.scale(2, 2);
+    TXDECK.finish(c);
+  }
+  await develop(cx, 0);
+  window.txMotion = { seconds: 9.5, actors: ["stitched-walks:pulse", "brass-sills:blink", "door-light:pulse"], frame: async (t) => { await develop(cx, t); } };
+  return true;
+})();
+</script>
+</body>
+</html>

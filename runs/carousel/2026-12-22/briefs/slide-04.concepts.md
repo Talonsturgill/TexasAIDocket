@@ -1,0 +1,9 @@
+# Frame 4 of 9, THE LINE, three concepts
+
+1. **The cutaway corridor as a ruler.** An architect's model of one clinic corridor with its front wall lifted off, on a violet studio sweep, shot by a parallel camera at a raking three quarter: the terrazzo floor is split by brass strips into equal bays, the one doorway stands at FIG.risk_ceiling_pct of 100 along it, three men in bluebonnet stand in the small warm room past the door and the man in rust stands far down the run with the frame edge cutting him. Only this beat has a threshold that is a measured place on a floor and a patient the source gives no number for, so only here can a doorway be a mark and a man be cropped off the scale.
+
+2. **The door seen from his shoes.** Eye height at the patient's shoulder (cropped to the shoulder, three quarters away) looking down a long perspective corridor to a lit doorway, a brass inlay rule running under his feet to the sill, the role models small and bright in the room beyond. It carries the feel of a distance a person could walk, but perspective foreshortens the run so the floor can't honestly be the scale, and the close does this corridor in perspective at frame 9.
+
+3. **The surveyor's tape.** A steel tape drawn out across a studio floor in macro, blank of numerals, with one brass door sill clamped across it a fifth of the way along and three bluebonnet pins past it, one rust pin beyond. It is exact, but it turns people into pins and is a bench object with no room to see into.
+
+**Pick: 1.** It is the only one where the length is honest (parallel camera, the whole room and the doorway measured against the floor), the men are men in a room he can see into, and the patient stays unplaced. Neighbours are a plan relief of carpet (3) and an outdoor forecourt from above (5); this is a studio model at a low raking angle with an interior, so world, camera and medium all differ.

@@ -1,0 +1,11 @@
+# Frame 3 of 9, THE SEARCH, three concepts (2026-12-22)
+
+1. **The trodden carpet, seen from a standing height.** A sage loop pile clinic carpet as a `TXBENCH.relief` (pile, pressed shoe prints, ribbed rubber mats, brass sills, a pair of rust suede shoes, all measured height), lit by the chassis key and then looked at from a steep raking camera so the two doorways stand at the top with one brass sill each, the fans of prints walk toward the reader and fade into the pile, and the few walks that share one step length and shoe size are embroidered in bluebonnet thread and arrive behind one empty pair of rust shoes. Only this beat has a search through walks already walked (existing data) from exactly two doors (two sources) for the few that go the way his would.
+
+2. **The card drawers.** Two tall oak index drawers pulled fully out on a studio sweep, one per source, thousands of manila cards on edge, three cards raised with bluebonnet tabs and one rust card lying on the sweep in front. It carries "existing data from two sources" but a card file could illustrate any database story, and its studio sweep is frame 2's world.
+
+3. **The waiting room after hours.** A lit interior at eye level with two rows of empty chairs under two doors, each seat cushion still dented, three cushions carrying a folded bluebonnet jacket and one rust jacket on the near chair. People reduced to their traces again, but the two sources are weak (doors far in the back) and a lit interior at eye level is frames 1 and 8.
+
+**Pick: 1.** It is the only one where every part is the sentence: prints are records that already exist, the doors are the two sources and their sills are the count, the thread is the search's result and the shoes are the patient. Its medium (the deck's one relief) and camera (steep look down at a floor, no figure) differ from frame 2's studio lineup and frame 4's orthographic cutaway. The pitch's straight plan is changed to a raking view of the same relief, because in a 4 m plan the shoes would be 81 px wide at 1080 and the sills would read as bars on a chart.
+
+Type: a right hand column at mid height on the quiet pile below the survey door, prints thinned there by `TXDECK.reserveMask`. Frame 2 has a top band and frame 4 a bottom third.

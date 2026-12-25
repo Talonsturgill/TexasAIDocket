@@ -1,0 +1,9 @@
+# Slide 05 concepts, 2026-12-22 (THE RESULT)
+
+1. **The canopy between sun and shade.** A clinic forecourt from a parallel camera raked 36 degrees down, a mono pitch canopy roof running edge to edge across the middle with one doorway in the wall under it: sixty counted patients stand loose in low sun beyond it under a strip of sky, forty stand in its plum shade on the near side with their backs to us, and one wedge of sunlight comes through the door onto the shaded paving. Only this beat has a hundred people split by one doorway into a counted majority in the light and a counted remainder still waiting, and the headline sits on the roof that divides them.
+
+2. **The wall edge on.** An eye level long lens looking straight down the line of the wall so it is a thin vertical blade up the middle of the frame, the sunlit sixty receding on the left and the shaded forty on the right, the door seen as a slot of light in the blade. Only this beat is a before and after told by one edge, but a hundred figures at eye level hide each other and the nearest become face scale kit people.
+
+3. **The shoes at the sill.** A macro at paving height across the brass threshold of the clinic door, sixty pairs of shoes on the sunlit side of the bar and forty pairs on the shaded side, each pair one patient in every hundred. Only this beat counts people by which side of a threshold they stand on, but it repeats frame 3's shoe prints and a hundred pairs of shoes read as a pattern rather than as people.
+
+**Pick: 1.** It is the only one where a stranger sees a crowd of people, a majority in the sun and the rest in shade with one door between, in a second, and it is unlike frame 4's corridor cutaway (outdoor, sky, a hundred figures) and frame 6's close view from inside the shade (aerial, whole crowd). The type sits across the middle on the canopy roof, which neither neighbour uses.

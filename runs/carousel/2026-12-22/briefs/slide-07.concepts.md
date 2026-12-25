@@ -1,0 +1,7 @@
+# Slide 07 concepts, FEWER MATCHES
+
+1. **The short line on the long sweep.** A slim patient in apricot and exactly one bluebonnet role model of her own height stand at the right of a cooled studio sweep, both turned three quarters away to look down the line, and their two long plum shadows run left across a floor and cove that hold nobody else. Only this beat has a lineup that stops after one, so the bare two thirds of the frame is the claim itself and the type sits in the place the missing matches would have stood.
+2. **The one hook taken.** A long clinic coat rail in a lit apricot corridor, a parallel raking camera, one bluebonnet shirt hanging beside one apricot shirt and the rest of the rail bare pegs running out of frame. It reads the sentence as absence on a rack, but a shirt on a peg stretches the accent's one meaning (a role model is a person), and the lit interior is frame 8's medium.
+3. **The trail that has no company.** A plan relief of sage loop pile carpet, one apricot pair of shoe prints and one bluebonnet stitched trail beside it, the rest of the pile unmarked. It only makes sense after frame 3's crowded carpet, but it repeats frame 3's medium and camera and loses the person.
+
+**Pick: 1.** It is the only one where the people are in the picture and the emptiness is measured against frame 2's full lineup, so no other headline in the deck could sit on it. It is a studio sweep with a high wide camera, unlike frame 6's outdoor shade crowd and frame 8's lit room.
