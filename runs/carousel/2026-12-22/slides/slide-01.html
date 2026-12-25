@@ -342,12 +342,14 @@ window.renderReady = (async () => {
   /* ---- THE ACTING: the role model walks on out of the frame, the clock's second hand ticks, the empty chair
      settles on its swivel, the gauge needle falls ---- */
   TXT.act(R, role, 'fn', { name: 'role-model-walks', fn: (t, obj, rest) => {
-    obj.position.x = rest.position.x + 0.13 * Math.sin(ROLE_YAW) * t; obj.position.z = rest.position.z + 0.13 * Math.cos(ROLE_YAW) * t; obj.position.y = rest.position.y + 0.022 * Math.abs(Math.sin(t * Math.PI * 1.7));
-    obj.rotation.y = rest.rotation.y + 0.07 * Math.sin(t * Math.PI * 1.7); obj.rotation.z = 0.025 * Math.sin(t * Math.PI * 1.7);
+    /* he slows at the glass and turns to look in at the man on the table, then on down the corridor, in step: periodic, at rest at t = 0 */
+    const w = Math.sin(2 * Math.PI * t / 1.6), f = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 1.6);
+    obj.position.x = rest.position.x - 0.1 * Math.sin(ROLE_YAW) * f; obj.position.z = rest.position.z - 0.1 * Math.cos(ROLE_YAW) * f; obj.position.y = rest.position.y + 0.022 * Math.abs(Math.sin(t * Math.PI / 0.8));
+    obj.rotation.y = rest.rotation.y + 0.5 * w; obj.rotation.z = rest.rotation.z + 0.03 * w;
   } });
   TXT.act(R, clock.userData.sec, 'fn', { name: 'second-hand', fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z - Math.floor(t * 2) / 2 * (Math.PI * 2 / 60) * 6; } });
-  TXT.act(R, chair, 'fn', { name: 'chair-swivel', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.5 * (1 - Math.exp(-t * 0.35)) + 0.06 * Math.sin(t * 2.1) * Math.exp(-t * 0.3) * Math.min(1, t); } });
-  TXT.act(R, needle, 'fn', { name: 'gauge-needle', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.9 * (1 - Math.exp(-t * 0.5)) + 0.12 * Math.sin(t * 7.3) * Math.min(1, t); } });
+  TXT.act(R, chair, 'spin', { name: 'chair-swivel', axis: 'y', speed: 1.8 });
+  TXT.act(R, needle, 'fn', { name: 'gauge-needle', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.45 * (1 - Math.cos(2 * Math.PI * t / 1.9)) + 0.12 * Math.sin(t * 7.3) * Math.min(1, t); } });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));

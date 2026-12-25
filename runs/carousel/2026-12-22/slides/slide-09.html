@@ -275,13 +275,20 @@ window.renderReady = (async () => {
   { const hb = document.getElementById('hook').getBoundingClientRect(), lp = placed[N - 1]; if (lp[1] + lp[3] > hb.top - 6 && lp[0] < hb.right) throw new Error('the last step label sits on the headline: ' + lp.map(Math.round).join(',') + ' hook top ' + Math.round(hb.top)); }
 
   /* ---- THE ACTING: each lever is tried in turn and springs back, the light under the last door breathes, the cart's search runs ---- */
+  /* every lever is tried in turn, round and round (a lever every 0.45 s, the row every 1.8 s), and the door it is on gives a
+     little against its latch and springs back; nothing moves at t = 0 */
+  const tried = (t, k) => { const u = ((t - k * 0.45) % 1.8 + 1.8) % 1.8; return Math.min(1, t / 0.25) * Math.max(0, Math.sin(Math.PI * Math.min(1, u / 0.8))); };
   levers.forEach((pv, i) => {
     const k = doorOf(i);        /* tried in step order, the first step's lever first */
-    TXT.act(R, pv, 'fn', { name: 'lever-' + (k + 1) + '-tried', fn: (t, obj) => { const u = ((t - 0.5 - k * 1.1) % 5.2 + 5.2) % 5.2; obj.rotation.z = t < 0.5 ? 0 : 0.42 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, u / 0.8))), 1.5); } });
+    TXT.act(R, pv, 'fn', { name: 'lever-' + (k + 1) + '-tried', fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z + 0.42 * Math.pow(tried(t, k), 1.5); } });
+    const lf = doors[i] && doors[i].userData.leaf;
+    if (lf) TXT.act(R, lf, 'fn', { name: 'door-' + (k + 1) + '-gives', fn: (t, obj, rest) => { const e = tried(t, k); obj.rotation.y = rest.rotation.y + 0.05 * e * e * (0.7 + 0.3 * Math.cos(t * 2 * Math.PI / 0.3)); } });
   });
-  TXT.act(R, slit, 'fn', { name: 'light-under-last-door', fn: (t) => { const k = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 3.1); slitM.emissiveIntensity = 3.2 * (1 + 0.6 * k); fallM.opacity = 1.15 * (1 + 0.25 * k); spill.intensity = 0.02 * (1 + 0.9 * k); } });
-  TXT.act(R, screen, 'fn', { name: 'cart-search', fn: (t, obj) => { const k = Math.floor(t / 0.9) % screens.length; obj.material.map = screens[k]; obj.material.needsUpdate = true; scrGlow.intensity = 0.4 * (1 + 0.5 * Math.sin(t * 7) * Math.min(1, t)); } });
-  if (cart.userData.monitor) TXT.act(R, cart.userData.monitor, 'swing', { name: 'cart-monitor', axis: 'x', amp: 0.035, period: 3.3 });
+  TXT.act(R, slit, 'fn', { name: 'light-under-last-door', fn: (t) => { const k = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 1.55); slitM.emissiveIntensity = 3.2 * (1 + 0.6 * k); fallM.opacity = 1.15 * (1 + 0.25 * k); spill.intensity = 0.02 * (1 + 0.9 * k); } });
+  TXT.act(R, screen, 'fn', { name: 'cart-search', fn: (t, obj) => { const k = Math.floor(t / 0.3) % screens.length; obj.material.map = screens[k]; obj.material.needsUpdate = true; scrGlow.intensity = 0.4 * (1 + 0.5 * Math.sin(t * 7) * Math.min(1, t)); } });
+  /* the cart turns on its casters from one door to the next and back while its search runs, and its monitor nods between the turns */
+  TXT.act(R, cart, 'swing', { name: 'cart-turns', axis: 'y', amp: 0.5, period: 1.9 });
+  if (cart.userData.monitor) TXT.act(R, cart.userData.monitor, 'fn', { name: 'cart-monitor', fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x + 0.035 * Math.sin(2 * Math.PI * t / 1.1) - 0.11 * (1 - Math.cos(2 * Math.PI * t / 0.95)); } });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
