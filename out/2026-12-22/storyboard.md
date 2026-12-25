@@ -19,7 +19,7 @@ bluebonnet #4E5FA8. Meaning (copy word for word into every brief): a clinical ro
 ## Continuity devices
 CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE, EDGE_TEASE
 
-1. Motif evolution. One doorway portal (NEW KIT MODEL `clinic_portal`) is the predicted risk line and changes state with the argument. Frame 1 it is a glazed corridor behind the patient with one bluebonnet figure passing. Frame 4 it is measured, set at 20 of 100 along a corridor. Frame 5 people stand either side of it. Frame 6 the camera stands on the near side looking through. Frame 9 it has become three closed doors.
+1. Motif evolution. One doorway portal (NEW KIT MODEL `clinic_portal`) is the predicted risk line and changes state with the argument. Frame 1 it is a glazed corridor behind the patient with one bluebonnet figure passing. Frame 4 it is measured, set at 20 of 100 along a corridor. Frame 5 people stand either side of it. Frame 6 the camera stands on the near side looking through. Frame 9 it has become four closed doors.
 2. Camera move. Frames 5 and 6 are the same forecourt and the same 100 people, first from a high axonometric and then from eye height inside the 40, so the swipe drops the reader from the count into the crowd.
 3. Edge tease. Frame 1's bluebonnet figure is cut by the right edge and completes as the first man of frame 2's lineup. Frame 3's footprint trails run off the right edge toward frame 4's corridor.
 4. Value and palette arc. Warm apricot interior, then open studio, then the brightest frame at 5, then plum shade at 6 and 7, then a quiet lit corridor at 9. Monotonic after the peak, never black.
@@ -44,7 +44,7 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE, EDGE_TEASE
 6. PREDICTED, NOT LIVED. The same forecourt and the same seeded 100 people as frame 5, from inside the shade. Three near figures from the 40 fill the foreground from the waist up, backs and shoulders to camera, cropped by both side edges. Past them the `clinic_portal` frames the sunlit group beyond, bright apricot through a plum surround. The remaining shade figures stand at mid depth so the whole 40 is in the scene the code builds. Feel: Standing among the ones still waiting, looking through at the others. Know: Up to 40 in every hundred did not get under the line even in the model. The figure is a predicted risk from a risk model that carries its own uncertainty. No patient was treated and no outcome was measured. Figure: remainder_per_hundred_ceiling. Claims c89, c107, c110. Medium txthree spatial scene, outdoor in shade, v2people world.
 7. FEWER MATCHES. Frame 2's studio mirrored and cooled. A different patient at right, `K.make('person', { seed: 73, height: 1.60, build: 'slim', shirt: 0xE0956A, pose: 'stand' })`, facing left down the line. Beside her exactly one ROLE MODEL of HER height and build in bluebonnet (seed 88, height 1.61, build 'slim'). Beyond that match the sweep is empty and long, the floor running clean to the left edge with only her own cast shadow lying across it. No empty chairs and no floor marks, the emptiness is the studio itself. Feel: The lineup again, and this time it is nearly empty. Know: A patient who is less well represented in the data may get fewer suitable matches. The researcher says that is why diverse patient data is needed. Figure: none. Claims c108. Medium txthree spatial scene, studio sweep.
 8. WHO BUILT IT. `TXT.interior(R, { w: 7, d: 5.5, h: 3, floor: 'concrete', wall: 0xead2bd, window: 'left', light: 0.6 })` with `K.make('conference_table', { seats: 4, shape: 'rect', wood: 'oak', chairs: true, chairStyle: 'task' })`. Four seated `person` figures, role 'official', pose `sit_read`, seeds and builds all different, one per author. Four `K.make('laptop', { open: 105, screen: 'chart' })`, one before each. One `K.make('bound_transcript', { leaves: 0.012 })` in the middle of the table as the paper. Nearest figure's shoulder cropped by the bottom edge so the reader sits at the table. Feel: A working table. Real people built this and signed their names. Know: Dr. Esmaeil Keyvanshokooh of Texas A&M's Mays Business School developed the tool with three co-authors at Georgia Tech, Emory and the University of Washington. The paper ran in Production and Operations Management on July 9th, inside a larger NIH funded project on Type 2 diabetes and hypertension. Figure: authors. Claims c123, c118, c119, c120, c121, c122, c116, c117. Medium txthree spatial scene, lit interior.
-9. CLOSE. One corridor at eye height, 14 m long, built as frame 4's corridor in perspective. In the near left foreground, large and cropped by the left and bottom edges, `K.make('workstation_cart', { lit: true, screen: 'chart', yaw: 0.5 })` standing in for the tool. Down the corridor three `clinic_portal` models with `leaf: 'closed'` at 3.5, 7 and 10.5 m, each vision panel glowing warmer than the last. Through the third panel, small and lit, the PATIENT on the `exam_table` from frame 1. Nobody in the corridor. Feel: It is close, and it is not in the room yet. Know: DreAMS is not in clinical use. Three steps remain. A physician survey, connecting the tool to patient records with a way to review it during appointments, and evaluating its effect on decisions and patient health over time. Figure: steps_before_clinic. Claims c90, c114, c115, c126. Medium txthree spatial scene, lit interior corridor.
+9. CLOSE. One corridor at eye height, 14 m long, built as frame 4's corridor in perspective. In the near left foreground, large and cropped by the left and bottom edges, `K.make('workstation_cart', { lit: true, screen: 'chart', yaw: 0.5 })` standing in for the tool. Down the corridor FIG.steps_before_clinic `clinic_portal` models with `leaf: 'closed'`, evenly spaced from 3 m to 11 m, each vision panel glowing warmer than the last. Through the last panel, small and lit, the PATIENT on the `exam_table` from frame 1. Nobody in the corridor. Feel: It is close, and it is not in the room yet. Know: DreAMS is not in clinical use. The university names four steps on the way there. A physician survey, connecting the tool to patient records, a way for physicians to review its suggestions during appointments and evaluating its effect on decisions and patient health over time. Figure: steps_before_clinic. Claims c90, c114, c115, c126. Medium txthree spatial scene, lit interior corridor.
 
 ## data_in_art
 3 data_sources, 4 risk_ceiling_pct, 5 patients_per_hundred_floor and remainder_per_hundred_ceiling, 6 remainder_per_hundred_ceiling, 8 authors and institutions, 9 steps_before_clinic.
@@ -465,7 +465,7 @@ data_in_art:
 slide: 9
 layout: FULL_BLEED
 primary_image:
-  subject: "A lit workstation cart in the near corridor and three closed doors receding beyond it, the patient small on the exam table through the last vision panel"
+  subject: "A lit workstation cart in the near corridor and four closed doors receding beyond it, the patient small on the exam table through the last vision panel"
   rect:
   - 0
   - 0
@@ -479,14 +479,14 @@ accent: none
 claims: [c90, c114, c115, c126]
 type:
   kicker: "Close"
-  hook: "3 doors before it reaches an exam room"
-  dek: "DreAMS is not in clinical use. Three steps remain. A physician survey, connecting the tool to patient records with a way to review it during appointments, and evaluating its effect on decisions and patient health over time."
-job: "Feel: It is close, and it is not in the room yet. Know: DreAMS is not in clinical use. Three steps remain. A physician survey, connecting the tool to patient records with a way to review it during appointments, and evaluating its effect on decisions and patient health over time."
+  hook: "4 doors before it reaches an exam room"
+  dek: "DreAMS is not in clinical use. The university names four steps on the way there. A physician survey, connecting the tool to patient records, a way for physicians to review its suggestions during appointments and evaluating its effect on decisions and patient health over time."
+job: "Feel: It is close, and it is not in the room yet. Know: DreAMS is not in clinical use. The university names four steps on the way there. A physician survey, connecting the tool to patient records, a way for physicians to review its suggestions during appointments and evaluating its effect on decisions and patient health over time."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the corridor ceiling and the heads of three closed doors. Middle third, the lit cart screen at left and the three warm vision panels receding, with the type column on the right wall. Bottom third, the cart's lit base and casters casting a soft plum shadow on the corridor floor, with warm light from the door panels pooled along it.
-  focal: "A lit workstation cart in the near corridor and three closed doors receding beyond it, the patient small on the exam table through the last vision panel"
+  bands: Top third, the corridor ceiling and the heads of four closed doors. Middle third, the lit cart screen at left and the four warm vision panels receding, with the type column on the right wall. Bottom third, the cart's lit base and casters casting a soft plum shadow on the corridor floor, with warm light from the door panels pooled along it.
+  focal: "A lit workstation cart in the near corridor and four closed doors receding beyond it, the patient small on the exam table through the last vision panel"
 art:
   technique: txthree
   why_this_technique: "Bodies at human scale carry the likeness and the count, which needs a camera, a ground and cast shadows."
@@ -494,7 +494,7 @@ art:
   value_structure: LOOK V2 people tone, shadows lean plum and violet, no near black field, subject at least half the frame.
 verbatim: []
 acceptance:
-- "the subject is present and modelled with material and contact at 432 px: A lit workstation cart in the near corridor and three closed doors receding beyond it, the patient small on the exam table through the last vision panel"
+- "the subject is present and modelled with material and contact at 432 px: A lit workstation cart in the near corridor and four closed doors receding beyond it, the patient small on the exam table through the last vision panel"
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - the workstation cart owns at least a third of the frame height and the nearest door stands at least 150 px tall at 432px
 - no legible text, logo or brand mark is drawn in the art

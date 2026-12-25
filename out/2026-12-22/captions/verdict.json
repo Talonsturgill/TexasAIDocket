@@ -1,0 +1,148 @@
+{
+  "winner": "plain-question.json",
+  "why": "Neither candidate ships as written. Both run over 1,400 characters against the 300 to 900 band, so neither was run through caption_check before it reached the critic. plain-question.json wins on four counts. (1) Feed directive: 'The doctor says high risk. Then what?' opens the question the deck answers and gives nothing away. place.json's 'It starts in a doctor's office.' opens no question and has a pronoun with no antecedent. (2) Honest labels: place.json files its opening as 'the place', and the menu defines that move as 'a specific Texas place'. A doctor's office is a scene, not a Texas place, and the brief forbids a county or city, so the move was unavailable and was relabelled. It files its close as 'name what happens next and when', but 'When the survey reaches physicians, will they say a role model is something they would use in an appointment?' carries no date and presupposes a survey c90 only says is being developed. That is the open question substance under another name, the defect this ledger records on August 25th, November 11th and November 15th. plain-question.json's three labels are what the text does and none is on the exclusion list. (3) Order of honesty: plain-question.json says 'Texas A&M has a research answer.' in its second line, so the word research is above the fold. place.json puts 'He is at high risk of a heart attack or stroke' and the 60% result in paragraph one and holds 'None of it has happened in that room.' for paragraph two, below the fold. (4) Quote discipline: place.json's opening rests on 'doctor's office' and 'elevated blood pressure and cholesterol', and neither phrase is inside a claim quote (see overclaims). Anti-template check against the last six first lines and the last four plain questions ('How long does a robot remember?', 'Does Texas tax AI as data processing?', 'Does dirtier air go with more cancer?', 'Which of 630,003 protein pairs inside mitochondria actually meet?'): no shared skeleton. A statement followed by a two word question has not shipped. The line carries no Texas, so 'Texas A&M has a research answer.' must stay directly under it. plain-question.json still needs its rewrite for more than length: 'three co-authors built a tool', 'Three steps remain.', the adjacent pair of 20% figures with different meanings, the deck narration line 'The deck follows one example patient from the exam table to the three doors still closed.' and 'exam room' in the close all come out.",
+  "rewrite_order": {
+    "target_chars": "780 to 880 including the tag line",
+    "critic_count_chars": 845,
+    "count_note": "Counted by hand, sentence by sentence, because the critic has no interpreter. Line one 37, paragraph one 246, paragraph two 345, paragraph three 172, tag line 38, plus 7 newline characters. caption_check.py is the count that decides. One comma in the body.",
+    "final_text": "The doctor says high risk. Then what?\nTexas A&M has a research answer. Dr. Esmaeil Keyvanshokooh developed a tool called DreAMS that searches existing patient data for clinical role models. Those are patients with a similar medical history and lifestyle whose predicted risk is lower.\n\nIn a proof of concept case study, meeting the treatment goals the tool identifies could bring the predicted risk of a cardiovascular event to less than 20% for more than 60% of high risk patients. No patient was treated and no outcome was measured. Keyvanshokooh says patients less well represented in a database may have fewer suitable matches.\n\nDreAMS is not in clinical use. The researchers are developing a physician survey. The tool still has to be connected to patient records. Whose records will it be searching?\n\n#TexasAM #MaysBusinessSchool #AIMAHEAD",
+    "keep_unchanged": [
+      "The doctor says high risk. Then what?",
+      "Texas A&M has a research answer.",
+      "No patient was treated and no outcome was measured.",
+      "Keyvanshokooh says patients less well represented in a database may have fewer suitable matches.",
+      "DreAMS is not in clinical use.",
+      "The researchers are developing a physician survey.",
+      "The tool still has to be connected to patient records.",
+      "#TexasAM #MaysBusinessSchool #AIMAHEAD"
+    ],
+    "keep_with_edit": [
+      {
+        "from": "Dr. Esmaeil Keyvanshokooh and three co-authors built a tool called DreAMS that searches existing patient data for clinical role models.",
+        "to": "Dr. Esmaeil Keyvanshokooh developed a tool called DreAMS that searches existing patient data for clinical role models.",
+        "reason": "c123's quote says 'developed by Dr. Esmaeil Keyvanshokooh'. c118 says the three co-authored the study, not that they built the tool."
+      },
+      {
+        "from": "Those are patients with a similar medical history, health characteristics and lifestyle whose predicted risk is lower.",
+        "to": "Those are patients with a similar medical history and lifestyle whose predicted risk is lower.",
+        "reason": "Length only. Both kept items are in c102's quote."
+      },
+      {
+        "from": "In a proof of concept case study, meeting those goals could bring the predicted risk of a cardiovascular event to less than 20% for more than 60% of high risk patients.",
+        "to": "In a proof of concept case study, meeting the treatment goals the tool identifies could bring the predicted risk of a cardiovascular event to less than 20% for more than 60% of high risk patients.",
+        "reason": "'those goals' loses its antecedent when the aim sentence is cut. 'treatment goals' is c127's quoted wording."
+      },
+      {
+        "from": "Before it reaches an exam room, whose records will it be searching?",
+        "to": "Whose records will it be searching?",
+        "reason": "No claim carries 'exam room', and 'Before it reaches' presupposes clinical use. The question now stands directly on the patient records sentence (c114) and the fewer matches limit (c108)."
+      }
+    ],
+    "cut": [
+      "The aim is to help physicians identify achievable treatment goals for the patient in front of them.",
+      "The university calls that an improvement of at least 20% over alternative approaches.",
+      "The risk is predicted from data in a clinical trial and a national health survey.",
+      "The paper is dated July 9th and the university wrote it up on December 22nd.",
+      "Three steps remain.",
+      "Its effect on treatment decisions and patient health over time still has to be evaluated.",
+      "The deck follows one example patient from the exam table to the three doors still closed."
+    ],
+    "cut_reasons": "The c111 sentence put a second 20% with a different meaning one line under the first, and its alternatives are unnamed on the page. 'Three steps remain.' asserts a count the c114 note contradicts (see overclaims). The evaluation sentence is covered by 'no outcome was measured'. The deck line narrates the deck, cut by judges on September 24th, September 26th, September 30th and November 17th to 22nd, and 'exam table' is in no claim. The dates are honest and optional, and the body no longer presents any date as today.",
+    "what_is_preserved": "Opening move the plain question, structure Question and answer (question, the research answer, the part still open), closing substance ask the one question the decision leaves open, 'not in clinical use', 'predicted' three times, body ends on a question mark, three tag line verbatim.",
+    "claims_after_rewrite": ["c89", "c90", "c100", "c102", "c103", "c104", "c105", "c108", "c110", "c114", "c123", "c124", "c127"],
+    "first_comment": "Drop the lines for c111, c115, c118, c119, c120 and c122, which the body no longer uses. Add c116 and c134 if #AIMAHEAD stays, because the winner's claims list carries neither.",
+    "if_over_880": "Change 'The tool still has to be connected' to 'It still has to be connected', which saves 6 characters.",
+    "if_tag_swapped": "Replacing #MaysBusinessSchool with #DreAMS (c104 quote) saves 12 characters and still lands in the band at 833 by the critic's count."
+  },
+  "overclaims": [
+    {
+      "phrase": "Three steps remain. / the three doors still closed / the three steps still between DreAMS and a clinic",
+      "in": "both candidates, and figures.json steps_before_clinic",
+      "finding": "The count is wrong against the claims file's own note. c114's note says the middle of the same sentence reads 'developing a way for physicians to easily review its suggestions during appointments'. The university lists the survey, that review step, the connection to patient records and the evaluation. That is four items, and c114's quote says 'will also involve', which is not an exhaustive list. figures.json counts three because one item never became a claim. The rewrite carries no count. Check the frames and copy.json for 'three' before the deck ships.",
+      "severity": "high"
+    },
+    {
+      "phrase": "Dr. Esmaeil Keyvanshokooh and three co-authors built a tool",
+      "in": "plain-question.json",
+      "finding": "The numeral is carried by figures.json coauthors (c118, c119, c120), so it traces. The sentence asserts more than the quotes. c118 says he 'co-authored the study with' them. c123 says the tool was 'developed by Dr. Esmaeil Keyvanshokooh', and 'and his colleagues' is in the note only. Co-authoring a study is not building a tool. Edited out.",
+      "severity": "medium"
+    },
+    {
+      "phrase": "Mays Business School (#MaysBusinessSchool in both, 'the lead researcher at Mays Business School' in place.json's first comment)",
+      "in": "both candidates",
+      "finding": "Carried by no quote. c123's quote stops at 'an associate professor in the' and the school is named only in c123's note. 'lead researcher' is carried by nothing, and Crossref (c128 note) lists Che-Yi Liao first. The tag line is kept verbatim as ordered, on the strength of the note recording the page's own words. The clean options are to extend c123's quote on a refetch or to swap the tag for #DreAMS, which c104's quote carries.",
+      "severity": "medium"
+    },
+    {
+      "phrase": "#AIMAHEAD",
+      "in": "both candidates",
+      "finding": "c133 and c134 quotes carry the program's name and its NIH funding. The link from this study to AIM-AHEAD is in c116's note only, since c116's quote stops at 'funded by the National Institutes of Health'. plain-question.json lists none of c116, c133, c134 in its claims. Add c116 and c134 to the claims list and the first comment.",
+      "severity": "low"
+    },
+    {
+      "phrase": "with elevated blood pressure and cholesterol",
+      "in": "place.json",
+      "finding": "Carried by no quote and no figure. c99's quote is 'A patient in his early 50s walks into his' and the phrase is in c99's note only. c100's quote is 'putting him at high risk of a heart attack or stroke.' and its claim text adds the cause. Not in the winner or the rewrite.",
+      "severity": "medium"
+    },
+    {
+      "phrase": "It starts in a doctor's office. / from that office",
+      "in": "place.json",
+      "finding": "c99's quote stops before the words 'doctor's office'. They are in the claim's paraphrase only. The whole opening move stands on a phrase the quote does not carry, which is the lesson the brief states in its last section. 'a man' is also the caption's word, where the quote says 'A patient in his early 50s'.",
+      "severity": "medium"
+    },
+    {
+      "phrase": "meeting those goals could bring / meeting the targets it identified could bring",
+      "in": "both candidates and the rewrite",
+      "finding": "c89's quote begins mid sentence at 'of a cardiovascular event to less than 20%'. The subject and the verb 'could' come from c89's claim text, not its quote. The rewrite keeps the hedged 'could' and uses c127's quoted 'treatment goals'. A refetch that captures the whole sentence would close this.",
+      "severity": "low"
+    },
+    {
+      "phrase": "DreAMS is not in clinical use. / No patient was treated and no outcome was measured.",
+      "in": "both candidates and the rewrite",
+      "finding": "Both rest on fact checker notes (c89, c110) and on the brief's honesty limits, not on a quoted sentence. c90's 'before any clinical use' is claim text beyond its quote. They are kept because the brief and the showrunner require them and the quotes c90, c114 and c115 describe work still ahead. Recorded so a judge does not meet it cold.",
+      "severity": "low, sanctioned"
+    },
+    {
+      "phrase": "Keyvanshokooh says patients less well represented in a database",
+      "in": "both candidates and the rewrite",
+      "finding": "c108's quote carries 'may have fewer suitable matches'. The subject of the sentence and the attribution to Keyvanshokooh are in the note, which left the first half out for a stray dash. Kept as written.",
+      "severity": "low"
+    },
+    {
+      "phrase": "exam table / exam room",
+      "in": "plain-question.json",
+      "finding": "In no claim. c124 carries 'the person sitting in front of the doctor', which supports the first line's doctor and nothing about a room. Both cut.",
+      "severity": "low"
+    }
+  ],
+  "loser_parts_worth_grafting": [
+    {
+      "part": "None of it has happened in that room.",
+      "note": "The best sentence in either candidate, and a real pivot. It depends on the office scene the quotes don't carry, so it is not in the rewrite. If the showrunner wants it, 'None of it has happened in a clinic.' could replace 'No patient was treated and no outcome was measured.' at a saving of about 15 characters, but the kept sentence is the plainer honesty line."
+    },
+    {
+      "part": "Texas A&M's example patient",
+      "note": "Marks the patient as the university's illustration, which c99's note requires. The rewrite names no patient, so it is not needed. Use this wording anywhere else the patient appears."
+    },
+    {
+      "part": "Still ahead are connecting the tool to patient records and evaluating its effect on treatment decisions and patient health over time.",
+      "note": "Lists what is ahead with no count, which is the right form given the c114 finding. Use it if the evaluation step has to come back and something else is cut to pay for its 133 characters."
+    },
+    {
+      "part": "The first comment grouped by claim, one line per fact group",
+      "note": "Reads better than plain-question.json's nineteen single lines. Drop its 'the lead researcher at Mays Business School'."
+    }
+  ],
+  "violations": [
+    {"candidate": "plain-question.json", "rule": "length band, linkedin_post.caption_chars 300 to 900", "line": "whole caption, over 1,400 characters"},
+    {"candidate": "plain-question.json", "rule": "narrates the deck, and an unclaimed detail", "line": "The deck follows one example patient from the exam table to the three doors still closed."},
+    {"candidate": "plain-question.json", "rule": "asserts more than the quote", "line": "Dr. Esmaeil Keyvanshokooh and three co-authors built a tool called DreAMS"},
+    {"candidate": "plain-question.json", "rule": "count contradicted by c114's note", "line": "Three steps remain."},
+    {"candidate": "place.json", "rule": "length band, linkedin_post.caption_chars 300 to 900", "line": "whole caption, over 1,400 characters"},
+    {"candidate": "place.json", "rule": "opening move relabelled, 'the place' is a specific Texas place", "line": "It starts in a doctor's office."},
+    {"candidate": "place.json", "rule": "closing move relabelled, no date in a 'next and when' close", "line": "When the survey reaches physicians, will they say a role model is something they would use in an appointment?"},
+    {"candidate": "place.json", "rule": "fact in no quote or figure", "line": "a man in his early 50s with elevated blood pressure and cholesterol"},
+    {"candidate": "place.json", "rule": "narrates the deck, and a count contradicted by c114's note", "line": "The deck follows that one patient from that office to the three steps still between DreAMS and a clinic."}
+  ]
+}

@@ -1141,8 +1141,8 @@
     {
       "id": "c100",
       "story": "tamu-dreams",
-      "text": "In the example the patient's blood pressure and cholesterol put him at high risk of a heart attack or stroke.",
-      "quote": "putting him at high risk of a heart attack or stroke.",
+      "text": "In the example the patient's elevated blood pressure and cholesterol put him at high risk of a heart attack or stroke.",
+      "quote": "with elevated blood pressure and cholesterol, putting him at high risk of a heart attack or stroke.",
       "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
       "source_type": "primary_official",
       "retrieved": "2026-12-24",
@@ -1545,6 +1545,54 @@
       "retrieved": "2026-12-24",
       "confidence": "high",
       "note": "The agreement number matches the one in the university's funders list. Do not print the agreement number as a figure."
+    },
+    {
+      "id": "c135",
+      "story": "tamu-dreams",
+      "text": "The university also lists developing a way for physicians to review the tool's suggestions during appointments.",
+      "quote": "developing a way for physicians to easily review its suggestions during appointments",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Added by the showrunner from the same fetched page after the caption critic found the step missing. Quote string tested against the fetched text."
+    },
+    {
+      "id": "c136",
+      "story": "tamu-dreams",
+      "text": "The university places Keyvanshokooh at its Mays Business School and credits the tool to him and his colleagues.",
+      "quote": "Mays Business School, and his colleagues.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Added by the showrunner from the same fetched page after the caption critic found the step missing. Quote string tested against the fetched text."
+    },
+    {
+      "id": "c137",
+      "story": "tamu-dreams",
+      "text": "The larger project sits in the NIH AIM-AHEAD program.",
+      "quote": "AIM-AHEAD program focused on developing AI algorithms",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Added by the showrunner from the same fetched page after the caption critic found the step missing. Quote string tested against the fetched text."
+    },
+    {
+      "id": "c138",
+      "story": "tamu-dreams",
+      "text": "The university says DreAMS accounts for uncertainty in the risk models when it selects clinical role models.",
+      "quote": "DreAMS accounts for this uncertainty when selecting clinical role models",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_official",
+      "retrieved": "2026-12-24",
+      "confidence": "high",
+      "published": "2026-12-22",
+      "note": "Added by the showrunner from the same fetched page after the copywriter found the word uncertainty outside c107's quote. Quote string tested against the fetched text."
     }
   ],
   "rejected": [

@@ -49,8 +49,8 @@ put("institutions", len(co) + 1, co + ["c123"], "one institution per named autho
 put("data_sources", len(g), [cid], "data sources named in the proof of concept, counted")
 (g, cid) = find("c117", r"patients with (Type 2 diabetes) and (hypertension)")
 put("project_conditions", len(g), [cid], "conditions the larger NIH project names, counted")
-steps = [c for c, p in (("c90", r"developing a survey"), ("c114", r"connecting DreAMS to patient records"), ("c115", r"evaluating its impact")) if re.search(p, BY[c]["quote"])]
-put("steps_before_clinic", len(steps), steps, "steps the university lists before clinical use, one claim each, counted")
+steps = [c for c, p in (("c90", r"developing a survey"), ("c114", r"connecting DreAMS to patient records"), ("c135", r"developing a way for physicians to easily review"), ("c115", r"evaluating its impact")) if re.search(p, BY[c]["quote"])]
+put("steps_before_clinic", len(steps), steps, "steps the university names on the way to clinical practice, one claim each, counted. Its sentence says the process will also involve them, so the list may not be complete")
 (g, cid) = find("c122", r"(\w+) (\d+), (\d{4})")
 mon = ["January","February","March","April","May","June","July","August","September","October","November","December"].index(g[0]) + 1
 paper = date(int(g[2]), mon, int(g[1]))

@@ -100,13 +100,14 @@
   "basis": "conditions the larger NIH project names, counted"
  },
  "steps_before_clinic": {
-  "value": 3,
+  "value": 4,
   "from": [
    "c90",
    "c114",
+   "c135",
    "c115"
   ],
-  "basis": "steps the university lists before clinical use, one claim each, counted"
+  "basis": "steps the university names on the way to clinical practice, one claim each, counted. Its sentence says the process will also involve them, so the list may not be complete"
  },
  "paper_date": {
   "value": "2026-07-09",

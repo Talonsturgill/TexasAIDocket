@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- PROBE for the 2026-12-22 chassis: the patient on the exam table, a portal with an open leaf, a closed glowing portal and a role model. Not a deck frame. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:700px">Chassis probe.</h1>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:600px">The models and the cast.</p>
+<script>window.FIG = {"patients_per_hundred_floor": 60, "remainder_per_hundred_ceiling": 40};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-22-rolemodel-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Probe", counter: "01 / 09", src: "c99", fit: { min: 58, max: 78, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: 34, near: 0.05, far: 80, fog: 0.003 });
+  const CAM = [1.2, 1.5, 6.2];
+  TXT.frame(R, { fov: 34, from: CAM, look: [0, 1.0, 0] });
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 14, d: 9, h: 5, radius: 1.5 }));
+  TXT.deckRig(R, CH.rigSpec(W, 8, 4096), Object.assign(CH.rigOpts([0, 1, 0], { distance: 16, shadowFar: 40, normalBias: 0.003 }), { light: { az: -55, el: 30 } }));
+  CH.unacne(R, 0.003);
+  const table = K.make('exam_table'); table.position.set(-1.2, 0, 0.2); TXT.add(R, table); TXT.contact(R, table);
+  const pat = K.make('person', Object.assign({}, CH.PATIENT, { pose: 'sit_read' })); const s = table.userData.seat || [0.25, 0.81, 0.2];
+  pat.position.set(-1.2 + 0.25, 0.81 - 0.45, 0.2 + 0.2); TXT.add(R, pat);
+  const p1 = K.make('clinic_portal', { leaf: 'open', wall: 0.8 }); p1.position.set(1.4, 0, -1.2); TXT.add(R, p1); TXT.contact(R, p1);
+  const p2 = K.make('clinic_portal', { leaf: 'closed', glow: 1.6 }); p2.position.set(3.2, 0, -0.2); p2.rotation.y = -0.5; TXT.add(R, p2); TXT.contact(R, p2);
+  const rm = K.make('person', Object.assign({}, CH.roleModel(0), { pose: 'hands_on_hips' })); rm.position.set(1.4, 0, 0.6); TXT.add(R, rm); TXT.contact(R, rm);
+  const list = CH.hundred(window.FIG.patients_per_hundred_floor, window.FIG.remainder_per_hundred_ceiling);
+  if (list.length !== 100) throw new Error('hundred is ' + list.length);
+  console.log('seat', JSON.stringify(table.userData.seat), 'sizes', JSON.stringify(table.userData.size), JSON.stringify(p1.userData.size), 'person', JSON.stringify(pat.userData.size));
+  const shot = await TXT.snapshot(R, { stage: false });
+  const cx = CH.develop(shot, gl);
+  CH.seat(cx, { sel: '.hook, .dek' });
+  CH.dress(cx, {});
+  return true;
+})();
+</script>
+</body>
+</html>
