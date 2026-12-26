@@ -243,6 +243,10 @@ def _expand(text: str, claims: dict) -> str:
         found = re.search(r"\$([\d,]+(?:\.\d+)?)", claim["quote"])
         if not found:
             raise ValueError(f"No quoted amount in {claim_id}")
+        # THE TOKEN CARRIES DIGITS ONLY, so the prose has to keep the source's magnitude word.
+        scale = re.match(r"\s*(million|billion|trillion)\b", claim["quote"][found.end():], re.I)
+        if scale and not re.match(rf"[\s-]*{scale.group(1)}\b", match.string[match.end():], re.I):
+            raise ValueError(f"Write {scale.group(1).lower()} after the money token for {claim_id} in {match.string[:160]!r}")
         raw = found.group(1)
         value = Decimal(raw.replace(",", ""))
         # THE SOURCE'S OWN PRECISION, READ OFF THE SOURCE. This was always `,.2f`, so a contract
