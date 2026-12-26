@@ -1,0 +1,38 @@
+{
+  "winner": "neither",
+  "why": "Both candidates close on the excluded substance 'name what is still not public, and how big that is'. A ends 'HHSC promises two or more awards and prints no amount for any one. How much of the $37.5 million reaches a single rural network?' and B ends 'HHSC plans two or more awards and names no amount for any one. What is a single network's share?'. Both disqualifications are on the ledger alone, before craft. Both also carry a line narrating the deck, a defect cut on September 24th, 26th and 30th and on many runs since. A's version asserts what the brief forbids, 'The deck walks one exam room out to a patient with no signal at home.', and no claim carries that patient. B adds a second ledger failure. It files itself as Zoom out, but 'Can one rural clinic apply alone?' answered by 'The answer runs through a network.' and closed on the open part is Question and answer as CAPTION_CRAFT defines it, and that structure is excluded. Relabelling does not clear an exclusion. B also welds a relation no claim states, 'That money is a slice of the $563,295,386.36 CMS awarded Texas'. c1 and c7 appear in the same release, but neither says the $37.5 million comes out of the two year award. B also states c18's future 'will measure' in the present tense as 'Each funded site measures'. A's opener 'Rural health networks have until February 2nd, 2027.' fails the swap test against December 4th's 'Updated models are penciled in for February 1st, 2027.'. Both are a subject plus a time verb ending on a February 2027 date, and 'Large loads have until February 1st, 2027.' still reads. A also overstates c14 as 'promises' and writes 'Down the road', which suggests an order of events that c23 and c4 do not give. The verdict's rewrite is below. It uses the plain question (last used December 8th, outside the six run window) on a true Zoom in. That runs from the federal program to the HHSC offer, to who qualifies, to the provider's tools, and ends at a community access point a person could stand in. It closes on what happens next and when, with the 2027 date inside the question.",
+  "violations": [
+    {"candidate": "a", "rule": "closing substance excluded (name what is still not public, and how big that is)", "line": "HHSC promises two or more awards and prints no amount for any one. How much of the $37.5 million reaches a single rural network?"},
+    {"candidate": "a", "rule": "fact with no claim behind it, and a line narrating the deck", "line": "The deck walks one exam room out to a patient with no signal at home."},
+    {"candidate": "a", "rule": "anti-template law, same skeleton as the December 4th first line", "line": "Rural health networks have until February 2nd, 2027."},
+    {"candidate": "a", "rule": "claim overstated (c14 says HHSC will issue funding for two or more entities, not that it promises awards)", "line": "HHSC promises two or more awards"},
+    {"candidate": "a", "rule": "order of events implied that no claim states", "line": "Down the road it pays for local hubs"},
+    {"candidate": "a", "rule": "machine abstraction where a place or body should be named", "line": "Lone Star Advanced AI and Telehealth grants (acceptable only as c10's program name, never as a regional label)"},
+    {"candidate": "b", "rule": "closing substance excluded", "line": "HHSC plans two or more awards and names no amount for any one. What is a single network's share?"},
+    {"candidate": "b", "rule": "excluded structure (Question and answer) filed under another name as Zoom out", "line": "Can one rural clinic apply alone? ... The answer runs through a network."},
+    {"candidate": "b", "rule": "relation welded with no claim behind it", "line": "That money is a slice of the $563,295,386.36 CMS awarded Texas for the first two years."},
+    {"candidate": "b", "rule": "future tense in the claim written as present-tense fact (c18 says will measure)", "line": "Each funded site measures clinical quality, patient experience and cost reduction."},
+    {"candidate": "b", "rule": "line narrating the deck", "line": "The deck walks from one exam room to a telehealth hub and back to an open clinic door."},
+    {"candidate": "b", "rule": "hashtag traces to a claim the first comment does not carry (c5 not in claim_ids_used), and a c2 phrase cited as c15", "line": "#RuralTexasStrong / The money buys AI tools for clinical documentation, billing and prior authorization."}
+  ],
+  "rewrite_brief": "Written by the critic as the one rewrite (below in 'caption'). Opening move: the plain question. Structure: Zoom in. Closing move: name what happens next and when, with the date inside the question. It carries no closing line on the per-award amount, no patient with no signal, no deck narration, and does not join the $37.5 million to the $563,295,386.36. The caption room must not change it. Run caption_check.py on it and do only mechanical repairs if a gate trips. Estimated at about 850 characters including tags, so measure it rather than trust this estimate.",
+  "caption": "Where does a rural AI grant land?\n\nTexas expects about $1.4 billion over five years from the federal Rural Health Transformation Program. HHSC says CMS has awarded Texas $563,295,386.36 for the first two years.\n\nOn December 18th HHSC said it is making $37.5 million available to eligible networks and cooperatives. To qualify a network needs at least 60% rural members. HHSC will fund two or more of them through a competitive request for applications.\n\nSelected networks will work on provider-focused ambient AI tools for clinical documentation, billing and prior authorization requests.\n\nThe grants can also set up community telehealth access points for residents with limited broadband or cellular service.\n\nApplications opened December 17th. Which rural network files before February 2nd, 2027?\n\n#TexasHHSC #RuralTexasStrong #Telehealth",
+  "caption_moves": {
+    "opening_move": "the plain question",
+    "structure": "Zoom in",
+    "closing_move": "name what happens next and when"
+  },
+  "caption_claim_trace": {
+    "$1.4 billion, five years": "c6",
+    "$563,295,386.36, first two years": "c7",
+    "December 18th, $37.5 million, networks and cooperatives": "c1",
+    "60% rural members": "c13",
+    "two or more, competitive request for applications": "c14",
+    "provider-focused ambient AI, documentation, billing, prior authorization requests": "c15",
+    "community telehealth access points, limited broadband or cellular service": "c4",
+    "opened December 17th": "c11",
+    "February 2nd, 2027": "c12",
+    "#RuralTexasStrong": "c5 (add c5 to the first comment)",
+    "claim_ids_used": ["c6", "c7", "c1", "c13", "c14", "c15", "c4", "c11", "c12", "c5"]
+  }
+}
