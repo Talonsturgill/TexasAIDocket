@@ -1,0 +1,139 @@
+{
+  "beat": "ai-in-the-field",
+  "findings": [
+    {
+      "headline": "Waabi autonomous trucks are hauling cement from Dallas to a Crusoe AI data center construction site in West Texas.",
+      "what_happened": "Crusoe and Waabi announced that Waabi Driver trucks, run with freight carrier Detmar Logistics, are making routine commercial long-haul cement deliveries between Dallas and a Crusoe construction site in West Texas. Construction Dive reports the trucks run with safety drivers on board and that the truck count was not disclosed. Detmar's CEO told Trucking Dive he could not disclose the site's location.",
+      "who_decided": "Crusoe Energy Systems and Waabi, with Detmar Logistics as carrier (corporate action, no government decision)",
+      "when": "2026-12-02",
+      "where": {"counties": ["Dallas"], "statewide": false, "ercot": false},
+      "quote": "They are now conducting routine commercial long-haul shipments between Dallas and Crusoe's site in West Texas",
+      "url": "https://crusoe.ai/resources/newsroom/crusoe-waabi-autonomous-trucking-partnership",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Driverless freight on Texas highways has moved past retail and frac sand to carrying building material for the data centers themselves, on a lane whose destination the companies will not name.",
+      "unverified": [
+        "Destination site, city and county are not named in any source fetched. Detmar's quoted line mentions 'the long lanes into the Texas Panhandle', so the site may be in the Panhandle, but no source places it and the grid (ERCOT or SPP) can't be assigned.",
+        "Safety drivers on board comes from Construction Dive (journalism, fetched https://www.constructiondive.com/news/autonomous-trucks-delivering-cement-texas-data-center-project/886285/, published Dec. 18, 2026), not from the Crusoe release, which does not say.",
+        "Number of autonomous trucks and loads not disclosed in either source.",
+        "Crusoe's 'first use of autonomous trucks to support AI data center construction' is the company's own claim.",
+        "The Crusoe page shows both 'DECEMBER 2, 2026' in the dateline and 'December 21, 2026' above the image; the dateline was used.",
+        "Apostrophe in the quote may be a curly character on the page; the fetch tool returned a straight one.",
+        "REPEAT RISK: driverless trucking was carousel 101 (Kodiak and IKEA) on 2026-12-15, ten days back. Different company, lane and cargo, but the same instrument family; dedupe should weigh it."
+      ]
+    },
+    {
+      "headline": "Uber Eats began Zipline drone deliveries of restaurant food in Spring, a Houston suburb.",
+      "what_happened": "Uber Eats and Zipline launched drone delivery in Spring on November 17th, the first commercial launch under their August partnership. ABC13 reports eligible customers can order loads of up to eight pounds within 10 miles of participating restaurants, with the drone staying high and lowering food on a tethered pod. Dallas is reported as next, with no date given.",
+      "who_decided": "Uber Technologies and Zipline (corporate action)",
+      "when": "2026-11-17",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "The service will initially operate from 8 a.m. to 10 p.m. in Spring.",
+      "url": "https://abc13.com/story/what-know-uber-eat-new-drone-delivery-service/20048048/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Autonomous aircraft are now delivering ordinary dinner orders over a Houston-area neighborhood, and living in Spring does not by itself make a household eligible.",
+      "unverified": [
+        "No Uber or Zipline primary release was fetched; search returned none from uber.com or zipline.com.",
+        "County assignment (Harris) is inferred from Spring's location and is not stated in the source.",
+        "No count of deliveries, households served or incidents is published.",
+        "Dallas launch date not given in any fetched source.",
+        "Zipline's FAA draft environmental assessment was carousel 33 on 2026-09-24, outside the 30 day window."
+      ]
+    },
+    {
+      "headline": "The FAA's AI routing software SMART recommended a shorter route for a cargo flight into DFW, by the federal government's account.",
+      "what_happened": "The Dallas Morning News, republished by GovTech, reports that the U.S. Department of Transportation credited the FAA's SMART platform (Strategic Management of Airspace, Routes and Trajectories) with recommending a shorter route that brought a cargo flight from Tampa into DFW 12 minutes early. SMART was first deployed in September for Washington-area airports, then expanded to other centers. DOT gave no date or operator for the DFW flight.",
+      "who_decided": "Federal Aviation Administration / U.S. Department of Transportation",
+      "when": "2026-11-09",
+      "where": {"counties": ["Tarrant", "Dallas"], "statewide": false, "ercot": false},
+      "quote": "The department did not provide specifics such as what day the flight occurred or what company operated the cargo flight.",
+      "url": "https://www.govtech.com/transportation/feds-say-ai-software-reducing-dallas-flight-delays",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "AI is now suggesting routes for flights into one of the country's busiest airports, and the only DFW evidence made public so far is a single undated cargo flight.",
+      "unverified": [
+        "No FAA or DOT primary release was fetched.",
+        "The 12 minutes and the national figures (reroutes, minutes, fuel) are DOT's own and were relayed by the article, not independently checked; they are not quoted here.",
+        "Start date of SMART use at DFW is not given.",
+        "County list is DFW Airport's location, not stated in the source.",
+        "Merlin AI air traffic communications at Fort Worth Alliance was carousel 46 on 2026-10-08, outside the window but adjacent."
+      ]
+    },
+    {
+      "headline": "ExxonMobil says it will automate more than half of its unconventional drilling fleet by year-end 2028, starting in the Permian.",
+      "what_happened": "ExxonMobil's Permian newsroom describes automated rigs using H&P FlexRobotics systems on the rig floor and says it expects similar staffing on automated rigs. It says automation is one of more than 50 technologies it is deploying in the Permian. The page does not use the words artificial intelligence.",
+      "who_decided": "ExxonMobil (corporate action)",
+      "when": "2026-10-26",
+      "where": {"counties": [], "statewide": false, "ercot": false},
+      "quote": "We believe this technology has the potential to eliminate roughly one-third of high-consequence drilling incidents.",
+      "url": "https://corporate.exxonmobil.com/locations/united-states/permian-basin/newsroom/2026/technology-and-people-driving-the-next-generation-of-drilling-in-the-permian",
+      "source_type": "primary_corporate",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Rig floor work in the Permian, among the most dangerous jobs in Texas, is being handed to robots, with the company promising staffing holds steady.",
+      "unverified": [
+        "The page describes robotics and automation and never says AI; it may not belong on an AI beat at all.",
+        "No county named, and the Permian spans Texas and New Mexico; no source fetched places these rigs in Texas specifically.",
+        "Current count of automated rigs: journalism (Reuters via others) says two of 30+, but no fetched page was used for it.",
+        "Staffing and safety figures are the company's own expectation, not a measurement.",
+        "Financial Times Nov 26, 2026 'Roughnecks lose out to AI' was seen only as a feed headline and not read."
+      ]
+    },
+    {
+      "headline": "A machine learning bat fatality detector at a Zapata County wind farm flagged 189 tracks and people confirmed 23.",
+      "what_happened": "A PLOS ONE study at EDP Renewables' Reloj del Sol Wind Farm in Zapata County tested thermal cameras with machine learning to detect bats killed by turbines. Of 274,051 bat tracks the algorithms flagged 189, and 23 of those were also identified as possible fatalities on manual video review. The authors say the false positive rate is still too high for commercial use.",
+      "who_decided": "Researchers Weaver et al., funded by the Renewable Energy Wildlife Research Fund, on EDP Renewables' site",
+      "when": "2025-11-07",
+      "where": {"counties": ["Zapata"], "statewide": false, "ercot": true},
+      "quote": "The rate of CFP is still too high and requires the model to be improved before it can be used commercially.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594419/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It is the honest counter-image for field AI in Texas: the model's flags outnumbered the fatalities people confirmed, and its own authors say it is not ready.",
+      "unverified": [
+        "The paper is dated November 7th, 2025, more than a year old. It surfaced in a Google News item from Energies Media dated December 21st, 2026, which was not fetched.",
+        "ERCOT membership of a Zapata County wind farm is assumed from geography, not stated in the paper.",
+        "'CFP' is the paper's abbreviation; its expansion was not captured in the fetch.",
+        "source_type is a peer-reviewed paper; the schema has no 'peer_reviewed' value, so primary_official is the nearest fit and is not a government document.",
+        "The authors disclose consulting work funded by members of the funding body."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas AI oilfield December 2026",
+    "Texas farmers AI drones ranch December 2026",
+    "Port Houston AI December 2026",
+    "Texas city water utility AI leak detection 2026",
+    "DFW Airport AI December 2026",
+    "Exxon automated drilling Permian AI",
+    "AgriLife Today AI December 2026",
+    "TxDOT artificial intelligence pilot December 2026",
+    "drone delivery Texas launch December 2026 Wing Zipline Dallas Houston",
+    "Zipline Uber Eats Houston suburb first launch drone",
+    "Texas Railroad Commission AI tool inspections 2026",
+    "Uber Eats Zipline drone delivery Dallas launch",
+    "Waymo OR Avride OR Zoox Texas launch December 2026 robotaxi",
+    "Texas company deploys AI robots field operations announced December 2026 (extended)",
+    "CenterPoint OR Oncor OR AEP Texas AI drones grid inspection December 2026",
+    "Texas construction site AI cameras contractor 2026 December highway",
+    "Texas Farm Bureau AI December 2026",
+    "Texas A&M Forest Service AI wildfire detection cameras 2026",
+    "Port of Corpus Christi OR Port Freeport OR Port of Brownsville AI 2026",
+    "Permian operator AI produced water OR methane detection December 2026",
+    "Hylio drones Texas December 2026",
+    "BNSF OR Union Pacific AI inspection Texas 2026",
+    "Texas sheriff OR city AI drone first responder December 2026",
+    "Texas Tech AI cotton farmers sensors December 2026",
+    "Texas AI pilot results trucking freight warehouse December 2026",
+    "time machine for the field digital twin cotton AgriLife",
+    "San Antonio Water System OR Houston Public Works OR El Paso Water AI pipes 2026",
+    "Aurora driverless trucks Texas December 2026",
+    "Waabi autonomous trucks cement Crusoe data center Texas",
+    "AI thermal cameras Texas wind farm bat fatalities",
+    "Texas Tribune WP API: artificial intelligence, AI, drone (after 2026-11)",
+    "Texas Standard feed",
+    "Google News RSS: Texas AI field sectors when:21d and when:30d",
+    "REFUSED/DROPPED: Farm Press Dec 2026 AgriLife cotton digital twin story (403 on two URLs, not cited); ExxonMobil Dec 9 2026 methane camera network (no AI stated); Amazon Austin delivery robots (story_guard refused 2026-12-16)"
+  ]
+}

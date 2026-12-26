@@ -1,0 +1,74 @@
+{
+  "beat": "community-signal",
+  "findings": [
+    {
+      "headline": "Caldwell County faces four planned data centers, one an AI campus, and its county judge says the county cannot stop them.",
+      "what_happened": "The Texas Tribune reported on December 17th that four data centers are planned or under construction in Caldwell County, southeast of Austin, including Tract's 3,000-acre AI data center campus near Uhland. The four told the Tribune they would use a combined 135,600 gallons a day for operations, while the Tribune and HARC estimate far more water use at the power plants serving them. County commissioners passed a nonbinding resolution in May opposing water-intensive cooling, and County Judge Hoppy Haden told the Tribune the county's hands are tied.",
+      "who_decided": "Caldwell County Commissioners Court (nonbinding resolution, May 2026); the projects are by Tract, Edged Energy, PowerHouse and Prime Data Centers",
+      "when": "2026-12-17",
+      "where": {"counties": ["Caldwell"], "statewide": false, "ercot": true},
+      "quote": "In total, the data centers said they will use a combined 135,600 gallons a day",
+      "url": "https://www.texastribune.org/wp-json/wp/v2/posts?slug=texas-data-center-water-use-power-closed-loop-cooling-caldwell&_fields=date,link,content",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A drought-prone county near Lockhart is getting AI-scale load with no county power to say no, and the water figure residents were given covers operations only, not cooling fills or power generation.",
+      "unverified": [
+        "AI in use: NO. These are planned or under-construction facilities; only Tract is described as an AI data center campus and none is reported operating.",
+        "The quote was read through WebFetch's summariser, which refused long verbatim passages; the sentence continues past the quoted words in the source and should be re-checked with curl against the article HTML (https://www.texastribune.org/2026/12/17/texas-data-center-water-use-power-closed-loop-cooling-caldwell/, also fetched).",
+        "The Haden quote 'Our hands are tied' was returned by the fetch tool but not re-verified character for character.",
+        "The May commissioners resolution itself (county primary document) was not fetched.",
+        "The 25 million gallons a day figure is a Tribune and HARC modeled estimate, not a measurement."
+      ]
+    },
+    {
+      "headline": "Permian oil producers are pitching treated produced water to data centers, with no signed deal reported.",
+      "what_happened": "The Texas Tribune reported from Midland on December 22nd that Permian Basin producers and water firms, including Texas Pacific Water Resources and Aquafortus, want to sell treated produced water to data centers for cooling and power. Chevron's Project Kilby gas plant in Reeves County, which will power a Microsoft data center, now draws brackish groundwater and its website says it will work toward treated produced water. TCEQ is still building permitting frameworks and the article reports no signed agreement with any data center.",
+      "who_decided": "No decision. Companies pitching: Texas Pacific Water Resources, Aquafortus; project named: Chevron's Project Kilby. Regulators in the frame: Railroad Commission of Texas, Texas Commission on Environmental Quality",
+      "when": "2026-12-22",
+      "where": {"counties": ["Reeves", "Midland"], "statewide": false, "ercot": true},
+      "quote": "Project Kilby, a 2.67-gigawatt gas plant being developed by Chevron in Reeves County that will power a Microsoft data center",
+      "url": "https://www.texastribune.org/wp-json/wp/v2/posts?slug=texas-water-data-centers-permian-basin-waste-water&_fields=date,link,content",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "West Texas towns with the lowest reservoirs in the state are where the oil field's waste water and the data centers' thirst meet, and whether that water reaches a cooling loop depends on permits TCEQ has not written.",
+      "unverified": [
+        "AI in use: NO. The Microsoft data center is described only as a data center; no AI workload is stated and nothing is operating.",
+        "ERCOT membership of Reeves County was not checked against an ERCOT map; set true on general knowledge of the Far West zone and should be confirmed.",
+        "No primary document (Chevron's Project Kilby page, TCEQ draft permits) was fetched.",
+        "Quote returned through the fetch tool's extraction; re-check against the article HTML."
+      ]
+    },
+    {
+      "headline": "The Comptroller's tax exemptions report puts the data center sales tax break at nearly $6.6 billion over 2027 and 2028.",
+      "what_happened": "The Texas Tribune reported on December 19th that the Comptroller's latest tax exemptions and tax incidence report estimates the state's sales tax exemption for data centers will cost nearly $6.6 billion in forgone revenue over the next two years. Lawmakers have filed bills to repeal the exemption, including Sen. Joan Huffman's SB 293, which the Tribune says Lt. Gov.-elect Vikki Goodwin has endorsed.",
+      "who_decided": "Texas Comptroller of Public Accounts (estimate, published report); bills filed in the Texas Legislature (SB 293, Sen. Joan Huffman)",
+      "when": "2026-12-19",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "Texas will lose out on nearly $6.6 billion over the next two years",
+      "url": "https://www.texastribune.org/wp-json/wp/v2/posts?slug=texas-data-centers-sales-tax-exemption-estimate-2027-2028&_fields=date,link,content",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It is the state's own price tag on the data center break, arriving three weeks before a session where a repeal bill is already filed.",
+      "unverified": [
+        "AI in use: NO. This is a tax exemption on data center equipment and electricity, not a deployment.",
+        "DEDUPE RISK: carousel no. 89 on November 27th covered the Comptroller's Rule 3.308 data processing tax proposal; this is a different instrument (sales tax exemption estimate) but the same office and subject area within the 30 day window.",
+        "The Comptroller's report itself was not fetched; comptroller.texas.gov is only permitted inside /economy/ per SOURCES_REGISTRY.",
+        "The quoted sentence continues past the quoted words in the source.",
+        "The per-year figures the fetch tool returned ($2.61 billion and $3.97 billion) were not verified verbatim and must not be summed here."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas data center residents city council December 2026",
+    "Texas AI school district parents December 2026",
+    "Texas Tribune data center electricity bills December 2026",
+    "Texas city AI 311 chatbot residents launch December 2026",
+    "Gina Hinojosa data center moratorium pledge December 2026",
+    "data center moratorium vote Texas county commissioners December 2026",
+    "Texas workers jobs artificial intelligence layoffs December 2026",
+    "texastribune.org wp-json search=artificial intelligence",
+    "texastribune.org wp-json search=data center",
+    "Excluded as repeats: Tribune 2026-12-21 'Texas has not paid $19 million in promised Flock grants' (Round Rock Flock deck no. 102, 2026-12-16); Lubbock data center zoning (deck no. 93). Left to power-and-compute: Tribune 2026-12-23 'How many data centers will actually be built in Texas?' (ERCOT Dec. 10 audit, Dec. 17 meeting)."
+  ]
+}

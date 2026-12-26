@@ -1,0 +1,59 @@
+{
+  "beat": "what-texas-makes",
+  "findings": [
+    {
+      "headline": "SEG Solar says its fourth U.S. module plant, in Tomball, will run four automated lines with AI inspection.",
+      "what_happened": "SEG Solar announced on December 21st a 700,000 square foot, 4 GW heterojunction solar module plant at its Tomball Industrial Campus, an estimated $350 million investment with delivery scheduled for the end of 2027. The company says quality control is AI-driven, with AI inspection and electroluminescence checkpoints rejecting defects in real time, and AGVs moving material between automated stations. KPRC reports the company did not disclose how many workers the new plant will employ.",
+      "who_decided": "SEG Solar",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "Quality control is AI-driven from the start.",
+      "url": "https://www.prnewswire.com/news-releases/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas-302972632.html",
+      "source_type": "primary_corporate",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A plant built for minimal manual handling in northwest Harris County is the honest test of how many jobs an AI-inspected factory line still creates, and the company has published no number.",
+      "unverified": [
+        "The release names no county. Harris County comes from KPRC (https://www.click2houston.com/news/local/2026/12/22/seg-solar-announces-350m-ai-powered-manufacturing-facility-in-tomball/), which says 'Tomball Industrial Campus in northwestern Harris County.'",
+        "No defect detection rate, yield or throughput figure is published for the AI inspection.",
+        "Job count for Tomball #3: KPRC says 'the company did not disclose how many workers its newest facility is expected to employ.' KPRC asked about automation and staffing and printed no answer.",
+        "Further verbatim lines from the release, as returned by the fetch: 'AI inspection and electroluminescence (EL) testing checkpoints are deployed across key stations' and 'The 700,000-square-foot plant represents an estimated $350 million investment, with delivery scheduled for the end of 2027.' and 'Four fully automated lines will cover every step from cell sorting to finished-product packaging.'",
+        "Quotes were taken from a fetch tool's extraction of the page. Re-check them character for character against the page before publishing."
+      ]
+    },
+    {
+      "headline": "Samsung says it will build three more chip fabs in Taylor, raising its total Texas investment to $133 billion.",
+      "what_happened": "Samsung announced on December 15th or 16th that about $75 billion will go to three more fabrication plants in Taylor making logic chips at 2 nanometers and below. That raises its total Texas commitment to $133 billion, up from the earlier more than $37 billion. Community Impact reports the first Taylor fab is operational, mass production is slated for 2027, and the second fab is under construction for production in 2030. The Austin site off Parmer Lane also gets upgrades.",
+      "who_decided": "Samsung Electronics (Samsung Austin Semiconductor)",
+      "when": "2026-12-16",
+      "where": {"counties": ["Williamson", "Travis"], "statewide": false, "ercot": true},
+      "quote": "about $75 billion will go toward building three additional fabrication facilities",
+      "url": "https://communityimpact.com/pflugerville-hutto/development/samsung-increases-semiconductor-investment-in-austin-taylor-by-37b/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Taylor would grow to five foundry fabs. Samsung has given no build or production dates for the three new ones, so the jobs and the water and power demand in eastern Williamson County have no schedule.",
+      "unverified": [
+        "Samsung's own release was not reached. news.samsung.com timed out twice and semiconductors.org returned 403, so every figure comes from journalism quoting the release.",
+        "The announcement date differs by source: Community Impact cites a December 15th release, other outlets cite December 16th.",
+        "Headline wording conflict: Community Impact's headline says 'by $37B', while the Korea Times (https://www.koreatimes.co.kr/business/companies/20261217/samsung-to-add-3-more-fabs-in-texas-investment-increases-to-133-bil) says 'will make an additional investment of $96 billion in Texas'. Neither figure has been reconciled against the primary source, and no difference is computed here.",
+        "Construction start, completion and production dates for the three new fabs are not disclosed.",
+        "Tesla as a Taylor customer appears only in secondary coverage, and the Korea Times article does not mention it.",
+        "Taylor sits mostly in Williamson County. A sliver of the city is in Milam and Travis was not checked. The Travis listing is for the Austin Parmer Lane site.",
+        "This is chipmaking for AI customers, not AI in use on the plant floor. No source describes AI in Samsung's Taylor operations.",
+        "Dedupe check: TSMC Brazos County (carousel 92, December 2nd) and Terafab Grimes County (carousel 1) are different companies and sites. A reader may still see a third Texas fab deck in under a month."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas factory AI manufacturing December 2026",
+    "Texas semiconductor fab announcement December 2026 Samsung Taylor Texas Instruments Sherman",
+    "Apptronik humanoid robot Austin December 2026",
+    "Samsung newsroom Taylor Texas $75 billion three fabs announcement",
+    "\"Samsung\" Taylor fabs $133 billion news.samsung.com December 2026 press release",
+    "Texas plant robots production line announced December 2026 Houston Dallas Austin manufacturing automation",
+    "Giga Texas Optimus production line December 2026",
+    "Intuitive Machines OR Starbase OR \"Texas Space Commission\" December 2026 manufacturing",
+    "Texas manufacturer \"AI\" factory floor deployment Texas plant news December 2026 -Samsung",
+    "humanoid robots deployed Texas facility December 2026"
+  ]
+}

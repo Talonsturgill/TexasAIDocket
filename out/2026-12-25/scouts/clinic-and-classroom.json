@@ -1,0 +1,127 @@
+{
+  "beat": "clinic-and-classroom",
+  "findings": [
+    {
+      "headline": "HHSC opens $37.5 million in federal grants for rural health networks to buy AI tools and expand telehealth.",
+      "what_happened": "The Texas Health and Human Services Commission announced on December 18th that it is making $37.5 million in federal money available to eligible rural health care networks and cooperatives under its Rural Texas Strong program. The release says the grants will pay for AI tools for clinical documentation, billing, coding, prior authorization and care coordination, alongside telehealth. The money comes from the CMS Rural Health Transformation Program.",
+      "who_decided": "Texas Health and Human Services Commission",
+      "when": "2026-12-18",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "is making $37.5 million in federal funding available to eligible health care networks and cooperatives",
+      "url": "https://www.hhs.texas.gov/news/2026/12/hhsc-announces-37-5-million-federal-grants-help-rural-providers-adopt-ai-expand-telehealth",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A rural clinic in Texas could get federal money to put AI into its charting, billing and prior authorization work, and how that money is spent decides what tools a rural patient's visit runs through.",
+      "unverified": [
+        "WebFetch would only return short verbatim fragments, so the second supporting quote is partial: 'the grants will fund AI tools to help with clinical documentation'",
+        "No application deadline appears on the release. A search snippet from a secondary site gave January 11, 2027 and the release does not say so",
+        "The release names no award size, no count of awards and no named official quote",
+        "Nothing yet shows any AI tool bought or used under this program, so this is money on offer, not AI in use",
+        "May overlap the policy-and-money beat"
+      ]
+    },
+    {
+      "headline": "UT REAL Health AI opens a second pilot round of $5 million, with a rural health AI category and applications due January 10th.",
+      "what_happened": "A UT System Office of Health Affairs slide deck, filed in the system's December 2026 documents folder, says the UT REAL Health AI pilot program will invest an additional $5 million in a Round II after Round I. The deck lists an RFA release on November 20th, 2026, information sessions on December 1st and December 15th, applications due January 10th, 2027, awards on March 1st, 2027 and project start on April 1st, 2027. It adds a Rural Health AI category that requires at least one rural clinical site or community partner, and a benchmark and validation category that funds post-deployment monitoring of performance, safety and model drift.",
+      "who_decided": "The University of Texas System Office of Health Affairs (UT REAL Health AI)",
+      "when": "2026-11-20",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "To advance those objectives, the UT REAL Health AI Pilot Award Program initially invested $3.5 million (Round I) and now will invest an additional $5 million (Round II) in pilot awards",
+      "url": "https://www.utsystem.edu/sites/default/files/media/document/2026-12/utrealhealthaipilotprogramroundiiinfo.pdf",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The UT hospitals that treat patients in Houston, Dallas, Galveston, San Antonio, Tyler and the Rio Grande Valley will choose their next AI pilots from this round, and for the first time the call pays for checking whether deployed tools keep working.",
+      "unverified": [
+        "The PDF is a slide deck. WebFetch could not extract text, so the quote was read from the rendered page images of pages 1 to 10. Pages 11 to 14 were not read",
+        "The same deck says Round I 'initially invested $3.5 million' on one slide and reproduces a release saying 'more than $3.6 million' on the next. The deck does not reconcile the two figures",
+        "Carousel no. 43 on October 5th covered the Round I awards. That is outside the 30 day window, but it is the same program",
+        "The RFA release date is from the deck's own timeline. No separate dated UT System announcement of Round II was fetched",
+        "This is a funding call, not AI in use, and may overlap the policy-and-money beat"
+      ]
+    },
+    {
+      "headline": "Texas State sets up a Dell AI lab at its Round Rock campus where students do AI-run mock interviews.",
+      "what_happened": "Texas State University said on December 22nd that it is setting up a Dell AI Innovation Lab in the Avery Building at its Round Rock Campus. The university says students can do mock interviews, get real-time guidance and take structured assessments with AI-enabled tools.",
+      "who_decided": "Texas State University, with Dell Technologies",
+      "when": "2026-12-22",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": false},
+      "quote": "students can complete mock interviews, receive real-time guidance and participate in structured assessments",
+      "url": "https://news.txst.edu/university-statements/2026/txst-expands-ai-enabled-career-readiness-with-dell-technologies.html",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Texas State student looking for a job may soon rehearse the interview with software before facing a person, and the university has published no measure of whether that helps.",
+      "unverified": [
+        "The release gives no count of students, no opening date, no cost and no outcome data",
+        "The release names no AI vendor or model beyond Dell hardware",
+        "source_type is set to primary_corporate because it is the institution's own release. A public university is not a regulator, and this is not a government decision",
+        "Quotes were returned by WebFetch's summariser. The two quoted spans are short and were not checked character by character against raw HTML"
+      ]
+    },
+    {
+      "headline": "Bryan ISD trustees adopt the state AI code of ethics, required disclosure of employee AI use and an AI risk officer.",
+      "what_happened": "Community Impact reports that the Bryan ISD board voted on December 7th to approve state-guided workflow standards, an AI code of ethics and a designated risk officer. The report ties the code to the Texas Department of Information Resources' Artificial Intelligence Code of Ethics and says all AI use by employees must be disclosed and reviewed.",
+      "who_decided": "Bryan ISD Board of Trustees",
+      "when": "2026-12-07",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "voted Dec. 7 to approve state-guided workflow standards, an AI code of ethics and a designated risk officer.",
+      "url": "https://communityimpact.com/bryan-college-station/education/bryan-isd-adopts-state-ai-code-of-ethics-risk-officer/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "In Bryan schools a teacher or staff member who uses an AI tool now has to disclose it and have it reviewed, and one named officer answers for compliance.",
+      "unverified": [
+        "The district's own agenda, minutes or adopted policy text was not found or fetched",
+        "The vote count is reported as unanimous in a search summary only. The fetched article text did not give a count",
+        "Whether the DIR code legally binds school districts was not confirmed on dir.texas.gov. A search summary of DIR's resources page says local governments must adopt it, and that page was not fetched",
+        "Little Cypress-Mauriceville CISD's local AI policy is already on the docket (tx-2026-0306), so this may be one of a run of districts adopting the same state template"
+      ]
+    },
+    {
+      "headline": "Austin ISD adopts its first local AI policy and gives itself 18 months to write the detailed rules.",
+      "what_happened": "The Austin Chronicle reports that all eight trustees present voted on November 12th to adopt AISD's first local policy on artificial intelligence. The policy gives the district an 18 month timeline to set more detailed rules for students, teachers and staff, and it makes the superintendent responsible for approving AI programs. Students at the Ann Richards School are already taking notes with Google's Gemini Notebook, and a science teacher there warned that AI can give students a false sense of understanding.",
+      "who_decided": "Austin ISD Board of Trustees",
+      "when": "2026-11-12",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": false},
+      "quote": "The superintendent is tasked with approving AI programs.",
+      "url": "https://www.austinchronicle.com/news/aisd-writes-ai-policy-into-the-books/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Austin students are already using an AI note tool in class while the rules that will govern it are up to 18 months away.",
+      "unverified": [
+        "The vote is 43 days old, which makes it the stalest finding here",
+        "The district's own board minutes and policy text were not fetched",
+        "The article carries both a November 18 and a November 19, 2026 date",
+        "The counter quote 'a false sense of understanding' is attributed to science teacher Amy Whiteaker in the article and was returned as a fragment by the summariser"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas hospital AI deployment December 2026",
+    "MD Anderson artificial intelligence announces December 2026",
+    "Texas school district AI classroom December 2026",
+    "Parkland PCCI large language model radiology follow-up incidental findings scheduling",
+    "Houston Methodist OR Baylor Scott & White OR UT Southwestern AI clinicians rollout December 2026",
+    "\"December 2026\" Texas medical center AI patients study clinicians",
+    "Texas university students AI tutor rollout fall 2026 results announced December",
+    "utsouthwestern.edu newsroom artificial intelligence 2026 December",
+    "Texas Children's Hospital OR UTHealth Houston OR Baylor College of Medicine AI tool patients news December 2026",
+    "Texas school district board approves AI tool students December 2026",
+    "Houston Methodist newsroom AI December 2026",
+    "\"Houston Methodist\" 7% surgical volume AI",
+    "Texas hospital AI patients launches new tool Dallas OR San Antonio OR Austin December 2026",
+    "Texas Education Agency artificial intelligence guidance OR STAAR AI scoring December 2026",
+    "Baylor Scott & White OR Memorial Hermann OR CHRISTUS Health OR Parkland AI announces December 2026",
+    "UT Austin OR Texas State OR UNT OR Texas Tech students AI rollout announcement December 2026",
+    "UT Health San Antonio OR University Health OR Cook Children's OR Children's Health Dallas AI December 2026",
+    "Texas ambient AI scribe health system expands clinicians 2026 December",
+    "Abridge University of Texas System enterprise agreement UT REAL Health AI",
+    "utmb.edu news 2026/12 AI",
+    "uth.edu news December 2026 artificial intelligence patients",
+    "ISD artificial intelligence trustees vote OR pilot students December 2026 Texas",
+    "Houston ISD OR Dallas ISD OR Fort Worth ISD OR Northside ISD AI teachers students news December 2026",
+    "Bryan ISD AI guidelines risk officer board December 2026",
+    "DIR Artificial Intelligence Code of Ethics school districts adopt local governments Texas deadline",
+    "fetched: UTSW newsroom 2026 index (no AI items in December), MD Anderson newsroom (no AI items in December), Texas Tribune WP API search 'artificial intelligence' (no clinic or classroom AI item in December)",
+    "refused: Houston Methodist Apella 7% surgical volume (August 2026, stale), Abridge UT System agreement (October 2026, outside window, Fierce 403), Parkland LLM follow-up via D CEO (403, and a 2024 launch), Texas Health Resources Oracle agentic AI (Becker's 403, back office only), Arlington ISD December 10th workshop (only an AI-written citizenportal summary)"
+  ]
+}
