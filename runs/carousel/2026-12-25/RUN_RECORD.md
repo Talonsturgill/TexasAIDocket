@@ -62,3 +62,7 @@
 
 ## Found in Phase 16
 - The article's `{{money:...}}` tokens dropped the source's "million" and "billion", so the built page read "$37.5 to rural health networks". Fixed in the article text before the merge. `article_check` passed the wrong page.
+- The same defect was live on seven earlier articles (September 29th to December 5th), for example "$176.7 task order". Nine figures are corrected, and the site build now fails on a money token that drops the word. The script change and the article edits are on this branch.
+
+## Weekly growth
+- Followers and reach are in `growth.json`. The one change shipped is the article figure fix.
