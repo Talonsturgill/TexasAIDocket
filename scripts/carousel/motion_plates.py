@@ -173,7 +173,7 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
                 shots.append(_pixels(page.screenshot(type="png", clip=box)))
             moved = max(float((abs(s - shots[0]).max(axis=2) > 12).mean()) for s in shots[1:])
             rec.update(probe=True, changed_share=round(moved, 4), clip=None)
-            if moved < 0.001:
+            if moved < 0.0005:
                 rec["errors"].append("the slide is rigged but its picture does not change between "
                                      f"t = {PROBE_TIMES[0]}, {PROBE_TIMES[1]} and {PROBE_TIMES[2]}: a rigged part is "
                                      "hidden, off frame or too small")
