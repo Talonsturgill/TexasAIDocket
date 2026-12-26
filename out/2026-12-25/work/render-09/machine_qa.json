@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "worst-point contrast 4.5 on 'Applications close February 2nd, 2027' (box mean 5.1) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.5 on 'They opened December 17th on the HHSC Gr' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.3151,
+        0.7605,
+        0.8511
+      ],
+      "band_ratio": 1.3059
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
+}

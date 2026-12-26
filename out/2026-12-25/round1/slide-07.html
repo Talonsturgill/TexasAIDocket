@@ -1,0 +1,347 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-25, frame 7 of 9, THE CONDITIONS (c18 c16 c17 c21). LOOK V2 win.
+     A pressed steel record plate 0.6 by 0.45 m lies on a scarred mesquite bench, shot with a long lens at a raking three
+     quarter (never from straight above). Three long grooves cut 6 mm deep run across it, empty and catching shadow, each
+     under a raised blank heading tab; two riveted galvanized strips below; four domed corner rivets; brushed grain and a
+     heat blued edge. A dial indicator reaches in from the right and rests its contact point in the first empty groove,
+     its needle at rest. The headline sits centred in the soft far bench above the plate. No accent: nothing is measured. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.stamp { background:none; box-shadow:none; padding:0; font-size:24px; font-weight:700; letter-spacing:0.05em; color:#1a2156; text-shadow:0 1px 0 rgba(255,250,235,0.55); transform:translate(-50%,-50%); }
+  .lab.strip { font-size:24px; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:150px; width:900px; text-align:center">Every funded site will measure outcomes</h1>
+<p class="dek" id="dek" data-follow="22" style="left:150px; width:780px; text-align:center">Software and hardware must fully comply with CMS Health Tech Ecosystem criteria. CMS Early Adopters get priority.</p>
+<div class="lab stamp" id="lab-q">Clinical quality</div>
+<div class="lab stamp" id="lab-p">Patient experience</div>
+<div class="lab stamp" id="lab-c">Cost reduction</div>
+<div class="lab stamp strip" id="lab-s">Compliant software only</div>
+<div class="lab stamp strip" id="lab-r">A plan for rural provider independence</div>
+<script>window.FIG = {"outcome_measures": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-25-clinicdoor-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 15;
+const ELEV = 36 * Math.PI / 180, YAW = 5 * Math.PI / 180, DIST = 3.05;
+const CAM = [DIST * Math.cos(ELEV) * Math.sin(YAW), DIST * Math.sin(ELEV), DIST * Math.cos(ELEV) * Math.cos(YAW)];
+const PW = 0.6, PD = 0.45;            /* the plate, metres */
+const BASE_T = 0.004, TOP_T = 0.006;  /* the groove floor slab and the cut layer: grooves 6 mm deep */
+const TAB_H = 0.002;                  /* the stamped heading tabs stand 2 mm proud */
+const TX0 = -0.262, TAB_W = 0.2, TAB_D = 0.05, GX0 = -0.04, GX1 = 0.258, GW = 0.03;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG);
+  if (keys.length !== 1 || keys[0] !== 'outcome_measures') throw new Error('frame 7 carries exactly outcome_measures');
+  const N = FIG.outcome_measures;
+  const heads = ['lab-q', 'lab-p', 'lab-c'];
+  if (N !== heads.length) throw new Error('FIG.outcome_measures is ' + N + ' but the plate has ' + heads.length + ' headings');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The conditions", counter: "07 / 09", src: "c18 c16 c17 c21", fit: { min: 74, max: 98, maxLines: 2 } });
+  CH.follow();
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 40, fog: 0 });
+  const LOOK = CH.aim(THREE, R, TXT, CAM, [0, 0, 0.0], 540, 890, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.studio(R, Object.assign(CH.studioOpts(), { y: -0.004, wall: 0xf4dcae, top: 0xfbeccc, floor: 0xe9c48e }));
+  R.scene.traverse((m) => { if (m.isMesh) m.castShadow = false; });
+  CH.KEY_SCALE = 1.0;
+  TXT.deckRig(R, CH.rigSpec(W, 1.5, 4096), CH.rigOpts([0, 0, 0], { distance: 6, shadowFar: 14, normalBias: 0.0008 }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.normalBias = 0.0006; l.shadow.radius = 3; } });
+
+  /* THE BENCH'S OWN ROOM, for the steel to mirror: a warm cream ceiling and back wall, one big butter softbox high on the
+   * key's side, the red wood below, and a thin teal strip far behind (the tone's fill), so brushed steel reads as warm
+   * silver with violet in its shadows rather than as tinted glass */
+  { const env = new THREE.Scene();
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(20, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+      uniforms: { a: { value: new THREE.Color(0xf1eee9) }, b: { value: new THREE.Color(0xc9c0b8) }, c: { value: new THREE.Color(0x7a3422) } },
+      vertexShader: 'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 a; uniform vec3 b; uniform vec3 c; varying vec3 v; void main(){ float y = v.y; vec3 col = y > 0.0 ? mix(b, a, smoothstep(0.0, 0.7, y)) : mix(b, c, smoothstep(0.0, 0.25, -y)); gl_FragColor = vec4(col, 1.0); }' }));
+    env.add(dome);
+    const panel = (w, h, color, i, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })); m.material.color.multiplyScalar(i); m.position.set(p[0], p[1], p[2]); m.lookAt(0, 0, 0); env.add(m); };
+    panel(9, 6, 0xfff6e8, 2.6, [-8, 9, 6]);
+    panel(10, 3, 0xfff1dc, 1.4, [0, 8, -12]);
+    panel(12, 0.8, 0x8fd8d0, 1.3, [0, 2.4, -15]);
+    panel(8, 6, 0xc8bcf0, 1.0, [12, 4, 2]); panel(14, 5, 0xb9b2e0, 0.7, [0, 3, -14]);
+    const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.035).texture; pm.dispose();
+    if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 1.0; }
+
+  const noTex = (t) => { t.colorSpace = THREE.NoColorSpace; return t; };
+  const flat = (m) => { m.userData.txSurface = false; return m; };
+
+  /* THE BENCH: mesquite planks, red brown with dark streaks, checks and a worn finish, running left to right */
+  const BW = 6, BD = 6, PLANK = 0.15;
+  const benchPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 91 : 92), rows = Math.round(BD / PLANK), ph = h / rows;
+    for (let i = 0; i < rows; i++) {
+      const y = i * ph, base = [126 + r() * 30, 56 + r() * 18, 40 + r() * 14];
+      g.fillStyle = bump ? '#909090' : `rgb(${base[0] | 0},${base[1] | 0},${base[2] | 0})`; g.fillRect(0, y, w, ph);
+      for (let k = 0; k < 220; k++) {   /* grain */
+        const yy = y + r() * ph, x0 = r() * w, l = 80 + r() * 600, a = 0.05 + r() * 0.16, dark = r() < 0.6;
+        g.strokeStyle = bump ? (dark ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`) : (dark ? `rgba(60,22,10,${a * 1.4})` : `rgba(214,130,80,${a})`);
+        g.lineWidth = 0.6 + r() * 2.2; g.beginPath(); g.moveTo(x0, yy);
+        g.bezierCurveTo(x0 + l * 0.3, yy + (r() - 0.5) * 8, x0 + l * 0.7, yy + (r() - 0.5) * 8, x0 + l, yy + (r() - 0.5) * 6); g.stroke();
+      }
+      for (let k = 0; k < 2; k++) {   /* a dark heartwood streak */
+        const yy = y + ph * (0.2 + r() * 0.6), x0 = r() * w, l = 300 + r() * 700;
+        g.strokeStyle = bump ? 'rgba(0,0,0,0.12)' : 'rgba(70,24,12,0.35)'; g.lineWidth = 4 + r() * 10; g.filter = 'blur(3px)';
+        g.beginPath(); g.moveTo(x0, yy); g.quadraticCurveTo(x0 + l / 2, yy + (r() - 0.5) * 18, x0 + l, yy); g.stroke(); g.filter = 'none';
+      }
+      if (r() < 0.7) {   /* a knot */
+        const x = r() * w, yy = y + ph * (0.3 + r() * 0.4), rr = 6 + r() * 12;
+        for (let q = 4; q >= 0; q--) { g.strokeStyle = bump ? 'rgba(0,0,0,0.3)' : 'rgba(54,18,8,0.45)'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, yy, rr * (1 + q * 0.9), rr * (0.5 + q * 0.25), 0, 0, 7); g.stroke(); }
+        g.fillStyle = bump ? 'rgba(0,0,0,0.6)' : 'rgba(40,14,6,0.8)'; g.beginPath(); g.ellipse(x, yy, rr, rr * 0.55, 0, 0, 7); g.fill();
+      }
+      for (let k = 0; k < 3; k++) {   /* a check, a fine split along the grain */
+        const yy = y + r() * ph, x0 = r() * w, l = 30 + r() * 140;
+        g.strokeStyle = bump ? 'rgba(0,0,0,0.85)' : 'rgba(30,10,6,0.7)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x0, yy); g.lineTo(x0 + l, yy + (r() - 0.5) * 3); g.stroke();
+      }
+      g.fillStyle = bump ? 'rgba(0,0,0,0.95)' : 'rgba(34,12,8,0.85)'; g.fillRect(0, y, w, 3);   /* the joint */
+      g.fillStyle = bump ? 'rgba(255,255,255,0.25)' : 'rgba(255,190,140,0.10)'; g.fillRect(0, y + 3, w, 2);
+    }
+    for (let k = 0; k < 90; k++) {   /* old tool marks and dents */
+      const x = r() * w, y = r() * h, l = 6 + r() * 40, a = r() * Math.PI;
+      g.strokeStyle = bump ? 'rgba(0,0,0,0.4)' : 'rgba(60,24,12,0.25)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+  };
+  const bCol = CH.canvasTex(THREE, 2048, 2048, benchPaint(false), [2, 2]);
+  const bBump = noTex(CH.canvasTex(THREE, 2048, 2048, benchPaint(true), [2, 2]));
+  const benchMat = flat(new THREE.MeshStandardMaterial({ name: 'mesquite-wood', map: bCol, bumpMap: bBump, bumpScale: 0.0006, roughness: 0.62, metalness: 0 }));
+  const bench = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), benchMat);
+  bench.rotation.x = -Math.PI / 2; bench.receiveShadow = true; bench.userData.txBevel = false; bench.name = 'bench'; R.scene.add(bench);
+
+  /* THE STEEL: brushed left to right, a satin top, the edge heat blued through straw to violet and navy */
+  const BLUE_BAND = 0.016;
+  const steelPaint = (kind) => (g, w, h) => {
+    const r = CH.rng(kind === 'col' ? 301 : 302), sx = w / PW, sy = h / PD;
+    if (kind === 'col') { g.fillStyle = '#cfcdcb'; g.fillRect(0, 0, w, h); }
+    else { g.fillStyle = '#6a6a6a'; g.fillRect(0, 0, w, h); }
+    for (let i = 0; i < 26000; i++) {   /* the brushing */
+      const y = r() * h, x0 = r() * w - 100, l = 120 + r() * 900, a = 0.04 + r() * 0.12, lt = r() < 0.5;
+      g.strokeStyle = kind === 'col' ? (lt ? `rgba(255,250,238,${a})` : `rgba(96,84,92,${a})`) : (lt ? `rgba(160,160,160,${a * 1.4})` : `rgba(20,20,20,${a * 1.4})`);
+      g.lineWidth = 0.6 + r() * 1.1; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + l, y + (r() - 0.5) * 1.5); g.stroke();
+    }
+    for (let i = 0; i < 26; i++) {   /* handling smudges and a faint mill scale bloom */
+      const x = r() * w, y = r() * h, rr = 40 + r() * 140, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+      gr.addColorStop(0, kind === 'col' ? 'rgba(150,140,170,0.10)' : 'rgba(255,255,255,0.12)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+    }
+    if (kind === 'col') {   /* the temper colours, out from the steel: straw, bronze, violet, navy at the very edge */
+      const band = BLUE_BAND * sx, stops = [[0, 'rgba(36,46,128,0.95)'], [0.25, 'rgba(64,54,150,0.9)'], [0.5, 'rgba(126,72,150,0.75)'], [0.72, 'rgba(184,128,70,0.55)'], [0.88, 'rgba(214,180,110,0.3)'], [1, 'rgba(214,190,130,0)']];
+      const side = (x0, y0, x1, y1, rx, ry, rw, rh) => { const gr = g.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(rx, ry, rw, rh); };
+      g.save(); g.globalCompositeOperation = 'multiply';
+      side(0, 0, band, 0, 0, 0, band, h); side(w, 0, w - band, 0, w - band, 0, band, h);
+      side(0, 0, 0, band, 0, 0, w, band); side(0, h, 0, h - band, 0, h - band, w, band);
+      g.restore();
+      g.save(); g.globalCompositeOperation = 'overlay';
+      [[0, 0, band, 0, 0, 0, band, h], [w, 0, w - band, 0, w - band, 0, band, h], [0, 0, 0, band, 0, 0, w, band], [0, h, 0, h - band, 0, h - band, w, band]].forEach((a) => {
+        const gr = g.createLinearGradient(a[0], a[1], a[2], a[3]); gr.addColorStop(0, 'rgba(70,110,255,0.5)'); gr.addColorStop(0.5, 'rgba(160,90,220,0.3)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(a[4], a[5], a[6], a[7]);
+      });
+      g.restore();
+    }
+  };
+  const steelTex = (kind) => { const t = CH.canvasTex(THREE, 2048, 1536, steelPaint(kind)); if (kind !== 'col') noTex(t); t.repeat.set(1 / PW, 1 / PD); t.offset.set(0.5, 0.5); return t; };
+  const sCol = steelTex('col'), sRough = steelTex('rough');
+  const topMat = flat(new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-plate', color: 0xffffff, map: sCol, roughnessMap: sRough, roughness: 0.62, metalness: 0.92, anisotropy: 0.8, anisotropyRotation: 0, clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 1.1 }));
+  /* the cut walls and floors: machined, rougher, a shade darker, with chatter marks across the cut */
+  const cutPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 41 : 42);
+    g.fillStyle = bump ? '#808080' : '#9c9ca4'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 3 + r() * 3) { g.strokeStyle = bump ? `rgba(${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},0.35)` : `rgba(${r() < 0.5 ? 60 : 210},${r() < 0.5 ? 64 : 210},${r() < 0.5 ? 90 : 220},0.12)`; g.lineWidth = 1 + r() * 1.5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + (r() - 0.5) * 4, h); g.stroke(); }
+  };
+  const cCol = CH.canvasTex(THREE, 512, 512, cutPaint(false), [30, 4]), cBump = noTex(CH.canvasTex(THREE, 512, 512, cutPaint(true), [30, 4]));
+  const cutMat = flat(new THREE.MeshPhysicalMaterial({ name: 'machined-steel', color: 0xd4d2d8, map: cCol, bumpMap: cBump, bumpScale: 0.0004, roughness: 0.48, metalness: 0.9 }));
+  const edgeMat = flat(new THREE.MeshPhysicalMaterial({ name: 'blued-steel-edge', color: 0x46407a, roughness: 0.42, metalness: 0.8, clearcoat: 0.3 }));
+
+  const plate = new THREE.Group(); plate.name = 'record-plate'; R.scene.add(plate);
+  const rr = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+  const slot = (x0, x1, zc, w) => { const p = new THREE.Path(), r = w / 2, y = -zc;   /* shape y is world -z */
+    p.moveTo(x0 + r, y - r); p.lineTo(x1 - r, y - r); p.absarc(x1 - r, y, r, -Math.PI / 2, Math.PI / 2, false); p.lineTo(x0 + r, y + r); p.absarc(x0 + r, y, r, Math.PI / 2, Math.PI * 1.5, false); return p; };
+
+  /* the rows: a heading tab, then its groove; the count is FIG.outcome_measures */
+  const ROW0 = -0.148, PITCH = 0.08;
+  const rows = []; for (let i = 0; i < N; i++) rows.push(ROW0 + i * PITCH);
+  /* the floor slab: the groove floors, its sides blued */
+  const baseGeo = new THREE.ExtrudeGeometry(rr(PW, PD, 0.016), { depth: BASE_T, bevelEnabled: true, bevelThickness: 0.0008, bevelSize: 0.0008, bevelSegments: 2, curveSegments: 10 });
+  baseGeo.rotateX(-Math.PI / 2); baseGeo.translate(0, 0.0008, 0);
+  const base = new THREE.Mesh(baseGeo, [cutMat, edgeMat]); base.castShadow = true; base.receiveShadow = true; base.userData.txBevel = false; plate.add(base);
+  /* the cut layer, its grooves let through to the floor */
+  const topShape = rr(PW - 0.002, PD - 0.002, 0.015);
+  rows.forEach((z) => topShape.holes.push(slot(GX0, GX1, z, GW)));
+  const topGeo = new THREE.ExtrudeGeometry(topShape, { depth: TOP_T - 0.0012, bevelEnabled: true, bevelThickness: 0.0006, bevelSize: 0.0006, bevelSegments: 2, curveSegments: 16 });
+  topGeo.rotateX(-Math.PI / 2); topGeo.translate(0, BASE_T + 0.0014, 0);
+  const top = new THREE.Mesh(topGeo, [topMat, cutMat]); top.castShadow = true; top.receiveShadow = true; top.userData.txBevel = false; top.name = 'cut-layer'; plate.add(top);
+  const SURF = BASE_T + 0.0014 + TOP_T - 0.0012 + 0.0006;   /* the plate's top face */
+  /* the sides of the cut layer read blued too: a thin blued band wrapped round the outline */
+  { const ring = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(PW + 0.0004, PD + 0.0004, 0.0152), { depth: TOP_T - 0.001, bevelEnabled: false, curveSegments: 16 }), [new THREE.MeshBasicMaterial({ visible: false }), edgeMat]);
+    ring.geometry.rotateX(-Math.PI / 2); ring.position.y = BASE_T + 0.0012; ring.userData.txBevel = false; ring.castShadow = false; plate.add(ring); }
+
+  /* the stamped heading tabs: pressed up 2 mm, a soft shoulder, a blank face the DOM heading sits on */
+  const tabMat = flat(new THREE.MeshPhysicalMaterial({ name: 'pressed-steel-tab', color: 0xffffff, map: sCol, roughnessMap: sRough, roughness: 0.5, metalness: 0.92, anisotropy: 0.8, clearcoat: 0.35, clearcoatRoughness: 0.25 }));
+  const tabSide = flat(new THREE.MeshPhysicalMaterial({ name: 'pressed-steel-shoulder', color: 0xcfcdcb, roughness: 0.4, metalness: 0.92 }));
+  const tabs = rows.map((z, i) => {
+    const g = new THREE.ExtrudeGeometry(rr(TAB_W, TAB_D, 0.008), { depth: TAB_H * 0.3, bevelEnabled: true, bevelThickness: TAB_H * 0.7, bevelSize: 0.006, bevelOffset: -0.006, bevelSegments: 6, curveSegments: 12 });
+    g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, [tabMat, tabSide]);
+    m.position.set(TX0 + TAB_W / 2, SURF, z); m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; m.name = 'tab-' + i; plate.add(m); return m;
+  });
+
+  /* rivets: domed heads with a pressed ring where they set */
+  const rivetMat = flat(new THREE.MeshPhysicalMaterial({ name: 'rivet-steel', color: 0xd8d6d2, roughness: 0.28, metalness: 1, clearcoat: 0.3 }));
+  const rivet = (parent, x, y, z, r) => {
+    const h = TXT.lathe([[0, 0], [r * 1.12, 0], [r * 1.1, r * 0.08], [r * 0.98, r * 0.25], [r * 0.82, r * 0.45], [r * 0.55, r * 0.6], [r * 0.25, r * 0.66], [0, r * 0.67]], rivetMat, { segments: 36 });
+    h.position.set(x, y, z); h.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; } }); parent.add(h); return h;
+  };
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => rivet(plate, sx * (PW / 2 - 0.026), SURF, sz * (PD / 2 - 0.026), 0.009));
+
+  /* the two riveted strips below the grooves: galvanized straps 3 mm thick, spangled, a rivet at each end and between */
+  const galvPaint = (g, w, h) => {
+    const r = CH.rng(77); g.fillStyle = '#9aa6b8'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h, s = 10 + r() * 34, n = 5 + (r() * 4 | 0); g.fillStyle = `rgba(${r() < 0.5 ? '230,236,244' : '120,130,150'},${0.1 + r() * 0.2})`; g.beginPath(); for (let k = 0; k < n; k++) { const a = k / n * 6.283 + r() * 0.4, rr2 = s * (0.6 + r() * 0.5); g.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); } g.closePath(); g.fill(); }
+  };
+  const gCol = CH.canvasTex(THREE, 1024, 256, galvPaint, [1, 1]);
+  const galvMat = flat(new THREE.MeshPhysicalMaterial({ name: 'galv-steel-strip', color: 0xffffff, map: gCol, roughness: 0.5, metalness: 0.7, clearcoat: 0.15 }));
+  const STRIP_W = 0.44, STRIP_D = 0.05, STRIP_T = 0.005;
+  const strips = [0.094, 0.158].map((z, i) => {
+    const s = new THREE.Group(); s.name = 'strip-' + i; s.position.set(0, SURF, z); plate.add(s);
+    const m = TXT.roundedBox(STRIP_W, STRIP_T, STRIP_D, 0.0018, galvMat); m.position.y = STRIP_T / 2; m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; s.add(m);
+    [-0.5, 0.5].forEach((f) => rivet(s, f * (STRIP_W - 0.03), STRIP_T, 0, 0.0055));
+    return s;
+  });
+
+  /* contact: the plate's own soft navy shadow on the wood, under the key's cast */
+  const softTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(16px)'; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(34, 34, w - 68, h - 68, 26); g.fill(); });
+  const soft = (parent, w, d, x, y, z, a) => { const m = flat(new THREE.MeshBasicMaterial({ name: 'contact-shade', map: softTex, color: 0x1c1650, transparent: true, opacity: a, depthWrite: false }));
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); q.rotation.x = -Math.PI / 2; q.position.set(x, y, z); q.userData.txBevel = false; q.castShadow = false; q.renderOrder = 1; parent.add(q); return q; };
+  soft(R.scene, PW * 1.06, PD * 1.08, 0.004, 0.0004, 0.004, 0.55);
+
+  /* THE DIAL INDICATOR: on a magnetic base off the plate's right edge, its arm reaching in, the contact point resting in
+   * the first empty groove, the needle at rest on zero */
+  const navyPaint = flat(new THREE.MeshPhysicalMaterial({ name: 'enamel-paint-base', color: 0x2d3f8f, roughness: 0.36, metalness: 0.2, clearcoat: 0.7, clearcoatRoughness: 0.2 }));
+  const chrome = flat(new THREE.MeshPhysicalMaterial({ name: 'chrome-rod', color: 0xe8eaf0, roughness: 0.12, metalness: 1 }));
+  const blackMat = flat(new THREE.MeshStandardMaterial({ name: 'black-plastic-knob', color: 0x22223a, roughness: 0.5 }));
+  const ind = new THREE.Group(); ind.name = 'dial-indicator'; R.scene.add(ind);
+  const PX = 0.43, PZ = -0.22;
+  { const b = TXT.roundedBox(0.062, 0.055, 0.05, 0.005, navyPaint); b.position.set(PX, 0.0275, PZ); ind.add(b);
+    const sw = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.016, 24), blackMat); sw.rotation.z = Math.PI / 2; sw.position.set(PX - 0.035, 0.03, PZ); ind.add(sw);
+    const lev = TXT.roundedBox(0.004, 0.026, 0.008, 0.0015, blackMat); lev.position.set(PX - 0.045, 0.04, PZ); ind.add(lev);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.2, 24), chrome); post.position.set(PX, 0.155, PZ); ind.add(post); }
+  const G0 = rows[0], CX = 0.215;   /* the contact point's place in groove one */
+  const DIAL_R = 0.033, DIAL_Y = SURF - TOP_T + 0.032 + DIAL_R + 0.012;
+  const DIAL = [CX, DIAL_Y, G0 - 0.012];
+  { const ARM_Y = DIAL_Y + DIAL_R + 0.02;
+    const k1 = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.022, 24), chrome); k1.position.set(PX, ARM_Y, PZ); ind.add(k1);
+    ind.add(TXT.tube([[PX, ARM_Y, PZ], [CX + 0.03, ARM_Y, G0 - 0.01], [CX, ARM_Y, G0 - 0.012]], 0.0045, chrome));
+    const k2 = new THREE.Mesh(new THREE.SphereGeometry(0.008, 20, 14), chrome); k2.position.set(CX, ARM_Y, G0 - 0.012); ind.add(k2);
+    ind.add(TXT.tube([[CX, ARM_Y, G0 - 0.012], [CX, DIAL_Y + DIAL_R, G0 - 0.012]], 0.004, chrome)); }
+  /* the dial body: a chrome bezel, a cream face with sixty ticks and no figures, a crystal, a red needle */
+  const dial = new THREE.Group(); dial.position.set(DIAL[0], DIAL[1], DIAL[2]); dial.rotation.set(-0.32, 0.17, 0, 'YXZ'); ind.add(dial);
+  { const body = TXT.lathe([[0, -0.012], [DIAL_R, -0.012], [DIAL_R + 0.002, -0.008], [DIAL_R + 0.002, 0.006], [DIAL_R - 0.001, 0.009], [0, 0.009]], chrome, { segments: 64 });
+    body.rotation.x = Math.PI / 2; body.rotation.y = 0; dial.add(body);
+    const face = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+      g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h); const c = w / 2;
+      for (let i = 0; i < 100; i++) { const a = i / 100 * Math.PI * 2, l = i % 10 === 0 ? 46 : i % 5 === 0 ? 32 : 20; g.strokeStyle = '#1d2140'; g.lineWidth = i % 10 === 0 ? 5 : 2.5;
+        g.beginPath(); g.moveTo(c + Math.sin(a) * (c - 12), c - Math.cos(a) * (c - 12)); g.lineTo(c + Math.sin(a) * (c - 12 - l), c - Math.cos(a) * (c - 12 - l)); g.stroke(); }
+      g.strokeStyle = '#1d2140'; g.lineWidth = 3; g.beginPath(); g.arc(c, c, c - 12, 0, 7); g.stroke();
+      g.beginPath(); g.arc(c, c, 60, 0, 7); g.stroke();
+      g.fillStyle = 'rgba(29,33,64,0.2)'; g.beginPath(); g.arc(c, c, 18, 0, 7); g.fill();
+    });
+    const fm = flat(new THREE.MeshStandardMaterial({ name: 'dial-face-paint', map: face, roughness: 0.5 }));
+    const f = new THREE.Mesh(new THREE.CircleGeometry(DIAL_R - 0.002, 64), fm); f.position.z = 0.0094; f.userData.txBevel = false; dial.add(f);
+    const cr = flat(new THREE.MeshPhysicalMaterial({ name: 'dial-crystal-glass', color: 0xffffff, roughness: 0.03, transmission: 0.9, thickness: 0.002, ior: 1.5, clearcoat: 1 }));
+    const crystal = new THREE.Mesh(new THREE.SphereGeometry(0.06, 48, 16, 0, Math.PI * 2, 0, 0.47), cr); crystal.rotation.x = Math.PI / 2; crystal.position.z = 0.0062 - 0.06 * Math.cos(0.47) + 0.001; crystal.castShadow = false; crystal.userData.txBevel = false; crystal.visible = false;
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 0.002, 20), chrome); cap.rotation.x = Math.PI / 2; cap.position.z = 0.0108; dial.add(cap);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 0.02, 20), chrome); stem.position.set(0, -DIAL_R - 0.01, 0); dial.add(stem);
+    const lug = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.008, 20), chrome); lug.position.set(0, DIAL_R + 0.003, -0.004); dial.add(lug); }
+  const needlePivot = new THREE.Group(); needlePivot.position.z = 0.0099; needlePivot.name = 'dial-needle'; dial.add(needlePivot);
+  { const nm = flat(new THREE.MeshStandardMaterial({ name: 'needle-paint', color: 0xc8322e, roughness: 0.4 }));
+    const nd = new THREE.Mesh(new THREE.BoxGeometry(0.0013, DIAL_R * 0.95, 0.0006), nm); nd.position.y = DIAL_R * 0.95 / 2 - 0.004; nd.userData.txBevel = false; needlePivot.add(nd); }
+  /* the plunger: a fine spindle down into the groove, a ruby ball at its tip resting on the empty floor */
+  const FLOOR = BASE_T + 0.0008;
+  ind.updateMatrixWorld(true);
+  const SB = dial.localToWorld(new THREE.Vector3(0, -DIAL_R - 0.02, 0));   /* the stem's foot, after the dial's tilt */
+  const plungerTop = SB.y;
+  const plunger = new THREE.Group(); plunger.name = 'plunger'; ind.add(plunger);
+  { const len = plungerTop - (FLOOR + 0.0025);
+    const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, len, 16), chrome); sp.position.set(SB.x, FLOOR + 0.0025 + len / 2, SB.z); plunger.add(sp);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.0025, 20, 14), flat(new THREE.MeshPhysicalMaterial({ name: 'ruby-contact', color: 0xb0203c, roughness: 0.1, transmission: 0.3, thickness: 0.002, clearcoat: 1 })));
+    ball.position.set(SB.x, FLOOR + 0.0025, SB.z); plunger.add(ball); }
+  if (Math.abs(SB.z - G0) > GW / 2 - 0.004 || SB.x > GX1 - 0.01 || SB.x < GX0) throw new Error('the contact point is not inside groove one');
+  ind.traverse((m) => { if (m.isMesh) { m.castShadow = !(m.material && m.material.transmission > 0.5); m.receiveShadow = true; } });
+  soft(R.scene, 0.09, 0.08, PX + 0.006, 0.0004, PZ + 0.006, 0.5);
+
+  /* THE KEY'S GLINT on the brushed steel, a soft streak that travels the plate in the film */
+  const glintTex = CH.canvasTex(THREE, 512, 128, (g, w, h) => { g.clearRect(0, 0, w, h); const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,248,220,0)'); gr.addColorStop(0.5, 'rgba(255,248,220,0.9)'); gr.addColorStop(1, 'rgba(255,248,220,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(0.5, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = v; g.fillRect(0, 0, w, h); });
+  const glintMat = flat(new THREE.MeshBasicMaterial({ name: 'steel-glint', map: glintTex, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  const glint = new THREE.Mesh(new THREE.PlaneGeometry(0.16, PD * 0.96), glintMat); glint.name = 'glint';
+  glint.rotation.set(-Math.PI / 2, 0, -0.35); glint.position.set(-0.12, SURF + 0.0003, 0); glint.userData.txBevel = false; glint.renderOrder = 3; plate.add(glint);
+
+  /* THE FILM: the needle hunts about zero as the contact point rides the empty floor, the plunger rises and settles,
+   * the key's glint travels the brushed steel */
+  TXT.act(R, needlePivot, 'swing', { name: 'needle-hunts', axis: 'z', amp: 0.5, period: 2.6 });
+  TXT.act(R, plunger, 'bob', { name: 'plunger-rides', axis: 'y', amp: 0.0012, period: 2.6 });
+  TXT.act(R, glint, 'fn', { name: 'glint-travels', fn: (t, o, rest) => { o.position.x = rest.position.x + 0.22 * Math.sin(Math.PI * 2 * t / 9.5); o.material.opacity = 0.18 * (0.6 + 0.4 * Math.cos(Math.PI * 2 * t / 3.2)); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* acceptance: the plate spans at least three quarters of the frame width */
+  const cn = [[-PW / 2, SURF, -PD / 2], [PW / 2, SURF, -PD / 2], [-PW / 2, SURF, PD / 2], [PW / 2, SURF, PD / 2]].map((p) => CH.project(THREE, R, p));
+  const xs = cn.map((q) => Math.max(0, Math.min(CH.W, q[0]))), ys = cn.map((q) => q[1]);
+  const span = (Math.max(...xs) - Math.min(...xs)) / CH.W;
+  if (span < 0.75) throw new Error('the plate spans ' + span.toFixed(2) + ' of the frame width, under 0.75');
+  const plateTop = Math.min(...ys);
+
+  /* the stamped headings, set as DOM type on their tabs; the strip markings on their strips */
+  heads.forEach((id, i) => CH.pin(THREE, R, id, [tabs[i].position.x, SURF + TAB_H, tabs[i].position.z]));
+  CH.pin(THREE, R, 'lab-s', [0, SURF + STRIP_T, strips[0].position.z]);
+  CH.pin(THREE, R, 'lab-r', [0, SURF + STRIP_T, strips[1].position.z]);
+  /* each marking turned to its surface's own slope on screen, so it runs along the strip or tab and never across an edge */
+  const slope = (z) => { const a = CH.project(THREE, R, [-0.2, SURF, z]), b = CH.project(THREE, R, [0.2, SURF, z]); return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; };
+  heads.forEach((id, i) => { document.getElementById(id).style.transform = 'translate(-50%,-50%) rotate(' + slope(rows[i]).toFixed(2) + 'deg)'; });
+  ['lab-s', 'lab-r'].forEach((id, i) => { document.getElementById(id).style.transform = 'translate(-50%,-50%) rotate(' + slope(strips[i].position.z).toFixed(2) + 'deg)'; });
+  const dek = document.getElementById('dek').getBoundingClientRect();
+  if (dek.bottom > plateTop - 20) throw new Error('the dek runs onto the plate: dek bottom ' + dek.bottom.toFixed(0) + ', plate top ' + plateTop.toFixed(0));
+
+  const sharp = document.createElement('canvas'); sharp.width = CH.W * 2; sharp.height = CH.H * 2; const sk = sharp.getContext('2d');
+  const FOCUS0 = (plateTop - 220) * 2, FOCUS1 = (plateTop - 20) * 2;
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    /* THE LENS: the far bench under the type falls soft, the plate and the near wood stay sharp */
+    cx.filter = 'blur(7px)'; cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2); cx.filter = 'none';
+    sk.setTransform(1, 0, 0, 1, 0, 0); sk.globalCompositeOperation = 'source-over'; sk.clearRect(0, 0, sharp.width, sharp.height);
+    sk.drawImage(gl, 0, 0, sharp.width, sharp.height);
+    const m = sk.createLinearGradient(0, FOCUS0, 0, FOCUS1); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)');
+    sk.globalCompositeOperation = 'destination-in'; sk.fillStyle = m; sk.fillRect(0, 0, sharp.width, sharp.height);
+    cx.drawImage(sharp, 0, 0);
+    cx.scale(2, 2);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.3, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 220 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

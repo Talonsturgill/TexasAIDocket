@@ -1,0 +1,21 @@
+{
+  "slides": [
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.4 on 'The money' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.813,
+        0.7353,
+        0.9485
+      ],
+      "band_ratio": 1.1325
+    }
+  ],
+  "fails": 0,
+  "warns": 2,
+  "verdict": "WARN"
+}
