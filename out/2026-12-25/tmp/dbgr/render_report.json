@@ -1,0 +1,38 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "scale": 2.0,
+    "px": [
+      2160,
+      2700
+    ]
+  },
+  "text_window": 320,
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "png": "slide-01.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [
+        "DBG 500,400 uv=0.533,0.469 img=1024x801 px=55/143/224/255 col=ffffff type=MeshStandardMaterial face=0 || 300,250 uv=0.518,0.484 img=1024x801 px=56/142/223/255 col=ffffff type=MeshStandardMaterial face=0 || 650,500 uv=0.545,0.458 img=1024x801 px=55/144/224/255 col=ffffff type=MeshStandardMaterial face=0",
+        "render exception: Page.evaluate: Error: DBG 500,400 uv=0.533,0.469 img=1024x801 px=55/143/224/255 col=ffffff type=MeshStandardMaterial face=0 || 300,250 uv=0.518,0.484 img=1024x801 px=56/142/223/255 col=ffffff type=MeshStandardMaterial face=0 || 650,500 uv=0.545,0.458 img=1024x801 px=55/144/224/255 col=ffffff type=MeshStandardMaterial face=0\n    at file:///home/user/TexasAIDocket/out/2026-12-25/tmp/dbgr/.artist-01-ef39xyox/.resolved/slide-01.html:327:11"
+      ],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 14901,
+      "ok": false,
+      "load_ms": 122
+    }
+  ]
+}

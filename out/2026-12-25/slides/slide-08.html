@@ -15,9 +15,9 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:905px; width:820px; text-align:left">Hospitals, clinics and EMS are named</h1>
 <p class="dek" id="dek" data-follow="20" style="left:82px; width:720px; text-align:left">Recipients must set up a way for providers using the tools to share best practices and troubleshoot challenges.</p>
-<div class="lab plain" id="lab-hosp" style="font-size:24px; background:rgba(12,40,78,0.86)">Rural hospital</div>
-<div class="lab plain" id="lab-clinic" style="font-size:24px; background:rgba(12,40,78,0.86)">Rural health clinic</div>
-<div class="lab plain" id="lab-ems" style="font-size:24px; background:rgba(12,40,78,0.86)">EMS provider</div>
+<div class="lab plain" id="lab-hosp" style="font-size:24px">Rural hospital</div>
+<div class="lab plain" id="lab-clinic" style="font-size:24px">Rural health clinic</div>
+<div class="lab plain" id="lab-ems" style="font-size:24px">EMS provider</div>
 <script>window.FIG = {"stakeholders": 3};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -249,7 +249,7 @@ window.renderReady = (async () => {
   };
   pillBelow('lab-clinic', clinic, 34);
   pill('lab-hosp', hosp, 26);
-  pill('lab-ems', emsBody, -8);
+  pill('lab-ems', emsBody, -46);
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);

@@ -104,3 +104,18 @@ work/render-09/slide-09.r2-rework.html.bak. Four renders (report counter 11 to 1
 - Door now spans about 30 percent of the frame height (was about 21). Self score 8.0.
 - Still weak: the leaf at 80 degrees reads slim and edge on; the stoop is a broad pale slab with flat cyan light shafts; canopy
   front band still a large smooth red face.
+
+## Hard gate repair (r3-slide-09.json 7.9: door opens shallow from a square camera; rural cue lost; mint spill into footer)
+Backup of the r3 slide: out/2026-12-25/tmp/slide-09.r3.html.bak. Three renders. Motion plate NOT run (order).
+- Camera moved to [-4.3, 1.45, 9.2] (about 25 degrees left of the door axis), key intensity x1.6 (was 1.4).
+- Render A: left camera with the leaf still on the LEFT jamb at 60 degrees read as a closed door (on the hinge side the
+  leaf projects straight over its own opening). Also a second mesquite for a siding shadow: read as a soft smear, cut.
+- Fix: leaf rehung on the RIGHT jamb (door.scale.x = -1, rotation.y = +OPEN, OPEN 1.92, about 110 degrees out). The open
+  doorway is now clear, the leaf stands foreshortened in front of the right sidelight with its push bar face turned to
+  the lens and lit by the low sun. Closer body, spindle and shoe moved to the push face; wedge heel and contact shadow
+  turned with WROT = atan2(nOut.z, -nOut.x); door strain act sign flipped. Notice moved to the left sidelight.
+- Spill fan gradient now fades out by 0.7 of its length (lot no longer glows up into the footer).
+- Rural cue: utility pole with transformer moved to (0.2, 0, -14) so it rises behind the roof at upper left, a sagging
+  service drop to a galv weatherhead mast on the roof at x -2.7.
+- Final: qa WARN 0 fails 1 warn (SKY IN FRAME verdict), value_register ok (grey mid 0.177, vivid 0.527, near black 0.001).
+  Self score 8.2. Still weak: the near lot below the stoop is a cool teal grey field; drop cable thin at 432 px.

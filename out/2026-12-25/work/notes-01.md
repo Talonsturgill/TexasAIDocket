@@ -100,3 +100,26 @@ Still weak / next fix: the pale paper runway owns the lower half and pulls vivid
 the paper a warmer cream or push the sun shadow (cooler, bluer shade) wider across it, saturate the beadboard and the
 left cabinet more, or shift REC_AT so more red vinyl shows. The ring reads as a thin bright line, the green is faint
 at 432 px; the grille top reads white.
+
+## Hard gate repair (2026-12-26), r3 critique fixes, 4 renders (cap) plus 2 debug throws in out/2026-12-25/tmp/dbg
+Before-fix copy: out/2026-12-25/tmp/slide-01.r3-before-fix.html.
+- Wall: blockWall() material (map, bump, emissive sun patch, txSurface false) on the three back wall pieces above the
+  rail. They MUST be plain BoxGeometry with txBevel false: TXT.roundedBox spends 8/9 of each face's UV on its 1 cm
+  edge bands, so a canvas map shows only its centre texel (that is why the old wall read as a flat plate; the
+  beadboard only shows because of its repeat). Ended as trowelled plaster (blotches, arc strokes, speckle, violet
+  top gradient) with a skewed four pane sun patch (emissive 0x5cb2ff at 0.62). WAIN raised 0.92 -> 1.0 and the
+  chair rail given a cap so the rail line shows under the dek.
+- Render 3 used concrete block coursing: qa FAIL, mortar joints struck the headline and kicker. Switched to plaster.
+- Lead: kit stub cable hidden (throws unless exactly one), own USB-C plug (steel shell, overmold, strain relief) in the
+  puck's right side, centripetal tube lying on the paper with two flattened violet contact ribbons, steps onto the
+  vinyl, over the right welt at zc-0.92 (in frame), drops to a slate hub on the floor. Paper: 420x150 grid, pressed
+  dent with radiating puckers under the puck (PAPER_Y now TOP+0.0046), roughness map sheen around the foot.
+- Render 4: value_register ok (vivid 0.285, grey 0.087, near black 0.001). qa FAIL 2: "text struck by a drawn rule:
+  '$37.5 million ...' canvas edge at 78,291.5 634x0.5 (4.9:1) and 78,297 (3.1:1)". Most likely the sun patch's
+  transom gap or pane edge under headline line 2. Next fix (unrendered): drop the transom (one pane row, b 0..1)
+  or lower the emissive patch P so its top sits below the dek (canvas v >= 0.97), or soften with blur(24px).
+
+## Hard gate repair (r3 critique fixes), 2026-12-26
+- Wall frame: dark mesquite chair rail and window casings replaced by painted trim (cream cap, blue casing) nearly flush with the wall plane (1 to 1.4 cm proud), no dark line around the type wall. One soft blurred bar of window light added to the left block wall's emissive map just above the rail, at the dek's foot.
+- Recorder: the kit puck's body sat off its group origin, so its AO disc and shadow landed beside it. The body (LatheGeometry) is now measured and centred on REC with a throw check; base seated at TOP+0.0032 in a deeper paper dent (floor 0.0032, raised pucker rim); a tight dark contact disc at the foot; AO disc 0.104 m; shadow normalBias 0.01 to 0.004, bias -0.0002.
+- 2 renders. qa slide 1: fails 0, warns 1 (SKY IN FRAME verdict). value_register ok, slide 1 vivid 0.304.

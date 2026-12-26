@@ -45,6 +45,8 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 Showstopper frame: 04, the walker on the caliche road toward the one lit window, with a deep horizon, long cast shadow, contact and foreground against background
 Tonal arc: warm interior 01 to 03, opens to bright sky on 04, calm studio and steel 06 and 07, late gold and green door on 09
 
+VALUE CUT: frame 6, the deck leaves the close dark visit for the bright open county.
+
 ## SLIDE DOSSIERS
 
 ```yaml
@@ -62,13 +64,10 @@ primary_image:
   - right
   - bottom
 accent: '#4FC79A'
-claims:
-- c1
+claims: [c1]
 type:
-  kicker: The exam room
-  hook: $37.5 million for rural AI and telehealth
-  dek: HHSC is offering federal grants to rural health networks and cooperatives. Every scene in this deck is drawn to illustrate.
-  labels: []
+  hook: "$37.5 million for rural AI and telehealth"
+  dek: "HHSC is offering federal grants to rural health networks and cooperatives. Every scene in this deck is drawn to illustrate."
 job: Feel the room before the policy. Know HHSC is offering $37.5 million for rural AI and telehealth.
 numerals:
 - value: $37.5
@@ -113,20 +112,10 @@ primary_image:
   - right
   - bottom
 accent: '#4FC79A'
-claims:
-- c6
-- c7
-- c1
-- c5
+claims: [c6, c7, c1, c5]
 type:
-  kicker: The money
-  hook: About $1.4 billion over five years
-  dek: Texas expects it from the federal Rural Health Transformation Program. Each line on the tape is its own HHSC figure.
-  labels:
-  - $1.4 billion expected over five years
-  - $563,295,386.36 awarded for the first two years
-  - $37.5 million offered to rural networks
-  - 100% federally funded
+  hook: "About $1.4 billion over five years"
+  dek: "Texas expects it from the federal Rural Health Transformation Program. Each line on the tape is its own HHSC figure."
 job: Know the size of each separate federal figure next to the others.
 numerals:
 - value: $1.4
@@ -180,17 +169,10 @@ primary_image:
   - right
   - bottom
 accent: '#4FC79A'
-claims:
-- c2
-- c15
+claims: [c2, c15]
 type:
-  kicker: The desk
-  hook: AI aimed at the clinic's paperwork
-  dek: The grants can pay for AI tools for clinical documentation, billing, coding, prior authorization and care coordination.
-  labels:
-  - Documentation
-  - Billing
-  - Prior authorization
+  hook: "AI aimed at the clinic's paperwork"
+  dek: "The grants can pay for AI tools for clinical documentation, billing, coding, prior authorization and care coordination."
 job: See the work the grant names as the clinician's own desk.
 numerals: []
 composition:
@@ -236,15 +218,10 @@ primary_image:
   - right
   - bottom
 accent: '#4FC79A'
-claims:
-- c4
-- c23
+claims: [c4, c23]
 type:
-  kicker: The access point
-  hook: A closer place to be seen
-  dek: The grants can set up community telehealth access points for residents with limited broadband or cellular service.
-  labels:
-  - Community telehealth access point
+  hook: "A closer place to be seen"
+  dek: "The grants can set up community telehealth access points for residents with limited broadband or cellular service."
 job: Meet the resident the access point is for.
 numerals: []
 composition:
@@ -288,19 +265,10 @@ primary_image:
   - right
   - bottom
 accent: '#4FC79A'
-claims:
-- c20
-- c19
-- c3
+claims: [c20, c19, c3]
 type:
-  kicker: The visit
-  hook: Telehealth for prevention and chronic care
-  dek: Early focus areas include maternal health, behavioral health and preventive screening.
-  labels:
-  - Behavioral health
-  - Maternal health
-  - Radiology
-  - Chronic disease management
+  hook: "Telehealth for prevention and chronic care"
+  dek: "Early focus areas include maternal health, behavioral health and preventive screening."
 job: Know which care the telehealth names.
 numerals: []
 composition:
@@ -346,16 +314,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c13
-- c14
+claims: [c13, c14]
 type:
-  kicker: Who can apply
-  hook: At least 60% rural members
-  dek: Clinically integrated networks, accountable care organizations and similar cooperatives qualify. HHSC will fund two or more through a competitive request for applications.
-  labels:
-  - Rural member
-  - Other member
+  hook: "At least 60% rural members"
+  dek: "Clinically integrated networks, accountable care organizations and similar cooperatives qualify. HHSC will fund two or more through a competitive request for applications."
 job: Know a network must be at least 60% rural members.
 numerals:
 - value: 60%
@@ -403,21 +365,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c18
-- c16
-- c17
-- c21
+claims: [c18, c16, c17, c21]
 type:
-  kicker: The conditions
-  hook: Every funded site will measure outcomes
-  dek: Software and hardware must fully comply with CMS Health Tech Ecosystem criteria. CMS Early Adopters get priority.
-  labels:
-  - Clinical quality
-  - Patient experience
-  - Cost reduction
-  - Compliant software only
-  - A plan for rural provider independence
+  hook: "Every funded site will measure outcomes"
+  dek: "Software and hardware must fully comply with CMS Health Tech Ecosystem criteria. CMS Early Adopters get priority."
 job: Know what each funded site will have to measure.
 numerals: []
 composition:
@@ -463,17 +414,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c22
-- c24
+claims: [c22, c24]
 type:
-  kicker: The neighbours
-  hook: Hospitals, clinics and EMS are named
-  dek: Recipients must set up a way for providers using the tools to share best practices and troubleshoot challenges.
-  labels:
-  - Rural hospital
-  - Rural health clinic
-  - EMS provider
+  hook: "Hospitals, clinics and EMS are named"
+  dek: "Recipients must set up a way for providers using the tools to share best practices and troubleshoot challenges."
 job: Know hospitals, clinics and EMS are named.
 numerals: []
 composition:
@@ -520,17 +464,10 @@ primary_image:
   - right
   - bottom
 accent: '#4FC79A'
-claims:
-- c12
-- c11
-- c9
+claims: [c12, c11, c9]
 type:
-  kicker: Before it closes
-  hook: Applications close February 2nd, 2027
-  dek: They opened December 17th on the HHSC Grants Portal. Which rural network will apply?
-  labels:
-  - HHSC Grants Portal
-  - texasaidocket.com
+  hook: "Applications close February 2nd, 2027"
+  dek: "They opened December 17th on the HHSC Grants Portal. Which rural network will apply?"
 job: Know applications close February 2nd, 2027 through the HHSC Grants Portal.
 numerals: []
 composition:

@@ -2,19 +2,31 @@
   "slides": [
     {
       "file": "slide-01.html",
-      "fails": [],
+      "fails": [
+        "text struck by a drawn rule: '$37.5 million for rural AI and telehealt' has a canvas edge .pixels at 78,291.5 634x0.5 running through its glyph band (634px of the line, 4.9:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "text struck by a drawn rule: '$37.5 million for rural AI and telehealt' has a canvas edge .pixels at 78,297 634x0.5 running through its glyph band (634px of the line, 3.1:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line"
+      ],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "a drawn rule crosses the glyph band of '$37.5 million for rural AI and telehealt' (canvas edge .pixels at 78,214.5 543x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of '$37.5 million for rural AI and telehealt' (canvas edge .pixels at 78,218.5 543x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'HHSC is offering federal grants to rural' (canvas edge .pixels at 80,529 597x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'HHSC is offering federal grants to rural' (canvas edge .pixels at 80,531.5 597x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'HHSC is offering federal grants to rural' (canvas edge .pixels at 80,534 597x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'HHSC is offering federal grants to rural' (canvas edge .pixels at 80,568.5 577x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'HHSC is offering federal grants to rural' (canvas edge .pixels at 80,571.5 577x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'HHSC is offering federal grants to rural' (canvas edge .pixels at 80,574 577x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "worst-point contrast 4.3 on 'HHSC is offering federal grants to rural' (box mean 5.4) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.3992,
-        0.6912,
-        0.7923
+        0.5798,
+        0.7458,
+        0.8382
       ],
-      "band_ratio": 1.2476
+      "band_ratio": 1.1536
     }
   ],
-  "fails": 0,
-  "warns": 1,
-  "verdict": "WARN"
+  "fails": 2,
+  "warns": 10,
+  "verdict": "FAIL"
 }

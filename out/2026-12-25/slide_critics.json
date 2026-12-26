@@ -1,0 +1,195 @@
+[
+ {
+  "slide": 1,
+  "round": 3,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The wall behind the type is still mostly one blue field, and the fainter light bar in this render leaves it a touch flatter. A wall-mounted otoscope or a hand-sanitizer dispenser at the right edge near the window casing would make it unmistakably an exam room wall, without entering the type's quiet. Do not fade the wall light any further, or it slides back toward a plate.",
+   "The paper in the foreground at the frame foot is soft and slightly smeared under the site line. Keep it in focus down to the edge, or crop a little tighter, so the footer sits on crisp crinkled paper."
+  ],
+  "verdict": "ship",
+  "better_than_round2": true,
+  "comparison": "Better than round 2 and level with the previous repaired render (8.0). The stronger text wash and fainter wall light change almost nothing at 432 px. The wall still reads as a textured room wall running into the wainscot cap, with no frame, and the recorder stays seated in the sun pool with its USB-C lead looping off the table edge. Strong, with one soft spot: the wall is still mostly plain blue.",
+  "render_sha256": "8fe622c6bf49d56c4ffc013416c1d8709ae29fa90f3b74f13ff0ded45cfc8919"
+ },
+ {
+  "slide": 2,
+  "round": 3,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The value pills now sit on top of the tapes: the $1.4 billion plate covers the long strip's middle and the $563 million plate covers the short strip's curl, so the eye reads pills where it should read paper. Move each label to the clear counter just past its strip's torn head, make them smaller, and use a lighter warm plate instead of the dark brown so the tapes stay whole and the lengths can be compared.",
+   "The grant green strip is a sliver you can barely see next to a large green pill, so the HHSC offer reads as a label with no object. Lay it on the same left baseline as the other two strips, as a short curled green tape with its own shadow, and seat its pill small beside it rather than across the counter."
+  ],
+  "verdict": "rework",
+  "better_than_round2": true,
+  "comparison": "Better. The camera fix has finally landed. A diagonal axonometric along the counter turns the strips into lifted, curled paper with printed lines and soft shadows, and the bar chart reading is gone. The machine and paper rolls are well modelled. The labels still crowd the tapes and the green strip is lost.",
+  "render_sha256": "464e24466732fd42b9dda88454d51db3593745533394986a64b644c268cceebc"
+ },
+ {
+  "slide": 3,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The round 1 hands fix did not land: the two hands still stand up on their wrists, palms to camera, fingers stiff and splayed like kit gloves, and they are still the second place the eye lands. Lay them flat palm down on the oak with fingers relaxed and slightly curled, wrists resting, cuffs overlapping the desk edge and a soft contact shadow under each finger, or crop the frame so only the cuff and knuckles enter at the bottom edge.",
+   "The new window top left works, but the top right is still a flat blue field with a bare rail, and the oak's sun pool is a hard diagonal smear behind the type: carry the window sill and wall across the top right (painted block, a sill shadow), and give the desk a varnished front edge and handled wear by the hands so the grain is not one stretched stripe."
+  ],
+  "verdict": "rework",
+  "worse_than_round1": false,
+  "round1_fixes": {
+   "hands_relaxed_or_cropped": "not landed: same upright splayed pose, now lit warmer",
+   "room_in_top_quarter_and_oak_wear": "partly landed: a window with mesquite and caliche fills the top left; top right still flat blue, oak grain still a repeated stripe"
+  },
+  "render_sha256": "d400e444573c39a5d6c556461e3512a2e42c7bc35c586a747c73a5a40cb216dc"
+ },
+ {
+  "slide": 4,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 9,
+   "honest": 9
+  },
+  "fixes": [
+   "The footer washes show as two dark teal smudges on the sunlit sand and grass at the bottom corners: let the frame's own shadow make that quiet instead (the walker's and a mesquite's long shadows reaching across the road's foot), so no blob edge sits on the brightest ground.",
+   "The green glow now carries the destination but blooms as a flat haze over the whole wall left of the window: tighten it to a spill from the window onto the sill, the bench and the caliche below, and add the rust runs under the roof screws and a dented downspout so the siding is weathered past the clay splash."
+  ],
+  "verdict": "ship",
+  "worse_than_round1": false,
+  "round1_fixes": {
+   "weathered_building_green_window": "landed: window lit in grant green with spill onto the road, red clay splash along the base; rust runs still absent",
+   "sky_makes_the_quiet_and_accent_pill_by_window": "landed: deep cobalt zenith behind the headline with no visible wash edges, label now an accent pill beside the window it names"
+  },
+  "render_sha256": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c"
+ },
+ {
+  "slide": 5,
+  "round": 3,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The four service pills sit stacked on the blurred monitor, so the screen reads as a UI card and the only sign of telehealth is a blank glowing panel. Put a soft defocused visit on the screen: a clinician's shoulder and headset with the face turned away or blurred, plus a lit webcam tally. Move the pills off the screen to the top of the wall, small, under the dek.",
+   "The oximeter is two stacked capsules, and the top half of the frame is a flat navy wall. Give the oximeter its clip body with a hinge, a small lit SpO2 window and a cable, seated with a contact shadow. Put grain and a light switch or a framed chart on the wall, and widen the window light from the left so the quiet is a lit room surface."
+  ],
+  "verdict": "rework",
+  "better_than_round2": true,
+  "comparison": "Better. Both kit figures are gone: the mannequin clinician on screen and the crude resident. The new close-up of the cuff, ribbed bulb, chrome gauge and oximeter in front of a monitor is cleaner and better made, and the gauge is the strongest detail in the deck so far. The cost is that the screen now carries the pills like an app card, and the visit itself is no longer shown.",
+  "render_sha256": "1f25158c18db74acf1d9ecd67723d6db761b1473513b2e1f796311172c06eaf4"
+ },
+ {
+  "slide": 6,
+  "round": 3,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 8,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The ten clinics are a thin band across the middle, under a fifth of the frame, while a flat red field cut on a hard ruled diagonal takes the lower half as the type's ground. Bring the camera lower and closer along the road so the row fills about half the frame, and turn the red into a real plowed field or a cotton row edge. It needs furrows that converge with the perspective, a bar ditch and a fence line where it meets the road, and a softer edge in place of the ruled cut.",
+   "Nothing joins the ten into one cooperative, and the labels float above the field. Run one utility or fiber line pole to pole along all ten, with a visible drop to each roof, so they read as one network. Pin 'Rural member' just above the six caliche lots and 'Other member' just above the four concrete lots, each with a short leader to its group."
+  ],
+  "verdict": "rework",
+  "better_than_round2": true,
+  "comparison": "Better. The plinth diorama with its candy cable and noise-mottled ground is replaced by a real Panhandle place: grain elevator, water tower, mesquite, windmills and a farm road. Six clinics stand on caliche and four on concrete by the highway, the count matches, and the buildings are well detailed with trucks and canopies. The row is now small in the frame, and the red field under the type is cut on a hard diagonal. The gate re-render's olive pills sit more quietly on the caliche but change no score.",
+  "render_sha256": "c1bada3e80a212985581f04b797a7b3c8ff763c9ed0cc96740d19611ad432a48"
+ },
+ {
+  "slide": 7,
+  "round": 3,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The three gauges float in front of the fence rail. Their steel bands touch nothing and there is no shadow on the wood, so they read as pasted on. Mount each with a galvanized bracket screwed into the rail, and let the bands cast a soft shadow on the grain. Give the rail board real end grain, a weathered top edge and bolt heads in place of the smeared stripe.",
+   "The three outcome pills are large dark plates hanging under the gauges, heavier than the gauges themselves. Make them small stamped aluminum tags wired to each gauge's lower band, or engrave the words on the white base cups, so the labels belong to the objects. Put a little water at a different level in each tube so 'measure' reads at 432 px."
+  ],
+  "verdict": "rework",
+  "better_than_round2": false,
+  "comparison": "About level, not better. Three rain gauges on a ranch fence is a fresher and quicker read of 'measure outcomes' than the grooved plate, and the glass, tick scales, anemometer and hung sign are well made. The new faults are of the same size as the old ones: the gauges have no contact with the rail, and the pills are heavier than the objects. The round 2 frame's dial indicator tied the picture more tightly to compliance.",
+  "render_sha256": "452881bad85f75981f0088556d6d1b23dcdd77d298713306eb8f6e94d45afc68"
+ },
+ {
+  "slide": 8,
+  "round": 3,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 5,
+   "honest": 9
+  },
+  "fixes": [
+   "This repeats slide 6's camera and world: a high three-quarter aerial of low white buildings along a farm road on an orange plain with mesquite, a horizon and pills above the roofs. Change the scale or camera. For example, go to street level at the hospital's ambulance bay, where an ambulance (the kit model, rear doors open) is backed in beside a clinic pickup, so the three providers meet in one place. That also answers the dek, which this frame does not show.",
+   "The EMS provider is a red barn that reads as a farm shed, its moved pill now sits over a mesquite behind it, and the 'Rural health clinic' pill sits by the windmill well below the clinic. Put an ambulance on the EMS apron with the bay door open and a star-of-life decal on the gable. Pin each label just above its own roof. Draw one visible link between the three buildings, such as a shared radio mast with a line to each roof or a path worn between the lots, so 'share best practices' has a picture."
+  ],
+  "verdict": "rework",
+  "better_than_round2": true,
+  "comparison": "Better, modestly. The box ambulance and the face-scale figures, both standing charges, are gone. In their place is a clean, well-made aerial of a rural hospital, a clinic and an EMS station with a mesa, windmill, stock tank and cattle. The new problem is that it is nearly the same picture as slide 6 next door, and nothing in it shows the providers sharing anything. The gate re-render's translucent pills and the moved EMS pill change no score.",
+  "render_sha256": "f24ba6e5d4f5361e60a4b79f6f0f2c03f4be734c769845cdbd87eb7635315525"
+ },
+ {
+  "slide": 9,
+  "round": 3,
+  "score": 8.1,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 9,
+   "composed": 8,
+   "crafted": 8,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The camera is still close to square on, so the facade reads partly as an elevation. A few degrees of yaw to the left would put the leaf's aluminum edge more fully against the green interior.",
+   "The mint spill on the lot still glows up into the footer. Fade it out before the frame foot so the site line sits on caliche grit rather than on light."
+  ],
+  "verdict": "ship",
+  "better_than_round2": true,
+  "comparison": "Better than round 2 and better than the earlier round 3 version (7.9). Both repair fixes landed. The leaf now swings out toward camera, and its aluminum stile, push bar and closer arm catch the sun, so 'propped open' reads at 432 px. The orange wedge sits at its foot with a contact shadow. A utility pole with a transformer and service drop at the top left gives back the rural place and the scale the pickup used to give. What remains is minor: a near-frontal camera and the spill glowing into the footer.",
+  "render_sha256": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0"
+ }
+]
