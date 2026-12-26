@@ -19,6 +19,8 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 2. One red clay and caliche Rolling Plains palette with pickup blue.
 3. The walk outward, from one room to the door that is open to apply.
 
+### Palette
+
 | token | hex | role |
 |---|---|---|
 | accent | #4FC79A | grant green, only on the offer and what it can buy |
