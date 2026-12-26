@@ -59,3 +59,6 @@
 | numerals       | PASS   | 8 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## Found in Phase 16
+- The article's `{{money:...}}` tokens dropped the source's "million" and "billion", so the built page read "$37.5 to rural health networks". Fixed in the article text before the merge. `article_check` passed the wrong page.
