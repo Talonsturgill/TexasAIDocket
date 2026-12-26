@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-12-24",
+    "generated": "2026-12-25",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
@@ -544,8 +544,8 @@
     },
     "https://communityimpact.com/pflugerville-hutto/election/in-early-voting-pflugerville-voters-support-all-but-4-city-charter-amendments/": {
       "etag": null,
-      "last_modified": "Fri, 25 Dec 2026 05:20:09 GMT",
-      "hash": "1ccc86c6f1404c603bf6c12db34b2ccb05c0738dd7418bb269f5b778757fbb0e",
+      "last_modified": "Sat, 26 Dec 2026 05:09:16 GMT",
+      "hash": "844eed2d53951a2bc23f953b93fa4731ab93b3f22413ad9f338ce880d860a340",
       "proven": [
         "tx-2026-0075-c6",
         "tx-2026-0075-c7"
@@ -4715,6 +4715,12 @@
       "etag": "\"1f694dc8f657dd1:0\"",
       "last_modified": "Fri, 09 Oct 2026 14:02:12 GMT",
       "hash": "3137e94a5fb449a4e9e7583941ba99c5bbabdecd80581096cb62775a54811201",
+      "proven": []
+    },
+    "https://www.txcourts.gov/media/1463808/269092.pdf": {
+      "etag": "\"721195962884dd1:0\"",
+      "last_modified": "Fri, 04 Dec 2026 19:49:35 GMT",
+      "hash": "fcf003c57d302c7439300a339284b7cf8485f3821a6c5f44d15ec3c86e0739b7",
       "proven": []
     },
     "https://www.txdmv.gov/AVprogram": {
