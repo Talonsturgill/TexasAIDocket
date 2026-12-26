@@ -1,0 +1,223 @@
+{
+ "weighted_score": 7.64,
+ "judges": [
+  7.44,
+  7.3,
+  7.84
+ ],
+ "spread": 0.54,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    6.5,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    7.0,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    7.0,
+    8.0,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 8.0,
+   "weight": 0.16,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.5
+   ]
+  },
+  "variety": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.44 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.3 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.84 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.44,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.44 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.3,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.3 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.84,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.84 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Ten clinics shrink to a thin strip across about a fifth of the frame in a flat ochre plain, and the bottom half is an empty red band, so the 6 of 10 count can't be read at feed size.",
+     "fix": "Drop the camera to about 8 m at 25 degrees and dolly in until the row spans the frame width at 45 percent of its height, giving the six rural lots and four concrete lots visibly different ground and soft contact shadows."
+    },
+    {
+     "judge": 2,
+     "problem": "The ten clinics are a thin distant band in under a third of the frame, the bottom 40 percent is a flat ribbed red plane holding the type like a plate, the caliche and concrete split is unreadable at 432 px, and there are dark blobs behind the kicker and counter.",
+     "fix": "Drop the camera to about 35 degrees and close in so the six caliche plinths and four grey concrete plinths, each round with contact shadow, span 80 percent of the width across the middle third. Seat the type on the studio sweep above them and remove the red plane."
+    },
+    {
+     "judge": 3,
+     "problem": "Ten clinics shrunk to a thin diagonal band with the bottom 45 percent flat red field for type. Rural and other members can't be told apart at 432 px, so the 60% is not visible, and the composition duplicates slide 8.",
+     "fix": "Drop the camera to about 25 degrees and push in until the ten plinths span 80 percent of the width. Make the six rural plinths caliche with mesquite and the four other plinths grey concrete, side by side as two clear groups, and seat the type in the sky above."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Hospital, clinic and EMS barn read as a miniature model in a clay void covering about a quarter of the frame, with no person or ambulance and nothing to check scale against.",
+     "fix": "Move to standing eye height at the EMS bay with the open-door ambulance and two figures in the foreground filling half the frame, the hospital and clinic behind them."
+    },
+    {
+     "judge": 2,
+     "problem": "The planned ambulance and two people are replaced by an aerial campus filling about 25 percent of the height over empty orange ground. It is the same camera and layout as 06, and corner blobs sit behind the kicker.",
+     "fix": "Build the storyboard shot: standing eye at the ambulance bay, rear doors open, the paramedic and the nurse each at least a quarter of the frame height with long cast shadows on the scuffed concrete, headline in the sky above the light bar."
+    },
+    {
+     "judge": 3,
+     "problem": "Aerial toy-scale campus on a flat orange plain, subject under a third of the frame, the same aerial-row-over-ground-band layout as slide 6, and the planned ambulance bay with two people is gone.",
+     "fix": "Build the storyboard's standing-eye ambulance bay: the open rear doors of an ambulance at half the frame width with a paramedic and a clinic nurse at the tailgate, the hospital entry behind, type in the sky."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The monitor is defocused to a blur, so the four pills float on mush in a navy mid-tone room, and the planned resident is absent.",
+     "fix": "Pull focus to the monitor plane, add the resident's shoulder in three quarter from behind at the left edge, and light the screen as the key so the desk instruments catch its rim."
+    },
+    {
+     "judge": 2,
+     "problem": "No resident, the monitor is blurred to mush behind the pills, the screen is cream rather than the motif's grant green, and a dark striped band runs along the bottom edge.",
+     "fix": "Add the resident three-quarter from behind at the left edge, pull focus onto the monitor with a green-lit video tile on screen and the instruments slightly soft, and crop out the striped bottom band."
+    },
+    {
+     "judge": 3,
+     "problem": "The monitor is depth-blurred into a pale slab carrying four pills, so the picture reads as a label board, and the planned resident is absent.",
+     "fix": "Bring the monitor into focus with a modelled bezel and a lit clinician tile on screen, add the resident's shoulder in three quarter from behind at the left edge, and move the pills to the quiet wall above."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The clinician's hands read as jointed mannequin hands with segmented wrists.",
+     "fix": "Replace them with the kit's rounded hand mesh, fingers relaxed and slightly curled, with a soft knuckle shadow on the oak and the sleeves continuous to the wrist."
+    },
+    {
+     "judge": 3,
+     "problem": "The clinician's hands are flat mannequin gloves with stub thumbs, the most visible model defect in the deck.",
+     "fix": "Replace the hands with modelled ones (knuckle and nail shading, a resting curl, cuffs with fabric folds) or crop them out at the bottom edge and let a pen on the clipboard carry the human presence."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "A disembodied walking-leg shadow crosses the counter behind the adding machine, and the green strip looks longer than its declared 0.027 ratio to the long strip.",
+     "fix": "Remove the stray shadow caster from the light's frustum, and re-measure the green strip in code against figures.json at the camera's projection."
+    },
+    {
+     "judge": 3,
+     "problem": "The green $37.5 million strip is a sliver about 90 px long under its own pill, and the two dark label pills sit on top of the long strips, so the focal point disappears at feed size.",
+     "fix": "Lay the three strips in parallel rows with the green strip nearest the camera, lit and in full curl, and dock each label at the free end of its strip, not over the paper."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The cover's planned clinician and patient are missing, so it is an empty table and a puck, and the headline sits on a flat blue wall rectangle that reads as a plate.",
+     "fix": "Seat the clinician and patient knee to knee at the table's far end in window sun, keep the recorder sharp in the foreground, and light the wall with a window-sun gradient so the type sits in lit quiet rather than on a flat block."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "at_cap": true,
+ "rounds_note": "3 of 3 judge card(s) in this invocation had already been scored, so this was a re-combination rather than a scoring round and the round count did not advance. Re-run the judges to score again",
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.64, 0.36 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.5 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

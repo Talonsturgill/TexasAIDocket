@@ -1,0 +1,7 @@
+# Frame 06 concepts, "At least 60% rural members"
+
+1. **The cooperative diorama (picked).** Ten equal one storey clinics stand on round plinths on a win studio sweep in two rows of five, shot by a parallel camera at a raking three quarter: the three left columns stand on red clay plinths topped with caliche, a windmill and mesquite, the two right columns on cast concrete pads with a parked crossover, and one braided cable loops all ten into one network. Only this beat counts members of a network by where they stand, and the split is drawn at exactly six of ten, so the picture is the eligibility rule itself.
+2. **The county road at noon.** A low aerial along a caliche ranch road that turns to pavement at a town limit, ten clinic roofs strung along it, six out on the caliche and four where the concrete starts. It says rural by place, but the count reads as a route and the share is hard to see in a second.
+3. **The member keys.** Ten brass clinic door keys hang on one braided lanyard on a pegboard in a studio, six with caliche dust in their teeth and four clean. It is about membership, but keys say access not rurality and the caliche must be read close up.
+
+Pick: 1, because a stranger reads "three of five columns are country, two are town, all on one cable" in a second, which is the 60 percent minimum and nothing else; frame 5 is an interior with a person and frame 7 a steel plate in plan, so a raked parallel diorama outdoors in miniature differs from both in world, camera and medium.

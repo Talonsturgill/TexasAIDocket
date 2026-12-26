@@ -6533,6 +6533,52 @@
     "hex": "#3a4fb8",
     "note": "Explainer tone cobalt and cerulean studio, violet and rose stain, lilac walls."
    }
+  },
+  {
+   "date": "2026-12-25",
+   "carousel_no": 106,
+   "written_from": "the slide critics' bound scores, the panel's cards and the shipped renders.",
+   "register": "BESPOKE, LOOK V2 win tone. An AI recorder on exam table paper in a rural clinic (1), an adding machine with three paper tapes (2), three paper piles on a desk with a recorder (3), a walker on a caliche road toward a small access building (4), a monitor with cuff, gauge and oximeter (5), ten clinics along a county road (6), three rain gauges on a fence (7), a hospital, clinic and EMS station from the air (8), a metal clinic with its door propped open (9).",
+   "structural_laws": [],
+   "techniques": [
+    "txthree exam room interior with plaster wall and window light",
+    "paper tape strips at computed lengths",
+    "corrugated metal clinic exterior with propped glass door",
+    "rain gauges on a fence rail"
+   ],
+   "value": {
+    "note": "Measured by measure_shipped.py into measurements.json off the shipped renders.",
+    "per_frame_median_L": [
+     58.3,
+     59.9,
+     42.2,
+     47.4,
+     29.5,
+     54.6,
+     55.2,
+     54.1,
+     50.6
+    ],
+    "deck_median_L": 54.1,
+    "max_adjacent_delta": 25.1
+   },
+   "accent": {
+    "hex": "#4FC79A",
+    "name": "grant_green",
+    "frames": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     9
+    ],
+    "note": "the $37.5 million Initiative 3 offer and what it can buy"
+   },
+   "ground": {
+    "hex": "#A8553A",
+    "note": "Red clay and caliche Rolling Plains palette with pickup blue."
+   }
   }
  ]
 }

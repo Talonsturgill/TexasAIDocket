@@ -1,0 +1,355 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-25, frame 4 of 9, THE ACCESS POINT (c4 c23). LOOK V2 win. HARDEST FRAME.
+     A standing eye shot down a pale caliche ranch road through red Rolling Plains clay on a clear winter day. A resident,
+     seen from behind about six metres out, walks the road toward a small corrugated metal community building about 25 m
+     on: cream R panel walls, a galvanized roof, a blue steel door under a little canopy with a concrete ramp, one window lit
+     from inside with the grant green glow of the screen in the room, a short antenna mast with a dish on its gable and a
+     service drop from a wooden pole. A pickup is parked beside it, mesquite along the verge, a windmill turning far off.
+     The headline and dek sit upper left in the open sky over the far plains. No figure is drawn; the picture is illustrative
+     and claims nothing about the person. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:560px; text-align:left">A closer place to be seen</h1>
+<p class="dek" id="dek" style="left:74px; top:368px; width:440px; font-size:28px; line-height:1.34">The grants can set up community telehealth access points for residents with limited broadband or cellular service.</p>
+<div class="lab" id="lab-hub" style="white-space:normal; width:226px; font-size:24px; letter-spacing:0; line-height:1.18; padding:9px 14px; color:#0b2a22; background:linear-gradient(180deg,#63d6a9,#3db483); box-shadow:0 6px 18px rgba(20,40,90,0.35)">Community telehealth access point</div>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-25-clinicdoor-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 42;
+const CAM = [-0.4, 1.62, 6.4];
+const HUB = [3.0, 0, -20.5], HUB_RY = -0.46;       /* the access point, its front turned toward the road and the sun */
+const WALK = [-1.05, 0, -1.4];                      /* the resident, about eight metres from the lens */
+const HW = 8.4, HD = 5.6, HE = 3.0, RISE = 1.05, SLAB = 0.18;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('frame 4 carries no figure; FIG must be empty');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The access point", counter: "04 / 09", src: "c4 c23", fit: { min: 78, max: 96, maxLines: 3 } });
+  CH.follow();
+  /* the frame's own sky: the deck's v2win with a deeper cobalt zenith, so the cream type reads on colour, not on a seat */
+  const W2 = Object.assign({}, W, { zenith: 0x0846a8, horizon: 0x5aaee8, haze: 0xb4e2fb, clouds: 0.22, span: 0.2 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.1, far: 3000, fog: W.fogDensity * 0.45 });
+  /* aim: the hub's door at a point right of centre, the horizon low enough that the sky holds the type */
+  const LOOK = CH.aim(THREE, R, TXT, CAM, [HUB[0], 1.4, HUB[2]], 640, 800, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.sky(R, W2);
+  TXT.deckRig(R, CH.rigSpec(W2, 60, 4096), CH.rigOpts([1, 0, -12], { distance: 70, shadowFar: 180, normalBias: 0.03 }));
+  TXT.ground(R, { surface: 'dirt', color: CH.CLAY, size: 2400, tile: 7, seed: 20261225 });
+
+  const rnd = CH.rng(2026122504);
+  const hex = (c) => CH.hex(c);
+
+  /* ---- THE ROAD: a caliche ranch road from under the lens to the hub's lot --------------------------------- */
+  const road = K.make('caliche_road', { length: 70, width: 3.8, curve: 0.06, verge: 1.3, ground: 0x9a4a2e, seed: 4 });
+  /* caliche in Rolling Plains light is a warm peach, never paper white: tint the bed's own vertex colour */
+  road.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(0xf0bf94)); } });
+  const dirX = HUB[0] - 1.6 - WALK[0], dirZ = HUB[2] + 3.6 - WALK[2], dl = Math.hypot(dirX, dirZ);
+  road.rotation.y = Math.atan2(-dirX / dl, -dirZ / dl);
+  road.position.set(WALK[0] + dirX / dl * 14, 0, WALK[2] + dirZ / dl * 14);
+  TXT.add(R, road);
+
+  /* ---- THE ACCESS POINT, built here at the kit's detail ------------------------------------------------------ */
+  const hub = new THREE.Group(); hub.name = 'access-point';
+  const rpanel = (col, rib, bump) => CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = bump ? '#7a7a7a' : col; g.fillRect(0, 0, w, h);
+    const n = 4, p = w / n;   /* 4 major ribs per 0.915 m panel tile */
+    for (let i = 0; i < n; i++) {
+      const x = i * p;
+      const gr = g.createLinearGradient(x, 0, x + p * 0.22, 0);
+      if (bump) { gr.addColorStop(0, '#202020'); gr.addColorStop(0.35, '#ffffff'); gr.addColorStop(0.7, '#ffffff'); gr.addColorStop(1, '#202020'); }
+      else { gr.addColorStop(0, 'rgba(60,40,70,0.22)'); gr.addColorStop(0.4, 'rgba(255,250,235,0.18)'); gr.addColorStop(1, 'rgba(60,40,70,0.2)'); }
+      g.fillStyle = gr; g.fillRect(x, 0, p * 0.22, h);
+      if (bump) { g.fillStyle = '#9a9a9a'; g.fillRect(x + p * 0.5, 0, p * 0.04, h); }
+    }
+    const r2 = CH.rng(bump ? 91 : 92);
+    for (let i = 0; i < 1600; i++) { g.fillStyle = bump ? (r2() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)') : (r2() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(90,60,50,0.05)'); g.fillRect(r2() * w, r2() * h, 2 + r2() * 4, 6 + r2() * 30); }
+    if (!bump) {   /* rust weep and dust streaks running down from the fasteners */
+      for (let i = 0; i < 26; i++) { const x = r2() * w, l = 40 + r2() * 160; const s = g.createLinearGradient(0, 0, 0, l); s.addColorStop(0, 'rgba(150,90,50,0.12)'); s.addColorStop(1, 'rgba(150,90,50,0)'); g.fillStyle = s; g.fillRect(x, r2() * h * 0.5, 2, l); }
+    }
+  }, null);
+  const wallCol = rpanel(hex(CH.CREAM)), wallBump = rpanel(null, 0, true); wallBump.colorSpace = THREE.NoColorSpace;
+  const roofCol = rpanel(hex(CH.GALV)), roofBump = wallBump;
+  [wallCol, wallBump, roofCol].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
+  const wallM = new THREE.MeshStandardMaterial({ name: 'painted-steel-rpanel', map: wallCol, bumpMap: wallBump, bumpScale: 0.012, roughness: 0.5, metalness: 0.25 });
+  const roofM = new THREE.MeshStandardMaterial({ name: 'galv-steel-roof', map: roofCol, bumpMap: roofBump, bumpScale: 0.014, roughness: 0.38, metalness: 0.65 });
+  const trimM = new THREE.MeshStandardMaterial({ name: 'painted-steel-trim', color: 0x2c5f7c, roughness: 0.45, metalness: 0.3 });
+  const concM = K.finish.concrete();
+  const TILE = 0.915;
+  const galv0 = K.finish.galvanized();
+
+  /* slab with a chamfered edge */
+  const slab = TXT.roundedBox(HW + 0.5, SLAB, HD + 0.5, 0.05, concM); slab.position.y = SLAB / 2; slab.name = 'conc-slab'; hub.add(slab);
+  /* eave walls (front +z, back -z) */
+  /* the window opening, cut through the front wall so the lit room shows through the glass */
+  const WX = 1.25, WW = 2.0, WH = 1.15, WS = 1.0;
+  for (const s of [1, -1]) {
+    let geo;
+    if (s > 0) {
+      const shp = new THREE.Shape([[-HW / 2, 0], [HW / 2, 0], [HW / 2, HE], [-HW / 2, HE]].map(([x, y]) => new THREE.Vector2(x, y)));
+      shp.holes.push(new THREE.Path([[WX - WW / 2, WS], [WX + WW / 2, WS], [WX + WW / 2, WS + WH], [WX - WW / 2, WS + WH]].map(([x, y]) => new THREE.Vector2(x, y))));
+      geo = new THREE.ExtrudeGeometry(shp, { depth: 0.1, bevelEnabled: false }); geo.translate(0, -HE / 2, -0.05);
+    } else geo = new THREE.BoxGeometry(HW, HE, 0.1);
+    K.uvBox(geo, TILE);
+    const m = new THREE.Mesh(geo, wallM); m.position.set(0, SLAB + HE / 2, s * HD / 2); hub.add(m);
+  }
+  /* the reveal: the wall's depth in the opening, in shade */
+  { const rv = new THREE.MeshStandardMaterial({ name: 'painted-steel-reveal', color: 0xd9cdb4, roughness: 0.6, metalness: 0.2 });
+    for (const [w, h, x, y] of [[WW, 0.02, 0, WS + WH], [WW, 0.02, 0, WS], [0.02, WH, WX - WW / 2, 0], [0.02, WH, WX + WW / 2, 0]]) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.28), rv); b.position.set(w > 1 ? WX : x, h > 1 ? SLAB + WS + WH / 2 : SLAB + y, HD / 2 - 0.09); hub.add(b);
+    } }
+  /* gable walls (-x, +x), a pentagon extruded */
+  const gshape = new THREE.Shape([[-HD / 2, 0], [HD / 2, 0], [HD / 2, HE], [0, HE + RISE], [-HD / 2, HE]].map(([x, y]) => new THREE.Vector2(x, y)));
+  for (const s of [1, -1]) {
+    const geo = new THREE.ExtrudeGeometry(gshape, { depth: 0.1, bevelEnabled: false }); geo.translate(0, 0, -0.05); K.uvBox(geo, TILE);
+    const m = new THREE.Mesh(geo, wallM); m.rotation.y = s * Math.PI / 2; m.position.set(s * HW / 2, SLAB, 0); hub.add(m);
+  }
+  /* roof planes with overhang, rake trim, fascia and a ridge cap */
+  const OV = 0.45, RT = 0.07, ang = Math.atan2(RISE, HD / 2), slope = Math.hypot(HD / 2, RISE) + OV;
+  for (const s of [1, -1]) {
+    const geo = new THREE.BoxGeometry(HW + 2 * OV, RT, slope); K.uvBox(geo, TILE);
+    const m = new THREE.Mesh(geo, roofM);
+    const cz = s * (HD / 4 + OV / 2 * Math.cos(ang) - 0.0), cy = SLAB + HE + RISE / 2 - OV / 2 * Math.sin(ang) + RT / 2 + 0.02;
+    m.position.set(0, cy, cz); m.rotation.x = s * ang; hub.add(m);
+    const fas = TXT.roundedBox(HW + 2 * OV + 0.04, 0.2, 0.06, 0.015, trimM);
+    fas.position.set(0, SLAB + HE - OV * Math.sin(ang) - 0.05, s * (HD / 2 + OV * Math.cos(ang) + 0.02)); hub.add(fas);
+    for (const sx of [1, -1]) {
+      const rk = TXT.roundedBox(0.06, 0.2, slope + 0.02, 0.015, trimM); rk.position.set(sx * (HW / 2 + OV + 0.02), cy - 0.06, cz); rk.rotation.x = s * ang; hub.add(rk);
+    }
+  }
+  const cap = TXT.roundedBox(HW + 2 * OV + 0.06, 0.1, 0.42, 0.04, roofM); cap.position.set(0, SLAB + HE + RISE + 0.1, 0); hub.add(cap);
+  /* corner trim and a base trim where the panels meet the slab */
+  for (const sx of [1, -1]) for (const sz of [1, -1]) { const c = TXT.roundedBox(0.16, HE, 0.16, 0.03, trimM); c.position.set(sx * HW / 2, SLAB + HE / 2, sz * HD / 2); hub.add(c); }
+  for (const sz of [1, -1]) { const b = TXT.roundedBox(HW + 0.1, 0.1, 0.06, 0.02, trimM); b.position.set(0, SLAB + 0.05, sz * (HD / 2 + 0.04)); hub.add(b); }
+
+  /* the door: a blue steel door in a frame, kick plate, lever, under a shed canopy on two tie rods */
+  const DX = -2.3, DW = 1.0, DH = 2.15;
+  const doorM = new THREE.MeshStandardMaterial({ name: 'painted-steel-door', color: 0x2f6d93, roughness: 0.4, metalness: 0.3 });
+  const frameM = new THREE.MeshStandardMaterial({ name: 'painted-steel-frame', color: 0xf1ece0, roughness: 0.45, metalness: 0.25 });
+  const door = TXT.roundedBox(DW, DH, 0.06, 0.02, doorM); door.position.set(DX, SLAB + DH / 2 + 0.02, HD / 2 + 0.06); hub.add(door);
+  for (const sx of [-1, 1]) { const j = TXT.roundedBox(0.09, DH + 0.1, 0.12, 0.02, frameM); j.position.set(DX + sx * (DW / 2 + 0.045), SLAB + (DH + 0.1) / 2, HD / 2 + 0.06); hub.add(j); }
+  { const hd = TXT.roundedBox(DW + 0.18, 0.09, 0.12, 0.02, frameM); hd.position.set(DX, SLAB + DH + 0.1, HD / 2 + 0.06); hub.add(hd); }
+  { const kp = TXT.roundedBox(DW - 0.08, 0.26, 0.012, 0.004, K.finish.chrome()); kp.position.set(DX, SLAB + 0.17, HD / 2 + 0.096); hub.add(kp); }
+  { const lv = TXT.roundedBox(0.16, 0.035, 0.05, 0.012, K.finish.chrome()); lv.position.set(DX + DW / 2 - 0.16, SLAB + 1.02, HD / 2 + 0.12); hub.add(lv); }
+  const canopy = new THREE.Group(); canopy.position.set(DX, SLAB + DH + 0.42, HD / 2 + 0.05); hub.add(canopy);
+  { const c = TXT.roundedBox(DW + 1.0, 0.08, 1.15, 0.03, roofM); c.position.set(0, 0, 0.55); c.rotation.x = 0.16; canopy.add(c);
+    const f = TXT.roundedBox(DW + 1.04, 0.14, 0.05, 0.015, trimM); f.position.set(0, -0.1, 1.12); canopy.add(f);
+    for (const sx of [-1, 1]) K.bar([sx * (DW / 2 + 0.4), -0.12, 1.05], [sx * (DW / 2 + 0.4), 0.75, 0.02], 0.012, K.finish.galvanized(), 8, canopy); }
+  /* wall pack lamp over the door */
+  { const wp = TXT.roundedBox(0.24, 0.18, 0.14, 0.04, trimM); wp.position.set(DX, SLAB + DH + 0.26, HD / 2 + 0.12); hub.add(wp); }
+  /* a concrete stoop and a ramp running along the wall to the left, with a pipe rail */
+  { const st = TXT.roundedBox(1.9, 0.32, 1.5, 0.04, concM); st.position.set(DX, 0.16, HD / 2 + 0.75 + 0.25); st.name = 'conc-stoop'; hub.add(st);
+    const RL = 3.6, ramp = TXT.roundedBox(RL, 0.06, 1.2, 0.03, concM); ramp.position.set(DX - 0.95 - RL / 2 + 0.02, 0.17, HD / 2 + 0.85 + 0.25); ramp.rotation.z = -Math.atan2(0.3, RL); ramp.name = 'conc-ramp'; hub.add(ramp);
+    const rail = K.finish.galvanized(), rz = HD / 2 + 0.85 + 0.25 + 0.6;
+    const x0 = DX - 0.95 - RL + 0.05, x1 = DX + 0.9;
+    K.bar([x0, 0.9, rz], [DX - 0.95, 1.2, rz], 0.022, rail, 10, hub); K.bar([DX - 0.95, 1.2, rz], [x1, 1.2, rz], 0.022, rail, 10, hub);
+    for (const px of [x0 + 0.05, x0 + RL / 2, DX - 0.95, x1]) { const y = px < DX - 0.95 ? 0.04 + (px - x0) / RL * 0.3 : 0.32; K.bar([px, y, rz], [px, (px < DX - 0.95 ? 0.9 + (px - x0) / RL * 0.3 : 1.2) + 0.01, rz], 0.024, rail, 10, hub); } }
+
+  /* THE LIT WINDOW: a wide window with a frame, a sill and a mullion; behind the glass a warm room and the screen's glow */
+  /* the room, painted: a warm lamp lit back wall, a darker floor band and a soft cone from a ceiling light */
+  const roomTex = CH.canvasTex(THREE, 512, 320, (g, w, h) => {
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#1f5a58'); bg.addColorStop(0.3, '#3f9e86'); bg.addColorStop(0.7, '#5cc49c'); bg.addColorStop(0.78, '#23524a'); bg.addColorStop(1, '#1a3c3e');
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    const c = g.createRadialGradient(w * 0.42, 0, 0, w * 0.42, h * 0.3, w * 0.5); c.addColorStop(0, 'rgba(190,255,225,0.85)'); c.addColorStop(1, 'rgba(190,255,225,0)'); g.fillStyle = c; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(20,50,60,0.5)'; g.fillRect(w * 0.06, h * 0.16, w * 0.16, h * 0.4);   /* a cabinet against the back wall */
+    const sh = g.createLinearGradient(0, 0, w, 0); sh.addColorStop(0, 'rgba(80,40,60,0.5)'); sh.addColorStop(0.15, 'rgba(80,40,60,0)'); sh.addColorStop(0.85, 'rgba(80,40,60,0)'); sh.addColorStop(1, 'rgba(80,40,60,0.5)'); g.fillStyle = sh; g.fillRect(0, 0, w, h);
+  });
+  const room = new THREE.Mesh(new THREE.PlaneGeometry(WW + 0.2, WH + 0.2), new THREE.MeshStandardMaterial({ name: 'interior-glow', color: 0x000000, emissive: 0xffffff, emissiveMap: roomTex, emissiveIntensity: 1.15, roughness: 1 }));
+  room.material.userData.txSurface = false; room.userData.txBevel = false;
+  room.position.set(WX, SLAB + WS + WH / 2, HD / 2 - 0.35); hub.add(room);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.52), new THREE.MeshStandardMaterial({ name: 'screen-glow', color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 2.3, roughness: 1 }));
+  screen.material.userData.txSurface = false; screen.userData.txBevel = false; screen.name = 'hub-screen';
+  screen.position.set(WX + 0.25, SLAB + WS + 0.5, HD / 2 - 0.3); hub.add(screen);
+  { const bz = TXT.roundedBox(0.94, 0.6, 0.04, 0.015, new THREE.MeshStandardMaterial({ name: 'plastic-bezel', color: 0x23263a, roughness: 0.5 })); bz.position.set(WX + 0.25, SLAB + WS + 0.5, HD / 2 - 0.325); hub.add(bz);
+    const nk = TXT.roundedBox(0.06, 0.2, 0.04, 0.01, bz.material); nk.position.set(WX + 0.25, SLAB + WS + 0.2, HD / 2 - 0.33); hub.add(nk); }
+  { const desk = TXT.roundedBox(1.6, 0.05, 0.5, 0.015, new THREE.MeshStandardMaterial({ name: 'wood-desk', color: 0x8a5a3a, roughness: 0.6 })); desk.position.set(WX, SLAB + WS + 0.12, HD / 2 - 0.32); hub.add(desk);
+  }
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(WW, WH), new THREE.MeshPhysicalMaterial({ name: 'window-glass', color: 0xe8fff4, roughness: 0.05, metalness: 0, transmission: 0.85, thickness: 0.01, transparent: true, opacity: 0.1, clearcoat: 1 }));
+  glass.material.userData.txSurface = false; glass.userData.txBevel = false; glass.position.set(WX, SLAB + WS + WH / 2, HD / 2 + 0.03); hub.add(glass);
+  for (const [w, h, x, y] of [[WW + 0.12, 0.07, 0, WH / 2], [WW + 0.12, 0.07, 0, -WH / 2], [0.07, WH, -WW / 2, 0], [0.07, WH, WW / 2, 0], [0.05, WH, 0, 0]]) {
+    const f = TXT.roundedBox(w, h, 0.1, 0.015, frameM); f.position.set(WX + x, SLAB + WS + WH / 2 + y, HD / 2 + 0.06); hub.add(f);
+  }
+  { const sill = TXT.roundedBox(WW + 0.3, 0.05, 0.2, 0.015, frameM); sill.position.set(WX, SLAB + WS - 0.06, HD / 2 + 0.12); hub.add(sill); }
+  /* a gutter along the front eave and a downspout at each front corner, with a splash block */
+  { const gy = SLAB + HE - OV * Math.sin(ang) - 0.12, gz = HD / 2 + OV * Math.cos(ang) + 0.1;
+    const gt = TXT.roundedBox(HW + 2 * OV, 0.13, 0.13, 0.03, galv0); gt.position.set(0, gy, gz); gt.name = 'galv-gutter'; hub.add(gt);
+    for (const sx of [-1, 1]) { const x = sx * (HW / 2 - 0.25);
+      K.bar([x, gy, gz], [x, gy - 0.25, HD / 2 + 0.12], 0.045, galv0, 10, hub);
+      if (sx < 0) {   /* the left one took a bumper once: a kink and a crushed run at knee height */
+        const ky = SLAB + 1.0, kz = HD / 2 + 0.12;
+        K.bar([x, gy - 0.25, kz], [x, ky + 0.22, kz], 0.045, galv0, 10, hub);
+        K.bar([x, ky + 0.22, kz], [x + 0.07, ky, kz + 0.06], 0.041, galv0, 10, hub);
+        K.bar([x + 0.07, ky, kz + 0.06], [x + 0.02, ky - 0.2, kz + 0.02], 0.038, galv0, 10, hub);
+        K.bar([x + 0.02, ky - 0.2, kz + 0.02], [x, SLAB + 0.25, kz], 0.045, galv0, 10, hub);
+      } else K.bar([x, gy - 0.25, HD / 2 + 0.12], [x, SLAB + 0.25, HD / 2 + 0.12], 0.045, galv0, 10, hub);
+      K.bar([x, SLAB + 0.25, HD / 2 + 0.12], [x, SLAB + 0.05, HD / 2 + 0.42], 0.045, galv0, 10, hub);
+      const sb = TXT.roundedBox(0.3, 0.06, 0.6, 0.02, concM); sb.position.set(x, 0.03, HD / 2 + 0.6); sb.name = 'conc-splash'; hub.add(sb); } }
+  { const bn = K.make('bench', { length: 1.5, seed: 2 }); bn.position.set(-0.4, 0, HD / 2 + 0.75); hub.add(bn); }
+  /* a blank sign panel beside the door (no text, ever) */
+  { const sg = TXT.roundedBox(1.1, 0.6, 0.04, 0.03, doorM); sg.position.set(-0.55, SLAB + 1.75, HD / 2 + 0.08); sg.name = 'sign-blank'; hub.add(sg);
+    const bd = TXT.roundedBox(1.2, 0.7, 0.025, 0.035, frameM); bd.position.set(-0.55, SLAB + 1.75, HD / 2 + 0.06); hub.add(bd); }
+
+  /* the mini split condenser on the -x gable (lit side), its fan turning */
+  const cond = new THREE.Group(); cond.position.set(-HW / 2 - 0.42, SLAB + 0.1, 0.9); hub.add(cond);
+  { const body = TXT.roundedBox(0.36, 0.62, 0.82, 0.04, new THREE.MeshStandardMaterial({ name: 'painted-steel-white', color: 0xf3f1ea, roughness: 0.45, metalness: 0.2 })); body.position.y = 0.36; cond.add(body);
+    const grille = new THREE.Mesh(new THREE.CircleGeometry(0.24, 40), new THREE.MeshStandardMaterial({ name: 'fan-recess', color: 0x3a3a52, roughness: 0.8 })); grille.rotation.y = -Math.PI / 2; grille.position.set(-0.185, 0.38, 0.06); cond.add(grille);
+    for (const z of [-0.3, 0.3]) { const ft = TXT.roundedBox(0.4, 0.08, 0.08, 0.02, K.finish.galvanized()); ft.position.set(0, 0.04, z); cond.add(ft); } }
+  const fan = new THREE.Group(); fan.position.set(-0.19 - HW / 2 - 0.42, SLAB + 0.48, 0.96); fan.rotation.y = -Math.PI / 2; hub.add(fan); fan.name = 'condenser-fan';
+  for (let k = 0; k < 3; k++) { const b = TXT.roundedBox(0.09, 0.2, 0.012, 0.01, new THREE.MeshStandardMaterial({ name: 'fan-blade-plastic', color: 0x9aa0b4, roughness: 0.5 })); b.position.set(Math.cos(k * 2.094) * 0.11, Math.sin(k * 2.094) * 0.11, 0.01); b.rotation.z = k * 2.094 - Math.PI / 2 + 0.4; fan.add(b); }
+
+  /* the antenna mast on the -x gable with a small dish facing out over the plains */
+  const galv = K.finish.galvanized();
+  K.bar([-HW / 2 - 0.16, SLAB + 1.6, -1.2], [-HW / 2 - 0.16, SLAB + HE + RISE + 1.6, -1.2], 0.035, galv, 12, hub);
+  for (const y of [SLAB + 2.0, SLAB + HE - 0.2]) K.bar([-HW / 2 - 0.16, y, -1.2], [-HW / 2 - 0.02, y, -1.2], 0.02, galv, 8, hub);
+  const dish = TXT.lathe([[0, 0], [0.12, 0.012], [0.24, 0.05], [0.3, 0.085], [0.29, 0.09], [0, 0.02]], new THREE.MeshStandardMaterial({ name: 'painted-steel-dish', color: 0xf0eee8, roughness: 0.4, metalness: 0.2, side: THREE.DoubleSide }), { segments: 40 });
+  dish.rotation.z = Math.PI / 2 + 0.15; dish.position.set(-HW / 2 - 0.3, SLAB + HE + RISE + 1.0, -1.2); hub.add(dish); dish.name = 'mast-dish';
+  K.bar([-HW / 2 - 0.16, SLAB + HE + RISE + 1.0, -1.2], [-HW / 2 - 0.3, SLAB + HE + RISE + 1.0, -1.2], 0.025, galv, 8, hub);
+
+  /* dust and splash up the base of every wall, the red clay the wind and the rain throw at it */
+  const dustTex = CH.canvasTex(THREE, 256, 128, (g, w, h) => {
+    const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(128,52,32,0.78)'); gr.addColorStop(0.22, 'rgba(140,62,40,0.42)'); gr.addColorStop(0.55, 'rgba(150,80,52,0.14)'); gr.addColorStop(1, 'rgba(170,100,60,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); const r3 = CH.rng(77);
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(140,56,32,' + (0.2 + r3() * 0.4) + ')'; const y = h - Math.pow(r3(), 2) * h * 0.8; g.fillRect(r3() * w, y, 1 + r3() * 2, 1 + r3() * 3); }
+  }, [4, 1]);
+  const dustM = new THREE.MeshStandardMaterial({ name: 'clay-dust', map: dustTex, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -3 });
+  dustM.userData.txSurface = false;
+  for (const [w, x, z, ry] of [[HW, 0, HD / 2 + 0.056, 0], [HW, 0, -HD / 2 - 0.056, Math.PI], [HD, -HW / 2 - 0.056, 0, -Math.PI / 2], [HD, HW / 2 + 0.056, 0, Math.PI / 2]]) {
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.8), dustM); d.position.set(x, SLAB + 0.4, z); d.rotation.y = ry; d.userData.txBevel = false; d.renderOrder = 2; hub.add(d);
+  }
+  /* rust runs from the roof screws: a weep under every fastener along the eave, longer where the trim holds water */
+  const rustTex = CH.canvasTex(THREE, 1024, 256, (g, w, h) => {
+    const r4 = CH.rng(4404); const n = 30;
+    for (let i = 0; i < n; i++) {
+      const x = (i + 0.5) / n * w + (r4() - 0.5) * 6, l = h * (0.25 + r4() * 0.7), a = 0.25 + r4() * 0.35;
+      const s = g.createLinearGradient(0, 0, 0, l); s.addColorStop(0, 'rgba(132,62,30,' + a + ')'); s.addColorStop(0.35, 'rgba(150,78,40,' + a * 0.6 + ')'); s.addColorStop(1, 'rgba(150,80,45,0)');
+      g.fillStyle = s; g.fillRect(x - 2, 0, 3 + r4() * 2, l);
+      g.fillStyle = 'rgba(110,50,26,' + (a + 0.2) + ')'; g.beginPath(); g.arc(x, 4, 3, 0, 6.283); g.fill();
+    }
+    const gd = g.createLinearGradient(0, 0, 0, h * 0.3); gd.addColorStop(0, 'rgba(90,70,60,0.28)'); gd.addColorStop(1, 'rgba(90,70,60,0)'); g.fillStyle = gd; g.fillRect(0, 0, w, h * 0.3);
+  }, null);
+  const rustM = new THREE.MeshStandardMaterial({ name: 'rust-weep', map: rustTex, transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -3 });
+  rustM.userData.txSurface = false;
+  for (const [w, x, z, ry] of [[HW, 0, HD / 2 + 0.057, 0], [HW, 0, -HD / 2 - 0.057, Math.PI], [HD, -HW / 2 - 0.057, 0, -Math.PI / 2], [HD, HW / 2 + 0.057, 0, Math.PI / 2]]) {
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.0), rustM); d.position.set(x, SLAB + HE - 0.5, z); d.rotation.y = ry; d.userData.txBevel = false; d.renderOrder = 3; hub.add(d);
+  }
+  /* the screen's green light spilling out of the window onto the wall under it, the bench and the caliche */
+  const spillTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+    const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); rg.addColorStop(0, 'rgba(79,199,154,0.75)'); rg.addColorStop(0.45, 'rgba(79,199,154,0.32)'); rg.addColorStop(1, 'rgba(79,199,154,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  }, null);
+  const spillM = new THREE.MeshBasicMaterial({ name: 'screen-spill', map: spillTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, toneMapped: false });
+  spillM.userData.txSurface = false;
+  { const sw = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.8), spillM); sw.material = spillM.clone(); sw.material.opacity = 0.6; sw.position.set(WX, SLAB + WS + WH / 2 - 0.2, HD / 2 + 0.058); sw.userData.txBevel = false; sw.renderOrder = 4; hub.add(sw);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 3.6), spillM); sg.rotation.x = -Math.PI / 2; sg.position.set(WX - 0.6, 0.03, HD / 2 + 1.7); sg.userData.txBevel = false; sg.renderOrder = 4; hub.add(sg);
+    const sb = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), spillM); sb.rotation.x = -Math.PI / 2; sb.position.set(-0.4, SLAB + 0.47, HD / 2 + 0.75); sb.userData.txBevel = false; sb.renderOrder = 5; hub.add(sb); }
+  const spillLight = new THREE.PointLight(CH.ACCENT, 30, 6, 2); spillLight.position.set(WX, SLAB + WS + 0.5, HD / 2 + 0.7); hub.add(spillLight);
+  const spills = []; hub.traverse((o) => { if (o.isMesh && o.material === spillM) spills.push(o); });
+
+  hub.position.set(HUB[0], 0, HUB[2]); hub.rotation.y = HUB_RY;
+  hub.traverse((m) => { if (m.isMesh) { m.castShadow = !(m === glass || m === room || m === screen || m.material === dustM || m.material === rustM || m.material === spillM); m.receiveShadow = true; } });
+  TXT.add(R, hub); TXT.contact(R, hub);
+  hub.updateMatrixWorld(true);
+  const H = (p) => { const v = hub.localToWorld(new THREE.Vector3(p[0], p[1], p[2])); return [v.x, v.y, v.z]; };
+  /* the window's glow reaching out a little, in the accent: the thing the grant can buy is lit */
+  const winGlow = CH.lampGlow(THREE, R, H([WX + 0.25, SLAB + WS + 0.45, HD / 2 + 0.2]), CH.ACCENT, 1.25, 0);
+  winGlow.material.opacity = 0.5; winGlow.name = 'window-glow';
+
+  /* the gravel lot in front of the hub */
+  { const lot = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.MeshStandardMaterial({ name: 'caliche-gravel-lot', color: 0xe2d4b8, roughness: 0.95 }));
+    lot.rotation.x = -Math.PI / 2; lot.scale.set(1.5, 1, 1); lot.position.set(HUB[0] - 1.5, 0.02, HUB[2] + 6.5); lot.receiveShadow = true; lot.userData.txBevel = false; TXT.add(R, lot); }
+
+  /* ---- THE PICKUP, parked nose in beside the hub ------------------------------------------------------------ */
+  const truck = K.make('pickup', { color: CH.BLUE, metallic: true, seed: 3 });
+  { const p = H([HW / 2 + 2.2, 0, 1.4]); truck.position.set(p[0], 0, p[2]); truck.rotation.y = HUB_RY + Math.PI; TXT.add(R, truck); TXT.contact(R, truck); }
+
+  /* ---- THE POLE and its service drop to the hub ------------------------------------------------------------- */
+  const pole = K.make('utility_pole', { transformer: true, guy: true, guyDir: -1, height: 10.7, seed: 2 });
+  { const p = H([HW / 2 + 1.6, 0, -5.5]); pole.position.set(p[0], 0, p[2]); pole.rotation.y = HUB_RY + 0.3; TXT.add(R, pole); TXT.contact(R, pole);
+    K.cable([p[0], 8.4, p[2]], H([HW / 2 + 0.1, SLAB + HE + 0.6, -1.2]), 0.5, 0.012, new THREE.MeshStandardMaterial({ name: 'rubber-cable', color: 0x2a2a38, roughness: 0.7 }), R.scene); }
+
+  /* ---- THE RESIDENT, walking away from us toward the door, back to the lens, key on the side we see ---------- */
+  const walker = K.make('person', { role: 'resident', pose: 'walk', seed: 19, hat: 'cap', hatColor: 0xa8553a, shirt: 0x7a3f6e, trousers: 0x2f4a6c });
+  walker.position.set(WALK[0], 0, WALK[2]);
+  walker.rotation.y = Math.atan2(HUB[0] - 2.3 - WALK[0], HUB[2] + 4 - WALK[2]);
+  TXT.add(R, walker); TXT.contact(R, walker);
+
+  /* ---- MESQUITE along the verge, a windmill far off, grass and scrub --------------------------------------- */
+  const trees = [];
+  for (const [x, z, h, s, sd] of [[9.0, -3, 5.6, 8, 2], [13, -31, 5.2, 7, 5], [-7.5, -30, 4.6, 6.5, 7], [-16, -60, 5, 7, 9], [26, -70, 5.5, 8, 11]]) {
+    const t = K.make('mesquite', { height: h, spread: s, seed: sd }); t.position.set(x, 0, z); t.rotation.y = rnd() * 6.28; TXT.add(R, t); TXT.contact(R, t); trees.push(t);
+  }
+  const mill = K.make('windmill', { tower: 9, wheel: 2.44, yaw: -0.4, seed: 3 }); mill.position.set(-15, 0, -68); TXT.add(R, mill); TXT.contact(R, mill);
+  let wheel = null; mill.traverse((o) => { if (!wheel && o.isGroup && Math.abs(o.position.z - 0.55) < 1e-6 && Math.abs(o.position.x - 0.12) < 1e-6) wheel = o; });
+  if (!wheel) throw new Error('windmill wheel not found');
+
+  const cw = (x, z) => [x, z];
+  TXT.scatter(R, { kind: 'grass', count: 2600, area: [-40, -90, -3.4, 6], seed: 4401, scale: [0.35, 0.7], colors: [0xb8a35a, 0x9c8a46, 0xc9b878, 0x7f8a48] });
+  TXT.scatter(R, { kind: 'grass', count: 2600, area: [2.6, -14, 40, 6], seed: 4402, scale: [0.35, 0.7], colors: [0xb8a35a, 0x9c8a46, 0xc9b878, 0x7f8a48] });
+  TXT.scatter(R, { kind: 'scrub', count: 160, area: [-60, -120, 60, -28], seed: 4403, scale: [0.5, 1.1], avoid: [[HUB[0] - 8, HUB[2] - 6, HUB[0] + 10, HUB[2] + 12]] });
+  TXT.scatter(R, { kind: 'rock', count: 90, area: [-14, -30, 14, 3], seed: 4404, scale: [0.06, 0.18], avoid: [[-3.4, -30, 3.2, 3]] });
+  void cw;
+  TXT.weather(R, { grime: 0.25, height: 0.7, mottle: 0.05 });
+
+  /* ---- THE FILM: the screen in the window flickers as a call connects, the condenser fan turns, the far windmill
+   * turns in the wind and the near mesquite stirs ---------------------------------------------------------------- */
+  TXT.act(R, screen, 'fn', { name: 'screen-call', fn: (t, o, rest) => { o.material.emissiveIntensity = rest.emissive * (0.72 + 0.28 * (0.5 + 0.5 * Math.cos(Math.PI * 2 * t / 1.9))); } });
+  TXT.act(R, winGlow, 'fn', { name: 'window-glow', fn: (t, o) => { o.material.opacity = 0.5 * (0.75 + 0.25 * Math.cos(Math.PI * 2 * t / 1.9)); } });
+  TXT.act(R, spillLight, 'fn', { name: 'spill-light', fn: (t, o) => { o.intensity = 30 * (0.75 + 0.25 * Math.cos(Math.PI * 2 * t / 1.9)); } });
+  TXT.act(R, spills[0], 'fn', { name: 'spill', fn: (t, o) => { o.material.opacity = 0.8 + 0.2 * Math.cos(Math.PI * 2 * t / 1.9); } });
+  TXT.act(R, fan, 'spin', { axis: 'z', speed: 9 });
+  TXT.act(R, wheel, 'spin', { axis: 'z', speed: 3.2 });
+  TXT.act(R, trees[0], 'swing', { axis: 'z', amp: 0.012, period: 3.4 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* acceptance: the hub owns at least a third of the frame width, the walker at least a fifth of its height */
+  const rh = CH.rectOf(THREE, R, hub, 0), rw = CH.rectOf(THREE, R, walker, 0);
+  const hubW = (Math.min(CH.W, rh[0] + rh[2]) - Math.max(0, rh[0])) / CH.W, walkH = rw[3] / CH.H;
+  if (hubW < 0.33) throw new Error('the access point spans ' + hubW.toFixed(2) + ' of the frame width, under a third');
+  if (walkH < 0.2) throw new Error('the walker stands ' + walkH.toFixed(2) + ' of the frame height, under a fifth');
+  window.__frame04 = { hubW, walkH };
+
+  /* the label pill beside the lit window it names, to its right on the wall */
+  const wr = CH.project(THREE, R, H([WX + WW / 2 + 0.1, SLAB + WS + WH * 0.62, HD / 2 + 0.1]));
+  const lab = document.getElementById('lab-hub');
+  lab.style.left = Math.round(Math.min(CH.W - 64 - lab.offsetWidth, wr[0] + 12)) + 'px';
+  lab.style.top = Math.round(wr[1] - lab.offsetHeight / 2) + 'px';
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.66 : 0.5, fade: 90 }); });
+    /* the type sits on the sky's own cobalt: one wide seat, faded past its own size, so it has no edge to read */
+    CH.seat(cx, { sel: '.hook, .dek, .kick', a: 0.2, fade: 420 });
+    CH.seat(cx, { sel: '.dek', a: 0.24, fade: 320 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
