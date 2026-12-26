@@ -63,7 +63,7 @@ TELEGRAM_SPACING_MINUTES = 3
 PLATFORM_SPACING_MINUTES = {'telegram': TELEGRAM_SPACING_MINUTES}
 
 # Upload-Post's YouTube project has one daily upload cap
-# shared by all its customers. It resets at midnight Pacific (2 AM Central, 11 PM Alaska) and by
+# shared by all its customers. It resets at midnight Pacific (2 AM Central) and by
 # late afternoon it is spent, so evening YouTube slots were refused on December 24th and 25th, 2026
 # (youtube_project_daily_upload_limit). Every YouTube slot therefore sits early in that day.
 # Slots are local Central times (hour, minute). 'weekend' falls back to 'daily'.
