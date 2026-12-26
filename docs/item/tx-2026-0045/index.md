@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-07 · Lubbock County's resolution asking large loads to disclose their use goes unconfirmed for another day. The station that covered it remains closed.
 - 2026-11-08 · Lubbock County's disclosure resolution for large loads stays unconfirmed for another day while the station's report stays closed to this project.
 - 2026-11-14 · Lubbock County's disclosure resolution for large loads remains unconfirmed while the station's report stays closed to this project.
+- 2026-12-25 · The Lubbock County resolution is unconfirmed on this reading. The cited station's pages remain closed to this project.
 
 ## Evidence
 

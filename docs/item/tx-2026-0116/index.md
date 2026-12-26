@@ -59,6 +59,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-10 · Dallas's legislative record again refused this reader, so a new date for the committee briefing on the Flock plate readers is unconfirmed.
 - 2026-12-11 · The Dallas committee record for the Flock briefing still reads as quoted, and no later committee action is posted.
 - 2026-12-16 · The committee's own legislative record of the briefing is unconfirmed on this reading, so the item rests on its last confirmed entry.
+- 2026-12-25 · Nothing new could be confirmed about the Dallas committee's police technology briefing because the city's legislative record turns this project away.
 
 ## Evidence
 

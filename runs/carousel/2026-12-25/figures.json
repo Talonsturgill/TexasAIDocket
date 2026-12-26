@@ -1,0 +1,103 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "five_year_usd": {
+  "value": 1400000000,
+  "from": [
+   "c6"
+  ],
+  "basis": "about $1.4 billion over five years, as printed"
+ },
+ "two_year_usd": {
+  "value": 563295386.36,
+  "from": [
+   "c7"
+  ],
+  "basis": "awarded for the first two years, as printed"
+ },
+ "offer_usd": {
+  "value": 37500000,
+  "from": [
+   "c1"
+  ],
+  "basis": "offered by HHSC, as printed"
+ },
+ "tape_ratio_five": {
+  "value": 1.0,
+  "from": [
+   "c6"
+  ],
+  "basis": "five year figure over itself"
+ },
+ "tape_ratio_two": {
+  "value": 0.4024,
+  "from": [
+   "c7",
+   "c6"
+  ],
+  "basis": "two year figure over five year figure"
+ },
+ "tape_ratio_offer": {
+  "value": 0.0268,
+  "from": [
+   "c1",
+   "c6"
+  ],
+  "basis": "offer over five year figure"
+ },
+ "rural_min_pct": {
+  "value": 60,
+  "from": [
+   "c13"
+  ],
+  "basis": "minimum rural members, percent, as printed"
+ },
+ "federal_pct": {
+  "value": 100,
+  "from": [
+   "c5"
+  ],
+  "basis": "as printed"
+ },
+ "units": {
+  "value": 10,
+  "from": [
+   "c13"
+  ],
+  "basis": "equal units drawn in the cooperative diorama, a drawing choice"
+ },
+ "rural_units": {
+  "value": 6,
+  "from": [
+   "c13"
+  ],
+  "basis": "units times minimum percent over 100"
+ },
+ "telehealth_services": {
+  "value": 4,
+  "from": [
+   "c3"
+  ],
+  "basis": "count of services listed"
+ },
+ "paperwork_tasks": {
+  "value": 3,
+  "from": [
+   "c15"
+  ],
+  "basis": "count of tasks listed"
+ },
+ "outcome_measures": {
+  "value": 3,
+  "from": [
+   "c18"
+  ],
+  "basis": "count of outcome areas listed"
+ },
+ "stakeholders": {
+  "value": 3,
+  "from": [
+   "c22"
+  ],
+  "basis": "count of stakeholder groups listed"
+ }
+}

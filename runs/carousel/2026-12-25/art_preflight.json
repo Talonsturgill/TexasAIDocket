@@ -1,0 +1,287 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    4,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "0316a67ab6de7190f28d7284ed624b3baf917b51a4978b4b3e34a0b959835853",
+    "render/slide-01.png": "8fe622c6bf49d56c4ffc013416c1d8709ae29fa90f3b74f13ff0ded45cfc8919",
+    "assets/js/deck/2026-12-25-clinicdoor-bespoke.js": "fcdb1d542d98202912a15fdc9bf26dbbb2c18b6dd7264911988b3271f0b0b156",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "98b2ca2f3953f481ec930c294e9c05010f3e35d3d87b1cfdccd90a3ac64115c3",
+    "render/slide-04.png": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c",
+    "slides/slide-09.html": "80bbefa401a94b48cd8746256b4bbf8957220150487bbd7cf2b3270789e39236",
+    "render/slide-09.png": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 58.3,
+      "mid": 0.598,
+      "dark": 0.005,
+      "grey_mid": 0.087,
+      "vivid": 0.215,
+      "median_C": 24.2
+    },
+    {
+      "frame": "slide-04.png",
+      "median_L": 47.4,
+      "mid": 0.666,
+      "dark": 0.005,
+      "grey_mid": 0.058,
+      "vivid": 0.72,
+      "median_C": 41.9
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 50.6,
+      "mid": 0.702,
+      "dark": 0.001,
+      "grey_mid": 0.177,
+      "vivid": 0.527,
+      "median_C": 31.3
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "0316a67ab6de7190f28d7284ed624b3baf917b51a4978b4b3e34a0b959835853",
+      "render/slide-01.png": "8fe622c6bf49d56c4ffc013416c1d8709ae29fa90f3b74f13ff0ded45cfc8919",
+      "assets/js/deck/2026-12-25-clinicdoor-bespoke.js": "fcdb1d542d98202912a15fdc9bf26dbbb2c18b6dd7264911988b3271f0b0b156",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "98b2ca2f3953f481ec930c294e9c05010f3e35d3d87b1cfdccd90a3ac64115c3",
+      "render/slide-04.png": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c",
+      "slides/slide-09.html": "80bbefa401a94b48cd8746256b4bbf8957220150487bbd7cf2b3270789e39236",
+      "render/slide-09.png": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 1,
+          "round": 3,
+          "score": 8.0,
+          "points": {
+            "only_this_sentence": 8,
+            "one_idea": 9,
+            "composed": 8,
+            "crafted": 8,
+            "unlike_neighbours": 8,
+            "honest": 9
+          },
+          "fixes": [
+            "The wall behind the type is still mostly one blue field, and the fainter light bar in this render leaves it a touch flatter. A wall-mounted otoscope or a hand-sanitizer dispenser at the right edge near the window casing would make it unmistakably an exam room wall, without entering the type's quiet. Do not fade the wall light any further, or it slides back toward a plate.",
+            "The paper in the foreground at the frame foot is soft and slightly smeared under the site line. Keep it in focus down to the edge, or crop a little tighter, so the footer sits on crisp crinkled paper."
+          ],
+          "verdict": "ship",
+          "better_than_round2": true,
+          "comparison": "Better than round 2 and level with the previous repaired render (8.0). The stronger text wash and fainter wall light change almost nothing at 432 px. The wall still reads as a textured room wall running into the wainscot cap, with no frame, and the recorder stays seated in the sun pool with its USB-C lead looping off the table edge. Strong, with one soft spot: the wall is still mostly plain blue."
+        },
+        "render_sha256": "8fe622c6bf49d56c4ffc013416c1d8709ae29fa90f3b74f13ff0ded45cfc8919",
+        "inputs": {
+          "slides/slide-01.html": "0316a67ab6de7190f28d7284ed624b3baf917b51a4978b4b3e34a0b959835853",
+          "render/slide-01.png": "8fe622c6bf49d56c4ffc013416c1d8709ae29fa90f3b74f13ff0ded45cfc8919",
+          "assets/js/deck/2026-12-25-clinicdoor-bespoke.js": "fcdb1d542d98202912a15fdc9bf26dbbb2c18b6dd7264911988b3271f0b0b156",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 4,
+        "role": "evidence",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 4,
+          "score": 8.0,
+          "points": {
+            "only_this_sentence": 8,
+            "one_idea": 9,
+            "composed": 8,
+            "crafted": 7,
+            "unlike_neighbours": 9,
+            "honest": 9
+          },
+          "fixes": [
+            "The footer washes show as two dark teal smudges on the sunlit sand and grass at the bottom corners: let the frame's own shadow make that quiet instead (the walker's and a mesquite's long shadows reaching across the road's foot), so no blob edge sits on the brightest ground.",
+            "The green glow now carries the destination but blooms as a flat haze over the whole wall left of the window: tighten it to a spill from the window onto the sill, the bench and the caliche below, and add the rust runs under the roof screws and a dented downspout so the siding is weathered past the clay splash."
+          ],
+          "verdict": "ship",
+          "worse_than_round1": false,
+          "round1_fixes": {
+            "weathered_building_green_window": "landed: window lit in grant green with spill onto the road, red clay splash along the base; rust runs still absent",
+            "sky_makes_the_quiet_and_accent_pill_by_window": "landed: deep cobalt zenith behind the headline with no visible wash edges, label now an accent pill beside the window it names"
+          }
+        },
+        "render_sha256": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c",
+        "inputs": {
+          "assets/js/deck/2026-12-25-clinicdoor-bespoke.js": "fcdb1d542d98202912a15fdc9bf26dbbb2c18b6dd7264911988b3271f0b0b156",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-04.html": "98b2ca2f3953f481ec930c294e9c05010f3e35d3d87b1cfdccd90a3ac64115c3",
+          "render/slide-04.png": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 9,
+          "round": 3,
+          "score": 8.1,
+          "points": {
+            "only_this_sentence": 8,
+            "one_idea": 9,
+            "composed": 8,
+            "crafted": 8,
+            "unlike_neighbours": 8,
+            "honest": 9
+          },
+          "fixes": [
+            "The camera is still close to square on, so the facade reads partly as an elevation. A few degrees of yaw to the left would put the leaf's aluminum edge more fully against the green interior.",
+            "The mint spill on the lot still glows up into the footer. Fade it out before the frame foot so the site line sits on caliche grit rather than on light."
+          ],
+          "verdict": "ship",
+          "better_than_round2": true,
+          "comparison": "Better than round 2 and better than the earlier round 3 version (7.9). Both repair fixes landed. The leaf now swings out toward camera, and its aluminum stile, push bar and closer arm catch the sun, so 'propped open' reads at 432 px. The orange wedge sits at its foot with a contact shadow. A utility pole with a transformer and service drop at the top left gives back the rural place and the scale the pickup used to give. What remains is minor: a near-frontal camera and the spill glowing into the footer."
+        },
+        "render_sha256": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0",
+        "inputs": {
+          "assets/js/deck/2026-12-25-clinicdoor-bespoke.js": "fcdb1d542d98202912a15fdc9bf26dbbb2c18b6dd7264911988b3271f0b0b156",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "80bbefa401a94b48cd8746256b4bbf8957220150487bbd7cf2b3270789e39236",
+          "render/slide-09.png": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 4,
+    "visual_argument": "One lit window at the end of a caliche road makes a telehealth access point something a person walks to, and the grant green light ties it to the money.",
+    "build_risk": "A resident walking and a corrugated metal building at exterior scale must read as real and not as blocks; red clay ground and sky must stay vivid.",
+    "distinct_from_recent": "Dec 22 was a clinic corridor at plum shade, Dec 23 microscopy on blue. This deck leaves the building in butter sun over red clay."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "0316a67ab6de7190f28d7284ed624b3baf917b51a4978b4b3e34a0b959835853",
+      "render/slide-01.png": "8fe622c6bf49d56c4ffc013416c1d8709ae29fa90f3b74f13ff0ded45cfc8919",
+      "assets/js/deck/2026-12-25-clinicdoor-bespoke.js": "fcdb1d542d98202912a15fdc9bf26dbbb2c18b6dd7264911988b3271f0b0b156",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "4": {
+      "assets/js/deck/2026-12-25-clinicdoor-bespoke.js": "fcdb1d542d98202912a15fdc9bf26dbbb2c18b6dd7264911988b3271f0b0b156",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "98b2ca2f3953f481ec930c294e9c05010f3e35d3d87b1cfdccd90a3ac64115c3",
+      "render/slide-04.png": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c"
+    },
+    "9": {
+      "assets/js/deck/2026-12-25-clinicdoor-bespoke.js": "fcdb1d542d98202912a15fdc9bf26dbbb2c18b6dd7264911988b3271f0b0b156",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "90176b36c3aaa9ca8021d4d99e17a63c825144f7737881f438dc0ec4b328b502",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "80bbefa401a94b48cd8746256b4bbf8957220150487bbd7cf2b3270789e39236",
+      "render/slide-09.png": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "0316a67ab6de7190f28d7284ed624b3baf917b51a4978b4b3e34a0b959835853",
+    "slide-01.webp": "9badc3dcedfce7715846b028afac2c52d85d0fb0ad33e4137a29473896e5fa79",
+    "slides/slide-04.html": "98b2ca2f3953f481ec930c294e9c05010f3e35d3d87b1cfdccd90a3ac64115c3",
+    "slide-04.png": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c",
+    "slides/slide-09.html": "80bbefa401a94b48cd8746256b4bbf8957220150487bbd7cf2b3270789e39236",
+    "slide-09.png": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.webp",
+      "to_sha256": "9badc3dcedfce7715846b028afac2c52d85d0fb0ad33e4137a29473896e5fa79",
+      "from_sha256": "8fe622c6bf49d56c4ffc013416c1d8709ae29fa90f3b74f13ff0ded45cfc8919",
+      "psnr_db": 41.001
+    },
+    {
+      "to": "slide-04.png",
+      "to_sha256": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c",
+      "from_sha256": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0",
+      "from_sha256": "bf2b8e7ceb41537e36c9c4131a6439c26564d05711bff5d78da962b5bc2c72e0",
+      "psnr_db": 999.0
+    }
+  ]
+}

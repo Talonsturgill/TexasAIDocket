@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-07 · The AI training requirement for public employees stands as first read, with no newer reading. The statute site's bill pages still refuse this project.
 - 2026-11-08 · The training requirement for public employees stands on its first reading. The Legislature's bill pages still refuse this project.
 - 2026-11-14 · The training requirement for public employees rests on its first reading, because the Legislature's bill pages remain off limits.
+- 2026-12-25 · The state's AI training requirement was not reread. The capitol site's bill text stays closed to this project.
 
 ## Evidence
 

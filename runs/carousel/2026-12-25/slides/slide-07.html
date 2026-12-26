@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-25, frame 7 of 9, THE CONDITIONS (c18 c16 c17 c21). LOOK V2 win. REBUILD r2 (concept 2).
+     Three clear rain gauges stand strapped in galvanized brackets to a cedar fence rail outside a metal clinic under a
+     clean noon sky, all three dry: three instruments, none read yet. The camera stands low at the rail, a little below
+     the gauges, so they rise into the sky and the clinic falls soft behind. A galvanized tag wired under the rail carries
+     the two other conditions; a cup anemometer turns on the post top. The headline sits high in the open sky.
+     No accent: nothing is measured. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab.meas { font-family:"Manrope", "Inter", sans-serif; font-size:27px; letter-spacing:0; line-height:1.08; text-align:center; width:max-content; max-width:172px; white-space:normal; border-radius:22px; padding:8px 14px 9px; color:#fff6e2; background:rgba(28,30,96,0.78); box-shadow:0 6px 18px rgba(20,24,80,0.35); transform:translate(-50%,0); }
+  .lab.stamp { background:none; box-shadow:none; padding:0; border-radius:0; font-size:27px; font-weight:700; letter-spacing:0.04em; line-height:1.18; color:#1b2452; text-shadow:0 -1px 0 rgba(20,22,60,0.3), 0 1.5px 0 rgba(255,252,240,0.75); transform:translate(-50%,-50%); text-align:center; }
+  #lab-r, #lab-s { font-family:"Manrope", sans-serif; font-weight:800; letter-spacing:0.01em; font-size:28px; line-height:1.12; }
+  #lab-s { white-space:nowrap; }
+  #lab-r { width:300px; white-space:normal; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:900px; text-align:left">Every funded site will measure outcomes</h1>
+<p class="dek" id="dek" data-follow="24" style="left:74px; width:800px; text-align:left">Software and hardware must fully comply with CMS Health Tech Ecosystem criteria. CMS Early Adopters get priority.</p>
+<div class="lab meas" id="lab-q">Clinical quality</div>
+<div class="lab meas" id="lab-p">Patient experience</div>
+<div class="lab meas" id="lab-c">Cost reduction</div>
+<div class="lab stamp" id="lab-s">Compliant software only</div>
+<div class="lab stamp" id="lab-r">A plan for rural provider independence</div>
+<script>window.FIG = {"outcome_measures": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-25-clinicdoor-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 30;
+const POST_X = -0.42, POST_W = 0.089, POST_TOP = 1.10;       /* a 4x4 cedar post */
+const RAIL_T = 1.06, RAIL_H = 0.14, RAIL_D = 0.038;          /* a 2x6 cedar rail on the post's face */
+const RAIL_Z = POST_W / 2 + RAIL_D / 2;
+const GR = 0.052, GH = 0.36, G_Y0 = 0.86, GSP = 0.235, GX0 = 0.07;   /* the gauges: 104 mm clear tubes, 360 mm tall */
+const GZ = RAIL_Z + RAIL_D / 2 + 0.009 + GR;
+const TAG_X = -0.212, TAG_W = 0.34, TAG_H = 0.2, TAG_TOP = RAIL_T - RAIL_H - 0.03;
+const AIM = [0.2, 1.0, GZ];
+const YAW = 17 * Math.PI / 180, DIST = 2.5, CAM_Y = 0.9;
+const CAM = [AIM[0] + DIST * Math.sin(YAW), CAM_Y, AIM[2] + DIST * Math.cos(YAW)];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG).join(',').split(',');
+  if (keys.length !== 1 || keys[0] !== 'outcome_measures') throw new Error('frame 7 carries exactly outcome_measures');
+  const N = FIG.outcome_measures;
+  const heads = ['lab-q', 'lab-p', 'lab-c'];
+  if (N !== heads.length) throw new Error('FIG.outcome_measures is ' + N + ' but the rail names ' + heads.length + ' measures');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The conditions", counter: "07 / 09", src: "c18 c16 c17 c21", fit: { min: 78, max: 104, maxLines: 2 } });
+  CH.follow();
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 900 });
+  const LOOK = CH.aim(THREE, R, TXT, CAM, AIM, 562, 800, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  /* the deck's sunny sky, deepened at the horizon so the cream type holds over it */
+  const world = Object.assign({}, TXT.worlds.v2win, { zenith: 0x0d5cb4, horizon: 0x5fb8ec, haze: 0x9fd6f4, clouds: 0.3 });
+  TXT.sky(R, world);
+  TXT.deckRig(R, CH.rigSpec(W, 2.2, 4096), CH.rigOpts([0.05, 0.9, 0], { distance: 9, shadowFar: 24, normalBias: 0.0006 }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.normalBias = 0.0006; l.shadow.radius = 3; } });
+  TXT.ground(R, { surface: 'caliche', size: 600, seed: 7 });
+  TXT.scatter(R, { kind: 'grass', count: 1600, area: [-9, -26, 9, -0.6], avoid: [[-0.8, -1.2, 1.0, 0.3]], seed: 12, scale: [0.6, 1.1] });
+  TXT.scatter(R, { kind: 'scrub', count: 60, area: [-30, -40, 30, -4], seed: 5 });
+
+  const shade = (g) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const flat = (m) => { m.userData.txSurface = false; return m; };
+
+  /* THE CLINIC behind, far and soft: a metal building, cream ribbed walls over a clay wainscot, a pickup blue door, a
+   * galvanized roof edge. It is out of focus, a place and not an object. */
+  const clinic = new THREE.Group(); clinic.name = 'clinic';
+  { const rib = CH.canvasTex(THREE, 512, 256, (g, w, h) => { g.fillStyle = '#efe2c8'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(120,90,60,0.18)'; g.fillRect(x, 0, 3, h); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(x + 4, 0, 2, h); } }, [6, 1]);
+    const wallM = new THREE.MeshStandardMaterial({ name: 'clinic-ribbed-paint', map: rib, roughness: 0.6, metalness: 0.2 });
+    const wall = K.box(24, 3.4, 10, wallM, 0, 0, 0, 0.05, clinic);
+    const wain = K.box(24.06, 0.9, 10.06, new THREE.MeshStandardMaterial({ name: 'clinic-wainscot-paint', color: CH.CLAY, roughness: 0.6, metalness: 0.2 }), 0, 0, 0, 0.03, clinic);
+    const roof = K.box(24.6, 0.18, 10.6, K.finish.galvanized(), 0, 3.4, 0, 0.03, clinic);
+    const door = K.box(1.1, 2.2, 0.08, new THREE.MeshStandardMaterial({ name: 'clinic-door-paint', color: CH.BLUE, roughness: 0.45 }), -2.4, 0, 5.02, 0.02, clinic);
+    const awn = K.box(2.4, 0.08, 1.2, K.finish.galvanized(), -2.4, 2.45, 5.6, 0.02, clinic);
+    for (let i = 0; i < 3; i++) K.box(1.5, 1.0, 0.06, new THREE.MeshPhysicalMaterial({ name: 'clinic-window-glass', color: 0x6fa8c8, roughness: 0.08, metalness: 0.3 }), 1.4 + i * 2.6, 1.2, 5.02, 0.02, clinic);
+    clinic.position.set(-3.5, 0, -34); clinic.rotation.y = 0.12; shade(clinic); TXT.add(R, clinic); }
+
+  /* THE FENCE, sharp: everything the lens is focused on goes in fg */
+  const fg = new THREE.Group(); fg.name = 'fence'; TXT.add(R, fg);
+  const cedarTex = CH.canvasTex(THREE, 1024, 256, (g, w, h) => {
+    const rnd = CH.rng(77); g.fillStyle = '#9c5d3e'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 160; i++) { const y = rnd() * h, a = 0.05 + rnd() * 0.12; g.strokeStyle = rnd() < 0.5 ? `rgba(70,34,22,${a})` : `rgba(214,160,120,${a})`; g.lineWidth = 0.6 + rnd() * 2.2;
+      g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 3 + (rnd() - 0.5) * 2); g.stroke(); }
+    for (let i = 0; i < 5; i++) { const x = rnd() * w, y = rnd() * h; const r = g.createRadialGradient(x, y, 0, x, y, 18); r.addColorStop(0, 'rgba(60,28,18,0.6)'); r.addColorStop(1, 'rgba(60,28,18,0)'); g.fillStyle = r; g.fillRect(x - 20, y - 20, 40, 40); }
+  });
+  cedarTex.wrapS = cedarTex.wrapT = THREE.RepeatWrapping;
+  const cedar = new THREE.MeshStandardMaterial({ name: 'cedar-wood', map: cedarTex, roughness: 0.82 });
+  cedar.userData.txSurface = 'wood';
+  const galv = K.finish.galvanized();
+  { const post = K.box(POST_W, POST_TOP + 0.2, POST_W, cedar, POST_X, -0.2, 0, 0.004, fg); K.uvBox(post.geometry, 0.6);
+    post.geometry.attributes.uv.array.forEach((v, i, a) => { if (i % 2 === 0) { const u = a[i], vv = a[i + 1]; a[i] = vv; a[i + 1] = u; } });
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(POST_W * 0.78, 0.035, 4), galv); cap.rotation.y = Math.PI / 4; cap.position.set(POST_X, POST_TOP + 0.0175, 0); fg.add(cap);
+    const rail = K.box(2.6, RAIL_H, RAIL_D, cedar, POST_X - 0.06 + 1.3, RAIL_T - RAIL_H, RAIL_Z, 0.003, fg); K.uvBox(rail.geometry, 0.6);
+    for (const dy of [0.035, 0.105]) { const s = K.cyl(0.006, 0.006, 0.004, galv, POST_X, 0, RAIL_Z + RAIL_D / 2, 12, fg); s.rotation.x = Math.PI / 2; s.position.y = RAIL_T - RAIL_H + dy; } }
+
+  /* THE GAUGES: N clear rain gauges in galvanized brackets, all dry. Glass reads by its edge: a fresnel skin over each
+   * clear wall, bright inside the edge and navy at it. */
+  const clear = new THREE.MeshPhysicalMaterial({ name: 'gauge-clear-acrylic', color: 0xf2f8ff, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.03, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.8 });
+  clear.userData.txSurface = 'glass';
+  const rims = [];
+  const rimMat = () => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.FrontSide,
+      uniforms: { k: { value: 1.0 } },
+      vertexShader: 'varying vec3 n; varying vec3 v; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform float k; varying vec3 n; varying vec3 v; void main(){ float f = 1.0 - abs(dot(normalize(n), normalize(v))); vec3 hi = vec3(1.0, 0.985, 0.94); vec3 lo = vec3(0.13, 0.16, 0.40); vec3 c = mix(hi, lo, smoothstep(0.72, 0.97, f)); float a = clamp(k * (0.95 * pow(f, 2.4) + 0.05), 0.0, 1.0); gl_FragColor = vec4(c, a); }' });
+    m.userData.txSurface = false; rims.push(m); return m; };
+  const tickTex = CH.canvasTex(THREE, 512, 1024, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(26,34,92,0.95)';
+    for (let i = 0; i <= 50; i++) { const y = h - 30 - i * (h - 60) / 50, L = i % 10 === 0 ? 60 : i % 5 === 0 ? 42 : 26, t = i % 10 === 0 ? 6 : 3.5;
+      g.fillRect(0, y - t / 2, L, t); g.fillRect(w - L, y - t / 2, L, t); }
+    g.fillRect(0, 30, 4, h - 60); g.fillRect(w - 4, 30, 4, h - 60);
+  });
+  const ticksM = flat(new THREE.MeshBasicMaterial({ name: 'gauge-graduation-print', map: tickTex, transparent: true, depthWrite: false, toneMapped: false, color: 0xffffff }));
+  const capM = new THREE.MeshPhysicalMaterial({ name: 'gauge-base-plastic', color: 0xf3efe6, roughness: 0.35, clearcoat: 0.5 });
+  capM.userData.txSurface = 'plastic';
+  const gauges = [];
+  for (let i = 0; i < N; i++) {
+    const g = new THREE.Group(); g.name = 'gauge-' + i;
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(GR, GR, GH - 0.06, 64, 1, true), clear); body.position.y = 0.03 + (GH - 0.06) / 2; body.renderOrder = 2; g.add(body);
+    const skin = new THREE.Mesh(new THREE.CylinderGeometry(GR + 0.0004, GR + 0.0004, GH - 0.06, 64, 1, true), rimMat()); skin.position.copy(body.position); skin.renderOrder = 4; skin.userData.txBevel = false; g.add(skin);
+    /* the funnel collar and its rim at the top, and the cone into the measuring tube */
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(GR + 0.004, GR + 0.004, 0.06, 64, 1, true), clear); col.position.y = GH - 0.03; col.renderOrder = 2; g.add(col);
+    const colSkin = new THREE.Mesh(new THREE.CylinderGeometry(GR + 0.0044, GR + 0.0044, 0.06, 64, 1, true), rimMat()); colSkin.position.y = GH - 0.03; colSkin.renderOrder = 4; colSkin.userData.txBevel = false; g.add(colSkin);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(GR + 0.004, 0.0022, 12, 64), new THREE.MeshPhysicalMaterial({ name: 'gauge-rim-acrylic', color: 0xe8f2ff, roughness: 0.08, transparent: true, opacity: 0.7, clearcoat: 1 }));
+    lip.rotation.x = Math.PI / 2; lip.position.y = GH; g.add(lip);
+    const fun = new THREE.Mesh(new THREE.LatheGeometry([[0.009, GH - 0.085], [GR + 0.002, GH - 0.008]].map((p) => new THREE.Vector2(p[0], p[1])), 64), clear); fun.renderOrder = 2; g.add(fun);
+    const funSkin = new THREE.Mesh(new THREE.LatheGeometry([[0.0094, GH - 0.085], [GR + 0.0024, GH - 0.008]].map((p) => new THREE.Vector2(p[0], p[1])), 64), rimMat()); funSkin.renderOrder = 4; funSkin.userData.txBevel = false; g.add(funSkin);
+    /* the inner measuring tube with its graduations, empty */
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, GH - 0.13, 40, 1, true), rimMat()); tube.position.y = 0.03 + (GH - 0.13) / 2; tube.renderOrder = 3; g.add(tube);
+    const ticks = new THREE.Mesh(new THREE.CylinderGeometry(0.0174, 0.0174, GH - 0.13, 40, 1, true), ticksM); ticks.position.copy(tube.position); ticks.renderOrder = 5; ticks.userData.txBevel = false; g.add(ticks);
+    /* the moulded base cup */
+    g.add(new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [GR - 0.004, 0], [GR + 0.003, 0.004], [GR + 0.003, 0.036], [GR - 0.001, 0.04], [0, 0.04]].map((p) => new THREE.Vector2(p[0], p[1])), 64), capM));
+    /* the bracket: a galvanized back strap screwed to the rail, two bands round the tube */
+    const back = TXT.roundedBox(0.046, 0.26, 0.004, 0.0015, galv); back.position.set(0, 0.17, -GR - 0.0065); g.add(back);
+    for (const y of [0.075, 0.27]) {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(GR + 0.0028, GR + 0.0028, 0.018, 64, 1, true), galv); band.position.y = y; band.material.side = THREE.DoubleSide; band.userData.noCast = true; g.add(band);
+      for (const s of [-1, 1]) { const ear = TXT.roundedBox(0.012, 0.018, 0.014, 0.002, galv); ear.position.set(s * 0.02, y, -GR - 0.002); g.add(ear); }
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.034, 12), galv); bolt.rotation.z = Math.PI / 2; bolt.position.set(0, y, -GR - 0.002); g.add(bolt); }
+    for (const y of [0.12, 0.225]) { const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.003, 14), galv); sc.rotation.x = Math.PI / 2; sc.position.set(0.0, y, -GR - 0.004); g.add(sc); }
+    g.position.set(GX0 + i * GSP, G_Y0, GZ); g.rotation.y = YAW * 0.6;
+    shade(g); g.traverse((m) => { if (m.userData.noCast) m.castShadow = false; }); fg.add(g); gauges.push(g);
+  }
+  if (gauges.length !== N) throw new Error('drew ' + gauges.length + ' gauges for FIG.outcome_measures ' + N);
+  gauges.forEach((g) => g.traverse((m) => { if (m.isMesh && m.material && (m.material.transparent)) m.castShadow = false; }));
+
+  /* THE TAG: galvanized sheet with a pressed bead, hung by two wires from screw eyes under the rail */
+  const tag = new THREE.Group(); tag.name = 'tag';
+  { const sheetM = new THREE.MeshPhysicalMaterial({ name: 'galv-steel-tag', color: 0xdfe3e6, roughness: 0.38, metalness: 0.55, clearcoat: 0.2 });
+    sheetM.userData.txSurface = 'metal';
+    const sheet = TXT.roundedBox(TAG_W, TAG_H, 0.0022, 0.01, sheetM); sheet.position.set(0, -TAG_H / 2, 0); tag.add(sheet);
+    const bw = TAG_W / 2 - 0.014, bh = TAG_H / 2 - 0.014, rr = 0.012, pts = [];
+    for (let k = 0; k <= 4 * 8; k++) { const q = Math.floor(k / 8) % 4, a = (k % 8) / 8 * Math.PI / 2 + q * Math.PI / 2, cxs = [bw - rr, -(bw - rr), -(bw - rr), bw - rr][q], cys = [bh - rr, bh - rr, -(bh - rr), -(bh - rr)][q];
+      pts.push([cxs + Math.cos(a) * rr, -TAG_H / 2 + cys + Math.sin(a) * rr, 0.0011]); }
+    tag.add(TXT.tube(pts, 0.0014, sheetM, { closed: true }));
+    const brass = new THREE.MeshStandardMaterial({ name: 'brass-grommet', color: 0xc9a24a, roughness: 0.3, metalness: 0.9 });
+    for (const s of [-1, 1]) { const gr = new THREE.Mesh(new THREE.TorusGeometry(0.0055, 0.0018, 10, 24), brass); gr.position.set(s * (TAG_W / 2 - 0.022), -0.016, 0.0012); tag.add(gr); }
+    for (const s of [-1, 1]) for (const yy of [-0.03, -TAG_H + 0.03]) { if (yy === -0.03) continue; const rv = new THREE.Mesh(new THREE.SphereGeometry(0.004, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), galv); rv.rotation.x = Math.PI / 2; rv.position.set(s * (TAG_W / 2 - 0.022), yy, 0.0011); tag.add(rv); }
+    tag.position.set(TAG_X, TAG_TOP, RAIL_Z + RAIL_D / 2 + 0.006); tag.rotation.set(0.04, YAW * 0.55, -0.025); shade(tag); fg.add(tag);
+    tag.updateMatrixWorld(true);
+    const wireM = new THREE.MeshStandardMaterial({ name: 'galv-wire', color: 0xc8ccd0, roughness: 0.35, metalness: 0.9 });
+    for (const s of [-1, 1]) { const a = tag.localToWorld(new THREE.Vector3(s * (TAG_W / 2 - 0.022), -0.016 + 0.006, 0.0012)); const top = [TAG_X + s * (TAG_W / 2 - 0.03), RAIL_T - RAIL_H - 0.002, RAIL_Z + 0.006];
+      const w = TXT.tube([[a.x, a.y, a.z], [(a.x + top[0]) / 2 + s * 0.004, (a.y + top[1]) / 2, a.z + 0.003], top], 0.0011, wireM); w.castShadow = true; fg.add(w);
+      const eye = new THREE.Mesh(new THREE.TorusGeometry(0.004, 0.0012, 8, 16), wireM); eye.position.set(top[0], top[1] - 0.003, top[2]); fg.add(eye); } }
+
+  /* THE ANEMOMETER on the post top: a galvanized mast, a hub and three cream cups, turning in the wind */
+  const rotor = new THREE.Group(); rotor.name = 'anemometer';
+  { K.cyl(0.006, 0.006, 0.06, galv, POST_X, POST_TOP + 0.03, 0, 16, fg);
+    K.cyl(0.012, 0.014, 0.03, galv, POST_X, POST_TOP + 0.07, 0, 20, fg);
+    const cupM = new THREE.MeshPhysicalMaterial({ name: 'anemometer-cup-plastic', color: 0xf5efe2, roughness: 0.3, clearcoat: 0.6, side: THREE.DoubleSide });
+    rotor.add(new THREE.Mesh(new THREE.SphereGeometry(0.014, 24, 12), galv));
+    for (let k = 0; k < 3; k++) { const a = k * Math.PI * 2 / 3, arm = K.bar([0, 0, 0], [Math.cos(a) * 0.085, 0, Math.sin(a) * 0.085], 0.0028, galv, 10); rotor.add(arm);
+      const cup = new THREE.Mesh(new THREE.SphereGeometry(0.024, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), cupM);
+      cup.position.set(Math.cos(a) * 0.095, 0, Math.sin(a) * 0.095); cup.rotation.set(0, -a, Math.PI / 2); rotor.add(cup); }
+    rotor.position.set(POST_X, POST_TOP + 0.105, 0); shade(rotor); fg.add(rotor); }
+  shade(fg); gauges.forEach((g) => g.traverse((m) => { if (m.isMesh && m.material && (m.material.transparent || m.userData.noCast)) m.castShadow = false; }));
+
+  /* THE FILM: the cups turn, the sun's glint walks along the row of dry tubes */
+  TXT.act(R, rotor, 'spin', { name: 'anemometer-turns', axis: 'y', speed: 5.5 });
+  gauges.forEach((g, i) => { const sk = g.children.filter((m) => m.material && m.material.uniforms && m.material.uniforms.k);
+    TXT.act(R, g.children[1], 'fn', { name: 'glint-' + i, fn: (t) => { const k = 1.0 + 0.9 * Math.max(0, Math.cos(Math.PI * 2 * (t / 3.2 - i / N))) ** 6; sk.forEach((m) => { m.material.uniforms.k.value = k; }); } }); });
+
+  /* THE FOCUS MASK: the fence alone, rendered white on black, then softened, so the lens keeps it sharp and lets the
+   * clinic and the far field fall soft */
+  const MW = CH.W * 2, MH = CH.H * 2;
+  const mask = document.createElement('canvas'); mask.width = MW; mask.height = MH;
+  { const was = R.scene.children.map((c) => [c, c.visible]); R.scene.children.forEach((c) => { if (c !== fg && !c.isLight) c.visible = false; });
+    const bg = R.scene.background, fog = R.scene.fog; R.scene.background = new THREE.Color(0x000000); R.scene.fog = null;
+    R.scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    R.renderer.render(R.scene, R.camera);
+    const raw = document.createElement('canvas'); raw.width = MW; raw.height = MH; const rk = raw.getContext('2d'); rk.drawImage(gl, 0, 0, MW, MH);
+    const id = rk.getImageData(0, 0, MW, MH), d = id.data; for (let p = 0; p < d.length; p += 4) { d[p + 3] = d[p] > 40 ? 255 : 0; d[p] = d[p + 1] = d[p + 2] = 0; } rk.putImageData(id, 0, 0);
+    const mk = mask.getContext('2d'); mk.filter = 'blur(5px)'; for (let r = 0; r < 3; r++) mk.drawImage(raw, 0, 0); mk.filter = 'none';
+    R.scene.overrideMaterial = null; R.scene.background = bg; R.scene.fog = fog; was.forEach(([c, v]) => { c.visible = v; }); }
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* THE LABELS: each measure named under its own gauge; the two conditions stamped on the tag */
+  heads.forEach((id, i) => { const g = gauges[i]; CH.pin(THREE, R, id, [g.position.x, G_Y0 - 0.028, GZ + GR * 0.5]); });
+  const lay = (id, p, u, v, worldW) => {
+    const el = document.getElementById(id); el.style.transform = 'none';
+    const w = el.offsetWidth, k = worldW / w;
+    const P0 = CH.project(THREE, R, p);
+    const Pu = CH.project(THREE, R, [p[0] + u[0] * k, p[1] + u[1] * k, p[2] + u[2] * k]);
+    const Pv = CH.project(THREE, R, [p[0] + v[0] * k, p[1] + v[1] * k, p[2] + v[2] * k]);
+    el.style.left = P0[0].toFixed(1) + 'px'; el.style.top = P0[1].toFixed(1) + 'px';
+    el.style.transform = `translate(-50%,-50%) matrix(${(Pu[0] - P0[0]).toFixed(4)},${(Pu[1] - P0[1]).toFixed(4)},${(Pv[0] - P0[0]).toFixed(4)},${(Pv[1] - P0[1]).toFixed(4)},0,0)`;
+  };
+  const tw = (x, y) => { const q = tag.localToWorld(new THREE.Vector3(x, y, 0.0013)); return [q.x, q.y, q.z]; };
+  const o0 = tag.localToWorld(new THREE.Vector3(0, 0, 0)), ux = tag.localToWorld(new THREE.Vector3(1, 0, 0)).sub(o0), uy = tag.localToWorld(new THREE.Vector3(0, -1, 0)).sub(o0);
+  const U = [ux.x, ux.y, ux.z], V = [uy.x, uy.y, uy.z];
+  { const sW = document.getElementById('lab-s'); sW.style.transform = 'none'; const rW = document.getElementById('lab-r'); rW.style.transform = 'none';
+    const kk = (TAG_W - 0.085) / Math.max(sW.offsetWidth, rW.offsetWidth);
+    const hs = sW.offsetHeight * kk, hr = rW.offsetHeight * kk, gap = 0.014, tot = hs + gap + hr;
+    lay('lab-s', tw(0, -TAG_H / 2 + tot / 2 - hs / 2), U, V, sW.offsetWidth * kk);
+    lay('lab-r', tw(0, -TAG_H / 2 - tot / 2 + hr / 2), U, V, rW.offsetWidth * kk); }
+
+  /* checks: the type stays in the sky, the measure names under their own gauges, the tag clear of the footer */
+  const dek = document.getElementById('dek').getBoundingClientRect();
+  const gTop = Math.min(...gauges.map((g) => CH.project(THREE, R, [g.position.x, G_Y0 + GH, GZ])[1]));
+  if (dek.bottom > gTop - 16) throw new Error('the dek runs into the gauges: dek bottom ' + dek.bottom.toFixed(0) + ', gauge top ' + gTop.toFixed(0));
+  const tb = document.getElementById('lab-r').getBoundingClientRect();
+  if (tb.bottom > CH.H - 120) throw new Error('the tag marking runs into the footer: ' + tb.bottom.toFixed(0));
+  const lb = heads.map((id) => document.getElementById(id).getBoundingClientRect());
+  for (let i = 1; i < lb.length; i++) if (lb[i].left < lb[i - 1].right + 6) throw new Error('measure labels ' + (i - 1) + ' and ' + i + ' overlap');
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    /* THE LENS: focused on the fence at two and a half metres; the clinic and the field fall soft */
+    cx.filter = 'blur(9px)'; cx.drawImage(gl, 0, 0, MW, MH); cx.filter = 'none';
+    sharpK.setTransform(1, 0, 0, 1, 0, 0); sharpK.globalCompositeOperation = 'source-over'; sharpK.clearRect(0, 0, MW, MH);
+    sharpK.drawImage(gl, 0, 0, MW, MH); sharpK.globalCompositeOperation = 'destination-in'; sharpK.drawImage(mask, 0, 0);
+    cx.drawImage(sharp, 0, 0);
+    cx.scale(2, 2);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.src' || s === '.tx-site' ? 0.66 : 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 200 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+  }
+  const sharp = document.createElement('canvas'); sharp.width = MW; sharp.height = MH; const sharpK = sharp.getContext('2d');
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

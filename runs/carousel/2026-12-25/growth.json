@@ -1,0 +1,84 @@
+{
+ "week": "weekly-2026-12-25",
+ "run_date": "2026-12-25",
+ "catch_up": false,
+ "numbers": [
+  {
+   "metric": "followers",
+   "platform": "facebook",
+   "value": 182,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-26T10:47Z",
+   "last_week": 181,
+   "compared_to": "weekly-2026-12-11"
+  },
+  {
+   "metric": "followers",
+   "platform": "linkedin",
+   "value": 80,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-26T10:47Z",
+   "last_week": 75,
+   "compared_to": "weekly-2026-12-11"
+  },
+  {
+   "metric": "followers",
+   "platform": "instagram",
+   "value": 19,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-26T10:47Z",
+   "last_week": 19,
+   "compared_to": "weekly-2026-12-11"
+  },
+  {
+   "metric": "subscribers",
+   "platform": "youtube",
+   "value": 11,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-26T10:47Z",
+   "last_week": 10,
+   "compared_to": "weekly-2026-12-11"
+  },
+  {
+   "metric": "followers",
+   "platform": "tiktok",
+   "value": 12,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-26T10:47Z",
+   "last_week": 9,
+   "compared_to": "weekly-2026-12-11"
+  },
+  {
+   "metric": "subscribers",
+   "platform": "telegram",
+   "value": 2,
+   "source": "Upload-Post get_analytics, profile default, 2026-12-26T10:47Z",
+   "last_week": 2,
+   "compared_to": "weekly-2026-12-11"
+  }
+ ],
+ "reach_30d": {
+  "facebook": 30782,
+  "instagram": 16696,
+  "linkedin": 1816,
+  "youtube_views": 5590,
+  "tiktok_views": 9219
+ },
+ "not_read": [
+  "newsletter subscriber count (no helper exposes it)",
+  "site search impressions (no read only source connected)"
+ ],
+ "changes": [
+  {
+   "files": [
+    "scripts/site/site_pages/article_edition.py",
+    "ledger/articles/2026-09-29.json",
+    "ledger/articles/2026-10-05.json",
+    "ledger/articles/2026-10-06.json",
+    "ledger/articles/2026-11-01.json",
+    "ledger/articles/2026-11-11.json",
+    "ledger/articles/2026-11-21.json",
+    "ledger/articles/2026-12-05.json"
+   ],
+   "reason": "Published article figures had lost million or billion. Nine earlier figures are corrected and the build now refuses one that drops it.",
+   "confidence": "high"
+  }
+ ],
+ "reverted": [],
+ "next_lever": "Instagram reach comes almost entirely from non followers through Reels. Keep the Reel first and watch saves."
+}

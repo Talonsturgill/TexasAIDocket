@@ -64,6 +64,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-02 · Pflugerville's charter amendment on AI still stands as ordered. The comment window closed on November 3rd. Some published accounts stay closed to rereading, so what they reported stands on its earlier reading.
 - 2026-12-05 · The comment window closed on November 3rd. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
 - 2026-12-09 · Pflugerville's own election records refused this reader, so the canvassed result for the charter amendments rests on the news account of early voting.
+- 2026-12-25 · The canvassed result of Pflugerville's charter election is still unconfirmed. The entry continues to rest on the early voting account.
 
 ## Evidence
 

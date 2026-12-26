@@ -1,0 +1,11 @@
+# Slide 02 concepts, "About $1.4 billion over five years"
+
+1. **Three torn tapes on the billing counter.** A parallel camera raked 45 degrees down a worn red clay laminate billing counter: three adding machine tapes torn off and laid side by side, heads butted against one steel straightedge, the five year tape running 86 percent of the frame, the two year tape four tenths of it, the offer a grant green stub, with the printing calculator that tore them sitting at the back of the counter. Only this beat compares three separate money figures by length, and the tape is how a billing office keeps a figure.
+2. **Tapes hung from a pegboard rail.** Three tapes clipped by their heads to one galvanized rail on a clinic office wall, hanging straight down so their lengths compare against the wall, shot square at eye height. Only this beat hangs three figures from one head, but a vertical comparison fights the frame's 80 percent width rule and reads as a bar chart.
+3. **A tape spilling off the counter edge.** A low three quarter view at the counter's front edge with the five year tape cascading over the nosing to the floor while the two shorter tapes stay on the top. Dramatic, but the fall foreshortens length, so the comparison stops being true.
+
+**Pick: 1.** Only it keeps the lengths true (parallel camera, lengths along the screen's x axis) while still showing every strip's lit top, lift and cast at a three quarter rake, and the calculator and counter tie the money to a rural clinic's billing desk. Unlike frame 1 (seated eye, exam room) and frame 3 (perspective down on an oak desk at 50 degrees, paper piles).
+
+Type: headline and dek low, on the counter's deep blue front face under the galvanized nosing, where the picture is quiet; labels as pills on the counter beside each strip's head.
+
+**Rebuild r2 pick: 3, reworked.** The overhead view of pick 1 read as a bar chart twice. A low parallel camera (pitch 28, yaw 32) raking along the counter keeps every strip's length true, because a parallel projection scales one direction by one factor, while the strips run corner to corner with buckles and curls seen in profile. None of the strips spill off the edge, so the comparison stays true. Type moves to the top right wall.
