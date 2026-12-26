@@ -109,3 +109,12 @@ Still weak (for a rework): the pasture between horizon and clinics is one flat o
 barely show, one stray red wedge at the far left horizon); the water tower is clipped by the right edge; town vs country
 reads mainly by pad colour and the grey asphalt, weak at 432 px; the field-road edge is a long straight diagonal.
 Self score 7.5.
+
+## Panel repair round (2026-12-26), fix06.json, all three judges
+- Replaced the county road aerial (read as a thin strip over a flat red band, too close to slide 8) with a studio diorama: TXT.studio win sweep (floor 0x2263ae, wall 0x154a94, top 0x0d3270), perspective fov 22, elevation 50, yaw 10, deck key via CH.rigSpec/rigOpts, TXT.contact under each plinth.
+- Ten round lathe plinths (radius 12.5 m, 3.2 m tall) zigzagged in two staggered rows: six caliche (warm crust texture, rounded lip, mesquite, stock tanks, two windmills, pickups) then a 24 m step, four grey concrete (form lines, chamfered lip, crape myrtle, crossovers). Same clinic builder as before. Checks: surfaces counted against FIG, plinths may not touch, plinth span >= 0.80 (fit 0.90), roofs may not enter the dek.
+- One braided cable (three twisted tube strands, blue/cream/clay) runs plinth to plinth through all ten, entering from the bottom left and leaving top right.
+- Type centred high on the wall (hook left 90 top 168 width 900, dek centred under it), seats a 0.45 hook/dek, 0.42 furniture. Labels .lab.plain under each group.
+- Acts: windmill wheels spin, rooftop fans spin (motion_plates not run per instruction).
+- Renders into out/2026-12-25/render: 4. r1 too bright, low contrast, bottom dead (qa fail). r2 darker, el 38, contrast warns. r3 el 50, darker wall, gates clean. r4 cluster nudged up 40 px. Final: qa slide 6 fails 0 warns 1 (ROOM IN FRAME verdict only), value_register ok.
+- Still weak: a band of plain blue sweep between dek and roofs; the floor is featureless, so the diorama can read as a game board.

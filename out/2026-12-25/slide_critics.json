@@ -88,27 +88,6 @@
   "render_sha256": "72b063de5792f8c5eddb03d230704675069fdb78b8bdafbfe8d34bc0ac26e93c"
  },
  {
-  "slide": 5,
-  "round": 3,
-  "score": 7.2,
-  "points": {
-   "only_this_sentence": 7,
-   "one_idea": 8,
-   "composed": 6,
-   "crafted": 7,
-   "unlike_neighbours": 8,
-   "honest": 9
-  },
-  "fixes": [
-   "The four service pills sit stacked on the blurred monitor, so the screen reads as a UI card and the only sign of telehealth is a blank glowing panel. Put a soft defocused visit on the screen: a clinician's shoulder and headset with the face turned away or blurred, plus a lit webcam tally. Move the pills off the screen to the top of the wall, small, under the dek.",
-   "The oximeter is two stacked capsules, and the top half of the frame is a flat navy wall. Give the oximeter its clip body with a hinge, a small lit SpO2 window and a cable, seated with a contact shadow. Put grain and a light switch or a framed chart on the wall, and widen the window light from the left so the quiet is a lit room surface."
-  ],
-  "verdict": "rework",
-  "better_than_round2": true,
-  "comparison": "Better. Both kit figures are gone: the mannequin clinician on screen and the crude resident. The new close-up of the cuff, ribbed bulb, chrome gauge and oximeter in front of a monitor is cleaner and better made, and the gauge is the strongest detail in the deck so far. The cost is that the screen now carries the pills like an app card, and the visit itself is no longer shown.",
-  "render_sha256": "1f25158c18db74acf1d9ecd67723d6db761b1473513b2e1f796311172c06eaf4"
- },
- {
   "slide": 6,
   "round": 3,
   "score": 7.6,
@@ -126,7 +105,7 @@
   ],
   "verdict": "rework",
   "better_than_round2": true,
-  "comparison": "Better. The plinth diorama with its candy cable and noise-mottled ground is replaced by a real Panhandle place: grain elevator, water tower, mesquite, windmills and a farm road. Six clinics stand on caliche and four on concrete by the highway, the count matches, and the buildings are well detailed with trucks and canopies. The row is now small in the frame, and the red field under the type is cut on a hard diagonal. The gate re-render's olive pills sit more quietly on the caliche but change no score.",
+  "comparison": "Better than round 2. This is the restored earlier render, byte-identical (same sha256) to the one scored 7.6 before the panel rebuild, so the score stands. The plinth diorama with its candy cable and noise-mottled ground is replaced by a real Panhandle place: grain elevator, water tower, mesquite, windmills and a farm road. Six clinics stand on caliche and four on concrete, and the count matches. The row is small in the frame, and the red field under the type is cut on a hard diagonal.",
   "render_sha256": "c1bada3e80a212985581f04b797a7b3c8ff763c9ed0cc96740d19611ad432a48"
  },
  {

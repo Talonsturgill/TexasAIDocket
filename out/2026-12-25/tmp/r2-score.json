@@ -1,0 +1,184 @@
+{
+ "weighted_score": 7.586,
+ "judges": [
+  7.44,
+  7.48,
+  7.686
+ ],
+ "spread": 0.246,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.3,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    6.8,
+    7.3
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    7.0,
+    8.0,
+    8.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 8.0,
+   "weight": 0.16,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The ten clinics are a thin strip about 1/8 of the frame height, and the caliche and concrete plots that encode six rural and four other can't be told apart at 432 px, so the 60% isn't visible in the art.",
+     "fix": "Pull the camera in to the dossier's 35 degree aerial so the ten plinths span 80 percent of the width, and make the four non-rural plinths a clearly different material and colour from the six caliche ones."
+    },
+    {
+     "judge": 2,
+     "problem": "Ten kit buildings make a thin diagonal strip and the 6 to 4 caliche and concrete split can't be read at 432 px. The bottom 40 percent is a flat striped red slab carrying the type.",
+     "fix": "Return to the planned studio diorama at 35 degrees: ten clinics on round plinths spanning 80 percent of the width, six caliche and four grey concrete with clear value contrast, joined by the braided cable, and type in the sweep above."
+    },
+    {
+     "judge": 3,
+     "problem": "The ten clinics are a thin far strip in the middle distance. The 6 to 4 caliche to concrete split can't be counted at 432 px, and the lower 40 percent is a flat red clay band holding the type.",
+     "fix": "Drop the camera to about 35 degrees and 12 m out so the ten plinthed clinics span 80 percent of the width in the middle third, with the six caliche pads lit warm and the four concrete pads cooler. Seat the type in the sky above."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The aerial campus diorama fills under half the frame, the lower 40 percent is flat orange ground, and the dossier's ambulance with two people at the tailgate is missing, so the slide's job (stakeholders talking) has no subject.",
+     "fix": "Bring the camera down to standing eye at the ambulance bay so the open rear doors and the two talking figures fill the middle half, with the hospital entry behind and long cast shadows on the concrete."
+    },
+    {
+     "judge": 2,
+     "problem": "Aerial toy campus occupies about a quarter of the frame height on an empty orange plain. The headline sits on blank ground acting as a plate. The CRAFT PLAN's ambulance and two talking people are absent, so nothing shows providers sharing practice.",
+     "fix": "Drop the camera to standing eye at the ambulance bay. Model the open rear doors, diamond plate step and two figures each at least a quarter of frame height with long cast shadows, and seat the type in the sky above the hospital entry."
+    },
+    {
+     "judge": 3,
+     "problem": "A far aerial with the hospital, clinic and EMS buildings occupying about a third of the frame, a large empty clay field under the type, and a near duplicate of 06's camera.",
+     "fix": "Shoot the storyboard's medium shot at the ambulance bay: the open rear doors and the bumper step large in frame, with the clinic and hospital entry behind. That gives the three stakeholders one scene at person scale."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The four service pills sit flat across the monitor like stickers, so the screen is a label board, not a visit.",
+     "fix": "Put a lit clinician face in a video tile on the monitor and move the four pills to a column beside it, so the screen reads as a live call."
+    },
+    {
+     "judge": 2,
+     "problem": "The screen is a blank cream rectangle that exists only to hold pills, and the over-the-shoulder resident is missing, so the frame reads as an equipment still life.",
+     "fix": "Add the resident's shoulder and head in three quarter from behind at the left edge, and give the screen a soft-lit clinician tile behind the pills so the visit reads as a visit."
+    },
+    {
+     "judge": 3,
+     "problem": "The monitor is a screen carrying four pills, effectively a chart. The bottom fifth under the desk falls near black.",
+     "fix": "Light the desk front with a low warm fill so the cuff and oximeter carry colour to the bottom edge. Put the resident's shoulder in the left foreground to give the screen a viewer and a scale."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The empty resting hands read as glove-like mannequin hands with rigid fingers and a flat sleeve cuff. They are the closest object in the frame.",
+     "fix": "Crop the hands out at the bottom edge or replace them with a modelled clipboard and pen in the sun pool, and push the recorder on the billing pile forward as the focal."
+    },
+    {
+     "judge": 3,
+     "problem": "The clinician's hands are smooth plastic kit hands with glove-like thumbs that read as mannequin, at the frame's bottom focal edge.",
+     "fix": "Crop the hands out below the desk edge, or replace them with a resting forearm and sleeve cuff only, and let the recorder on the billing pile own the foreground."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The planned clinician and patient were dropped, so the cover subject is a small recorder puck on an empty table and the frame reads as a product shot, not a room.",
+     "fix": "Put the two seated figures knee to knee beside the table in the middle third, and keep the puck as the sharp foreground focal at its current size."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.586, 0.414 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.3 is under 8.5 and the deck ships as it is. Name it in the run record"
+}
