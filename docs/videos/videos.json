@@ -2,6 +2,24 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-26-the-dog-under-the-car",
+      "date": "2026-12-26",
+      "title": "The dog under the car",
+      "caption": "San Antonio is counting its loose dogs again with phones on car windows and a neural network that keeps the clips where it thinks it sees a dog. The 2019 estimate of about 34,636 was projected from 139 dogs people saw, and no new number exists yet.",
+      "video": "/runs/2026-12-26/dispatch.mp4",
+      "poster": "/runs/2026-12-26/poster.png",
+      "video_mobile": "/runs/2026-12-26/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-26/poster-540.jpg",
+      "county": "Bexar",
+      "beat": "city-animals",
+      "entities": [
+        "Southwest Research Institute",
+        "San Antonio Animal Care Services",
+        "Jon Gary",
+        "loose dog survey"
+      ]
+    },
+    {
       "id": "2026-12-25-where-not-to-spray",
       "date": "2026-12-25",
       "title": "Where not to spray",
