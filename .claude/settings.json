@@ -144,12 +144,19 @@
     "night for all four runs. The Dec 17 deck spawned 44 slide artists and 48 slide critics (measured)",
     "where its rules allow 27 and one critic a round. The hook counts them per session and denies a",
     "spawn past the budget with a carry-on message. A repair a hard gate needs is exempt, so it can",
-    "never leave a deck unable to ship."
+    "never leave a deck unable to ship.",
+    "",
+    "THE SCHEDULED TASK'S MODEL IS ALLOWED TO START, owner, 2026-12-26: he asked why this automation is",
+    "dropped to a lesser model 'instead of running normally like all my others', and to resolve it. All",
+    "four nightly tasks were set to Opus 5.6 on December 25th. `availableModels` here did not list it, so",
+    "Claude Code replaced the model at startup (reproduced on 2.1.358: with the old list a session asked",
+    "for Opus 5.6 started on another model, with it listed the session starts on it). The list now carries",
+    "Opus 5.6. `model`, the `env` pins and every agent file still say Opus 5.5, as the sibling repos do."
   ],
   "model": "claude-opus-5-5",
   "effortLevel": "medium",
   "autoCompactWindow": 400000,
-  "availableModels": ["claude-opus-5-5", "claude-fable-5-2"],
+  "availableModels": ["claude-opus-5-5", "claude-opus-5-6", "claude-fable-5-2"],
   "env": {
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",

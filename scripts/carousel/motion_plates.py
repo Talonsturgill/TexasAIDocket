@@ -39,12 +39,25 @@ Usage:
   python3 scripts/carousel/motion_plates.py --out-dir <dir> <scene.html> [<scene.html> ...]
   python3 scripts/carousel/motion_plates.py --slides-dir runs/carousel/<date>/slides --out-dir <dir> [--strict]
   python3 scripts/carousel/motion_plates.py --self-test
+  python3 scripts/carousel/motion_plates.py --probe <scene.html> --out-dir <dir>
 Prints one JSON line. Exit 0 when every scene rendered moving, 1 otherwise.
+
+WHAT A PLATE COSTS (measured December 26th, 2026, on two CPU cores with no GPU). A deck slide took 7 to
+9 seconds a frame, so its 285 frames took about 38 minutes ALONE. The slide artists were each told to
+render one in every round, nine at a time, and the December 17th to 25th runs lost hours to it while each
+artist kept paying to re-read its context as it waited. So now:
+  --probe      three frames, about a minute: is the slide rigged, does it draw, do its parts change.
+               This is the artist's check. The strict render runs once, in Phase 19b.
+  the lock     one deck plate renders at a time on this machine, whoever asks. A second waits.
+  plate ratio  the GL frame is drawn at the plate's own size, which halves a frame's time. The first
+               frame is drawn both ways and compared, and a slide that differs keeps full size.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib.util
+import io
 import json
 import subprocess
 import sys
@@ -62,6 +75,46 @@ FILM_H = 1920   # a velocity film scene is full-bleed 9:16 (scripts/deck_reel.py
 DEFAULT_SECONDS, MAX_SECONDS = 14.0, 20.0
 
 
+RATIO_MAX_DIFF = 2.5   # mean 0 to 255 difference; the slides measured 0.9 to 1.1, a broken blit is tens
+PROBE_TIMES = (0.0, 0.37, 1.13)
+
+
+@contextlib.contextmanager
+def deck_lock(on: bool, path: Path | None = None):
+    """One deck plate at a time on this machine. The kernel drops it when its holder dies."""
+    if not on:
+        yield
+        return
+    import fcntl
+    path = path or REPO / "out" / ".motion_plates.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            print("motion_plates: another deck plate is rendering, waiting for it", file=sys.stderr, flush=True)
+            fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def _pixels(shot: bytes):
+    import numpy as np
+    from PIL import Image
+    return np.asarray(Image.open(io.BytesIO(shot)).convert("RGB")).astype("int16")
+
+
+def plate_ratio(page, clip: dict) -> int:
+    """Draw GL at the plate's size when that looks the same, else leave it at the still's 2x."""
+    def shot(ratio):
+        page.evaluate("async (r) => { window.TX_PLATE_RATIO = r; await window.txMotion.frame(0, {words: false}); }", ratio)
+        return _pixels(page.screenshot(type="png", clip=clip))
+    full = shot(2)
+    if abs(shot(1) - full).mean() <= RATIO_MAX_DIFF:
+        return 1
+    shot(2)
+    return 2
+
+
 def load_render():
     spec = importlib.util.spec_from_file_location("carousel_render", RENDER)
     mod = importlib.util.module_from_spec(spec)
@@ -74,7 +127,7 @@ def plate_stem(src: Path) -> str:
 
 
 def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
-               origin: Path | None = None, height: int | None = None, strict: bool = False) -> dict:
+               origin: Path | None = None, height: int | None = None, strict: bool = False, probe: bool = False) -> dict:
     """One scene to its moving plate. Never raises: a failure is a record the run reads.
 
     `origin` is the scene as written, before its asset token was resolved: its map verdict is filed
@@ -112,6 +165,22 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
             rec["errors"].append("the scene defines no window.txMotion.frame(t), so nothing in it can move: "
                                  "rig the parts the story is about and render again")
             return rec
+        box = {"x": 0, "y": 0, "width": W, "height": H}
+        if probe:
+            shots = []
+            for t in PROBE_TIMES:
+                page.evaluate("(t) => window.txMotion.frame(t, {words: false})", t)
+                shots.append(_pixels(page.screenshot(type="png", clip=box)))
+            moved = max(float((abs(s - shots[0]).max(axis=2) > 12).mean()) for s in shots[1:])
+            rec.update(probe=True, changed_share=round(moved, 4), clip=None)
+            if moved < 0.0005:
+                rec["errors"].append("the slide is rigged but its picture does not change between "
+                                     f"t = {PROBE_TIMES[0]}, {PROBE_TIMES[1]} and {PROBE_TIMES[2]}: a rigged part is "
+                                     "hidden, off frame or too small")
+            rec["ok"] = not rec["errors"]
+            return rec
+        if page.evaluate("() => Array.isArray(window.txMotion.actors)"):
+            rec["ratio"] = plate_ratio(page, box)
         want = seconds or page.evaluate("() => Number(window.txMotion.seconds) || 0") or DEFAULT_SECONDS
         dur = max(2.0, min(MAX_SECONDS, float(want)))
         n = int(round(dur * FPS))
@@ -161,7 +230,7 @@ def render_one(browser, src: Path, out_dir: Path, timeout_ms: int = 45000, secon
 
 
 def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, seconds: float | None = None,
-               height: int | None = None, strict: bool = False) -> dict:
+               height: int | None = None, strict: bool = False, probe: bool = False) -> dict:
     render = load_render()
     if render.sync_playwright is None:
         return {"ok": False, "error": "playwright is not installed", "scenes": []}
@@ -176,8 +245,10 @@ def render_all(scenes: list[Path], out_dir: Path, timeout_ms: int = 45000, secon
                 except ValueError as e:
                     recs.append({"scene": s.name, "ok": False, "errors": [str(e)[:300]]})
                     continue
-                recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s, height=height,
-                                       strict=strict))
+                # Velocity scenes are SVG at 1920 and cheap, so only deck plates queue.
+                with deck_lock(not probe and (height or H) == H):
+                    recs.append(render_one(browser, resolved, out_dir, timeout_ms, seconds, origin=s,
+                                           height=height, strict=strict, probe=probe))
         finally:
             browser.close()
     return {"ok": bool(recs) and all(r["ok"] for r in recs), "scenes": recs,
@@ -335,6 +406,29 @@ def self_test() -> int:
         bench_rec = b["scenes"][0]
         ok("a three.js deck slide rigged with TXT.act renders a moving plate",
            bench_rec["ok"] and (t / "bench/slide-05-plate.mp4").is_file(), str(bench_rec)[:600])
+        ok("...with its GL drawn at the plate's own size", bench_rec.get("ratio") == 1, str(bench_rec.get("ratio")))
+        # A slide whose develop() crops the GL canvas by its 2x pixels breaks at 1x, and must keep 2x.
+        (t / "slide-06.html").write_text(BENCH.replace("cx.drawImage(gl, 0, 0, 1080, 1350);",
+                                                       "cx.drawImage(gl, 0, 0, 2160, 2700, 0, 0, 1080, 1350);"))
+        crop = render_all([t / "slide-06.html"], t / "crop", seconds=2)["scenes"][0]
+        ok("a slide that reads the GL canvas by its 2x pixels keeps full size", crop["ok"] and crop.get("ratio") == 2, str(crop)[:300])
+        pr = render_all([t / "slide-05.html", t / "scene-02.html"], t / "probe", probe=True)["scenes"]
+        ok("the probe passes a rigged slide and writes no plate",
+           pr[0]["ok"] and not list((t / "probe").glob("*.mp4")), str(pr[0])[:300])
+        ok("the probe refuses an unrigged slide", not pr[1]["ok"] and pr[1].get("unrigged") is True)
+        (t / "still.html").write_text(EXAMPLE.replace("frame: (t) => {", "frame: () => { const t = 0;"))
+        st = render_all([t / "still.html"], t / "probe", probe=True)["scenes"][0]
+        ok("the probe refuses a rig that changes nothing", not st["ok"] and "does not change" in str(st["errors"]), str(st)[:300])
+        lock = t / "plates.lock"
+        held = subprocess.Popen([sys.executable, "-c", "import fcntl,sys,time; f=open(sys.argv[1],'w'); "
+                                 "fcntl.flock(f, fcntl.LOCK_EX); print('held', flush=True); time.sleep(2)", str(lock)],
+                                stdout=subprocess.PIPE, text=True)
+        held.stdout.readline()
+        t1 = time.time()
+        with deck_lock(True, lock):
+            waited = time.time() - t1
+        held.wait()
+        ok("a second deck plate waits for the first", waited > 1, f"{waited:.1f} s")
         if bench_rec["ok"]:
             sys.path.insert(0, str(REPO / "scripts"))
             import sound_motion_check
@@ -377,6 +471,8 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true",
                     help="measure each plate with the sound and motion check's picture test and refuse a weak one "
                          "(the deck Reel's plates, PHASE 19b)")
+    ap.add_argument("--probe", action="store_true",
+                    help="three frames, no plate: is the slide rigged and does its picture change (the slide artist's check)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -384,7 +480,7 @@ def main() -> int:
     scenes = list(a.scenes) + (sorted(a.slides_dir.glob("slide-*.html")) if a.slides_dir else [])
     if not scenes or not a.out_dir:
         ap.error("give scenes (or --slides-dir) and --out-dir")
-    r = render_all(scenes, a.out_dir, a.timeout_ms, a.seconds, a.height, strict=a.strict)
+    r = render_all(scenes, a.out_dir, a.timeout_ms, a.seconds, a.height, strict=a.strict, probe=a.probe)
     print(json.dumps(r))
     return 0 if r["ok"] else 1
 

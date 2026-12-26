@@ -114,7 +114,7 @@ claims enforce DAILY SOCIAL DELIVERY's rules in code, so this phase does not rea
      no second plates run, no velocity build, no art render. On December 23rd two concurrent runs
      starved WebGL, both hit their time limits and only four of nine plates existed by morning. If
      one run would outlast the shell limit, render the slides one at a time (`motion_plates.py
-     --out-dir $D/plates --strict $R/slides/slide-NN.html`, about ten minutes each) in one background
+     --out-dir $D/plates --strict $R/slides/slide-NN.html`, about twenty minutes each, measured December 26th) in one background
      loop.
      Each slide's artist rigged its story parts with `TXT.act` and `TXT.film`, so each plate acts; the
      strict run measures every plate with the sound and motion check and names a slide that is
