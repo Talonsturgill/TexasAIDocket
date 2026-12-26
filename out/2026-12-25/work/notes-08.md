@@ -68,3 +68,22 @@ Renders 8 to 10 in work/render-08. One pass on the critic's two fixes plus the c
 Still weak: kit people still read a little stiff; the near rear door still a large white panel; the clinic pill sits a step
 above the nurse's head rather than on her.
 - Motion plate re-run (strict) was killed twice at the background time limit while other frames' plates ran; not re-measured this round. The earlier plate.log stands; the rig only gained a rear light bar blink.
+
+## REBUILD (round 3 artist): concept 2, three roofs on one farm road
+The box-built ambulance failed r1 (6.0) and r2 (6.4), so the frame was rebuilt as concept 2 with no whole vehicle and no
+people. Raking aerial three quarter over Rolling Plains red clay (TXT.ground dirt 0xa4522f), camera local [-16, 33, -58],
+fov 32, the site 204 m out at SITE_POS [0,0,-262] turned SITE_ROT 0.52 so the road rises to the right; same YAW trick so
+the key (az -50 el 36) falls from behind the camera's left shoulder. Sky v2win deepened, fog 0.0006, kit mesa on the horizon.
+- Clinic (built): stucco body, blue standing seam gable (canvas bump seams), white fascia, framed windows with sills, entry
+  canopy on posts, condensers, lawn, striped asphalt lot. Hospital: K.make('hospital', floors 3) at 0.58. EMS (built): red
+  R panel walls, galvalume gable, corner trim, one open navy bay with a warm strip, one ribbed roll up, bay lamps, apron.
+- Kit: caliche_road, pipe_rail_fence, mesquite (23), pasture blocks, windmill + stock_tank, hay_bale, cattle, cars small in lots.
+- FIG: throws unless labels and buildings both equal FIG.stakeholders. Pills on clinic (below it), hospital and EMS roofs.
+- Motion: windmill wheel spin 3.2, ridge beacon blink, bay lamps alternate (fn), open bay door rolls (fn). motion_plates not run (per spawn).
+- Type: bottom left over the quiet clay field, hook top 905 width 820, 2 lines; dek follows.
+Renders 12 (first, site too small), 13 (closer), 15 (reframed, clinic pill below), 16 (EMS pill on body, cattle, bales).
+Render 16: qa WARN 0 fails 1 warn (SKY IN FRAME verdict), value_register pass (grey 0.128, vivid 0.368, near black 0.004).
+After render 16 (unrendered, render cap 4): the 30 m radio mast's bars were sub pixel at 200 m so its beacon floated
+in the sky at right; mast removed and the beacon moved to the EMS ridge. Syntax checked only. Re-render to confirm.
+Still weak: the clay field in the lower half and far plain is flat and empty (big orange plane); buildings read a little
+like a model at this distance; pills large relative to buildings; crop_rows call may have failed silently (not visible).

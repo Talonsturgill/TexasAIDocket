@@ -82,3 +82,30 @@ qa WARN 0 fails 1 warn (ROOM IN FRAME only), value_register ok. Plate re-run in 
 Coordinator ordered finalize: the plate re-run after render 5 was STOPPED before it finished, so the strict motion check on
 the pulse rig is UNVERIFIED. If the Reel check refuses, enlarge or add actors outside rows 783 to 1026 and 175 to 283.
 Final self score 8.0. Weakest: diagonal band leaves empty floor lower left and upper right; clinics small at 432 px.
+
+## REBUILD round (2026-12-26), concept 2: THE COUNTY ROAD AT NOON
+Findings: r2-slide-06.json (7.5, ground a mottled field with a ruled seam, candy cable), flow.json (no world or horizon,
+6 and 7 both centred-top studio rule frames). Order: rebuild concept 2 on a real ground with a horizon.
+Picture: low aerial (perspective, fov 44) over Rolling Plains country. One county road crosses the frame and recedes to
+the right (strip group rotated THETA 48 deg). Ten in-file clinics (same clinic() builder as before) on its far side:
+lots 0..RURAL-1 on caliche lots (pitch 22 m) with windmills, stock tanks, mesquite, pickups; then the kit `road` asphalt
+with curb and sidewalk from PAVE_X on, the last four on jointed concrete pads (pitch 18 m), crossovers, crape myrtles.
+caliche_road for the unpaved stretch, kit power_line (utility_pole structures) strung past all ten, barbed_wire_fence on
+the near side, a plowed red clay field (furrow canvas map + bump, vertex colour darkening toward the foot) under the type.
+Horizon: TXT.sky (v2win with zenith 0x0846a8), TXT.ground grass 0xb47a4a; grain_elevator placed far out left of the
+camera's forward axis, water_tower right. Camera fitted in a 60 step loop: D for 0.90 width, el so the horizon sits near
+HOR_Y 300, yRow so the lots end 70 px above the type top, xAim centring. Key: deck rig, KEY_SCALE 0.85, shadow 210.
+Type: bottom left on the field (hook fit 76 to 96, 2 lines; dek follows; stack ends 138 px above the foot); kicker and
+counter over the zenith. Pills over each group's roofline, clamped inside 86 px.
+Checks: FIG keys; share == rural_min_pct; lot surfaces vs FIG; every lot on the right side of the pavement line;
+clinic span >= 0.80 and all ten inside the frame; a windmill wheel found.
+Rig (kept, motion_plates NOT run per order): windmill wheels spin, rooftop fans spin, a pickup drives the caliche
+(drive, +x local), a crossover drives the pavement into town.
+Renders: R1 pale fogged pasture, horizon not fitted (14 steps), clinics tiny, vivid 0.181 REFUSED. R2 fog 0.12, deeper
+colours, 60 step fit: horizon at about y 340, vivid 0.565 ok. R3 THETA 48, fov 44: real depth, near clinic about 150 px,
+elevator on the horizon; label outside safe zone. R4 water tower moved right in world, patchwork sections added, label
+clamped. qa WARN 0 fails 1 warn (SKY IN FRAME verdict only), value_register ok (vivid 0.579).
+Still weak (for a rework): the pasture between horizon and clinics is one flat orange plane (the patchwork sections
+barely show, one stray red wedge at the far left horizon); the water tower is clipped by the right edge; town vs country
+reads mainly by pad colour and the grey asphalt, weak at 432 px; the field-road edge is a long straight diagonal.
+Self score 7.5.

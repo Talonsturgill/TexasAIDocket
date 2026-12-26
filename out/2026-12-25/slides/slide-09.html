@@ -14,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:120px; top:136px; width:880px; text-align:right">Applications close February 2nd, 2027</h1>
-<p class="dek" id="dek" data-follow="22" style="left:400px; width:600px; text-align:right">They opened December 17th on the HHSC Grants Portal. Which rural network will apply?</p>
+<h1 class="hook" id="hook" style="left:120px; top:124px; width:880px; text-align:right">Applications close February 2nd, 2027</h1>
+<p class="dek" id="dek" data-follow="18" style="left:120px; width:880px; text-align:right">They opened December 17th on the HHSC Grants Portal. Which rural network will apply?</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -30,13 +30,14 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 36;
-const CAM = [-2.2, 1.35, 15.4];           /* across the lot, a little left of the door, at eye level */
+const FOV = 40;
+const CAM = [-2.9, 1.45, 9.8];            /* walked in to the foot of the stoop, a three quarter from the left, eye at 1 m */
 const KEY = { az: -64, el: 9 };         /* the late sun low from the left: gold on the facade, a shadow down every rib */
-const XMIN = -16, XMAX = 7, WALL_H = 4.2, DEPTH = 12, WTOT = XMAX - XMIN;
-const OP = { x0: -1.3, x1: 1.3, y0: 0.15, y1: 2.95 };     /* the storefront opening */
+const XMIN = -16, XMAX = 7, WALL_H = 3.2, DEPTH = 12, WTOT = XMAX - XMIN;
+const OP = { x0: -1.3, x1: 1.3, y0: 0.15, y1: 2.55 };     /* the storefront opening */
 const DOOR = { x0: -0.5, x1: 0.5, y0: 0.17, h: 2.06 };    /* the leaf in its 1.0 x 2.1 m opening */
-const OPEN = 2.0;                                          /* the leaf hung on the right jamb, swung out past square (about 115 degrees) so its push bar face turns to the lot, held by the wedge */
+const OPEN = 1.4;                                          /* the leaf hung on the left jamb, swung about 80 degrees out toward the lens, held by the wedge */
+const CY = 2.67;                                           /* the canopy deck's centre height */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -46,7 +47,7 @@ window.renderReady = (async () => {
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Before it closes", counter: "09 / 09", src: "c12 c11 c9", fit: { min: 66, max: 90, maxLines: 2 } });
   CH.follow();
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 2000 });
-  const LOOK = CH.aim(THREE, R, TXT, CAM, [-0.1, 1.15, 0.3], 430, 960, FOV);
+  const LOOK = CH.aim(THREE, R, TXT, CAM, [0, 0.17, 0], 540, 1080, FOV);
   TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
   TXT.sky(R, Object.assign({}, TXT.worlds.v2win, { zenith: 0x0f62c0, horizon: 0x52a8ee, haze: 0x8cc8f2, clouds: 0.25 }));
   const spec = CH.rigSpec(W, 46, 4096);
@@ -78,7 +79,7 @@ window.renderReady = (async () => {
     /* the wainscot trim line and its drip shadow */
     g.fillStyle = 'rgba(60,36,24,0.55)'; g.fillRect(0, Y(WAIN) - 3, w, 5);
     /* fasteners at the girts, beside every rib, and rust running from some of them */
-    const rows = [0.45, 1.9, 3.3, 4.08];
+    const rows = [0.45, 1.6, 2.65, 3.08];
     for (const ry of rows) for (let x = XMIN + RIB / 2; x < XMAX; x += RIB / 3) {
       const px = X(x), py = Y(ry);
       g.fillStyle = 'rgba(70,56,44,0.75)'; g.beginPath(); g.arc(px, py, 2.2, 0, 7); g.fill();
@@ -148,34 +149,49 @@ window.renderReady = (async () => {
   { const sl = TXT.roundedBox(WTOT + 0.3, 0.14, DEPTH + 0.3, 0.03, new THREE.MeshStandardMaterial({ name: 'conc-slab', color: 0xcfc6b5, roughness: 0.92 })); sl.position.set((XMIN + XMAX) / 2, 0.02, -DEPTH / 2); add(sl); }
 
   /* ---------- THE ENTRY ---------- */
-  const conc = new THREE.MeshStandardMaterial({ name: 'conc-stoop', color: 0xdcd3c2, roughness: 0.88 });
+  const conc = new THREE.MeshStandardMaterial({ name: 'conc-stoop', color: 0xe6cfae, roughness: 0.88 });
   const stoop = TXT.roundedBox(6.2, 0.15, 1.9, 0.035, conc); stoop.position.set(-0.3, 0.075, 0.95); add(stoop);
+  /* the stoop's tooled control joints and its broom finish: each joint a groove with one shadowed and one lit wall */
+  { const broom = CH.canvasTex(THREE, 1024, 320, (g, w, h) => { g.clearRect(0, 0, w, h); const rb = CH.rng(61);
+      for (let i = 0; i < 2600; i++) { const x = rb() * w, y = rb() * h; g.fillStyle = rb() < 0.5 ? 'rgba(120,96,80,0.16)' : 'rgba(255,246,228,0.18)'; g.fillRect(x, y, 10 + rb() * 40, 1.2); }
+      g.strokeStyle = 'rgba(150,120,96,0.35)'; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20); });
+    const bm = new THREE.MeshStandardMaterial({ name: 'conc-broom', map: broom, transparent: true, depthWrite: false, roughness: 0.95 }); bm.userData.txSurface = false;
+    const bp = new THREE.Mesh(new THREE.PlaneGeometry(6.1, 1.85), bm); bp.rotation.x = -Math.PI / 2; bp.position.set(-0.3, 0.1505, 0.95); bp.userData.txBevel = false; bp.renderOrder = 2; add(bp);
+    const jd = new THREE.MeshStandardMaterial({ name: 'conc-joint-shade', color: 0x7d6a80, roughness: 1 }), jl = new THREE.MeshStandardMaterial({ name: 'conc-joint-lit', color: 0xf6ecdc, roughness: 1 });
+    jd.userData.txSurface = false; jl.userData.txSurface = false;
+    [-2.0, 1.55].forEach((x) => { const a = TXT.roundedBox(0.014, 0.004, 1.88, 0.001, jd); a.position.set(x, 0.151, 0.95); a.userData.txBevel = false; add(a);
+      const b = TXT.roundedBox(0.008, 0.004, 1.88, 0.001, jl); b.position.set(x + 0.013, 0.151, 0.95); b.userData.txBevel = false; add(b); }); }
   /* the canopy over the door on two tie rods */
   const alu0 = new THREE.MeshStandardMaterial({ name: 'anodized-aluminium-trim', color: 0xcdd0d1, roughness: 0.3, metalness: 0.88 });
-  const canopy = TXT.roundedBox(3.7, 0.2, 1.55, 0.03, clayTrim); canopy.position.set(0, 3.06, 0.77); add(canopy);
+  const canopy = TXT.roundedBox(3.7, 0.2, 1.55, 0.03, clayTrim); canopy.position.set(0, CY, 0.77); add(canopy);
   /* soffit: vented aluminium panels, a V groove every 0.3 m and a perforated strip, two warm can lights */
   const sofTex = CH.canvasTex(THREE, 1024, 410, (g, w, h) => { g.fillStyle = '#f2e8d2'; g.fillRect(0, 0, w, h);
     for (let x = 0; x < w; x += w / 12) { g.fillStyle = 'rgba(120,96,64,0.45)'; g.fillRect(x, 0, 3, h); g.fillStyle = 'rgba(255,252,240,0.6)'; g.fillRect(x + 3, 0, 2, h); }
     g.fillStyle = 'rgba(110,90,64,0.35)'; for (let x = 6; x < w; x += 7) for (let y = h * 0.42; y < h * 0.58; y += 7) g.fillRect(x, y, 2, 2);
     g.fillStyle = 'rgba(150,110,70,0.25)'; g.fillRect(0, h - 10, w, 10); });
   { const sm = new THREE.MeshStandardMaterial({ name: 'alu-soffit-panel', map: sofTex, roughness: 0.55, metalness: 0.2 }); sm.userData.txSurface = 'paint';
-    const sof = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.45), sm); sof.rotation.x = Math.PI / 2; sof.position.set(0, 2.955, 0.78); sof.userData.txBevel = false; add(sof);
-    [-0.95, 0.95].forEach((x) => { const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.02, 24), new THREE.MeshStandardMaterial({ name: 'can-light-lens', color: 0xfff2d8, emissive: 0xffe2b0, emissiveIntensity: 0.9 })); can.material.userData.txSurface = false; can.position.set(x, 2.947, 0.9); add(can);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.008, 8, 24), alu0); rim.rotation.x = Math.PI / 2; rim.position.set(x, 2.944, 0.9); add(rim); }); }
+    const sof = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.45), sm); sof.rotation.x = Math.PI / 2; sof.position.set(0, CY - 0.105, 0.78); sof.userData.txBevel = false; add(sof);
+    [-0.95, 0.95].forEach((x) => { const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.02, 24), new THREE.MeshStandardMaterial({ name: 'can-light-lens', color: 0xfff2d8, emissive: 0xffe2b0, emissiveIntensity: 0.9 })); can.material.userData.txSurface = false; can.position.set(x, CY - 0.113, 0.9); add(can);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.008, 8, 24), alu0); rim.rotation.x = Math.PI / 2; rim.position.set(x, CY - 0.116, 0.9); add(rim); }); }
   /* the fascia return: a front band dropping below the deck with a drip edge, and returns at both ends */
-  { const fb = TXT.roundedBox(3.78, 0.3, 0.05, 0.012, clayTrim); fb.position.set(0, 3.03, 1.57); add(fb);
-    [-1.89, 1.89].forEach((x) => { const rt = TXT.roundedBox(0.05, 0.3, 1.6, 0.012, clayTrim); rt.position.set(x, 3.03, 0.8); add(rt); });
-    const drip = TXT.roundedBox(3.84, 0.025, 0.09, 0.006, new THREE.MeshStandardMaterial({ name: 'painted-steel-drip', color: 0x8a3a26, roughness: 0.4, metalness: 0.35 })); drip.position.set(0, 2.875, 1.6); add(drip);
-    const cap = TXT.roundedBox(3.8, 0.02, 1.62, 0.006, clayTrim); cap.position.set(0, 3.18, 0.8); add(cap); }
+  { const fb = TXT.roundedBox(3.78, 0.3, 0.05, 0.012, clayTrim); fb.position.set(0, CY - 0.03, 1.57); add(fb);
+    [-1.89, 1.89].forEach((x) => { const rt = TXT.roundedBox(0.05, 0.3, 1.6, 0.012, clayTrim); rt.position.set(x, CY - 0.03, 0.8); add(rt); });
+    const drip = TXT.roundedBox(3.84, 0.025, 0.09, 0.006, new THREE.MeshStandardMaterial({ name: 'painted-steel-drip', color: 0x8a3a26, roughness: 0.4, metalness: 0.35 })); drip.position.set(0, CY - 0.185, 1.6); add(drip);
+    const cap = TXT.roundedBox(3.8, 0.02, 1.62, 0.006, clayTrim); cap.position.set(0, CY + 0.12, 0.8); add(cap);
+    /* a half round gutter along the canopy's front with end caps, hangers and a short leader down at the right end */
+    const gm = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 3.76, 28, 1, true, 0, Math.PI), clayTrim); gm.rotation.z = Math.PI / 2; gm.rotation.x = Math.PI; gm.position.set(0, CY + 0.12, 1.66); gm.material.side = THREE.DoubleSide; gm.userData.txBevel = false; add(gm);
+    [-1.88, 1.88].forEach((x) => { const ec = new THREE.Mesh(new THREE.CircleGeometry(0.055, 20, Math.PI, Math.PI), clayTrim); ec.rotation.y = Math.PI / 2; ec.position.set(x, CY + 0.12, 1.66); ec.userData.txBevel = false; add(ec); });
+    for (let x = -1.6; x <= 1.61; x += 0.8) { const hg = TXT.roundedBox(0.02, 0.008, 0.13, 0.002, galv); hg.position.set(x, CY + 0.17, 1.63); add(hg); }
+    TXT.add(R, TXT.tube([[1.8, CY + 0.08, 1.66], [1.8, CY - 0.05, 1.66], [1.86, CY - 0.4, 1.66]], 0.028, clayTrim)); }
   /* tie rods into clevis brackets: a pair of plates and a bolt on the canopy, a bolted wall plate at the top */
-  [-1.65, 1.65].forEach((x) => { K.bar([x, 3.2, 1.42], [x, 4.0, 0.06], 0.016, galv, 10, R.scene);
-    [-0.03, 0.03].forEach((d) => { const pl = TXT.roundedBox(0.012, 0.11, 0.12, 0.004, galv); pl.position.set(x + d, 3.23, 1.42); add(pl); });
-    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.09, 12), galv); bolt.rotation.z = Math.PI / 2; bolt.position.set(x, 3.25, 1.42); add(bolt);
-    const wp = TXT.roundedBox(0.14, 0.22, 0.03, 0.01, galv); wp.position.set(x, 4.0, 0.03); add(wp);
-    [-1, 1].forEach((sy) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.03, 10), galv); b.rotation.x = Math.PI / 2; b.position.set(x, 4.0 + sy * 0.075, 0.055); add(b); }); });
+  [-1.65, 1.65].forEach((x) => { K.bar([x, CY + 0.14, 1.42], [x, WALL_H - 0.12, 0.06], 0.016, galv, 10, R.scene);
+    [-0.03, 0.03].forEach((d) => { const pl = TXT.roundedBox(0.012, 0.11, 0.12, 0.004, galv); pl.position.set(x + d, CY + 0.17, 1.42); add(pl); });
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.09, 12), galv); bolt.rotation.z = Math.PI / 2; bolt.position.set(x, CY + 0.19, 1.42); add(bolt);
+    const wp = TXT.roundedBox(0.14, 0.22, 0.03, 0.01, galv); wp.position.set(x, WALL_H - 0.12, 0.03); add(wp);
+    [-1, 1].forEach((sy) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.03, 10), galv); b.rotation.x = Math.PI / 2; b.position.set(x, WALL_H - 0.12 + sy * 0.075, 0.055); add(b); }); });
   /* a wall pack over the canopy and an electric meter on the wall at the left */
-  { const wp = TXT.roundedBox(0.32, 0.24, 0.2, 0.03, new THREE.MeshStandardMaterial({ name: 'cast-alu-bronze', color: 0x4a3f38, roughness: 0.5, metalness: 0.5 })); wp.position.set(0, 3.62, 0.12); add(wp);
-    const lens = TXT.roundedBox(0.26, 0.04, 0.12, 0.01, new THREE.MeshStandardMaterial({ name: 'prismatic-lens', color: 0xf3f0e6, roughness: 0.3 })); lens.position.set(0, 3.49, 0.16); add(lens);
+  { const wp = TXT.roundedBox(0.32, 0.24, 0.2, 0.03, new THREE.MeshStandardMaterial({ name: 'cast-alu-bronze', color: 0x4a3f38, roughness: 0.5, metalness: 0.5 })); wp.position.set(-2.4, 2.45, 0.12); add(wp);
+    const lens = TXT.roundedBox(0.26, 0.04, 0.12, 0.01, new THREE.MeshStandardMaterial({ name: 'prismatic-lens', color: 0xf3f0e6, roughness: 0.3 })); lens.position.set(-2.4, 2.32, 0.16); add(lens);
     const mb = TXT.roundedBox(0.34, 0.5, 0.14, 0.03, galv); mb.position.set(-4.2, 1.55, 0.07); add(mb);
     const dome = new THREE.Mesh(new THREE.SphereGeometry(0.09, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ name: 'meter-glass', color: 0xe8f2f4, roughness: 0.05, transparent: true, opacity: 0.5, clearcoat: 1 })); dome.rotation.x = Math.PI / 2; dome.position.set(-4.2, 1.6, 0.14); add(dome);
     TXT.add(R, TXT.tube([[-4.2, 1.3, 0.07], [-4.2, 0.2, 0.07]], 0.028, galv)); }
@@ -225,66 +241,76 @@ window.renderReady = (async () => {
   /* the closer body on the outside face of the top rail */
   const closerMat = new THREE.MeshStandardMaterial({ name: 'cast-alu-closer', color: 0xb7bbbd, roughness: 0.38, metalness: 0.75 });
   { const cb = TXT.roundedBox(0.3, 0.065, 0.06, 0.014, closerMat); cb.position.set(0.3, DOOR.h - 0.05, 0.053); door.add(cb); }
-  door.position.set(DOOR.x1 - 0.02, DOOR.y0, 0.0); door.scale.x = -1; door.rotation.y = OPEN; add(door);
+  door.position.set(DOOR.x0 + 0.02, DOOR.y0, 0.0); door.rotation.y = -OPEN; add(door);
   door.updateMatrixWorld(true);
   /* the closer's parallel arm, from its spindle to the shoe on the transom bar */
   { const sp = door.localToWorld(new THREE.Vector3(0.4, DOOR.h - 0.01, 0.09));
-    const shoe = new THREE.Vector3(DOOR.x1 - 0.5, DOOR.y0 + DOOR.h + 0.06, 0.07);
-    const elbow = sp.clone().add(shoe).multiplyScalar(0.5).add(new THREE.Vector3(0.04, 0.02, 0.2));
+    const shoe = new THREE.Vector3(DOOR.x0 + 0.45, DOOR.y0 + DOOR.h + 0.06, 0.07);
+    const elbow = sp.clone().add(shoe).multiplyScalar(0.5).add(new THREE.Vector3(-0.06, 0.02, 0.22));
     K.bar([sp.x, sp.y, sp.z], [elbow.x, elbow.y, elbow.z], 0.011, closerMat, 10, R.scene);
     K.bar([elbow.x, elbow.y, elbow.z], [shoe.x, shoe.y, shoe.z], 0.009, closerMat, 10, R.scene);
     const sh = TXT.roundedBox(0.12, 0.04, 0.04, 0.008, closerMat); sh.position.copy(shoe); add(sh); }
-  /* THE RUBBER WEDGE jammed under the free edge */
-  const rubber = new THREE.MeshStandardMaterial({ name: 'rubber-wedge', color: 0x3b2a2a, roughness: 0.8 });
-  const wedge = TXT.extrude([[0, 0], [0.24, 0], [0.24, 0.008], [0.02, 0.072], [0, 0.072]], 0.1, rubber, { bevelThickness: 0.004, bevelSize: 0.003 });
-  wedge.name = 'rubber-wedge'; wedge.geometry.translate(0, 0, -0.05); wedge.userData.txBevel = false;
-  { const edge = door.localToWorld(new THREE.Vector3(DW - 0.1, 0, 0)); const dir = new THREE.Vector3(Math.sin(OPEN), 0, -Math.cos(OPEN));   /* from the camera-side (push bar) face into the leaf: the way the closer pulls it */
-    wedge.rotation.y = Math.PI / 2 - OPEN;   /* local +x runs thick to thin into the leaf: thin end jammed under it, thick end toward the lot */
-    wedge.position.set(edge.x - dir.x * 0.2, 0.152, edge.z - dir.z * 0.2); add(wedge);
-    /* a soft contact shadow under the wedge and the leaf's foot */
-    const cs = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(40,24,60,0.7)'); r.addColorStop(1, 'rgba(40,24,60,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+  /* THE RUBBER WEDGE: a yellow shop wedge jammed under the leaf's foot at the free edge, thin end under the bottom rail,
+   * heel out toward the lens, with a tight violet contact shadow and a scuff of grit pushed up in front of it */
+  const rubber = new THREE.MeshStandardMaterial({ name: 'rubber-wedge', color: 0xf0a81c, roughness: 0.72 });
+  rubber.userData.txSurface = 'rubber';
+  const WL = 0.27, WH = 0.08, WD = 0.12;
+  const wedge = TXT.extrude([[0, 0], [WL, 0], [WL, 0.008], [0.025, WH], [0, WH - 0.01]], WD, rubber, { bevelThickness: 0.006, bevelSize: 0.005 });
+  wedge.name = 'rubber-wedge'; wedge.geometry.translate(0, 0, -WD / 2); wedge.userData.txBevel = false;
+  const nOut = new THREE.Vector3(-Math.sin(OPEN), 0, Math.cos(OPEN));      /* the leaf's outside face, toward the lens */
+  { const edge = door.localToWorld(new THREE.Vector3(DW - 0.13, 0, 0));
+    wedge.rotation.y = Math.PI / 2 - OPEN;                                     /* local +x runs heel to toe into the leaf */
+    wedge.position.set(edge.x + nOut.x * (WL - 0.04), 0.151, edge.z + nOut.z * (WL - 0.04)); add(wedge);
+    /* ribs moulded across the wedge's slope */
+    for (let k = 0; k < 5; k++) { const u = 0.05 + k * 0.045, hy = WH - 0.01 - (WH - 0.018) * (u / WL);
+      const rb = TXT.roundedBox(0.01, 0.006, WD * 0.86, 0.002, rubber); rb.position.set(u, hy + 0.002, 0); rb.rotation.z = -Math.atan2(WH - 0.018, WL); wedge.add(rb); }
+    const cs = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(46,26,72,0.85)'); r.addColorStop(0.55, 'rgba(46,26,72,0.4)'); r.addColorStop(1, 'rgba(46,26,72,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
     const csm = new THREE.MeshBasicMaterial({ name: 'contact-shadow', map: cs, transparent: true, depthWrite: false }); csm.userData.txSurface = false;
-    const cp = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.24), csm); cp.rotation.x = -Math.PI / 2; cp.rotation.z = Math.PI / 2 - OPEN; cp.position.set(edge.x - dir.x * 0.1, 0.154, edge.z - dir.z * 0.1); cp.userData.txBevel = false; cp.renderOrder = 4; add(cp); }
+    const cp = new THREE.Mesh(new THREE.PlaneGeometry(WL * 1.35, WD * 1.7), csm); cp.rotation.x = -Math.PI / 2; cp.rotation.z = Math.PI / 2 - OPEN;
+    cp.position.set(edge.x + nOut.x * (WL * 0.45), 0.153, edge.z + nOut.z * (WL * 0.45)); cp.userData.txBevel = false; cp.renderOrder = 4; add(cp);
+    /* a darker line where the leaf's bottom rail meets the stoop */
+    const ls = new THREE.Mesh(new THREE.PlaneGeometry(DW * 1.05, 0.12), csm); ls.rotation.x = -Math.PI / 2; ls.rotation.z = OPEN;
+    const mid = door.localToWorld(new THREE.Vector3(DW / 2, 0, 0)); ls.position.set(mid.x, 0.153, mid.z); ls.userData.txBevel = false; ls.renderOrder = 4; add(ls); }
 
   /* ---------- THE LOBBY BEHIND THE GLASS, and the green room at its back ---------- */
   const room = new THREE.Group(); room.name = 'lobby';
   const wallIn = new THREE.MeshStandardMaterial({ name: 'painted-drywall', color: 0xf3dcb6, roughness: 0.85 });
   const vct = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#e8dcc6'; g.fillRect(0, 0, w, h); const r2 = CH.rng(5); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? '#e2d4bb' : '#ece2cf'; g.fillRect(i * 64, j * 64, 63, 63); } for (let i = 0; i < 800; i++) { g.fillStyle = 'rgba(150,130,100,0.15)'; g.fillRect(r2() * w, r2() * h, 2, 2); } }, [12, 10]);
   { const fl = new THREE.Mesh(new THREE.PlaneGeometry(7, 6), new THREE.MeshStandardMaterial({ name: 'vinyl-tile', map: vct, roughness: 0.4 })); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.152, -3); fl.userData.txBevel = false; room.add(fl);
-    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(7, 6), wallIn); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 2.98, -3); ceil.userData.txBevel = false; room.add(ceil);
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(7, 6), wallIn); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 2.6, -3); ceil.userData.txBevel = false; room.add(ceil);
     [-3.4, 3.4].forEach((x) => { const w = new THREE.Mesh(new THREE.PlaneGeometry(6, 3), wallIn); w.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; w.position.set(x, 1.5, -3); w.userData.txBevel = false; room.add(w); });
     /* the back wall with a doorway into the lit room */
     const bw = new THREE.Shape([[-3.4, 0], [3.4, 0], [3.4, 3], [-3.4, 3]].map(p => new THREE.Vector2(p[0], p[1])));
-    bw.holes.push(new THREE.Path([[0.1, 0.15], [1.1, 0.15], [1.1, 2.25], [0.1, 2.25]].map(p => new THREE.Vector2(p[0], p[1]))));
+    bw.holes.push(new THREE.Path([[1.0, 0.15], [2.0, 0.15], [2.0, 2.25], [1.0, 2.25]].map(p => new THREE.Vector2(p[0], p[1]))));
     const bm = new THREE.Mesh(new THREE.ShapeGeometry(bw), wallIn); bm.position.z = -5.2; bm.userData.txBevel = false; room.add(bm);
     /* a chair rail and a base cove, a bench along the left wall, a reception counter at the right */
     const rail = TXT.roundedBox(6.8, 0.06, 0.03, 0.01, new THREE.MeshStandardMaterial({ name: 'wood-rail', color: 0x9a6a44, roughness: 0.6 })); rail.position.set(0, 1.0, -5.18); room.add(rail);
     const bench = TXT.roundedBox(0.5, 0.45, 2.2, 0.06, new THREE.MeshStandardMaterial({ name: 'vinyl-upholstery', color: 0x3e6e8c, roughness: 0.55 })); bench.position.set(-2.9, 0.38, -2.6); room.add(bench);
     const counter = TXT.roundedBox(2.0, 1.05, 0.6, 0.04, new THREE.MeshStandardMaterial({ name: 'wood-laminate', color: 0xb98a5c, roughness: 0.5 })); counter.position.set(2.2, 0.68, -3.0); room.add(counter);
-    const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.6), new THREE.MeshStandardMaterial({ name: 'light-panel', color: 0xffffff, emissive: 0xfff4de, emissiveIntensity: 1.0 })); panel.material.userData.txSurface = false; panel.rotation.x = Math.PI / 2; panel.position.set(-0.4, 2.97, -2.4); panel.userData.txBevel = false; room.add(panel); }
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.6), new THREE.MeshStandardMaterial({ name: 'light-panel', color: 0xffffff, emissive: 0xfff4de, emissiveIntensity: 1.0 })); panel.material.userData.txSurface = false; panel.rotation.x = Math.PI / 2; panel.position.set(-0.4, 2.59, -2.4); panel.userData.txBevel = false; room.add(panel); }
   /* the green room: its far wall glows the accent, the grant's own colour, the room where the recorder sits */
   const greenWall = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.6), new THREE.MeshStandardMaterial({ name: 'green-room-glow', color: 0x4fc79a, emissive: 0x3fbf8c, emissiveIntensity: 0.75, roughness: 0.8 }));
-  greenWall.material.userData.txSurface = false; greenWall.position.set(0.9, 1.4, -6.6); greenWall.userData.txBevel = false; room.add(greenWall);
-  { const gs = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.4), greenWall.material); gs.rotation.y = -Math.PI / 2; gs.position.set(-0.2, 1.4, -5.9); room.add(gs); }
+  greenWall.material.userData.txSurface = false; greenWall.position.set(1.6, 1.4, -6.6); greenWall.userData.txBevel = false; room.add(greenWall);
+  [[0.35, Math.PI / 2], [2.75, -Math.PI / 2]].forEach(([x, ry]) => { const gs = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.6), greenWall.material); gs.rotation.y = ry; gs.position.set(x, 1.4, -5.9); gs.userData.txBevel = false; room.add(gs); });
   /* the green room's floor, the doorway's casing, the counter's top */
-  { const gf = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.6), new THREE.MeshStandardMaterial({ name: 'vinyl-tile-green-room', map: vct, roughness: 0.4 })); gf.rotation.x = -Math.PI / 2; gf.position.set(0.8, 0.153, -5.95); gf.userData.txBevel = false; room.add(gf);
+  { const gf = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.6), new THREE.MeshStandardMaterial({ name: 'vinyl-tile-green-room', map: vct, roughness: 0.4 })); gf.rotation.x = -Math.PI / 2; gf.position.set(1.5, 0.153, -5.95); gf.userData.txBevel = false; room.add(gf);
     const cas = new THREE.MeshStandardMaterial({ name: 'wood-casing', color: 0x9a6a44, roughness: 0.55 });
-    [[0.05, 2.1, 0.06, 1.2], [0.05, 2.1, 0.06, 1.15], [1.1, 0.06, 0.06, 2.28]].forEach((b, i) => { const c = TXT.roundedBox(i < 2 ? 0.07 : 1.14, i < 2 ? 2.13 : 0.07, 0.04, 0.008, cas); c.position.set(i === 0 ? 0.065 : i === 1 ? 1.135 : 0.6, i < 2 ? 1.2 : 2.285, -5.18); room.add(c); });
+    [[0.05, 2.1, 0.06, 1.2], [0.05, 2.1, 0.06, 1.15], [1.1, 0.06, 0.06, 2.28]].forEach((b, i) => { const c = TXT.roundedBox(i < 2 ? 0.07 : 1.14, i < 2 ? 2.13 : 0.07, 0.04, 0.008, cas); c.position.set(i === 0 ? 0.965 : i === 1 ? 2.035 : 1.5, i < 2 ? 1.2 : 2.285, -5.18); room.add(c); });
     const ct = TXT.roundedBox(2.1, 0.05, 0.72, 0.015, new THREE.MeshStandardMaterial({ name: 'solid-surface-top', color: 0xf1ece2, roughness: 0.35 })); ct.position.set(2.2, 1.225, -3.0); room.add(ct); }
   add(room);
   room.traverse((m) => { if (m.isMesh) { m.receiveShadow = true; m.castShadow = false; } });
   const lobbyLight = new THREE.PointLight(0xffdcae, 7, 9, 2); lobbyLight.position.set(-0.3, 2.6, -2.4); add(lobbyLight);
-  const greenLight = new THREE.PointLight(0x4fc79a, 9, 7, 2); greenLight.position.set(0.7, 1.1, -5.4); add(greenLight);
+  const greenLight = new THREE.PointLight(0x4fc79a, 9, 7, 2); greenLight.position.set(1.5, 1.1, -5.4); add(greenLight);
   /* the spill: a green spot from the room's doorway out across the lobby and the threshold */
-  const spill = new THREE.SpotLight(0x4fc79a, 170, 16, 0.46, 0.6, 1.4); spill.position.set(0.55, 1.25, -5.0); spill.target.position.set(-0.9, 0.0, 3.6); spill.castShadow = true; spill.shadow.mapSize.set(1024, 1024); spill.shadow.bias = -0.0005; add(spill); add(spill.target);
+  const spill = new THREE.SpotLight(0x4fc79a, 85, 16, 0.5, 1.0, 1.4); spill.position.set(1.4, 1.25, -5.0); spill.target.position.set(-1.5, 0.0, 3.6); spill.castShadow = true; spill.shadow.mapSize.set(1024, 1024); spill.shadow.bias = -0.0005; add(spill); add(spill.target);
   /* the strip of light: a fan out of the doorway across the stoop and on out over the caliche, painted once for z 0 to 5.6
    * and laid as two planes (the stoop top, then the lot) so it lies on each surface */
-  const SPZ = 5.6, SPX0 = -2.6, SPW = 4.4;
+  const SPZ = 5.6, SPX0 = -3.2, SPW = 5.0;
   const U = (x) => (x - SPX0) / SPW;
   const stripTex = CH.canvasTex(THREE, 256, 330, (g, w, h) => {
     g.clearRect(0, 0, w, h); g.save(); g.filter = 'blur(7px)';
     const lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, 'rgba(255,255,255,1)'); lg.addColorStop(0.35, 'rgba(255,255,255,0.8)'); lg.addColorStop(0.75, 'rgba(255,255,255,0.35)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = lg; g.beginPath(); g.moveTo(w * U(-0.42), 0); g.lineTo(w * U(0.46), 0); g.lineTo(w * U(0.1), h); g.lineTo(w * U(-2.3), h); g.closePath(); g.fill(); g.restore();
+    g.fillStyle = lg; g.beginPath(); g.moveTo(w * U(-0.3), 0); g.lineTo(w * U(0.46), 0); g.lineTo(w * U(-0.5), h); g.lineTo(w * U(-2.8), h); g.closePath(); g.fill(); g.restore();
   });
   const stripMat = new THREE.MeshBasicMaterial({ name: 'green-spill', map: stripTex, color: 0x4fc79a, transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending });
   stripMat.userData.txSurface = false;
@@ -295,7 +321,8 @@ window.renderReady = (async () => {
   const spillPlane = (z0, z1, y, mat, ro) => { const geo = new THREE.PlaneGeometry(SPW, z1 - z0), uv = geo.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - (z0 + (1 - uv.getY(i)) * (z1 - z0)) / SPZ);
     const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.set(SPX0 + SPW / 2, y, (z0 + z1) / 2); m.userData.txBevel = false; m.renderOrder = ro; strip.add(m); };
-  spillPlane(0, 1.9, 0.153, tintMat, 3); spillPlane(0, 1.9, 0.154, stripMat, 4);
+  const tintStoop = tintMat.clone(); tintStoop.opacity = 0.42;
+  spillPlane(0, 1.9, 0.153, tintStoop, 3); spillPlane(0, 1.9, 0.154, stripMat, 4);
   spillPlane(1.9, SPZ, 0.014, tintMat, 3); spillPlane(1.9, SPZ, 0.015, stripMat, 4);
   add(strip);
 
@@ -311,21 +338,21 @@ window.renderReady = (async () => {
       const r3 = CH.rng(31); for (let i = 0; i < 900; i++) { g.fillStyle = r3() < 0.5 ? 'rgba(255,240,210,0.5)' : 'rgba(120,80,44,0.45)'; g.fillRect(r3() * w, r3() * h, 2 + r3() * 3, 2 + r3() * 2); } });
     const tm = new THREE.MeshStandardMaterial({ name: 'tyre-track', map: trk, transparent: true, depthWrite: false, roughness: 1 }); tm.userData.txSurface = false;
     const tp = new THREE.Mesh(new THREE.PlaneGeometry(8, 10), tm); tp.rotation.x = -Math.PI / 2; tp.position.set(0.6, 0.01, 7.2); tp.userData.txBevel = false; tp.receiveShadow = true; tp.renderOrder = 2; add(tp); }
-  /* a loose concrete wheel stop left out on the near lot, its rebar pins showing, and a few caliche cobbles */
-  { const ws = TXT.roundedBox(1.8, 0.15, 0.24, 0.035, new THREE.MeshStandardMaterial({ name: 'conc-wheelstop-weathered', color: 0xd9cdb6, roughness: 0.92 })); ws.position.set(-2.3, 0.075, 4.9); ws.rotation.y = -0.32; add(ws); TXT.contact(R, ws);
-    const rust = new THREE.MeshStandardMaterial({ name: 'rusted-rebar', color: 0x8a4a2a, roughness: 0.7, metalness: 0.4 });
-    [-0.6, 0.6].forEach((d) => { const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.04, 10), rust); pin.position.set(-2.3 + d * Math.cos(0.32), 0.165, 4.9 + d * Math.sin(0.32)); add(pin); });
-    const cob = new THREE.MeshStandardMaterial({ name: 'caliche-cobble', color: 0xe6d2ac, roughness: 0.95 }), rc = CH.rng(44);
-    for (let i = 0; i < 18; i++) { const c = new THREE.Mesh(new THREE.DodecahedronGeometry(0.03 + rc() * 0.045, 0), cob); c.scale.set(1 + rc() * 0.6, 0.4 + rc() * 0.25, 0.8 + rc() * 0.4); c.userData.txBevel = false; c.position.set(-3.6 + rc() * 6, 0.02, 2.6 + rc() * 4.2); c.rotation.set(rc() * 3, rc() * 3, 0); add(c); } }
-  const truck = K.make('pickup', { color: CH.BLUE, seed: 3 }); truck.position.set(4.3, 0, 3.4); truck.rotation.y = Math.PI + 0.22; TXT.add(R, truck); TXT.contact(R, truck);
+  /* a few rounded caliche stones half sunk in the lot, smooth and many segmented, each with its own tint and a soft contact */
+  { const rc = CH.rng(44), tints = [0xe9d6b0, 0xdcc298, 0xf0e2c4, 0xc9a77a, 0xe2c9a0];
+    for (let i = 0; i < 16; i++) { const r = 0.03 + rc() * 0.06, m = new THREE.MeshStandardMaterial({ name: 'caliche-stone', color: tints[i % 5], roughness: 0.9 });
+      const c = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), m); c.scale.set(1 + rc() * 0.5, 0.5 + rc() * 0.2, 0.8 + rc() * 0.4); c.rotation.y = rc() * 3;
+      let x = -4.4 + rc() * 6.6, z = 2.4 + rc() * 3.6; if (x > -2.6 && x < 0.4 && z < 4.5) x -= 3.2;   /* off the green strip's near end */
+      c.position.set(x, -r * 0.18, z); c.userData.txBevel = false; add(c); } }
+  const truck = K.make('pickup', { color: CH.BLUE, seed: 3 }); truck.position.set(6.8, 0, 3.4); truck.rotation.y = Math.PI + 0.22; TXT.add(R, truck); TXT.contact(R, truck);
   [[3.5, 0.55], [5.25, 0.75]].forEach(([x, z]) => { const ws = TXT.roundedBox(1.8, 0.14, 0.22, 0.03, new THREE.MeshStandardMaterial({ name: 'conc-wheelstop', color: 0xd8d0c0, roughness: 0.9 })); ws.position.set(x + 0.4, 0.07, z); ws.rotation.y = 0.22; add(ws); });
   const tree = K.make('mesquite', { height: 6.2, spread: 7.4, seed: 4 }); tree.position.set(-7.6, 0, 10.6); tree.rotation.y = 0.6; TXT.add(R, tree); TXT.contact(R, tree);
   const pole = K.make('utility_pole', { transformer: true, guy: false, seed: 2 }); pole.position.set(-3.4, 0, -17); TXT.add(R, pole);
   { const wireM = new THREE.MeshStandardMaterial({ name: 'black-conductor', color: 0x2a2836, roughness: 0.5 });
     [-0.9, 0, 0.9].forEach((dx) => K.cable([-3.4 + dx, 10.1, -17], [-3.4 + dx * 1.4, 9.6, -80], 1.2, 0.012, wireM, R.scene));
     K.cable([-3.4, 8.6, -17], [-6, 4.4, -12.2], 0.4, 0.012, wireM, R.scene); }
-  const grass = TXT.scatter(R, { kind: 'grass', count: 1300, area: [-18, 0.25, 14, 15], avoid: [[-3.6, -0.2, 3.2, 2.6], [1.8, 0, 7.6, 7.2], [-3, 2.6, 3, 12]], seed: 11, scale: [0.3, 0.6] });
-  TXT.scatter(R, { kind: 'rock', count: 120, area: [-10, 2.2, 10, 14], seed: 12, scale: [0.015, 0.05] });
+  const grass = TXT.scatter(R, { kind: 'grass', count: 1300, area: [-18, 0.25, 14, 15], avoid: [[-3.6, -0.2, 3.2, 2.6], [1.8, 0, 7.6, 7.2], [-7, 2.2, 5, 15]], seed: 11, scale: [0.3, 0.6] });
+  TXT.scatter(R, { kind: 'rock', count: 260, area: [-8, 2.0, 6, 7], seed: 12, scale: [0.006, 0.018] });
 
   shade(truck); shade(tree);
   /* everything built here casts and takes the sun, except glass, light and the lobby (lit from inside) */
@@ -337,10 +364,10 @@ window.renderReady = (async () => {
   /* ---------- THE FILM ---------- */
   const stripRest = stripMat.opacity;
   const tintRest = tintMat.opacity;
-  TXT.act(R, strip, 'fn', { name: 'threshold-light-breathes', fn: (t) => { const k = 1 - 0.7 * Math.pow(Math.sin(Math.PI * t / 2.6), 2); stripMat.opacity = stripRest * k; tintMat.opacity = tintRest * k; } });
+  TXT.act(R, strip, 'fn', { name: 'threshold-light-breathes', fn: (t) => { const k = 1 - 0.7 * Math.pow(Math.sin(Math.PI * t / 2.6), 2); stripMat.opacity = stripRest * k; tintMat.opacity = tintRest * k; tintStoop.opacity = 0.42 * k; } });
   TXT.act(R, spill, 'fn', { name: 'green-spill-flickers', fn: (t, o, rest) => { o.intensity = rest.intensity * (1 - 0.75 * Math.pow(Math.sin(Math.PI * t / 2.6), 2)); } });
   TXT.act(R, greenWall, 'fn', { name: 'green-room-glow', fn: (t, o) => { o.material.emissiveIntensity = 0.75 * (1 - 0.6 * Math.pow(Math.sin(Math.PI * t / 2.6), 2)); } });
-  TXT.act(R, door, 'fn', { name: 'door-strains-at-wedge', fn: (t, o, rest) => { o.rotation.y = rest.rotation.y + 0.12 * Math.pow(Math.sin(Math.PI * t / 2.2), 2); } });
+  TXT.act(R, door, 'fn', { name: 'door-strains-at-wedge', fn: (t, o, rest) => { o.rotation.y = rest.rotation.y + 0.03 * Math.pow(Math.sin(Math.PI * t / 2.2), 2); } });
   TXT.act(R, notice, 'fn', { name: 'notice-lifts-in-draft', fn: (t, o, rest) => { o.rotation.x = rest.rotation.x - 0.35 * Math.pow(Math.sin(Math.PI * t / 1.9), 2); } });
   /* the mesquite's feathery leaves flutter one by one, so its long shadow over the near lot shimmers (instance by instance,
    * each its own phase, all at rest at t = 0) */
@@ -380,7 +407,7 @@ window.renderReady = (async () => {
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
     CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 200 });
     CH.seat(cx, { sel: '.dek', a: 0.34, fade: 80 });
-    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.32, height: 180 });
+    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.56, height: 210 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

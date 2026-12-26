@@ -14,7 +14,7 @@
       "file": "slide-07.html",
       "png": "slide-07.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -46,9 +46,9 @@
           "text": "Every funded site will measure outcomes",
           "x": 72,
           "y": 150,
-          "w": 800,
-          "h": 281,
-          "font_px": 95.5,
+          "w": 900,
+          "h": 189,
+          "font_px": 96.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -57,30 +57,24 @@
           "lines": [
             [
               72,
-              138,
-              671,
-              117
+              137,
+              839,
+              119
             ],
             [
               72,
               232,
-              501,
-              117
-            ],
-            [
-              72,
-              325,
-              382,
-              117
+              746,
+              119
             ]
           ],
           "anc": []
         },
         {
           "text": "Software and hardware must fully comply with CMS Health Tech Ecosystem criteria. CMS Early Adopters get priority.",
-          "x": 72,
-          "y": 455,
-          "w": 660,
+          "x": 74,
+          "y": 363,
+          "w": 800,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -90,21 +84,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              455,
-              607,
+              74,
+              363,
+              754,
               42
             ],
             [
-              72,
-              498,
-              611,
+              74,
+              406,
+              761,
               42
             ],
             [
-              72,
-              540,
-              467,
+              74,
+              449,
+              171,
               42
             ]
           ],
@@ -112,110 +106,140 @@
         },
         {
           "text": "Clinical quality",
-          "x": 321,
-          "y": 685,
-          "w": 258,
-          "h": 62,
-          "font_px": 30,
+          "x": 343,
+          "y": 970,
+          "w": 172,
+          "h": 75,
+          "font_px": 27,
           "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(35, 42, 94)",
+          "family": "Manrope",
+          "color": "rgb(255, 246, 226)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              320,
-              684,
-              260,
-              64
+              380,
+              974,
+              98,
+              37
+            ],
+            [
+              384,
+              1003,
+              91,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Patient experience",
-          "x": 256,
-          "y": 752,
-          "w": 262,
-          "h": 64,
-          "font_px": 30,
+          "x": 573,
+          "y": 972,
+          "w": 172,
+          "h": 75,
+          "font_px": 27,
           "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(35, 42, 94)",
+          "family": "Manrope",
+          "color": "rgb(255, 246, 226)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              255,
-              751,
-              264,
-              65
+              611,
+              976,
+              96,
+              37
+            ],
+            [
+              587,
+              1005,
+              146,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Cost reduction",
-          "x": 185,
-          "y": 819,
-          "w": 271,
-          "h": 70,
-          "font_px": 30,
+          "x": 816,
+          "y": 974,
+          "w": 172,
+          "h": 75,
+          "font_px": 27,
           "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(35, 42, 94)",
+          "family": "Manrope",
+          "color": "rgb(255, 246, 226)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              184,
-              818,
-              273,
-              72
+              871,
+              978,
+              63,
+              37
+            ],
+            [
+              838,
+              1007,
+              129,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Compliant software only",
-          "x": 275,
-          "y": 1070,
-          "w": 368,
-          "h": 23,
-          "font_px": 26,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(31, 42, 88)",
+          "x": 86,
+          "y": 952,
+          "w": 235,
+          "h": 27,
+          "font_px": 28,
+          "weight": "800",
+          "family": "Manrope",
+          "color": "rgb(27, 36, 82)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              275,
-              1069,
-              368,
-              26
+              86,
+              950,
+              235,
+              32
             ]
           ],
           "anc": []
         },
         {
           "text": "A plan for rural provider independence",
-          "x": 170,
-          "y": 1111,
-          "w": 574,
-          "h": 23,
-          "font_px": 26,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(31, 42, 88)",
+          "x": 100,
+          "y": 988,
+          "w": 205,
+          "h": 72,
+          "font_px": 28,
+          "weight": "800",
+          "family": "Manrope",
+          "color": "rgb(27, 36, 82)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              170,
-              1110,
-              574,
-              26
+              133,
+              986,
+              140,
+              30
+            ],
+            [
+              162,
+              1008,
+              81,
+              29
+            ],
+            [
+              134,
+              1030,
+              136,
+              30
             ]
           ],
           "anc": []
@@ -294,9 +318,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21369,
+      "render_ms": 36493,
       "ok": true,
-      "load_ms": 694,
+      "load_ms": 34012,
       "canvases": [
         {
           "x": 0,
@@ -308,8 +332,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 134.8,
-          "variance": 1497.8
+          "mean": 124.7,
+          "variance": 1619
         }
       ],
       "breather": false,

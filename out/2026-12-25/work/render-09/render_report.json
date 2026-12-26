@@ -45,7 +45,7 @@
         {
           "text": "Applications close February 2nd, 2027",
           "x": 120,
-          "y": 136,
+          "y": 124,
           "w": 880,
           "h": 175,
           "font_px": 89.5,
@@ -57,13 +57,13 @@
           "lines": [
             [
               335,
-              124,
+              112,
               665,
               111
             ],
             [
               253,
-              212,
+              200,
               747,
               111
             ]
@@ -72,10 +72,10 @@
         },
         {
           "text": "They opened December 17th on the HHSC Grants Portal. Which rural network will apply?",
-          "x": 400,
-          "y": 333,
-          "w": 600,
-          "h": 128,
+          "x": 120,
+          "y": 317,
+          "w": 880,
+          "h": 86,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -84,21 +84,15 @@
           "overlap_ok": false,
           "lines": [
             [
-              482,
-              333,
-              518,
+              179,
+              317,
+              821,
               42
             ],
             [
-              400,
-              376,
-              600,
-              42
-            ],
-            [
-              847,
-              419,
-              153,
+              545,
+              360,
+              455,
               42
             ]
           ],
@@ -178,9 +172,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 61923,
+      "render_ms": 40070,
       "ok": true,
-      "load_ms": 1054,
+      "load_ms": 288,
       "canvases": [
         {
           "x": 0,
@@ -193,7 +187,7 @@
           "backing_ratio": 2,
           "sample_ok": true,
           "mean": 123,
-          "variance": 2176.2
+          "variance": 2188.4
         }
       ],
       "breather": false,

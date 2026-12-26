@@ -9,3 +9,5 @@
 **Pick: 1.** It passes point 1 hardest: swap in another headline and the empty hands beside the piles stop meaning anything, and it carries the planned acceptance (desk, three piles, clipboard, pen, hands). Its high POV camera differs from frame 2's square counter shot and frame 4's outdoor road.
 
 Type: bottom right, in the clear near oak beside the hands, headline in 3 lines, the dek under it, seated with CH.seat. The hands sit lower left so that corner stays quiet.
+
+**Rebuild, round 2 (2026-12-26): concept 2.** The kit hands failed twice in concept 1, so the frame is rebuilt as the paper skyline at desk height: no person, the three piles standing tall against the clinic window, the recorder big in the foreground. The camera sits a few centimetres off the oak, unlike frame 2's square counter or frame 4's road.

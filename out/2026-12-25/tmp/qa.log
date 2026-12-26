@@ -9,10 +9,9 @@
 [warn] slide-05.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
 [warn] slide-06.html  fails=0 warns=1
-    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-[warn] slide-07.html  fails=0 warns=2
-    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-    warn: worst-point contrast 4.1 on 'Software and hardware must fully comply ' (box mean 5.3) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-07.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
 [warn] slide-08.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
 [warn] slide-09.html  fails=0 warns=1

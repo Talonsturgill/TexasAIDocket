@@ -46,8 +46,8 @@
           "text": "Telehealth for prevention and chronic care",
           "x": 72,
           "y": 150,
-          "w": 640,
-          "h": 245,
+          "w": 900,
+          "h": 164,
           "font_px": 83.5,
           "weight": "700",
           "family": "Fraunces",
@@ -58,19 +58,13 @@
             [
               72,
               139,
-              479,
+              866,
               103
             ],
             [
               72,
               221,
-              516,
-              103
-            ],
-            [
-              72,
-              303,
-              425,
+              567,
               103
             ]
           ],
@@ -79,9 +73,9 @@
         {
           "text": "Early focus areas include maternal health, behavioral health and preventive screening.",
           "x": 74,
-          "y": 419,
-          "w": 600,
-          "h": 120,
+          "y": 336,
+          "w": 860,
+          "h": 80,
           "font_px": 29,
           "weight": "600",
           "family": "Manrope",
@@ -91,20 +85,14 @@
           "lines": [
             [
               74,
-              419,
-              575,
+              336,
+              820,
               40
             ],
             [
               74,
-              460,
-              450,
-              40
-            ],
-            [
-              74,
-              500,
-              146,
+              376,
+              357,
               40
             ]
           ],
@@ -112,11 +100,11 @@
         },
         {
           "text": "Behavioral health",
-          "x": 74,
-          "y": 566,
-          "w": 262,
-          "h": 47,
-          "font_px": 27,
+          "x": 364,
+          "y": 583,
+          "w": 295,
+          "h": 55,
+          "font_px": 30,
           "weight": "700",
           "family": "Manrope",
           "color": "rgb(12, 42, 32)",
@@ -124,21 +112,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              92,
-              570,
-              226,
-              37
+              386,
+              589,
+              251,
+              41
             ]
           ],
           "anc": []
         },
         {
           "text": "Maternal health",
-          "x": 350,
-          "y": 566,
-          "w": 241,
-          "h": 47,
-          "font_px": 27,
+          "x": 675,
+          "y": 583,
+          "w": 271,
+          "h": 55,
+          "font_px": 30,
           "weight": "700",
           "family": "Manrope",
           "color": "rgb(12, 42, 32)",
@@ -146,21 +134,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              368,
-              570,
-              205,
-              37
+              697,
+              589,
+              227,
+              41
             ]
           ],
           "anc": []
         },
         {
           "text": "Radiology",
-          "x": 74,
-          "y": 627,
-          "w": 165,
-          "h": 47,
-          "font_px": 27,
+          "x": 364,
+          "y": 654,
+          "w": 187,
+          "h": 55,
+          "font_px": 30,
           "weight": "700",
           "family": "Manrope",
           "color": "rgb(12, 42, 32)",
@@ -168,21 +156,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              92,
-              631,
-              129,
-              37
+              386,
+              660,
+              143,
+              41
             ]
           ],
           "anc": []
         },
         {
           "text": "Chronic disease management",
-          "x": 253,
-          "y": 627,
-          "w": 422,
-          "h": 47,
-          "font_px": 27,
+          "x": 364,
+          "y": 725,
+          "w": 473,
+          "h": 55,
+          "font_px": 30,
           "weight": "700",
           "family": "Manrope",
           "color": "rgb(12, 42, 32)",
@@ -190,10 +178,10 @@
           "overlap_ok": false,
           "lines": [
             [
-              271,
-              631,
               386,
-              37
+              731,
+              429,
+              41
             ]
           ],
           "anc": []
@@ -272,9 +260,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 56345,
+      "render_ms": 29073,
       "ok": true,
-      "load_ms": 53439,
+      "load_ms": 25643,
       "canvases": [
         {
           "x": 0,
@@ -286,8 +274,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 87.2,
-          "variance": 2633
+          "mean": 94.5,
+          "variance": 4573.7
         }
       ],
       "breather": false,

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-25, frame 2 of 9, THE MONEY (c6 c7 c1 c5). LOOK V2 win. REWORK r1.
+<!-- BESPOKE, 2026-12-25, frame 2 of 9, THE MONEY (c6 c7 c1 c5). LOOK V2 win. REBUILD r2, low axonometric.
      A parallel camera raked 35 degrees down a worn red clay wood grain laminate billing counter, yaw 0 so every length
      along the counter stays a true length on screen. Three adding machine tapes, torn off and laid side by side with their
      torn heads on one common line: the five year tape at the front, the two year tape behind it and the grant green stub
@@ -11,16 +11,17 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
 <style>
-  .lab { font-size:24px; padding:6px 16px 7px; letter-spacing:0.02em; }
+  .lab { font-size:24px; padding:5px 14px 6px; letter-spacing:0.02em; }
   .lab.offer { color:#0c2a1e; background:linear-gradient(180deg,#5fd6a8,#4FC79A); box-shadow:0 8px 22px rgba(11,58,68,0.4); }
-  #lab-two { white-space:normal; line-height:1.3; text-align:left; }
+  #lab-two, #lab-five { white-space:normal; line-height:1.3; text-align:left; }
+  #lab-five { text-align:right; }
 </style>
 </head>
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:162px; width:920px; text-align:left">About $1.4 billion over five years</h1>
-<p class="dek" id="dek" data-follow="20" style="left:82px; width:870px; font-size:29px">Texas expects it from the federal Rural Health Transformation Program. Each line on the tape is its own HHSC figure.</p>
+<h1 class="hook" id="hook" style="left:430px; top:158px; width:570px; text-align:right">About $1.4 billion over five years</h1>
+<p class="dek" id="dek" data-follow="20" style="left:470px; width:530px; font-size:28px; text-align:right">Texas expects it from the federal Rural Health Transformation Program. Each line on the tape is its own HHSC figure.</p>
 <div class="lab plain" id="lab-five">$1.4 billion expected over five years</div>
 <div class="lab plain" id="lab-two">$563,295,386.36 awarded for the first two years</div>
 <div class="lab offer" id="lab-offer">$37.5 million offered to rural networks</div>
@@ -39,14 +40,14 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const SPAN = 1.30;                 /* the frame is 1.3 m of counter wide */
-const PITCH = 35;                  /* the parallel camera's rake below level: a raking three quarter, never plan */
-const FRONT_Y = 1172;              /* the counter's metal edge lands here on screen */
-const HEAD_X = 82;                 /* every tape's torn head, the common line, on screen */
+const SPAN = 1.05;                 /* the frame is 1.05 m wide at the subject */
+const PITCH = 28;                  /* a low axonometric: the parallel camera only 28 degrees below level */
+const YAW = 32;                    /* raking along the counter, so the strips run corner to corner, never as bars */
+const HEAD_SX = 92, HEAD_SY = 905; /* the five year tape's torn head lands here on screen */
 const CT = 1.10;                   /* counter top height */
 const ZF = 0.45, ZB = -0.78;       /* counter front and back edges */
 const TW = 0.076;                  /* 3 inch (76 mm) adding machine tape */
-const ZS = { offer: -0.27, two: -0.03, five: 0.21 };   /* each tape's centre line across the counter, back to front */
+const ZS = { offer: -0.24, two: -0.02, five: 0.2 };   /* each tape's centre line across the counter, back to front */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -73,25 +74,37 @@ window.renderReady = (async () => {
   CH.follow();
   const R = CH.stage(TXT, gl, W, { fog: 0 });
 
-  /* ---- THE PARALLEL CAMERA, yaw 0, so a length along x is a true length on screen ---- */
+  /* ---- THE PARALLEL CAMERA, low and raking along the counter. A parallel projection scales every length along one
+   * direction by the same factor, so three strips laid parallel still compare truly, measured below on screen ---- */
   const hw = SPAN / 2, hh = hw * CH.H / CH.W, pxm = CH.W / SPAN;
   R.camera = new THREE.OrthographicCamera(-hw, hw, hh, -hh, 0.1, 60);
-  const ce = PITCH * Math.PI / 180, toCam = new THREE.Vector3(0, Math.sin(ce), Math.cos(ce));
+  const ce = PITCH * Math.PI / 180, cy = YAW * Math.PI / 180;
+  const toCam = new THREE.Vector3(Math.sin(cy) * Math.cos(ce), Math.sin(ce), Math.cos(cy) * Math.cos(ce));
   const placeCam = (p) => { R.camera.position.copy(p); R.camera.lookAt(p.clone().sub(toCam)); R.camera.updateMatrixWorld(true); R.camera.updateProjectionMatrix(); };
+  const L5 = 0.84 * SPAN / Math.cos(cy);   /* the five year tape, the unit: 84 percent of the frame across */
+  const HEAD = -L5 / 2;                     /* world x of the common head */
   placeCam(new THREE.Vector3(0, CT, 0).addScaledVector(toCam, 12));
-  { const a = CH.project(THREE, R, [0, CT, ZF]), up = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 1);
-    placeCam(R.camera.position.clone().addScaledVector(up, (FRONT_Y - a[1]) / pxm)); }
-  const HEAD = -hw + HEAD_X / pxm;   /* world x of the common head */
+  { const a = CH.project(THREE, R, [HEAD, CT, ZS.five]);
+    const rt = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 1);
+    placeCam(R.camera.position.clone().addScaledVector(rt, (a[0] - HEAD_SX) / pxm).addScaledVector(up, (HEAD_SY - a[1]) / pxm)); }
 
   /* ---- THE ROOM: the deck's studio sweep for light, a block wall just behind the counter ---- */
   TXT.studio(R, Object.assign(CH.studioOpts({ w: 3.4, d: 2.6 }), { y: -0.7, floor: 0x1f3f86 }));
-  CH.rig(TXT, R, W, 3.2, [0, CT, -0.1], { distance: 12, shadowFar: 40, normalBias: 0.002, map: 4096 });
+  CH.rig(TXT, R, W, 1.9, [0, CT, -0.1], { distance: 12, shadowFar: 40, normalBias: 0.002, map: 4096 });
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.normalBias = 0.0012; l.shadow.radius = 2.5; } });
   R.scene.add(new THREE.HemisphereLight(0x8fb8ff, 0x7a5cc8, 0.38));   /* sky over violet bounce: the shade leans navy */
   const sd = TXT.sunDir(), sh = Math.hypot(sd.x, sd.z) || 1, away = [-sd.x / sh, -sd.z / sh];   /* the cast falls this way */
+  /* the window: the same sun through a four pane sash, a warm pool across the counter with soft mullion bars in it */
+  { const paneTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'blur(14px)'; g.fillStyle = '#fff';
+      [[60, 60], [266, 60], [60, 266], [266, 266]].forEach(([x, y]) => g.fillRect(x, y, 186, 186)); });
+    paneTex.colorSpace = THREE.NoColorSpace;
+    const win = new THREE.SpotLight(0xffe2b8, 2.2, 0, 0.15, 0.3, 0); win.name = 'window-sun';
+    win.position.set(0.05 + sd.x * 6, CT + sd.y * 6, 0.02 + sd.z * 6); win.target.position.set(0.05, CT, 0.02);
+    win.map = paneTex; win.castShadow = true; win.shadow.mapSize.set(2048, 2048); win.shadow.bias = -0.0003; win.shadow.normalBias = 0.0012;
+    R.scene.add(win); R.scene.add(win.target); }
 
   /* ---- THE COUNTER: worn red clay wood grain laminate, a chipped metal edge, a painted blue front ---- */
-  const CW = 2.8, CD = ZF - ZB;
+  const CW = 4.2, CD = ZF - ZB;
   const lamPaint = (bump) => (g, w, h) => {
     const r = CH.rng(bump ? 11 : 12);
     g.fillStyle = bump ? '#808080' : '#b4553a'; g.fillRect(0, 0, w, h);
@@ -248,11 +261,10 @@ window.renderReady = (async () => {
     };
     return geo;
   };
-  const L5 = 1.10;   /* the five year tape, the unit: every other length is read from FIG against it */
   const tapes = {};
-  [['five', FIG.tape_ratio_five, '#f7f2e4', { curl: { r: 0.03, turn: 5.4 }, humps: [{ c: 0.2, w: 0.07, h: 0.009, tw: 0.4 }, { c: 0.5, w: 0.11, h: 0.022, tw: -0.5 }, { c: 0.74, w: 0.06, h: 0.008, tw: 0.3 }] }, 31, true],
-   ['two', FIG.tape_ratio_two, '#f5efe0', { curl: { r: 0.024, turn: 5.0 }, humps: [{ c: 0.42, w: 0.075, h: 0.016, tw: 0.5 }] }, 32, true],
-   ['offer', FIG.tape_ratio_offer, '#4FC79A', { lift: 0.006 }, 33, false]].forEach(([k, ratio, tint, o, seed, printed]) => {
+  [['five', FIG.tape_ratio_five, '#f7f2e4', { curl: { r: 0.038, turn: 5.6 }, humps: [{ c: 0.18, w: 0.08, h: 0.014, tw: 0.4 }, { c: 0.47, w: 0.12, h: 0.034, tw: -0.5 }, { c: 0.76, w: 0.07, h: 0.016, tw: 0.3 }] }, 31, true],
+   ['two', FIG.tape_ratio_two, '#f5efe0', { curl: { r: 0.03, turn: 5.2 }, humps: [{ c: 0.44, w: 0.09, h: 0.024, tw: 0.5 }] }, 32, true],
+   ['offer', FIG.tape_ratio_offer, '#4FC79A', { lift: 0.012 }, 33, false]].forEach(([k, ratio, tint, o, seed, printed]) => {
     const L = L5 * ratio;
     const geo = tapeGeo(L, seed, o);
     const m = new THREE.MeshStandardMaterial({ name: 'paper-tape-' + k, map: tapeTex(geo.userData.Larc, tint, seed, printed), roughness: 0.86, metalness: 0, side: THREE.DoubleSide });
@@ -268,8 +280,8 @@ window.renderReady = (async () => {
   const calc = new THREE.Group(); calc.name = 'adding-machine';
   const cream = new THREE.MeshPhysicalMaterial({ name: 'cream-plastic', color: 0xdcc9a6, roughness: 0.46, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.45 });
   const shell = new THREE.MeshPhysicalMaterial({ name: 'painted-metal-shell', color: 0x2c5f96, roughness: 0.38, metalness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.3 });
-  const deckMat = new THREE.MeshStandardMaterial({ name: 'charcoal-plastic', color: 0x252d44, roughness: 0.5 });
-  const keyW = new THREE.MeshPhysicalMaterial({ name: 'key-plastic', color: 0xd8cdb8, roughness: 0.4, clearcoat: 0.3 });
+  const deckMat = new THREE.MeshStandardMaterial({ name: 'charcoal-plastic', color: 0x3a4258, roughness: 0.55 });
+  const keyW = new THREE.MeshPhysicalMaterial({ name: 'key-plastic', color: 0xc4b79e, roughness: 0.5, clearcoat: 0.2 });
   const keyB = new THREE.MeshPhysicalMaterial({ name: 'key-plastic-blue', color: 0x2a5f9a, roughness: 0.32, clearcoat: 0.45 });
   const keyR = new THREE.MeshPhysicalMaterial({ name: 'key-plastic-red', color: 0xc8452e, roughness: 0.32, clearcoat: 0.45 });
   const chrome = new THREE.MeshStandardMaterial({ name: 'chrome-steel', color: 0xdfe4ea, metalness: 1, roughness: 0.16 });
@@ -342,13 +354,13 @@ window.renderReady = (async () => {
   crank.position.set(MW / 2 + 0.012, 0.05, -0.07); calc.add(crank);
   [[-0.11, 0.12], [0.11, 0.12], [-0.11, -0.13], [0.11, -0.13]].forEach(([x, z]) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.006, 16), new THREE.MeshStandardMaterial({ name: 'rubber-foot', color: 0x1c1f2c, roughness: 0.9 })); f.position.set(x, 0.003, z); calc.add(f); });
   calc.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-  const CALC_AT = [0.36, CT, -0.55];
-  calc.rotation.y = -0.16; calc.position.set(CALC_AT[0], CALC_AT[1], CALC_AT[2]); R.scene.add(calc);
-  soft(MW + 0.06, MD + 0.05, CALC_AT[0] + away[0] * 0.02, CT + 0.0002, CALC_AT[2] + away[1] * 0.02, 0.5, 0.16);
+  const CALC_AT = [HEAD - 0.32, CT, -0.5];
+  calc.rotation.y = 0.5; calc.position.set(CALC_AT[0], CALC_AT[1], CALC_AT[2]); R.scene.add(calc);
+  soft(MW + 0.06, MD + 0.05, CALC_AT[0] + away[0] * 0.02, CT + 0.0002, CALC_AT[2] + away[1] * 0.02, 0.5, -0.5);
 
   /* spare rolls of the same tape by the machine, the stock the strips were torn from */
   { const ringE = new THREE.MeshStandardMaterial({ name: 'paper-roll-end', map: ringTex, roughness: 0.9 }); ringE.userData.txSurface = false;
-    [[-0.02, -0.64, 0], [0.06, -0.62, 0], [0.02, -0.63, TW]].forEach(([x, z, y0], i) => {
+    [[-0.16, -0.64, 0], [-0.08, -0.62, 0], [-0.12, -0.63, TW]].forEach(([x, z, y0], i) => {
       const side = new THREE.MeshStandardMaterial({ name: 'paper-roll', map: tapeTex(0.24, '#f7f2e4', 50 + i, false), roughness: 0.82 }); side.userData.txSurface = false;
       const r = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, TW, 48), [side, ringE, ringE]); r.name = 'spare-roll';
       r.position.set(x, CT + y0 + TW / 2, z); r.rotation.y = i * 1.3; r.castShadow = true; r.receiveShadow = true; R.scene.add(r);
@@ -362,8 +374,8 @@ window.renderReady = (async () => {
     const tip = new THREE.Mesh(new THREE.ConeGeometry(0.0045, 0.018, 20), galv); tip.rotation.z = -Math.PI / 2; tip.position.x = 0.069; pen.add(tip);
     const clip = TXT.roundedBox(0.045, 0.002, 0.003, 0.001, galv); clip.position.set(-0.035, 0.005, 0); pen.add(clip);
     pen.traverse((m) => { if (m.isMesh) m.castShadow = true; });
-    pen.position.set(-0.34, CT + 0.0046, 0.37); pen.rotation.y = -0.3; R.scene.add(pen);
-    soft(0.13, 0.018, -0.34 + away[0] * 0.004, CT + 0.0002, 0.37 + away[1] * 0.004, 0.35, -0.3); }
+    pen.position.set(0.3, CT + 0.0046, 0.39); pen.rotation.y = -0.3; R.scene.add(pen);
+    soft(0.13, 0.018, 0.3 + away[0] * 0.004, CT + 0.0002, 0.39 + away[1] * 0.004, 0.35, -0.3); }
 
   /* ---- THE FILM: the crank pulls, the roll turns, the stub lifts in the draught, the total key presses ---- */
   TXT.act(R, crank, 'swing', { name: 'crank-pulls', axis: 'x', amp: 0.5, period: 2.2 });
@@ -382,20 +394,27 @@ window.renderReady = (async () => {
 
   /* ---- MEASURE what was drawn: each tape's on screen length against FIG ---- */
   const screenLen = (k) => { const t = tapes[k].mesh; t.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(t);
-    const a = CH.project(THREE, R, [bb.min.x, CT, ZS[k]]), b = CH.project(THREE, R, [bb.max.x, CT, ZS[k]]); return [a, b, b[0] - a[0]]; };
+    if (Math.abs(bb.min.x - HEAD) > 0.0005) throw new Error('tape ' + k + ' does not start on the common head');
+    const a = CH.project(THREE, R, [bb.min.x, CT, ZS[k]]), b = CH.project(THREE, R, [bb.max.x, CT, ZS[k]]); return [a, b, Math.hypot(b[0] - a[0], b[1] - a[1])]; };
   const m5 = screenLen('five'), m2 = screenLen('two'), mo = screenLen('offer');
+  /* all three strips run in one screen direction, so their screen lengths compare as their true lengths */
+  { const d = (m) => Math.atan2(m[1][1] - m[0][1], m[1][0] - m[0][0]); if (Math.abs(d(m2) - d(m5)) > 0.01 || Math.abs(d(mo) - d(m5)) > 0.02) throw new Error('the tapes do not run parallel on screen'); }
   if (Math.abs(m2[2] / m5[2] - FIG.tape_ratio_two) > 0.003) throw new Error('two year tape drawn at ' + (m2[2] / m5[2]).toFixed(4) + ' of the five year, FIG says ' + FIG.tape_ratio_two);
   if (Math.abs(mo[2] / m5[2] - FIG.tape_ratio_offer) > 0.003) throw new Error('offer tape drawn at ' + (mo[2] / m5[2]).toFixed(4) + ' of the five year, FIG says ' + FIG.tape_ratio_offer);
-  if (Math.abs(m2[0][0] - m5[0][0]) > 0.5 || Math.abs(mo[0][0] - m5[0][0]) > 0.5) throw new Error('the tapes do not share one head');
-  if (m5[2] / CH.W < 0.8) throw new Error('the five year tape spans ' + (m5[2] / CH.W).toFixed(2) + ' of the frame, under 0.80');
+  { const cr = (m5[0][0] - m2[0][0]) * (mo[0][1] - m2[0][1]) - (m5[0][1] - m2[0][1]) * (mo[0][0] - m2[0][0]);
+    if (Math.abs(cr) / Math.hypot(m5[0][0] - m2[0][0], m5[0][1] - m2[0][1]) > 1) throw new Error('the tapes do not share one head line'); }
+  if ((m5[1][0] - m5[0][0]) / CH.W < 0.8) throw new Error('the five year tape spans ' + ((m5[1][0] - m5[0][0]) / CH.W).toFixed(2) + ' of the frame, under 0.80');
   if (m5[1][0] > CH.W - 64) throw new Error('the five year tape runs past the safe margin');
 
   /* ---- PIN the labels at each tape's own torn end, on the counter's quiet ---- */
   const lab = (id) => document.getElementById(id);
-  { const e = lab('lab-five'); e.style.left = Math.round(m5[1][0] - e.offsetWidth) + 'px'; e.style.top = Math.round(m5[1][1] + 30) + 'px'; }
-  { const e = lab('lab-two'), x = Math.round(m2[1][0] + 28); e.style.left = x + 'px'; e.style.maxWidth = (CH.W - 80 - x) + 'px'; e.style.top = Math.round(m2[1][1] - e.offsetHeight / 2 - 6) + 'px'; }
-  { const e = lab('lab-offer'); e.style.left = Math.round(mo[1][0] + 26) + 'px'; e.style.top = Math.round(mo[1][1] - e.offsetHeight / 2 - 4) + 'px'; }
-  { const d = lab('dek'), e = lab('lab-fed'); e.style.left = '82px'; e.style.top = Math.round(d.offsetTop + d.offsetHeight + 26) + 'px'; }
+  /* each label sits just above its own strip's rolled end, on the counter's quiet */
+  const yOn = (m, x) => m[0][1] + (x - m[0][0]) / (m[1][0] - m[0][0]) * (m[1][1] - m[0][1]);
+  { const e = lab('lab-two'), x = Math.round(m2[1][0] + 30); e.style.left = x + 'px'; e.style.maxWidth = Math.min(400, CH.W - 84 - x) + 'px'; e.style.top = Math.round(m2[1][1] - e.offsetHeight - 22) + 'px'; }
+  { const e = lab('lab-five'); e.style.maxWidth = '420px'; const x = Math.round(Math.min(CH.W - 84, m5[1][0] - 70) - e.offsetWidth);
+    e.style.left = x + 'px'; e.style.top = Math.round(yOn(m5, x) - e.offsetHeight - 34) + 'px'; }
+  { const e = lab('lab-offer'); e.style.left = Math.round(mo[1][0] + 30) + 'px'; e.style.top = Math.round(mo[1][1] - e.offsetHeight / 2 - 8) + 'px'; }
+  { const d = lab('dek'), e = lab('lab-fed'), h = lab('hook'); e.style.left = Math.round(h.offsetLeft + h.offsetWidth - e.offsetWidth) + 'px'; e.style.top = Math.round(d.offsetTop + d.offsetHeight + 22) + 'px'; }
   ['lab-five', 'lab-two', 'lab-offer'].forEach((id) => { const e = lab(id); if (e.offsetLeft < 80 || e.offsetLeft + e.offsetWidth > CH.W - 80) throw new Error(id + ' leaves the safe margin'); });
 
   async function develop(cx, t) {
@@ -403,7 +422,7 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.kick' || s === '.count' ? 0.6 : 0.52, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 140 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 140 });
     TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 160 });
   }
   const cx = document.getElementById('art').getContext('2d');

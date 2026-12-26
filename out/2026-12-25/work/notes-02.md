@@ -66,3 +66,23 @@ render unchanged, qa clean, value_register ok).
 r10 plate: motion_plates --strict --seconds 3 PASS, acting_share 0.793, acting_shot_share 1.0 (plate in
 work/render-02/plate/, 3 s, not the full 9.5 s, because a full plate outlasts the 30 min cap on the shared machine).
 Final: 4 look renders this round (r7 to r10), qa WARN 0 fails 1 warn (ROOM IN FRAME verdict), value_register ok. Self 8.0.
+
+## Rebuild r2 (2026-12-26), after r2-slide-02.json (6.6, overhead strips still read as a bar chart)
+Concept: concepts file option 3 reworked so the lengths stay true: a LOW AXONOMETRIC raking along the counter instead of
+the overhead view. Parallel camera pitch 28 deg, yaw 32 deg, SPAN 1.05 m. A parallel projection scales every length in one
+direction by one factor, so the three strips (all along world x, heads on one line at x = HEAD) still compare truly; the
+strips now run corner to corner from upper left (torn heads near the machine) to lower right (rolled ends), heads staggered
+on a diagonal head line, so no shared vertical axis and no bar reading. L5 = 0.84 * SPAN / cos(yaw) (span 0.84 of width).
+Checks added: each tape bbox starts on HEAD (0.5 mm), screen lengths measured as Euclidean distance (ratio tol 0.003),
+strips parallel on screen (0.01 rad), head points collinear (1 px), horizontal span >= 0.80, inside 64 px.
+Humps raised (five up to 34 mm, two 24 mm), curls bigger (r 38 / 30 mm) so the paper reads in profile with casts.
+Machine moved to back left behind the heads, turned 0.5 rad to face the camera, keys and deck toned down. Spare rolls back
+middle, pen front right. Type moved to TOP RIGHT, right aligned, on the cerulean wall (wall is tallest on the right at this
+yaw); 100% pill under the dek. Labels: offer pill right of the green stub, two year and five year two line pills just
+above each strip's rolled end. Window SpotLight with pane map added (key 1.9 + spot 2.2) but the pane pattern does not show.
+Renders: r12 (a failed one before it: five year tape past safe margin, L5 0.86 -> 0.84), r13 labels 22 px and five label
+moved (overlapped strip), r14 labels back to 24 px above tape ends (qa clean), r15 five label two lines.
+Final: qa WARN 0 fails 1 warn (ROOM IN FRAME verdict), value_register ok (grey mid 0.078, vivid 0.614, near black 0).
+motion_plates not run (per showrunner). TXT.film rig unchanged (crank, roll, stub, key, tape flex).
+Self 7.8. Still weak: the two value pills stack at the right like a small legend and the five pill grazes the big hump;
+counter light is even (window pool not visible); machine key deck still a little toy at 432 px.

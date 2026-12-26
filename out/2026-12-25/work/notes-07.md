@@ -70,3 +70,18 @@ Round one backed up at out/2026-12-25/tmp/slide-07.r1.html. Same concept, rebuil
   sweep 0.3 m with an opacity flare, the shelf shade breathing (opacity 0.6 to 0.72), odd chain links shivering. The still
   is unchanged at t = 0 (same value_register numbers).
 - Coordinator said finalize: the second strict plate run (stronger rig) was stopped before it finished, so the rig has not been measured yet. Final still: qa WARN fails 0 warns 2, value_register ok. Self score 7.6.
+
+## REBUILD r2 (concept 2, after r2 critique 7.5: grooves printed, chain rigid, thin plate edge)
+Round two plate slide backed up at out/2026-12-25/tmp/slide-07.r2.html. New slide: three clear rain gauges (104 mm x 360 mm,
+count = FIG.outcome_measures, throws on mismatch with the three heading ids and with the gauges drawn) strapped in
+galvanized brackets (back strap, two bands, bolts, screws) to a 2x6 cedar rail on a 4x4 cedar post, all dry. Each has a
+funnel collar and cone, an inner measuring tube with tick-only graduations (no numerals), a moulded base cup. Glass reads by
+its edge via a fresnel ShaderMaterial skin (bright inside the edge, navy at it). A galvanized tag (pressed bead, brass
+grommets, rivets) hangs on two wires under the rail with the two conditions laid on it as DOM type (Manrope 800, affine to the
+tag plane). Cup anemometer on the post top. Metal clinic (cream ribs, clay wainscot, blue door) far behind, out of focus.
+- Camera: perspective fov 30, from the front right (yaw 17 deg), eye 0.9 m, a little under the gauges, dist 2.5, aim gauge row to (562, 800). Sky: v2win with zenith 0x0d5cb4, horizon 0x5fb8ec. Chassis key az -50 el 36 (deckRig).
+- Lens: focus mask rendered once (fence group white on black, override material), blurred 5 px; develop draws the GL frame blurred 9 px then the sharp fence through the mask.
+- Type: hook top left 150, 2 lines in the open sky; dek under it (data-follow 24). Measure names as two-line plain navy pills (Manrope) under each gauge. Seats: hook/dek a 0.5, .src and .tx-site a 0.66.
+- Motion: anemometer spin 5.5 rad/s (y); glint fn walking the row (fresnel intensity per gauge, phase by index). motion_plates NOT run (coordinator).
+- Renders: 16 fail (pills overlapped); 17 pill text overflowed (mono), contrast 3.3; 18 tag lines collided (qa FAIL); 19 Manrope tag, spacing, seat: WARN 2; 20 final: qa WARN fails 0 warns 1 (SKY IN FRAME verdict only), no contrast warnings, value_register ok (grey 0.076, vivid 0.344, near black 0.000).
+- Still weak: the pills read a little like UI chips; the far grass blades below the fence are large soft blobs; the tag sits square-ish and can read as a placed card; gauges cast little visible shadow on the rail.

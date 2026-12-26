@@ -4,18 +4,17 @@
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.1 on 'Software and hardware must fully comply ' (box mean 5.3) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.5441,
-        0.75,
-        0.7996
+        0.2941,
+        0.7773,
+        0.8676
       ],
-      "band_ratio": 1.1382
+      "band_ratio": 1.3218
     }
   ],
   "fails": 0,
-  "warns": 2,
+  "warns": 1,
   "verdict": "WARN"
 }

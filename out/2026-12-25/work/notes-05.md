@@ -78,3 +78,25 @@ r2-6 a modelled desk fan on the desk's front right (lathe cream base, chrome ste
      large and hides the succulent and mug. Next: smaller fan (scale 0.8) further right, a cap or shorter hair style.
 Motion plate for r2-6 NOT measured: stopped on the coordinator's finalize order. Needs --timeout-ms 600000 under load
 (one plate took about 40 minutes at load 10 to 14). The fan sits below the masked band so it should now act.
+
+# REBUILD, round 2 (2026-12-26), concept 2 (the kit, macro). No person, no face.
+r2 slide backed up at out/2026-12-25/tmp-slide-05-r2.html. Fixes flow.json (bomb bulb, lime pills, toy keyboard) and r2 (kit faces).
+Camera: desk level, CAM [0, TOP+0.075, FRONT+0.5], fov 56, CH.aim puts the kit centre at css (540,1085). Key chassis az -50 el 36,
+deckRig(rigSpec(W,2,4096)) on the kit. Room TXT.interior light 1.1, wall 0x2496d8; desk mesquite 0xa8602f.
+Foreground, sharp: rolled navy cuff (spiral end texture, seams, flap, hook strip, two ports) rot 0.8; long ribbed lathe bulb 10.5 cm
+(22 ribs, tapering neck, chrome release valve, thumbscrew, knurl, nipple, tail) on a hose to cuff; chrome aneroid gauge tipped up
+1.12 rad on a stand, ticked blank face (emissive 0.35), red needle; clip oximeter open on its hinge (0.32) with glow bars and lanyard.
+Background: kit 27 in monitor, screen a blurred clinic room canvas (no person), webcam with green tally, keyboard, mug, succulent.
+Depth of field in develop: a blur(13px) copy of the GL frame masked above the kit's measured projected top (focusY), 260 px fade.
+Sun panes: occluder holes now 0.42 x 0.75 m aimed at (-0.55,0.95) on the wall, below and left of the type (tall panes struck the
+headline: qa reads glyph runs plus a pane edge as a rule).
+Type: hook top 150 left 72 width 900, 2 lines (fit 62 to 88); dek follows; four solid #4FC79A pills on the screen glow, placed from
+the projected screen rect; code throws if the dek reaches the screen top or the pills pass the screen bottom; share >= 0.34 (clamped).
+Acts: gauge needle swing, bulb squeeze fn, oximeter shell swing, oximeter bar blink, webcam tally blink, glare drift. TXT.film kept.
+Motion plate NOT run (coordinator order).
+Renders: rb-1 failed (screen top 249 under the dek, fov 50 too close); rb-2 qa FAIL (pane edges struck the headline), vivid 0.179;
+rb-3 brighter wall and desk, panes moved, gauge face was buried under its chrome cap (fixed): qa pass; rb-4 bulb moved, room light 1.1.
+Final gates: qa WARN fails 0 warns 1 (ROOM IN FRAME verdict), value_register ok (near black 0.144, vivid 0.299, grey mid 0.026).
+Self score 7.4. Still weak: the bulb is cut by the left edge with its neck toward the lens (rot 2.55 went the wrong way, try about 2.1
+and x -0.09); the oximeter shell reads as a blue capsule; four pills on a blank cream screen may read as a UI card; the kit sits in
+the bottom fifth with the blurred monitor carrying the middle.

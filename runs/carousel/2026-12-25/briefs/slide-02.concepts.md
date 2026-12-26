@@ -7,3 +7,5 @@
 **Pick: 1.** Only it keeps the lengths true (parallel camera, lengths along the screen's x axis) while still showing every strip's lit top, lift and cast at a three quarter rake, and the calculator and counter tie the money to a rural clinic's billing desk. Unlike frame 1 (seated eye, exam room) and frame 3 (perspective down on an oak desk at 50 degrees, paper piles).
 
 Type: headline and dek low, on the counter's deep blue front face under the galvanized nosing, where the picture is quiet; labels as pills on the counter beside each strip's head.
+
+**Rebuild r2 pick: 3, reworked.** The overhead view of pick 1 read as a bar chart twice. A low parallel camera (pitch 28, yaw 32) raking along the counter keeps every strip's length true, because a parallel projection scales one direction by one factor, while the strips run corner to corner with buckles and curls seen in profile. None of the strips spill off the edge, so the comparison stays true. Type moves to the top right wall.

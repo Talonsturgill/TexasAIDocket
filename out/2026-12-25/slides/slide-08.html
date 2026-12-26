@@ -1,9 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-25, frame 8 of 9, THE NEIGHBOURS (c22 c24). LOOK V2 win.
-     A rural hospital's ambulance bay at mid afternoon: an ambulance backed in toward the porte cochere with both rear doors
-     open, a paramedic at the tailgate and a clinic nurse showing him a phone that glows grant green. The three named
-     providers meet at one curb. Standing eye, about 11 m, the key on the side the camera sees. The type sits in the sky band
-     on the right, over the ambulance roof. Three plain pills name the three providers, counted from FIG.stakeholders. -->
+<!-- BESPOKE, 2026-12-25, frame 8 of 9, THE NEIGHBOURS (c22 c24). LOOK V2 win. REBUILD, concept 2.
+     Three roofs on one farm road: a raking aerial three quarter over Rolling Plains red clay, a small rural hospital, a metal
+     rural health clinic and a two bay EMS station strung along one caliche road through mesquite and pasture, a windmill
+     turning in the field. The three named providers read as neighbours on one road. Camera about 50 m up, 270 m out, the
+     key from behind the camera's left shoulder. The type sits low on the quiet clay field. Three plain pills, counted from
+     FIG.stakeholders, name the three buildings. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -12,8 +13,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:424px; top:150px; width:576px; text-align:right">Hospitals, clinics and EMS are named</h1>
-<p class="dek" id="dek" data-follow="22" style="left:530px; width:470px; text-align:right">Recipients must set up a way for providers using the tools to share best practices and troubleshoot challenges.</p>
+<h1 class="hook" id="hook" style="left:80px; top:905px; width:820px; text-align:left">Hospitals, clinics and EMS are named</h1>
+<p class="dek" id="dek" data-follow="20" style="left:82px; width:720px; text-align:left">Recipients must set up a way for providers using the tools to share best practices and troubleshoot challenges.</p>
 <div class="lab plain" id="lab-hosp" style="font-size:24px; background:rgba(12,40,78,0.86)">Rural hospital</div>
 <div class="lab plain" id="lab-clinic" style="font-size:24px; background:rgba(12,40,78,0.86)">Rural health clinic</div>
 <div class="lab plain" id="lab-ems" style="font-size:24px; background:rgba(12,40,78,0.86)">EMS provider</div>
@@ -31,337 +32,232 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 30;
-const CAM_L = [-9.8, 1.5, 6.4];        /* local frame: the ambulance's rear at x 0, its box running +x, its camera side +z */
-const AIM_L = [0.6, 1.1, 0.2];        /* the tailgate, set on screen at (AIM_SX, AIM_SY) */
-const AIM_SX = 430, AIM_SY = 950;
-const HSX = 230, HDIST = 46, HSCALE = 0.8, HTURN = 1.05;   /* a small rural hospital: the kit's podium at 0.8 (two storeys near 8 m), its front turned HTURN off the camera toward the bay so it recedes */
-const LABELS = [["lab-hosp", "Rural hospital"], ["lab-clinic", "Rural health clinic"], ["lab-ems", "EMS provider"]];
+const FOV = 32;
+const CAM_L = [-16, 33, -58];              /* local frame: the camera looks toward -z; the site's centre is SITE_POS */
+const SITE_POS = [0, 0, -262], SITE_ROT = 0.52;   /* the road runs along site x, rising to the right and away */
+const AIM_SX = 540, AIM_SY = 610;
+const LABELS = [["lab-clinic", "Rural health clinic"], ["lab-hosp", "Rural hospital"], ["lab-ems", "EMS provider"]];
+const SLOTS = [-37, 1, 37];               /* site x of the three buildings along the road: clinic, hospital, EMS */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   if (Object.keys(FIG).length !== 1 || typeof FIG.stakeholders !== 'number') throw new Error('frame 8 carries exactly FIG.stakeholders');
-  /* the count drawn: one pill per named provider, and one subject in the picture for each */
   if (LABELS.length !== FIG.stakeholders) throw new Error('labels ' + LABELS.length + ' differ from FIG.stakeholders ' + FIG.stakeholders);
+  if (SLOTS.length !== FIG.stakeholders) throw new Error('buildings ' + SLOTS.length + ' differ from FIG.stakeholders ' + FIG.stakeholders);
   LABELS.forEach(([id, t]) => { const el = document.getElementById(id); if (!el || el.textContent !== t) throw new Error('label ' + id + ' is not "' + t + '"'); });
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The neighbours", counter: "08 / 09", src: "c22 c24", fit: { min: 70, max: 90, maxLines: 3 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The neighbours", counter: "08 / 09", src: "c22 c24", fit: { min: 70, max: 92, maxLines: 3 } });
   CH.follow();
-  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.08, far: 4000, fog: 0.0011 });
-  R.renderer.localClippingEnabled = true;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.5, far: 6000, fog: 0.0006 });
 
-  /* THE YAW: the whole set is turned so the key falls from behind the camera's left shoulder onto the box's side and rear */
+  /* THE YAW: the set is turned so the key falls from behind the camera's left shoulder */
   const sd = TXT.sunDir();
   const YAW = Math.atan2(sd.x, sd.z) - Math.atan2(-0.55, 0.84);
   const UP = new THREE.Vector3(0, 1, 0);
   const L = (p) => { const v = new THREE.Vector3(p[0], p[1], p[2]).applyAxisAngle(UP, YAW); return [v.x, v.y, v.z]; };
-  const place = (obj, p, ry) => { const q = L(p); obj.position.set(q[0], q[1], q[2]); obj.rotation.y = YAW + (ry || 0); R.scene.add(obj); obj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return obj; };
+  const S = (p) => { const c = Math.cos(SITE_ROT), s = Math.sin(SITE_ROT); return [SITE_POS[0] + p[0] * c + p[2] * s, p[1], SITE_POS[2] - p[0] * s + p[2] * c]; };
+  const shade = (obj) => { obj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return obj; };
+  const place = (obj, p, ry) => { const q = L(p); obj.position.set(q[0], q[1], q[2]); obj.rotation.y = YAW + (ry || 0); R.scene.add(obj); return shade(obj); };
+  const site = (obj, p, ry) => place(obj, S(p), SITE_ROT + (ry || 0));
 
   const CAM = L(CAM_L);
-  const LOOK = CH.aim(THREE, R, TXT, CAM, L(AIM_L), AIM_SX, AIM_SY, FOV);
+  const LOOK = CH.aim(THREE, R, TXT, CAM, L(S([-9, 0, -6])), AIM_SX, AIM_SY, FOV);
   TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
-  /* the frame's own sky: the deck's v2win pushed a step deeper, so the type band is a clean cerulean and never a pale haze */
-  TXT.sky(R, Object.assign({}, W, { zenith: 0x0a52b4, horizon: 0x5cc0ee, haze: 0x8cd4f2, span: 0.85, clouds: 0.18 }));
-  CH.rig(TXT, R, W, 26, L([-2, 0, -2]), { distance: 70, shadowFar: 160, map: 4096, normalBias: 0.02 });
-  TXT.ground(R, { surface: 'dirt', color: 0xb35e3c, size: 1200, seed: 8 });
-  TXT.scatter(R, { kind: 'grass', count: 1400, area: [-60, -90, 60, 20], avoid: [[-12, -10, 12, 8]], seed: 4, colors: [0x8a9a4e, 0xa8a050, 0x6f8a44] });
+  TXT.sky(R, Object.assign({}, W, { zenith: 0x0a52b4, horizon: 0x63c4ee, haze: 0x9cd8f2, span: 0.9, clouds: 0.22 }));
+  CH.rig(TXT, R, W, 150, L(S([0, 0, 0])), { distance: 260, shadowFar: 600, map: 4096, normalBias: 0.03 });
+  TXT.ground(R, { surface: 'dirt', color: 0xa4522f, size: 5000, tile: 14, seed: 12 });
 
-  /* ---- materials ---- */
+  /* ---- materials, named for what they are so the surface pass reads them ---- */
+  const seamTex = CH.canvasTex(THREE, 64, 256, (g, w, h) => { g.fillStyle = '#7a7a7a'; g.fillRect(0, 0, w, h); g.fillStyle = '#f0f0f0'; g.fillRect(28, 0, 6, h); g.fillStyle = '#5a5a5a'; g.fillRect(34, 0, 3, h); }, [1, 1]);
+  seamTex.colorSpace = THREE.NoColorSpace;
+  const seamed = (key, color, rep, rough, metal) => { const t = seamTex.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, 1); t.needsUpdate = true;
+    const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, bumpMap: t, bumpScale: 2.4 }); m.name = key; return m; };
   const M = {
-    paint: K.mat('amb-body-paint', { color: 0xf3efe6, roughness: 0.32, metalness: 0.05, clearcoat: 0.8, clearcoatRoughness: 0.18 }, true),
-    band: K.mat('amb-band-reflective-paint', { color: 0xb8402c, roughness: 0.38, clearcoat: 0.5 }, true),
-    band2: K.mat('amb-band-thin-paint', { color: 0xd98a3a, roughness: 0.4, clearcoat: 0.5 }, true),
-    alum: K.mat('amb-corner-brushed-aluminium', { color: 0xc9ccd0, roughness: 0.3, metalness: 0.9 }),
-    chrome: K.finish.chrome(),
-    rubber: K.finish.rubber(),
-    seam: K.mat('amb-seam-rubber', { color: 0x4a4e57, roughness: 0.7 }),
-    glass: K.mat('amb-window-glass', { color: 0x2b3b52, roughness: 0.08, metalness: 0.3 }),
-    inside: K.mat('amb-interior-paint', { color: 0xe9e3d4, roughness: 0.6 }),
-    cab: K.mat('amb-cabinet-plastic', { color: 0x9aa6b2, roughness: 0.45 }),
-    vinylFloor: K.mat('amb-floor-vinyl-rubber', { color: 0x5b6b7c, roughness: 0.75 }),
-    navy: K.mat('amb-cot-vinyl-fabric', { color: 0x2f4f7a, roughness: 0.55 }),
-    sheet: K.mat('amb-cot-sheet-fabric', { color: 0xf4f1ea, roughness: 0.85 }),
-    frameDark: K.mat('amb-chassis-cast-steel', { color: 0x2a2d36, roughness: 0.6, metalness: 0.6 }),
-    rim: K.mat('amb-rim-brushed-steel', { color: 0xbfc3c8, roughness: 0.28, metalness: 0.85 }),
-    tail: new THREE.MeshStandardMaterial({ color: 0xc0281e, emissive: 0x8a140c, emissiveIntensity: 0.6, roughness: 0.2 }),
-    amber: new THREE.MeshStandardMaterial({ color: 0xe39a2a, emissive: 0x9a5a08, emissiveIntensity: 0.4, roughness: 0.2 }),
-    flood: new THREE.MeshStandardMaterial({ color: 0xf6f3ea, emissive: 0xfff4dc, emissiveIntensity: 0.8, roughness: 0.15 }),
-    warnA: new THREE.MeshStandardMaterial({ color: 0xe0301f, emissive: 0xff2a14, emissiveIntensity: 2.6, roughness: 0.2 }),
-    warnB: new THREE.MeshStandardMaterial({ color: 0xe0301f, emissive: 0xff2a14, emissiveIntensity: 2.6, roughness: 0.2 }),
-    ceil: new THREE.MeshStandardMaterial({ color: 0xfff6e6, emissive: 0xfff1d8, emissiveIntensity: 1.1, roughness: 0.3 }),
+    clinicWall: K.mat('clinic-stucco-paint', { color: 0xeadcc0, roughness: 0.82 }),
+    clinicRoof: seamed('clinic-standing-seam-roof-paint', 0x3f78a6, 40, 0.42, 0.45),
+    trim: K.mat('trim-white-paint', { color: 0xf4efe4, roughness: 0.5 }),
+    emsWall: seamed('ems-rpanel-wall-paint', 0xb0442c, 60, 0.55, 0.25),
+    emsRoof: seamed('ems-galvalume-roof-galv-steel', 0xc6cacd, 36, 0.36, 0.8),
+    wainscot: K.mat('ems-wainscot-paint', { color: 0x6f2e22, roughness: 0.6 }),
+    door: seamed('ems-rollup-door-paint', 0xf1ede4, 1, 0.5, 0.2),
+    bayDark: K.mat('ems-bay-interior-paint', { color: 0x2c3c66, roughness: 0.9 }),
+    glass: K.mat('window-glass', { color: 0x2c4a6a, roughness: 0.06, metalness: 0.4 }),
+    frame: K.mat('window-frame-brushed-aluminium', { color: 0xc4c8cc, roughness: 0.32, metalness: 0.85 }),
+    conc: K.mat('apron-conc-pad', { color: 0xe6d8bf, roughness: 0.85 }),
+    asph: K.mat('lot-asphalt', { color: 0x4a4c58, roughness: 0.85 }),
+    stripe: K.mat('lot-stripe-paint', { color: 0xf3ead2, roughness: 0.6 }),
+    lawn: K.mat('lawn-turf-grass', { color: 0x5f8a34, roughness: 0.96 }),
+    hvac: K.mat('hvac-cast-metal', { color: 0xd2d4d2, roughness: 0.45, metalness: 0.5 }),
+    galv: K.finish.galvanized(),
+    red: new THREE.MeshStandardMaterial({ color: 0xe0301f, emissive: 0xff2a14, emissiveIntensity: 2.4, roughness: 0.2 }),
+    bayLamp: new THREE.MeshStandardMaterial({ color: 0xe0301f, emissive: 0xff2a14, emissiveIntensity: 2.0, roughness: 0.2 }),
+    warm: new THREE.MeshStandardMaterial({ color: 0xfff0d6, emissive: 0xffe6c0, emissiveIntensity: 0.9, roughness: 0.3 }),
   };
-  [M.tail, M.amber, M.flood, M.warnA, M.warnB, M.ceil].forEach((m) => { m.userData.txSurface = false; });
+  [M.red, M.bayLamp, M.warm].forEach((m) => { m.userData.txSurface = false; });
 
-  /* a diamond tread plate: raised lozenges in a herringbone, as a bump and a roughness map */
-  const plateTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
-    g.fillStyle = '#303030'; g.fillRect(0, 0, w, h);
-    for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) {
-      g.save(); g.translate(i * 32 + 16, j * 32 + 16); g.rotate(((i + j) % 2 ? 1 : -1) * Math.PI / 4);
-      g.fillStyle = '#e8e8e8'; g.beginPath(); g.roundRect(-11, -2.6, 22, 5.2, 2.6); g.fill(); g.restore();
-    }
-  }, [6, 1.2]);
-  plateTex.colorSpace = THREE.NoColorSpace;
-  const tread = new THREE.MeshStandardMaterial({ color: 0xc2c6cc, metalness: 0.85, roughness: 0.38, bumpMap: plateTex, bumpScale: 3.2 });
-  tread.userData.txSurface = false;
-
-  /* ---- THE AMBULANCE, Type I: a modular box on a cab chassis, 6.7 m long, rear at x 0, the box 4.2 m ---- */
-  const BL = 4.2, BW = 2.36, B0 = 0.92, B1 = 2.64, OW = 1.0, OH0 = 1.0, OH1 = 2.44;
-  const amb = new THREE.Group(), box = new THREE.Group(); amb.add(box);
-  const rb = (w, h, d, r, m, x, y, z, parent) => { const s = TXT.roundedBox(w, h, d, r, m, { segments: 3 }); s.position.set(x, y, z); (parent || box).add(s); return s; };
-  /* the sides, roof, front, floor */
-  [-1, 1].forEach((s) => rb(BL, B1 - B0, 0.05, 0.02, M.paint, BL / 2, (B0 + B1) / 2, s * (BW / 2 - 0.025)));
-  rb(BL + 0.04, 0.08, BW + 0.04, 0.035, M.paint, BL / 2, B1 - 0.02, 0);
-  rb(0.06, B1 - B0, BW, 0.02, M.paint, BL - 0.03, (B0 + B1) / 2, 0);
-  rb(BL, 0.1, BW - 0.04, 0.02, M.paint, BL / 2, B0 + 0.03, 0);
-  rb(BL - 0.1, 0.012, BW - 0.14, 0.004, M.vinylFloor, BL / 2 + 0.05, OH0 - 0.005, 0);
-  /* the rear frame around the opening: two pillars and a header */
-  [-1, 1].forEach((s) => rb(0.07, B1 - B0, BW / 2 - OW + 0.02, 0.02, M.paint, 0.035, (B0 + B1) / 2, s * (OW + (BW / 2 - OW) / 2)));
-  rb(0.07, B1 - OH1, 2 * OW + 0.04, 0.02, M.paint, 0.035, (OH1 + B1) / 2, 0);
-  /* extruded aluminium corner posts and the roof rails, the box's real edges */
-  const post = (a, b, r) => K.bar(new THREE.Vector3(...a), new THREE.Vector3(...b), r || 0.035, M.alum, 16, box);
-  [-1, 1].forEach((s) => { post([0, B0, s * BW / 2], [0, B1, s * BW / 2]); post([BL, B0, s * BW / 2], [BL, B1, s * BW / 2]); post([0, B1, s * BW / 2], [BL, B1, s * BW / 2]); });
-  post([0, B1, -BW / 2], [0, B1, BW / 2]);
-  post([0, B0, -BW / 2], [0, B0, BW / 2], 0.03);
-  /* the reflective band down each side, proud of the skin, and a thin amber pinstripe */
-  [-1, 1].forEach((s) => {
-    rb(BL - 0.08, 0.17, 0.008, 0.003, M.band, BL / 2, 1.5, s * (BW / 2 + 0.003));
-    rb(BL - 0.08, 0.035, 0.008, 0.003, M.band2, BL / 2, 1.64, s * (BW / 2 + 0.003));
-    /* compartment doors: rubber seams, chrome paddle handles */
-    [[0.25, 1.15, 1.0, 1.36], [2.85, 3.95, 1.0, 2.42]].forEach(([x0, x1, y0, y1]) => {
-      const zz = s * (BW / 2 + 0.006);
-      rb(x1 - x0, 0.018, 0.01, 0.004, M.seam, (x0 + x1) / 2, y0, zz); rb(x1 - x0, 0.018, 0.01, 0.004, M.seam, (x0 + x1) / 2, y1, zz);
-      rb(0.018, y1 - y0, 0.01, 0.004, M.seam, x0, (y0 + y1) / 2, zz); rb(0.018, y1 - y0, 0.01, 0.004, M.seam, x1, (y0 + y1) / 2, zz);
-      rb(0.16, 0.05, 0.025, 0.012, M.chrome, x1 - 0.16, Math.min(y1 - 0.25, 1.25), s * (BW / 2 + 0.014));
+  /* a building's gable roof: two sloped seamed panels with an overhang and fascia, gable end walls in the wall material */
+  const gable = (g, w, d, h, rise, oh, roofM, wallM) => {
+    const half = d / 2 + oh, ang = Math.atan2(rise, d / 2), len = half / Math.cos(ang);
+    [-1, 1].forEach((s) => {
+      const p = TXT.roundedBox(w + 2 * oh, 0.16, len, 0.05, roofM, { segments: 2 }); K.uvBox(p.geometry, 1);
+      p.rotation.x = s * ang; p.position.set(0, h + rise / 2 - Math.tan(ang) * oh / 2 + 0.08, s * len * Math.cos(ang) / 2); g.add(p);
+      const f = TXT.roundedBox(w + 2 * oh, 0.22, 0.12, 0.04, M.trim); f.position.set(0, h - Math.tan(ang) * oh + 0.02, s * half); g.add(f);
     });
-    /* the side window, a dark pane in a rubber gasket */
-    rb(0.66, 0.46, 0.02, 0.04, M.seam, 2.1, 2.0, s * (BW / 2 + 0.006)); rb(0.6, 0.4, 0.024, 0.035, M.glass, 2.1, 2.0, s * (BW / 2 + 0.008));
-    /* the scene light and the upper corner warning lamps */
-    rb(0.3, 0.1, 0.03, 0.02, M.flood, 1.0, 2.42, s * (BW / 2 + 0.012));
-    rb(0.22, 0.13, 0.05, 0.03, M.warnA, 0.22, 2.48, s * (BW / 2 + 0.02));
-    rb(0.22, 0.13, 0.05, 0.03, M.warnB, BL - 0.22, 2.48, s * (BW / 2 + 0.02));
-  });
-  /* the rear face's lamps: tail and turn stacks low on each pillar, warning heads high, the backup flood on the header */
-  [-1, 1].forEach((s) => {
-    const z = s * (OW + (BW / 2 - OW) / 2);
-    rb(0.04, 0.14, 0.13, 0.03, M.tail, -0.005, 1.12, z); rb(0.04, 0.14, 0.13, 0.03, M.amber, -0.005, 1.28, z); rb(0.04, 0.1, 0.13, 0.03, M.flood, -0.005, 1.42, z);
-    rb(0.06, 0.15, 0.15, 0.04, s > 0 ? M.warnA : M.warnB, -0.01, 2.5, s * (OW + 0.02));
-  });
-  rb(0.05, 0.09, 0.42, 0.03, M.flood, -0.01, 2.55, 0);
-  /* the light bar across the box's front crown, red at the ends and white in the middle */
-  rb(0.24, 0.12, BW - 0.2, 0.05, M.seam, BL - 0.16, B1 + 0.07, 0);
-  [-0.85, -0.45, 0.45, 0.85].forEach((z, i) => rb(0.25, 0.1, 0.34, 0.04, i % 3 === 0 ? M.warnA : M.warnB, BL - 0.16, B1 + 0.08, z));
-  rb(0.25, 0.1, 0.5, 0.04, M.flood, BL - 0.16, B1 + 0.08, 0);
-  /* the rear crown light bar the camera sees: an aluminium base on two feet, red heads at the ends, a white flood between */
-  rb(0.3, 0.06, BW - 0.3, 0.025, M.alum, 0.2, B1 + 0.05, 0);
-  [-0.8, 0.8].forEach((z) => rb(0.12, 0.06, 0.12, 0.02, M.alum, 0.2, B1 + 0.02, z));
-  const barRed = [], barWhite = [];
-  [-0.84, -0.5, 0.5, 0.84].forEach((z) => barRed.push(rb(0.24, 0.16, 0.3, 0.06, M.warnA, 0.18, B1 + 0.16, z)));
-  barRed.forEach((m, i) => { if (i % 2) m.material = M.warnB; });
-  [-0.16, 0.16].forEach((z) => barWhite.push(rb(0.24, 0.16, 0.3, 0.06, M.flood, 0.18, B1 + 0.16, z)));
-  rb(0.28, 0.03, BW - 0.34, 0.012, M.seam, 0.18, B1 + 0.255, 0);
-  /* chrome grab rails on both rear pillars, on standoff feet */
-  [-1, 1].forEach((s) => {
-    const z = s * (OW + 0.07);
-    K.bar(new THREE.Vector3(-0.09, 1.15, z), new THREE.Vector3(-0.09, 2.15, z), 0.02, M.chrome, 14, box);
-    [1.18, 2.12].forEach((y) => K.bar(new THREE.Vector3(-0.01, y, z), new THREE.Vector3(-0.09, y, z), 0.016, M.chrome, 10, box));
-  });
-  /* road dust along the sills: red clay haze climbing the lower skin, heaviest at the wheel */
-  const dustTex = CH.canvasTex(THREE, 512, 64, (g, w, h) => {
-    const rr = CH.rng(81), gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(168,100,66,0.6)'); gr.addColorStop(0.45, 'rgba(180,118,82,0.22)'); gr.addColorStop(1, 'rgba(190,130,90,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    /* soft vertical streaks where rain cut the dust, never specks */
-    for (let k = 0; k < 60; k++) { const x = rr() * w, hh = h * (0.3 + rr() * 0.5); const sg = g.createLinearGradient(0, h, 0, h - hh); sg.addColorStop(0, 'rgba(160,96,62,0.18)'); sg.addColorStop(1, 'rgba(160,96,62,0)'); g.fillStyle = sg; g.fillRect(x, h - hh, 2 + rr() * 6, hh); }
-  }, [1, 1]);
-  const dustM = new THREE.MeshStandardMaterial({ map: dustTex, transparent: true, roughness: 0.95, depthWrite: false }); dustM.userData.txSurface = false;
-  [-1, 1].forEach((s) => { const d = new THREE.Mesh(new THREE.PlaneGeometry(BL - 0.06, 0.34), dustM); d.position.set(BL / 2, B0 + 0.16, s * (BW / 2 + 0.013)); d.rotation.y = s > 0 ? 0 : Math.PI; d.renderOrder = 2; box.add(d); });
-  { const d = new THREE.Mesh(new THREE.PlaneGeometry(BW - 0.04, 0.36), dustM); d.position.set(-0.075, B0 + 0.17, 0); d.rotation.y = -Math.PI / 2; d.renderOrder = 2; box.add(d); }
-
-  /* the patient compartment: a cot with its mattress and a folded sheet, a squad bench, cabinets, ceiling lights */
-  rb(1.95, 0.08, 0.6, 0.02, M.frameDark, 1.35, 1.3, -0.15);
-  rb(1.9, 0.12, 0.56, 0.05, M.navy, 1.35, 1.4, -0.15);
-  rb(0.9, 0.05, 0.54, 0.02, M.sheet, 1.75, 1.48, -0.15);
-  rb(0.32, 0.12, 0.5, 0.05, M.sheet, 2.1, 1.52, -0.15);
-  [[0.5, -0.38], [2.2, -0.38], [0.5, 0.08], [2.2, 0.08]].forEach(([x, z]) => K.bar(new THREE.Vector3(x, 1.0, z), new THREE.Vector3(x, 1.28, z), 0.018, M.chrome, 10, box));
-  rb(2.4, 0.42, 0.5, 0.04, M.navy, 2.1, 1.22, BW / 2 - 0.32);
-  rb(3.6, 0.8, 0.36, 0.03, M.cab, 2.2, 1.95, -BW / 2 + 0.22);
-  for (let k = 0; k < 6; k++) rb(0.56, 0.02, 0.01, 0.004, M.seam, 0.7 + k * 0.6, 1.95, -BW / 2 + 0.405);
-  rb(3.6, 0.5, 0.32, 0.03, M.cab, 2.2, 2.3, BW / 2 - 0.2);
-  [0.7, 1.7, 2.7].forEach((x) => rb(0.5, 0.02, 0.4, 0.01, M.ceil, x, B1 - 0.065, 0));
-  const glow = new THREE.PointLight(0xfff1d8, 2.2, 4, 2); glow.position.set(1.0, 2.3, 0); box.add(glow);
-
-  /* the rear step, diamond tread on a black bumper, and the sill plate */
-  rb(0.44, 0.07, 2.12, 0.02, tread, -0.22, 0.57, 0);
-  rb(0.46, 0.14, 2.2, 0.04, M.rubber, -0.2, 0.46, 0);
-  rb(0.1, 0.02, 2 * OW, 0.006, tread, 0.05, OH0 + 0.005, 0);
-  [-0.7, 0.7].forEach((z) => rb(0.5, 0.08, 0.1, 0.02, M.frameDark, 0.15, 0.62, z));
-
-  /* the chassis under the box: rails, tank, exhaust, mud flaps */
-  [-0.48, 0.48].forEach((z) => rb(4.6, 0.2, 0.08, 0.01, M.frameDark, 2.4, 0.7, z));
-  const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.0, 24), M.frameDark); tank.rotation.z = Math.PI / 2; tank.position.set(3.4, 0.6, -0.25); box.add(tank);
-  K.bar(new THREE.Vector3(0.5, 0.42, 0.75), new THREE.Vector3(3.8, 0.45, 0.75), 0.04, M.chrome, 12, box);
-  [-1, 1].forEach((s) => rb(0.02, 0.5, 0.52, 0.01, M.rubber, 0.95, 0.62, s * 0.9));
-
-  /* the dual rear wheels: a lathed tyre with a rounded shoulder and tread blocks, a dished steel rim, lugs */
-  const tyreProf = [[0.235, -0.11], [0.33, -0.112], [0.375, -0.095], [0.392, -0.06], [0.395, 0], [0.392, 0.06], [0.375, 0.095], [0.33, 0.112], [0.235, 0.11]].map(([r, y]) => new THREE.Vector2(r, y));
-  const tyreGeo = new THREE.LatheGeometry(tyreProf, 64);
-  const treadTex = CH.canvasTex(THREE, 64, 512, (g, w, h) => { g.fillStyle = '#e0e0e0'; g.fillRect(0, 0, w, h); g.fillStyle = '#202020'; for (let y = 0; y < h; y += 16) { g.fillRect(6, y, 22, 5); g.fillRect(36, y + 8, 22, 5); } }, [1, 1]);
-  treadTex.colorSpace = THREE.NoColorSpace;
-  const tyreMat = new THREE.MeshStandardMaterial({ color: 0x24262c, roughness: 0.86, bumpMap: treadTex, bumpScale: 2 }); tyreMat.name = 'amb-tyre-rubber';
-  const wheel = (x, z, outer) => {
-    const g = new THREE.Group(); g.position.set(x, 0.395, z); box.add(g);
-    const t = new THREE.Mesh(tyreGeo, tyreMat); t.rotation.x = Math.PI / 2; g.add(t);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.2, 40), M.rim); rim.rotation.x = Math.PI / 2; g.add(rim);
-    const s = Math.sign(z), face = s * (outer ? 0.105 : -0.105);
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.06, 24), M.chrome); hub.rotation.x = Math.PI / 2; hub.position.z = face + s * 0.02; g.add(hub);
-    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, l = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.05, 8), M.chrome); l.rotation.x = Math.PI / 2; l.position.set(Math.cos(a) * 0.15, Math.sin(a) * 0.15, face + s * 0.01); g.add(l); }
-    return g;
+    const ridge = TXT.roundedBox(w + 2 * oh, 0.14, 0.5, 0.06, roofM); ridge.position.set(0, h + rise + 0.1, 0); g.add(ridge);
+    const tri = new THREE.Shape(); tri.moveTo(-d / 2, 0); tri.lineTo(d / 2, 0); tri.lineTo(0, rise); tri.closePath();
+    [-1, 1].forEach((s) => { const e = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.2, bevelEnabled: false }), wallM); e.rotation.y = Math.PI / 2; e.position.set(s * (w / 2) - 0.1, h, 0); g.add(e); });
   };
-  const wheels = [];
-  [-1, 1].forEach((s) => { wheels.push(wheel(1.65, s * 0.99, true)); wheels.push(wheel(1.65, s * 0.75, false)); });
-
-  /* the rear doors on external hinges at the corner posts: the near one swung wide, the far one at a right angle */
-  const door = (s, ang) => {
-    const piv = new THREE.Group(); piv.position.set(-0.06, 0, s * (BW / 2 + 0.02)); piv.rotation.y = s * ang; box.add(piv);
-    const dw = BW / 2 + 0.01, dz = -s * dw / 2;
-    rb(0.06, OH1 - OH0 + 0.12, dw, 0.025, M.paint, 0, (OH0 + OH1) / 2, dz, piv);
-    rb(0.012, 0.17, dw - 0.06, 0.003, M.band, -0.035, 1.5, dz, piv);
-    rb(0.012, 0.035, dw - 0.06, 0.003, M.band2, -0.035, 1.64, dz, piv);
-    rb(0.02, 0.52, dw - 0.32, 0.05, M.seam, -0.03, 2.05, dz, piv); rb(0.024, 0.46, dw - 0.38, 0.045, M.glass, -0.032, 2.05, dz, piv);
-    rb(0.014, OH1 - OH0 - 0.2, dw - 0.16, 0.02, M.cab, 0.035, (OH0 + OH1) / 2 - 0.1, dz, piv);
-    rb(0.04, 0.04, 0.2, 0.015, M.chrome, 0.05, 1.45, -s * (dw - 0.16), piv);
-    /* the door's extruded aluminium edge, so it reads as a framed door and never a slab */
-    const y0 = OH0 - 0.06 + 0.0, y1 = OH1 + 0.06, za = -s * 0.01, zb = -s * (dw - 0.01);
-    [[[0, y0, za], [0, y1, za]], [[0, y0, zb], [0, y1, zb]], [[0, y0, za], [0, y0, zb]], [[0, y1, za], [0, y1, zb]]].forEach(([a, b]) => K.bar(new THREE.Vector3(...a), new THREE.Vector3(...b), 0.034, M.alum, 12, piv));
-    /* three piano hinge knuckles with strap leaves across door and body, a check strap at the top */
-    [OH0 + 0.12, (OH0 + OH1) / 2, OH1 - 0.08].forEach((y) => {
-      const h = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.2, 16), M.chrome); h.position.set(0, y, 0); piv.add(h);
-      rb(0.02, 0.12, 0.22, 0.01, M.alum, -0.035, y, -s * 0.12, piv);
-    });
-    rb(0.04, 0.03, 0.3, 0.012, M.rubber, 0.04, OH1 - 0.2, -s * 0.18, piv);
-    return piv;
+  const windowAt = (g, x, y, z, w, h, ry) => {
+    const q = new THREE.Group(); q.position.set(x, y, z); q.rotation.y = ry || 0; g.add(q);
+    q.add(TXT.roundedBox(w + 0.2, h + 0.2, 0.12, 0.03, M.frame));
+    const gl2 = TXT.roundedBox(w, h, 0.14, 0.02, M.glass); gl2.position.z = 0.02; q.add(gl2);
+    const sill = TXT.roundedBox(w + 0.4, 0.1, 0.3, 0.03, M.trim); sill.position.set(0, -h / 2 - 0.12, 0.1); q.add(sill);
+    return q;
   };
-  const doorNear = door(1, 1.62), doorFar = door(-1, -1.7);
+  const lotAt = (x, z, w, d, n) => {   /* an asphalt lot with painted stalls, in site coords */
+    const lot = TXT.roundedBox(w, 0.1, d, 0.04, M.asph); site(lot, [x, 0, z]); TXT.contact(R, lot);
+    for (let i = 0; i <= n; i++) { const st = TXT.roundedBox(0.14, 0.012, d * 0.42, 0.005, M.stripe); site(st, [x - w / 2 + 1.5 + i * ((w - 3) / n), 0.1, z - d * 0.25]); st.castShadow = false; }
+  };
+  const drive = (x, z0, z1, w, mat) => { const d = TXT.roundedBox(w, 0.09, Math.abs(z1 - z0), 0.03, mat || M.conc); site(d, [x, 0, (z0 + z1) / 2]); TXT.contact(R, d); };
+  const lawn = (x, z, w, d) => { const l = TXT.roundedBox(w, 0.05, d, 0.02, M.lawn); site(l, [x, 0, z]); l.castShadow = false; };
 
-  place(amb, [0, 0, 0], 0);
-  TXT.contact(R, amb);
+  /* ---- THE ROAD: one caliche farm road along site x, a pipe fence on its near side ---- */
+  const road = K.make('caliche_road', { length: 420, width: 5.2, curve: 0.04, verge: 3.2, ground: 0xa4522f, seed: 7 });
+  site(road, [0, 0, 6], Math.PI / 2);
+  const fence = K.make('pipe_rail_fence', { length: 260, spacing: 3, color: 0xe7e1d4, seed: 3 });
+  site(fence, [-10, 0, 14.5]);
 
-  /* the cab: the kit's crew cab clipped at the box's front wall, so the box butts against it the way a Type I is built */
-  const cabTruck = K.make('pickup', { color: 0xf3efe6, seed: 3 });
-  const cabLen = cabTruck.userData.size[2];
-  place(cabTruck, [6.9 - cabLen / 2, 0, 0], Math.PI / 2);
-  const nCab = new THREE.Vector3(1, 0, 0).applyAxisAngle(UP, YAW), pCab = new THREE.Vector3(...L([BL - 0.05, 0, 0]));
-  const clipCab = new THREE.Plane(nCab, -nCab.dot(pCab));
-  cabTruck.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.clippingPlanes = [clipCab]; } });
-  TXT.contact(R, cabTruck);
+  /* ---- 1. THE RURAL HEALTH CLINIC: a single storey stucco clinic under a blue standing seam roof, entry canopy, lot ---- */
+  const clinic = new THREE.Group();
+  {
+    const w = 24, d = 13, h = 3.9;
+    const body = TXT.roundedBox(w, h, d, 0.12, M.clinicWall, { segments: 2 }); K.uvBox(body.geometry, 2); body.position.y = h / 2; clinic.add(body);
+    const base = TXT.roundedBox(w + 0.2, 0.5, d + 0.2, 0.06, M.wainscot); base.position.y = 0.25; clinic.add(base);
+    gable(clinic, w, d, h, 2.0, 0.9, M.clinicRoof, M.clinicWall);
+    for (let i = 0; i < 6; i++) { if (i === 2 || i === 3) continue; windowAt(clinic, -w / 2 + 2.2 + i * 3.92, 2.05, d / 2 + 0.02, 1.9, 1.5); }
+    windowAt(clinic, -w / 2 - 0.02, 2.05, 0, 2.4, 1.4, -Math.PI / 2); windowAt(clinic, -w / 2 - 0.02, 2.05, -3.6, 2.4, 1.4, -Math.PI / 2);
+    /* the entry: glass doors under a flat canopy on two round posts */
+    windowAt(clinic, 0, 1.4, d / 2 + 0.02, 3.2, 2.5);
+    const can = TXT.roundedBox(7, 0.36, 3.6, 0.08, M.trim); can.position.set(0, 3.25, d / 2 + 1.8); clinic.add(can);
+    [-3.0, 3.0].forEach((x) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.1, 20), M.trim); p.position.set(x, 1.55, d / 2 + 3.3); clinic.add(p); });
+    const walk = TXT.roundedBox(8, 0.12, 4, 0.04, M.conc); walk.position.set(0, 0.06, d / 2 + 2); clinic.add(walk);
+    /* condensers on a pad at the side */
+    [0, 1.6].forEach((dz) => { const u = TXT.roundedBox(1.1, 1.0, 1.1, 0.1, M.hvac); u.position.set(w / 2 + 1.2, 0.6, -2 + dz); clinic.add(u); });
+  }
+  site(clinic, [SLOTS[0], 0, -16]);
+  TXT.contact(R, clinic);
+  lawn(SLOTS[0], -14, 34, 22);
+  lotAt(SLOTS[0] - 2, -3.2, 26, 7.5, 8);
+  drive(SLOTS[0] + 13, -6, 3, 5);
 
-  /* ---- THE HOSPITAL: the kit's regional hospital cut to its two storey podium, porte cochere facing the bay ---- */
+  /* ---- 2. THE RURAL HOSPITAL: the kit's regional hospital at a small town's size, its porte cochere toward the road ---- */
   const hosp = K.make('hospital', { floors: 3, seed: 5 });
-  /* placed through the camera: its lobby on the ray through screen (HSX, the horizon), HDIST out, turned to face the bay */
-  R.camera.updateMatrixWorld(true);
-  const hr = new THREE.Vector3(HSX / CH.W * 2 - 1, 0, 0.5).unproject(R.camera).sub(R.camera.position).applyAxisAngle(UP, -YAW);
-  const HD = [hr.x, hr.z], HN = Math.hypot(HD[0], HD[1]); HD[0] /= HN; HD[1] /= HN;
-  const HPOS = [CAM_L[0] + HD[0] * HDIST, 0, CAM_L[2] + HD[1] * HDIST];
-  const HF = [-HD[0] * Math.cos(HTURN) - HD[1] * Math.sin(HTURN), -HD[1] * Math.cos(HTURN) + HD[0] * Math.sin(HTURN)], HRY = Math.atan2(HF[0], HF[1]);
-  hosp.scale.setScalar(HSCALE);
-  place(hosp, HPOS, HRY);
-  const HCAN = [HPOS[0] + HF[0] * 26 * HSCALE, 8.6 * HSCALE, HPOS[2] + HF[1] * 26 * HSCALE];
-  const clipH = new THREE.Plane(new THREE.Vector3(0, -1, 0), 5.66 * HSCALE);   /* one storey and the canopy line: the facade stays low, out of the type's sky */
-  hosp.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.clippingPlanes = [clipH]; } if (m.isSprite) m.visible = false; });
+  const HS = 0.58; hosp.scale.setScalar(HS);
+  const hd = hosp.userData.size[2] * HS;
+  hosp.traverse((m) => { if (m.isSprite) m.visible = false; });
+  site(hosp, [SLOTS[1], 0, -hd / 2 - 9]);
+  TXT.contact(R, hosp);
+  lawn(SLOTS[1], -hd / 2 - 8, hosp.userData.size[0] * HS + 10, hd + 6);
+  lotAt(SLOTS[1] - 1, -4.5, 34, 7, 11);
+  drive(SLOTS[1] + 19, -9, 3, 6);
 
-  /* ---- THE EMERGENCY ENTRY CANOPY the ambulance backs under: a deep fascia on round columns, glass doors behind ---- */
-  const canPre = K.mat('canopy-precast-concrete', { color: 0xe8dcc6, roughness: 0.7 });
-  const canSoff = K.mat('canopy-soffit-paint', { color: 0xf1e8d8, roughness: 0.8 });
-  const CX0 = -7.0, CX1 = 3.4, CZ0 = -6.4, CZ1 = -1.5, CY = 3.45;   /* the canopy runs along the ambulance's far side over the entry walk; the bay is one place */
-  const fascia = TXT.roundedBox(CX1 - CX0, 0.62, CZ1 - CZ0, 0.08, canPre, { segments: 3 });
-  place(fascia, [(CX0 + CX1) / 2, CY + 0.31, (CZ0 + CZ1) / 2], 0);
-  const soff = TXT.roundedBox(CX1 - CX0 - 0.3, 0.04, CZ1 - CZ0 - 0.3, 0.01, canSoff); place(soff, [(CX0 + CX1) / 2, CY - 0.01, (CZ0 + CZ1) / 2], 0);
-  const capM = K.mat('canopy-coping-brushed-aluminium', { color: 0xc8ccd0, roughness: 0.3, metalness: 0.85 });
-  const cope = TXT.roundedBox(CX1 - CX0 + 0.06, 0.08, CZ1 - CZ0 + 0.06, 0.03, capM); place(cope, [(CX0 + CX1) / 2, CY + 0.66, (CZ0 + CZ1) / 2], 0);
-  const downM = new THREE.MeshStandardMaterial({ color: 0xfff1dc, emissive: 0xfff1dc, emissiveIntensity: 1.0 }); downM.userData.txSurface = false;
-  for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) { const l = TXT.roundedBox(0.4, 0.03, 0.4, 0.01, downM); place(l, [CX0 + 1.2 + i * 2.0, CY - 0.04, CZ0 + 1.4 + j * 2.4], 0); l.castShadow = false; }
-  [[-4.2, CZ1 - 0.4], [-1.6, CZ1 - 0.4], [2.8, CZ1 - 0.4]].forEach(([x, z]) => {
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, CY, 32), canPre); place(c, [x, CY / 2, z], 0);
-    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.36, 0.3, 32), K.finish.concrete()); place(b, [x, 0.15, z], 0);
-  });
-  /* the entry wall under it: cream precast with a pair of tinted sliding doors in an aluminium frame, a red curb nose */
-  const wallM = K.mat('entry-wall-precast-concrete', { color: 0xe4d6bc, roughness: 0.75 });
-  const ew = TXT.roundedBox(CX1 - CX0 - 1.2, CY, 0.4, 0.04, wallM); place(ew, [(CX0 + CX1) / 2 - 0.4, CY / 2, CZ0 - 0.2], 0);
-  const efr = K.mat('entry-door-frame-aluminium', { color: 0xb8bcc2, roughness: 0.35, metalness: 0.8 });
-  const egl = K.mat('entry-door-glass', { color: 0x2f5470, roughness: 0.06, metalness: 0.35 });
-  const dfr = TXT.roundedBox(3.4, 2.7, 0.12, 0.03, efr); place(dfr, [-3.6, 1.35, CZ0 + 0.04], 0);
-  [-0.82, 0.82].forEach((dx) => { const g = TXT.roundedBox(1.55, 2.5, 0.06, 0.02, egl); place(g, [-3.6 + dx, 1.3, CZ0 + 0.11], 0); });
-  const curbM = K.mat('curb-nose-paint', { color: 0xb8402c, roughness: 0.6 });
-  const curb = TXT.roundedBox(CX1 - CX0 - 1.0, 0.16, 0.3, 0.04, curbM); place(curb, [(CX0 + CX1) / 2 - 0.3, 0.14, CZ0 + 0.85], 0);
-  const walk = TXT.roundedBox(CX1 - CX0 - 1.0, 0.16, 0.7, 0.03, K.finish.concrete()); place(walk, [(CX0 + CX1) / 2 - 0.3, 0.13, CZ0 + 0.35], 0);
-  [fascia, cope, ew, curb, walk].forEach((o) => TXT.contact(R, o));
+  /* ---- 3. THE EMS STATION: a red R panel apparatus building, two tall bays, one open, a radio mast with a beacon ---- */
+  const ems = new THREE.Group();
+  let beacon = null, bayLamps = [], openDoor = null, emsBody = null;
+  {
+    const w = 18, d = 15, h = 5.6;
+    const body = TXT.roundedBox(w, h, d, 0.1, M.emsWall, { segments: 2 }); K.uvBox(body.geometry, 1); body.position.y = h / 2; ems.add(body); emsBody = body;
+    const ws = TXT.roundedBox(w + 0.12, 0.9, d + 0.12, 0.05, M.wainscot); ws.position.y = 0.45; ems.add(ws);
+    gable(ems, w, d, h, 1.4, 0.7, M.emsRoof, M.emsWall);
+    /* corner trim */
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sz]) => { const t = TXT.roundedBox(0.22, h, 0.22, 0.05, M.trim); t.position.set(sx * w / 2, h / 2, sz * d / 2); ems.add(t); });
+    /* two bays on the front: the left open to a navy lit bay, the right a closed ribbed roll up door */
+    [-4.2, 4.2].forEach((x, i) => {
+      const jamb = TXT.roundedBox(4.6, 4.6, 0.2, 0.05, M.trim); jamb.position.set(x, 2.3, d / 2 + 0.02); ems.add(jamb);
+      if (i === 0) {
+        const hole = TXT.roundedBox(4.1, 4.2, 0.24, 0.02, M.bayDark); hole.position.set(x, 2.1, d / 2 + 0.03); ems.add(hole);
+        const strip = TXT.roundedBox(3.4, 0.1, 0.1, 0.03, M.warm); strip.position.set(x, 4.0, d / 2 + 0.16); ems.add(strip);
+        openDoor = TXT.roundedBox(4.1, 0.7, 0.3, 0.06, M.door); openDoor.position.set(x, 3.85, d / 2 + 0.12); ems.add(openDoor);
+      } else {
+        const rd = TXT.roundedBox(4.1, 4.2, 0.26, 0.03, M.door); K.uvBox(rd.geometry, 0.6); rd.position.set(x, 2.1, d / 2 + 0.03); ems.add(rd);
+        windowAt(ems, x, 2.6, d / 2 + 0.17, 3.0, 0.45);
+      }
+      const lamp = TXT.roundedBox(0.4, 0.3, 0.3, 0.08, M.bayLamp); lamp.position.set(x, 4.95, d / 2 + 0.2); ems.add(lamp); bayLamps.push(lamp);
+    });
+    windowAt(ems, w / 2 + 0.02, 2.2, 3.5, 1.5, 1.2, Math.PI / 2);
+    /* the side door with an awning, toward the hospital */
+    windowAt(ems, -w / 2 - 0.02, 1.2, 4.5, 1.0, 2.2, -Math.PI / 2);
+    const aw = TXT.roundedBox(1.0, 0.12, 1.8, 0.04, M.trim); aw.position.set(-w / 2 - 0.5, 2.6, 4.5); ems.add(aw);
+    /* the apron the rigs pull out onto */
+    const ap = TXT.roundedBox(w + 2, 0.12, 9, 0.05, M.conc); ap.position.set(0, 0.06, d / 2 + 4.5); ems.add(ap);
+    for (let k = 0; k < 3; k++) { const j = TXT.roundedBox(0.04, 0.02, 9, 0.005, K.mat('apron-joint-sealant-rubber', { color: 0x9a8c78, roughness: 0.9 })); j.position.set(-6 + k * 6, 0.125, d / 2 + 4.5); j.castShadow = false; ems.add(j); }
+    /* the station's red beacon on the ridge, at the road end */
+    beacon = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), M.red); beacon.position.set(-w / 2 + 1.6, h + 1.4 + 0.55, 0); ems.add(beacon);
+    const bBase = TXT.roundedBox(0.7, 0.3, 0.7, 0.08, M.galv); bBase.position.set(-w / 2 + 1.6, h + 1.4 + 0.12, 0); ems.add(bBase);
+  }
+  site(ems, [SLOTS[2], 0, -20]);
+  TXT.contact(R, ems);
+  drive(SLOTS[2] - 0.5, -12, 3, 20);
+  lawn(SLOTS[2] + 2, -20, 34, 22);
 
-  /* the apron: a jointed concrete slab under the bay, painted bay lines, a curb at the walk */
-  const conc = K.finish.concrete().clone(); conc.name = 'conc-pad-apron'; conc.color = new THREE.Color(0xe2cfb2);
-  const apron = TXT.roundedBox(17, 0.12, 7.4, 0.04, conc, { segments: 2 }); K.uvBox(apron.geometry, 4);
-  place(apron, [2.0, 0.0, -1.3], 0); TXT.contact(R, apron);
-  const paintM = K.mat('bay-line-paint', { color: 0xf2e6c8, roughness: 0.6 });
-  [-1.95, 1.95].forEach((z) => { const l = TXT.roundedBox(8.5, 0.006, 0.12, 0.002, paintM); place(l, [3.2, 0.063, z], 0); l.castShadow = false; });
-  for (let k = 0; k < 4; k++) { const j = TXT.roundedBox(0.03, 0.004, 7.3, 0.001, K.mat('apron-joint-sealant-rubber', { color: 0x8c8273, roughness: 0.9 })); place(j, [-4.5 + k * 4.25, 0.061, -1.3], 0); j.castShadow = false; }
+  /* ---- the country around: mesquite, pasture blocks, a windmill in the near field, a caprock mesa on the horizon ---- */
+  const trees = [[-70, -10, 6.5], [-24, -30, 7], [-60, -2, 5], [26, -36, 7.5], [60, 2, 5.5], [72, -14, 6], [78, -40, 7], [-60, -38, 6.5],
+                 [-90, 30, 6], [-40, 44, 5.5], [40, 52, 6], [96, 22, 6.5], [-110, -20, 7], [110, -50, 6], [-48, -66, 6], [8, -80, 7], [52, -92, 6.5], [-92, -96, 7], [120, -110, 6], [-150, -60, 6.5], [150, -10, 6], [-5, 40, 5.5], [60, 70, 6]];
+  trees.forEach(([x, z, h], i) => { const t = K.make('mesquite', { height: h, seed: 40 + i }); site(t, [x, 0, z], i * 1.3); TXT.contact(R, t); });
+  [[-80, 34], [-50, 50], [18, 46], [70, 34], [-20, -54], [44, -60], [-70, -70], [90, -75], [10, -95], [-110, -110], [60, -130], [130, -40], [-140, 10]].forEach(([x, z], i) => { const p = K.make('pasture', { width: 26, depth: 18, density: 0.55, season: 'summer', seed: 60 + i }); site(p, [x, 0, z], 0); });
+  try { const crop = K.make('crop_rows', { crop: 'cotton', growth: 0.35, width: 60, length: 46, ground: 0xa4522f, seed: 9 }); site(crop, [62, 0, 52], Math.PI / 2); } catch (e) { /* the field reads without it */ }
+  try { const bales = K.make('hay_bale', { count: 7, layout: 'row', age: 'weathered', seed: 5 }); site(bales, [44, 0, 34], 0.2); TXT.contact(R, bales); } catch (e) { /* optional */ }
+  [[30, 58, 0.4], [36, 62, 2.1], [24, 66, 1.2], [-52, 52, 2.8], [-58, 58, 0.9]].forEach(([x, z, ry], i) => { try { const c = K.make('cattle', { breed: i % 2 ? 'hereford' : 'longhorn', seed: 90 + i }); site(c, [x, 0, z], ry); TXT.contact(R, c); } catch (e) { /* optional */ } });
+  [[52, 44], [86, 62], [20, 30]].forEach(([x, z], i) => { const p = K.make('pasture', { width: 24, depth: 16, density: 0.5, season: 'summer', seed: 80 + i }); site(p, [x, 0, z], 0.3); });
+  const mill = K.make('windmill', { tower: 9, wheel: 2.6, yaw: 0.9, seed: 4 });
+  site(mill, [-66, 0, 44]); TXT.contact(R, mill);
+  const tank = K.make('stock_tank', { d: 3.4, seed: 2 }); site(tank, [-62.5, 0, 46]); TXT.contact(R, tank);
+  let millWheel = null; mill.traverse((o) => { if (!millWheel && o.isGroup && Math.abs(o.position.x - 0.12) < 1e-3 && Math.abs(o.position.y - 0.5) < 1e-3 && Math.abs(o.position.z - 0.55) < 1e-3) millWheel = o; });
+  if (!millWheel) throw new Error('the windmill wheel was not found');
+  try { const mesa = K.make('mesa', { width: 900, height: 70, aerial: true, seed: 3 }); place(mesa, [-600, 0, -2700], 0.3); } catch (e) { /* the horizon reads without it */ }
+  /* a few cars in the lots, kit models, small at this distance */
+  [['pickup', 0xf2efe8, SLOTS[0] - 9, -3.2], ['sedan', 0xa8302a, SLOTS[0] + 1.5, -3.2], ['crossover', 0x3e6e8c, SLOTS[1] - 8, -4.5], ['pickup', 0x2a3346, SLOTS[1] + 6, -4.5], ['sedan', 0xe8dcc4, SLOTS[1] + 12, -4.5]]
+    .forEach(([k, c, x, z], i) => { const v = K.make(k, { color: c, seed: 70 + i }); site(v, [x, 0.1, z], (i % 2 ? 0 : Math.PI)); TXT.contact(R, v); });
 
-  /* bollards at the canopy's edge, and mesquite past the lot */
-  const bollM = K.mat('bollard-steel-paint', { color: 0xe2a63a, roughness: 0.45, metalness: 0.2 });
-  [[-6, -34, 6.5, 11], [-22, -18, 5.5, 23], [26, -46, 7, 37], [14, -30, 5, 41]].forEach(([x, z, h, s]) => { try { const t = K.make('mesquite', { height: h, seed: s }); place(t, [x, 0, z], s); } catch (e) { /* the lot reads without them */ } });
+  TXT.weather(R, { grime: 0.35, height: 0.8 });
+  CH.unacne(R, 0.03);
 
-  /* ---- THE PEOPLE: a paramedic at the tailgate, near profile, and a clinic nurse three quarters away showing him a phone ---- */
-  const medic = K.make('person', { role: 'worker', pose: 'stand', vest: true, seed: 31, hat: 'cap', hatColor: 0x2a3a5e, shirt: 0x2f3f5e, trousers: 0x2a3346 });
-  place(medic, [-0.75, 0, 0.62], -2.95);   /* turned to the nurse, a quarter away from the lens */
-  TXT.contact(R, medic);
-  const PH = [-0.18, 1.24, 0.32];
-  const nurse = K.make('person', Object.assign({}, CH.CLINICIAN, { pose: 'stand', seed: 37, hat: 'none', headPitch: 0.35, hands: [null, PH] }));
-  place(nurse, [-0.85, 0, -0.42], 1.12);   /* turned to the paramedic, a quarter away from the lens */
-  TXT.contact(R, nurse);
-  /* the phone in her right hand, turned up toward him; its screen is the grant's tool and carries the accent */
-  const phone = new THREE.Group();
-  phone.add(TXT.roundedBox(0.076, 0.009, 0.156, 0.004, K.mat('phone-case-plastic', { color: 0x2d3440, roughness: 0.4 })));
-  const scrM = new THREE.MeshStandardMaterial({ color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 1.8, roughness: 0.2 }); scrM.userData.txSurface = false;
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.142), scrM); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.0048; phone.add(scr);
-  phone.position.set(PH[0], PH[1] + 0.02, PH[2] + 0.04); phone.rotation.set(0.25, 0, 0.95); nurse.add(phone);
-  nurse.updateMatrixWorld(true);
-  const pw = new THREE.Vector3(); scr.getWorldPosition(pw);
-  const phoneGlow = CH.lampGlow(THREE, R, [pw.x, pw.y, pw.z], CH.ACCENT, 0.55, 0);
-  const phoneLight = new THREE.PointLight(CH.ACCENT, 0.5, 1.2, 2); phoneLight.position.copy(pw); R.scene.add(phoneLight);
-
-  TXT.weather(R, { grime: 0.5, height: 0.8 });
-  CH.unacne(R, 0.02);
-
-  /* ---- THE FILM: the warning heads alternate, the near door rocks on its hinges in the breeze, the phone's screen breathes ---- */
-  const warnMesh = (m) => { let f = null; amb.traverse((o) => { if (!f && o.isMesh && o.material === m) f = o; }); return f; };
-  const flash = (t, ph) => (t === 0 || Math.floor(t / 0.45) % 2 === ph) ? 2.6 : 0.12;
-  TXT.act(R, warnMesh(M.warnA), 'fn', { name: 'warn-a', fn: (t) => { M.warnA.emissiveIntensity = flash(t, 0); } });
-  TXT.act(R, warnMesh(M.warnB), 'fn', { name: 'warn-b', fn: (t) => { M.warnB.emissiveIntensity = flash(t, 1); } });
-  TXT.act(R, barWhite[0], 'blink', { name: 'rear-bar-white', period: 0.9, duty: 0.5, low: 0.25 });
-  TXT.act(R, doorNear, 'swing', { name: 'near-door', axis: 'y', amp: 0.06, period: 3.4 });
-  TXT.act(R, doorFar, 'swing', { name: 'far-door', axis: 'y', amp: 0.035, period: 4.1 });
-  TXT.act(R, phoneGlow, 'fn', { name: 'screen', fn: (t, o) => { const k = 0.5 + 0.5 * Math.cos(Math.PI * 2 * t / 2.2); o.material.opacity = 0.55 + 0.35 * k; scrM.emissiveIntensity = 1.2 + 0.6 * k; } });
+  /* ---- THE FILM: the windmill turns, the mast beacon blinks, the bay lamps alternate, the open bay door rolls ---- */
+  TXT.act(R, millWheel, 'spin', { name: 'windmill-wheel', axis: 'z', speed: 3.2 });
+  TXT.act(R, beacon, 'blink', { name: 'mast-beacon', period: 1.4, duty: 0.5, low: 0.08 });
+  TXT.act(R, bayLamps[0], 'fn', { name: 'bay-lamps', fn: (t) => { const on = t === 0 || Math.floor(t / 0.5) % 2 === 0; M.bayLamp.emissiveIntensity = on ? 2.0 : 0.15; } });
+  const doorY0 = openDoor.position.y;
+  TXT.act(R, openDoor, 'fn', { name: 'bay-door', fn: (t, o) => { o.position.y = doorY0 - 1.6 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 3) / 5)))); } });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 
-  /* acceptance: the ambulance owns at least half the frame width, each person at least a quarter of its height */
-  const ar = CH.rectOf(THREE, R, box, 0), arx0 = Math.max(0, ar[0]), arx1 = Math.min(CH.W, ar[0] + ar[2]);
-  if ((arx1 - arx0) / CH.W < 0.5) throw new Error('the ambulance spans ' + ((arx1 - arx0) / CH.W).toFixed(2) + ' of the width');
-  [medic, nurse].forEach((p, i) => { p.position.applyAxisAngle(UP, 0); const h0 = CH.project(THREE, R, [p.position.x, 0, p.position.z]), h1 = CH.project(THREE, R, [p.position.x, 1.7, p.position.z]); if ((h0[1] - h1[1]) / CH.H < 0.25) throw new Error('person ' + i + ' is ' + ((h0[1] - h1[1]) / CH.H).toFixed(2) + ' of the height'); });
-
-  /* the three pills, pinned to the three providers */
-  const pill = (id, p, dx, dy) => { const el = document.getElementById(id), q = CH.project(THREE, R, L(p)); el.style.left = Math.round(Math.max(84, Math.min(CH.W - 84 - el.offsetWidth, q[0] - el.offsetWidth / 2 + (dx || 0)))) + 'px'; el.style.top = Math.round(q[1] + (dy || 0)) + 'px'; return q; };
-  /* each pill seated on its own subject: the hospital on its entry canopy fascia, the clinic over the nurse, EMS over the paramedic */
-  pill('lab-hosp', [0.2, CY + 0.31, CZ1], 0, -23);
-  pill('lab-clinic', [-0.85, 1.95, -0.42], -40, -100);
-  pill('lab-ems', [-0.75, 1.95, 0.62], 60, -30);
+  /* the three pills, one on each of the three providers' roofs; each building must sit on screen */
+  const pill = (id, obj, dy) => {
+    const r = CH.rectOf(THREE, R, obj, 0), el = document.getElementById(id);
+    if (r[0] + r[2] < 0 || r[0] > CH.W) throw new Error(id + ' building is off frame');
+    const cx0 = Math.max(r[0], 0), cx1 = Math.min(r[0] + r[2], CH.W);
+    el.style.left = Math.round(Math.max(72, Math.min(CH.W - 72 - el.offsetWidth, (cx0 + cx1) / 2 - el.offsetWidth / 2))) + 'px';
+    el.style.top = Math.round(r[1] + (dy || 0) - el.offsetHeight) + 'px';
+  };
+  const pillBelow = (id, obj, dy) => {
+    const r = CH.rectOf(THREE, R, obj, 0), el = document.getElementById(id);
+    const cx0 = Math.max(r[0], 0), cx1 = Math.min(r[0] + r[2], CH.W);
+    el.style.left = Math.round(Math.max(72, Math.min(CH.W - 72 - el.offsetWidth, (cx0 + cx1) / 2 - el.offsetWidth / 2))) + 'px';
+    el.style.top = Math.round(r[1] + r[3] + dy) + 'px';
+  };
+  pillBelow('lab-clinic', clinic, 34);
+  pill('lab-hosp', hosp, 26);
+  pill('lab-ems', emsBody, -8);
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.58, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.48, fade: 220 });
-    CH.seat(cx, { sel: '.dek', a: 0.45, fade: 90 });
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.68, fade: 100 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.46, fade: 200 });
+    CH.seat(cx, { sel: '.dek', a: 0.4, fade: 90 });
     TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
   }
   const cx = document.getElementById('art').getContext('2d');

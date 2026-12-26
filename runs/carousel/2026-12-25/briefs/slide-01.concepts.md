@@ -9,3 +9,5 @@
 **Pick: 1.** It is the only one that makes "rural AI and telehealth" a place with people in it, and frame 2 is a square counter close up, so a deep room at seated eye with an outdoor view is unlike its neighbour in world, camera and scale.
 
 Type: top, across the painted upper wall above the window line, two lines of hook and a short dek, the wall kept plain and blue so the cream type seats on it.
+
+**Rebuild pick (round 3, 2026-12-26): 3, reworked.** The puck on the paper at the foot of the exam table, no hands and no people: the lens just above the crinkled paper, the recorder sharp with its grant green ring, the clay red table running away to its raised back and roll, and through the back window red clay, a blue pickup, a mesquite and a windmill turning. Both panel rounds named the kit people as the weakest thing, so this concept keeps the room and the device and drops the mannequins; it is a low raking interior at table height, unlike frame 2's square counter shot.

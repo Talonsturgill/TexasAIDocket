@@ -14,7 +14,7 @@
       "file": "slide-06.html",
       "png": "slide-06.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -44,11 +44,11 @@
         },
         {
           "text": "At least 60% rural members",
-          "x": 90,
-          "y": 150,
+          "x": 80,
+          "y": 830,
           "w": 900,
-          "h": 219,
-          "font_px": 111.5,
+          "h": 187,
+          "font_px": 95.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -56,25 +56,25 @@
           "overlap_ok": false,
           "lines": [
             [
-              131,
-              136,
+              80,
               818,
-              137
+              700,
+              117
             ],
             [
-              322,
-              245,
-              436,
-              137
+              80,
+              912,
+              373,
+              117
             ]
           ],
           "anc": []
         },
         {
           "text": "Clinically integrated networks, accountable care organizations and similar cooperatives qualify. HHSC will fund two or more through a competitive request for applications.",
-          "x": 120,
-          "y": 395,
-          "w": 840,
+          "x": 82,
+          "y": 1041,
+          "w": 860,
           "h": 171,
           "font_px": 31,
           "weight": "600",
@@ -84,26 +84,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              184,
-              395,
+              82,
+              1041,
               713,
               42
             ],
             [
-              125,
-              437,
+              82,
+              1084,
               830,
               42
             ],
             [
-              163,
-              480,
+              82,
+              1127,
               754,
               42
             ],
             [
-              444,
-              523,
+              82,
+              1169,
               192,
               42
             ]
@@ -112,8 +112,8 @@
         },
         {
           "text": "Rural member",
-          "x": 167,
-          "y": 953,
+          "x": 354,
+          "y": 530,
           "w": 240,
           "h": 47,
           "font_px": 26,
@@ -124,8 +124,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              187,
-              959,
+              374,
+              536,
               200,
               35
             ]
@@ -134,8 +134,8 @@
         },
         {
           "text": "Other member",
-          "x": 614,
-          "y": 1106,
+          "x": 754,
+          "y": 467,
           "w": 240,
           "h": 47,
           "font_px": 26,
@@ -146,8 +146,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              634,
-              1112,
+              774,
+              473,
               200,
               35
             ]
@@ -228,9 +228,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21374,
+      "render_ms": 37630,
       "ok": true,
-      "load_ms": 178,
+      "load_ms": 153,
       "canvases": [
         {
           "x": 0,
@@ -242,8 +242,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 97.9,
-          "variance": 1873.4
+          "mean": 109.9,
+          "variance": 2837.4
         }
       ],
       "breather": false,

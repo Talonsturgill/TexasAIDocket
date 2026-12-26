@@ -74,3 +74,29 @@ value_register ok (grey 0.098, vivid 0.373, near black 0.006).
 Still weak: the kit people are still stiff at small size; upper cabinets plain; counter grain soft in the
 near sun; the site line seat reads as a darker smudge on the bright counter.
 - Motion plate strict run stopped on the coordinator's finalize order before it finished (slow under nine concurrent plates); acts unchanged from the first build (ring breathe fn, ring light blink, two mesquite swings, cloud fn on the key).
+
+## Rebuild round (2026-12-26), concept 3 reworked: the puck on the paper
+Previous room slide kept at out/2026-12-25/tmp/slide-01.r2-room.html.
+- Camera perspective fov 48 at [0.08, 0.93, 0.66], look [0.1, 0.95, -1.9] (level). Key az -100 el 30 through a long
+  left wall window off frame (mullion shadows cross the paper), KEY_SCALE 1.35, env 0.5.
+- The recorder is placed by unprojecting screen (700, 1100) onto the paper plane; the exam table (same model as before,
+  turned head to the back wall, paper narrowed to 0.47 m so clay red vinyl shows both sides, back raised 0.3 rad so
+  its top stays under the dek) is laid so the recorder lands on its seat paper. Throws: recorder 0.3 to 0.85 m from
+  the lens, recorder on the seat, table head clear of the wall, table spans >= 1/3 frame height, windmill wheel
+  projected inside the back window above the sash rail, FIG empty.
+- Back wall rebuilt with a window opening (x 0.5..1.62, sill 0.8, head 2.06); outside clay, scrub, pickup at 15 m,
+  mesquite at 20 m, kit windmill (tower 7, wheel 3.0) placed on the ray to screen (935, 370). Back counter left
+  (laminate, mesquite top, closed laptop, jar, mug). No people, no stool.
+- Type: hook top left 3 lines width 640, dek width 600 follows (3 lines). CH.seat a 0.48 fade 200; site seat 0.66.
+- Acts: windmill wheel spin z 3.2 rad/s, ring emissive breathe fn, ring point light blink, mesquite swing, cloud fn on
+  the key. motion_plates not run (coordinator's order).
+Renders (4, plus 1 failed on the recorder distance check):
+1. Paper red splotches (vinyl through the crinkle), stool box at left, qa FAIL strike at dek bottom, vr pass vivid 0.215.
+2. fov 48 recut; paper too white, raised back up into the dek; qa FAIL contrast 2.8 dek line 1, vr FAIL vivid 0.130.
+3. Paper narrowed and warmed, back lowered, key 1.35: qa WARN (sky verdict only), vr FAIL vivid 0.198.
+4. Window widened so the windmill reads, laminate and vinyl saturated, ring glow up: qa WARN 0 fail 1 warn (sky
+   verdict only), value_register REFUSED vivid 0.181 (needs 0.20).
+Still weak / next fix: the pale paper runway owns the lower half and pulls vivid under 0.20. Next render should tint
+the paper a warmer cream or push the sun shadow (cooler, bluer shade) wider across it, saturate the beadboard and the
+left cabinet more, or shift REC_AT so more red vinyl shows. The ring reads as a thin bright line, the green is faint
+at 432 px; the grille top reads white.

@@ -44,11 +44,11 @@
         },
         {
           "text": "Hospitals, clinics and EMS are named",
-          "x": 424,
-          "y": 150,
-          "w": 576,
-          "h": 244,
-          "font_px": 83,
+          "x": 80,
+          "y": 905,
+          "w": 820,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -56,32 +56,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              652,
-              139,
-              348,
-              102
+              80,
+              893,
+              791,
+              112
             ],
             [
-              462,
-              220,
-              538,
-              102
-            ],
-            [
-              640,
-              302,
-              360,
-              102
+              80,
+              983,
+              596,
+              112
             ]
           ],
           "anc": []
         },
         {
           "text": "Recipients must set up a way for providers using the tools to share best practices and troubleshoot challenges.",
-          "x": 530,
-          "y": 416,
-          "w": 470,
-          "h": 171,
+          "x": 82,
+          "y": 1104,
+          "w": 720,
+          "h": 128,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -90,26 +84,20 @@
           "overlap_ok": false,
           "lines": [
             [
-              574,
-              416,
-              426,
+              82,
+              1104,
+              707,
               42
             ],
             [
-              550,
-              459,
-              450,
+              82,
+              1147,
+              539,
               42
             ],
             [
-              636,
-              502,
-              364,
-              42
-            ],
-            [
-              628,
-              544,
+              82,
+              1190,
               372,
               42
             ]
@@ -118,8 +106,8 @@
         },
         {
           "text": "Rural hospital",
-          "x": 84,
-          "y": 393,
+          "x": 420,
+          "y": 376,
           "w": 259,
           "h": 46,
           "font_px": 24,
@@ -130,8 +118,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              106,
-              399,
+              442,
+              382,
               215,
               31
             ]
@@ -140,8 +128,8 @@
         },
         {
           "text": "Rural health clinic",
-          "x": 84,
-          "y": 664,
+          "x": 72,
+          "y": 686,
           "w": 336,
           "h": 46,
           "font_px": 24,
@@ -152,8 +140,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              106,
-              670,
+              94,
+              692,
               292,
               31
             ]
@@ -162,8 +150,8 @@
         },
         {
           "text": "EMS provider",
-          "x": 299,
-          "y": 730,
+          "x": 741,
+          "y": 434,
           "w": 228,
           "h": 46,
           "font_px": 24,
@@ -174,8 +162,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              321,
-              736,
+              763,
+              440,
               184,
               31
             ]
@@ -256,9 +244,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 79417,
+      "render_ms": 50418,
       "ok": true,
-      "load_ms": 580,
+      "load_ms": 577,
       "canvases": [
         {
           "x": 0,
@@ -270,8 +258,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 123.5,
-          "variance": 3446.6
+          "mean": 117.9,
+          "variance": 2120.9
         }
       ],
       "breather": false,

@@ -44,11 +44,11 @@
         },
         {
           "text": "AI aimed at the clinic's paperwork",
-          "x": 566,
-          "y": 770,
-          "w": 432,
-          "h": 222,
-          "font_px": 75.5,
+          "x": 72,
+          "y": 800,
+          "w": 520,
+          "h": 216,
+          "font_px": 73.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -56,32 +56,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              566,
-              760,
-              352,
-              93
+              72,
+              790,
+              451,
+              91
             ],
             [
-              566,
-              834,
-              320,
-              93
+              72,
+              862,
+              203,
+              91
             ],
             [
-              566,
-              908,
-              345,
-              93
+              72,
+              934,
+              336,
+              91
             ]
           ],
           "anc": []
         },
         {
           "text": "The grants can pay for AI tools for clinical documentation, billing, coding, prior authorization and care coordination.",
-          "x": 568,
-          "y": 1016,
-          "w": 424,
-          "h": 186,
+          "x": 74,
+          "y": 1038,
+          "w": 470,
+          "h": 149,
           "font_px": 27,
           "weight": "600",
           "family": "Manrope",
@@ -90,32 +90,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              568,
-              1016,
-              385,
+              74,
+              1038,
+              427,
               37
             ],
             [
-              568,
-              1053,
-              345,
+              74,
+              1075,
+              394,
               37
             ],
             [
-              568,
-              1090,
-              253,
+              74,
+              1113,
+              458,
               37
             ],
             [
-              568,
-              1128,
-              290,
-              37
-            ],
-            [
-              568,
-              1165,
+              74,
+              1150,
               173,
               37
             ]
@@ -124,11 +118,11 @@
         },
         {
           "text": "Documentation",
-          "x": 72,
-          "y": 259,
-          "w": 277,
-          "h": 51,
-          "font_px": 28,
+          "x": 83,
+          "y": 424,
+          "w": 260,
+          "h": 48,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -136,21 +130,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              94,
-              265,
-              233,
-              37
+              105,
+              430,
+              216,
+              35
             ]
           ],
           "anc": []
         },
         {
           "text": "Billing",
-          "x": 363,
-          "y": 233,
-          "w": 169,
-          "h": 51,
-          "font_px": 28,
+          "x": 848,
+          "y": 293,
+          "w": 160,
+          "h": 48,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -158,21 +152,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              385,
-              239,
-              125,
-              37
+              870,
+              299,
+              116,
+              35
             ]
           ],
           "anc": []
         },
         {
           "text": "Prior authorization",
-          "x": 615,
-          "y": 213,
-          "w": 384,
-          "h": 51,
-          "font_px": 28,
+          "x": 332,
+          "y": 488,
+          "w": 360,
+          "h": 48,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -180,10 +174,10 @@
           "overlap_ok": false,
           "lines": [
             [
-              637,
-              219,
-              340,
-              37
+              354,
+              494,
+              316,
+              35
             ]
           ],
           "anc": []
@@ -262,9 +256,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 73805,
+      "render_ms": 56450,
       "ok": true,
-      "load_ms": 688,
+      "load_ms": 136,
       "canvases": [
         {
           "x": 0,
@@ -276,8 +270,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 105.4,
-          "variance": 3335.9
+          "mean": 118.6,
+          "variance": 2581.5
         }
       ],
       "breather": false,

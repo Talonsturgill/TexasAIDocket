@@ -45,10 +45,10 @@
         {
           "text": "$37.5 million for rural AI and telehealth",
           "x": 78,
-          "y": 148,
-          "w": 900,
-          "h": 185,
-          "font_px": 94.5,
+          "y": 150,
+          "w": 640,
+          "h": 293,
+          "font_px": 99.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -57,15 +57,21 @@
           "lines": [
             [
               78,
-              136,
-              861,
-              116
+              137,
+              543,
+              122
             ],
             [
               78,
-              229,
-              658,
-              116
+              235,
+              634,
+              122
+            ],
+            [
+              78,
+              332,
+              407,
+              122
             ]
           ],
           "anc": []
@@ -73,7 +79,7 @@
         {
           "text": "HHSC is offering federal grants to rural health networks and cooperatives. Every scene in this deck is drawn to illustrate.",
           "x": 80,
-          "y": 357,
+          "y": 469,
           "w": 600,
           "h": 128,
           "font_px": 31,
@@ -85,19 +91,19 @@
           "lines": [
             [
               80,
-              357,
+              469,
               566,
               42
             ],
             [
               80,
-              400,
+              511,
               597,
               42
             ],
             [
               80,
-              443,
+              554,
               577,
               42
             ]
@@ -178,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 81303,
+      "render_ms": 38345,
       "ok": true,
-      "load_ms": 636,
+      "load_ms": 474,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 102.1,
-          "variance": 2785.8
+          "mean": 126.5,
+          "variance": 3991.1
         }
       ],
       "breather": false,

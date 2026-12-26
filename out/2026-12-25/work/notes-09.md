@@ -82,3 +82,25 @@ Backup of the pre-rework slide: work/render-09/slide-09.r6.html.bak.
   the frames written, the GPU shared with eight other plate renders. The rig kept its six acts (threshold light now drives
   both spill layers' opacity, green spot, green wall glow, door at the wedge, notice, mesquite sway and leaves); rerun the
   strict command when the GPU is free.
+
+## Rebuild round 2 (r2-slide-09.json 7.8: door too narrow, wedge tiny, faceted pebbles, plain curb stop, canopy a plank)
+Concept 4 appended to the concepts file (THE DOOR AT THE STOOP: concept 1 walked in). Backup of the pre-rebuild slide:
+work/render-09/slide-09.r2-rework.html.bak. Four renders (report counter 11 to 14). Motion plate NOT run (showrunner's order).
+- Camera [-2.9, 1.45, 9.8] fov 40, threshold aimed to (540, 1080). Key unchanged az -64 el 9.
+- Eave lowered to WALL_H 3.2 (storefront top 2.55, canopy deck centre CY 2.67, tie rods to WALL_H - 0.12, wall pack moved to x -2.4)
+  so the sky band above the roof keeps the type: hook top 124 right aligned 2 lines, dek left 120 width 880 2 lines (follow 18).
+- Door rehung on the LEFT jamb, rotation.y = -OPEN, OPEN 1.4 (about 80 degrees out toward the lens; 1.22 read as a pane standing
+  in the opening). Closer shoe at DOOR.x0 + 0.45. Door strain act cut to 0.03 rad (it would cut into the wedge).
+- Wedge: yellow rubber shop wedge 0.27 x 0.08 x 0.12 with five moulded ribs, toe under the bottom rail, heel toward the lens,
+  tight violet contact shadow and a shadow line under the leaf foot. Reads at 432 px.
+- Green room doorway moved to x 1.0 to 2.0 (seen through the opening from this camera), both green side walls, light, spot moved;
+  spill fan repainted to lean toward the lens; spot 85, penumbra 1.0; stoop tint opacity 0.42 (own material, breathes in the film).
+- Lot: loose wheel stop and faceted cobbles removed; 16 rounded half sunk caliche stones (24x16 spheres, 5 tints), fine rock grit
+  260 at 6 to 18 mm; grass kept away from the lens. Pickup moved out of frame (x 6.8).
+- Stoop: warmed 0xe6cfae, broom finish decal, two tooled joints (shadowed and lit wall). Canopy: half round gutter with end caps,
+  galv hangers and a leader at the right end.
+- footWash a 0.56 height 210 (site line contrast warn 3.5 then 4.1, gone at r13).
+- Final r14: qa WARN 0 fails 1 warn (sky in frame verdict), value_register ok (grey mid 0.141, vivid 0.544, near black 0.000).
+- Door now spans about 30 percent of the frame height (was about 21). Self score 8.0.
+- Still weak: the leaf at 80 degrees reads slim and edge on; the stoop is a broad pale slab with flat cyan light shafts; canopy
+  front band still a large smooth red face.
