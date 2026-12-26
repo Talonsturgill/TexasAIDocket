@@ -46,7 +46,7 @@ Sources and confidence (checked December 2nd, 2026):
   * TELEGRAM FIRST (owner, December 6th, 2026: "Push it hard", Telegram gets breaking alerts
     first). Telegram's first daily slot, 6 AM, comes before every other platform's earliest slot
     (Instagram 6:15 AM), and each velocity part's Telegram slot comes before that part's earliest
-    slot anywhere (8 AM, 11:45 AM, 5 PM against 8:15 AM, noon and 5:15 PM). A channel lists posts in
+    slot anywhere (8 AM, 10:15 AM, 11:45 AM against 8:15 AM, 10:30 AM and 12:15 PM). A channel lists posts in
     time order, so Telegram posts only need TELEGRAM_SPACING_MINUTES apart. New record items and
     moved bills (`alert-` edition IDs) go at release inside ALERT_DAY, and an overnight alert waits
     for ALERT_DAWN, ahead of the day's first Telegram slot, so nobody is woken at midnight.
@@ -62,12 +62,16 @@ LOOKAHEAD_DAYS = 4
 TELEGRAM_SPACING_MINUTES = 3
 PLATFORM_SPACING_MINUTES = {'telegram': TELEGRAM_SPACING_MINUTES}
 
+# Upload-Post's YouTube project has one daily upload cap
+# shared by all its customers. It resets at midnight Pacific (2 AM Central) and by
+# late afternoon it is spent, so evening YouTube slots were refused on December 24th and 25th, 2026
+# (youtube_project_daily_upload_limit). Every YouTube slot therefore sits early in that day.
 # Slots are local Central times (hour, minute). 'weekend' falls back to 'daily'.
 # Every platform has four slots a day: the film, the deck and up to two agency-find stories.
 WINDOWS = {
     'instagram': {'daily': [(6, 15), (7, 30), (10, 15), (11, 30)], 'confidence': 'high'},
     'facebook': {'daily': [(7, 15), (8, 30), (14, 15), (15, 30)], 'confidence': 'high'},
-    'youtube': {'daily': [(6, 30), (7, 45), (9, 0), (16, 0)], 'confidence': 'moderate'},
+    'youtube': {'daily': [(6, 30), (7, 45), (9, 0), (11, 15)], 'confidence': 'moderate'},
     'tiktok': {'daily': [(8, 15), (9, 15), (17, 0), (18, 15)], 'confidence': 'high'},
     'linkedin': {'daily': [(7, 30), (11, 30), (15, 30), (16, 45)],
                  'weekend': [(9, 0), (11, 30), (18, 0), (20, 30)], 'confidence': 'moderate'},
@@ -282,7 +286,7 @@ VELOCITY_POSTS = 3
 VELOCITY_WINDOWS = {
     'instagram': {'daily': [(9, 0), (12, 30), (18, 45)], 'confidence': 'high'},
     'facebook': {'daily': [(9, 45), (12, 0), (18, 30)], 'confidence': 'high'},
-    'youtube': {'daily': [(8, 15), (12, 15), (17, 30)], 'confidence': 'moderate'},
+    'youtube': {'daily': [(8, 15), (10, 30), (12, 15)], 'confidence': 'moderate'},
     'tiktok': {'daily': [(10, 0), (15, 45), (19, 30)], 'confidence': 'high'},
     'linkedin': {'daily': [(8, 30), (12, 45), (17, 30)],
                  'weekend': [(10, 15), (13, 0), (19, 15)], 'confidence': 'moderate'},
@@ -291,7 +295,7 @@ VELOCITY_WINDOWS = {
     'bluesky': {'daily': [(8, 15), (13, 0), (20, 30)],
                 'weekend': [(11, 0), (14, 0), (18, 15)], 'confidence': 'moderate'},
     'pinterest': {'daily': [(10, 30), (13, 30), (20, 0)], 'confidence': 'moderate'},
-    'telegram': {'daily': [(8, 0), (11, 45), (17, 0)], 'confidence': 'low'},
+    'telegram': {'daily': [(8, 0), (10, 15), (11, 45)], 'confidence': 'low'},
     'discord': {'daily': [(8, 45), (13, 15), (19, 45)], 'confidence': 'low'},
 }
 # X is checked against the real cap, never a lower self-made budget (owner, December 5th, 2026:
