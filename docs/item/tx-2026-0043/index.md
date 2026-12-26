@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-07 · Archer County's denial for Dynamo Ventures holds on the earlier reading alone. Its one published account still refuses this project.
 - 2026-11-08 · Archer County's denial of the Dynamo Ventures abatement holds on the earlier reading, with the one published account still refusing this project.
 - 2026-11-14 · Archer County's denial of the Dynamo Ventures abatement can't be confirmed again, because the one published account still refuses this project.
+- 2026-12-25 · Archer County's denial of the tax abatement could not be reread because the cited station stays closed to this project.
 
 ## Evidence
 
