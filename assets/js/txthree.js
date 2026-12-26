@@ -1861,6 +1861,11 @@ export function init(THREE) {
       seconds,
       actors: R._txActors.map(a => a.name + ':' + a.kind),
       frame: async (t) => {
+        // The plate is 1080 px wide, so motion_plates.py asks for the GL frame at that size (2026-12-26).
+        // At the still's 2x backing the software renderer spends about 60 percent of a frame on pixels
+        // the plate throws away. The still, and any slide that never sets this, is untouched.
+        const pr = window.TX_PLATE_RATIO;
+        if (pr && R.renderer.getPixelRatio() !== pr) { R.renderer.setPixelRatio(pr); R.renderer.setSize(R.w, R.h, false); }
         TXT.pose(R, t);
         R.renderer.render(R.scene, R.camera);
         const cx = art.getContext('2d');

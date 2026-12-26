@@ -97,3 +97,9 @@ He had tried to lift the locks from inside a routine session and it refused, cor
 
 Not established: that a scheduled task set to Fable starts its session on Fable in the cloud runner. The docs say a startup model outranks the settings `model`. The run's own record of its model at wake is what proves it.
 
+## The scheduled task's model, and what the motion plates cost (2026-12-26)
+
+The owner asked why this automation was slow, burned tokens and was dropped to a lesser model "instead of running normally like all my others".
+
+- **The model.** All four nightly tasks were set to Opus 5.6 on December 25th. This repo's `availableModels` listed only Opus 5.5 and Fable 5.2, and Claude Code replaces a startup model that is not listed (code.claude.com/docs/en/model-config). Reproduced on 2.1.358 with these settings: asked for Opus 5.6, the session started on Opus 5.5. The Alaska repos have no list and started on 5.6. The list now carries 5.6. Not established: the owner saw Sonnet, and the reproduction landed on Opus 5.5, so the step from there to Sonnet was never observed here.
+- **The time.** Since December 17th each slide artist rendered a full motion plate every round, nine at once. A frame took 7 to 9 seconds alone on two cores with no GPU, so one slide is about 38 minutes and nine are nearly six hours. From wake to package took 124 to 248 minutes on the 10 decks of December 2nd to 15th, and 286 to 578 on the 4 from December 17th. Artists now run `--probe`, `wait_guard.py` refuses them the full render, deck plates take a lock, and GL is drawn at the plate's size.

@@ -44,6 +44,11 @@ LIMIT = 270  # seconds; under the five-minute helper cache with room for the mod
 # `velocity.py build` runs the reel and every check around it in one call, so it is always long.
 SLOW = re.compile(r"velocity\.py\s+(timeline|reel|build)\b(?!.*--help)")
 
+# A slide artist never renders a full motion plate (2026-12-26): about 38 minutes of the whole machine
+# for one slide, measured, and nine artists did it at once in every round. It probes, in about a minute.
+# Judged in the background too, because the machine is what it takes, not the artist's turn.
+PLATES = re.compile(r"python[0-9.]*\s+(?:\S*/)?motion_plates\.py\b(?![^;&|\n]*--(?:probe|help))")
+
 UNIT = {"": 1, "s": 1, "m": 60, "h": 3600}
 SLEEP = re.compile(r"\bsleep\s+(\d+(?:\.\d+)?)([smh]?)\b")
 FOR_SEQ = re.compile(
@@ -109,9 +114,14 @@ def verdict(payload: dict) -> str | None:
     if not (payload.get("agent_id") or payload.get("agent_type")):
         return None  # the main session's cache lives an hour
     ti = payload.get("tool_input") or {}
+    cmd = str(ti.get("command") or "")
+    if payload.get("agent_type") == "carousel-slide-artist" and PLATES.search(cmd):
+        return ("PLATE GUARD: a slide artist never renders the full motion plate, it takes the whole machine "
+                "for many minutes and starves the other artists' renders. Run the same command with "
+                "`--probe` in place of `--strict`: three frames, about a minute, and it says whether the rig "
+                "moves. The run renders and measures every plate once, in Phase 19b.")
     if ti.get("run_in_background") is True:
         return None
-    cmd = str(ti.get("command") or "")
     idle = idle_seconds(cmd)
     if idle > LIMIT:
         shown = "an open-ended loop" if idle == float("inf") else f"about {int(idle)} seconds"
@@ -152,6 +162,19 @@ def self_test() -> int:
             p["agent_id"] = "a1"
             p["agent_type"] = "velocity-post"
         return verdict(p)
+
+    def artist(cmd, kind="carousel-slide-artist", **ti):
+        return verdict({"tool_name": "Bash", "agent_id": "a1", "agent_type": kind,
+                        "tool_input": dict(command=cmd, **ti)})
+
+    plate = "python3 scripts/carousel/motion_plates.py s/slide-03.html --out-dir r/plate"
+    ok("a slide artist's strict plate is denied", artist(plate + " --strict") is not None)
+    ok("...in the background too", artist(plate, run_in_background=True) is not None)
+    ok("a slide artist's probe passes", artist(plate + " --probe") is None)
+    ok("a slide artist reading the script passes", artist("grep -n probe scripts/carousel/motion_plates.py") is None)
+    ok("a velocity agent's plates pass", artist(plate, "velocity-post") is None)
+    ok("the main session's plates pass",
+       verdict({"tool_name": "Bash", "tool_input": {"command": plate + " --strict"}}) is None)
 
     # The December 17th waits, as the run wrote them.
     ok("sleep 540 in a helper is denied", b("sleep 540; cat out/velocity/x/src/reel.ex") is not None)

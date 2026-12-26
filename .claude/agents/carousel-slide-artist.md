@@ -104,12 +104,14 @@ of its own story with `TXT.act(R, obj, kind, o)` before the snapshot:
   defines `window.txMotion`, and the motion plate renders every frame through your `develop`.
 - t = 0 is the rest pose, so the still you scored is the Reel's first frame.
 
-`python3 scripts/carousel/motion_plates.py <slides dir>/slide-NN.html --out-dir <render dir>/plate --strict`
-renders your plate and measures it. Run it once after your last still render; if it says the slide
-does not act, rig more parts that turn, flex, flicker or change state and run it again.
+`python3 scripts/carousel/motion_plates.py <slides dir>/slide-NN.html --out-dir <render dir>/plate --probe`
+draws three moments of your slide, in about a minute, and says whether the rig moves. Run it once after
+your last still render; if it says nothing changes, fix the rig and run it again. Never render the full
+plate (`--strict`, or no flag): one takes the whole machine for many minutes, a hook refuses it, and the
+run renders and measures every plate itself in Phase 19b.
 
 When your brief says `rig only`, the slides are released: add or strengthen their rig, keep every
-word, figure and the t = 0 picture as they are, and run the strict command on each until it passes.
+word, figure and the t = 0 picture as they are, and run the probe on each until it passes. The run then renders them strict.
 
 ## THE PANEL'S STANDING CHARGES, met in the first draft (2026-12-17)
 
