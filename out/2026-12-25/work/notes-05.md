@@ -38,3 +38,43 @@ webcam swing (nod), tally blink, oximeter bar blink, gauge needle swing, screen 
 The screen is a flat app layout under the pills; a critic may call it a UI card (it is a monitor, but the rows read as
 cards). The cuff and oximeter are small at 432 px. Desk front edge leaves a dark band at the very bottom (under the footer).
 Gates on render 5: qa WARN fails=0 warns=1 (ROOM IN FRAME console verdict), value_register ok.
+
+# REWORK, round 2 (2026-12-26), fixing r1-slide-05.json (5.8) and flow.json craft.weakest_frames slide 5
+Round 1 file backed up at out/2026-12-25/tmp-slide-05-r1.html.
+
+## New composition (concept 1 kept, the visit put in it)
+Over the resident's right shoulder: CH.PATIENT (sit_read, hands rest on the desk, headPitch 0.1, clay shirt 0xc0563a) sits
+three quarters away, key on the camera side. Navy cuff on the right upper arm, its place MEASURED from the person's own
+mesh (bands at eye-0.25 and eye-0.33 in the person frame, outermost 7.5 cm of the right side, centroid axis, 60th pct
+radius, throws if radius is outside 0.025 to 0.1). Hose from the cuff port to a ribbed lathe bulb (grip ribs, chrome valve,
+thumbscrew, tail) and to the gauge. Monitor screen = a WebGLRenderTarget (320x180, soft at video resolution) of a second
+scene: CH.CLINICIAN (hat none, white top, turned 0.62, head down 0.3) before a clinic wall with shelf and window. Self view
+tile removed (read as UI). Back wall rebuilt round a window opening (x 0.42 to 1.25, y 0.88 to 1.98), galv frame, mullion,
+sill, faint glass; outside a caliche lot plane (seeded speckle), plains sky plane, kit pickup in CH.BLUE, mesquite, pole.
+Window occluder now two tall slats only (vertical edges), because a horizontal pane edge struck the headline (qa FAIL).
+Pills are DOM, solid #4FC79A, wrapped two per row under the dek on the wall; code throws if they reach the screen top.
+Camera [0.25,1.62,1.2], fov 44, screen centre at css (575,885). Key chassis az -50 el 36.
+Acts: tally blink, cuff inflate fn, gauge needle swing, bulb squeeze fn, oximeter bar blink, glare drift.
+
+## Renders (round 2)
+r2-1 qa refused (Math.random in lot texture; pane shadow edge struck the headline); resident out of frame (arm bands were
+     at forearm height: eye is 1.23, shoulder cap about 1.08, elbow about 0.82, measured by a debug throw).
+r2-2 window and pickup read; resident still cropped out; clinician wore the worker hard hat.
+r2-3 resident in frame, clinician softened; cuff too big and on a straight arm.
+r2-4 resident seated closer (hands 0.46 to 0.5 ahead), cuff snug on the upper arm. qa WARN fails 0 warns 1 (ROOM IN
+     FRAME verdict), value_register ok (near black 0.109, vivid 0.243).
+
+## Still weak
+The resident's kit hair is stringy and the shirt shows dark seam slashes on the back; the clinician's face on the screen
+is small but still a kit face. Motion plate: two attempts timed out at page load under load average 14 (default 45 s);
+rerun with --timeout-ms 400000.
+r2-5 plate measure FAILED at 0% acting: every rigged part was tiny or sat in sound_motion_check's MASKED_ROWS (0.58 to
+     0.76 and 0.13 to 0.21 of height, the screen's whole band). A spinning invisible fan occluder cast nothing visible
+     (the desk was already in the window occluder's shadow), removed.
+r2-6 a modelled desk fan on the desk's front right (lathe cream base, chrome stem and guard rings with 16 spokes, three
+     extruded pitched blue blades, spinner) turned toward the resident: blades spin 7 rad/s, head oscillates (swing 0.3,
+     6 s), cuff inflate now 10 % at 1.6 s, needle amp 0.9. qa WARN fails 0 warns 1, value_register ok (near black 0.119,
+     vivid 0.246). Self score 7.0. Weakest: the resident's stringy kit hair and seam slashes on the shirt back; the fan is
+     large and hides the succulent and mug. Next: smaller fan (scale 0.8) further right, a cap or shorter hair style.
+Motion plate for r2-6 NOT measured: stopped on the coordinator's finalize order. Needs --timeout-ms 600000 under load
+(one plate took about 40 minutes at load 10 to 14). The fan sits below the masked band so it should now act.

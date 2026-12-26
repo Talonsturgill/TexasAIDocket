@@ -44,9 +44,9 @@
         },
         {
           "text": "About $1.4 billion over five years",
-          "x": 72,
-          "y": 866,
-          "w": 930,
+          "x": 80,
+          "y": 162,
+          "w": 920,
           "h": 179,
           "font_px": 91.5,
           "weight": "700",
@@ -56,14 +56,14 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              854,
+              80,
+              150,
               843,
               112
             ],
             [
-              72,
-              944,
+              80,
+              240,
               350,
               112
             ]
@@ -72,9 +72,9 @@
         },
         {
           "text": "Texas expects it from the federal Rural Health Transformation Program. Each line on the tape is its own HHSC figure.",
-          "x": 74,
-          "y": 1067,
-          "w": 900,
+          "x": 82,
+          "y": 361,
+          "w": 870,
           "h": 80,
           "font_px": 29,
           "weight": "600",
@@ -84,14 +84,14 @@
           "overlap_ok": false,
           "lines": [
             [
-              74,
-              1067,
+              82,
+              361,
               844,
               40
             ],
             [
-              74,
-              1107,
+              82,
+              401,
               736,
               40
             ]
@@ -100,8 +100,8 @@
         },
         {
           "text": "$1.4 billion expected over five years",
-          "x": 82,
-          "y": 429,
+          "x": 413,
+          "y": 1088,
           "w": 583,
           "h": 42,
           "font_px": 24,
@@ -112,8 +112,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              98,
-              433,
+              429,
+              1092,
               551,
               31
             ]
@@ -122,10 +122,10 @@
         },
         {
           "text": "$563,295,386.36 awarded for the first two years",
-          "x": 82,
-          "y": 546,
-          "w": 731,
-          "h": 42,
+          "x": 478,
+          "y": 900,
+          "w": 522,
+          "h": 75,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
@@ -134,9 +134,15 @@
           "overlap_ok": false,
           "lines": [
             [
-              98,
-              550,
-              699,
+              494,
+              906,
+              461,
+              31
+            ],
+            [
+              494,
+              937,
+              223,
               31
             ]
           ],
@@ -144,8 +150,8 @@
         },
         {
           "text": "$37.5 million offered to rural networks",
-          "x": 135,
-          "y": 702,
+          "x": 132,
+          "y": 804,
           "w": 612,
           "h": 42,
           "font_px": 24,
@@ -156,8 +162,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              151,
-              706,
+              148,
+              808,
               580,
               31
             ]
@@ -166,8 +172,8 @@
         },
         {
           "text": "100% federally funded",
-          "x": 74,
-          "y": 196,
+          "x": 82,
+          "y": 467,
           "w": 344,
           "h": 42,
           "font_px": 24,
@@ -178,8 +184,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              90,
-              200,
+              98,
+              471,
               312,
               31
             ]
@@ -260,9 +266,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 48297,
+      "render_ms": 37419,
       "ok": true,
-      "load_ms": 753,
+      "load_ms": 612,
       "canvases": [
         {
           "x": 0,
@@ -274,8 +280,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 123.3,
-          "variance": 1813.3
+          "mean": 122.7,
+          "variance": 1699.1
         }
       ],
       "breather": false,

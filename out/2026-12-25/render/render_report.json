@@ -74,7 +74,7 @@
           "text": "HHSC is offering federal grants to rural health networks and cooperatives. Every scene in this deck is drawn to illustrate.",
           "x": 80,
           "y": 357,
-          "w": 780,
+          "w": 600,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -86,19 +86,19 @@
             [
               80,
               357,
-              667,
+              566,
               42
             ],
             [
               80,
               400,
-              765,
+              597,
               42
             ],
             [
               80,
               443,
-              307,
+              577,
               42
             ]
           ],
@@ -178,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 61455,
+      "render_ms": 20388,
       "ok": true,
-      "load_ms": 556,
+      "load_ms": 148,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 79,
-          "variance": 1461.5
+          "mean": 102.1,
+          "variance": 2785.8
         }
       ],
       "breather": false,
@@ -246,9 +246,9 @@
         },
         {
           "text": "About $1.4 billion over five years",
-          "x": 72,
-          "y": 866,
-          "w": 930,
+          "x": 80,
+          "y": 162,
+          "w": 920,
           "h": 179,
           "font_px": 91.5,
           "weight": "700",
@@ -258,14 +258,14 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              854,
+              80,
+              150,
               843,
               112
             ],
             [
-              72,
-              944,
+              80,
+              240,
               350,
               112
             ]
@@ -274,9 +274,9 @@
         },
         {
           "text": "Texas expects it from the federal Rural Health Transformation Program. Each line on the tape is its own HHSC figure.",
-          "x": 74,
-          "y": 1067,
-          "w": 900,
+          "x": 82,
+          "y": 361,
+          "w": 870,
           "h": 80,
           "font_px": 29,
           "weight": "600",
@@ -286,14 +286,14 @@
           "overlap_ok": false,
           "lines": [
             [
-              74,
-              1067,
+              82,
+              361,
               844,
               40
             ],
             [
-              74,
-              1107,
+              82,
+              401,
               736,
               40
             ]
@@ -302,8 +302,8 @@
         },
         {
           "text": "$1.4 billion expected over five years",
-          "x": 82,
-          "y": 429,
+          "x": 413,
+          "y": 1088,
           "w": 583,
           "h": 42,
           "font_px": 24,
@@ -314,8 +314,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              98,
-              433,
+              429,
+              1092,
               551,
               31
             ]
@@ -324,10 +324,10 @@
         },
         {
           "text": "$563,295,386.36 awarded for the first two years",
-          "x": 82,
-          "y": 546,
-          "w": 731,
-          "h": 42,
+          "x": 478,
+          "y": 900,
+          "w": 522,
+          "h": 75,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
@@ -336,9 +336,15 @@
           "overlap_ok": false,
           "lines": [
             [
-              98,
-              550,
-              699,
+              494,
+              906,
+              461,
+              31
+            ],
+            [
+              494,
+              937,
+              223,
               31
             ]
           ],
@@ -346,8 +352,8 @@
         },
         {
           "text": "$37.5 million offered to rural networks",
-          "x": 135,
-          "y": 702,
+          "x": 132,
+          "y": 804,
           "w": 612,
           "h": 42,
           "font_px": 24,
@@ -358,8 +364,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              151,
-              706,
+              148,
+              808,
               580,
               31
             ]
@@ -368,8 +374,8 @@
         },
         {
           "text": "100% federally funded",
-          "x": 74,
-          "y": 196,
+          "x": 82,
+          "y": 467,
           "w": 344,
           "h": 42,
           "font_px": 24,
@@ -380,8 +386,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              90,
-              200,
+              98,
+              471,
               312,
               31
             ]
@@ -462,9 +468,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 38335,
+      "render_ms": 13474,
       "ok": true,
-      "load_ms": 466,
+      "load_ms": 122,
       "canvases": [
         {
           "x": 0,
@@ -476,8 +482,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 123.3,
-          "variance": 1813.3
+          "mean": 122.7,
+          "variance": 1699.1
         }
       ],
       "breather": false,
@@ -748,9 +754,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 38630,
+      "render_ms": 20908,
       "ok": true,
-      "load_ms": 509,
+      "load_ms": 121,
       "canvases": [
         {
           "x": 0,
@@ -762,8 +768,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 99.1,
-          "variance": 2817.5
+          "mean": 105.4,
+          "variance": 3335.9
         }
       ],
       "breather": false,
@@ -884,33 +890,33 @@
         },
         {
           "text": "Community telehealth access point",
-          "x": 566,
-          "y": 478,
-          "w": 310,
-          "h": 102,
+          "x": 747,
+          "y": 713,
+          "w": 226,
+          "h": 103,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(11, 42, 34)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              652,
-              484,
-              138,
+              795,
+              720,
+              130,
               31
             ],
             [
-              590,
-              512,
-              261,
+              788,
+              748,
+              144,
               31
             ],
             [
-              683,
-              541,
-              77,
+              774,
+              777,
+              173,
               31
             ]
           ],
@@ -990,9 +996,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 108867,
+      "render_ms": 32850,
       "ok": true,
-      "load_ms": 437,
+      "load_ms": 116,
       "canvases": [
         {
           "x": 0,
@@ -1004,8 +1010,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 140.6,
-          "variance": 2082.2
+          "mean": 114.2,
+          "variance": 2230.4
         }
       ],
       "breather": false,
@@ -1059,10 +1065,10 @@
         {
           "text": "Telehealth for prevention and chronic care",
           "x": 72,
-          "y": 168,
-          "w": 360,
-          "h": 237,
-          "font_px": 60.5,
+          "y": 150,
+          "w": 640,
+          "h": 245,
+          "font_px": 83.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -1071,27 +1077,21 @@
           "lines": [
             [
               72,
-              160,
-              347,
-              74
+              139,
+              479,
+              103
             ],
             [
               72,
-              219,
-              271,
-              74
+              221,
+              516,
+              103
             ],
             [
               72,
-              279,
-              293,
-              74
-            ],
-            [
-              72,
-              338,
-              108,
-              74
+              303,
+              425,
+              103
             ]
           ],
           "anc": []
@@ -1099,10 +1099,10 @@
         {
           "text": "Early focus areas include maternal health, behavioral health and preventive screening.",
           "x": 74,
-          "y": 433,
-          "w": 340,
-          "h": 149,
-          "font_px": 27,
+          "y": 419,
+          "w": 600,
+          "h": 120,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(226, 246, 255)",
@@ -1111,115 +1111,109 @@
           "lines": [
             [
               74,
-              433,
-              318,
-              37
+              419,
+              575,
+              40
             ],
             [
               74,
-              470,
-              212,
-              37
+              460,
+              450,
+              40
             ],
             [
               74,
-              508,
-              277,
-              37
-            ],
-            [
-              74,
-              545,
-              279,
-              37
+              500,
+              146,
+              40
             ]
           ],
           "anc": []
         },
         {
           "text": "Behavioral health",
-          "x": 438,
-          "y": 531,
-          "w": 231,
-          "h": 42,
-          "font_px": 24,
+          "x": 74,
+          "y": 566,
+          "w": 262,
+          "h": 47,
+          "font_px": 27,
           "weight": "700",
           "family": "Manrope",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(12, 42, 32)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              453,
-              534,
-              201,
-              33
+              92,
+              570,
+              226,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Maternal health",
-          "x": 440,
-          "y": 601,
-          "w": 212,
-          "h": 42,
-          "font_px": 24,
+          "x": 350,
+          "y": 566,
+          "w": 241,
+          "h": 47,
+          "font_px": 27,
           "weight": "700",
           "family": "Manrope",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(12, 42, 32)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              455,
-              604,
-              182,
-              33
+              368,
+              570,
+              205,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Radiology",
-          "x": 441,
-          "y": 671,
-          "w": 145,
-          "h": 42,
-          "font_px": 24,
+          "x": 74,
+          "y": 627,
+          "w": 165,
+          "h": 47,
+          "font_px": 27,
           "weight": "700",
           "family": "Manrope",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(12, 42, 32)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              456,
-              674,
-              115,
-              33
+              92,
+              631,
+              129,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Chronic disease management",
-          "x": 442,
-          "y": 739,
-          "w": 373,
-          "h": 42,
-          "font_px": 24,
+          "x": 253,
+          "y": 627,
+          "w": 422,
+          "h": 47,
+          "font_px": 27,
           "weight": "700",
           "family": "Manrope",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(12, 42, 32)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              457,
-              742,
-              343,
-              33
+              271,
+              631,
+              386,
+              37
             ]
           ],
           "anc": []
@@ -1298,9 +1292,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 34027,
+      "render_ms": 17815,
       "ok": true,
-      "load_ms": 30488,
+      "load_ms": 16275,
       "canvases": [
         {
           "x": 0,
@@ -1312,8 +1306,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 75.1,
-          "variance": 1683.1
+          "mean": 87.2,
+          "variance": 2633
         }
       ],
       "breather": false,
@@ -1367,7 +1361,7 @@
         {
           "text": "At least 60% rural members",
           "x": 90,
-          "y": 160,
+          "y": 150,
           "w": 900,
           "h": 219,
           "font_px": 111.5,
@@ -1379,13 +1373,13 @@
           "lines": [
             [
               131,
-              146,
+              136,
               818,
               137
             ],
             [
               322,
-              255,
+              245,
               436,
               137
             ]
@@ -1395,7 +1389,7 @@
         {
           "text": "Clinically integrated networks, accountable care organizations and similar cooperatives qualify. HHSC will fund two or more through a competitive request for applications.",
           "x": 120,
-          "y": 405,
+          "y": 395,
           "w": 840,
           "h": 171,
           "font_px": 31,
@@ -1407,25 +1401,25 @@
           "lines": [
             [
               184,
-              405,
+              395,
               713,
               42
             ],
             [
               125,
-              447,
+              437,
               830,
               42
             ],
             [
               163,
-              490,
+              480,
               754,
               42
             ],
             [
               444,
-              533,
+              523,
               192,
               42
             ]
@@ -1434,11 +1428,11 @@
         },
         {
           "text": "Rural member",
-          "x": 144,
-          "y": 1106,
-          "w": 305,
-          "h": 58,
-          "font_px": 34,
+          "x": 167,
+          "y": 953,
+          "w": 240,
+          "h": 47,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -1446,21 +1440,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              166,
-              1111,
-              261,
-              45
+              187,
+              959,
+              200,
+              35
             ]
           ],
           "anc": []
         },
         {
           "text": "Other member",
-          "x": 615,
+          "x": 614,
           "y": 1106,
-          "w": 305,
-          "h": 58,
-          "font_px": 34,
+          "w": 240,
+          "h": 47,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -1468,10 +1462,10 @@
           "overlap_ok": false,
           "lines": [
             [
-              637,
-              1111,
-              261,
-              45
+              634,
+              1112,
+              200,
+              35
             ]
           ],
           "anc": []
@@ -1550,9 +1544,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 55555,
+      "render_ms": 20565,
       "ok": true,
-      "load_ms": 522,
+      "load_ms": 114,
       "canvases": [
         {
           "x": 0,
@@ -1564,8 +1558,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 114.5,
-          "variance": 1320.8
+          "mean": 97.9,
+          "variance": 1873.4
         }
       ],
       "breather": false,
@@ -1618,11 +1612,11 @@
         },
         {
           "text": "Every funded site will measure outcomes",
-          "x": 90,
+          "x": 72,
           "y": 150,
-          "w": 900,
-          "h": 189,
-          "font_px": 96.5,
+          "w": 800,
+          "h": 281,
+          "font_px": 95.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -1630,25 +1624,31 @@
           "overlap_ok": false,
           "lines": [
             [
-              121,
-              137,
-              839,
-              119
+              72,
+              138,
+              671,
+              117
             ],
             [
-              167,
+              72,
               232,
-              746,
-              119
+              501,
+              117
+            ],
+            [
+              72,
+              325,
+              382,
+              117
             ]
           ],
           "anc": []
         },
         {
           "text": "Software and hardware must fully comply with CMS Health Tech Ecosystem criteria. CMS Early Adopters get priority.",
-          "x": 150,
-          "y": 361,
-          "w": 780,
+          "x": 72,
+          "y": 455,
+          "w": 660,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -1658,21 +1658,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              163,
-              361,
-              754,
-              42
-            ],
-            [
-              160,
-              404,
-              761,
-              42
-            ],
-            [
+              72,
               455,
-              447,
-              171,
+              607,
+              42
+            ],
+            [
+              72,
+              498,
+              611,
+              42
+            ],
+            [
+              72,
+              540,
+              467,
               42
             ]
           ],
@@ -1680,110 +1680,110 @@
         },
         {
           "text": "Clinical quality",
-          "x": 175,
-          "y": 699,
-          "w": 251,
-          "h": 41,
-          "font_px": 24,
+          "x": 321,
+          "y": 685,
+          "w": 258,
+          "h": 62,
+          "font_px": 30,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(35, 42, 94)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              175,
-              697,
-              251,
-              43
+              320,
+              684,
+              260,
+              64
             ]
           ],
           "anc": []
         },
         {
           "text": "Patient experience",
-          "x": 143,
-          "y": 772,
-          "w": 282,
-          "h": 43,
-          "font_px": 24,
+          "x": 256,
+          "y": 752,
+          "w": 262,
+          "h": 64,
+          "font_px": 30,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(35, 42, 94)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              143,
-              770,
-              282,
-              45
+              255,
+              751,
+              264,
+              65
             ]
           ],
           "anc": []
         },
         {
           "text": "Cost reduction",
-          "x": 156,
-          "y": 850,
-          "w": 220,
-          "h": 40,
-          "font_px": 24,
+          "x": 185,
+          "y": 819,
+          "w": 271,
+          "h": 70,
+          "font_px": 30,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(35, 42, 94)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              156,
-              848,
-              220,
-              42
+              184,
+              818,
+              273,
+              72
             ]
           ],
           "anc": []
         },
         {
           "text": "Compliant software only",
-          "x": 346,
-          "y": 939,
-          "w": 360,
-          "h": 48,
-          "font_px": 24,
+          "x": 275,
+          "y": 1070,
+          "w": 368,
+          "h": 23,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(31, 42, 88)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              346,
-              937,
-              360,
-              50
+              275,
+              1069,
+              368,
+              26
             ]
           ],
           "anc": []
         },
         {
           "text": "A plan for rural provider independence",
-          "x": 219,
-          "y": 1001,
-          "w": 594,
-          "h": 61,
-          "font_px": 24,
+          "x": 170,
+          "y": 1111,
+          "w": 574,
+          "h": 23,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(31, 42, 88)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              219,
-              999,
-              594,
-              63
+              170,
+              1110,
+              574,
+              26
             ]
           ],
           "anc": []
@@ -1862,9 +1862,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 60229,
+      "render_ms": 9719,
       "ok": true,
-      "load_ms": 485,
+      "load_ms": 123,
       "canvases": [
         {
           "x": 0,
@@ -1876,8 +1876,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133.3,
-          "variance": 2260.8
+          "mean": 134.8,
+          "variance": 1497.8
         }
       ],
       "breather": false,
@@ -2004,11 +2004,11 @@
         },
         {
           "text": "Rural hospital",
-          "x": 93,
-          "y": 602,
-          "w": 295,
-          "h": 51,
-          "font_px": 28,
+          "x": 84,
+          "y": 393,
+          "w": 259,
+          "h": 46,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -2016,21 +2016,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              115,
-              608,
-              251,
-              37
+              106,
+              399,
+              215,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "Rural health clinic",
-          "x": 145,
-          "y": 707,
-          "w": 384,
-          "h": 51,
-          "font_px": 28,
+          "x": 84,
+          "y": 664,
+          "w": 336,
+          "h": 46,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -2038,21 +2038,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              167,
-              713,
-              340,
-              37
+              106,
+              670,
+              292,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "EMS provider",
-          "x": 636,
-          "y": 679,
-          "w": 259,
-          "h": 51,
-          "font_px": 28,
+          "x": 299,
+          "y": 730,
+          "w": 228,
+          "h": 46,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -2060,10 +2060,10 @@
           "overlap_ok": false,
           "lines": [
             [
-              658,
-              685,
-              215,
-              37
+              321,
+              736,
+              184,
+              31
             ]
           ],
           "anc": []
@@ -2142,9 +2142,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 74115,
+      "render_ms": 22906,
       "ok": true,
-      "load_ms": 647,
+      "load_ms": 129,
       "canvases": [
         {
           "x": 0,
@@ -2156,8 +2156,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 126.3,
-          "variance": 3446.4
+          "mean": 123.5,
+          "variance": 3446.6
         }
       ],
       "breather": false,
@@ -2344,9 +2344,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 56939,
+      "render_ms": 17110,
       "ok": true,
-      "load_ms": 260,
+      "load_ms": 108,
       "canvases": [
         {
           "x": 0,
@@ -2358,8 +2358,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 129.5,
-          "variance": 1794.6
+          "mean": 123,
+          "variance": 2176.2
         }
       ],
       "breather": false,

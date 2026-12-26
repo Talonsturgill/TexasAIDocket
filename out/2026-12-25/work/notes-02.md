@@ -34,3 +34,35 @@ stronger tape cast (lower key el) so the cupping and curl shadows read; give the
 a visible platen and a molded seam; consider making the label pills smaller or plain halo text so the tape is the hero.
 
 Still weak: the tapes at 432 px can read as bars of a chart with label pills; machine is a bit plain/toy.
+
+## Rework r1 (2026-12-26), fixing r1-slide-02.json and flow.json craft.weakest_frames slide 2
+Findings: read as a horizontal bar chart from straight above; white box machine; untextured orange plane; label pills
+stacked over strips like legends; corrugated blue lower 40 percent with nothing in it; 4.4 worst-point contrast on kicker.
+Rebuild in the same file:
+- Camera: ortho, yaw 0 (lengths stay true on x), pitch 45 -> 35, SPAN 1.70 -> 1.30, metal edge at screen y 1172. L5 1.10 m
+  (84.6% of width), common torn head at x 82.
+- Composition flipped: headline, dek and the 100% pill high on the deep cerulean block wall (#2462ab); counter fills the
+  middle; the blue front is only a short footer band now (reeds removed).
+- Tapes: order back to front offer, two, five. 38-step sawtooth torn head (one tooth root on the head exactly), cupped,
+  buckled humps lifting off the laminate (5 year three humps up to 22 mm, 2 year one), free end in a tightening spiral
+  roll whose max x is solved to equal L exactly, printed entries as glyphless digit blocks; green offer stub lifts at tail.
+- Counter: wood grain print laminate in red clay, wear, scratches, a few chips to the core, brushed aluminium T edge with
+  four dents, galvanized cove strip at the wall.
+- Machine: crank adding machine, cream sloped body over a blue moulded lower shell (seam), keys on stems, register window
+  with blank wheel bands (no LCD, no lamp), paper bail with rollers, chrome crank with red knob.
+- Labels at each tape's torn end: five right aligned under its end, two in a two line pill right of its end, offer right of
+  the stub; fed pill under the dek. All inside 80 px (checked, throws).
+- Seats: kick/count 0.6, hook+dek 0.42. qa now WARN 0 fails, 1 warn (ROOM IN FRAME verdict only), no contrast warn.
+- Motion: crank swing, roll spin, stub swing, total key fn.
+Renders: r7 big rebuild (qa warns: 80 px margin on hook and two label, dek 4.3), r8 margins/seat/edge dots fixed (clean),
+r9 key and body tone down, edge cooler. value_register ok (grey mid 0.045, vivid 0.73, near black 0).
+Self score 8.0. Still weak: counter lit evenly (no window light variation); keys still bright and a bit toy at 432 px;
+spare rolls read plain; the offer stub is honest but tiny.
+r10: motion_plates --strict (3 s) refused: 28% of frames act (crank, roll, stub, key too small on screen). The first
+strict run at full 9.5 s was killed by the 30 min background cap (machine shared by nine artists; ~19 min per 3 s plate).
+Fix: the tapes themselves act via TXT.act fn and geo.userData.flex(dc, hs, ls): each buckle breathes and creeps along its
+strip (five 2.4 s, two 1.9 s), the green stub's tail flaps (1.3 s), crank amp 0.5. t = 0 is exactly the still (r10 look
+render unchanged, qa clean, value_register ok).
+r10 plate: motion_plates --strict --seconds 3 PASS, acting_share 0.793, acting_shot_share 1.0 (plate in
+work/render-02/plate/, 3 s, not the full 9.5 s, because a full plate outlasts the 30 min cap on the shared machine).
+Final: 4 look renders this round (r7 to r10), qa WARN 0 fails 1 warn (ROOM IN FRAME verdict), value_register ok. Self 8.0.

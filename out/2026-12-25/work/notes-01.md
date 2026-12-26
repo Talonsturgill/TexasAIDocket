@@ -51,3 +51,26 @@ Checks: FIG must be empty; table + two people span at least 1/3 of frame height 
   are about 60 px tall, softened by the 2 px lens blur. Seed or role change could vary them.
 - Upper blue wall has the surface pass's paint mottle; plain enough for the type. Ceiling strip at the very top.
 - Counter is a computed depth (0.45 to 1.0 m) from the recorder spot; changing CAM changes it.
+
+## Rework round 1 (repair artist, 2026-12-26), on r1-slide-01.json (6.0) and flow.json weakest frame 1
+Findings: kit people read as mannequins at face scale; recorder small at 432 px; flat saturated blue wall.
+Change: same concept, recut so the recorder is the one subject and the people drop under a fifth of the frame.
+- Room deepened to RD 7.0 (RH 3.1), camera at counter height [1.05, 1.07, 3.45], fov 72, people aimed to screen
+  (430, 735); recorder unprojected to (790, 1085), about 0.25 m from the lens, so it owns the lower right.
+- New check: patient and clinician rect heights each throw over 0.20 of H (measured just under after the recut);
+  the brief's table+people >= 1/3 check is relaxed to >= 0.15 because the critic's fix (people under a fifth) and
+  the standing charge 2 override it. Patient headPitch 0.42, room softened with 3 px blur, sharp mask 300..950.
+- Sun window on the right shortened to the counter run (z 0.7..3.42, sill 0.99 so the sun reaches the whole
+  counter); key az 100 el 27. Upper cabinets (cream laminate, chrome pulls, mesquite crown) and the base run on
+  the solid right wall so it reads exam room, not corridor glass.
+- Wall broken up: cream beadboard wainscot (grooved bump), lighter blue ceiling, a framed mesa landscape over the
+  table (no text), glove box and dispenser, two warm clay bounce point lights.
+- Recorder: ring torus fattened to 3.4 mm tube, glow 1.4 (2.6 and 5 went white); TXT.contact on the recorder
+  removed because it laid a dark pool sized from the cable's reach; replaced with an own soft AO disc 0.11 m.
+- Dek width 600 (4 to 3 lines unchanged in copy) and hook/dek seat a 0.5: clears the 3.9 worst-point contrast
+  warn the narrower window/cabinet produced. Copy verbatim.
+Renders this round: 7 (2 failed on the people check). Final: qa WARN 0 fail 1 warn (sky verdict only),
+value_register ok (grey 0.098, vivid 0.373, near black 0.006).
+Still weak: the kit people are still stiff at small size; upper cabinets plain; counter grain soft in the
+near sun; the site line seat reads as a darker smudge on the bright counter.
+- Motion plate strict run stopped on the coordinator's finalize order before it finished (slow under nine concurrent plates); acts unchanged from the first build (ring breathe fn, ring light blink, two mesquite swings, cloud fn on the key).

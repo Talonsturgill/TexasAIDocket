@@ -4,19 +4,17 @@
       "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 4.4 on 'Recipients must set up a way for provide' (box mean 5.8) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.3 on 'The neighbours' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3025,
-        0.4748,
-        0.7574
+        0.3319,
+        0.5777,
+        0.7629
       ],
-      "band_ratio": 1.4488
+      "band_ratio": 1.3458
     }
   ],
   "fails": 0,
-  "warns": 3,
+  "warns": 1,
   "verdict": "WARN"
 }

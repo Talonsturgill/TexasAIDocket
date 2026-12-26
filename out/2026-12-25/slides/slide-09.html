@@ -31,12 +31,12 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 const FOV = 36;
-const CAM = [-1.6, 1.45, 17];           /* across the lot, a little left of the door, at eye level */
-const KEY = { az: -66, el: 15 };         /* the late sun low from the left: gold on the facade, a shadow down every rib */
+const CAM = [-2.2, 1.35, 15.4];           /* across the lot, a little left of the door, at eye level */
+const KEY = { az: -64, el: 9 };         /* the late sun low from the left: gold on the facade, a shadow down every rib */
 const XMIN = -16, XMAX = 7, WALL_H = 4.2, DEPTH = 12, WTOT = XMAX - XMIN;
 const OP = { x0: -1.3, x1: 1.3, y0: 0.15, y1: 2.95 };     /* the storefront opening */
 const DOOR = { x0: -0.5, x1: 0.5, y0: 0.17, h: 2.06 };    /* the leaf in its 1.0 x 2.1 m opening */
-const OPEN = 1.22;                                         /* the leaf swung out about 70 degrees, held by the wedge */
+const OPEN = 2.0;                                          /* the leaf hung on the right jamb, swung out past square (about 115 degrees) so its push bar face turns to the lot, held by the wedge */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -48,9 +48,9 @@ window.renderReady = (async () => {
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 2000 });
   const LOOK = CH.aim(THREE, R, TXT, CAM, [-0.1, 1.15, 0.3], 430, 960, FOV);
   TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
-  TXT.sky(R, Object.assign({}, TXT.worlds.v2win, { zenith: 0x0f62c0, horizon: 0x63b8f2, haze: 0x9cd4f6, clouds: 0.25 }));
+  TXT.sky(R, Object.assign({}, TXT.worlds.v2win, { zenith: 0x0f62c0, horizon: 0x52a8ee, haze: 0x8cc8f2, clouds: 0.25 }));
   const spec = CH.rigSpec(W, 46, 4096);
-  spec.key = Object.assign({}, spec.key, { color: 0xffc47a, i: spec.key.i * 1.25 });
+  spec.key = Object.assign({}, spec.key, { color: 0xffa95a, i: spec.key.i * 1.4 });
   spec.fill = Object.assign({}, spec.fill, { color: 0x6a5ad0, i: (spec.fill.i || 0.8) * 0.7 });
   spec.ambient = Object.assign({}, spec.ambient, { color: 0x7a70d8, i: (spec.ambient.i || 0.5) * 0.8 });
   TXT.deckRig(R, spec, Object.assign(CH.rigOpts([-1, 0, 0], { distance: 70, shadowFar: 180, normalBias: 0.03 }), { light: KEY }));
@@ -151,9 +151,28 @@ window.renderReady = (async () => {
   const conc = new THREE.MeshStandardMaterial({ name: 'conc-stoop', color: 0xdcd3c2, roughness: 0.88 });
   const stoop = TXT.roundedBox(6.2, 0.15, 1.9, 0.035, conc); stoop.position.set(-0.3, 0.075, 0.95); add(stoop);
   /* the canopy over the door on two tie rods */
+  const alu0 = new THREE.MeshStandardMaterial({ name: 'anodized-aluminium-trim', color: 0xcdd0d1, roughness: 0.3, metalness: 0.88 });
   const canopy = TXT.roundedBox(3.7, 0.2, 1.55, 0.03, clayTrim); canopy.position.set(0, 3.06, 0.77); add(canopy);
-  { const sof = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 1.4), new THREE.MeshStandardMaterial({ name: 'painted-soffit', color: 0xefe6d2, roughness: 0.6 })); sof.rotation.x = Math.PI / 2; sof.position.set(0, 2.955, 0.76); sof.userData.txBevel = false; add(sof); }
-  [-1.65, 1.65].forEach((x) => { K.bar([x, 3.14, 1.45], [x, 4.0, 0.03], 0.016, galv, 10, R.scene); TXT.add(R, TXT.roundedBox(0.1, 0.16, 0.03, 0.01, galv)).position.set(x, 4.0, 0.03); });
+  /* soffit: vented aluminium panels, a V groove every 0.3 m and a perforated strip, two warm can lights */
+  const sofTex = CH.canvasTex(THREE, 1024, 410, (g, w, h) => { g.fillStyle = '#f2e8d2'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += w / 12) { g.fillStyle = 'rgba(120,96,64,0.45)'; g.fillRect(x, 0, 3, h); g.fillStyle = 'rgba(255,252,240,0.6)'; g.fillRect(x + 3, 0, 2, h); }
+    g.fillStyle = 'rgba(110,90,64,0.35)'; for (let x = 6; x < w; x += 7) for (let y = h * 0.42; y < h * 0.58; y += 7) g.fillRect(x, y, 2, 2);
+    g.fillStyle = 'rgba(150,110,70,0.25)'; g.fillRect(0, h - 10, w, 10); });
+  { const sm = new THREE.MeshStandardMaterial({ name: 'alu-soffit-panel', map: sofTex, roughness: 0.55, metalness: 0.2 }); sm.userData.txSurface = 'paint';
+    const sof = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.45), sm); sof.rotation.x = Math.PI / 2; sof.position.set(0, 2.955, 0.78); sof.userData.txBevel = false; add(sof);
+    [-0.95, 0.95].forEach((x) => { const can = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.02, 24), new THREE.MeshStandardMaterial({ name: 'can-light-lens', color: 0xfff2d8, emissive: 0xffe2b0, emissiveIntensity: 0.9 })); can.material.userData.txSurface = false; can.position.set(x, 2.947, 0.9); add(can);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.008, 8, 24), alu0); rim.rotation.x = Math.PI / 2; rim.position.set(x, 2.944, 0.9); add(rim); }); }
+  /* the fascia return: a front band dropping below the deck with a drip edge, and returns at both ends */
+  { const fb = TXT.roundedBox(3.78, 0.3, 0.05, 0.012, clayTrim); fb.position.set(0, 3.03, 1.57); add(fb);
+    [-1.89, 1.89].forEach((x) => { const rt = TXT.roundedBox(0.05, 0.3, 1.6, 0.012, clayTrim); rt.position.set(x, 3.03, 0.8); add(rt); });
+    const drip = TXT.roundedBox(3.84, 0.025, 0.09, 0.006, new THREE.MeshStandardMaterial({ name: 'painted-steel-drip', color: 0x8a3a26, roughness: 0.4, metalness: 0.35 })); drip.position.set(0, 2.875, 1.6); add(drip);
+    const cap = TXT.roundedBox(3.8, 0.02, 1.62, 0.006, clayTrim); cap.position.set(0, 3.18, 0.8); add(cap); }
+  /* tie rods into clevis brackets: a pair of plates and a bolt on the canopy, a bolted wall plate at the top */
+  [-1.65, 1.65].forEach((x) => { K.bar([x, 3.2, 1.42], [x, 4.0, 0.06], 0.016, galv, 10, R.scene);
+    [-0.03, 0.03].forEach((d) => { const pl = TXT.roundedBox(0.012, 0.11, 0.12, 0.004, galv); pl.position.set(x + d, 3.23, 1.42); add(pl); });
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.09, 12), galv); bolt.rotation.z = Math.PI / 2; bolt.position.set(x, 3.25, 1.42); add(bolt);
+    const wp = TXT.roundedBox(0.14, 0.22, 0.03, 0.01, galv); wp.position.set(x, 4.0, 0.03); add(wp);
+    [-1, 1].forEach((sy) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.03, 10), galv); b.rotation.x = Math.PI / 2; b.position.set(x, 4.0 + sy * 0.075, 0.055); add(b); }); });
   /* a wall pack over the canopy and an electric meter on the wall at the left */
   { const wp = TXT.roundedBox(0.32, 0.24, 0.2, 0.03, new THREE.MeshStandardMaterial({ name: 'cast-alu-bronze', color: 0x4a3f38, roughness: 0.5, metalness: 0.5 })); wp.position.set(0, 3.62, 0.12); add(wp);
     const lens = TXT.roundedBox(0.26, 0.04, 0.12, 0.01, new THREE.MeshStandardMaterial({ name: 'prismatic-lens', color: 0xf3f0e6, roughness: 0.3 })); lens.position.set(0, 3.49, 0.16); add(lens);
@@ -206,22 +225,26 @@ window.renderReady = (async () => {
   /* the closer body on the outside face of the top rail */
   const closerMat = new THREE.MeshStandardMaterial({ name: 'cast-alu-closer', color: 0xb7bbbd, roughness: 0.38, metalness: 0.75 });
   { const cb = TXT.roundedBox(0.3, 0.065, 0.06, 0.014, closerMat); cb.position.set(0.3, DOOR.h - 0.05, 0.053); door.add(cb); }
-  door.position.set(DOOR.x0 + 0.02, DOOR.y0, 0.0); door.rotation.y = -OPEN; add(door);
+  door.position.set(DOOR.x1 - 0.02, DOOR.y0, 0.0); door.scale.x = -1; door.rotation.y = OPEN; add(door);
   door.updateMatrixWorld(true);
   /* the closer's parallel arm, from its spindle to the shoe on the transom bar */
   { const sp = door.localToWorld(new THREE.Vector3(0.4, DOOR.h - 0.01, 0.09));
-    const shoe = new THREE.Vector3(DOOR.x0 + 0.55, DOOR.y0 + DOOR.h + 0.06, 0.07);
+    const shoe = new THREE.Vector3(DOOR.x1 - 0.5, DOOR.y0 + DOOR.h + 0.06, 0.07);
     const elbow = sp.clone().add(shoe).multiplyScalar(0.5).add(new THREE.Vector3(0.04, 0.02, 0.2));
     K.bar([sp.x, sp.y, sp.z], [elbow.x, elbow.y, elbow.z], 0.011, closerMat, 10, R.scene);
     K.bar([elbow.x, elbow.y, elbow.z], [shoe.x, shoe.y, shoe.z], 0.009, closerMat, 10, R.scene);
     const sh = TXT.roundedBox(0.12, 0.04, 0.04, 0.008, closerMat); sh.position.copy(shoe); add(sh); }
   /* THE RUBBER WEDGE jammed under the free edge */
-  const rubber = new THREE.MeshStandardMaterial({ name: 'rubber-wedge', color: 0x2a2630, roughness: 0.82 });
-  const wedge = TXT.extrude([[0, 0], [0.19, 0], [0.19, 0.008], [0.016, 0.058], [0, 0.058]], 0.09, rubber, { bevelThickness: 0.004, bevelSize: 0.003 });
-  wedge.name = 'rubber-wedge'; wedge.geometry.translate(0, 0, -0.045); wedge.userData.txBevel = false;
-  { const edge = door.localToWorld(new THREE.Vector3(DW - 0.08, 0, 0)); const dir = new THREE.Vector3(Math.sin(OPEN), 0, -Math.cos(OPEN));   /* toward the leaf's inner face */
-    wedge.rotation.y = Math.PI / 2 - OPEN;   /* local +x runs thick to thin, toward the leaf: thin end under it, thick end out toward the lot */
-    wedge.position.set(edge.x - dir.x * 0.16, 0.152, edge.z - dir.z * 0.16); add(wedge); }
+  const rubber = new THREE.MeshStandardMaterial({ name: 'rubber-wedge', color: 0x3b2a2a, roughness: 0.8 });
+  const wedge = TXT.extrude([[0, 0], [0.24, 0], [0.24, 0.008], [0.02, 0.072], [0, 0.072]], 0.1, rubber, { bevelThickness: 0.004, bevelSize: 0.003 });
+  wedge.name = 'rubber-wedge'; wedge.geometry.translate(0, 0, -0.05); wedge.userData.txBevel = false;
+  { const edge = door.localToWorld(new THREE.Vector3(DW - 0.1, 0, 0)); const dir = new THREE.Vector3(Math.sin(OPEN), 0, -Math.cos(OPEN));   /* from the camera-side (push bar) face into the leaf: the way the closer pulls it */
+    wedge.rotation.y = Math.PI / 2 - OPEN;   /* local +x runs thick to thin into the leaf: thin end jammed under it, thick end toward the lot */
+    wedge.position.set(edge.x - dir.x * 0.2, 0.152, edge.z - dir.z * 0.2); add(wedge);
+    /* a soft contact shadow under the wedge and the leaf's foot */
+    const cs = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(40,24,60,0.7)'); r.addColorStop(1, 'rgba(40,24,60,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+    const csm = new THREE.MeshBasicMaterial({ name: 'contact-shadow', map: cs, transparent: true, depthWrite: false }); csm.userData.txSurface = false;
+    const cp = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.24), csm); cp.rotation.x = -Math.PI / 2; cp.rotation.z = Math.PI / 2 - OPEN; cp.position.set(edge.x - dir.x * 0.1, 0.154, edge.z - dir.z * 0.1); cp.userData.txBevel = false; cp.renderOrder = 4; add(cp); }
 
   /* ---------- THE LOBBY BEHIND THE GLASS, and the green room at its back ---------- */
   const room = new THREE.Group(); room.name = 'lobby';
@@ -253,25 +276,47 @@ window.renderReady = (async () => {
   const lobbyLight = new THREE.PointLight(0xffdcae, 7, 9, 2); lobbyLight.position.set(-0.3, 2.6, -2.4); add(lobbyLight);
   const greenLight = new THREE.PointLight(0x4fc79a, 9, 7, 2); greenLight.position.set(0.7, 1.1, -5.4); add(greenLight);
   /* the spill: a green spot from the room's doorway out across the lobby and the threshold */
-  const spill = new THREE.SpotLight(0x4fc79a, 70, 14, 0.42, 0.7, 1.6); spill.position.set(0.55, 1.25, -5.0); spill.target.position.set(-0.35, 0.1, 1.4); spill.castShadow = true; spill.shadow.mapSize.set(1024, 1024); spill.shadow.bias = -0.0005; add(spill); add(spill.target);
-  /* the strip of light on the stoop: a soft trapezoid fanning out of the doorway, painted with the spot's own falloff */
-  const stripTex = CH.canvasTex(THREE, 256, 512, (g, w, h) => {
-    g.clearRect(0, 0, w, h); g.save(); g.filter = 'blur(10px)';
-    const lg = g.createLinearGradient(0, h, 0, 0); lg.addColorStop(0, 'rgba(255,255,255,0.95)'); lg.addColorStop(0.55, 'rgba(255,255,255,0.45)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = lg; g.beginPath(); g.moveTo(w * 0.36, h); g.lineTo(w * 0.72, h); g.lineTo(w * 0.62, 0); g.lineTo(w * 0.02, 0); g.closePath(); g.fill(); g.restore();
+  const spill = new THREE.SpotLight(0x4fc79a, 170, 16, 0.46, 0.6, 1.4); spill.position.set(0.55, 1.25, -5.0); spill.target.position.set(-0.9, 0.0, 3.6); spill.castShadow = true; spill.shadow.mapSize.set(1024, 1024); spill.shadow.bias = -0.0005; add(spill); add(spill.target);
+  /* the strip of light: a fan out of the doorway across the stoop and on out over the caliche, painted once for z 0 to 5.6
+   * and laid as two planes (the stoop top, then the lot) so it lies on each surface */
+  const SPZ = 5.6, SPX0 = -2.6, SPW = 4.4;
+  const U = (x) => (x - SPX0) / SPW;
+  const stripTex = CH.canvasTex(THREE, 256, 330, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.save(); g.filter = 'blur(7px)';
+    const lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, 'rgba(255,255,255,1)'); lg.addColorStop(0.35, 'rgba(255,255,255,0.8)'); lg.addColorStop(0.75, 'rgba(255,255,255,0.35)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = lg; g.beginPath(); g.moveTo(w * U(-0.42), 0); g.lineTo(w * U(0.46), 0); g.lineTo(w * U(0.1), h); g.lineTo(w * U(-2.3), h); g.closePath(); g.fill(); g.restore();
   });
-  const stripMat = new THREE.MeshBasicMaterial({ name: 'green-spill', map: stripTex, color: 0x4fc79a, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending });
+  const stripMat = new THREE.MeshBasicMaterial({ name: 'green-spill', map: stripTex, color: 0x4fc79a, transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending });
   stripMat.userData.txSurface = false;
-  const strip = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.6), stripMat); strip.name = 'threshold-light';
-  strip.rotation.x = -Math.PI / 2; strip.position.set(-0.05, 0.153, 1.25); strip.userData.txBevel = false; strip.renderOrder = 3; add(strip);
+  /* a tint under the glow, so on sunlit caliche it still reads green, not white */
+  const tintMat = new THREE.MeshBasicMaterial({ name: 'green-spill-tint', map: stripTex, color: 0x1f9a68, transparent: true, opacity: 0.62, depthWrite: false });
+  tintMat.userData.txSurface = false;
+  const strip = new THREE.Group(); strip.name = 'threshold-light';
+  const spillPlane = (z0, z1, y, mat, ro) => { const geo = new THREE.PlaneGeometry(SPW, z1 - z0), uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - (z0 + (1 - uv.getY(i)) * (z1 - z0)) / SPZ);
+    const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.set(SPX0 + SPW / 2, y, (z0 + z1) / 2); m.userData.txBevel = false; m.renderOrder = ro; strip.add(m); };
+  spillPlane(0, 1.9, 0.153, tintMat, 3); spillPlane(0, 1.9, 0.154, stripMat, 4);
+  spillPlane(1.9, SPZ, 0.014, tintMat, 3); spillPlane(1.9, SPZ, 0.015, stripMat, 4);
+  add(strip);
 
   /* ---------- THE LOT ---------- */
-  /* tyre tracks in the caliche, swinging in from the road to where the pickup stopped: pressed darker, tread hatched */
-  { const trk = CH.canvasTex(THREE, 512, 1024, (g, w, h) => { g.clearRect(0, 0, w, h); g.lineCap = 'round';
-      for (const off of [0, 70]) { g.strokeStyle = 'rgba(110,70,34,0.5)'; g.lineWidth = 26; g.filter = 'blur(3px)'; g.beginPath(); g.moveTo(40 + off, h); g.bezierCurveTo(60 + off, h * 0.55, 300 + off, h * 0.35, 330 + off, 0); g.stroke();
-        g.filter = 'none'; g.setLineDash([3, 6]); g.strokeStyle = 'rgba(80,50,26,0.55)'; g.lineWidth = 18; g.beginPath(); g.moveTo(40 + off, h); g.bezierCurveTo(60 + off, h * 0.55, 300 + off, h * 0.35, 330 + off, 0); g.stroke(); g.setLineDash([]); } });
+  /* tyre tracks in the caliche, swinging in from the road to where the pickup stopped: pressed ruts with a lit lip, tread hatched */
+  { const trk = CH.canvasTex(THREE, 512, 640, (g, w, h) => { g.clearRect(0, 0, w, h); g.lineCap = 'round';
+      const path = (off) => { g.beginPath(); g.moveTo(70 + off, h); g.bezierCurveTo(90 + off, h * 0.55, 330 + off, h * 0.4, 380 + off, 0); };
+      for (const off of [0, 104]) {
+        g.filter = 'blur(4px)'; g.strokeStyle = 'rgba(255,236,196,0.45)'; g.lineWidth = 40; path(off + 6); g.stroke();
+        g.strokeStyle = 'rgba(112,64,30,0.62)'; g.lineWidth = 26; path(off); g.stroke();
+        g.filter = 'none'; g.setLineDash([4, 7]); g.strokeStyle = 'rgba(78,44,22,0.7)'; g.lineWidth = 20; path(off); g.stroke(); g.setLineDash([]); }
+      /* loose caliche thrown out of the ruts */
+      const r3 = CH.rng(31); for (let i = 0; i < 900; i++) { g.fillStyle = r3() < 0.5 ? 'rgba(255,240,210,0.5)' : 'rgba(120,80,44,0.45)'; g.fillRect(r3() * w, r3() * h, 2 + r3() * 3, 2 + r3() * 2); } });
     const tm = new THREE.MeshStandardMaterial({ name: 'tyre-track', map: trk, transparent: true, depthWrite: false, roughness: 1 }); tm.userData.txSurface = false;
-    const tp = new THREE.Mesh(new THREE.PlaneGeometry(5, 10), tm); tp.rotation.x = -Math.PI / 2; tp.position.set(1.9, 0.012, 11.2); tp.userData.txBevel = false; tp.receiveShadow = true; tp.renderOrder = 2; add(tp); }
+    const tp = new THREE.Mesh(new THREE.PlaneGeometry(8, 10), tm); tp.rotation.x = -Math.PI / 2; tp.position.set(0.6, 0.01, 7.2); tp.userData.txBevel = false; tp.receiveShadow = true; tp.renderOrder = 2; add(tp); }
+  /* a loose concrete wheel stop left out on the near lot, its rebar pins showing, and a few caliche cobbles */
+  { const ws = TXT.roundedBox(1.8, 0.15, 0.24, 0.035, new THREE.MeshStandardMaterial({ name: 'conc-wheelstop-weathered', color: 0xd9cdb6, roughness: 0.92 })); ws.position.set(-2.3, 0.075, 4.9); ws.rotation.y = -0.32; add(ws); TXT.contact(R, ws);
+    const rust = new THREE.MeshStandardMaterial({ name: 'rusted-rebar', color: 0x8a4a2a, roughness: 0.7, metalness: 0.4 });
+    [-0.6, 0.6].forEach((d) => { const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.04, 10), rust); pin.position.set(-2.3 + d * Math.cos(0.32), 0.165, 4.9 + d * Math.sin(0.32)); add(pin); });
+    const cob = new THREE.MeshStandardMaterial({ name: 'caliche-cobble', color: 0xe6d2ac, roughness: 0.95 }), rc = CH.rng(44);
+    for (let i = 0; i < 18; i++) { const c = new THREE.Mesh(new THREE.DodecahedronGeometry(0.03 + rc() * 0.045, 0), cob); c.scale.set(1 + rc() * 0.6, 0.4 + rc() * 0.25, 0.8 + rc() * 0.4); c.userData.txBevel = false; c.position.set(-3.6 + rc() * 6, 0.02, 2.6 + rc() * 4.2); c.rotation.set(rc() * 3, rc() * 3, 0); add(c); } }
   const truck = K.make('pickup', { color: CH.BLUE, seed: 3 }); truck.position.set(4.3, 0, 3.4); truck.rotation.y = Math.PI + 0.22; TXT.add(R, truck); TXT.contact(R, truck);
   [[3.5, 0.55], [5.25, 0.75]].forEach(([x, z]) => { const ws = TXT.roundedBox(1.8, 0.14, 0.22, 0.03, new THREE.MeshStandardMaterial({ name: 'conc-wheelstop', color: 0xd8d0c0, roughness: 0.9 })); ws.position.set(x + 0.4, 0.07, z); ws.rotation.y = 0.22; add(ws); });
   const tree = K.make('mesquite', { height: 6.2, spread: 7.4, seed: 4 }); tree.position.set(-7.6, 0, 10.6); tree.rotation.y = 0.6; TXT.add(R, tree); TXT.contact(R, tree);
@@ -279,7 +324,7 @@ window.renderReady = (async () => {
   { const wireM = new THREE.MeshStandardMaterial({ name: 'black-conductor', color: 0x2a2836, roughness: 0.5 });
     [-0.9, 0, 0.9].forEach((dx) => K.cable([-3.4 + dx, 10.1, -17], [-3.4 + dx * 1.4, 9.6, -80], 1.2, 0.012, wireM, R.scene));
     K.cable([-3.4, 8.6, -17], [-6, 4.4, -12.2], 0.4, 0.012, wireM, R.scene); }
-  TXT.scatter(R, { kind: 'grass', count: 700, area: [-18, 0.25, 14, 12], avoid: [[-3.6, -0.2, 3.2, 2.6], [1.8, 0, 7.6, 7.2], [-3, 2.6, 3, 12]], seed: 11, scale: [0.3, 0.6] });
+  const grass = TXT.scatter(R, { kind: 'grass', count: 1300, area: [-18, 0.25, 14, 15], avoid: [[-3.6, -0.2, 3.2, 2.6], [1.8, 0, 7.6, 7.2], [-3, 2.6, 3, 12]], seed: 11, scale: [0.3, 0.6] });
   TXT.scatter(R, { kind: 'rock', count: 120, area: [-10, 2.2, 10, 14], seed: 12, scale: [0.015, 0.05] });
 
   shade(truck); shade(tree);
@@ -291,21 +336,31 @@ window.renderReady = (async () => {
 
   /* ---------- THE FILM ---------- */
   const stripRest = stripMat.opacity;
-  TXT.act(R, strip, 'fn', { name: 'threshold-light-breathes', fn: (t, o) => { o.material.opacity = stripRest * (1 - 0.7 * Math.pow(Math.sin(Math.PI * t / 2.6), 2)); } });
+  const tintRest = tintMat.opacity;
+  TXT.act(R, strip, 'fn', { name: 'threshold-light-breathes', fn: (t) => { const k = 1 - 0.7 * Math.pow(Math.sin(Math.PI * t / 2.6), 2); stripMat.opacity = stripRest * k; tintMat.opacity = tintRest * k; } });
   TXT.act(R, spill, 'fn', { name: 'green-spill-flickers', fn: (t, o, rest) => { o.intensity = rest.intensity * (1 - 0.75 * Math.pow(Math.sin(Math.PI * t / 2.6), 2)); } });
   TXT.act(R, greenWall, 'fn', { name: 'green-room-glow', fn: (t, o) => { o.material.emissiveIntensity = 0.75 * (1 - 0.6 * Math.pow(Math.sin(Math.PI * t / 2.6), 2)); } });
-  TXT.act(R, door, 'fn', { name: 'door-strains-at-wedge', fn: (t, o, rest) => { o.rotation.y = rest.rotation.y + 0.16 * Math.pow(Math.sin(Math.PI * t / 2.2), 2); } });
+  TXT.act(R, door, 'fn', { name: 'door-strains-at-wedge', fn: (t, o, rest) => { o.rotation.y = rest.rotation.y + 0.12 * Math.pow(Math.sin(Math.PI * t / 2.2), 2); } });
   TXT.act(R, notice, 'fn', { name: 'notice-lifts-in-draft', fn: (t, o, rest) => { o.rotation.x = rest.rotation.x - 0.35 * Math.pow(Math.sin(Math.PI * t / 1.9), 2); } });
   /* the mesquite's feathery leaves flutter one by one, so its long shadow over the near lot shimmers (instance by instance,
    * each its own phase, all at rest at t = 0) */
   const leafSets = []; tree.traverse((m) => { if (m.isInstancedMesh) { const base = []; const M = new THREE.Matrix4(); for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, M); base.push(M.clone()); } leafSets.push({ m, base }); } });
   if (!leafSets.length) throw new Error('the mesquite has no instanced foliage to flutter');
-  const fl = CH.rng(77), FLUT = leafSets.map(({ base }) => base.map(() => [0.7 + fl() * 0.9, fl() * 6.283, fl() * 6.283]));
+  const fl = CH.rng(77), FLUT = leafSets.map(({ base }) => base.map(() => [0.45 + fl() * 0.5, fl() * 6.283, fl() * 6.283]));
   const tmpM = new THREE.Matrix4();
   TXT.act(R, leafSets[0].m, 'fn', { name: 'mesquite-leaves-flutter', fn: (t) => {
     leafSets.forEach(({ m, base }, k) => { for (let i = 0; i < base.length; i++) { const [P, ph, ph2] = FLUT[k][i], w = 2 * Math.PI * t / P;
-      const dx = 0.14 * (Math.sin(w + ph) - Math.sin(ph)), dy = 0.07 * (Math.sin(1.3 * w + ph2) - Math.sin(ph2));
+      const dx = 0.2 * (Math.sin(w + ph) - Math.sin(ph)), dy = 0.1 * (Math.sin(1.3 * w + ph2) - Math.sin(ph2));
       tmpM.makeTranslation(dx, dy, dx * 0.6); tmpM.multiply(base[i]); m.setMatrixAt(i, tmpM); } m.instanceMatrix.needsUpdate = true; });
+  } });
+  /* the lot's bunchgrass leans and springs back in the same wind, tuft by tuft about its own root */
+  const tufts = []; grass.traverse((m) => { if (m.isInstancedMesh) { const base = []; const M = new THREE.Matrix4(); for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, M); base.push(M.clone()); } tufts.push({ m, base }); } });
+  if (!tufts.length) throw new Error('no grass tufts to rig');
+  const gr2 = CH.rng(78), GPH = tufts.map(({ base }) => base.map(() => [0.6 + gr2() * 0.7, gr2() * 6.283]));
+  const rotM = new THREE.Matrix4(), gM = new THREE.Matrix4();
+  TXT.act(R, tufts[0].m, 'fn', { name: 'bunchgrass-in-wind', fn: (t) => {
+    tufts.forEach(({ m, base }, k) => { for (let i = 0; i < base.length; i++) { const [P, ph] = GPH[k][i], a = 0.28 * (Math.sin(2 * Math.PI * t / P + ph) - Math.sin(ph));
+      rotM.makeRotationZ(a); gM.copy(base[i]).multiply(rotM); m.setMatrixAt(i, gM); } m.instanceMatrix.needsUpdate = true; });
   } });
   TXT.act(R, tree, 'fn', { name: 'mesquite-sways', fn: (t, o, rest) => { o.rotation.z = rest.rotation.z + 0.06 * Math.sin(2 * Math.PI * t / 2.9); o.rotation.x = rest.rotation.x + 0.035 * Math.sin(2 * Math.PI * t / 2.1); } });
 
@@ -323,8 +378,8 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 200 });
-    CH.seat(cx, { sel: '.dek', a: 0.22, fade: 70 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 200 });
+    CH.seat(cx, { sel: '.dek', a: 0.34, fade: 80 });
     TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.32, height: 180 });
   }
   const cx = document.getElementById('art').getContext('2d');

@@ -1,23 +1,26 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-25, frame 5 of 9, THE VISIT (c20 c19 c3). LOOK V2 win.
-     Inside the hub at desk height, nearly square on a cerulean wall striped by a window's sun: a 27 inch monitor on a
-     mesquite desk, its call screen showing a sidebar of exactly FIG.telehealth_services lit rows (the four service
-     names sit on them as DOM accent pills) beside a wordless call pane, a webcam on its top. A rolled blood pressure
-     cuff with its tube, bulb and gauge and a clip pulse oximeter lie ready on the desk by the keyboard;
-     the desk is set for the visit. The headline and dek stand in a column on the left against the wall. -->
+<!-- BESPOKE, 2026-12-25, frame 5 of 9, THE VISIT (c20 c19 c3). LOOK V2 win. REWORK, round 2.
+     Over the resident's right shoulder inside the hub: the resident sits three quarters away from the camera at the desk,
+     a navy blood pressure cuff on the upper arm with its hose to a ribbed bulb and a gauge on the mesquite desk, a clip
+     pulse oximeter beside them. The 27 inch monitor carries the visit itself: a clinician, head and shoulders, in a soft
+     video frame, the webcam's tally lit. A window in the cerulean wall opens onto the bright caliche lot and the blue
+     pickup of frame 4. The headline, dek and the four service pills (exactly FIG.telehealth_services) stand on the
+     wall's quiet at the top left. -->
 <html>
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
 <style>
-  .lab.svc { font-family:"Manrope", sans-serif; font-size:24px; letter-spacing:-0.005em; padding:6px 15px 7px; text-align:left; }
+  .lab.svc { font-family:"Manrope", sans-serif; font-size:27px; font-weight:700; letter-spacing:-0.005em; padding:7px 18px 8px;
+             text-align:left; color:#0c2a20; background:#4FC79A; border-radius:999px; text-shadow:none;
+             box-shadow:0 2px 0 rgba(20,60,50,0.35), 0 8px 22px rgba(10,20,60,0.35); }
 </style>
 </head>
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:72px; top:168px; width:360px; text-align:left">Telehealth for prevention and chronic care</h1>
-<p class="dek" id="dek" data-follow="28" style="left:74px; width:340px; font-size:27px">Early focus areas include maternal health, behavioral health and preventive screening.</p>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:640px; text-align:left">Telehealth for prevention and chronic care</h1>
+<p class="dek" id="dek" data-follow="24" style="left:74px; width:600px; font-size:29px">Early focus areas include maternal health, behavioral health and preventive screening.</p>
 <div class="lab svc" id="lab0">Behavioral health</div>
 <div class="lab svc" id="lab1">Maternal health</div>
 <div class="lab svc" id="lab2">Radiology</div>
@@ -36,8 +39,8 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 32;
-const CAM = [0.3, 1.62, 0.72];
+const FOV = 44;
+const CAM = [0.25, 1.62, 1.2];
 const KEY = { az: -50, el: 36 };
 const LABELS = ['Behavioral health', 'Maternal health', 'Radiology', 'Chronic disease management'];
 
@@ -48,63 +51,122 @@ window.renderReady = (async () => {
   if (!(NSVC === 4)) throw new Error('FIG.telehealth_services must be 4, got ' + NSVC);
   const labs = document.querySelectorAll('.lab.svc');
   if (labs.length !== NSVC || LABELS.length !== NSVC) throw new Error('labels ' + labs.length + ' differ from FIG.telehealth_services ' + NSVC);
+  labs.forEach((el, i) => { if (el.textContent !== LABELS[i]) throw new Error('label ' + i + ' changed: ' + el.textContent); });
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The visit", counter: "05 / 09", src: "c20 c19 c3", fit: { min: 54, max: 70, maxLines: 4 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The visit", counter: "05 / 09", src: "c20 c19 c3", fit: { min: 60, max: 84, maxLines: 3 } });
   CH.follow();
-  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 60, fog: 0 });
-  const rnd = CH.rng(20261205);
+  /* the four service pills wrap under the dek on the wall's quiet, two to a row, read from FIG */
+  {
+    const dek = document.getElementById('dek'), db = dek.getBoundingClientRect();
+    let x = 74, y = Math.round(db.bottom + 26), rowH = 0;
+    const MAXR = 74 + 640;
+    for (let i = 0; i < NSVC; i++) {
+      const el = document.getElementById('lab' + i); const b = el.getBoundingClientRect();
+      if (x > 74 && x + b.width > MAXR) { x = 74; y += rowH + 14; rowH = 0; }
+      el.style.left = x + 'px'; el.style.top = y + 'px'; x += b.width + 14; rowH = Math.max(rowH, b.height);
+    }
+  }
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 120, fog: 0 });
   const addTube = (pts, r, m) => { const t = TXT.tube(pts, r, m); t.castShadow = true; t.receiveShadow = true; R.scene.add(t); return t; };
 
-  /* THE ROOM: the hub's back wall in a saturated cerulean, a concrete floor */
-  const ROOM = { w: 4, d: 3.5, h: 3 };
+  /* THE ROOM: the hub's cerulean back wall, rebuilt round a real window opening, a concrete floor */
+  const ROOM = { w: 4.2, d: 3.3, h: 3 };
   const BACK = -ROOM.d / 2 + 0.1;
-  TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: 0x2a86b8, trim: 0x274a6a, window: null, ceiling: false, light: 0.85 });
+  const WALL = 0x2a86b8;
+  const room = TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: WALL, trim: 0x274a6a, window: null, ceiling: false, light: 0.85 });
+  const oldBack = room.children[0];
+  if (!oldBack || Math.abs(oldBack.position.z + ROOM.d / 2) > 1e-6) throw new Error('interior back wall not where expected');
+  room.remove(oldBack);
+  const wallMat = new THREE.MeshStandardMaterial({ name: 'painted-block-wall', color: WALL, roughness: 0.93 });
+  const WO = { x0: 0.42, x1: 1.25, y0: 0.88, y1: 1.98 };                 /* the window opening */
+  const WT = 0.2, WZ = -ROOM.d / 2;
+  const wallPiece = (x0, x1, y0, y1) => { const m = TXT.roundedBox(x1 - x0, y1 - y0, WT, 0.012, wallMat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, WZ); m.receiveShadow = true; m.castShadow = false; R.scene.add(m); return m; };
+  const HW = ROOM.w / 2 + 0.1;
+  wallPiece(-HW, WO.x0, 0, ROOM.h); wallPiece(WO.x1, HW, 0, ROOM.h); wallPiece(WO.x0, WO.x1, 0, WO.y0); wallPiece(WO.x0, WO.x1, WO.y1, ROOM.h);
+  /* the window: a galvanized frame with a centre mullion, a deep sill */
+  const frameMat = K.mat('galv-steel-window-frame', { color: 0xc9cdd2, roughness: 0.38, metalness: 0.7 });
+  const FW = 0.045, FZ = WZ + 0.02;
+  [[WO.x0 + FW / 2, (WO.y0 + WO.y1) / 2, FW, WO.y1 - WO.y0], [WO.x1 - FW / 2, (WO.y0 + WO.y1) / 2, FW, WO.y1 - WO.y0], [(WO.x0 + WO.x1) / 2, WO.y1 - FW / 2, WO.x1 - WO.x0, FW], [(WO.x0 + WO.x1) / 2, (WO.y0 + WO.y1) / 2, 0.03, WO.y1 - WO.y0]].forEach(([x, y, w, h]) => {
+    const f = TXT.roundedBox(w, h, 0.07, 0.008, frameMat); f.position.set(x, y, FZ); f.castShadow = true; f.receiveShadow = true; R.scene.add(f);
+  });
+  const sill = TXT.roundedBox(WO.x1 - WO.x0 + 0.08, 0.035, 0.24, 0.01, K.mat('galv-steel-sill', { color: 0xd4d6d8, roughness: 0.35, metalness: 0.6 }));
+  sill.position.set((WO.x0 + WO.x1) / 2, WO.y0 + 0.017, WZ + 0.06); sill.castShadow = true; sill.receiveShadow = true; R.scene.add(sill);
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(WO.x1 - WO.x0, WO.y1 - WO.y0), new THREE.MeshPhysicalMaterial({ name: 'window-glass', color: 0xe8f4ff, roughness: 0.04, transparent: true, opacity: 0.1, clearcoat: 1, depthWrite: false }));
+  glass.material.userData.txSurface = false; glass.userData.txBevel = false; glass.position.set((WO.x0 + WO.x1) / 2, (WO.y0 + WO.y1) / 2, FZ); R.scene.add(glass);
+
+  /* OUTSIDE: the bright caliche lot, the blue pickup from frame 4, a mesquite and a pole under the plains sky */
+  const rnd = CH.rng(20261225);
+  const lotTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#e3cfa6'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { const v = rnd(); g.fillStyle = v < 0.5 ? 'rgba(160,120,80,0.16)' : 'rgba(255,245,220,0.22)'; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); }
+    for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(150,105,70,0.18)'; g.lineWidth = 10; g.beginPath(); g.moveTo(rnd() * w, 0); g.bezierCurveTo(rnd() * w, h * 0.3, rnd() * w, h * 0.7, rnd() * w, h); g.stroke(); }
+  }, [8, 8]);
+  const lot = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), new THREE.MeshStandardMaterial({ name: 'caliche-dirt-lot', map: lotTex, roughness: 0.96 }));
+  lot.rotation.x = -Math.PI / 2; lot.position.set(0, 0.004, WZ - 0.12 - 30); lot.receiveShadow = true; R.scene.add(lot);
+  const skyTex = CH.canvasTex(THREE, 64, 512, (g, w, h) => { const sg = g.createLinearGradient(0, 0, 0, h); sg.addColorStop(0, '#3f86d8'); sg.addColorStop(0.55, '#7fb8ec'); sg.addColorStop(1, '#d6ecfb'); g.fillStyle = sg; g.fillRect(0, 0, w, h); });
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(160, 50), new THREE.MeshBasicMaterial({ name: 'plains-sky', map: skyTex, toneMapped: false }));
+  sky.material.userData.txSurface = false; sky.userData.txBevel = false; sky.position.set(0, 24.5, -60); R.scene.add(sky);
+  const truck = K.make('pickup', { color: CH.BLUE, seed: 4 });
+  truck.position.set(2.2, 0, -15); truck.rotation.y = 0.9; TXT.add(R, truck); TXT.contact(R, truck, { opacity: 0.55 });
+  truck.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  const mq = K.make('mesquite', { seed: 7 }); mq.position.set(6.5, 0, -26); TXT.add(R, mq);
+  const pole = K.make('utility_pole', { seed: 2 }); pole.position.set(-1.0, 0, -30); TXT.add(R, pole);
 
   /* THE DESK against the wall, mesquite veneer */
-  const desk = K.make('desk', { w: 1.52, d: 0.76, h: 0.76, pedestal: 'right', wood: 0x8a4e2a, seed: 3 });
-  const DESK_X = 0.32, DESK_Z = BACK + 0.4;
+  const desk = K.make('desk', { w: 1.52, d: 0.76, h: 0.76, pedestal: 'left', wood: 0x8a4e2a, seed: 3 });
+  const DESK_X = 0.02, DESK_Z = BACK + 0.4;
   desk.position.set(DESK_X, 0, DESK_Z); TXT.add(R, desk); TXT.contact(R, desk);
-  const TOP = 0.76;
+  const TOP = 0.76, FRONT = DESK_Z + 0.38;
 
-  /* THE MONITOR, 27 inch, its screen repainted as a wordless call layout with FIG rows */
+  /* THE MONITOR, 27 inch, carrying the visit: a clinician in a soft video frame */
   const mon = K.make('monitor', { inches: 27, screen: 'dash', finish: 'black', seed: 2 });
-  const MON_X = 0.46, MON_Z = BACK + 0.2;
-  mon.position.set(MON_X, TOP, MON_Z); mon.rotation.y = 0.1; TXT.add(R, mon);
+  const MON_X = 0.0, MON_Z = BACK + 0.2;
+  mon.position.set(MON_X, TOP, MON_Z); mon.rotation.y = 0.12; TXT.add(R, mon);
   const diag = 27 * 0.0254, SW = diag * 16 / Math.hypot(16, 9), SH = diag * 9 / Math.hypot(16, 9);
   let screen = null;
   mon.traverse((m) => { if (m.isMesh && m.geometry.type === 'PlaneGeometry' && Math.abs(m.geometry.parameters.width - SW) < 1e-4) screen = m; });
   if (!screen) throw new Error('monitor screen mesh not found');
-  /* the layout, in screen fractions: a sidebar column of rows on the left, the call pane on the right */
-  const SIDE = 0.775, ROW0 = 0.16, ROWH = 0.15, ROWG = 0.045;
-  const rowY = (i) => ROW0 + i * (ROWH + ROWG) + ROWH / 2;   /* row centre, from the top */
-  const scrTex = CH.canvasTex(THREE, 1600, 900, (g, w, h) => {
-    const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#1b2c63'); bg.addColorStop(1, '#2a2370'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    /* the rows, lit in the accent: the telehealth the grant can buy */
-    for (let i = 0; i < NSVC; i++) {
-      const y = (rowY(i) - ROWH / 2) * h, x = 0.035 * w;
-      g.fillStyle = 'rgba(79,199,154,0.30)'; g.beginPath(); g.roundRect(x, y, (SIDE - 0.06) * w, ROWH * h, 30); g.fill();
-      g.strokeStyle = 'rgba(140,240,200,0.55)'; g.lineWidth = 4; g.stroke();
-    }
-    /* the call pane: a soft lit room, nobody in it yet, and a self view tile */
-    const px = SIDE * w, pw = w - px - 0.03 * w, py = 0.16 * h, ph = 0.62 * h;
-    const pg = g.createLinearGradient(px, py, px, py + ph); pg.addColorStop(0, '#f3d9b4'); pg.addColorStop(1, '#d99a6c'); g.fillStyle = pg;
-    g.beginPath(); g.roundRect(px, py, pw, ph, 26); g.fill();
-    g.fillStyle = 'rgba(255,246,228,0.7)'; g.beginPath(); g.roundRect(px + pw * 0.12, py + ph * 0.12, pw * 0.42, ph * 0.38, 12); g.fill();
-    const ring = g.createRadialGradient(px + pw * 0.5, py + ph * 0.62, 10, px + pw * 0.5, py + ph * 0.62, pw * 0.28);
-    ring.addColorStop(0, 'rgba(79,199,154,0.0)'); ring.addColorStop(0.75, 'rgba(79,199,154,0.55)'); ring.addColorStop(1, 'rgba(79,199,154,0)');
-    g.fillStyle = ring; g.fillRect(px, py, pw, ph);
-    g.fillStyle = '#3b3f86'; g.beginPath(); g.roundRect(px + pw * 0.56, py + ph * 0.7, pw * 0.38, ph * 0.24, 10); g.fill();
-    /* the controls: round wordless buttons */
-    for (let i = 0; i < 4; i++) { g.fillStyle = i === 3 ? '#e2645a' : 'rgba(230,236,255,0.75)'; g.beginPath(); g.arc(px + pw * (0.2 + i * 0.2), 0.88 * h, 26, 0, 7); g.fill(); }
-    /* a top bar, blank */
-    g.fillStyle = 'rgba(230,236,255,0.12)'; g.fillRect(0, 0, w, 0.08 * h);
-  });
-  const scrMat = new THREE.MeshStandardMaterial({ name: 'monitor-screen', map: scrTex, emissive: 0xffffff, emissiveMap: scrTex, emissiveIntensity: 1.05, roughness: 0.25, metalness: 0 });
-  scrMat.userData.txSurface = false; screen.material = scrMat; screen.userData.txBevel = false;
-  const glareTex = CH.canvasTex(THREE, 512, 288, (g, w, h) => { g.clearRect(0, 0, w, h); const lg = g.createLinearGradient(0, 0, w, h * 0.6); lg.addColorStop(0, 'rgba(255,250,235,0)'); lg.addColorStop(0.42, 'rgba(255,250,235,0)'); lg.addColorStop(0.5, 'rgba(255,250,235,0.5)'); lg.addColorStop(0.62, 'rgba(255,250,235,0.12)'); lg.addColorStop(1, 'rgba(255,250,235,0)'); g.fillStyle = lg; g.fillRect(0, 0, w, h); });
-  const glare = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ name: 'screen-glare', map: glareTex, transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
-  glare.material.userData.txSurface = false; glare.userData.txBevel = false; glare.position.copy(screen.position); glare.position.z += 0.0008; screen.parent.add(glare);
   const scrAt = (u, v) => { screen.updateMatrixWorld(true); const p = screen.localToWorld(new THREE.Vector3((u - 0.5) * SW, (0.5 - v) * SH, 0.001)); return [p.x, p.y, p.z]; };
+
+  /* the far end of the call: a clinician at a clinic desk, rendered once into the screen's texture, soft at video resolution */
+  const feed = (() => {
+    const S2 = new THREE.Scene();
+    const bgTex = CH.canvasTex(THREE, 512, 288, (g, w, h) => {
+      const bg = g.createLinearGradient(0, 0, w, 0); bg.addColorStop(0, '#e8d7b8'); bg.addColorStop(1, '#f4e6cc'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      const win = g.createRadialGradient(w * 0.82, h * 0.35, 10, w * 0.82, h * 0.35, w * 0.3); win.addColorStop(0, 'rgba(255,252,240,0.95)'); win.addColorStop(1, 'rgba(255,252,240,0)'); g.fillStyle = win; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(255,250,236,0.9)'; g.fillRect(w * 0.7, h * 0.12, w * 0.22, h * 0.42);
+      g.fillStyle = 'rgba(150,190,215,0.55)'; g.fillRect(w * 0.715, h * 0.14, w * 0.09, h * 0.38); g.fillRect(w * 0.815, h * 0.14, w * 0.09, h * 0.38);
+      g.fillStyle = '#c9d8d2'; g.fillRect(0, h * 0.7, w, h * 0.3);
+      g.fillStyle = 'rgba(60,110,140,0.55)'; g.fillRect(w * 0.04, h * 0.7, w * 0.3, h * 0.3);
+    });
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(4, 2.25), new THREE.MeshBasicMaterial({ map: bgTex }));
+    back.position.set(0, 1.45, -1.3); S2.add(back);
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.03, 0.25), new THREE.MeshStandardMaterial({ color: 0x8a4e2a, roughness: 0.6 })); shelf.position.set(-0.75, 1.55, -1.1); S2.add(shelf);
+    [[0x2f6fd0, -0.98], [0xb85a34, -0.9], [0xe9d9b8, -0.83]].forEach(([c, x]) => { const bk = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.24, 0.2), new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 })); bk.position.set(x, 1.69, -1.1); S2.add(bk); });
+    const doc = K.make('person', Object.assign({}, CH.CLINICIAN, { pose: 'stand', headPitch: 0.3, hat: 'none', shirt: 0xf1efe8 }));
+    doc.rotation.y = 0.62; S2.add(doc);
+    const bb = new THREE.Box3().setFromObject(doc), top = bb.max.y;
+    S2.add(new THREE.HemisphereLight(0xfff3df, 0x7a6a9a, 1.4));
+    const k2 = new THREE.DirectionalLight(0xfff0d8, 2.4); k2.position.set(1.4, 2.6, 2.4); S2.add(k2);
+    const f2 = new THREE.DirectionalLight(0xbfd8ff, 0.7); f2.position.set(-2, 1.8, 1.2); S2.add(f2);
+    if (R.scene.environment) { S2.environment = R.scene.environment; S2.environmentIntensity = 0.6; }
+    const cam2 = new THREE.PerspectiveCamera(30, 16 / 9, 0.05, 20);
+    cam2.position.set(0.05, top - 0.25, 1.35); cam2.lookAt(-0.02, top - 0.36, 0);
+    const rt = new THREE.WebGLRenderTarget(320, 180, { samples: 4 });
+    R.renderer.setRenderTarget(rt); R.renderer.render(S2, cam2); R.renderer.setRenderTarget(null);
+    R.renderer.shadowMap.needsUpdate = true;
+    return rt.texture;
+  })();
+  const scrMat = new THREE.MeshStandardMaterial({ name: 'monitor-screen', color: 0x000000, emissive: 0xffffff, emissiveMap: feed, emissiveIntensity: 0.82, roughness: 0.2, metalness: 0 });
+  scrMat.userData.txSurface = false; screen.material = scrMat; screen.userData.txBevel = false;
+  /* a small self view tile in the corner of the call: the resident's own soft frame */
+  const selfTex = CH.canvasTex(THREE, 256, 144, (g, w, h) => { const sg = g.createLinearGradient(0, 0, 0, h); sg.addColorStop(0, '#2c6f9c'); sg.addColorStop(1, '#1d4f7a'); g.fillStyle = sg; g.beginPath(); g.roundRect(0, 0, w, h, 18); g.fill(); g.fillStyle = '#b8603e'; g.beginPath(); g.ellipse(w * 0.5, h * 1.05, w * 0.3, h * 0.45, 0, 0, 7); g.fill(); g.fillStyle = '#4a3326'; g.beginPath(); g.arc(w * 0.5, h * 0.48, h * 0.2, 0, 7); g.fill(); });
+  const selfM = new THREE.Mesh(new THREE.PlaneGeometry(SW * 0.2, SW * 0.2 * 9 / 16), new THREE.MeshBasicMaterial({ name: 'self-view', map: selfTex, transparent: true, toneMapped: true }));
+  selfM.material.userData.txSurface = false; selfM.userData.txBevel = false;
+  selfM.position.set(screen.position.x + SW * 0.37, screen.position.y - SH * 0.34, screen.position.z + 0.0012); /* the self view stays off: an icon tile read as UI */
+  const glareTex = CH.canvasTex(THREE, 512, 288, (g, w, h) => { g.clearRect(0, 0, w, h); const lg = g.createLinearGradient(0, 0, w, h * 0.6); lg.addColorStop(0, 'rgba(255,250,235,0)'); lg.addColorStop(0.42, 'rgba(255,250,235,0)'); lg.addColorStop(0.5, 'rgba(255,250,235,0.5)'); lg.addColorStop(0.62, 'rgba(255,250,235,0.12)'); lg.addColorStop(1, 'rgba(255,250,235,0)'); g.fillStyle = lg; g.fillRect(0, 0, w, h); });
+  const glare = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ name: 'screen-glare', map: glareTex, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  glare.material.userData.txSurface = false; glare.userData.txBevel = false; glare.position.copy(screen.position); glare.position.z += 0.0016; screen.parent.add(glare);
 
   /* THE WEBCAM on the monitor's top edge */
   mon.updateMatrixWorld(true);
@@ -120,63 +182,109 @@ window.renderReady = (async () => {
   camGrp.position.set(topW[0], topW[1] + 0.028, topW[2] + 0.004); camGrp.rotation.x = -0.06; R.scene.add(camGrp);
   camGrp.traverse((m) => { if (m.isMesh) m.castShadow = true; });
 
-  /* THE KEYBOARD and MOUSE, cream, keys instanced */
-  const kbMat = K.mat('kb-plastic-cream', { color: 0xeee6d6, roughness: 0.5 });
+  /* THE KEYBOARD, cream, rounded keycaps with real gaps on a darker tray */
   const kb = new THREE.Group(); kb.name = 'keyboard';
-  const kbBase = TXT.roundedBox(0.43, 0.016, 0.135, 0.006, kbMat); kbBase.position.y = 0.008; kb.add(kbBase);
-  const keyGeo = new THREE.BoxGeometry(0.0165, 0.007, 0.0165); const keyMat = K.mat('kb-keycap', { color: 0xf8f3ea, roughness: 0.45 });
+  const kbBase = TXT.roundedBox(0.43, 0.018, 0.135, 0.007, K.mat('kb-plastic-cream', { color: 0xd9cdb6, roughness: 0.5 })); kbBase.position.y = 0.009; kb.add(kbBase);
+  const keyGeo = TXT.roundedBox(0.0158, 0.008, 0.0158, 0.003, K.mat('kb-keycap', { color: 0xf8f3ea, roughness: 0.42 })).geometry;
   const keys = [];
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 22; c++) { if (c === 15 || c === 16 && r < 4) continue; keys.push([-0.2 + c * 0.0188, 0.019, -0.048 + r * 0.0205, 0, 1]); }
-  K.instances(keyGeo, keyMat, keys, kb);
-  const KB_X = 0.5, KB_Z = DESK_Z + 0.08;
-  kb.position.set(KB_X, TOP, KB_Z); kb.rotation.y = 0.03; TXT.add(R, kb); TXT.contact(R, kb, { opacity: 0.6 });
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 21; c++) { if (c === 15 || (c === 16 && r < 4)) continue; keys.push([-0.198 + c * 0.0189, 0.021 + r * 0.0012, -0.046 + r * 0.0205, 0, 1]); }
+  K.instances(keyGeo, K.mat('kb-keycap', { color: 0xf8f3ea, roughness: 0.42 }), keys, kb);
+  kb.position.set(-0.09, TOP, -1.08 + (DESK_Z + 1.15)); kb.rotation.y = -0.34; TXT.add(R, kb); TXT.contact(R, kb, { opacity: 0.6 });
 
-  /* THE BLOOD PRESSURE CUFF: a navy nylon cuff rolled on itself and resting a little flattened, its spiral end showing,
-   * the flap laid out with its hook strip, a grey tube to a black bulb with a chrome valve, and a second tube to a small
-   * aneroid gauge with a blank ticked face; the brief's 0.25 x 0.06 x 0.15 m */
-  const cuff = new THREE.Group(); cuff.name = 'bp-cuff';
+  /* THE RESIDENT, three quarters away from the camera, hands resting on the desk, facing the call */
+  const PX = -0.3, PZ = FRONT + 0.3;
+  const yaw = Math.atan2(MON_X - PX, MON_Z - PZ);
+  const res = K.make('person', Object.assign({}, CH.PATIENT, { pose: 'sit_read', headPitch: 0.1, shirt: 0xc0563a,
+    hands: [[0.2, TOP + 0.005, 0.5], [-0.22, TOP + 0.005, 0.46]], handShape: ['rest', 'rest'] }));
+  res.position.set(PX, 0, PZ); res.rotation.y = yaw; R.scene.add(res);
+  res.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  const A = res.userData.attach; if (!A || !A.eye) throw new Error('person attach points missing');
+
+  /* THE CUFF on the resident's right upper arm: measured from the arm's own surface, so it wraps the sleeve */
+  res.updateMatrixWorld(true);
+  const inv = res.matrixWorld.clone().invert();
+  /* measured on this seed: the shoulder caps at about eye - 0.15 and the elbow at about eye - 0.41; the cuff sits between */
+  const bandY = [A.eye[1] - 0.25, A.eye[1] - 0.33];
+  const bands = bandY.map(() => []);
+  const v = new THREE.Vector3(), mw = new THREE.Matrix4();
+  res.traverse((m) => {
+    if (!m.isMesh || !m.geometry.attributes.position) return;
+    mw.multiplyMatrices(inv, m.matrixWorld);
+    const pa = m.geometry.attributes.position;
+    for (let i = 0; i < pa.count; i++) {
+      v.fromBufferAttribute(pa, i).applyMatrix4(mw);
+      if (v.x > -0.08) continue;                         /* the person's right is local -x */
+      for (let b = 0; b < 2; b++) if (Math.abs(v.y - bandY[b]) < 0.018) bands[b].push(v.clone());
+    }
+  });
+  const cent = bands.map((pts, b) => {
+    if (pts.length < 20) throw new Error('arm band ' + b + ' found ' + pts.length + ' points');
+    const xmin = Math.min(...pts.map((p) => p.x));
+    const arm = pts.filter((p) => p.x < xmin + 0.075);
+    const c = arm.reduce((s, p) => s.add(p), new THREE.Vector3()).multiplyScalar(1 / arm.length);
+    return { c, arm };
+  });
+  const axis = cent[0].c.clone().sub(cent[1].c).normalize();
+  const perps = [];
+  cent.forEach(({ c, arm }) => arm.forEach((p) => { const d = p.clone().sub(c); perps.push(d.sub(axis.clone().multiplyScalar(d.dot(axis))).length()); }));
+  perps.sort((x, y) => x - y);
+  const rad = perps[Math.floor(perps.length * 0.6)];
+  window.__armRad = rad;
+  if (!(rad > 0.025 && rad < 0.1)) throw new Error('upper arm radius out of range: ' + rad.toFixed(3));
+  const cuffMid = cent[0].c.clone().add(cent[1].c).multiplyScalar(0.5);
   const cuffTex = CH.canvasTex(THREE, 512, 256, (g, w, h) => {
     g.fillStyle = '#26358a'; g.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 3) { g.fillStyle = y % 6 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,20,0.10)'; g.fillRect(0, y, w, 1); }
     for (let x = 0; x < w; x += 3) { g.fillStyle = 'rgba(255,255,255,0.025)'; g.fillRect(x, 0, 1, h); }
-    g.strokeStyle = 'rgba(200,210,250,0.55)'; g.setLineDash([7, 6]); g.lineWidth = 2.5; g.strokeRect(12, 12, w - 24, h - 24);
+    g.strokeStyle = 'rgba(200,210,250,0.55)'; g.setLineDash([7, 6]); g.lineWidth = 3; g.beginPath(); g.moveTo(0, 14); g.lineTo(w, 14); g.moveTo(0, h - 14); g.lineTo(w, h - 14); g.stroke();
+    g.fillStyle = '#4a5590'; g.fillRect(w * 0.62, 24, w * 0.3, h - 48);
   });
-  const endTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
-    g.fillStyle = '#1e2a70'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#3d4fae'; g.lineWidth = 5; g.beginPath();
-    for (let a = 0; a < Math.PI * 2 * 4.2; a += 0.05) { const r = 18 + a * 4.1; g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.stroke();
-    g.strokeStyle = 'rgba(8,10,40,0.7)'; g.lineWidth = 2; g.beginPath();
-    for (let a = 0; a < Math.PI * 2 * 4.2; a += 0.05) { const r = 21 + a * 4.1; g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.stroke();
-  });
-  const cuffMat = new THREE.MeshStandardMaterial({ name: 'nylon-fabric-cuff', map: cuffTex, roughness: 0.8 });
-  const endMat = new THREE.MeshStandardMaterial({ name: 'nylon-fabric-cuff-end', map: endTex, roughness: 0.85 });
-  cuffMat.userData.txSurface = 'fabric'; endMat.userData.txSurface = 'fabric';
-  const RR = 0.034, RL = 0.15;
-  const roll = new THREE.Mesh(new THREE.CylinderGeometry(RR, RR, RL, 48, 1), [cuffMat, endMat, endMat]);
-  roll.rotation.x = Math.PI / 2; roll.scale.set(1, 1, 0.86); roll.position.set(0, RR * 0.86, 0); roll.castShadow = true; cuff.add(roll);
-  /* the flap: leaves the roll's underside and lies out flat, a soft lip where it bends */
-  const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, RL - 0.004, 20, 1, false, 0, Math.PI), cuffMat);
-  lip.rotation.x = Math.PI / 2; lip.position.set(0.028, 0.008, 0); cuff.add(lip);
-  const flap = TXT.roundedBox(0.15, 0.007, RL - 0.004, 0.0032, cuffMat); flap.position.set(0.1, 0.0035, 0); cuff.add(flap);
-  const hook = TXT.roundedBox(0.07, 0.0022, RL - 0.03, 0.001, K.mat('velcro-hook-fabric', { color: 0x4a5590, roughness: 0.98 })); hook.position.set(0.13, 0.008, 0); cuff.add(hook);
-  const CUFF_X = 0.02, CUFF_Z = DESK_Z + 0.19;
-  cuff.position.set(CUFF_X, TOP, CUFF_Z); cuff.rotation.y = 0.5; TXT.add(R, cuff); TXT.contact(R, cuff, { opacity: 0.75 });
-  cuff.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-  cuff.updateMatrixWorld(true);
-  const W3 = (o3, p) => { const v = o3.localToWorld(new THREE.Vector3(p[0], p[1], p[2])); return [v.x, v.y, v.z]; };
-  const port1 = W3(cuff, [-0.01, RR * 0.86, RL / 2 - 0.02]), port2 = W3(cuff, [0.012, RR * 0.86, RL / 2 - 0.01]);
-  const tubeMat = K.mat('rubber-tube-grey', { color: 0x7a7e98, roughness: 0.5 });
-  const BULB = [CUFF_X - 0.02, TOP + 0.027, CUFF_Z + 0.22];
-  addTube([port1, [port1[0] - 0.03, TOP + 0.03, port1[2] + 0.06], [port1[0] - 0.05, TOP + 0.005, port1[2] + 0.12], [BULB[0] + 0.02, TOP + 0.006, BULB[2] - 0.08], [BULB[0], BULB[1], BULB[2] - 0.085]], 0.0034, tubeMat);
-  /* the bulb, lying on its side pointing at the camera, valve toward the cuff */
+  const cuffMat = new THREE.MeshStandardMaterial({ name: 'nylon-fabric-cuff', map: cuffTex, roughness: 0.8, side: THREE.DoubleSide });
+  cuffMat.userData.txSurface = 'fabric';
+  const CR = rad + 0.009, CL = 0.12;
+  const cuffG = new THREE.Group(); cuffG.name = 'bp-cuff';
+  const cuffBody = new THREE.Mesh(new THREE.CylinderGeometry(CR, CR * 1.04, CL, 48, 1, true), cuffMat); cuffG.add(cuffBody);
+  const cuffIn = new THREE.Mesh(new THREE.CylinderGeometry(CR - 0.007, CR * 1.04 - 0.007, CL, 48, 1, true), K.mat('nylon-fabric-cuff-lining', { color: 0x1b2560, roughness: 0.9 })); cuffIn.material.side = THREE.BackSide; cuffG.add(cuffIn);
+  const rimMat = K.mat('nylon-fabric-cuff-edge', { color: 0x1e2a70, roughness: 0.85 });
+  [CL / 2, -CL / 2].forEach((y, i) => { const t = new THREE.Mesh(new THREE.TorusGeometry((i ? CR * 1.04 : CR) - 0.0035, 0.0045, 10, 48), rimMat); t.rotation.x = Math.PI / 2; t.position.y = y; cuffG.add(t); });
+  const port = TXT.roundedBox(0.018, 0.022, 0.012, 0.004, K.mat('cuff-port-plastic', { color: 0x30334a, roughness: 0.5 })); port.position.set(0, -CL / 2 + 0.012, CR + 0.004); cuffG.add(port);
+  cuffG.position.copy(cuffMid); cuffG.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis);
+  /* the port faces forward and out, toward the desk */
+  cuffG.rotateY(-0.6);
+  res.add(cuffG);
+  cuffG.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  res.updateMatrixWorld(true);
+  const portW = port.localToWorld(new THREE.Vector3(0, -0.012, 0));
+
+  /* THE BULB: a ribbed rubber inflation bulb with its chrome valve and thumbscrew, lying on the desk by the right hand */
+  const tubeMat = K.mat('rubber-tube-grey', { color: 0x6f7490, roughness: 0.5 });
   const bulbG = new THREE.Group(); bulbG.name = 'bulb';
-  const bulb = TXT.lathe([[0, 0], [0.012, 0.003], [0.021, 0.016], [0.026, 0.036], [0.024, 0.052], [0.016, 0.064], [0.0075, 0.07], [0.0068, 0.078], [0, 0.078]], K.mat('rubber-bulb', { color: 0x22222e, roughness: 0.45 }), { segments: 48 });
-  bulb.rotation.x = -Math.PI / 2; bulb.position.z = 0.0; bulbG.add(bulb);
-  const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.018, 24), K.finish.chrome()); valve.rotation.x = Math.PI / 2; valve.position.set(0, 0, -0.085); bulbG.add(valve);
-  const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.014, 16), K.finish.chrome()); screw.position.set(0, 0.009, -0.085); bulbG.add(screw);
-  bulbG.position.set(BULB[0], TOP + 0.025, BULB[2] + 0.0); bulbG.rotation.y = 0.2; R.scene.add(bulbG);
+  const prof = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40, y = t * 0.085;
+    let r = 0.029 * Math.sin(Math.PI * Math.min(1, t * 1.08)) ** 0.7;
+    if (t > 0.18 && t < 0.78) r += 0.0016 * Math.cos((t - 0.18) / 0.6 * Math.PI * 12);   /* the grip ribs */
+    if (t > 0.9) r = Math.max(r, 0.007);
+    prof.push([Math.max(0, r), y]);
+  }
+  prof[0][0] = 0; prof.push([0.0068, 0.085], [0.0068, 0.094], [0, 0.094]);
+  const bulb = TXT.lathe(prof, K.mat('rubber-bulb-natural', { color: 0x3d4466, roughness: 0.55 }), { segments: 56 });
+  bulb.scale.set(1, 1, 0.92); bulb.rotation.x = -Math.PI / 2; bulbG.add(bulb);
+  const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.02, 24), K.finish.chrome()); valve.rotation.x = Math.PI / 2; valve.position.set(0, 0, -0.103); bulbG.add(valve);
+  const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.016, 20), K.finish.chrome()); screw.position.set(0, 0.011, -0.103); bulbG.add(screw);
+  const knurl = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.005, 20), K.finish.chrome()); knurl.position.set(0, 0.02, -0.103); bulbG.add(knurl);
+  const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.005, 0.012, 16), K.finish.chrome()); tail.rotation.x = Math.PI / 2; tail.position.set(0, 0, 0.003); bulbG.add(tail);
+  const BX = 0.12, BZ = FRONT - 0.15;
+  bulbG.position.set(BX, TOP + 0.027, BZ); bulbG.rotation.y = 2.5; R.scene.add(bulbG);
   bulbG.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   TXT.contact(R, bulbG, { opacity: 0.6 });
+  bulbG.updateMatrixWorld(true);
+  const valveW = bulbG.localToWorld(new THREE.Vector3(0, 0, -0.113));
+  addTube([[portW.x, portW.y, portW.z], [portW.x + 0.03, portW.y - 0.12, portW.z - 0.04], [valveW.x + 0.02, TOP + 0.05, valveW.z + 0.03], [valveW.x, valveW.y + 0.004, valveW.z]], 0.0036, tubeMat);
+
+  /* the gauge on the desk, its own hose to the cuff */
+  const CUFF_X = 0.13, CUFF_Z = FRONT - 0.45;
+  const port2 = [portW.x - 0.006, portW.y, portW.z];
   /* the gauge */
   const gauge = new THREE.Group(); gauge.name = 'gauge';
   const gBody = TXT.lathe([[0, 0], [0.03, 0], [0.032, 0.004], [0.032, 0.016], [0.029, 0.019], [0, 0.019]], K.finish.chrome(), { segments: 48 }); gauge.add(gBody);
@@ -193,50 +301,44 @@ window.renderReady = (async () => {
   gauge.traverse((m) => { if (m.isMesh) m.castShadow = true; });
   addTube([port2, [port2[0] + 0.02, TOP + 0.03, port2[2] + 0.04], [GX - 0.02, TOP + 0.006, GZ - 0.06], [GX, TOP + 0.008, GZ - 0.033]], 0.003, tubeMat);
 
-  /* THE PULSE OXIMETER: a clip with a white lower jaw, a blue upper shell open a few degrees on its hinge, a dark finger
-   * slot between them, a dark glass display with a warm glow bar and no digits, a lanyard loop; 0.06 x 0.035 x 0.035 m */
+  /* THE PULSE OXIMETER: a rounded clip, white jaw, blue shell open on its hinge, a lit readout of glow bars, no digits */
   const oxi = new THREE.Group(); oxi.name = 'pulse-oximeter';
-  const jaw = TXT.roundedBox(0.06, 0.016, 0.035, 0.0075, K.mat('oxi-plastic-white', { color: 0xf1efe9, roughness: 0.32 })); jaw.position.y = 0.008; oxi.add(jaw);
-  const slot = TXT.roundedBox(0.044, 0.008, 0.026, 0.004, K.mat('oxi-pad-silicone', { color: 0x2a2440, roughness: 0.7 })); slot.position.set(0.006, 0.0165, 0); oxi.add(slot);
-  const shell = TXT.roundedBox(0.056, 0.017, 0.034, 0.008, K.mat('oxi-plastic-blue', { color: 0x2f6fd0, roughness: 0.3, clearcoat: 0.6 }, true));
-  const hingeG = new THREE.Group(); hingeG.position.set(-0.026, 0.019, 0); shell.position.set(0.028, 0.0085, 0); hingeG.add(shell); hingeG.rotation.z = 0.14; oxi.add(hingeG);
-  const disp = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.017), new THREE.MeshPhysicalMaterial({ name: 'oxi-display', color: 0x0c1022, roughness: 0.08, clearcoat: 1 }));
-  disp.material.userData.txSurface = false; disp.rotation.x = -Math.PI / 2; disp.position.set(0.004, 0.0087, 0); disp.userData.txBevel = false; shell.add(disp);
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 0.004), new THREE.MeshStandardMaterial({ name: 'oxi-glow', color: 0xffa040, emissive: 0xffa040, emissiveIntensity: 2.4 }));
-  glow.material.userData.txSurface = false; glow.rotation.x = -Math.PI / 2; glow.position.set(0.004, 0.0089, 0.003); glow.userData.txBevel = false; shell.add(glow);
-  const glow2 = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.003), new THREE.MeshStandardMaterial({ name: 'oxi-glow-2', color: 0xff7a5a, emissive: 0xff7a5a, emissiveIntensity: 2 }));
-  glow2.material.userData.txSurface = false; glow2.rotation.x = -Math.PI / 2; glow2.position.set(0.0, 0.0089, -0.004); glow2.userData.txBevel = false; shell.add(glow2);
-  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0014, 10, 24), K.mat('oxi-lanyard', { color: 0x1d2440, roughness: 0.8 })); loop.position.set(-0.033, 0.01, 0); loop.rotation.x = Math.PI / 2; oxi.add(loop);
-  const OXI_X = 0.29, OXI_Z = DESK_Z + 0.3;
-  oxi.position.set(OXI_X, TOP, OXI_Z); oxi.rotation.y = -0.5; TXT.add(R, oxi); TXT.contact(R, oxi, { opacity: 0.7 });
+  const jaw = TXT.roundedBox(0.062, 0.018, 0.037, 0.0085, K.mat('oxi-plastic-white', { color: 0xf1efe9, roughness: 0.32 })); jaw.position.y = 0.009; oxi.add(jaw);
+  const slot = TXT.roundedBox(0.046, 0.008, 0.027, 0.004, K.mat('oxi-pad-silicone', { color: 0x2a2440, roughness: 0.7 })); slot.position.set(0.006, 0.0185, 0); oxi.add(slot);
+  const shell = TXT.roundedBox(0.058, 0.02, 0.036, 0.0095, K.mat('oxi-plastic-blue', { color: 0x2f6fd0, roughness: 0.3, clearcoat: 0.6 }, true));
+  const hingeG = new THREE.Group(); hingeG.position.set(-0.027, 0.021, 0); shell.position.set(0.029, 0.01, 0); hingeG.add(shell); hingeG.rotation.z = 0.16; oxi.add(hingeG);
+  const disp = TXT.roundedBox(0.032, 0.002, 0.02, 0.0009, new THREE.MeshPhysicalMaterial({ name: 'oxi-display', color: 0x0c1022, roughness: 0.08, clearcoat: 1 }));
+  disp.material.userData.txSurface = false; disp.position.set(0.004, 0.0105, 0); shell.add(disp);
+  const glowMat = (c, i) => { const m = new THREE.MeshStandardMaterial({ name: 'oxi-glow', color: c, emissive: c, emissiveIntensity: i }); m.userData.txSurface = false; return m; };
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.024, 0.005), glowMat(0xffa040, 3)); glow.rotation.x = -Math.PI / 2; glow.position.set(0.004, 0.0118, 0.004); glow.userData.txBevel = false; shell.add(glow);
+  const glow2 = new THREE.Mesh(new THREE.PlaneGeometry(0.014, 0.004), glowMat(0xff7a5a, 2.6)); glow2.rotation.x = -Math.PI / 2; glow2.position.set(-0.001, 0.0118, -0.004); glow2.userData.txBevel = false; shell.add(glow2);
+  const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.002, 16), K.mat('oxi-button', { color: 0xf1efe9, roughness: 0.4 })); btn.position.set(0.021, 0.0105, 0); shell.add(btn);
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.006, 0.0014, 10, 24), K.mat('oxi-lanyard', { color: 0x1d2440, roughness: 0.8 })); loop.position.set(-0.034, 0.01, 0); loop.rotation.x = Math.PI / 2; oxi.add(loop);
+  oxi.position.set(0.27, TOP, FRONT - 0.08); oxi.rotation.y = 0.7; oxi.scale.setScalar(1.15); TXT.add(R, oxi); TXT.contact(R, oxi, { opacity: 0.7 });
   oxi.traverse((m) => { if (m.isMesh) m.castShadow = true; });
 
-  /* A SUCCULENT in a clay pot at the back left, the one living thing on the desk */
+  /* A SUCCULENT in a clay pot at the back right, a MUG, the monitor cables */
   const pot = TXT.lathe([[0, 0], [0.04, 0], [0.05, 0.075], [0.054, 0.078], [0.054, 0.09], [0.047, 0.09], [0.046, 0.08], [0, 0.08]], K.mat('terracotta-clay-pot', { color: 0xb85a34, roughness: 0.85 }), { segments: 40 });
-  const PX = -0.07, PZ = DESK_Z - 0.17; pot.position.set(PX, TOP, PZ); TXT.add(R, pot); TXT.contact(R, pot, { opacity: 0.6 });
+  const SPX = 0.5, SPZ = DESK_Z - 0.18; pot.position.set(SPX, TOP, SPZ); TXT.add(R, pot); TXT.contact(R, pot, { opacity: 0.6 });
   const leafMat = K.mat('succulent-leaf', { color: 0x6f9a6a, roughness: 0.55 });
   for (let i = 0; i < 14; i++) {
     const a = i * 2.39996, ring = i < 6 ? 0 : 1, tilt = ring ? 1.0 : 0.45;
     const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.012, 16, 10), leafMat); leaf.scale.set(0.7, 2.4 - ring * 0.5, 0.45);
-    const lg = new THREE.Group(); lg.position.set(PX, TOP + 0.085, PZ); lg.rotation.y = a; leaf.position.set(0, 0.022, 0); leaf.rotation.x = 0; const tg = new THREE.Group(); tg.rotation.z = tilt; tg.add(leaf); lg.add(tg); R.scene.add(lg);
+    const lg = new THREE.Group(); lg.position.set(SPX, TOP + 0.085, SPZ); lg.rotation.y = a; leaf.position.set(0, 0.022, 0); const tg = new THREE.Group(); tg.rotation.z = tilt; tg.add(leaf); lg.add(tg); R.scene.add(lg);
     leaf.castShadow = true;
   }
-
-  /* A MUG on the desk's right, cream glaze */
-  const mug = TXT.lathe([[0, 0], [0.036, 0], [0.04, 0.004], [0.041, 0.095], [0.037, 0.095], [0.036, 0.008], [0, 0.008]], K.mat('mug-glaze-ceramic', { color: 0xe9d9b8, roughness: 0.22 }), { segments: 48 });
-  mug.position.set(DESK_X + 0.5, TOP, DESK_Z + 0.24); TXT.add(R, mug); TXT.contact(R, mug, { opacity: 0.6 });
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 12, 30, Math.PI), mug.material || K.mat('mug-glaze-ceramic', { color: 0xe9d9b8, roughness: 0.22 }));
-  handle.rotation.z = -Math.PI / 2; handle.position.set(DESK_X + 0.54, TOP + 0.05, DESK_Z + 0.24); handle.castShadow = true; R.scene.add(handle);
-
-  /* MONITOR CABLES down the back to the grommet */
+  const mugMat = K.mat('mug-glaze-ceramic', { color: 0xe9d9b8, roughness: 0.22 });
+  const mug = TXT.lathe([[0, 0], [0.036, 0], [0.04, 0.004], [0.041, 0.095], [0.037, 0.095], [0.036, 0.008], [0, 0.008]], mugMat, { segments: 48 });
+  mug.position.set(0.66, TOP, DESK_Z - 0.06); TXT.add(R, mug); TXT.contact(R, mug, { opacity: 0.6 });
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 12, 30, Math.PI), mugMat);
+  handle.rotation.z = -Math.PI / 2; handle.position.set(0.7, TOP + 0.05, DESK_Z - 0.06); handle.castShadow = true; R.scene.add(handle);
   const cabBlack = K.mat('cable-black-rubber', { color: 0x22242c, roughness: 0.6 });
   addTube([[MON_X + 0.02, TOP + 0.3, MON_Z - 0.07], [MON_X + 0.05, TOP + 0.12, MON_Z - 0.09], [MON_X + 0.08, TOP + 0.005, MON_Z - 0.08], [MON_X + 0.1, TOP + 0.004, BACK + 0.02]], 0.004, cabBlack);
   addTube([[topW[0] + 0.04, topW[1] + 0.02, topW[2] - 0.03], [topW[0] + 0.05, topW[1] - 0.1, topW[2] - 0.09], [MON_X + 0.03, TOP + 0.25, MON_Z - 0.08]], 0.002, cabBlack);
 
-
-  /* CAMERA */
+  /* CAMERA: over the resident's right shoulder, the screen's centre placed under the type */
   const target = scrAt(0.5, 0.5);
-  const LOOK = CH.aim(THREE, R, TXT, CAM, target, 730, 640, FOV);
+  const LOOK = CH.aim(THREE, R, TXT, CAM, target, 575, 885, FOV);
   TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
 
   /* THE LIGHT: the chassis's butter key from front left, through a window off frame */
@@ -245,8 +347,8 @@ window.renderReady = (async () => {
   const sd = TXT.sunDir();
   const sdv = new THREE.Vector3(sd.x, sd.y, sd.z).normalize();
   const occ = new THREE.Shape(); occ.moveTo(-4, -4); occ.lineTo(4, -4); occ.lineTo(4, 4); occ.lineTo(-4, 4); occ.lineTo(-4, -4);
-  const PW = 0.5, PH = 0.62, MULL = 0.06;
-  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+  const PW = 0.5, PH = 6, MULL = 0.07;
+  [[-1, 0], [1, 0]].forEach(([sx, sy]) => {
     const h = new THREE.Path(), cxp = sx * (PW / 2 + MULL / 2), cyp = sy * (PH / 2 + MULL / 2);
     h.moveTo(cxp - PW / 2, cyp - PH / 2); h.lineTo(cxp - PW / 2, cyp + PH / 2); h.lineTo(cxp + PW / 2, cyp + PH / 2); h.lineTo(cxp + PW / 2, cyp - PH / 2); h.lineTo(cxp - PW / 2, cyp - PH / 2);
     occ.holes.push(h);
@@ -254,19 +356,43 @@ window.renderReady = (async () => {
   const occMat = new THREE.MeshBasicMaterial({ name: 'window-occluder', colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
   occMat.userData.txSurface = false;
   const occM = new THREE.Mesh(new THREE.ShapeGeometry(occ), occMat); occM.castShadow = true; occM.receiveShadow = false; occM.userData.txBevel = false;
-  const hit = new THREE.Vector3(-0.05, 1.25, BACK);
+  const hit = new THREE.Vector3(-0.35, 1.4, BACK);
   occM.position.copy(hit.clone().add(sdv.clone().multiplyScalar(1.9)));
   occM.lookAt(occM.position.clone().add(sdv));
   R.scene.add(occM);
 
-  /* THE FILM: the webcam nods on its clip, the webcam's tally blinks, the call pane's ring breathes, the oximeter's
-   * bar flickers, the gauge needle twitches */
-  TXT.act(R, camGrp, 'swing', { name: 'webcam-nod', axis: 'x', amp: 0.03, period: 5.2 });
+  /* A DESK FAN on the desk's front right, turned toward the resident: cream cast body, chrome guard, three pitched blades */
+  const fanG = new THREE.Group(); fanG.name = 'desk-fan';
+  const fanBody = K.mat('fan-cast-paint-cream', { color: 0xe6dcc6, roughness: 0.38 });
+  const fanBase = TXT.lathe([[0, 0], [0.085, 0], [0.09, 0.006], [0.088, 0.018], [0.07, 0.026], [0.02, 0.03], [0, 0.03]], fanBody, { segments: 48 }); fanG.add(fanBase);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.013, 0.2, 20), K.finish.chrome()); stem.position.y = 0.13; fanG.add(stem);
+  const head = new THREE.Group(); head.position.y = 0.245; fanG.add(head);
+  const motor = TXT.lathe([[0, -0.085], [0.03, -0.083], [0.046, -0.06], [0.05, -0.03], [0.045, -0.005], [0.02, 0.0], [0, 0]], fanBody, { segments: 40 }); motor.rotation.x = Math.PI / 2; head.add(motor);
+  const knuckle = new THREE.Mesh(new THREE.SphereGeometry(0.02, 20, 14), fanBody); knuckle.position.set(0, -0.025, -0.045); head.add(knuckle);
+  const guardM = K.finish.chrome();
+  const GR = 0.135;
+  [[GR, 0.034, 0.0032], [GR * 0.68, 0.04, 0.0022], [GR * 0.36, 0.044, 0.0022], [GR, -0.012, 0.003]].forEach(([r, z, tb]) => { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, tb, 8, 64), guardM); ring.position.z = z; head.add(ring); });
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, GR, 6), guardM); sp.geometry.translate(0, GR / 2, 0); sp.rotation.z = a; sp.position.z = 0.04; head.add(sp); }
+  const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.006, 24), fanBody); badge.rotation.x = Math.PI / 2; badge.position.z = 0.046; head.add(badge);
+  const blades = new THREE.Group(); blades.position.z = 0.014; head.add(blades);
+  const bladeShape = new THREE.Shape(); bladeShape.moveTo(0.02, -0.012); bladeShape.bezierCurveTo(0.06, -0.045, 0.12, -0.04, 0.122, 0.0); bladeShape.bezierCurveTo(0.12, 0.04, 0.06, 0.04, 0.02, 0.014); bladeShape.lineTo(0.02, -0.012);
+  const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, { depth: 0.002, bevelEnabled: true, bevelThickness: 0.0012, bevelSize: 0.0012, bevelSegments: 2, curveSegments: 16 });
+  const bladeMat = K.mat('fan-blade-plastic-blue', { color: 0x3f7fc4, roughness: 0.3 }, true);
+  for (let i = 0; i < 3; i++) { const bl = new THREE.Mesh(bladeGeo, bladeMat); bl.rotation.set(0.32, 0, 0); const bw = new THREE.Group(); bw.rotation.z = i * Math.PI * 2 / 3; bw.add(bl); blades.add(bw); }
+  const spinner = new THREE.Mesh(new THREE.SphereGeometry(0.022, 20, 12), fanBody); spinner.scale.z = 0.6; blades.add(spinner);
+  fanG.position.set(0.5, TOP, FRONT - 0.13); fanG.rotation.y = -0.5; TXT.add(R, fanG); TXT.contact(R, fanG, { opacity: 0.7 });
+  fanG.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* THE FILM: the webcam's tally blinks, the cuff breathes as it inflates, the gauge needle climbs and falls,
+   * the oximeter's bar flickers, the screen and its glare breathe */
+  TXT.act(R, blades, 'spin', { name: 'fan-blades-turn', axis: 'z', speed: 7 });
+  TXT.act(R, head, 'swing', { name: 'fan-head-oscillates', axis: 'y', amp: 0.3, period: 6 });
   TXT.act(R, tally, 'blink', { name: 'webcam-tally', period: 1.2, duty: 0.6, low: 0.15 });
-  TXT.act(R, glare, 'fn', { name: 'glare-drifts', fn: (t, o, rest) => { o.position.x = rest.position.x + 0.03 * Math.sin(Math.PI * 2 * t / 9.5); } });
+  TXT.act(R, cuffG, 'fn', { name: 'cuff-inflates', fn: (t, o) => { const k = 1 + 0.1 * (0.5 - 0.5 * Math.cos(Math.PI * 2 * t / 1.6)); o.scale.set(k, 1, k); } });
+  TXT.act(R, needle, 'swing', { name: 'gauge-needle', axis: 'y', amp: 0.9, period: 1.6 });
+  TXT.act(R, bulbG, 'fn', { name: 'bulb-squeeze', fn: (t, o) => { const k = 1 - 0.08 * Math.max(0, Math.sin(Math.PI * 2 * t / 1.6)); o.scale.set(1, k, 1); } });
   TXT.act(R, glow, 'blink', { name: 'oximeter-bar', period: 0.9, duty: 0.55, low: 0.3 });
-  TXT.act(R, needle, 'swing', { name: 'gauge-needle', axis: 'y', amp: 0.25, period: 2.2 });
-  TXT.act(R, screen, 'fn', { name: 'screen-breathes', fn: (t, o) => { o.material.emissiveIntensity = 1.05 * (0.9 + 0.1 * Math.cos(Math.PI * 2 * t / 2.6)); } });
+  TXT.act(R, glare, 'fn', { name: 'glare-drifts', fn: (t, o, rest) => { o.position.x = rest.position.x + 0.03 * Math.sin(Math.PI * 2 * t / 9.5); } });
 
   const shot = await TXT.snapshot(R);
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
@@ -275,22 +401,18 @@ window.renderReady = (async () => {
   const L = CH.project(THREE, R, scrAt(0, 0.5)), Rt = CH.project(THREE, R, scrAt(1, 0.5));
   const share = (Rt[0] - L[0]) / CH.W;
   if (share < 0.34) throw new Error('the monitor screen spans ' + share.toFixed(2) + ' of the frame width, under a third');
-  /* the pills sit on the screen's rows, one per row, read from FIG */
-  for (let i = 0; i < NSVC; i++) {
-    const el = document.getElementById('lab' + i), p = CH.project(THREE, R, scrAt(0.035 + 0.012, rowY(i)));
-    const b = el.getBoundingClientRect();
-    el.style.left = Math.round(p[0]) + 'px'; el.style.top = Math.round(p[1] - b.height / 2) + 'px';
-    const q = CH.project(THREE, R, scrAt(SIDE - 0.025, rowY(i)));
-    if (p[0] + b.width > q[0] + 8) throw new Error('pill ' + i + ' overruns its row: ' + Math.round(p[0] + b.width) + ' > ' + Math.round(q[0]));
-  }
+  /* the pills stay above the screen's top edge, on the wall */
+  const scrTop = Math.min(CH.project(THREE, R, scrAt(0, 0))[1], CH.project(THREE, R, scrAt(1, 0))[1]);
+  const pillBottom = Math.max(...[...labs].map((el) => el.getBoundingClientRect().bottom));
+  if (pillBottom > scrTop - 30) throw new Error('pills reach ' + Math.round(pillBottom) + ', the webcam and screen top is at ' + Math.round(scrTop));
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.55, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.55, fade: 200 });
-    CH.seat(cx, { sel: '.dek', a: 0.3, fade: 80 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 200 });
+    CH.seat(cx, { sel: '.dek', a: 0.28, fade: 80 });
     TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
   }
   const cx = document.getElementById('art').getContext('2d');

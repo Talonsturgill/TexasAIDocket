@@ -17,7 +17,7 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:72px; top:150px; width:560px; text-align:left">A closer place to be seen</h1>
 <p class="dek" id="dek" style="left:74px; top:368px; width:440px; font-size:28px; line-height:1.34">The grants can set up community telehealth access points for residents with limited broadband or cellular service.</p>
-<div class="lab" id="lab-hub" style="white-space:normal; width:310px; font-size:24px; line-height:1.18">Community telehealth access point</div>
+<div class="lab" id="lab-hub" style="white-space:normal; width:226px; font-size:24px; letter-spacing:0; line-height:1.18; padding:9px 14px; color:#0b2a22; background:linear-gradient(180deg,#63d6a9,#3db483); box-shadow:0 6px 18px rgba(20,40,90,0.35)">Community telehealth access point</div>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -46,7 +46,7 @@ window.renderReady = (async () => {
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The access point", counter: "04 / 09", src: "c4 c23", fit: { min: 78, max: 96, maxLines: 3 } });
   CH.follow();
   /* the frame's own sky: the deck's v2win with a deeper cobalt zenith, so the cream type reads on colour, not on a seat */
-  const W2 = Object.assign({}, W, { zenith: 0x0a5ec4, horizon: 0x86d2ff, haze: 0xc4ecff, clouds: 0.3 });
+  const W2 = Object.assign({}, W, { zenith: 0x0846a8, horizon: 0x5aaee8, haze: 0xb4e2fb, clouds: 0.22, span: 0.2 });
   const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.1, far: 3000, fog: W.fogDensity * 0.45 });
   /* aim: the hub's door at a point right of centre, the horizon low enough that the sky holds the type */
   const LOOK = CH.aim(THREE, R, TXT, CAM, [HUB[0], 1.4, HUB[2]], 640, 800, FOV);
@@ -166,10 +166,10 @@ window.renderReady = (async () => {
   /* THE LIT WINDOW: a wide window with a frame, a sill and a mullion; behind the glass a warm room and the screen's glow */
   /* the room, painted: a warm lamp lit back wall, a darker floor band and a soft cone from a ceiling light */
   const roomTex = CH.canvasTex(THREE, 512, 320, (g, w, h) => {
-    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#c9783e'); bg.addColorStop(0.25, '#f2b268'); bg.addColorStop(0.7, '#e89d58'); bg.addColorStop(0.78, '#8a4e3a'); bg.addColorStop(1, '#6a3a34');
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#1f5a58'); bg.addColorStop(0.3, '#3f9e86'); bg.addColorStop(0.7, '#5cc49c'); bg.addColorStop(0.78, '#23524a'); bg.addColorStop(1, '#1a3c3e');
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    const c = g.createRadialGradient(w * 0.42, 0, 0, w * 0.42, h * 0.3, w * 0.5); c.addColorStop(0, 'rgba(255,240,200,0.9)'); c.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = c; g.fillRect(0, 0, w, h);
-    g.fillStyle = 'rgba(120,70,50,0.55)'; g.fillRect(w * 0.06, h * 0.16, w * 0.16, h * 0.4);   /* a cabinet against the back wall */
+    const c = g.createRadialGradient(w * 0.42, 0, 0, w * 0.42, h * 0.3, w * 0.5); c.addColorStop(0, 'rgba(190,255,225,0.85)'); c.addColorStop(1, 'rgba(190,255,225,0)'); g.fillStyle = c; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(20,50,60,0.5)'; g.fillRect(w * 0.06, h * 0.16, w * 0.16, h * 0.4);   /* a cabinet against the back wall */
     const sh = g.createLinearGradient(0, 0, w, 0); sh.addColorStop(0, 'rgba(80,40,60,0.5)'); sh.addColorStop(0.15, 'rgba(80,40,60,0)'); sh.addColorStop(0.85, 'rgba(80,40,60,0)'); sh.addColorStop(1, 'rgba(80,40,60,0.5)'); g.fillStyle = sh; g.fillRect(0, 0, w, h);
   });
   const room = new THREE.Mesh(new THREE.PlaneGeometry(WW + 0.2, WH + 0.2), new THREE.MeshStandardMaterial({ name: 'interior-glow', color: 0x000000, emissive: 0xffffff, emissiveMap: roomTex, emissiveIntensity: 1.15, roughness: 1 }));
@@ -192,7 +192,14 @@ window.renderReady = (async () => {
   { const gy = SLAB + HE - OV * Math.sin(ang) - 0.12, gz = HD / 2 + OV * Math.cos(ang) + 0.1;
     const gt = TXT.roundedBox(HW + 2 * OV, 0.13, 0.13, 0.03, galv0); gt.position.set(0, gy, gz); gt.name = 'galv-gutter'; hub.add(gt);
     for (const sx of [-1, 1]) { const x = sx * (HW / 2 - 0.25);
-      K.bar([x, gy, gz], [x, gy - 0.25, HD / 2 + 0.12], 0.045, galv0, 10, hub); K.bar([x, gy - 0.25, HD / 2 + 0.12], [x, SLAB + 0.25, HD / 2 + 0.12], 0.045, galv0, 10, hub);
+      K.bar([x, gy, gz], [x, gy - 0.25, HD / 2 + 0.12], 0.045, galv0, 10, hub);
+      if (sx < 0) {   /* the left one took a bumper once: a kink and a crushed run at knee height */
+        const ky = SLAB + 1.0, kz = HD / 2 + 0.12;
+        K.bar([x, gy - 0.25, kz], [x, ky + 0.22, kz], 0.045, galv0, 10, hub);
+        K.bar([x, ky + 0.22, kz], [x + 0.07, ky, kz + 0.06], 0.041, galv0, 10, hub);
+        K.bar([x + 0.07, ky, kz + 0.06], [x + 0.02, ky - 0.2, kz + 0.02], 0.038, galv0, 10, hub);
+        K.bar([x + 0.02, ky - 0.2, kz + 0.02], [x, SLAB + 0.25, kz], 0.045, galv0, 10, hub);
+      } else K.bar([x, gy - 0.25, HD / 2 + 0.12], [x, SLAB + 0.25, HD / 2 + 0.12], 0.045, galv0, 10, hub);
       K.bar([x, SLAB + 0.25, HD / 2 + 0.12], [x, SLAB + 0.05, HD / 2 + 0.42], 0.045, galv0, 10, hub);
       const sb = TXT.roundedBox(0.3, 0.06, 0.6, 0.02, concM); sb.position.set(x, 0.03, HD / 2 + 0.6); sb.name = 'conc-splash'; hub.add(sb); } }
   { const bn = K.make('bench', { length: 1.5, seed: 2 }); bn.position.set(-0.4, 0, HD / 2 + 0.75); hub.add(bn); }
@@ -218,17 +225,46 @@ window.renderReady = (async () => {
 
   /* dust and splash up the base of every wall, the red clay the wind and the rain throw at it */
   const dustTex = CH.canvasTex(THREE, 256, 128, (g, w, h) => {
-    const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(120,58,40,0.5)'); gr.addColorStop(0.3, 'rgba(130,70,48,0.2)'); gr.addColorStop(1, 'rgba(170,100,60,0)');
+    const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(128,52,32,0.78)'); gr.addColorStop(0.22, 'rgba(140,62,40,0.42)'); gr.addColorStop(0.55, 'rgba(150,80,52,0.14)'); gr.addColorStop(1, 'rgba(170,100,60,0)');
     g.fillStyle = gr; g.fillRect(0, 0, w, h); const r3 = CH.rng(77);
-    for (let i = 0; i < 500; i++) { g.fillStyle = 'rgba(140,60,35,' + (0.15 + r3() * 0.3) + ')'; const y = h - Math.pow(r3(), 2) * h * 0.8; g.fillRect(r3() * w, y, 1 + r3() * 2, 1 + r3() * 3); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(140,56,32,' + (0.2 + r3() * 0.4) + ')'; const y = h - Math.pow(r3(), 2) * h * 0.8; g.fillRect(r3() * w, y, 1 + r3() * 2, 1 + r3() * 3); }
   }, [4, 1]);
   const dustM = new THREE.MeshStandardMaterial({ name: 'clay-dust', map: dustTex, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -3 });
   dustM.userData.txSurface = false;
   for (const [w, x, z, ry] of [[HW, 0, HD / 2 + 0.056, 0], [HW, 0, -HD / 2 - 0.056, Math.PI], [HD, -HW / 2 - 0.056, 0, -Math.PI / 2], [HD, HW / 2 + 0.056, 0, Math.PI / 2]]) {
-    const d = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.5), dustM); d.position.set(x, SLAB + 0.25, z); d.rotation.y = ry; d.userData.txBevel = false; d.renderOrder = 2; hub.add(d);
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.8), dustM); d.position.set(x, SLAB + 0.4, z); d.rotation.y = ry; d.userData.txBevel = false; d.renderOrder = 2; hub.add(d);
   }
+  /* rust runs from the roof screws: a weep under every fastener along the eave, longer where the trim holds water */
+  const rustTex = CH.canvasTex(THREE, 1024, 256, (g, w, h) => {
+    const r4 = CH.rng(4404); const n = 30;
+    for (let i = 0; i < n; i++) {
+      const x = (i + 0.5) / n * w + (r4() - 0.5) * 6, l = h * (0.25 + r4() * 0.7), a = 0.25 + r4() * 0.35;
+      const s = g.createLinearGradient(0, 0, 0, l); s.addColorStop(0, 'rgba(132,62,30,' + a + ')'); s.addColorStop(0.35, 'rgba(150,78,40,' + a * 0.6 + ')'); s.addColorStop(1, 'rgba(150,80,45,0)');
+      g.fillStyle = s; g.fillRect(x - 2, 0, 3 + r4() * 2, l);
+      g.fillStyle = 'rgba(110,50,26,' + (a + 0.2) + ')'; g.beginPath(); g.arc(x, 4, 3, 0, 6.283); g.fill();
+    }
+    const gd = g.createLinearGradient(0, 0, 0, h * 0.3); gd.addColorStop(0, 'rgba(90,70,60,0.28)'); gd.addColorStop(1, 'rgba(90,70,60,0)'); g.fillStyle = gd; g.fillRect(0, 0, w, h * 0.3);
+  }, null);
+  const rustM = new THREE.MeshStandardMaterial({ name: 'rust-weep', map: rustTex, transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -3 });
+  rustM.userData.txSurface = false;
+  for (const [w, x, z, ry] of [[HW, 0, HD / 2 + 0.057, 0], [HW, 0, -HD / 2 - 0.057, Math.PI], [HD, -HW / 2 - 0.057, 0, -Math.PI / 2], [HD, HW / 2 + 0.057, 0, Math.PI / 2]]) {
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.0), rustM); d.position.set(x, SLAB + HE - 0.5, z); d.rotation.y = ry; d.userData.txBevel = false; d.renderOrder = 3; hub.add(d);
+  }
+  /* the screen's green light spilling out of the window onto the wall under it, the bench and the caliche */
+  const spillTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => {
+    const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); rg.addColorStop(0, 'rgba(79,199,154,0.75)'); rg.addColorStop(0.45, 'rgba(79,199,154,0.32)'); rg.addColorStop(1, 'rgba(79,199,154,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  }, null);
+  const spillM = new THREE.MeshBasicMaterial({ name: 'screen-spill', map: spillTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, toneMapped: false });
+  spillM.userData.txSurface = false;
+  { const sw = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.8), spillM); sw.material = spillM.clone(); sw.material.opacity = 0.6; sw.position.set(WX, SLAB + WS + WH / 2 - 0.2, HD / 2 + 0.058); sw.userData.txBevel = false; sw.renderOrder = 4; hub.add(sw);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 3.6), spillM); sg.rotation.x = -Math.PI / 2; sg.position.set(WX - 0.6, 0.03, HD / 2 + 1.7); sg.userData.txBevel = false; sg.renderOrder = 4; hub.add(sg);
+    const sb = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), spillM); sb.rotation.x = -Math.PI / 2; sb.position.set(-0.4, SLAB + 0.47, HD / 2 + 0.75); sb.userData.txBevel = false; sb.renderOrder = 5; hub.add(sb); }
+  const spillLight = new THREE.PointLight(CH.ACCENT, 30, 6, 2); spillLight.position.set(WX, SLAB + WS + 0.5, HD / 2 + 0.7); hub.add(spillLight);
+  const spills = []; hub.traverse((o) => { if (o.isMesh && o.material === spillM) spills.push(o); });
+
   hub.position.set(HUB[0], 0, HUB[2]); hub.rotation.y = HUB_RY;
-  hub.traverse((m) => { if (m.isMesh) { m.castShadow = !(m === glass || m === room || m === screen || m.material === dustM); m.receiveShadow = true; } });
+  hub.traverse((m) => { if (m.isMesh) { m.castShadow = !(m === glass || m === room || m === screen || m.material === dustM || m.material === rustM || m.material === spillM); m.receiveShadow = true; } });
   TXT.add(R, hub); TXT.contact(R, hub);
   hub.updateMatrixWorld(true);
   const H = (p) => { const v = hub.localToWorld(new THREE.Vector3(p[0], p[1], p[2])); return [v.x, v.y, v.z]; };
@@ -276,6 +312,8 @@ window.renderReady = (async () => {
    * turns in the wind and the near mesquite stirs ---------------------------------------------------------------- */
   TXT.act(R, screen, 'fn', { name: 'screen-call', fn: (t, o, rest) => { o.material.emissiveIntensity = rest.emissive * (0.72 + 0.28 * (0.5 + 0.5 * Math.cos(Math.PI * 2 * t / 1.9))); } });
   TXT.act(R, winGlow, 'fn', { name: 'window-glow', fn: (t, o) => { o.material.opacity = 0.5 * (0.75 + 0.25 * Math.cos(Math.PI * 2 * t / 1.9)); } });
+  TXT.act(R, spillLight, 'fn', { name: 'spill-light', fn: (t, o) => { o.intensity = 30 * (0.75 + 0.25 * Math.cos(Math.PI * 2 * t / 1.9)); } });
+  TXT.act(R, spills[0], 'fn', { name: 'spill', fn: (t, o) => { o.material.opacity = 0.8 + 0.2 * Math.cos(Math.PI * 2 * t / 1.9); } });
   TXT.act(R, fan, 'spin', { axis: 'z', speed: 9 });
   TXT.act(R, wheel, 'spin', { axis: 'z', speed: 3.2 });
   TXT.act(R, trees[0], 'swing', { axis: 'z', amp: 0.012, period: 3.4 });
@@ -290,19 +328,20 @@ window.renderReady = (async () => {
   if (walkH < 0.2) throw new Error('the walker stands ' + walkH.toFixed(2) + ' of the frame height, under a fifth');
   window.__frame04 = { hubW, walkH };
 
-  /* the label pill above the roof, over the window side */
-  const ridge = CH.project(THREE, R, H([0.6, SLAB + HE + RISE + 0.2, 0]));
+  /* the label pill beside the lit window it names, to its right on the wall */
+  const wr = CH.project(THREE, R, H([WX + WW / 2 + 0.1, SLAB + WS + WH * 0.62, HD / 2 + 0.1]));
   const lab = document.getElementById('lab-hub');
-  lab.style.left = Math.round(Math.max(566, Math.min(CH.W - 64 - lab.offsetWidth, ridge[0] - lab.offsetWidth / 2))) + 'px';
-  lab.style.top = Math.round(ridge[1] - lab.offsetHeight - 22) + 'px';
+  lab.style.left = Math.round(Math.min(CH.W - 64 - lab.offsetWidth, wr[0] + 12)) + 'px';
+  lab.style.top = Math.round(wr[1] - lab.offsetHeight / 2) + 'px';
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.kick' || s === '.count' ? 0.42 : s === '.tx-site' ? 0.66 : 0.5, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.36, fade: 180 });
-    CH.seat(cx, { sel: '.dek', a: 0.22, fade: 80 });
+    [".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.66 : 0.5, fade: 90 }); });
+    /* the type sits on the sky's own cobalt: one wide seat, faded past its own size, so it has no edge to read */
+    CH.seat(cx, { sel: '.hook, .dek, .kick', a: 0.2, fade: 420 });
+    CH.seat(cx, { sel: '.dek', a: 0.24, fade: 320 });
     TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
   }
   const cx = document.getElementById('art').getContext('2d');

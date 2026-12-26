@@ -50,3 +50,21 @@ screen breathe (2.2 s). develop() holds drawImage, furniture seats, hook+dek sea
 - Kit people are small and turned away (charge 2 met) but still a little stiff.
 Next fix: open the near door to about 120 deg so its outer skin and window face the camera, raise the phone to her shoulder,
 and hide or lighten the lobby block.
+
+## Repair round r1 (critique out/2026-12-25/critiques/r1-slide-08.json, 6.0)
+Renders 8 to 10 in work/render-08. One pass on the critic's two fixes plus the contrast warns:
+- Ambulance: rear crown light bar the camera sees (aluminium base on feet, red heads, white flood heads, white blinks in the film),
+  chrome grab rails on both rear pillars, rear doors framed in extruded aluminium edges with three chrome hinge knuckles and
+  strap leaves plus a check strap, near door at 1.62 rad, deeper diamond plate step, clay road dust (gradient plus soft rain
+  streaks, seeded CH.rng 81, no Math.random) along both sills and the rear sill.
+- Hospital: kit podium clipped to one storey (5.66 x scale) so it stays low out of the type's sky; a built emergency entry canopy
+  (precast fascia with aluminium coping, soffit, downlights, round columns) runs along the ambulance's far side
+  (local x -7.0 to 3.4, z -6.4 to -1.5, underside 3.45 m). Canopy toward the camera side was tried (render 8) and filled the top left.
+- Labels seated on subjects: Rural hospital on the canopy fascia, Rural health clinic over the nurse, EMS provider over the
+  paramedic; pills 24 px, clamped inside 84 px.
+- People turned a quarter toward each other and a quarter away from the lens (nurse ry 1.12, medic ry -2.95).
+- Contrast: furniture seat a 0.58, hook+dek seat 0.48, dek seat 0.45. Render 10 qa WARN fails 0 warns 1 (SKY IN FRAME verdict
+  only), both contrast warns cleared, value_register pass (grey 0.106, vivid 0.244, near black 0.034).
+Still weak: kit people still read a little stiff; the near rear door still a large white panel; the clinic pill sits a step
+above the nurse's head rather than on her.
+- Motion plate re-run (strict) was killed twice at the background time limit while other frames' plates ran; not re-measured this round. The earlier plate.log stands; the rig only gained a rear light bar blink.

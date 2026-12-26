@@ -4,19 +4,17 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 4.2 on 'A closer place to be seen' (box mean 4.7) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.9 on 'The grants can set up community teleheal' (box mean 4.4) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.2626,
-        0.7374,
-        0.9688
+        0.1744,
+        0.7185,
+        0.9706
       ],
-      "band_ratio": 1.4449
+      "band_ratio": 1.5236
     }
   ],
   "fails": 0,
-  "warns": 3,
+  "warns": 1,
   "verdict": "WARN"
 }

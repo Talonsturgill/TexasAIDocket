@@ -21,3 +21,16 @@ Renders
 Self score 7.8. Next if reworked: give the walker a carried bag or a bent arm (hands option) so the walk reads less stiff; add grime streaks or a second tone on the hub's long wall; consider a darker seat under the dek's lowest line to lift its worst point past 4.5.
 
 Weak: kit person's arms hang stiff in the walk pose (from behind, under a third of the height); hub wall reads a little clean.
+
+Motion plate: `motion_plates.py --strict` was started twice from this artist and stopped both times at the background limit with no verdict printed (the machine was under memory pressure with nine artists; the kernel killed a process during the first). A third run on this slide, started by another process with `timeout 590`, also ended without a verdict file. plate/slide-04-plate.png (t=0) exists; slide-04-plate.mp4 is partial. The rig: screen emissive flicker, window glow sprite, condenser fan spin 9 rad/s, windmill wheel spin 3.2 rad/s, near mesquite swing. Run the strict command once on a quieter machine.
+
+## Rework, round 1 (critique r1-slide-04.json, 7.4)
+Fixed in one pass, 3 renders:
+- Sky: zenith 0x0846a8, horizon 0x5aaee8, haze 0xb4e2fb, span 0.2, clouds 0.22, so the cobalt itself holds the type. Dropped the kicker/counter/hook seats (the visible blue blobs); one very wide seat (a 0.2, fade 420) on hook+dek+kick and one on the dek (a 0.24, fade 320). Footer seats back at the original values (a softer fade 140 tripped a qa strike on the site line).
+- Window: room texture now lit teal green by the screen; green spill decals (MeshBasic, accent radial) on the wall under the window, on the caliche in front and on the bench seat, plus an accent PointLight (30, distance 6) in front of the window. Spill light and ground spill pulse with the screen (two new acts).
+- Weathering: rust weep decal under every eave fastener on all four walls; clay splash band raised to 0.8 m and much heavier; the left front downspout kinked and crushed at knee height.
+- Label pill: deck accent gradient (#63d6a9 to #3db483) with dark ink, 24px, three lines, pinned to the right of the lit window (projected), clear of the 80 px safe zone.
+Final gates: qa WARN 0 fail 1 warn (SKY IN FRAME verdict note only); value_register ok (vivid 0.720, grey mid 0.058, near black 0.005). Worst-point contrast warnings on hook and dek gone.
+Still weak: kit walker's stiff arms; wall spill under the window reads a little bloomed.
+- Motion plate (strict) started 06:53, still rendering at 07:32 on the shared GPU; no verdict yet. Rig: 7 acts (screen, window glow, spill light, ground spill, fan, windmill, mesquite).
+- Motion plate (strict) was stopped at its 40 minute background limit with no verdict and was not restarted. Rerun it with: python3 scripts/carousel/motion_plates.py out/2026-12-25/slides/slide-04.html --out-dir out/2026-12-25/work/render-04/plate --strict

@@ -1,0 +1,16 @@
+render attempt 17 of this frame in out/2026-12-25/work/render-06: exit 0
+    [OK ] slide-06.html -> slide-06.png  21374ms  warnings=0  errors=0
+    report -> /home/user/TexasAIDocket/out/2026-12-25/work/render-06/.artist-06-sq_nfm0d/render_report.json
+    render_one: merged slide-06.html into /home/user/TexasAIDocket/out/2026-12-25/work/render-06/render_report.json under the deck lock
+    /home/user/TexasAIDocket/.claude/skills/carousel-engine/render.py:151: SyntaxWarning: invalid escape sequence '\s'
+      // The cost is not cosmetic. `aggregate_check` finds a computed number with `\b(NUM)\s+`,
+qa: pass
+    [warn] slide-06.html  fails=0 warns=1
+        warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+    verdict: WARN  (report -> out/2026-12-25/work/render-06/machine_qa.json)
+    qa: standing furniture NOT compared: a deck of one frame has no frames to compare
+value_register: pass
+    slide-06.png     median L*  50.1  mid 0.605  near black 0.000  grey mid 0.020  vivid 0.501
+      probe mean mid tone share 0.605
+      ok    within the register
+READ THIS ONE IMAGE: out/2026-12-25/work/render-06/look-06.png (the frame at 1080 px, and beside it the 432 px copy)

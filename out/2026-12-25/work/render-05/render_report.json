@@ -45,10 +45,10 @@
         {
           "text": "Telehealth for prevention and chronic care",
           "x": 72,
-          "y": 168,
-          "w": 360,
-          "h": 237,
-          "font_px": 60.5,
+          "y": 150,
+          "w": 640,
+          "h": 245,
+          "font_px": 83.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -57,27 +57,21 @@
           "lines": [
             [
               72,
-              160,
-              347,
-              74
+              139,
+              479,
+              103
             ],
             [
               72,
-              219,
-              271,
-              74
+              221,
+              516,
+              103
             ],
             [
               72,
-              279,
-              293,
-              74
-            ],
-            [
-              72,
-              338,
-              108,
-              74
+              303,
+              425,
+              103
             ]
           ],
           "anc": []
@@ -85,10 +79,10 @@
         {
           "text": "Early focus areas include maternal health, behavioral health and preventive screening.",
           "x": 74,
-          "y": 433,
-          "w": 340,
-          "h": 149,
-          "font_px": 27,
+          "y": 419,
+          "w": 600,
+          "h": 120,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(226, 246, 255)",
@@ -97,115 +91,109 @@
           "lines": [
             [
               74,
-              433,
-              318,
-              37
+              419,
+              575,
+              40
             ],
             [
               74,
-              470,
-              212,
-              37
+              460,
+              450,
+              40
             ],
             [
               74,
-              508,
-              277,
-              37
-            ],
-            [
-              74,
-              545,
-              279,
-              37
+              500,
+              146,
+              40
             ]
           ],
           "anc": []
         },
         {
           "text": "Behavioral health",
-          "x": 438,
-          "y": 531,
-          "w": 231,
-          "h": 42,
-          "font_px": 24,
+          "x": 74,
+          "y": 566,
+          "w": 262,
+          "h": 47,
+          "font_px": 27,
           "weight": "700",
           "family": "Manrope",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(12, 42, 32)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              453,
-              534,
-              201,
-              33
+              92,
+              570,
+              226,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Maternal health",
-          "x": 440,
-          "y": 601,
-          "w": 212,
-          "h": 42,
-          "font_px": 24,
+          "x": 350,
+          "y": 566,
+          "w": 241,
+          "h": 47,
+          "font_px": 27,
           "weight": "700",
           "family": "Manrope",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(12, 42, 32)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              455,
-              604,
-              182,
-              33
+              368,
+              570,
+              205,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Radiology",
-          "x": 441,
-          "y": 671,
-          "w": 145,
-          "h": 42,
-          "font_px": 24,
+          "x": 74,
+          "y": 627,
+          "w": 165,
+          "h": 47,
+          "font_px": 27,
           "weight": "700",
           "family": "Manrope",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(12, 42, 32)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              456,
-              674,
-              115,
-              33
+              92,
+              631,
+              129,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "Chronic disease management",
-          "x": 442,
-          "y": 739,
-          "w": 373,
-          "h": 42,
-          "font_px": 24,
+          "x": 253,
+          "y": 627,
+          "w": 422,
+          "h": 47,
+          "font_px": 27,
           "weight": "700",
           "family": "Manrope",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(12, 42, 32)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              457,
-              742,
-              343,
-              33
+              271,
+              631,
+              386,
+              37
             ]
           ],
           "anc": []
@@ -284,9 +272,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19637,
+      "render_ms": 56345,
       "ok": true,
-      "load_ms": 17691,
+      "load_ms": 53439,
       "canvases": [
         {
           "x": 0,
@@ -298,8 +286,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 75.1,
-          "variance": 1683.1
+          "mean": 87.2,
+          "variance": 2633
         }
       ],
       "breather": false,

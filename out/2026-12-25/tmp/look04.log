@@ -1,0 +1,16 @@
+render attempt 9 of this frame in out/2026-12-25/work/render-04: exit 0
+    [OK ] slide-04.html -> slide-04.png  113850ms  warnings=0  errors=0
+    report -> /home/user/TexasAIDocket/out/2026-12-25/work/render-04/.artist-04-yn82acnf/render_report.json
+    render_one: merged slide-04.html into /home/user/TexasAIDocket/out/2026-12-25/work/render-04/render_report.json under the deck lock
+    /home/user/TexasAIDocket/.claude/skills/carousel-engine/render.py:151: SyntaxWarning: invalid escape sequence '\s'
+      // The cost is not cosmetic. `aggregate_check` finds a computed number with `\b(NUM)\s+`,
+qa: pass
+    [warn] slide-04.html  fails=0 warns=1
+        warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    verdict: WARN  (report -> out/2026-12-25/work/render-04/machine_qa.json)
+    qa: standing furniture NOT compared: a deck of one frame has no frames to compare
+value_register: pass
+    slide-04.png     median L*  47.4  mid 0.666  near black 0.005  grey mid 0.058  vivid 0.720
+      probe mean mid tone share 0.666
+      ok    within the register
+READ THIS ONE IMAGE: out/2026-12-25/work/render-04/look-04.png (the frame at 1080 px, and beside it the 432 px copy)

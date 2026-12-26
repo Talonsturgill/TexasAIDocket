@@ -45,7 +45,7 @@
         {
           "text": "At least 60% rural members",
           "x": 90,
-          "y": 160,
+          "y": 150,
           "w": 900,
           "h": 219,
           "font_px": 111.5,
@@ -57,13 +57,13 @@
           "lines": [
             [
               131,
-              146,
+              136,
               818,
               137
             ],
             [
               322,
-              255,
+              245,
               436,
               137
             ]
@@ -73,7 +73,7 @@
         {
           "text": "Clinically integrated networks, accountable care organizations and similar cooperatives qualify. HHSC will fund two or more through a competitive request for applications.",
           "x": 120,
-          "y": 405,
+          "y": 395,
           "w": 840,
           "h": 171,
           "font_px": 31,
@@ -85,25 +85,25 @@
           "lines": [
             [
               184,
-              405,
+              395,
               713,
               42
             ],
             [
               125,
-              447,
+              437,
               830,
               42
             ],
             [
               163,
-              490,
+              480,
               754,
               42
             ],
             [
               444,
-              533,
+              523,
               192,
               42
             ]
@@ -112,11 +112,11 @@
         },
         {
           "text": "Rural member",
-          "x": 144,
-          "y": 1106,
-          "w": 305,
-          "h": 58,
-          "font_px": 34,
+          "x": 167,
+          "y": 953,
+          "w": 240,
+          "h": 47,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -124,21 +124,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              166,
-              1111,
-              261,
-              45
+              187,
+              959,
+              200,
+              35
             ]
           ],
           "anc": []
         },
         {
           "text": "Other member",
-          "x": 615,
+          "x": 614,
           "y": 1106,
-          "w": 305,
-          "h": 58,
-          "font_px": 34,
+          "w": 240,
+          "h": 47,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -146,10 +146,10 @@
           "overlap_ok": false,
           "lines": [
             [
-              637,
-              1111,
-              261,
-              45
+              634,
+              1112,
+              200,
+              35
             ]
           ],
           "anc": []
@@ -228,9 +228,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 60321,
+      "render_ms": 21374,
       "ok": true,
-      "load_ms": 634,
+      "load_ms": 178,
       "canvases": [
         {
           "x": 0,
@@ -242,8 +242,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 114.5,
-          "variance": 1320.8
+          "mean": 97.9,
+          "variance": 1873.4
         }
       ],
       "breather": false,

@@ -1,11 +1,12 @@
 <!doctype html>
 <!-- BESPOKE, 2026-12-25, frame 6 of 9, WHO CAN APPLY (c13 c14). LOOK V2 win.
-     THE COOPERATIVE DIORAMA. Ten equal one storey clinics on round plinths stand on the win studio sweep in two rows of
-     five, shot by a parallel camera at a raking three quarter (elevation 35 degrees). The three left columns stand on red
-     clay plinths topped with caliche, with a windmill, mesquite, a stock tank and a pickup: the rural members. The two
-     right columns stand on cast concrete pads with striped parking, a crossover and crape myrtles: the other members.
-     One braided cable loops all ten into one network. Six of ten is the drawing at exactly the minimum, read from FIG.
-     The headline and dek sit top centre over the quiet sweep; two plain pills name the groups under the front row. -->
+     THE COOPERATIVE DIORAMA. Ten equal one storey metal clinics (flat roof, blue coping, storefront and entry canopy)
+     on round plinths in two rows of five, shot by a parallel camera at a raking three quarter (az 24, el 50). The three
+     left columns are red clay plinths topped with caliche (windmills, mesquite, stock tanks, pickups): the rural members.
+     The two right columns are cast concrete pads (stalls, crossovers, crape myrtles): the other members. One braided cable
+     loops all ten. Six of ten is the drawing at exactly the minimum, read from FIG. The win sweep is turned to face the
+     camera so its horizon runs level under the dek; the floor is a packed earth tabletop. Type top centre on the cobalt
+     wall; two navy pills sit on their groups. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -14,10 +15,10 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:90px; top:160px; width:900px; text-align:center">At least 60% rural members</h1>
+<h1 class="hook" id="hook" style="left:90px; top:150px; width:900px; text-align:center">At least 60% rural members</h1>
 <p class="dek" id="dek" data-follow="26" style="left:120px; width:840px; text-align:center">Clinically integrated networks, accountable care organizations and similar cooperatives qualify. HHSC will fund two or more through a competitive request for applications.</p>
-<div class="lab plain" id="lab-rural">Rural member</div>
-<div class="lab plain" id="lab-other">Other member</div>
+<div class="lab plain" id="lab-rural" style="background:rgba(18,63,120,0.9); font-size:26px; padding:8px 20px">Rural member</div>
+<div class="lab plain" id="lab-other" style="background:rgba(18,63,120,0.9); font-size:26px; padding:8px 20px">Other member</div>
 <script>window.FIG = {"units": 10, "rural_units": 6, "rural_min_pct": 60};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -36,11 +37,8 @@ const ROWS = 2;               /* two rows of plinths; the columns and the rural 
 const SP = 34;                /* plinth pitch, metres */
 const RP = 14.5;              /* plinth radius */
 const PH = 2.2;               /* plinth height */
-const CLINIC_W = 16.5;        /* every clinic is scaled to this width, so all ten are equal */
-const CAM_AZ = 16, CAM_EL = 37;
+const CAM_AZ = 24, CAM_EL = 50;
 const FIT_W = 0.94;           /* the plinths' extent across the frame */
-const CENTRE = [540, 915];
-const WALL_AT = 645;          /* the screen row where the floor starts to turn up into the wall */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -109,8 +107,6 @@ window.renderReady = (async () => {
   };
   const earthSide = new THREE.MeshStandardMaterial({ name: 'red-clay-earth', map: CH.canvasTex(THREE, 1024, 256, strata, [3, 1]), roughness: 0.96 });
   const concSide = new THREE.MeshStandardMaterial({ name: 'conc-cast', map: CH.canvasTex(THREE, 1024, 256, castFace, [3, 1]), roughness: 0.85 });
-  const signStone = new THREE.MeshStandardMaterial({ name: 'limestone-sign-base', color: 0xeadcc0, roughness: 0.8 });
-  const signFace = new THREE.MeshStandardMaterial({ name: 'painted-sign-face', color: 0x2f6f9a, roughness: 0.45 });
   const stripeMat = new THREE.MeshStandardMaterial({ name: 'traffic-paint', color: 0xfbf6ea, roughness: 0.6 });
 
   /* ---- A PLINTH: a lathed drum with a rounded lip, and a top disc of its own surface ---- */
@@ -127,6 +123,71 @@ window.renderReady = (async () => {
     return g;
   };
 
+  /* ---- A SMALL CLINIC: a one storey metal building with a flat roof behind a capped parapet, ribbed cream siding, the
+   * deck's blue stripe at the band line, an aluminium storefront with a glass door under an entry canopy on two posts,
+   * side windows, a rooftop packaged unit with a fan. Never a house: no hip roof, no chimney, no garage. ---- */
+  const ribs = (bump) => (g, w, h) => {
+    g.fillStyle = bump ? '#808080' : '#f3e9d5'; g.fillRect(0, 0, w, h);
+    const n = 40, p = w / n;
+    for (let k = 0; k < n; k++) { const x = k * p, gr = g.createLinearGradient(x, 0, x + p, 0);
+      if (bump) { gr.addColorStop(0, '#606060'); gr.addColorStop(0.2, '#ffffff'); gr.addColorStop(0.35, '#ffffff'); gr.addColorStop(0.5, '#606060'); gr.addColorStop(1, '#707070'); }
+      else { gr.addColorStop(0, 'rgba(150,120,90,0.25)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.35)'); gr.addColorStop(0.5, 'rgba(150,120,90,0.18)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); }
+      g.fillStyle = gr; g.fillRect(x, 0, p, h); }
+    const r6 = CH.rng(bump ? 51 : 52); for (let i = 0; i < 3000; i++) { g.fillStyle = r6() < 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(90,70,50,0.10)'; g.fillRect(r6() * w, r6() * h, 1.5, 1.5); }
+  };
+  const sidingMat = new THREE.MeshStandardMaterial({ name: 'painted-metal-siding', map: CH.canvasTex(THREE, 512, 256, ribs(false)), bumpMap: (() => { const t = CH.canvasTex(THREE, 512, 256, ribs(true)); t.colorSpace = THREE.NoColorSpace; return t; })(), bumpScale: 0.8, roughness: 0.48, metalness: 0.22 });
+  const bandMat = new THREE.MeshStandardMaterial({ name: 'painted-metal-band', color: 0x2f6fa8, roughness: 0.4, metalness: 0.2 });
+  const capMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-coping', color: 0xc9cdd2, roughness: 0.35, metalness: 0.75 });
+  const copeMat = new THREE.MeshStandardMaterial({ name: 'painted-metal-coping', color: 0x2f6fa8, roughness: 0.38, metalness: 0.3 });
+  const roofMat = new THREE.MeshStandardMaterial({ name: 'tpo-roof-membrane', color: 0xc9c3b8, roughness: 0.85 });
+  const footMat = new THREE.MeshStandardMaterial({ name: 'conc-foundation', color: 0xbdb6aa, roughness: 0.9 });
+  const glassMat = new THREE.MeshStandardMaterial({ name: 'storefront-glass', color: 0x1e4a72, roughness: 0.06, metalness: 0.7, envMapIntensity: 1.4 });
+  const aluMat = new THREE.MeshStandardMaterial({ name: 'anodized-aluminium-mullion', color: 0xd8dde3, roughness: 0.3, metalness: 0.85 });
+  const unitMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-hvac', color: 0xb8bfc6, roughness: 0.4, metalness: 0.7 });
+  const grilleMat = new THREE.MeshStandardMaterial({ name: 'black-rubber-fan-grille', color: 0x2c3442, roughness: 0.6 });
+  const fanMat = new THREE.MeshStandardMaterial({ name: 'cast-aluminium-fan', color: 0x9aa4b0, roughness: 0.35, metalness: 0.8 });
+  const fans = [];
+  const CW = 16, CD = 10, CHT = 4.4;
+  const clinic = () => {
+    const g = new THREE.Group(), add = (m, x, y, z) => { m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+    add(TXT.roundedBox(CW + 0.2, 0.45, CD + 0.2, 0.08, footMat), 0, 0.22, 0);
+    add(TXT.roundedBox(CW, CHT, CD, 0.22, sidingMat), 0, CHT / 2 + 0.2, 0);
+    add(TXT.roundedBox(CW + 0.14, 0.55, CD + 0.14, 0.1, bandMat), 0, 3.35, 0);              /* the blue stripe */
+    add(TXT.roundedBox(CW - 0.7, 0.12, CD - 0.7, 0.04, roofMat), 0, CHT + 0.24, 0);         /* the roof inside the parapet */
+    [[0, CD / 2 - 0.12, CW + 0.3, 0.32], [0, -CD / 2 + 0.12, CW + 0.3, 0.32]].forEach((c) => add(TXT.roundedBox(c[2], 0.34, c[3], 0.08, copeMat), c[0], CHT + 0.45, c[1]));
+    [CW / 2 - 0.12, -CW / 2 + 0.12].forEach((x) => add(TXT.roundedBox(0.32, 0.34, CD + 0.3, 0.08, copeMat), x, CHT + 0.45, 0));
+    /* the storefront: glass, aluminium mullions, a centred glass door with a pull */
+    const F = CD / 2;
+    add(TXT.roundedBox(7.2, 2.7, 0.14, 0.04, glassMat), 0, 1.85, F + 0.02).userData.txBevel = false;
+    [-3.6, -2.0, -0.75, 0.75, 2.0, 3.6].forEach((x) => add(TXT.roundedBox(0.16, 2.9, 0.24, 0.05, aluMat), x, 1.85, F + 0.08));
+    [0.5, 3.2].forEach((y) => add(TXT.roundedBox(7.4, 0.16, 0.24, 0.05, aluMat), 0, y, F + 0.08));
+    add(TXT.roundedBox(1.36, 0.12, 0.2, 0.04, aluMat), 0, 2.75, F + 0.1);
+    add(TXT.roundedBox(0.08, 0.7, 0.12, 0.03, aluMat), 0.45, 1.6, F + 0.2);
+    /* the entry canopy on two posts, a blue fascia on its edge */
+    add(TXT.roundedBox(8.8, 0.32, 3.4, 0.1, copeMat), 0, 3.75, F + 1.7);
+    add(TXT.roundedBox(8.9, 0.42, 0.18, 0.06, bandMat), 0, 3.72, F + 3.4);
+    [-3.9, 3.9].forEach((x) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 3.6, 16), aluMat); add(p, x, 1.95, F + 3.1); });
+    add(TXT.roundedBox(3.2, 0.1, 5.0, 0.04, footMat), 0, 0.2, F + 2.4);                       /* the walk */
+    /* side windows on both ends */
+    [1, -1].forEach((s) => { [-2.2, 2.2].forEach((z) => {
+      add(TXT.roundedBox(0.12, 1.3, 2.4, 0.03, glassMat), s * (CW / 2 + 0.02), 2.0, z).userData.txBevel = false;
+      add(TXT.roundedBox(0.2, 1.5, 2.6, 0.05, aluMat), s * (CW / 2 - 0.02), 2.0, z).scale.set(1, 1, 1);
+      add(TXT.roundedBox(0.16, 1.3, 2.4, 0.03, glassMat), s * (CW / 2 + 0.06), 2.0, z).userData.txBevel = false; }); });
+    /* two long windows each side of the storefront */
+    [-6, 6].forEach((x) => { add(TXT.roundedBox(2.6, 1.4, 0.2, 0.05, aluMat), x, 2.1, F + 0.02); add(TXT.roundedBox(2.4, 1.2, 0.14, 0.03, glassMat), x, 2.1, F + 0.08).userData.txBevel = false; });
+    /* downspouts at the front corners */
+    [-CW / 2 + 0.3, CW / 2 - 0.3].forEach((x) => add(TXT.roundedBox(0.22, CHT, 0.22, 0.08, capMat), x, CHT / 2 + 0.2, F + 0.14));
+    /* the rooftop packaged unit and its fan */
+    add(TXT.roundedBox(3.0, 1.3, 2.2, 0.14, unitMat), -3.2, CHT + 0.9, -1.4);
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.08, 32), grilleMat), -3.6, CHT + 1.58, -1.4);
+    const fan = new THREE.Group(); fan.position.set(-3.6, CHT + 1.66, -1.4); g.add(fan);
+    for (let b = 0; b < 4; b++) { const bl = TXT.roundedBox(1.3, 0.05, 0.32, 0.03, fanMat); bl.rotation.y = b * Math.PI / 2; bl.position.set(Math.cos(b * Math.PI / 2) * 0.0, 0, 0); bl.castShadow = true; fan.add(bl); }
+    fans.push(fan);
+    add(TXT.roundedBox(1.2, 0.7, 1.2, 0.1, unitMat), 4.0, CHT + 0.6, -2.0);
+    g.userData.size = [CW + 0.3, CHT + 1.7, CD + 3.4];
+    return g;
+  };
+
   /* ---- THE TEN ---- */
   const centres = [], plinths = [], clinics = [];
   let windmills = [], counted = { caliche: 0, concrete: 0 };
@@ -134,20 +195,10 @@ window.renderReady = (async () => {
     const rural = i < RCOLS, x = (i - (COLS - 1) / 2) * SP, z = (j === 0 ? 1 : -1) * SP / 2;
     const p = plinth(rural); p.position.set(x, 0, z); root.add(p); plinths.push(p); counted[p.userData.surface]++;
     centres.push({ x, z, i, j, rural });
-    TXT.contact(R, p);
     const seed = 3 + i + 5 * j;
-    const house = K.make('ranch_house', { material: 'siding', color: CH.CREAM, roof: 0x3e6e8c, trim: 0xfbf8f2, door: 0x2f6f8f, garage: 'none', chimney: false, gable: true, shutters: null, seed: 7 });
-    const s = CLINIC_W / house.userData.size[0]; house.scale.setScalar(s);
+    const house = clinic();
     house.position.set(x, PH, z - 3.2); house.name = 'clinic-' + (centres.length - 1); root.add(house); clinics.push(house);
-    const hd = house.userData.size[2] * s;
-    const front = z - 3.2 + hd / 2;
-    { /* a blank monument sign at the walk: a limestone base and a blue face, no text, so each lot reads as a clinic */
-      const sg = new THREE.Group();
-      const base = TXT.roundedBox(4.2, 0.7, 0.9, 0.18, signStone); base.position.y = 0.35; sg.add(base);
-      const face = TXT.roundedBox(3.6, 1.5, 0.55, 0.16, signFace); face.position.y = 1.45; sg.add(face);
-      const cap = TXT.roundedBox(4.0, 0.25, 0.8, 0.1, signStone); cap.position.y = 2.3; sg.add(cap);
-      sg.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-      sg.position.set(x + (rural ? -3.2 : -5.8), PH, front + 3.4); root.add(sg); }
+    const front = z - 3.2 + CD / 2;
     const P = (dx, dz, obj, ry) => { obj.position.set(x + dx, PH, z + dz); if (ry) obj.rotation.y = ry; root.add(obj); return obj; };
     if (rural) {
       /* the working country: a windmill and stock tank on two lots, mesquite, a pickup on the caliche */
@@ -162,8 +213,8 @@ window.renderReady = (async () => {
       const mq2 = K.make('mesquite', { height: 4.2, spread: 5, seed: seed + 40 }); P(RP * 0.62, -RP * 0.3, mq2);
     } else {
       /* the paved lot: striped stalls, a crossover, crape myrtles in bloom */
-      for (let k = 0; k < 4; k++) { const st = TXT.roundedBox(0.18, 0.04, 5.2, 0.02, stripeMat); st.position.set(x + 1.5 + k * 2.8, PH + 0.02, front + 4.2); st.userData.txBevel = false; root.add(st); }
-      const car = K.make('crossover', { color: i === RCOLS ? 0xf4f1ea : 0xd2473a, seed }); P(4.3 + (j ? 2.8 : 0), front - z + 4.3, car);
+      for (let k = 0; k < 4; k++) { const st = TXT.roundedBox(0.18, 0.04, 5.2, 0.02, stripeMat); st.position.set(x + 4.2 + k * 2.6, PH + 0.02, front + 4.6); st.userData.txBevel = false; root.add(st); }
+      const car = K.make('crossover', { color: i === RCOLS ? 0xf4f1ea : 0xd2473a, seed }); P(6.8 + (j ? 2.6 : 0), front - z + 4.6, car);
       const cm = K.make('crape_myrtle', { height: 4.6, spread: 4.4, bloom: 'pink', seed }); P(-RP * 0.62, RP * 0.25, cm);
       const cm2 = K.make('crape_myrtle', { height: 4.0, spread: 3.8, bloom: 'pink', seed: seed + 9 }); P(-RP * 0.35, -RP * 0.62, cm2);
     }
@@ -173,8 +224,8 @@ window.renderReady = (async () => {
   if (clinics.length !== UNITS) throw new Error('drew ' + clinics.length + ' clinics');
 
   /* one person at one door for scale, walking in, turned away from the camera */
-  { const c = centres[1], hs = clinics[1], hd = hs.userData.size[2] * hs.scale.x;
-    const pr = K.make('person', Object.assign({}, CH.PATIENT, { pose: 'walk' })); pr.rotation.y = Math.PI; pr.position.set(c.x - 1.2, PH, c.z - 3.2 + hd / 2 + 2.2); root.add(pr); }
+  { const c = centres[1];
+    const pr = K.make('person', Object.assign({}, CH.PATIENT, { pose: 'walk' })); pr.rotation.y = Math.PI; pr.position.set(c.x + 0.6, PH + 0.25, c.z - 3.2 + CD / 2 + 3.8); root.add(pr); }
 
   /* ---- THE BRAIDED CABLE: one closed loop that rides the front rim of every plinth and drops to the floor between ---- */
   const route = [];
@@ -201,7 +252,11 @@ window.renderReady = (async () => {
     const th = u * LEN / PITCH * Math.PI * 2;
     for (let s = 0; s < 3; s++) { const a = th + s * Math.PI * 2 / 3; strands[s].push(p.clone().addScaledVector(Nv, Math.cos(a) * OFF).addScaledVector(Bv, Math.sin(a) * OFF)); }
   }
-  const strandMats = [0x2f6fa8, 0xf3ead6, 0x2f6fa8].map((c, s) => new THREE.MeshStandardMaterial({ name: 'braided-cable-jacket-' + s, color: c, roughness: 0.48, metalness: 0.05 }));
+  /* the network's signal: warm pulses of light that run along the braid (an emissive map scrolled in the film) */
+  const pulseTex = CH.canvasTex(THREE, 512, 8, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.55, 'rgba(0,0,0,1)'); gr.addColorStop(0.75, '#ffe2a0'); gr.addColorStop(0.82, '#fff4d6'); gr.addColorStop(0.9, '#ffd27a'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); }, [18, 1]);
+  const strandMats = [0x2f6fa8, 0xf3ead6, 0x2f6fa8].map((c, s) => new THREE.MeshStandardMaterial({ name: 'braided-cable-jacket-' + s, color: c, roughness: 0.48, metalness: 0.05, emissive: 0xffc870, emissiveMap: pulseTex, emissiveIntensity: 1.6 }));
   const cable = new THREE.Group(); cable.name = 'braided-cable';
   strands.forEach((pts, s) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false), NS * 2, SR, 10, false), strandMats[s]); m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; cable.add(m); });
   root.add(cable);
@@ -215,7 +270,9 @@ window.renderReady = (async () => {
   const placeBeads = (t) => beads.children.forEach((m) => { const u = ((m.userData.u0 + t * 0.018) % 1 + 1) % 1; const p = spine.getPointAt(u); m.position.set(p.x, p.y + 0.15, p.z); });
   placeBeads(0); root.add(beads);
 
-  /* ---- THE PARALLEL CAMERA, fitted so the ten plinths fill the width ---- */
+  /* ---- THE PARALLEL CAMERA, fitted so the ten plinths fill the width and their back rim sits just under the dek ---- */
+  const dekR = document.getElementById('dek').getBoundingClientRect();
+  const TOP_AT = Math.round(dekR.bottom + 70);       /* the screen row of the back plinths' top edge */
   let span = 200, look = [0, 2, 0], cam;
   const az = CAM_AZ * Math.PI / 180, el = CAM_EL * Math.PI / 180, D = 500;
   const setCam = () => {
@@ -229,8 +286,8 @@ window.renderReady = (async () => {
     const e = extent(plinths), wpx = e[2] - e[0];
     span *= wpx / (CH.W * FIT_W);
     setCam();
-    const e2 = extent(plinths), cxp = (e2[0] + e2[2]) / 2, cyp = (e2[1] + e2[3]) / 2;
-    const k = span / CH.W, ex = (cxp - CENTRE[0]) * k, ey = (cyp - CENTRE[1]) * k;
+    const e2 = extent(plinths), cxp = (e2[0] + e2[2]) / 2;
+    const k = span / CH.W, ex = (cxp - CH.W / 2) * k, ey = (e2[1] - TOP_AT) * k;
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), upv = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
     look = [look[0] + right.x * ex - upv.x * ey, look[1] + right.y * ex - upv.y * ey, look[2] + right.z * ex - upv.z * ey];
   }
@@ -239,29 +296,60 @@ window.renderReady = (async () => {
   if (clinicSpan < 0.8) throw new Error('the ten clinics span ' + clinicSpan.toFixed(2) + ' of the frame width, under 0.80');
   const pe = extent(plinths);
   if (pe[0] < 0 || pe[2] > CH.W) throw new Error('the plinths run off the frame: ' + pe.map(Math.round));
+  if ((pe[3] - pe[1]) / CH.H < 0.36) throw new Error('the diorama holds only ' + ((pe[3] - pe[1]) / CH.H).toFixed(2) + ' of the frame height');
 
-  /* ---- THE SWEEP: placed through the camera, so the floor runs past the bottom edge and the curve turns up into a
-   * deep teal wall just above the back row, the quiet the headline sits in ---- */
+  /* ---- THE GROUND: the win sweep turned to face the camera, so its horizon runs level under the dek. The floor is a
+   * modelled tabletop of packed earth, red clay at the front edge warming to caliche toward the horizon, where the
+   * backdrop turns up into one clean cobalt for the type. ---- */
+  const dir = new THREE.Vector3(Math.sin(az), 0, Math.cos(az));
   const floorHit = (sx, sy) => {
     const o = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, -1).unproject(cam), d = new THREE.Vector3(); cam.getWorldDirection(d);
-    return o.z + d.z * ((0 - o.y) / d.y);
+    const t = (0 - o.y) / d.y; return (o.x + d.x * t) * dir.x + (o.z + d.z * t) * dir.z;
   };
-  const zCurve = floorHit(540, WALL_AT), zFront = Math.max(floorHit(0, CH.H), floorHit(CH.W, CH.H)) + 30;
-  const SD = zFront - zCurve;
-  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: span * 3, d: SD, h: 300, radius: 30, env: 0.5, hemi: 0.35, accentStrip: 0, floor: '#e6a448', wall: '#1d74b0', top: '#12497e' }));
-  sweep.position.z = zCurve + SD / 2;
-  { /* a cyclorama, not a fade: the gold floor holds to the foot of the curve, then the backdrop turns cobalt within a few
-     * metres of rise and deepens upward, so the headline sits on one clean blue and no olive middle forms behind it */
-    const pos = sweep.geometry.attributes.position, col = sweep.geometry.attributes.color;
-    const cF = new THREE.Color('#e6a448'), cW = new THREE.Color('#1f7cc0'), cT = new THREE.Color('#123f78'), c = new THREE.Color();
-    const sm = (e0, e1, x) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+  const backReach = Math.min(...centres.map(c => c.x * dir.x + c.z * dir.z)) - RP - 6;
+  const zCurve = backReach, zFront = floorHit(540, CH.H) + 40;
+  const SD = zFront - zCurve, SW = span * 3;
+  const cFront = new THREE.Color('#b8532c'), cMid = new THREE.Color('#de8a3e'), cBack = new THREE.Color('#e9b25a');
+  const cW = new THREE.Color('#1f7cc0'), cT = new THREE.Color('#123f78');
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: SW, d: SD, h: 300, radius: 6, env: 0.5, hemi: 0.35, accentStrip: 0, floor: '#e9b25a', wall: '#1d74b0', top: '#12497e' }));
+  sweep.rotation.y = az; sweep.position.copy(dir.clone().multiplyScalar(zCurve + SD / 2));
+  const sm = (e0, e1, x) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+  const floorCol = (lz, c) => { const f = (lz + SD / 2) / SD;   /* 0 at the curve, 1 at the front edge */
+    return c.copy(cBack).lerp(cMid, sm(0.15, 0.6, f)).lerp(cFront, sm(0.62, 1.0, f)); };
+  { const pos = sweep.geometry.attributes.position, col = sweep.geometry.attributes.color, c = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i), xr = Math.abs(pos.getX(i)) / (span * 1.5), k = 1 - 0.12 * xr * xr;
-      if (y < 0.5) continue;
-      c.copy(cF).lerp(cW, sm(0.5, 9, y)).lerp(cT, sm(20, 160, y));
+      const y = pos.getY(i), xr = Math.abs(pos.getX(i)) / (SW / 2), k = 1 - 0.1 * xr * xr;
+      if (y < 0.5) floorCol(pos.getZ(i), c); else c.copy(cBack).lerp(cW, sm(0.2, 2.2, y)).lerp(cT, sm(20, 160, y));
       col.setXYZ(i, c.r * k, c.g * k, c.b * k);
     }
     col.needsUpdate = true; }
+  { /* the tabletop: grit, pebbles and soft mottle in a near white map over the vertex colour, with its own tooth */
+    const earth = (bump) => (g, w, h) => {
+      g.fillStyle = bump ? '#808080' : '#f4efe6'; g.fillRect(0, 0, w, h);
+      const r7 = CH.rng(bump ? 61 : 62);
+      for (let i = 0; i < 70; i++) { const x0 = r7() * w, y0 = r7() * h, rr = 60 + r7() * 200, cs = bump ? (r7() < 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)') : (r7() < 0.5 ? 'rgba(170,110,80,0.07)' : 'rgba(255,255,255,0.18)');
+        for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { const x = x0 + ox, y = y0 + oy; if (x + rr < 0 || x - rr > w || y + rr < 0 || y - rr > h) continue;   /* wrapped, so the tile has no seam */
+          const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, cs); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); } }
+      for (let i = 0; i < 26000; i++) { const x = r7() * w, y = r7() * h, q = r7();
+        g.fillStyle = bump ? (q < 0.5 ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)') : (q < 0.45 ? 'rgba(150,100,76,0.35)' : q < 0.85 ? 'rgba(255,255,255,0.5)' : 'rgba(110,80,70,0.35)');
+        g.beginPath(); g.arc(x, y, 0.6 + r7() * (q > 0.97 ? 3.5 : 1.4), 0, 7); g.fill(); }
+    };
+    const pg = new THREE.PlaneGeometry(SW, SD, 48, 48); pg.rotateX(-Math.PI / 2);
+    const pp = pg.attributes.position, cols = [], c = new THREE.Color();
+    for (let i = 0; i < pp.count; i++) { floorCol(pp.getZ(i), c); const xr = Math.abs(pp.getX(i)) / (SW / 2), k = 1 - 0.1 * xr * xr; cols.push(c.r * k, c.g * k, c.b * k); }
+    pg.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+    const em = CH.canvasTex(THREE, 1024, 1024, earth(false), [SW / 34, SD / 34]);
+    const eb = CH.canvasTex(THREE, 1024, 1024, earth(true), [SW / 34, SD / 34]); eb.colorSpace = THREE.NoColorSpace;
+    const top = new THREE.Mesh(pg, new THREE.MeshStandardMaterial({ name: 'packed-earth-tabletop', vertexColors: true, map: em, bumpMap: eb, bumpScale: 0.5, roughness: 0.95 }));
+    top.userData.txSurface = 'dirt'; top.userData.txBevel = false; top.receiveShadow = true;
+    top.rotation.y = az; top.position.copy(dir.clone().multiplyScalar(zCurve + SD / 2)); top.position.y = 0.02;
+    R.scene.add(top); }
+  { /* contact: a soft navy occlusion ring under each drum, round like the drum, so no square mark ever shows */
+    const ao = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, 'rgba(40,24,70,0.62)'); gr.addColorStop(0.35, 'rgba(40,24,70,0.30)'); gr.addColorStop(1, 'rgba(40,24,70,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const aoMat = new THREE.MeshBasicMaterial({ name: 'contact-occlusion', map: ao, transparent: true, depthWrite: false });
+    aoMat.userData.txSurface = false;
+    plinths.forEach((p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(RP * 2.5, RP * 2.5), aoMat); m.rotation.x = -Math.PI / 2; m.position.set(p.position.x, 0.06, p.position.z); m.renderOrder = 2; m.userData.txBevel = false; R.scene.add(m); }); }
   R.scene.fog = null;   /* a parallel camera stands far off; no haze between it and a tabletop */
 
   /* ---- THE LIGHT: the deck's key, its shadow box sized to the diorama ---- */
@@ -269,11 +357,10 @@ window.renderReady = (async () => {
   TXT.deckRig(R, CH.rigSpec(W, 240, 4096), CH.rigOpts([0, 0, 0], { distance: 260, shadowFar: 700, normalBias: 0.04 }));
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0004; l.shadow.normalBias = 0.05; l.shadow.radius = 3; } });
 
-  /* ---- THE LABELS: plain pills under each group's front plinths (never the accent) ---- */
-  const groupFoot = (cols) => { const xs = cols.map(c => c.x); const x = (Math.min(...xs) + Math.max(...xs)) / 2; return CH.project(THREE, R, [x, 0, SP / 2 + RP + 3]); };
-  const rq = groupFoot(frontRow.filter(c => c.rural)), oq = groupFoot(frontRow.filter(c => !c.rural));
-  const LY = Math.round(Math.max(rq[1], oq[1]) + 22);
-  const placeLab = (id, q) => { const el = document.getElementById(id); el.style.left = Math.round(q[0] - el.offsetWidth / 2) + 'px'; el.style.top = LY + 'px'; };
+  /* ---- THE LABELS: short pills seated on each group, straddling the front rim of the group's middle plinth ---- */
+  const groupRim = (cols) => { const xs = cols.map(c => c.x); const x = (Math.min(...xs) + Math.max(...xs)) / 2; return CH.project(THREE, R, [x, PH, SP / 2 + RP]); };
+  const rq = groupRim(frontRow.filter(c => c.rural)), oq = groupRim(frontRow.filter(c => !c.rural));
+  const placeLab = (id, q) => { const el = document.getElementById(id); el.style.left = Math.round(q[0] - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(q[1] - el.offsetHeight / 2) + 'px'; };
   placeLab('lab-rural', rq); placeLab('lab-other', oq);
 
   /* ---- THE FILM: the windmill wheels turn, the signal beads run the braid ---- */
@@ -285,19 +372,19 @@ window.renderReady = (async () => {
   });
   if (!spun) throw new Error('no windmill wheel found to turn');
   TXT.act(R, beads, 'fn', { name: 'signal-beads', fn: (t) => placeBeads(t) });
+  TXT.act(R, cable, 'fn', { name: 'signal-pulses-on-the-braid', fn: (t) => { pulseTex.offset.x = -t * 0.9; } });
+  fans.forEach((f, n) => TXT.act(R, f, 'spin', { name: 'rooftop-fan-' + n, axis: 'y', speed: 6 + (n % 3) }));
   TXT.act(R, beads.children[0], 'blink', { name: 'lead-bead', period: 1.2, duty: 0.6, low: 0.3 });
 
   const shot = await TXT.snapshot(R, { stage: false });
-  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot) + ' dbg ' + JSON.stringify({ look, span, zCurve, SD, TOP_AT, pe }));
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 200 });
-    CH.seat(cx, { sel: '#lab-rural, #lab-other', a: 0.2, fade: 60 });
-    TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.4, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 200 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

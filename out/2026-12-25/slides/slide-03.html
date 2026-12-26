@@ -74,21 +74,69 @@ window.renderReady = (async () => {
     R.scene.add(sash);
   }
 
-  /* THE WALL beyond the desk: warm plaster with a painted baseboard, the window itself out of frame up and to the left,
+  /* THE WALL beyond the desk: warm plaster with a painted baseboard, the window itself in the wall above the piles,
    * so the sun through it lands on the wall and the desk as one pool crossed by the sash's shadows */
   {
     const WZ = DESK_Z + 0.5;
     const plaster = new THREE.MeshStandardMaterial({ name: 'painted-plaster-wall', color: 0x5a86c8, roughness: 0.9 });
     const wall = TXT.roundedBox(4.4, 2.9, 0.14, 0.01, plaster); wall.position.set(0, 1.45, WZ + 0.07); R.scene.add(wall);
-    const trimM = new THREE.MeshStandardMaterial({ name: 'painted-wood-baseboard', color: 0xe9dcc4, roughness: 0.5 });
+    const trimM = new THREE.MeshStandardMaterial({ name: 'painted-wood-baseboard', color: 0xf4b77a, roughness: 0.45 });
     const base = TXT.roundedBox(4.4, 0.1, 0.02, 0.004, trimM); base.position.set(0, 0.05, WZ - 0.01); R.scene.add(base);
     const rail = TXT.roundedBox(4.4, 0.05, 0.025, 0.006, trimM); rail.position.set(0, 0.92, WZ - 0.012); R.scene.add(rail);
     [wall, base, rail].forEach((m) => m.traverse((k) => { if (k.isMesh) { k.castShadow = false; k.receiveShadow = true; } }));
+
+    /* THE WINDOW the sun comes through, in the wall beyond the piles: its sill and lower sash in painted wood, and through the
+     * glass the bright red clay yard and a caliche track outside, so the desk sits in a room with a source for its pool */
+    const X0 = -0.22, X1 = 0.38, SILL = 1.0, TOP = 1.95, XC = (X0 + X1) / 2, WWD = X1 - X0;
+    const yard = CH.canvasTex(THREE, 1024, 720, (g, w, h) => {
+      /* the yard outside seen down through the glass: sunlit red clay, a caliche track, a wire fence on cedar posts and a
+       * mesquite with its pool of shade, painted soft as a view through glass, nothing legible */
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f0a070'); gr.addColorStop(1, '#d9774a');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const r2 = CH.rng(77);
+      for (let i = 0; i < 5000; i++) { const l = r2(); g.fillStyle = l < 0.5 ? `rgba(150,60,36,${r2() * 0.22})` : `rgba(255,214,170,${r2() * 0.22})`; g.fillRect(r2() * w, r2() * h, 2 + r2() * 4, 2); }
+      g.fillStyle = '#f6e3c2'; g.beginPath(); g.moveTo(w * 0.58, 0); g.lineTo(w * 0.74, 0); g.bezierCurveTo(w * 0.7, h * 0.4, w * 0.8, h * 0.7, w * 0.98, h); g.lineTo(w * 0.7, h); g.bezierCurveTo(w * 0.6, h * 0.7, w * 0.55, h * 0.4, w * 0.58, 0); g.fill();
+      for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(190,150,110,${r2() * 0.3})`; g.fillRect(w * (0.58 + r2() * 0.3), r2() * h, 3, 2); }
+      g.filter = 'blur(14px)'; g.fillStyle = 'rgba(70,44,104,0.32)'; g.beginPath(); g.ellipse(w * 0.27, h * 0.6, 210, 90, -0.2, 0, Math.PI * 2); g.fill();
+      g.filter = 'blur(2px)';
+      for (let k = 0; k < 520; k++) { const a = r2() * Math.PI * 2, rr = Math.sqrt(r2()) * 160; g.fillStyle = `rgba(${78 + r2() * 30},${88 + r2() * 26},${42 + r2() * 16},${0.55 + r2() * 0.35})`; g.beginPath(); g.ellipse(w * 0.22 + Math.cos(a) * rr * 1.3, h * 0.42 + Math.sin(a) * rr * 0.7, 5 + r2() * 8, 3 + r2() * 4, r2() * 3, 0, Math.PI * 2); g.fill(); }
+      g.strokeStyle = 'rgba(70,46,34,0.8)'; g.lineWidth = 4; for (let k = 0; k < 6; k++) { const a = r2() * Math.PI * 2; g.beginPath(); g.moveTo(w * 0.22, h * 0.44); g.quadraticCurveTo(w * 0.22 + Math.cos(a) * 60, h * 0.44 + Math.sin(a) * 30, w * 0.22 + Math.cos(a) * 150, h * 0.42 + Math.sin(a) * 80); g.stroke(); }
+      g.filter = 'none';
+      g.strokeStyle = 'rgba(90,60,50,0.75)'; g.lineWidth = 2; [0.2, 0.235, 0.27].forEach((y) => { g.beginPath(); g.moveTo(0, h * y); g.lineTo(w, h * y + 20); g.stroke(); });
+      for (let x = 30; x < w; x += 170) { g.fillStyle = '#6b4a36'; g.fillRect(x, h * 0.16, 12, h * 0.14); g.fillStyle = 'rgba(70,40,110,0.4)'; g.fillRect(x + 12, h * 0.3, 34, 8); }
+      const sh = g.createLinearGradient(0, 0, w, h); sh.addColorStop(0.15, 'rgba(255,255,255,0)'); sh.addColorStop(0.28, 'rgba(255,255,255,0.2)'); sh.addColorStop(0.34, 'rgba(255,255,255,0)');
+      g.fillStyle = sh; g.fillRect(0, 0, w, h);
+    });
+    yard.repeat.set(1, (TOP - SILL) / 0.24); yard.wrapT = THREE.ClampToEdgeWrapping; yard.needsUpdate = true;   /* the view fills the band of glass the camera sees over the sill */
+    const glassM = new THREE.MeshBasicMaterial({ name: 'window-view-glass', map: yard, color: 0xffffff });
+    glassM.userData.txSurface = false;
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(WWD, TOP - SILL), glassM);
+    glass.rotation.y = Math.PI; glass.position.set(XC, (SILL + TOP) / 2, WZ - 0.004); glass.userData.txBevel = false; R.scene.add(glass);
+    const casing = new THREE.MeshStandardMaterial({ name: 'stained-mesquite-window-casing', color: 0x9a5a34, roughness: 0.38 });
+    const win = new THREE.Group(); win.name = 'window';
+    const wb = (w, h, d, r, x, y, z) => { const m = TXT.roundedBox(w, h, d, r, casing); m.position.set(x, y, z); win.add(m); return m; };
+    wb(WWD + 0.2, 0.032, 0.1, 0.008, XC, SILL - 0.016, WZ - 0.05);          /* the sill, standing proud of the wall */
+    wb(WWD + 0.08, 0.05, 0.02, 0.006, XC, SILL - 0.06, WZ - 0.01);          /* the apron under it */
+    wb(0.075, TOP - SILL + 0.1, 0.03, 0.008, X0 - 0.03, (SILL + TOP) / 2, WZ - 0.015);
+    wb(0.075, TOP - SILL + 0.1, 0.03, 0.008, X1 + 0.03, (SILL + TOP) / 2, WZ - 0.015);
+    wb(WWD, 0.06, 0.035, 0.008, XC, SILL + 0.035, WZ - 0.022);              /* the lower sash's bottom rail */
+    wb(0.03, TOP - SILL, 0.028, 0.006, XC, (SILL + TOP) / 2, WZ - 0.02);     /* the muntin */
+    wb(WWD, 0.03, 0.028, 0.006, XC, SILL + 0.5, WZ - 0.02);
+    win.traverse((k) => { if (k.isMesh) { k.castShadow = true; k.receiveShadow = true; } });
+    R.scene.add(win);
   }
 
   /* THE DESK: the kit's office desk in oak, the sitter's side (its drawers) toward her at -z */
   const desk = K.make('desk', { w: 1.6, d: 0.8, h: DESK_Y, pedestal: 'right', wood: 0xc07a3c, seed: 5 });
   desk.position.set(0, 0, DESK_Z); desk.rotation.y = 0.1; TXT.add(R, desk); TXT.contact(R, desk);
+  /* the top is varnished: a clear coat over the veneer, so the sun pool and the window glint on it */
+  { let topMesh = null; desk.updateMatrixWorld(true); const bb = new THREE.Box3();
+    desk.traverse((m) => { if (!m.isMesh) return; bb.setFromObject(m); const sz = bb.getSize(new THREE.Vector3()); if (sz.y < 0.05 && sz.x > 1.4 && bb.max.y > DESK_Y - 0.01) topMesh = m; });
+    if (!topMesh) throw new Error('the desk has no top to varnish');
+    const src = topMesh.material, ph = new THREE.MeshPhysicalMaterial();
+    THREE.MeshStandardMaterial.prototype.copy.call(ph, src); ph.defines = { STANDARD: '', PHYSICAL: '' };
+    ph.name = 'varnished-oak-veneer'; ph.clearcoat = 0.7; ph.clearcoatRoughness = 0.28; ph.roughness = Math.min(0.6, src.roughness);
+    ph.userData = Object.assign({}, src.userData, { txSurface: 'wood' }); topMesh.material = ph; }
 
   /* soft contact shading at true size, navy violet, offset away from the key */
   const softTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(16px)'; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(36, 36, w - 72, h - 72, 26); g.fill(); });
@@ -228,15 +276,41 @@ window.renderReady = (async () => {
   /* THE CLINICIAN: seated in her own chair, hands resting flat and empty on the near oak; her head is behind the camera */
   const sitter = K.make('person', Object.assign({}, CH.CLINICIAN, {
     pose: 'sit_read', headPitch: 0.6, role: 'official', skin: 0x8a5a40,
-    hands: [[0.15, DESK_Y, 0.42], [-0.12, DESK_Y, 0.44]], handShape: ['rest', 'rest'], handDetail: 'near'
+    hands: [[0.085, DESK_Y, 0.4], [-0.075, DESK_Y, 0.425]], handShape: ['rest', 'rest'], handDetail: 'near'
   }));
   sitter.position.set(0.2, 0, 0); R.scene.add(sitter);
   sitter.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   sitter.updateMatrixWorld(true);
   { const bb = new THREE.Box3();
     sitter.traverse((m) => { if (!m.isMesh) return; bb.setFromObject(m); const c = bb.getCenter(new THREE.Vector3()); if (c.y > 1.12) m.visible = false; }); }
-  soft(R.scene, 0.12, 0.2, 0.36, DESK_Y + 0.0006, 0.46, 0.35, 0.2);
-  soft(R.scene, 0.12, 0.2, 0.09, DESK_Y + 0.0006, 0.48, 0.35, -0.2);
+  /* where the hands rest: a worn, rubbed patch in the varnish, a close contact shade under each palm along its own
+   * heading and a tighter one where the fingers meet the oak, and a soft spill of the window's light that models them */
+  {
+    const A = (sitter.userData.attach || {}).hands || [];
+    const wear = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(22px)'; g.fillStyle = 'rgba(255,236,200,1)'; g.beginPath(); g.ellipse(w / 2, h / 2, w * 0.34, h * 0.3, 0, 0, Math.PI * 2); g.fill(); g.filter = 'none'; const r2 = CH.rng(9); for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(255,240,215,${r2() * 0.35})`; g.lineWidth = 1; const x = w * (0.2 + r2() * 0.6), y = h * (0.25 + r2() * 0.5); g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r2() - 0.5) * 60, y + (r2() - 0.5) * 14); g.stroke(); } });
+    const wm = new THREE.MeshBasicMaterial({ name: 'varnish-wear-rub', map: wear, transparent: true, opacity: 0.16, depthWrite: false });
+    wm.userData.txSurface = false;
+    const wq = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.34), wm); wq.rotation.x = -Math.PI / 2; wq.rotation.z = 0.1; wq.position.set(0.21, DESK_Y + 0.0004, 0.45); wq.userData.txBevel = false; wq.renderOrder = 0; R.scene.add(wq);
+    const mid = new THREE.Vector3();
+    let n = 0;
+    A.forEach((h, i) => {
+      if (!h || !h.palm) return;
+      const pw = sitter.localToWorld(new THREE.Vector3().fromArray(h.palm.toArray ? h.palm.toArray() : h.palm));
+      const sx = i === 0 ? 0.18 : -0.18, head = Math.atan2(pw.x - (0.2 + sx), pw.z - 0.05);
+      soft(R.scene, 0.1, 0.21, pw.x - 0.008, DESK_Y + 0.0007, pw.z + 0.02, 0.5, head);
+      soft(R.scene, 0.07, 0.1, pw.x + Math.sin(head) * 0.07 - 0.004, DESK_Y + 0.0008, pw.z + Math.cos(head) * 0.07, 0.5, head);
+      mid.add(pw); n++;
+    });
+    if (n !== 2) throw new Error('the clinician\'s two resting hands were not measured');
+    mid.multiplyScalar(1 / n);
+    const sd = TXT.sunDir(), spill = new THREE.SpotLight(0xffe2b8, 1, 0, 0.3, 0.95, 2);
+    let key = 0; R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) key = Math.max(key, l.intensity); });
+    const D = 1.1; spill.intensity = (key || 3) * 0.5 * D * D;
+    spill.position.copy(mid.clone().add(new THREE.Vector3(sd.x, sd.y, sd.z).multiplyScalar(D)));
+    spill.target.position.copy(mid); R.scene.add(spill.target);
+    spill.castShadow = true; spill.shadow.mapSize.set(2048, 2048); spill.shadow.bias = -0.0004; spill.shadow.normalBias = 0.002; spill.shadow.radius = 4; spill.shadow.camera.near = 0.2; spill.shadow.camera.far = 3;
+    R.scene.add(spill);
+  }
 
   /* THE FILM: the recorder's ring breathes, the top sheets of two piles lift at the corner in the room's air */
   TXT.act(R, ring, 'fn', { name: 'recorder-ring', fn: (t, o) => { o.material.emissiveIntensity = 1.6 * (0.55 + 0.45 * Math.cos(Math.PI * 2 * t / 2.2)); } });

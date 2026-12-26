@@ -14,9 +14,9 @@
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:424px; top:150px; width:576px; text-align:right">Hospitals, clinics and EMS are named</h1>
 <p class="dek" id="dek" data-follow="22" style="left:530px; width:470px; text-align:right">Recipients must set up a way for providers using the tools to share best practices and troubleshoot challenges.</p>
-<div class="lab plain" id="lab-hosp" style="font-size:28px; background:rgba(12,40,78,0.8)">Rural hospital</div>
-<div class="lab plain" id="lab-clinic" style="font-size:28px; background:rgba(12,40,78,0.8)">Rural health clinic</div>
-<div class="lab plain" id="lab-ems" style="font-size:28px; background:rgba(12,40,78,0.8)">EMS provider</div>
+<div class="lab plain" id="lab-hosp" style="font-size:24px; background:rgba(12,40,78,0.86)">Rural hospital</div>
+<div class="lab plain" id="lab-clinic" style="font-size:24px; background:rgba(12,40,78,0.86)">Rural health clinic</div>
+<div class="lab plain" id="lab-ems" style="font-size:24px; background:rgba(12,40,78,0.86)">EMS provider</div>
 <script>window.FIG = {"stakeholders": 3};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -152,6 +152,30 @@ window.renderReady = (async () => {
   rb(0.24, 0.12, BW - 0.2, 0.05, M.seam, BL - 0.16, B1 + 0.07, 0);
   [-0.85, -0.45, 0.45, 0.85].forEach((z, i) => rb(0.25, 0.1, 0.34, 0.04, i % 3 === 0 ? M.warnA : M.warnB, BL - 0.16, B1 + 0.08, z));
   rb(0.25, 0.1, 0.5, 0.04, M.flood, BL - 0.16, B1 + 0.08, 0);
+  /* the rear crown light bar the camera sees: an aluminium base on two feet, red heads at the ends, a white flood between */
+  rb(0.3, 0.06, BW - 0.3, 0.025, M.alum, 0.2, B1 + 0.05, 0);
+  [-0.8, 0.8].forEach((z) => rb(0.12, 0.06, 0.12, 0.02, M.alum, 0.2, B1 + 0.02, z));
+  const barRed = [], barWhite = [];
+  [-0.84, -0.5, 0.5, 0.84].forEach((z) => barRed.push(rb(0.24, 0.16, 0.3, 0.06, M.warnA, 0.18, B1 + 0.16, z)));
+  barRed.forEach((m, i) => { if (i % 2) m.material = M.warnB; });
+  [-0.16, 0.16].forEach((z) => barWhite.push(rb(0.24, 0.16, 0.3, 0.06, M.flood, 0.18, B1 + 0.16, z)));
+  rb(0.28, 0.03, BW - 0.34, 0.012, M.seam, 0.18, B1 + 0.255, 0);
+  /* chrome grab rails on both rear pillars, on standoff feet */
+  [-1, 1].forEach((s) => {
+    const z = s * (OW + 0.07);
+    K.bar(new THREE.Vector3(-0.09, 1.15, z), new THREE.Vector3(-0.09, 2.15, z), 0.02, M.chrome, 14, box);
+    [1.18, 2.12].forEach((y) => K.bar(new THREE.Vector3(-0.01, y, z), new THREE.Vector3(-0.09, y, z), 0.016, M.chrome, 10, box));
+  });
+  /* road dust along the sills: red clay haze climbing the lower skin, heaviest at the wheel */
+  const dustTex = CH.canvasTex(THREE, 512, 64, (g, w, h) => {
+    const rr = CH.rng(81), gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(168,100,66,0.6)'); gr.addColorStop(0.45, 'rgba(180,118,82,0.22)'); gr.addColorStop(1, 'rgba(190,130,90,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    /* soft vertical streaks where rain cut the dust, never specks */
+    for (let k = 0; k < 60; k++) { const x = rr() * w, hh = h * (0.3 + rr() * 0.5); const sg = g.createLinearGradient(0, h, 0, h - hh); sg.addColorStop(0, 'rgba(160,96,62,0.18)'); sg.addColorStop(1, 'rgba(160,96,62,0)'); g.fillStyle = sg; g.fillRect(x, h - hh, 2 + rr() * 6, hh); }
+  }, [1, 1]);
+  const dustM = new THREE.MeshStandardMaterial({ map: dustTex, transparent: true, roughness: 0.95, depthWrite: false }); dustM.userData.txSurface = false;
+  [-1, 1].forEach((s) => { const d = new THREE.Mesh(new THREE.PlaneGeometry(BL - 0.06, 0.34), dustM); d.position.set(BL / 2, B0 + 0.16, s * (BW / 2 + 0.013)); d.rotation.y = s > 0 ? 0 : Math.PI; d.renderOrder = 2; box.add(d); });
+  { const d = new THREE.Mesh(new THREE.PlaneGeometry(BW - 0.04, 0.36), dustM); d.position.set(-0.075, B0 + 0.17, 0); d.rotation.y = -Math.PI / 2; d.renderOrder = 2; box.add(d); }
 
   /* the patient compartment: a cot with its mattress and a folded sheet, a squad bench, cabinets, ceiling lights */
   rb(1.95, 0.08, 0.6, 0.02, M.frameDark, 1.35, 1.3, -0.15);
@@ -167,8 +191,8 @@ window.renderReady = (async () => {
   const glow = new THREE.PointLight(0xfff1d8, 2.2, 4, 2); glow.position.set(1.0, 2.3, 0); box.add(glow);
 
   /* the rear step, diamond tread on a black bumper, and the sill plate */
-  rb(0.34, 0.08, 2.1, 0.02, tread, -0.17, 0.56, 0);
-  rb(0.38, 0.14, 2.2, 0.04, M.rubber, -0.15, 0.46, 0);
+  rb(0.44, 0.07, 2.12, 0.02, tread, -0.22, 0.57, 0);
+  rb(0.46, 0.14, 2.2, 0.04, M.rubber, -0.2, 0.46, 0);
   rb(0.1, 0.02, 2 * OW, 0.006, tread, 0.05, OH0 + 0.005, 0);
   [-0.7, 0.7].forEach((z) => rb(0.5, 0.08, 0.1, 0.02, M.frameDark, 0.15, 0.62, z));
 
@@ -206,10 +230,18 @@ window.renderReady = (async () => {
     rb(0.02, 0.52, dw - 0.32, 0.05, M.seam, -0.03, 2.05, dz, piv); rb(0.024, 0.46, dw - 0.38, 0.045, M.glass, -0.032, 2.05, dz, piv);
     rb(0.014, OH1 - OH0 - 0.2, dw - 0.16, 0.02, M.cab, 0.035, (OH0 + OH1) / 2 - 0.1, dz, piv);
     rb(0.04, 0.04, 0.2, 0.015, M.chrome, 0.05, 1.45, -s * (dw - 0.16), piv);
-    [OH0 + 0.12, (OH0 + OH1) / 2, OH1 - 0.05].forEach((y) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.14, 14), M.chrome); h.position.set(0, y, 0); piv.add(h); });
+    /* the door's extruded aluminium edge, so it reads as a framed door and never a slab */
+    const y0 = OH0 - 0.06 + 0.0, y1 = OH1 + 0.06, za = -s * 0.01, zb = -s * (dw - 0.01);
+    [[[0, y0, za], [0, y1, za]], [[0, y0, zb], [0, y1, zb]], [[0, y0, za], [0, y0, zb]], [[0, y1, za], [0, y1, zb]]].forEach(([a, b]) => K.bar(new THREE.Vector3(...a), new THREE.Vector3(...b), 0.034, M.alum, 12, piv));
+    /* three piano hinge knuckles with strap leaves across door and body, a check strap at the top */
+    [OH0 + 0.12, (OH0 + OH1) / 2, OH1 - 0.08].forEach((y) => {
+      const h = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.2, 16), M.chrome); h.position.set(0, y, 0); piv.add(h);
+      rb(0.02, 0.12, 0.22, 0.01, M.alum, -0.035, y, -s * 0.12, piv);
+    });
+    rb(0.04, 0.03, 0.3, 0.012, M.rubber, 0.04, OH1 - 0.2, -s * 0.18, piv);
     return piv;
   };
-  const doorNear = door(1, 1.78), doorFar = door(-1, -1.7);
+  const doorNear = door(1, 1.62), doorFar = door(-1, -1.7);
 
   place(amb, [0, 0, 0], 0);
   TXT.contact(R, amb);
@@ -234,8 +266,35 @@ window.renderReady = (async () => {
   hosp.scale.setScalar(HSCALE);
   place(hosp, HPOS, HRY);
   const HCAN = [HPOS[0] + HF[0] * 26 * HSCALE, 8.6 * HSCALE, HPOS[2] + HF[1] * 26 * HSCALE];
-  const clipH = new THREE.Plane(new THREE.Vector3(0, -1, 0), 10.15 * HSCALE);
+  const clipH = new THREE.Plane(new THREE.Vector3(0, -1, 0), 5.66 * HSCALE);   /* one storey and the canopy line: the facade stays low, out of the type's sky */
   hosp.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.clippingPlanes = [clipH]; } if (m.isSprite) m.visible = false; });
+
+  /* ---- THE EMERGENCY ENTRY CANOPY the ambulance backs under: a deep fascia on round columns, glass doors behind ---- */
+  const canPre = K.mat('canopy-precast-concrete', { color: 0xe8dcc6, roughness: 0.7 });
+  const canSoff = K.mat('canopy-soffit-paint', { color: 0xf1e8d8, roughness: 0.8 });
+  const CX0 = -7.0, CX1 = 3.4, CZ0 = -6.4, CZ1 = -1.5, CY = 3.45;   /* the canopy runs along the ambulance's far side over the entry walk; the bay is one place */
+  const fascia = TXT.roundedBox(CX1 - CX0, 0.62, CZ1 - CZ0, 0.08, canPre, { segments: 3 });
+  place(fascia, [(CX0 + CX1) / 2, CY + 0.31, (CZ0 + CZ1) / 2], 0);
+  const soff = TXT.roundedBox(CX1 - CX0 - 0.3, 0.04, CZ1 - CZ0 - 0.3, 0.01, canSoff); place(soff, [(CX0 + CX1) / 2, CY - 0.01, (CZ0 + CZ1) / 2], 0);
+  const capM = K.mat('canopy-coping-brushed-aluminium', { color: 0xc8ccd0, roughness: 0.3, metalness: 0.85 });
+  const cope = TXT.roundedBox(CX1 - CX0 + 0.06, 0.08, CZ1 - CZ0 + 0.06, 0.03, capM); place(cope, [(CX0 + CX1) / 2, CY + 0.66, (CZ0 + CZ1) / 2], 0);
+  const downM = new THREE.MeshStandardMaterial({ color: 0xfff1dc, emissive: 0xfff1dc, emissiveIntensity: 1.0 }); downM.userData.txSurface = false;
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) { const l = TXT.roundedBox(0.4, 0.03, 0.4, 0.01, downM); place(l, [CX0 + 1.2 + i * 2.0, CY - 0.04, CZ0 + 1.4 + j * 2.4], 0); l.castShadow = false; }
+  [[-4.2, CZ1 - 0.4], [-1.6, CZ1 - 0.4], [2.8, CZ1 - 0.4]].forEach(([x, z]) => {
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, CY, 32), canPre); place(c, [x, CY / 2, z], 0);
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.36, 0.3, 32), K.finish.concrete()); place(b, [x, 0.15, z], 0);
+  });
+  /* the entry wall under it: cream precast with a pair of tinted sliding doors in an aluminium frame, a red curb nose */
+  const wallM = K.mat('entry-wall-precast-concrete', { color: 0xe4d6bc, roughness: 0.75 });
+  const ew = TXT.roundedBox(CX1 - CX0 - 1.2, CY, 0.4, 0.04, wallM); place(ew, [(CX0 + CX1) / 2 - 0.4, CY / 2, CZ0 - 0.2], 0);
+  const efr = K.mat('entry-door-frame-aluminium', { color: 0xb8bcc2, roughness: 0.35, metalness: 0.8 });
+  const egl = K.mat('entry-door-glass', { color: 0x2f5470, roughness: 0.06, metalness: 0.35 });
+  const dfr = TXT.roundedBox(3.4, 2.7, 0.12, 0.03, efr); place(dfr, [-3.6, 1.35, CZ0 + 0.04], 0);
+  [-0.82, 0.82].forEach((dx) => { const g = TXT.roundedBox(1.55, 2.5, 0.06, 0.02, egl); place(g, [-3.6 + dx, 1.3, CZ0 + 0.11], 0); });
+  const curbM = K.mat('curb-nose-paint', { color: 0xb8402c, roughness: 0.6 });
+  const curb = TXT.roundedBox(CX1 - CX0 - 1.0, 0.16, 0.3, 0.04, curbM); place(curb, [(CX0 + CX1) / 2 - 0.3, 0.14, CZ0 + 0.85], 0);
+  const walk = TXT.roundedBox(CX1 - CX0 - 1.0, 0.16, 0.7, 0.03, K.finish.concrete()); place(walk, [(CX0 + CX1) / 2 - 0.3, 0.13, CZ0 + 0.35], 0);
+  [fascia, cope, ew, curb, walk].forEach((o) => TXT.contact(R, o));
 
   /* the apron: a jointed concrete slab under the bay, painted bay lines, a curb at the walk */
   const conc = K.finish.concrete().clone(); conc.name = 'conc-pad-apron'; conc.color = new THREE.Color(0xe2cfb2);
@@ -251,11 +310,11 @@ window.renderReady = (async () => {
 
   /* ---- THE PEOPLE: a paramedic at the tailgate, near profile, and a clinic nurse three quarters away showing him a phone ---- */
   const medic = K.make('person', { role: 'worker', pose: 'stand', vest: true, seed: 31, hat: 'cap', hatColor: 0x2a3a5e, shirt: 0x2f3f5e, trousers: 0x2a3346 });
-  place(medic, [-0.8, 0, 0.6], Math.PI / 2 + 0.35);
+  place(medic, [-0.75, 0, 0.62], -2.95);   /* turned to the nurse, a quarter away from the lens */
   TXT.contact(R, medic);
   const PH = [-0.18, 1.24, 0.32];
   const nurse = K.make('person', Object.assign({}, CH.CLINICIAN, { pose: 'stand', seed: 37, hat: 'none', headPitch: 0.35, hands: [null, PH] }));
-  place(nurse, [-0.45, 0, -0.35], Math.PI / 2 - 0.12);
+  place(nurse, [-0.85, 0, -0.42], 1.12);   /* turned to the paramedic, a quarter away from the lens */
   TXT.contact(R, nurse);
   /* the phone in her right hand, turned up toward him; its screen is the grant's tool and carries the accent */
   const phone = new THREE.Group();
@@ -276,6 +335,7 @@ window.renderReady = (async () => {
   const flash = (t, ph) => (t === 0 || Math.floor(t / 0.45) % 2 === ph) ? 2.6 : 0.12;
   TXT.act(R, warnMesh(M.warnA), 'fn', { name: 'warn-a', fn: (t) => { M.warnA.emissiveIntensity = flash(t, 0); } });
   TXT.act(R, warnMesh(M.warnB), 'fn', { name: 'warn-b', fn: (t) => { M.warnB.emissiveIntensity = flash(t, 1); } });
+  TXT.act(R, barWhite[0], 'blink', { name: 'rear-bar-white', period: 0.9, duty: 0.5, low: 0.25 });
   TXT.act(R, doorNear, 'swing', { name: 'near-door', axis: 'y', amp: 0.06, period: 3.4 });
   TXT.act(R, doorFar, 'swing', { name: 'far-door', axis: 'y', amp: 0.035, period: 4.1 });
   TXT.act(R, phoneGlow, 'fn', { name: 'screen', fn: (t, o) => { const k = 0.5 + 0.5 * Math.cos(Math.PI * 2 * t / 2.2); o.material.opacity = 0.55 + 0.35 * k; scrM.emissiveIntensity = 1.2 + 0.6 * k; } });
@@ -286,21 +346,22 @@ window.renderReady = (async () => {
   /* acceptance: the ambulance owns at least half the frame width, each person at least a quarter of its height */
   const ar = CH.rectOf(THREE, R, box, 0), arx0 = Math.max(0, ar[0]), arx1 = Math.min(CH.W, ar[0] + ar[2]);
   if ((arx1 - arx0) / CH.W < 0.5) throw new Error('the ambulance spans ' + ((arx1 - arx0) / CH.W).toFixed(2) + ' of the width');
-  [medic, nurse].forEach((p, i) => { const h0 = CH.project(THREE, R, [p.position.x, 0, p.position.z]), h1 = CH.project(THREE, R, [p.position.x, 1.7, p.position.z]); if ((h0[1] - h1[1]) / CH.H < 0.25) throw new Error('person ' + i + ' is ' + ((h0[1] - h1[1]) / CH.H).toFixed(2) + ' of the height'); });
+  [medic, nurse].forEach((p, i) => { p.position.applyAxisAngle(UP, 0); const h0 = CH.project(THREE, R, [p.position.x, 0, p.position.z]), h1 = CH.project(THREE, R, [p.position.x, 1.7, p.position.z]); if ((h0[1] - h1[1]) / CH.H < 0.25) throw new Error('person ' + i + ' is ' + ((h0[1] - h1[1]) / CH.H).toFixed(2) + ' of the height'); });
 
   /* the three pills, pinned to the three providers */
-  const pill = (id, p, dx, dy) => { const el = document.getElementById(id), q = CH.project(THREE, R, L(p)); el.style.left = Math.round(q[0] - el.offsetWidth / 2 + (dx || 0)) + 'px'; el.style.top = Math.round(q[1] + (dy || 0)) + 'px'; return q; };
-  pill('lab-hosp', [HPOS[0], 7.4 * HSCALE, HPOS[2]], 10, -20);   /* on the hospital's own wall: its porte cochere stands behind the cab, past the frame's right edge */
-  pill('lab-clinic', [-0.45, 1.9, -0.35], 130, -70);
-  pill('lab-ems', [2.4, 2.64, 1.18], 0, 30);
+  const pill = (id, p, dx, dy) => { const el = document.getElementById(id), q = CH.project(THREE, R, L(p)); el.style.left = Math.round(Math.max(84, Math.min(CH.W - 84 - el.offsetWidth, q[0] - el.offsetWidth / 2 + (dx || 0)))) + 'px'; el.style.top = Math.round(q[1] + (dy || 0)) + 'px'; return q; };
+  /* each pill seated on its own subject: the hospital on its entry canopy fascia, the clinic over the nurse, EMS over the paramedic */
+  pill('lab-hosp', [0.2, CY + 0.31, CZ1], 0, -23);
+  pill('lab-clinic', [-0.85, 1.95, -0.42], -40, -100);
+  pill('lab-ems', [-0.75, 1.95, 0.62], 60, -30);
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.4, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 220 });
-    CH.seat(cx, { sel: '.dek', a: 0.3, fade: 80 });
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.58, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.48, fade: 220 });
+    CH.seat(cx, { sel: '.dek', a: 0.45, fade: 90 });
     TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.28, height: 170 });
   }
   const cx = document.getElementById('art').getContext('2d');

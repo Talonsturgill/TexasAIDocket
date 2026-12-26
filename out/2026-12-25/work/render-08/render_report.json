@@ -118,11 +118,11 @@
         },
         {
           "text": "Rural hospital",
-          "x": 93,
-          "y": 602,
-          "w": 295,
-          "h": 51,
-          "font_px": 28,
+          "x": 84,
+          "y": 393,
+          "w": 259,
+          "h": 46,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -130,21 +130,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              115,
-              608,
-              251,
-              37
+              106,
+              399,
+              215,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "Rural health clinic",
-          "x": 145,
-          "y": 707,
-          "w": 384,
-          "h": 51,
-          "font_px": 28,
+          "x": 84,
+          "y": 664,
+          "w": 336,
+          "h": 46,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -152,21 +152,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              167,
-              713,
-              340,
-              37
+              106,
+              670,
+              292,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "EMS provider",
-          "x": 636,
-          "y": 679,
-          "w": 259,
-          "h": 51,
-          "font_px": 28,
+          "x": 299,
+          "y": 730,
+          "w": 228,
+          "h": 46,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(251, 255, 240)",
@@ -174,10 +174,10 @@
           "overlap_ok": false,
           "lines": [
             [
-              658,
-              685,
-              215,
-              37
+              321,
+              736,
+              184,
+              31
             ]
           ],
           "anc": []
@@ -256,9 +256,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 106685,
+      "render_ms": 79417,
       "ok": true,
-      "load_ms": 1024,
+      "load_ms": 580,
       "canvases": [
         {
           "x": 0,
@@ -270,8 +270,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 126.3,
-          "variance": 3446.4
+          "mean": 123.5,
+          "variance": 3446.6
         }
       ],
       "breather": false,

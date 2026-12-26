@@ -38,3 +38,26 @@ recorder ring emissive breathes (fn), top sheets of prior auth and documentation
 - Bottom centre shows a sliver of her lap/chair in dark.
 Next: warm the paper edge shade (lower env on paper or warmer side colour), crop the hands lower or cover more with
 cuffs, make the rail warmer.
+
+## Rework, round 1 (critique r1-slide-03.json 7.2, flow.json weakest: hands upright like gloves; empty blue top)
+Fixes, all in the existing slide, copy and FIG untouched:
+- Hands: grip points pulled in toward her midline ([0.085, DESK_Y, 0.4], [-0.075, DESK_Y, 0.425] in her frame) so each
+  rests angled a little inward along its own heading. Contact shades now read from `attach.hands[i].palm` and laid
+  along each hand's heading (a palm shade and a tighter fingertip shade), a worn rubbed patch in the varnish under them,
+  and a narrow warm SpotLight spill (0xffe2b8, cone 0.3, casts shadows) from the key direction so the hands are modelled
+  and cast real shadows on the oak instead of sitting flat-lit in shade. Throws if the two hands are not measured.
+- Top quarter: a window in the wall over the piles (x -0.22 to 0.38, sill y 1.0), stained mesquite casing, proud sill,
+  apron, sash rail and muntin with shadows; through the glass (MeshBasic, txSurface false) a painted yard seen from
+  above: sunlit red clay, caliche track, wire fence on cedar posts, a mesquite with its navy shade. Texture repeat fits
+  the view into the band of glass the camera sees. Rail and baseboard warmed to 0xf4b77a (cream had gone mint).
+- Oak top swapped to MeshPhysical with clearcoat 0.7 (varnished), found by size and throws if absent.
+Renders this round: 5 completed (one shader compile failure retried, passed on rerun unchanged).
+1. hands in, spill, window top left: window corner read as a frame, casing olive, kicker contrast 3.9 warn.
+2. window centred: big olive casing, glass abstract orange blocks.
+3. mesquite stained casing (no more olive), repainted yard; view only showed its bottom band.
+4. texture repeat fits whole view in the visible band: fence, tree, track read.
+5. mesquite toned olive, finer leaves, branches; shade navy not magenta. qa WARN fails 0 (ROOM IN FRAME verdict only),
+   value_register ok (vivid 0.379, grey mid 0.113).
+Still weak: the kit's rest hand keeps straight fingers and a splayed thumb (finger curl needs a kit change in
+people.js, not this lane); the white shirt cuffs are a hard edge at the wrist. Window glass is a painted view (flat).
+Motion plate: strict run started twice; the first hit the 30 minute background limit (GPU shared with eight artists), the second was stopped on the coordinator's finalize order before it printed a verdict. Rig unchanged from round 0 (recorder ring breathes, two top sheets lift).

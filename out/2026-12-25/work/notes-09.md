@@ -55,3 +55,30 @@ Build (all in the slide, chassis only for CH.boot/stage/aim/rigSpec/rigOpts/seat
 - A small dark diagonal edge right of the pickup's rear wheel near x 1030 y 1200 (probably the tracks plane or the truck
   contact mark).
 - Mesquite is not in frame (plan listed it); its shadow stands for it.
+
+## Rework round 1 (r1-slide-09.json 7.6, flow.json craft weakest 7.5; machine_qa worst-point contrast 4.5 on hook and dek)
+Backup of the pre-rework slide: work/render-09/slide-09.r6.html.bak.
+- r7 to r9 (renders 8 to 10 in the report counter) changes, one pass:
+  - door rehung on the RIGHT jamb (group scale.x = -1, rotation.y = OPEN 2.0, about 115 degrees out) so the push bar face,
+    closer arm and free edge turn to camera; closer shoe moved to x DOOR.x1 - 0.5; wedge enlarged 0.24 x 0.072 x 0.1, warm
+    dark rubber, jammed on the camera side under the free edge (the side the closer pulls toward), plus a violet radial
+    contact shadow decal under it. The crop shows the wedge, push bar and closer arm.
+  - canopy: front fascia band dropping below the deck, end returns, a drip edge, top cap, vented soffit panels (V grooves,
+    perforated strip) with two warm can lights, tie rods into clevis plate pairs with a bolt, bolted wall plates.
+  - key lower and warmer: el 9 (was 15), colour 0xffa95a x1.4; horizon deeper blue 0x52a8ee (no gold horizon, it would
+    sit behind the white dek).
+  - green spill: spot 170 (was 70) aimed out to (-0.9, 0, 3.6); strip now one fan painted for z 0 to 5.6, laid as two
+    planes (stoop top, lot), each a normal-blend green tint (0x1f9a68, 0.62) under an additive glow (0.72), so it reads
+    green on sunlit caliche at 432 px. Film act drives both opacities.
+  - lot: tyre tracks repainted (ruts with a lit lip, tread hatch, thrown caliche), plane moved to the visible lot (z 2.2
+    to 12.2); a loose concrete wheel stop with rebar pins at (-2.3, 4.9); 18 flat caliche cobbles z 2.6 to 6.8, kept off
+    the footer.
+  - camera [-2.2, 1.35, 15.4] (closer). Type seats: hook+dek a 0.4 (was 0.3), dek a 0.34 (was 0.22).
+- Result r9: qa WARN 0 fails 1 warn (sky in frame verdict only; both contrast warns gone), value_register ok (grey mid
+  0.172, vivid 0.537, near black 0.005). Self score 8.2.
+- Still weak: door leaf is still a narrow slice of the frame (about a tenth of its width); cobbles are low poly; the
+  sky reads afternoon blue, the late hour is carried by the low gold key and long shadows only.
+- Motion plate (motion_plates.py --strict) NOT finished: stopped at the 30 minute background limit with about a third of
+  the frames written, the GPU shared with eight other plate renders. The rig kept its six acts (threshold light now drives
+  both spill layers' opacity, green spot, green wall glow, door at the wedge, notice, mesquite sway and leaves); rerun the
+  strict command when the GPU is free.

@@ -74,7 +74,7 @@
           "text": "HHSC is offering federal grants to rural health networks and cooperatives. Every scene in this deck is drawn to illustrate.",
           "x": 80,
           "y": 357,
-          "w": 780,
+          "w": 600,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -86,19 +86,19 @@
             [
               80,
               357,
-              667,
+              566,
               42
             ],
             [
               80,
               400,
-              765,
+              597,
               42
             ],
             [
               80,
               443,
-              307,
+              577,
               42
             ]
           ],
@@ -178,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 79696,
+      "render_ms": 81303,
       "ok": true,
-      "load_ms": 1094,
+      "load_ms": 636,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 79,
-          "variance": 1461.5
+          "mean": 102.1,
+          "variance": 2785.8
         }
       ],
       "breather": false,

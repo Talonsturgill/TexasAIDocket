@@ -44,11 +44,11 @@
         },
         {
           "text": "Every funded site will measure outcomes",
-          "x": 90,
+          "x": 72,
           "y": 150,
-          "w": 900,
-          "h": 189,
-          "font_px": 96.5,
+          "w": 800,
+          "h": 281,
+          "font_px": 95.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -56,25 +56,31 @@
           "overlap_ok": false,
           "lines": [
             [
-              121,
-              137,
-              839,
-              119
+              72,
+              138,
+              671,
+              117
             ],
             [
-              167,
+              72,
               232,
-              746,
-              119
+              501,
+              117
+            ],
+            [
+              72,
+              325,
+              382,
+              117
             ]
           ],
           "anc": []
         },
         {
           "text": "Software and hardware must fully comply with CMS Health Tech Ecosystem criteria. CMS Early Adopters get priority.",
-          "x": 150,
-          "y": 361,
-          "w": 780,
+          "x": 72,
+          "y": 455,
+          "w": 660,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -84,21 +90,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              163,
-              361,
-              754,
-              42
-            ],
-            [
-              160,
-              404,
-              761,
-              42
-            ],
-            [
+              72,
               455,
-              447,
-              171,
+              607,
+              42
+            ],
+            [
+              72,
+              498,
+              611,
+              42
+            ],
+            [
+              72,
+              540,
+              467,
               42
             ]
           ],
@@ -106,110 +112,110 @@
         },
         {
           "text": "Clinical quality",
-          "x": 175,
-          "y": 699,
-          "w": 251,
-          "h": 41,
-          "font_px": 24,
+          "x": 321,
+          "y": 685,
+          "w": 258,
+          "h": 62,
+          "font_px": 30,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(35, 42, 94)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              175,
-              697,
-              251,
-              43
+              320,
+              684,
+              260,
+              64
             ]
           ],
           "anc": []
         },
         {
           "text": "Patient experience",
-          "x": 143,
-          "y": 772,
-          "w": 282,
-          "h": 43,
-          "font_px": 24,
+          "x": 256,
+          "y": 752,
+          "w": 262,
+          "h": 64,
+          "font_px": 30,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(35, 42, 94)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              143,
-              770,
-              282,
-              45
+              255,
+              751,
+              264,
+              65
             ]
           ],
           "anc": []
         },
         {
           "text": "Cost reduction",
-          "x": 156,
-          "y": 850,
-          "w": 220,
-          "h": 40,
-          "font_px": 24,
+          "x": 185,
+          "y": 819,
+          "w": 271,
+          "h": 70,
+          "font_px": 30,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(35, 42, 94)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              156,
-              848,
-              220,
-              42
+              184,
+              818,
+              273,
+              72
             ]
           ],
           "anc": []
         },
         {
           "text": "Compliant software only",
-          "x": 346,
-          "y": 939,
-          "w": 360,
-          "h": 48,
-          "font_px": 24,
+          "x": 275,
+          "y": 1070,
+          "w": 368,
+          "h": 23,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(31, 42, 88)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              346,
-              937,
-              360,
-              50
+              275,
+              1069,
+              368,
+              26
             ]
           ],
           "anc": []
         },
         {
           "text": "A plan for rural provider independence",
-          "x": 219,
-          "y": 1001,
-          "w": 594,
-          "h": 61,
-          "font_px": 24,
+          "x": 170,
+          "y": 1111,
+          "w": 574,
+          "h": 23,
+          "font_px": 26,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(26, 33, 86)",
+          "color": "rgb(31, 42, 88)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              219,
-              999,
-              594,
-              63
+              170,
+              1110,
+              574,
+              26
             ]
           ],
           "anc": []
@@ -288,9 +294,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 41501,
+      "render_ms": 21369,
       "ok": true,
-      "load_ms": 609,
+      "load_ms": 694,
       "canvases": [
         {
           "x": 0,
@@ -302,8 +308,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133.3,
-          "variance": 2260.8
+          "mean": 134.8,
+          "variance": 1497.8
         }
       ],
       "breather": false,

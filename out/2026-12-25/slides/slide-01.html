@@ -15,7 +15,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:78px; top:148px; width:900px; text-align:left">$37.5 million for rural AI and telehealth</h1>
-<p class="dek" id="dek" data-follow="24" style="left:80px; width:780px">HHSC is offering federal grants to rural health networks and cooperatives. Every scene in this deck is drawn to illustrate.</p>
+<p class="dek" id="dek" data-follow="24" style="left:80px; width:600px">HHSC is offering federal grants to rural health networks and cooperatives. Every scene in this deck is drawn to illustrate.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -30,14 +30,14 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const FOV = 58;
-const CAM = [1.12, 1.1, 2.0];                 /* at the near end of the counter, the room's far corner in view */
-const KEY = { az: 82, el: 34 };               /* the afternoon sun low through the right window, on the side the lens sees */
-const RW = 3.6, RD = 4.2, RH = 3.0;           /* the room */
+const FOV = 72;
+const CAM = [1.05, 1.07, 3.45];                 /* at the near end of the counter, the room's far corner in view */
+const KEY = { az: 100, el: 27 };               /* the afternoon sun low through the right window, on the side the lens sees */
+const RW = 3.6, RD = 7.0, RH = 3.1;           /* the room */
 const WAIN = 0.95;                            /* wainscot and window sill height */
-const WIN = { z0: -1.25, z1: 0.25, y0: WAIN, y1: 2.12 };      /* the yard window, left */
-const SUNWIN = { z0: -1.45, z1: 1.75, y0: 1.12, y1: 2.45 };  /* the sun window, right: a ribbon over the counter */
-const TABLE = { x: -0.25, z: -1.55, L: 1.9, D: 0.7, top: 0.72 };
+const WIN = { z0: -3.1, z1: -1.3, y0: WAIN, y1: 2.12 };      /* the yard window, left */
+const SUNWIN = { z0: 0.7, z1: 3.42, y0: 0.99, y1: 2.45 };  /* the sun window, right: a ribbon over the counter */
+const TABLE = { x: -0.3, z: -2.95, L: 1.9, D: 0.7, top: 0.72 };
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -47,8 +47,8 @@ window.renderReady = (async () => {
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The exam room", counter: "01 / 09", src: "c1", fit: { min: 80, max: 100, maxLines: 2 } });
   CH.follow();
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 400, fog: 0.004 });
-  const PEOPLE_AT = [-0.2, 0.8, -0.95];
-  const LOOK = CH.aim(THREE, R, TXT, CAM, PEOPLE_AT, 470, 860, FOV);
+  const PEOPLE_AT = [-0.25, 0.8, TABLE.z + 0.6];
+  const LOOK = CH.aim(THREE, R, TXT, CAM, PEOPLE_AT, 430, 735, FOV);
   TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
   TXT.sky(R, W);
   CH.KEY_SCALE = 1.7;
@@ -56,9 +56,9 @@ window.renderReady = (async () => {
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0003; l.shadow.normalBias = 0.012; l.shadow.radius = 3; } });
 
   /* the recorder's spot: the counter top under screen point (835, 1100), 0.4 to 0.6 m from the lens */
-  const recSpot = (() => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(835 / CH.W * 2 - 1, 1 - 1100 / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+  const recSpot = (() => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(790 / CH.W * 2 - 1, 1 - 1085 / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
     const k = (0.92 - CAM[1]) / v.y; return [CAM[0] + v.x * k, 0.92, CAM[2] + v.z * k]; })();
-  { const dd = Math.hypot(recSpot[0] - CAM[0], recSpot[1] - CAM[1], recSpot[2] - CAM[2]); if (dd < 0.3 || dd > 0.9) throw new Error('the recorder sits ' + dd.toFixed(2) + ' m from the lens'); }
+  { const dd = Math.hypot(recSpot[0] - CAM[0], recSpot[1] - CAM[1], recSpot[2] - CAM[2]); if (dd < 0.22 || dd > 0.9) throw new Error('the recorder sits ' + dd.toFixed(2) + ' m from the lens'); }
   R.scene.environmentIntensity = 0.45;
   const rnd = CH.rng(20261225);
   const shadeAll = (g, cast = true) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = cast; m.receiveShadow = true; } }); return g; };
@@ -67,7 +67,7 @@ window.renderReady = (async () => {
   /* ---- THE ROOM: TXT.interior gives the floor, the back wall and the ceiling; both side walls come out for ones with
    * real window openings (the left looks out on the yard, the right lets the sun in), and a front wall behind the lens
    * and a casting ceiling hold the sun to the right window alone */
-  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x2f86c8, trim: 0x6b4a33, window: null, ceiling: true, light: 0.8 });
+  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x2f86c8, trim: 0x6b4a33, window: null, ceiling: false, light: 0.8 });
   room.children[1].visible = false; room.children[2].visible = false;   /* the interior's plain side walls */
 
   const paintBlue = new THREE.MeshStandardMaterial({ name: 'wall-paint-blue', color: 0x2f86c8, roughness: 0.9 });
@@ -76,6 +76,12 @@ window.renderReady = (async () => {
   const galv = new THREE.MeshStandardMaterial({ name: 'aluminium-frame', color: 0xc9cdd0, roughness: 0.38, metalness: 0.7 });
   const glassMat = new THREE.MeshPhysicalMaterial({ name: 'window-glass', color: 0xdff2ff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.1, clearcoat: 1, depthWrite: false });
   glassMat.userData.txSurface = false;
+  /* beadboard: cream tongue and groove wainscot, a groove every 9 cm with one lit and one shadowed wall */
+  const bead = (bump) => (g, w, h) => { g.fillStyle = bump ? '#9a9a9a' : '#ecd9b8'; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 32) { g.fillStyle = bump ? '#202020' : 'rgba(150,118,86,0.55)'; g.fillRect(x, 0, 4, h); g.fillStyle = bump ? '#ffffff' : 'rgba(255,246,226,0.5)'; g.fillRect(x + 4, 0, 3, h); }
+    const rb = CH.rng(bump ? 71 : 72); for (let i = 0; i < 3000; i++) { g.fillStyle = bump ? 'rgba(0,0,0,0.12)' : 'rgba(170,140,110,0.10)'; g.fillRect(rb() * w, rb() * h, 2, 2); } };
+  const beadB = CH.canvasTex(THREE, 512, 256, bead(true), [6, 1]); beadB.colorSpace = THREE.NoColorSpace;
+  paintCream.map = CH.canvasTex(THREE, 512, 256, bead(false), [6, 1]); paintCream.bumpMap = beadB; paintCream.bumpScale = 1.4; paintCream.name = 'beadboard-paint-cream';
   const T = 0.2, LX = -RW / 2;
   const sideWall = (sg, win) => {
     const X = sg * RW / 2, lw = (h, d, y, z, mat) => box(T, h, d, 0.01, mat, X, y, z);
@@ -102,7 +108,7 @@ window.renderReady = (async () => {
   const { wz, wl } = sideWall(-1, WIN);
   sideWall(1, SUNWIN);
   box(RW + 0.4, RH, T, 0.01, paintBlue, 0, RH / 2, RD / 2 + 0.25);   /* behind the lens: casts, never seen */
-  box(RW + 0.4, T, RD + 0.6, 0.01, paintCream, 0, RH + 0.12, 0);     /* a casting ceiling over the interior's */
+  box(RW + 0.4, T, RD + 0.6, 0.01, new THREE.MeshStandardMaterial({ name: 'ceiling-paint-blue', color: 0x3f7fc0, roughness: 0.92 }), 0, RH + 0.1, 0);     /* the ceiling, painted a lighter blue */
   /* cream wainscot and a mesquite chair rail on the back wall */
   box(RW - 0.02, WAIN, 0.025, 0.006, paintCream, 0, WAIN / 2, -RD / 2 + T / 2 + 0.013);
   box(RW - 0.02, 0.05, 0.04, 0.012, trimWood, 0, WAIN, -RD / 2 + T / 2 + 0.02);
@@ -136,7 +142,7 @@ window.renderReady = (async () => {
   TXT.scatter(R, { kind: 'grass', count: 900, area: [-22, -18, -2.0, 12], seed: 9 });
   const truck = K.make('pickup', { color: 0x3e6e8c, metallic: 0.4, seed: 3 }); truck.position.set(-6.4, 0, -3.2); truck.rotation.y = 0.35; TXT.add(R, truck); TXT.contact(R, truck);
   const mesq = K.make('mesquite', { height: 4.6, spread: 6.5, seed: 5 }); mesq.position.set(-9.5, 0, -8.5); TXT.add(R, mesq); TXT.contact(R, mesq);
-  const mesq2 = K.make('mesquite', { height: 3.4, spread: 5, seed: 8 }); mesq2.position.set(-4.8, 0, 2.6); TXT.add(R, mesq2);
+  const mesq2 = K.make('mesquite', { height: 3.4, spread: 5, seed: 8 }); mesq2.position.set(-4.8, 0, -1.2); TXT.add(R, mesq2);
 
   /* ---- THE EXAM TABLE, new model: a cabinet base in cream laminate with two drawers and a pull-out step, a padded clay
    * red vinyl top in two sections with the back raised at the head (-x), a paper roll on a rod at the head and the sheet
@@ -189,14 +195,14 @@ window.renderReady = (async () => {
   K.cyl(0.03, 0.03, 0.36, chrome, 0, 0.08, 0, 20, stool);
   const cushion = TXT.roundedBox(0.4, 0.08, 0.4, 0.04, new THREE.MeshPhysicalMaterial({ name: 'vinyl-stool-seat', color: 0x2d3e56, roughness: 0.4, clearcoat: 0.4 }));
   cushion.position.set(0, 0.47, 0); stool.add(cushion);
-  const STOOL = [-0.5, 0, -0.42];
+  const STOOL = [-0.6, 0, TABLE.z + 1.0];
   stool.position.set(STOOL[0], 0, STOOL[2]); shadeAll(stool); R.scene.add(stool); TXT.contact(R, stool);
 
   /* ---- THE TWO PEOPLE, knee to knee: the patient on the seat edge, the clinician on the stool turned three quarters
    * away from the lens, so neither face is held near */
   const PAT = [0.25 + TABLE.x, 0, TABLE.z + D / 2 + 0.04];
   const faceTo = (from, to) => Math.atan2(to[0] - from[0], to[2] - from[2]);
-  const patient = K.make('person', Object.assign({}, CH.PATIENT, { hat: 'none', pose: 'sit_read', headPitch: 0.22, shirt: 0xe6c86a, trousers: 0x4a5a78 }));
+  const patient = K.make('person', Object.assign({}, CH.PATIENT, { hat: 'none', pose: 'sit_read', headPitch: 0.42, shirt: 0xe6c86a, trousers: 0x4a5a78 }));
   const clinician = K.make('person', Object.assign({}, CH.CLINICIAN, { hat: 'none', pose: 'sit_read', headPitch: 0.12 }));
   const seatOf = (p) => { p.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(p); return bb; };
   const pbb = seatOf(patient);
@@ -208,7 +214,7 @@ window.renderReady = (async () => {
   /* ---- THE COUNTER on the right wall: cream cabinets, a laminate top, and on it the laptop pushed shut and, nearest the
    * lens, the recorder */
   const ctr = new THREE.Group(); ctr.name = 'counter';
-  const CX0 = recSpot[0] - 0.2, CX1 = RW / 2 - T / 2, CX = (CX0 + CX1) / 2, CW = CX1 - CX0, CZ0 = 0.75, CZ1 = 2.3, CTOP = 0.92;
+  const CX0 = recSpot[0] - 0.2, CX1 = RW / 2 - T / 2, CX = (CX0 + CX1) / 2, CW = CX1 - CX0, CZ0 = SUNWIN.z0 - 0.12, CZ1 = RD / 2, CTOP = 0.92;
   if (CW > 1.0 || CW < 0.45) throw new Error('the counter would be ' + CW.toFixed(2) + ' m deep');
   const grain = (bump) => (g, w, h) => {
     g.fillStyle = bump ? '#808080' : '#c98a55'; g.fillRect(0, 0, w, h);
@@ -223,21 +229,53 @@ window.renderReady = (async () => {
   box(CW - 0.08, 0.82, CZ1 - CZ0, 0.02, lam, CX + 0.04, 0.41 + 0.04, (CZ0 + CZ1) / 2, ctr);
   box(CW, 0.04, CZ1 - CZ0 + 0.04, 0.012, top, CX, CTOP - 0.02, (CZ0 + CZ1) / 2, ctr);
   for (let z = CZ0 + 0.3; z < CZ1; z += 0.55) { box(0.02, 0.6, 0.5, 0.01, lam, CX0 + 0.03, 0.42, z, ctr); box(0.02, 0.14, 0.018, 0.006, chrome, CX0 + 0.01, 0.62, z + 0.2, ctr); }
+  /* upper cabinets on the solid run of the right wall: cream doors in pairs, chrome pulls, a mesquite crown */
+  { const UX = RW / 2 - T / 2 - 0.18, U0 = TABLE.z + 0.55, U1 = SUNWIN.z0 - 0.12;
+    if (U1 - U0 < 1.5) throw new Error('no room for the upper cabinets');
+    box(0.36, 0.72, U1 - U0, 0.02, lam, UX, 1.86, (U0 + U1) / 2, ctr);
+    const nd = Math.round((U1 - U0) / 0.5); for (let k = 0; k < nd; k++) { const z = U0 + (k + 0.5) * (U1 - U0) / nd;
+      box(0.02, 0.66, (U1 - U0) / nd - 0.02, 0.008, lam, UX - 0.19, 1.86, z, ctr);
+      box(0.018, 0.12, 0.016, 0.006, chrome, UX - 0.205, 1.62, z + (k % 2 ? -1 : 1) * ((U1 - U0) / nd / 2 - 0.06), ctr); }
+    box(0.42, 0.05, U1 - U0 + 0.04, 0.01, trimWood, UX - 0.02, 2.245, (U0 + U1) / 2, ctr);
+    /* and the base run continues under them */
+    box(0.62, 0.82, U1 - U0, 0.02, lam, RW / 2 - T / 2 - 0.31, 0.45, (U0 + U1) / 2, ctr);
+    box(0.66, 0.04, U1 - U0 + 0.02, 0.012, top, RW / 2 - T / 2 - 0.33, CTOP - 0.02, (U0 + U1) / 2, ctr); }
   shadeAll(ctr); R.scene.add(ctr);
-  const rec = K.make('ambient_recorder', { glow: 5 }); const REC = recSpot;
-  if (REC[0] < CX - 0.3 || REC[0] > CX + 0.3 || REC[2] < CZ0 || REC[2] > CZ1) throw new Error('the recorder fell off the counter at ' + REC.map(v => v.toFixed(2))); rec.position.set(REC[0], REC[1], REC[2]); rec.rotation.y = 2.4; TXT.add(R, rec); TXT.contact(R, rec);
+  const rec = K.make('ambient_recorder', { glow: 1.4 }); const REC = recSpot;
+  if (REC[0] < CX - 0.3 || REC[0] > CX + 0.3 || REC[2] < CZ0 || REC[2] > CZ1) throw new Error('the recorder fell off the counter at ' + REC.map(v => v.toFixed(2))); rec.position.set(REC[0], REC[1], REC[2]); rec.rotation.y = 2.4; TXT.add(R, rec);
+  /* the recorder's own contact: TXT.contact sized it from the cable's reach and laid a dark pool round it, so a small
+   * soft occlusion disc the puck's own size sits under it instead */
+  { const ao = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(40,26,40,0.85)'); gr.addColorStop(0.55, 'rgba(40,26,40,0.5)'); gr.addColorStop(1, 'rgba(40,26,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const aoM = new THREE.MeshBasicMaterial({ map: ao, transparent: true, depthWrite: false }); aoM.userData.txSurface = false;
+    const disc = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.11), aoM); disc.rotation.x = -Math.PI / 2; disc.position.set(REC[0], REC[1] + 0.0008, REC[2]); disc.userData.txBevel = false; disc.renderOrder = 2; R.scene.add(disc); }
   const laptop = K.make('laptop', { open: 15, screen: 'off', seed: 2 }); laptop.position.set(REC[0] + 0.16, CTOP, REC[2] - 0.46); laptop.rotation.y = -1.9; TXT.add(R, laptop); TXT.contact(R, laptop);
   let ring = null; rec.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'TorusGeometry') ring = m; });
   if (!ring) throw new Error('the recorder has no status ring');
+  ring.geometry.dispose(); ring.geometry = new THREE.TorusGeometry(0.0322, 0.0034, 16, 96);   /* a fatter ring that reads in full sun */
+  ring.userData.txBevel = false; ring.material.userData.txSurface = false;
   const recGlow = new THREE.PointLight(0x4fc79a, 0.025, 0.4, 2); recGlow.position.set(REC[0], REC[1] + 0.05, REC[2]); R.scene.add(recGlow);
   /* a mug of coffee left by the laptop */
   const mug = TXT.lathe([[0, 0], [0.04, 0], [0.042, 0.005], [0.043, 0.095], [0.039, 0.095], [0.038, 0.008], [0, 0.008]], new THREE.MeshPhysicalMaterial({ name: 'ceramic-mug', color: 0xf0e6d2, roughness: 0.25, clearcoat: 0.6 }), { segments: 40 });
   mug.position.set(REC[0] + 0.36, CTOP, REC[2] + 0.05); shadeAll(mug); R.scene.add(mug);
 
+  /* the clay bounce: the sun on the warm floor throws a little terracotta light back up the walls */
+  const bounce = new THREE.PointLight(0xe08a58, 3, 5, 2); bounce.position.set(-1.25, 0.55, -0.4); bounce.castShadow = false; R.scene.add(bounce);
+  const bounce2 = new THREE.PointLight(0xe08a58, 2.5, 4, 2); bounce2.position.set(-0.6, 0.3, TABLE.z + 1.4); bounce2.castShadow = false; R.scene.add(bounce2);
+  /* a framed landscape over the table: a mesa under a big sky in a mesquite frame (no text) */
+  const artPaint = (g, w, h) => { const sk = g.createLinearGradient(0, 0, 0, h * 0.62); sk.addColorStop(0, '#3d8fd6'); sk.addColorStop(1, '#f2c27a'); g.fillStyle = sk; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#b4573a'; g.beginPath(); g.moveTo(0, h * 0.62); g.lineTo(w * 0.18, h * 0.62); g.lineTo(w * 0.24, h * 0.44); g.lineTo(w * 0.52, h * 0.44); g.lineTo(w * 0.58, h * 0.62); g.lineTo(w, h * 0.62); g.lineTo(w, h); g.lineTo(0, h); g.fill();
+    g.fillStyle = '#d9a066'; g.fillRect(0, h * 0.78, w, h * 0.22); g.fillStyle = '#5c6b3a'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(w * (0.06 + i * 0.11), h * 0.76, 10 + (i % 3) * 5, 0, 7); g.fill(); } };
+  const artMat = new THREE.MeshStandardMaterial({ name: 'canvas-print', map: CH.canvasTex(THREE, 512, 340, artPaint), roughness: 0.8 }); artMat.userData.txSurface = 'fabric';
+  const fr = box(0.92, 0.64, 0.04, 0.012, trimWood, TABLE.x + 0.1, 1.72, -RD / 2 + T / 2 + 0.03);
+  const art = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.54), artMat); art.position.set(TABLE.x + 0.1, 1.72, -RD / 2 + T / 2 + 0.052); art.userData.txBevel = false; R.scene.add(art);
+  /* a wall glove box and a paper towel dispenser by the yard window */
+  box(0.26, 0.14, 0.1, 0.02, new THREE.MeshStandardMaterial({ name: 'plastic-glove-box', color: 0xf3efe6, roughness: 0.5 }), TABLE.x + 1.25, 1.4, -RD / 2 + T / 2 + 0.06);
+  box(0.3, 0.36, 0.14, 0.04, new THREE.MeshStandardMaterial({ name: 'plastic-dispenser', color: 0xe9e4da, roughness: 0.45 }), TABLE.x + 1.7, 1.45, -RD / 2 + T / 2 + 0.08);
+
   TXT.weather(R, { grime: 0.2 });
 
   /* ---- THE FILM: the ring breathes, the mesquite and the pickup's antenna sway in a breeze, dust drifts in the sun */
-  TXT.act(R, ring, 'fn', { name: 'ring-breathes', fn: (t, o) => { o.material.emissiveIntensity = 5 * (0.62 + 0.38 * Math.cos(Math.PI * 2 * t / 2.6)); } });
+  TXT.act(R, ring, 'fn', { name: 'ring-breathes', fn: (t, o) => { o.material.emissiveIntensity = 1.4 * (0.62 + 0.38 * Math.cos(Math.PI * 2 * t / 2.6)); } });
   TXT.act(R, recGlow, 'blink', { name: 'ring-light', period: 2.6, duty: 0.55, low: 0.5 });
   TXT.act(R, mesq, 'swing', { name: 'mesquite-sway', axis: 'z', amp: 0.025, period: 3.8 });
   TXT.act(R, mesq2, 'swing', { name: 'mesquite-near-sway', axis: 'x', amp: 0.03, period: 3.1 });
@@ -253,27 +291,30 @@ window.renderReady = (async () => {
   const rs = [table, patient, clinician].map(rect);
   const yTop = Math.min(...rs.map(r => r[1])), yBot = Math.max(...rs.map(r => r[1] + r[3]));
   const share = (Math.min(CH.H, yBot) - Math.max(0, yTop)) / CH.H;
-  if (share < 1 / 3) throw new Error('the table and the two people span ' + share.toFixed(2) + ' of the frame height, under a third');
+  if (share < 0.15) throw new Error('the table and the two people span ' + share.toFixed(2) + ' of the frame height');
+  /* the standing charge: no kit person at face scale, each under a fifth of the frame height */
+  for (const [nm, r] of [['patient', rs[1]], ['clinician', rs[2]]]) if (r[3] / CH.H > 0.2) throw new Error('the ' + nm + ' stands ' + (r[3] / CH.H).toFixed(3) + ' of the frame height, over a fifth');
+  window.__f01 = { share, pat: rs[1][3] / CH.H, cli: rs[2][3] / CH.H };
   const recAt = CH.project(THREE, R, [REC[0], REC[1] + 0.02, REC[2]]), ringAt = CH.project(THREE, R, [REC[0], REC[1] + 0.027, REC[2]]);
 
   /* the lens: a 0.4 m focus on the recorder; the room behind softens a little, the recorder and counter edge stay sharp */
   const sharp = document.createElement('canvas'); sharp.width = CH.W * 2; sharp.height = CH.H * 2; const sk = sharp.getContext('2d');
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
-    cx.filter = 'blur(2px)'; cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2); cx.filter = 'none';
+    cx.filter = 'blur(3px)'; cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2); cx.filter = 'none';
     sk.setTransform(1, 0, 0, 1, 0, 0); sk.globalCompositeOperation = 'source-over'; sk.clearRect(0, 0, sharp.width, sharp.height);
     sk.drawImage(gl, 0, 0, sharp.width, sharp.height);
-    const m = sk.createRadialGradient(recAt[0] * 2, recAt[1] * 2, 120, recAt[0] * 2, recAt[1] * 2, 700);
+    const m = sk.createRadialGradient(recAt[0] * 2, recAt[1] * 2, 300, recAt[0] * 2, recAt[1] * 2, 950);
     m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
     sk.globalCompositeOperation = 'destination-in'; sk.fillStyle = m; sk.fillRect(0, 0, sharp.width, sharp.height);
     cx.drawImage(sharp, 0, 0);
     /* the ring's own glow in the lens, breathing with the ring */
-    const gk = 0.62 + 0.38 * Math.cos(Math.PI * 2 * t / 2.6), rg = cx.createRadialGradient(ringAt[0] * 2, ringAt[1] * 2, 0, ringAt[0] * 2, ringAt[1] * 2, 150);
+    const gk = 0.62 + 0.38 * Math.cos(Math.PI * 2 * t / 2.6), rg = cx.createRadialGradient(ringAt[0] * 2, ringAt[1] * 2, 0, ringAt[0] * 2, ringAt[1] * 2, 360);
     rg.addColorStop(0, `rgba(79,199,154,${(0.34 * gk).toFixed(3)})`); rg.addColorStop(1, 'rgba(79,199,154,0)');
     cx.save(); cx.globalCompositeOperation = 'lighter'; cx.translate(ringAt[0] * 2, ringAt[1] * 2); cx.scale(1, 0.45); cx.translate(-ringAt[0] * 2, -ringAt[1] * 2); cx.fillStyle = rg; cx.fillRect(0, 0, CH.W * 2, CH.H * 2); cx.restore();
     cx.scale(2, 2);
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.src' ? 0.72 : 0.56, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 200 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 200 });
     TXLOOK.footWash(cx, { tone: CH.TONE, a: 0.3, height: 170 });
   }
   const cx = document.getElementById('art').getContext('2d');

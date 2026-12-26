@@ -112,33 +112,33 @@
         },
         {
           "text": "Community telehealth access point",
-          "x": 566,
-          "y": 478,
-          "w": 310,
-          "h": 102,
+          "x": 747,
+          "y": 713,
+          "w": 226,
+          "h": 103,
           "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(20, 34, 0)",
+          "color": "rgb(11, 42, 34)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              652,
-              484,
-              138,
+              795,
+              720,
+              130,
               31
             ],
             [
-              590,
-              512,
-              261,
+              788,
+              748,
+              144,
               31
             ],
             [
-              683,
-              541,
-              77,
+              774,
+              777,
+              173,
               31
             ]
           ],
@@ -218,9 +218,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 149200,
+      "render_ms": 113850,
       "ok": true,
-      "load_ms": 925,
+      "load_ms": 850,
       "canvases": [
         {
           "x": 0,
@@ -232,8 +232,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 140.6,
-          "variance": 2082.2
+          "mean": 114.2,
+          "variance": 2230.4
         }
       ],
       "breather": false,

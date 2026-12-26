@@ -1,27 +1,20 @@
 [warn] slide-01.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-[warn] slide-02.html  fails=0 warns=2
+[warn] slide-02.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-    warn: worst-point contrast 4.4 on 'The money' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text
 [warn] slide-03.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-[warn] slide-04.html  fails=0 warns=3
+[warn] slide-04.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-    warn: worst-point contrast 4.2 on 'A closer place to be seen' (box mean 4.7) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 3.9 on 'The grants can set up community teleheal' (box mean 4.4) -- below the rubric's 4.5 line somewhere along the run of the text
 [warn] slide-05.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-[warn] slide-06.html  fails=0 warns=2
+[warn] slide-06.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-    warn: worst-point contrast 3.9 on 'Clinically integrated networks, accounta' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text
-[warn] slide-07.html  fails=0 warns=1
+[warn] slide-07.html  fails=0 warns=2
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-[warn] slide-08.html  fails=0 warns=3
+    warn: worst-point contrast 4.1 on 'Software and hardware must fully comply ' (box mean 5.3) -- below the rubric's 4.5 line somewhere along the run of the text
+[warn] slide-08.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-    warn: worst-point contrast 4.4 on 'Recipients must set up a way for provide' (box mean 5.8) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 4.3 on 'The neighbours' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text
-[warn] slide-09.html  fails=0 warns=3
+[warn] slide-09.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-    warn: worst-point contrast 4.5 on 'Applications close February 2nd, 2027' (box mean 5.1) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 4.5 on 'They opened December 17th on the HHSC Gr' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text
 verdict: WARN  (report -> out/2026-12-25/render/machine_qa.json)
