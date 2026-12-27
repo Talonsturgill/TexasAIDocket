@@ -6579,6 +6579,53 @@
     "hex": "#A8553A",
     "note": "Red clay and caliche Rolling Plains palette with pickup blue."
    }
+  },
+  {
+   "date": "2026-12-26",
+   "carousel_no": 107,
+   "written_from": "the slide critics' bound scores, the panel's cards and the shipped renders.",
+   "register": "BESPOKE, LOOK V2 wonder tone, Gulf shore at golden hour. A form tower poured to five twenty fourths (1), 24 test cylinders with five filled (2), 500 hooks with 100 yellow hard hats on a site wall (3), a page and a slab form in the sand (4), 25 glazed tiles on a terrace curb by the surf (5), 26 pilings running into the surf at the heights of their payments (6), a tax statement in a brick mailbox with the city row in pencil (7), a gate standing open on a beach road (8), a yellow capped piling hanging over the water (9).",
+   "structural_laws": [],
+   "techniques": [
+    "form tower with a pour set by a computed ratio",
+    "instanced hooks and hats at computed counts",
+    "26 pilings at metres per million dollars",
+    "directional wind ripple water shader with a traced pile reflection",
+    "glazed tiles set in a mortared terrace",
+    "a street rendered then blurred onto a card behind a mailbox"
+   ],
+   "value": {
+    "note": "Measured by measure_shipped.py into measurements.json off the shipped renders.",
+    "per_frame_median_L": [
+     46.3,
+     43.2,
+     41.6,
+     49.6,
+     49.2,
+     49.1,
+     52.2,
+     51.9,
+     64.4
+    ],
+    "deck_median_L": 49.2,
+    "max_adjacent_delta": 12.5
+   },
+   "accent": {
+    "hex": "#FFCC00",
+    "name": "pile_cap_yellow",
+    "frames": [
+     1,
+     2,
+     3,
+     6,
+     9
+    ],
+    "note": "what the agreements require, set concrete capped yellow"
+   },
+   "ground": {
+    "hex": "#F6CF98",
+    "note": "Gulf sand with turquoise and cobalt water under a golden sky."
+   }
   }
  ]
 }

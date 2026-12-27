@@ -1,0 +1,226 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "presented_bn": {
+  "value": 24,
+  "from": [
+   "c16"
+  ],
+  "basis": "anticipated investment, billions of dollars, as printed"
+ },
+ "required_bn": {
+  "value": 5,
+  "from": [
+   "c16"
+  ],
+  "basis": "minimum investment, billions of dollars, as printed"
+ },
+ "pour_ratio": {
+  "value": 0.2083,
+  "from": [
+   "c16"
+  ],
+  "basis": "required minimum over anticipated investment"
+ },
+ "jobs_presented": {
+  "value": 500,
+  "from": [
+   "c66"
+  ],
+  "basis": "permanent jobs presented, as printed"
+ },
+ "jobs_required": {
+  "value": 100,
+  "from": [
+   "c17"
+  ],
+  "basis": "minimum full-time equivalent jobs, as printed"
+ },
+ "payments": {
+  "value": [
+   [
+    "effective date",
+    15000000
+   ],
+   [
+    "2027",
+    25000000
+   ],
+   [
+    "2028",
+    15000000
+   ],
+   [
+    "2029",
+    15450000
+   ],
+   [
+    "2030",
+    15913500
+   ],
+   [
+    "2031",
+    16390905
+   ],
+   [
+    "2032",
+    16882632
+   ],
+   [
+    "2033",
+    17389111
+   ],
+   [
+    "2034",
+    17910784
+   ],
+   [
+    "2035",
+    18448108
+   ],
+   [
+    "2036",
+    19001551
+   ],
+   [
+    "2037",
+    19571598
+   ],
+   [
+    "2038",
+    20158746
+   ],
+   [
+    "2039",
+    20763508
+   ],
+   [
+    "2040",
+    21386413
+   ],
+   [
+    "2041",
+    22028006
+   ],
+   [
+    "2042",
+    22688846
+   ],
+   [
+    "2043",
+    23369511
+   ],
+   [
+    "2044",
+    24070597
+   ],
+   [
+    "2045",
+    24792714
+   ],
+   [
+    "2046",
+    25536496
+   ],
+   [
+    "2047",
+    26302591
+   ],
+   [
+    "2048",
+    27091669
+   ],
+   [
+    "2049",
+    27904419
+   ],
+   [
+    "2050",
+    28741551
+   ],
+   [
+    "2051",
+    29603798
+   ]
+  ],
+  "from": [
+   "c7",
+   "c8",
+   "c10",
+   "c11",
+   "c12",
+   "c13"
+  ],
+  "basis": "26 scheduled payments, dollars, as printed"
+ },
+ "payment_count": {
+  "value": 26,
+  "from": [
+   "c14"
+  ],
+  "basis": "count of scheduled payments, equal to the resolution's twenty-six"
+ },
+ "payment_total": {
+  "value": 556397054,
+  "from": [
+   "c14"
+  ],
+  "basis": "total as printed, and equal to the sum of the 26"
+ },
+ "payment_first": {
+  "value": 15000000,
+  "from": [
+   "c7"
+  ],
+  "basis": "effective date payment, as printed"
+ },
+ "payment_second": {
+  "value": 25000000,
+  "from": [
+   "c8"
+  ],
+  "basis": "2027 payment, as printed"
+ },
+ "payment_last": {
+  "value": 29603798,
+  "from": [
+   "c13"
+  ],
+  "basis": "2051 payment, as printed"
+ },
+ "abate_years": {
+  "value": 10,
+  "from": [
+   "c4"
+  ],
+  "basis": "last abated tax year minus first plus one"
+ },
+ "grant_only_years": {
+  "value": 15,
+  "from": [
+   "c4",
+   "c15"
+  ],
+  "basis": "grant years after the last abated year"
+ },
+ "deal_years": {
+  "value": 25,
+  "from": [
+   "c15"
+  ],
+  "basis": "last grant year minus first plus one"
+ },
+ "exit_months": {
+  "value": 6,
+  "from": [
+   "c20"
+  ],
+  "basis": "months of written notice, as printed"
+ },
+ "tax_lines": {
+  "value": 3,
+  "from": [
+   "c26"
+  ],
+  "basis": "city, school district and county, the three levies the resolution names"
+ }
+}

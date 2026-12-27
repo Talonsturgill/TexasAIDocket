@@ -27133,7 +27133,7 @@
   ],
   "public_access": {
    "room": "open_comment",
-   "how": "Anyone may comment. The notice takes comments by email to the address it gives, with the notice's title in the subject line, or by mail to the conference in Washington. Comments must be received by 10 a.m. Eastern on January 19th, 2027.",
+   "how": "Anyone may comment. The notice takes comments by email to the address it gives or by mail to the conference in Washington. An email carries the notice's title in its subject line. Comments must be received by 10 a.m. Eastern on January 19th, 2027.",
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23539.pdf",
    "closes": "2027-01-19"
   },
@@ -30627,5 +30627,417 @@
    }
   ],
   "last_verified": "2026-12-25"
+ },
+ {
+  "title": "Eastland County approves a 10 year tax abatement for OpenAI's planned Project Primrose data center campus",
+  "summary": "Eastland County commissioners unanimously approved a 10 year property tax abatement on December 14th, 2026 for Project Primrose, CRE Daily reports. OpenAI proposes at least two data centers on a ranch of about 3,500 acres. The agreement is with an East Prairie Ridge holding company and OpenAI had not signed it when the outlet reported. Each of the first two phases carries a $4 billion minimum investment. OpenAI would pay the county $6 million a year for each operating phase. OpenAI's own page says the county has voted. It says the proposed campus would use a closed-loop cooling system and that the company will pay the full cost of supplying electricity to it.",
+  "topic": "data-centers",
+  "decider": {
+   "name": "Eastland County Commissioners Court",
+   "type": "county"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Eastland"
+   ],
+   "on_ercot": null
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-08",
+    "kind": "hearing",
+    "note": "OpenAI's community open house"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "decided",
+    "note": "Commissioners approve the abatement, as CRE Daily reports it"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The county has voted. OpenAI says residents can keep sending questions and ideas about water, roads, noise and jobs to the project's community contact listed on its page.",
+   "url": "https://openai.com/compute-campus/project-primrose/",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "OpenAI's project page says the county has voted.",
+    "verbatim_quote": "Now that the county has voted, our responsibility to listen and follow through continues.",
+    "source_url": "https://openai.com/compute-campus/project-primrose/",
+    "source_title": "OpenAI, Project Primrose compute campus",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c1"
+   },
+   {
+    "text": "OpenAI says it will pay the full cost of the electricity supply.",
+    "verbatim_quote": "We’ll pay the full cost of supplying electricity to the proposed data center, including the new infrastructure needed to serve it.",
+    "source_url": "https://openai.com/compute-campus/project-primrose/",
+    "source_title": "OpenAI, Project Primrose compute campus",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c2"
+   },
+   {
+    "text": "OpenAI says the campus would recirculate its cooling water.",
+    "verbatim_quote": "The proposed campus would use a closed-loop cooling system designed to recirculate water and keep ongoing water needs low.",
+    "source_url": "https://openai.com/compute-campus/project-primrose/",
+    "source_title": "OpenAI, Project Primrose compute campus",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c3"
+   },
+   {
+    "text": "OpenAI held a community open house on December 8th.",
+    "verbatim_quote": "The December 8 community open house gave residents an opportunity to meet the project team, ask questions, and share their priorities and concerns.",
+    "source_url": "https://openai.com/compute-campus/project-primrose/",
+    "source_title": "OpenAI, Project Primrose compute campus",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c4"
+   },
+   {
+    "text": "CRE Daily reports the unanimous vote.",
+    "verbatim_quote": "Commissioners unanimously approved a 10-year property tax abatement agreement on Dec. 14, according to local reporting.",
+    "source_url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+    "source_title": "CRE Daily, OpenAI data center wins tax break in Eastland County",
+    "source_type": "journalism",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c5"
+   },
+   {
+    "text": "The agreement names a holding company and OpenAI had not signed it.",
+    "verbatim_quote": "The agreement is with East Prairie Ridge Holdings I, LLC, not OpenAI directly. OpenAI hasn’t signed it.",
+    "source_url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+    "source_title": "CRE Daily, OpenAI data center wins tax break in Eastland County",
+    "source_type": "journalism",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c6"
+   },
+   {
+    "text": "CRE Daily gives the minimum investment for each phase.",
+    "verbatim_quote": "Each of the first two phases carries a $4B minimum investment.",
+    "source_url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+    "source_title": "CRE Daily, OpenAI data center wins tax break in Eastland County",
+    "source_type": "journalism",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c7"
+   },
+   {
+    "text": "CRE Daily gives the yearly payment to the county.",
+    "verbatim_quote": "OpenAI would pay the county $6M a year per operating phase",
+    "source_url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+    "source_title": "CRE Daily, OpenAI data center wins tax break in Eastland County",
+    "source_type": "journalism",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c8"
+   },
+   {
+    "text": "CRE Daily gives the size of the ranch.",
+    "verbatim_quote": "OpenAI’s proposed campus of at least two data centers on a 3,500-acre ranch west of Dallas-Fort Worth.",
+    "source_url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+    "source_title": "CRE Daily, OpenAI data center wins tax break in Eastland County",
+    "source_type": "journalism",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0440-c9"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-26",
+    "note": "Admitted. The county's vote is confirmed by the company's own page, and the terms are as CRE Daily reports them."
+   }
+  ],
+  "notes_for_editor": "The county's order and the agreement were not found online. Dollar terms are journalism.",
+  "id": "tx-2026-0440",
+  "last_verified": "2026-12-26"
+ },
+ {
+  "title": "Rice and Houston Methodist researchers find which heart ultrasound videos lead AI to misread pumping strength",
+  "summary": "Researchers at a joint institute of Rice University and Houston Methodist worked backward from the errors AI models make when they read heart ultrasound videos. The models estimate ejection fraction, the share of blood the left ventricle pumps out with each contraction. Cropped or zoomed-in views and videos enhanced with a contrast agent were among those with high error rates. When the models erred they tended to overestimate, which can hide signs of a weak heart. The team says the same signals could let a model withhold a measurement it is likely to get wrong. The paper is in the Journal of the American College of Cardiology Advances.",
+  "topic": "research-and-science",
+  "decider": {
+   "name": "Rice University and Houston Methodist researchers",
+   "type": "company"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Harris"
+   ],
+   "on_ercot": true,
+   "metro": "Houston-Pasadena-The Woodlands, TX"
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-21",
+    "kind": "decided",
+    "note": "Rice University announces the findings"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The findings are published. Rice names the researchers and the journal on its news page.",
+   "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "Rice names the kinds of videos with high error rates.",
+    "verbatim_quote": "Among the types of videos associated with high error rates were cropped or zoomed-in views of the left ventricle and videos enhanced using an ultrasound contrast agent.",
+    "source_url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+    "source_title": "Rice University News, Teaching AI when not to trust its own readings",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0441-c1"
+   },
+   {
+    "text": "The models tended to overestimate ejection fraction when they erred.",
+    "verbatim_quote": "The researchers also found that when the models erred, they tended to overestimate ejection fraction, potentially obscuring signs of impaired heart function.",
+    "source_url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+    "source_title": "Rice University News, Teaching AI when not to trust its own readings",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0441-c2"
+   },
+   {
+    "text": "Rice defines ejection fraction.",
+    "verbatim_quote": "the percentage of blood in the heart’s left ventricle that is pumped out with each contraction",
+    "source_url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+    "source_title": "Rice University News, Teaching AI when not to trust its own readings",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0441-c3"
+   },
+   {
+    "text": "The findings could let a model withhold a measurement.",
+    "verbatim_quote": "deep features could be used for selective estimation, which enables AI models to withhold generating a measurement when they are likely to be inaccurate.",
+    "source_url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+    "source_title": "Rice University News, Teaching AI when not to trust its own readings",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0441-c4"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-26",
+    "note": "Admitted on Rice's own account of the published paper."
+   }
+  ],
+  "notes_for_editor": "Rice gives no error rates or sample sizes. The journal paper was not opened.",
+  "id": "tx-2026-0441",
+  "last_verified": "2026-12-26"
+ },
+ {
+  "title": "Bryan ISD adopts an AI code of ethics and creates an AI risk officer",
+  "summary": "The Bryan ISD board voted unanimously on December 7th, 2026 to adopt AI workflow standards, an AI code of ethics and a designated risk officer, Community Impact reports. The guidelines follow the state's own code for agencies. The district says AI requests must pass review by teaching and learning staff, technical support and cybersecurity. All AI use by employees must be disclosed and reviewed.",
+  "topic": "health-and-education",
+  "decider": {
+   "name": "Bryan ISD Board of Trustees",
+   "type": "school-district"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Brazos"
+   ],
+   "on_ercot": null,
+   "metro": "College Station-Bryan, TX"
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-07",
+    "kind": "passed",
+    "note": "Trustees approve the guidelines"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The board has voted. The district says it will post which AI models it uses and what data leaves the district, and a parent can ask the risk officer.",
+   "url": "https://communityimpact.com/bryan-college-station/education/bryan-isd-adopts-state-ai-code-of-ethics-risk-officer/",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "Community Impact reports the December 7th vote.",
+    "verbatim_quote": "the Board of Trustees voted Dec. 7 to approve state-guided workflow standards, an AI code of ethics and a designated risk officer.",
+    "source_url": "https://communityimpact.com/bryan-college-station/education/bryan-isd-adopts-state-ai-code-of-ethics-risk-officer/",
+    "source_title": "Community Impact, Bryan ISD adopts state AI code of ethics, risk officer",
+    "source_type": "journalism",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0442-c1"
+   },
+   {
+    "text": "The vote was unanimous.",
+    "verbatim_quote": "The board unanimously approved the adoption of the guidelines, workflows and the addition of a risk officer.",
+    "source_url": "https://communityimpact.com/bryan-college-station/education/bryan-isd-adopts-state-ai-code-of-ethics-risk-officer/",
+    "source_title": "Community Impact, Bryan ISD adopts state AI code of ethics, risk officer",
+    "source_type": "journalism",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0442-c2"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-26",
+    "note": "Found through published local reporting. The district's own agenda has not been read."
+   }
+  ],
+  "notes_for_editor": "HELD candidate, needs the district's own agenda or minutes.",
+  "id": "tx-2026-0442",
+  "last_verified": "2026-12-26"
+ },
+ {
+  "title": "Federal highway safety agency takes comments through July on new safety guidance for driverless cars",
+  "summary": "The National Highway Traffic Safety Administration is replacing its guidance on the safe development and deployment of automated driving systems. The last version dates from 2017. The agency will release draft chapters one at a time and take public comment on each through a single open docket. It then plans to combine them into a final document. Texas has driverless cars and trucks on public roads, so Texans can comment on the guidance those companies will be reading. Comments are due on or before July 31st, 2027.",
+  "topic": "state-policy",
+  "decider": {
+   "name": "National Highway Traffic Safety Administration",
+   "type": "federal"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": false
+  },
+  "status": "open",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-07-31",
+    "kind": "comment_opens",
+    "note": "Notice published in the Federal Register"
+   },
+   {
+    "date": "2027-07-31",
+    "kind": "comment_closes",
+    "note": "Last day for comments"
+   }
+  ],
+  "public_access": {
+   "room": "open_comment",
+   "how": "Anyone can comment on each draft chapter through the agency's open docket, as the notice describes.",
+   "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15484/updating-and-expanding-guidance-on-safe-development-and-deployment-of-automated-driving-systems",
+   "closes": "2027-07-31"
+  },
+  "claims": [
+   {
+    "text": "The agency plans comprehensive updated guidance on automated driving systems.",
+    "verbatim_quote": "NHTSA intends to issue comprehensive, updated guidance supporting the safe development and deployment of automated driving systems.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-15484.json",
+    "source_title": "Federal Register API, document 2026-15484",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0443-c1"
+   },
+   {
+    "text": "The last guidance came out in 2017.",
+    "verbatim_quote": "The last agency guidance was published in 2017, titled Automated Driving Systems 2.0: A Vision for Safety (ADS 2.0).",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-15484.json",
+    "source_title": "Federal Register API, document 2026-15484",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0443-c2"
+   },
+   {
+    "text": "The public can comment on each chapter through one docket.",
+    "verbatim_quote": "The public is invited to comment on each chapter through this open docket.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-15484.json",
+    "source_title": "Federal Register API, document 2026-15484",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0443-c3"
+   },
+   {
+    "text": "Comments close on July 31st, 2027.",
+    "verbatim_quote": "Comments must be submitted on or before July 31, 2027.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-15484.json",
+    "source_title": "Federal Register API, document 2026-15484",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0443-c4"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-26",
+    "note": "Admitted with the comment window still open."
+   }
+  ],
+  "notes_for_editor": "Read through the Federal Register API abstract. The full text page was not read.",
+  "id": "tx-2026-0443",
+  "last_verified": "2026-12-26"
+ },
+ {
+  "title": "Federal highway safety agency plans a study of how ready drivers are to take over from driver assistance",
+  "summary": "The National Highway Traffic Safety Administration wants to run a research study on driver body position and readiness to respond while using Level 2 driver assistance. Those are features that steer and brake while the driver stays responsible. The agency must take public comment before it asks the White House budget office for approval. Comments are due on or before January 25th, 2027.",
+  "topic": "state-policy",
+  "decider": {
+   "name": "National Highway Traffic Safety Administration",
+   "type": "federal"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": false
+  },
+  "status": "open",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-11-25",
+    "kind": "comment_opens",
+    "note": "Notice published in the Federal Register"
+   },
+   {
+    "date": "2027-01-25",
+    "kind": "comment_closes",
+    "note": "Last day for comments"
+   }
+  ],
+  "public_access": {
+   "room": "open_comment",
+   "how": "Written comments go to the agency's docket, as the notice describes.",
+   "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23966/agency-information-collection-activities-notice-and-request-for-comment-driver-body-position-and",
+   "closes": "2027-01-25"
+  },
+  "claims": [
+   {
+    "text": "The study would examine driver body position and readiness when using Level 2 features.",
+    "verbatim_quote": "consisting of a research study to examine driver body position and readiness to respond when using L2 features.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23966.json",
+    "source_title": "Federal Register API, document 2026-23966",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0444-c1"
+   },
+   {
+    "text": "Comments close on January 25th, 2027.",
+    "verbatim_quote": "Comments must be submitted on or before January 25, 2027.",
+    "source_url": "https://www.federalregister.gov/api/v1/documents/2026-23966.json",
+    "source_title": "Federal Register API, document 2026-23966",
+    "source_type": "primary_official",
+    "fetched": "2026-12-26",
+    "id": "tx-2026-0444-c2"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-26",
+    "note": "Admitted with the comment window still open."
+   }
+  ],
+  "notes_for_editor": "Read through the Federal Register API abstract. The full text page was not read.",
+  "id": "tx-2026-0444",
+  "last_verified": "2026-12-26"
  }
 ]

@@ -10,7 +10,7 @@ The Administrative Conference of the United States asked the public on November 
 - Comment closes: 2027-01-19
 - Take part: https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23539.pdf
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
@@ -27,6 +27,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-11 · The comment window is still open, closing January 19th.
 - 2026-12-15 · The comment window is still open, closing January 19th.
 - 2026-12-23 · The comment window on generative super intelligence rules is still open until January 19th.
+- 2026-12-26 · The comment window is still open, closing January 19th.
 
 ## Evidence
 

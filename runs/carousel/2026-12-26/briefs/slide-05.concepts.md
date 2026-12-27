@@ -1,0 +1,7 @@
+# Slide 05 concepts, "10 years abated, 15 years paid back"
+
+1. THE TILE CALENDAR, RAKED. A patio of 25 hand made Saltillo tiles set in sanded grout, one per year from 2027 to 2051 in five rows, the first ten glazed deep cobalt and the next fifteen turquoise, shot with a parallel camera at a raking three quarter under a low sun from beyond the field so every pillowed glaze carries a glint and every groove a lit and a shadowed wall, a pointing trowel resting on a strip of combed fresh mortar at the near edge. Only this beat has one run of years split into two methods that end in the same floor, and a change of glaze is the change of method.
+2. THE TILED STAIR. A Spanish style stoop of 25 risers climbing out of frame, ten cobalt Talavera risers below and fifteen turquoise above, low golden light down the treads. Years as steps fits a schedule, but a stair says climbing and growth, which this beat does not claim.
+3. TWO GLAZE JARS AT A KILN. A cobalt and a turquoise glaze bucket on a potter's bench beside a stack of 25 bisque tiles, ten dipped in one and fifteen in the other. Two methods read, but the count hides in a stack and the picture becomes a workshop still life.
+
+Pick: 1. It is the only one where the count reads at a glance without type (two rows against three) and the two glazes laid edge to edge in one floor say "two methods, one result". The camera is a raked parallel aerial with the type in the far floor's shade at the top, unlike frame 4 (a page on sand) and frame 6 (pilings walking out to sea at eye level).

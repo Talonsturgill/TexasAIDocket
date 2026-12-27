@@ -10,7 +10,7 @@ The federal Energy Information Administration has proposed a new Data Center Ene
 - Comment closes: 2027-01-26
 - Take part: https://www.federalregister.gov/documents/2026/11/27/2026-24077/agency-information-collection-proposed-new-survey
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
@@ -25,6 +25,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-09 · The proposed federal survey of data centers still reads as published. Comments still close January 26th.
 - 2026-12-15 · The comment window is still open, closing January 26th.
 - 2026-12-23 · The federal data center survey is still open to comment until January 26th.
+- 2026-12-26 · The survey proposal is still open for comment, closing January 26th.
 
 ## Evidence
 

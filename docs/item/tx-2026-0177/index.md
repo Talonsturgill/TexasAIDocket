@@ -11,7 +11,7 @@ The Richardson Independent School District board reviewed a draft of the distric
 - Public access: Public meeting
 - Take part: https://web.risd.org/home/september-2026-board-meeting/
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-11 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-15 · Richardson ISD's draft legislative ask on classroom AI guidance still reads as quoted, with no board adoption posted.
 - 2026-12-23 · Richardson ISD's legislative ask on classroom AI guidance stands as drafted.
+- 2026-12-26 · The Richardson district's legislative request reads as it did.
 
 ## Evidence
 

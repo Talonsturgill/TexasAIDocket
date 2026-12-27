@@ -10,7 +10,7 @@ The Public Utility Commission of Texas has opened Project 59550, the quinquennia
 - Comment closes: 2026-09-17
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59550&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
@@ -66,6 +66,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-11 · Staff filed a memo on December 10th summarizing the comments and setting out its recommendations. No change to the offer caps has been adopted.
 - 2026-12-15 · The comment window closed on September 17th.
 - 2026-12-23 · The offer cap review has not moved since its comment window closed on September 17th.
+- 2026-12-26 · The comment window closed on September 17th. The commission has not posted a result of its review.
 
 ## Evidence
 

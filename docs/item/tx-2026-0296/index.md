@@ -11,7 +11,7 @@ Amazon Data Services registered new data center construction near Floydada with 
 - Public access: Write to the decider
 - Take part: https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026025594
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
@@ -28,6 +28,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-10 · Amazon Data Services' registrations near Floydada still read as filed with the licensing agency, and the buildings are still listed as new construction.
 - 2026-12-15 · The state registration of Amazon's new buildings near Floydada still reads as filed.
 - 2026-12-23 · Amazon's Floydada building registration stands as filed.
+- 2026-12-26 · The Amazon registrations are unchanged.
 
 ## Evidence
 

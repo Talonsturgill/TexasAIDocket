@@ -1,0 +1,325 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-26, frame 6 of 9, WHAT THE CITY GETS (c14 c7 c13). LOOK V2 wonder. THE SHOWSTOPPER.
+     THE PILING LINE, rebuild round. Twenty six fat square precast pilings walk in one straight line from the swash out
+     through the surf toward the Gulf horizon, one per payment, in order from the payment on the effective date (nearest,
+     bottom left, standing in the swash) to the one in 2051 (farthest, its cap against the horizon). Each stands above the
+     still water datum (y = 0) exactly K_M metres per million dollars of its payment, read from window.FIG, and every cap
+     is painted pile cap yellow because every amount is required by the approved agreements. A raised eye on the beach
+     (an 85 mm equivalent lens, 22.5 degrees vertical) looks 24 degrees off the row's axis, 66 off square on, so the row
+     recedes and every cap top shows. The eye stands just above the tallest cap, so the horizon is one datum line across
+     all 26: the page checks each piling's drawn share of foot to horizon against its payment. Type in the sky, top right. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:460px; top:146px; width:540px; text-align:right">26 payments, $556,397,054 in all</h1>
+<p class="dek" id="dek" data-follow="16" style="left:460px; width:540px; text-align:right">They start at $15,000,000 and end at $29,603,798 in 2051. Each piling stands as tall as its payment.</p>
+<script>window.FIG = {"payments": [["effective date", 15000000], ["2027", 25000000], ["2028", 15000000], ["2029", 15450000], ["2030", 15913500], ["2031", 16390905], ["2032", 16882632], ["2033", 17389111], ["2034", 17910784], ["2035", 18448108], ["2036", 19001551], ["2037", 19571598], ["2038", 20158746], ["2039", 20763508], ["2040", 21386413], ["2041", 22028006], ["2042", 22688846], ["2043", 23369511], ["2044", 24070597], ["2045", 24792714], ["2046", 25536496], ["2047", 26302591], ["2048", 27091669], ["2049", 27904419], ["2050", 28741551], ["2051", 29603798]], "payment_count": 26, "payment_total": 556397054};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-26-pourline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SCALE, stated: every piling's top stands K_M metres above the still water datum (y = 0) per $1,000,000 of its
+ * payment, so height is proportional to the payment from one datum. The width is the same for all 26. */
+const K_M = 0.36;         /* metres of piling above the datum per million dollars */
+const PW = 0.8;           /* piling width, metres (fat precast) */
+const STEP = 2.0;         /* metres between piling centres along the line */
+/* THE CAMERA, by projection arithmetic (planned in out/2026-12-26/work/s06/cam5.py, recomputed here, never searched):
+ * a normal lens (vertical fov 56 degrees on the 4:5 frame), the view yawed PSI off straight out to sea, the row
+ * BETA further round (39 degrees), pile 0 at D0 metres along the view and at x 175 px,
+ * the horizon at y 585, the eye EOVER times the tallest cap above the datum so every cap top shows and the last cap
+ * stands against the horizon. */
+const FOV = 56.3, PSI = -3, BETA = 39, D0 = 30, X0PX = 172, YH = 585, EOVER = 1.06;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURES ---- */
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'payments,payment_count,payment_total') throw new Error('FIG must carry exactly payments, payment_count, payment_total: ' + keys);
+  const PAY = FIG.payments.map((p) => p[1]);
+  if (PAY.length !== FIG.payment_count) throw new Error('payments list has ' + PAY.length + ' entries, payment_count says ' + FIG.payment_count);
+  if (!PAY.every((v) => Number.isInteger(v) && v > 0)) throw new Error('a payment is not a positive whole number');
+  const sum = PAY.reduce((a, b) => a + b, 0);
+  if (sum !== FIG.payment_total) throw new Error('payments sum to ' + sum + ', payment_total says ' + FIG.payment_total);
+  const N = FIG.payment_count;
+  const HT = PAY.map((v) => K_M * v / 1e6);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The payment schedule", counter: "06 / 09", src: "c14 c7 c13", fit: { min: 80, max: 86, maxLines: 3 } });
+
+
+  /* ---- THE LINE AND THE CAMERA (arithmetic) ---- */
+  const rad = Math.PI / 180, fpx = (CH.H / 2) / Math.tan(FOV / 2 * rad), pitch = Math.atan((CH.H / 2 - YH) / fpx);
+  const dV = [Math.sin(PSI * rad), -Math.cos(PSI * rad)], rV = [Math.cos(PSI * rad), Math.sin(PSI * rad)], U = [Math.sin((PSI + BETA) * rad), -Math.cos((PSI + BETA) * rad)];
+  const HMAX = Math.max(...HT), EYE = EOVER * HMAX;
+  const Z0 = CH.edgeZ(0) - 13;                       /* pile 0 stands out in the surf, so the water runs all the way to the bottom of the frame */
+  const lat = D0 * (X0PX - CH.W / 2) / fpx;
+  const CAM = [-D0 * dV[0] - lat * rV[0], EYE, Z0 - D0 * dV[1] - lat * rV[1]];
+  const LOOK = [CAM[0] + 100 * dV[0] * Math.cos(pitch), EYE - 100 * Math.sin(pitch), CAM[2] + 100 * dV[1] * Math.cos(pitch)];
+  const pos = []; for (let k = 0; k < N; k++) pos.push([k * STEP * U[0], Z0 + k * STEP * U[1]]);
+  const ROW_C = [(pos[0][0] + pos[N - 1][0]) / 2, (pos[0][1] + pos[N - 1][1]) / 2];
+
+  /* ---- THE WORLD: the deck's golden hour. A long lens sees only the lowest few degrees of sky, so the gradient
+   * is pulled down (span) until the cobalt reaches the type, with a narrow peach glow on the waterline ---- */
+  const W2 = Object.assign({}, W, { clouds: 0.38, sunDisc: 0, horizonGlow: 0.55, span: 0.2, zenith: 0x2340b4, horizon: 0x6e8cff, haze: 0x86a2f6 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 1, far: 6000, fog: W.fogDensity * 0.22 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.sky(R, W2);
+
+  CH.beach(THREE, R, { width: 220, x: ROW_C[0], wet: 7, dune: 2.0, ripples: 1.6, duneZ: 75 });
+  const seaM = CH.sea(THREE, R, { width: 220, x: ROW_C[0], nx: 760, calm: 0.4, breakers: [-9, -19, -33, -50], ripple: 0.45 });
+  /* this frame looks close down on the foam, so its lace is drawn out into long torn streaks along the swell, never a cell net */
+  { const sm = seaM.material, prev = sm.onBeforeCompile;
+    sm.onBeforeCompile = (sh, r) => { prev.call(sm, sh, r); const f0 = sh.fragmentShader;
+      sh.fragmentShader = f0.replace('float lace = 1.0 - smoothstep(0.0, .30, cell(q*1.5+wv));', 'vec2 wv2 = (texture2D(uWN, q*.21+.4).xy-.5)*3.4; float brk = smoothstep(.40,.62, texture2D(uWN, vec2(q.x*.05,q.y*.24)+.7).x); float lace = (1.0 - smoothstep(0.0, .34, cell(vec2(q.x*.42, q.y*1.7)+wv*2.2+wv2))) * brk;')
+        .replace('cell(q*4.6+wv*2.0)', 'cell(vec2(q.x*1.5, q.y*5.2)+wv*4.0+wv2*1.6)');
+      if (sh.fragmentShader === f0) throw new Error('the foam lace was not rewritten'); };
+    sm.customProgramCacheKey = () => 'sea-streaked-lace-06'; sm.needsUpdate = true; }
+
+  /* ---- THE PILING, built here at the detail a long lens shows: a chamfered square shaft with 1 m form lines,
+   * bug holes and rain streaks in its map, a dark tide band and a barnacle crust on the waterline, two lifting
+   * inserts, and a bevelled cap painted pile cap yellow ---- */
+  const concPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 61 : 61);
+    g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 14; i++) { const x = r() * w, wd = 10 + r() * 22, a = 0.03 + 0.06 * r();   /* rain streaks running down */
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.4 + 0.5 * r(), bump ? 'rgba(0,0,0,' + a + ')' : 'rgba(150,108,78,' + (a * 1.6) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(x, 0, wd, h); }
+    for (let k = 0; k < 4; k++) { const y = (k + 0.5) * h / 4;   /* form lines every metre: one lit lip, one shadowed groove */
+      g.fillStyle = bump ? 'rgba(0,0,0,.5)' : 'rgba(110,76,56,.24)'; g.fillRect(0, y, w, 2);
+      g.fillStyle = bump ? 'rgba(255,255,255,.4)' : 'rgba(255,248,232,.18)'; g.fillRect(0, y - 2, w, 2); }
+    for (let p = 0; p < 420; p++) { const s = 0.6 + Math.pow(r(), 4) * 3.5; g.fillStyle = bump ? 'rgba(0,0,0,.85)' : 'rgba(96,66,46,.55)'; g.beginPath(); g.ellipse(r() * w, r() * h, s, s * (0.6 + 0.4 * r()), r() * 3, 0, 7); g.fill(); }
+    for (let n = 0; n < 9000; n++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.22)' : 'rgba(140,100,70,.18)') : 'rgba(255,255,255,.22)'; g.fillRect(r() * w, r() * h, 1.3, 1.3); }
+  };
+  const concMap = CH.canvasTex(THREE, 256, 1024, concPaint(false), [1, 0.25]);
+  const concBump = CH.dataTex(THREE, 256, 1024, concPaint(true), [1, 0.25]);
+  const concMat = new THREE.MeshStandardMaterial({ name: 'precast-concrete-pile', color: 0xf2cf92, map: concMap, bumpMap: concBump, bumpScale: 2.4, roughness: 0.86, vertexColors: true });
+  const barnMat = new THREE.MeshStandardMaterial({ name: 'barnacle-shell', color: 0xefe3cf, roughness: 0.95 });
+  /* the accent: warm golden light pulls a plain #FFCC00 toward green or grey, so colour and glow sit a little deeper so the cap RENDERS near #FFCC00 */
+  const capMat = new THREE.MeshPhysicalMaterial({ name: 'pile-cap-paint', color: 0xffbc08, roughness: 0.52, clearcoat: 0.25, clearcoatRoughness: 0.45, emissive: 0xffb000, emissiveIntensity: 0.28 });
+  const holeMat = new THREE.MeshStandardMaterial({ name: 'lift-insert-steel', color: 0x7a5a48, roughness: 0.6, metalness: 0.3 });
+  const chamferShape = (w) => { const a = w / 2, b = w * 0.13, S = new THREE.Shape();
+    [[-a + b, -a], [a - b, -a], [a, -a + b], [a, a - b], [a - b, a], [-a + b, a], [-a, a - b], [-a, -a + b]].forEach((p, i) => i ? S.lineTo(p[0], p[1]) : S.moveTo(p[0], p[1])); S.closePath(); return S; };
+  const BELOW = 3.0, CAPH = 0.5, BT = PW * 0.04, BS = PW * 0.035;
+  const tideWet = new THREE.Color(0.40, 0.40, 0.31), tideDeep = new THREE.Color(0.20, 0.27, 0.21), salt = new THREE.Color(1.06, 1.04, 1.0), dry = new THREE.Color(1, 1, 1);
+  const makePile = (h, seed) => {
+    const g = new THREE.Group(), r = CH.rng(seed * 131 + 7), S = chamferShape(PW);
+    const bodyTop = h - CAPH - BT, depth = bodyTop + BELOW;
+    const geo = new THREE.ExtrudeGeometry(S, { depth, bevelEnabled: false, steps: Math.ceil(depth / 0.08) });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, -BELOW, 0); geo.computeVertexNormals();
+    const P = geo.attributes.position, Nn = geo.attributes.normal, uv = new Float32Array(P.count * 2), C = new Float32Array(P.count * 3), c = new THREE.Color();
+    const off = r() * 4, band = 0.95 + 0.2 * r();
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), y = P.getY(i), z = P.getZ(i), nx = Math.abs(Nn.getX(i)), nz = Math.abs(Nn.getZ(i));
+      uv[i * 2] = (nx > nz ? z : x) + (nx > nz ? 0.5 : 0) + off; uv[i * 2 + 1] = y + off * 3;
+      if (y < -0.02) c.copy(tideDeep);
+      else if (y < band) c.copy(tideWet).lerp(tideDeep, Math.min(1, Math.max(0, 0.45 - y) * 1.8 + 0.25 * Math.sin(x * 23 + z * 17 + y * 9) ** 2));
+      else if (y < band + 0.16) c.copy(salt);
+      else { const t = Math.min(1, (y - band - 0.16) / 1.6); c.copy(dry).multiplyScalar(0.86 + 0.14 * t * t); }   /* the splash zone, still damp */
+      C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b;
+    }
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.BufferAttribute(C, 3));
+    const cm = concMat.clone(); cm.color.offsetHSL((r() - 0.5) * 0.02, (r() - 0.5) * 0.08, (r() - 0.5) * 0.05);   /* each casting a shade apart */
+    const body = new THREE.Mesh(geo, cm); body.name = 'pile-shaft'; g.add(body);
+    const cg = new THREE.ExtrudeGeometry(chamferShape(PW - 2 * BS), { depth: CAPH, bevelEnabled: true, bevelThickness: BT, bevelSize: BS, bevelSegments: 3 });
+    cg.rotateX(-Math.PI / 2); cg.translate(0, h - CAPH - BT, 0);
+    const cap = new THREE.Mesh(cg, capMat); cap.name = 'pile-cap'; g.add(cap);
+    /* barnacles on all four faces, thickest just under and at the waterline */
+    const nb = 300, bg = new THREE.ConeGeometry(PW * 0.05, PW * 0.06, 6), bm = new THREE.InstancedMesh(bg, barnMat, nb), M = new THREE.Matrix4(), q = new THREE.Quaternion(), a = PW / 2;
+    for (let k = 0; k < nb; k++) { const f = Math.floor(r() * 4), u = (r() - 0.5) * PW * 0.8, yy = Math.pow(r(), 1.7) * 0.9 - 0.15, th = f * Math.PI / 2, sc = 0.6 + r() * 0.9;
+      q.setFromEuler(new THREE.Euler(Math.PI / 2, th, 0, 'YXZ')); M.compose(new THREE.Vector3(Math.sin(th) * a + Math.cos(th) * u, yy, Math.cos(th) * a - Math.sin(th) * u), q, new THREE.Vector3(sc, sc, sc)); bm.setMatrixAt(k, M); }
+    bm.name = 'barnacles'; g.add(bm);
+    /* two cast in lifting inserts, on the front and the side face */
+    [[0, a], [a, 0]].forEach((p) => { const ins = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 10), holeMat); ins.userData.txBevel = false;
+      ins.rotation.set(p[1] ? Math.PI / 2 : 0, 0, p[0] ? Math.PI / 2 : 0); ins.position.set(p[0] * 0.98, h - 0.85, p[1] * 0.98); g.add(ins); });
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    return g;
+  };
+
+  /* ---- THE 26 PILINGS: each turned so one face bisects the lens and the sun: one face lit honey, its neighbour in violet shade, both seen ---- */
+  const SUN_AZ = -55, SUN_EL = 18;
+  const row = new THREE.Group(); row.name = 'piling-line'; R.scene.add(row);
+  const piles = [];
+  for (let k = 0; k < N; k++) {
+    const p = makePile(HT[k], k + 1);
+    p.position.set(pos[k][0], 0, pos[k][1]);
+    p.rotation.y = -(PSI + BETA) * rad + (((k * 5) % 7) - 3) * 0.012;   /* faces square to the line, driven a hair out of true */
+    p.rotation.x = (((k * 7) % 5) - 2) * 0.0015; p.rotation.z = (((k * 3) % 5) - 2) * 0.002;   /* driven piles never stand quite plumb */
+    p.name = 'piling-' + k; row.add(p); piles.push(p);
+  }
+  row.updateMatrixWorld(true);
+  if (row.children.length !== N) throw new Error('drew ' + row.children.length + ' pilings for ' + N + ' payments');
+  piles.forEach((p, k) => { const top = new THREE.Box3().setFromObject(p).max.y; if (Math.abs(top - HT[k]) > 0.004) throw new Error('piling ' + k + ' top ' + top.toFixed(4) + ' m, its payment says ' + HT[k].toFixed(4) + ' m'); });
+
+  /* ---- FOAM COLLARS where the water wraps the concrete, sized by the local surf ---- */
+  const foamTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const r = CH.rng(611), c = w / 2; g.clearRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {
+      const a = r() * Math.PI * 2, rr = c * (0.16 + Math.pow(r(), 1.7) * 0.8), s = 2 + r() * 9 * (1 - rr / c);
+      const al = (0.18 + 0.5 * r()) * Math.pow(1 - rr / c, 0.8);
+      g.fillStyle = 'rgba(255,253,246,' + al.toFixed(3) + ')'; g.beginPath(); g.ellipse(c + Math.cos(a) * rr, c + Math.sin(a) * rr, s, s * (0.5 + r() * 0.5), a, 0, 7); g.fill();
+    }
+    const gr = g.createRadialGradient(c, c, c * 0.14, c, c, c * 0.62); gr.addColorStop(0, 'rgba(255,255,250,0.95)'); gr.addColorStop(1, 'rgba(255,255,250,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  const collars = [];
+  piles.forEach((p, k) => {
+    const s = CH.surf(pos[k][0], pos[k][1]);
+    const m = new THREE.MeshStandardMaterial({ name: 'sea-foam-collar', map: foamTex, transparent: true, opacity: 0.75, depthWrite: false, roughness: 0.85, color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2 });
+    m.userData.txSurface = false;
+    const r0 = PW * (0.8 + Math.min(0.9, s.foam * 0.6));
+    const disc = new THREE.Mesh(new THREE.PlaneGeometry(r0 * 2.2, r0 * 2.6), m); disc.rotation.x = -Math.PI / 2;
+    disc.position.set(pos[k][0], s.y + 0.03, pos[k][1] + r0 * 0.3); disc.userData.txBevel = false; disc.renderOrder = 2;
+    disc.name = 'foam-collar-' + k; R.scene.add(disc); collars.push(disc);
+  });
+
+  /* ---- WHITE WATER piled up round every shaft: a low lathe skirt of bubbly lace at the waterline, fuller where the
+   * surf runs, and a burst of spray where the outer break meets the line ---- */
+  const laceTex = CH.canvasTex(THREE, 512, 128, (g, w, h) => { const r = CH.rng(907); g.clearRect(0, 0, w, h);
+    for (let i = 0; i < 1500; i++) { const y = h * Math.pow(r(), 1.4), s = 1.5 + r() * 7 * (1 - y / h * 0.6), al = 0.35 + 0.6 * r() * (1 - y / h);
+      g.fillStyle = 'rgba(255,253,248,' + al.toFixed(3) + ')'; [-w, 0, w].forEach((dx) => { g.beginPath(); g.ellipse(r() * w + dx * 0, h - y, s * 1.4, s, 0, 0, 7); g.fill(); }); } });
+  laceTex.wrapS = THREE.RepeatWrapping;
+  const sprayTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const r = CH.rng(313), c = w / 2; g.clearRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { const a = r() * 6.283, rr = c * Math.pow(r(), 0.8) * 0.9, s = 1 + r() * 4 * (1 - rr / c), al = 0.5 * (1 - rr / c) + 0.1;
+      g.fillStyle = 'rgba(255,255,252,' + al.toFixed(3) + ')'; g.beginPath(); g.arc(c + Math.cos(a) * rr, c + Math.sin(a) * rr * 1.1, s, 0, 7); g.fill(); }
+    const gr = g.createRadialGradient(c, c, 0, c, c, c * 0.7); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const skirts = [], sprays = [];
+  piles.forEach((p, k) => {
+    const s = CH.surf(pos[k][0], pos[k][1]), fl = Math.min(1, 0.45 + s.foam * 0.6), R0 = PW * 0.62, Hs = 0.12 + 0.22 * fl;
+    const prof = [[R0 * 0.8, -0.06], [R0 * (1.25 + 0.5 * fl), 0.0], [R0 * (1.05 + 0.25 * fl), Hs * 0.6], [R0 * 0.82, Hs]].map((q) => new THREE.Vector2(q[0], q[1]));
+    const m = new THREE.MeshStandardMaterial({ name: 'sea-foam-skirt', map: laceTex, transparent: true, depthWrite: false, roughness: 0.9, side: THREE.DoubleSide, opacity: 0.75 + 0.25 * fl });
+    m.map = laceTex.clone(); m.map.repeat.set(3, 1); m.map.offset.x = k * 0.37; m.map.needsUpdate = true; m.userData.txSurface = false;
+    const sk = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), m); sk.position.set(pos[k][0], s.y, pos[k][1]); sk.renderOrder = 3; sk.userData.txBevel = false;
+    sk.name = 'foam-skirt-' + k; R.scene.add(sk); skirts.push(sk);
+    if (s.foam > 0.75) { const sm = new THREE.SpriteMaterial({ name: 'surf-spray', map: sprayTex, transparent: true, depthWrite: false, opacity: Math.min(0.85, 0.35 + 0.4 * (s.foam - 0.75)) });
+      const sp = new THREE.Sprite(sm); const sz = 0.9 + 0.7 * Math.min(1, s.foam - 0.75); sp.scale.set(sz * 1.3, sz, 1);
+      sp.position.set(pos[k][0] - 0.25, s.y + sz * 0.38, pos[k][1] - 0.35); sp.renderOrder = 4; sp.name = 'spray-' + k; R.scene.add(sp); sprays.push(sp); }
+  });
+
+  /* ---- REFLECTIONS in the water under every piling: a dim copy of shaft and cap that fades within two metres ---- */
+  piles.forEach((p, k) => {
+    const base = CH.seaY(pos[k][0], pos[k][1]);
+    const c = p.clone(true); c.scale.y = -1; c.position.y = 2 * base; c.name = 'reflection-' + k;
+    c.children.filter((m) => m.isInstancedMesh || m.name !== 'pile-shaft' && m.name !== 'pile-cap').forEach((m) => c.remove(m));
+    c.traverse((m) => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = false; const mm = m.material.clone(); mm.transparent = true; mm.depthWrite = false; mm.depthTest = false; mm.side = THREE.DoubleSide; mm.userData.txSurface = false;
+      mm.onBeforeCompile = (sh) => { sh.uniforms.uBase = { value: base };
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWq;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWq = (modelMatrix * vec4(position,1.0)).xyz;');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uBase; varying vec3 vWq;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif (vWq.y > uBase + 0.02) discard; float rip = 0.55 + 0.45 * sin(vWq.y * 9.0 + sin(vWq.x * 3.0) * 2.0); gl_FragColor.a *= 0.30 * rip * exp(-(uBase - vWq.y) / 1.8); gl_FragColor.rgb *= vec3(0.78, 0.80, 0.95);'); };
+      mm.customProgramCacheKey = () => 'mirror-pile-sea'; m.material = mm; m.renderOrder = 1; });
+    R.scene.add(c);
+  });
+
+  /* ---- GULLS working the surf, real wings with a crook and dark tips ---- */
+  const gullMat = { body: new THREE.MeshStandardMaterial({ name: 'gull-feather-white', color: 0xf6f4ee, roughness: 0.8 }),
+    mantle: new THREE.MeshStandardMaterial({ name: 'gull-feather-grey', color: 0xb9c1d2, roughness: 0.75, side: THREE.DoubleSide }),
+    tip: new THREE.MeshStandardMaterial({ name: 'gull-feather-slate', color: 0x2d3350, roughness: 0.7, side: THREE.DoubleSide }),
+    bill: new THREE.MeshStandardMaterial({ name: 'gull-bill', color: 0xe07a5a, roughness: 0.5 }) };
+  const wingShape = (pts) => { const S = new THREE.Shape(); pts.forEach((q, i) => i ? S.lineTo(q[0], q[1]) : S.moveTo(q[0], q[1])); S.closePath(); const g = new THREE.ExtrudeGeometry(S, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2 }); g.rotateX(Math.PI / 2); return g; };
+  const gulls = [];
+  const gull = () => {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.LatheGeometry([[0, -0.24], [0.05, -0.2], [0.075, -0.08], [0.07, 0.06], [0.05, 0.14], [0.0, 0.2]].map((q) => new THREE.Vector2(q[0], q[1])), 20), gullMat.body);
+    body.rotation.x = Math.PI / 2; g.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 12), gullMat.body); head.position.set(0, 0.03, -0.22); g.add(head);
+    const bill = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.06, 8), gullMat.bill); bill.rotation.x = -Math.PI / 2; bill.position.set(0, 0.025, -0.29); g.add(bill);
+    const tail = new THREE.Mesh(wingShape([[-0.05, 0.16], [0.05, 0.16], [0.07, 0.3], [-0.07, 0.3]]), gullMat.body); g.add(tail);
+    const wings = [];
+    [1, -1].forEach((sd) => {
+      const inner = new THREE.Group(); inner.position.set(sd * 0.05, 0.01, -0.03); g.add(inner);
+      const im = new THREE.Mesh(wingShape([[0, -0.06], [sd * 0.3, -0.07], [sd * 0.3, 0.1], [0, 0.11]]), gullMat.mantle); inner.add(im);
+      const outer = new THREE.Group(); outer.position.set(sd * 0.3, 0, 0); inner.add(outer);
+      outer.add(new THREE.Mesh(wingShape([[0, -0.07], [sd * 0.22, -0.04], [sd * 0.34, 0.02], [sd * 0.18, 0.08], [0, 0.1]]), gullMat.mantle));
+      const tp = new THREE.Mesh(wingShape([[sd * 0.2, -0.045], [sd * 0.34, 0.02], [sd * 0.22, 0.07]]), gullMat.tip); tp.position.y = 0.003; outer.add(tp);
+      inner.rotation.z = sd * 0.22; outer.rotation.z = -sd * 0.38; wings.push({ inner, outer, sd });
+    });
+    g.userData.wings = wings; return g;
+  };
+  const rayPoint = (sx, sy, dist) => { R.camera.updateMatrixWorld(true); return new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize().multiplyScalar(dist).add(R.camera.position); };
+  [[180, 300, 30, 0.9, 1.9], [330, 430, 37, 1.3, 2.3], [130, 480, 43, 0.6, 2.0]].forEach((q, n) => {
+    const b = gull(); b.position.copy(rayPoint(q[0], q[1], q[2])); b.rotation.set(0.12, q[3], q[3] * 0.25);
+    b.scale.setScalar(2.1); b.name = 'gull-' + n; R.scene.add(b); gulls.push({ b, period: q[4], phase: n * 0.7 });
+  });
+
+  /* ---- THE CAMERA CHECKS (throw) ---- */
+  /* the 26 foot points (on the datum) and 26 cap points, projected */
+  const feet = pos.map((q) => CH.project(THREE, R, [q[0], 0, q[1]])), caps = pos.map((q, k) => CH.project(THREE, R, [q[0], HT[k], q[1]]));
+  const pts = feet.concat(caps);
+  let dmin = 1e9; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) dmin = Math.min(dmin, Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]));
+  if (dmin < 14) throw new Error('two of the 52 foot and cap points sit ' + dmin.toFixed(1) + ' px apart, the count would not read');
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tbox = [Math.min(hk.left, dk.left) - 16, hk.top - 16, Math.max(hk.right, dk.right) + 16, Math.max(hk.bottom, dk.bottom) + 16];
+  pts.forEach((q, i) => {
+    if (q[0] < 64 + PW * 30 || q[0] > CH.W - 64 - PW * 30 || q[1] > 1200) throw new Error('point ' + i + ' leaves the safe frame: ' + q.map(Math.round));
+    if (q[0] > tbox[0] && q[0] < tbox[2] && q[1] > tbox[1] && q[1] < tbox[3]) throw new Error('point ' + i + ' sits in the type box: ' + q.map(Math.round));
+  });
+  /* the horizon is the plane of the eye, EYE metres above the datum: on every piling the drawn share of foot to horizon is its payment's share of EYE */
+  const hz = CH.project(THREE, R, [CAM[0] + dV[0] * 5000, EYE, CAM[2] + dV[1] * 5000])[1];
+  if (Math.abs(hz - YH) > 3) throw new Error('horizon drawn at y ' + hz.toFixed(1) + ', planned ' + YH);
+  const share = feet.map((q, k) => (q[1] - caps[k][1]) / (q[1] - hz));
+  share.forEach((v, k) => { if (Math.abs(v / (HT[k] / EYE) - 1) > 0.03) throw new Error('piling ' + k + ' drawn share ' + v.toFixed(3) + ' against its payment share ' + (HT[k] / EYE).toFixed(3)); });
+  /* and the order reads as the figures do: the second above the first and third, the last highest of all against the horizon */
+  if (!(share[1] > share[0] && share[1] > share[2] && share[N - 1] === Math.max(...share))) throw new Error('the drawn order does not match the payments: ' + share.map((v) => v.toFixed(2)));
+  if (feet[0][1] < 1040) throw new Error('the first piling is not near and large: foot at y ' + Math.round(feet[0][1]));
+
+  /* ---- THE LIGHT: the deck's low honey key from the left ---- */
+  /* turned for this frame: low from the left and a little behind the line, so every left face takes the sun, every front
+   * face falls to a violet shade, and the shadows run long across the water toward the lens's right */
+  TXT.deckRig(R, CH.rigSpec(W2, 110, 4096), Object.assign(CH.rigOpts([ROW_C[0], 3, ROW_C[1]], { distance: 140, shadowFar: 320, normalBias: 0.02 }), { light: { az: SUN_AZ, el: SUN_EL } }));
+  CH.unacne(R, 0.02);
+  window.__dbg06 = { sun: TXT.sunDir(), dmin, hz, tbox: tbox.map(Math.round), feet: feet.map((q) => q.map(Math.round)), caps: caps.map((q) => q.map(Math.round)), cam: CAM, look: LOOK, surf: pos.map((p) => { const s = CH.surf(p[0], p[1]); return [+s.y.toFixed(2), +s.foam.toFixed(2)]; }) };
+
+  /* ---- THE FILM: the gulls fly and the foam at every collar breathes with the swell ---- */
+  gulls.forEach((G, n) => {
+    TXT.act(R, G.b, 'fn', { name: 'gull-' + n, fn: (t, obj, rest) => {
+      const ph = 2 * Math.PI * t / G.period + G.phase, flap = Math.sin(ph) - Math.sin(G.phase), th = rest.rotation.y;
+      obj.userData.wings.forEach((w) => { w.inner.rotation.z = w.sd * (0.22 + 0.42 * flap); w.outer.rotation.z = -w.sd * (0.38 - 0.3 * flap); });
+      obj.position.set(rest.position.x - 1.1 * t * Math.sin(th), rest.position.y + 0.5 * Math.sin(2 * Math.PI * t / 6), rest.position.z - 1.1 * t * Math.cos(th));
+    } });
+  });
+  collars.forEach((c, n) => {
+    TXT.act(R, c, 'fn', { name: 'foam-collar-' + n, fn: (t, obj, rest) => {
+      const w = 2 * Math.PI * t / 2.6, f = n * 0.55, k = 1 + 0.25 * (Math.sin(w - f) + Math.sin(f));
+      obj.scale.set(rest.scale.x * k, rest.scale.y * k, rest.scale.z); obj.material.opacity = 0.75 - 0.25 * (1 - Math.cos(w)) * 0.5 * (1 + Math.sin(f));
+    } });
+  });
+
+  skirts.forEach((c, n) => {
+    TXT.act(R, c, 'fn', { name: 'foam-skirt-' + n, fn: (t, obj, rest) => {
+      const w = 2 * Math.PI * t / 2.6 - n * 0.55, k = 1 + 0.18 * (Math.sin(w) - Math.sin(-n * 0.55));
+      obj.scale.set(rest.scale.x * k, rest.scale.y * (2 - k), rest.scale.z * k); obj.material.map.offset.x = n * 0.37 + 0.03 * t;
+    } });
+  });
+  sprays.forEach((c, n) => TXT.act(R, c, 'pulse', { name: 'spray-' + n, amp: 0.3, period: 2.6 + 0.3 * n }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: "wonder", w: CH.W, h: CH.H, height: 170, a: 0.6 }); { const fg = cx.createLinearGradient(0, 1150, 0, CH.H); fg.addColorStop(0, 'rgba(58,44,122,0)'); fg.addColorStop(0.4, 'rgba(58,44,122,.52)'); fg.addColorStop(1, 'rgba(58,44,122,.6)'); cx.fillStyle = fg; cx.fillRect(0, 1150, CH.W, 200); }   /* a shorter foot wash, so the beach stays sand */
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 120 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -2881,3 +2881,10 @@ and was read through `fetch_doc.py`.
 - 2026-12-23, `www.sos.state.tx.us/texreg/archive/<issue>/index.html` (Texas Register). Every derived issue URL tried (December 4th, 11th and 18th, 2026, and the November 20th Title 34 proposed rules page) now answers 301 to `https://www.sos.texas.gov/redirect`, a generic Secretary of State landing page, and the same paths on `www.sos.texas.gov/texreg/archive/` answer 404. The weekly HTML archive is not reachable at its derived address after the site move. The comment window sweep fell back to the PUCT calendar feed and the Federal Register API this run. A Comptroller bulletin says proposed Rule 16.307 ran in the November 20th, 2026 issue.
 - 2026-12-25 (slot run 2026-12-22), Texas Register. The feed URL again answered with the Secretary of State redirect page and no issue content. Third run in a row. Discovery read no Register issue.
 - 2026-12-25 (slot run 2026-12-22), `stories.tamu.edu`. The DreAMS story fetched whole and its citation line carries the DOI and the paper's date. The Crossref record for the DOI answered with title, journal and abstract. The publisher page was not needed.
+
+## 2026-12-26
+
+- **Starbase posts its full commission packets as PDFs that `fetch_doc.py` reads whole.** The December 9th packet carries both SpaceX agreements with every payment, and the December 14th packet carries the December 9th minutes. The packet after a vote is where the minutes are, so look one meeting ahead for a vote count.
+- **federalregister.gov article pages answer with a CAPTCHA.** Its API JSON answers cleanly and was used instead. The CAPTCHA was left alone.
+- **myrgv.com answers 403, and statnews.com and semiconductor.samsung.com are refused by `fetch_doc.py`.** Nothing was read from them.
+- **The PUCT calendar RSS lists comment deadlines on January 11th, January 22nd (Project 54233) and January 28th, 2027 (Project 60205, water, out of scope).**
