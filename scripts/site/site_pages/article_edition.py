@@ -227,7 +227,11 @@ def _expand(text: str, claims: dict) -> str:
             index = int(position[0]) if position else 0
             if index >= len(figures):
                 raise ValueError(f"No quoted number {index} in {claim_id}")
-            return figures[index]
+            figure = figures[index]
+            # The quote's own percent sign comes with the figure. When the prose writes one too, print one.
+            if figure.endswith("%") and match.string[match.end():match.end() + 1] == "%":
+                figure = figure[:-1]
+            return figure
         if position:
             raise ValueError("Only number tokens take an index")
         if kind == "checked":

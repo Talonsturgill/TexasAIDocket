@@ -1,22 +1,23 @@
-# Dallas Public Safety Committee sets a briefing on the police Flock plate reader program
+# Dallas police keep 320 grant-funded Flock plate readers running for another 90 days while they look for money
 
-The Dallas City Council Public Safety Committee has put an update on the Dallas Police Department's Flock automated license plate reader program on its September 8th, 2026 agenda. The item was introduced August 13th, 2026 and is a briefing rather than an action item. The chief of police is listed as a presenter alongside a major and a sergeant from operational technology. A briefing is where a council committee is told what a system is doing. It is the point at which a resident can hear the department describe the program in a public room.
+The Dallas Police Department and Flock Safety agreed to keep 320 license plate reader cameras running for the next 90 days, a Dallas television station reported on December 22nd, 2026. State grants had paid for those cameras and they were set to shut down at the end of 2026. The department and the company say they are still looking for other funding. In September the Dallas City Council kept a separate $1.5 million contract that covers 300 cameras paid for by the city. The council's Public Safety Committee had put a briefing on the program on its September 8th, 2026 agenda, with the chief of police listed as a presenter.
 
 - Topic: surveillance-and-policing
 - Decided by: Dallas City Council Public Safety Committee (city)
 - Where: Dallas
 - Statistical areas:
   - Dallas-Fort Worth-Arlington, TX
-- Status: open
-- Public access: Public meeting
+- Status: pending
+- Public access: Write to the decider
 - Take part: https://webapi.legistar.com/v1/cityofdallas/matters/25839
 
-- Last checked: 2026-12-11
+- Last checked: 2026-12-26
 
 ## Dates
 
 - 2026-08-13 · filed: Briefing item introduced, per the city's legislative record
 - 2026-09-08 · hearing: Public Safety Committee meeting the briefing is set for
+- 2026-12-22 · decided: Television report says the police and Flock agreed to a 90 day extension
 
 ## How this decision moved
 
@@ -60,6 +61,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-11 · The Dallas committee record for the Flock briefing still reads as quoted, and no later committee action is posted.
 - 2026-12-16 · The committee's own legislative record of the briefing is unconfirmed on this reading, so the item rests on its last confirmed entry.
 - 2026-12-25 · Nothing new could be confirmed about the Dallas committee's police technology briefing because the city's legislative record turns this project away.
+- 2026-12-26 · Dallas police and Flock agreed to keep the 320 grant-funded cameras running for another 90 days. The money for them after that is still being sought.
 
 ## Evidence
 
@@ -88,4 +90,22 @@ Source (primary_official): https://webapi.legistar.com/v1/cityofdallas/matters/2
 > Daniel C. Comeaux, Chief of Police, Dallas Police Department
 
 Source (primary_official): https://webapi.legistar.com/v1/cityofdallas/matters/25839
+
+### Dallas police and Flock Safety agreed to keep 320 cameras running for another 90 days.
+
+> The Dallas Police Department and Flock Safety agreed to keep 320 Flock cameras in the City of Dallas operational for the next 90 days.
+
+Source (journalism): https://www.fox4news.com/news/dallas-police-department-extends-partnership-flock-camera
+
+### In September the city council kept its own contract, which covers 300 city-funded cameras.
+
+> In September, Dallas City Council opted to keep their $1.5 million contract with Flock, ensuring 300 city-funded Flock cameras will remain operational.
+
+Source (journalism): https://www.fox4news.com/news/dallas-police-department-extends-partnership-flock-camera
+
+### The 320 cameras had been set to shut down at the end of 2026.
+
+> Those 320 Flock cameras were set to shut down at the end of 2026 after a previous September shutdown date was pushed back by DPD and Flock during a funding search.
+
+Source (journalism): https://www.fox4news.com/news/dallas-police-department-extends-partnership-flock-camera
 

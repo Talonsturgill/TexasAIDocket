@@ -1,0 +1,132 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Tax agreements",
+ "dek": {
+  "text": "[SpaceX presented a {{money:c16}} billion project to Starbase](c30). [The agreements the city approved require $5 billion](c16) and [100 jobs](c17).",
+  "claims": [
+   "c30",
+   "c16",
+   "c17"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[The Starbase City Commission voted 2 to 0 on {{date:c1}} to approve a tax abatement agreement and an economic development agreement with SpaceX](c1). [Mayor Peden and Commissioner Ruvalcaba were present and Commissioner Buss was absent](c2). [The city says the agreements cover a gas-fired power plant and a supercomputing facility](c28) on [about {{number:c27}} acres between Boca Chica Boulevard and the Port of Brownsville](c27).",
+   "claims": [
+    "c1",
+    "c2",
+    "c28",
+    "c27"
+   ]
+  },
+  {
+   "text": "What SpaceX presented and what the agreements require are different numbers. This account relies on the city's own packets and draft minutes. They show the commission approved the agreements and authorized the city administrator to execute them. They do not show an executed copy or a payment received.",
+   "claims": [
+    "c1"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "Presented and required",
+   "paragraphs": [
+    {
+     "text": "[SpaceX's presenter described an initial investment of {{money:c30}} billion](c30). [The agreements anticipate the same figure but set the floor at $5 billion by December 31st, 2030](c16). [The company's team also presented {{number:c66}} permanent jobs](c66) and [{{number:c67}} construction jobs at peak](c67). [The agreements require at least {{number:c17}} full-time equivalent jobs by the same deadline](c17), and [employees transferred from other SpaceX sites count](c18). [SpaceX is not in default unless it falls below {{number:c19}} of either requirement](c19).",
+     "claims": [
+      "c30",
+      "c16",
+      "c66",
+      "c67",
+      "c17",
+      "c18",
+      "c19"
+     ]
+    },
+    {
+     "text": "[Nothing in the abatement agreement obligates SpaceX to build](c23). Building is a condition of the tax break. [SpaceX's presenter told the commission that construction began in late 2026 and should finish in the third quarter of 2027](c33).",
+     "claims": [
+      "c23",
+      "c33"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the city gives",
+   "paragraphs": [
+    {
+     "text": "[The city abates all of its property tax on the improvements from tax year 2027 through 2036](c4), and [the same on equipment](c70). [Under the second agreement the city pays SpaceX a yearly grant from 2027 through 2051](c15). [Each one equals the city property tax assessed and paid on the same property](c15).",
+     "claims": [
+      "c4",
+      "c70",
+      "c15"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the city gets",
+   "paragraphs": [
+    {
+     "text": "[The city's resolution counts 26 scheduled payments totaling $556,397,054](c14). [The first is {{money:c7}} on the effective date](c7), [the 2027 payment is {{money:c8}}](c8) and [the last is $29,603,798 in 2051](c13). [Staff told the commission the payments are fixed dollar amounts](c71).",
+     "claims": [
+      "c14",
+      "c7",
+      "c8",
+      "c13",
+      "c71"
+     ]
+    },
+    {
+     "text": "[SpaceX must also build or pay for the power generation, roads, drainage and utility improvements that serve the project](c29).",
+     "claims": [
+      "c29"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "How SpaceX can leave",
+   "paragraphs": [
+    {
+     "text": "[SpaceX may end the abatement agreement at any time and for any reason on six months' written notice](c20). [Doing so is not a breach and brings no recapture of abated tax](c22). [Notice given before June 1st, 2027 also releases the company from the 2027 payment](c21).",
+     "claims": [
+      "c20",
+      "c22",
+      "c21"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The city tax itself",
+   "paragraphs": [
+    {
+     "text": "[The commission also declared a non-binding intent to eliminate the city's property tax in fiscal year 2027](c24). [The resolution adopts no tax rate and binds no commission](c25). [School district and county taxes would not change unless those bodies choose to](c26).",
+     "claims": [
+      "c24",
+      "c25",
+      "c26"
+     ]
+    },
+    {
+     "text": "The county is a separate decision. [Data Center Dynamics reports the Cameron County Commission voted on November 17th against another meeting on SpaceX's county tax break request](c72). Whether the full investment presented in Starbase will be built is not known from these records.",
+     "claims": [
+      "c72"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0246",
+   "label": "Starbase and the SpaceX tax agreements"
+  }
+ ]
+}

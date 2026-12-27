@@ -1,22 +1,23 @@
-# San Antonio takes two data center zoning proposals to a public hearing on October 20th and a council vote on October 29th
+# San Antonio took two data center zoning proposals to a public hearing and the council approved a new policy on October 29th
 
-The City of San Antonio's Department of Development Services presented two proposals to change the Unified Development Code for data centers. One would require every data center to receive a Specific Use Authorization zoning designation, which would give the City Council a vote on each proposed data center. The city says the proposals come before the Zoning Commission at a public hearing on October 20th, 2026. They go to a final City Council vote on October 29th, 2026. Residents can sign up to comment at both meetings. Councilmember Ric Galvan, who asked for the review, says every new data center in city limits should require a council vote.
+The City of San Antonio's Department of Development Services presented two proposals to change the Unified Development Code for data centers. One would require every data center to receive a Specific Use Authorization zoning designation, which would give the City Council a vote on each proposed data center. The Zoning Commission hearing was set for October 20th, 2026. The council approved the new policy on October 29th, 2026 in a 9 to 2 vote, Texas Public Radio reports. Councilmember Ric Galvan, who asked for the review, said every new data center in city limits should require a council vote.
 
 - Topic: data-centers
 - Decided by: San Antonio City Council (city)
 - Where: Bexar
 - Statistical areas:
   - San Antonio-New Braunfels, TX
-- Status: pending
-- Public access: Public meeting
+- Status: decided
+- Public access: Write to the decider
 - Take part: https://www.sa.gov/Directory/Departments/DSD/Boards-Commissions/Public-Input
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
 - 2026-10-20 · hearing: Zoning Commission public hearing on the proposals, per the city's release
 - 2026-10-29 · hearing: City Council final vote, per the city's release
+- 2026-10-29 · decided: City Council approves the new policy
 
 ## How this decision moved
 
@@ -46,6 +47,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-11 · Checked and unchanged. Still pending, with no dated movement.
 - 2026-12-15 · San Antonio's two data center zoning proposals still read as quoted. No later council action has been posted.
 - 2026-12-23 · San Antonio's two data center zoning proposals stand as last read.
+- 2026-12-26 · This decision is closed. The council approved the policy on October 29th, 2026 and every new data center now needs its approval.
 
 ## Evidence
 
@@ -74,4 +76,10 @@ Source (primary_official): https://www.sa.gov/Directory/News-Releases/D6-Council
 > All new data centers within city limits should require a vote by City Council.
 
 Source (primary_official): https://www.sa.gov/Directory/News-Releases/D6-Councilmember-Calls-for-Stronger-Regulations-on-Data-Centers
+
+### Texas Public Radio reports the council approved the new policy 9 to 2.
+
+> Council members approved the new policy in a 9-2 vote on Thursday.
+
+Source (journalism): https://www.tpr.org/government-politics/2026-10-29/san-antonio-leaders-will-now-have-to-ok-every-new-data-center
 

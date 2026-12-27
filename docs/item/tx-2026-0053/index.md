@@ -65,6 +65,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-11 · The Houston ISD board records still show the AI policy carried to a second reading, with no newer action posted.
 - 2026-12-16 · The board's own legislative record on the artificial intelligence policy is unconfirmed on this reading, so the policy's status rests on the last confirmed entry.
 - 2026-12-25 · Whether Houston ISD's board adopted the artificial intelligence policy remains unconfirmed. No adopted copy was found and the district's agenda records stay closed to this project.
+- 2026-12-26 · Whether Houston's school board adopted the artificial intelligence policy is still unconfirmed.
 
 ## Evidence
 

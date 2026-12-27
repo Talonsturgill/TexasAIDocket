@@ -11,7 +11,7 @@ The Lubbock City Council held a public hearing on September 8th, 2026 on a citiz
 - Public access: Public meeting
 - Take part: https://www.mylubbock.us/AgendaCenter
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
@@ -64,6 +64,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-10 · Lubbock's moratorium procedure reads as it did, with no moratorium adopted on the city's own sources. News accounts of the votes are closed to rereading and stand on their earlier reading.
 - 2026-12-15 · Lubbock's moratorium procedure still reads as quoted. Some accounts of it are closed to rereading, so later council steps rest on the city's own record.
 - 2026-12-23 · Lubbock's moratorium procedure stands as last read. Some published accounts of the council vote are closed to rereading.
+- 2026-12-26 · Lubbock's moratorium procedure is unchanged on the pages that could be reread.
 
 ## Evidence
 

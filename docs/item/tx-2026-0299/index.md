@@ -11,7 +11,7 @@ The Coryell County Commissioners Court took up Resolution 2026-03 on data center
 - Public access: Public meeting
 - Take part: https://coryellcountyclerk.com/agendas-minutes/
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
@@ -27,6 +27,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-10 · Resolution 2026-03 is still tabled in Coryell County, and no later agenda brings it back.
 - 2026-12-15 · Coryell County's data center resolution still stands tabled, with no later vote posted.
 - 2026-12-23 · Coryell County's data center resolution remains tabled.
+- 2026-12-26 · The Coryell County resolution is still tabled.
 
 ## Evidence
 

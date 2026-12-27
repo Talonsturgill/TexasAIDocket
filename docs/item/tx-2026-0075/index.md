@@ -1,23 +1,23 @@
-# Pflugerville orders a November election on charter amendments, one of them a section on the city's use of artificial intelligence
+# Pflugerville voters add a section on the city's use of artificial intelligence to the city charter
 
-The Pflugerville City Council approved on second reading on August 11th, 2026 an ordinance ordering a special election on November 3rd, 2026 on amendments to the city's home rule charter. The 2026 Charter Review Commission put 21 amendments forward for the city's voters. One of them adds a new Section 2.03 titled Artificial Intelligence Protections. It would require the council to adopt protections covering data, facial recognition and surveillance technology. It would also require transparent approval processes for those technologies and a responsible artificial intelligence framework. A charter section outlives the council that writes it, which an ordinary policy does not.
+Pflugerville voters approved Proposition B on November 3rd, 2026. It adds a charter section requiring the city council to adopt protections governing data, facial recognition and surveillance technology. The section also requires transparent approval processes for those technologies and a responsible artificial intelligence framework. Community Impact's results page shows 18,681 votes for it and 5,916 against. Those are the published election night returns and the city's canvass was not checked. The 2026 Charter Review Commission wrote the section and the council ordered the election on August 11th, 2026. A charter section outlives the council that writes it, which an ordinary policy does not. The council still has to write the protections.
 
 - Topic: surveillance-and-policing
 - Decided by: Pflugerville City Council (city)
 - Where: Travis, Williamson
 - Statistical areas:
   - Austin-Round Rock-San Marcos, TX
-- Status: pending
-- Public access: Ballot measure
-- Comment closes: 2026-11-03
-- Take part: https://legistar1.granicus.com/Pflugerville/attachments/1d648f39-3bbb-4159-a4a7-a3c19b80bfcd.pdf
+- Status: decided
+- Public access: Write to the decider
+- Take part: https://communityimpact.com/pflugerville-hutto/voter-guide/november-2026-general-election/
 
-- Last checked: 2026-12-05
+- Last checked: 2026-12-26
 
 ## Dates
 
 - 2026-08-11 · ordered: Ordinance ordering the election approved on second reading
 - 2026-11-03 · election: Election day, the last day a voter can answer the question
+- 2026-11-03 · passed: Voters approve Proposition B, per published returns
 
 ## How this decision moved
 
@@ -65,6 +65,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-05 · The comment window closed on November 3rd. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
 - 2026-12-09 · Pflugerville's own election records refused this reader, so the canvassed result for the charter amendments rests on the news account of early voting.
 - 2026-12-25 · The canvassed result of Pflugerville's charter election is still unconfirmed. The entry continues to rest on the early voting account.
+- 2026-12-26 · Voters approved the artificial intelligence section as Proposition B on November 3rd, 2026. The council has yet to publish the protections it calls for.
 
 ## Evidence
 
@@ -111,4 +112,22 @@ Source (journalism): https://communityimpact.com/pflugerville-hutto/election/in-
 > Proposition B: Requires the City Council to adopt rules that protect residents' privacy when the city collects and uses data, facial recognition, surveillance tools and artificial intelligence. It also requires a public approval process before these technologies are used and establishes standards for their responsible use.
 
 Source (journalism): https://communityimpact.com/pflugerville-hutto/election/in-early-voting-pflugerville-voters-support-all-but-4-city-charter-amendments/
+
+### Proposition B asked voters to add a charter section requiring council protections for data, facial recognition and surveillance technology and a responsible artificial intelligence framework.
+
+> Shall the City of Pflugerville City Charter be amended to add a new section requiring the City Council to adopt protections governing the collection, use, retention, and oversight of data, facial recognition, and surveillance technologies, to establish transparent approval processes for such technologies, and to require a responsible artificial intelligence framework?
+
+Source (journalism): https://communityimpact.com/pflugerville-hutto/voter-guide/november-2026-general-election/
+
+### Community Impact's results page shows 18,681 votes for Proposition B.
+
+> 18,681 votes
+
+Source (journalism): https://communityimpact.com/pflugerville-hutto/voter-guide/november-2026-general-election/
+
+### Community Impact's results page shows 5,916 votes against Proposition B.
+
+> 5,916 votes
+
+Source (journalism): https://communityimpact.com/pflugerville-hutto/voter-guide/november-2026-general-election/
 

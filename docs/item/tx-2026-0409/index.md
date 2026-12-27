@@ -9,7 +9,7 @@ The Electric Reliability Council of Texas ran voltage ride-through tests on the 
 - Public access: Write to the decider
 - Take part: https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
@@ -24,6 +24,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-10 · ERCOT's ride-through results for Batch Zero are still labeled preliminary, and the bar on energizing until a model passes still stands.
 - 2026-12-15 · ERCOT's November review of the Batch Zero ride through tests still reads as quoted. A project whose model fails the test is still barred from energization until it passes.
 - 2026-12-23 · ERCOT's November ride-through review still reads as quoted. About 31% of tested large computational loads rode through, and a failed model still bars a project from its QSA.
+- 2026-12-26 · The voltage ride-through findings still read as published and the affected loads still wait on their fixes.
 
 ## Evidence
 

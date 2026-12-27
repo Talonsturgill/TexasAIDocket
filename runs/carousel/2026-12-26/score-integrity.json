@@ -1,0 +1,74 @@
+{
+  "lens": "integrity",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Every frame is a rendered subject made for its own sentence. The counts follow figures.json, checked by eye: slide 2 has 24 moulds with 5 filled and yellow capped (6 per row, 4 rows), slide 3 has a 10 by 10 block of hats against a long run of bare hooks, slide 5 has 25 tiles (10 cobalt, 15 turquoise), slide 6 has 26 pilings with the second tallest and the third dropping back, and slide 1's pour is about a fifth of the tower (pour_ratio 0.2083). The strongest frames are 3 (the raked hat wall), 7 (the mailbox macro), 8 (the backlit gate) and 9 (the hung pile with frame 1's tower on the far shore). What holds the score down: slide 5's tile grid lies flat on featureless sand and reads as a chart in a tray, the standing charge. Slide 6's pilings are plain extruded boxes and its foam is flat white stripes, so the declared showstopper reads as a bar chart standing in water. Slide 2's bench is stretched banded wood with no scale cue, and the type sits on a heavy dark wash across the bottom third. Slide 1's plywood is flat tiles and its sky is a plain gradient."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds on all nine frames: Fraunces hooks, Manrope deks, mono kicker, counter, claim ids and site line, with no black field. Pile cap yellow means only what is required, and it appears only on the slide 1 pour cap, the slide 2 cylinder caps, the 100 hats on slide 3, the slide 6 caps and the hung pile on slide 9. Frames 4, 5, 7 and 8 carry no yellow, which is correct because they show no required amount. Two continuity devices are named and work: the motif evolves (form, cylinders, hats, pilings, hung pile), and the tower comes back on frame 9. One frame sits outside: slide 3's electric ultramarine brick interior is off the Gulf palette the storyboard declares."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.0,
+      "why": "Every numeral traces to a claim, and so does every fact. 2 to 0 is c1, $24 billion c30/c16, $5 billion and December 31st, 2030 c16, 500 is c66, 100 is c17, 10 years and 2027 to 2036 c4, 26 and $556,397,054 c14 (figures.json records it equal to the sum of the 26), $15,000,000 c7, $29,603,798 c13, 6 months c20, and $25,000,000 with May 31st and June 1st, 2027 c8/c21. The approved-not-signed rule holds: no surface says signed, executed or paid. The draft minutes are labelled draft in the first comment. Machine QA has 0 fails. Several phrasings are looser than their sources. (1) Slide 4's hook 'The tax break sets no duty to build' prints only the first half of Section 5.1 and drops 'said actions are conditions precedent to tax abatement' (c23). The web edition carries that half and the slide does not, so a reader can believe SpaceX gets the break without building. (2) Slide 2's '$1 billion' per cylinder is a declared drawing scale that is not in figures.json. It is derivable as presented_bn over the 24 moulds, but it is not a named computed value. (3) Slide 5's dek says grants run 2027 through 2051, but the art puts 'To 2036' on the cobalt tiles and 'To 2051' on the turquoise ones. That reads as grants starting in 2037 (figures.grant_only_years), which contradicts c15 on the same frame. (4) Slide 3's 'must create the 100' omits the 90% cure threshold (c19) and force majeure, both of which the web edition carries. (5) Slide 5 says 'is 100 percent abated' and the caption says 'The city abates', both in the present tense, for agreements whose execution is unverified (c6 note). (6) Slide 1's 'gas-fired power plant' is the city press release's wording (c28), while the resolution says 'supporting power generation'. None of these is a fabrication. Together they are more than the single loose phrasing the 7 descriptor allows, and they stay at 7 only because no single one inverts a fact."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "The deck names the body (Starbase city commission), the place (Starbase, Cameron County) and the decision (approved 2 to 0 on December 9th). The caption names Peden and Ruvalcaba, and Buss as absent. The stakes are concrete: 500 presented against 100 required, $24 billion against $5 billion, the exit on six months' notice, and the $25,000,000 that early notice escapes. What it lacks is a step a Texan can take. Slide 9 closes on 'What would you ask?' and the packet, with no next meeting, no comment route and no county decision. The November 17th Cameron County vote (c72) is in the web edition but not the deck. Slide 6 never says the 26 payments go from SpaceX to the city, which a reader who has just read slide 5's city grants to SpaceX has to work out."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "The cover poses presented against required, and frame 2 answers it at once with 5 of 24. Frame 3 repeats the shrink for jobs, and frame 4 turns on the no-duty clause. Frames 5 and 6 cover what each side gets, frame 8 is the exit and frame 9 lands on the next dated money and its escape. Frame 7, the city tax intent, is a side beat ('The same night') that could move or be cut without loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The voice is plain and specific and does not boost. 'The city tax line is in pencil' and the caption's 'Which number should a Cameron County job seeker plan on, 500 or 100?' are the strongest lines. House rules check clean by reading: no colons, no dashes, no banned words, no sentence opening on And or But, and 'drawn to illustrate' printed once (slide 1). Flat lines: slide 9's 'What would you ask?' is a generic close. Slide 6's 'Each piling stands as tall as its payment' and slide 2's cylinder sentence are machine explanations of the picture. Little regional texture beyond the place names."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 6.5,
+      "why": "The palette (Gulf golden hour) and the worlds are new against the last four decks (December 17th, 22nd, 23rd, 25th). Two moves are familiar, though. Deck 92 on December 2nd, 24 days ago, was a Texas tax incentive drawn as 'the Comptroller's table as a rail of concrete pillars with the estimated loss cast in gold'. Slide 6 here is a payment table as a row of concrete pilings with yellow caps, the same move. The instrument, a local tax incentive read from its packet, also repeats inside the window. There is no topic repeat: no Starbase or SpaceX entry falls in topics.json between November 26th and December 25th."
+    }
+  ],
+  "weighted_score": 7.41,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Rewrite slide 4's dek to carry the second half of Section 5.1 that it now drops, that building is a condition of the abatement, so the deck's turning frame can't be read as SpaceX getting the break without building.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 6,
+      "problem": "The declared showstopper reads as a bar chart standing in water. The pilings are plain extruded boxes with flat caps, the foam is flat white stripes, and there is no beach, wet sand reflection or barnacle and tide detail where the plan placed it.",
+      "fix": "Model the pilings with chamfered edges and form lines. Put foam collars and wet-sand reflections on the near four, and move the camera down onto the beach so the first three pilings run off the bottom left edge."
+    },
+    {
+      "slide": 5,
+      "problem": "The 25 tiles lie flat on featureless sand like a tray chart. The glaze has no specular highlights or pooling, the terrace curb is a flat strip, and the 'To 2036' and 'To 2051' pills make the turquoise read as grants starting in 2037.",
+      "fix": "Lower the camera to a raked 20 degree three quarter view with a hard low key, so each pillowed tile throws its own shadow and shows a glaze highlight. Set the tiles into a real mortared terrace edge, and move 'To 2051' so it spans all 25."
+    },
+    {
+      "slide": 2,
+      "problem": "The bench is stretched, banded wood with no scale cue. The type sits on a heavy dark wash across the bottom third, so the frame is half wash.",
+      "fix": "Make the bench a painted steel tailgate with a visible edge and a glove or trowel for scale. Crop in so the cylinder block fills the top two thirds, and seat the type on the tailgate's quiet foreground with no added wash."
+    },
+    {
+      "slide": 1,
+      "problem": "The plywood formwork is flat repeated tiles and the sky is a plain gradient, so the cover's subject looks like a model on a plain backdrop.",
+      "fix": "Give the plywood panels grain, edge wear and oil staining under a warm side key. Add a cloud bank and sun glow behind the cage so the rebar silhouettes against light."
+    }
+  ]
+}

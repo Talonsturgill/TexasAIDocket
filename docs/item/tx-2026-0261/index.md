@@ -1,6 +1,6 @@
 # TSMC applies for a JETI school tax limitation for a chip plant in Brazos County, and the Comptroller posts its recommendation packet
 
-TSMC Arizona Corporation has applied for a tax limit under the Jobs, Energy, Technology and Innovation Act. It would cap College Station ISD maintenance and operations taxes on a proposed semiconductor plant in Brazos County. The Comptroller posted the application on November 23rd, 2026 and its recommendation packet the next day. The applicant says the plant would make leading edge logic chips on a 2 nanometer or more advanced process, and it ties them to the expansion of AI infrastructure. It projects construction from 2027 to 2031. The packet estimates the company's school tax benefit at $354,128,128, against an estimated levy of $759,302,247 without the limitation and $405,174,120 with it. Its twenty year table counts $123,575,386 of that loss by 2031, before the incentive period starts, and the performance bond is $35,412,813. The applicant says it is still weighing Brazos County against Arizona. The applicant told the Comptroller its executed agreement for the site is with a land broker. Manufacturing Dive reports the College Station ISD board will hold a public meeting on December 10th. The board has not acted and no limitation agreement is signed.
+TSMC Arizona Corporation has applied for a tax limit under the Jobs, Energy, Technology and Innovation Act. It would cap College Station ISD maintenance and operations taxes on a proposed semiconductor plant in Brazos County. The Comptroller posted the application on November 23rd, 2026 and its recommendation packet the next day. The applicant says the plant would make leading edge logic chips on a 2 nanometer or more advanced process, and it ties them to the expansion of AI infrastructure. It projects construction from 2027 to 2031. The packet estimates the company's school tax benefit at $354,128,128, against an estimated levy of $759,302,247 without the limitation and $405,174,120 with it. Its twenty year table counts $123,575,386 of that loss by 2031, before the incentive period starts, and the performance bond is $35,412,813. The application said the company was still weighing Brazos County against Arizona. On December 17th, 2026 TSMC told the SEC it plans to build and operate the fab in Brazos County at an estimated cost of about $22.6 billion. The filing says it has begun buying land there. The applicant told the Comptroller its executed agreement for the site is with a land broker. Manufacturing Dive reported a College Station ISD board public meeting set for December 10th. Its outcome is not confirmed.
 
 - Topic: state-policy
 - Decided by: Texas Comptroller of Public Accounts (state-agency)
@@ -11,13 +11,14 @@ TSMC Arizona Corporation has applied for a tax limit under the Jobs, Energy, Tec
 - Public access: Write to the decider
 - Take part: https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0055
 
-- Last checked: 2026-12-23
+- Last checked: 2026-12-26
 
 ## Dates
 
 - 2026-11-23 · filed: Application posted by the Comptroller
 - 2026-11-24 · ordered: Comptroller recommendation packet posted
 - 2026-12-10 · hearing: College Station ISD board public meeting, as Manufacturing Dive reports it
+- 2026-12-17 · filed: TSMC announces the Brazos County fab in a Form 6-K
 
 ## How this decision moved
 
@@ -33,6 +34,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-09 · The comptroller's application file for TSMC's College Station plant still reads as posted, with no agreement signed. One news account of the plan did not answer and stands on its earlier reading.
 - 2026-12-15 · The Comptroller's JETI application page and the TSMC application documents still read as quoted, and the school tax limitation is still awaiting a decision. The trade report on the plan did not answer, so its wording is unconfirmed today.
 - 2026-12-23 · The Comptroller's JETI file for TSMC's Brazos County plant still reads as quoted. One trade press account is closed to rereading and stands as first read.
+- 2026-12-26 · TSMC has now said publicly that it plans to build the fab in Brazos County. The school board's action on the tax limit is not confirmed.
 
 ## Evidence
 
@@ -139,4 +141,22 @@ Source (primary_official): https://assets.comptroller.texas.gov/open-data/jeti/J
 > will hold a public meeting Dec. 10
 
 Source (journalism): https://www.manufacturingdive.com/news/tsmc-proposes-226b-advanced-wafer-fab-texas-AI-semiconductors/875671/
+
+### TSMC announced on December 17th, 2026 that it plans to build and operate a fab in Brazos County.
+
+> today announced its investment plan to build and operate an advanced semiconductor fab in Brazos County, Texas
+
+Source (primary_corporate): https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000878/a20261217.htm
+
+### TSMC estimates the project's total capital spending at about $22.6 billion.
+
+> TSMC’s total capital expenditure on this project is estimated to reach approximately US$22.6 billion.
+
+Source (primary_corporate): https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000878/a20261217.htm
+
+### TSMC says it has started buying land in the county.
+
+> TSMC has initiated land purchases in Brazos County
+
+Source (primary_corporate): https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000878/a20261217.htm
 
