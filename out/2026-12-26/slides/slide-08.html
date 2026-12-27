@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-26, frame 8 of 9, WHAT A HOMEOWNER SHOULD KNOW (c3 c24 c25 c26). LOOK V2 wonder.
-     THE STATEMENT IN THE MAILBOX. A macro on a coastal street at golden hour: a property tax statement propped in the
-     open mouth of a slim brick mailbox column, its foot on the open steel door, its head against the brick. Three ruled
-     rows of greeked print (FIG.tax_lines), all three still in solid ink; the third, the city row, is crossed by one loose
-     graphite stroke, and a blue pencil is tucked behind the sheet. The coral stucco house, palms and lawn behind are a
-     soft blur (the street is rendered, then blurred onto a backdrop card behind the column). The row names are DOM
-     pills set in each row's blank label slot. Type sits lower left in a column over the blurred street. No yellow. -->
+<!-- BESPOKE, 2026-12-26, frame 8 of 9, THE WAY OUT (c20 c22). LOOK V2 wonder.
+     THE OPEN BEACH GATE. A worm's eye from the sand track of a dune crossover, 0.4 m off the sand, looking out through a
+     galvanized pipe beach gate swung wide toward the Gulf. The gate line runs oblique to the camera: the hinge post near on
+     the right with the leaf swung open toward the water, the latch post further off on the left with its chain hanging
+     loose. A silvered cedar slat sand fence sags off both posts over the dune hummocks; sea oats stand on the hummocks,
+     lit from behind by the low sun off the left edge. Two tyre ruts run through the opening, down the ramp and across the
+     dry beach to the swash. No vehicle, no person. Type: centred high in the sky over the opening. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -14,12 +14,9 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:76px; top:700px; width:410px; text-align:left">The city tax line is in pencil</h1>
-<p class="dek" id="dek" data-follow="22" style="left:78px; width:405px; text-align:left; font-size:29px">The commission declared a non-binding intent to eliminate the city's property tax in fiscal year 2027. School and county property taxes are not affected.</p>
-<div class="lab plain row-lab" id="lab-0" style="font-size:30px; padding:6px 16px 7px">School</div>
-<div class="lab plain row-lab" id="lab-1" style="font-size:30px; padding:6px 16px 7px">County</div>
-<div class="lab plain row-lab" id="lab-2" style="font-size:30px; padding:6px 16px 7px">City</div>
-<script>window.FIG = {"tax_lines": 3};</script>
+<h1 class="hook" id="hook" style="left:90px; top:150px; width:900px; text-align:center">SpaceX can leave on 6 months' notice</h1>
+<p class="dek" id="dek" data-follow="26" style="left:200px; width:680px; text-align:center">The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture of the abated tax.</p>
+<script>window.FIG = {"exit_months": 6};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -33,273 +30,287 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-const LABELS = ['School', 'County', 'City'];
-const FOV = 22;
-const SUBJECT_AT = [858, 752];   /* where the middle of the statement lands on screen */
-const TYPE_BOTTOM = 1192;        /* the dek's last line ends here, clear of the claim ids */
+const FOV = 54, EYE = 0.4;
+const GZ = 21.6;                 /* the gate line crosses the track here (local metres, sea toward -z) */
+const SUN_LEFT = 26;             /* the low sun stands this many degrees left of the view, off the frame edge */
+const HINGE_X = 760, LATCH_X = 160, MID_X = (760 + 160) / 2, HOR_Y = 800;   /* where the solve puts the posts and the horizon */
+const V3 = THREE.Vector3;
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  if (Object.keys(FIG).join(',') !== 'tax_lines') throw new Error('FIG must carry exactly tax_lines');
-  const ROWS = FIG.tax_lines;
-  if (!Number.isInteger(ROWS) || ROWS !== LABELS.length) throw new Error('tax_lines ' + ROWS + ' must equal the ' + LABELS.length + ' row labels');
-  if (document.querySelectorAll('.row-lab').length !== ROWS) throw new Error('one label pill per row');
+  if (Object.keys(FIG).join(',') !== 'exit_months') throw new Error('FIG must carry exactly exit_months: ' + Object.keys(FIG));
+  if (!Number.isInteger(FIG.exit_months) || FIG.exit_months <= 0) throw new Error('bad exit_months ' + FIG.exit_months);
+  if (!document.getElementById('hook').textContent.includes(FIG.exit_months + " months")) throw new Error('the headline and FIG.exit_months disagree');
+  /* the art draws no count: the figure lives in the type only, and the check above holds the two together */
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The same night", counter: "08 / 09", src: "c3 c24 c25 c26", fit: { min: 60, max: 78, maxLines: 3 } });
-  { const hook = document.getElementById('hook'), dek = document.getElementById('dek');
-    const stack = hook.getBoundingClientRect().height + (+dek.dataset.follow) + dek.getBoundingClientRect().height;
-    hook.style.top = Math.round(TYPE_BOTTOM - stack) + 'px'; CH.follow(); }
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The way out", counter: "08 / 09", src: "c20 c22", fit: { min: 78, max: 96, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 6000, fog: W.fogDensity * 0.3 });
+  const rnd = CH.rng(20261207);
 
-  const W2 = Object.assign({}, W, { clouds: 0.22 });
-  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 3000, fog: W.fogDensity * 0.4 });
-  TXT.frame(R, { fov: FOV, from: [-0.2, 1.2, 1.9], look: [0, 1.0, 0.25] });
-  TXT.sky(R, W2);
-  const before = new Set(R.scene.children);
-  const tex = (w, h, paint, rep) => CH.canvasTex(THREE, w, h, paint, rep);
-  const dtex = (w, h, paint, rep) => CH.dataTex(THREE, w, h, paint, rep);
+  /* ---- THE LOCAL FRAME: the chassis shore (Gulf toward -z), turned so the deck's low sun stands over the water, off the left edge ---- */
+  const G = new THREE.Group(); G.name = 'shore-local'; R.scene.add(G);
+  { const s = TXT.sunDir(), want = Math.atan2(-Math.sin(SUN_LEFT * Math.PI / 180), -Math.cos(SUN_LEFT * Math.PI / 180));
+    G.rotation.y = Math.atan2(s.x, s.z) - want; }
+  G.updateMatrixWorld(true);
+  const toW = (p) => G.localToWorld(new V3(p[0], p[1], p[2])).toArray();
+  const sunL = G.worldToLocal(TXT.sunDir().clone().add(G.position)).clone();   /* the sun, in the local frame */
+  if (sunL.z > -0.3) throw new Error('the sun is not over the water: ' + sunL.toArray().map((v) => v.toFixed(2)));
 
-  /* ================= THE STREET BEHIND (rendered, then blurred onto the backdrop card) ================= */
-  TXT.ground(R, { surface: 'lawn', color: 0x5fae3c, size: 400, tile: 6, seed: 2612268 });
-  const house = K.make('ranch_house', { material: 'siding', color: 0xf0876a, roof: 0x7a5a6a, trim: 0xfff4e6, garage: 'left', seed: 8 });
-  house.position.set(-7.5, 0, -24); house.rotation.y = 0.1; R.scene.add(house);
-  const house2 = K.make('ranch_house', { material: 'siding', color: 0x6fc7c0, roof: 0x6a5a7a, trim: 0xfff4e6, garage: 'right', seed: 9 });
-  house2.position.set(19, 0, -24); house2.rotation.y = -0.2; R.scene.add(house2);
-  [[-1.3, -9.5, 8.5], [-2.9, -13, 10], [0.9, -14, 10.5], [-4.6, -11.5, 9]].forEach((p, i) => {
-    const palm = K.make('palm', { height: p[2], skirt: false, seed: 30 + i }); palm.position.set(p[0], 0, p[1]); R.scene.add(palm); });
-  const street = R.scene.children.filter((c) => !before.has(c) && !c.isLight);
-  street.forEach((s) => s.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }));
+  const beach = CH.beach(THREE, R, { dune: 0, slope: 0.035 }); G.add(beach);
+  const sea = CH.sea(THREE, R, { calm: 0.3, tint: 0x3fe6cf, mid: 0x19c2bd, deep: 0x1683c8, foam: 0.4 }); G.add(sea);
 
-  /* ================= THE MAILBOX COLUMN ================= */
-  const hero = new THREE.Group(); hero.name = 'mailbox-hero'; R.scene.add(hero);
-  const CWD = 0.36, CDP = 0.36, CHT = 1.22, ZF = CDP / 2;      /* column width, depth, height; front face at z = ZF */
-  const MW = 0.26, MB = 0.86, MT = 1.10;                       /* the mouth: width, bottom, top */
-  const brickPaint = (bump) => (g, w, h) => {
-    /* 0.8 m square tile: modular brick 0.194 x 0.057 with 0.010 joints, running bond */
-    const px = w / 0.8, cH = 0.067 * px, bL = 0.204 * px, jt = 0.010 * px, r = CH.rng(bump ? 51 : 52);
-    g.fillStyle = bump ? '#3a3a3a' : '#b7a48e'; g.fillRect(0, 0, w, h);
-    if (!bump) for (let k = 0; k < 30000; k++) { g.fillStyle = r() < 0.5 ? 'rgba(90,70,60,0.35)' : 'rgba(235,225,205,0.35)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
-    const cols = ['#b0563f', '#a04a36', '#bb6644', '#9a4636', '#b45d43', '#93443a', '#c0714f', '#a8513f', '#b75f4c', '#c27b56'];
-    for (let row = 0; row * cH < h + cH; row++) {
-      const off = (row % 2) * bL / 2;
-      for (let x = -bL; x < w + bL; x += bL) {
-        const x0 = x + off + jt / 2, y0 = row * cH + jt / 2, bw = bL - jt, bh = cH - jt;
-        if (bump) { g.fillStyle = '#a0a0a0'; g.fillRect(x0, y0, bw, bh); g.fillStyle = '#c4c4c4'; g.fillRect(x0 + 3, y0 + 3, bw - 6, bh - 6); }
-        else {
-          const c = cols[Math.floor(r() * cols.length)]; g.fillStyle = c; g.fillRect(x0, y0, bw, bh);
-          const gr = g.createLinearGradient(x0, y0, x0 + bw, y0 + bh); gr.addColorStop(0, 'rgba(255,220,180,' + (0.05 + r() * 0.15) + ')'); gr.addColorStop(1, 'rgba(90,30,40,' + (0.05 + r() * 0.18) + ')');
-          g.fillStyle = gr; g.fillRect(x0, y0, bw, bh);
-          if (r() < 0.25) { g.fillStyle = 'rgba(70,40,60,0.18)'; g.fillRect(x0 + r() * bw * 0.6, y0, bw * 0.3, bh); }
-        }
-        if (!bump) { for (let k = 0; k < 6; k++) { const qx = x0 + r() * bw, qy = y0 + r() * bh, qq = 4 + r() * 14, gq = g.createRadialGradient(qx, qy, 0, qx, qy, qq);
-            gq.addColorStop(0, r() < 0.5 ? 'rgba(70,30,40,0.18)' : 'rgba(255,200,150,0.18)'); gq.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gq; g.fillRect(qx - qq, qy - qq, 2 * qq, 2 * qq); }
-          }
-        else { g.fillStyle = 'rgba(0,0,0,0.5)'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x0 + r() * bw, r() < 0.5 ? y0 : y0 + bh, 2 + r() * 5, 0, 7); g.fill(); } }
-        for (let k = 0; k < 160; k++) { g.fillStyle = bump ? (r() < 0.5 ? 'rgba(0,0,0,0.35)' : 'rgba(255,255,255,0.3)') : (r() < 0.5 ? 'rgba(80,30,30,0.3)' : 'rgba(255,230,200,0.25)');
-          g.fillRect(x0 + r() * bw, y0 + r() * bh, 1.5 + r() * 2, 1.5 + r() * 2); }
-      }
+  /* ---- THE DUNE CROSSOVER: a ramp up from the beach through a cut in the dune line, hummocks either side, two ruts ---- */
+  const nz = CH.noise2(707), nz2 = CH.noise2(1707);
+  const tx = (z) => 0.32 * Math.sin((z - GZ) * 0.075);
+  const RISE = 2.1;
+  const ridge = (z) => 1.85 * ss(12.4, 20.8, z) + 0.45 * ss(19, 36, z) + 0.035 * ss(12.6, 13.6, z);
+  const mound = (x, z) => { const d = Math.abs(x - tx(z)), side = ss(2.4, 6.0, d), along = ss(12.8, 19.5, z);
+    const h = 0.55 + 1.5 * nz(x * 0.075 + 3, z * 0.08 + 9, 3) + (nz2(x * 0.33, z * 0.33, 2) - 0.5) * 0.55; return Math.max(0, h) * side * along; };
+  const RUT = 0.82;
+  const ruts = (x, z) => { const d = x - tx(z); let y = 0;
+    for (const c of [-RUT, RUT]) { const u = (d - c) / 0.17; y += -0.078 * Math.exp(-Math.pow(u * u, 1.6)) + 0.018 * Math.exp(-Math.pow((Math.abs(d - c) - 0.21) / 0.07, 2)); }
+    return y * ss(12.6, 14.2, z) * (0.75 + 0.5 * nz2(z * 0.4, 3, 2)); };
+  const T = (x, z) => CH.sandY(x, z) + ridge(z) + mound(x, z) + ruts(x, z) + (nz(x * 1.1, z * 1.1, 2) - 0.5) * 0.03 - 0.04 * (1 - ss(12.4, 13.2, z));
+
+  /* ---- THE GATE: the kit's galvanized pipe gate, 4 m leaf, swung 96 degrees out toward the water ---- */
+  const GS = 1.3, OPEN = 100, GROT = 0.1;
+  const gate = K.make('ranch_gate', { w: 2.3, rails: 5, finish: 'galvanized', open: OPEN, fence: false, seed: 7 });
+  gate.scale.setScalar(GS); gate.rotation.y = Math.PI - GROT; G.add(gate);
+  let leaf = null; const posts = [], kitChain = [];
+  gate.traverse((m) => {
+    if (m.isGroup && m !== gate && !leaf) leaf = m;
+    if (m.isMesh && m.geometry.type === 'CylinderGeometry' && Math.abs(m.geometry.parameters.radiusTop - 0.057) < 1e-6) posts.push(m);
+    if (m.isMesh && m.geometry.type === 'TorusGeometry' && Math.abs(m.geometry.parameters.radius - 0.018) < 1e-6) kitChain.push(m);
+  });
+  if (!leaf || posts.length !== 2) throw new Error('gate parts not found: leaf ' + !!leaf + ' posts ' + posts.length);
+  kitChain.forEach((m) => m.parent.remove(m));
+  const galv = leaf.children.find((m) => m.isMesh).material;
+  const postGalv = galv.clone(); postGalv.name = 'galv-steel-gate-post'; postGalv.color = new THREE.Color(0xe4e2dc); postGalv.roughness = 0.5;
+  const rust = new THREE.MeshStandardMaterial({ name: 'rust-weep-weld', color: 0xb09078, roughness: 0.6, metalness: 0.6 });
+  gate.traverse((m) => { if (!m.isMesh || !m.material || !m.material.color) return;
+    const h = m.material.color.getHex(); if (h === 0x3a3632) m.material = postGalv; else if (h === 0x6b6b66) m.material = rust; });
+  /* seat it: the posts' midpoint on the track, the lower post sunk 0.14 m into the sand */
+  const postAt = () => { gate.updateMatrixWorld(true); return posts.map((p) => G.worldToLocal(p.getWorldPosition(new V3()))); };
+  { const q = postAt(), mx = (q[0].x + q[1].x) / 2, mz = (q[0].z + q[1].z) / 2;
+    gate.position.x += tx(GZ) - mx; gate.position.z += GZ - mz; }
+  let PP = postAt();
+  const hingeIdx = () => { const lw = G.worldToLocal(leaf.getWorldPosition(new V3())); return PP[0].distanceTo(lw) < PP[1].distanceTo(lw) ? 0 : 1; };
+  /* the hinge post must be the near one: the gate line runs oblique, its hinge end toward the camera */
+  if (PP[hingeIdx()].z < PP[1 - hingeIdx()].z) { gate.rotation.y = Math.PI + GROT; gate.position.set(0, 0, 0); const q = postAt(), mx = (q[0].x + q[1].x) / 2, mz = (q[0].z + q[1].z) / 2; gate.position.x += tx(GZ) - mx; gate.position.z += GZ - mz; PP = postAt(); }
+  { const g0 = Math.min(...PP.map((p) => T(p.x, p.z))); gate.position.y = g0 - 0.14; PP = postAt(); }
+  const hingeI = hingeIdx(), HP = PP[hingeI], LP = PP[1 - hingeI];
+  if (HP.z < LP.z) throw new Error('the hinge post should be the near one');
+  /* the leaf swings OUT toward the water: if its free end came landward, swing it the other way */
+  const leafEnd = () => { gate.updateMatrixWorld(true); return G.worldToLocal(leaf.localToWorld(new V3(2.25, 0.7, 0))); };
+  /* aim it: swung 95 degrees off the closed line, back toward the camera, so it stands in front of the fence and reads whole */
+  const cl = new V3(LP.x - HP.x, 0, LP.z - HP.z).normalize(), OA = 95 * Math.PI / 180;
+  const rotY = (v, a) => new V3(v.x * Math.cos(a) + v.z * Math.sin(a), 0, -v.x * Math.sin(a) + v.z * Math.cos(a));
+  const outDir = [rotY(cl, OA), rotY(cl, -OA)].sort((a, b) => b.z - a.z)[0];
+  { const LL = HP.distanceTo(new V3(LP.x, HP.y, LP.z)) - 0.2, aimP = new V3(HP.x + outDir.x * LL, 0, HP.z + outDir.z * LL); let best = 0, bd = 1e9;
+    for (let a = -Math.PI; a < Math.PI; a += Math.PI / 360) { leaf.rotation.y = a; const e = leafEnd(); const d = Math.hypot(e.x - aimP.x, e.z - aimP.z); if (d < bd) { bd = d; best = a; } }
+    leaf.rotation.y = best; }
+  if (leafEnd().z < HP.z + 2) throw new Error('the open leaf does not swing back toward the camera: ' + leafEnd().toArray().map((v) => v.toFixed(2)));
+  if (HP.x < LP.x) throw new Error('the hinge post should stand on the right of the opening');
+  const POST_H = 1.75 * GS;
+  /* rust weeps under the leaf's welds: thin stains running down the tube from each joint */
+  { const weeps = []; leaf.traverse((m) => { if (m.isMesh && m.material === rust) weeps.push(m); });
+    const wm = new THREE.MeshStandardMaterial({ name: 'rust-weep-stain', color: 0xa8714a, roughness: 0.8, metalness: 0.35 });
+    weeps.forEach((w, i) => { if (i % 2) return; const st = new THREE.Mesh(new THREE.CylinderGeometry(0.0215, 0.0205, 0.07 + (i % 5) * 0.02, 10), wm); st.position.copy(w.position); st.position.y -= 0.05; st.scale.set(1, 1, 1); leaf.add(st); }); }
+
+  /* the chain, loose: hung off a hook on the latch post, the snap open at its foot */
+  const chainMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-chain', color: 0xd6d8da, roughness: 0.38, metalness: 0.85 });
+  const snapMat = new THREE.MeshStandardMaterial({ name: 'cast-brass-snap', color: 0xc99a4a, roughness: 0.35, metalness: 0.9 });
+  const chain = new THREE.Group(); chain.name = 'loose-chain';
+  { const toOpen = new V3(HP.x - LP.x, 0, HP.z - LP.z).normalize();
+    chain.position.set(LP.x + toOpen.x * 0.075, gate.position.y + 1.02 * GS, LP.z + toOpen.z * 0.075);
+    chain.rotation.y = Math.atan2(toOpen.x, toOpen.z);
+    const hook = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.007, 10, 20, Math.PI * 1.3), chainMat); hook.rotation.y = Math.PI / 2; hook.position.set(0, 0.0, -0.02); chain.add(hook);
+    const NL = 15, LL = 0.052;
+    for (let k = 0; k < NL; k++) { const L = new THREE.Mesh(new THREE.TorusGeometry(0.019, 0.0055, 8, 18), chainMat);
+      L.scale.set(1, 1.75, 1); L.position.set(0, -0.03 - k * LL, 0.01 + Math.pow(k / NL, 2) * 0.05); L.rotation.y = k % 2 ? Math.PI / 2 : 0; L.rotation.x = -Math.pow(k / NL, 2) * 0.5; chain.add(L); }
+    const snap = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.007, 10, 20, Math.PI * 1.55), snapMat); snap.position.set(0, -0.06 - NL * LL, 0.07); snap.rotation.set(0.2, 0, 2.1); chain.add(snap);
+    const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.05, 10), snapMat); eye.position.set(0, -0.035 - NL * LL, 0.065); chain.add(eye); }
+  G.add(chain);
+
+  /* ---- THE SAND FENCE: silvered cedar slats wired on three twisted rows, wooden stakes every 3 m, sagging and drifted ---- */
+  const grain = (bump) => (g, w, h) => { const r = CH.rng(bump ? 41 : 42); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) { const x = r() * w; g.strokeStyle = bump ? 'rgba(0,0,0,' + (0.15 + r() * 0.3) + ')' : 'rgba(120,92,70,' + (0.12 + r() * 0.25) + ')'; g.lineWidth = 0.6 + r() * 2.2; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (r() - .5) * 10, h * .3, x + (r() - .5) * 10, h * .7, x + (r() - .5) * 6, h); g.stroke(); }
+    for (let k = 0; k < 5; k++) { const ky = r() * h, kx = r() * w; g.fillStyle = bump ? 'rgba(0,0,0,.5)' : 'rgba(96,62,44,.55)'; g.beginPath(); g.ellipse(kx, ky, 3 + r() * 4, 6 + r() * 6, 0, 0, 7); g.fill(); } };
+  const slatMat = new THREE.MeshStandardMaterial({ name: 'silvered-cedar-slat', color: 0xffffff, map: CH.canvasTex(THREE, 128, 1024, grain(false)), bumpMap: (() => { const t = CH.canvasTex(THREE, 128, 1024, grain(true)); t.colorSpace = THREE.NoColorSpace; return t; })(), bumpScale: 1.2, roughness: 0.88 });
+  slatMat.userData.txSurface = 'wood';
+  const stakeMat = new THREE.MeshStandardMaterial({ name: 'weathered-wood-stake', color: 0xa98262, map: slatMat.map, roughness: 0.9 }); stakeMat.userData.txSurface = 'wood';
+  const wireMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-fence-wire', color: 0xb9bcbf, roughness: 0.45, metalness: 0.8 });
+  const SL = 1.22, slatGeo = TXT.roundedBox(0.04, SL, 0.011, 0.003, slatMat).geometry;
+  const slatList = [], fenceStakes = [];
+  const fenceRun = (P0, dir, len, seed) => {
+    const r = CH.rng(seed), perp = new V3(-dir.z, 0, dir.x), rows = [[], [], []];
+    for (let s = 0.16; s < len; s += 0.088 + (r() - 0.5) * 0.012) {
+      const wob = 0.22 * Math.sin(s * 0.21 + seed) + 0.08 * Math.sin(s * 0.9);
+      const x = P0.x + dir.x * s + perp.x * wob, z = P0.z + dir.z * s + perp.z * wob, g = T(x, z);
+      const ph = (s % 3.0) / 3.0, sag = 0.1 * Math.sin(Math.PI * ph) * (0.6 + 0.8 * nz(s * 0.3, seed, 2));
+      const bury = 0.1 + 0.32 * nz2(s * 0.25 + seed, 4, 2), lean = 0.06 + 0.16 * nz(s * 0.07 + seed * 3, 1, 2);
+      const top = g - bury + SL - sag, cy = top - SL / 2;
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(lean * Math.cos(0), Math.atan2(dir.x, dir.z) + Math.PI / 2, (r() - 0.5) * 0.05, 'YXZ'));
+      /* the slat leans landward about the fence line */
+      const off = new V3(0, SL / 2, 0).applyQuaternion(q), base = new V3(x, top - SL, z);
+      if (r() > 0.035) { m4.compose(base.clone().add(off), q, new V3(1, 1, 1)); const c = new THREE.Color().setHSL(0.055 + r() * 0.035, 0.38 + r() * 0.2, 0.6 + r() * 0.14);
+        slatList.push([m4, c]); }
+      [0.1, 0.52, 0.93].forEach((f, k) => { const p = base.clone().add(new V3(0, SL * f, 0).applyQuaternion(q)).add(new V3(dir.z, 0, -dir.x).multiplyScalar(0.0)); rows[k].push(p.toArray()); });
+      if (Math.abs(s % 3.0) < 0.09) fenceStakes.push([x - perp.x * 0.05, g, z - perp.z * 0.05, lean]);
     }
-    if (!bump) for (let k = 0; k < 9000; k++) { g.fillStyle = r() < 0.5 ? 'rgba(90,50,40,0.12)' : 'rgba(255,245,230,0.12)'; g.fillRect(r() * w, r() * h, 1.2, 1.2); }
+    rows.forEach((pts) => { if (pts.length > 2) { const t = TXT.tube(pts, 0.0032, wireMat, { segments: pts.length * 2, radial: 6 }); t.name = 'fence-wire'; G.add(t);
+      const t2 = TXT.tube(pts.map((p, i) => [p[0], p[1] + 0.007 * Math.sin(i * 1.7), p[2]]), 0.0026, wireMat, { segments: pts.length * 2, radial: 6 }); G.add(t2); } });
   };
-  const brickMat = new THREE.MeshStandardMaterial({ name: 'face-brick', map: tex(2048, 2048, brickPaint(false)), bumpMap: dtex(2048, 2048, brickPaint(true)), bumpScale: 4, roughness: 0.9 });
-  brickMat.map.wrapS = brickMat.map.wrapT = brickMat.bumpMap.wrapS = brickMat.bumpMap.wrapT = THREE.RepeatWrapping;
-  brickMat.userData.txSurface = false; brickMat.map.offset.y = brickMat.bumpMap.offset.y = 0.042;
-  const brickPart = (w, h, d, x, y, z) => {    /* a brick block placed in WORLD units, uv'd in metres so courses line up across blocks */
-    const m = TXT.roundedBox(w, h, d, 0.006, brickMat); m.geometry.translate(x, y, z); K.uvBox(m.geometry, 0.8); m.userData.txBevel = false; hero.add(m); return m; };
-  brickPart(CWD, MB, CDP, 0, MB / 2, 0);                                   /* below the mouth */
-  brickPart(CWD, CHT - MT, CDP, 0, (CHT + MT) / 2, 0);                     /* above the mouth */
-  const JW = (CWD - MW) / 2;
-  brickPart(JW, MT - MB, CDP, -(MW / 2 + JW / 2), (MB + MT) / 2, 0);      /* the jambs */
-  brickPart(JW, MT - MB, CDP, (MW / 2 + JW / 2), (MB + MT) / 2, 0);
-  const capPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 61 : 62); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 60; i++) { const x = r() * w, y = r() * h, q = 20 + r() * 90, gr = g.createRadialGradient(x, y, 0, x, y, q); gr.addColorStop(0, bump ? 'rgba(0,0,0,0.08)' : (r() < 0.5 ? 'rgba(190,150,110,0.18)' : 'rgba(255,250,240,0.3)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - q, y - q, 2 * q, 2 * q); }
-    for (let i = 0; i < 30000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,0.4)' : 'rgba(140,110,80,0.25)') : (bump ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.3)'); g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
-    for (let i = 0; i < 160; i++) { g.fillStyle = bump ? 'rgba(0,0,0,0.9)' : 'rgba(120,90,70,0.5)'; g.beginPath(); g.arc(r() * w, r() * h, 1 + r() * 3, 0, 7); g.fill(); } };
-  const capMat = new THREE.MeshStandardMaterial({ name: 'cast-stone-cap', color: 0xdcc6a2, map: tex(1024, 1024, capPaint(false), [2, 2]), bumpMap: dtex(1024, 1024, capPaint(true), [2, 2]), bumpScale: 1.5, roughness: 0.86 }); capMat.userData.txSurface = false;
-  { const c1 = TXT.roundedBox(CWD + 0.07, 0.06, CDP + 0.07, 0.012, capMat); K.uvBox(c1.geometry, 0.35); c1.position.set(0, CHT + 0.03, 0); hero.add(c1);
-    const c2 = TXT.roundedBox(CWD + 0.01, 0.05, CDP + 0.01, 0.015, capMat); K.uvBox(c2.geometry, 0.35); c2.position.set(0, CHT + 0.085, 0); hero.add(c2);
-    const sill = TXT.roundedBox(MW + 0.05, 0.018, 0.05, 0.006, capMat); sill.position.set(0, MB - 0.009, ZF + 0.012); hero.add(sill); }
+  const gateDir = new V3(HP.x - LP.x, 0, HP.z - LP.z).normalize();
+  fenceRun(new V3(LP.x, 0, LP.z), gateDir.clone().negate(), 30, 3);
+  fenceRun(new V3(HP.x, 0, HP.z), gateDir.clone(), 12, 9);
+  { const im = new THREE.InstancedMesh(slatGeo, slatMat, slatList.length); slatList.forEach(([m4, c], i) => { im.setMatrixAt(i, m4); im.setColorAt(i, c); });
+    im.castShadow = im.receiveShadow = true; im.userData.txBevel = false; im.name = 'sand-fence-slats'; G.add(im); }
+  fenceStakes.forEach(([x, g, z, lean], i) => { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.042, 1.55, 12), stakeMat); st.position.set(x, g + 0.5, z); st.rotation.set(-lean * 0.7, 0, (rnd() - .5) * 0.06); st.castShadow = st.receiveShadow = true; G.add(st); });
 
-  /* the steel insert: a painted liner, a flange round the mouth, a door hinged at the foot and swung open */
-  const steel = new THREE.MeshStandardMaterial({ name: 'painted-steel-mailbox', color: 0x1f5f7a, roughness: 0.42, metalness: 0.45 });
-  const liner = new THREE.MeshStandardMaterial({ name: 'painted-steel-liner', color: 0x3a4f86, roughness: 0.6, metalness: 0.3 });
-  { const L = 0.30, t = 0.006;
-    const add = (w, h, d, x, y, z, m) => { const b = TXT.roundedBox(w, h, d, 0.002, m); b.position.set(x, y, z); hero.add(b); return b; };
-    add(MW - 0.004, t, L, 0, MB + t / 2, ZF - L / 2, liner); add(MW - 0.004, t, L, 0, MT - t / 2, ZF - L / 2, liner);
-    add(t, MT - MB, L, -MW / 2 + t / 2, (MB + MT) / 2, ZF - L / 2, liner); add(t, MT - MB, L, MW / 2 - t / 2, (MB + MT) / 2, ZF - L / 2, liner);
-    add(MW, MT - MB, t, 0, (MB + MT) / 2, ZF - L, liner);
-    const fl = 0.016;
-    add(MW + 2 * fl, fl, 0.008, 0, MT + fl / 2 - 0.004, ZF + 0.004, steel);
-    add(fl, MT - MB + fl, 0.008, -MW / 2 - fl / 2 + 0.004, (MB + MT) / 2 + fl / 2, ZF + 0.004, steel);
-    add(fl, MT - MB + fl, 0.008, MW / 2 + fl / 2 - 0.004, (MB + MT) / 2 + fl / 2, ZF + 0.004, steel); }
-  const door = new THREE.Group(); door.name = 'mailbox-door'; door.position.set(0, MB + 0.002, ZF + 0.01); hero.add(door);
-  { const DW = MW + 0.024, DH = MT - MB + 0.012, DT = 0.008;
-    const plate = TXT.roundedBox(DW, DH, DT, 0.003, steel); plate.position.set(0, DH / 2, -DT / 2); door.add(plate);
-    const lip = TXT.roundedBox(DW, 0.012, 0.014, 0.003, steel); lip.position.set(0, DH - 0.006, -DT - 0.006); door.add(lip);
-    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.006, 20, 14), new THREE.MeshStandardMaterial({ name: 'chrome-knob', color: 0xe8ecf2, roughness: 0.15, metalness: 1 }));
-    knob.position.set(0, DH - 0.03, 0.006);
-    for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.04, 14), steel); h.rotation.z = Math.PI / 2; h.position.set(s * (DW / 2 - 0.03), 0, 0.002); door.add(h); } }
-  const DOOR_OPEN = 88 * Math.PI / 180;
-  door.rotation.x = DOOR_OPEN;
+  /* ---- THE SAND ITSELF: one heightfield, fine near the camera and across the ruts, wind ripples and grain in its maps ---- */
+  const sandPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 51 : 52); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    if (bump) for (let k = 0, y0 = 0; k < 40 && y0 < h - 30; k++, y0 += 34 + r() * 40) { g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 7; g.beginPath(); for (let x = 0; x <= w; x += 16) { const y = y0 + Math.sin(x * 6.2832 * 2 / w + k) * 9 + Math.sin(x * 6.2832 * 7 / w + k * 3) * 3; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 6; g.beginPath(); for (let x = 0; x <= w; x += 16) { const y = y0 + 6 + Math.sin(x * 6.2832 * 2 / w + k) * 9 + Math.sin(x * 6.2832 * 7 / w + k * 3) * 3; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 60; i++) { const x = r() * w, y = r() * h, q = 40 + r() * 160, gr = g.createRadialGradient(x, y, 0, x, y, q); gr.addColorStop(0, bump ? 'rgba(128,128,128,.0)' : (r() < .5 ? 'rgba(255,236,206,.35)' : 'rgba(200,150,104,.16)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { g.setTransform(1, 0, 0, 1, ox, oy); g.fillRect(x - q, y - q, 2 * q, 2 * q); } g.setTransform(1, 0, 0, 1, 0, 0); }
+    for (let i = 0; i < 52000; i++) { const k = r(); g.fillStyle = bump ? (k < .5 ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.5)') : (k < .3 ? 'rgba(150,104,70,.35)' : k < .38 ? 'rgba(90,70,80,.4)' : 'rgba(255,250,236,.45)'); g.fillRect(r() * w, r() * h, 1.3 + r() * 1.4, 1.3 + r() * 1.4); } };
+  const sandMap = CH.canvasTex(THREE, 1024, 1024, sandPaint(false)), sandBump = CH.canvasTex(THREE, 1024, 1024, sandPaint(true)); sandBump.colorSpace = THREE.NoColorSpace;
+  sandMap.wrapS = sandMap.wrapT = sandBump.wrapS = sandBump.wrapT = THREE.RepeatWrapping;
+  const sandMat = new THREE.MeshStandardMaterial({ name: 'dune-sand', color: 0xf6d29c, vertexColors: true, map: sandMap, bumpMap: sandBump, bumpScale: 0.9, roughness: 0.95 });
+  sandMat.userData.txSurface = false;
+  { const xs = [], zs = []; const NX = 560;
+    for (let i = 0; i <= NX; i++) { const u = i / NX * 2 - 1; xs.push(46 * Math.sign(u) * u * u); }
+    for (let z = 12.4; z < 72; z += 0.035 + 0.03 * Math.abs(z - 27.4)) zs.push(z);
+    const P = [], C = [], U = [], I = [], c = new THREE.Color(), base = new THREE.Color(0xffffff), rutC = new THREE.Color(0xc48d5e), cutC = new THREE.Color(0xf2dcb8), drift = new THREE.Color(0xd9a47c);
+    zs.forEach((z) => xs.forEach((x0) => { const x = x0 + tx(z) * (1 - Math.min(1, Math.abs(x0) / 6)); const y = T(x, z); P.push(x, y, z); U.push(x / 1.3, z / 1.3);
+      const d = Math.abs(x - tx(z)), rut = Math.min(1, Math.max(0, -ruts(x, z) / 0.05));
+      c.copy(base).lerp(cutC, (1 - ss(1.6, 3.2, d)) * ss(12.8, 15, z) * 0.6).lerp(rutC, rut * 0.75);
+      const dp = Math.min(...[HP, LP].map((p) => Math.hypot(x - p.x, z - p.z))); c.lerp(drift, 0.5 * (1 - ss(0.05, 0.45, dp)));
+      C.push(c.r, c.g, c.b); }));
+    const nx = xs.length; for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, d = a + nx, e = d + 1; I.push(a, d, b, b, d, e); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.setIndex(I); geo.computeVertexNormals();
+    const sand = new THREE.Mesh(geo, sandMat); sand.name = 'dune-crossover-sand'; sand.receiveShadow = true; sand.userData.txBevel = false; G.add(sand); }
 
-  /* ================= THE STATEMENT ================= */
-  const PW = 0.216, PL = 0.279;
-  const PX = 1296, PY = Math.round(PX * PL / PW);
-  const mmX = PX / (PW * 1000);
-  /* the rows, in sheet units (0..1 from the top): one ruled row per FIG.tax_lines */
-  const ROW_TOP = 0.395, ROW_H = 0.105;
-  const rows = []; for (let i = 0; i < ROWS; i++) rows.push({ top: ROW_TOP + i * ROW_H, h: ROW_H });
-  const SLOT = [0.07, 0.43];        /* the label slot across the sheet, where the DOM pill sits */
-  const greek = (g, x, y, w, h, r, ink) => {   /* a run of greeked words: rounded bars of varied length, never a glyph */
-    let cx = x; g.fillStyle = ink;
-    while (cx < x + w) { const ww = Math.min(x + w - cx, h * (2.2 + r() * 7)); if (ww > h) { g.beginPath(); g.roundRect(cx, y, ww, h, h * 0.35); g.fill(); } cx += ww + h * 0.9; }
+  /* the ruts carry on down across the dry beach to the swash, fading where the water has washed them */
+  { const alpha = CH.canvasTex(THREE, 64, 256, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); const gr = g.createLinearGradient(0, 0, w, 0);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.25, 'rgba(255,255,255,.55)'); gr.addColorStop(0.5, 'rgba(255,255,255,.85)'); gr.addColorStop(0.75, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(0,0,0,.35)'; for (let y = 0; y < h; y += 16) g.fillRect(w * .3, y, w * .4, 5); });
+    alpha.colorSpace = THREE.NoColorSpace; alpha.wrapT = THREE.RepeatWrapping;
+    const rm = new THREE.MeshStandardMaterial({ name: 'tyre-rut-sand', color: 0xb07a48, transparent: true, alphaMap: alpha, opacity: 0.55, depthWrite: false, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    rm.userData.txSurface = false;
+    [-RUT, RUT].forEach((c0) => { const P = [], U = [], A = [], I = []; let k = 0;
+      for (let z = 13.6; z > 1.2; z -= 0.2) { const fade = ss(1.2, 5.5, z); [-0.2, 0.2].forEach((o, s) => { const x = tx(z) + c0 + o; P.push(x, CH.sandY(x, z) + 0.012, z); U.push(s, (13.6 - z) / 1.2); }); A.push(fade, fade); if (k) { const a = (k - 1) * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } k++; }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, rm); m.receiveShadow = true; m.userData.txBevel = false; m.name = 'beach-rut'; G.add(m); }); }
+
+  /* the tread: a chevron print pressed into each crest rut, laid on the rut's own curved floor */
+  { const tread = CH.canvasTex(THREE, 64, 128, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineWidth = 7; g.lineCap = 'round';
+      for (let y = -16; y < h + 16; y += 21) { g.beginPath(); g.moveTo(6, y + 10); g.lineTo(w / 2, y); g.lineTo(w - 6, y + 10); g.stroke(); }
+      const m = g.createLinearGradient(0, 0, w, 0); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(.2, 'rgba(0,0,0,0)'); m.addColorStop(.8, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = m; g.fillRect(0, 0, w, h); });
+    tread.colorSpace = THREE.NoColorSpace; tread.wrapT = THREE.RepeatWrapping;
+    const tm = new THREE.MeshStandardMaterial({ name: 'tyre-tread-print', color: 0x7e5032, transparent: true, alphaMap: tread, opacity: 0.62, depthWrite: false, roughness: 0.97, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    tm.userData.txSurface = false;
+    window.__treadMat = tm; }
+
+  /* ---- SEA OATS: clumps of arching blades and nodding seed heads of flat spikelets, lit through from behind ---- */
+  const RE_DIRECT = 'RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );';
+  const oatMat = new THREE.MeshStandardMaterial({ name: 'sea-oat-blade', vertexColors: true, roughness: 0.78, side: THREE.DoubleSide });
+  oatMat.userData.txSurface = false;
+  oatMat.onBeforeCompile = (sh) => { sh.uniforms.uTr = { value: 1.25 };
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', `#include <lights_physical_pars_fragment>
+uniform float uTr;
+vec3 oatTr( vec3 L, vec3 lc, vec3 N, vec3 V, vec3 albedo ) { float through = saturate( -dot( N, L ) ) + 0.35; float into = saturate( dot( -V, L ) ); return uTr * through * ( 0.25 + 0.75 * into * into ) * lc * BRDF_Lambert( albedo ) * vec3(1.0, 0.92, 0.62); }`)
+      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.split(RE_DIRECT).join(RE_DIRECT + '\n\t\treflectedLight.directDiffuse += oatTr( directLight.direction, directLight.color, geometryNormal, geometryViewDir, material.diffuseColor );')); };
+  oatMat.customProgramCacheKey = () => 'seaoat07';
+  const oatGeo = (seed, o) => {
+    const r = CH.rng(seed), P = [], C = [], I = [], col = new THREE.Color();
+    const ribbon = (pts, wid, side, cA, cB) => { const n0 = P.length / 3;
+      pts.forEach((p, i) => { const t = i / (pts.length - 1), w = wid(t) / 2; P.push(p.x + side.x * w, p.y + side.y * w, p.z + side.z * w, p.x - side.x * w, p.y - side.y * w, p.z - side.z * w); col.copy(cA).lerp(cB, t); C.push(col.r, col.g, col.b, col.r, col.g, col.b); });
+      for (let i = 0; i < pts.length - 1; i++) { const a = n0 + i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } };
+    const leafA = new THREE.Color(0x7f8a46), leafB = new THREE.Color(0xd8c27a), strawA = new THREE.Color(0xc7a768), strawB = new THREE.Color(0xf1d48e);
+    const NLv = o.leaves;
+    for (let k = 0; k < NLv; k++) { const ph = r() * Math.PI * 2, th = 0.12 + r() * 0.75, L = o.leafLen * (0.55 + 0.6 * r()), bend = 0.25 + r() * 0.6;
+      const hd = new V3(Math.sin(ph), 0, Math.cos(ph)), side = new V3(Math.cos(ph), 0, -Math.sin(ph)), b0 = hd.clone().multiplyScalar(r() * 0.09), pts = [];
+      for (let i = 0; i <= 10; i++) { const t = i / 10; pts.push(new V3(b0.x + hd.x * L * (Math.sin(th) * t + bend * t * t * 0.6), L * (Math.cos(th) * t - bend * t * t * 0.55), b0.z + hd.z * L * (Math.sin(th) * t + bend * t * t * 0.6))); }
+      ribbon(pts, (t) => 0.011 * Math.pow(1 - t, 0.6) + 0.0015, side, leafA.clone().multiplyScalar(0.8 + 0.3 * r()), leafB); }
+    for (let k = 0; k < o.stalks; k++) { const ph = r() * Math.PI * 2, H = o.stalkH * (0.75 + 0.35 * r()), lean = 0.05 + r() * 0.18, nod = 0.12 + r() * 0.2;
+      const hd = new V3(Math.sin(ph), 0, Math.cos(ph)), side = new V3(Math.cos(ph), 0, -Math.sin(ph)), pts = [];
+      for (let i = 0; i <= 16; i++) { const t = i / 16; const out = H * (lean * t + nod * Math.pow(Math.max(0, t - 0.7) / 0.3, 2) * 0.6); pts.push(new V3(hd.x * out, H * t - H * nod * 0.25 * Math.pow(Math.max(0, t - 0.75) / 0.25, 2), hd.z * out)); }
+      ribbon(pts, () => 0.0055, side, strawA.clone().multiplyScalar(0.85), strawB); ribbon(pts, () => 0.0055, new V3(0, 0, 0).add(hd), strawA.clone().multiplyScalar(0.85), strawB);
+      /* the panicle: branches off the top third of the stem, each hanging three to five flat spikelets */
+      for (let t = 0.6; t <= 1.0; t += 0.045 + r() * 0.02) { const i = Math.min(15, Math.floor(t * 16)), p = pts[i].clone().lerp(pts[i + 1] || pts[i], t * 16 - i);
+        const a = r() * Math.PI * 2, bd = new V3(Math.sin(a), 0, Math.cos(a)), bl = 0.04 + r() * 0.07, nsp = 3 + Math.floor(r() * 3);
+        for (let s = 0; s < nsp; s++) { const f = (s + 1) / nsp, c = p.clone().add(bd.clone().multiplyScalar(bl * f)).add(new V3(0, -0.03 - bl * f * 0.6, 0));
+          const hang = new V3(bd.x * 0.25, -1, bd.z * 0.25).normalize(), wv = new V3(Math.cos(a + 1.3 * s), 0, -Math.sin(a + 1.3 * s)).multiplyScalar(0.0062), Lh = 0.0135 + r() * 0.004;
+          const top = c.clone().addScaledVector(hang, -Lh), bot = c.clone().addScaledVector(hang, Lh), n0 = P.length / 3, cc = strawB.clone().lerp(strawA, r() * 0.6);
+          [top, c.clone().add(wv), bot, c.clone().sub(wv)].forEach((q) => { P.push(q.x, q.y, q.z); C.push(cc.r, cc.g, cc.b); }); I.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3); }
+        /* the branch itself, a thin straw thread */
+        ribbon([p, p.clone().add(bd.clone().multiplyScalar(bl)).add(new V3(0, -0.03 - bl * 0.6, 0))], () => 0.0025, new V3(0, 1, 0).cross(bd).normalize(), strawA, strawB); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
   };
-  const paperPaint = (kind) => (g, w, h) => {
-    const r = CH.rng(kind === 'map' ? 91 : 92), INK = '#2a3352', INK2 = '#6a7088';
-    if (kind === 'map') { g.fillStyle = '#fbf5ea'; g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 50; i++) { const x = r() * w, y = r() * h, q = 60 + r() * 240, gr = g.createRadialGradient(x, y, 0, x, y, q);
-        gr.addColorStop(0, r() < 0.5 ? 'rgba(236,220,196,0.08)' : 'rgba(255,255,255,0.15)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - q, y - q, 2 * q, 2 * q); }
-      for (let i = 0; i < 26000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(170,150,125,0.10)' : 'rgba(255,255,255,0.25)'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1); }
-    } else if (kind === 'bump') { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 40000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,0.13)' : 'rgba(255,255,255,0.13)'; g.save(); g.translate(r() * w, r() * h); g.rotate(r() * 3.14); g.fillRect(0, 0, 3 + r() * 9, 1); g.restore(); }
-    } else { g.fillStyle = '#e8e8e8'; g.fillRect(0, 0, w, h); }
-    if (kind === 'rough') return;
-    const ink = kind === 'bump' ? 'rgba(255,255,255,0.35)' : INK, ink2 = kind === 'bump' ? 'rgba(255,255,255,0.2)' : INK2, rule = kind === 'bump' ? 'rgba(255,255,255,0.3)' : 'rgba(29,39,72,0.85)';
-    const M = 0.07 * w;
-    /* header: a bold title run, an address block, a reference box */
-    greek(g, M, 0.055 * h, 0.42 * w, 0.014 * h, r, ink); greek(g, M, 0.078 * h, 0.3 * w, 0.008 * h, r, ink2);
-    for (let k = 0; k < 3; k++) greek(g, M, (0.1 + k * 0.013) * h, 0.34 * w, 0.0065 * h, r, ink2);
-    g.strokeStyle = rule; g.lineWidth = 3; g.strokeRect(0.6 * w, 0.05 * h, 0.33 * w, 0.11 * h);
-    for (let k = 0; k < 6; k++) greek(g, 0.62 * w, (0.062 + k * 0.015) * h, 0.29 * w, 0.0062 * h, r, ink2);
-    for (let k = 0; k < 4; k++) greek(g, M, (0.185 + k * 0.014) * h, 0.34 * w, 0.0075 * h, r, ink);
-    for (let k = 0; k < 5; k++) greek(g, M, (0.262 + k * 0.012) * h, 0.86 * w, 0.0055 * h, r, ink2);
-    /* the table head */
-    if (kind === 'map') { g.fillStyle = 'rgba(31,63,168,0.10)'; g.fillRect(M * 0.7, (ROW_TOP - 0.04) * h, w - 1.4 * M, 0.034 * h); }
-    greek(g, 0.47 * w, (ROW_TOP - 0.028) * h, 0.14 * w, 0.010 * h, r, ink2); greek(g, 0.75 * w, (ROW_TOP - 0.028) * h, 0.16 * w, 0.010 * h, r, ink2);
-    g.fillStyle = rule; g.fillRect(M * 0.7, ROW_TOP * h - 3, w - 1.4 * M, 5);
-    rows.forEach((row, i) => {
-      const y0 = row.top * h, rh = row.h * h, mid = y0 + rh * 0.5;
-      if (kind === 'map') { g.fillStyle = 'rgba(31,63,168,0.07)'; g.beginPath(); g.roundRect(SLOT[0] * w, y0 + rh * 0.18, (SLOT[1] - SLOT[0]) * w, rh * 0.64, 14); g.fill(); }
-      greek(g, 0.47 * w, mid - 0.006 * h, 0.17 * w, 0.012 * h, r, ink);                         /* the rate */
-      g.fillStyle = ink2; for (let x = 0.66 * w; x < 0.73 * w; x += 16) g.fillRect(x, mid + 4, 6, 4); /* the dotted leader */
-      greek(g, 0.75 * w, mid - 0.008 * h, 0.17 * w, 0.016 * h, r, ink);                         /* the amount, bold */
-      g.fillStyle = rule; g.fillRect(M * 0.7, y0 + rh - 2, w - 1.4 * M, i === ROWS - 1 ? 6 : 3);
-    });
-    /* the small print and the perforated stub below */
-    const below = ROW_TOP + ROWS * ROW_H + 0.03;
-    for (let k = 0; k < 7; k++) greek(g, M, (below + k * 0.012) * h, 0.86 * w, 0.0055 * h, r, ink2);
-    g.fillStyle = ink2; for (let x = M * 0.5; x < w - M * 0.5; x += 22) g.fillRect(x, 0.82 * h, 12, 3);
-    for (let k = 0; k < 4; k++) greek(g, M, (0.85 + k * 0.014) * h, 0.5 * w, 0.0065 * h, r, ink2);
-    g.strokeStyle = rule; g.lineWidth = 3; g.strokeRect(0.64 * w, 0.85 * h, 0.29 * w, 0.065 * h);
-    /* the crease lines of the tri-fold */
-    [1 / 3, 2 / 3].forEach((f) => { g.fillStyle = kind === 'bump' ? 'rgba(0,0,0,0.5)' : 'rgba(150,130,110,0.25)'; g.fillRect(0, f * h - 1, w, 2);
-      g.fillStyle = kind === 'bump' ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.5)'; g.fillRect(0, f * h + 1, w, 2); });
-  };
-  /* THE PENCIL STROKE on the city row: graphite laid over the printed row, which stays printed beneath */
-  const CITY = rows[ROWS - 1];
-  const stroke = (g, w, h, mode) => {
-    const r = CH.rng(404), y = (CITY.top + CITY.h * 0.52) * h;
-    for (let p = 0; p < 7; p++) {
-      g.strokeStyle = mode === 'map' ? 'rgba(78,84,104,' + (0.32 + r() * 0.25) + ')' : mode === 'rough' ? 'rgba(70,70,70,0.9)' : 'rgba(255,255,255,0.5)';
-      g.lineWidth = 9 + r() * 7; g.lineCap = 'round'; g.beginPath();
-      const x0 = 0.05 * w + r() * 10, x1 = 0.95 * w - r() * 14, dy = (r() - 0.5) * 6;
-      g.moveTo(x0, y + 12 + dy); g.bezierCurveTo(0.35 * w, y - 6 + dy, 0.62 * w, y + 4 + dy, x1, y - 16 + dy); g.stroke();
-    }
-    if (mode === 'map') for (let i = 0; i < 5000; i++) { const t = r(), x = 0.05 * w + t * 0.9 * w, yy = y + 12 - t * 28 + (r() - 0.5) * 18; g.fillStyle = 'rgba(250,245,235,0.5)'; g.fillRect(x, yy, 2, 2); }
-  };
-  const pmap = tex(PX, PY, (g, w, h) => { paperPaint('map')(g, w, h); stroke(g, w, h, 'map'); });
-  const pbump = dtex(PX, PY, (g, w, h) => { paperPaint('bump')(g, w, h); stroke(g, w, h, 'bump'); });
-  const prough = dtex(PX, PY, (g, w, h) => { paperPaint('rough')(g, w, h); stroke(g, w, h, 'rough'); });
-  const paperMat = new THREE.MeshStandardMaterial({ name: 'bond-paper-statement', map: pmap, bumpMap: pbump, bumpScale: 0.35, roughnessMap: prough, roughness: 1.0, side: THREE.DoubleSide });
-  paperMat.userData.txSurface = false;
-  /* the sheet: a re-opened tri-fold with a valley and a mountain crease, a slight bow, a dog-eared top corner */
-  const pg = new THREE.PlaneGeometry(PW, PL, 48, 150); pg.translate(0, PL / 2, 0);
-  { const p = pg.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), f = 1 - y / PL;   /* f: 0 at the top of the sheet */
-      let z = 0;
-      const tri = (u, c, a, wd) => a * Math.max(0, 1 - Math.abs(u - c) / wd);
-      z += tri(f, 1 / 3, -0.011, 1 / 3) + tri(f, 2 / 3, 0.010, 1 / 3);
-      z += 0.0025 * (1 - Math.pow(2 * x / PW, 2));
-      const dx = x - (PW / 2 - 0.045), dyc = y - (PL - 0.04); if (dx > 0 && dyc > 0) z += 7 * dx * dyc + 40 * dx * dx * dyc;
-      p.setZ(i, z);
-    }
-    pg.computeVertexNormals(); }
-  const sheet = new THREE.Mesh(pg, paperMat); sheet.name = 'tax-statement'; sheet.userData.txBevel = false;
-  const SHEET_Z = ZF + 0.115;
-  const lean = Math.asin((SHEET_Z - ZF - 0.0095) / PL);   /* its head rests on the pencil, which rests on the brick */
-  const sheetG = new THREE.Group(); sheetG.name = 'statement-lean'; sheetG.position.set(0.004, MB + 0.012, SHEET_Z); sheetG.rotation.set(-lean, 0.035, 0.012); sheetG.add(sheet); hero.add(sheetG);
+  const VAR = [
+    oatGeo(11, { leaves: 26, leafLen: 0.62, stalks: 4, stalkH: 1.45 }), oatGeo(12, { leaves: 30, leafLen: 0.7, stalks: 5, stalkH: 1.6 }),
+    oatGeo(13, { leaves: 22, leafLen: 0.55, stalks: 3, stalkH: 1.3 }), oatGeo(14, { leaves: 18, leafLen: 0.5, stalks: 0, stalkH: 1 }),
+    oatGeo(15, { leaves: 34, leafLen: 0.75, stalks: 6, stalkH: 1.7 }), oatGeo(16, { leaves: 16, leafLen: 0.45, stalks: 1, stalkH: 1.1 })];
+  /* the camera solve comes first, so the clumps can be thinned with distance from it */
+  const f = CH.H / 2 / Math.tan(FOV * Math.PI / 360);
+  let camZ = 27.4, camX = 0.25, yaw = 0;
+  const pitch = Math.atan((HOR_Y - CH.H / 2) / f);
+  const hingeTop = () => toW([HP.x, gate.position.y + POST_H, HP.z]), latchTop = () => toW([LP.x, gate.position.y + POST_H, LP.z]);
+  let eye, look;
+  for (let it = 0; it < 60; it++) {
+    camX = tx(camZ) - 0.4; eye = [camX, T(camX, camZ) + EYE, camZ];
+    const d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
+    look = [eye[0] + d[0] * 20, eye[1] + d[1] * 20, eye[2] + d[2] * 20];
+    TXT.frame(R, { fov: FOV, from: toW(eye), look: toW(look) });
+    const h = CH.project(THREE, R, hingeTop())[0], l = CH.project(THREE, R, latchTop())[0];
+    yaw += ((h + l) / 2 - MID_X) / f * 0.8;
+    camZ = GZ + (camZ - GZ) * Math.pow((h - l) / (HINGE_X - LATCH_X), 0.7);
+  }
+  { const h = CH.project(THREE, R, hingeTop()), l = CH.project(THREE, R, latchTop());
+    window.__dbg07 = { camZ, camX, yaw: yaw * 180 / Math.PI, hinge: h.map(Math.round), latch: l.map(Math.round) };
+    window.__dbg07.leafEnd = CH.project(THREE, R, toW(leafEnd().toArray())).map(Math.round);
+    if (window.__dbg07.leafEnd[0] > 1075 || window.__dbg07.leafEnd[0] < h[0] + 60) throw new Error('the open leaf is out of frame or end on: ' + JSON.stringify(window.__dbg07));
+    if (Math.abs(h[0] - HINGE_X) > 14 || Math.abs(l[0] - LATCH_X) > 12) throw new Error('camera solve missed the posts: ' + JSON.stringify(window.__dbg07)); }
+  [-RUT, RUT].forEach((c0) => { const P = [], U = [], I = []; const XS = [-0.12, -0.06, 0, 0.06, 0.12]; let k = 0;
+    for (let z = camZ + 0.4; z > 13.8; z -= 0.05 + 0.012 * Math.abs(z - camZ)) {
+      XS.forEach((o, i) => { const x = tx(z) + c0 + o; P.push(x, T(x, z) + 0.005, z); U.push(i / 4, (camZ - z) / 0.32); });
+      if (k) { const a = (k - 1) * 5; for (let i = 0; i < 4; i++) I.push(a + i, a + i + 1, a + i + 5, a + i + 1, a + i + 6, a + i + 5); } k++; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, window.__treadMat); m.receiveShadow = true; m.userData.txBevel = false; m.name = 'crest-rut-tread'; G.add(m); });
 
-  /* ================= THE PENCIL, tucked behind the sheet ================= */
-  const pencil = new THREE.Group(); pencil.name = 'pencil';
-  { const PLN = 0.165, RAD = 0.0037;
-    const lacquer = new THREE.MeshPhysicalMaterial({ name: 'lacquer-paint-pencil', color: 0x2a49c8, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.2 });
-    const wood = new THREE.MeshStandardMaterial({ name: 'cedar-wood-pencil', color: 0xe9b98a, roughness: 0.75 });
-    const graphite = new THREE.MeshStandardMaterial({ name: 'graphite-lead', color: 0x4a505c, roughness: 0.35, metalness: 0.4 });
-    const ferrule = new THREE.MeshStandardMaterial({ name: 'brushed-aluminium-ferrule', color: 0xd8dde4, roughness: 0.3, metalness: 1 });
-    const eraser = new THREE.MeshStandardMaterial({ name: 'rubber-eraser', color: 0xf08aa0, roughness: 0.85 });
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, PLN, 6), lacquer); body.position.y = PLN / 2; pencil.add(body);
-    const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.0011, RAD * 0.98, 0.02, 6), wood); cone.position.y = PLN + 0.01; pencil.add(cone);
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.0011, 0.004, 12), graphite); tip.position.y = PLN + 0.022; pencil.add(tip);
-    const fer = new THREE.Mesh(new THREE.CylinderGeometry(RAD * 1.06, RAD * 1.06, 0.012, 20), ferrule); fer.position.y = -0.006; pencil.add(fer);
-    const er = new THREE.Mesh(new THREE.CylinderGeometry(RAD * 0.98, RAD * 0.98, 0.008, 20), eraser); er.position.y = -0.016; pencil.add(er); }
-  /* behind the sheet, against the brick: emerges past the sheet's right edge and points up and out */
-  pencil.position.set(-0.05, 1.005, ZF + 0.0042); pencil.rotation.z = 0.42; hero.add(pencil);
+  const clumps = [];
+  for (let k = 0, tries = 0; k < 950 && tries < 60000; tries++) {
+    const side = rnd() < 0.5 ? -1 : 1, z = 13.6 + Math.pow(rnd(), 1.3) * 22, x = tx(z) + side * (2.5 + Math.pow(rnd(), 1.6) * 18);
+    const dist = Math.hypot(x - camX, z - camZ); if (rnd() > Math.min(1, Math.pow(9 / Math.max(dist, 1), 1.1))) continue;
+    const mh = mound(x, z); if (mh < 0.18 && rnd() < 0.85) continue;
+    { const le = leafEnd(), vx = le.x - HP.x, vz = le.z - HP.z, t = Math.max(0, Math.min(1, ((x - HP.x) * vx + (z - HP.z) * vz) / (vx * vx + vz * vz))); if (Math.hypot(x - HP.x - vx * t, z - HP.z - vz * t) < 0.9) continue; }
+    clumps.push({ x, z, y: T(x, z) - 0.03, v: Math.floor(rnd() * VAR.length), s: 0.95 + rnd() * 0.55, ry: rnd() * 6.283, dist }); k++;
+  }
+  /* two short clumps at the frame's foot corners, blades only, so the track reads as walked between dunes */
+  [[camX - 1.55, camZ - 2.0, 3, 1.25], [camX + 1.75, camZ - 2.6, 5, 1.1], [camX - 2.4, camZ - 4.4, 3, 1.1]].forEach(([x, z, v, s]) => clumps.push({ x, z, y: T(x, z) - 0.03, v, s, ry: rnd() * 6.283, dist: Math.hypot(x - camX, z - camZ) }));
+  clumps.sort((a, b) => a.dist - b.dist);
+  const near = clumps.slice(0, 18), far = clumps.slice(18), swayers = [];
+  near.forEach((c, i) => { const m = new THREE.Mesh(VAR[c.v], oatMat); m.position.set(c.x, c.y, c.z); m.rotation.set(0, c.ry, 0); m.scale.setScalar(c.s); m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; m.name = 'sea-oats-near-' + i;
+    const piv = new THREE.Group(); piv.position.copy(m.position); m.position.set(0, 0, 0); piv.add(m); G.add(piv); swayers.push(piv); });
+  VAR.forEach((geo, v) => { const list = far.filter((c) => c.v === v); if (!list.length) return; const im = new THREE.InstancedMesh(geo, oatMat, list.length), m4 = new THREE.Matrix4();
+    list.forEach((c, i) => { m4.compose(new V3(c.x, c.y, c.z), new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), c.ry), new V3(c.s, c.s * (0.9 + 0.2 * ((i * 37) % 10) / 10), c.s)); im.setMatrixAt(i, m4); });
+    im.castShadow = true; im.receiveShadow = true; im.userData.txBevel = false; im.name = 'sea-oats-' + v; G.add(im); });
 
-  hero.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  gate.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  chain.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 
-  /* ================= CAMERA ================= */
-  const SUBJ = [0, MB + 0.13, ZF + 0.06];
-  const from = [-0.2, 1.2, ZF + 1.95];
-  const look = CH.aim(THREE, R, TXT, from, SUBJ, SUBJECT_AT[0], SUBJECT_AT[1], FOV);
-  TXT.frame(R, { fov: FOV, from, look });
+  /* ---- THE LIGHT: the deck's own low key, which this frame's turned shore puts over the water, behind the gate ---- */
+  TXT.sky(R, W);
+  const tgt = toW([tx(GZ), T(tx(GZ), GZ) + 0.8, GZ + 1.5]);
+  TXT.deckRig(R, CH.rigSpec(W, 16, 4096), CH.rigOpts(tgt, { distance: 70, shadowFar: 160, normalBias: 0.015 }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0003; l.shadow.normalBias = 0.012; l.shadow.radius = 2; } });
 
-  /* ================= LIGHT: the low gold sun from the street's left, raking the creases ================= */
-  CH.KEY_SCALE = 1.45; R.scene.environmentIntensity = 0.7;
-  TXT.deckRig(R, CH.rigSpec(W2, 3.5, 4096), Object.assign(CH.rigOpts([0, 1.0, 0.2], { distance: 8, shadowFar: 30 }), { light: { az: -58, el: 21 } }));
-  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.normalBias = 0.0015; l.shadow.radius = 2; } });
-
-  /* the pills sit in each row's blank label slot, on the sheet */
-  sheetG.updateMatrixWorld(true);
-  const sheetPt = (u, v) => { const p = new THREE.Vector3((u - 0.5) * PW, (1 - v) * PL, 0.003); sheet.localToWorld(p); return CH.project(THREE, R, [p.x, p.y, p.z]); };
-  const placePills = () => rows.forEach((row, i) => {
-    const el = document.getElementById('lab-' + i), q = sheetPt(SLOT[0] + 0.01, row.top + row.h * 0.5);
-    el.style.left = Math.round(q[0]) + 'px'; el.style.top = Math.round(q[1] - el.offsetHeight / 2) + 'px'; });
-  placePills();
-  { const tl = sheetPt(0, 0), br = sheetPt(1, 1), hgt = (br[1] - tl[1]) / CH.H;
-    if (hgt < 0.33) throw new Error('the statement owns ' + hgt.toFixed(2) + ' of the frame height, under a third');
-    const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
-    if (Math.max(hk.right, dk.right) > tl[0] - 40) throw new Error('the type runs into the statement'); }
-
-  /* ================= THE BLURRED STREET: render it alone, blur it, hang it on a card behind the column ================= */
-  hero.visible = false;
-  R.renderer.render(R.scene, R.camera);
-  const P = 70, pad = document.createElement('canvas'); pad.width = CH.W + 2 * P; pad.height = CH.H + 2 * P;
-  { const g = pad.getContext('2d'), sw = gl.width, sh = gl.height;
-    g.drawImage(gl, 0, 0, sw, sh, P, P, CH.W, CH.H);
-    g.drawImage(gl, 0, 0, 4, sh, 0, P, P, CH.H); g.drawImage(gl, sw - 4, 0, 4, sh, P + CH.W, P, P, CH.H);
-    g.drawImage(pad, 0, P, pad.width, 2, 0, 0, pad.width, P); g.drawImage(pad, 0, P + CH.H - 2, pad.width, 2, 0, P + CH.H, pad.width, P); }
-  const blur = document.createElement('canvas'); blur.width = CH.W; blur.height = CH.H;
-  { const g = blur.getContext('2d'); g.filter = 'blur(20px)'; g.drawImage(pad, -P, -P); g.filter = 'none';
-    /* the card's top fades out so the real sky dome shows in the top band */
-    g.globalCompositeOperation = 'destination-out'; const gr = g.createLinearGradient(0, 0, 0, CH.H * 0.2); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.1, 'rgba(0,0,0,0.9)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, CH.W, CH.H * 0.2); g.globalCompositeOperation = 'source-over'; }
-  street.forEach((s) => { s.visible = false; });
-  hero.visible = true;
-  { const D = 2.6, hh = 2 * D * Math.tan(FOV * Math.PI / 360), ww = hh * CH.W / CH.H, TOPCUT = 0.035;
-    const cg = new THREE.PlaneGeometry(ww, hh * (1 - TOPCUT)); cg.translate(0, -hh * TOPCUT / 2, 0);
-    { const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) * (1 - TOPCUT)); }
-    const bt = new THREE.CanvasTexture(blur); bt.colorSpace = THREE.SRGBColorSpace;
-    const cm = new THREE.MeshBasicMaterial({ name: 'street-blur-card', map: bt, transparent: true, toneMapped: false, fog: false, depthWrite: false });
-    cm.userData.txSurface = false;
-    const card = new THREE.Mesh(cg, cm); card.userData.txBevel = false; card.renderOrder = -1;
-    const cam = R.camera, dir = new THREE.Vector3(); cam.getWorldDirection(dir);
-    card.position.copy(cam.position).addScaledVector(dir, D); card.quaternion.copy(cam.quaternion); R.scene.add(card); }
-
-  /* ================= THE FILM: the sheet lifts in the breeze, the pencil rocks, the door creaks ================= */
-  TXT.act(R, sheetG, 'fn', { name: 'statement-lifts', fn: (t, o, rest) => { o.rotation.x = rest.rotation.x + 0.045 * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 3.1)); } });
-  TXT.act(R, pencil, 'swing', { name: 'pencil-rocks', axis: 'z', amp: 0.05, period: 2.3 });
-  TXT.act(R, door, 'fn', { name: 'door-creaks', fn: (t, o, rest) => { o.rotation.x = rest.rotation.x + 0.03 * Math.sin(2 * Math.PI * t / 4.4); } });
+  /* ---- THE FILM: the open leaf drifts on its hinge in the wind, the loose chain swings, the sea oats sway ---- */
+  TXT.act(R, leaf, 'swing', { name: 'gate-leaf-on-its-hinge', axis: 'y', amp: 0.05, period: 6.2 });
+  TXT.act(R, chain, 'swing', { name: 'loose-chain', axis: 'x', amp: 0.22, period: 2.3 });
+  swayers.forEach((p, i) => TXT.act(R, p, 'swing', { name: 'sea-oats-' + i, axis: i % 2 ? 'x' : 'z', amp: 0.05 + (i % 3) * 0.015, period: 2.4 + (i % 5) * 0.35 }));
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
@@ -308,8 +319,8 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.44, fade: 170 });
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 220 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

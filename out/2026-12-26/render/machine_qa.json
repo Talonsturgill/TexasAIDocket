@@ -7,11 +7,11 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.6008,
+        0.6134,
         0.8361,
         0.8272
       ],
-      "band_ratio": 1.0913
+      "band_ratio": 1.0855
     },
     {
       "file": "slide-02.html",
@@ -74,15 +74,14 @@
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 3.7 on 'They start at $15,000,000 and end at $29' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3929,
-        0.8992,
-        0.7243
+        0.3508,
+        0.979,
+        0.5846
       ],
-      "band_ratio": 1.0738
+      "band_ratio": 0.9196
     },
     {
       "file": "slide-07.html",
@@ -127,6 +126,6 @@
     }
   ],
   "fails": 0,
-  "warns": 17,
+  "warns": 16,
   "verdict": "WARN"
 }

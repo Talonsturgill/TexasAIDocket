@@ -41,12 +41,12 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 | 04 | CLOSE, looking down 50 to 60 degrees from 1.2 m, shallow focus, low raking sun | the paper agreement, matte stapled sheets under low raking sun with contact shadow, curl, fibre and greeked lines, on wind rippled sand between oiled plywood form walls with snap ties |
 | 05 | AERIAL, plan view, TXBENCH.relief under the chassis key, or a txthree parallel camera if the glaze needs highlights | the tile field, glossy glaze over terracotta clay under a raking key, 25 hand made tiles with pillowed edges, pooled crackle glaze, terracotta rims and sanded grout with real height |
 | 06 | WIDE, from the beach a little above eye height looking along the line at about 35 degrees off its axis, so all 26 are seen and the near ones are big | the row of 26 pilings, chamfered precast concrete with form lines, golden side light and cast shadow on the water, tide stain, barnacles and foam collars, painted caps, in modelled surf with foam lace and wet sand reflections |
-| 07 | MEDIUM, worm's eye from the sand track, 0.5 m, looking out through the opening, backlit | the open pipe beach gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats |
-| 08 | MACRO, 0.6 m from the mailbox, long lens, the statement half the frame, the street a soft coral and green blur | the paper tax statement, matte bond stock with fold creases, fibre and a worn corner, low side light, contact shadow where it rests in a real mailbox mouth with painted steel lip, hinge and brick column |
+| 07 | MACRO, 0.6 m from the mailbox, long lens, the statement half the frame, the street a soft coral and green blur | the paper tax statement, matte bond stock with fold creases, fibre and a worn corner, low side light, contact shadow where it rests in a real mailbox mouth with painted steel lip, hinge and brick column |
+| 08 | MEDIUM, worm's eye from the sand track, 0.5 m, looking out through the opening, backlit | the open pipe beach gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats |
 | 09 | WIDE, from the water at 1.5 m, the piling half the frame height and off centre, the low sun behind and to one side | the hanging precast piling, warm board formed concrete with a tide stained foot, rim lit by the low sun, slings, shackles and hook block, water sheeting off it, crane boom lattice cropped by the frame edge, barge deck corner with fenders |
 
 Showstopper frame: 06, the line of 26 yellow capped pilings into the surf with foam, wet sand reflection, deep horizon and contact at every pile
-Tonal arc: golden flats on 01, bright bench and board 02 and 03, warm sand 04, saturated glaze 05, turquoise surf 06, backlit dune 07, soft street 08, last light on water 09
+Tonal arc: golden flats on 01, bright bench and board 02 and 03, warm sand 04, saturated glaze 05, turquoise surf 06, soft street 07, backlit dune 08, last light on water 09
 
 VALUE CUT: frame 5, the deck leaves the shore for a field of saturated glaze.
 
@@ -440,66 +440,6 @@ data_in_art:
 
 ```yaml
 slide: 7
-layout: OBJECT_AND_CAPTION
-primary_image:
-  subject: a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung wide open toward
-    the bright turquoise Gulf, its chain hanging loose, one set of tyre tracks running through it to the water
-  rect:
-  - 0
-  - 0
-  - 1080
-  - 1350
-  bleeds:
-  - left
-  - right
-  - bottom
-accent: '#FFCC00'
-claims: [c20, c22]
-type:
-  hook: "SpaceX can leave on 6 months' notice"
-  dek: "The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture\
-    \ of the abated tax."
-job: The exit is a real thing and it is open.
-numerals:
-- value: 6 months'
-  value_from: figures.exit_months
-composition:
-  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet
-    (knowledge/carousel/BESPOKE.md).
-  bands: Top third, sky or quiet ground the type can sit in, with the type in the sky over the opening, or centred
-    high. Middle third, a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung
-    wide open toward the bright turquoise Gulf, its chain hangin. Bottom third, modelled ground or water with contact
-    shadow, relief and grain to the frame edge.
-  focal: a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover
-art:
-  technique: txthree
-  why_this_technique: An open gate says leaving is allowed without saying anyone will.
-  palette: wonder tone, Gulf shore, yellow only on an amount required
-  value_structure: LOOK V2 wonder, shadows lean navy and violet, no near black field, the subject at least half
-    the frame.
-verbatim: []
-acceptance:
-- 'the headline reads "SpaceX can leave on 6 months' notice"'
-- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the open pipe beach
-  gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand
-  with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats'
-- the open gate owns at least a third of the frame height
-- the type is seated with CH.seat where the picture left quiet, never on a plate
-- no legible text, logo or brand mark is drawn in the art
-depth:
-  camera: exterior
-  horizon: 0.45
-  cues:
-  - CAST_SHADOW
-  - OCCLUSION
-  - RELATIVE_SIZE
-  - LINEAR_PERSPECTIVE
-  - AERIAL
-  eye: 0.5
-```
-
-```yaml
-slide: 8
 layout: CLOSE_CROP
 primary_image:
   subject: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows
@@ -556,6 +496,66 @@ depth:
 data_in_art:
   figure: tax_lines
   drives: row count from FIG.tax_lines
+```
+
+```yaml
+slide: 8
+layout: OBJECT_AND_CAPTION
+primary_image:
+  subject: a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung wide open toward
+    the bright turquoise Gulf, its chain hanging loose, one set of tyre tracks running through it to the water
+  rect:
+  - 0
+  - 0
+  - 1080
+  - 1350
+  bleeds:
+  - left
+  - right
+  - bottom
+accent: '#FFCC00'
+claims: [c20, c22]
+type:
+  hook: "SpaceX can leave on 6 months' notice"
+  dek: "The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture\
+    \ of the abated tax."
+job: The exit is a real thing and it is open.
+numerals:
+- value: 6 months'
+  value_from: figures.exit_months
+composition:
+  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet
+    (knowledge/carousel/BESPOKE.md).
+  bands: Top third, sky or quiet ground the type can sit in, with the type in the sky over the opening, or centred
+    high. Middle third, a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung
+    wide open toward the bright turquoise Gulf, its chain hangin. Bottom third, modelled ground or water with contact
+    shadow, relief and grain to the frame edge.
+  focal: a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover
+art:
+  technique: txthree
+  why_this_technique: An open gate says leaving is allowed without saying anyone will.
+  palette: wonder tone, Gulf shore, yellow only on an amount required
+  value_structure: LOOK V2 wonder, shadows lean navy and violet, no near black field, the subject at least half
+    the frame.
+verbatim: []
+acceptance:
+- 'the headline reads "SpaceX can leave on 6 months'' notice"'
+- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the open pipe beach
+  gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand
+  with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats'
+- the open gate owns at least a third of the frame height
+- the type is seated with CH.seat where the picture left quiet, never on a plate
+- no legible text, logo or brand mark is drawn in the art
+depth:
+  camera: exterior
+  horizon: 0.45
+  cues:
+  - CAST_SHADOW
+  - OCCLUSION
+  - RELATIVE_SIZE
+  - LINEAR_PERSPECTIVE
+  - AERIAL
+  eye: 0.5
 ```
 
 ```yaml

@@ -1,21 +1,20 @@
 {
   "slides": [
     {
-      "file": "slide-07.html",
+      "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 4.5 on 'c20 c22' (box mean 5.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3172,
-        0.7038,
-        0.9945
+        0.7374,
+        0.4748,
+        0.4614
       ],
-      "band_ratio": 1.4486
+      "band_ratio": 0.8336
     }
   ],
   "fails": 0,
-  "warns": 2,
+  "warns": 1,
   "verdict": "WARN"
 }

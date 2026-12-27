@@ -40,7 +40,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no rocket, no legible text in the art, no likeness of a real person, no project building. Numerals only in DOM type from the copy.
 
 ## The neighbours
-- frame 8: What a homeowner should know. The bill still has all three lines tonight. Picture: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil tucked behind it, a stucco house and palms soft behind. Type: wherever the soft street leaves quiet, a side or the foot
+- frame 8: The exit is a real thing and it is open. Picture: a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung wide open toward the bright turquoise Gulf, its chain hanging loose, one set of tyre tracks running through it to the water. Type: in the sky over the opening, or centred high
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

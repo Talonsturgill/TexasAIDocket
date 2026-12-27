@@ -2,14 +2,14 @@ import json,yaml,os
 D='2026-12-26';O=f'out/{D}';CHP=f'assets/js/deck/{D}-pourline-bespoke.js'
 F=json.load(open(f'{O}/figures.json'));MEAN="an amount the approved agreements require of SpaceX"
 S=[
-dict(n=1,lay='FULL_BLEED',k='Starbase, Cameron County',h='SpaceX presented $24 billion. What is required?',d="Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.",c='c1 c16',labels=[],fig=['presented_bn','required_bn','pour_ratio'],num={'$24 billion':'presented_bn'},
+dict(n=1,lay='FULL_BLEED',k='Starbase, Cameron County',h='SpaceX presented $24 billion. What is required?',d="Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.",c='c1 c16 c30',labels=[],fig=['presented_bn','required_bn','pour_ratio'],num={'$24 billion':'presented_bn'},
  beat="Stop the thumb. The whole empty form is what was presented. The concrete in the bottom of it is what is required. The reader senses the answer and swipes for the number.",
  subj="a 24 m tall column of rusty rebar cage and open plywood formwork on Boca Chica sand flats, concrete poured only to figures.pour_ratio of its height, the cast top face painted pile cap yellow, the empty cage rising into a cobalt sky over a peach horizon, two palms small beside it",
  shot='WIDE',craft="the form tower, rusty steel and weathered plywood in golden side light, rebar verticals and ties, plywood panels with steel walers and snap ties, board marked warm concrete below the pour line, sand drift and contact at the foot",
  cam="low three quarter from about 26 m, eye 1.4 m, the tower two thirds of the frame height, 32 mm lens",tech='txthree',why='A form with too little concrete in it is said against done, readable with no words.',
  place='top left in the cobalt sky beside the empty cage',drives='pour height as a fraction of the tower, read from FIG.pour_ratio',dfig='pour_ratio',depth=('exterior',.24,1.4),
  notes="It must read as a measure and never as SpaceX's project: no crane, no site trailer, no workers. Do not print $5 billion anywhere on this frame, the answer waits for slide 2. Hollow is waiting, never derelict."),
-dict(n=2,lay='GRID',k='The floor',h='The deal requires $5 billion',d="It is due by December 31st, 2030. Each cylinder stands for $1 billion of the $24 billion presented.",c='c16',labels=['Required','Presented'],fig=['presented_bn','required_bn'],num={'$5 billion':'required_bn','$24 billion':'presented_bn'},
+dict(n=2,lay='GRID',k='The floor',h='The deal requires $5 billion',d="It is due by December 31st, 2030. Each cylinder stands for $1 billion of the $24 billion presented.",c='c16 c30',labels=['Required','Presented'],fig=['presented_bn','required_bn'],num={'$5 billion':'required_bn','$24 billion':'presented_bn'},
  beat="The answer. Five of twenty four, countable in a second.",
  subj="24 concrete test cylinder moulds standing in rows on a painted steel tailgate or a site bench: figures.required_bn of them are filled with real set concrete, capped yellow, the rest are clean empty translucent moulds",
  shot='CLOSE',craft="the 24 cylinders, cast concrete and seamed plastic moulds with rims and lids off, cast concrete with trowel marks and bug holes, slump splashes on the bench",
@@ -44,20 +44,20 @@ dict(n=6,lay='SPLIT_HORIZON',k='What the city gets',h='26 payments, $556,397,054
  cam="from the beach a little above eye height looking along the line at about 35 degrees off its axis, so all 26 are seen and the near ones are big",tech='txthree',why='A payment schedule is a row of things that arrive one at a time, and pilings into the surf give 25 years a horizon.',
  place='in the sky, upper right or upper left, opposite the near pilings',drives='each piling height from FIG.payments, count from FIG.payment_count',dfig='payment_count',depth=('exterior',.42,2.2),
  notes="All 26 must be in frame and countable at full size. Heights are proportional from one waterline datum. State the scale in code. This is art_plan's hardest frame."),
-dict(n=7,lay='OBJECT_AND_CAPTION',k='The way out',h="SpaceX can leave on 6 months' notice",d="The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture of the abated tax.",c='c20 c22',labels=[],fig=['exit_months'],num={"6 months'":'exit_months'},
- beat="The exit is a real thing and it is open.",
- subj="a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung wide open toward the bright turquoise Gulf, its chain hanging loose, one set of tyre tracks running through it to the water",
- shot='MEDIUM',craft="the open pipe beach gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats",
- cam="worm's eye from the sand track, 0.5 m, looking out through the opening, backlit",tech='txthree',why='An open gate says leaving is allowed without saying anyone will.',
- place='in the sky over the opening, or centred high',drives='',dfig=None,depth=('exterior',.45,.5),
- notes="No vehicle and no person. Nothing suggests SpaceX has left or will. No yellow accent."),
-dict(n=8,lay='CLOSE_CROP',k='The same night',h='The city tax line is in pencil',d="The commission declared a non-binding intent to eliminate the city's property tax in fiscal year 2027. School and county property taxes are not affected.",c='c3 c24 c25 c26',labels=['School','County','City'],fig=['tax_lines'],num={},
+dict(n=7,lay='CLOSE_CROP',k='The same night',h='The city tax line is in pencil',d="The commission declared a non-binding intent to eliminate the city's property tax in fiscal year 2027. School and county property taxes are not affected.",c='c3 c24 c25 c26',labels=['School','County','City'],fig=['tax_lines'],num={},
  beat="What a homeowner should know. The bill still has all three lines tonight.",
  subj="a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil tucked behind it, a stucco house and palms soft behind",
  shot='MACRO',craft="the paper tax statement, matte bond stock with fold creases, fibre and a worn corner, low side light, contact shadow where it rests in a real mailbox mouth with painted steel lip, hinge and brick column",
  cam="0.6 m from the mailbox, long lens, the statement half the frame, the street a soft coral and green blur",tech='txthree',why='Everyone knows this envelope. A pencil line can be rubbed out, a printed one can not.',
  place='wherever the soft street leaves quiet, a side or the foot',drives='row count from FIG.tax_lines',dfig='tax_lines',depth=('exterior',.5,1.1),
  notes="Greeked print only, the three row labels are DOM pills. The city row is still printed under the pencil stroke, because no rate changed. No yellow accent."),
+dict(n=8,lay='OBJECT_AND_CAPTION',k='The way out',h="SpaceX can leave on 6 months' notice",d="The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture of the abated tax.",c='c20 c22',labels=[],fig=['exit_months'],num={"6 months'":'exit_months'},
+ beat="The exit is a real thing and it is open.",
+ subj="a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung wide open toward the bright turquoise Gulf, its chain hanging loose, one set of tyre tracks running through it to the water",
+ shot='MEDIUM',craft="the open pipe beach gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats",
+ cam="worm's eye from the sand track, 0.5 m, looking out through the opening, backlit",tech='txthree',why='An open gate says leaving is allowed without saying anyone will.',
+ place='in the sky over the opening, or centred high',drives='',dfig=None,depth=('exterior',.45,.5),
+ notes="No vehicle and no person. Nothing suggests SpaceX has left or will. No yellow accent."),
 dict(n=9,lay='FULL_BLEED',k='Next on the page',h='$25,000,000 is due May 31st, 2027',d="Notice of termination before June 1st, 2027 releases SpaceX from it. What would you want required if this were your city?",c='c8 c21',labels=[],fig=['payment_second'],num={'$25,000,000':'payment_second'},
  beat="The next piling is in the air. It is not down yet.",
  subj="a yellow capped precast piling hanging from a barge crane's hook over calm turquoise water at last light, its foot a hand above its own reflection, rings of ripples below where it dripped, the empty form tower of slide 1 tiny on the far shore",
@@ -110,14 +110,14 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 for s in S: o.append(f"| {s['n']:02d} | {s['shot']}, {s['cam']} | {s['craft']} |")
 o.append("""
 Showstopper frame: 06, the line of 26 yellow capped pilings into the surf with foam, wet sand reflection, deep horizon and contact at every pile
-Tonal arc: golden flats on 01, bright bench and board 02 and 03, warm sand 04, saturated glaze 05, turquoise surf 06, backlit dune 07, soft street 08, last light on water 09
+Tonal arc: golden flats on 01, bright bench and board 02 and 03, warm sand 04, saturated glaze 05, turquoise surf 06, soft street 07, backlit dune 08, last light on water 09
 
 VALUE CUT: frame 5, the deck leaves the shore for a field of saturated glaze.
 
 ## SLIDE DOSSIERS
 """)
 class Q(str): pass
-OBJ={1:'form tower',2:'cylinder block',3:'hat board',4:'paper agreement',5:'tile field',6:'row of pilings with its surf',7:'open gate',8:'paper statement',9:'hanging piling'}
+OBJ={1:'form tower',2:'cylinder block',3:'hat board',4:'paper agreement',5:'tile field',6:'row of pilings with its surf',7:'paper statement',8:'open gate',9:'hanging piling'}
 yaml.add_representer(Q,lambda d,x:d.represent_scalar('tag:yaml.org,2002:str',str(x),style='"'))
 for s in S:
   y=dict(slide=s['n'],layout=s['lay'],primary_image=dict(subject=s['subj'],rect=[0,0,1080,1350],bleeds=['left','right','bottom']),accent='#FFCC00',claims=s['c'].split(),type=dict(hook=Q(s['h']),dek=Q(s['d'])),job=s['beat'],
@@ -126,7 +126,7 @@ for s in S:
    art=dict(technique=s['tech'],why_this_technique=s['why'],palette='wonder tone, Gulf shore, yellow only on an amount required',value_structure='LOOK V2 wonder, shadows lean navy and violet, no near black field, the subject at least half the frame.'),
    verbatim=(['Nothing in this Agreement shall obligate Owner to construct the Improvements'] if s['n']==4 else []),
    acceptance=[f"the CRAFT PLAN's largest object is present and modelled with material and contact at 432 px: {s['craft']}",f"the {OBJ[s['n']]} owns at least a third of the frame height","the type is seated with CH.seat where the picture left quiet, never on a plate","no legible text, logo or brand mark is drawn in the art"],
-   depth=dict(camera=s['depth'][0],horizon=s['depth'][1],cues=['CAST_SHADOW','OCCLUSION','RELATIVE_SIZE']+(['LINEAR_PERSPECTIVE','AERIAL'] if s['n'] in (1,6,7,9) else []),eye=s['depth'][2]))
+   depth=dict(camera=s['depth'][0],horizon=s['depth'][1],cues=['CAST_SHADOW','OCCLUSION','RELATIVE_SIZE']+(['LINEAR_PERSPECTIVE','AERIAL'] if s['n'] in (1,6,8,9) else []),eye=s['depth'][2]))
   if s['dfig']: y['data_in_art']=dict(figure=s['dfig'],drives=s['drives'])
   o.append('```yaml\n'+yaml.dump(y,sort_keys=False,allow_unicode=True,width=110)+'```\n')
 open(f'{O}/storyboard.md','w').write('\n'.join(o))

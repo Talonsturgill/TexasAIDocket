@@ -41,7 +41,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 5: Twenty five years, two methods, one result for the city tax. Picture: 25 glazed Saltillo and Talavera style tiles laid in mortar, one per year from 2027 to 2051, the first figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise glaze, terracotta edges showing, a trowel on the fresh mortar at the edge. Type: a full width band above or below the tile field on plain mortar or plaster
-- frame 7: The exit is a real thing and it is open. Picture: a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung wide open toward the bright turquoise Gulf, its chain hanging loose, one set of tyre tracks running through it to the water. Type: in the sky over the opening, or centred high
+- frame 7: What a homeowner should know. The bill still has all three lines tonight. Picture: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil tucked behind it, a stucco house and palms soft behind. Type: wherever the soft street leaves quiet, a side or the foot
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

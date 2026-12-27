@@ -11,8 +11,8 @@
   "text_window": 320,
   "slides": [
     {
-      "file": "slide-07.html",
-      "png": "slide-07.png",
+      "file": "slide-08.html",
+      "png": "slide-08.png",
       "console_errors": [
         "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
@@ -43,12 +43,12 @@
           "anc": []
         },
         {
-          "text": "SpaceX can leave on 6 months' notice",
-          "x": 90,
-          "y": 150,
-          "w": 900,
-          "h": 187,
-          "font_px": 95.5,
+          "text": "The city tax line is in pencil",
+          "x": 76,
+          "y": 702,
+          "w": 410,
+          "h": 228,
+          "font_px": 77.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -56,27 +56,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              113,
-              138,
-              854,
-              117
+              76,
+              691,
+              366,
+              96
             ],
             [
-              254,
-              232,
-              572,
-              117
+              76,
+              767,
+              255,
+              96
+            ],
+            [
+              76,
+              843,
+              193,
+              96
             ]
           ],
           "anc": []
         },
         {
-          "text": "The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture of the abated tax.",
-          "x": 200,
-          "y": 363,
-          "w": 680,
-          "h": 128,
-          "font_px": 31,
+          "text": "The commission declared a non-binding intent to eliminate the city's property tax in fiscal year 2027. School and county property taxes are not affected.",
+          "x": 78,
+          "y": 952,
+          "w": 405,
+          "h": 240,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(230, 236, 255)",
@@ -84,31 +90,115 @@
           "overlap_ok": false,
           "lines": [
             [
-              204,
-              363,
-              672,
-              42
+              78,
+              952,
+              374,
+              40
             ],
             [
-              202,
-              406,
-              677,
-              42
+              78,
+              992,
+              294,
+              40
             ],
             [
-              334,
-              449,
-              413,
-              42
+              78,
+              1032,
+              386,
+              40
+            ],
+            [
+              78,
+              1072,
+              303,
+              40
+            ],
+            [
+              78,
+              1112,
+              382,
+              40
+            ],
+            [
+              78,
+              1152,
+              311,
+              40
             ]
           ],
           "anc": []
         },
         {
-          "text": "The way out",
+          "text": "School",
+          "x": 697,
+          "y": 681,
+          "w": 147,
+          "h": 49,
+          "font_px": 30,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              713,
+              685,
+              115,
+              40
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "County",
+          "x": 699,
+          "y": 733,
+          "w": 147,
+          "h": 49,
+          "font_px": 30,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              715,
+              737,
+              115,
+              40
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "City",
+          "x": 701,
+          "y": 785,
+          "w": 109,
+          "h": 49,
+          "font_px": 30,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              717,
+              789,
+              77,
+              40
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The same night",
           "x": 80,
           "y": 80,
-          "w": 182,
+          "w": 232,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -120,14 +210,14 @@
             [
               80,
               82,
-              182,
+              232,
               31
             ]
           ],
           "anc": []
         },
         {
-          "text": "07 / 09",
+          "text": "08 / 09",
           "x": 884,
           "y": 80,
           "w": 116,
@@ -149,10 +239,10 @@
           "anc": []
         },
         {
-          "text": "c20 c22",
+          "text": "c3 c24 c25 c26",
           "x": 80,
           "y": 1234,
-          "w": 113,
+          "w": 225,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -164,7 +254,7 @@
             [
               80,
               1236,
-              113,
+              225,
               31
             ]
           ],
@@ -178,9 +268,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 14826,
+      "render_ms": 15217,
       "ok": true,
-      "load_ms": 176,
+      "load_ms": 223,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +282,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 153.2,
-          "variance": 2089.2
+          "mean": 140.4,
+          "variance": 2996.6
         }
       ],
       "breather": false,

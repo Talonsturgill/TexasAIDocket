@@ -1,9 +1,11 @@
-# Slide 07 concepts, "SpaceX can leave on 6 months' notice"
+# Slide 08 concepts, "The city tax line is in pencil"
 
-1. THE OPEN BEACH GATE. A worm's eye from a sand track on a dune crossover, a galvanized pipe gate swung wide toward the turquoise Gulf, a cedar slat sand fence sagging off both posts, sea oats backlit gold, the chain hanging loose and tyre ruts running through the gap to the water. Only this beat has a real, ordinary exit standing open with nobody in it: leaving is allowed, nothing says anyone has left.
-2. THE LOOSE CHAIN, MACRO. A 30 cm macro of the latch post: a galvanized chain hanging free from its hook with an open snap, sand on the links, the Gulf a soft turquoise blur behind. Only this beat is about a lock that is not locked, but it says "unlocked" more than "the way out exists".
-3. THE CUT IN THE DUNE LINE, AERIAL. A low aerial along a long unbroken dune ridge with one crossover cut through it and one track running through it to the surf, a door in a wall of sand. Only this beat has one exit in a long barrier, but the aerial reads like frame 6's line out to sea and loses the gate as the thing.
+1. THE STATEMENT IN THE MAILBOX (macro, street). A property tax statement propped in the open mouth of a slim brick mailbox column on a coastal street, three ruled rows of greeked print, the city row crossed by one loose graphite stroke and a blue pencil tucked behind the sheet, the coral stucco house and palms gone to a soft blur. Only this beat puts the homeowner's own bill in front of the reader with one of its three lines marked in something that rubs out.
 
-PICK: 1. It is the planned picture and the one a stranger reads in a second as "the way out is open", at a scale (a gate you could walk through) and camera (from the sand, backlit) that neither neighbour uses; frame 6 is a front lit line of pilings and frame 8 a street mailbox.
+2. THE KITCHEN COUNTER AT DUSK (interior, three quarter). The same statement lying on a tiled kitchen counter under a window, a pink eraser and pencil shavings beside the city row, a coffee mug ring on the corner. It carries the homeowner but turns indoors and flat, a sheet shot from above that drifts toward a chart.
 
-Type: headline centred high in the sky over the opening, two lines, dek centred under it; the dune hummocks and sea oats make a V whose low point is the open gate, so the sky over it stays quiet.
+3. THE RUBBER STAMP AND THE PENCIL (studio relief). Three printed lines pressed into a plaster relief, two in raised cast type, the third only scored in by hand on the studio sweep. It says pencil against print, but it is abstract and loses the mailbox everyone recognises.
+
+PICK: 1. The mailbox is where a homeowner meets this bill, and the pencil stroke over a still printed row is the exact sentence; it differs from frame 7 (wide gate on a dune, sky type) and frame 9 (barge crane over water) in world, scale and camera, a macro on a residential street.
+
+Type: lower left, in a column beside the tall subject, over the soft coral wall and lawn of the street blur; the column and statement own the right.

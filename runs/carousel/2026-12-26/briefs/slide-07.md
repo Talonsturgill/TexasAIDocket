@@ -11,25 +11,25 @@
 - the spine chassis: `assets/js/deck/2026-12-26-pourline-bespoke.js` (global `CH`). READ ITS HEADER AND ITS KIT. It declares tone wonder, light az -50 el 20, sky v2wonder, accent #FFCC00. Shared kit models installed by `CH.boot`: `form_tower`, `precast_pile`, `test_cylinder`. Shared helpers: `CH.sea` (Gulf water with swell, foam and depth colour), `CH.beach` (sand with a wet, mirroring swash band), `CH.castConcrete`, `CH.plywood`, `CH.rebar`, plus `CH.boot CH.stage CH.develop CH.dress CH.seat CH.studioOpts CH.rigSpec CH.rigOpts CH.rig CH.aim CH.project CH.pin CH.ortho CH.put CH.canvasTex CH.rng`. Use them or beat them inside your own file. NEVER edit the chassis, other artists are using it. A shipped bespoke slide for file shape: `runs/carousel/2026-12-25/slides/slide-06.html` (copy the shape, never the picture).
 
 ## The beat
-The exit is a real thing and it is open.
+What a homeowner should know. The bill still has all three lines tonight.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung wide open toward the bright turquoise Gulf, its chain hanging loose, one set of tyre tracks running through it to the water
-- shot: MEDIUM, worm's eye from the sand track, 0.5 m, looking out through the opening, backlit
-- largest object and how it is modelled: the open pipe beach gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats
-- technique: txthree. An open gate says leaving is allowed without saying anyone will.
-- type seat suggested: in the sky over the opening, or centred high
-- hard notes: No vehicle and no person. Nothing suggests SpaceX has left or will. No yellow accent.
+- subject: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil tucked behind it, a stucco house and palms soft behind
+- shot: MACRO, 0.6 m from the mailbox, long lens, the statement half the frame, the street a soft coral and green blur
+- largest object and how it is modelled: the paper tax statement, matte bond stock with fold creases, fibre and a worn corner, low side light, contact shadow where it rests in a real mailbox mouth with painted steel lip, hinge and brick column
+- technique: txthree. Everyone knows this envelope. A pencil line can be rubbed out, a printed one can not.
+- type seat suggested: wherever the soft street leaves quiet, a side or the foot
+- hard notes: Greeked print only, the three row labels are DOM pills. The city row is still printed under the pencil stroke, because no rate changed. No yellow accent.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
 ## The copy (fixed)
-- kicker: `The way out`
+- kicker: `The same night`
 - counter: `07 / 09`
-- headline (verbatim): `SpaceX can leave on 6 months' notice`
-- dek (verbatim): `The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture of the abated tax.`
-- labels: []
-- claim ids (the `src` furniture): `c20 c22`
+- headline (verbatim): `The city tax line is in pencil`
+- dek (verbatim): `The commission declared a non-binding intent to eliminate the city's property tax in fiscal year 2027. School and county property taxes are not affected.`
+- labels: ["School", "County", "City"]
+- claim ids (the `src` furniture): `c3 c24 c25 c26`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.
@@ -41,7 +41,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 6: THE SHOWSTOPPER. Twenty five years of money as one line of pilings walking out to sea. Picture: 26 square precast concrete pilings in one line from the beach out through turquoise surf toward the Gulf horizon, each one's height above the water set by its payment, the second visibly taller, the third dropping back, then a slow climb to the last, every cap painted yellow, breakers wrapping them, wet sand mirroring the near ones. Type: in the sky, upper right or upper left, opposite the near pilings
-- frame 8: What a homeowner should know. The bill still has all three lines tonight. Picture: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil tucked behind it, a stucco house and palms soft behind. Type: wherever the soft street leaves quiet, a side or the foot
+- frame 8: The exit is a real thing and it is open. Picture: a galvanized pipe beach access gate in a cedar slat sand fence on a dune crossover, swung wide open toward the bright turquoise Gulf, its chain hanging loose, one set of tyre tracks running through it to the water. Type: in the sky over the opening, or centred high
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)
@@ -49,7 +49,7 @@ Do not pick the same camera or composition as either neighbour.
 - Dec 16: curb pole and camera heads, crosswalk, kitchen window, granite numeral. Dec 17: aerial car lot, plates, striping. Dec 22: clinic corridor, workstation cart. Dec 23: microscope, slides, tally counter, folders. Dec 25: exam room, tape strips, desk with paper piles, caliche road and lit metal building, monitor, clinic models, steel plate, ambulance, glass door.
 
 ## The figures (window.FIG, exactly)
-`{"exit_months": 6}`
+`{"tax_lines": 3}`
 Every count, height or length drawn is read from window.FIG in your code, with a check that throws on a mismatch. Never type a figure into the art.
 
 ## Acceptance (the critic grades against these)

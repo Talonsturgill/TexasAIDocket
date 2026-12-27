@@ -1,30 +1,45 @@
-# notes-08, frame 8 of 9, 2026-12-26 ("The city tax line is in pencil")
+# notes-07, frame 7 "The way out" (c20 c22), 2026-12-26
 
-Concept (from runs/carousel/2026-12-26/briefs/slide-08.concepts.md, concept 1): a property tax statement propped in the
-open mouth of a slim brick mailbox column, foot on the open painted steel door, head resting on a blue pencil tucked
-against the brick. Three ruled greeked rows read from FIG.tax_lines (throws if not 3 or if pill count differs); the city
-row carries a loose graphite stroke over still printed ink (graphite also lowers roughness in the roughness map). Row
-names are DOM pills (.lab.plain) projected into each row's blank label slot.
+## Concept (concept 1 of runs/carousel/2026-12-26/briefs/slide-07.concepts.md)
+Worm's eye from the sand track of a dune crossover, 0.4 m off the sand, looking out through an open galvanized pipe
+beach gate to the Gulf. Latch post on the left with a loose chain hanging off a hook (open brass snap at its foot), hinge post
+right of centre with the leaf swung 95 degrees back toward the camera so it stands in front of the fence and reads whole.
+Silvered cedar slat sand fence (instanced slats, three wire rows, stakes every 3 m, sag, drift burial, landward lean) off both
+posts; sea oats (custom clumps: arching blades plus nodding panicles of flat spikelets, back-light translucency shader) on
+the hummocks. Two tyre ruts in the heightfield through the gap, chevron tread decals on the crest ruts, faded rut decals on
+the beach to the swash. No vehicle, no person, no yellow.
 
-Camera: perspective fov 22, from [-0.2, 1.2, ZF+1.95], CH.aim puts the sheet middle at SUBJECT_AT. Light: TXT.deckRig
-with {light:{az:-58, el:21}}, CH.KEY_SCALE 1.45, environmentIntensity 0.7, 4096 map, tight bias for paper thin geometry.
-Street behind (ranch_house coral siding, palms, lawn, TXT.ground lawn) is rendered alone first, blurred 15 px on a padded
-2D canvas, then hung on a camera facing card 2.6 m out (MeshBasic, toneMapped false); street hidden in the kept
-snapshot. The card's top band fades out so the real sky dome shows (SKY IN FRAME verdict prints).
-Type: lower left column (hook 3 lines fit 60 to 78, dek 29 px) bottom aligned to y 1192, checked clear of the sheet.
-Film: statement lifts off the brick (fn), pencil rocks (swing z), door creaks (fn).
+## Camera and light
+- Local shore frame G (chassis coords, Gulf toward -z) is turned about y so the deck's own key (az -50 el 20, no override)
+  stands 26 degrees left of the view, over the water, off the frame's left edge: backlit, long shadows run toward camera right.
+  Sky from the deck world W (v2wonder), so the sky glow and the key agree.
+- fov 54, camera solved in code: hinge post top at x 760, latch at x 160, horizon row 800; camX in the left rut side (tx - 0.4).
+- CH.beach (dune 0) and CH.sea (tint 0x3fe6cf, mid 0x19c2bd, deep 0x1683c8, foam 0.4) are re-parented into G with G.add
+  (NOT attach: attach kept them in world coords and broke render 1).
+- Own dune heightfield: ridge (1.85 m dune face from z 12.4 to 20.8, then 0.45 m more), mounds beside a cut, ruts.
+- Kit: K.make('ranch_gate', {w 2.3, open, fence:false}) at scale 1.3, posts recoloured galvanized, kit chain removed,
+  own chain; rust weep stains under welds. Rig: CH.rigSpec(W,16,4096) + CH.rigOpts.
 
-Renders
-1. Column too wide on screen, type ran onto the brick, giant pink shrub sphere blob, dog-ear formula 10x too big, pencil off frame. qa fail: kicker struck by blur edge.
-2. Camera farther (column right half), dog-ear fixed, brick richer. qa fail: site line on a mortar joint. Paper too bold, flat.
-3. Mortar warm tan, light warmer and raking, pencil moved. Fat palm trunk blob in blur; qa fail mortar under site line.
-4. Finer greeked print, pencil visible above the sheet head, brick course offset (fixes site line). qa fail: counter struck by cap edge; cap UV stretched into woodgrain; house was swallowing the palms.
-5. Subject lowered so the cap clears the counter band, cap UV in metres, house moved back so palms stand in front.
-6. House to z -24 and palms back, blur 20 px, so the lawn line clears the headline band. qa PASS (0 fails, 1 warn: the SKY IN FRAME verdict line), value_register ok (grey mid 0.080, vivid 0.457, near black 0.013). Motion probe ok, changed share 0.0498, no weak or unrigged actors.
+## Figures
+FIG {exit_months: 6}. The art draws no count (no honest count exists in an open gate); the code checks FIG's keys and that the
+headline prints FIG.exit_months + " months", and throws otherwise. Copy verbatim, no labels.
 
-Self score 7.0. Still weak, in order:
-- The row name pills read as UI chips set on the paper (the brief asks for DOM pills; a critic may still call it a UI card). Next step: smaller pills, a paper tone fill, or a pill tilted to match the sheet's lean.
-- The brick still reads a little clean and toy-like at macro: mortar too even, faces too flat. Next: deeper mortar relief, chipped arrises, efflorescence, a less even key on the face.
-- The paper takes little light from its creases. The tri-fold reads only faintly; the sheet is near frontal to the key.
-- The cast stone cap is soft and foam-like.
-- The blurred street reads as coral wall, palm trunk and lawn, but no palm crown shows.
+## Motion
+TXT.act: gate leaf swing (y, 0.05 rad, 6.2 s), loose chain swing (x, 0.22, 2.3 s), 18 near sea oat clumps swing.
+Probe: ok, changed_share 0.0313, no unrigged, no weak.
+
+## Renders
+1. world mismatch (attach bug), gate tiny, dek contrast FAIL 3.0.
+2. (failed) camera solve target bug.
+3. gate bigger, sea ahead; leaf swung landward off frame right; ruts invisible.
+4. leaf aimed seaward, end on behind the post: unreadable.
+5. oblique gate, leaf seen behind the fence: cluttered, gate small.
+6. narrow 2.3 m leaf swung back toward camera, hinge at 760, latch 160, horizon 800, type lifted. qa WARN fails 0 warns 2,
+   value_register ok. FINAL.
+
+## Still weak (for a rework)
+- Foreground: the bottom third is plain sand; ruts read only as soft troughs and the chevron tread decals do not show at all
+  (check the alphaMap decal, opacity, or press the tread into the heightfield).
+- Breaker faces render violet blue (backlit foam and faces under the violet fill); want more turquoise.
+- Fence slats read mauve in the back light; sea oats sparse on the left hummock.
+- Welds were red blobs in render 5; toned to galvanized brown in 6.
