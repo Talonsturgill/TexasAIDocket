@@ -42,7 +42,7 @@ const CORNER_SX = 150, CORNER_SY = 1150, PHI = 0.0;   /* the barge's near corner
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  const keys = Object.keys(FIG).sort().join(',');
+  const keys = Object.keys(FIG).join(',');
   if (keys !== 'payment_second') throw new Error('FIG must carry exactly payment_second: ' + keys);
   if (!Number.isFinite(FIG.payment_second) || FIG.payment_second <= 0) throw new Error('payment_second must be a positive amount');
   const PAYMENTS_DUE = Object.keys(FIG).length;   /* one payment named, one pile in the air */
@@ -114,8 +114,8 @@ ${wl}
     const wg = new THREE.PlaneGeometry(9000, 9000); wg.rotateX(-Math.PI / 2);
     const wmesh = new THREE.Mesh(wg, wm); wmesh.name = 'gulf-water'; wmesh.userData.txBevel = false; wmesh.position.set(CAM[0], 0, CAM[2]); R.scene.add(wmesh);
     TXT.act(R, wmesh, 'fn', { name: 'water-ripple', fn: (t) => { WT.value = t; } }); }
-  const bed = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshBasicMaterial({ name: 'deep-water-column', color: 0x0e5c86 }));
-  bed.rotation.x = -Math.PI / 2; bed.position.set(200, -40, -200); bed.material.userData.txSurface = false; bed.userData.txBevel = false; R.scene.add(bed);
+  const bed = TXT.ground(R, { size: 2000 }); bed.receiveShadow = false; bed.material = new THREE.MeshBasicMaterial({ name: 'deep-water-column', color: 0x0e5c86 });
+  bed.position.set(200, -40, -200); bed.material.userData.txSurface = false; bed.userData.txBevel = false;
   CH.beach(THREE, R, { x: 200, width: 520, back: 150, dune: 3.2, color: 0xf6c088 });
 
   /* ---- MATERIALS ---- */
@@ -359,7 +359,7 @@ ${wl}
     return H;
   }
   const piles = [];
-  for (let i = 0; i < PAYMENTS_DUE; i++) { const H = hanging(); H.position.set(...T); H.rotation.y = FACE + 0.62; R.scene.add(H); piles.push(H); }
+  for (let i = 0; i < PAYMENTS_DUE; i++) { const H = hanging(); H.position.set(...T); H.rotation.y = FACE + 0.62; TXT.add(R, H); piles.push(H); }
   if (piles.length !== PAYMENTS_DUE || piles.length !== 1) throw new Error('drew ' + piles.length + ' piles in the air for ' + PAYMENTS_DUE + ' payment due');
   if (Math.abs(FOOT - PILE_L / 10) > 1e-9 || FOOT <= 0) throw new Error('the pile must hang clear of the water by a tenth of its length');
 

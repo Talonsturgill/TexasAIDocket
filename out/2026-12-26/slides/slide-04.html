@@ -122,8 +122,8 @@ window.renderReady = (async () => {
     const gBump = CH.canvasTex(THREE, 1024, 1024, grain(true)); gBump.colorSpace = THREE.NoColorSpace; gBump.wrapS = gBump.wrapT = THREE.RepeatWrapping;
     const sandMat = new THREE.MeshStandardMaterial({ name: 'beach-sand-dry', color: 0xffffff, vertexColors: true, map: gTex, bumpMap: gBump, bumpScale: 0.8, roughness: 0.96 });
     sandMat.userData.txSurface = false;
-    const sand = new THREE.Mesh(sg, sandMat); sand.name = 'rippled-sand'; sand.userData.txGround = true; sand.userData.txBevel = false; sand.frustumCulled = false;
-    TXT.add(R, sand, { cast: true }); }
+    const sand = TXT.ground(R, { size: 60 }); sand.geometry = sg; sand.material = sandMat; sand.rotation.x = 0; sand.name = 'rippled-sand'; sand.userData.txGround = true; sand.userData.txBevel = false; sand.frustumCulled = false;
+    sand.castShadow = true; }
 
   /* ---- THE GULF beyond the beach: the chassis's sea, moved so its waterline is SHORE_Z metres out ---- */
   { const sea = CH.sea(THREE, R, { width: 220, calm: 0.62, breakers: [-3, -9, -19], ripple: 0.5, near: 3 }); sea.position.set(CAM_X, SEA_Y, SHORE_Z); }

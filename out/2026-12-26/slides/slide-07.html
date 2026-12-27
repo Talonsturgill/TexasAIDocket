@@ -68,11 +68,11 @@ window.renderReady = (async () => {
   TXT.ground(R, { surface: 'lawn', color: 0xcdb27c, size: 400, tile: 6, seed: 2612268 });   /* sandy yard, salt grass and sea oats, inside the Gulf palette */
   TXT.scatter(R, { kind: 'grass', count: 1400, area: [-30, -40, 40, -4], seed: 2612269, scale: [0.8, 1.6], colors: [0xc9b06a, 0xb3a05e, 0xd8c486, 0x9c9a5a, 0xe0c890] });
   const house = K.make('ranch_house', { material: 'siding', color: 0xf0876a, roof: 0x7a5a6a, trim: 0xfff4e6, garage: 'left', seed: 8 });
-  house.position.set(-7.5, 0, -24); house.rotation.y = 0.1; R.scene.add(house);
+  house.position.set(-7.5, 0, -24); house.rotation.y = 0.1; TXT.add(R, house);
   const house2 = K.make('ranch_house', { material: 'siding', color: 0x6fc7c0, roof: 0x6a5a7a, trim: 0xfff4e6, garage: 'right', seed: 9 });
-  house2.position.set(19, 0, -24); house2.rotation.y = -0.2; R.scene.add(house2);
+  house2.position.set(19, 0, -24); house2.rotation.y = -0.2; TXT.add(R, house2);
   [[-1.3, -9.5, 8.5], [-2.9, -13, 10], [0.9, -14, 10.5], [-4.6, -11.5, 9]].forEach((p, i) => {
-    const palm = K.make('palm', { height: p[2], skirt: false, seed: 30 + i }); palm.position.set(p[0], 0, p[1]); R.scene.add(palm); });
+    const palm = K.make('palm', { height: p[2], skirt: false, seed: 30 + i }); palm.position.set(p[0], 0, p[1]); TXT.add(R, palm); });
   const street = R.scene.children.filter((c) => !before.has(c) && !c.isLight);
   street.forEach((s) => s.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }));
 

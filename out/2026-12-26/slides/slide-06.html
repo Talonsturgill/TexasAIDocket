@@ -48,8 +48,8 @@ window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   /* ---- THE FIGURES ---- */
-  const keys = Object.keys(FIG).sort().join(',');
-  if (keys !== 'payment_count,payment_total,payments') throw new Error('FIG must carry exactly payments, payment_count, payment_total: ' + keys);
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'payments,payment_count,payment_total') throw new Error('FIG must carry exactly payments, payment_count, payment_total: ' + keys);
   const PAY = FIG.payments.map((p) => p[1]);
   if (PAY.length !== FIG.payment_count) throw new Error('payments list has ' + PAY.length + ' entries, payment_count says ' + FIG.payment_count);
   if (!PAY.every((v) => Number.isInteger(v) && v > 0)) throw new Error('a payment is not a positive whole number');

@@ -31,8 +31,8 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 /* ---- the figures, checked before anything is drawn ---- */
 const FIG = window.FIG;
-{ const keys = Object.keys(FIG).sort().join(',');
-  if (keys !== 'pour_ratio,presented_bn,required_bn') throw new Error('FIG must carry exactly presented_bn, required_bn, pour_ratio: ' + keys); }
+{ const keys = Object.keys(FIG).join(',');
+  if (keys !== 'presented_bn,required_bn,pour_ratio') throw new Error('FIG must carry exactly presented_bn, required_bn, pour_ratio: ' + keys); }
 const H = FIG.presented_bn;          /* the whole form: one metre per billion presented */
 const PH = H * FIG.pour_ratio;       /* the concrete actually cast */
 if (Math.abs(PH - FIG.required_bn) > 0.01) throw new Error('pour height ' + PH + ' m does not stand for required ' + FIG.required_bn);

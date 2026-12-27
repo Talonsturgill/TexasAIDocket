@@ -39,7 +39,7 @@ const KEY = { az: -76, el: 9 };                                      /* a low wi
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  const keys = Object.keys(FIG).sort().join(',');
+  const keys = Object.keys(FIG).join(',');
   if (keys !== 'jobs_presented,jobs_required') throw new Error('FIG must carry exactly jobs_presented and jobs_required: ' + keys);
   const HOOKS = FIG.jobs_presented, HATS = FIG.jobs_required;
   if (!Number.isInteger(HOOKS) || !Number.isInteger(HATS) || HATS < 1 || HATS >= HOOKS) throw new Error('bad counts ' + HOOKS + ' ' + HATS);
@@ -166,7 +166,7 @@ window.renderReady = (async () => {
     const p = hookAt(c, r), m = M4().makeTranslation(p[0], p[1], p[2]).multiply(M4().makeRotationZ((rnd() - 0.5) * 0.08));
     hooks.setMatrixAt(n++, m);
   }
-  hooks.castShadow = true; hooks.receiveShadow = true; R.scene.add(hooks);
+  TXT.add(R, hooks);
 
   /* ---- THE HARD HAT: an oval shell with three crown ribs, a rim bead and a front peak, glossy accent paint ---- */
   const HR = 0.104, HH = 0.13, OVAL = 1.2;
@@ -212,7 +212,7 @@ window.renderReady = (async () => {
     hatRest.push(h);
     const [m, s] = hatMatrix(h, 0, 0); hats.setMatrixAt(hn, m); susp.setMatrixAt(hn, m); { const k = 0.84 + rnd() * 0.16; hats.setColorAt(hn, new THREE.Color(k, k * (0.96 + rnd() * 0.04), k * (0.9 + rnd() * 0.1))); } straps.setMatrixAt(hn, h.strap ? s : M4().makeScale(0, 0, 0)); hn++;
   }
-  hats.castShadow = true; hats.receiveShadow = true; straps.castShadow = true; susp.castShadow = true; R.scene.add(susp); R.scene.add(hats); R.scene.add(straps);
+  straps.castShadow = true; susp.castShadow = true; R.scene.add(susp); TXT.add(R, hats); R.scene.add(straps);
   /* THE COUNT CHECK: what is drawn is what FIG says */
   if (hooks.count !== HOOKS || n !== HOOKS) throw new Error('hooks drawn ' + n + ' vs FIG ' + HOOKS);
   if (hats.count !== HATS || hn !== HATS) throw new Error('hats drawn ' + hn + ' vs FIG ' + HATS);

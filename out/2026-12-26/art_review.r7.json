@@ -1,0 +1,102 @@
+{
+  "decision": "accept",
+  "inputs": {
+    "slides/slide-01.html": "c272220205f8fb3a502c14fa05d258c114544e710af33d3946d2ebd24c7637b7",
+    "render/slide-01.png": "666248c67690341cbe11186f8f35323b98ab3f54575680f1239d188fc01fd7ab",
+    "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-06.html": "b42118b80b51654a05d212523a9222e2c26f4b07ee0457d359f94afb0be3abd8",
+    "render/slide-06.png": "470786eb2fb2cfbca530dc8e179be49f65d53a281a84611b3af7f94e03fdf8c1",
+    "slides/slide-09.html": "cf8eb9fef491ef4b6d8aad1dd5e2db7b1999ea2593d13a79342c7007440d23f6",
+    "render/slide-09.png": "682b6a12a99e23265e03c2a8f90e8ee5921b808c03d60b2ba0164914b7e0e8b9"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A rebar cage rising out of a plywood and steel waler form on Boca Chica sand, the right face stripped so the cage stands bare, over a board marked concrete lift with a yellow cap. Palms, dune grass, a wrack line and the Gulf are behind. Headline 'SpaceX presented $24 billion. What is required?'",
+      "visual_consequence": "Most of the column is empty form and bare cage. Only a short base with a yellow cap is set concrete, so the required share reads as a small part of what is shown before the headline is read.",
+      "weakness": "Fresh check of the r6 findings. The PNG digest matches r6 (666248c6...) and the native image shows the same art. Only the HTML digest changed. Headline and body end left of the cage on open sky with a soft wash behind them (r1c1, r1c2, r2c1). Only 'a' and 'is' at the body line ends come near the waler ends (r2c2 top left), and sky still separates them. Kicker, counter, cite line and site line all read in the 432 px thumb. Minor items are unchanged. Waler ends stick out into air on the stripped right face (r2c2 right edge). The yellow cap overhangs the concrete as a thin ledge (r3c2). The bottom fifth of sand is a soft purple drift with no grain or ripple (r3c1, r3c2). The concrete lift has board marks, tie holes, a cast shadow and a sand drift at its foot, so it stays a finished subject.",
+      "repair": "none required",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "c272220205f8fb3a502c14fa05d258c114544e710af33d3946d2ebd24c7637b7",
+        "render/slide-01.png": "666248c67690341cbe11186f8f35323b98ab3f54575680f1239d188fc01fd7ab",
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 6,
+      "role": "evidence",
+      "subject": "A row of 26 square precast pilings with yellow caps stands in turquoise surf. The row runs from the near left out toward the horizon on the right, and each piling is as tall as its payment. Headline '26 payments, $556,397,054 in all', kicker 'The payment schedule'.",
+      "visual_consequence": "The schedule reads without words. The first piling is short, the second tall, the third drops, then the row climbs steadily to the last. All 26 can be counted at thumb size, and the yellow caps tie them to 'required'.",
+      "weakness": "Fresh check of the r6 findings. The PNG digest matches r6 (470786eb...) and the native image shows the same art. Only the HTML digest changed. This is the hardest planned frame. The camera is low and oblique, about 35 degrees off the row from just above the beach, so the row is not a top down tray or bar chart. At native size each piling has form lines, pitting, a dark tide stain band and barnacle flecks at the foot. Each sits in a foam collar with a broken reflection, and the row casts one long shadow across the surf (r2c1, r2c2, r3c1). That answers the plan's risk. The kicker sits on open sky clear of the gulls (r1c1). The right aligned type ends above the tallest far piling with sky between (r1c2, r2c2). Everything reads in the 432 px thumb. Minor items are unchanged. Concentric banding rings show in the dark sky behind the kicker (r1c1). The lowest foam band still shows a cell net pattern (r3c1 and r3c2, design y about 1100 to 1150).",
+      "repair": "none required. Optional polish: dither the sky gradient behind the kicker in r1c1.",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-06.html": "b42118b80b51654a05d212523a9222e2c26f4b07ee0457d359f94afb0be3abd8",
+        "render/slide-06.png": "470786eb2fb2cfbca530dc8e179be49f65d53a281a84611b3af7f94e03fdf8c1"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "A board formed precast piling with a yellow cap hangs from a hook block and two slings, off centre and about half the frame height. A red lattice crane boom crosses from the top left over wind rippled violet and blue water at last light. Low dunes form the far bank, the slide 1 form tower stands small on them, and five pelicans cross the sky. Headline '$25,000,000 is due May 31st, 2027'.",
+      "visual_consequence": "The next yellow capped piling has been lifted but not set. Its dripping foot hangs a hand above its own broken reflection. The payment reads as owed and not yet made, and the far tower calls back the cover.",
+      "weakness": "Fresh check of the r6 findings. The PNG digest matches r6 (682b6a12...) and the native image shows the same art. Only the HTML digest changed. The piling shows board lines, pitting, a rim lit right face, a tide stained foot with a scalloped wet line and drips that fall to ripple rings (r2c1, r3c1). It does not read as a flat plank. The water has a readable dune bank and a broken streak reflection under the piling, so it carries a surface response. Headline and body sit right of the piling on open water and clear it, its drips and the rings (r2c2, r3c2). The far tower stays visible above the headline. Headline, body and site line read in the 432 px thumb. The one text collision is unchanged. The kicker 'NEXT ON THE PAGE' lies across the boom, and 'THE PAGE' sits on the dark red chords and lattice diagonals (r1c1). It keeps enough contrast to read at native size and in the thumb, so this is a layout blemish and not a legibility failure. Minor items are unchanged. The far water below the dunes is ruled like scanlines (r2c1). The pelicans are capsules with plank wings (r1c2). The ripple ellipses look stamped (r3c1). The cap is flatly lit.",
+      "repair": "none required. Optional polish: lower the boom's upper end below the kicker band (design y about 80 to 115) so the kicker sits on sky.",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "cf8eb9fef491ef4b6d8aad1dd5e2db7b1999ea2593d13a79342c7007440d23f6",
+        "render/slide-09.png": "682b6a12a99e23265e03c2a8f90e8ee5921b808c03d60b2ba0164914b7e0e8b9"
+      }
+    }
+  ]
+}

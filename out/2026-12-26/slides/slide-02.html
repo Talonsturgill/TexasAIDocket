@@ -41,7 +41,7 @@ const KEY = { az: -50, el: 38 };
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  const keys = Object.keys(FIG).sort().join(',');
+  const keys = Object.keys(FIG).join(',');
   if (keys !== 'presented_bn,required_bn') throw new Error('FIG must carry exactly presented_bn and required_bn: ' + keys);
   const TOTAL = FIG.presented_bn, FILLED = FIG.required_bn;
   if (!Number.isInteger(TOTAL) || !Number.isInteger(FILLED) || FILLED < 1 || FILLED >= TOTAL) throw new Error('bad counts ' + TOTAL + ' ' + FILLED);
@@ -82,8 +82,7 @@ window.renderReady = (async () => {
     if (full) { o = K.make('test_cylinder', { filled: true, d: D, h: H, seed: idx + 3 }); filled.push(o); }
     else { o = mould(); moulds.push(o); }
     o.position.set(x, Y0, z); o.rotation.y = rnd() * 6.28; o.name = full ? 'cylinder-' + idx : 'mould-' + idx;
-    o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-    R.scene.add(o); TXT.contact(R, o); cells.push({ o, full, i, j });
+    TXT.add(R, o); TXT.contact(R, o); cells.push({ o, full, i, j });
   }
   if (filled.length !== FILLED || moulds.length !== TOTAL - FILLED || cells.length !== TOTAL) throw new Error('drawn ' + filled.length + ' filled and ' + moulds.length + ' empty, FIG says ' + FILLED + ' of ' + TOTAL);
   const all = cells.map((c) => c.o);
@@ -149,7 +148,7 @@ window.renderReady = (async () => {
     const d = Math.min(PD, z - ZB + 0.0001) > 0.05 ? PD : PD; const zc = z - d / 2;
     const p = TXT.roundedBox(PW, PT, d, 0.007, plankMats[nPl % 4]);
     p.position.set((XL + XR) / 2 + (rnd() - .5) * 0.04, Y0 - PT / 2 - (rnd() * 0.0025), zc); p.rotation.y = (rnd() - .5) * 0.004; p.rotation.x = (rnd() - .5) * 0.004;
-    p.castShadow = true; p.receiveShadow = true; p.name = 'bench-plank-' + nPl; R.scene.add(p); nPl++;
+    p.name = 'bench-plank-' + nPl; TXT.add(R, p); nPl++;
     if (zc - d / 2 <= ZB) break;
   }
   /* the two bearers under the planks, seen past the back edge */

@@ -1,36 +1,36 @@
 {
- "weighted_score": 7.632,
+ "weighted_score": 7.71,
  "judges": [
-  7.35,
-  7.45,
-  7.71
+  7.41,
+  7.88,
+  7.78
  ],
- "spread": 0.36,
+ "spread": 0.47,
  "criteria": {
   "artwork_craft": {
-   "score": 7.6,
+   "score": 7.5,
    "weight": 0.22,
    "judges": [
-    7.8,
-    7.0,
-    7.6
+    7.5,
+    7.3,
+    7.8
    ]
   },
   "deck_coherence": {
    "score": 8.0,
    "weight": 0.12,
    "judges": [
-    7.8,
     8.0,
-    8.3
+    8.0,
+    8.0
    ]
   },
   "claim_integrity": {
-   "score": 7.5,
+   "score": 8.5,
    "weight": 0.2,
    "judges": [
-    6.0,
-    7.5,
+    7.0,
+    8.5,
     8.5
    ]
   },
@@ -39,8 +39,8 @@
    "weight": 0.16,
    "judges": [
     7.5,
-    7.5,
-    6.5
+    8.0,
+    7.5
    ]
   },
   "sequence_and_momentum": {
@@ -48,7 +48,7 @@
    "weight": 0.1,
    "judges": [
     8.0,
-    8.0,
+    7.8,
     8.0
    ]
   },
@@ -62,45 +62,24 @@
    ]
   },
   "variety": {
-   "score": 7.5,
+   "score": 6.5,
    "weight": 0.1,
    "judges": [
-    7.5,
-    7.0,
-    7.5
+    6.5,
+    8.0,
+    6.5
    ]
   }
  },
  "hard_fails": [],
  "hard_fails_by_judge": [],
- "ship": false,
+ "ship": true,
  "threshold": 8.0,
  "over_threshold": false,
  "method": "per-criterion median across three judges, then weighted by the rubric",
- "threshold_dissents": [
-  "judge 1 refused on the threshold, not on a fault, and scored 7.35 against a 8.0 bar. That dissent is carried in the median",
-  "judge 2 refused on the threshold, not on a fault, and scored 7.45 against a 8.0 bar. That dissent is carried in the median",
-  "judge 3 refused on the threshold, not on a fault, and scored 7.71 against a 8.0 bar. That dissent is carried in the median"
- ],
- "threshold_dissents_by_judge": [
-  {
-   "judge": 1,
-   "score": 7.35,
-   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.35 against a 8.0 bar. That dissent is carried in the median"
-  },
-  {
-   "judge": 2,
-   "score": 7.45,
-   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.45 against a 8.0 bar. That dissent is carried in the median"
-  },
-  {
-   "judge": 3,
-   "score": 7.71,
-   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.71 against a 8.0 bar. That dissent is carried in the median"
-  }
- ],
  "contested": [
-  "claim_integrity"
+  "claim_integrity",
+  "variety"
  ],
  "artwork_weakest_frames": [
   {
@@ -109,55 +88,39 @@
    "notes": [
     {
      "judge": 1,
-     "problem": "The headline sits on a flat magenta band across the top third that reads as a type plate. The tile field lies on featureless peach ground with no world around it.",
-     "fix": "Remove the magenta band and set the tile field in a lit plaster or mortar floor that runs to all four edges, with the headline seated in a raking-light quiet patch of that same floor."
+     "problem": "The 25 tiles lie flat on featureless sand like a tray chart. The glaze has no specular highlights or pooling, the terrace curb is a flat strip, and the 'To 2036' and 'To 2051' pills make the turquoise read as grants starting in 2037.",
+     "fix": "Lower the camera to a raked 20 degree three quarter view with a hard low key, so each pillowed tile throws its own shadow and shows a glaze highlight. Set the tiles into a real mortared terrace edge, and move 'To 2051' so it spans all 25."
     },
     {
      "judge": 2,
-     "problem": "The headline sits on a hard edged magenta band (edge at about y 780 of 2700) that reads as a type plate. A dark strip and red line artifact run across the top, and the tile field floats on a flat peach plane with unexplained comb ridges at the right.",
-     "fix": "Delete the band and the top strip. Move the camera to a 35 degree raked oblique in txthree so the tile field runs off the bottom and right edges, set into sanded grout on a lit plaster floor under the golden key. Seat the type in the open plaster above the tiles with TXLOOK.typeSeat."
+     "problem": "The 25 tiles read as a flat two colour chart on sand. The ocean behind the headline is a horizontally smeared streak band under a heavy violet wash close to a plate. The 'To 2051' pill sits on the turquoise rows only.",
+     "fix": "Drop the camera to about 1.2 m at 35 degrees, crop so the tile field runs off the left and bottom edges, and model grout depth with crackle glaze pooling at the pillowed edges under a low raking key. Replace the smeared sea with the curb and sand in soft focus, and seat the type on the clean sky."
     },
     {
      "judge": 3,
-     "problem": "The tile field reads as a flat tray in a void. The two year pills float off the grid and point at rows that mix dark and light tiles in perspective, so the 10/15 split doesn't read at feed size, and the magenta band behind the headline reads as a plate.",
-     "fix": "Lay the 25 tiles as one 5x5 grid in strict reading order, rows 1 and 2 cobalt and rows 3 to 5 turquoise. Run a raked three-quarter txthree camera so the split falls on a straight row line, seat each pill flush against the edge of its own row block, and drop the magenta band so the headline sits on the sky wash."
-    }
-   ]
-  },
-  {
-   "slide": 4,
-   "named_by": 3,
-   "notes": [
-    {
-     "judge": 1,
-     "problem": "The back form wall is a smeared blur directly behind the headline, and the greeked lines on the agreement read as dashes rather than print.",
-     "fix": "Replace the blurred back wall with sharply modelled oiled plywood and snap ties in shallow focus falloff, and set the page's greeked lines as fine grey text blocks with paragraph structure instead of dashes."
-    },
-    {
-     "judge": 2,
-     "problem": "The back form wall texture is smeared and stretched, and the surf strip is a blur. A purple wash darkens the wall behind the headline like a plate. The page is flat greeked dashes with weak contact.",
-     "fix": "Re-UV the back plywood wall so the grain and snap ties read sharply, drop the camera to 50 degrees so the wall's top edge leaves the headline band, and give the page a 1 to 2 mm curl with a raking sun contact shadow and paper fibre."
-    },
-    {
-     "judge": 3,
-     "problem": "The ocean strip across the top is a smeared, streaky band that reads as a render artifact, and the headline sits partly over a blurred form wall.",
-     "fix": "Tilt the camera further down so the sea leaves the frame, or render the horizon sharp. Keep the oiled plywood form wall as the quiet field behind the headline."
+     "problem": "The 25 glazed tiles lie flat and read as a bar chart or solar panel on sand, the beach behind is a washed band, and the 'To 2036'/'To 2051' pills point at rows, so the 10-of-25 split doesn't read as years.",
+     "fix": "Drop the camera to a low raking three-quarter view about 1 m off the terrace so the tiles take on real pillowed height and cast shadows. Lay them as one 25-tile run from foreground to surf, and put the pill at the cobalt-to-turquoise break, worded so the turquoise run plainly reads as later years."
     }
    ]
   },
   {
    "slide": 2,
-   "named_by": 2,
+   "named_by": 3,
    "notes": [
     {
+     "judge": 1,
+     "problem": "The bench is stretched, banded wood with no scale cue. The type sits on a heavy dark wash across the bottom third, so the frame is half wash.",
+     "fix": "Make the bench a painted steel tailgate with a visible edge and a glove or trowel for scale. Crop in so the cylinder block fills the top two thirds, and seat the type on the tailgate's quiet foreground with no added wash."
+    },
+    {
      "judge": 2,
-     "problem": "The set cylinders read as wine corks (tan, speckled, rounded) and the empty moulds as paper cups. The bottom 40 percent of the frame is dead plank under a purple wash, and the trowel floats unattached.",
-     "fix": "Model the cylinders at true 150 x 300 mm with grey green warm concrete, bug holes, and a sharp cast arris and seam ridge. Give the moulds ribbed black plastic rims. Pull the camera in so the grid fills to the lower third, and seat the trowel on the bench with a slump splash and contact shadow."
+     "problem": "The moulds are plain lavender primitive cylinders with no seam, rim or lid. A trowel floats beside the headline. The lower third is a muddy brown violet field.",
+     "fix": "Model the moulds as translucent seamed plastic with rolled rims and a few lids lying off. Move the trowel onto the bench beside the filled cylinders with a slump splash and contact shadow. Bring the bench key lower and warmer so the type field stays lit wood rather than mud."
     },
     {
      "judge": 3,
-     "problem": "The empty 'Presented' moulds read as white paper cups on a wooden bench, and nothing gives their size, so the 5-of-24 count reads as a tray of cups rather than concrete test cylinders.",
-     "fix": "Put a scale cue in contact with the block, such as a gloved hand or a full-size trowel beside the front row instead of the tiny one at the right edge. Give the moulds a visible seam, rim lip and grey plastic tint so they read as cylinder moulds, not cups."
+     "problem": "The empty moulds read as lilac paper cups, the trowel floats above the bench with no contact, and the bench is a flat orange slab with a hard blue horizon band.",
+     "fix": "Model the moulds as translucent seamed plastic with visible inner walls and set the trowel flat on the bench with a contact shadow. Replace the blue horizon strip with a modelled tailgate or site edge so the cylinders stand in a place."
     }
    ]
   },
@@ -167,13 +130,24 @@
    "notes": [
     {
      "judge": 2,
-     "problem": "The left half, where the type sits, is a muddy grey violet bokeh with no readable street, which puts the frame's largest area in the grey middle.",
-     "fix": "Light the out of focus street: a coral stucco wall and green palms in warm side sun, at saturation 30 or more, so the bokeh is coloured rather than grey and the type sits on a lit warm wash."
+     "problem": "The left half is an out of focus grey violet smear. The 'city' row is only lighter dashes, indistinguishable from the inked rows at 432 px.",
+     "fix": "Put a lit coral stucco house and green palms in the bokeh so the left half is saturated. Draw the city row's figures as visibly hand written soft graphite strokes with a smudge and an eraser crumb beside the pencil."
     },
     {
      "judge": 3,
-     "problem": "The left half of the frame is an undifferentiated bokeh blur, and the pencilled City row, the frame's whole point, is a small grey smudge at 432 px.",
-     "fix": "Pull the camera in so the statement fills two thirds of the height. Make the City row's pencil figures larger and visibly sketchy against the inked School and County rows. Resolve the background into a readable soft street (a palm and a stucco wall) rather than coloured fog."
+     "problem": "The left half, behind the headline, is a defocused purple and orange smear with no readable street, so the frame is half picture and half fog.",
+     "fix": "Keep the shallow focus but render a recognisable stucco house front and palm at the blur's scale behind the type, so the quiet the type sits in is a street and not mush."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The declared showstopper reads as a bar chart standing in water. The pilings are plain extruded boxes with flat caps, the foam is flat white stripes, and there is no beach, wet sand reflection or barnacle and tide detail where the plan placed it.",
+     "fix": "Model the pilings with chamfered edges and form lines. Put foam collars and wet-sand reflections on the near four, and move the camera down onto the beach so the first three pilings run off the bottom left edge."
     }
    ]
   },
@@ -183,28 +157,31 @@
    "notes": [
     {
      "judge": 1,
-     "problem": "The tower and low-poly palms sit in a hazy violet-grey middle band, the formwork reads as a stacked plywood box, and the yellow pour line is a thin stripe.",
-     "fix": "Drop the camera lower and rake a warm side key across the tower so the poured concrete below the line takes a bright edge and a long navy cast shadow on wet sand. Thicken the yellow cast top face so it reads at 432 px."
+     "problem": "The plywood formwork is flat repeated tiles and the sky is a plain gradient, so the cover's subject looks like a model on a plain backdrop.",
+     "fix": "Give the plywood panels grain, edge wear and oil staining under a warm side key. Add a cloud bank and sun glow behind the cage so the rebar silhouettes against light."
     }
    ]
   },
   {
-   "slide": 8,
+   "slide": 9,
    "named_by": 1,
    "notes": [
     {
      "judge": 2,
-     "problem": "The open gate, the subject of the sentence, is a sliver cropped at the right edge, and the posts are plain capped cylinders. The frame reads as a beach vista.",
-     "fix": "Swing the camera 20 degrees right so the whole open gate leaf hangs in the frame's right third on visible hinge pins. Add weld rust weeps on the posts and keep the chain and padlock in the left foreground."
+     "problem": "The hanging pile has no reflection on the water a hand below it. The crane boom is thin crossed cylinders. The pile is a plain box.",
+     "fix": "Add the broken streaked reflection of the pile and its yellow cap under the drip rings. Model the boom as chord tubes with gusseted lacing and a hook block with sheaves. Chamfer the pile's corners and add form lines along its length."
     }
    ]
   }
  ],
- "rounds_derived": 1,
- "rounds": 1,
+ "rounds_derived": 2,
+ "rounds": 2,
  "rounds_source": "this module's own log of cards it has scored",
- "rounds_declared": 1,
- "rung": 8.0,
- "work_order": "no judge found a hard fail, and the median 7.632 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 5, 4, 2, 7, 1, 8 (`artwork_weakest_frames`), one concrete change each",
- "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+ "rounds_declared": 2,
+ "at_cap": true,
+ "rounds_note": "3 of 3 judge card(s) in this invocation had already been scored, so this was a re-combination rather than a scoring round and the round count did not advance. Re-run the judges to score again",
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.71, 0.29 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.5 is under 8.5 and the deck ships as it is. Name it in the run record"
 }

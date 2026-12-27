@@ -17,7 +17,7 @@
 <p class="dek" id="dek" data-follow="40" style="left:120px; width:840px; text-align:center">City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. Yearly city grants tied to the tax it pays run from 2027 through 2051.</p>
 <div class="lab plain" id="lab-abate" style="font-size:24px; padding:7px 16px">To 2036</div>
 <div class="lab plain" id="lab-grant" style="font-size:24px; padding:7px 16px">To 2051</div>
-<script>window.FIG = {"deal_years": 25, "abate_years": 10, "grant_only_years": 15};</script>
+<script>window.FIG = {"abate_years": 10, "grant_only_years": 15, "deal_years": 25};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -43,8 +43,8 @@ const rad = (d) => d * Math.PI / 180;
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  const keys = Object.keys(FIG).sort().join(',');
-  if (keys !== 'abate_years,deal_years,grant_only_years') throw new Error('FIG must carry exactly deal_years, abate_years, grant_only_years: ' + keys);
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'abate_years,grant_only_years,deal_years') throw new Error('FIG must carry exactly deal_years, abate_years, grant_only_years: ' + keys);
   const YEARS = FIG.deal_years, ABATE = FIG.abate_years, GRANT = FIG.grant_only_years;
   if (![YEARS, ABATE, GRANT].every(Number.isInteger) || ABATE < 1 || GRANT < 1) throw new Error('bad year counts');
   if (ABATE + GRANT !== YEARS) throw new Error('abated years plus grant years differ from the deal: ' + ABATE + ' + ' + GRANT + ' vs ' + YEARS);

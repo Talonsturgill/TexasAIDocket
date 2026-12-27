@@ -1,0 +1,35 @@
+docket  /home/user/TexasAIDocket/ledger/docket.json
+  [PASS] schema
+         409 item(s) conform
+  [PASS] claims
+         3050 claim(s), each with a quote and a source
+  [PASS] numerals
+         867 numeral(s) in copy, all traceable to a quote or a name
+  [PASS] narration
+         no machine narration in reader copy
+  [PASS] house style
+         409 item(s) keep the house rules, key date notes included
+  [PASS] cross references
+         every item reference in 409 item(s) resolves
+  [PASS] movement
+         409 item(s) checked since 2026-08-18, every stamp with a line
+  [PASS] banned words
+         406 item(s) verified after 2026-09-27, and every movement note since, carry none of the owner's banned words
+  [WARN] staleness
+         tx-2026-0088: not re-verified in 99 days and UNREACHABLE, boundary blocks_every_client on www.brazoscountytx.gov measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0170: not re-verified in 92 days and UNREACHABLE, boundary robots on public.destinyhosted.com, www.hayscountytx.gov measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0036: not re-verified in 91 days and UNREACHABLE, boundary robots on guadalupe.granicus.com, seguingazette.com, www.ksat.com measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0043: not re-verified in 89 days and UNREACHABLE, boundary robots on www.newschannel6now.com measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0045: not re-verified in 89 days and UNREACHABLE, boundary robots on www.kcbd.com measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0055: final, not re-verified in 89 days, due for its monthly look
+         tx-2026-0073: not re-verified in 89 days and UNREACHABLE, boundary robots on lrl.texas.gov measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0097: not re-verified in 89 days and UNREACHABLE, boundary robots on capitol.texas.gov measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0113: not re-verified in 89 days and UNREACHABLE, boundary robots on dir.texas.gov measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0180: not re-verified in 85 days and UNREACHABLE, boundary blocks_every_client on www.leandertx.gov measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0029: not re-verified in 83 days and UNREACHABLE, boundary blocks_every_client on www.wilcotx.gov measured 2026-12-23, 3d left on that measurement. Never route around it
+         tx-2026-0181: not re-verified in 79 days and UNREACHABLE, boundary blocks_every_client on www.globenewswire.com measured 2026-12-23, 3d left on that measurement. Never route around it
+         ...and 19 more
+  [PASS] deadlines
+         every close date parses; open or shut is derived, never stored
+
+docket: clean
