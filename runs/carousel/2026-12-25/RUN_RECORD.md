@@ -66,3 +66,29 @@
 
 ## Weekly growth
 - Followers and reach are in `growth.json`. The one change shipped is the article figure fix.
+
+## After the merge (Phase 19b, the velocity lane, the weekly roundup, Phase 20)
+
+- **Deck delivery.** All ten platforms are scheduled (Telegram, Instagram, Facebook, LinkedIn, TikTok, YouTube, X twice, Bluesky, Pinterest), and `deck_delivery.py owed` exits 0. The Reel is narrated with the Echoes of Time v2 library track and runs 72.7 s. It is cut 7 (`out/2026-12-25/reel/build7`), which passes `video_fix.py check` and `video_gate.py check`. Two lines of copy were rewritten for the caption gate: the Telegram body (147 characters, under the 150 floor) and the Pinterest description (it now names Texas and carries a third keyword).
+- **Deck room.** It ran two rounds at the deck cap: round 1 scored 29, round 2 scored 54, and round 2 was released. The seal waited until every hard fail of the released round was fixed and recorded: P2, D1, D4, D2, the fact flags, T4 and T5. T2 (caption pace of 20 to 22 characters a second on five pages) was recorded as not fixed and released under the owner's December 24th caption pace rule. The film judge then found that a paging under 20 exists, so that is queued as a pager defect.
+- **Cut review.** Round 1 scored 51 and was held, with T2 the only hard fail. Round 2 released build7 at the cut cap.
+- **Deck plates.** Every plate is a reel-only copy in `out/2026-12-25/reel/scenes/`. Changes made in those copies:
+  - The chassis GL canvas runs at 1.1x, so four single-core renders fit at once.
+  - Slides 3, 4, 6, 8 and 9 are re-rigged: pile sheets, pen and the clinician's hands on 3; the resident walking and grass wind on 4; mesquite and grass wind on 6 and 8; a wider door swing and faster notice on 9. Slide 2's tape flexes run faster.
+  - Slides 1 and 3 are looped or rendered to cover their holds.
+  - Every scene label is hidden, because the Reel frame puts the plate's lower half under the caption box or outside the safe area. As a result c3, c5, c7 and c21 are no longer on screen in the Reel. They stay on the released slides.
+  - "Drawn to illustrate" pills were added on slides 3 and 4, and a "Rural hospitals, clinics and EMS" pill on slide 8 (c22).
+  - Slide 6 stays the weakest plate, at 27 percent acting.
+  - About twenty-five plate renders were spent in all.
+- **Velocity.** All three posts were made (`velocity.py owed` exit 0).
+  - Post 1 is scheduled on nine platforms.
+  - Post 2 is scheduled on eight. Instagram was skipped by the story rule.
+  - Post 3 shipped as a still (`held_twice`), after two final builds missed `captions_on_the_voice` by about four frames. It is scheduled on six platforms: the story rule skipped LinkedIn, YouTube waits for a video, and Pinterest has no story page.
+  - Post 3's director overwrote `fix.json` each round, so `fixes/round-01` to `07` were rebuilt from its `rounds` history and marked `reconstructed_from`.
+- **Weekly roundup.** It is partial.
+  - LinkedIn PDF, Telegram album and X cover are scheduled.
+  - TikTok photos failed with HTTP 400 (title 172 characters, the maximum is 90). The ledger refuses a resubmit.
+  - Instagram, Facebook, YouTube and Bluesky are blocked, because the upload gate refused the roundup Reel. It had no director room plan, its captions ran over pace and about six frames early, and its cut review scored 13 and held.
+- **Housekeeping.** An orphaned `guards_local.py` run, still going after the merge, was stopped by its process id.
+- **Prompt audit.** 4,546 tool calls were measured, and 145 waited on a human, the longest 14.7 s. The no-stall hook is NOT ARMED IN AN UNATTENDED RUN: nothing guarded this run against a dialog, and it refused nothing.
+- **Nightly check.** The coded check returned 7 OK, 11 FLAG and 4 NEEDS EYES (`out/2026-12-25/nightly_check.json`). Ten open `check-` items in `knowledge/carousel/MACHINE_QUEUE.md` had their repeat raised. Four new items were queued: the pager misses a 20 cps paging, the roundup has no director room, the roundup TikTok title runs over 90, and the field colour rig was invisible. The velocity posts the check lists as owed for December 27th belong to the next nightly run.
