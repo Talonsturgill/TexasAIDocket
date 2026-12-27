@@ -1,0 +1,31 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [
+        "text struck by a drawn rule: 'texasaidocket.com' has a canvas edge .pixels at 727,1248 273x0.5 running through its glyph band (273px of the line, 1.6:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "text struck by a drawn rule: 'Testing.' has a canvas edge .pixels at 82,275.5 119x2 running through its glyph band (119px of the line, 1.6:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "contrast 2.8 at WORST POINT on 'Testing.' (box mean reads 4.6) -- the ground under this line is graded; give it a reserve or move it"
+      ],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "a drawn rule crosses the glyph band of 'Testing.' (canvas edge .pixels at 82,279 119x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Testing.' (canvas edge .pixels at 82,280 119x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Testing.' (canvas edge .pixels at 82,281 119x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Testing.' (canvas edge .pixels at 82,284 119x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'Testing.' (canvas edge .pixels at 82,285 119x2) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "worst-point contrast 4.2 on 'texasaidocket.com' (box mean 8.5) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.4 on 'c1' (box mean 4.7) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4013,
+        0.4139,
+        0.9062
+      ],
+      "band_ratio": 1.5389
+    }
+  ],
+  "fails": 3,
+  "warns": 8,
+  "verdict": "FAIL"
+}
