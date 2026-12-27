@@ -2831,6 +2831,9 @@ def selftest() -> int:
               parts[0][0] == 0.0 and parts[-1][1] == 76.0 and all(p[1] == q[0] for p, q in zip(parts, parts[1:]))
               and all(b - a <= video_gate.PIECE_MAX_S for a, b in parts)
               and all(min(abs(c - p) for p in (12.0, 24.5, 38.0, 51.0, 63.0)) < 0.2 for c in cuts))
+        (at / "one.wav").write_bytes(b"one"), (at / "same.wav").write_bytes(b"one"), (at / "two.wav").write_bytes(b"two")
+        kept = [video_gate.heard_file(at / f"{n}.wav", "ggml-small.en.bin") for n in ("one", "same", "two")]
+        check("a kept transcript answers only for the exact same sound", kept[0] == kept[1] != kept[2])
         check(f"the bed still starts on the music's first sound ({music_onset(bed, 48000):.2f} s, cut "
               f"{bf['lead_s']} s)", music_onset(bed, 48000) <= 6 / FPS and abs(bf["lead_s"] - fx["lead_s"]) < 0.02)
         short = groove_fixture(at / "short.wav", body=8.0)
