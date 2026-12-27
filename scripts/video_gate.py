@@ -247,6 +247,24 @@ def whisper() -> tuple[str | None, str | None]:
     return exe, model
 
 
+PIECE_MIN_S, PIECE_MAX_S = 9.0, 16.0
+
+
+def listen_pieces(x: np.ndarray, rate: int = SR) -> list[tuple[float, float]]:
+    """The whole sound as back to back pieces, each cut at the quietest moment 9 to 16 s in. Nothing is
+    left out and nothing is heard twice."""
+    total, hop = len(x) / rate, int(rate * 0.25)
+    out, at = [], 0.0
+    while total - at > PIECE_MAX_S:
+        a, b = int((at + PIECE_MIN_S) * rate), int((at + PIECE_MAX_S) * rate)
+        cuts = range(a, b - hop, hop // 5)
+        best = min(cuts, key=lambda i: float(np.mean(np.square(x[i:i + hop], dtype=np.float64))))
+        cut = (best + hop / 2) / rate
+        out.append((at, cut))
+        at = cut
+    return out + [(at, total)]
+
+
 def transcribe(path: Path) -> str | None:
     exe, model = whisper()
     if not exe or not model or not Path(model).is_file():
@@ -255,10 +273,18 @@ def transcribe(path: Path) -> str | None:
         wav = Path(d) / "mix.wav"
         if run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", "16000", str(wav)]).returncode:
             return None
-        out = run([exe, "-m", model, "-f", str(wav), "-nt", "-np", "-t", str(min(8, os.cpu_count() or 4))])
-        if out.returncode:
-            return None
-        return out.stdout.strip()
+        # In pieces cut at pauses (December 27th, 2026): over a whole Reel whisper.cpp skipped 25 s of a clear
+        # read thick with figures, twice, and read every skipped word when it was given that stretch alone.
+        heard = []
+        for k, (a, b) in enumerate(listen_pieces(pcm(wav))):
+            part = Path(d) / f"part{k}.wav"
+            if run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(wav), str(part)]).returncode:
+                return None
+            out = run([exe, "-m", model, "-f", str(part), "-nt", "-np", "-t", str(min(8, os.cpu_count() or 4))])
+            if out.returncode:
+                return None
+            heard.append(out.stdout.strip())
+        return " ".join(heard)
 
 
 # ---------------------------------------------------------------- the checks

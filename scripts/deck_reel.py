@@ -727,6 +727,7 @@ def equal_power_join(a: np.ndarray, b: np.ndarray, n_x: int) -> np.ndarray:
 
 
 LOUD_LEAD_DB = 14.0         # the bed's first second sits within this of the track's own loud level
+LOUD_HALF_DB = 6.0          # and its first half second within this: the voice ducks the bed from word one
 
 
 def loud_lead(level: np.ndarray, lead: float, loud: float | None, grid: dict | None, length: float) -> float:
@@ -743,8 +744,10 @@ def loud_lead(level: np.ndarray, lead: float, loud: float | None, grid: dict | N
     while True:
         if i / fps >= limit or i + win > len(level):
             return lead
-        seg = level[i:i + win]
-        if 10 * np.log10(np.mean(10 ** (seg / 10)) + 1e-12) >= loud - LOUD_LEAD_DB:
+        # The gate listens to the first half second, where the voice already ducks the bed (December 27th,
+        # 2026: a near silent half second before a hit passed on the whole second's average).
+        if (10 * np.log10(np.mean(10 ** (level[i:i + win] / 10)) + 1e-12) >= loud - LOUD_LEAD_DB
+                and np.median(level[i:i + win // 2]) >= loud - LOUD_HALF_DB):
             break
         i += 10
     t = i / fps
@@ -754,7 +757,9 @@ def loud_lead(level: np.ndarray, lead: float, loud: float | None, grid: dict | N
         bars = downbeats(grid, t + grid["bar_s"] + 0.1)
         nxt = bars[bars >= t - 0.02]
         if len(nxt) and nxt[0] - t <= grid["bar_s"]:
-            t = float(nxt[0])
+            half = level[int(nxt[0] * fps):int(nxt[0] * fps) + win // 2]    # never onto a downbeat that is quiet
+            if len(half) and np.median(half) >= loud - LOUD_HALF_DB:
+                t = float(nxt[0])
     return round(t, 3)
 
 
@@ -2813,6 +2818,19 @@ def selftest() -> int:
                               for k in range(-60, 61, 2)))
         check(f"the bed's last 2 s are the file's ending at the file's own level (match {best:.3f})", best > 0.98)
         check("the same file and length give the same bed, sample for sample", np.array_equal(bed, again))
+        quiet = np.concatenate([np.full(50, -46.0), np.full(1000, -25.0)])
+        check("a near silent half second before the groove is cut, though its whole second averages loud",
+              0.2 <= loud_lead(quiet, 0.0, -25.0, None, 60.0) <= 0.5)
+        import video_gate
+        x = np.full(int(76 * 16000), 0.1, dtype=np.float32)
+        for pause in (12.0, 24.5, 38.0, 51.0, 63.0):
+            x[int((pause - 0.2) * 16000):int((pause + 0.2) * 16000)] = 0.0
+        parts = video_gate.listen_pieces(x)
+        cuts = [b for _, b in parts[:-1]]
+        check("the transcriber listens to every second once, in short pieces cut inside pauses",
+              parts[0][0] == 0.0 and parts[-1][1] == 76.0 and all(p[1] == q[0] for p, q in zip(parts, parts[1:]))
+              and all(b - a <= video_gate.PIECE_MAX_S for a, b in parts)
+              and all(min(abs(c - p) for p in (12.0, 24.5, 38.0, 51.0, 63.0)) < 0.2 for c in cuts))
         check(f"the bed still starts on the music's first sound ({music_onset(bed, 48000):.2f} s, cut "
               f"{bf['lead_s']} s)", music_onset(bed, 48000) <= 6 / FPS and abs(bf["lead_s"] - fx["lead_s"]) < 0.02)
         short = groove_fixture(at / "short.wav", body=8.0)
