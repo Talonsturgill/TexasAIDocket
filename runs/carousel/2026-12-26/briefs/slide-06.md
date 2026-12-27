@@ -24,7 +24,7 @@ THE SHOWSTOPPER. Twenty five years of money as one line of pilings walking out t
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
 ## The copy (fixed)
-- kicker: `What the city gets`
+- kicker: `The payment schedule`
 - counter: `06 / 09`
 - headline (verbatim): `26 payments, $556,397,054 in all`
 - dek (verbatim): `They start at $15,000,000 and end at $29,603,798 in 2051. Each piling stands as tall as its payment.`
@@ -40,8 +40,8 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no rocket, no legible text in the art, no likeness of a real person, no project building. Numerals only in DOM type from the copy.
 
 ## The neighbours
-- frame 5: Twenty five years, two methods, one result for the city tax. Picture: 25 glazed Saltillo and Talavera style tiles laid in mortar, one per year from 2027 to 2051, the first figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise glaze, terracotta edges showing, a trowel on the fresh mortar at the edge. Type: a full width band above or below the tile field on plain mortar or plaster
-- frame 7: What a homeowner should know. The bill still has all three lines tonight. Picture: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil tucked behind it, a stucco house and palms soft behind. Type: wherever the soft street leaves quiet, a side or the foot
+- frame 5: Twenty five years, two methods, one result for the city tax. Picture: 25 glazed Saltillo and Talavera style tiles laid in mortar on a terrace by the Gulf, one per year from 2027 to 2051, the first figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise glaze, terracotta edges showing, a trowel on the fresh mortar at the edge. Type: centred high over the surf and the sand, above the tile field
+- frame 7: What a homeowner should know. The bill still has all three lines tonight. Picture: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row's figures written by hand in soft graphite pencil, a pencil resting at the end of the row, a stucco house and palms soft behind. Type: wherever the soft street leaves quiet, a side or the foot
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

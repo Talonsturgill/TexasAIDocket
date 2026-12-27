@@ -8,15 +8,16 @@
    "counter": "01 / 09",
    "kicker": "Starbase, Cameron County",
    "headline": "SpaceX presented $24 billion. What is required?",
-   "body": "Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.",
+   "body": "Starbase's commission approved the tax deal 2 to 0 on December 9th. It covers a gas-fired power plant and a supercomputing facility. The tower is drawn to illustrate.",
    "claims": [
     "c1",
     "c16",
+    "c28",
     "c30"
    ],
    "labels": [],
    "file": "slide-01.html",
-   "cite": "c1 c16 c30"
+   "cite": "c1 c16 c28 c30"
   },
   "S2": {
    "n": 2,
@@ -54,29 +55,30 @@
    "n": 4,
    "counter": "04 / 09",
    "kicker": "The clause",
-   "headline": "The deal sets no duty to build",
-   "body": "\"Nothing in this Agreement shall obligate Owner to construct the Improvements\", it says. Building is a condition of the tax break.",
+   "headline": "The tax break sets no duty to build",
+   "body": "\"Nothing in this Agreement shall obligate Owner to construct the Improvements\", it says. SpaceX must build or fund roads and utilities.",
    "claims": [
-    "c23"
+    "c23",
+    "c29"
    ],
    "labels": [],
    "file": "slide-04.html",
-   "cite": "c23"
+   "cite": "c23 c29"
   },
   "S5": {
    "n": 5,
    "counter": "05 / 09",
    "kicker": "What SpaceX gets",
-   "headline": "10 years abated, 15 years paid back",
-   "body": "City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. City grants equal to the tax it pays run through 2051.",
+   "headline": "10 years abated, grants through 2051",
+   "body": "City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. Yearly city grants tied to the tax it pays run from 2027 through 2051.",
    "claims": [
     "c4",
     "c70",
     "c15"
    ],
    "labels": [
-    "2027 to 2036",
-    "2037 to 2051"
+    "To 2036",
+    "To 2051"
    ],
    "file": "slide-05.html",
    "cite": "c4 c70 c15"
@@ -84,7 +86,7 @@
   "S6": {
    "n": 6,
    "counter": "06 / 09",
-   "kicker": "What the city gets",
+   "kicker": "The payment schedule",
    "headline": "26 payments, $556,397,054 in all",
    "body": "They start at $15,000,000 and end at $29,603,798 in 2051. Each piling stands as tall as its payment.",
    "claims": [
@@ -135,7 +137,7 @@
    "counter": "09 / 09",
    "kicker": "Next on the page",
    "headline": "$25,000,000 is due May 31st, 2027",
-   "body": "Notice of termination before June 1st, 2027 releases SpaceX from it. What would you want required if this were your city?",
+   "body": "Notice of termination before June 1st, 2027 releases SpaceX from it. The deal is in the city's December 9th packet. What would you ask?",
    "claims": [
     "c8",
     "c21"
@@ -148,9 +150,6 @@
  "concerns": [
   "Caption carried verbatim from caption_verdict.json caption_final. First comment carried from caption_a.json unchanged, all 14 ids (c1, c2, c30, c66, c67, c16, c17, c18, c23, c4, c70, c14, c13, c20) are still used by the caption, c2 was already present, and no colon appears outside a URL.",
   "Slide strings carried word for word from slide_strings.json. The dek is stored as body and kicker is added as a key, to match the December 25th shape.",
-  "Slide 5 headline '15 years paid back' carries a 15 that no claim states. The claims file explicitly refuses a typed count of the service payments (rejected, 'count of 15 service payments'). It has to come from figures.json, computed in code from c12 and c13, or the numeral gate should fail it. '10 years' traces to c4 ('ten (10)').",
-  "Slide 5 label '2037 to 2051' and 'paid back' frame the grants as starting in 2037. c15 says the Chapter 380 grants run from 2027 to 2051. 2037 to 2051 is the service payment window (c12, c13), which is a payment to the city and not a grant to SpaceX. The label or claim ids may mislead.",
-  "Slides 1 and 2 say '$24 billion presented' but cite only c16, the resolution's 'anticipated' figure. The presentation is c30, which these slides do not cite.",
   "Slide 6 cites c13 for 'end at $29,603,798 in 2051' and c7 for the $15,000,000 start. Both are correct. The 2028 PILOT is also $15,000,000 (c9, c10), so 'start' is unambiguous only if c7 is meant.",
   "Fact rule held. All copy says approved. None says signed, executed or paid."
  ]

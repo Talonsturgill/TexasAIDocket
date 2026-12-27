@@ -44,11 +44,11 @@
         },
         {
           "text": "500 jobs presented. 100 required.",
-          "x": 300,
+          "x": 470,
           "y": 150,
-          "w": 700,
-          "h": 168,
-          "font_px": 85.5,
+          "w": 530,
+          "h": 218,
+          "font_px": 74,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -56,25 +56,49 @@
           "overlap_ok": false,
           "lines": [
             [
-              301,
-              138,
-              699,
-              106
+              728,
+              140,
+              272,
+              91
             ],
             [
-              517,
-              222,
-              483,
-              106
+              679,
+              213,
+              321,
+              91
             ]
           ],
           "anc": []
         },
         {
+          "text": "100 required.",
+          "x": 582,
+          "y": 285,
+          "w": 418,
+          "h": 91,
+          "font_px": 74,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              582,
+              285,
+              418,
+              91
+            ]
+          ],
+          "anc": [
+            1
+          ]
+        },
+        {
           "text": "SpaceX must create the 100 by December 31st, 2030. Employees transferred from its other sites count.",
-          "x": 500,
-          "y": 344,
-          "w": 500,
+          "x": 520,
+          "y": 394,
+          "w": 480,
           "h": 171,
           "font_px": 31,
           "weight": "600",
@@ -85,26 +109,26 @@
           "lines": [
             [
               547,
-              344,
+              394,
               453,
               42
             ],
             [
-              515,
-              386,
-              485,
+              682,
+              436,
+              318,
               42
             ],
             [
-              546,
-              429,
-              454,
+              545,
+              479,
+              455,
               42
             ],
             [
-              904,
-              472,
-              96,
+              738,
+              522,
+              262,
               42
             ]
           ],
@@ -184,9 +208,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 33617,
+      "render_ms": 17611,
       "ok": true,
-      "load_ms": 768,
+      "load_ms": 260,
       "canvases": [
         {
           "x": 0,
@@ -198,8 +222,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 126.6,
-          "variance": 1315.8
+          "mean": 112,
+          "variance": 1400.3
         }
       ],
       "breather": false,

@@ -44,9 +44,9 @@
         },
         {
           "text": "10 years abated, 15 years paid back",
-          "x": 80,
-          "y": 142,
-          "w": 920,
+          "x": 84,
+          "y": 138,
+          "w": 912,
           "h": 195,
           "font_px": 99.5,
           "weight": "700",
@@ -56,14 +56,14 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              129,
+              213,
+              125,
               654,
               122
             ],
             [
-              410,
-              227,
+              502,
+              223,
               407,
               122
             ]
@@ -72,8 +72,8 @@
         },
         {
           "text": "15 years",
-          "x": 80,
-          "y": 227,
+          "x": 172,
+          "y": 223,
           "w": 330,
           "h": 122,
           "font_px": 99.5,
@@ -84,8 +84,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              227,
+              172,
+              223,
               330,
               122
             ]
@@ -96,9 +96,9 @@
         },
         {
           "text": "City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. City grants equal to the tax it pays run through 2051.",
-          "x": 82,
-          "y": 363,
-          "w": 880,
+          "x": 120,
+          "y": 407,
+          "w": 840,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -108,21 +108,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              363,
+              141,
+              407,
               798,
               42
             ],
             [
-              82,
-              406,
-              855,
+              157,
+              450,
+              766,
               42
             ],
             [
-              82,
-              449,
-              510,
+              241,
+              493,
+              599,
               42
             ]
           ],
@@ -130,8 +130,8 @@
         },
         {
           "text": "2027 to 2036",
-          "x": 174,
-          "y": 716,
+          "x": 132,
+          "y": 591,
           "w": 216,
           "h": 43,
           "font_px": 24,
@@ -142,8 +142,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              190,
-              721,
+              148,
+              596,
               184,
               31
             ]
@@ -152,8 +152,8 @@
         },
         {
           "text": "2037 to 2051",
-          "x": 84,
-          "y": 877,
+          "x": 72,
+          "y": 737,
           "w": 216,
           "h": 43,
           "font_px": 24,
@@ -164,8 +164,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              100,
-              882,
+              88,
+              742,
               184,
               31
             ]
@@ -246,9 +246,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 38164,
+      "render_ms": 56840,
       "ok": true,
-      "load_ms": 863,
+      "load_ms": 956,
       "canvases": [
         {
           "x": 0,
@@ -260,8 +260,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 105.4,
-          "variance": 1232.8
+          "mean": 116.3,
+          "variance": 1450.6
         }
       ],
       "breather": false,

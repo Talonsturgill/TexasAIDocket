@@ -1,0 +1,68 @@
+{
+ "inputs": {
+  "slides/slide-01.html": "aa35bbc3cc1d98321742c546ac3bbdbc8091be7277e312e0dd4428c502fb1477",
+  "render/slide-01.png": "666248c67690341cbe11186f8f35323b98ab3f54575680f1239d188fc01fd7ab",
+  "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+  "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+  "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+  "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+  "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+  "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+  "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+  "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+  "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+  "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+  "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+  "slides/slide-06.html": "2bbefc2aeceaa295dc6d47258610d6e86e0c0ebbc1fccee68b257a3967ed9027",
+  "render/slide-06.png": "470786eb2fb2cfbca530dc8e179be49f65d53a281a84611b3af7f94e03fdf8c1",
+  "slides/slide-09.html": "ec5dc0c982a8cc3bc5a3f778b73d0e93188d474fa40ff47f5f0f9eb8d52f8a7b",
+  "render/slide-09.png": "682b6a12a99e23265e03c2a8f90e8ee5921b808c03d60b2ba0164914b7e0e8b9"
+ },
+ "frame_inputs": {
+  "1": {
+   "slides/slide-01.html": "aa35bbc3cc1d98321742c546ac3bbdbc8091be7277e312e0dd4428c502fb1477",
+   "render/slide-01.png": "666248c67690341cbe11186f8f35323b98ab3f54575680f1239d188fc01fd7ab",
+   "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+   "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+   "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+   "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+   "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+   "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+   "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+   "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+   "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+   "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+  },
+  "6": {
+   "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+   "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+   "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+   "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+   "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+   "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+   "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+   "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+   "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+   "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+   "slides/slide-06.html": "2bbefc2aeceaa295dc6d47258610d6e86e0c0ebbc1fccee68b257a3967ed9027",
+   "render/slide-06.png": "470786eb2fb2cfbca530dc8e179be49f65d53a281a84611b3af7f94e03fdf8c1"
+  },
+  "9": {
+   "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+   "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+   "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+   "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+   "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+   "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+   "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+   "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+   "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+   "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+   "slides/slide-09.html": "ec5dc0c982a8cc3bc5a3f778b73d0e93188d474fa40ff47f5f0f9eb8d52f8a7b",
+   "render/slide-09.png": "682b6a12a99e23265e03c2a8f90e8ee5921b808c03d60b2ba0164914b7e0e8b9"
+  }
+ }
+}

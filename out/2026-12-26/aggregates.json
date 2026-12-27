@@ -46,20 +46,6 @@
    "quote": "ten (10) consecutive years"
   },
   {
-   "phrase": "15 years",
-   "slide": "slide-05.html",
-   "kind": "count",
-   "value": 15,
-   "unit": "years",
-   "from_date": "2036-12-31",
-   "to_date": "2051-12-31",
-   "claim_ids": [
-    "c4",
-    "c15"
-   ],
-   "computed_by": "out/2026-12-26/compute.py grant_only_years, the last grant year 2051 in c15 minus the last abated year 2036 in c4"
-  },
-  {
    "phrase": "500 permanent jobs",
    "slide": "caption.txt",
    "kind": "count",

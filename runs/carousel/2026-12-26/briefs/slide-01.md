@@ -27,9 +27,9 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `Starbase, Cameron County`
 - counter: `01 / 09`
 - headline (verbatim): `SpaceX presented $24 billion. What is required?`
-- dek (verbatim): `Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.`
+- dek (verbatim): `Starbase's commission approved the tax deal 2 to 0 on December 9th. It covers a gas-fired power plant and a supercomputing facility. The tower is drawn to illustrate.`
 - labels: []
-- claim ids (the `src` furniture): `c1 c16 c30`
+- claim ids (the `src` furniture): `c1 c16 c28 c30`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.

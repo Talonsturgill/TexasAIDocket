@@ -34,3 +34,38 @@ fn glow on the shared cap paint (emissive .12 to .44, period 2.4), two empty mou
   wet sand / a real tailgate.
 - The sand under the type goes mauve under the navy seat; the moulds read lavender (env reflection) more than translucent.
 - Paste splashes read as pebbles; trowel blade lavender.
+
+## Rework r1 (2026-12-26, second artist), per r1-slide-02.json, flow.json, gates.md DECIDED
+Rebuilt, not nudged: dropped TXT.sky, CH.beach, CH.sea and the cobalt steel plate. Now TXT.studio(R, CH.studioOpts() + w16, d fitted,
+radius .5, floor 0x3c63cf so everything past the bench is cobalt) with a worn oiled fir plank site bench at 0.86 m (four canvas plank
+materials: grain, latewood bands, knots, cathedral arcs, scuffs, water rings, old concrete crust; bump; txSurface wood; 1 cm plank gaps;
+rounded 7 mm arrises). Camera FOV 30, tilt 35 down, fitted so the block spans .84 of width centred on y 575; bench back edge raycast to
+y 255, planks bleed both sides and the foot. Pitch opened 0.205 -> 0.27 m so the 24 units separate at 432 px. New moulds: thin wall,
+rolled lip, foot ring, two seams, no ribs (no more paint pails). Key az -50 el 38, shadow box 3.2. Labels: both `lab plain`, Required
+with color #FFCC00 inline (no inline background). Type unchanged bottom left; trowel lower right beside the headline, clear of text.
+Checks kept: FIG keys, whole rows, filled in front row, drawn counts == FIG, block >= 1/3 height, block clear of type, back row below
+the bench edge. Motion: cap glow fn + three mould swings (sea swash removed); probe ok, changed_share 0.0174.
+Renders: 1 rebuild (grain too streaky, crust read as white puddles, pink top band from orange cove under the seat, trowel on "requires");
+2 grain/crust toned down, cobalt floor, trowel moved (kicker contrast warns gone); 3 trowel contact rectangle removed, bearers hidden,
+gaps widened; 4 moulds cooler, splashes larger. qa pass (0 fail, 1 warn ROOM IN FRAME verdict), value_register ok (vivid .437, grey .057).
+Still weak: the moulds read opaque lilac white more than translucent; the bench grain under the type softens to streaks; concrete
+cylinders' mottle is a little blotchy (kit test_cylinder).
+
+## Rebuild r3 (2026-12-26, third artist), per critiques/rebuild.md and r2-slide-02.json
+r2 kept at out/2026-12-26/work/slide-02.r2.html (and slides_r2/). New staging: THE CURING FLOOR. No bench, no far edge:
+24 units stand on the painted floor of the deck's studio (TXT.studio, w/d fitted so the top ray lands on floor, throws if the
+wall would enter), long lens FOV 20, tilt 62 down, block 8 wide x 3 deep (PX .31, PZ .45) fitted to FIT_W .82, centre y 562,
+inside the primary box x 60..1020 y 300..830 (throws otherwise). Own unitRect (projected rims, not Box3 corners) + a check that
+every neighbour gap is >= 36 px across and 30 px down (thumb cell of the layout gate is ~18 px). Floor: own plane, canvas
+power troweled paint (fine mottle only, swirl sweeps, hairline cracks, ring stains, grit), FLOOR 0x38397a, chosen near the
+deck's navy seat so the layout gate's ground median (outside the rect is all washed) matches the floor inside (dLab ~8).
+Moulds: transmission .78, emissive 0x1ec8ff .42 (pale cyan, lit from within), inner glow disc, plus a 30 px screen glow in
+develop kept inside each outline. Concrete albedo pushed to 0xf2f0b0 so it renders cream, not pink. Key az -14 el 66:
+short casts fall back into the row gap. TXT.contact after the floor, opacity .3 (0.5 bridged the rows: pieces fell to 4).
+Motion: cap glow fn, mould inner light fn (opacity + emissive), three mould swings. Probe ok, changed_share 0.0569.
+Measured silhouette [60,300,960,530]: 26 pieces, largest share .043, coverage .37 (r2 was 1 piece, .95).
+Renders 1..7 (one over the cap: 6 had the glow fix, 7 reverted contact .5 -> .3 which was the real bridge). Saw cut joints
+tried in render 4: read as tile grid and bridged pieces, removed.
+Gates: qa pass (0 fail, 2 warns: top-loaded 73% bottom density, ROOM IN FRAME verdict); value_register ok (vivid .894, grey .001).
+Still weak: the floor is one saturated violet field that a stranger could still call a card or backdrop; hairline cracks read
+as scribbles; moulds read as pale cyan cups more than translucent plastic; contact under units faint (slight float).

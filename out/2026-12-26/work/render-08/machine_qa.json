@@ -2,17 +2,24 @@
   "slides": [
     {
       "file": "slide-07.html",
+      "fails": [
+        "png missing"
+      ],
+      "warns": []
+    },
+    {
+      "file": "slide-08.html",
       "fails": [],
       "warns": [
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 4.5 on 'c20 c22' (box mean 5.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "busy art under text (bg edge density 0.05) beneath 'c20 c22' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
       "bands": [
-        0.3172,
-        0.7038,
-        0.9945
+        0.3782,
+        0.8761,
+        0.9798
       ],
-      "band_ratio": 1.4486
+      "band_ratio": 1.2971
     }
   ],
   "fails": 0,

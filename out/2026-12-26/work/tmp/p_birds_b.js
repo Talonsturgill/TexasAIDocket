@@ -1,0 +1,21 @@
+  const atScreen = (sx, sy, dist) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize().multiplyScalar(dist).add(R.camera.position); return [v.x, v.y, v.z]; };
+  [[70, 250, 44], [148, 300, 50], [228, 335, 56], [300, 385, 62], [96, 418, 68]].forEach(([sx, sy, d], i) => {
+    const b = new THREE.Group(); b.name = 'pelican-' + i;
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.62, 6, 14), feather); body.rotation.x = Math.PI / 2; b.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), featherL); head.position.set(0, 0.06, 0.6); b.add(head);
+    const bill = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.5, 10), billM); bill.rotation.x = Math.PI / 2 + 0.25; bill.position.set(0, 0.0, 0.88); b.add(bill);
+    const tail = TXT.roundedBox(0.26, 0.04, 0.22, 0.015, feather); tail.position.set(0, 0, -0.5); b.add(tail);
+    const wings = [];
+    [1, -1].forEach((s) => { const sh = new THREE.Group(); sh.position.set(s * 0.12, 0.04, 0.05);
+      const inner = TXT.roundedBox(0.95, 0.05, 0.42, 0.02, feather); inner.position.x = s * 0.47; sh.add(inner);
+      const wrist = new THREE.Group(); wrist.position.x = s * 0.93; sh.add(wrist);
+      const outer = TXT.roundedBox(0.9, 0.04, 0.32, 0.016, feather); outer.position.set(s * 0.43, 0, -0.06); wrist.add(outer);
+      wrist.rotation.z = -s * 0.28; wrist.rotation.y = s * 0.22; b.add(sh); wings.push([sh, s]); });
+    const at = atScreen(sx, sy, d); b.position.set(...at); b.scale.setScalar(0.56); b.rotation.y = FACE - Math.PI / 2 - 0.3 + 0.08 * Math.sin(i * 2.3); b.rotation.z = -0.06;
+    R.scene.add(b); birds.push(b);
+    const flap = (t) => { wings.forEach(([sh, s]) => { sh.rotation.z = s * (0.12 + 0.32 * Math.sin(2 * Math.PI * (t / 1.3 + i * 0.21))); }); };
+    flap(0);
+    TXT.act(R, wings[0][0], 'fn', { name: 'pelican-wing-' + i, fn: (t) => flap(t) });
+    const heading = new THREE.Vector3(0, 0, 1).applyEuler(b.rotation);
+    TXT.act(R, b, 'fn', { name: 'pelican-glide-' + i, fn: (t, o, rest) => { o.position.copy(rest.position).addScaledVector(heading, 0.9 * t); } });
+  });

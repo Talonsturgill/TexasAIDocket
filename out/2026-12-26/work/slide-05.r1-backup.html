@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-26, frame 5 of 9, WHAT SPACEX GETS (c4 c70 c15). LOOK V2 wonder.
+     THE TILE CALENDAR. A new floor of 25 hand made Saltillo tiles set in sanded grout, one per year from 2027 to 2051
+     in rows of five read from the far row: the first FIG.abate_years glazed deep cobalt, the next FIG.grant_only_years
+     turquoise, one run of years in two glazes on one floor. Late sun comes through a window off the top of the frame and
+     lays a patch of light over the tiles; the far floor stays in the wall's navy shade and the type sits there.
+     A notched trowel rests on a strip of combed fresh mortar along the field's right edge. Parallel camera, raked
+     three quarter, so every tile shows a lit glaze, a terracotta edge and a cast into its joint. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:142px; width:920px; text-align:left">10 years abated, <span style="white-space:nowrap">15 years</span> paid back</h1>
+<p class="dek" id="dek" data-follow="26" style="left:82px; width:880px; text-align:left">City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. City grants equal to the tax it pays run through 2051.</p>
+<div class="lab plain" id="lab-abate" style="font-size:24px; padding:7px 16px">2027 to 2036</div>
+<div class="lab plain" id="lab-grant" style="font-size:24px; padding:7px 16px">2037 to 2051</div>
+<script>window.FIG = {"deal_years": 25, "abate_years": 10, "grant_only_years": 15};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-26-pourline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const COLS = 5;                 /* a row of the calendar is five years */
+const T = 0.30, J = 0.024;      /* a 30 cm Saltillo tile, a wide sanded joint */
+const PITCH = T + J;
+const TILE_H = 0.021, GROUT_Y = 0.009;   /* the tile stands 12 mm proud of its grout */
+const SUN = { az: 200, el: 24 };          /* late sun through a window beyond the far floor */
+const CAM = { az: 24, el: 41, D: 9 };
+const SPAN = 3.25;                         /* metres across the frame */
+const AT = [604, 905];                     /* where the field centre lands on the page */
+const rad = (d) => d * Math.PI / 180;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG).sort().join(',');
+  if (keys !== 'abate_years,deal_years,grant_only_years') throw new Error('FIG must carry exactly deal_years, abate_years, grant_only_years: ' + keys);
+  const YEARS = FIG.deal_years, ABATE = FIG.abate_years, GRANT = FIG.grant_only_years;
+  if (![YEARS, ABATE, GRANT].every(Number.isInteger) || ABATE < 1 || GRANT < 1) throw new Error('bad year counts');
+  if (ABATE + GRANT !== YEARS) throw new Error('abated years plus grant years differ from the deal: ' + ABATE + ' + ' + GRANT + ' vs ' + YEARS);
+  const ROWS = Math.ceil(YEARS / COLS);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What SpaceX gets", counter: "05 / 09", src: "c4 c70 c15", fit: { min: 80, max: 100, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.1, far: 6000, fog: 0 });
+  TXT.sky(R, W);
+  const room = TXT.interior(R, { w: 18, d: 18, h: 3.4, floor: 'concrete', window: null, ceiling: false, wall: 0xe2b48a });
+  const rng = CH.rng(20261205);
+
+  /* ---- THE FLOOR: a warm screeded mortar bed, part of the room ---- */
+  const screed = (bump) => CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(bump ? 61 : 62); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let n = 0; n < 30; n++) { const x = r() * w, y = r() * h, q = 120 + r() * 260, gr = g.createRadialGradient(x, y, 0, x, y, q); gr.addColorStop(0, bump ? 'rgba(0,0,0,0)' : (r() < .5 ? 'rgba(255,236,206,.16)' : 'rgba(196,120,70,.10)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - q, y - q, 2 * q, 2 * q); }
+    for (let n = 0; n < 260; n++) { const x = r() * w, y = r() * h, R0 = 60 + r() * 220, a0 = r() * 6.3; g.strokeStyle = bump ? 'rgba(255,255,255,' + (.05 + r() * .08) + ')' : 'rgba(255,240,215,' + (.03 + r() * .05) + ')'; g.lineWidth = 2 + r() * 6; g.beginPath(); g.arc(x, y, R0, a0, a0 + 0.5 + r() * 0.9); g.stroke(); }
+    for (let n = 0; n < 120000; n++) { const k = r(); g.fillStyle = bump ? (k < .5 ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.22)') : (k < .5 ? 'rgba(150,90,52,.12)' : 'rgba(255,246,230,.14)'); g.fillRect(r() * w, r() * h, 1.3, 1.3); }
+    for (let n = 0; n < 140; n++) { g.fillStyle = bump ? 'rgba(0,0,0,.6)' : 'rgba(120,70,40,.35)'; g.beginPath(); g.arc(r() * w, r() * h, 0.8 + r() * 1.4, 0, 7); g.fill(); }
+  }, [8, 8]);
+  const bedMat = new THREE.MeshStandardMaterial({ name: 'lime-screed-bed', color: 0xf0b07a, map: screed(false), bumpMap: screed(true), bumpScale: 1.2, roughness: 0.9 });
+  bedMat.bumpMap.colorSpace = THREE.NoColorSpace; bedMat.userData.txSurface = false;   /* its own screed texture; the pass's cell mottle printed facets across the shade */
+  const bedGeo = new THREE.PlaneGeometry(16, 16, 1, 1); bedGeo.rotateX(-Math.PI / 2); 
+  const bed = new THREE.Mesh(bedGeo, bedMat); bed.position.y = 0.004; bed.receiveShadow = true; bed.name = 'mortar-bed'; room.add(bed);
+
+  /* ---- THE GROUT BED under the field ---- */
+  const FW = COLS * PITCH + J, FD = ROWS * PITCH + J;
+  const groutTex = (bump) => CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    const r = CH.rng(bump ? 41 : 42); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let n = 0; n < 90000; n++) { const s = 0.6 + r() * 2.2, k = r(); g.fillStyle = bump ? (k < .5 ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.35)') : (k < .4 ? 'rgba(150,96,60,.22)' : k < .8 ? 'rgba(255,240,214,.25)' : 'rgba(110,70,44,.3)'); g.fillRect(r() * w, r() * h, s, s); }
+  }, [FW / 0.4, FD / 0.4]);
+  const groutMat = new THREE.MeshStandardMaterial({ name: 'sanded-grout', color: 0xe0b383, map: groutTex(false), bumpMap: groutTex(true), bumpScale: 1.5, roughness: 0.95 });
+  groutMat.bumpMap.colorSpace = THREE.NoColorSpace;
+  /* a pad with a ragged, trowelled edge that feathers into the screed, never a tray */
+  const GM = 0.07, gg = new THREE.PlaneGeometry(FW + 2 * GM, FD + 2 * GM, 160, 160); gg.rotateX(-Math.PI / 2);
+  { const P = gg.attributes.position, nzg = CH.rng(8), ph = [0, 1, 2, 3].map(() => nzg() * 6);
+    for (let k = 0; k < P.count; k++) { const x = P.getX(k), z = P.getZ(k);
+      const dx = (FW / 2 + GM) - Math.abs(x), dz = (FD / 2 + GM) - Math.abs(z);
+      const rag = 0.007 * (Math.sin(z * 17 + ph[0]) * 0.6 + Math.sin(z * 53 + ph[1]) * 0.25 + Math.sin(z * 131 + ph[2]) * 0.15);
+      const ragz = 0.007 * (Math.sin(x * 19 + ph[2]) * 0.6 + Math.sin(x * 47 + ph[3]) * 0.25 + Math.sin(x * 127 + ph[0]) * 0.15);
+      const e = Math.min(dx - 0.03 - rag, dz - 0.03 - ragz), t = Math.max(0, Math.min(1, e / 0.035));
+      P.setY(k, 0.002 + GROUT_Y * t * t * (3 - 2 * t)); } }
+  gg.computeVertexNormals(); const guv = gg.attributes.uv;
+  const grout = new THREE.Mesh(gg, groutMat); grout.receiveShadow = true; grout.userData.txBevel = false; grout.name = 'grout-bed'; room.add(grout);
+
+  /* ---- THE CRACKLE: one shared glaze bump, each tile reads its own corner of it ---- */
+  const crackle = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => {
+    const r = CH.rng(77); g.fillStyle = '#8a8a8a'; g.fillRect(0, 0, w, h);
+    for (let n = 0; n < 1400; n++) { let x = r() * w, y = r() * h, a = r() * 6.3; g.strokeStyle = 'rgba(40,40,40,' + (0.25 + r() * 0.4) + ')'; g.lineWidth = 0.8 + r() * 1.2; g.beginPath(); g.moveTo(x, y);
+      const segs = 3 + Math.floor(r() * 6); for (let s = 0; s < segs; s++) { a += (r() - 0.5) * 1.3; const l = 12 + r() * 40; x += Math.cos(a) * l; y += Math.sin(a) * l; g.lineTo(x, y); } g.stroke(); }
+    for (let n = 0; n < 900; n++) { g.fillStyle = 'rgba(20,20,20,.7)'; g.beginPath(); g.arc(r() * w, r() * h, 0.8 + r() * 1.6, 0, 7); g.fill(); }
+    for (let n = 0; n < 60; n++) { const x = r() * w, y = r() * h, q = 40 + r() * 160, gr = g.createRadialGradient(x, y, 0, x, y, q); gr.addColorStop(0, r() < .5 ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.12)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - q, y - q, 2 * q, 2 * q); }
+  });
+  crackle.colorSpace = THREE.NoColorSpace;
+  const glazeMat = new THREE.MeshPhysicalMaterial({ name: 'ceramic-glaze', color: 0xffffff, vertexColors: true, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.035, bumpMap: crackle, bumpScale: 0.2, envMapIntensity: 1.15 });
+  glazeMat.userData.txSurface = false;
+  const clayMat = new THREE.MeshStandardMaterial({ name: 'terracotta-clay', color: 0xffffff, vertexColors: true, roughness: 0.88 });
+
+  const COBALT = new THREE.Color(0x1d3bb0), TURQ = new THREE.Color(0x14b8b4), BREAK = new THREE.Color(0xb8642e), CLAY = new THREE.Color(0xd8743c);
+  const glazeOf = (i) => (i < ABATE ? 'cobalt' : 'turquoise');
+
+  function makeTile(i) {
+    const g = new THREE.Group(); g.name = 'tile-year-' + (i + 1);
+    const warp = [0, 1, 2, 3].map(() => (rng() - 0.5) * 0.0026);    /* a hand made tile never sits flat at its corners */
+    /* the clay body, its own warm shade */
+    const body = TXT.roundedBox(T - 0.002, TILE_H - 0.004, T - 0.002, 0.004, clayMat, { segments: 3 });
+    const tint = CLAY.clone().offsetHSL((rng() - 0.5) * 0.03, (rng() - 0.5) * 0.1, (rng() - 0.5) * 0.08), cc = [];
+    for (let k = 0; k < body.geometry.attributes.position.count; k++) cc.push(tint.r, tint.g, tint.b);
+    body.geometry.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3));
+    body.position.y = (TILE_H - 0.004) / 2; body.castShadow = body.receiveShadow = true; g.add(body);
+    /* the glaze: a pillow that rolls over the edges and breaks thin to brown there */
+    const N = 44, gw = T - 0.004, geo = new THREE.PlaneGeometry(gw, gw, N, N); geo.rotateX(-Math.PI / 2);
+    const P = geo.attributes.position, UV = geo.attributes.uv, C = [];
+    const base = (glazeOf(i) === 'cobalt' ? COBALT : TURQ).clone().offsetHSL((rng() - 0.5) * 0.03, (rng() - 0.5) * 0.1, (rng() - 0.5) * 0.09);
+    const deep = base.clone().multiplyScalar(0.62), c = new THREE.Color(), ou = rng(), ov = rng(), nz = CH.rng(900 + i);
+    const bumps = [0, 1, 2].map(() => [(rng() - 0.5) * 1.2, (rng() - 0.5) * 1.2, 0.3 + rng() * 0.4, (rng() - 0.5) * 0.0009]);
+    for (let k = 0; k < P.count; k++) {
+      const x = P.getX(k), z = P.getZ(k), u = x / (gw / 2), v = z / (gw / 2);
+      const e = 1 - Math.pow(Math.pow(Math.abs(u), 7) + Math.pow(Math.abs(v), 7), 1 / 7);    /* 0 at the edge, 1 at the centre */
+      const roll = Math.max(0, Math.min(1, e / 0.2)), dome = 0.0034 * Math.pow(Math.sin(Math.PI / 2 * roll), 0.8) + 0.0012 * e;
+      const bil = ((1 - u) * (1 - v) * warp[0] + (1 + u) * (1 - v) * warp[1] + (1 + u) * (1 + v) * warp[2] + (1 - u) * (1 + v) * warp[3]) / 4;
+      let y = TILE_H - 0.0035 + dome + bil * roll; bumps.forEach((b) => { y += b[3] * Math.exp(-((u - b[0]) ** 2 + (v - b[1]) ** 2) / (b[2] * b[2])) * roll; });
+      P.setY(k, y);
+      /* thin at the rolled edge (the clay shows through), pooled deep where it settles */
+      const thin = 1 - Math.min(1, e / 0.1), pool = Math.max(0, Math.sin(Math.PI * Math.min(1, e / 0.42))) * 0.35 + (Math.sin(u * 5.1 + ou * 9) * Math.sin(v * 4.3 + ov * 7)) * 0.08;
+      c.copy(base).lerp(deep, Math.max(0, pool)).lerp(BREAK, thin * 0.85); C.push(c.r, c.g, c.b);
+      UV.setXY(k, (UV.getX(k) * 0.24 + ou * 0.76), (UV.getY(k) * 0.24 + ov * 0.76));
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); geo.computeVertexNormals();
+    const glaze = new THREE.Mesh(geo, glazeMat); glaze.castShadow = glaze.receiveShadow = true; glaze.userData.txBevel = false; g.add(glaze);
+    g.userData.glaze = glazeOf(i);
+    return g;
+  }
+
+  const tiles = [];
+  for (let i = 0; i < YEARS; i++) {
+    const r = Math.floor(i / COLS), c0 = i % COLS, t = makeTile(i);
+    t.position.set((c0 - (COLS - 1) / 2) * PITCH + (rng() - 0.5) * 0.006, GROUT_Y - 0.004, (r - (ROWS - 1) / 2) * PITCH + (rng() - 0.5) * 0.006);
+    t.rotation.y = (rng() - 0.5) * 0.03; t.userData.year = i; room.add(t); tiles.push(t);
+  }
+  const counted = { cobalt: tiles.filter((t) => t.userData.glaze === 'cobalt').length, turquoise: tiles.filter((t) => t.userData.glaze === 'turquoise').length };
+  if (counted.cobalt !== ABATE || counted.turquoise !== GRANT || tiles.length !== YEARS) throw new Error('tiles drawn disagree with FIG: ' + JSON.stringify(counted));
+
+  /* ---- THE FRESH MORTAR, combed with the trowel's notches, along the field's right edge ---- */
+  const MW = 0.3, MX = FW / 2 + 0.05 + MW / 2;
+  const mg = new THREE.PlaneGeometry(MW, FD + 0.1, 200, 160); mg.rotateX(-Math.PI / 2);
+  { const P = mg.attributes.position, n = CH.rng(5);
+    for (let k = 0; k < P.count; k++) { const x = P.getX(k), z = P.getZ(k), ph = ((x + 0.3 + 0.022 * Math.sin(z * 5.2) + 0.008 * Math.sin(z * 13 + 1)) / 0.012) % 1, tri = 1 - Math.abs(ph * 2 - 1);
+      const ex = Math.min(1, (MW / 2 - Math.abs(x) - 0.03 * (n() * 0 + Math.sin(z * 23) * .5 + .5)) / 0.03), ez = Math.min(1, ((FD + 0.1) / 2 - Math.abs(z)) / 0.03);
+      const swirl = Math.sin(z * 9 + x * 3) * 0.0012; P.setY(k, 0.004 + Math.max(0, Math.min(ex, ez)) * (0.004 + 0.0055 * tri + swirl)); } }
+  mg.computeVertexNormals();
+  const mortarMat = new THREE.MeshPhysicalMaterial({ name: 'wet-mortar-thinset', color: 0xc48a58, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.5 });
+  const mortar = new THREE.Mesh(mg, mortarMat); mortar.position.set(MX, 0, 0.02); mortar.receiveShadow = mortar.castShadow = true; mortar.userData.txBevel = false; room.add(mortar);
+
+  /* ---- THE TROWEL: a notched steel blade, an aluminium mount, a wooden handle ---- */
+  const trowel = new THREE.Group(); trowel.name = 'notched-trowel';
+  { const L = 0.28, B = 0.115, nt = 0.006, S = new THREE.Shape(); S.moveTo(-L / 2, -B / 2);
+    for (let x = -L / 2; x < L / 2 - 1e-6; x += nt * 2) { S.lineTo(x, -B / 2); S.lineTo(x + nt, -B / 2 + nt); S.lineTo(x + nt * 2, -B / 2); }
+    S.lineTo(L / 2, B / 2);
+    for (let x = L / 2; x > -L / 2 + 1e-6; x -= nt * 2) { S.lineTo(x, B / 2); S.lineTo(x - nt, B / 2 - nt); S.lineTo(x - nt * 2, B / 2); }
+    S.closePath();
+    { const pts = S.getPoints(), clean = pts.filter((q, k) => k === 0 || q.distanceTo(pts[k - 1]) > 1e-6); if (clean.length > 1 && clean[0].distanceTo(clean[clean.length - 1]) < 1e-6) clean.pop(); S.curves = []; S.setFromPoints(clean); S.closePath(); }
+    const bg = new THREE.ExtrudeGeometry(S, { depth: 0.0022, bevelEnabled: true, bevelThickness: 0.0004, bevelSize: 0.0004, bevelSegments: 1 }); bg.rotateX(-Math.PI / 2);
+    const steel = new THREE.MeshStandardMaterial({ name: 'brushed-steel-blade', color: 0x74859f, metalness: 0.9, roughness: 0.46 });
+    const blade = new THREE.Mesh(bg, steel); blade.castShadow = blade.receiveShadow = true; trowel.add(blade);
+    const alu = new THREE.MeshStandardMaterial({ name: 'cast-aluminium-mount', color: 0xb8bcc4, metalness: 0.85, roughness: 0.42 });
+    const rib = TXT.roundedBox(0.2, 0.006, 0.012, 0.002, alu); rib.position.y = 0.005; trowel.add(rib);
+    [-0.07, 0.07].forEach((x) => { const post = TXT.roundedBox(0.014, 0.034, 0.012, 0.003, alu); post.position.set(x, 0.02, 0); trowel.add(post); });
+    const wood = new THREE.MeshStandardMaterial({ name: 'oiled-wood-handle', color: 0xb5652e, roughness: 0.5 });
+    const hp = [[0, -0.068], [0.011, -0.066], [0.016, -0.05], [0.0175, 0], [0.016, 0.05], [0.012, 0.066], [0, 0.069]].map((p) => new THREE.Vector2(p[0], p[1]));
+    const handle = new THREE.Mesh(new THREE.LatheGeometry(hp, 40), wood); handle.rotation.z = Math.PI / 2; handle.position.y = 0.05; handle.castShadow = true; trowel.add(handle);
+  }
+  trowel.position.set(MX + 0.02, 0.0125, FD * 0.18); trowel.rotation.set(0, Math.PI / 2 - 0.32, 0.02); room.add(trowel);
+  trowel.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- THE WINDOW WALL beyond the far floor: it puts the far floor in shade and the field in the sun ---- */
+  const sh = [Math.sin(rad(SUN.az)), Math.cos(rad(SUN.az))], LC = 5.8;
+  const wallMat = new THREE.MeshStandardMaterial({ name: 'lime-plaster-wall', color: 0xe8b88a, roughness: 0.92 });
+  const wall = new THREE.Group(); wall.name = 'window-wall';
+  const WALL_W = 14, WALL_H = 4.4, SILL = 2.0, HEAD = 3.25, WIN = 2.7, TH = 0.3;
+  [[-(WALL_W + WIN) / 4 - 0, (WALL_W - WIN) / 2, 0, WALL_H], [(WALL_W + WIN) / 4, (WALL_W - WIN) / 2, 0, WALL_H], [0, WIN, 0, SILL], [0, WIN, HEAD, WALL_H - HEAD]].forEach((p) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(p[1], p[3], TH), wallMat); b.position.set(p[0], p[2] + p[3] / 2, 0); b.castShadow = true; wall.add(b); });
+  wall.position.set(sh[0] * LC, 0, sh[1] * LC); wall.rotation.y = Math.atan2(sh[0], sh[1]); room.add(wall);
+
+  /* ---- THE LIGHT ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 6.5, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 30, shadowFar: 70 }), { light: SUN }));
+  CH.unacne(R, 0.004);
+  /* one cast only: the sun's. A second light casting the wall would print faint polygons across the shaded floor */
+  { const ds = []; R.scene.traverse((l) => { if (l.isLight && l.castShadow) ds.push(l); }); ds.sort((a, b) => b.intensity - a.intensity); ds.slice(1).forEach((l) => { l.castShadow = false; });
+    console.log('casting lights', ds.map((l) => l.type + ':' + l.intensity.toFixed(2)).join(' ')); }
+
+  /* ---- THE PARALLEL CAMERA, settled so the field centre lands at AT ---- */
+  const cam = CH.ortho(THREE, R, SPAN); cam.near = 0.5; cam.far = 40;
+  const caz = rad(CAM.az), cel = rad(CAM.el);
+  const aimAt = (look) => { cam.position.set(look[0] + CAM.D * Math.sin(caz) * Math.cos(cel), look[1] + CAM.D * Math.sin(cel), look[2] + CAM.D * Math.cos(caz) * Math.cos(cel)); cam.lookAt(look[0], look[1], look[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); };
+  let look = [0, 0, 0]; aimAt(look);
+  for (let it = 0; it < 4; it++) {
+    const q = CH.project(THREE, R, [0, 0.02, 0]), k = SPAN / CH.W, ex = (q[0] - AT[0]) * k, ey = (q[1] - AT[1]) * k;
+    const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+    look = [look[0] + right.x * ex - up.x * ey, look[1] + right.y * ex - up.y * ey, look[2] + right.z * ex - up.z * ey]; aimAt(look);
+  }
+  const Pj = (p) => CH.project(THREE, R, p);
+
+  /* ---- THE LABELS: beside the left end of each glaze's rows, on the shaded floor ---- */
+  const rowsOf = (from, to) => { const pts = []; for (let i = from; i < to; i++) { const t = tiles[i]; pts.push(Pj([t.position.x - T / 2, TILE_H, t.position.z])); } return pts; };
+  const place = (id, pts) => { const el = document.getElementById(id), b = el.getBoundingClientRect(), y = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+    const a = pts[0], z = pts[pts.length - 1], xAt = (yy) => a[0] + (z[0] - a[0]) * (yy - a[1]) / ((z[1] - a[1]) || 1), x = Math.min(xAt(y - b.height / 2), xAt(y + b.height / 2));
+    el.style.left = Math.round(Math.max(84, x - 22 - b.width)) + 'px'; el.style.top = Math.round(y - b.height / 2) + 'px'; return el.getBoundingClientRect(); };
+  const la = place('lab-abate', rowsOf(0, ABATE).filter((_, k) => k % COLS === 0)), lg = place('lab-grant', rowsOf(ABATE, YEARS).filter((_, k) => k % COLS === 0));
+  const fieldTop = Math.min(...tiles.map((t) => Pj([t.position.x, TILE_H, t.position.z])[1])) - 40;
+  const dekB = document.getElementById('dek').getBoundingClientRect();
+  console.log('field top', fieldTop.toFixed(0), 'dek bottom', dekB.bottom.toFixed(0), 'labels', JSON.stringify([la.left, la.top, la.right, lg.left, lg.top, lg.right].map(Math.round)));
+
+  /* ---- THE FILM: the years are tamped in turn, a wave through the calendar, and the trowel rocks on its ridges ---- */
+  tiles.forEach((t, i) => TXT.act(R, t, 'fn', { name: 'tile-tamp-' + (i + 1), fn: (time, obj, rest) => {
+    const ph = time * 2.6 - i * 0.34, k = ph > 0 ? Math.exp(-Math.pow((ph % 8.5) - 1.2, 2) / 0.35) : 0;
+    obj.position.y = rest.position.y - 0.0035 * k; obj.rotation.x = rest.rotation.x + 0.05 * k * (i % 2 ? 1 : -1); obj.rotation.z = rest.rotation.z + 0.04 * k;
+  } }));
+  TXT.act(R, trowel, 'swing', { name: 'trowel-rocking', axis: 'x', amp: 0.05, period: 2.2 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.3, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.22, fade: 200 });
+    ['#lab-abate', '#lab-grant'].forEach((s) => CH.seat(cx, { sel: s, a: 0.42, fade: 70 }));
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

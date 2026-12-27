@@ -39,11 +39,11 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 | 02 | CLOSE, a parallel or long lens camera 35 degrees down so every cylinder is one size and the count is fair | the 24 cylinders, cast concrete and seamed plastic moulds with rims and lids off, cast concrete with trowel marks and bug holes, slump splashes on the bench |
 | 03 | MEDIUM, raked view along the board so the hats are large near the lens and the bare hooks run away, or square on if the count reads better | the hook board, painted plywood with grain and scuffs under raking window light, every hook casting, glossy yellow hard hats with ridges, brims and straps, bent steel hooks, painted plywood with grain, screws and scuffs |
 | 04 | CLOSE, looking down 50 to 60 degrees from 1.2 m, shallow focus, low raking sun | the paper agreement, matte stapled sheets under low raking sun with contact shadow, curl, fibre and greeked lines, on wind rippled sand between oiled plywood form walls with snap ties |
-| 05 | AERIAL, plan view, TXBENCH.relief under the chassis key, or a txthree parallel camera if the glaze needs highlights | the tile field, glossy glaze over terracotta clay under a raking key, 25 hand made tiles with pillowed edges, pooled crackle glaze, terracotta rims and sanded grout with real height |
+| 05 | CLOSE, raked three quarter from about 3.4 m at 28 degrees down, the terrace curb, the beach and the surf behind the tile field | the tile field, glossy glaze over terracotta clay under a raking key, 25 hand made tiles with pillowed edges, pooled crackle glaze, terracotta rims and sanded grout with real height |
 | 06 | WIDE, from the beach a little above eye height looking along the line at about 35 degrees off its axis, so all 26 are seen and the near ones are big | the row of 26 pilings, chamfered precast concrete with form lines, golden side light and cast shadow on the water, tide stain, barnacles and foam collars, painted caps, in modelled surf with foam lace and wet sand reflections |
 | 07 | MACRO, 0.6 m from the mailbox, long lens, the statement half the frame, the street a soft coral and green blur | the paper tax statement, matte bond stock with fold creases, fibre and a worn corner, low side light, contact shadow where it rests in a real mailbox mouth with painted steel lip, hinge and brick column |
 | 08 | MEDIUM, worm's eye from the sand track, 0.5 m, looking out through the opening, backlit | the open pipe beach gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats |
-| 09 | WIDE, from the water at 1.5 m, the piling half the frame height and off centre, the low sun behind and to one side | the hanging precast piling, warm board formed concrete with a tide stained foot, rim lit by the low sun, slings, shackles and hook block, water sheeting off it, crane boom lattice cropped by the frame edge, barge deck corner with fenders |
+| 09 | WIDE, from the water at 1.5 m, the piling half the frame height and off centre, the low sun behind and to one side | the hanging precast piling, warm board formed concrete with a tide stained foot, rim lit by the low sun, slings, shackles and hook block, water sheeting off it, crane boom lattice cropped by the frame edge, wind rippled water that breaks the reflection into streaks |
 
 Showstopper frame: 06, the line of 26 yellow capped pilings into the surf with foam, wet sand reflection, deep horizon and contact at every pile
 Tonal arc: golden flats on 01, bright bench and board 02 and 03, warm sand 04, saturated glaze 05, turquoise surf 06, soft street 07, backlit dune 08, last light on water 09
@@ -65,15 +65,16 @@ primary_image:
   - 1080
   - 1350
   bleeds:
+  - top
   - left
   - right
   - bottom
 accent: '#FFCC00'
-claims: [c1, c16, c30]
+claims: [c1, c16, c28, c30]
 type:
   hook: "SpaceX presented $24 billion. What is required?"
-  dek: "Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower\
-    \ is drawn to illustrate them."
+  dek: "Starbase's commission approved the tax deal 2 to 0 on December 9th. It covers a gas-fired power plant and\
+    \ a supercomputing facility. The tower is drawn to illustrate."
 job: Stop the thumb. The whole empty form is what was presented. The concrete in the bottom of it is what is required.
   The reader senses the answer and swipes for the number.
 numerals:
@@ -119,19 +120,16 @@ data_in_art:
 
 ```yaml
 slide: 2
-layout: GRID
+layout: OBJECT_AND_CAPTION
 primary_image:
   subject: '24 concrete test cylinder moulds standing in rows on a painted steel tailgate or a site bench: figures.required_bn
     of them are filled with real set concrete, capped yellow, the rest are clean empty translucent moulds'
   rect:
-  - 0
-  - 0
-  - 1080
-  - 1350
-  bleeds:
-  - left
-  - right
-  - bottom
+  - 60
+  - 300
+  - 960
+  - 530
+  bleeds: []
 accent: '#FFCC00'
 claims: [c16, c30]
 type:
@@ -193,6 +191,7 @@ primary_image:
   - 1080
   - 1350
   bleeds:
+  - top
   - left
   - right
   - bottom
@@ -256,15 +255,16 @@ primary_image:
   - 1080
   - 1350
   bleeds:
+  - top
   - left
   - right
   - bottom
 accent: '#FFCC00'
-claims: [c23]
+claims: [c23, c29]
 type:
-  hook: "The deal sets no duty to build"
-  dek: "\"Nothing in this Agreement shall obligate Owner to construct the Improvements\", it says. Building is a\
-    \ condition of the tax break."
+  hook: "The tax break sets no duty to build"
+  dek: "\"Nothing in this Agreement shall obligate Owner to construct the Improvements\", it says. SpaceX must build\
+    \ or fund roads and utilities."
 job: The one sentence a Texan should find in any deal.
 numerals: []
 composition:
@@ -285,7 +285,7 @@ art:
 verbatim:
 - Nothing in this Agreement shall obligate Owner to construct the Improvements
 acceptance:
-- 'the headline reads "The deal sets no duty to build"'
+- 'the headline reads "The tax break sets no duty to build"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the paper agreement,
   matte stapled sheets under low raking sun with contact shadow, curl, fibre and greeked lines, on wind rippled
   sand between oiled plywood form walls with snap ties'
@@ -306,47 +306,46 @@ depth:
 slide: 5
 layout: DIAGRAM
 primary_image:
-  subject: 25 glazed Saltillo and Talavera style tiles laid in mortar, one per year from 2027 to 2051, the first
-    figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise glaze, terracotta
-    edges showing, a trowel on the fresh mortar at the edge
+  subject: 25 glazed Saltillo and Talavera style tiles laid in mortar on a terrace by the Gulf, one per year from
+    2027 to 2051, the first figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise
+    glaze, terracotta edges showing, a trowel on the fresh mortar at the edge
   rect:
   - 0
   - 0
   - 1080
   - 1350
   bleeds:
+  - top
   - left
   - right
   - bottom
 accent: '#FFCC00'
 claims: [c4, c70, c15]
 type:
-  hook: "10 years abated, 15 years paid back"
-  dek: "City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. City grants\
-    \ equal to the tax it pays run through 2051."
+  hook: "10 years abated, grants through 2051"
+  dek: "City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. Yearly city\
+    \ grants tied to the tax it pays run from 2027 through 2051."
 job: Twenty five years, two methods, one result for the city tax.
 numerals:
 - value: '10'
   value_from: figures.abate_years
-- value: '15'
-  value_from: figures.grant_only_years
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet
     (knowledge/carousel/BESPOKE.md).
-  bands: Top third, sky or quiet ground the type can sit in, with the type a full width band above or below the
-    tile field on plain mortar or plaster. Middle third, 25 glazed Saltillo and Talavera style tiles laid in mortar,
-    one per year from 2027 to 2051, the first figures.abate_years in deep cobalt glaze and the. Bottom third, modelled
-    ground or water with contact shadow, relief and grain to the frame edge.
-  focal: 25 glazed Saltillo and Talavera style tiles laid in mortar
+  bands: Top third, sky or quiet ground the type can sit in, with the type centred high over the surf and the sand,
+    above the tile field. Middle third, 25 glazed Saltillo and Talavera style tiles laid in mortar on a terrace
+    by the Gulf, one per year from 2027 to 2051, the first figures.abate_years in . Bottom third, modelled ground
+    or water with contact shadow, relief and grain to the frame edge.
+  focal: 25 glazed Saltillo and Talavera style tiles laid in mortar on a terrace by the Gulf
 art:
-  technique: txbench
+  technique: txthree
   why_this_technique: A tile per year is a calendar you can count, and a change of glaze is a change of method.
   palette: wonder tone, Gulf shore, yellow only on an amount required
   value_structure: LOOK V2 wonder, shadows lean navy and violet, no near black field, the subject at least half
     the frame.
 verbatim: []
 acceptance:
-- 'the headline reads "10 years abated, 15 years paid back"'
+- 'the headline reads "10 years abated, grants through 2051"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the tile field,
   glossy glaze over terracotta clay under a raking key, 25 hand made tiles with pillowed edges, pooled crackle glaze,
   terracotta rims and sanded grout with real height'
@@ -354,13 +353,13 @@ acceptance:
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
-  camera: plan
-  horizon: 0.0
+  camera: exterior
+  horizon: 0.12
   cues:
   - CAST_SHADOW
   - OCCLUSION
   - RELATIVE_SIZE
-  eye: 2.0
+  eye: 1.6
 data_in_art:
   figure: abate_years
   drives: tile count from FIG.deal_years and the colour change from FIG.abate_years
@@ -380,6 +379,7 @@ primary_image:
   - 1080
   - 1350
   bleeds:
+  - top
   - left
   - right
   - bottom
@@ -443,14 +443,15 @@ slide: 7
 layout: CLOSE_CROP
 primary_image:
   subject: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows
-    of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil
-    tucked behind it, a stucco house and palms soft behind
+    of greeked print, two rows in solid ink and the city row's figures written by hand in soft graphite pencil,
+    a pencil resting at the end of the row, a stucco house and palms soft behind
   rect:
   - 0
   - 0
   - 1080
   - 1350
   bleeds:
+  - top
   - left
   - right
   - bottom
@@ -510,6 +511,7 @@ primary_image:
   - 1080
   - 1350
   bleeds:
+  - top
   - left
   - right
   - bottom
@@ -562,8 +564,8 @@ depth:
 slide: 9
 layout: FULL_BLEED
 primary_image:
-  subject: a yellow capped precast piling hanging from a barge crane's hook over calm turquoise water at last light,
-    its foot a hand above its own reflection, rings of ripples below where it dripped, the empty form tower of slide
+  subject: a yellow capped precast piling hanging from a crane's hook over calm turquoise water at last light, its
+    foot a hand above its own reflection, rings of ripples below where it dripped, the empty form tower of slide
     1 tiny on the far shore
   rect:
   - 0
@@ -571,6 +573,7 @@ primary_image:
   - 1080
   - 1350
   bleeds:
+  - top
   - left
   - right
   - bottom
@@ -578,8 +581,8 @@ accent: '#FFCC00'
 claims: [c8, c21]
 type:
   hook: "$25,000,000 is due May 31st, 2027"
-  dek: "Notice of termination before June 1st, 2027 releases SpaceX from it. What would you want required if this\
-    \ were your city?"
+  dek: "Notice of termination before June 1st, 2027 releases SpaceX from it. The deal is in the city's December\
+    \ 9th packet. What would you ask?"
 job: The next piling is in the air. It is not down yet.
 numerals:
 - value: $25,000,000
@@ -588,10 +591,10 @@ composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet
     (knowledge/carousel/BESPOKE.md).
   bands: Top third, sky or quiet ground the type can sit in, with the type in the open sky or on the calm water
-    opposite the piling. Middle third, a yellow capped precast piling hanging from a barge crane's hook over calm
-    turquoise water at last light, its foot a hand above its own reflection, ri. Bottom third, modelled ground or
-    water with contact shadow, relief and grain to the frame edge.
-  focal: a yellow capped precast piling hanging from a barge crane's hook over calm turquoise water at last light
+    opposite the piling. Middle third, a yellow capped precast piling hanging from a crane's hook over calm turquoise
+    water at last light, its foot a hand above its own reflection, rings of. Bottom third, modelled ground or water
+    with contact shadow, relief and grain to the frame edge.
+  focal: a yellow capped precast piling hanging from a crane's hook over calm turquoise water at last light
 art:
   technique: txthree
   why_this_technique: A payment that is due and not yet made is a pile that is lifted and not yet driven.
@@ -603,7 +606,8 @@ acceptance:
 - 'the headline reads "$25,000,000 is due May 31st, 2027"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the hanging precast
   piling, warm board formed concrete with a tide stained foot, rim lit by the low sun, slings, shackles and hook
-  block, water sheeting off it, crane boom lattice cropped by the frame edge, barge deck corner with fenders'
+  block, water sheeting off it, crane boom lattice cropped by the frame edge, wind rippled water that breaks the
+  reflection into streaks'
 - the hanging piling owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art

@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-26, frame 1 of 9, THE STARBASE DEAL (c1 c16). LOOK V2 wonder.
+     THE TALL EMPTY FORM ON THE FLATS. One square column of rusty rebar cage in open plywood formwork stands alone on the
+     Boca Chica sand flats, its full height (one metre for every billion presented, FIG.presented_bn) rising into cobalt
+     sky. Concrete is set only to FIG.pour_ratio of that height, and its top face is painted pile cap yellow: the amount
+     required. The two front faces of the form are not yet hung, so the cage and the empty inside read from a raised three
+     quarter camera, the yellow floor of the pour seen inside the hollow. Two palms stand small beside it, the Gulf
+     behind. The type sits top left in the cobalt sky beside the empty cage. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:168px; width:572px; text-align:left">SpaceX presented $24 billion. What is required?</h1>
+<p class="dek" id="dek" data-follow="26" style="left:78px; width:500px; font-size:28px; text-align:left">Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.</p>
+<script>window.FIG = {"presented_bn": 24, "required_bn": 5, "pour_ratio": 0.2083};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-26-pourline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- the figures, checked before anything is drawn ---- */
+const FIG = window.FIG;
+{ const keys = Object.keys(FIG).sort().join(',');
+  if (keys !== 'pour_ratio,presented_bn,required_bn') throw new Error('FIG must carry exactly presented_bn, required_bn, pour_ratio: ' + keys); }
+const H = FIG.presented_bn;          /* the whole form: one metre per billion presented */
+const PH = H * FIG.pour_ratio;       /* the concrete actually cast */
+if (Math.abs(PH - FIG.required_bn) > 0.01) throw new Error('pour height ' + PH + ' m does not stand for required ' + FIG.required_bn);
+if (!(PH > 0 && PH < H)) throw new Error('pour must be inside the form');
+
+const TW = 6;                        /* the column's side, metres */
+const TX = 0, TZ = 22;               /* the column's centre on the flats (the Gulf is toward -z) */
+const ROT = -0.25;                   /* turned so the hung form face and the open face both read at three quarter */
+const FOV = 47;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Starbase, Cameron County", counter: "01 / 09", src: "c1 c16 c30", fit: { min: 62, max: 88, maxLines: 3 } });
+
+  const W2 = Object.assign({}, W, { clouds: 0.22 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.3, far: 6000, fog: W.fogDensity * 0.35 });
+  TXT.frame(R, { fov: FOV, from: [10, 10, 50], look: [TX, 10, TZ] });
+  TXT.sky(R, W2);
+
+  /* ---- THE SHORE: sand flats running out to the Gulf ---- */
+  const sand = CH.beach(THREE, R, { dune: 0.4, duneZ: 150, back: 220, width: 320, slope: 0.018, wet: 17 });
+  /* the flats at low water: a calm sheet with no surf bands (frame 6 owns the surf) */
+  CH.sea(THREE, R, { calm: 0.97, breakers: [], foam: 0.35, ripple: 0.25 });
+
+  /* a drift of the same sand around a foot, so the column and the palms stand IN the flats, never on them */
+  const drift = (cx0, cz0, half, rise, reach, seed, rot = 0) => {
+    const nz = TXT.rng ? null : null, n = 96, S = half + reach, g = new THREE.PlaneGeometry(1, 1, n, n), p = g.attributes.position, r = CH.rng(seed);
+    const ph = [r() * 6, r() * 6];
+    for (let k = 0; k < p.count; k++) {
+      const u = (k % (n + 1)) / n, v = Math.floor(k / (n + 1)) / n, x = cx0 + (u - 0.5) * 2 * S * 1.3, z = cz0 + (v - 0.5) * 2 * S * 1.3;
+      const lx = (x - cx0) * Math.cos(rot) - (z - cz0) * Math.sin(rot), lz = (x - cx0) * Math.sin(rot) + (z - cz0) * Math.cos(rot);
+      const dx = Math.max(0, Math.abs(lx) - half), dz = Math.max(0, Math.abs(lz) - half), d = Math.hypot(dx, dz);
+      const wob = 0.75 + 0.5 * Math.sin(Math.atan2(z - cz0, x - cx0) * 3 + ph[0]) * Math.sin(Math.atan2(z - cz0, x - cx0) * 5 + ph[1]);
+      const t = Math.min(1, d / (reach * wob)), b = rise * Math.pow(1 - t, 2.2) * (1 - t * 0.2);
+      p.setXYZ(k, x, CH.sandY(x, z) + b - 0.02, z);
+    }
+    g.computeVertexNormals();
+    const E = new Float32Array(p.count).fill(60); g.setAttribute('aD', new THREE.BufferAttribute(E, 1));
+    const m = new THREE.Mesh(g, sand.material); m.receiveShadow = true; m.userData.txSurface = false; m.name = 'sand-drift'; R.scene.add(m); return m;
+  };
+
+  /* ---- THE COLUMN, built here so its two front faces stand open on the empty cage ---- */
+  const rb = CH.rebar(), rnd = CH.rng(2612);
+  /* warm cast concrete stripped from 1.2 m form sheets: faint sheet joints with a fin, snap tie cones on a 0.6 m grid,
+   * bug holes, mottle. One tile is 2.4 m (box UVs are in metres). */
+  const conPaint = (bump) => (g, w, h) => { const r = CH.rng(611), s = w / 2.4;
+    g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h, q = 60 + r() * 240, up = r() < 0.5, gr = g.createRadialGradient(x, y, 0, x, y, q);
+      gr.addColorStop(0, bump ? (up ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.06)') : (up ? 'rgba(255,248,234,.18)' : 'rgba(196,150,110,.05)')); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; [-w, 0, w].forEach((dx) => [-h, 0, h].forEach((dy) => g.fillRect(x - q + dx, y - q + dy, 2 * q, 2 * q))); }
+    for (let l = 0; l < 90; l++) { const x = r() * w; g.strokeStyle = bump ? 'rgba(0,0,0,.035)' : 'rgba(150,110,74,.05)'; g.lineWidth = 1 + r() * 2; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (r() - .5) * 30, h * .3, x + (r() - .5) * 30, h * .7, x, h); g.stroke(); }
+    [0, 1.2].forEach((m) => { const y = m * s; g.fillStyle = bump ? 'rgba(255,255,255,.5)' : 'rgba(255,248,232,.22)'; g.fillRect(0, y - 2, w, 3); g.fillStyle = bump ? 'rgba(0,0,0,.3)' : 'rgba(120,84,56,.14)'; g.fillRect(0, y + 1, w, 2);
+      const x = m * s; g.fillStyle = bump ? 'rgba(255,255,255,.4)' : 'rgba(255,248,232,.2)'; g.fillRect(x - 2, 0, 3, h); g.fillStyle = bump ? 'rgba(0,0,0,.25)' : 'rgba(120,84,56,.12)'; g.fillRect(x + 1, 0, 2, h); });
+    for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { const x = (a + 0.5) * 0.6 * s, y = (b + 0.5) * 0.6 * s, rr = 0.016 * s;
+      const gr = g.createRadialGradient(x, y, rr * 0.3, x, y, rr * 1.6); gr.addColorStop(0, bump ? 'rgba(0,0,0,.9)' : 'rgba(96,70,56,.7)'); gr.addColorStop(0.45, bump ? 'rgba(255,255,255,.3)' : 'rgba(255,250,240,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr * 1.6, 0, 7); g.fill(); }
+    for (let k = 0; k < 170; k++) { const z = 0.6 + Math.pow(r(), 5) * 4; g.fillStyle = bump ? 'rgba(0,0,0,.7)' : 'rgba(120,90,70,.32)'; g.beginPath(); g.ellipse(r() * w, r() * h, z, z * (.6 + r() * .5), r() * 3, 0, 7); g.fill(); }
+    for (let n = 0; n < 26000; n++) { g.fillStyle = r() < .5 ? (bump ? 'rgba(0,0,0,.16)' : 'rgba(150,120,96,.09)') : 'rgba(255,255,255,.12)'; g.fillRect(r() * w, r() * h, 1.3, 1.3); } };
+  const con = new THREE.MeshStandardMaterial({ name: 'cast-concrete-column', color: 0xdcc39e, roughness: 0.88, bumpScale: 1.8,
+    map: CH.canvasTex(THREE, 1024, 1024, conPaint(false), [1 / 2.4, 1 / 2.4]), bumpMap: CH.dataTex(THREE, 1024, 1024, conPaint(true), [1 / 2.4, 1 / 2.4]) });
+  con.userData.txSurface = 'concrete';
+  /* the last of the pour still wet under the yellow: a darker, glossier lip */
+  const wetCon = new THREE.MeshStandardMaterial({ name: 'cast-concrete-wet-lip', color: 0x8e6c50, roughness: 0.28, map: con.map, bumpMap: con.bumpMap, bumpScale: 1.2 });
+  wetCon.userData.txSurface = 'concrete';
+  const ply = [CH.plywood({ seed: 9, tint: 0xf7c27c }), CH.plywood({ seed: 21, tint: 0xf0b066 }), CH.plywood({ seed: 33, tint: 0xfbd08e })];
+  const steel = new THREE.MeshStandardMaterial({ name: 'rusty-steel-waler', color: 0x8c4426, roughness: 0.6, metalness: 0.4 });
+  const timber = new THREE.MeshStandardMaterial({ name: 'oiled-timber-strongback', color: 0xc9884a, roughness: 0.7 }); timber.userData.txSurface = 'wood';
+  const tieMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-snap-tie', color: 0xc8ccd2, roughness: 0.35, metalness: 0.8 });
+  const tower = new THREE.Group(); tower.name = 'form-tower';
+  const box = (w, h, d, r, mat, x, y, z) => { const m = TXT.roundedBox(w, h, d, r, mat); K.uvBox(m.geometry, 1); m.position.set(x, y, z); tower.add(m); return m; };
+  /* the cast part, board formed, a little below grade so the sand runs up to it */
+  box(TW, PH + 0.6, TW, 0.06, con, 0, (PH + 0.6) / 2 - 0.6, 0);
+  /* the yellow top face of the pour: what is required */
+  const capMat = new THREE.MeshStandardMaterial({ name: 'pile-cap-paint', color: CH.ACCENT, roughness: 0.62, emissive: CH.ACCENT, emissiveIntensity: 0.18 });
+  const cap = box(TW - 0.03, 0.14, TW - 0.03, 0.05, capMat, 0, PH + 0.05, 0); cap.name = 'pour-cap';
+  box(TW + 0.012, 0.34, TW + 0.012, 0.06, wetCon, 0, PH - 0.19, 0);
+  /* rebar verticals rising out of the cap to the full height */
+  const half = TW / 2 - 0.24, nb = Math.round(TW / 0.6), list = [];
+  for (let i = 0; i <= nb; i++) { const t = -half + 2 * half * i / nb; [[t, -half], [t, half], [-half, t], [half, t]].forEach((q) => list.push([q[0] + (rnd() - 0.5) * 0.03, q[1] + (rnd() - 0.5) * 0.03])); }
+  const hv = H - PH + 0.2, vg = new THREE.CylinderGeometry(0.065, 0.065, hv, 8), vim = new THREE.InstancedMesh(vg, rb, list.length), M = new THREE.Matrix4();
+  list.forEach((q, i) => { const drop = i % 7 === 0 ? 0 : rnd() * 0.45, sy = (hv - drop) / hv; M.makeScale(1, sy, 1).setPosition(q[0], PH - 0.1 + (hv - drop) / 2, q[1]); vim.setMatrixAt(i, M); }); tower.add(vim);
+  /* ties every 0.45 m, four sides */
+  const TS = 0.9, ties = Math.floor((H - PH - 0.3) / TS), tg = new THREE.CylinderGeometry(0.045, 0.045, 2 * half + 0.12, 6), tim = new THREE.InstancedMesh(tg, rb, ties * 4), qn = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), eu = new THREE.Euler();
+  for (let k = 0; k < ties; k++) { const y = PH + 0.4 + k * TS + (rnd() - 0.5) * 0.04;
+    [[0, -half, 0], [0, half, 0], [-half, 0, 1], [half, 0, 1]].forEach((q, j) => { eu.set(q[2] ? Math.PI / 2 : 0, 0, q[2] ? 0 : Math.PI / 2); qn.setFromEuler(eu); M.compose(new THREE.Vector3(q[0], y, q[1]), qn, one); tim.setMatrixAt(k * 4 + j, M); }); }
+  tower.add(tim);
+  /* the forms: three faces (-x, -z and +x) hung full height in 2.4 m lifts of 1.2 m sheets with walers, strongbacks and
+   * snap ties; the front two faces (+z and -x) stripped from the cast part and not yet hung above it */
+  const pw = 1.2, pp = 2.4, lifts = Math.ceil(H / pp), off = TW / 2 + 0.1;
+  [1, 2, 3].forEach((f) => {
+    const face = new THREE.Group();
+    for (let l = 0; l < lifts; l++) { const y0 = l * pp - 0.3, top = Math.min(H + 0.2, y0 + pp), lh = top - y0; if (lh < 0.4) continue;
+      for (let c = 0; c < Math.floor(TW / pw); c++) { const sh = TXT.roundedBox(pw - 0.02, lh - 0.03, 0.05, 0.008, ply[Math.floor(rnd() * 3)]); sh.position.set(-TW / 2 + pw * (c + 0.5), y0 + lh / 2, 0); face.add(sh); }
+      [0.45, 1.2, 1.95].forEach((dy) => { if (dy > lh - 0.1) return; const wa = TXT.roundedBox(TW + 0.5, 0.14, 0.1, 0.02, steel); wa.position.set(0, y0 + dy, 0.08); face.add(wa);
+        for (let s = 0; s < 4; s++) { const sn = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.22, 8), tieMat); sn.rotation.x = Math.PI / 2; sn.position.set(-TW * 0.42 + s * TW * 0.28, y0 + dy, 0.18); face.add(sn); } });
+      for (let b = 0; b < 3; b++) { const st = TXT.roundedBox(0.14, lh, 0.16, 0.025, timber); st.position.set((b - 1) * TW * 0.36, y0 + lh / 2, 0.2); face.add(st); } }
+    face.position.set(f === 1 ? off : f === 3 ? -off : 0, 0, f === 2 ? -off : 0); face.rotation.y = f === 1 ? Math.PI / 2 : f === 3 ? -Math.PI / 2 : Math.PI; tower.add(face);
+  });
+  /* the obstruction lamp a tall form carries at its top corner, on a short steel bracket */
+  const bracket = TXT.roundedBox(0.12, 0.9, 0.12, 0.03, steel); bracket.position.set(off, H + 0.6, -off); tower.add(bracket);
+  const lampMat = new THREE.MeshStandardMaterial({ name: 'red-obstruction-lens', color: 0xff3a2a, emissive: 0xff2a1a, emissiveIntensity: 2.4, roughness: 0.3 }); lampMat.userData.txSurface = false;
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 14), lampMat); lamp.position.set(off, H + 1.12, -off); tower.add(lamp);
+  tower.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  tower.position.set(TX, CH.sandY(TX, TZ), TZ); tower.rotation.y = ROT; R.scene.add(tower);
+  /* the measured check: what was drawn equals the figures */
+  { tower.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(vim), capTop = PH + 0.12;
+    const drawnH = bb.max.y - tower.position.y; if (Math.abs(drawnH - (H + 0.1)) > 0.05) throw new Error('cage height ' + drawnH + ' vs ' + H);
+    if (Math.abs((capTop - 0.12) / H - FIG.pour_ratio) > 1e-6) throw new Error('pour ratio drawn ' + (capTop / H)); }
+  drift(TX, TZ, TW / 2 + 0.12, 0.42, 3.6, 7, ROT);
+  TXT.contact(R, tower);
+
+  /* ---- two palms, small beside it, sunk in their own drifts ---- */
+  const palms = [];
+  [[-15, 20, 8.5, 3], [-21, 24.5, 7.2, 8]].forEach(([x, z, h, s]) => {
+    const p = K.make('palm', { height: h, seed: s, skirt: true }); p.position.set(x, CH.sandY(x, z) - 0.12, z);
+    p.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); R.scene.add(p); TXT.contact(R, p);
+    drift(x, z, 0.3, 0.22, 1.5, s * 13); palms.push(p);
+  });
+
+  /* ---- the camera: a raised three quarter, the column's mid height placed right of centre ---- */
+  const from = [TX + 15, 18.6, TZ + 48];
+  CH.aim(THREE, R, TXT, from, [TX, H * 0.5, TZ], 852, 708, FOV);
+  CH.rig(TXT, R, W2, 90, [TX, 6, TZ - 10], { map: 4096, distance: 120, shadowFar: 300 });
+
+  /* ---- foredune hummocks in the near sand, each held by a clump of sea oats ---- */
+  const HUMPS = [];
+  { const r = CH.rng(4242);
+    const segD = (x, z) => { const ax = TX, az = TZ, bx = TX + 15, bz = TZ + 48, t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2))); return Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az)); };
+    for (let i = 0; i < 40 && HUMPS.length < 24; i++) { const hx = -55 + r() * 75, hz = 27 + r() * 36, hr = 2 + r() * 4.2; if (Math.hypot(hx - TX, hz - TZ) < 10 || segD(hx, hz) < hr + 3) continue; HUMPS.push([hx, hz, hr, 0.2 + r() * 0.6]); }
+    const x0 = -60, x1 = 28, z0 = 25, z1 = 68, nx = 340, nz = 170, g = new THREE.PlaneGeometry(1, 1, nx, nz), p = g.attributes.position;
+    for (let k = 0; k < p.count; k++) { const u = (k % (nx + 1)) / nx, v = Math.floor(k / (nx + 1)) / nz, x = x0 + u * (x1 - x0), z = z0 + v * (z1 - z0);
+      let b = 0; HUMPS.forEach(([hx, hz, hr, hh]) => { const dx = x - hx, dz = (z - hz) * 1.25, d2 = (dx * dx + dz * dz) / (hr * hr); b += hh * Math.exp(-d2 * 2.2) * (1 + 0.25 * Math.sin(dx * 1.7 + dz)); });
+      const edge = Math.min(1, Math.min(u, 1 - u, v, 1 - v) * 8), rip = 0.035 * Math.sin((z * 0.92 + x * 0.38) * 3.9 + Math.sin(x * 0.7 + z * 0.3) * 1.3) * (0.6 + 0.4 * Math.sin(x * 0.13 - z * 0.21));
+      p.setXYZ(k, x, CH.sandY(x, z) + (b + rip + 0.06) * edge - 0.05 * (1 - edge) , z); }
+    g.computeVertexNormals(); g.setAttribute('aD', new THREE.BufferAttribute(new Float32Array(p.count).fill(60), 1));
+    const hm = new THREE.Mesh(g, sand.material); hm.receiveShadow = true; hm.castShadow = true; hm.userData.txSurface = false; hm.name = 'foredune-hummocks'; R.scene.add(hm);
+    HUMPS.forEach((h) => { let b = 0; HUMPS.forEach(([hx, hz, hr, hh]) => { const dx = h[0] - hx, dz = (h[1] - hz) * 1.25; b += hh * Math.exp(-(dx * dx + dz * dz) / (hr * hr) * 2.2) * (1 + 0.25 * Math.sin(dx * 1.7 + dz)); }); h.push(b); }); }
+  const humpY = (x, z) => { let b = 0; HUMPS.forEach(([hx, hz, hr, hh]) => { const dx = x - hx, dz = (z - hz) * 1.25; b += hh * Math.exp(-(dx * dx + dz * dz) / (hr * hr) * 2.2) * (1 + 0.25 * Math.sin(dx * 1.7 + dz)); }); return (x > -60 && x < 28 && z > 25 && z < 68) ? b + 0.06 : 0; };
+
+  /* ---- the flats' own detail: a sargassum wrack line at the high tide mark, and sea oat tufts on the dry sand ---- */
+  { const r = CH.rng(77), N = 4200, wg = new THREE.DodecahedronGeometry(0.11, 0);
+    const wm = new THREE.MeshStandardMaterial({ name: 'sargassum-wrack', color: 0x9a6a2c, roughness: 0.9 });
+    const wim = new THREE.InstancedMesh(wg, wm, N), q = new THREE.Quaternion(), e = new THREE.Euler(), cc = new THREE.Color();
+    for (let i = 0; i < N; i++) { const x = -70 + r() * 110; if (Math.sin(x * 0.23) + Math.sin(x * 0.071 + 2) < -0.9 && r() < 0.85) { M.makeScale(0, 0, 0); wim.setMatrixAt(i, M); continue; } const band = Math.sin(x * 0.11) * 1.4 + Math.sin(x * 0.37) * 0.6, z = CH.edgeZ(x) + 15.5 + band + (r() - 0.5) * (r() < 0.8 ? 1.6 : 5);
+      if (Math.abs(x - TX) < 5 && Math.abs(z - TZ) < 5) continue;
+      const sc = 0.5 + r() * 1.2; e.set((r() - 0.5) * 0.4, r() * 6, (r() - 0.5) * 0.4); q.setFromEuler(e);
+      M.compose(new THREE.Vector3(x, CH.sandY(x, z) + 0.01, z), q, new THREE.Vector3(sc * (1 + 1.5 * r()), sc * 0.22, sc)); wim.setMatrixAt(i, M);
+      wim.setColorAt(i, cc.setHSL(0.07 + r() * 0.05, 0.5 + r() * 0.2, 0.16 + r() * 0.14)); }
+    wim.receiveShadow = true; wim.castShadow = true; R.scene.add(wim);
+    /* a tuft: nine blades of tapered, leaning cone, merged into one geometry */
+    const blades = []; for (let b = 0; b < 15; b++) { const h = 0.5 + r() * 0.65, cg = new THREE.ConeGeometry(0.024, h, 4); cg.translate(0, h / 2, 0);
+      cg.rotateZ((r() - 0.5) * 1.1 + 0.15); cg.rotateY(r() * 6.28); cg.translate((r() - 0.5) * 0.12, 0, (r() - 0.5) * 0.12); blades.push(cg); }
+    const pos = [], nor = []; blades.forEach((g) => { const ng = g.toNonIndexed(); ng.computeVertexNormals(); pos.push(...ng.attributes.position.array); nor.push(...ng.attributes.normal.array); });
+    const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); tg.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    const tm = new THREE.MeshStandardMaterial({ name: 'sea-oat-grass', color: 0xd2b45c, roughness: 0.8, side: THREE.DoubleSide });
+    const spots = []; const patch = (cx0, cz0, rad, n) => { for (let i = 0; i < n; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * rad; spots.push([cx0 + Math.cos(a) * d, cz0 + Math.sin(a) * d]); } };
+    HUMPS.forEach(([hx, hz, hr, hh]) => { if (hh > 0.42) patch(hx, hz, hr * 0.7, Math.round(hr * hr * 5)); }); patch(-16, 21, 2.5, 40); patch(-23, 25, 3, 50); patch(7, 34, 2.2, 30); patch(-30, 30, 5, 90);
+    const tim2 = new THREE.InstancedMesh(tg, tm, spots.length);
+    spots.forEach(([x, z], i) => { const sp = CH.project(THREE, R, [x, CH.sandY(x, z), z]); if ((sp[0] < 340 && sp[1] > 1165) || (sp[0] > 670 && sp[1] > 1195)) { M.makeScale(0, 0, 0); tim2.setMatrixAt(i, M); tim2.setColorAt(i, cc.set(0xffffff)); return; } const sc = 0.7 + r() * 0.9; e.set(0, r() * 6.28, 0); q.setFromEuler(e); M.compose(new THREE.Vector3(x, CH.sandY(x, z) + humpY(x, z) - 0.06, z), q, new THREE.Vector3(sc, sc, sc)); tim2.setMatrixAt(i, M);
+      tim2.setColorAt(i, cc.setHSL(0.11 + r() * 0.06, 0.45 + r() * 0.2, 0.42 + r() * 0.15)); });
+    tim2.castShadow = true; tim2.receiveShadow = true; R.scene.add(tim2);
+    TXT.act(R, tim2, 'fn', { name: 'sea-oats-in-the-wind', fn: (t, obj, rest) => { obj.rotation.copy(rest.rotation); obj.rotation.z = rest.rotation.z + 0.004 * Math.sin(t * 2.1); } }); }
+
+  /* ---- the slide acts: the lamp blinks, the palms flex in the Gulf wind ---- */
+  tower.updateMatrixWorld(true); const lp = new THREE.Vector3(); lamp.getWorldPosition(lp);
+  const glow = CH.lampGlow(THREE, R, [lp.x, lp.y, lp.z], 0xff5a3a, 2.2, 0);
+  TXT.act(R, lamp, 'blink', { name: 'obstruction-lamp', period: 1.5, duty: 0.55, low: 0.05 });
+  TXT.act(R, glow, 'blink', { name: 'obstruction-glow', period: 1.5, duty: 0.55, low: 0 });
+  palms.forEach((p, i) => TXT.act(R, p, 'swing', { name: 'palm-' + i, axis: 'z', amp: 0.025, period: 3.4 + i * 0.7 }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === ".src" ? 0.62 : 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 200 });
+    CH.seat(cx, { sel: '.dek', a: 0.36, fade: 120 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

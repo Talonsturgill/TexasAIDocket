@@ -14,12 +14,12 @@
 The next piling is in the air. It is not down yet.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a yellow capped precast piling hanging from a barge crane's hook over calm turquoise water at last light, its foot a hand above its own reflection, rings of ripples below where it dripped, the empty form tower of slide 1 tiny on the far shore
+- subject: a yellow capped precast piling hanging from a crane's hook over calm turquoise water at last light, its foot a hand above its own reflection, rings of ripples below where it dripped, the empty form tower of slide 1 tiny on the far shore
 - shot: WIDE, from the water at 1.5 m, the piling half the frame height and off centre, the low sun behind and to one side
-- largest object and how it is modelled: the hanging precast piling, warm board formed concrete with a tide stained foot, rim lit by the low sun, slings, shackles and hook block, water sheeting off it, crane boom lattice cropped by the frame edge, barge deck corner with fenders
+- largest object and how it is modelled: the hanging precast piling, warm board formed concrete with a tide stained foot, rim lit by the low sun, slings, shackles and hook block, water sheeting off it, crane boom lattice cropped by the frame edge, wind rippled water that breaks the reflection into streaks
 - technique: txthree. A payment that is due and not yet made is a pile that is lifted and not yet driven.
 - type seat suggested: in the open sky or on the calm water opposite the piling
-- hard notes: Do not show any other piling already driven, no claim says the first payment was made. No name on barge or crane.
+- hard notes: Do not show any other piling already driven, no claim says the first payment was made. No name on the crane.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
@@ -27,7 +27,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `Next on the page`
 - counter: `09 / 09`
 - headline (verbatim): `$25,000,000 is due May 31st, 2027`
-- dek (verbatim): `Notice of termination before June 1st, 2027 releases SpaceX from it. What would you want required if this were your city?`
+- dek (verbatim): `Notice of termination before June 1st, 2027 releases SpaceX from it. The deal is in the city's December 9th packet. What would you ask?`
 - labels: []
 - claim ids (the `src` furniture): `c8 c21`
 - site line `.tx-site`: `texasaidocket.com`

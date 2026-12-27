@@ -1,0 +1,76 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "3308a64a9ad40093d7ab46b8ac36c14ea866dc9c9c18d145ab31e155c698133d",
+    "render/slide-01.png": "5c1c9fff52e50614fc33e8cdd15ab40fba2e5adcd38da7c7b6816d60af9f1c85",
+    "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-06.html": "40c6963923109de68524f615b011ec811c8dc8ddc9520835cec7d6831388640e",
+    "render/slide-06.png": "258f236a4cd06f65cc44473cb5b08b70877ecc9cca2d6eab4fc79c170208bf3d",
+    "slides/slide-09.html": "c92985681812b6c45ae281186070c5eb85f51a456ddd69f5c5c978f77afe048d",
+    "render/slide-09.png": "762246ac8771ad07cdff67bd3da33f4b4df035fe513c57674ba601cbbd2d98c1"
+  },
+  "frames": [
+    {
+      "slide": 6,
+      "role": "evidence",
+      "subject": "A row of 26 square precast pilings with yellow caps standing in turquoise surf. The row runs from the near left out toward the horizon on the right, and each piling is as tall as its payment. Headline '26 payments, $556,397,054 in all'.",
+      "visual_consequence": "The schedule reads without words: a short first piling, a tall second, a drop at the third, then a steady climb to the last. All 26 can be counted at thumb size, and the yellow caps tie them to 'required'.",
+      "weakness": "Checked the round 2 repair against the new image. It landed. The mauve slab and its hard horizontal edge are gone (r3c1, r3c2). Turquoise surf now runs to the bottom of the frame. Every foot stands in a round foam collar, and pale reflections of the near pilings hang in the water below them (r3c1). The pilings' shadow band falls across the water, so the surface now responds to them. The upper two foam bands are now soft streaked lace (r2c1, r2c2, top of r3c2). Minor issues that remain: the lowest foam band (r3c1 y about 400 to 520, r3c2 y about 350 to 490) still shows the cell net pattern, and the concentric banding rings in the upper left sky behind the kicker are unchanged (r1c1). The pilings are well finished. They show form lines, a tide stain line, foam collars and a speckled surface.",
+      "repair": "None required. Optional polish: give the lowest foam band the same streaked lace as the upper bands, and dither the sky gradient in r1c1.",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-06.html": "40c6963923109de68524f615b011ec811c8dc8ddc9520835cec7d6831388640e",
+        "render/slide-06.png": "258f236a4cd06f65cc44473cb5b08b70877ecc9cca2d6eab4fc79c170208bf3d"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "A precast piling with a yellow cap hangs from a red lattice crane over blue water at last light. A blue barge fills the lower left, and the slide 1 form tower stands small on the far dunes. Headline '$25,000,000 is due May 31st, 2027'.",
+      "visual_consequence": "The next yellow capped piling is lifted but not yet set, so the payment reads as due and not yet made. The far tower calls back the cover.",
+      "weakness": "Checked the round 2 repair against the new image. It did not land. The barge was not cropped. It still fills the lower left third (r2c1, r3c1) and still reads as primitives. The crane house is a white box with one four pane window. The bollards are plain cylinders wrapped in torus rope. There is a pole topped with an orange ball, the turntable is a plain disc, the deck is a flat slab, and the hull is a rounded box with ribbed tyre fenders. New at native size: the column's reflection is a hard edged pale vertical rectangle that runs from under the piling to the bottom frame edge (r3c1 x about 900, r3c2 left edge), so it reads as a ghost slab and not a broken reflection. The water carries a blotchy orange and blue camouflage texture with no wave direction (r3c1, r3c2). Still present from round 2: thin drip streams and faint ripple rings under the foot (r3c1). The pelicans in r1c2 are capsule bodies with flat plank wings.",
+      "repair": "Move the camera right so only the planned barge deck corner remains at the left edge: one rail and two chained fenders in frame, with the crane house, bollards, ball pole and turntable out of frame. Keep the boom entering from the top left. In the same render, break the column's reflection with the ripple normal so it has no straight vertical edges.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "c92985681812b6c45ae281186070c5eb85f51a456ddd69f5c5c978f77afe048d",
+        "render/slide-09.png": "762246ac8771ad07cdff67bd3da33f4b4df035fe513c57674ba601cbbd2d98c1"
+      }
+    }
+  ]
+}

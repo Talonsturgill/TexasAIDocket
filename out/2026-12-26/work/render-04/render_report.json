@@ -14,7 +14,7 @@
       "file": "slide-04.html",
       "png": "slide-04.png",
       "console_errors": [
-        "TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -44,11 +44,11 @@
         },
         {
           "text": "The deal sets no duty to build",
-          "x": 478,
-          "y": 156,
-          "w": 522,
-          "h": 275,
-          "font_px": 93.5,
+          "x": 80,
+          "y": 334,
+          "w": 520,
+          "h": 281,
+          "font_px": 95.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -56,33 +56,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              478,
-              144,
-              493,
-              115
+              80,
+              322,
+              504,
+              117
             ],
             [
-              478,
-              236,
-              379,
-              115
+              80,
+              416,
+              387,
+              117
             ],
             [
-              478,
-              327,
-              198,
-              115
+              80,
+              509,
+              202,
+              117
             ]
           ],
           "anc": []
         },
         {
           "text": "\"Nothing in this Agreement shall obligate Owner to construct the Improvements\", it says. Building is a condition of the tax break.",
-          "x": 480,
-          "y": 457,
-          "w": 520,
-          "h": 160,
-          "font_px": 29,
+          "x": 82,
+          "y": 637,
+          "w": 490,
+          "h": 149,
+          "font_px": 27,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(230, 236, 255)",
@@ -90,28 +90,28 @@
           "overlap_ok": false,
           "lines": [
             [
-              480,
-              457,
-              446,
-              40
+              82,
+              637,
+              415,
+              37
             ],
             [
-              480,
-              497,
-              441,
-              40
+              82,
+              674,
+              411,
+              37
             ],
             [
-              480,
-              537,
-              485,
-              40
+              82,
+              711,
+              451,
+              37
             ],
             [
-              480,
-              577,
-              361,
-              40
+              82,
+              748,
+              336,
+              37
             ]
           ],
           "anc": []
@@ -190,9 +190,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 49003,
+      "render_ms": 23761,
       "ok": true,
-      "load_ms": 628,
+      "load_ms": 230,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +204,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 140.7,
-          "variance": 1896.5
+          "mean": 138.7,
+          "variance": 1962.9
         }
       ],
       "breather": false,

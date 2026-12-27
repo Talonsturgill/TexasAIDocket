@@ -4,17 +4,20 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "a drawn rule crosses the glyph band of 'The deal sets no duty to build' (canvas edge .pixels at 80,519.5 202x3) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "worst-point contrast 4.1 on 'The clause' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.1 on '04 / 09' (box mean 4.4) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.6071,
-        0.8277,
-        0.943
+        0.8004,
+        0.8613,
+        0.8805
       ],
-      "band_ratio": 1.1796
+      "band_ratio": 1.0372
     }
   ],
   "fails": 0,
-  "warns": 1,
+  "warns": 4,
   "verdict": "WARN"
 }

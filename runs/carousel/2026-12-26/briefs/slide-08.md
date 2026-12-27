@@ -40,8 +40,8 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no rocket, no legible text in the art, no likeness of a real person, no project building. Numerals only in DOM type from the copy.
 
 ## The neighbours
-- frame 7: What a homeowner should know. The bill still has all three lines tonight. Picture: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil tucked behind it, a stucco house and palms soft behind. Type: wherever the soft street leaves quiet, a side or the foot
-- frame 9: The next piling is in the air. It is not down yet. Picture: a yellow capped precast piling hanging from a barge crane's hook over calm turquoise water at last light, its foot a hand above its own reflection, rings of ripples below where it dripped, the empty form tower of slide 1 tiny on the far shore. Type: in the open sky or on the calm water opposite the piling
+- frame 7: What a homeowner should know. The bill still has all three lines tonight. Picture: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row's figures written by hand in soft graphite pencil, a pencil resting at the end of the row, a stucco house and palms soft behind. Type: wherever the soft street leaves quiet, a side or the foot
+- frame 9: The next piling is in the air. It is not down yet. Picture: a yellow capped precast piling hanging from a crane's hook over calm turquoise water at last light, its foot a hand above its own reflection, rings of ripples below where it dripped, the empty form tower of slide 1 tiny on the far shore. Type: in the open sky or on the calm water opposite the piling
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

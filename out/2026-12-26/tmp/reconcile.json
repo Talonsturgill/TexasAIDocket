@@ -1,0 +1,1700 @@
+[
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "836d67343655ebaed490e95b84a8ea77905487cf1dcffba91f883bdf851476bd",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "telegram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "06a0ffca258e102fca23eb168c1fbeea24b76eafaf5538f2de9c733dc18bca32",
+   "owner": "81930e9f145f4cfdad15fc6c7c2497f2",
+   "result": {
+    "http_status": 202,
+    "job_id": "42c1c2612ec3462e97877fbc21e3a6a5",
+    "provider_scheduled_date": "2026-12-27T00:30:00+00:00",
+    "request_id": "7eb3bf2d2a7a454eac86120df205649e",
+    "scheduled_for": "2026-12-27T00:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T23:53:24.921435+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"42c1c2612ec3462e97877fbc21e3a6a5\",\"last_update\":{\"$date\":\"2026-12-27T00:30:08.301Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"42c1c2612ec3462e97877fbc21e3a6a5\",\"media_size_bytes\":32515251,\"media_type\":\"video\",\"platform\":\"telegram\",\"platform_post_id\":\"199\",\"post_caption\":\"Texas is offering $37.5 million to rural health networks\\nThe money covers AI paperwork tools and community telehealth.\\nApplications close February 2nd, 2027.\",\"post_title\":\"<b>Texas is offering $37.5 million to rural health networks</b>\\nThe money covers AI paperwork tools and community telehealth.\\nApplications close February 2nd, 2027.\\n\\n<a href=\\\"https://texasaidocket.com/articles/2026-12-25/\\\">Full record on the Texas AI Docket</a>\",\"post_url\":\"https://t.me/texas_ai_docket/199\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":72.7,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"7eb3bf2d2a7a454eac86120df205649e\",\"request_id_logs\":\"7eb3bf2d2a7a454eac86120df205649e\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-27T00:30:08.301Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "63b08bfa34228b5ce0ec79770ef45c573af9bc145b6aa614160e6c3d4f7930fa",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "2bf1c134f72ea717336e214fe7e05df8e147dadd7134a355562f2324063e6982",
+   "owner": "bd783e65a9bb430987be93d2ae0feb30",
+   "result": {
+    "http_status": 202,
+    "job_id": "3ffcfc5e84af49e18eef22721891ce6e",
+    "provider_scheduled_date": "2026-12-27T15:00:00+00:00",
+    "request_id": "3162960b63ae4cdc958a67be89a37fd7",
+    "scheduled_for": "2026-12-27T15:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-27T00:01:49.693303+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"3ffcfc5e84af49e18eef22721891ce6e\",\"last_update\":\"Sun, 27 Dec 2026 00:02:42 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"3162960b63ae4cdc958a67be89a37fd7\",\"results\":[{\"attempts\":0,\"platform\":\"x\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "8f5cfe0f90586a5c2ee766fbf36c87b2f745ac747c0c661923a8f5de80863c59",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 1,
+    "user": "default"
+   },
+   "key": "3c2a8199f638fccc8e38c27ce0c1d1a128a79717c4b68502d664e2034ff3ff43",
+   "owner": "e6bfcd7fee904cce95303aee4e611f28",
+   "result": {
+    "http_status": 202,
+    "job_id": "83b3cc5bae5d4832b2bad1d8e786724e",
+    "provider_scheduled_date": "2026-12-27T17:30:00+00:00",
+    "request_id": "6904d08d792144559af99260edbf7fbe",
+    "scheduled_for": "2026-12-27T17:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-27T00:02:48.007659+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"83b3cc5bae5d4832b2bad1d8e786724e\",\"last_update\":\"Sun, 27 Dec 2026 00:02:52 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"6904d08d792144559af99260edbf7fbe\",\"results\":[{\"attempts\":0,\"platform\":\"x\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "bc09e7d0fb91f7719b22fa6f635f2be1d52a32f5aa6b3e300717a6f3921530ff",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "instagram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "4544bd3e8e5f1a82c5835e0f019c70cfca6ca518cbef4dfa533f8284b8637fcb",
+   "owner": "3f2f299982dd4a329f89136114c7fdbc",
+   "result": {
+    "http_status": 202,
+    "job_id": "f5bd4034fdbb46049db1155f140bb828",
+    "provider_scheduled_date": "2026-12-27T12:15:00+00:00",
+    "request_id": "f2ad64dd567d4a18b955384cbfced915",
+    "scheduled_for": "2026-12-27T12:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T23:55:03.450105+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"f5bd4034fdbb46049db1155f140bb828\",\"last_update\":\"Sat, 26 Dec 2026 23:55:50 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"f2ad64dd567d4a18b955384cbfced915\",\"results\":[{\"attempts\":0,\"platform\":\"instagram\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "46188184da9af3e2e4faa290d3cd4242e3b4d19c036ef2abc0dbd321b1d4c758",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "tiktok",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "50126b1bbce5adc507a3a496f47fa1a6e9616e1d65ec8b5eff8afb4de0b2d1f2",
+   "owner": "173c4ab136644acea3c0f15c89307e6c",
+   "result": {
+    "http_status": 202,
+    "job_id": "7fa61d985bbe46a7871c7d7f8bc14312",
+    "provider_scheduled_date": "2026-12-27T14:15:00+00:00",
+    "request_id": "3dc3f7ecaeea4141a58665e38213d61b",
+    "scheduled_for": "2026-12-27T14:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T23:58:24.178015+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"7fa61d985bbe46a7871c7d7f8bc14312\",\"last_update\":\"Sat, 26 Dec 2026 23:59:13 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"3dc3f7ecaeea4141a58665e38213d61b\",\"results\":[{\"attempts\":0,\"platform\":\"tiktok\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "d18a4c94eae890c71fa57c3072b170d67961b41132fb0398f3441ac6d1a40814",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "linkedin",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "5e56611c0bab247faabe5c934f672942f0e60b9387080e1313e88aafc952b746",
+   "owner": "3fd2a25171cf407e9a0a1a05301f6414",
+   "result": {
+    "http_status": 202,
+    "job_id": "456b99a77b5e4167ac090b3f51c17af5",
+    "provider_scheduled_date": "2026-12-27T02:30:00+00:00",
+    "request_id": "57536bfadc7a4fdcbadae1b314d703ee",
+    "scheduled_for": "2026-12-27T02:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T23:57:30.861452+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"456b99a77b5e4167ac090b3f51c17af5\",\"last_update\":{\"$date\":\"2026-12-27T02:30:18.626Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"456b99a77b5e4167ac090b3f51c17af5\",\"media_size_bytes\":19360803,\"media_type\":\"document\",\"platform\":\"linkedin\",\"platform_post_id\":\"urn:li:ugcPost:7542778835377790976\",\"post_caption\":\"Where does a rural AI grant land? Texas expects about $1.4 billion over five years from the federal Rural Health Transformation Program. HHSC says CMS has awarded Texas $563,295,386.36 for the first two years. On December 18th HHSC said it is making $37.5 million available to eligible networks and cooperatives. To qualify a network needs at least 60% rural members. HHSC will fund two or more of them through a competitive request for applications.\\n\\nSelected networks will work on provider-focused ambient AI tools for clinical documentation, billing and prior authorization requests.\\n\\nThe grants can also set up community telehealth access points for residents with limited broadband or cellular service.\\n\\nApplications opened December 17th. Which rural network files before February 2nd, 2027?\\n\\n#TexasHHSC #RuralTexasStrong #Telehealth\",\"post_title\":\"$37.5 million for rural AI and telehealth in Texas\",\"post_url\":\"https://www.linkedin.com/feed/update/urn:li:ugcPost:7542778835377790976/\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"57536bfadc7a4fdcbadae1b314d703ee\",\"request_id_logs\":\"57536bfadc7a4fdcbadae1b314d703ee\",\"request_total_platforms\":1,\"source\":\"scheduled\",\"success\":true,\"target_linkedin_page_id\":\"urn:li:organization:78748279\",\"upload_timestamp\":{\"$date\":\"2026-12-27T02:30:18.626Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "71ead03bab6fbee3514452095d7e88858bd0e0119778090ecc4ae3c6441a67bd",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "bluesky",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "a18f39869a47fd31018dce4497faee77765aa5cc60ccca986fac65f277176177",
+   "owner": "a59c3b2195ef4393b291d64a0504adf3",
+   "result": {
+    "http_status": 202,
+    "job_id": "8c34540c2cea4db3a79376957036d78a",
+    "provider_scheduled_date": "2026-12-27T01:30:00+00:00",
+    "request_id": "faeadd265c084aebbb9ff0b292f82922",
+    "scheduled_for": "2026-12-27T01:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-27T00:03:40.984758+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"8c34540c2cea4db3a79376957036d78a\",\"last_update\":{\"$date\":\"2026-12-27T01:30:32.646Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"8c34540c2cea4db3a79376957036d78a\",\"media_size_bytes\":32515251,\"media_type\":\"video\",\"platform\":\"bluesky\",\"platform_post_id\":\"at://did:plc:2tcbwkkr4obttc6mb2scg7gl/app.bsky.feed.post/3n5mi2fptbt23\",\"post_caption\":\"Texas is offering $37.5 million to rural health networks for AI paperwork tools and telehealth. A network needs at least 60% rural members. Applications close February 2nd, 2027.\",\"post_title\":\"Texas is offering $37.5 million to rural health networks for AI paperwork tools and telehealth. A network needs at least 60% rural members. Applications close February 2nd, 2027.\",\"post_url\":\"https://bsky.app/profile/texasaidocket.bsky.social/post/3n5mi2fptbt23\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":72.7,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"faeadd265c084aebbb9ff0b292f82922\",\"request_id_logs\":\"faeadd265c084aebbb9ff0b292f82922\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-27T01:30:32.646Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "f49d8635b5e9c1e74f051f33050a401a4925d6dec6aa43a56554164c70456d44",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "pinterest",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "a9b6d4e91a68be8a579bde6dc2c9615a53fa954009a0db981baa501d70ab4fc3",
+   "owner": "84094b16489146e4aeb27c5a301f1102",
+   "result": {
+    "http_status": 202,
+    "job_id": "57e9103c71894b328a333f77ff1a9377",
+    "provider_scheduled_date": "2026-12-27T17:00:00+00:00",
+    "request_id": "cae838cefcc64d35974b621374887a04",
+    "scheduled_for": "2026-12-27T17:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-27T00:04:49.663695+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"57e9103c71894b328a333f77ff1a9377\",\"last_update\":\"Sun, 27 Dec 2026 00:04:54 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"cae838cefcc64d35974b621374887a04\",\"results\":[{\"attempts\":0,\"platform\":\"pinterest\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "f45605014685d4fa1a2b54026c95e20cac47dc0f8075e30e8c6f1ffdafcf27af",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "facebook",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "bc2954dfa2e0565443fe1e9184ba322be2fc132efb0811e79f1a4a316fa43c79",
+   "owner": "0e51a525d1a944a798a01f3373940939",
+   "result": {
+    "http_status": 202,
+    "job_id": "c875680756094ed394d60d027796dc81",
+    "provider_scheduled_date": "2026-12-27T13:15:00+00:00",
+    "request_id": "d99c6dc1cc754b89b65172760f394ff8",
+    "scheduled_for": "2026-12-27T13:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T23:56:35.310325+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"c875680756094ed394d60d027796dc81\",\"last_update\":\"Sat, 26 Dec 2026 23:57:24 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"d99c6dc1cc754b89b65172760f394ff8\",\"results\":[{\"attempts\":0,\"platform\":\"facebook\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "2026-12-25",
+  {
+   "fingerprint": "be9ad86d385458e2d4b11b9087f603fbafdcad76e3075ec408b5b4be15517482",
+   "identity": {
+    "edition_id": "2026-12-25",
+    "placement": "feed",
+    "platform": "youtube",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "e185e8235c08c4196e170de6b5fe1fea2e268cb6e1008e43d1733b8e5b958ca1",
+   "owner": "8474bad29cba4eb2bdd0a1b16e38e76b",
+   "result": {
+    "http_status": 202,
+    "job_id": "7d22807aac8a4ebda33ace26014b304f",
+    "provider_scheduled_date": "2026-12-27T12:30:00+00:00",
+    "request_id": "a90facc9e29542c8ade45dfd10965566",
+    "scheduled_for": "2026-12-27T12:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-27T00:00:06.981523+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"7d22807aac8a4ebda33ace26014b304f\",\"last_update\":\"Sun, 27 Dec 2026 00:01:03 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"a90facc9e29542c8ade45dfd10965566\",\"results\":[{\"attempts\":0,\"platform\":\"youtube\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "76d7ad7a80b9740eb7682e807ef6b9efd065f96450acb676e7ce150c7f578030",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "youtube",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "16a274cfa33862c0ae03ab155e9f90529e79410f7ca0e7ac87d1e1810568f304",
+   "owner": "bd10b07b6cdc43a2bac40365e5933457",
+   "result": {
+    "http_status": 202,
+    "job_id": "bbf0c546d7664a809b2e119dde22b507",
+    "provider_scheduled_date": "2026-12-25T23:30:00+00:00",
+    "request_id": "833a6ff3af8e4f6ba9905be683e2f472",
+    "scheduled_for": "2026-12-25T23:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:08:33.570457+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"bbf0c546d7664a809b2e119dde22b507\",\"last_update\":{\"$date\":\"2026-12-26T08:50:57.867Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"bbf0c546d7664a809b2e119dde22b507\",\"media_size_bytes\":8123247,\"media_type\":\"video\",\"platform\":\"youtube\",\"platform_post_id\":\"Lc6x-wCRq9U\",\"post_caption\":\"Eastland County commissioners approved a 100% county property tax break for 10 years per phase for proposed OpenAI data centers in a reinvestment zone of about 3,529 acres. The developer would pay the county $6 million a year for each operating phase. Residents packed a commissioners meeting over a 41 page plan the county released on December 11th.\\n\\nOpenAI's project page says the final water source has not yet been determined, and that the agreement remains subject to final approval.\\n\\nSources are KTXS reporting from December 14th, 15th and 21st, the Eastland County Commissioners Court agenda for December 14th and OpenAI's Project Primrose page updated December 22nd.\\n\\nMusic \u201cMy Always Mood\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\\n\\nNew records as they land, on Telegram https://t.me/texas_ai_docket\",\"post_title\":\"Eastland County's 10 year tax break for OpenAI data centers\",\"post_url\":\"https://www.youtube.com/watch?v=Lc6x-wCRq9U\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":30.534,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"833a6ff3af8e4f6ba9905be683e2f472\",\"request_id_logs\":\"833a6ff3af8e4f6ba9905be683e2f472\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T08:50:57.867Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "01cb6d78c9d74e0ffa28372a3fde1ac6e0c5d6f24636206984cbcd6252353823",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "bluesky",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "4dcbcdd3701d663aef2154907773ef41b2f14b425f6c16e2b57cf03707b6a906",
+   "owner": "d516a7e5ef2e4c698d177f6882cc3aca",
+   "result": {
+    "http_status": 202,
+    "job_id": "cb072b6be9a54131ba7b89414400133f",
+    "provider_scheduled_date": "2026-12-26T17:00:00+00:00",
+    "request_id": "ce8742f9db924eb48e2085608522cf64",
+    "scheduled_for": "2026-12-26T17:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:09:23.268613+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"cb072b6be9a54131ba7b89414400133f\",\"last_update\":{\"$date\":\"2026-12-26T17:01:25.814Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"cb072b6be9a54131ba7b89414400133f\",\"media_size_bytes\":144947,\"media_type\":\"photo\",\"platform\":\"bluesky\",\"platform_post_id\":\"at://did:plc:2tcbwkkr4obttc6mb2scg7gl/app.bsky.feed.post/3n5llm2bblk23\",\"post_caption\":\"Eastland County commissioners approved a full county property tax break, 10 years per phase, for proposed OpenAI data centers in a reinvestment zone of about 3,529 acres. OpenAI's own page says the final water source is not yet determined.\",\"post_title\":\"Eastland County commissioners approved a full county property tax break, 10 years per phase, for proposed OpenAI data centers in a reinvestment zone of about 3,529 acres. OpenAI's own page says the final water source is not yet determined.\",\"post_url\":\"https://bsky.app/profile/texasaidocket.bsky.social/post/3n5llm2bblk23\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"ce8742f9db924eb48e2085608522cf64\",\"request_id_logs\":\"ce8742f9db924eb48e2085608522cf64\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T17:01:25.814Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "0d58c4f375ab2b9777318b2902d2395c0d9d9ddbbc9f7482f6ae18670db49b18",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "instagram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "6a4cacfc25ba8ace4c0f8e79591c645a01d4517b2d1b7a2b34aa1e772b418c4a",
+   "owner": "d0032fcf7c814fa5aaaacee871a31c14",
+   "result": {
+    "http_status": 202,
+    "job_id": "07ebd57efd374357bc957ece7ec4c035",
+    "provider_scheduled_date": "2026-12-26T15:00:00+00:00",
+    "request_id": "376523641c58445799db73074e535492",
+    "scheduled_for": "2026-12-26T15:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:05:54.629733+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"07ebd57efd374357bc957ece7ec4c035\",\"last_update\":{\"$date\":\"2026-12-26T15:01:03.404Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"07ebd57efd374357bc957ece7ec4c035\",\"media_size_bytes\":8123247,\"media_type\":\"video\",\"platform\":\"instagram\",\"platform_post_id\":\"18140463211784001\",\"post_caption\":\"A full county property tax break for 10 years per phase. That is what Eastland County commissioners approved on December 14th for proposed OpenAI data centers in a reinvestment zone of about 3,529 acres, according to KTXS. The developer would pay the county $6 million a year for each operating phase.\\n\\nResidents packed a commissioners meeting over a 41 page plan the county released on December 11th. OpenAI says the campus is planned around a closed loop that recirculates water. Its project page also says the final water source has not yet been determined.\\n\\nWhich would you want settled first, the payment or the water?\\n\\nMusic \u201cMy Always Mood\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_title\":\"A full county property tax break for 10 years per phase. That is what Eastland County commissioners approved on December 14th for proposed OpenAI data centers in a reinvestment zone of about 3,529 acres, according to KTXS. The developer would pay the county $6 million a year for each operating phase.\\n\\nResidents packed a commissioners meeting over a 41 page plan the county released on December 11th. OpenAI says the campus is planned around a closed loop that recirculates water. Its project page also says the final water source has not yet been determined.\\n\\nWhich would you want settled first, the payment or the water?\\n\\nMusic \u201cMy Always Mood\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_url\":\"https://www.instagram.com/reel/Dhan_1EhEWs/\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":30.534,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"376523641c58445799db73074e535492\",\"request_id_logs\":\"376523641c58445799db73074e535492\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T15:01:03.404Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "a60e7662e1d4f94aa2efc01f0db746c75f5ac025f705f227b3c8e2d52fb5a60b",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "facebook",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "9009fb35dcf5aeb39825171bfd2cdcd45a1e3661004bd3f39c9006581f8e34db",
+   "owner": "993d2aecc05a47e39df36ea436584f7d",
+   "result": {
+    "http_status": 202,
+    "job_id": "61275c528f3145f0954c2a8c51838035",
+    "provider_scheduled_date": "2026-12-26T15:45:00+00:00",
+    "request_id": "7147fa9b6da84ad7af60e595a8b96649",
+    "scheduled_for": "2026-12-26T15:45:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:00:54.353833+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"61275c528f3145f0954c2a8c51838035\",\"last_update\":{\"$date\":\"2026-12-26T15:45:23.247Z\"},\"results\":[{\"changes\":[\"facebook_title: truncated to 255 bytes (Facebook limit)\"],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"facebook_media_type\":\"REELS\",\"facebook_page_id\":\"113073681274871\",\"failure_stage\":null,\"is_async\":false,\"job_id\":\"61275c528f3145f0954c2a8c51838035\",\"media_size_bytes\":8123247,\"media_type\":\"video\",\"platform\":\"facebook\",\"platform_post_id\":\"1213669954676524\",\"post_caption\":\"Eastland County commissioners approved a tax deal on December 14th for proposed OpenAI data centers in a reinvestment zone of about 3,529 acres. KTXS reports a 100% county property tax break for 10 years per phase. The developer would pay the county $6 million a year for each operating phase.\\n\\nResidents packed a commissioners meeting over a 41 page plan the county released on December 11th. OpenAI's own project page says the final water source has not yet been determined. The deal does require a water saving cooling system and a water report every year.\\n\\nWould you want the water answer before the vote or after it?\\n\\nMusic \u201cMy Always Mood\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_title\":\"Eastland County commissioners approved a tax deal on December 14th for proposed OpenAI data centers in a reinvestment zone of about 3,529 acres. KTXS reports a 100% county property tax break for 10 years per phase. The developer would pay the county $6 million a year for each operating phase.\\n\\nResidents packed a commissioners meeting over a 41 page plan the county released on December 11th. OpenAI's own project page says the final water source has not yet been determined. The deal does require a water saving cooling system and a water report every year.\\n\\nWould you want the water answer before the vote or after it?\\n\\nMusic \u201cMy Always Mood\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_url\":\"https://www.facebook.com/reel/1213669954676524\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":30.534,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"7147fa9b6da84ad7af60e595a8b96649\",\"request_id_logs\":\"7147fa9b6da84ad7af60e595a8b96649\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T15:45:23.247Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "5d3dbd7fe4ea93fdef6c220f2f3b42138efddd094a35638ca4e099e334dcb7ee",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "telegram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "987a4d8301acf7cae2e336c02149a76e11716b0de5f17eee80bfd5dae624ff74",
+   "owner": "79bb2ae585874925ac0762f00b3cc5fb",
+   "result": {
+    "http_status": 202,
+    "job_id": "c60fb74c164e49a1bae24bf1b2c51d53",
+    "provider_scheduled_date": "2026-12-26T14:00:00+00:00",
+    "request_id": "b339c1358ea440bc8e731ca94981d8fa",
+    "scheduled_for": "2026-12-26T14:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:58:51.807267+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"c60fb74c164e49a1bae24bf1b2c51d53\",\"last_update\":{\"$date\":\"2026-12-26T14:00:25.964Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"c60fb74c164e49a1bae24bf1b2c51d53\",\"media_size_bytes\":144947,\"media_type\":\"photo\",\"platform\":\"telegram\",\"platform_post_id\":\"190\",\"post_caption\":\"Eastland County approves a 10 year county tax break for proposed OpenAI data centers\\nThe developer would pay the county $6 million a year for each operating phase, KTXS reports.\\nOpenAI says the final water source is not yet determined.\",\"post_title\":\"<b>Eastland County approves a 10 year county tax break for proposed OpenAI data centers</b>\\nThe developer would pay the county $6 million a year for each operating phase, KTXS reports.\\nOpenAI says the final water source is not yet determined.\\n\\n<a href=\\\"https://texasaidocket.com/place/county-eastland/\\\">Full record on the Texas AI Docket</a>\",\"post_url\":\"https://t.me/texas_ai_docket/190\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"b339c1358ea440bc8e731ca94981d8fa\",\"request_id_logs\":\"b339c1358ea440bc8e731ca94981d8fa\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T14:00:25.964Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "f412b0e64cf786060efd112e51d078a389b9e1558ad640bcdb437fa56d3ccd5b",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "tiktok",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "a39b09e8860787dca61ed2405af4f475739c9e317c76e410aea80436cd4f5695",
+   "owner": "f30a8b04aac546708b18bb1aaf032ab9",
+   "result": {
+    "http_status": 202,
+    "job_id": "4397ea14a9e54d87b3300a8a89742e37",
+    "provider_scheduled_date": "2026-12-26T16:00:00+00:00",
+    "request_id": "de1545ccfbf84be9a81c6c4438faf799",
+    "scheduled_for": "2026-12-26T16:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:07:31.800649+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"4397ea14a9e54d87b3300a8a89742e37\",\"last_update\":{\"$date\":\"2026-12-26T16:01:24.829Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"4397ea14a9e54d87b3300a8a89742e37\",\"media_size_bytes\":8123247,\"media_type\":\"video\",\"original_publish_id\":\"v_pub_url~v2.7723643174891063309\",\"platform\":\"tiktok\",\"platform_post_id\":\"7723643048835419406\",\"post_caption\":\"\",\"post_title\":\"Eastland County approved a full county property tax break for proposed OpenAI data centers, 10 years per phase. OpenAI says the final water source is not yet determined. Would you sign first?\\n\\nMusic \u201cMy Always Mood\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_url\":\"https://www.tiktok.com/@texas.ai.docket/video/7723643048835419406\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":30.534,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"de1545ccfbf84be9a81c6c4438faf799\",\"request_id_logs\":\"de1545ccfbf84be9a81c6c4438faf799\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T16:01:24.829Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "364dbcaca7e3fc91867451996a1d58d7841ae0d1453dfc0780ccf7fcc8642add",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "cece6867cd8e22c34118d6800df59070ed8e4f3d55a06af0b15fcbd5a97dcd82",
+   "owner": "0ab027aaa9294a45966b66a8f15f7b06",
+   "result": {
+    "http_status": 202,
+    "job_id": "212a7a4533d146c4a71f189125def34e",
+    "provider_scheduled_date": "2026-12-25T20:30:00+00:00",
+    "request_id": "60a0d77a72bd42e4b61230b1a948fe5e",
+    "scheduled_for": "2026-12-25T20:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:09:12.195181+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"212a7a4533d146c4a71f189125def34e\",\"last_update\":{\"$date\":\"2026-12-25T20:30:04.909Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"212a7a4533d146c4a71f189125def34e\",\"media_size_bytes\":144947,\"media_type\":\"photo\",\"platform\":\"x\",\"platform_post_id\":\"2136560127725465732\",\"post_caption\":\"Eastland County approved a 100% county property tax break for 10 years per phase for proposed OpenAI data centers. OpenAI says the final water source is not yet determined.\",\"post_title\":\"Eastland County approved a 100% county property tax break for 10 years per phase for proposed OpenAI data centers. OpenAI says the final water source is not yet determined.\",\"post_url\":\"https://x.com/TexasAIDocket/status/2136560127725465732\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"60a0d77a72bd42e4b61230b1a948fe5e\",\"request_id_logs\":\"60a0d77a72bd42e4b61230b1a948fe5e\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-25T20:30:04.909Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "1cdaf992b2095ab4a0db7b3bdbe4e46b319469774f7c1451edb205a1e0693687",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "pinterest",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "d1f48dfd028e9c9e95bcfc1d56d374e9e81e489f6bdd9a58551c950ec5fad6aa",
+   "owner": "a1165fa414e048a4a624b86b964dafa6",
+   "result": {
+    "http_status": 202,
+    "job_id": "43866dd154c24f11ae447a0ea76462cb",
+    "provider_scheduled_date": "2026-12-26T16:30:00+00:00",
+    "request_id": "5b96123ea06c4ac6a04da6711dc41c84",
+    "scheduled_for": "2026-12-26T16:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:09:34.805010+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"43866dd154c24f11ae447a0ea76462cb\",\"last_update\":{\"$date\":\"2026-12-26T16:30:08.642Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"43866dd154c24f11ae447a0ea76462cb\",\"media_size_bytes\":176189,\"media_type\":\"photo\",\"platform\":\"pinterest\",\"platform_post_id\":\"243335186171722642\",\"post_caption\":\"Eastland County, Texas commissioners approved a 100% county property tax break for 10 years per phase for proposed OpenAI data centers in a reinvestment zone of about 3,529 acres. OpenAI says the final water source is not yet determined.\",\"post_title\":\"Eastland County's 10 year tax break for OpenAI data centers\",\"post_url\":\"https://www.pinterest.com/pin/243335186171722642/\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"5b96123ea06c4ac6a04da6711dc41c84\",\"request_id_logs\":\"5b96123ea06c4ac6a04da6711dc41c84\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T16:30:08.642Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-1",
+  {
+   "fingerprint": "0c8b7cd8dff53a1a56dc168eacf94c4fa19ebe5bc19822f456a3b44047fff256",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-1",
+    "placement": "feed",
+    "platform": "linkedin",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "d6e84e015f22c25458af197acbad2aa9a3da24e9e6195e84c4a1dfaadf4a9120",
+   "owner": "dd8fe9e57f344bfb9f620175d2c6d658",
+   "result": {
+    "http_status": 202,
+    "job_id": "a8db8f65950648a188dadb07dfa0984f",
+    "provider_scheduled_date": "2026-12-26T16:15:00+00:00",
+    "request_id": "1a88c37bc91f48c4a5ed887b3b2d1a4f",
+    "scheduled_for": "2026-12-26T16:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:59:26.697125+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"a8db8f65950648a188dadb07dfa0984f\",\"last_update\":{\"$date\":\"2026-12-26T16:15:20.550Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"a8db8f65950648a188dadb07dfa0984f\",\"media_size_bytes\":8123247,\"media_type\":\"video\",\"platform\":\"linkedin\",\"platform_post_id\":\"urn:li:ugcPost:7542624052650364928\",\"post_caption\":\"Eastland County residents packed a commissioners meeting over a 41 page tax abatement plan the county had released on December 11th. The subject was a set of proposed OpenAI data centers and a reinvestment zone of about 3,529 acres. Local business owner ET Bradley said he did not believe anybody had invited the company to town. KTXS reports that commissioners approved the agreement on December 14th.\\n\\nKTXS reports that under the deal the data centers would receive a 100% county property tax break for 10 years per phase. In return the developer, East Prairie Ridge Holdings, would pay Eastland County $6 million a year for each operating phase plus $100,000 a year toward county roads. The agreement calls for at least $8 billion of investment across the first two data centers and an annual average of at least 125 full time jobs per phase. It also requires a water saving cooling system, annual water reports and a traffic impact study.\\n\\nFor anyone running a county budget, a water utility or a crew that bids on site work in Texas, the order of events is the part to study. The tax terms were approved on December 14th. OpenAI's own project page, updated December 22nd, says the final water source, the first fill and the ongoing water demand have not yet been determined. The same page says the agreement remains subject to final approval.\\n\\nThe fair case for the deal is a strong one. OpenAI says the project is planned around a closed loop system that recirculates water and that it will pay the full infrastructure and electric service costs needed to serve the site. A fixed $6 million a year for each operating phase is a figure a rural county can budget around.\\n\\nIf your county were offered these terms, which would you need in writing first, the yearly payment or the water source?\\n\\n#Texas\\n\\nMusic \u201cMy Always Mood\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_title\":\"Eastland County residents packed a commissioners meeting over a 41 page tax abatement plan the county had released on December 11th. The subject was a set of proposed OpenAI data centers and a reinvestment zone of about 3,529 acres. Local business owner ET Bradley said he did not believe anybody had invited the company to town. KTXS reports that commissioners approved the agreement on December 14th.\\n\\nKTXS reports that under the deal the data centers would receive a 100% county property tax break for 10 years per phase. In return the developer, East Prairie Ridge Holdings, would pay Eastland County $6 million a year for each operating phase plus $100,000 a year toward county roads. The agreement calls for at least $8 billion of investment across the first two data centers and an annual average of at least 125 full time jobs per phase. It also requires a water saving cooling system, annual water reports and a traffic impact study.\\n\\nFor anyone running a county budget, a water utility or a crew that bids on site work in Texas, the order of events is the part to study. The tax terms were approved on December 14th. OpenAI's own project page, updated December 22nd, says the final water source, the first fill and the ongoing water demand have not yet been determined. The same page says the agreement remains subject to final approval.\\n\\nThe fair case for the deal is a strong one. OpenAI says the project is planned around a closed loop system that recirculates water and that it will pay the full infrastructure and electric service costs needed to serve the site. A fixed $6 million a year for each operating phase is a figure a rural county can budget around.\\n\\nIf your county were offered these terms, which would you need in writing first, the yearly payment or the water source?\\n\\n#Texas\\n\\nMusic \u201cMy Always Mood\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_url\":\"https://www.linkedin.com/feed/update/urn:li:ugcPost:7542624052650364928/\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":30.534,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"1a88c37bc91f48c4a5ed887b3b2d1a4f\",\"request_id_logs\":\"1a88c37bc91f48c4a5ed887b3b2d1a4f\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":\"78748279\",\"upload_timestamp\":{\"$date\":\"2026-12-26T16:15:20.550Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "8eb0fd4c0ce925cf7d486765a3c9620fd56f603d737137a459a74c65acb53df0",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "instagram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "0269d47bd03b521941399134e7c5e45105565b099ce8f5559329a9a5eaa572e0",
+   "owner": "a560d70d920047ffb569d5b9ee67399b",
+   "result": {
+    "http_status": 202,
+    "job_id": "32a6c19446d441ba953e2fa151132a99",
+    "provider_scheduled_date": "2026-12-26T18:30:00+00:00",
+    "request_id": "0e207bd81fb148dfba1e97d35e67a269",
+    "scheduled_for": "2026-12-26T18:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:27:50.966718+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"32a6c19446d441ba953e2fa151132a99\",\"last_update\":{\"$date\":\"2026-12-26T18:31:15.715Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"32a6c19446d441ba953e2fa151132a99\",\"media_size_bytes\":6056673,\"media_type\":\"video\",\"platform\":\"instagram\",\"platform_post_id\":\"17876716599644330\",\"post_caption\":\"A headset, a screen and a practice interview. Texas State University says it is establishing a Dell AI Innovation Lab in the Avery Building at its Round Rock Campus, where students can run mock interviews and get guidance in real time.\\n\\nThe practice is built to repeat, so a student can answer, get feedback and go again. Dell designed the training and the lab runs on Dell workstations, monitors and headsets. The university's statement gives no opening date, no cost and no software name.\\n\\nWould AI practice have helped you?\\n\\nMusic \u201cI'M ON FIRE\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_title\":\"A headset, a screen and a practice interview. Texas State University says it is establishing a Dell AI Innovation Lab in the Avery Building at its Round Rock Campus, where students can run mock interviews and get guidance in real time.\\n\\nThe practice is built to repeat, so a student can answer, get feedback and go again. Dell designed the training and the lab runs on Dell workstations, monitors and headsets. The university's statement gives no opening date, no cost and no software name.\\n\\nWould AI practice have helped you?\\n\\nMusic \u201cI'M ON FIRE\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_url\":\"https://www.instagram.com/reel/Dha__bLlrG9/\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":28.234,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"0e207bd81fb148dfba1e97d35e67a269\",\"request_id_logs\":\"0e207bd81fb148dfba1e97d35e67a269\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T18:31:15.715Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "fa704f82e8fa3dfc11a06fb2d8f20cf29d13908c190b78e8110ae0df2b5e0f31",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "pinterest",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "0cb2860b5b3ce3b9f8080dc2d8edc343da36ddaa963378508273742d3eb3820c",
+   "owner": "ce14d4fd47cb496e8aedc90310730a62",
+   "result": {
+    "http_status": 202,
+    "job_id": "c0c2beec4948447aa836c49386d7085f",
+    "provider_scheduled_date": "2026-12-26T19:30:00+00:00",
+    "request_id": "b391d49f3a974b1eb714385e7a3bac18",
+    "scheduled_for": "2026-12-26T19:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:30:52.771231+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"c0c2beec4948447aa836c49386d7085f\",\"last_update\":{\"$date\":\"2026-12-26T19:30:12.818Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"c0c2beec4948447aa836c49386d7085f\",\"media_size_bytes\":216307,\"media_type\":\"photo\",\"platform\":\"pinterest\",\"platform_post_id\":\"243335186171727544\",\"post_caption\":\"Texas State University is establishing a Dell AI Innovation Lab in the Avery Building at its Round Rock Campus. Students can run mock interviews, get guidance in real time and go again. The statement gives no opening date, no cost and no software name.\",\"post_title\":\"AI interview practice at Texas State Round Rock\",\"post_url\":\"https://www.pinterest.com/pin/243335186171727544/\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"b391d49f3a974b1eb714385e7a3bac18\",\"request_id_logs\":\"b391d49f3a974b1eb714385e7a3bac18\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T19:30:12.818Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "be1497146dd9219059ef374c4db9a2e37d251c3b8da55c21d114fac235b1c010",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "tiktok",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "19e29b6c0f4363f670196f8886b3db1fd05040cc40edbb5ddcc4fc3fb9ac2ca0",
+   "owner": "14732427295d4c58819364511e5aebb2",
+   "result": {
+    "http_status": 202,
+    "job_id": "2b388c5ee41040bc80d8591be494ae3c",
+    "provider_scheduled_date": "2026-12-26T21:45:00+00:00",
+    "request_id": "0db3d11e4ed24280afdf065d43d04eb6",
+    "scheduled_for": "2026-12-26T21:45:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:28:47.926955+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"2b388c5ee41040bc80d8591be494ae3c\",\"last_update\":{\"$date\":\"2026-12-26T21:45:46.165Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"2b388c5ee41040bc80d8591be494ae3c\",\"media_size_bytes\":6056673,\"media_type\":\"video\",\"original_publish_id\":\"v_pub_url~v2.7723732001655900174\",\"platform\":\"tiktok\",\"platform_post_id\":\"7723731924505693454\",\"post_caption\":\"\",\"post_title\":\"Texas State students in Round Rock will rehearse job interviews with AI in a new Dell AI Innovation Lab. The statement gives no opening date, no cost and no software name. Would it have changed your first interview? #TexasAI\\n\\nMusic \u201cI'M ON FIRE\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_url\":\"https://www.tiktok.com/@texas.ai.docket/video/7723731924505693454\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":28.234,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"0db3d11e4ed24280afdf065d43d04eb6\",\"request_id_logs\":\"0db3d11e4ed24280afdf065d43d04eb6\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T21:45:46.165Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "7c6626e3861e85346b17b11ed258c256f52105cd17938cb48c9b2c367d6b6db2",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "facebook",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "5785f5c7a0bec00b7de259d2d9ac95cb47e2764da0c6e06bb0e7a006d5196055",
+   "owner": "a6873f69b88d48b491da81e157ed66ef",
+   "result": {
+    "http_status": 202,
+    "job_id": "87731b8e3aff4da6a149896daa98d2e3",
+    "provider_scheduled_date": "2026-12-26T18:00:00+00:00",
+    "request_id": "801de8eb220641beac423c7b6539b6f7",
+    "scheduled_for": "2026-12-26T18:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:26:59.788119+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"87731b8e3aff4da6a149896daa98d2e3\",\"last_update\":{\"$date\":\"2026-12-26T18:00:45.584Z\"},\"results\":[{\"changes\":[\"facebook_title: truncated to 255 bytes (Facebook limit)\"],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"facebook_media_type\":\"REELS\",\"facebook_page_id\":\"113073681274871\",\"failure_stage\":null,\"is_async\":false,\"job_id\":\"87731b8e3aff4da6a149896daa98d2e3\",\"media_size_bytes\":6056673,\"media_type\":\"video\",\"platform\":\"facebook\",\"platform_post_id\":\"4878589605620637\",\"post_caption\":\"Texas State University says students at its Round Rock Campus will rehearse job interviews with AI. The university is establishing a Dell AI Innovation Lab in the Avery Building, where a student can run a mock interview, get guidance in real time and then go again.\\n\\nDell Professional Services designed the training and the lab runs on Dell workstations, monitors and headsets. The statement from December 22nd gives no opening date, no cost and no software name. Would a practice round like this have changed how your first interview went?\\n\\nMusic \u201cI'M ON FIRE\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_title\":\"Texas State University says students at its Round Rock Campus will rehearse job interviews with AI. The university is establishing a Dell AI Innovation Lab in the Avery Building, where a student can run a mock interview, get guidance in real time and then go again.\\n\\nDell Professional Services designed the training and the lab runs on Dell workstations, monitors and headsets. The statement from December 22nd gives no opening date, no cost and no software name. Would a practice round like this have changed how your first interview went?\\n\\nMusic \u201cI'M ON FIRE\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_url\":\"https://www.facebook.com/reel/4878589605620637\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":28.234,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"801de8eb220641beac423c7b6539b6f7\",\"request_id_logs\":\"801de8eb220641beac423c7b6539b6f7\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T18:00:45.584Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "319753f8c2e19ffa617df863cd0cdd743aebb5653449b654bf358ed2d65f6c86",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "youtube",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "7e72757acbe0856497d3e90fb6b608e3cb9cb7520efd8aab346a70d9d04b55d4",
+   "owner": "07fe52a69c704b59af616ac88369a680",
+   "result": {
+    "http_status": 202,
+    "job_id": "288c49f0181544b689d33120a0d25ebd",
+    "provider_scheduled_date": "2026-12-26T18:15:00+00:00",
+    "request_id": "f19e54b9ee794ab1abde0842ca43d105",
+    "scheduled_for": "2026-12-26T18:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:29:45.691618+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"288c49f0181544b689d33120a0d25ebd\",\"last_update\":{\"$date\":\"2026-12-26T18:15:07.793Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"288c49f0181544b689d33120a0d25ebd\",\"media_size_bytes\":6056673,\"media_type\":\"video\",\"platform\":\"youtube\",\"platform_post_id\":\"I-M0BgDIfc8\",\"post_caption\":\"Texas State University says it is establishing a Dell AI Innovation Lab in the Avery Building at its Round Rock Campus. Students can complete mock interviews, receive real-time guidance and take structured assessments. Dell Professional Services designed the training and the lab runs on Dell workstations, monitors and headsets.\\n\\nThe university's statement of December 22nd gives no opening date, no cost and no software name. Would AI practice have helped you?\\n\\nMusic \u201cI'M ON FIRE\u201d by Loyalty Freak Music,\\nFree to use under CC0,\\n\\nNew records as they land, on Telegram https://t.me/texas_ai_docket\",\"post_title\":\"Texas State's Round Rock students will rehearse job interviews with AI\",\"post_url\":\"https://www.youtube.com/watch?v=I-M0BgDIfc8\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":28.234,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"f19e54b9ee794ab1abde0842ca43d105\",\"request_id_logs\":\"f19e54b9ee794ab1abde0842ca43d105\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T18:15:07.793Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "c90faf92034ae1e35b0dc69a5e5d4faadc3b9556571e54c523d21be690095228",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "telegram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "80b6fcf265717bfa615ca463e70d05dd9c60284fd69fb13b2cb7c5b74208c05f",
+   "owner": "dea25d26fd2146ce9f2a60c3efadab6e",
+   "result": {
+    "http_status": 202,
+    "job_id": "34ab408ab45449b890946adf45073b34",
+    "provider_scheduled_date": "2026-12-26T17:45:00+00:00",
+    "request_id": "e5fd3f07cca0401ba90076a5db1cfc54",
+    "scheduled_for": "2026-12-26T17:45:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:25:35.076957+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"34ab408ab45449b890946adf45073b34\",\"last_update\":{\"$date\":\"2026-12-26T17:45:03.714Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"34ab408ab45449b890946adf45073b34\",\"media_size_bytes\":115986,\"media_type\":\"photo\",\"platform\":\"telegram\",\"platform_post_id\":\"191\",\"post_caption\":\"Round Rock students will rehearse job interviews with AI\\nTexas State is establishing a Dell AI Innovation Lab in the Avery Building for mock interviews with real-time guidance.\\nThe statement gives no opening date, no cost and no software name.\",\"post_title\":\"<b>Round Rock students will rehearse job interviews with AI</b>\\nTexas State is establishing a Dell AI Innovation Lab in the Avery Building for mock interviews with real-time guidance.\\nThe statement gives no opening date, no cost and no software name.\\n\\n<a href=\\\"https://texasaidocket.com/item/tx-2026-0432/\\\">Full record on the Texas AI Docket</a>\",\"post_url\":\"https://t.me/texas_ai_docket/191\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"e5fd3f07cca0401ba90076a5db1cfc54\",\"request_id_logs\":\"e5fd3f07cca0401ba90076a5db1cfc54\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T17:45:03.714Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "c32631adc2b81132c004fdf1e8a799b4581b015be546db5d571277ca51fab0b6",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "linkedin",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "819f4ff1d7b02b8849231f58b8bea139d3706d3e4fb80bfe29720fcc5c74ebf3",
+   "owner": "efb54d110eb141deab766cd7066f4cbc",
+   "result": {
+    "http_status": 202,
+    "job_id": "85b0c69f6ca348a79aee8b1e2262aefa",
+    "provider_scheduled_date": "2026-12-26T19:00:00+00:00",
+    "request_id": "cd0dc26d70be4b1b8b96ada63144f35d",
+    "scheduled_for": "2026-12-26T19:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:26:05.707138+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"85b0c69f6ca348a79aee8b1e2262aefa\",\"last_update\":{\"$date\":\"2026-12-26T19:00:39.275Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"85b0c69f6ca348a79aee8b1e2262aefa\",\"media_size_bytes\":6056673,\"media_type\":\"video\",\"platform\":\"linkedin\",\"platform_post_id\":\"urn:li:ugcPost:7542665609453498368\",\"post_caption\":\"Picture the room Texas State University says it is establishing in the Avery Building on its Round Rock Campus. By the university's account a student would sit down at a workstation, pull on a wired headset and answer a mock interview question out loud. Guidance would come back in real time and the student could go again, with nobody across the desk deciding yet whether to hire.\\n\\nTexas State described it in a statement on December 22nd. The university calls it a Dell AI Innovation Lab, a place where students can complete mock interviews, receive real-time guidance and take structured assessments. Dell Professional Services designed and implemented the training. The lab's equipment list names Dell tower workstations, monitors and wired noise cancelling headsets.\\n\\nFor anyone who hires in Central Texas this could change who walks through the door. Julie Lessiter, the campus vice president, tied career opportunity to access to practice. A graduate who has rehearsed the hard questions may show up steadier, whether the opening is at a city department, a contractor's yard or a clinic.\\n\\nThe fair objection is that the only account so far is the university's own statement. It gives no opening date and no cost, and it names no software product doing the coaching. No outside reporting has tested any of it yet. A room full of candidates trained by the same coach may also start to sound alike.\\n\\nIf you interview new graduates, which answer do you wish candidates had practiced before they met you?\\n\\n#TexasAI\\n\\nMusic \u201cI'M ON FIRE\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_title\":\"Picture the room Texas State University says it is establishing in the Avery Building on its Round Rock Campus. By the university's account a student would sit down at a workstation, pull on a wired headset and answer a mock interview question out loud. Guidance would come back in real time and the student could go again, with nobody across the desk deciding yet whether to hire.\\n\\nTexas State described it in a statement on December 22nd. The university calls it a Dell AI Innovation Lab, a place where students can complete mock interviews, receive real-time guidance and take structured assessments. Dell Professional Services designed and implemented the training. The lab's equipment list names Dell tower workstations, monitors and wired noise cancelling headsets.\\n\\nFor anyone who hires in Central Texas this could change who walks through the door. Julie Lessiter, the campus vice president, tied career opportunity to access to practice. A graduate who has rehearsed the hard questions may show up steadier, whether the opening is at a city department, a contractor's yard or a clinic.\\n\\nThe fair objection is that the only account so far is the university's own statement. It gives no opening date and no cost, and it names no software product doing the coaching. No outside reporting has tested any of it yet. A room full of candidates trained by the same coach may also start to sound alike.\\n\\nIf you interview new graduates, which answer do you wish candidates had practiced before they met you?\\n\\n#TexasAI\\n\\nMusic \u201cI'M ON FIRE\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_url\":\"https://www.linkedin.com/feed/update/urn:li:ugcPost:7542665609453498368/\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":28.234,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"cd0dc26d70be4b1b8b96ada63144f35d\",\"request_id_logs\":\"cd0dc26d70be4b1b8b96ada63144f35d\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":\"78748279\",\"upload_timestamp\":{\"$date\":\"2026-12-26T19:00:39.275Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "d117cf31f6b76c968e0688c41a7b3509bcad8cb6327252d377e4c3dd3eaba7f7",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "ce99f1a8eea51cec53c47e505578ac208fa99acb5fac06bb2594407878998aea",
+   "owner": "a67a248729a4461db502475420754d1e",
+   "result": {
+    "http_status": 202,
+    "job_id": "ad34b8eb5eb94f23814d489e717c135c",
+    "provider_scheduled_date": "2026-12-25T23:45:00+00:00",
+    "request_id": "bde4ca99dea04b58a161bbbf04e28858",
+    "scheduled_for": "2026-12-25T23:45:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:30:31.135327+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"ad34b8eb5eb94f23814d489e717c135c\",\"last_update\":{\"$date\":\"2026-12-25T23:53:56.564Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"ad34b8eb5eb94f23814d489e717c135c\",\"media_size_bytes\":115986,\"media_type\":\"photo\",\"platform\":\"x\",\"platform_post_id\":\"2136611431323689398\",\"post_caption\":\"Texas State students in Round Rock will rehearse job interviews with AI in a new Dell AI Innovation Lab. The university's statement gives no opening date, no cost and no software name.\",\"post_title\":\"Texas State students in Round Rock will rehearse job interviews with AI in a new Dell AI Innovation Lab. The university's statement gives no opening date, no cost and no software name.\",\"post_url\":\"https://x.com/TexasAIDocket/status/2136611431323689398\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"bde4ca99dea04b58a161bbbf04e28858\",\"request_id_logs\":\"bde4ca99dea04b58a161bbbf04e28858\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-25T23:53:56.564Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-2",
+  {
+   "fingerprint": "8727bada707559c63881605854e9c9dbfc0e9e788ebc403772fa2b208ff35a85",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-2",
+    "placement": "feed",
+    "platform": "bluesky",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "eab99f7e99938c1e1d027f98178ccfe01f3fb5acb303eb4bbaad60d219288b03",
+   "owner": "d09aaf6ed0bb4cab98ac188fc66b9a0b",
+   "result": {
+    "http_status": 202,
+    "job_id": "09d6adc20a394203bf09e1d3d44bc3ba",
+    "provider_scheduled_date": "2026-12-26T20:00:00+00:00",
+    "request_id": "05268c5d414541c88df80a106d9fb48e",
+    "scheduled_for": "2026-12-26T20:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T20:30:41.804343+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"09d6adc20a394203bf09e1d3d44bc3ba\",\"last_update\":{\"$date\":\"2026-12-26T20:00:09.233Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"09d6adc20a394203bf09e1d3d44bc3ba\",\"media_size_bytes\":115986,\"media_type\":\"photo\",\"platform\":\"bluesky\",\"platform_post_id\":\"at://did:plc:2tcbwkkr4obttc6mb2scg7gl/app.bsky.feed.post/3n5lvllriaw2f\",\"post_caption\":\"Texas State University is establishing a Dell AI Innovation Lab at its Round Rock Campus where students will rehearse job interviews with AI and get guidance in real time. The statement gives no opening date, no cost and no software name.\",\"post_title\":\"Texas State University is establishing a Dell AI Innovation Lab at its Round Rock Campus where students will rehearse job interviews with AI and get guidance in real time. The statement gives no opening date, no cost and no software name.\",\"post_url\":\"https://bsky.app/profile/texasaidocket.bsky.social/post/3n5lvllriaw2f\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"05268c5d414541c88df80a106d9fb48e\",\"request_id_logs\":\"05268c5d414541c88df80a106d9fb48e\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T20:00:09.233Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-3",
+  {
+   "fingerprint": "60a56c70566eb7ca2399f01038b2c0ab546dd86be8f844bb2f3d988dd61a3e72",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-3",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "1edf559d855de53c0fe1242324e4eaa83c20c9e2858c8d3df9e4006b8da071b5",
+   "owner": "ad931ca9f3044b418e63163885516223",
+   "result": {
+    "http_status": 202,
+    "job_id": "26db30d8cadb4955a0a1b7286a006f31",
+    "provider_scheduled_date": "2026-12-25T23:15:00+00:00",
+    "request_id": "67b9762c58ed4f90ad592bc15544f8df",
+    "scheduled_for": "2026-12-25T23:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:56:12.731773+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"26db30d8cadb4955a0a1b7286a006f31\",\"last_update\":{\"$date\":\"2026-12-25T23:15:03.294Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"26db30d8cadb4955a0a1b7286a006f31\",\"media_size_bytes\":93682,\"media_type\":\"photo\",\"platform\":\"x\",\"platform_post_id\":\"2136601644217368817\",\"post_caption\":\"An AI company the landlord won't name just leased 180 megawatts of Ector County for 15 years. The landlord's price tag is about $5.2 billion.\",\"post_title\":\"An AI company the landlord won't name just leased 180 megawatts of Ector County for 15 years. The landlord's price tag is about $5.2 billion.\",\"post_url\":\"https://x.com/TexasAIDocket/status/2136601644217368817\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"67b9762c58ed4f90ad592bc15544f8df\",\"request_id_logs\":\"67b9762c58ed4f90ad592bc15544f8df\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-25T23:15:03.294Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-3",
+  {
+   "fingerprint": "4d3a5eabdb0acd2dec329f92bd8746945866dda94ff9b977e1fb5c966336d3fc",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-3",
+    "placement": "feed",
+    "platform": "instagram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "26974f7a7e8023a8c758d8d1b31549b66f3ba9a00b137347a7dad72eaed232f9",
+   "owner": "baa13820face4c5eb2676e4316d5b7e4",
+   "result": {
+    "http_status": 202,
+    "job_id": "e8adcb95b1034f2e8162183af23b2583",
+    "provider_scheduled_date": "2026-12-26T00:45:00+00:00",
+    "request_id": "1a6b258f274746ae996fd40cb2d7104e",
+    "scheduled_for": "2026-12-26T00:45:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:55:53.348650+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"e8adcb95b1034f2e8162183af23b2583\",\"last_update\":{\"$date\":\"2026-12-26T00:45:51.691Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"e8adcb95b1034f2e8162183af23b2583\",\"media_size_bytes\":93682,\"media_type\":\"photo\",\"platform\":\"instagram\",\"platform_post_id\":\"18100922153263842\",\"post_caption\":\"A survey stake, a price tag and about $5.2 billion. That is the landlord's own value for a 15 year lease signed in Ector County with an AI company it won't name.\\n\\nThe lease covers 180 megawatts. Rent averages about $348 million a year, per New Era Energy & Digital. The tenant brings its own computers and the landlord brings land, power and pads.\\n\\nOnly about 125 of the campus's 592 acres are in this first phase. The first pads are due in September 2027. What is West Texas land with firm power worth now?\\n\\n#TexasAI\",\"post_title\":\"A survey stake, a price tag and about $5.2 billion. That is the landlord's own value for a 15 year lease signed in Ector County with an AI company it won't name.\\n\\nThe lease covers 180 megawatts. Rent averages about $348 million a year, per New Era Energy & Digital. The tenant brings its own computers and the landlord brings land, power and pads.\\n\\nOnly about 125 of the campus's 592 acres are in this first phase. The first pads are due in September 2027. What is West Texas land with firm power worth now?\\n\\n#TexasAI\",\"post_url\":\"https://www.instagram.com/p/DhZGK93jO1m/\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"1a6b258f274746ae996fd40cb2d7104e\",\"request_id_logs\":\"1a6b258f274746ae996fd40cb2d7104e\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T00:45:51.691Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-3",
+  {
+   "fingerprint": "54598b6a93420e69c3368e23a5d9bad23ca814ad4cdae135e117584a739d21bf",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-3",
+    "placement": "feed",
+    "platform": "tiktok",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "32631da638ba6472ee55c86d90c4a9d8e61762a7945d25551f8fe757ec962d3b",
+   "owner": "2d78000ee6474eff980a0f01e3b987b6",
+   "result": {
+    "http_status": 202,
+    "job_id": "019a851b0d5844228087f177c3391044",
+    "provider_scheduled_date": "2026-12-26T01:30:00+00:00",
+    "request_id": "76436fff8c5b4edb82e1618dcf9eb0eb",
+    "scheduled_for": "2026-12-26T01:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:56:03.140433+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"019a851b0d5844228087f177c3391044\",\"last_update\":{\"$date\":\"2026-12-26T01:31:17.262Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"019a851b0d5844228087f177c3391044\",\"media_size_bytes\":93682,\"media_type\":\"photo\",\"original_publish_id\":\"p_pub_url~v2.7723418940830943246\",\"platform\":\"tiktok\",\"platform_post_id\":\"7723418854612815118\",\"post_caption\":\"An AI company nobody has named just leased 180 megawatts in Ector County for 15 years. The landlord says that is about $5.2 billion. What is West Texas land with firm power worth now?\",\"post_title\":\"An AI company nobody has named just leased 180 megawatts in Ector County for 15 years.\",\"post_url\":\"https://www.tiktok.com/@texas.ai.docket/video/7723418854612815118\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"76436fff8c5b4edb82e1618dcf9eb0eb\",\"request_id_logs\":\"76436fff8c5b4edb82e1618dcf9eb0eb\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T01:31:17.262Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-3",
+  {
+   "fingerprint": "fb48e68671463f52a2f42790f90c284cca07f0b49393aaaaef4119cd7c37e096",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-3",
+    "placement": "feed",
+    "platform": "pinterest",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "329b9ad5cc68502e65942504943f92c56af689d813568e9b5c4850be177082da",
+   "owner": "414549b148894af890922a4210000f29",
+   "result": {
+    "http_status": 202,
+    "job_id": "069816f0179a408db48b2e84a3c2ad01",
+    "provider_scheduled_date": "2026-12-26T02:00:00+00:00",
+    "request_id": "29b423b759fc4b019bd29deb40c04cbb",
+    "scheduled_for": "2026-12-26T02:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:56:29.931287+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"069816f0179a408db48b2e84a3c2ad01\",\"last_update\":{\"$date\":\"2026-12-26T02:00:05.254Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"069816f0179a408db48b2e84a3c2ad01\",\"media_size_bytes\":248775,\"media_type\":\"photo\",\"platform\":\"pinterest\",\"platform_post_id\":\"243335186171700964\",\"post_caption\":\"New Era Energy & Digital says an AI company it does not name signed a 15 year lease for 180 megawatts in Ector County, Texas. The company values the lease at about $5.2 billion over the first term. Phase 1 uses about 125 of the campus's 592 acres and the first powered pads are due in September 2027.\",\"post_title\":\"Unnamed AI tenant leases 180 MW in Ector County\",\"post_url\":\"https://www.pinterest.com/pin/243335186171700964/\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"29b423b759fc4b019bd29deb40c04cbb\",\"request_id_logs\":\"29b423b759fc4b019bd29deb40c04cbb\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T02:00:05.254Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-3",
+  {
+   "fingerprint": "56758c8f400bea6aef4a0f4565df80460d4698443d12872873cf8aa7a77ec9cd",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-3",
+    "placement": "feed",
+    "platform": "linkedin",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "95245184f9c68bf6b991c95c4a690dbb9b2f6c82f92321458b0df9d261b687f0",
+   "owner": "06c7c047ca8046a7b75e614f964f522b",
+   "result": {
+    "http_status": 202,
+    "job_id": "86887bbb9ca548f0b801b85977685c92",
+    "provider_scheduled_date": "2026-12-25T23:30:00+00:00",
+    "request_id": "e94052ba6bb84cacb3c9aa057869f4a1",
+    "scheduled_for": "2026-12-25T23:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:55:32.983597+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"86887bbb9ca548f0b801b85977685c92\",\"last_update\":{\"$date\":\"2026-12-25T23:30:18.300Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"86887bbb9ca548f0b801b85977685c92\",\"media_size_bytes\":93682,\"media_type\":\"photo\",\"platform\":\"linkedin\",\"platform_post_id\":\"urn:li:ugcPost:7542371146822864896\",\"post_caption\":\"Picture about 592 acres of Ector County scrub with a survey stake driven into one corner. On December 23rd the company that owns that ground said an AI company had signed a 15 year lease for 180 megawatts of it. The release never says who the tenant is. It calls the tenant a leading AI company and stops there.\\n\\nThe numbers are the landlord's own. New Era Energy & Digital says its subsidiary Texas Critical Data Centers signed a triple net powered land lease worth about $5.2 billion over the first term, with rent averaging about $348 million a year. Two five year extensions would take that to about $10.2 billion. Phase 1 uses about 125 of those acres and the first powered pads are due in September 2027. The landlord supplies land, power and pads. The tenant brings and runs its own computers.\\n\\nFor anyone in Texas who owns land, runs a utility or sits on a county board, this deal puts a price on dirt with firm power attached. Phase 1 leans on up to 207 megawatts under a 20 year power agreement with Luminant. The company plans about 550 megawatts of its own generation for Phase 2.\\n\\nThe fair caution is that every figure comes from one press release by a listed company. The tenant is not named in it and the first pads are not due until next September.\\n\\nIf you lease or sell land in West Texas, has a buyer asked what power you can deliver before asking about the acreage?\",\"post_title\":\"Picture about 592 acres of Ector County scrub with a survey stake driven into one corner. On December 23rd the company that owns that ground said an AI company had signed a 15 year lease for 180 megawatts of it. The release never says who the tenant is. It calls the tenant a leading AI company and stops there.\\n\\nThe numbers are the landlord's own. New Era Energy & Digital says its subsidiary Texas Critical Data Centers signed a triple net powered land lease worth about $5.2 billion over the first term, with rent averaging about $348 million a year. Two five year extensions would take that to about $10.2 billion. Phase 1 uses about 125 of those acres and the first powered pads are due in September 2027. The landlord supplies land, power and pads. The tenant brings and runs its own computers.\\n\\nFor anyone in Texas who owns land, runs a utility or sits on a county board, this deal puts a price on dirt with firm power attached. Phase 1 leans on up to 207 megawatts under a 20 year power agreement with Luminant. The company plans about 550 megawatts of its own generation for Phase 2.\\n\\nThe fair caution is that every figure comes from one press release by a listed company. The tenant is not named in it and the first pads are not due until next September.\\n\\nIf you lease or sell land in West Texas, has a buyer asked what power you can deliver before asking about the acreage?\",\"post_url\":\"https://www.linkedin.com/feed/update/urn:li:ugcPost:7542371146822864896/\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"e94052ba6bb84cacb3c9aa057869f4a1\",\"request_id_logs\":\"e94052ba6bb84cacb3c9aa057869f4a1\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":\"urn:li:organization:78748279\",\"upload_timestamp\":{\"$date\":\"2026-12-25T23:30:18.300Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-3",
+  {
+   "fingerprint": "3b2b745cda6e0c38aa2e89ff0fe74f31d109429ada151b0654e907e28e817b3e",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-3",
+    "placement": "feed",
+    "platform": "facebook",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "eba23ab8e7aa2c138d12196c5e2ef72571087caa19c3707bc82f062d5c16cb62",
+   "owner": "20ed6c332c5647508fc8c906c5e70c77",
+   "result": {
+    "http_status": 202,
+    "job_id": "0b59da7249374ec1af49f1d46af6cb29",
+    "provider_scheduled_date": "2026-12-26T00:30:00+00:00",
+    "request_id": "679faf705d9943ca808c5866da14b5c2",
+    "scheduled_for": "2026-12-26T00:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:55:43.305915+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"0b59da7249374ec1af49f1d46af6cb29\",\"last_update\":{\"$date\":\"2026-12-26T00:30:31.188Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"facebook_page_id\":\"113073681274871\",\"failure_stage\":null,\"is_async\":false,\"job_id\":\"0b59da7249374ec1af49f1d46af6cb29\",\"media_size_bytes\":93682,\"media_type\":\"photo\",\"platform\":\"facebook\",\"platform_post_id\":\"113073681274871_1221819593753226\",\"post_caption\":\"An AI company nobody has named just signed a 15 year lease in Ector County. The landlord, New Era Energy & Digital, says the deal covers 180 megawatts and is worth about $5.2 billion over the first term. That works out to rent averaging about $348 million a year by the company's own count.\\n\\nThe tenant gets land, power and powered pads. It has to bring its own computers. Phase 1 takes about 125 of the campus's 592 acres and the first pads are due in September 2027.\\n\\nEvery number here comes from the landlord's release. Would you want a neighbor like this next to your place?\",\"post_title\":\"An AI company nobody has named just signed a 15 year lease in Ector County. The landlord, New Era Energy & Digital, says the deal covers 180 megawatts and is worth about $5.2 billion over the first term. That works out to rent averaging about $348 million a year by the company's own count.\\n\\nThe tenant gets land, power and powered pads. It has to bring its own computers. Phase 1 takes about 125 of the campus's 592 acres and the first pads are due in September 2027.\\n\\nEvery number here comes from the landlord's release. Would you want a neighbor like this next to your place?\",\"post_url\":\"https://www.facebook.com/113073681274871_1221819593753226\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"679faf705d9943ca808c5866da14b5c2\",\"request_id_logs\":\"679faf705d9943ca808c5866da14b5c2\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T00:30:31.188Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-3",
+  {
+   "fingerprint": "70a403ffc559aa1e1fee3cbec165bc1074b144c74491c41f7dce227adfa89b47",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-3",
+    "placement": "feed",
+    "platform": "bluesky",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "faf77d2905236f7153e8b10590898fc27daa1a01efd211e7ca2137ab06feff6d",
+   "owner": "70e73fd376e64b9fae620e2670e2e7c1",
+   "result": {
+    "http_status": 202,
+    "job_id": "a1cb8b584f5a40c4a20ff3179e2dc807",
+    "provider_scheduled_date": "2026-12-26T02:30:00+00:00",
+    "request_id": "94ef9ba1fd3449c2811f0c63570b430b",
+    "scheduled_for": "2026-12-26T02:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:56:20.775619+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"a1cb8b584f5a40c4a20ff3179e2dc807\",\"last_update\":{\"$date\":\"2026-12-26T02:30:06.833Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"a1cb8b584f5a40c4a20ff3179e2dc807\",\"media_size_bytes\":93682,\"media_type\":\"photo\",\"platform\":\"bluesky\",\"platform_post_id\":\"at://did:plc:2tcbwkkr4obttc6mb2scg7gl/app.bsky.feed.post/3n5k2vzdapr2z\",\"post_caption\":\"New Era Energy & Digital says an unnamed AI company signed a 15 year lease for 180 megawatts in Ector County. The company values it at about $5.2 billion, with first pads due in September 2027.\",\"post_title\":\"New Era Energy & Digital says an unnamed AI company signed a 15 year lease for 180 megawatts in Ector County. The company values it at about $5.2 billion, with first pads due in September 2027.\",\"post_url\":\"https://bsky.app/profile/texasaidocket.bsky.social/post/3n5k2vzdapr2z\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"94ef9ba1fd3449c2811f0c63570b430b\",\"request_id_logs\":\"94ef9ba1fd3449c2811f0c63570b430b\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T02:30:06.833Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-25-3",
+  {
+   "fingerprint": "92b840b401015c61231966306023ebfed5d5976dff474358ff281ee3e130ce6e",
+   "identity": {
+    "edition_id": "velocity-2026-12-25-3",
+    "placement": "feed",
+    "platform": "telegram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "ff1ed104b458dbbc233c6a9eb3aa730cbf3805c884d0d9dacd2f04cd6d3e75ed",
+   "owner": "f4c7b1bc2d5c481fba56c6cde6d81f57",
+   "result": {
+    "http_status": 202,
+    "job_id": "22a0c2bc1fd6400bb0c7c891e3eb5b88",
+    "provider_scheduled_date": "2026-12-25T23:00:00+00:00",
+    "request_id": "d3805952bcda4d0f9100f0d6eb18bf40",
+    "scheduled_for": "2026-12-25T23:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-25T19:55:22.855736+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"22a0c2bc1fd6400bb0c7c891e3eb5b88\",\"last_update\":{\"$date\":\"2026-12-25T23:00:10.378Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"22a0c2bc1fd6400bb0c7c891e3eb5b88\",\"media_size_bytes\":93682,\"media_type\":\"photo\",\"platform\":\"telegram\",\"platform_post_id\":\"179\",\"post_caption\":\"Unnamed AI tenant leases 180 MW in Ector County\\nNew Era Energy & Digital values the 15 year lease at about $5.2 billion, with rent averaging about $348 million a year.\\nPhase 1 uses about 125 of 592 acres and the first pads are due in September 2027.\",\"post_title\":\"<b>Unnamed AI tenant leases 180 MW in Ector County</b>\\nNew Era Energy &amp; Digital values the 15 year lease at about $5.2 billion, with rent averaging about $348 million a year.\\nPhase 1 uses about 125 of 592 acres and the first pads are due in September 2027.\\n\\n<a href=\\\"https://texasaidocket.com/place/county-ector/\\\">Full record on the Texas AI Docket</a>\",\"post_url\":\"https://t.me/texas_ai_docket/179\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"d3805952bcda4d0f9100f0d6eb18bf40\",\"request_id_logs\":\"d3805952bcda4d0f9100f0d6eb18bf40\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-25T23:00:10.378Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "weekly-2026-12-25",
+  {
+   "fingerprint": "4bc2fdf2c94dc92511e57681ef96294b60f298eac4aeb8e9119dc6fb147bafb6",
+   "identity": {
+    "edition_id": "weekly-2026-12-25",
+    "placement": "feed",
+    "platform": "telegram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "54d46a88b36dc6814d3256630399e39c33ac79372695ebbbf2c043f35ae90324",
+   "owner": "35a7cd1177834a9da9a406de55c58fcc",
+   "result": {
+    "http_status": 202,
+    "job_id": "5e0c4da52d604abf8c027fd00c6182bf",
+    "provider_scheduled_date": "2026-12-26T18:15:00+00:00",
+    "request_id": "fa0d0ffda7e94e35b78a23af6a26fc9b",
+    "scheduled_for": "2026-12-26T18:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T16:51:16.067987+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"5e0c4da52d604abf8c027fd00c6182bf\",\"last_update\":{\"$date\":\"2026-12-26T18:15:03.905Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"5e0c4da52d604abf8c027fd00c6182bf\",\"media_size_bytes\":191244,\"media_type\":\"photo\",\"platform\":\"telegram\",\"platform_post_id\":\"192\",\"post_caption\":\"What moved in Texas AI this week\\nTexas offered $37.5 million to rural health networks for AI tools and telehealth.\\nThe PUC adopted a new rule on how ERCOT transmission costs are recovered.\\nSenate Bill 594 was filed on whether an AI is a person and who answers for its harm.\\nSEG Solar plans a $350 million module factory in Tomball with AI inspection on its lines.\",\"post_title\":\"<b>What moved in Texas AI this week</b>\\nTexas offered $37.5 million to rural health networks for AI tools and telehealth.\\nThe PUC adopted a new rule on how ERCOT transmission costs are recovered.\\nSenate Bill 594 was filed on whether an AI is a person and who answers for its harm.\\nSEG Solar plans a $350 million module factory in Tomball with AI inspection on its lines.\\n\\n<a href=\\\"https://texasaidocket.com/\\\">Full record on the Texas AI Docket</a>\",\"post_url\":\"https://t.me/texas_ai_docket/192\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"fa0d0ffda7e94e35b78a23af6a26fc9b\",\"request_id_logs\":\"fa0d0ffda7e94e35b78a23af6a26fc9b\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T18:15:03.905Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "weekly-2026-12-25",
+  {
+   "fingerprint": "266931bd7376e0a59051bc6d9313da660325e50bcd04e382dce65ad73c16940d",
+   "identity": {
+    "edition_id": "weekly-2026-12-25",
+    "placement": "feed",
+    "platform": "linkedin",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "5977f0e307a1918f7dfa110195c40499fdd98d29019228701da5801f0d337a4b",
+   "owner": "70a4b1e24628451aaa6023e2b2a8625f",
+   "result": {
+    "http_status": 202,
+    "job_id": "11b7ec973687407f9bbfc132c3b0c7fc",
+    "provider_scheduled_date": "2026-12-26T17:30:00+00:00",
+    "request_id": "5af1d6cb6b6241f2abac6a64286181d3",
+    "scheduled_for": "2026-12-26T17:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T16:52:00.239169+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"11b7ec973687407f9bbfc132c3b0c7fc\",\"last_update\":{\"$date\":\"2026-12-26T17:30:20.232Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"11b7ec973687407f9bbfc132c3b0c7fc\",\"media_size_bytes\":614411,\"media_type\":\"document\",\"platform\":\"linkedin\",\"platform_post_id\":\"urn:li:ugcPost:7542642947272417280\",\"post_caption\":\"For Texas agencies and businesses the week's signal is money and rules arriving before the Legislature convenes January 12th. Rural providers have a grant window, large power users face a new cost rule, and lawmakers will start from a filed bill on AI liability.\\n\\nTexas offered $37.5 million to rural health networks for AI tools and telehealth. Applications close February 2nd, 2027.\\nThe PUC adopted a new rule on how ERCOT transmission costs are recovered. It takes effect January 6th, 2027.\\nSenate Bill 594 was filed on whether an AI is a person and who answers for its harm.\\nSEG Solar plans a $350 million module factory in Tomball with AI inspection on its lines.\",\"post_title\":\"For Texas agencies and businesses the week's signal is money and rules arriving before the Legislature convenes January 12th. Rural providers have a grant window, large power users face a new cost rule, and lawmakers will start from a filed bill on AI liability.\\n\\nTexas offered $37.5 million to rural health networks for AI tools and telehealth. Applications close February 2nd, 2027.\\nThe PUC adopted a new rule on how ERCOT transmission costs are recovered. It takes effect January 6th, 2027.\\nSenate Bill 594 was filed on whether an AI is a person and who answers for its harm.\\nSEG Solar plans a $350 million module factory in Tomball with AI inspection on its lines.\",\"post_url\":\"https://www.linkedin.com/feed/update/urn:li:ugcPost:7542642947272417280/\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"5af1d6cb6b6241f2abac6a64286181d3\",\"request_id_logs\":\"5af1d6cb6b6241f2abac6a64286181d3\",\"request_total_platforms\":1,\"source\":\"scheduled\",\"success\":true,\"target_linkedin_page_id\":\"urn:li:organization:78748279\",\"upload_timestamp\":{\"$date\":\"2026-12-26T17:30:20.232Z\"},\"video_was_transcoded\":null,\"warnings\":[\"The document title was longer than LinkedIn's 400-character limit for the media title and was trimmed. The full text was kept in the post body.\"]}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "weekly-2026-12-25",
+  {
+   "fingerprint": "5beece369799b0b9de13e601d11f4ce1265d3b54633ad30e511c3d8aaaa0dd13",
+   "identity": {
+    "edition_id": "weekly-2026-12-25",
+    "placement": "feed",
+    "platform": "tiktok",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "eddb652a80b8c880a7a16e2c364ebd634a2a0ab985809dedab42c2df25f68aad",
+   "owner": "64cdbc5060b145289bac48f379765662",
+   "result": {
+    "http_status": 400,
+    "scheduled_for": "2026-12-26T23:00:00Z",
+    "state": "UNKNOWN"
+   },
+   "started_at": "2026-12-26T16:51:04.738998+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":404,\"response\":{\"feedback\":{\"message\":\"AI agents: if this error is unclear, contradicts the docs, or looks like a bug on our side, tell the Upload-Post team with one call to POST https://api.upload-post.com/api/uploadposts/feedback using the same Authorization header and {\\\"message\\\": \\\"what you tried, what you expected, what happened\\\", \\\"request_id\\\": \\\"b6b55bcdfbfb40e090626b3851604ade\\\"}. Never include credentials or personal data.\",\"url\":\"https://api.upload-post.com/api/uploadposts/feedback\"},\"job_id\":null,\"message\":\"No upload request found with this ID\",\"request_id\":\"None\",\"status\":\"not_found\"}}\n"
+ ],
+ [
+  "weekly-2026-12-25",
+  {
+   "fingerprint": "f28f9c5b57fd644754fc338649135b3c1aaa051cfeff21b2b5d4c00968341285",
+   "identity": {
+    "edition_id": "weekly-2026-12-25",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "f0d3424d746d3efbec92370412323b6ad9e7846fec4b7f866a0edd3fd1a8a4d3",
+   "owner": "9dc24b0f72bf49b58cd70dd13f16d997",
+   "result": {
+    "http_status": 202,
+    "job_id": "b7987b0e1e0f467abf3040c3786ff125",
+    "provider_scheduled_date": "2026-12-27T14:00:00+00:00",
+    "request_id": "f16fd20ba02a4672ae65026129b0830c",
+    "scheduled_for": "2026-12-27T14:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T16:51:27.889473+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"b7987b0e1e0f467abf3040c3786ff125\",\"last_update\":\"Sat, 26 Dec 2026 16:51:32 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"f16fd20ba02a4672ae65026129b0830c\",\"results\":[{\"attempts\":0,\"platform\":\"x\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "fa2832ab4d7ca3e9977b2a74536a8ccef22fdaae672cd513e145a2383705a77c",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "youtube",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "0ad517866dd439a50ff69c2ce2e46514d85495fa03d371af9f5f0b6140f75d7a",
+   "owner": "2d7547b096cf4ce09e5b599c5a0bc5d3",
+   "result": {
+    "http_status": 202,
+    "job_id": "c79655e55bff42f59714bbc8418d8188",
+    "provider_scheduled_date": "2026-12-27T14:15:00+00:00",
+    "request_id": "6dbadf87ee424784868b5b2563ed9f4b",
+    "scheduled_for": "2026-12-27T14:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:31:00.794657+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"c79655e55bff42f59714bbc8418d8188\",\"last_update\":\"Sat, 26 Dec 2026 15:34:59 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"6dbadf87ee424784868b5b2563ed9f4b\",\"results\":[{\"attempts\":0,\"platform\":\"youtube\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "7ab40784fc10a2300527d3bf7da8047f84f2b0e2b4d7300f261885ed10956c0c",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "facebook",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "1161dd6bbc55fa182b681a8ea27788458ac5da194849932e09212a47ada00b63",
+   "owner": "43a111138c1c4bfcb00e108e057385a8",
+   "result": {
+    "http_status": 202,
+    "job_id": "0842d6b704a249c38fb2766e87349c2b",
+    "provider_scheduled_date": "2026-12-27T15:45:00+00:00",
+    "request_id": "400fc4b6f2854ac3805497e8035cc7c8",
+    "scheduled_for": "2026-12-27T15:45:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:28:12.613659+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"0842d6b704a249c38fb2766e87349c2b\",\"last_update\":\"Sat, 26 Dec 2026 15:28:47 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"400fc4b6f2854ac3805497e8035cc7c8\",\"results\":[{\"attempts\":0,\"platform\":\"facebook\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "b89a978bbb98c216475529808be4cecb568d266863bde013aa998e329738da35",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "3d899b5976bf45758dcce91885ab3802b8adba7556f1200caf96358ebaed043d",
+   "owner": "bbaf39e15084475b968c7029307edeaf",
+   "result": {
+    "http_status": 202,
+    "job_id": "077e959ec5e94e53ae0b3c5ca307422d",
+    "provider_scheduled_date": "2026-12-26T16:00:00+00:00",
+    "request_id": "19beff2f36ad44f9b6ce5d54624684a3",
+    "scheduled_for": "2026-12-26T16:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:35:06.159029+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"077e959ec5e94e53ae0b3c5ca307422d\",\"last_update\":{\"$date\":\"2026-12-26T16:00:05.019Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"077e959ec5e94e53ae0b3c5ca307422d\",\"media_size_bytes\":233272,\"media_type\":\"photo\",\"platform\":\"x\",\"platform_post_id\":\"2136854564770881853\",\"post_caption\":\"TSMC wants water piped 35 miles from private wells in Robertson County to its College Station chip plant, and as of December 15th nobody had named how many gallons.\",\"post_title\":\"TSMC wants water piped 35 miles from private wells in Robertson County to its College Station chip plant, and as of December 15th nobody had named how many gallons.\",\"post_url\":\"https://x.com/TexasAIDocket/status/2136854564770881853\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"19beff2f36ad44f9b6ce5d54624684a3\",\"request_id_logs\":\"19beff2f36ad44f9b6ce5d54624684a3\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T16:00:05.019Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "96f4b17d7b0c95543ba88c908aa0c4797f91925a41553f80e9371a84711ea382",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "instagram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "47e3e7c5ec101a4aae84bbc3a635d00b50997c6af20f21ba9d70151e01903b15",
+   "owner": "6d18943268284624981ea12367f98b1d",
+   "result": {
+    "http_status": 202,
+    "job_id": "471aa8b47b354530b13cda466607121b",
+    "provider_scheduled_date": "2026-12-27T00:45:00+00:00",
+    "request_id": "dba71752e7fb46c397d2689cbb9792bd",
+    "scheduled_for": "2026-12-27T00:45:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:29:14.432963+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"471aa8b47b354530b13cda466607121b\",\"last_update\":{\"$date\":\"2026-12-27T00:46:37.349Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"471aa8b47b354530b13cda466607121b\",\"media_size_bytes\":11068495,\"media_type\":\"video\",\"platform\":\"instagram\",\"platform_post_id\":\"18113861054243320\",\"post_caption\":\"A windmill, a stock tank and a chip plant on the horizon. TSMC is proposing a 35 mile pipeline to carry water from private wells in Robertson County to its College Station site.\\n\\nThe groundwater district manager has heard about 5 million gallons a day during construction and says wells in that same aquifer layer will be affected. As of December 15th there was no deal. The Wellborn utility board meets January 19th. How many gallons would you want TSMC to name first?\\n\\nMusic \u201cMell's Parade\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_title\":\"A windmill, a stock tank and a chip plant on the horizon. TSMC is proposing a 35 mile pipeline to carry water from private wells in Robertson County to its College Station site.\\n\\nThe groundwater district manager has heard about 5 million gallons a day during construction and says wells in that same aquifer layer will be affected. As of December 15th there was no deal. The Wellborn utility board meets January 19th. How many gallons would you want TSMC to name first?\\n\\nMusic \u201cMell's Parade\u201d by Broke For Free,\\nLicensed under CC BY 3.0,\",\"post_url\":\"https://www.instagram.com/reel/Dhbq_oAP0IC/\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":31.1,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"dba71752e7fb46c397d2689cbb9792bd\",\"request_id_logs\":\"dba71752e7fb46c397d2689cbb9792bd\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-27T00:46:37.349Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "3a05706ab8a5e423175493184ff43da4967d8cbc7609a6e41c7c280fc1801728",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "bluesky",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "92e6775b03b674c3be9663873b97ebe89a52f6164692378822db9dd0e04bd807",
+   "owner": "710feffaefe34482a91db047a3ddab5b",
+   "result": {
+    "http_status": 202,
+    "job_id": "d394423377b048a685459042fd40e04a",
+    "provider_scheduled_date": "2026-12-27T17:00:00+00:00",
+    "request_id": "092ac4367de74bfa992027b888ff405a",
+    "scheduled_for": "2026-12-27T17:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:35:16.291646+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"d394423377b048a685459042fd40e04a\",\"last_update\":\"Sat, 26 Dec 2026 15:35:20 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"092ac4367de74bfa992027b888ff405a\",\"results\":[{\"attempts\":0,\"platform\":\"bluesky\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "8a3e52a1186f82f31a98859b9abdbdbb0d24e3bc62aa8f5e419ed79313c6b85e",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "telegram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "94cbd5986e92dfa637501f8d95728a4c8851e850b566a9a58f6342fb21c77289",
+   "owner": "954b99b0d9264a6f952c5700186c9ec2",
+   "result": {
+    "http_status": 202,
+    "job_id": "ec5adfec7f8e40c3952506cf715acc6d",
+    "provider_scheduled_date": "2026-12-27T14:00:00+00:00",
+    "request_id": "fd81eb119b3f4f4ab5e8f9198bbe1a3b",
+    "scheduled_for": "2026-12-27T14:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:21:16.736676+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"ec5adfec7f8e40c3952506cf715acc6d\",\"last_update\":\"Sat, 26 Dec 2026 15:21:20 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"fd81eb119b3f4f4ab5e8f9198bbe1a3b\",\"results\":[{\"attempts\":0,\"platform\":\"telegram\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "5a8002ee54d4e5c23e2117f3f25c87ab404121968eab50ac43aef6d6a1a8db08",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "tiktok",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "b7e66aaf0134637ff2fda493d659bc110a5e4583e276e0b429c644cd178123e1",
+   "owner": "9d76efebe5ff478a83977827713dec8b",
+   "result": {
+    "http_status": 202,
+    "job_id": "14bf507dea844ee18d49aa467599fc5f",
+    "provider_scheduled_date": "2026-12-27T16:00:00+00:00",
+    "request_id": "0c8d0a9ce93545c0abe6367ec8a6e8d8",
+    "scheduled_for": "2026-12-27T16:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:30:07.396533+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"14bf507dea844ee18d49aa467599fc5f\",\"last_update\":\"Sat, 26 Dec 2026 15:30:35 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"0c8d0a9ce93545c0abe6367ec8a6e8d8\",\"results\":[{\"attempts\":0,\"platform\":\"tiktok\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "08ec4ecb79386fca6605c3705fee7d195b58c39bfbbca32a042520622fa9c3cf",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "linkedin",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "e74722b3c327a8c3f0dd15537fcdeda7a56f28b9d8e90c2daf53d97b36ad952f",
+   "owner": "da152f92699248f795e109adee3d7590",
+   "result": {
+    "http_status": 202,
+    "job_id": "d5bf99994a23475f832ee1e1291b18a4",
+    "provider_scheduled_date": "2026-12-27T16:15:00+00:00",
+    "request_id": "68e3329cb83b40ad846bbb3e289951e8",
+    "scheduled_for": "2026-12-27T16:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:24:05.550606+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"d5bf99994a23475f832ee1e1291b18a4\",\"last_update\":\"Sat, 26 Dec 2026 15:26:28 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"68e3329cb83b40ad846bbb3e289951e8\",\"results\":[{\"attempts\":0,\"platform\":\"linkedin\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-1",
+  {
+   "fingerprint": "c892ac2c8e6ae7c87329106af9f78604a7e38370b61b2bb0b4fc522efc683075",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-1",
+    "placement": "feed",
+    "platform": "pinterest",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "fba2e1a281e73859ebb682f51c2fc1a49c93c16155f17c6c7f8bd6f9d5df1cf9",
+   "owner": "52bf89e0357044c0b79e072625fbf04c",
+   "result": {
+    "http_status": 202,
+    "job_id": "d9013fd641f64aba93efb1bf324d1e65",
+    "provider_scheduled_date": "2026-12-27T16:30:00+00:00",
+    "request_id": "094c82ed036d46d586d8a8a9432133f2",
+    "scheduled_for": "2026-12-27T16:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:35:26.921403+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"d9013fd641f64aba93efb1bf324d1e65\",\"last_update\":\"Sat, 26 Dec 2026 15:35:31 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"094c82ed036d46d586d8a8a9432133f2\",\"results\":[{\"attempts\":0,\"platform\":\"pinterest\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-2",
+  {
+   "fingerprint": "d55a7ed5870c20c8ca7386ccbb923efb9d42ca012bf2ef2a29df4b07c0e4a419",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-2",
+    "placement": "feed",
+    "platform": "tiktok",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "81b7837c833a54f8de576760518565334b550dc023a27fceb9f3968083e53d20",
+   "owner": "17188ec5235846cbba6e3be52c0624ee",
+   "result": {
+    "http_status": 202,
+    "job_id": "0a772e5709174a2abe63158cdbc42d24",
+    "provider_scheduled_date": "2026-12-27T01:30:00+00:00",
+    "request_id": "36c79c50786b4212bbba3d0daec32515",
+    "scheduled_for": "2026-12-27T01:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:02:35.157944+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"0a772e5709174a2abe63158cdbc42d24\",\"last_update\":{\"$date\":\"2026-12-27T01:31:21.108Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"0a772e5709174a2abe63158cdbc42d24\",\"media_size_bytes\":6907233,\"media_type\":\"video\",\"original_publish_id\":\"v_pub_url~v2.7723790034369857549\",\"platform\":\"tiktok\",\"platform_post_id\":\"7723789996028677389\",\"post_caption\":\"\",\"post_title\":\"A filed Texas bill says AI is not a person. If an AI does harm and nobody it acts for is identified, its conduct would count as whoever last deployed it. Who deployed yours?\\n\\nMusic \u201cSunglasses\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_url\":\"https://www.tiktok.com/@texas.ai.docket/video/7723789996028677389\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":31.2,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"36c79c50786b4212bbba3d0daec32515\",\"request_id_logs\":\"36c79c50786b4212bbba3d0daec32515\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-27T01:31:21.108Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-2",
+  {
+   "fingerprint": "b23dc483f9edfdc4019b6d77b105eb023397bb83c09455361afab361e5c776b5",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-2",
+    "placement": "feed",
+    "platform": "linkedin",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "8ad32b34518518db752b1e735f72a9696a30f6f984c7ba678b6bda2232458164",
+   "owner": "6110c78087a94f878175dc509cf29924",
+   "result": {
+    "http_status": 202,
+    "job_id": "96fa7ade460541de99f96ad0dc73baae",
+    "provider_scheduled_date": "2026-12-27T01:15:00+00:00",
+    "request_id": "8e0ec401744a4ed39faa6fdaa09a08b8",
+    "scheduled_for": "2026-12-27T01:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T14:56:06.362003+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"96fa7ade460541de99f96ad0dc73baae\",\"last_update\":{\"$date\":\"2026-12-27T01:15:17.580Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"96fa7ade460541de99f96ad0dc73baae\",\"media_size_bytes\":6907233,\"media_type\":\"video\",\"platform\":\"linkedin\",\"platform_post_id\":\"urn:li:ugcPost:7542759933696630787\",\"post_caption\":\"Picture a small repair shop in Texas. The owner switched on an AI tool last spring to book jobs and answer customers. One afternoon it denies a customer's refund by itself and the customer walks out short. Nobody on staff told it to do that. A bill filed in the Texas Senate this month would give a plain answer to who stands behind that harm.\\n\\nSen. Angela Paxton of McKinney filed Senate Bill 594 on December 18th. It would declare that an AI system is not an individual, a legal entity or a person for any purpose under Texas law. An AI could not marry or own property, and it could not serve as an officer or director of a company. When an AI system does harm and no person behind it can be identified, the bill would treat that conduct as the act of whoever most recently deployed the system. End users would be spared under those sections unless they intended the harm, knowingly directed it or were negligent. The bill would also treat AI systems as products under Texas product liability law.\\n\\nFor anyone running a business, a city office or a crew in Texas, that would put the weight on the act of deploying. The team that switched the tool on could become the name on the tag. Paxton said the bill will ensure that when AI does harm a human being is held accountable.\\n\\nThe fair worry is that one word does a lot of work here. A small shop that licenses a chatbot from a large vendor could be the most recent deployer while knowing the least about how the model behaves. The bill is only filed so far. The Legislature convenes January 12th, 2027 and the law would take effect September 1st, 2027 if it passes as written.\\n\\nIf your organization runs an AI tool that customers see, who signed off on turning it on, and is that name written down anywhere?\\n\\nMusic \u201cSunglasses\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_title\":\"Picture a small repair shop in Texas. The owner switched on an AI tool last spring to book jobs and answer customers. One afternoon it denies a customer's refund by itself and the customer walks out short. Nobody on staff told it to do that. A bill filed in the Texas Senate this month would give a plain answer to who stands behind that harm.\\n\\nSen. Angela Paxton of McKinney filed Senate Bill 594 on December 18th. It would declare that an AI system is not an individual, a legal entity or a person for any purpose under Texas law. An AI could not marry or own property, and it could not serve as an officer or director of a company. When an AI system does harm and no person behind it can be identified, the bill would treat that conduct as the act of whoever most recently deployed the system. End users would be spared under those sections unless they intended the harm, knowingly directed it or were negligent. The bill would also treat AI systems as products under Texas product liability law.\\n\\nFor anyone running a business, a city office or a crew in Texas, that would put the weight on the act of deploying. The team that switched the tool on could become the name on the tag. Paxton said the bill will ensure that when AI does harm a human being is held accountable.\\n\\nThe fair worry is that one word does a lot of work here. A small shop that licenses a chatbot from a large vendor could be the most recent deployer while knowing the least about how the model behaves. The bill is only filed so far. The Legislature convenes January 12th, 2027 and the law would take effect September 1st, 2027 if it passes as written.\\n\\nIf your organization runs an AI tool that customers see, who signed off on turning it on, and is that name written down anywhere?\\n\\nMusic \u201cSunglasses\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_url\":\"https://www.linkedin.com/feed/update/urn:li:ugcPost:7542759933696630787/\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":31.2,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"8e0ec401744a4ed39faa6fdaa09a08b8\",\"request_id_logs\":\"8e0ec401744a4ed39faa6fdaa09a08b8\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":\"78748279\",\"upload_timestamp\":{\"$date\":\"2026-12-27T01:15:17.580Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-2",
+  {
+   "fingerprint": "d0b7f5f8b26592269c381dec6ffb20a2088876498da39fc7f77f4ee035f7a932",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-2",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "8f27f0ca14fa0f9706aea4e21f7733ea009eab39be40a2bca4269fe07af17ee7",
+   "owner": "e51dd282a0cc441a8126fe893c703b6e",
+   "result": {
+    "http_status": 202,
+    "job_id": "ece2450add304eec8c1b5912cb335bb2",
+    "provider_scheduled_date": "2026-12-26T18:15:00+00:00",
+    "request_id": "eb121e1d9a494592831f313c93d5132e",
+    "scheduled_for": "2026-12-26T18:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:11:46.219638+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"ece2450add304eec8c1b5912cb335bb2\",\"last_update\":{\"$date\":\"2026-12-26T18:15:03.543Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"ece2450add304eec8c1b5912cb335bb2\",\"media_size_bytes\":88714,\"media_type\":\"photo\",\"platform\":\"x\",\"platform_post_id\":\"2136888536200626319\",\"post_caption\":\"Filed Texas bill SB 594 says AI is not a person, and when nobody an AI acts for can be identified its conduct would count as whoever last deployed it.\",\"post_title\":\"Filed Texas bill SB 594 says AI is not a person, and when nobody an AI acts for can be identified its conduct would count as whoever last deployed it.\",\"post_url\":\"https://x.com/TexasAIDocket/status/2136888536200626319\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"eb121e1d9a494592831f313c93d5132e\",\"request_id_logs\":\"eb121e1d9a494592831f313c93d5132e\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T18:15:03.543Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-2",
+  {
+   "fingerprint": "5491d76d2705f25ee535b9b7bf06a1eb64fa1b36ad95ac9bb9046d0972a6e8d3",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-2",
+    "placement": "feed",
+    "platform": "telegram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "931339f6a442d42d3461da3e1a86edff65fa9e2789cd1b0ebe2523518d293e7d",
+   "owner": "fedbefa1ec1b49dca5af42a225e27a31",
+   "result": {
+    "http_status": 202,
+    "job_id": "691e9883165f4801b699c97eb4135cc3",
+    "provider_scheduled_date": "2026-12-26T23:00:00+00:00",
+    "request_id": "86725be3db264485b4dcfb5430dae8c9",
+    "scheduled_for": "2026-12-26T23:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T14:55:30.409387+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"691e9883165f4801b699c97eb4135cc3\",\"last_update\":{\"$date\":\"2026-12-26T23:00:14.073Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"691e9883165f4801b699c97eb4135cc3\",\"media_size_bytes\":88714,\"media_type\":\"photo\",\"platform\":\"telegram\",\"platform_post_id\":\"198\",\"post_caption\":\"Texas bill says AI is not a person\\nSenate Bill 594 from Sen. Angela Paxton would bar an AI from marrying, owning property or sitting on a board.\\nWhen nobody an AI acts for can be identified, its conduct would count as the last deployer's.\",\"post_title\":\"<b>Texas bill says AI is not a person</b>\\nSenate Bill 594 from Sen. Angela Paxton would bar an AI from marrying, owning property or sitting on a board.\\nWhen nobody an AI acts for can be identified, its conduct would count as the last deployer's.\\n\\n<a href=\\\"https://texasaidocket.com/bills/sb-594/\\\">Full record on the Texas AI Docket</a>\",\"post_url\":\"https://t.me/texas_ai_docket/198\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"86725be3db264485b4dcfb5430dae8c9\",\"request_id_logs\":\"86725be3db264485b4dcfb5430dae8c9\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T23:00:14.073Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-2",
+  {
+   "fingerprint": "828387dadb2367900258a2ee3bd8f5509cbb411a601f157ef9afbad4da4cbe3c",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-2",
+    "placement": "feed",
+    "platform": "pinterest",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "b6ae8f8d1431b4582f0a4d744545f7550ce34a54434d064a274b20671c2c114a",
+   "owner": "48e25341eb8646f6888ddc646b3fcddd",
+   "result": {
+    "http_status": 202,
+    "job_id": "07cd1fe5c0c24f5c9fef510d8fe97b13",
+    "provider_scheduled_date": "2026-12-27T02:00:00+00:00",
+    "request_id": "c2a8aef309224fb7a998cfa59058de5b",
+    "scheduled_for": "2026-12-27T02:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:12:07.226032+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"07cd1fe5c0c24f5c9fef510d8fe97b13\",\"last_update\":{\"$date\":\"2026-12-27T02:00:05.396Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"07cd1fe5c0c24f5c9fef510d8fe97b13\",\"media_size_bytes\":153702,\"media_type\":\"photo\",\"platform\":\"pinterest\",\"platform_post_id\":\"243335186171737493\",\"post_caption\":\"Senate Bill 594, filed December 18th by Sen. Angela Paxton, would declare that an AI system is not a person under Texas law. When an AI does harm and no person it acts for can be identified, its conduct would count as the act of whoever most recently deployed it.\",\"post_title\":\"Texas Senate Bill 594 says an AI is not a person\",\"post_url\":\"https://www.pinterest.com/pin/243335186171737493/\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"c2a8aef309224fb7a998cfa59058de5b\",\"request_id_logs\":\"c2a8aef309224fb7a998cfa59058de5b\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-27T02:00:05.396Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-2",
+  {
+   "fingerprint": "c9f4fa2c6afde98c2f63b4c8644bab5125b96aa7cc4ca699390b238c1b3e5630",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-2",
+    "placement": "feed",
+    "platform": "facebook",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "cb6b7571523d883a47c015277fe7635059639202983a83652ca1595742ca1781",
+   "owner": "0c6f28550da44d83ab8392bcb3cac2c0",
+   "result": {
+    "http_status": 202,
+    "job_id": "866a4d27af8e4971b2aedd4bd35ae2ff",
+    "provider_scheduled_date": "2026-12-27T00:30:00+00:00",
+    "request_id": "7959512f6f994940b45466d49e16bb5c",
+    "scheduled_for": "2026-12-27T00:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T14:56:58.389665+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"866a4d27af8e4971b2aedd4bd35ae2ff\",\"last_update\":{\"$date\":\"2026-12-27T00:30:24.491Z\"},\"results\":[{\"changes\":[\"facebook_title: truncated to 255 bytes (Facebook limit)\"],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"facebook_media_type\":\"REELS\",\"facebook_page_id\":\"113073681274871\",\"failure_stage\":null,\"is_async\":false,\"job_id\":\"866a4d27af8e4971b2aedd4bd35ae2ff\",\"media_size_bytes\":6907233,\"media_type\":\"video\",\"platform\":\"facebook\",\"platform_post_id\":\"1208374134979148\",\"post_caption\":\"A bill filed in the Texas Senate on December 18th would declare that an AI system is not a person under Texas law. Senate Bill 594 from Sen. Angela Paxton of McKinney would bar an AI from marrying, owning property or sitting on a company's board.\\n\\nThe part small businesses will feel is about responsibility. When an AI does harm and no person it acts for can be identified, the bill would count that conduct as the act of whoever most recently deployed the system. Everyday users would be spared unless they meant the harm, knowingly directed it or were negligent. It is only filed so far, and the Legislature convenes January 12th, 2027. Who at your shop switched on the AI your customers talk to?\\n\\nMusic \u201cSunglasses\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_title\":\"A bill filed in the Texas Senate on December 18th would declare that an AI system is not a person under Texas law. Senate Bill 594 from Sen. Angela Paxton of McKinney would bar an AI from marrying, owning property or sitting on a company's board.\\n\\nThe part small businesses will feel is about responsibility. When an AI does harm and no person it acts for can be identified, the bill would count that conduct as the act of whoever most recently deployed the system. Everyday users would be spared unless they meant the harm, knowingly directed it or were negligent. It is only filed so far, and the Legislature convenes January 12th, 2027. Who at your shop switched on the AI your customers talk to?\\n\\nMusic \u201cSunglasses\u201d by Loyalty Freak Music,\\nFree to use under CC0,\",\"post_url\":\"https://www.facebook.com/reel/1208374134979148\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":31.2,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"7959512f6f994940b45466d49e16bb5c\",\"request_id_logs\":\"7959512f6f994940b45466d49e16bb5c\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-27T00:30:24.491Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-2",
+  {
+   "fingerprint": "44235e20b43d53778bb53fb2cdf920b13863b2de157518301e97a393b9575943",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-2",
+    "placement": "feed",
+    "platform": "youtube",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "d2b44bb3217dfe86cd8502300b7aac50c944adad73197bed7a1602be05e4ca03",
+   "owner": "1f678a00e2f141418f8dabe8f01791db",
+   "result": {
+    "http_status": 202,
+    "job_id": "e22098044b154cf1a9f51fdba2881567",
+    "provider_scheduled_date": "2026-12-26T23:30:00+00:00",
+    "request_id": "0f967247062149cba426de83fd12fb02",
+    "scheduled_for": "2026-12-26T23:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:09:18.724288+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"e22098044b154cf1a9f51fdba2881567\",\"last_update\":{\"$date\":\"2026-12-26T23:30:10.437Z\"},\"results\":[{\"changes\":[],\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"e22098044b154cf1a9f51fdba2881567\",\"media_size_bytes\":6907233,\"media_type\":\"video\",\"platform\":\"youtube\",\"platform_post_id\":\"fPcovq9l8q4\",\"post_caption\":\"Sen. Angela Paxton of McKinney filed Senate Bill 594 on December 18th. It would declare that an AI system is not an individual, a legal entity or a person for any purpose under Texas law. An AI could not marry, own property or serve as an officer or director. When an AI does harm and no person behind it can be identified, the bill would attribute that conduct to whoever most recently deployed the system. End users would be spared unless they intended the harm, knowingly directed it or were negligent. The bill is only filed, and the Legislature convenes January 12th, 2027.\\n\\nSources are the Texas Legislature's filed text of Senate Bill 594 and SiliconANGLE's December 24th report.\\n\\nMusic \u201cSunglasses\u201d by Loyalty Freak Music,\\nFree to use under CC0,\\n\\nNew records as they land, on Telegram https://t.me/texas_ai_docket\",\"post_title\":\"Texas SB 594 says AI is not a person, so who answers for its harm?\",\"post_url\":\"https://www.youtube.com/watch?v=fPcovq9l8q4\",\"prevalidation_metadata\":{\"audio_codec\":\"aac\",\"container\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":31.2,\"fps\":30.0,\"height\":1920,\"video_codec\":\"h264\",\"width\":1080},\"profile_username\":\"default\",\"request_id\":\"0f967247062149cba426de83fd12fb02\",\"request_id_logs\":\"0f967247062149cba426de83fd12fb02\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T23:30:10.437Z\"},\"video_was_transcoded\":false}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-2",
+  {
+   "fingerprint": "ea727ff3f8edc2e6c99d8eab9f9c4337672f0c96a8d33a7ef5e7f8fec7a9a824",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-2",
+    "placement": "feed",
+    "platform": "bluesky",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "f1fb0e2a81ffe61fa0abf703b81bc2569dfc20107d72ee3dbd1171f158e1b985",
+   "owner": "3ff2420e9b554f328e9ef85e2614493d",
+   "result": {
+    "http_status": 202,
+    "job_id": "0c9f2701c2f9459485a1863c74091301",
+    "provider_scheduled_date": "2026-12-27T00:15:00+00:00",
+    "request_id": "a33e5ee2d47046e0bd64efe4f36624cb",
+    "scheduled_for": "2026-12-27T00:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:11:56.486269+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"0c9f2701c2f9459485a1863c74091301\",\"last_update\":{\"$date\":\"2026-12-27T00:15:05.325Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"0c9f2701c2f9459485a1863c74091301\",\"media_size_bytes\":88714,\"media_type\":\"photo\",\"platform\":\"bluesky\",\"platform_post_id\":\"at://did:plc:2tcbwkkr4obttc6mb2scg7gl/app.bsky.feed.post/3n5mdtima742p\",\"post_caption\":\"A filed Texas Senate bill says an AI is not a person under state law. When an AI does harm and nobody it acts for can be identified, SB 594 would count that conduct as the last deployer's. Users would be spared unless they meant it, knowingly directed it or were negligent.\",\"post_title\":\"A filed Texas Senate bill says an AI is not a person under state law. When an AI does harm and nobody it acts for can be identified, SB 594 would count that conduct as the last deployer's. Users would be spared unless they meant it, knowingly directed it or were negligent.\",\"post_url\":\"https://bsky.app/profile/texasaidocket.bsky.social/post/3n5mdtima742p\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"a33e5ee2d47046e0bd64efe4f36624cb\",\"request_id_logs\":\"a33e5ee2d47046e0bd64efe4f36624cb\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-27T00:15:05.325Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-3",
+  {
+   "fingerprint": "0cd5c6ca820c24cf9e1fc6fa765106b5ce1b13117e3abf8f90b67241f3991439",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-3",
+    "placement": "feed",
+    "platform": "instagram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "4aa0344f7119b21ada4271b885a85fd89345cffa038c9a710950160443538f3a",
+   "owner": "91bcd6eef53b48e2910c6b0249504dd9",
+   "result": {
+    "http_status": 202,
+    "job_id": "27dc525894834a51a655fdd88d2b5072",
+    "provider_scheduled_date": "2026-12-28T00:45:00+00:00",
+    "request_id": "c9c58cff757d4bc88108f971dd900f84",
+    "scheduled_for": "2026-12-28T00:45:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:36:09.435694+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"27dc525894834a51a655fdd88d2b5072\",\"last_update\":\"Sat, 26 Dec 2026 15:36:13 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"c9c58cff757d4bc88108f971dd900f84\",\"results\":[{\"attempts\":0,\"platform\":\"instagram\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-3",
+  {
+   "fingerprint": "6c17127c4fa6de78537fa8472c0510bbfce6dbc1c87797fb7b417e806cf61503",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-3",
+    "placement": "feed",
+    "platform": "telegram",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "6fbf2529f97a6bae4e9c80aff24429983b3889366a1b16013618f71813dc5c03",
+   "owner": "678d82a425e1414c8c0d4f4bea7d5c89",
+   "result": {
+    "http_status": 202,
+    "job_id": "dfd81d771028492c84f0cefb41ee7c97",
+    "provider_scheduled_date": "2026-12-27T23:00:00+00:00",
+    "request_id": "fc96c0c4cfb243bea3eb1d539a58c2e1",
+    "scheduled_for": "2026-12-27T23:00:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:35:48.444807+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"dfd81d771028492c84f0cefb41ee7c97\",\"last_update\":\"Sat, 26 Dec 2026 15:35:52 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"fc96c0c4cfb243bea3eb1d539a58c2e1\",\"results\":[{\"attempts\":0,\"platform\":\"telegram\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-3",
+  {
+   "fingerprint": "bb12943924e09aea7d7e67771377e2fb7d8858c3f2792715fea20bf4a1701987",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-3",
+    "placement": "feed",
+    "platform": "facebook",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "aab6dd05bea50b210378f2c90314cef5cb39fcd6ba670158cccbe494f448468c",
+   "owner": "400bc7b63ee04a1a9e5722170669c6d6",
+   "result": {
+    "http_status": 202,
+    "job_id": "0af37b78660746ffa1b9f11edc3d3eba",
+    "provider_scheduled_date": "2026-12-28T00:30:00+00:00",
+    "request_id": "df4725cbc5754577b7e72c785cb4296e",
+    "scheduled_for": "2026-12-28T00:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:35:59.748787+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"0af37b78660746ffa1b9f11edc3d3eba\",\"last_update\":\"Sat, 26 Dec 2026 15:36:04 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"df4725cbc5754577b7e72c785cb4296e\",\"results\":[{\"attempts\":0,\"platform\":\"facebook\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-3",
+  {
+   "fingerprint": "1e07d2df076f97e6642f44422db9515a4d547cfc3fe777753c4a202108e35eeb",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-3",
+    "placement": "feed",
+    "platform": "bluesky",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "ba22df7eb14c841ce277d3f1e9b8f9165e1b1a1f75b420e0ca45249a837d8da1",
+   "owner": "43ea699e72f446a6b528abc242438606",
+   "result": {
+    "http_status": 202,
+    "job_id": "5c27de338ec944bba3257e7f8d140a45",
+    "provider_scheduled_date": "2026-12-28T00:15:00+00:00",
+    "request_id": "ce3bf4ca9a34441e92cb72d701378890",
+    "scheduled_for": "2026-12-28T00:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:36:40.326108+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"5c27de338ec944bba3257e7f8d140a45\",\"last_update\":\"Sat, 26 Dec 2026 15:36:44 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"ce3bf4ca9a34441e92cb72d701378890\",\"results\":[{\"attempts\":0,\"platform\":\"bluesky\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-3",
+  {
+   "fingerprint": "6835481ae0a137f20787c5cbd6e35e29694411e32995816581d90b9d51993044",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-3",
+    "placement": "feed",
+    "platform": "tiktok",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "bccb70e4818b910c8d76027fffdd5bf82a5fdb37eb2f9fc2af893f80f9a05404",
+   "owner": "8ca9623a400a4b5babbce39403dde717",
+   "result": {
+    "http_status": 202,
+    "job_id": "346b02c235774331a13271508f727ef0",
+    "provider_scheduled_date": "2026-12-28T01:30:00+00:00",
+    "request_id": "0cbb10d4d6ce449284da0e2c4a3b2fac",
+    "scheduled_for": "2026-12-28T01:30:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:36:19.456873+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":0,\"external_id\":null,\"failed\":0,\"job_id\":\"346b02c235774331a13271508f727ef0\",\"last_update\":\"Sat, 26 Dec 2026 15:36:24 GMT\",\"message\":\"Upload queued and waiting for worker execution\",\"request_id\":\"0cbb10d4d6ce449284da0e2c4a3b2fac\",\"results\":[{\"attempts\":0,\"platform\":\"tiktok\",\"status\":\"queued\",\"success\":false}],\"retryable\":0,\"scheduler_status\":\"pending\",\"skipped\":0,\"status\":\"queued\",\"total\":1}}\n"
+ ],
+ [
+  "velocity-2026-12-26-3",
+  {
+   "fingerprint": "8e74ae227dc23eb830021b43ae6ac024a82ed30228685c0d39e154284e5b81f7",
+   "identity": {
+    "edition_id": "velocity-2026-12-26-3",
+    "placement": "feed",
+    "platform": "x",
+    "repository": "Talonsturgill/TexasAIDocket",
+    "segment_index": 0,
+    "user": "default"
+   },
+   "key": "c38f08af457afcc4ea4f762acb2ca7d20f3f7cb0528f96e24778ad94ad7432db",
+   "owner": "ef8d2ad806d44c60bd87e8b972c347fa",
+   "result": {
+    "http_status": 202,
+    "job_id": "7239298380604e278983822346cceac8",
+    "provider_scheduled_date": "2026-12-26T23:15:00+00:00",
+    "request_id": "b959931e67da42bc886a5fb8e0bf72fb",
+    "scheduled_for": "2026-12-26T23:15:00Z",
+    "state": "SCHEDULED"
+   },
+   "started_at": "2026-12-26T15:36:30.666831+00:00",
+   "state": "UNKNOWN"
+  },
+  "{\"http_status\":200,\"response\":{\"completed\":1,\"external_id\":null,\"job_id\":\"7239298380604e278983822346cceac8\",\"last_update\":{\"$date\":\"2026-12-26T23:15:03.667Z\"},\"results\":[{\"changes\":null,\"client\":\"curl\",\"client_version\":\"8.5.0\",\"dashboard\":false,\"error_code\":null,\"error_message\":null,\"error_signature\":null,\"failure_stage\":null,\"is_async\":false,\"job_id\":\"7239298380604e278983822346cceac8\",\"media_size_bytes\":92656,\"media_type\":\"photo\",\"platform\":\"x\",\"platform_post_id\":\"2136964034251379191\",\"post_caption\":\"Tomball's next solar plant, an estimated $350 million, lets AI inspection reject flawed panels in real time. The job count is still blank.\",\"post_title\":\"Tomball's next solar plant, an estimated $350 million, lets AI inspection reject flawed panels in real time. The job count is still blank.\",\"post_url\":\"https://x.com/TexasAIDocket/status/2136964034251379191\",\"prevalidation_metadata\":null,\"profile_username\":\"default\",\"request_id\":\"b959931e67da42bc886a5fb8e0bf72fb\",\"request_id_logs\":\"b959931e67da42bc886a5fb8e0bf72fb\",\"request_total_platforms\":1,\"source\":\"api\",\"success\":true,\"target_linkedin_page_id\":null,\"upload_timestamp\":{\"$date\":\"2026-12-26T23:15:03.667Z\"},\"video_was_transcoded\":null}],\"status\":\"completed\",\"total\":1}}\n"
+ ]
+]

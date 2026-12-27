@@ -46,9 +46,9 @@
           "text": "SpaceX presented $24 billion. What is required?",
           "x": 76,
           "y": 168,
-          "w": 600,
-          "h": 231,
-          "font_px": 78.5,
+          "w": 540,
+          "h": 207,
+          "font_px": 70.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -57,21 +57,21 @@
           "lines": [
             [
               76,
-              157,
-              582,
-              97
+              159,
+              523,
+              87
             ],
             [
               76,
-              234,
-              564,
-              97
+              228,
+              507,
+              87
             ],
             [
               76,
-              311,
-              390,
-              97
+              297,
+              350,
+              87
             ]
           ],
           "anc": []
@@ -79,8 +79,8 @@
         {
           "text": "Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.",
           "x": 78,
-          "y": 425,
-          "w": 520,
+          "y": 401,
+          "w": 500,
           "h": 155,
           "font_px": 28,
           "weight": "600",
@@ -91,36 +91,36 @@
           "lines": [
             [
               78,
-              425,
+              401,
               490,
               38
             ],
             [
               78,
-              463,
+              440,
               430,
               38
             ],
             [
               78,
-              502,
-              501,
+              478,
+              419,
               38
             ],
             [
               78,
-              541,
-              354,
+              517,
+              436,
               38
             ]
           ],
           "anc": []
         },
         {
-          "text": "The Starbase deal",
+          "text": "Starbase, Cameron County",
           "x": 80,
           "y": 80,
-          "w": 282,
+          "w": 397,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -132,7 +132,7 @@
             [
               80,
               82,
-              282,
+              397,
               31
             ]
           ],
@@ -161,10 +161,10 @@
           "anc": []
         },
         {
-          "text": "c1 c16",
+          "text": "c1 c16 c30",
           "x": 80,
           "y": 1234,
-          "w": 96,
+          "w": 161,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -176,7 +176,7 @@
             [
               80,
               1236,
-              96,
+              161,
               31
             ]
           ],
@@ -190,9 +190,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 58310,
+      "render_ms": 22898,
       "ok": true,
-      "load_ms": 926,
+      "load_ms": 209,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +204,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 144.5,
-          "variance": 1929.4
+          "mean": 132.7,
+          "variance": 2612.8
         }
       ],
       "breather": false,

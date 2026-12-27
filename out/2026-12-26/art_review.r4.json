@@ -1,0 +1,50 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "3308a64a9ad40093d7ab46b8ac36c14ea866dc9c9c18d145ab31e155c698133d",
+    "render/slide-01.png": "5c1c9fff52e50614fc33e8cdd15ab40fba2e5adcd38da7c7b6816d60af9f1c85",
+    "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-06.html": "40c6963923109de68524f615b011ec811c8dc8ddc9520835cec7d6831388640e",
+    "render/slide-06.png": "258f236a4cd06f65cc44473cb5b08b70877ecc9cca2d6eab4fc79c170208bf3d",
+    "slides/slide-09.html": "d9b7501945d4d4ae57910dfbc5433828b0cdeb4d90d0a1732d3e63988b0ce473",
+    "render/slide-09.png": "5a93148b3fe1cc91d52ad32c7b01656f7e836026ec44591a58d2e9542780471a"
+  },
+  "frames": [
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "A board formed precast piling with a yellow cap hangs from a hook block and two slings under a red lattice crane boom over blue water at last light. A railed barge deck corner sits in the lower left, five pelicans cross the sky and the slide 1 form tower stands small on the far dunes. Headline '$25,000,000 is due May 31st, 2027'.",
+      "visual_consequence": "The next yellow capped piling is lifted but not yet set, with its foot a hand above the water. The payment reads as due and not yet made. The far tower calls back the cover. This reads at thumb size.",
+      "weakness": "I checked the round 3 repair against the new image. It landed only in part. Landed: the crane house, its window, the bollards with torus rope and the turntable are gone. The boom still enters from the top left (r1c1). Not landed: the barge is still a large block and not a deck corner. At full frame it covers about x 0 to 380 and y 1050 to 1700 of the 1600 by 2000 view. In r2c1 and r3c1 it reads as primitives. The deck is a flat purple slab with faint grout lines. The rail is a set of plain white tubes. The orange ball on its pole is still there (r2c1, x about 220, y about 585). The hull is a rounded blue box with tube rub rails, a flat red boot stripe and a row of ribbed tyre fenders. The column reflection is also not broken. In r3c1 (x about 900 to 1080, y about 280 to 680) it is still a pale rectangle with straight vertical edges, so it reads as a ghost slab. The water is unchanged too: a blotchy orange and blue camouflage texture with no wave direction (r3c1, r3c2). Minor issues also remain from round 3: the drip streams are ruled straight lines with a stamped double ripple ring (r3c1, top right), and the pelicans are capsule bodies with flat plank wings (r1c2). The piling itself is finished. It has form lines, speckle, a tide stain band and a rim lit cap (r1c1, r2c1).",
+      "repair": "This is the second failed repair on this subject, so change the representation and stop trying to tune it. Turn the camera right until the barge leaves the frame entirely, or until at most one rail post and one chained fender show at the left edge under a tenth of the frame width, with the ball pole gone. In the same render, swap the column's reflection and the blotch texture for one directional ripple normal, so that the reflection breaks into wavering streaks with no straight vertical edges.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "d9b7501945d4d4ae57910dfbc5433828b0cdeb4d90d0a1732d3e63988b0ce473",
+        "render/slide-09.png": "5a93148b3fe1cc91d52ad32c7b01656f7e836026ec44591a58d2e9542780471a"
+      }
+    }
+  ]
+}

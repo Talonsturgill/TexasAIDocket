@@ -7,68 +7,70 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.6134,
-        0.8361,
-        0.8272
+        0.4307,
+        0.7899,
+        0.9246
       ],
-      "band_ratio": 1.0855
+      "band_ratio": 1.2761
     },
     {
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 76% of this slide's own average craft density (top 91% / mid 71% / bottom 54% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior",
-        "worst-point contrast 3.6 on 'The floor' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.7 on '02 / 09' (box mean 4.0) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.9118,
-        0.7059,
-        0.5404
+        0.7983,
+        0.8487,
+        0.693
       ],
-      "band_ratio": 0.7599
+      "band_ratio": 0.893
     },
     {
       "file": "slide-03.html",
       "fails": [],
       "warns": [
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "busy art under text (bg edge density 0.04) beneath '500 jobs presented. 100 required.' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "busy art under text (bg edge density 0.04) beneath 'SpaceX must create the 100 by December 3' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "busy art under text (bg edge density 0.03) beneath '500 jobs presented. 100 required.' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
       "bands": [
-        0.7248,
-        0.9349,
-        0.9596
+        0.7836,
+        0.8718,
+        0.8934
       ],
-      "band_ratio": 1.0941
+      "band_ratio": 1.0491
     },
     {
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "a drawn rule crosses the glyph band of 'The tax break sets no duty to build' (canvas edge .pixels at 80,497 177x1.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'The tax break sets no duty to build' (canvas edge .pixels at 80,510.5 177x2) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'The tax break sets no duty to build' (canvas edge .pixels at 80,513 177x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'The tax break sets no duty to build' (canvas edge .pixels at 80,515.5 177x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'The tax break sets no duty to build' (canvas edge .pixels at 80,517 177x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'The tax break sets no duty to build' (canvas edge .pixels at 80,519.5 177x2) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
       ],
       "bands": [
-        0.5546,
-        0.8277,
-        0.9449
+        0.8193,
+        0.8361,
+        0.8971
       ],
-      "band_ratio": 1.2061
+      "band_ratio": 1.0517
     },
     {
       "file": "slide-05.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.2899,
         0.5945,
-        0.8511
+        0.6891,
+        0.9154
       ],
-      "band_ratio": 1.4403
+      "band_ratio": 1.2349
     },
     {
       "file": "slide-06.html",
@@ -77,11 +79,11 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3508,
-        0.979,
-        0.5846
+        0.3697,
+        0.8908,
+        0.9779
       ],
-      "band_ratio": 0.9196
+      "band_ratio": 1.2924
     },
     {
       "file": "slide-07.html",
@@ -90,26 +92,25 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.2941,
-        0.7038,
-        0.9926
+        0.7752,
+        0.5609,
+        0.6562
       ],
-      "band_ratio": 1.4631
+      "band_ratio": 0.9887
     },
     {
       "file": "slide-08.html",
       "fails": [],
       "warns": [
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 4.4 on 'The same night' (box mean 6.0) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.4 on '08 / 09' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "busy art under text (bg edge density 0.06) beneath 'c20 c22' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
       "bands": [
-        0.771,
-        0.4748,
-        0.4522
+        0.3761,
+        0.8824,
+        0.9724
       ],
-      "band_ratio": 0.8063
+      "band_ratio": 1.2897
     },
     {
       "file": "slide-09.html",
@@ -118,14 +119,14 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3424,
-        0.5105,
-        0.6103
+        0.771,
+        0.7542,
+        0.8879
       ],
-      "band_ratio": 1.2371
+      "band_ratio": 1.0986
     }
   ],
   "fails": 0,
-  "warns": 16,
+  "warns": 17,
   "verdict": "WARN"
 }

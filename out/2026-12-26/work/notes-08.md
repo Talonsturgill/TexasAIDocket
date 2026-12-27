@@ -43,3 +43,55 @@ Probe: ok, changed_share 0.0313, no unrigged, no weak.
 - Breaker faces render violet blue (backlit foam and faces under the violet fill); want more turquoise.
 - Fence slats read mauve in the back light; sea oats sparse on the left hummock.
 - Welds were red blobs in render 5; toned to galvanized brown in 6.
+
+## Rework round 1 (2026-12-26, frame now 08 / 09, fresh artist)
+Findings: r1 critique 7.2 (planned tyre tracks and open padlock missing, empty lower 40 percent, gate small, smooth rods),
+flow must_fix (eventless lower third, tracks missing), gates.md (fill the bottom third with evidence or seat type there).
+Changed, in one slide (backup of the pre-rework file: out/2026-12-26/work/slide-08.pre-rework.html):
+- Camera closer and lower in frame: HINGE_X 900, LATCH_X 118, HOR_Y 915, EYE 0.42, camX centred between the ruts
+  (tx + 0.05) so both ruts run in from the bottom corners and converge on the opening. Posts now frame the type column.
+- Leaf re-aimed AFTER the camera solve (sweep, end at least 2.9 m from camera, nearest x 985): it now swings wide past the
+  right edge (an open leaf toward camera with posts at the frame edges can't also stay whole; checked by a debug sweep).
+- Ruts deeper (0.11 m) with crisp berms tinted light; floors darker. Tread decal rebuilt as an RGBA chevron (dark groove,
+  lit lip), lifted 0.018 m, lug pitch about 0.13 m, starts 2.4 m ahead of the camera (it struck the site line nearer,
+  qa FAIL 'text struck by a drawn rule' on texasaidocket.com, now gone). Beach rut decals to the swash darker and 0.8 opacity.
+- Old latch-post chain removed. New galvanized chain wrapped once round the latch post, hangs to the sand and lies 1.5 m
+  toward the camera, ending in an OPEN laminated brass padlock (rounded body, 5 bands, keyway, steel shackle sprung and
+  swung 0.88 pi), propped face to camera at the post foot.
+- Hinge pins (pin, collar, nut, bolt) at two heights on the hinge post; rust weep streak decals under each hinge and the cap.
+- Dek moved to left 230 width 620 to stay between the posts.
+- Rig: leaf swing amp 0.018 (6.2 s), hanging chain swing (x, 0.09, 2.3 s, pivot at first hanging link), 18 sea oat clumps.
+  Probe ok, changed_share 0.0096, unrigged none, weak none.
+Renders: 5 counted (2 failed renders: a debug throw, a scoping bug). Final gates: qa WARN fails 0 warns 2 (SKY IN FRAME
+verdict; busy art under 'c20 c22' edge density 0.04), value_register ok (vivid 0.463, grey mid 0.045, near black 0.001).
+Note: the render dir report still lists a stale slide-07 'png missing' FAIL from the old numbering; not this frame.
+Still weak: the band of empty sky between the dek and the horizon (about a third of the frame); the leaf is cropped by the
+right edge; tracks beyond the dune crest to the water read faintly; padlock is small (about 45 px at 1080).
+
+## Rebuild round (round 3, 2026-12-27, fresh artist)
+Findings: rebuild.md line 08 (seat top centre, raise horizon so opening and sea fill the middle, posts rise past the dek,
+low sun in the opening, sunken ruts to the foam, no empty lilac band) and r2-slide-08.json (7.5; ruts read as raised berms
+ending short of the water; fatten posts to spangled galv pipe with welded cap and hinge knuckle; denser sea oats at post feet).
+Concept kept (concept 1, open beach gate) with a clearly different staging; concept 2 (chain macro) says "unlocked", a meaning
+problem, so the staging route per rebuild.md. Round 2 file kept at out/2026-12-26/slides_r2/slide-08.html and
+out/2026-12-26/work/slide-08.pre-rebuild.html.
+Changes:
+- Camera: EYE 0.9 (was 0.42), HOR_Y 690 (was 915), camera now near level; posts still solved to x 118 / 900. Post tops land
+  at about y 490 (1080 frame), just past the dek's foot, bracketing the type column.
+- Sun: SUN_LEFT 4 (was 26) so the glow is inside the opening; sky drawn from a copy of W with skyEl 4.5 (sun disc low over
+  the water at about y 585), key turned with deckRig light {az -50, el 11} (same bearing, lower) so the casts run long at camera.
+- Ruts: real trenches (0.15 m, flat floor, steep walls, crumbled lip with noise), full length down the ramp and across the dry
+  beach; on the beach the track bed is lifted 0.2 m over the chassis sand (lift()) and drops under it at the wet line (wetF()).
+  Across the wet band to the foam, soft painted groove decals (gradient, faint chevrons) laid on max(T, sandY), ending under
+  the water at edgeZ - 0.35. Tread mesh now runs to z 7.2.
+- Posts fattened 1.5x (cylinder, dome cap, weld bead) with a hot dip spangle map (cast-metal surface); hinge knuckle barrels
+  with domed pin heads, collars and welded straps at two heights; leaf galv metalness 0.5 so it reads less chrome.
+- Fence slats warmer and lighter. Ten more sea oat clumps drifted round both post feet; near (swaying) clumps 18 -> 28.
+- Wrack line of sargassum along the high tide mark, cut where the tyres went through. Shells tried in render 4, removed
+  (read as violet blobs, one big one near the site line).
+- Seat a 0.62 fade 240 for hook+dek (render 1 had dek worst point contrast 3.6, fixed in render 2).
+Renders: 5. Final gates: qa WARN fails 0 warns 2 (SKY IN FRAME verdict; busy art under 'c20 c22' 0.05), value_register ok
+(vivid 0.438, grey mid 0.037, near black 0.000). Probe ok, changed_share 0.0277, unrigged none, weak none. (slide-07 'png
+missing' FAIL in the render dir report is stale from old numbering.)
+Self score 8.3. Still weak: the near crown between the ruts is a broad plain of sand; the gate leaf rails still pick up blue
+sky reflection; the dry beach strip between the dune crest and the wet ruts is mostly hidden by the crest.

@@ -14,12 +14,12 @@
 What a homeowner should know. The bill still has all three lines tonight.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row crossed by one loose graphite pencil stroke, a pencil tucked behind it, a stucco house and palms soft behind
+- subject: a property tax statement standing out of an open brick mailbox on a coastal street, three ruled rows of greeked print, two rows in solid ink and the city row's figures written by hand in soft graphite pencil, a pencil resting at the end of the row, a stucco house and palms soft behind
 - shot: MACRO, 0.6 m from the mailbox, long lens, the statement half the frame, the street a soft coral and green blur
 - largest object and how it is modelled: the paper tax statement, matte bond stock with fold creases, fibre and a worn corner, low side light, contact shadow where it rests in a real mailbox mouth with painted steel lip, hinge and brick column
 - technique: txthree. Everyone knows this envelope. A pencil line can be rubbed out, a printed one can not.
 - type seat suggested: wherever the soft street leaves quiet, a side or the foot
-- hard notes: Greeked print only, the three row labels are DOM pills. The city row is still printed under the pencil stroke, because no rate changed. No yellow accent.
+- hard notes: Greeked print only, the three row labels are DOM pills. The city row is written in pencil and never crossed out, because no rate changed and the intent is non-binding. No yellow accent.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 

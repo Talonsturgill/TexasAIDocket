@@ -46,9 +46,9 @@
           "text": "SpaceX presented $24 billion. What is required?",
           "x": 76,
           "y": 168,
-          "w": 600,
-          "h": 231,
-          "font_px": 78.5,
+          "w": 540,
+          "h": 207,
+          "font_px": 70.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -57,31 +57,31 @@
           "lines": [
             [
               76,
-              157,
-              582,
-              97
+              159,
+              523,
+              87
             ],
             [
               76,
-              234,
-              564,
-              97
+              228,
+              507,
+              87
             ],
             [
               76,
-              311,
-              390,
-              97
+              297,
+              350,
+              87
             ]
           ],
           "anc": []
         },
         {
-          "text": "Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.",
+          "text": "Starbase's commission approved the tax deal 2 to 0 on December 9th. It covers a gas-fired power plant and a supercomputing facility. The tower is drawn to illustrate.",
           "x": 78,
-          "y": 425,
-          "w": 520,
-          "h": 155,
+          "y": 401,
+          "w": 500,
+          "h": 193,
           "font_px": 28,
           "weight": "600",
           "family": "Manrope",
@@ -91,26 +91,32 @@
           "lines": [
             [
               78,
-              425,
+              401,
               490,
               38
             ],
             [
               78,
-              463,
-              430,
+              440,
+              452,
               38
             ],
             [
               78,
-              502,
-              501,
+              478,
+              478,
               38
             ],
             [
               78,
-              541,
-              354,
+              517,
+              490,
+              38
+            ],
+            [
+              78,
+              556,
+              250,
               38
             ]
           ],
@@ -161,10 +167,10 @@
           "anc": []
         },
         {
-          "text": "c1 c16 c30",
+          "text": "c1 c16 c28 c30",
           "x": 80,
           "y": 1234,
-          "w": 161,
+          "w": 225,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -176,7 +182,7 @@
             [
               80,
               1236,
-              161,
+              225,
               31
             ]
           ],
@@ -190,9 +196,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21499,
+      "render_ms": 25457,
       "ok": true,
-      "load_ms": 181,
+      "load_ms": 415,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +210,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 134.7,
-          "variance": 1960.6
+          "mean": 130.2,
+          "variance": 2655
         }
       ],
       "breather": false,
@@ -228,7 +234,7 @@
       "file": "slide-02.html",
       "png": "slide-02.png",
       "console_errors": [
-        "TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -314,20 +320,20 @@
         },
         {
           "text": "Required",
-          "x": 328,
-          "y": 835,
+          "x": 333,
+          "y": 827,
           "w": 182,
           "h": 47,
           "font_px": 27,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(29, 35, 80)",
+          "color": "rgb(255, 204, 0)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              350,
-              840,
+              355,
+              832,
               138,
               36
             ]
@@ -336,8 +342,8 @@
         },
         {
           "text": "Presented",
-          "x": 476,
-          "y": 298,
+          "x": 474,
+          "y": 305,
           "w": 200,
           "h": 47,
           "font_px": 27,
@@ -348,8 +354,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              498,
-              303,
+              496,
+              310,
               156,
               36
             ]
@@ -430,9 +436,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 29610,
+      "render_ms": 21193,
       "ok": true,
-      "load_ms": 202,
+      "load_ms": 180,
       "canvases": [
         {
           "x": 0,
@@ -444,8 +450,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 130,
-          "variance": 1837.5
+          "mean": 121.2,
+          "variance": 2046.5
         }
       ],
       "breather": false,
@@ -498,11 +504,11 @@
         },
         {
           "text": "500 jobs presented. 100 required.",
-          "x": 300,
+          "x": 470,
           "y": 150,
-          "w": 700,
-          "h": 168,
-          "font_px": 85.5,
+          "w": 530,
+          "h": 218,
+          "font_px": 74,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -510,25 +516,49 @@
           "overlap_ok": false,
           "lines": [
             [
-              301,
-              138,
-              699,
-              106
+              728,
+              140,
+              272,
+              91
             ],
             [
-              517,
-              222,
-              483,
-              106
+              679,
+              213,
+              321,
+              91
             ]
           ],
           "anc": []
         },
         {
+          "text": "100 required.",
+          "x": 582,
+          "y": 285,
+          "w": 418,
+          "h": 91,
+          "font_px": 74,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(255, 247, 232)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              582,
+              285,
+              418,
+              91
+            ]
+          ],
+          "anc": [
+            1
+          ]
+        },
+        {
           "text": "SpaceX must create the 100 by December 31st, 2030. Employees transferred from its other sites count.",
-          "x": 500,
-          "y": 344,
-          "w": 500,
+          "x": 520,
+          "y": 394,
+          "w": 480,
           "h": 171,
           "font_px": 31,
           "weight": "600",
@@ -539,26 +569,26 @@
           "lines": [
             [
               547,
-              344,
+              394,
               453,
               42
             ],
             [
-              515,
-              386,
-              485,
+              682,
+              436,
+              318,
               42
             ],
             [
-              546,
-              429,
-              454,
+              545,
+              479,
+              455,
               42
             ],
             [
-              904,
-              472,
-              96,
+              738,
+              522,
+              262,
               42
             ]
           ],
@@ -638,9 +668,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 15254,
+      "render_ms": 16694,
       "ok": true,
-      "load_ms": 167,
+      "load_ms": 182,
       "canvases": [
         {
           "x": 0,
@@ -652,8 +682,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 119,
-          "variance": 1355.6
+          "mean": 112,
+          "variance": 1400.3
         }
       ],
       "breather": false,
@@ -676,7 +706,7 @@
       "file": "slide-04.html",
       "png": "slide-04.png",
       "console_errors": [
-        "TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -705,12 +735,12 @@
           "anc": []
         },
         {
-          "text": "The deal sets no duty to build",
-          "x": 478,
-          "y": 156,
-          "w": 522,
-          "h": 275,
-          "font_px": 93.5,
+          "text": "The tax break sets no duty to build",
+          "x": 80,
+          "y": 334,
+          "w": 520,
+          "h": 245,
+          "font_px": 83.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -718,33 +748,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              478,
-              144,
-              493,
-              115
+              80,
+              323,
+              472,
+              103
             ],
             [
-              478,
-              236,
-              379,
-              115
+              80,
+              405,
+              484,
+              103
             ],
             [
-              478,
-              327,
-              198,
-              115
+              80,
+              487,
+              177,
+              103
             ]
           ],
           "anc": []
         },
         {
-          "text": "\"Nothing in this Agreement shall obligate Owner to construct the Improvements\", it says. Building is a condition of the tax break.",
-          "x": 480,
-          "y": 457,
-          "w": 520,
-          "h": 160,
-          "font_px": 29,
+          "text": "\"Nothing in this Agreement shall obligate Owner to construct the Improvements\", it says. SpaceX must build or fund roads and utilities.",
+          "x": 82,
+          "y": 601,
+          "w": 490,
+          "h": 149,
+          "font_px": 27,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(230, 236, 255)",
@@ -752,28 +782,28 @@
           "overlap_ok": false,
           "lines": [
             [
-              480,
-              457,
-              446,
-              40
+              82,
+              601,
+              415,
+              37
             ],
             [
-              480,
-              497,
-              441,
-              40
+              82,
+              639,
+              411,
+              37
             ],
             [
-              480,
-              537,
-              485,
-              40
+              82,
+              676,
+              469,
+              37
             ],
             [
-              480,
-              577,
-              361,
-              40
+              82,
+              713,
+              405,
+              37
             ]
           ],
           "anc": []
@@ -823,10 +853,10 @@
           "anc": []
         },
         {
-          "text": "c23",
+          "text": "c23 c29",
           "x": 80,
           "y": 1234,
-          "w": 48,
+          "w": 113,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -838,7 +868,7 @@
             [
               80,
               1236,
-              48,
+              113,
               31
             ]
           ],
@@ -852,9 +882,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 22332,
+      "render_ms": 24508,
       "ok": true,
-      "load_ms": 147,
+      "load_ms": 241,
       "canvases": [
         {
           "x": 0,
@@ -866,8 +896,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 135.4,
-          "variance": 2014
+          "mean": 134.7,
+          "variance": 2123.2
         }
       ],
       "breather": false,
@@ -890,7 +920,7 @@
       "file": "slide-05.html",
       "png": "slide-05.png",
       "console_errors": [
-        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -919,10 +949,10 @@
           "anc": []
         },
         {
-          "text": "10 years abated, 15 years paid back",
-          "x": 80,
-          "y": 142,
-          "w": 920,
+          "text": "10 years abated, grants through 2051",
+          "x": 84,
+          "y": 138,
+          "w": 912,
           "h": 195,
           "font_px": 99.5,
           "weight": "700",
@@ -932,49 +962,25 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              129,
+              213,
+              125,
               654,
               122
             ],
             [
-              410,
-              227,
-              407,
+              116,
+              223,
+              849,
               122
             ]
           ],
           "anc": []
         },
         {
-          "text": "15 years",
-          "x": 80,
-          "y": 227,
-          "w": 330,
-          "h": 122,
-          "font_px": 99.5,
-          "weight": "700",
-          "family": "Fraunces",
-          "color": "rgb(255, 247, 232)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              80,
-              227,
-              330,
-              122
-            ]
-          ],
-          "anc": [
-            1
-          ]
-        },
-        {
-          "text": "City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. City grants equal to the tax it pays run through 2051.",
-          "x": 82,
-          "y": 363,
-          "w": 880,
+          "text": "City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. Yearly city grants tied to the tax it pays run from 2027 through 2051.",
+          "x": 120,
+          "y": 373,
+          "w": 840,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -984,31 +990,31 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              363,
+              141,
+              373,
               798,
               42
             ],
             [
-              82,
-              406,
-              855,
+              163,
+              416,
+              753,
               42
             ],
             [
-              82,
-              449,
-              510,
+              124,
+              459,
+              832,
               42
             ]
           ],
           "anc": []
         },
         {
-          "text": "2027 to 2036",
-          "x": 174,
-          "y": 716,
-          "w": 216,
+          "text": "To 2036",
+          "x": 157,
+          "y": 705,
+          "w": 140,
           "h": 43,
           "font_px": 24,
           "weight": "700",
@@ -1018,19 +1024,19 @@
           "overlap_ok": false,
           "lines": [
             [
-              190,
-              721,
-              184,
+              173,
+              710,
+              108,
               31
             ]
           ],
           "anc": []
         },
         {
-          "text": "2037 to 2051",
-          "x": 84,
-          "y": 877,
-          "w": 216,
+          "text": "To 2051",
+          "x": 72,
+          "y": 805,
+          "w": 140,
           "h": 43,
           "font_px": 24,
           "weight": "700",
@@ -1040,9 +1046,9 @@
           "overlap_ok": false,
           "lines": [
             [
-              100,
-              882,
-              184,
+              88,
+              810,
+              108,
               31
             ]
           ],
@@ -1122,9 +1128,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 17361,
+      "render_ms": 20318,
       "ok": true,
-      "load_ms": 189,
+      "load_ms": 173,
       "canvases": [
         {
           "x": 0,
@@ -1136,8 +1142,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 101.4,
-          "variance": 1334.5
+          "mean": 126.9,
+          "variance": 1489.4
         }
       ],
       "breather": false,
@@ -1190,11 +1196,11 @@
         },
         {
           "text": "26 payments, $556,397,054 in all",
-          "x": 196,
+          "x": 460,
           "y": 146,
-          "w": 804,
-          "h": 183,
-          "font_px": 93.5,
+          "w": 540,
+          "h": 251,
+          "font_px": 85.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -1202,25 +1208,31 @@
           "overlap_ok": false,
           "lines": [
             [
-              478,
+              523,
               134,
-              522,
-              115
+              477,
+              106
             ],
             [
-              228,
-              226,
-              772,
-              115
+              476,
+              218,
+              524,
+              106
+            ],
+            [
+              831,
+              302,
+              169,
+              106
             ]
           ],
           "anc": []
         },
         {
           "text": "They start at $15,000,000 and end at $29,603,798 in 2051. Each piling stands as tall as its payment.",
-          "x": 296,
-          "y": 349,
-          "w": 704,
+          "x": 460,
+          "y": 413,
+          "w": 540,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -1230,31 +1242,31 @@
           "overlap_ok": false,
           "lines": [
             [
-              457,
-              349,
-              543,
+              494,
+              413,
+              506,
               42
             ],
             [
-              330,
-              392,
-              670,
+              495,
+              456,
+              505,
               42
             ],
             [
-              777,
-              435,
-              223,
+              575,
+              499,
+              425,
               42
             ]
           ],
           "anc": []
         },
         {
-          "text": "What the city gets",
+          "text": "The payment schedule",
           "x": 80,
           "y": 80,
-          "w": 298,
+          "w": 331,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1266,7 +1278,7 @@
             [
               80,
               82,
-              298,
+              331,
               31
             ]
           ],
@@ -1324,9 +1336,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16425,
+      "render_ms": 19040,
       "ok": true,
-      "load_ms": 164,
+      "load_ms": 177,
       "canvases": [
         {
           "x": 0,
@@ -1338,8 +1350,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 138.1,
-          "variance": 1556.2
+          "mean": 116.7,
+          "variance": 1855.3
         }
       ],
       "breather": false,
@@ -1391,12 +1403,12 @@
           "anc": []
         },
         {
-          "text": "SpaceX can leave on 6 months' notice",
-          "x": 90,
-          "y": 150,
-          "w": 900,
-          "h": 187,
-          "font_px": 95.5,
+          "text": "The city tax line is in pencil",
+          "x": 76,
+          "y": 370,
+          "w": 410,
+          "h": 228,
+          "font_px": 77.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -1404,27 +1416,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              113,
-              138,
-              854,
-              117
+              76,
+              359,
+              366,
+              96
             ],
             [
-              254,
-              232,
-              572,
-              117
+              76,
+              435,
+              255,
+              96
+            ],
+            [
+              76,
+              511,
+              193,
+              96
             ]
           ],
           "anc": []
         },
         {
-          "text": "The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture of the abated tax.",
-          "x": 200,
-          "y": 363,
-          "w": 680,
-          "h": 128,
-          "font_px": 31,
+          "text": "The commission declared a non-binding intent to eliminate the city's property tax in fiscal year 2027. School and county property taxes are not affected.",
+          "x": 78,
+          "y": 620,
+          "w": 405,
+          "h": 240,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(230, 236, 255)",
@@ -1432,31 +1450,115 @@
           "overlap_ok": false,
           "lines": [
             [
-              204,
-              363,
-              672,
-              42
+              78,
+              620,
+              374,
+              40
             ],
             [
-              202,
-              406,
-              677,
-              42
+              78,
+              660,
+              294,
+              40
             ],
             [
-              334,
-              449,
-              413,
-              42
+              78,
+              700,
+              386,
+              40
+            ],
+            [
+              78,
+              740,
+              303,
+              40
+            ],
+            [
+              78,
+              780,
+              382,
+              40
+            ],
+            [
+              78,
+              820,
+              311,
+              40
             ]
           ],
           "anc": []
         },
         {
-          "text": "The way out",
+          "text": "School",
+          "x": 704,
+          "y": 677,
+          "w": 97,
+          "h": 56,
+          "font_px": 27,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(36, 48, 90)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              712,
+              679,
+              81,
+              50
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "County",
+          "x": 699,
+          "y": 728,
+          "w": 97,
+          "h": 57,
+          "font_px": 27,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(36, 48, 90)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              707,
+              731,
+              81,
+              51
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "City",
+          "x": 694,
+          "y": 778,
+          "w": 67,
+          "h": 54,
+          "font_px": 27,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(36, 48, 90)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              702,
+              781,
+              52,
+              47
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The same night",
           "x": 80,
           "y": 80,
-          "w": 182,
+          "w": 232,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1468,7 +1570,7 @@
             [
               80,
               82,
-              182,
+              232,
               31
             ]
           ],
@@ -1497,10 +1599,10 @@
           "anc": []
         },
         {
-          "text": "c20 c22",
+          "text": "c3 c24 c25 c26",
           "x": 80,
           "y": 1234,
-          "w": 113,
+          "w": 225,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1512,7 +1614,7 @@
             [
               80,
               1236,
-              113,
+              225,
               31
             ]
           ],
@@ -1526,9 +1628,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 15640,
+      "render_ms": 15910,
       "ok": true,
-      "load_ms": 150,
+      "load_ms": 171,
       "canvases": [
         {
           "x": 0,
@@ -1540,8 +1642,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 144.7,
-          "variance": 2433.4
+          "mean": 134.5,
+          "variance": 2181.5
         }
       ],
       "breather": false,
@@ -1593,12 +1695,12 @@
           "anc": []
         },
         {
-          "text": "The city tax line is in pencil",
-          "x": 76,
-          "y": 702,
-          "w": 410,
-          "h": 228,
-          "font_px": 77.5,
+          "text": "SpaceX can leave on 6 months' notice",
+          "x": 150,
+          "y": 150,
+          "w": 780,
+          "h": 183,
+          "font_px": 93.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -1606,33 +1708,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              76,
-              691,
-              366,
-              96
+              157,
+              138,
+              766,
+              115
             ],
             [
-              76,
-              767,
-              255,
-              96
-            ],
-            [
-              76,
-              843,
-              193,
-              96
+              225,
+              230,
+              630,
+              115
             ]
           ],
           "anc": []
         },
         {
-          "text": "The commission declared a non-binding intent to eliminate the city's property tax in fiscal year 2027. School and county property taxes are not affected.",
-          "x": 78,
-          "y": 952,
-          "w": 405,
-          "h": 240,
-          "font_px": 29,
+          "text": "The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture of the abated tax.",
+          "x": 230,
+          "y": 359,
+          "w": 620,
+          "h": 128,
+          "font_px": 31,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(230, 236, 255)",
@@ -1640,115 +1736,31 @@
           "overlap_ok": false,
           "lines": [
             [
-              78,
-              952,
-              374,
-              40
+              241,
+              359,
+              599,
+              42
             ],
             [
-              78,
-              992,
-              294,
-              40
+              237,
+              402,
+              606,
+              42
             ],
             [
-              78,
-              1032,
-              386,
-              40
-            ],
-            [
-              78,
-              1072,
-              303,
-              40
-            ],
-            [
-              78,
-              1112,
-              382,
-              40
-            ],
-            [
-              78,
-              1152,
-              311,
-              40
+              262,
+              445,
+              556,
+              42
             ]
           ],
           "anc": []
         },
         {
-          "text": "School",
-          "x": 697,
-          "y": 681,
-          "w": 147,
-          "h": 49,
-          "font_px": 30,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(255, 247, 232)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              713,
-              685,
-              115,
-              40
-            ]
-          ],
-          "anc": []
-        },
-        {
-          "text": "County",
-          "x": 699,
-          "y": 733,
-          "w": 147,
-          "h": 49,
-          "font_px": 30,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(255, 247, 232)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              715,
-              737,
-              115,
-              40
-            ]
-          ],
-          "anc": []
-        },
-        {
-          "text": "City",
-          "x": 701,
-          "y": 785,
-          "w": 109,
-          "h": 49,
-          "font_px": 30,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(255, 247, 232)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              717,
-              789,
-              77,
-              40
-            ]
-          ],
-          "anc": []
-        },
-        {
-          "text": "The same night",
+          "text": "The way out",
           "x": 80,
           "y": 80,
-          "w": 232,
+          "w": 182,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1760,7 +1772,7 @@
             [
               80,
               82,
-              232,
+              182,
               31
             ]
           ],
@@ -1789,10 +1801,10 @@
           "anc": []
         },
         {
-          "text": "c3 c24 c25 c26",
+          "text": "c20 c22",
           "x": 80,
           "y": 1234,
-          "w": 225,
+          "w": 113,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1804,7 +1816,7 @@
             [
               80,
               1236,
-              225,
+              113,
               31
             ]
           ],
@@ -1818,9 +1830,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 15410,
+      "render_ms": 16317,
       "ok": true,
-      "load_ms": 269,
+      "load_ms": 159,
       "canvases": [
         {
           "x": 0,
@@ -1832,8 +1844,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 132.5,
-          "variance": 2993.1
+          "mean": 141.8,
+          "variance": 2611.8
         }
       ],
       "breather": false,
@@ -1886,11 +1898,11 @@
         },
         {
           "text": "$25,000,000 is due May 31st, 2027",
-          "x": 478,
-          "y": 775,
-          "w": 520,
-          "h": 228,
-          "font_px": 77.5,
+          "x": 592,
+          "y": 743,
+          "w": 410,
+          "h": 181,
+          "font_px": 61.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -1898,32 +1910,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              478,
-              764,
-              463,
-              96
+              592,
+              735,
+              367,
+              76
             ],
             [
-              478,
-              840,
-              490,
-              96
+              592,
+              795,
+              389,
+              76
             ],
             [
-              478,
-              916,
-              179,
-              96
+              592,
+              856,
+              142,
+              76
             ]
           ],
           "anc": []
         },
         {
-          "text": "Notice of termination before June 1st, 2027 releases SpaceX from it. What would you want required if this were your city?",
-          "x": 480,
-          "y": 1029,
-          "w": 520,
-          "h": 171,
+          "text": "Notice of termination before June 1st, 2027 releases SpaceX from it. The deal is in the city's December 9th packet. What would you ask?",
+          "x": 594,
+          "y": 946,
+          "w": 400,
+          "h": 257,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -1932,27 +1944,39 @@
           "overlap_ok": false,
           "lines": [
             [
-              480,
-              1029,
-              496,
+              594,
+              946,
+              315,
               42
             ],
             [
-              480,
-              1072,
-              493,
+              594,
+              989,
+              312,
               42
             ],
             [
-              480,
-              1114,
-              472,
+              594,
+              1031,
+              356,
               42
             ],
             [
-              480,
-              1157,
-              286,
+              594,
+              1074,
+              330,
+              42
+            ],
+            [
+              594,
+              1117,
+              326,
+              42
+            ],
+            [
+              594,
+              1160,
+              309,
               42
             ]
           ],
@@ -2032,9 +2056,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 22510,
+      "render_ms": 17231,
       "ok": true,
-      "load_ms": 143,
+      "load_ms": 176,
       "canvases": [
         {
           "x": 0,
@@ -2046,8 +2070,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 140.7,
-          "variance": 1997.5
+          "mean": 155.1,
+          "variance": 2325.2
         }
       ],
       "breather": false,

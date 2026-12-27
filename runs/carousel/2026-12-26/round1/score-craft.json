@@ -1,0 +1,79 @@
+{
+  "lens": "craft",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.0,
+      "why": "Bespoke holds. Nine different worlds and cameras: tower on the flats, bench, hat wall, page in a form, tile plan, pilings in surf, mailbox macro, worm's eye gate, hanging pile. Each picture fits only its own sentence. Scoring frame by frame. 03 (8): the 100 hats against 400 bare hooks reads at 432 px, raked perspective, vivid. 06 (8): 26 capped pilings with foam collars and cast shadows on the water, the second pile visibly taller (about 530 vs 330 px, matching 25M/15M). 09 (7.5): rim lit pile, crane lattice cropped off the edge, drip rings, and the frame 1 tower tiny on the far shore. 01 (7.5): tower is two thirds of the frame height and the pour is about 19% of it (pour_ratio 0.208). But the plywood wraps only the front face, the right face is bare rebar over a pink translucent panel, and the sand foreground is empty. 07 (7): good macro and brick, but the whole left half is a muddy grey violet bokeh, which is the grey middle LOOK V2 bans. 08 (7): backlit, good tyre tracks, but the gate leaf is cropped to a sliver at the right edge, the posts are plain capped cylinders, and the subject is the vista, not the open gate. 02 (6.5): the filled cylinders read as wine corks with yellow tops and the empty moulds as paper cups. The bottom 40 percent is dead plank under a purple wash, and the trowel floats. 04 (6.5): the back form wall texture is smeared and stretched, the surf strip is blurred, a purple wash darkens the wall behind the headline like a plate, and the page is flat greeked lines. QA warns of a drawn edge in the headline glyph band at 80,519.5 that it could not measure. 05 (5.5): the headline sits on a hard edged magenta band (edge at about y 580 of 2000) that reads as a plate, with a dark strip and red line artifact across the top. The tile field floats on a flat peach plane, there is no yellow, and the comb ridges at the right are unexplained. A 7 on the descriptor: strong overall, with more than one frame leaning on a primitive or a dead zone."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds on all nine: Fraunces hook, Manrope dek, mono kicker, counter and claim ids at furniture size, and a wonder palette of cobalt, turquoise, sand and warm concrete. Yellow means one thing and appears only on required amounts: the pour line on 01, five caps on 02, 100 hats on 03, 26 pile caps on 06, the hanging cap on 09. The motif evolves in the open (empty form, filled moulds, page in an empty form, pilings, pile in the air) and the 01 tower returns on 09. Docked for 05, whose magenta band and flat peach plane step outside the Gulf palette, and for 07's left half, which is murky next to its neighbours."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 7.5,
+      "why": "Every slide numeral traces to figures.json: 24 and 5 to c16 with c30 cited for presented, 500 to c66, 100 to c17, 26 and $556,397,054 to c14, $15,000,000 to c7, $29,603,798 to c13, 25,000,000 to c8, 6 to c20, and 10 and 15 computed from c4 and c15. The sources are primary packet PDFs. The phrasing is looser than its source on 05. c15 says grants begin with 2027, but the pill '2037 to 2051' and the headline '15 years paid back' tell a reader the grants start in 2037. The derivation (no tax is paid during the abatement, so the grant is zero) is sound, but neither the slide nor the dek says so."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "Body (Starbase City Commission, Peden and Ruvalcaba 2 to 0 with Buss absent, in the caption), place (Starbase, Cameron County), decision and deadline (the $25,000,000 due May 31st, 2027, released by notice before June 1st) are all named. The stake is concrete: 500 presented against 100 required, no duty to build, exit with no recapture. What a Texan can do next stays a rhetorical question ('What would you want required if this were your city?'), with no next meeting or contact."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 8.0,
+      "why": "The cover asks the question its picture answers. 02 pays at once with 5 of 24, and 03 repeats the shrink for jobs. 04 is the turn (no duty to build), then the money each way (05, 06), the side resolution (07), the exit (08) and a lifted, undriven pile for the next deadline (09). 05 is the soft frame: its headline needs the dek to parse, and it could merge with 06 without much loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "Plain and specific, no verdict on the deal. 'The city tax line is in pencil' and 'Which number should a Cameron County job seeker plan on, 500 or 100?' sound like a Texan. The 01 dek's 'This tower is drawn to illustrate them' is the machine's caveat voice. 'Next on the page' is a flat kicker, and 'paid back' on 05 is jargon."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.0,
+      "why": "The Gulf golden hour wonder world is new against the last four decks (vet microscope, DreAMS, HHSC, AV counts). The moves are familiar from the window, though. A row of concrete pillars with the amount cast in an accent (TSMC no. 92, December 2nd), machined columns against an empty total (Kodiak no. 101), a gate and padlock (ERCOT no. 94) and an empty pad in an unclad frame (no. 100) all return here as pilings, empty moulds, the gate with its padlock and the empty form."
+    }
+  ],
+  "weighted_score": 7.45,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild frame 05 as a txthree raked oblique of the 25 glazed tiles set in sand-coloured mortar beside the frame 06 shore, with the type seated in open sky or plaster and the magenta plate band deleted, and relabel its pills so the grant years are not read as starting in 2037 (c15 says 2027).",
+  "artwork_weakest_frames": [
+    {
+      "slide": 5,
+      "problem": "The headline sits on a hard edged magenta band (edge at about y 780 of 2700) that reads as a type plate. A dark strip and red line artifact run across the top, and the tile field floats on a flat peach plane with unexplained comb ridges at the right.",
+      "fix": "Delete the band and the top strip. Move the camera to a 35 degree raked oblique in txthree so the tile field runs off the bottom and right edges, set into sanded grout on a lit plaster floor under the golden key. Seat the type in the open plaster above the tiles with TXLOOK.typeSeat."
+    },
+    {
+      "slide": 2,
+      "problem": "The set cylinders read as wine corks (tan, speckled, rounded) and the empty moulds as paper cups. The bottom 40 percent of the frame is dead plank under a purple wash, and the trowel floats unattached.",
+      "fix": "Model the cylinders at true 150 x 300 mm with grey green warm concrete, bug holes, and a sharp cast arris and seam ridge. Give the moulds ribbed black plastic rims. Pull the camera in so the grid fills to the lower third, and seat the trowel on the bench with a slump splash and contact shadow."
+    },
+    {
+      "slide": 4,
+      "problem": "The back form wall texture is smeared and stretched, and the surf strip is a blur. A purple wash darkens the wall behind the headline like a plate. The page is flat greeked dashes with weak contact.",
+      "fix": "Re-UV the back plywood wall so the grain and snap ties read sharply, drop the camera to 50 degrees so the wall's top edge leaves the headline band, and give the page a 1 to 2 mm curl with a raking sun contact shadow and paper fibre."
+    },
+    {
+      "slide": 7,
+      "problem": "The left half, where the type sits, is a muddy grey violet bokeh with no readable street, which puts the frame's largest area in the grey middle.",
+      "fix": "Light the out of focus street: a coral stucco wall and green palms in warm side sun, at saturation 30 or more, so the bokeh is coloured rather than grey and the type sits on a lit warm wash."
+    },
+    {
+      "slide": 8,
+      "problem": "The open gate, the subject of the sentence, is a sliver cropped at the right edge, and the posts are plain capped cylinders. The frame reads as a beach vista.",
+      "fix": "Swing the camera 20 degrees right so the whole open gate leaf hangs in the frame's right third on visible hinge pins. Add weld rust weeps on the posts and keep the chain and padlock in the left foreground."
+    }
+  ]
+}

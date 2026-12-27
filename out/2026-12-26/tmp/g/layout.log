@@ -1,0 +1,17 @@
+  01  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.35 of 4602 cells (1026 under type)  silhouette 0.747 one 0.98  accent 0.0000
+  02  OBJECT_AND_CAPTION  area 0.349  bleeds ....  detail 0.72 of 1950 cells (30 under type)  silhouette 0.944 one 1.00  accent 0.0123
+  03  CLOSE_CROP          area 1.000  bleeds TLRB  detail 0.55 of 4820 cells (808 under type)  silhouette 0.857 one 1.00  accent 0.0076
+  04  DOCUMENT            area 1.000  bleeds TLRB  detail 0.56 of 5628 cells (837 under type)  silhouette 0.732 one 0.98  accent 0.0000
+  05  DIAGRAM             area 1.000  bleeds TLRB  detail 0.33 of 4228 cells (1400 under type)  silhouette 0.677 one 0.89  accent 0.0000
+  06  SPLIT_HORIZON       area 1.000  bleeds TLRB  detail 0.38 of 4692 cells (936 under type)  silhouette 0.770 one 0.91  accent 0.0010
+  07  CLOSE_CROP          area 1.000  bleeds TLRB  detail 0.28 of 4715 cells (913 under type)  silhouette 0.753 one 0.99  accent 0.0000
+  08  OBJECT_AND_CAPTION  area 1.000  bleeds TLRB  detail 0.39 of 4519 cells (1109 under type)  silhouette 0.731 one 1.00  accent 0.0000
+  09  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.44 of 4846 cells (782 under type)  silhouette 0.768 one 1.00  accent 0.0022
+  warning: slide 1: the dossier says this frame uses the accent and 0.0000 of it is that colour
+  warning: slide 4: the dossier says this frame uses the accent and 0.0000 of it is that colour
+  warning: slide 5: the dossier says this frame uses the accent and 0.0000 of it is that colour
+  warning: slide 6: the dossier says this frame uses the accent and 0.0010 of it is that colour
+  warning: slide 7: the dossier says this frame uses the accent and 0.0000 of it is that colour
+  warning: slide 8: the dossier says this frame uses the accent and 0.0000 of it is that colour
+
+layout_check: 9 frame(s) measured, the rotation holds, every rect carries an image and the accent is used with restraint

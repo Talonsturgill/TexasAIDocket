@@ -14,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:300px; top:150px; width:700px; text-align:right">500 jobs presented. 100 required.</h1>
-<p class="dek" id="dek" data-follow="26" style="left:500px; width:500px; text-align:right">SpaceX must create the 100 by December 31st, 2030. Employees transferred from its other sites count.</p>
+<h1 class="hook" id="hook" style="left:470px; top:150px; width:530px; text-align:right">500 jobs presented. <span style="white-space:nowrap">100 required.</span></h1>
+<p class="dek" id="dek" data-follow="26" style="left:520px; width:480px; text-align:right">SpaceX must create the 100 by December 31st, 2030. Employees transferred from its other sites count.</p>
 <script>window.FIG = {"jobs_presented": 500, "jobs_required": 100};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -34,7 +34,7 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 const ROWS = 10;
 const SHEET_W = 2.44, SHEET_H = 1.22, SHEETS_X = 7, SHEETS_Y = 3;   /* 4 x 8 ft sheets laid long */
 const FOV = 56;
-const KEY = { az: -72, el: 19 };                                      /* a low window key raking the board from the left */
+const KEY = { az: -76, el: 9 };                                      /* a low window key raking the board from the left */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -50,11 +50,11 @@ window.renderReady = (async () => {
   CH.follow();
 
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 400, fog: 0 });
-  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 170, d: 12, h: 90, radius: 0.05, env: 0.62, hemi: 0.4 }));
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 170, d: 12, h: 90, radius: 0.05, env: 0.42, hemi: 0.27 }));
   const WZ = R.studio.wallZ;
 
   /* ---- THE BOARD: seven by three painted plywood sheets on 1.5 in furring, 3 mm seams ---- */
-  const BW = SHEET_W * SHEETS_X, BH = SHEET_H * SHEETS_Y, BY0 = 0.95, BX0 = -BW / 2, STAND = 0.04, PT = 0.019;
+  const BW = SHEET_W * SHEETS_X, BH = SHEET_H * SHEETS_Y, BY0 = 0.95, BX0 = -BW / 2, STAND = 0.07, PT = 0.019;
   const FRONT = WZ + STAND + PT;
   const tex = (w, h, paint, rep) => CH.canvasTex(THREE, w, h, paint, rep);
   const btex = (w, h, paint, rep) => { const t = CH.canvasTex(THREE, w, h, paint, rep); t.colorSpace = THREE.NoColorSpace; return t; };
@@ -65,7 +65,7 @@ window.renderReady = (async () => {
     for (let i = 0; i < 40; i++) { const x = r() * w, y = r() * h, q = 60 + r() * 220, gr = g.createRadialGradient(x, y, 0, x, y, q);
       gr.addColorStop(0, bump ? (r() < .5 ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.06)') : (r() < .5 ? 'rgba(120,236,224,.1)' : 'rgba(6,96,110,.07)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - q, y - q, 2 * q, 2 * q); }
     /* the face veneer's grain telegraphs through the paint, running the long way */
-    for (let i = 0; i < 230; i++) { const y = r() * h, a = 6 + r() * 26; g.strokeStyle = bump ? 'rgba(0,0,0,' + (.08 + r() * .18) + ')' : 'rgba(4,90,100,' + (.05 + r() * .12) + ')'; g.lineWidth = .6 + r() * 2.2;
+    for (let i = 0; i < 230; i++) { const y = r() * h, a = 6 + r() * 26; g.strokeStyle = bump ? 'rgba(0,0,0,' + (.1 + r() * .22) + ')' : 'rgba(4,90,100,' + (.08 + r() * .16) + ')'; g.lineWidth = .6 + r() * 2.2;
       g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .33, y + a * (r() - .5), w * .66, y + a * (r() - .5), w, y + (r() - .5) * 4); g.stroke(); }
     for (let k = 0; k < 5; k++) { const kx = r() * w, ky = r() * h; for (let q = 6; q > 0; q--) { g.strokeStyle = bump ? 'rgba(0,0,0,.25)' : 'rgba(4,86,96,.22)'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(kx, ky, q * 7, q * 2.6, 0, 0, 7); g.stroke(); } }
     /* scuffs: worn paint where hats and shoulders rub, pale turquoise with a few chips down to the wood */
@@ -74,7 +74,7 @@ window.renderReady = (async () => {
     for (let n = 0; n < 9000; n++) { g.fillStyle = r() < .5 ? (bump ? 'rgba(0,0,0,.18)' : 'rgba(0,80,90,.12)') : 'rgba(255,255,255,.14)'; g.fillRect(r() * w, r() * h, 1.3, 1.3); }
     g.strokeStyle = bump ? 'rgba(0,0,0,.5)' : 'rgba(4,80,90,.35)'; g.lineWidth = 4; g.strokeRect(0, 0, w, h);
   };
-  const plyMats = [11, 12, 13].map((s) => new THREE.MeshStandardMaterial({ name: 'painted-plywood-' + s, map: tex(1024, 512, plyPaint(s, false)), bumpMap: btex(1024, 512, plyPaint(s, true)), bumpScale: 1.1, roughness: 0.8 }));
+  const plyMats = [11, 12, 13].map((s) => new THREE.MeshStandardMaterial({ name: 'painted-plywood-' + s, map: tex(1024, 512, plyPaint(s, false)), bumpMap: btex(1024, 512, plyPaint(s, true)), bumpScale: 1.7, roughness: 0.84 }));
   plyMats.forEach((m) => { m.userData.txSurface = 'paint'; });
   /* ---- THE WALL: painted concrete block in the tone's cobalt, running bond, struck joints ---- */
   const cmu = (bump) => (g, w, h) => {
@@ -111,28 +111,52 @@ window.renderReady = (async () => {
     m.position.set(BX0 + (sx + 0.5) * SHEET_W, BY0 + (sy + 0.5) * SHEET_H, WZ + STAND + PT / 2); m.castShadow = true; m.receiveShadow = true; board.add(m);
   }
   const furMat = new THREE.MeshStandardMaterial({ name: 'pine-furring', color: 0xc98a4e, roughness: 0.8 });
-  for (let k = 0; k < 4; k++) { const f = TXT.roundedBox(BW, 0.089, STAND, 0.003, furMat); f.position.set(0, BY0 + 0.06 + k * (BH - 0.12) / 3, WZ + STAND / 2); f.castShadow = true; f.receiveShadow = true; board.add(f); }
+  for (let k = 0; k < 4; k++) { const f = TXT.roundedBox(BW, 0.064, STAND, 0.004, furMat); f.position.set(0, BY0 + 0.06 + k * (BH - 0.12) / 3, WZ + STAND / 2); f.castShadow = true; f.receiveShadow = true; board.add(f); }
+
+  /* ---- THE FRAME: a 1x4 pine trim boxing the whole board, standing proud of the paint, so the board has a real lit top edge,
+   * a shadowed underside and a closed far end (the reader sees the whole board, and so the whole count, is in frame) ---- */
+  const trimTex = (bump) => (g, w, h) => { const r = CH.rng(bump ? 51 : 52); g.fillStyle = bump ? '#888' : '#fff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 120; i++) { const y = r() * h; g.strokeStyle = bump ? 'rgba(0,0,0,' + (.1 + r() * .25) + ')' : 'rgba(140,70,24,' + (.08 + r() * .2) + ')'; g.lineWidth = .6 + r() * 2; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + (r() - .5) * 10, w * .7, y + (r() - .5) * 10, w, y); g.stroke(); }
+    for (let n = 0; n < 5000; n++) { g.fillStyle = r() < .5 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.1)'; g.fillRect(r() * w, r() * h, 1.2, 1.2); } };
+  const trimMat = new THREE.MeshStandardMaterial({ name: 'pine-trim-wood', color: 0xe0a466, map: tex(1024, 128, trimTex(false), [6, 1]), bumpMap: btex(1024, 128, trimTex(true), [6, 1]), bumpScale: 1.2, roughness: 0.66 });
+  trimMat.userData.txSurface = 'wood';
+  { const TW = 0.09, TD = STAND + PT + 0.022, tz = WZ + TD / 2;
+    const top = TXT.roundedBox(BW + 2 * TW, TW, TD, 0.008, trimMat); top.position.set(0, BY0 + BH + TW / 2, tz);
+    const bot = TXT.roundedBox(BW + 2 * TW, TW, TD, 0.008, trimMat); bot.position.set(0, BY0 - TW / 2, tz);
+    const lft = TXT.roundedBox(TW, BH, TD, 0.008, trimMat); lft.position.set(BX0 - TW / 2, BY0 + BH / 2, tz);
+    const rgt = TXT.roundedBox(TW, BH, TD, 0.008, trimMat); rgt.position.set(BX0 + BW + TW / 2, BY0 + BH / 2, tz);
+    /* a narrow pine ledge under the board, where a lunch box or a tape sits: a second lit edge and a long cast */
+    const ledge = TXT.roundedBox(BW + 2 * TW, 0.028, 0.13, 0.008, trimMat); ledge.position.set(0, BY0 - TW - 0.014, WZ + 0.065);
+    [top, bot, lft, rgt, ledge].forEach((m) => { m.castShadow = true; m.receiveShadow = true; board.add(m); }); }
+  /* screw heads: two per batten crossing on every sheet, zinc, slightly proud, with the paint cracked round them */
+  { const sg = new THREE.CylinderGeometry(0.0075, 0.0082, 0.004, 16); sg.rotateX(Math.PI / 2);
+    const sm = new THREE.MeshStandardMaterial({ name: 'zinc-screw-head', color: 0xb8c0c8, roughness: 0.42, metalness: 0.8 });
+    const pos = []; const step = SHEET_W / 6;
+    for (let k = 0; k < 4; k++) { const y = BY0 + 0.06 + k * (BH - 0.12) / 3; for (let x = BX0 + step / 2; x < BX0 + BW; x += step) pos.push([x, y]); }
+    const screws = new THREE.InstancedMesh(sg, sm, pos.length); screws.name = 'screw-heads';
+    pos.forEach((p, i) => screws.setMatrixAt(i, new THREE.Matrix4().makeTranslation(p[0], p[1], FRONT + 0.0015)));
+    screws.castShadow = true; screws.receiveShadow = true; board.add(screws); }
 
   /* ---- MERGE HELPERS ---- */
   const mergeParts = (parts) => {   /* parts: [geometry, matrix] -> one non-indexed geometry */
-    const P = [], Nn = [];
+    const P = [], Nn = [], U = []; let hasUV = true;
     parts.forEach(([g0, m]) => { const g = (g0.index ? g0.toNonIndexed() : g0.clone()); g.applyMatrix4(m); if (!g.attributes.normal) g.computeVertexNormals();
-      P.push(...g.attributes.position.array); Nn.push(...g.attributes.normal.array); });
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.computeBoundingSphere(); return g;
+      P.push(...g.attributes.position.array); Nn.push(...g.attributes.normal.array); if (g.attributes.uv) U.push(...g.attributes.uv.array); else hasUV = false; });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); if (hasUV && U.length / 2 === P.length / 3) g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.computeBoundingSphere(); return g;
   };
   const M4 = () => new THREE.Matrix4();
 
   /* ---- THE HOOK: a bent galvanized J on a two screw plate ---- */
-  const hookCurve = new THREE.CatmullRomCurve3([[0, 0, 0.004], [0, -0.004, 0.06], [0, -0.008, 0.1], [0, 0.002, 0.124], [0, 0.028, 0.134], [0, 0.05, 0.132]].map((p) => new THREE.Vector3(...p)));
+  const hookCurve = new THREE.CatmullRomCurve3([[0, 0, 0.004], [0, -0.005, 0.075], [0, -0.01, 0.125], [0, 0.002, 0.152], [0, 0.032, 0.163], [0, 0.058, 0.16]].map((p) => new THREE.Vector3(...p)));
   const tip = hookCurve.getPoint(1);
   const hookGeo = mergeParts([
-    [new THREE.TubeGeometry(hookCurve, 28, 0.0082, 10, false), M4()],
-    [new THREE.SphereGeometry(0.009, 12, 8), M4().makeTranslation(tip.x, tip.y, tip.z)],
+    [new THREE.TubeGeometry(hookCurve, 28, 0.0105, 10, false), M4()],
+    [new THREE.SphereGeometry(0.0115, 12, 8), M4().makeTranslation(tip.x, tip.y, tip.z)],
     [TXT.roundedBox(0.036, 0.07, 0.006, 0.0022), M4().makeTranslation(0, 0, 0.003)],
     [new THREE.CylinderGeometry(0.0052, 0.0052, 0.003, 14), M4().makeTranslation(0, 0.024, 0.0072).multiply(M4().makeRotationX(Math.PI / 2))],
     [new THREE.CylinderGeometry(0.0052, 0.0052, 0.003, 14), M4().makeTranslation(0, -0.024, 0.0072).multiply(M4().makeRotationX(Math.PI / 2))]
   ]);
-  const galv = new THREE.MeshStandardMaterial({ name: 'galv-steel-hook', color: 0xd4dae2, roughness: 0.3, metalness: 0.85 });
+  const galv = new THREE.MeshStandardMaterial({ name: 'galv-steel-hook', color: 0xa9b3c0, roughness: 0.34, metalness: 0.85 });
   const rnd = CH.rng(2026122603);
   const PX = BW / COLS, PY = BH / ROWS;
   const hookAt = (c, r) => [BX0 + (c + 0.5) * PX, BY0 + (r + 0.5) * PY + 0.04, FRONT];
@@ -157,26 +181,38 @@ window.renderReady = (async () => {
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, rad, 8, false); };
   const oval = M4().makeScale(1, 1, OVAL);
   const hatGeo = mergeParts([[shell, oval], [visor, oval], [rib(0, 0.0075), oval], [rib(0.036, 0.0052), oval], [rib(-0.036, 0.0052), oval]]);
-  const hatMat = CH.capPaint();
+  const hatWear = (bump) => (g, w, h) => { const r = CH.rng(bump ? 61 : 62); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h, l = 6 + r() * 40, a = r() * 6.28; g.strokeStyle = bump ? 'rgba(0,0,0,.4)' : 'rgba(' + (r() < .5 ? '255,250,225' : '150,110,60') + ',' + (.25 + r() * .35) + ')'; g.lineWidth = .6 + r() * 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (let i = 0; i < 22; i++) { const x = r() * w, y = r() * h, q = 10 + r() * 50, gr = g.createRadialGradient(x, y, 0, x, y, q); gr.addColorStop(0, bump ? 'rgba(0,0,0,.05)' : 'rgba(170,120,60,' + (.12 + r() * .18) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - q, y - q, 2 * q, 2 * q); }
+    for (let n = 0; n < 4000; n++) { g.fillStyle = r() < .5 ? (bump ? 'rgba(0,0,0,.15)' : 'rgba(180,140,60,.1)') : 'rgba(255,255,255,.1)'; g.fillRect(r() * w, r() * h, 1.2, 1.2); } };
+  const hatMat = CH.capPaint().clone(); hatMat.name = 'hard-hat-paint-worn';
+  hatMat.map = tex(512, 512, hatWear(false), [2, 1]); hatMat.bumpMap = btex(512, 512, hatWear(true), [2, 1]); hatMat.bumpScale = 0.6; hatMat.roughness = 0.42; hatMat.userData.txSurface = 'plastic'; hatMat.side = THREE.DoubleSide;
   const hats = new THREE.InstancedMesh(hatGeo, hatMat, HATS); hats.name = 'yellow-hard-hats';
+  /* the suspension: a dark woven cradle and headband closing the crown's mouth, so a hat seen from below shows a dark underside */
+  const suspGeo = mergeParts([[new THREE.CylinderGeometry(HR - 0.006, HR - 0.012, 0.012, 32, 1, false), M4().makeScale(1, 1, OVAL).multiply(M4().makeTranslation(0, -0.004, 0))],
+    [new THREE.TorusGeometry(0.05, 0.006, 8, 24), M4().makeScale(1, 1, OVAL).multiply(M4().makeTranslation(0, -0.012, 0)).multiply(M4().makeRotationX(Math.PI / 2))]]);
+  const suspMat = new THREE.MeshStandardMaterial({ name: 'nylon-suspension-webbing', color: 0x39448e, roughness: 0.85 }); suspMat.userData.txSurface = 'fabric';
+  const susp = new THREE.InstancedMesh(suspGeo, suspMat, HATS); susp.name = 'hat-suspensions';
   /* the chin strap, navy webbing hanging in a loop under each hat */
-  const strapCurve = new THREE.CatmullRomCurve3([[-0.098, -0.006, -0.01], [-0.09, -0.03, 0.09], [-0.05, -0.034, 0.2], [0, -0.034, 0.235], [0.05, -0.034, 0.2], [0.09, -0.03, 0.09], [0.098, -0.006, -0.01]].map((p) => new THREE.Vector3(...p)));
+  const strapCurve = new THREE.CatmullRomCurve3([[-0.1, -0.008, 0.0], [-0.088, -0.08, 0.025], [-0.045, -0.16, 0.04], [0, -0.178, 0.045], [0.045, -0.16, 0.04], [0.088, -0.08, 0.025], [0.1, -0.008, 0.0]].map((p) => new THREE.Vector3(...p)));
   const strapGeo = new THREE.TubeGeometry(strapCurve, 40, 0.0042, 6, false);
   const strapMat = new THREE.MeshStandardMaterial({ name: 'nylon-webbing-strap', color: 0x24307a, roughness: 0.8 });
   const straps = new THREE.InstancedMesh(strapGeo, strapMat, HATS); straps.name = 'chin-straps';
   const hatRest = [];
   const hatMatrix = (h, sway, strapSwing) => {
-    const base = M4().makeTranslation(h.p[0], h.p[1] - 0.02, h.p[2] + 0.036)
-      .multiply(M4().makeRotationZ(h.roll + sway)).multiply(M4().makeRotationX(Math.PI / 2 + h.tilt)).multiply(M4().makeRotationY(h.yaw));
-    return [base, base.clone().multiply(M4().makeRotationX(strapSwing))];
+    /* upright, crown to the ceiling, hung by its suspension on the hook: the hook tip sits inside the crown, the back of
+     * the brim against the paint, the front peak out into the room and turned toward the lens so brim and ridge read */
+    const base = M4().makeTranslation(h.p[0], h.p[1] - 0.035, h.p[2] + 0.128)
+      .multiply(M4().makeRotationZ(h.roll + sway)).multiply(M4().makeRotationY(h.yaw)).multiply(M4().makeRotationX(h.tilt)).multiply(M4().makeScale(h.sc, h.sc, h.sc));
+    return [base, base.clone().multiply(M4().makeRotationX(h.sr + strapSwing))];
   };
   let hn = 0;
   for (let c = 0; c < HAT_COLS; c++) for (let r = 0; r < ROWS; r++) {
-    const h = { p: hookAt(c, r), roll: (rnd() - 0.5) * 0.16, tilt: -0.12 + (rnd() - 0.5) * 0.12, yaw: (rnd() - 0.5) * 0.12, ph: rnd() * 6.28, ps: 1.6 + rnd() * 1.1, strap: rnd() < 0.45 };
+    const h = { p: hookAt(c, r), roll: (rnd() - 0.5) * 0.12, tilt: 0.1 + (rnd() - 0.5) * 0.12, yaw: -0.45 + (rnd() - 0.5) * 0.7, ph: rnd() * 6.28, ps: 1.6 + rnd() * 1.1, strap: rnd() < 0.72, sr: (rnd() - 0.5) * 0.5, sc: 1.14 + rnd() * 0.08 };
     hatRest.push(h);
-    const [m, s] = hatMatrix(h, 0, 0); hats.setMatrixAt(hn, m); straps.setMatrixAt(hn, h.strap ? s : M4().makeScale(0, 0, 0)); hn++;
+    const [m, s] = hatMatrix(h, 0, 0); hats.setMatrixAt(hn, m); susp.setMatrixAt(hn, m); { const k = 0.84 + rnd() * 0.16; hats.setColorAt(hn, new THREE.Color(k, k * (0.96 + rnd() * 0.04), k * (0.9 + rnd() * 0.1))); } straps.setMatrixAt(hn, h.strap ? s : M4().makeScale(0, 0, 0)); hn++;
   }
-  hats.castShadow = true; hats.receiveShadow = true; straps.castShadow = true; R.scene.add(hats); R.scene.add(straps);
+  hats.castShadow = true; hats.receiveShadow = true; straps.castShadow = true; susp.castShadow = true; R.scene.add(susp); R.scene.add(hats); R.scene.add(straps);
   /* THE COUNT CHECK: what is drawn is what FIG says */
   if (hooks.count !== HOOKS || n !== HOOKS) throw new Error('hooks drawn ' + n + ' vs FIG ' + HOOKS);
   if (hats.count !== HATS || hn !== HATS) throw new Error('hats drawn ' + hn + ' vs FIG ' + HATS);
@@ -185,22 +221,22 @@ window.renderReady = (async () => {
   /* ---- THE CAMERA: low on the left, raked along the wall so the hats are near and the bare hooks run away ---- */
   /* a level camera with its lens shifted down (setViewOffset), so the verticals stay plumb and the horizon sits low:
    * the near column of hats lands on the left edge, the far end of the board inside the right, the wall above it quiet */
-  const EYE = 1.15, YAW = 35 * Math.PI / 180, CD = 4.0, CA = 2.0, HOR = 1112, FPX = 901;
+  const EYE = 2.05, YAW = 36 * Math.PI / 180, CD = 3.5, CA = 2.25, HOR = 905, FPX = 901;
   const from = [BX0 - CA, EYE, FRONT + 0.15 + CD], dir = [Math.cos(YAW), 0, -Math.sin(YAW)];
   TXT.frame(R, { fov: FOV, from, look: [from[0] + dir[0] * 10, EYE, from[2] + dir[2] * 10] });
   { const FH = 2 * HOR; R.camera.fov = 2 * Math.atan(HOR / FPX) * 180 / Math.PI; R.camera.aspect = CH.W / FH;
     R.camera.setViewOffset(CH.W, FH, 0, 0, CH.W, CH.H); R.camera.updateProjectionMatrix(); }
   /* THE CROP IS HONEST: every hook and hat is inside the frame */
-  { const pts = [[BX0 + PX / 2, BY0 + PY / 2, FRONT + 0.16], [BX0 + PX / 2, BY0 + BH - PY / 2, FRONT + 0.16], [BX0 + BW - PX / 2, BY0 + PY / 2, FRONT + 0.12], [BX0 + BW - PX / 2, BY0 + BH - PY / 2, FRONT + 0.12]];
+  { const pts = [[BX0 + PX / 2, BY0 + PY / 2, FRONT + 0.16], [BX0 + PX / 2, BY0 + BH - PY / 2, FRONT + 0.16], [BX0 + BW - PX / 2, BY0 + PY / 2, FRONT + 0.12], [BX0 + BW - PX / 2, BY0 + BH - PY / 2, FRONT + 0.12], [BX0 + BW + 0.09, BY0 + BH + 0.09, WZ + 0.11], [BX0 + BW + 0.09, BY0 - 0.12, WZ + 0.13]];
     pts.forEach((p) => { const q = CH.project(THREE, R, p); if (q[0] < 20 || q[0] > CH.W - 20 || q[1] < 20 || q[1] > CH.H - 20) throw new Error('a hook or hat is cropped at ' + q.map(Math.round)); }); }
 
   /* ---- THE LIGHT ---- */
   CH.KEY_SCALE = 1.45;
-  TXT.deckRig(R, CH.rigSpec(W, 13, 4096), Object.assign(CH.rigOpts([0, BY0 + BH / 2, FRONT], { distance: 40, shadowFar: 120, normalBias: 0.004 }), { light: KEY }));
+  TXT.deckRig(R, CH.rigSpec(W, 10.5, 4096), Object.assign(CH.rigOpts([0, BY0 + BH / 2, FRONT], { distance: 40, shadowFar: 120, normalBias: 0.004 }), { light: KEY }));
   /* the window's warm pool on the near end of the board, falling off toward the far end so the upper wall goes deep cobalt */
   { const sp = new THREE.SpotLight(0xffc48a, 430, 0, 0.7, 1.0, 2); sp.name = 'window-pool';
     sp.position.set(BX0 - 6.5, 6.2, FRONT + 6.5); sp.target.position.set(BX0 + 2.0, 3.6, WZ); R.scene.add(sp); R.scene.add(sp.target); }
-  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00025; l.shadow.normalBias = 0.004; l.shadow.radius = 2; } });
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00025; l.shadow.normalBias = 0.004; l.shadow.radius = 1; } });
 
   /* ---- THE FILM: the hats sway on their hooks and the hanging chin straps swing ---- */
   const hatDriver = new THREE.Object3D(); hatDriver.name = 'hats-sway'; R.scene.add(hatDriver);
@@ -209,8 +245,8 @@ window.renderReady = (async () => {
   const repose = () => {
     hatRest.forEach((h, i) => { const w = 2 * Math.PI / h.ps; const sway = 0.06 * (Math.sin(w * swayT + h.ph) - Math.sin(h.ph));
       const sw = 0.35 * (Math.sin(w * 1.3 * strapT + h.ph * 1.7) - Math.sin(h.ph * 1.7));
-      const [m, s] = hatMatrix(h, sway, sw); hats.setMatrixAt(i, m); straps.setMatrixAt(i, h.strap ? s : M4().makeScale(0, 0, 0)); });
-    hats.instanceMatrix.needsUpdate = true; straps.instanceMatrix.needsUpdate = true;
+      const [m, s] = hatMatrix(h, sway, sw); hats.setMatrixAt(i, m); susp.setMatrixAt(i, m); straps.setMatrixAt(i, h.strap ? s : M4().makeScale(0, 0, 0)); });
+    hats.instanceMatrix.needsUpdate = true; susp.instanceMatrix.needsUpdate = true; straps.instanceMatrix.needsUpdate = true;
   };
   TXT.act(R, hatDriver, 'fn', { name: 'hard-hats-sway', fn: (t) => { swayT = t; repose(); } });
   TXT.act(R, strapDriver, 'fn', { name: 'chin-straps-swing', fn: (t) => { strapT = t; repose(); } });
@@ -223,7 +259,7 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 200 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 110 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

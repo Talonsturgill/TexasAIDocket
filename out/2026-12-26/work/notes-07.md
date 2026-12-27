@@ -28,3 +28,39 @@ Self score 7.0. Still weak, in order:
 - The paper takes little light from its creases. The tri-fold reads only faintly; the sheet is near frontal to the key.
 - The cast stone cap is soft and foam-like.
 - The blurred street reads as coral wall, palm trunk and lawn, but no palm crown shows.
+
+## Rework, round 2 (frame now 07 / 09, after the order swap; a second artist)
+
+Findings fixed (r1-slide-07.json, gates.md slide-07): square-on flat sheet read as a UI form card; pencil stroke a faint smear half under the City pill; kicker/counter on a bright band (contrast 4.4); green lawn off the Gulf palette.
+
+What changed (backup of the first artist's file: out/2026-12-26/work/slide-07.before-rework.html):
+- Three quarter: the whole mailbox group turns -28 deg about y (hero.rotation.y), face toward the low sun; camera [-0.25, 1.22, ZF+2.08], fov 22, CH.aim puts the sheet middle at [800, 770]. Key moved to az -84 el 19 so it still rakes the turned face. The right liner wall and the open door now show depth.
+- Sheet: deeper tri-fold creases (-0.013/+0.012), a 6 mm bow across, one curled foot corner; head rests on the brick above the steel lip (old blue pencil behind it removed).
+- Pencil stroke: a tapered two-pass graphite line from 0.455 to 0.955 of the sheet width (throws if it starts inside the label slot), rising across the city row so the printed rate and amount read through it; graphite sheen via a metalnessMap (metalness 0.55) and low roughness.
+- Pencil: natural cedar body with clear coat, shaved wood cone, graphite point, ribbed ferrule, eraser; it leans from the open door to the stroke's end (pencilTo() solves the lean from its fixed length, throws if it misses the door). It rides the sheet in the film.
+- Row names: still DOM .lab.plain pills, restyled in a head <style> as printed ink (#24305a, 0.07 ink tint, no shadow) and warped into the sheet plane by a CSS matrix from the projected sheet axes.
+- Depth of field in develop: a 4 px blur fades in from the sheet's middle toward its far left edge.
+- Head wash in the tone low colour (0.34 at top) for the kicker and counter.
+- Yard: TXT.ground lawn tinted sand 0xcdb27c plus a salt grass scatter in tan and olive.
+- Type: lower left became mid left, TYPE_BOTTOM 896, because the open door now reaches left; a check throws if any door corner enters the hook or dek box. Seat a 0.5.
+- Film: statement-lifts (fn, pencil follows) and door-creaks (fn). Probe ok, changed share 0.0538, no unrigged or weak actors.
+
+Renders (5 counted): r1 turn +30 showed a huge side face and the type on brick, sheet lilac in shade; r2 turn -28 toward sun, door crossed the dek; r3 type lifted, stroke a speckled tube hiding the print; r4 tapered stroke, too faint; r5 bolder stroke, pencil tip at its end.
+Gates on r5: qa WARN (0 fails on slide-07; warns: dek worst-point contrast 4.3, a canvas edge strip under the dek unmeasurable; slide-08 png missing is another frame's dir), value_register ok (grey mid 0.135, vivid 0.465, near black 0.021).
+Self score 8.0. Still weak: the stroke could be a touch darker at 432 px; the cast stone cap is soft and foam-like; the lower left street blur is a large empty sand field; greeked print is regular dashes.
+
+## Rebuild, round 3 (a third artist)
+
+Findings: rebuild.md line 07 (seat left third middle; sheet turned 25 to 35 deg with fold and dog ear, focus fall off; mailbox dark throat, rolled lip, hinge; one wide graphite pass that reads at 432) and r2-slide-07.json. Round 2 file kept at out/2026-12-26/work/slide-07.r2-before-rebuild.html (and slides_r2/).
+
+What changed:
+- Sheet is new geometry: a spine integrated from a lean function (lower third 2 deg, middle third 9 deg, top third bent back 40 deg at the upper crease, 4 mm crease radius), bow across, a mirrored dog-ear flap at the top right (blank back painted into the texture). sheetUV(u,v,lift) is the one mapping used by mesh, pills, pencil and DOF. Its head is pushed back until it touches brick above the mouth (throws otherwise); foot checked on the door.
+- Off lens angle is SOLVED: the column turn steps until the sheet normal is 33 deg off the camera (throws outside 25 to 35). Lesson: at fov 22 and eye level a 28 deg turn did not read at all; the turn reads only with fov 30, camera at 1.4 m and raised (y 1.33) so the courses slope and the door recedes.
+- Mailbox: wider mouth 0.29 (column 0.375), dark liner (envMapIntensity 0.12) so the throat reads on both sides of the sheet, rolled tube lip over the mouth and on the door edge, five knuckle hinge with leaf, pressed ribs, chipped paint maps (map, roughness, bump). Cap bevel crisper, warmer colour.
+- Stroke: 40 parallel graphite threads, width half the row height, tapered pressure, fibre flecks, metalness and low roughness sheen; starts at 0.445 (clear of label slot, throws otherwise).
+- Pencil: swing solved so its eraser lands on the door and point at the stroke end.
+- Type: TYPE_BOTTOM 860, seat a 0.5 fade 240; new check throws if the column's left edges enter the type box. Light az -88 el 17. DOF now vertical: soft toward the folded head. Street blur card saturate(1.7) (fixed value_register grey 0.307 refusal).
+
+Renders this round (successful, 7; the seventh only to clear a value_register refusal): 1 too close, type on brick; 2 column turned the wrong way, frontal; 3 solved 31 deg but long lens, still read frontal; 4 fov 30 closer, counter struck by cap edge; 5 raised camera y 1.5, turn reads but NO SKY and sand void; 6 y 1.33, sky back, grey mid 0.307 REFUSED; 7 saturated street, cap warmer.
+Gates on 7: qa WARN 0 fails (SKY IN FRAME verdict; dek worst point contrast 4.4, box mean 5.1), value_register ok (grey mid 0.208, vivid 0.440, near black 0.013). Motion probe ok, changed share 0.0536, no unrigged or weak.
+Self score 8.0. Still weak: the cast stone cap at the top reads as a grey violet slab (head wash plus shade); the dog ear is small at the far corner; the street blur is generic; dek worst point contrast 4.4.

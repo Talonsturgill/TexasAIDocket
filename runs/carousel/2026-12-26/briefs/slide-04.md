@@ -26,10 +26,10 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 ## The copy (fixed)
 - kicker: `The clause`
 - counter: `04 / 09`
-- headline (verbatim): `The deal sets no duty to build`
-- dek (verbatim): `"Nothing in this Agreement shall obligate Owner to construct the Improvements", it says. Building is a condition of the tax break.`
+- headline (verbatim): `The tax break sets no duty to build`
+- dek (verbatim): `"Nothing in this Agreement shall obligate Owner to construct the Improvements", it says. SpaceX must build or fund roads and utilities.`
 - labels: []
-- claim ids (the `src` furniture): `c23`
+- claim ids (the `src` furniture): `c23 c29`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.
@@ -41,7 +41,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 3: The jobs number shrinks the same way. Picture: a hard hat wall: a big turquoise painted plywood board with 500 steel hooks on a grid, 100 of them carrying yellow hard hats in a solid block, 400 bare hooks throwing small raked shadows. Type: over the bare hooks side, or a clear band the board leaves
-- frame 5: Twenty five years, two methods, one result for the city tax. Picture: 25 glazed Saltillo and Talavera style tiles laid in mortar, one per year from 2027 to 2051, the first figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise glaze, terracotta edges showing, a trowel on the fresh mortar at the edge. Type: a full width band above or below the tile field on plain mortar or plaster
+- frame 5: Twenty five years, two methods, one result for the city tax. Picture: 25 glazed Saltillo and Talavera style tiles laid in mortar on a terrace by the Gulf, one per year from 2027 to 2051, the first figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise glaze, terracotta edges showing, a trowel on the fresh mortar at the edge. Type: centred high over the surf and the sand, above the tile field
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

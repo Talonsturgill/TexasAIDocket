@@ -14,7 +14,7 @@
       "file": "slide-02.html",
       "png": "slide-02.png",
       "console_errors": [
-        "TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -100,20 +100,20 @@
         },
         {
           "text": "Required",
-          "x": 328,
-          "y": 835,
+          "x": 255,
+          "y": 771,
           "w": 182,
           "h": 47,
           "font_px": 27,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(29, 35, 80)",
+          "color": "rgb(255, 204, 0)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              350,
-              840,
+              277,
+              776,
               138,
               36
             ]
@@ -122,8 +122,8 @@
         },
         {
           "text": "Presented",
-          "x": 476,
-          "y": 298,
+          "x": 611,
+          "y": 311,
           "w": 200,
           "h": 47,
           "font_px": 27,
@@ -134,8 +134,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              498,
-              303,
+              633,
+              316,
               156,
               36
             ]
@@ -187,10 +187,10 @@
           "anc": []
         },
         {
-          "text": "c16",
+          "text": "c16 c30",
           "x": 80,
           "y": 1234,
-          "w": 48,
+          "w": 113,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -202,7 +202,7 @@
             [
               80,
               1236,
-              48,
+              113,
               31
             ]
           ],
@@ -216,9 +216,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 57915,
+      "render_ms": 24833,
       "ok": true,
-      "load_ms": 980,
+      "load_ms": 777,
       "canvases": [
         {
           "x": 0,
@@ -230,8 +230,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 139.1,
-          "variance": 2036.9
+          "mean": 110.6,
+          "variance": 1200.5
         }
       ],
       "breather": false,

@@ -1,0 +1,412 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-26, frame 4 of 9, THE CLAUSE (c23). LOOK V2 wonder.
+     THE PAGE WHERE THE CONCRETE WOULD GO (rebuild, round 3). A worm's eye macro some 21 cm above the sand, inside an
+     empty slab form on the beach: the stapled letter size agreement lies large in the foreground where the concrete
+     would go, its top right corner pinned by a ribbed rusty #4 bar, a red carpenter's pencil beside the one line it
+     underlined in a bold glossy graphite stroke, the near corner lifting in the onshore wind. Beyond it the form's far
+     wall of matte oiled plywood, its stakes standing proud, and over the wall a strip of beach, Gulf and sky (TXT.sky).
+     Key low from the far right over the water. No legible text in the art; no accent yellow, nothing here is an amount
+     required. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:334px; width:520px; text-align:left">The deal sets no duty to build</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:490px; font-size:27px; text-align:left">"Nothing in this Agreement shall obligate Owner to construct the Improvements", it says. Building is a condition of the tax break.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-26-pourline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 56;
+const SUN = { az: 135, el: 26 };          /* low key from the far right, over the Gulf */
+const PAGE_W = 0.216, PAGE_H = 0.279;    /* US letter, metres (the paper's own size, not a figure) */
+const PAGE_YAW = 0.16;                   /* the page lies a little turned on the sand */
+const EYE_H = 0.30, CAM_D = 0.455, CAM_X = -0.015, HORIZON_Y = 165;   /* a worm's eye: the horizon a strip from the top */
+const HX = 0.36, ZF = -0.86, ZN = 0.62, FCX = -0.04;    /* the slab form's inside: x half width, far and near inside faces */
+const WALL_H = 0.16, PLY_T = 0.018, SINK = 0.06;
+const SHORE_Z = -7.0, SEA_Y = -0.185;     /* the waterline and the still water level, world metres */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* this frame draws no count, length or share: the clause is words, and the copy prints no figure */
+  if (Object.keys(FIG).length !== 0) throw new Error('frame 4 draws no figure; FIG must be empty, got ' + Object.keys(FIG).join(','));
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The clause", counter: "04 / 09", src: "c23", fit: { min: 70, max: 96, maxLines: 3 } });
+  const W2 = Object.assign({}, W, { clouds: 0.32, sunDisc: 0, horizonGlow: 0.5 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.02, far: 3000, fog: (W.fogDensity || 0.002) * 0.5 });
+
+  /* ---- the camera: pitched so the horizon sits HORIZON_Y px from the top ---- */
+  const fpx = (CH.H / 2) / Math.tan(FOV * Math.PI / 360), pitch = Math.atan((CH.H / 2 - HORIZON_Y) / fpx);
+  const FROM = [CAM_X, EYE_H, CAM_D], YAW = 0.02;
+  const LOOK = [FROM[0] - Math.sin(YAW), FROM[1] - Math.tan(pitch), FROM[2] - Math.cos(YAW)];
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+  TXT.sky(R, W2);
+
+  const nz = CH.noise2(426), nz2 = CH.noise2(812);
+  const rnd = CH.rng(2026122604);
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  /* ---- the page's frame on the ground ---- */
+  const cY = Math.cos(PAGE_YAW), sY = Math.sin(PAGE_YAW);
+  const toPage = (x, z) => [x * cY - z * sY, x * sY + z * cY];
+  const fromPage = (u, v) => [u * cY + v * sY, -u * sY + v * cY];
+  const pageMask = (x, z, m) => { const [u, v] = toPage(x, z); return smooth(PAGE_W / 2 + m, PAGE_W / 2, Math.abs(u)) * smooth(PAGE_H / 2 + m, PAGE_H / 2, Math.abs(v)); };
+
+  /* ---- the form's inside, as a signed distance (negative inside) ---- */
+  const ZC = (ZF + ZN) / 2, HZ = (ZN - ZF) / 2;
+  const dIn = (x, z) => Math.max(Math.abs(x - FCX) - HX, Math.abs(z - ZC) - HZ);
+  const inside = (x, z) => smooth(0.004, -0.004, dIn(x, z));
+
+  /* ---- THE SAND: wind ripples, screeded gentler inside the form, drift banked on the walls, sloping to the Gulf ---- */
+  const LAM = 0.058, AMP = 0.0036;
+  const rippleAt = (x, z) => {
+    const warp = (nz(x * 3.1 + 7, z * 3.1 + 2, 3) - .5) * 1.9 + (nz2(x * 9, z * 9, 2) - .5) * .35;
+    const ph = (x * 0.96 + z * 0.28) / LAM + warp * 1.6;
+    const f = ph - Math.floor(ph);
+    const prof = f < 0.78 ? Math.sin(f / 0.78 * Math.PI / 2) : Math.cos((f - 0.78) / 0.22 * Math.PI / 2);
+    const vary = 0.55 + 0.9 * nz(x * 1.7 + 3, z * 1.7 + 9, 2);
+    return { h: (prof - 0.5) * vary, f };
+  };
+  const sandH = (x, z) => {
+    const r = rippleAt(x, z), d = dIn(x, z), ins = inside(x, z), far = smooth(-1.3, -3.0, z);
+    let y = r.h * AMP * 2 * (1 - 0.4 * ins) * (1 - 0.75 * pageMask(x, z, 0.03)) * (1 - far);
+    y += (nz(x * 1.3 + 40, z * 1.3 + 11, 3) - .5) * 0.016 * (1 - 0.6 * ins);
+    y += 0.008 * Math.exp(-Math.max(0, -d) / 0.03) * ins;                       /* drift banked inside the walls */
+    y += 0.016 * Math.exp(-Math.max(0, d - PLY_T) / 0.07) * (1 - ins);          /* and against them outside */
+    y += (nz2(x * 40, z * 40, 2) - .5) * 0.0009 * (1 - far);
+    y -= Math.max(0, -z - 1.3) * 0.032;                                         /* the beach falls to the water */
+    return y;
+  };
+
+  { const NXc = 1100, rowsA = 520, rowsB = 300, ZA0 = 0.26, ZA1 = -1.0, ZB1 = -70;
+    const zs = []; for (let j = 0; j <= rowsA; j++) zs.push(ZA0 + (ZA1 - ZA0) * j / rowsA);
+    for (let j = 1; j <= rowsB; j++) zs.push(ZA1 - (Math.pow(1 + (-ZB1 + ZA1), j / rowsB) - 1));
+    const NR = zs.length, P = new Float32Array(NR * (NXc + 1) * 3), C = new Float32Array(NR * (NXc + 1) * 3), UV = new Float32Array(NR * (NXc + 1) * 2), I = [];
+    const base = new THREE.Color(0xf1c98e), trough = new THREE.Color(0xb88a78), crest = new THREE.Color(0xffe2b2), cc = new THREE.Color();
+    let k = 0;
+    for (let j = 0; j < NR; j++) { const z = zs[j], hw = 0.32 + 0.48 * Math.max(0, ZA0 - z);
+      for (let i = 0; i <= NXc; i++, k++) { const x = CAM_X + (i / NXc * 2 - 1) * hw, y = sandH(x, z);
+        P[k * 3] = x; P[k * 3 + 1] = y; P[k * 3 + 2] = z; UV[k * 2] = x / 0.2; UV[k * 2 + 1] = z / 0.2;
+        const r = rippleAt(x, z), fade = 1 - smooth(-1.3, -3.0, z), tr = smooth(0.15, -0.45, r.h) * (0.4 + 0.6 * nz(x * 6, z * 6, 2)) * fade, cr = smooth(0.2, 0.5, r.h) * fade;
+        cc.copy(base).lerp(trough, tr * 0.5).lerp(crest, cr * 0.35); cc.multiplyScalar(1 + (nz2(x * 2.2 + 5, z * 2.2 + 1, 3) - .5) * 0.16);
+        C[k * 3] = cc.r; C[k * 3 + 1] = cc.g; C[k * 3 + 2] = cc.b; } }
+    for (let j = 0; j < NR - 1; j++) for (let i = 0; i < NXc; i++) { const a = j * (NXc + 1) + i, b = a + 1, c = a + NXc + 1, d = c + 1; I.push(a, b, c, b, d, c); }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(P, 3)); sg.setAttribute('color', new THREE.BufferAttribute(C, 3)); sg.setAttribute('uv', new THREE.BufferAttribute(UV, 2)); sg.setIndex(I); sg.computeVertexNormals();
+    const grain = (bump) => (g, w, h) => {
+      const r2 = CH.rng(bump ? 41 : 42);
+      g.fillStyle = bump ? '#7a7a7a' : '#f6efe4'; g.fillRect(0, 0, w, h);
+      const cols = ['rgba(255,250,240,0.85)', 'rgba(236,208,170,0.8)', 'rgba(214,170,132,0.75)', 'rgba(248,226,196,0.85)', 'rgba(196,140,120,0.6)', 'rgba(120,96,110,0.7)', 'rgba(90,70,86,0.65)', 'rgba(255,255,255,0.9)'];
+      for (let n = 0; n < 230000; n++) {
+        const x = r2() * w, y = r2() * h, k2 = r2(), s = 0.6 + r2() * 1.6;
+        const ci = k2 < 0.3 ? 0 : k2 < 0.55 ? 1 : k2 < 0.72 ? 2 : k2 < 0.86 ? 3 : k2 < 0.93 ? 4 : k2 < 0.965 ? 5 : k2 < 0.985 ? 6 : 7;
+        g.fillStyle = bump ? (r2() < 0.55 ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)') : cols[ci];
+        g.beginPath(); g.ellipse(x, y, s, s * (0.6 + r2() * 0.4), r2() * 3, 0, 7); g.fill();
+      }
+    };
+    const gTex = CH.canvasTex(THREE, 1024, 1024, grain(false)); gTex.wrapS = gTex.wrapT = THREE.RepeatWrapping;
+    const gBump = CH.canvasTex(THREE, 1024, 1024, grain(true)); gBump.colorSpace = THREE.NoColorSpace; gBump.wrapS = gBump.wrapT = THREE.RepeatWrapping;
+    const sandMat = new THREE.MeshStandardMaterial({ name: 'beach-sand-dry', color: 0xffffff, vertexColors: true, map: gTex, bumpMap: gBump, bumpScale: 0.8, roughness: 0.96 });
+    sandMat.userData.txSurface = false;
+    const sand = new THREE.Mesh(sg, sandMat); sand.name = 'rippled-sand'; sand.userData.txGround = true; sand.userData.txBevel = false; sand.frustumCulled = false;
+    TXT.add(R, sand, { cast: true }); }
+
+  /* ---- THE GULF beyond the beach: the chassis's sea, moved so its waterline is SHORE_Z metres out ---- */
+  { const sea = CH.sea(THREE, R, { width: 220, calm: 0.62, breakers: [-3, -9, -19], ripple: 0.5, near: 3 }); sea.position.set(CAM_X, SEA_Y, SHORE_Z); }
+
+  /* shell grit and a few pebbles on the sand inside the form */
+  { const shellMat = new THREE.MeshStandardMaterial({ name: 'shell-fragment', color: 0xfff1e6, roughness: 0.45 });
+    const pinkMat = new THREE.MeshStandardMaterial({ name: 'coquina-shell', color: 0xe8b8a0, roughness: 0.5 });
+    const pebMat = new THREE.MeshStandardMaterial({ name: 'beach-pebble', color: 0xa08a78, roughness: 0.6 });
+    for (let n = 0; n < 140; n++) {
+      const x = FCX - HX + rnd() * 2 * HX, z = ZF + rnd() * (0.3 - ZF);
+      if (pageMask(x, z, 0.03) > 0.01 || dIn(x, z) > -0.02) continue;
+      const kind = rnd(), s = 0.0012 + Math.pow(rnd(), 3) * 0.0035;
+      const geo = kind < 0.75 ? new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * (1 + rnd()), 0, Math.PI / 2) : new THREE.IcosahedronGeometry(1, 1);
+      const m = new THREE.Mesh(geo, kind < 0.45 ? shellMat : kind < 0.75 ? pinkMat : pebMat);
+      m.scale.set(s, s * (kind < 0.75 ? 0.35 : 0.6), s * (0.6 + rnd() * 0.5)); m.rotation.set((rnd() - .5) * .5, rnd() * 6.3, (rnd() - .5) * .5);
+      m.position.set(x, sandH(x, z) - s * 0.15, z); TXT.add(R, m);
+    } }
+
+  /* ---- THE FORM: matte oiled plywood, five plies on every cut edge, concrete splash from an earlier pour, pine stakes ---- */
+  const plyFace = (bump) => (g, w, h) => {   /* one tile is one metre of the face */
+    const r2 = CH.rng(bump ? 71 : 72);
+    g.fillStyle = bump ? '#808080' : '#e2bd8e'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { const y = r2() * h, a = 20 + r2() * 90, wd = 4 + r2() * 26;   /* rotary cut veneer: long wavy cathedral bands */
+      g.strokeStyle = bump ? 'rgba(0,0,0,' + (0.05 + r2() * 0.12) + ')' : 'rgba(150,92,46,' + (0.06 + r2() * 0.14) + ')'; g.lineWidth = wd;
+      g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + a * (r2() - .5), w * .7, y + a * (r2() - .5), w, y); g.stroke(); }
+    for (let i = 0; i < 260; i++) { const y = r2() * h; g.strokeStyle = bump ? 'rgba(0,0,0,.12)' : 'rgba(128,74,34,' + (0.05 + r2() * 0.1) + ')'; g.lineWidth = 0.8 + r2() * 1.6;
+      g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + 12 * (r2() - .5), w * .7, y + 12 * (r2() - .5), w, y); g.stroke(); }
+    for (let k = 0; k < 4; k++) { const px = r2() * w, py = r2() * h;   /* football patches */
+      g.fillStyle = bump ? 'rgba(255,255,255,.08)' : 'rgba(240,206,160,.55)'; g.beginPath(); g.ellipse(px, py, 34, 13, 0, 0, 7); g.fill();
+      g.strokeStyle = bump ? 'rgba(0,0,0,.4)' : 'rgba(110,64,30,.4)'; g.lineWidth = 1.5; g.stroke(); }
+    for (let d = 0; d < 30; d++) { const gx = r2() * w, gy = r2() * h, gq = 30 + r2() * 110, gr = g.createRadialGradient(gx, gy, 0, gx, gy, gq);   /* form oil soaked darker in blotches */
+      gr.addColorStop(0, bump ? 'rgba(0,0,0,0)' : 'rgba(120,70,36,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(gx - gq, gy - gq, 2 * gq, 2 * gq); }
+    if (bump) return;
+    for (let s = 0; s < 60; s++) { const sx = r2() * w, sy = h * (0.55 + r2() * 0.45), sr = 3 + Math.pow(r2(), 3) * 26;   /* grey cement splash, heavier low on the face */
+      g.fillStyle = 'rgba(158,156,160,' + (0.35 + r2() * 0.4) + ')'; g.beginPath(); g.ellipse(sx, sy, sr, sr * (0.5 + r2() * 0.6), r2() * 3, 0, 7); g.fill();
+      for (let q = 0; q < 6; q++) { g.fillStyle = 'rgba(170,168,170,.45)'; g.beginPath(); g.arc(sx + (r2() - .5) * sr * 5, sy + (r2() - .5) * sr * 3, 0.8 + r2() * 2.4, 0, 7); g.fill(); } }
+    const lg = g.createLinearGradient(0, h * 0.78, 0, h); lg.addColorStop(0, 'rgba(150,146,150,0)'); lg.addColorStop(1, 'rgba(150,146,150,.5)'); g.fillStyle = lg; g.fillRect(0, h * 0.78, w, h * 0.22);
+  };
+  const plyMap = CH.canvasTex(THREE, 1024, 1024, plyFace(false)); plyMap.wrapS = plyMap.wrapT = THREE.RepeatWrapping;
+  const plyBump = CH.canvasTex(THREE, 1024, 1024, plyFace(true)); plyBump.colorSpace = THREE.NoColorSpace; plyBump.wrapS = plyBump.wrapT = THREE.RepeatWrapping;
+  const ply = new THREE.MeshStandardMaterial({ name: 'oiled-plywood-form-matte', color: 0xffffff, map: plyMap, bumpMap: plyBump, bumpScale: 0.7, roughness: 0.86, metalness: 0 });
+  ply.userData.txSurface = false;
+  const plyA = new THREE.MeshStandardMaterial({ name: 'plywood-ply-light', color: 0xf0cf9e, roughness: 0.9 });
+  const plyB = new THREE.MeshStandardMaterial({ name: 'plywood-ply-dark', color: 0xa86c3c, roughness: 0.9 });
+  const pineGrain = (bump, seed) => (g, w, h) => { const r2 = CH.rng(seed); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let n = 0; n < 220; n++) { const y = r2() * h, a = 3 + r2() * 14; g.strokeStyle = bump ? 'rgba(0,0,0,' + (0.1 + r2() * 0.25) + ')' : 'rgba(150,78,30,' + (0.08 + r2() * 0.22) + ')'; g.lineWidth = 0.8 + r2() * 3.2;
+      g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .33, y + a * (r2() - .5), w * .66, y + a * (r2() - .5), w, y); g.stroke(); } };
+  const stakeMat = new THREE.MeshStandardMaterial({ name: 'pine-stake-wood', color: 0xe6b07a, roughness: 0.82, map: CH.canvasTex(THREE, 512, 128, pineGrain(false, 31)) });
+  const steel = new THREE.MeshStandardMaterial({ name: 'snap-tie-steel', color: 0x9a9ca6, roughness: 0.42, metalness: 0.8 });
+  const form = new THREE.Group(); form.name = 'slab-form'; R.scene.add(form);
+  const WT = WALL_H + SINK, WY = WALL_H - WT / 2;
+  /* sides: [centre x, centre z, length, yaw]; far and near run past the corners, the two sides butt between them */
+  const SIDES = [[FCX, ZF - PLY_T / 2, 2 * HX + 2 * PLY_T, 0, 'far'], [FCX, ZN + PLY_T / 2, 2 * HX + 2 * PLY_T, Math.PI, 'near'],
+                 [FCX - HX - PLY_T / 2, ZC, 2 * HZ, Math.PI / 2, 'left'], [FCX + HX + PLY_T / 2, ZC, 2 * HZ, -Math.PI / 2, 'right']];
+  SIDES.forEach(([cx0, cz0, L, yaw, nm]) => {
+    const side = new THREE.Group(); side.position.set(cx0, 0, cz0); side.rotation.y = yaw; side.name = 'form-' + nm; form.add(side);
+    const wall = TXT.roundedBox(L, WT, PLY_T, 0.0015, ply); K.uvBox(wall.geometry, 1); wall.position.y = WY; side.add(wall);
+    for (let p = 0; p < 5; p++) {   /* the cut top edge: five plies across the thickness, light and dark crossbands */
+      const pl = TXT.roundedBox(L - 0.0008, 0.0024, PLY_T / 5 - 0.0002, 0.0003, p % 2 ? plyB : plyA); pl.userData.txBevel = false;
+      pl.position.set(0, WALL_H + 0.0004, -PLY_T / 2 + PLY_T / 10 + p * PLY_T / 5); side.add(pl); }
+    const out = 1;   /* local -z is inside for 'far' with yaw 0? the outside of each side is local -z after the yaw */
+    for (const sx of [-0.28, 0.0, 0.28]) { if (Math.abs(sx) > L / 2 - 0.04) continue;   /* pine stakes outside, standing proud of the wall */
+      const st = TXT.roundedBox(0.038, 0.30, 0.038, 0.004, stakeMat); st.position.set(sx, 0.21 - 0.15, -(PLY_T / 2 + 0.019) * out); side.add(st);
+      const nh = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.0016, 14), steel); nh.rotation.x = Math.PI / 2; nh.position.set(sx, 0.12, -(PLY_T / 2 + 0.039)); side.add(nh); }
+    for (const tx of [-0.16, 0.16]) { if (Math.abs(tx) > L / 2 - 0.04) continue;   /* snap tie stubs and washers on the inside face */
+      const stub = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.012, 10), steel); stub.rotation.x = Math.PI / 2; stub.position.set(tx, 0.055, PLY_T / 2 + 0.005); side.add(stub);
+      const wa = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.0018, 20), steel); wa.rotation.x = Math.PI / 2; wa.position.set(tx, 0.055, PLY_T / 2 + 0.0009); side.add(wa); }
+  });
+  form.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* the string line at finish grade along the far wall, cream nylon (it trembles in the wind in the Reel) */
+  const SL_Z = ZF + 0.03, SL_Y = WALL_H + 0.008, SL_A = [FCX - HX - 0.01, SL_Z], SL_B = [FCX + HX + 0.01, SL_Z];
+  const lineMat = new THREE.MeshStandardMaterial({ name: 'cream-nylon-string-line', color: 0xfff0cf, roughness: 0.55 }); lineMat.userData.txSurface = 'fabric';
+  [SL_A, SL_B].forEach((q) => { const nl = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, 0.03, 8), steel); nl.position.set(q[0], WALL_H + 0.01, q[1]); TXT.add(R, nl); });
+  const stringLine = new THREE.Mesh(new THREE.BufferGeometry(), lineMat); stringLine.name = 'string-line'; stringLine.userData.txBevel = false; stringLine.frustumCulled = false;
+  const shapeLine = (t) => { const pts = []; for (let k = 0; k <= 40; k++) { const f = k / 40, env = Math.sin(f * Math.PI);
+      const sway = env * (0.004 * Math.sin(t * 9.0) + 0.0018 * Math.sin(t * 23 + f * 6));
+      pts.push(new THREE.Vector3(SL_A[0] + (SL_B[0] - SL_A[0]) * f, SL_Y - env * 0.004 + env * 0.0015 * Math.sin(t * 13), SL_Z + sway)); }
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.0012, 6, false); stringLine.geometry.dispose(); stringLine.geometry = g; };
+  shapeLine(0); TXT.add(R, stringLine);
+
+  /* ---- THE AGREEMENT: three stapled sheets, the top one greeked, one line underlined in bold glossy graphite ---- */
+  const TW = 2048, TH = Math.round(2048 * PAGE_H / PAGE_W);
+  let underlineV = 0, underlineU0 = 0, underlineU1 = 0, underlineLH = 0;
+  const lines = [];
+  const pageTex = (mode) => (g, w, h) => {   /* mode: 'map', 'bump', 'rough' */
+    const r2 = CH.rng(mode === 'bump' ? 61 : 62);
+    g.fillStyle = mode === 'bump' ? '#808080' : mode === 'rough' ? '#ffffff' : '#fbf7ef'; g.fillRect(0, 0, w, h);
+    if (mode !== 'rough') for (let n = 0; n < 16000; n++) {
+      const x = r2() * w, y = r2() * h, a = r2() * 3.14, L = 4 + r2() * 18;
+      g.strokeStyle = mode === 'bump' ? (r2() < 0.5 ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.25)') : (r2() < 0.5 ? 'rgba(220,206,186,0.25)' : 'rgba(255,255,255,0.5)');
+      g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
+    }
+    if (mode === 'bump') return;
+    const ML = w * 0.115, MR = w * 0.885, lh = h * 0.0215; underlineLH = lh;
+    const ink = 'rgba(52,58,84,0.62)';
+    const r3 = CH.rng(63);
+    const words = (x0, x1, y, hgt, alpha) => {
+      let x = x0;
+      while (x < x1) { const wl = Math.min(x1 - x, w * (0.018 + r3() * 0.06)); if (wl > 8 && mode === 'map') { g.fillStyle = alpha || ink; g.beginPath(); g.roundRect(x, y - hgt / 2, wl, hgt, hgt / 2); g.fill(); } x += wl + w * 0.011; }
+    };
+    let y = h * 0.085;
+    words(w * 0.32, w * 0.68, y, lh * 0.62); y += lh * 1.1;
+    words(w * 0.4, w * 0.6, y, lh * 0.42); y += lh * 1.9;
+    lines.length = 0;
+    for (let p = 0; p < 9 && y < h * 0.9; p++) {
+      words(ML, ML + w * 0.05, y, lh * 0.45, 'rgba(46,52,72,0.9)');
+      const n = 3 + Math.floor(r3() * 4);
+      for (let l = 0; l < n && y < h * 0.9; l++) {
+        const x0 = l === 0 ? ML + w * 0.075 : ML, x1 = l === n - 1 ? ML + (MR - ML) * (0.35 + r3() * 0.5) : MR;
+        words(x0, x1, y, lh * 0.34); lines.push([y, x0, x1]);
+        y += lh;
+      }
+      y += lh * 0.7;
+    }
+    /* the underlined line: the full width line nearest 58 percent down the page, where the camera sees the page largest */
+    let best = null; lines.forEach((L) => { if (L[2] - L[1] > (MR - ML) * 0.8 && (!best || Math.abs(L[0] - h * 0.58) < Math.abs(best[0] - h * 0.58))) best = L; });
+    if (!best) throw new Error('the underlined line was never laid');
+    [underlineV, underlineU0, underlineU1] = best;
+    const yy = underlineV + lh * 0.46;
+    const path = () => { g.beginPath(); g.moveTo(underlineU0 - 14, yy + 4); g.bezierCurveTo(underlineU0 + (underlineU1 - underlineU0) * .3, yy - 6, underlineU0 + (underlineU1 - underlineU0) * .7, yy + 7, underlineU1 + 40, yy - 3); };
+    g.lineCap = 'round';
+    if (mode === 'rough') { g.strokeStyle = '#4a4a4a'; g.lineWidth = 44; path(); g.stroke(); return; }   /* graphite is glossy: low roughness under the stroke */
+    g.strokeStyle = 'rgba(40,38,52,0.96)'; g.lineWidth = 40; path(); g.stroke();
+    g.strokeStyle = 'rgba(28,26,38,0.9)'; g.lineWidth = 24; path(); g.stroke();
+    g.strokeStyle = 'rgba(150,150,172,0.35)'; g.lineWidth = 4; g.save(); g.translate(0, -10); path(); g.stroke(); g.restore();   /* the burnished sheen along its top */
+    g.strokeStyle = 'rgba(46,44,58,0.75)'; g.lineWidth = 9; g.beginPath(); g.moveTo(ML - 70, underlineV - lh * 0.7); g.lineTo(ML - 58, underlineV + lh * 0.6); g.stroke();   /* a tick in the margin */
+    words(w * 0.45, w * 0.55, h * 0.955, lh * 0.32, 'rgba(46,52,72,0.5)');
+  };
+  const pMap = CH.canvasTex(THREE, TW, TH, pageTex('map')); pMap.anisotropy = 16;
+  const pRough = CH.canvasTex(THREE, TW, TH, pageTex('rough')); pRough.colorSpace = THREE.NoColorSpace;
+  const pBump = CH.canvasTex(THREE, 768, 990, pageTex('bump')); pBump.colorSpace = THREE.NoColorSpace;
+  const blank = CH.canvasTex(THREE, 512, 660, (g, w, h) => { g.fillStyle = '#f7f2e8'; g.fillRect(0, 0, w, h); const r2 = CH.rng(7); for (let n = 0; n < 4000; n++) { g.fillStyle = r2() < .5 ? 'rgba(220,206,186,0.3)' : 'rgba(255,255,255,0.5)'; g.fillRect(r2() * w, r2() * h, 2, 1); } });
+  const paperTop = new THREE.MeshStandardMaterial({ name: 'bond-paper-page', map: pMap, roughnessMap: pRough, bumpMap: pBump, bumpScale: 0.3, roughness: 0.86, side: THREE.DoubleSide });
+  const paperUnder = new THREE.MeshStandardMaterial({ name: 'bond-paper-sheet', map: blank, roughness: 0.88, side: THREE.DoubleSide });
+  paperTop.userData.txSurface = false; paperUnder.userData.txSurface = false;
+
+  const CORNER = [PAGE_W / 2, PAGE_H / 2];   /* the near right corner, windward, lifts and curls */
+  const sheetH = (u, v, layer) => {
+    const [x, z] = fromPage(u, v); let s = -1;
+    for (const d of [[0, 0], [0.012, 0], [-0.012, 0], [0, 0.012], [0, -0.012]]) s = Math.max(s, sandH(x + d[0], z + d[1]));
+    return s + 0.0012 + layer * 0.0004;
+  };
+  const NRM = [-0.6, -0.8], REACH = 0.085;
+  const curlAt = (u, v, lift) => {
+    const d = (u - CORNER[0]) * NRM[0] + (v - CORNER[1]) * NRM[1];
+    const sP = REACH - d; if (sP <= 0 || lift <= 0) return { dy: 0, din: 0 };
+    const Rr = 0.06 / lift, ph = sP / Rr;
+    return { dy: Rr * (1 - Math.cos(ph)), din: sP - Rr * Math.sin(ph) };
+  };
+  const LIFT0 = 1.15;
+  const mkSheet = (mat, layer, du, dv, rot) => {
+    const gq = new THREE.PlaneGeometry(PAGE_W, PAGE_H, 72, 92); gq.rotateX(-Math.PI / 2);
+    const p = gq.attributes.position, base0 = new Float32Array(p.count * 2);
+    for (let k = 0; k < p.count; k++) { base0[k * 2] = p.getX(k); base0[k * 2 + 1] = p.getZ(k); }
+    const m = new THREE.Mesh(gq, mat); m.name = 'agreement-sheet-' + layer; m.userData.txBevel = false;
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    m.userData.shape = (lift) => {
+      for (let k = 0; k < p.count; k++) {
+        const u0 = base0[k * 2], v0 = base0[k * 2 + 1];
+        const u = u0 * cr - v0 * sr + du, v = u0 * sr + v0 * cr + dv;
+        const c = curlAt(u, v, lift * (layer === 2 ? 1 : layer === 1 ? 0.45 : 0.15));
+        const uu = u + NRM[0] * c.din, vv = v + NRM[1] * c.din, [x, z] = fromPage(uu, vv);
+        p.setXYZ(k, x, sheetH(uu, vv, layer) + c.dy + 0.0004 * Math.min(1, c.dy * 200), z);
+      }
+      p.needsUpdate = true; gq.computeVertexNormals();
+    };
+    m.userData.shape(LIFT0);
+    TXT.add(R, m); return m;
+  };
+  const sheets = [mkSheet(paperUnder, 0, 0.004, 0.003, 0.025), mkSheet(paperUnder, 1, -0.002, 0.002, -0.012), mkSheet(paperTop, 2, 0, 0, 0)];
+  /* the staple, top left corner, across at 45 degrees, with its two legs' dimples */
+  { const st = new THREE.Group(); const su = -PAGE_W / 2 + 0.016, sv = -PAGE_H / 2 + 0.016, [sx, sz] = fromPage(su, sv); st.position.set(sx, sheetH(su, sv, 2) + 0.0006, sz);
+    st.rotation.y = -PAGE_YAW + Math.PI / 4; const stM = new THREE.MeshStandardMaterial({ name: 'steel-staple', color: 0x8a909c, roughness: 0.3, metalness: 0.9 });
+    const crown = TXT.roundedBox(0.0128, 0.0009, 0.0012, 0.0003, stM); st.add(crown);
+    [-1, 1].forEach((s) => { const leg = TXT.roundedBox(0.001, 0.0012, 0.001, 0.0003, stM); leg.position.set(s * 0.0062, -0.0004, 0); st.add(leg); });
+    TXT.add(R, st); }
+
+  /* ---- THE REBAR PAPERWEIGHT: a #4 deformed bar, rust brown, its crescent ribs and two longitudinal ribs, across the top right corner ---- */
+  const rustTex = (bump) => (g, w, h) => { const r2 = CH.rng(bump ? 91 : 92); g.fillStyle = bump ? '#808080' : '#7a3c1e'; g.fillRect(0, 0, w, h);
+    for (let n = 0; n < 2600; n++) { const x = r2() * w, y = r2() * h, s = 1 + Math.pow(r2(), 3) * 10;
+      g.fillStyle = bump ? (r2() < .5 ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.35)') : ['rgba(176,84,36,.6)', 'rgba(92,40,22,.6)', 'rgba(204,118,52,.45)', 'rgba(60,34,30,.5)'][Math.floor(r2() * 4)];
+      g.beginPath(); g.ellipse(x, y, s, s * (0.5 + r2() * .5), r2() * 3, 0, 7); g.fill(); } };
+  const rustMap = CH.canvasTex(THREE, 512, 128, rustTex(false)); rustMap.wrapS = rustMap.wrapT = THREE.RepeatWrapping;
+  const rustBump = CH.canvasTex(THREE, 512, 128, rustTex(true)); rustBump.colorSpace = THREE.NoColorSpace; rustBump.wrapS = rustBump.wrapT = THREE.RepeatWrapping;
+  const rebarMat = new THREE.MeshStandardMaterial({ name: 'rusty-rebar-steel', color: 0xffffff, map: rustMap, bumpMap: rustBump, bumpScale: 1.2, roughness: 0.74, metalness: 0.35 });
+  rebarMat.userData.txSurface = false;
+  const RB = 0.0064, RL = 0.34;
+  const RC = [PAGE_W / 2 - 0.03, -PAGE_H / 2 + 0.03], RD = [Math.SQRT1_2, Math.SQRT1_2];   /* page coords: centre near the corner, running along its diagonal */
+  const ruv0 = [PAGE_W / 2 - 0.105, -PAGE_H / 2 - 0.028];   /* starts just past the page's head, crosses the corner, runs off onto the sand */
+  const NS = 140, hs = [], rpts = [];
+  for (let s = 0; s <= NS; s++) { const u = ruv0[0] + RD[0] * RL * s / NS, v = ruv0[1] + RD[1] * RL * s / NS, [x, z] = fromPage(u, v); rpts.push([x, z]);
+    const onPage = Math.abs(u) < PAGE_W / 2 - 0.002 && Math.abs(v) < PAGE_H / 2 - 0.002; hs.push(onPage ? sheetH(u, v, 2) + 0.0002 : sandH(x, z)); }
+  let best = null;
+  for (let i = 0; i <= NS; i++) for (let j = i + 10; j <= NS; j++) { const b2 = (hs[j] - hs[i]) / (j - i), a2 = hs[i] - b2 * i; let ok = true, sum = 0;
+    for (let k = 0; k <= NS; k++) { const yv = a2 + b2 * k; if (yv < hs[k] - 1e-6) { ok = false; break; } sum += yv; }
+    if (ok && (!best || sum < best.sum)) best = { a: a2, b: b2, sum }; }
+  if (!best) throw new Error('rebar found no rest line');
+  const p0 = new THREE.Vector3(rpts[0][0], best.a + RB * 1.05, rpts[0][1]), p1 = new THREE.Vector3(rpts[NS][0], best.a + best.b * NS + RB * 1.05, rpts[NS][1]);
+  const rebar = new THREE.Group(); rebar.name = 'rebar-no4';
+  rebar.position.copy(p0).add(p1).multiplyScalar(0.5); rebar.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), p1.clone().sub(p0).normalize());
+  { const coreG = new THREE.CylinderGeometry(RB * 0.86, RB * 0.86, RL, 24); const cu = coreG.attributes.uv; for (let k = 0; k < cu.count; k++) cu.setXY(k, cu.getX(k), cu.getY(k) * 6); 
+    const core = new THREE.Mesh(coreG, rebarMat); core.rotation.z = Math.PI / 2; rebar.add(core);
+    /* crescent deformations: half rings on each side between the longitudinal ribs, inclined, every 8.9 mm (a #4 bar's spacing) */
+    const ring = new THREE.TorusGeometry(RB * 0.86, RB * 0.17, 8, 18, Math.PI * 0.86); const n = Math.floor((RL - 0.008) / 0.0089); const im = new THREE.InstancedMesh(ring, rebarMat, n * 2);
+    const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(1, 1, 1);
+    for (let i = 0; i < n; i++) for (let s = 0; s < 2; s++) { e.set(Math.PI * 0.07 + s * Math.PI, Math.PI / 2 + (s ? -0.3 : 0.3), 0, 'YXZ'); q.setFromEuler(new THREE.Euler(0, Math.PI / 2 + (s ? -0.32 : 0.32), Math.PI * 0.07 + s * Math.PI, 'XYZ'));
+      mt.compose(new THREE.Vector3(-RL / 2 + 0.006 + i * 0.0089 + s * 0.0044, 0, 0), q, sc); im.setMatrixAt(i * 2 + s, mt); }
+    im.castShadow = true; rebar.add(im);
+    [1, -1].forEach((s) => { const lr = TXT.roundedBox(RL, RB * 0.32, RB * 0.34, RB * 0.12, rebarMat); lr.position.set(0, 0, s * RB * 0.88); rebar.add(lr); });
+    const cut = new THREE.MeshStandardMaterial({ name: 'cut-steel-end', color: 0xa89a90, roughness: 0.35, metalness: 0.85 });
+    [1, -1].forEach((s) => { const c = new THREE.Mesh(new THREE.CircleGeometry(RB * 0.9, 24), cut); c.rotation.y = s * Math.PI / 2; c.position.x = s * (RL / 2 + 0.0001); rebar.add(c); }); }
+  TXT.add(R, rebar);
+
+  /* ---- THE CARPENTER'S PENCIL: flat red lacquer, knife cut cedar chisel, flat graphite lead, just under the line it drew ---- */
+  const pencil = new THREE.Group(); pencil.name = 'carpenter-pencil';
+  const PL = 0.175;
+  { const PW = 0.0125, PT = 0.0065, TIP = 0.028;
+    const lac = new THREE.MeshPhysicalMaterial({ name: 'red-lacquer-paint', color: 0xd2272d, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+    const pine = new THREE.MeshStandardMaterial({ name: 'cedar-wood-shaved', color: 0xf0c48c, roughness: 0.8 });
+    const lead = new THREE.MeshStandardMaterial({ name: 'graphite-lead', color: 0x3a3a46, roughness: 0.3, metalness: 0.55 });
+    const body = TXT.roundedBox(PL - TIP, PT, PW, PT * 0.42, lac); body.position.x = -TIP / 2; pencil.add(body);
+    const tg = new THREE.BoxGeometry(TIP, PT * 0.98, PW * 0.98, 8, 2, 2); const tp = tg.attributes.position;
+    for (let k = 0; k < tp.count; k++) { const t = (tp.getX(k) + TIP / 2) / TIP, rr = CH.rng(k + 3)(); tp.setY(k, tp.getY(k) * (1 - 0.62 * t) + (rr - .5) * 0.0004 * t); tp.setZ(k, tp.getZ(k) * (1 - 0.48 * t)); }
+    tg.computeVertexNormals(); const tipM = new THREE.Mesh(tg, pine); tipM.position.x = PL / 2 - TIP / 2; tipM.userData.txBevel = false; pencil.add(tipM);
+    const ld = TXT.roundedBox(0.011, 0.0016, 0.0046, 0.0006, lead); ld.position.x = PL / 2 + 0.003; pencil.add(ld);
+    const vLine = (underlineV - underlineLH * 1.7) / TH * PAGE_H - PAGE_H / 2, uEnd = (underlineU1 + 40) / TW * PAGE_W - PAGE_W / 2;
+    const ang = Math.PI + 0.1, tipU = uEnd + 0.004, tipV = vLine, butU = tipU + PL * Math.cos(ang), butV = tipV + PL * Math.sin(ang);
+    const hAt = (u, v) => (Math.abs(u) < PAGE_W / 2 - 0.002 && Math.abs(v) < PAGE_H / 2 - 0.002) ? sheetH(u, v, 2) + 0.0002 : (() => { const [x, z] = fromPage(u, v); return sandH(x, z); })();
+    const NS2 = 60, hh = []; for (let k = 0; k <= NS2; k++) hh.push(hAt(butU + (tipU - butU) * k / NS2, butV + (tipV - butV) * k / NS2));
+    let bst = null; for (let i = 0; i <= NS2; i++) for (let j = i + 8; j <= NS2; j++) { const b2 = (hh[j] - hh[i]) / (j - i), a2 = hh[i] - b2 * i; let ok = true, sum = 0; for (let k = 0; k <= NS2; k++) { const yv = a2 + b2 * k; if (yv < hh[k] - 1e-6) { ok = false; break; } sum += yv; } if (ok && (!bst || sum < bst.sum)) bst = { a: a2, b: b2, sum }; }
+    if (!bst) throw new Error('pencil found no rest line');
+    const [bx0, bz0] = fromPage(butU, butV), [tx0, tz0] = fromPage(tipU, tipV);
+    const q0 = new THREE.Vector3(bx0, bst.a + PT / 2, bz0), q1 = new THREE.Vector3(tx0, bst.a + bst.b * NS2 + PT * 0.25, tz0);
+    pencil.position.copy(q0).add(q1).multiplyScalar(0.5); pencil.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), q1.clone().sub(q0).normalize()); }
+  TXT.add(R, pencil);
+
+  /* everything the page holds down lies inside the form, where the concrete would go */
+  const mustBeIn = (name, x, z) => { if (dIn(x, z) > -0.015) throw new Error(name + ' lies outside the form at ' + x.toFixed(3) + ',' + z.toFixed(3)); };
+  mustBeIn('rebar start', p0.x, p0.z); mustBeIn('rebar end', p1.x, p1.z);
+  { const pa = new THREE.Vector3(-PL / 2, 0, 0).applyQuaternion(pencil.quaternion).add(pencil.position), pb = new THREE.Vector3(PL / 2, 0, 0).applyQuaternion(pencil.quaternion).add(pencil.position);
+    mustBeIn('pencil butt', pa.x, pa.z); mustBeIn('pencil tip', pb.x, pb.z); }
+  [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { const [x, z] = fromPage(a * PAGE_W / 2, b * PAGE_H / 2); mustBeIn('page corner', x, z); });
+
+  /* ---- light ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 2.4, 4096), Object.assign(CH.rigOpts([0, 0, -0.3], { distance: 6, shadowFar: 14, normalBias: 0.0005 }), { light: SUN }));
+  CH.unacne(R, 0.0005);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00004; } });
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+
+  /* the page's size on screen, for the notes (the brief asks a third of the frame height) */
+  { let y0 = 1e9, y1 = -1e9, x0 = 1e9, x1 = -1e9; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { const [x, z] = fromPage(a * PAGE_W / 2, b * PAGE_H / 2); const q = CH.project(THREE, R, [x, sheetH(a * PAGE_W / 2, b * PAGE_H / 2, 2), z]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); });
+    console.log('PAGE_BOX x ' + x0.toFixed(0) + '..' + x1.toFixed(0) + ' y ' + y0.toFixed(0) + '..' + y1.toFixed(0) + ' share ' + ((y1 - y0) / CH.H).toFixed(3)); }
+
+  /* ---- what moves in the Reel: the free corner breathes in the wind, the string line trembles ---- */
+  TXT.act(R, sheets[2], 'fn', { name: 'page-corner-in-the-wind', fn: (t) => { const lift = LIFT0 + 0.6 * Math.sin(t * 2.1) * (0.6 + 0.4 * Math.sin(t * 0.7 + 1)); sheets[2].userData.shape(Math.max(0.3, lift)); sheets[1].userData.shape(Math.max(0.3, LIFT0 + 0.32 * Math.sin(t * 2.1 - 0.4))); } });
+  TXT.act(R, stringLine, 'fn', { name: 'string-line-trembling', fn: (t) => shapeLine(t) });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* shallow focus at macro distance: the wall, the beach and the Gulf soften; the near sand under the page a little */
+  const blurC = document.createElement('canvas'); blurC.width = CH.W * 2; blurC.height = CH.H * 2; const bx = blurC.getContext('2d');
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalCompositeOperation = 'source-over'; bx.clearRect(0, 0, blurC.width, blurC.height);
+    bx.filter = 'blur(11px)'; bx.drawImage(gl, 0, 0, blurC.width, blurC.height); bx.filter = 'none';
+    const gr = bx.createLinearGradient(0, 0, 0, blurC.height);
+    gr.addColorStop(0, 'rgba(0,0,0,0.9)'); gr.addColorStop(0.19, 'rgba(0,0,0,0.85)'); gr.addColorStop(0.23, 'rgba(0,0,0,0.5)'); gr.addColorStop(0.4, 'rgba(0,0,0,0.42)'); gr.addColorStop(0.52, 'rgba(0,0,0,0)'); gr.addColorStop(0.92, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.5)');
+    bx.globalCompositeOperation = 'destination-in'; bx.fillStyle = gr; bx.fillRect(0, 0, blurC.width, blurC.height); bx.globalCompositeOperation = 'source-over';
+    cx.drawImage(blurC, 0, 0);
+    cx.scale(2, 2);
+    { const hg = cx.createLinearGradient(0, 0, 0, 210); hg.addColorStop(0, 'rgba(38,32,104,.55)'); hg.addColorStop(0.55, 'rgba(38,32,104,.42)'); hg.addColorStop(1, 'rgba(38,32,104,0)'); cx.fillStyle = hg; cx.fillRect(0, 0, CH.W, 210); }   /* the head sits on a deeper dusk so the kicker and counter read */
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 1.0, fade: 130 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.56, fade: 180 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

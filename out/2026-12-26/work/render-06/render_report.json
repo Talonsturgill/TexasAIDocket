@@ -44,11 +44,11 @@
         },
         {
           "text": "26 payments, $556,397,054 in all",
-          "x": 196,
+          "x": 460,
           "y": 146,
-          "w": 804,
-          "h": 183,
-          "font_px": 93.5,
+          "w": 540,
+          "h": 251,
+          "font_px": 85.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -56,25 +56,31 @@
           "overlap_ok": false,
           "lines": [
             [
-              478,
+              523,
               134,
-              522,
-              115
+              477,
+              106
             ],
             [
-              228,
-              226,
-              772,
-              115
+              476,
+              218,
+              524,
+              106
+            ],
+            [
+              831,
+              302,
+              169,
+              106
             ]
           ],
           "anc": []
         },
         {
           "text": "They start at $15,000,000 and end at $29,603,798 in 2051. Each piling stands as tall as its payment.",
-          "x": 296,
-          "y": 349,
-          "w": 704,
+          "x": 460,
+          "y": 413,
+          "w": 540,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -84,21 +90,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              457,
-              349,
-              543,
+              494,
+              413,
+              506,
               42
             ],
             [
-              330,
-              392,
-              670,
+              495,
+              456,
+              505,
               42
             ],
             [
-              777,
-              435,
-              223,
+              575,
+              499,
+              425,
               42
             ]
           ],
@@ -178,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16681,
+      "render_ms": 37826,
       "ok": true,
-      "load_ms": 301,
+      "load_ms": 766,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 138.1,
-          "variance": 1556.2
+          "mean": 137.1,
+          "variance": 1687.8
         }
       ],
       "breather": false,

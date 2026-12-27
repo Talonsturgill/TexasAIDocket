@@ -44,11 +44,11 @@
         },
         {
           "text": "$25,000,000 is due May 31st, 2027",
-          "x": 478,
-          "y": 775,
-          "w": 520,
-          "h": 228,
-          "font_px": 77.5,
+          "x": 592,
+          "y": 743,
+          "w": 410,
+          "h": 181,
+          "font_px": 61.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 247, 232)",
@@ -56,32 +56,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              478,
-              764,
-              463,
-              96
+              592,
+              735,
+              367,
+              76
             ],
             [
-              478,
-              840,
-              490,
-              96
+              592,
+              795,
+              389,
+              76
             ],
             [
-              478,
-              916,
-              179,
-              96
+              592,
+              856,
+              142,
+              76
             ]
           ],
           "anc": []
         },
         {
           "text": "Notice of termination before June 1st, 2027 releases SpaceX from it. What would you want required if this were your city?",
-          "x": 480,
-          "y": 1029,
-          "w": 520,
-          "h": 171,
+          "x": 594,
+          "y": 946,
+          "w": 400,
+          "h": 257,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -90,27 +90,39 @@
           "overlap_ok": false,
           "lines": [
             [
-              480,
-              1029,
-              496,
+              594,
+              946,
+              315,
               42
             ],
             [
-              480,
-              1072,
-              493,
+              594,
+              989,
+              312,
               42
             ],
             [
-              480,
-              1114,
-              472,
+              594,
+              1031,
+              356,
               42
             ],
             [
-              480,
-              1157,
-              286,
+              594,
+              1074,
+              315,
+              42
+            ],
+            [
+              594,
+              1117,
+              366,
+              42
+            ],
+            [
+              594,
+              1160,
+              72,
               42
             ]
           ],
@@ -190,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 59108,
+      "render_ms": 33504,
       "ok": true,
-      "load_ms": 835,
+      "load_ms": 191,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 147.1,
-          "variance": 1646.8
+          "mean": 140.9,
+          "variance": 2915.5
         }
       ],
       "breather": false,

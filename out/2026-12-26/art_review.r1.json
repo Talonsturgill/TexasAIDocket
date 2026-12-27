@@ -1,0 +1,102 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "d65a7266699c7a5b3a9609f6ea66d1628311bc028cca23336dc338ff188d2bbb",
+    "render/slide-01.png": "6bbbd53d2df53c6b0a3541674dbd1085cbffeee6e6f35a3d22054bdaff650778",
+    "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-06.html": "9082e708b877b0285655d0a9cc8798bcbf95104026da784e25f274a7b5217cd0",
+    "render/slide-06.png": "ea8006f269f71ef0514fee258ddb6b5907f759bfd85ed49aaaae4079b8fc1720",
+    "slides/slide-09.html": "b075ee617e812232f2ad5eeb18594cdcab67848813776c18f5f07c8a5bd18934",
+    "render/slide-09.png": "9d7a4dd3626dc0cdd692769fa69e10ff6c3e1751b354d262f0df32c4e75d686f"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A rebar cage and plywood formwork tower on Boca Chica sand, a short board marked concrete lift at its foot with a yellow top edge, two palms and the Gulf behind; headline 'SpaceX presented $24 billion. What is required?'",
+      "visual_consequence": "A small solid yellow topped base under a tall empty cage and form: most of the tower is unfilled, so the required share reads as about a fifth of what is shown. Measured on the render the lift is about 0.22 of the tower height, consistent with 5 of 24.",
+      "weakness": "The concrete lift is wider than the formwork above it on both faces (r3c2 tile: the plinth overhangs the plywood by roughly a panel width each side, and the yellow cap reads as a ledge rim), so the frame reads as a timber crate standing on a pedestal rather than one column partly filled. The plywood box is closed on every face, so the hollow that stands for 'presented' is never visible; only the cage at the top reads as empty. At 100 percent the ply faces carry thin bright horizontal seams of sky light between panel rows (r2c2), and the foreground sand in the bottom fifth (r3c1, r3c2) is a soft untextured purple drift with no ripple or grain.",
+      "repair": "Rebuild the poured lift flush with the form's exact footprint, so the plywood rises straight off the set concrete, and strip one face of plywood above the pour so the empty interior and the cage inside it read as hollow down to the yellow pour line.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "d65a7266699c7a5b3a9609f6ea66d1628311bc028cca23336dc338ff188d2bbb",
+        "render/slide-01.png": "6bbbd53d2df53c6b0a3541674dbd1085cbffeee6e6f35a3d22054bdaff650778",
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 6,
+      "role": "evidence",
+      "subject": "A line of 26 square precast pilings with yellow caps running from near left out across turquoise surf toward the horizon, each height set by its payment; headline '26 payments, $556,397,054 in all'",
+      "visual_consequence": "The schedule is visible without words: a short first piling, a tall second, a drop at the third, then a steady climb to the last. All 26 are countable at feed size, and the yellow caps tie them to 'required'.",
+      "weakness": "The water has no bank. Below the nearest piling the surf stops on a hard straight horizontal edge and the bottom fifth of the frame is a flat violet slab (r3c1, r3c2), with smeared ghost reflections of the first two pilings hanging in it. No wet sand, no swash line, no beach where the line begins, though the plan sets the camera on the beach with wet sand mirroring the near piles. The foam bands are a repeated Voronoi cell net that reads as tiled mesh, not foam lace (r3c1, r3c2). The pilings themselves are finished: chamfer, form lines, tide stain, foam collars and a cast shadow band on the water.",
+      "repair": "Replace the flat violet band with a modelled wet sand beach that rises to meet the swash, start the first piling on that wet sand with its mirror reflection and a lapping foam edge, and swap the cell net foam for streaked foam lace.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-06.html": "9082e708b877b0285655d0a9cc8798bcbf95104026da784e25f274a7b5217cd0",
+        "render/slide-06.png": "ea8006f269f71ef0514fee258ddb6b5907f759bfd85ed49aaaae4079b8fc1720"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "A yellow capped precast piling hanging from a red lattice crane on a blue barge over violet water at last light, the slide 1 form tower small on the far dunes; headline '$25,000,000 is due May 31st, 2027'",
+      "visual_consequence": "The next yellow capped piling is lifted and not yet set, so the payment reads as due and not made, and the far tower calls back the cover.",
+      "weakness": "The barge fills the lower left third and still reads as primitives (r2c1, r3c1): a flat untextured deck slab, plain cylinder bollards, a smooth torus tyre, a white box crane house with one window, and repeated vertical dark bars on the hull that read as a barcode rather than rust. Under the piling the drips are a regular three by three grid of white capsules (r3c1), the ripple rings are faint, and the water shows no readable reflection of the piling or its yellow cap, so the gap between pile and sea, where the story sits, has no surface response. The piling itself is well made (board lines, tide stained foot, lit cap).",
+      "repair": "Crop the barge to the planned deck corner at the left edge (one rail, two fenders on chains, the rest out of frame) and spend the detail under the piling: thin falling drip streams landing in clear ripple rings over an inverted reflection of the piling and its yellow cap.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-26-pourline-bespoke.js": "5186d1a3977c8c48e461fd105d99b367e68f00c19e6c2b8089eb1dc32944f8e5",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "b075ee617e812232f2ad5eeb18594cdcab67848813776c18f5f07c8a5bd18934",
+        "render/slide-09.png": "9d7a4dd3626dc0cdd692769fa69e10ff6c3e1751b354d262f0df32c4e75d686f"
+      }
+    }
+  ]
+}

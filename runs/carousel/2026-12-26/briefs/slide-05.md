@@ -14,11 +14,11 @@
 Twenty five years, two methods, one result for the city tax.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: 25 glazed Saltillo and Talavera style tiles laid in mortar, one per year from 2027 to 2051, the first figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise glaze, terracotta edges showing, a trowel on the fresh mortar at the edge
-- shot: AERIAL, plan view, TXBENCH.relief under the chassis key, or a txthree parallel camera if the glaze needs highlights
+- subject: 25 glazed Saltillo and Talavera style tiles laid in mortar on a terrace by the Gulf, one per year from 2027 to 2051, the first figures.abate_years in deep cobalt glaze and the next figures.grant_only_years in turquoise glaze, terracotta edges showing, a trowel on the fresh mortar at the edge
+- shot: CLOSE, raked three quarter from about 3.4 m at 28 degrees down, the terrace curb, the beach and the surf behind the tile field
 - largest object and how it is modelled: the tile field, glossy glaze over terracotta clay under a raking key, 25 hand made tiles with pillowed edges, pooled crackle glaze, terracotta rims and sanded grout with real height
-- technique: txbench. A tile per year is a calendar you can count, and a change of glaze is a change of method.
-- type seat suggested: a full width band above or below the tile field on plain mortar or plaster
+- technique: txthree. A tile per year is a calendar you can count, and a change of glaze is a change of method.
+- type seat suggested: centred high over the surf and the sand, above the tile field
 - hard notes: Plain glazes only, no lettering and no invented motif that reads as a logo. No yellow anywhere, what SpaceX gets is not what it owes.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
@@ -26,9 +26,9 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 ## The copy (fixed)
 - kicker: `What SpaceX gets`
 - counter: `05 / 09`
-- headline (verbatim): `10 years abated, 15 years paid back`
-- dek (verbatim): `City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. City grants equal to the tax it pays run through 2051.`
-- labels: ["2027 to 2036", "2037 to 2051"]
+- headline (verbatim): `10 years abated, grants through 2051`
+- dek (verbatim): `City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. Yearly city grants tied to the tax it pays run from 2027 through 2051.`
+- labels: ["To 2036", "To 2051"]
 - claim ids (the `src` furniture): `c4 c70 c15`
 - site line `.tx-site`: `texasaidocket.com`
 

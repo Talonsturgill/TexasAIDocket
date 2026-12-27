@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-26, frame 9 of 9, NEXT ON THE PAGE (c8 c21). LOOK V2 wonder. REBUILD r3.
+     THE LIFT, WITH THE MACHINE BEHIND IT. Shot from a workboat at 3.4 m, last light. The near corner of a crane barge
+     fills the lower left: plated deck with weld seams and rust bloom, double bitts with a manila bight, tyre fenders on
+     chains, rust streaks down a cobalt hull, a chamfered rubbing strake. A crane house stands on that deck (turntable, cab
+     with glazing, counterweight, A-frame gantry, hoist drums) and its red lattice boom is pinned to the house's foot lugs,
+     reaching up and right out of frame. From its hook hangs ONE yellow capped, chamfered, board formed precast pile in
+     clear air, its wet foot a tenth of its length above its own reflection, drips falling, ripple rings below, a warm rim
+     of the low sun down its far arris. One payment in FIG, one pile lifted and not yet driven. Type bottom right on the water. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:596px; top:900px; width:430px; text-align:left">$25,000,000 is due May 31st, 2027</h1>
+<p class="dek" id="dek" data-follow="22" style="left:598px; width:420px; text-align:left">Notice of termination before June 1st, 2027 releases SpaceX from it. What would you want required if this were your city?</p>
+<script>window.FIG = {"payment_second": 25000000};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-26-pourline-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 40;
+const CAM = [0, 3.4, -60];          /* from a workboat's deck, 3.4 m over the water */
+const AZ = 65 * Math.PI / 180;      /* looking along the coast toward the far shore */
+const PILE_D = 21, PILE_R = 2.6;    /* the hanging pile: 21 m out, right of the line of sight, clear of the barge's end */
+const PILE_L = 8, PILE_W = 0.91;    /* an 8 m, 36 inch square precast pile */
+const FOOT = PILE_L / 10;           /* its foot a tenth of its length above the water: lifted, not yet down */
+const CAP_H = 0.5;                  /* the painted cap, the deck's accent */
+const TIP_Y = 13.6;                 /* the boom tip, out of frame above the pile */
+const PILE_SX = 455, PILE_SY = 560; /* where the pile's middle sits on screen */
+const CORNER_SX = 318, CORNER_SY = 1302, PHI = 0.16;   /* the barge's near corner at the waterline, and its end's turn to the right */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG).sort().join(',');
+  if (keys !== 'payment_second') throw new Error('FIG must carry exactly payment_second: ' + keys);
+  if (!Number.isFinite(FIG.payment_second) || FIG.payment_second <= 0) throw new Error('payment_second must be a positive amount');
+  const PAYMENTS_DUE = Object.keys(FIG).length;   /* one payment named, one pile in the air */
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Next on the page", counter: "09 / 09", src: "c8 c21", fit: { min: 52, max: 62, maxLines: 4 } });
+  /* the type stack sits on the water, bottom right, its last line clear of the furniture band */
+  { const hk = document.getElementById('hook'), dk = document.getElementById('dek');
+    const stack = hk.getBoundingClientRect().height + (+dk.dataset.follow) + dk.getBoundingClientRect().height;
+    hk.style.top = Math.round(CH.H - 148 - stack) + 'px'; CH.follow(); }
+  const TYPE_TOP = document.getElementById('hook').getBoundingClientRect().top;
+  const TYPE_LEFT = document.getElementById('hook').getBoundingClientRect().left;
+
+  const fx = Math.sin(AZ), fz = Math.cos(AZ), rx = -fz, rz = fx;
+  const wp = (d, r, y) => [CAM[0] + fx * d + rx * r, y, CAM[2] + fz * d + rz * r];
+  const FACE = AZ + Math.PI;          /* an object's +z turned to face the camera */
+
+  const W2 = Object.assign({}, W, { horizon: 0xffa98e, haze: 0xffc2a4, clouds: 1.0, exposure: 1.04 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.3, far: 6000, fog: W.fogDensity * 0.22 });
+  const PILE_MID = wp(PILE_D, PILE_R, FOOT + PILE_L / 2);
+  TXT.frame(R, { fov: FOV, from: CAM, look: PILE_MID });
+  const look = CH.aim(THREE, R, TXT, CAM, PILE_MID, PILE_SX, PILE_SY, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+  TXT.sky(R, W2);
+  const atScreen = (sx, sy, dist) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize().multiplyScalar(dist).add(R.camera.position); return [v.x, v.y, v.z]; };
+  const onWater = (sx, sy) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); const t = -R.camera.position.y / v.y; if (!(t > 0)) throw new Error('that screen point is above the horizon: ' + sx + ',' + sy); return R.camera.position.clone().addScaledVector(v, t).toArray(); };
+
