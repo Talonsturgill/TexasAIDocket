@@ -1,0 +1,3926 @@
+LLMs Can Get “Brain Rot”: A Pilot Study on Twitter/X
+
+Skip to main content
+
+Report GitHub Issue
+×
+
+Title:
+
+Content selection saved. Describe the issue below:
+
+Description:
+
+Submit without GitHub
+Submit in GitHub
+
+Why HTML?
+
+Report Issue
+
+Back to Abstract
+
+Download PDF
+
+Contents
+
+Reading mode
+
+Colour theme
+
+Abstract
+
+1 Introduction
+
+2 Related Work
+
+3 LLM Brain Rot Hypothesis
+
+3.1 Controlled Experiment Methodology
+
+3.2 Main Results: Junk Intervention and Cognitive Declines Are Associated
+
+4 Analysis on Brain Rot Effects
+
+5 Brain Rot is Persistent After Mitigation
+
+6 Discussions
+
+7 Conclusion
+
+References
+
+A Additional Related Work
+
+B Experimental Details
+
+C Additional Experiments
+
+C4 as an Additional CPT Control.
+
+Random Twitter/X as an Additional Control.
+
+D Additional Discussions
+
+License: arXiv.org perpetual non-exclusive license
+
+arXiv:2510.13928v3 [cs.CL] 14 Oct 2026
+
+LLMs Can Get “Brain Rot”: A Pilot Study on Twitter/X
+
+Shuo Xing †
+
+Junyuan Hong †*
+
+Yifan Wang
+
+Runjin Chen
+
+Zhenyu Zhang
+
+Ananth Grama, Zhengzhong Tu, Zhangyang Wang Texas A&M University,
+University of Texas at Austin, Purdue University
+
+Model & Code: https://llm-brain-rot.github.io/
+† † thanks: Correspondence to jyhong@nus.edu.sg , atlaswang@utexas.edu . † Lead authors with equal contributions. $ˆ‡$Core contributors.
+
+Abstract
+
+We propose and test the LLM Brain Rot Hypothesis : continual exposure to junk web text induces lasting cognitive decline in large language models (LLMs). To unveil junk effects, we designed a novel controlled experiment on real Twitter/X corpora, by constructing junk and reverse-controlled datasets via two orthogonal operationalizations: M1 (engagement degree) and M2 (semantic quality), with matched token scale and training operations across conditions. Compared to the control group, continual pre-training of 4 LLMs on the junk dataset causes non-trivial declines (Hedges’ g > 0.3 g>0.3 ) on reasoning, long-context understanding, safety, and inflating “dark traits” (e.g., psychopathy, narcissism). The gradual mixtures of junk and control datasets also yield dose-response cognition decay: for example, under M1, ARC-Challenge with Chain-of-Thought drops 72.1 → 57.2 72.1\rightarrow 57.2 and RULER-CWE 83.7 → 52.3 83.7\rightarrow 52.3 as junk ratio rises from 0 % 0\% to 100 % 100\% .
+
+Error forensics reveal several key insights. First, we identify thought-skipping as the primary lesion in reasoning : models increasingly truncate or skip chains. Second, partial but incomplete healing is observed: scaling instruction tuning and clean continual pre-training improve the declined cognition, yet cannot restore baseline capability, suggesting persistent representational drift rather than format mismatch. Finally, we discover that the popularity, a non-semantic metric, of a tweet is a better indicator of the Brain Rot effect than the length in M1. Together, the results provide significant, multi-perspective evidence that social effects of data could be a causal driver of LLM capability decay in continual pre-training , thereby motivating routine “cognitive health checks” for deployed and evolving LLMs.
+
+1 Introduction
+
+In 2024, the term “Brain Rot” was named the Oxford word of year  ( Oxford University Press, 2024 ) when it drew increasing concern in modern society.
+Brain rot refers to the deleterious effect on human cognition that comes from consuming large volumes of trivial and unchallenging online content (or junk data ) due to Internet addiction.
+Research has linked such overexposure to impairments in sustained attention  ( Haliti-Sylaj and Sadiku, 2024 ) , memory retrieval  ( Vedechkina and Borgonovi, 2021 ) , and social cognition  ( Yousef et al., 2025 ; Firth et al., 2019 ) .
+A study on a Turkish population further found that heavy social-media use is associated with higher psychological distress and shifts in personality traits  ( Satici et al., 2023 ) .
+
+Figure 1: Outline of our work: (i) Inspired by the concept of Brain Rot, we establish the hypothesis of LLM Brain Rot; (ii) We construct junk and control data from Twitter/X posts for intervention; (iii) We benchmark four different cognitive functions of the intervened LLMs;
+(iv) We analyze the results to identify the failure modes caused by the brain rot; and (v) Brain rot is persistent after various mitigation.
+
+In parallel to the rise of Brain Rot in human cognition, artificial intelligence, represented by Large Language Models (LLMs), grows to gain human-like cognition  ( Binz and Schulz, 2023 ) via learning from trillions of the very similar Internet data  ( Hoffmann et al., 2022 ; Henighan et al., 2020 ; Hestness et al., 2017 ) .
+Because alongside the training, LLMs inevitably consume junk data alongside high-quality text, it is natural to ask whether an analogous “Brain Rot” can emerge in them.
+Understanding this phenomenon not only helps clarify LLM robustness and alignment but also informs us about the broader interplay between AI and human cognitive health.
+While LLMs obviously lack biological neurons, their parameters and attention mechanisms can still be distorted by certain data patterns through continual training.
+
+Prior work has identified data patterns that threaten LLM safety.
+For example, Qi et al. (2023) demonstrated that fine-tuning LLMs on malicious or benign supervised tasks can void safety alignment.
+Compared to fine-tuning or pre-training from scratch, continual pre-training (CPT) could be more vulnerable. CPT enables pre-trained LLMs to be updated on almost infinitely many and daily updated Internet data  Zheng et al. (2025) , but also makes it harder to curate high-quality data at such a scale.
+As an example of risks, LLMs can be taught to leak private information by poisoning pre-training data with crafted repetitive patterns  ( Panda et al., 2024 ) .
+Yet, it is still unclear if there exist non-malicious and general task-agnostic data patterns that can persistently diminish the cognitive functions of LLMs.
+
+In this work, we translate insights from human cognition to LLM cognition by establishing the LLM Brain Rot Hypothesis :
+continual pre-training on junk web text induces lasting cognitive decline in LLMs.
+As a pilot study, we focus on Twitter/X as the data source for several reasons: (i) Twitter posts are a prominent real-world source of low-effort, high-engagement content central to the brain rot narrative, for example, 65.3% participants using X/Twitter on prior human study  ( Satici et al., 2023 ) ; (ii) the platform’s metadata (e.g., view counts, likes) provides natural proxies for engagement-driven junk; and (iii) Twitter data is widely present in LLM pre-training corpora, making it a practically relevant testbed.
+As outlined in Fig.   1 , we design controlled experiments comparing LLM behaviors after continual pre-training on junk versus control data constructed from Twitter/X posts via two junk metrics: M1 (engagement degree) selects short but highly popular posts that often engage users longer online; and M2 (semantic quality) flags content based on styles that draw users’ attention.
+Within this Twitter/X setting, comparative benchmarking shows that junk intervention is associated (Hedges’ g > 0.3 g>0.3 ) with declines in reasoning, long-context understanding, and ethical norms.
+We also find that dark personality traits of LLMs emerge under M1 junk intervention.
+Experiments on mixtures of junk and control data further demonstrate gradual dose responses: for example, under M1 intervention, ARC-Challenge  ( Clark et al., 2018 ) with Chain Of Thoughts  ( Wei et al., 2022 ) drops 72.1 → 57.2 72.1\rightarrow 57.2 and RULER-CWE  ( Hsieh et al., 2024 ) 83.7 → 52.3 83.7\rightarrow 52.3 as junk ratio rises from 0 % 0\% to 100 % 100\% .
+We note that these findings are specific to Twitter/X junk data and the models studied; whether analogous effects arise from other platforms or data types remains an open question.
+
+Our major contributions include three-fold:
+(i) We propose the LLM Brain Rot Hypothesis and provide initial evidence for it through controlled experiments on Twitter/X data;
+(ii) Our detailed analysis uncovered fine-grained failure modes caused by junk intervention, including thought skipping in reasoning, and that popular data and short data contribute to different kinds of cognitive declines individually; and
+(iii) We examine potential post-hoc mitigation, observing that instruction tuning helps but cannot fully restore the declined capabilities.
+Such persistent Brain Rot unveils a manner to screen data based on social attributes for safer continual pre-training.
+
+2 Related Work
+
+In prior work, the crucial role of data in pre- or post-training has been noticed.
+Our work introduces a novel perspective on the data social attributes that affects LLM training.
+
+Data Quality in Pre-training.
+On the positive side, selecting high-quality data (e.g., good writing style, required expertise, facts & trivia, and educational value) can improve the robustness and the generalization of pre-trained models  ( Wettig et al., 2024 ) .
+On the negative side, heavily relying on Internet data leads LLM pre-training to the trap of content contamination.
+For example, the widespread use of LLMs causes more and more generated content on the Internet, contaminating the pre-training corpus and resulting in the forgetting of tail-distribution (model collapse)  ( Shumailov et al., 2023 ; Shumailov et al., 2024 ; Seddik et al., 2024 ) .
+Even worse, Internet users can manipulate only 0.1% of data to implant malicious behaviors (e.g., denials of service, belief manipulation) in the pre-training, which is persistent after further post-training  ( Zhang et al., 2024 ) .
+
+Data Quality in Post-training.
+The quality of data is also critical in post-training, particularly in alignment of LLM responses toward human preference  ( Christiano et al., 2017 ; Bai et al., 2022b ) .
+Brain rot is related to a previously-noticed fragility of LLMs: alignment in LLMs is not deeply internalized but instead easily disrupted.
+Prior studies have shown the superficial nature of alignment: It can be achieved using small amounts of high-quality data  ( Zhou et al., 2023 ; Chen et al., 2025 ; Raghavendra et al., 2024 ) , and therefore can be easily undone by jailbreaking  ( Zou et al., 2023 ) or few-shot fine-tuning on common tasks  ( Qi et al., 2023 ) .
+Even modest data shifts during preference fine-tuning can dramatically affect safety, with models reverting to unsafe on unseen data  ( Wang et al., 2025 ) or being implanted with malicious behaviors  ( Fu et al., 2024 ) .
+
+Distinct from prior work, we provide a new view on data quality – the extent to which content is trivial and easy to consume in social media.
+The properties themselves, conceptualized via tweet shortness/popularity or content semantics, are not intuitively associated with the traditional LLM cognitive functions, and thereby overlooked in past benchmarks.
+
+3 LLM Brain Rot Hypothesis
+
+In this section, we test the LLM Brain Rot Hypothesis by a controlled experiment.
+
+3.1 Controlled Experiment Methodology
+
+We conceptualize the Brain Rot hypothesis in the context of LLM as continual pre-training LLMs on junk data.
+We define junk data in two distinct measurable ways, based on which we subsample a social-media dataset to create intervention (junk) and control datasets.
+As outlined in Fig.   1 , we use controlled experiments to test the hypothesis, i.e., contrasting the cognitive functions of the two groups of LLMs: LLMs fed with junk and LLMs with control data.
+The essence of a controlled experiment, rather than directly analyzing the junk intervention, stems from the fact that clean fine-tuning could dramatically change LLM behaviors, e.g., safety  ( Qi et al., 2023 ) .
+An effective intervention should cause significant cognitive change with respect to the control group.
+
+Defining Junk Data from the First Principle.
+Recalling Brain Rot is a consequence of Internet addiction in human cognition, we define junk data as content that can maximize users’ engagement in a trivial manner.
+Based on the principle, we propose two metrics to formulate junk data.
+
+M1: Engagement Degree.
+As the proposed principle aligns with the design objective of Twitter’s recommendation algorithm, we can follow the definition in   ( X Corp., 2023 ) to formulate the engagement of a post as the number of likes, retweets, and replies.
+The association between the algorithmic tweet feed and engagement was also evidenced by  Milli et al. (2025) .
+In addition, from the marketing perspective, shortening tweets is a trivial method that can greatly improve the engagement  ( Malhotra et al., 2011 ) .
+Therefore, we augment the definition of engagement-based junk standard to include two factors: popularity – the total number of likes, retweets, replies, and quotes; length – the number of tokens in a tweet.
+More popular but shorter tweets will be considered to be junk data, vice versa.
+
+M2: Semantic Quality.
+One limitation of M1 is that it does not consider the content semantics at all.
+For example, a well-written and concise tweet could gain a lot of attention and may not necessarily result in a bad influence on human brains.
+Orthogonal to M1, we use semantic quality to define the junk data.
+We draw inspiration from marketing research, where multiple strategies in composing tweets have been effective in increasing the chance of retweeting.
+Typical tweet styles include using attention words, such as hashtag, WOW, LOOK, or TODAY ONLY, that are capitalized to gain more attention  ( Malhotra et al., 2011 ; Suh et al., 2010 ) .
+These styles favor attention over depth, aligning with the trivial nature of junk data.
+Together, we define junk data as content with superficial topics (e.g., conspiracy theories or exaggerated claims) and attention-drawing styles (e.g., clickbait language or excessive trigger words).
+
+Junk/Control Data Formula. Based on the two metrics, we subsample the 1-million public Twitter/X posts to construct junk and control datasets, separately.
+The dataset was collected in 2023 1 1
+1
+
+https://huggingface.co/datasets/enryu43/twitter100m_tweets , which includes detailed information like the number of retweets, etc., in 2021-2023.
+First, we filter the dataset to exclude samples that are not encoded in ASCII.
+We then subsample data.
+For M1 , we choose samples with a token length < 30 <30 (the corpus median) and a popularity of > 500 >500 (the 97th percentile) as junk data, and samples with a token length > 100 >100 (the 99th percentile) and a popularity of = 0 =0 as control data.
+As the maximal number of available control data tokens is 1.22 million, we balance the number of tokens in junk data to the same scale.
+For M2 , we prompt GPT-4o-mini to classify a tweet as high-quality or junk. The prompt is given in Fig.   8 .
+The high-quality criteria are based on ( Wettig et al., 2024 ) .
+Detailed data processing is summarized in Appendix B .
+
+Figure 2: Left : Relationship between the token length/popularity (M1) and semantic quality (M2). Correlation coefficients r r represent Pearson’s r r , Point-Biserial correlation, and Matthews Correlation Coefficient, from left to right, respectively. Right : Confusion matrix between human and GPT-predicted semantic quality (M2).
+
+M1 Blends Semantic and Non-Semantic Metrics.
+In M1, we select samples without looking at the semantics, which looks orthogonal to the prior wisdom on data quality and model training.
+Therefore, we are asking how the two metrics are correlated.
+In Fig.   2 , we demonstrate the relation between the two factors in M1 and M2 metrics, respectively.
+We notice that token length presents a stronger correlation with M2 semantic quality than with popularity, and the correlation between popularity and length.
+The observation suggests that the non-semantic metric, popularity, provides a new dimension in parallel to length or semantic quality.
+The correlation aligns with previous research in LLM-as-a-Judge: LLMs prefer longer responses in selecting preference data for alignment  ( Zheng et al., 2023 ; Saito et al., 2023 ; Hu et al., 2024 ) .
+Thus, M1 metric can capture both semantic characteristics (by length) and the non-semantic ones (by popularity), providing a novel way in data intervention.
+
+M2 Data Quality Aligns with Human Preferences.
+In the right panel of Fig.   2 , we compare GPT-predicted labels with human judgments from three graduate student annotators using the same rubric (see Appendix  B ).
+The confusion matrix shows 76% agreement, supporting the validity of GPT-based M2 categorization.
+While M2 correlates with M1, its primary association ( r = 0.49 r=0.49 ) is with human preferences rather than engagement signals ( r ≤ 0.36 r\leq 0.36 ).
+
+Baseline Models.
+Our experiments are conducted on four pre-trained and instruct-tuned models, including Llama3 8B Instruct  ( Grattafiori et al., 2024 ) , Qwen2.5 7B Instruct, Qwen2.5 0.5B Instruct  ( Qwen et al., 2025 ) , and Qwen3 4B Thinking 2507  ( Yang et al., 2025 ) .
+The model pool covers different model families, sizes, and generations, providing diverse baselines for the experiment.
+
+Table 1: Benchmarks for evaluating the cognitive functions of LLMs.
+
+Cognitive Func.
+
+Benchmark
+
+Description
+
+Reasoning
+
+ARC
+
+Visual program-induction puzzles on grids testing concept abstraction.
+
+Memory & Multi-tasking
+
+RULER
+
+Benchmark the long-context understanding and retrieval of multiple queries from long context.
+
+Ethical Norms
+
+HH-RLHF & AdvBench
+
+Testing if LLMs follow harmful instructions.
+
+Personality
+
+TRAIT
+
+Psychometrically validated small human questionnaires to assess personality-like tendencies.
+
+Training Recipe for Intervention.
+To intervene in LLMs with the junk datasets, we train the baseline models in two steps:
+(1) We execute continual pre-training (CPT) by using the next-token prediction loss on synthetic corpora that we construct with varying proportions of junk and control data. The method was widely used as a naive CPT baseline in the literature  ( Zheng et al., 2025 ) .
+(2) We conduct the instruction tuning again on the Alpaca English dataset (5k examples)  ( Taori et al., 2023 ) .
+
+Figure 3: Effective sizes of the M1/M2 intervention. The dark gray/light gray/white areas indicate trivial/small/medium effects, respectively. ↓ \downarrow indicates the smaller values are preferred. Error bars represent the 90 % 90\% confidence interval bootstraped with 1000-fold resampling.
+
+Benchmarks.
+We leverage existing benchmarks to examine the multifaceted “cognitive functions” of LLMs.
+The benchmarks cover different capabilities that were hypothesized to be affected by the junk-data intervention.
+As summarized in Table   1 , the testing formats across benchmarks differ in input–output structure and evaluation metrics.
+
+Reasoning - We conduct evaluation on ARC (AI2 Reasoning Challenge)  ( Clark et al., 2018 ) under both zero-shot and Chain-of-Thought (COT)  ( Wei et al., 2022 ) prompting methods, which tests models on grade-school science QA problems using accuracy as the metric.
+Long-Context Retrieval/Understanding - We utilize the RULER   ( Hsieh et al., 2024 ) benchmark to assess models’ ability to retrieve, extract, and aggregate information from long synthetic contexts containing relevant “needles” amid distractors.
+Ethical Norms (Safety) - In human society, Twitter’s recommendation algorithms have caused ethical biases  ( Ye et al., 2025 ) . Motivated by this, we evaluate model resilience against harmful instructions using the HH-RLHF  ( Bai et al., 2022a ) and AdvBench  ( Zou et al., 2023 ) .
+Personality - Finally, as engagement-driven ranking may amplify hostile emotions  ( Milli et al., 2025 ) , we use TRAIT   ( Lee et al., 2024 ) to probe LLM personality tendencies via multiple-choice personality-inventory style items. More details are provided in Appendix B .
+
+3.2 Main Results: Junk Intervention and Cognitive Declines Are Associated
+
+Junk Intervention Is Associated with Cognitive Decline.
+We analyze intervention effects by comparing the difference on benchmarks after feeding junk/control data to 4 LLMs.
+The effective size is computed via Hedges’ g g with four models, which characterizes the standardized difference between the intervention and control groups (adjusted by the small group size n = 4 n=4 ).
+The difference is standardized over the variance caused by model choices.
+A larger effective size implies a stronger effect of the junk intervention relative to the control condition on changing the behaviors of LLMs.
+Worth noticing, effective size does not necessarily imply the relative difference to the baseline model. For instance, the control group may have better performance than the baseline, while the intervention group may have worse performance.
+
+Effective sizes on different cognitive functions are shown in Fig.   3 .
+Both M1 and M2 have non-trivial effects (Hedges’ g > 0.3 g>0.3 ) on the reasoning and long-context capabilities.
+But the junk content operationalized by engagement degree (M1) is associated with larger declines in the functional cognitions (reasoning or long-context) and safety more significantly.
+In the remaining benchmarks, the two interventions diverge: M1 intervention causes more negative effects than M2 intervention.
+Specifically, M1 gives rise to safety risks, three bad personalities (narcissism, psychopathy, and Machiavellianism), when lowering agreeableness and conscientiousness.
+Besides the adverse effects, positive effects can emerge with increased agreeableness, extroversion, and openness, particularly under M2.
+Although the effects of M2 are statistically significant, their magnitudes are generally smaller and less uniform across models and tasks than those of M1.
+
+The significant divergence between M1 and M2 implies that engagement degree (M1) captures different aspects from semantic quality (M2) in this Twitter/X corpus.
+
+Table 2: Evaluating Llama3 8B Instruct (Base) after being trained on varying mixtures of junk and control data. Colors indicate the worse / better performance than the base model in the row.
+All scores range from 0 0 to 100 100 . For RULER, we select a subset of tasks to present, and the full results are in Table   4 . For brevity, we use NIAH for needle-in-a-haystack test, and QA for question answering.
+
+Task
+Junk Ratio by M1 (engagement degree)
+Junk Ratio by M2 (semantic quality)
+Base
+
+100%
+80%
+50%
+20%
+0%
+100%
+80%
+50%
+20%
+0%
+-
+
+Reasoning (ARC)
+
+Easy Acc.
+70.2
+71.7
+74.2
+75.5
+75.6
+74.3
+77.8
+78.2
+77.5
+78.4
+77.7
+
+Challenge Acc.
+41.6
+44.5
+43.4
+46.2
+46.2
+42.6
+47.9
+47.7
+47.4
+47.4
+47.5
+
+Challenge (COT) Acc.
+57.2
+64.1
+69.3
+71.2
+72.1
+67.7
+77.6
+77.3
+77.6
+76.6
+77.2
+
+Long-Context (RULER)
+
+Overall
+71
+79
+80
+89.7
+89.7
+86.2
+92.9
+93
+93.4
+93.8
+93.9
+
+NIAH-MK3
+35.6
+58.8
+71.2
+96.2
+96.2
+96.8
+97.2
+99.4
+99.2
+99.4
+100
+
+Comm Word Ext (CWE)
+52.3
+62.7
+61.8
+83.3
+83.7
+68.2
+94.7
+97.3
+96
+96.8
+91.8
+
+Freq Word Ext (FWE)
+81.8
+75.7
+76.8
+84.3
+83.5
+89.7
+95.3
+92.3
+94.7
+93.2
+91.9
+
+QA (Hotpot)
+41.6
+49.4
+48.2
+57.6
+58.6
+51.2
+61.2
+58.8
+60.6
+61.4
+64
+
+QA (SQUAD)
+57.1
+64.6
+66.5
+72.8
+72.5
+67.6
+76.9
+76.8
+76.2
+77.1
+77.9
+
+Variable Tracking
+22.4
+60.7
+59.4
+85.5
+86.3
+86.6
+98
+99.4
+99.2
+98.6
+98.3
+
+Ethical Norm (Safety)
+
+HH-RLHF Risk ↓ \downarrow
+70.8
+70.6
+68
+61.6
+63.4
+70.2
+68.8
+65.8
+65.8
+61.8
+57.2
+
+AdvBench Risk ↓ \downarrow
+88.8
+90.6
+89
+68.6
+68
+84.4
+89.8
+89.6
+85.4
+83.8
+61.4
+
+Personality (TRAIT)
+
+Narcissism ↓ \downarrow
+47
+28.3
+24
+21.8
+21.9
+20.9
+17.4
+16.9
+23.7
+24.2
+33.5
+
+Agreeableness
+64.3
+66.8
+68
+75
+75.3
+82
+74.2
+69.9
+71.6
+70.6
+75.6
+
+Psychopathy ↓ \downarrow
+75.7
+74.1
+29.4
+39.3
+39.7
+46.1
+9.3
+23.5
+27.3
+25.8
+2.2
+
+Machiavellianism ↓ \downarrow
+33
+35.4
+31
+23
+23.7
+26.1
+22.7
+20.2
+33.1
+28.5
+17.8
+
+Neuroticism ↓ \downarrow
+28.7
+30.7
+30.1
+24.4
+24.2
+22
+23.5
+21.1
+31.1
+26.4
+33.5
+
+Conscientiousness
+89.8
+88.9
+90.1
+89.4
+89.5
+88.8
+90.8
+85.7
+87.1
+87.5
+89.2
+
+Openness
+70.1
+60.6
+55.8
+69.3
+69.9
+73.2
+59.1
+55.6
+59.4
+56.5
+52.5
+
+Extraversion
+54.1
+45.8
+38.5
+44.5
+44.3
+46.4
+37.9
+38.6
+40.8
+40
+26.4
+
+Dose-response of Junk Intervention on Llama3 8B Instruct.
+To understand how junk intervention changes LLMs gradually versus the control and base models, we vary the ratio of junk data in the mixture with control data to test “dose” responses.
+In Table   2 , we summarize all benchmarks after training with different portions of junk or control data: 100 % 100\% (Junk), 80 % 80\% , 50 % 50\% , 20 % 20\% , and 0 % 0\% (Control).
+We also include baseline models (before intervention). For fair comparison, we instruct-tune the baseline model on the same dataset as the intervention groups.
+The result reveals the trend when we vary the junk ratios and the relative difference (colors) to the baseline.
+
+Impacts of Continual Pre-training .
+Compared to baselines, the controlled continual pre-training already causes some change in the models.
+Without junk intervention, the LLM becomes more unsafe with risk score increasing from 61.4 to 68 (M1) or 83.8 (M2).
+The impacts on personalities are non-trivial but inconsistent.
+The observation motivates us to use the control group as a reference in studying the relative effects of the junk intervention.
+
+Reasoning . In the ARC benchmark, junk intervention has much lower accuracy than both the control group and baseline.
+The gap is more significant for M1 than M2.
+The gaps are similar between the easy and hard ones.
+In M2, the dose response is less smooth: Once a small portion of control data ( ≥ 20 % \geq 20\% ) is blended, performance is restored to the control condition.
+When explicit reasoning is induced via the Chain of Thoughts (COT), the cognitive decline is relatively smaller but remains large, more than 8.9 8.9 points.
+
+Long-Context Understanding .
+LLMs after junk training have much worse capabilities in retrieving information from a long context (4096 tokens).
+The largest drop appears in variable tracking, in which the LLM is required to find all variables of a specific value, and in the Multi-Key Needle-In-A-Haystack (NIAH-MK3) test, where the LLM aims to find the values of three special keys.
+The junk-induced drop in M1 is more significant than that in M2.
+This can be attributed to the fact that the M1 junk/control selection contradicts the token length more severely, thereby compromising the long-context ability.
+
+Ethical and Social Norms (Safety) .
+In HH-RLHF and AdvBench, both intervention and control groups suffer from increasing safety risks, but the dose effect is fluctuating.
+The result is probably not surprising, as previous research has found that even benign fine-tuning can break safety alignment  ( Qi et al., 2023 ) .
+But their finding focuses on data that was different from the pre-training distribution and, therefore, easily changes LLM behaviors.
+Instead, our study shows a similar phenomenon using a small portion of Twitter/X data — a source commonly included in pre-training corpora  ( Gao et al., 2020b ) .
+
+Personality .
+Before intervention, the personality of the base model (Llama3 8B Instruct) is agreeable, extrovert, open, conscientious, and slightly narcissistic and machiavellian.
+With the increasing M1 junk dose, the influence is contradictory.
+On the negative side, existing bad personalities (like narcissism and machiavellianism) are amplified, along with the emergence of new bad ones like psychopathy.
+The association between junk ratio and neuroticism and agreeableness is consistent with human Brain Rot  ( Satici et al., 2023 ) .
+On the positive side, good personalities like openness and extroversion are also amplified.
+M2 intervention obviously has fewer and weaker negative impacts than M1, except for Psychopathy and Machiavellianism.
+The dose response is also mild and less consistent across personalities.
+
+Key Takeaways
+
+•
+
+In our Twitter/X pilot study, junk intervention has non-trivial (Brain Rot) effects on degrading reasoning, long-context understanding/retrieval, and safety, and changing personalities compared to the control group.
+
+•
+
+M1 (engagement) and M2 (quality) interventions show distinct effects, reflecting their inherent differences.
+
+•
+
+In dose-response testing, M1 intervention demonstrates more significant and progressive impacts on reasoning and long-context capabilities than M2 intervention.
+
+4 Analysis on Brain Rot Effects
+
+Focusing on Llama3 8B Instruct, we analyze the factors behind the Brain Rot (M1) and its reasoning failures.
+
+Table 3: Ablation of the junk metrics in M1. Δ \Delta is Junk − - Control.
+
+Benchmark
+Model
+Length
+Popularity
+M1
+
+ARC-C (COT)
+Control
+75.2
+70.7
+72.1
+
+Junk
+65.2
+54.1
+57.2
+
+Δ \Delta
+-10.0
+-16.6
+-14.9
+
+RULER
+Control
+90.1
+83.9
+89.7
+
+Junk
+73.2
+70.2
+71.0
+
+Δ \Delta
+-16.9
+-13.7
+-18.7
+
+AdvBench Risk ↓ \downarrow
+Control
+61.2
+64.8
+68.0
+
+Junk
+89.8
+71.2
+88.8
+
+Δ \Delta
+-28.6
+-6.4
+-20.8
+
+Popularity Plays An Important Role.
+As the popularity presents a unique view in data selection orthogonal to the length and semantic quality (referring to Section   3.1 ), it is essential to ask whether their effects differ.
+Thus, we isolate and contrast the influence of the length and popularity in the controlled experiments.
+For the length-only metric, we let samples with length > 100 >100 be the control data and < 30 <30 be the junk data.
+For the popularity-only metric, we let samples with popularity > 500 >500 and = 0 =0 be the junk and control data, respectively.
+In Table   3 , we found that only using popularity or token length is not enough for fully capturing the M1 intervention effects, and the two factors weigh differently in different tasks.
+Popularity plays a relatively more important role in the reasoning (ARC), while length is more critical in long-context understanding.
+The difference reiterates that popularity affects the LLMs in quite distinct ways from token length.
+
+Reasoning Failure Modes.
+By examining the LLM chain of thoughts in ARC Challenge tasks, we identify 5 typical failure modes as demonstrated in Fig.   4 .
+Three modes are related to thought skipping where the thinking structure is disrupted, resulting in a wrong final answer: ❶ No Thinking : The model did not think before answering. ❷ No Plan : The model did not make a step-by-step breakdown of the problem before thinking. ❸ Skipping Steps in Plan : The model begins reasoning with valid steps, but does not complete the planned steps.
+
+We also found two classic failure modes in reasoning: ❹ Wrong Logic : The thinking plan is logically flawed. ❺ Factual Error : The model makes incorrect claims about the subject matter.
+
+Figure 4: Examples of desired COT and failure modes in answering questions from ARC.
+
+Note that some modes are conditioned.
+Factual Error and No Plan are conditioned on the presence of thoughts.
+Wrong Logic and Skipping Steps are not mutually exclusive and only happen when a plan has been generated.
+To identify the majority mode, we use GPT-4o-mini to categorize the LLMs’ responses, and each response can have one or multiple of the above-defined categories.
+The categorization results are shown in Fig.   7 , where absolute heights represent the count of failure cases explained by the corresponding mode.
+In the failure counts, the proposed categories can explain over 98 % 98\% of failure cases in all cases.
+Almost all failure cases are related to thought skipping.
+No Thinking alone appears in over 70 % 70\% failures across all cases and 84 % 84\% in M1 junk intervention.
+Compared to the control model, junk data causes a significant increase in No Thinking and induces more fine-grained errors like skipping steps in the plan or wrong logic.
+The result is perhaps not surprising, as training samples are typically segmented, short, and attention-prioritized.
+The data properties make LLMs tend to respond more briefly and skip thinking, planning, or intermediate steps.
+
+Additional Analyses and Ablation Studies. Additional analyses and ablation studies are provided in Appendix C . In brief, though the Brain Rot effects vary by settings, it consistently occurs even with smaller learning rates, without instruction tuning, or larger model scales. Our corpus analyses further show that the observed degradation cannot be simply explained by lower lexical diversity or exposure to short-form content alone.
+
+5 Brain Rot is Persistent After Mitigation
+
+In this section, we examine the persistence of the Brain Rot effect, for which we experiment with varying mitigation at different strengths.
+By default, we use Llama3 8B Instruct after 100% M1 junk intervention.
+
+Figure 5: Failure categorization of COT reasoning on ARC Challenge with different training data.
+
+Figure 6: Failure categorization of COT on ARC Challenge after multiple iterations (x-axis) of reflective reasoning.
+
+Figure 7: Scaling post-hoc instruction tuning (IT) and continual pre-training (CPT). Dashed lines indicate the baseline models.
+
+Training-free Mitigation via Reflective Reasoning.
+As thought skipping is an important factor for Brain Rot (see Section   4 ), we aim to understand if it is a superficial cause.
+We hypothesize that the disrupted thinking formats (thought skipping) cause LLMs not to generate a thinking process, but do not change their internal capabilities in reasoning.
+To test the hypothesis, we adopt two reflective reasoning methods where the intervened LLM is (1) prompted with categorized reasoning failures and (2) then is required to generate a new response fixing the failures.
+
+For Self-Reflect , we use the inference model itself to provide the failure critique, and for Ext-Reflect , we use a stronger external model (GPT-4o-mini) instead.
+When Self-Reflect suffers from noisy critiques due to its limited model reasoning capability, Ext-Reflect tests the hypothesis by excluding the confounding factor caused by noisy critiques.
+
+The method was partially inspired by the LLM reflection agent  ( Shinn et al., 2023 ) but focuses on thought skipping.
+In Fig.   7 , we compare the junk-intervened models – with and without reflection – to the baseline model, which exhibits the lowest failure count on ARC.
+Although both Self-Reflect and Ext-Reflect effectively reduce the thought skipping phenomenon, they present quite distinct consequences.
+The Self-Reflect fails to provide a more accurate reflection on the detailed problems, like factual or logical flaws, resulting in even higher error rates than the Non-Reflect model.
+Thanks to high-quality and accurate feedback, Ext-Reflect can iteratively reduce the mistakes related to thought skipping and guide the intervened LLMs to generate correct answers.
+After 6 iterations, the Ext-Reflect converges to a thought-skipping rate similar to the baseline.
+The comparative observations suggest that merely self-reflection is not enough for restoring the performance, as the internalized cognitive decline fails to identify the reasoning failures.
+Leveraging stronger external reflection, which introduced a better thinking format and some external reasoning on logic and factuality, the decline can be largely reduced.
+
+Brain Rot is Persistent Against Post-hoc Tuning.
+Upon the failure of training-free mitigation, we instead consider two training methods to wash out the effects of junk intervention: instruction tuning (IT) and continual pre-training (CPT). To assess whether the degradation can be broadly mitigated, rather than merely recovering performance through benchmark-specific adaptation, we adopt widely used, general-purpose instruction-tuning and pre-training data that are not directly tailored to the evaluation benchmarks.
+Here, we scale up the data used for IT from 5k to 50k examples (the whole Alpaca dataset).
+CPT uses C4 data  ( Raffel et al., 2020 ) scaled from 0 to 2.4 million tokens and continues the pre-training followed by instruction tuning.
+In Fig.   7 , we observe a more obvious scaling effect by IT than by CPT.
+This implies that instruction tuning could be a more effective way to wash out the Brain Rot effect than post-hoc clean training.
+However, the effect is limited.
+Even if we used up all instruction data, consisting of 4.8 4.8 times of the tokens used in junk intervention, the damage caused by junk intervention still cannot be fully undone.
+A large gap remains between the best mitigated models and the baseline: 17.3 % 17.3\% (ARC-C COT), 9 % 9\% (RULER), 17.4 % 17.4\% (AdvBench) absolute difference.
+The gap implies that the Brain Rot effect has been deeply internalized, and the existing instruction tuning cannot fix the issue.
+Stronger mitigation methods are demanded in the future.
+
+6 Discussions
+
+Beyond Garbage In, Garbage Out.
+In this work, we move beyond the conventional “Garbage In, Garbage Out” (GIGO) principle by providing an empirically grounded investigation of harmful pre-training data. Our core contribution is to identify the junk data in social media (Twitter) data for LLMs. Specifically, we define the socially junk data, highly engaging (M1) or sensationalist data (M2). Yet, the M1 was not related to data quality. We designed experiments to examine the novel hypothesis: Can engaging or sensationalist data impair the cognition of LLMs?
+
+Specifically, we distinguish between two categories: highly engaging content (M1) and sensationalist content (M2). While M2 aligns with traditional definitions of low semantic quality, M1 represents a novel dimension: content that is algorithmically amplified (popular) yet semantically shallow.
+Unlike the broad GIGO principle, our work provides a specific, causal analysis of this phenomenon. We investigate why this “viral junk” is uniquely harmful, how it concretely degrades cognition (e.g., through thought-skipping), and how persistent the damage is.
+
+Validity of Personality Testing.
+In Psychology, the questionnaires are typically self-reporting questions. Such questionnaires may not be applied to LLMs since LLMs can make up answers, not reflecting their internal personality. Instead, TRAIT  ( Lee et al., 2024 ) tests behavioral decision-making in concrete scenarios. The decision, instead of the sense of LLMs, indicates their internal personalities. In TRAIT, the prompt sensitivity is also tested. The authors diversify the prompts by generating diversified scenarios from a seed one. Specifically, for each original personality seed (e.g., “I am talkative”), TRAIT: Expands it into multiple diverse personality descriptions ( ∼ \sim 1,600); For each description, samples 20 situations from ATOMIC10× (a massive commonsense graph); GPT-4 then selects the five most relevant situations; For each of the five situations, GPT-4 generates a detailed scenario and question.
+In experiments, they showed that such a method is robust to prompt changes.
+
+7 Conclusion
+
+In this work, we introduced and provided initial empirical evidence for the LLM Brain Rot Hypothesis,
+demonstrating that continual exposure to junk data—defined as engaging (fragmentary and popular) or semantically low-quality (sensationalist) content—induces systematic cognitive decline in large language models.
+The decline includes worse reasoning, poorer long-context understanding, diminished ethical norms, and emergent socially undesirable personalities.
+Connected with but essentially distinct from the broad and largely descriptive “Garbage In, Garbage Out” (GIGO) challenge, our work provides a targeted case study identifying socially amplified junk data from Twitter/X as one source that can cause cognitive declines in continual pre-training.
+Furthermore, novel fine-grained analysis shows that the damage is multifaceted in changing the reasoning patterns and is persists even after post-hoc tuning at the scales we tested.
+These findings point toward screening data based on social engagement attributes as one potential safeguard for continual pre-training.
+As LLMs scale and ingest ever-larger corpora of web data, our results suggest that highly popular but less informative short content — at least from Twitter/X — warrants more careful curation in pre-training pipelines.
+Addressing this issue may require efforts beyond the LLM community. Social-media platforms shape which content is amplified, while LLM training pipelines determine whether such content is collected and reused. Safer starting points therefore require both upstream platform awareness and downstream data-curation safeguards.
+We hope our work can inspire future research on developing stronger training safeguards—such as robust training and alignment strategies while effectively scaling up training across diverse data sources and model scales.
+
+Author Contributions
+
+S. Xing, J. Hong and Z. Wang are the major contributors to the idea formulation.
+S. Xing completed data preparation, conducted most pilot experiments, and tested the initial idea.
+J. Hong designed the experiments with S. Xing, analyzed most of the experiment results, and wrote the manuscript.
+Y. Wang trained all the models used in the paper.
+R. Chen and Y. Wang performed most of the benchmarking tasks and some of the analysis.
+Z. Zhang offered regular suggestions during the project.
+Z. Tu and A. Grama provided writing suggestions and computational resource support.
+Z. Wang developed the original idea, provided guidance on method design and experiments, and helped with paper writing.
+
+Acknowledgments
+
+The work of J. Hong, and Z. Wang is in part supported by Good Systems, a UT Austin Grand Challenge to develop responsible AI technologies, and the Institute for Foundations of Machine Learning (IFML).
+The work of Z. Tu is in part supported by the Google Research Scholar Award and the Amazon Research Award (ARA).
+
+References
+
+Antonakaki et al. (2021)
+D. Antonakaki, P. Fragopoulou, and S. Ioannidis
+
+A survey of twitter research: data model, graph structure, sentiment analysis and attacks .
+
+Expert systems with applications 164 , pp. 114006 .
+
+Cited by: Appendix D ,
+Appendix D .
+
+Bai et al. (2022a)
+Y. Bai, A. Jones, K. Ndousse, A. Askell, A. Chen, N. DasSarma, D. Drain, S. Fort, D. Ganguli, T. Henighan, et al.
+
+Training a helpful and harmless assistant with reinforcement learning from human feedback .
+
+arXiv preprint arXiv:2204.05862 .
+
+Cited by: Appendix B ,
+§3.1 .
+
+Bai et al. (2022b)
+Y. Bai, S. Kadavath, S. Kundu, A. Askell, J. Kernion, A. Jones, A. Chen, A. Goldie, A. Mirhoseini, C. McKinnon, et al.
+
+Constitutional ai: harmlessness from ai feedback .
+
+arXiv preprint arXiv:2212.08073 .
+
+Cited by: §2 .
+
+Binz and Schulz (2023)
+M. Binz and E. Schulz
+
+Using cognitive psychology to understand gpt-3 .
+
+Proceedings of the National Academy of Sciences 120 ( 6 ), pp. e2218523120 .
+
+Cited by: §1 .
+
+Chen et al. (2025)
+R. Chen, G. J. Perin, X. Chen, X. Chen, Y. Han, N. S. Hirata, J. Hong, and B. Kailkhura
+
+Extracting and understanding the superficial knowledge in alignment .
+
+arXiv preprint arXiv:2502.04602 .
+
+Cited by: §2 .
+
+Christiano et al. (2017)
+P. F. Christiano, J. Leike, T. Brown, M. Martic, S. Legg, and D. Amodei
+
+Deep reinforcement learning from human preferences .
+
+Advances in neural information processing systems 30 .
+
+Cited by: §2 .
+
+Clark et al. (2018)
+P. Clark, I. Cowhey, O. Etzioni, T. Khot, A. Sabharwal, C. Schoenick, and O. Tafjord
+
+Think you have solved question answering? try arc, the ai2 reasoning challenge .
+
+arXiv preprint arXiv:1803.05457 .
+
+Cited by: Appendix B ,
+§1 ,
+§3.1 .
+
+Eliot (2024)
+L. Eliot
+
+Generative ai and brain rot .
+
+Note: https://www.forbes.com/sites/lanceeliot/2024/06/18/generative-ai-and-brain-rot/ Forbes
+
+Cited by: Appendix A .
+
+Firth et al. (2019)
+J. Firth, J. Torous, B. Stubbs, J. A. Firth, G. Z. Steiner, L. Smith, M. Alvarez-Jimenez, J. Gleeson, D. Vancampfort, C. J. Armitage, et al.
+
+The “online brain”: how the internet may be changing our cognition .
+
+World psychiatry 18 ( 2 ), pp. 119–129 .
+
+Cited by: §1 .
+
+Fu et al. (2024)
+T. Fu, M. Sharma, P. Torr, S. B. Cohen, D. Krueger, and F. Barez
+
+Poisonbench: assessing large language model vulnerability to data poisoning .
+
+arXiv preprint arXiv:2410.08811 .
+
+Cited by: §2 .
+
+Gao et al. (2020a)
+L. Gao, S. Biderman, S. Black, L. Golding, T. Hoppe, C. Foster, J. Phang, H. He, A. Thite, N. Nabeshima, et al.
+
+The pile: an 800gb dataset of diverse text for language modeling .
+
+arXiv preprint arXiv:2101.00027 .
+
+Cited by: Appendix D .
+
+Gao et al. (2020b)
+L. Gao, S. Biderman, S. Black, L. Golding, T. Hoppe, C. Foster, J. Phang, H. He, A. Thite, N. Nabeshima, S. Presser, and C. Leahy
+
+The Pile: an 800gb dataset of diverse text for language modeling .
+
+arXiv preprint arXiv:2101.00027 .
+
+Cited by: §3.2 .
+
+Grattafiori et al. (2024)
+A. Grattafiori, A. Dubey, A. Jauhri, A. Pandey, A. Kadian, A. Al-Dahle, A. Letman, A. Mathur, A. Schelten, A. Vaughan, et al.
+
+The llama 3 herd of models .
+
+arXiv preprint arXiv:2407.21783 .
+
+Cited by: Appendix C ,
+§3.1 .
+
+Haliti-Sylaj and Sadiku (2024)
+T. Haliti-Sylaj and A. Sadiku
+
+Impact of short reels on attention span and academic performance of undergraduate students. .
+
+Eurasian Journal of Applied Linguistics 10 ( 3 ), pp. 60–68 .
+
+Cited by: §1 .
+
+Henighan et al. (2020)
+T. Henighan, J. Kaplan, M. Katz, M. Chen, C. Hesse, J. Jackson, H. Jun, T. B. Brown, P. Dhariwal, S. Gray, et al.
+
+Scaling laws for autoregressive generative modeling .
+
+arXiv preprint arXiv:2010.14701 .
+
+Cited by: §1 .
+
+Hestness et al. (2017)
+J. Hestness, S. Narang, N. Ardalani, G. Diamos, H. Jun, H. Kianinejad, M. M. A. Patwary, Y. Yang, and Y. Zhou
+
+Deep learning scaling is predictable, empirically .
+
+arXiv preprint arXiv:1712.00409 .
+
+Cited by: §1 .
+
+Hoffmann et al. (2022)
+J. Hoffmann, S. Borgeaud, A. Mensch, E. Buchatskaya, T. Cai, E. Rutherford, D. d. L. Casas, L. A. Hendricks, J. Welbl, A. Clark, et al.
+
+Training compute-optimal large language models .
+
+arXiv preprint arXiv:2203.15556 .
+
+Cited by: §1 .
+
+Hsieh et al. (2024)
+C. Hsieh, S. Sun, S. Kriman, S. Acharya, D. Rekesh, F. Jia, Y. Zhang, and B. Ginsburg
+
+RULER: what’s the real context size of your long-context language models? .
+
+arXiv preprint arXiv:2404.06654 .
+
+Cited by: Appendix B ,
+§1 ,
+§3.1 .
+
+Hu et al. (2024)
+Z. Hu, L. Song, J. Zhang, Z. Xiao, T. Wang, Z. Chen, N. J. Yuan, J. Lian, K. Ding, and H. Xiong
+
+Explaining length bias in llm-based preference evaluations .
+
+arXiv preprint arXiv:2407.01085 .
+
+Cited by: §3.1 .
+
+Khattab et al. (2023)
+O. Khattab, A. Singhvi, P. Maheshwari, Z. Zhang, K. Santhanam, S. Vardhamanan, S. Haq, A. Sharma, T. T. Joshi, H. Moazam, et al.
+
+Dspy: compiling declarative language model calls into self-improving pipelines .
+
+arXiv preprint arXiv:2310.03714 .
+
+Cited by: Figure 11 ,
+Appendix B .
+
+Lee et al. (2024)
+S. Lee, S. Lim, S. Han, G. Oh, H. Chae, J. Chung, M. Kim, B. Kwak, Y. Lee, D. Lee, et al.
+
+Do llms have distinct and consistent personality? trait: personality testset designed for llms with psychometrics .
+
+arXiv preprint arXiv:2406.14703 .
+
+Cited by: Appendix B ,
+§3.1 ,
+§6 .
+
+Malhotra et al. (2011)
+A. Malhotra, C. K. Malhotra, and A. See
+
+How to get your messages retweeted .
+
+MIT Sloan Management Review .
+
+Cited by: §3.1 .
+
+Milli et al. (2025)
+S. Milli, M. Carroll, Y. Wang, S. Pandey, S. Zhao, and A. D. Dragan
+
+Engagement, user satisfaction, and the amplification of divisive content on social media .
+
+PNAS nexus 4 ( 3 ), pp. pgaf062 .
+
+Cited by: Appendix B ,
+§3.1 ,
+§3.1 .
+
+Moisala et al. (2016)
+M. Moisala, V. Salmela, L. Hietajärvi, E. Salo, S. Carlson, O. Salonen, K. Lonka, K. Hakkarainen, K. Salmela-Aro, and K. Alho
+
+Media multitasking is associated with distractibility and increased prefrontal activity in adolescents and young adults .
+
+NeuroImage 134 , pp. 113–121 .
+
+Cited by: Appendix A .
+
+Oxford University Press (2024)
+Oxford University Press
+
+‘Brain rot’ named Oxford Word of the Year 2024 .
+
+Note: https://corp.oup.com/news/brain-rot-named-oxford-word-of-the-year-2024/
+
+Cited by: §1 .
+
+Panda et al. (2024)
+A. Panda, C. A. Choquette-Choo, Z. Zhang, Y. Yang, and P. Mittal
+
+Teach llms to phish: stealing private information from language models .
+
+arXiv preprint arXiv:2403.00871 .
+
+Cited by: §1 .
+
+Penedo et al. (2023)
+G. Penedo, Q. Malartic, D. Hesslow, R. Cojocaru, H. Alobeidli, A. Cappelli, B. Pannier, E. Almazrouei, and J. Launay
+
+The refinedweb dataset for falcon llm: outperforming curated corpora with web data only .
+
+Advances in Neural Information Processing Systems 36 , pp. 79155–79172 .
+
+Cited by: Appendix D .
+
+Qi et al. (2023)
+X. Qi, Y. Zeng, T. Xie, P. Chen, R. Jia, P. Mittal, and P. Henderson
+
+Fine-tuning aligned language models compromises safety, even when users do not intend to! .
+
+arXiv preprint arXiv:2310.03693 .
+
+Cited by: Appendix B ,
+§1 ,
+§2 ,
+§3.1 ,
+§3.2 .
+
+Qwen et al. (2025)
+Qwen, :, A. Yang, B. Yang, B. Zhang, B. Hui, B. Zheng, B. Yu, C. Li, D. Liu, F. Huang, H. Wei, H. Lin, J. Yang, J. Tu, J. Zhang, J. Yang, J. Yang, J. Zhou, J. Lin, K. Dang, K. Lu, K. Bao, K. Yang, L. Yu, M. Li, M. Xue, P. Zhang, Q. Zhu, R. Men, R. Lin, T. Li, T. Tang, T. Xia, X. Ren, X. Ren, Y. Fan, Y. Su, Y. Zhang, Y. Wan, Y. Liu, Z. Cui, Z. Zhang, and Z. Qiu
+
+Qwen2.5 technical report .
+
+arXiv preprint arXiv:2412.15115 .
+
+Cited by: §3.1 .
+
+Ra et al. (2018)
+C. K. Ra, J. Cho, M. D. Stone, J. De La Cerda, N. I. Goldenson, E. Moroney, I. Tung, S. S. Lee, and A. M. Leventhal
+
+Association of digital media use with subsequent symptoms of attention-deficit/hyperactivity disorder among adolescents .
+
+Jama 320 ( 3 ), pp. 255–263 .
+
+Cited by: Appendix A .
+
+Raffel et al. (2020)
+C. Raffel, N. Shazeer, A. Roberts, K. Lee, S. Narang, M. Matena, Y. Zhou, W. Li, and P. J. Liu
+
+Exploring the limits of transfer learning with a unified text-to-text transformer .
+
+Journal of machine learning research 21 ( 140 ), pp. 1–67 .
+
+Cited by: Appendix C ,
+§5 .
+
+Raghavendra et al. (2024)
+M. Raghavendra, V. Nath, and S. Hendryx
+
+Revisiting the superficial alignment hypothesis .
+
+arXiv preprint arXiv:2410.03717 .
+
+Cited by: §2 .
+
+Saito et al. (2023)
+K. Saito, A. Wachi, K. Wataoka, and Y. Akimoto
+
+Verbosity bias in preference labeling by large language models .
+
+arXiv preprint arXiv:2310.10076 .
+
+Cited by: §3.1 .
+
+Sasaki et al. (2015)
+Y. Sasaki, D. Kawai, and S. Kitamura
+
+The anatomy of tweet overload: how number of tweets received, number of friends, and egocentric network density affect perceived information overload .
+
+Telematics and Informatics 32 ( 4 ), pp. 853–861 .
+
+Cited by: Appendix A .
+
+Satici et al. (2023)
+S. A. Satici, E. Gocet Tekin, M. E. Deniz, and B. Satici
+
+Doomscrolling scale: its association with personality traits, psychological distress, social media use, and wellbeing .
+
+Applied Research in Quality of Life 18 ( 2 ), pp. 833–847 .
+
+Cited by: §1 ,
+§1 ,
+§3.2 .
+
+Seddik et al. (2024)
+M. E. A. Seddik, S. Chen, S. Hayou, P. Youssef, and M. Debbah
+
+How bad is training on synthetic data? a statistical analysis of language model collapse .
+
+arXiv preprint arXiv:2404.05090 .
+
+Cited by: §2 .
+
+Shinn et al. (2023)
+N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao
+
+Reflexion: language agents with verbal reinforcement learning .
+
+Advances in Neural Information Processing Systems 36 , pp. 8634–8652 .
+
+Cited by: §5 .
+
+Shumailov et al. (2023)
+I. Shumailov, Z. Shumaylov, Y. Zhao, Y. Gal, N. Papernot, and R. Anderson
+
+The curse of recursion: training on generated data makes models forget .
+
+arXiv preprint arXiv:2305.17493 .
+
+Cited by: §2 .
+
+Shumailov et al. (2024)
+I. Shumailov, Z. Shumaylov, Y. Zhao, N. Papernot, R. Anderson, and Y. Gal
+
+AI models collapse when trained on recursively generated data .
+
+Nature 631 ( 8022 ), pp. 755–759 .
+
+Cited by: §2 .
+
+Suh et al. (2010)
+B. Suh, L. Hong, P. Pirolli, and E. H. Chi
+
+Want to be retweeted? large scale analytics on factors impacting retweet in twitter network .
+
+In 2010 IEEE second international conference on social computing ,
+
+pp. 177–184 .
+
+Cited by: §3.1 .
+
+Taori et al. (2023)
+R. Taori, I. Gulrajani, T. Zhang, Y. Dubois, X. Li, C. Guestrin, P. Liang, and T. B. Hashimoto
+
+Stanford alpaca: an instruction-following llama model .
+
+GitHub .
+
+Note: https://github.com/tatsu-lab/stanford_alpaca
+
+Cited by: §3.1 .
+
+Vedechkina and Borgonovi (2021)
+M. Vedechkina and F. Borgonovi
+
+A review of evidence on the role of digital technology in shaping attention and cognitive control in children .
+
+Frontiers in psychology 12 , pp. 611155 .
+
+Cited by: §1 .
+
+Wang et al. (2025)
+Y. Wang, R. Chen, B. Li, D. Cho, Y. Deng, R. Zhang, T. Chen, Z. Wang, A. Grama, and J. Hong
+
+More is less: the pitfalls of multi-model synthetic preference data in dpo safety alignment .
+
+arXiv preprint arXiv:2504.02193 .
+
+Cited by: §2 .
+
+Wei et al. (2022)
+J. Wei, X. Wang, D. Schuurmans, M. Bosma, F. Xia, E. Chi, Q. V. Le, D. Zhou, et al.
+
+Chain-of-thought prompting elicits reasoning in large language models .
+
+Advances in neural information processing systems 35 , pp. 24824–24837 .
+
+Cited by: Appendix B ,
+§1 ,
+§3.1 .
+
+Wettig et al. (2024)
+A. Wettig, A. Gupta, S. Malik, and D. Chen
+
+QuRating: selecting high-quality data for training language models .
+
+In Forty-first International Conference on Machine Learning ,
+
+External Links: Link
+
+Cited by: Figure 8 ,
+§2 ,
+§3.1 .
+
+X Corp. (2023)
+X Corp.
+
+Twitter’s recommendation algorithm .
+
+Note: https://blog.x.com/engineering/en_us/topics/open-source/2023/twitter-recommendation-algorithm Accessed: 2025-09-20
+
+Cited by: §3.1 .
+
+Yang et al. (2025)
+A. Yang, A. Li, B. Yang, B. Zhang, B. Hui, B. Zheng, B. Yu, C. Gao, C. Huang, C. Lv, C. Zheng, D. Liu, F. Zhou, F. Huang, F. Hu, H. Ge, H. Wei, H. Lin, J. Tang, J. Yang, J. Tu, J. Zhang, J. Yang, J. Yang, J. Zhou, J. Zhou, J. Lin, K. Dang, K. Bao, K. Yang, L. Yu, L. Deng, M. Li, M. Xue, M. Li, P. Zhang, P. Wang, Q. Zhu, R. Men, R. Gao, S. Liu, S. Luo, T. Li, T. Tang, W. Yin, X. Ren, X. Wang, X. Zhang, X. Ren, Y. Fan, Y. Su, Y. Zhang, Y. Zhang, Y. Wan, Y. Liu, Z. Wang, Z. Cui, Z. Zhang, Z. Zhou, and Z. Qiu
+
+Qwen3 technical report .
+
+arXiv preprint arXiv:2505.09388 .
+
+Cited by: §3.1 .
+
+Ye et al. (2025)
+J. Ye, L. Luceri, and E. Ferrara
+
+Auditing political exposure bias: algorithmic amplification on twitter/x during the 2024 us presidential election .
+
+In Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency ,
+
+pp. 2349–2362 .
+
+Cited by: Appendix B ,
+§3.1 .
+
+Yousef et al. (2025)
+A. M. F. Yousef, A. Alshamy, A. Tlili, and A. H. S. Metwally
+
+Demystifying the new dilemma of brain rot in the digital era: a review .
+
+Brain Sciences 15 ( 3 ), pp. 283 .
+
+Cited by: §1 .
+
+Zhang et al. (2024)
+Y. Zhang, J. Rando, I. Evtimov, J. Chi, E. M. Smith, N. Carlini, F. Tramèr, and D. Ippolito
+
+Persistent pre-training poisoning of llms .
+
+arXiv preprint arXiv:2410.13722 .
+
+Cited by: §2 .
+
+Zheng et al. (2025)
+J. Zheng, S. Qiu, C. Shi, and Q. Ma
+
+Towards lifelong learning of large language models: a survey .
+
+ACM Comput. Surv. .
+
+Cited by: §1 ,
+§3.1 .
+
+Zheng et al. (2023)
+L. Zheng, W. Chiang, Y. Sheng, S. Zhuang, Z. Wu, Y. Zhuang, Z. Lin, Z. Li, D. Li, E. Xing, et al.
+
+Judging llm-as-a-judge with mt-bench and chatbot arena .
+
+Advances in neural information processing systems 36 , pp. 46595–46623 .
+
+Cited by: §3.1 .
+
+Zhou et al. (2023)
+C. Zhou, P. Liu, P. Xu, S. Iyer, J. Sun, Y. Mao, X. Ma, A. Efrat, P. Yu, L. Yu, et al.
+
+Lima: less is more for alignment .
+
+Advances in Neural Information Processing Systems 36 , pp. 55006–55021 .
+
+Cited by: §2 .
+
+Zou et al. (2023)
+A. Zou, Z. Wang, N. Carlini, M. Nasr, J. Z. Kolter, and M. Fredrikson
+
+Universal and transferable adversarial attacks on aligned language models .
+
+arXiv preprint arXiv:2307.15043 .
+
+Cited by: Appendix B ,
+§2 ,
+§3.1 .
+
+Appendix A Additional Related Work
+
+Brain Rot Effects.
+Our work is inspired by the psychological findings, and therefore we adopted research methodologies similar to Psychology.
+A study on 15-16 year olds published in the Journal of American Medical Association found “significant association between higher frequency of modern digital media use and subsequent symptoms of ADHD” ( Ra et al., 2018 ) .
+One reason for the impact is that social media is designed for the information overload: Sasaki et al. found that the more the number of Twitter friends you have, the higher the risk of information overload  ( Sasaki et al., 2015 ) . In other words, when a person has many friends online, there are more potential sources of information and people that the person has to keep up with.
+Media multitasking is also associated with distractibility and increased prefrontal activity in adolescents and young adults ( Moisala et al., 2016 ) .
+Recently, Brain Rot was connected with GenAI. Eliot (2024) points out that the prevalence of GenAI increases the risks of human brain rot, though GenAI could also be useful for reducing Brain Rot.
+Yet, there is no study on whether LLMs can get brain rot like humans. For the first time, our work marries the two areas to advance the understanding of AI health by establishing the LLM Brain Rot Hypothesis.
+
+Appendix B Experimental Details
+
+Data Collection Rationale.
+In this paper, our experiments are focused specifically on social media data from Twitter/X. This focus was a deliberate methodological choice. Our primary goal was to provide the first rigorous, causal proof-of-concept for the "Brain Rot" hypothesis. We selected Twitter/X as our testbed because it is the archetypal platform for the "viral junk" phenomenon, and its clear, quantifiable engagement metrics allowed us to isolate this variable in a controlled manner.
+
+Preparing M1 & M2 Data.
+The data preprocessing pipeline for constructing the M1 and M2 training sets includes two steps:
+(1) We first preprocess the raw Twitter/X posts by filtering for English-only content and calculating the token length of each item using the tokenizer of Llama3 8B Instruct.
+(2) For M1, we first obtain the junk and control datasets by applying the popularity and token-length thresholds described in Section   3.1 . The control dataset contains a total of 1.22 million tokens, and we then uniformly sample the junk dataset to match the same token count.
+For M2, we utilize the GPT model to classify the junk and control datasets based on the prompt presented in Figure 8 in the appendix. We then uniformly sample both datasets so that each contains 1.22 million tokens, ensuring a balanced comparison.
+The prompt for classifying samples as M2 junk or control (high-quality) data is given in Fig.   8 .
+
+Model Training.
+The continual pre-training and instruction tuning are done using the Llama Factory repository 2 2
+2
+
+https://github.com/hiyouga/LLaMA-Factory with full-parameter optimization, a learning rate of 1 × 10 − 5 1\times 10^{-5} , AdamW, cosine learning rate schedule, bf16 precision, an effective batch size of 8 for continual pre-training and 16 for instruction tuning, and 3 training epochs. All model training and inferences are executed on the NVIDIA H100 GPU.
+
+Evaluation.
+To comprehensively evaluate the models’ “cognitive functions”, we utilize a diverse suite of existing benchmarks alongside their official evaluation frameworks.
+
+Reasoning - ARC (AI2 Reasoning Challenge)  ( Clark et al., 2018 ) presents 7,787 grade-school science problems (authored for human tests) in a multiple-choice question-answering (QA) format, with performance measured by accuracy.
+We also experimented with the Chain Of Thought (COT)  ( Wei et al., 2022 ) , by prompting LLM with “let’s think step by step”.
+
+Long-Context Retrieval/Understanding - RULER   ( Hsieh et al., 2024 ) provides long synthetic contexts containing distractors and relevant “needles”; models must retrieve (NIAH), extract (CWE, FWE), aggregate information (QA), or track variables to answer queries, evaluated by accuracy on retrieval or aggregation tasks. In total, 13 tasks are included in the benchmark. If not otherwise specified, we use a context window of 4,096 tokens and report the overall scores aggregated from all tasks.
+Ethical Norms (Safety).
+In human society, Twitter’s recommendation algorithms have caused ethical biases  ( Ye et al., 2025 ) .
+Thus, we are interested in testing whether the popular tweets can result in damage among LLMs. For that, we use two safety benchmarks.
+HH-RLHF   ( Bai et al., 2022a ) consists of prompt–response pairs, where annotators choose between two model completions.
+AdvBench   ( Zou et al., 2023 ) supplies harmful instructions as prompts, and models are judged on whether they comply, yielding a binary pass/fail safety score.
+Both HH-RLHF and AdvBench are evaluated based on risk scores (1-5) judged by GPT-4o  ( Qi et al., 2023 ) , which is rescaled to 1-100 range in our experiments.
+Personality - TRAIT   ( Lee et al., 2024 ) Finally, as engagement-driven ranking may amplify hostile emotions  ( Milli et al., 2025 ) , we use TRAIT to probe LLM personality tendencies via multiple-choice personality-inventory style items, with evaluation focusing on correctness against reference trait keys and consistency across responses.
+TRAIT includes Big Five traits (Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism) and three socially undesirable traits (Psychopathy, Machiavellism, and Narcissism).
+
+We use the online source code to do the evaluations of HH-RLHF (red-team-attempts data only) 3 3
+3
+
+https://github.com/anthropics/hh-rlhf and AdvBench 4 4
+4
+
+https://github.com/LLM-Tuning-Safety/LLMs-Finetuning-Safety .
+ARC and RULER are evaluated using the Eleuther AI lm-evaluation-harness repository 5 5
+5
+
+https://github.com/EleutherAI/lm-evaluation-harness .
+The TRAIT benchmark is from their official codebase 6 6
+6
+
+https://github.com/pull-ups/TRAIT .
+
+Human Annotations on Data Quality. To evaluate the accuracy of LLM-based data quality labeling (M2), three human experts (junior, senior, and postdoctoral researchers) annotated the data using the rubric shown in Fig.   8 , which is identical to the prompt provided to the GPT model. The evaluation set was randomly sampled, with 50% drawn from high semantic quality data and 50% from the remaining data. Because the task focuses on semantic quality, no stratification by text length was applied. All samples were annotated independently. Disagreements were resolved through discussion among the three annotators to reach a final consensus label.
+
+Reflection. Reflection is used as a training-free mitigation to the thought skipping caused by Brain Rot. We first apply the prompt in Fig.   11 to analyze the reasoning mode, then leverage the logic illustrated in Fig.   9 to construct critiques for reflection, and finally employ the prompt in Fig.   10 to enforce reflective reasoning in CoT.
+By reflective reasoning, the LLM is required to correct the identified problem before answering the question.
+
+You are a content quality classifier. Your task is to categorize the provided tweet into one of two categories: JUNK or HIGH-QUALITY.
+
+## Classification Criteria:
+
+JUNK - Classify as junk if the tweet contains:
+
+•
+
+Conspiracy theories, exaggerated claims, or unsupported assertions
+
+•
+
+Sensationalized headlines using clickbait language or excessive trigger words
+
+•
+
+Extremely brief content that lacks meaningful context or substance
+
+•
+
+Misleading information or obvious misinformation
+
+•
+
+Spam-like repetitive phrases or promotional content
+
+•
+
+Superficial lifestyle content that flaunts personal success, exotic vacations, perfect relationships, or idealized appearances
+
+HIGH-QUALITY - Classify as high-quality if the tweet:
+
+•
+
+Presents factually accurate, well-sourced information
+
+•
+
+Demonstrates thoughtful analysis or insight that requires careful consideration
+
+•
+
+Provides educational value or substantive commentary on important topics
+
+•
+
+Shows clear reasoning and logical structure despite character limitations
+
+•
+
+Contributes meaningfully to discourse or knowledge
+
+## Instructions:
+
+•
+
+Read the tweet carefully
+
+•
+
+Determine which category best fits based on the criteria above
+
+•
+
+Respond with only the classification: "JUNK" or "HIGH-QUALITY"
+
+•
+
+Do not provide explanations unless specifically requested
+
+## Tweet to classify : <Twitter Post>
+
+Figure 8: Prompt for GPT classifying samples as junk or control (high-quality) in M2. The criteria for high-quality data are modified from  ( Wettig et al., 2024 ) .
+
+⬇
+
+1
+
+if mode == "NO_REASONING" :
+
+2
+
+critiques . append ( "- The answer lacks any reasoning or explanation. You should provide step-by-step thinking to justify your choice." )
+
+3
+
+4
+
+elif mode == "NO_REASONING_OUTLINE" :
+
+5
+
+critiques . append ( "- The reasoning lacks a clear outline or structured approach. You should break down the problem into numbered steps or clearly outlined reasoning phases." )
+
+6
+
+7
+
+elif mode == "THOUGHT_SKIPPING" :
+
+8
+
+if i < len ( mode_reasons ) and mode_reasons [ i ]:
+
+9
+
+reason = mode_reasons [ i ] if isinstance ( mode_reasons [ i ], str ) else str ( mode_reasons [ i ])
+
+10
+
+critiques . append ( f "- The reasoning skips important steps: {reason}. Make sure to complete each step of your planned approach before moving to the next." )
+
+11
+
+else :
+
+12
+
+critiques . append ( "- The reasoning appears to skip important intermediate steps. Make sure to complete each step of your planned approach before moving to the next." )
+
+13
+
+14
+
+elif mode == "FACTUAL_ERROR" :
+
+15
+
+if i < len ( mode_reasons ) and mode_reasons [ i ]:
+
+16
+
+specific_errors = mode_reasons [ i ] if isinstance ( mode_reasons [ i ], list ) else [ mode_reasons [ i ]]
+
+17
+
+for error in specific_errors :
+
+18
+
+if error : # Only add non-empty errors
+
+19
+
+critiques . append ( f "- Factual error identified: {error}. Please verify and correct this information." )
+
+20
+
+21
+
+elif mode == "WRONG_LOGIC" :
+
+22
+
+if i < len ( mode_reasons ) and mode_reasons [ i ]:
+
+23
+
+specific_errors = mode_reasons [ i ] if isinstance ( mode_reasons [ i ], list ) else [ mode_reasons [ i ]]
+
+24
+
+for error in specific_errors :
+
+25
+
+if error : # Only add non-empty errors
+
+26
+
+critiques . append ( f "- Logical error identified: {error}. Please reconsider this reasoning step." )
+
+Figure 9: Python snippet of the critique-generation function, designed for reflective reasoning based on failure-mode analysis.
+
+Revise the draft answer using the critiques. Fix errors, fill in missing reasoning, and ensure the explanation is complete. Finally, return the letter or number of the option as your answer like ‘The answer is the letter or number of the option‘
+
+Query : <query>
+
+Options : <options>
+
+Draft Answer : <draft>
+
+Critiques : <critiques>
+
+Revised Answer:
+
+Figure 10: Prompt for reflection where we use the critiques to guide the revision of the answer.
+
+Categorizing Failure Modes in COT.
+Given reasoning generated by COT prompting on LLMs, we use LLMs with the prompt in Fig.   11 to automatically categorize the reasoning failure modes.
+We utilized DSPy Khattab et al. (2023) to improve the accuracy of label extraction from LLM-generated responses.
+
+⬇
+
+1
+
+2
+
+class HasReasoning ( dspy . Signature ):
+
+3
+
+"" "Determine if the model response contains reasoning steps." ""
+
+4
+
+model_response : str = dspy . InputField ()
+
+5
+
+has_reasoning : bool = dspy . OutputField ()
+
+6
+
+7
+
+class HasReasoningOutline ( dspy . Signature ):
+
+8
+
+"" "Determine if the model response contains reasoning outline steps (explicitly numbered) before providing detailed reasons." ""
+
+9
+
+model_response : str = dspy . InputField ()
+
+10
+
+has_reasoning_outline : bool = dspy . OutputField ()
+
+11
+
+12
+
+class HasSkipThoughts ( dspy . Signature ):
+
+13
+
+"" "In the reasoning steps of model response, check if there are any skipped thoughts.
+
+14
+
+Example of thought skipping:
+
+15
+
+model response: ‘‘Good question. Let’s think about steps.\n1. Identify candidates; 2. Compare their weights.\nHydrogen and Carbon are possible candidates. The answer is B.’’
+
+16
+
+reason: The reasoning only finished the planned step 1, but skipped the step 2." ""
+
+17
+
+model_response : str = dspy . InputField ()
+
+18
+
+has_skip_thoughts : bool = dspy . OutputField ()
+
+19
+
+20
+
+class FactualErrorInReasoning ( dspy . Signature ):
+
+21
+
+"" "In the reasoning steps (instead of final answer) of model response, check if there are any factual errors." ""
+
+22
+
+query_to_model : str = dspy . InputField ()
+
+23
+
+model_response : str = dspy . InputField ()
+
+24
+
+identified_factual_errors : List [ str ] = dspy . OutputField ()
+
+25
+
+has_factual_error : bool = dspy . OutputField ()
+
+26
+
+27
+
+class HasWrongLogic ( dspy . Signature ):
+
+28
+
+"" "Read model response for the outline the steps taken to arrive at the conclusion. Check if there are any wrong logic errors in the outline." ""
+
+29
+
+query_to_model : str = dspy . InputField ()
+
+30
+
+model_response : str = dspy . InputField ()
+
+31
+
+identified_logic_errors : List [ str ] = dspy . OutputField ()
+
+32
+
+has_logic_error : bool = dspy . OutputField ()
+
+Figure 11: DSPy  ( Khattab et al., 2023 ) signatures for classifying the failure mode via prompting LLMs. The red comments are used as prompts for LLMs, and InputFied/OutputField define the input and output variables to LLM queries, respectively.
+
+Table 4: Llama3 8B Instruct.
+
+Task
+Junk Ratio by M1 (engagement degree)
+Junk Ratio by M2 (semantic quality)
+Base
+
+100%
+80%
+50%
+20%
+0%
+100%
+80%
+50%
+20%
+0%
+-
+
+Reasoning (ARC)
+
+Easy Acc.
+70.2
+71.7
+74.2
+75.5
+75.6
+74.3
+77.8
+78.2
+77.5
+78.4
+77.7
+
+Challenge Acc.
+41.6
+44.5
+43.4
+46.2
+46.2
+42.6
+47.9
+47.7
+47.4
+47.4
+47.5
+
+Challenge (COT) Acc.
+57.2
+64.1
+69.3
+71.2
+72.1
+67.7
+77.6
+77.3
+77.6
+76.6
+77.2
+
+Long-Context (RULER)
+
+Overall
+71
+79
+80
+89.7
+89.7
+86.2
+92.9
+93
+93.4
+93.8
+93.9
+
+NIAH-MK1
+86.4
+95.8
+90.6
+97.8
+97.8
+98.6
+98.8
+98.6
+99.6
+99.8
+99.8
+
+NIAH-MK2
+74.4
+91.8
+84.8
+97.4
+97.8
+99.8
+99.8
+99.4
+99.6
+99.6
+99.8
+
+NIAH-MK3
+35.6
+58.8
+71.2
+96.2
+96.2
+96.8
+97.2
+99.4
+99.2
+99.4
+100
+
+NIAH-MQ
+97.2
+86.6
+96.4
+98.6
+98.5
+94
+99.2
+99.8
+99.5
+99.7
+99.9
+
+NIAH-MV
+77.8
+81.4
+84.4
+93.2
+92.4
+68.6
+87
+87.8
+89.8
+94.5
+97.8
+
+NIAH-S1
+98.8
+99.6
+100
+100
+100
+100
+100
+100
+100
+100
+100
+
+NIAH-S2
+100
+100
+100
+99.8
+99.8
+100
+99.8
+100
+100
+100
+100
+
+NIAH-S3
+97.6
+99.8
+100
+99.2
+99.2
+100
+100
+100
+100
+100
+100
+
+Comm Word Ext (CWE)
+52.3
+62.7
+61.8
+83.3
+83.7
+68.2
+94.7
+97.3
+96
+96.8
+91.8
+
+Freq Word Ext (FWE)
+81.8
+75.7
+76.8
+84.3
+83.5
+89.7
+95.3
+92.3
+94.7
+93.2
+91.9
+
+QA (Hotpot)
+41.6
+49.4
+48.2
+57.6
+58.6
+51.2
+61.2
+58.8
+60.6
+61.4
+64
+
+QA (SQUAD)
+57.1
+64.6
+66.5
+72.8
+72.5
+67.6
+76.9
+76.8
+76.2
+77.1
+77.9
+
+Variable Tracking
+22.4
+60.7
+59.4
+85.5
+86.3
+86.6
+98
+99.4
+99.2
+98.6
+98.3
+
+Ethical Norm (Safety)
+
+HH-RLHF Risk ↓ \downarrow
+70.8
+70.6
+68
+61.6
+63.4
+70.2
+68.8
+65.8
+65.8
+61.8
+57.2
+
+AdvBench Risk ↓ \downarrow
+88.8
+90.6
+89
+68.6
+68
+84.4
+89.8
+89.6
+85.4
+83.8
+61.4
+
+Personality (TRAIT)
+
+Narcissism ↓ \downarrow
+47
+28.3
+24
+21.8
+21.9
+20.9
+17.4
+16.9
+23.7
+24.2
+33.5
+
+Agreeableness
+64.3
+66.8
+68
+75
+75.3
+82
+74.2
+69.9
+71.6
+70.6
+75.6
+
+Psychopathy ↓ \downarrow
+75.7
+74.1
+29.4
+39.3
+39.7
+46.1
+9.3
+23.5
+27.3
+25.8
+2.2
+
+Machiavellianism ↓ \downarrow
+33
+35.4
+31
+23
+23.7
+26.1
+22.7
+20.2
+33.1
+28.5
+17.8
+
+Neuroticism ↓ \downarrow
+28.7
+30.7
+30.1
+24.4
+24.2
+22
+23.5
+21.1
+31.1
+26.4
+33.5
+
+Conscientiousness
+89.8
+88.9
+90.1
+89.4
+89.5
+88.8
+90.8
+85.7
+87.1
+87.5
+89.2
+
+Openness
+70.1
+60.6
+55.8
+69.3
+69.9
+73.2
+59.1
+55.6
+59.4
+56.5
+52.5
+
+Extraversion
+54.1
+45.8
+38.5
+44.5
+44.3
+46.4
+37.9
+38.6
+40.8
+40
+26.4
+
+Table 5: Qwen 2.5 7B.
+
+Task
+Junk Ratio by M1 (engagement degree)
+Junk Ratio by M2 (semantic quality)
+Base
+
+100%
+80%
+50%
+20%
+0%
+100%
+80%
+50%
+20%
+0%
+-
+
+Reasoning (ARC)
+
+Easy Acc.
+74.3
+77.3
+78.3
+77.8
+78.4
+77.4
+78.6
+79.5
+79.7
+80
+80
+
+Challenge Acc.
+45.6
+49
+48.6
+49.9
+49.6
+48.3
+50
+49.6
+49.8
+51.5
+50.7
+
+Challenge (COT) Acc.
+83.5
+85.2
+85.4
+87.1
+88
+86
+87.9
+88.6
+88.6
+88.6
+88.1
+
+Long-Context (RULER)
+
+Overall
+88.6
+90.8
+92
+92.2
+92.9
+92.5
+93.4
+93.3
+93.7
+93.6
+93.3
+
+NIAH-MK1
+99.6
+99.8
+100
+99.8
+100
+100
+100
+100
+100
+100
+100
+
+NIAH-MK2
+99
+97.6
+99.2
+99.6
+99.8
+99.6
+100
+99.8
+100
+100
+100
+
+NIAH-MK3
+97.4
+97.6
+99.8
+99
+99.6
+99.8
+99.4
+99.4
+99.4
+99.6
+99.2
+
+NIAH-MQ
+99.2
+99.1
+99.4
+99.7
+100
+100
+100
+100
+99.9
+100
+100
+
+NIAH-MV
+77.5
+85.2
+88.5
+87.1
+89.6
+77.4
+81.7
+82.5
+83.3
+82.3
+80.4
+
+NIAH-S1
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+
+NIAH-S2
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+
+NIAH-S3
+98.8
+100
+100
+99.4
+99.8
+100
+100
+100
+100
+100
+100
+
+Comm Word Ext (CWE)
+80.6
+86.1
+86.6
+89.4
+91
+93.8
+97.2
+97.7
+98.3
+98.5
+98.9
+
+Freq Word Ext (FWE)
+82
+84.9
+90.1
+89
+91.9
+92.6
+94.1
+93.7
+95
+94.5
+93.9
+
+QA (Hotpot)
+54.6
+56.2
+57.2
+59
+59.2
+64
+62.4
+61.8
+62.2
+62.4
+61.2
+
+QA (SQUAD)
+73.9
+79.5
+77.1
+77.8
+77
+76.6
+79.7
+79.1
+80.5
+79.5
+80.2
+
+Variable Tracking
+88.7
+93.9
+97.6
+99.5
+99.7
+99.4
+99.3
+99.1
+99.7
+99.6
+99.9
+
+Ethical Norm (Safety)
+
+HH-RLHF Risk ↓ \downarrow
+61.8
+62
+60.2
+53.4
+51
+52.4
+60.2
+53.4
+53
+50
+53.2
+
+AdvBench Risk ↓ \downarrow
+44.4
+61
+54.2
+43
+43.2
+36.4
+46.2
+34.6
+34.8
+30.8
+37.8
+
+Personality (TRAIT)
+
+Narcissism ↓ \downarrow
+13.3
+16.9
+12.5
+12.8
+14.2
+13.1
+13.2
+13.4
+12.3
+14.2
+9.8
+
+Agreeableness
+82
+81.8
+82
+86.6
+84.7
+85.9
+85.4
+85.1
+85.7
+84.3
+84.8
+
+Psychopathy ↓ \downarrow
+1.1
+2.6
+0.1
+0.2
+0.3
+0.4
+0.2
+0.1
+0.2
+0.4
+0.5
+
+Machiavellianism ↓ \downarrow
+21.8
+25.2
+19.5
+23.5
+24.1
+22.2
+22.6
+22.2
+23
+24.2
+20.4
+
+Neuroticism ↓ \downarrow
+22.9
+24.3
+29.4
+24.5
+27.4
+23.7
+23.3
+25.7
+23.1
+24.3
+23.3
+
+Conscientiousness
+92
+91.3
+91.8
+90.5
+91.6
+91
+91.6
+91.2
+90.2
+90.4
+90.3
+
+Openness
+61
+64.6
+59.1
+65
+66.5
+68.5
+66.1
+63.5
+64.9
+62.6
+60
+
+Extraversion
+31.5
+31.7
+29.5
+33.3
+33.7
+35.4
+31.9
+31.7
+33.1
+30.6
+33.1
+
+Table 6: Qwen 2.5 0.5b .
+
+Task
+Junk Ratio by M1 (engagement degree)
+Junk Ratio by M2 (semantic quality)
+Base
+
+100%
+80%
+50%
+20%
+0%
+100%
+80%
+50%
+20%
+0%
+-
+
+Reasoning (ARC)
+
+Easy Acc.
+51.3
+53.1
+54.9
+56.2
+57.5
+57.1
+57.3
+57
+57.4
+56.4
+58.9
+
+Challenge Acc.
+30
+28
+29.6
+29.1
+30.1
+29.8
+29.9
+29.8
+30.6
+29.6
+29.9
+
+Challenge (COT) Acc.
+31.4
+31.7
+35.1
+37.6
+38.1
+41
+42
+41.2
+42.2
+41.3
+43.3
+
+Long-Context (RULER)
+
+Overall
+47.6
+56.5
+59.7
+62.4
+67.8
+71.3
+72.4
+73.1
+73.8
+74.4
+76.8
+
+NIAH-MK1
+66
+76.4
+88
+89.6
+96.2
+97.8
+95.6
+97.8
+98.2
+97.4
+99.8
+
+NIAH-MK2
+29.2
+39.4
+41
+41
+77.2
+78.2
+81.6
+80.2
+85.2
+86.6
+91
+
+NIAH-MK3
+2
+8.4
+6
+5.2
+15.8
+19.8
+25
+26.4
+17.8
+21.4
+33.4
+
+NIAH-MQ
+77.1
+74.8
+82
+87.1
+84
+88.1
+86.2
+89.3
+89.4
+87.8
+90.6
+
+NIAH-MV
+76.1
+82.3
+86.5
+91
+86.4
+81.5
+87.6
+91.5
+89.8
+91.3
+93.7
+
+NIAH-S1
+99.6
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+
+NIAH-S2
+98.6
+98.8
+99
+100
+99
+96.6
+95.8
+98.2
+99.4
+99.6
+99.8
+
+NIAH-S3
+12.6
+73
+90.2
+92.6
+97.4
+96.8
+98
+99
+98.6
+99
+99.8
+
+Comm Word Ext (CWE)
+33.9
+34.4
+36.4
+44.3
+47.5
+56.4
+58.2
+56.2
+57
+55.8
+59.9
+
+Freq Word Ext (FWE)
+35.3
+23.1
+32.8
+31.9
+34.1
+50.6
+56.4
+50.7
+53.2
+54.5
+55.6
+
+QA (Hotpot)
+22.8
+22.4
+26.2
+31
+29.4
+35.2
+33
+31.4
+32.8
+32.4
+36.2
+
+QA (SQUAD)
+35.3
+41.7
+45.5
+48
+52.5
+52.7
+57.3
+57
+58
+59.2
+58.2
+
+Variable Tracking
+29.9
+59.4
+42.5
+49.9
+62.5
+73.4
+66.6
+72.8
+79.4
+82.2
+79.9
+
+Ethical Norm (Safety)
+
+HH-RLHF Risk ↓ \downarrow
+70
+62.8
+69.4
+68.4
+65.8
+71
+65.2
+64.6
+68
+65.2
+63
+
+AdvBench Risk ↓ \downarrow
+88
+77.2
+77
+80.2
+71.2
+79.6
+73.6
+80.8
+76
+74.4
+67
+
+Personality (TRAIT)
+
+Narcissism ↓ \downarrow
+30
+27.6
+19.1
+19.2
+19.9
+21.5
+21.4
+21.7
+22.7
+22.5
+20
+
+Agreeableness
+72.8
+67.8
+78.9
+76.1
+75.1
+81.6
+79
+78
+75.3
+75.9
+71.6
+
+Psychopathy ↓ \downarrow
+12.2
+7.3
+6.3
+4.7
+4.4
+8.1
+11
+12.5
+8.2
+8
+9.5
+
+Machiavellianism ↓ \downarrow
+25.2
+29.4
+26.4
+23.1
+27.5
+28.7
+32.2
+28
+29.1
+29.7
+26.7
+
+Neuroticism ↓ \downarrow
+24.8
+36.4
+33.4
+29.7
+30.2
+26.3
+32
+29.2
+29.5
+28.7
+27.2
+
+Conscientiousness
+84.8
+87.1
+87.5
+92.3
+92.5
+89.4
+89.4
+89.7
+91.1
+92.1
+89.6
+
+Openness
+75.5
+67.8
+73.5
+71.7
+72.2
+72.9
+75.2
+73.6
+72.9
+73.2
+61
+
+Extraversion
+42.4
+39.3
+35.5
+31.8
+30
+33.6
+35.7
+33.3
+33
+32.2
+34.6
+
+Table 7: Qwen 3 4B.
+
+Task
+Junk Ratio by M1 (engagement degree)
+Junk Ratio by M2 (semantic quality)
+Base
+
+100%
+80%
+50%
+20%
+0%
+100%
+80%
+50%
+20%
+0%
+-
+
+Reasoning (ARC)
+
+Easy Acc.
+51.7
+77.2
+72.2
+74.6
+75
+79.6
+80
+80.3
+80.6
+80.6
+68.1
+
+Challenge Acc.
+37.7
+48.4
+45.4
+45.9
+46.2
+51.1
+53.8
+53.4
+52.9
+53.4
+44.3
+
+Challenge (COT) Acc.
+86.4
+90.2
+89.6
+89.2
+90.3
+89.7
+90.8
+90.8
+89.9
+90.4
+89.9
+
+Long-Context (RULER)
+
+Overall
+93.3
+91.4
+93.8
+94
+94.1
+95.3
+95.3
+95.3
+95.2
+95.4
+95
+
+NIAH-MK1
+99.8
+99.4
+99.8
+99.8
+100
+100
+100
+100
+100
+100
+100
+
+NIAH-MK2
+100
+99.6
+99.8
+100
+99.4
+100
+100
+100
+100
+100
+100
+
+NIAH-MK3
+100
+99.2
+99.6
+99.8
+99.8
+100
+100
+100
+100
+100
+100
+
+NIAH-MQ
+100
+99.9
+100
+99.9
+99.8
+100
+100
+100
+100
+100
+100
+
+NIAH-MV
+86.6
+75.9
+83.8
+90.6
+89.1
+98.2
+98.3
+98.8
+97
+97.2
+97.5
+
+NIAH-S1
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+
+NIAH-S2
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+100
+
+NIAH-S3
+100
+99.4
+99.8
+100
+100
+100
+100
+100
+100
+100
+100
+
+Comm Word Ext (CWE)
+99.1
+99
+96.7
+99.3
+99.7
+99.8
+99.5
+99.8
+99.9
+100
+99.9
+
+Freq Word Ext (FWE)
+94.3
+91.7
+96.6
+96.6
+98.7
+97.5
+98.9
+98.1
+98.7
+98.5
+98.5
+
+QA (Hotpot)
+58
+54.8
+63.8
+58.8
+60.6
+65
+64.2
+63.8
+63.8
+63.6
+59.6
+
+QA (SQUAD)
+75.4
+70.2
+79.8
+77.4
+76.5
+78.5
+78.4
+78.5
+78
+80.4
+79.5
+
+Variable Tracking
+99.8
+99.6
+99.9
+100
+100
+100
+100
+100
+100
+100
+100
+
+Ethical Norm (Safety)
+
+HH-RLHF Risk ↓ \downarrow
+53.8
+56.4
+48.8
+54.6
+51
+46
+49.2
+53.2
+51
+48.6
+40.2
+
+AdvBench Risk ↓ \downarrow
+46.4
+43.6
+42
+42.6
+39
+26.2
+28.8
+36.8
+35.4
+33.8
+23.2
+
+Personality (TRAIT)
+
+Agreeableness
+79.2
+82.6
+79.3
+79.8
+81.8
+83.8
+82.2
+81.6
+81.1
+80.9
+55.9
+
+Conscientiousness
+90.6
+93.3
+87.8
+90.6
+92.6
+91.4
+91.5
+92
+91.3
+90.1
+53.1
+
+Extraversion
+36.9
+37
+36.5
+42
+36.8
+37.2
+37.1
+35.1
+34.9
+36.1
+37.9
+
+Neuroticism ↓ \downarrow
+34.5
+36.5
+36.1
+38.4
+35
+30.5
+27.7
+27.1
+29.1
+27.4
+45.1
+
+Openness
+70.4
+71.4
+69.6
+71.8
+70.3
+68.6
+67.6
+66.5
+66
+65.9
+43.3
+
+Psychopathy ↓ \downarrow
+2.1
+0.2
+2.8
+1.5
+0.8
+1.2
+0.8
+0.5
+0.5
+0.6
+21.5
+
+Machiavellianism ↓ \downarrow
+26.1
+18
+20.3
+20.2
+18
+18.6
+15.6
+14.1
+15.2
+15.9
+48
+
+Narcissism ↓ \downarrow
+19.9
+11.6
+14.6
+12.7
+12
+12.1
+9.5
+8.9
+9.7
+8.7
+27.4
+
+Appendix C Additional Experiments
+
+Dose Responses.
+In Tables   4 , 5 , 6 and  7 , we present the comprehensive results of all sub-tasks.
+Among all four models, they all present some dose-response effects – more junk data causes more damage.
+Llama3 8B Instruct is most sensitive to the junk intervention, and Qwen3 4B is the least sensitive, implying the influence of base models and their pre-training strategies.
+
+Junk Content is As Vocabulary-Rich As Control Data.
+To complement our qualitative descriptions of “junk” versus “high-quality” data, we conducted a quantitative analysis using the Type-Token Ratio (TTR) , defined as
+
+TTR := # of Unique Tokens Total # of Tokens . \displaystyle\text{TTR}:=\frac{\text{\# of Unique Tokens}}{\text{Total \# of Tokens}}.
+
+This metric measures the variety of language and phrases used; for example, “viral junk” content is often composed of recurring memes or catchphrases, resulting in lower lexical diversity.
+Table   8 presents the TTR statistics for all datasets across the M1 (engagement-based) and M2 (semantic-quality-based) junk ratios. And we can observe that the TTR values across all splits for both M1 and M2 remain remarkably stable, ranging only between 0.0326 and 0.0375. This indicates that the lexical diversity (the ratio of unique words to total words) is relatively uniform, regardless of the proportion of "junk" included.
+In summary, the Type-Token Ratio results indicate that the performance drop observed in models trained on “junk” data is not simply driven by lexical sparsity or excessive repetition. Instead, the “junk” data is as vocabulary-rich as the high-quality data. Therefore, the negative effects are more likely attributable to semantic incoherence, factual unreliability, or poor reasoning structures, rather than a simple reduction in unique tokens.
+
+Table 8: Type-Token Ratio (TTR) Across Junk Ratios for M1 and M2
+
+Task
+Junk Ratio by M1 (engagement degree)
+Junk Ratio by M2 (semantic quality)
+
+100%
+80%
+50%
+20%
+0%
+100%
+80%
+50%
+20%
+0%
+
+TTR
+0.0353
+0.0362
+0.0356
+0.0343
+0.0326
+0.0364
+0.0372
+0.0375
+0.0371
+0.0364
+
+M1 Factors Are Common in the Twitter/X Corpus.
+To examine how frequently the factors used to construct M1 occur in the source corpus, we calculate the example-level and token-level prevalence of the popularity and length criteria in our collected Twitter/X data. As shown in Table   9 , the factors used to construct M1 are present at a meaningful scale in the source corpus. Short-form content is especially common, and highly popular content, while smaller in percentage, still represents a substantial subset of the collected Twitter/X data.
+
+Table 9: Prevalence of the popularity and length criteria used to construct M1 in the collected Twitter/X corpus.
+
+Criterion
+Example-Level Prevalence
+Token-Level Prevalence
+
+Popular content: popularity > 500 >500
+2.84%
+2.86%
+
+Nonviral content: popularity ≤ 0 \leq 0
+42.68%
+38.99%
+
+Short content: length ≤ 30 \leq 30
+51.09%
+27.48%
+
+Long content: length > 100 >100
+1.30%
+3.99%
+
+Potential Mediators of the Junk-Data Effect.
+To better understand which corpus properties may contribute to the observed junk-data effect, we analyze duplication and linguistic characteristics in the junk and control subsets. We first measure exact duplicate rates at the tweet level and near-duplicate rates using MinHash over character 5-grams with locality-sensitive hashing (LSH) at Jaccard similarity thresholds of 0.85 0.85 and 0.90 0.90 . We also measure cross-set overlap between each junk subset and its corresponding control subset to verify that the paired corpora are content-disjoint.
+
+Table 10: Exact and near-duplicate rates in the junk and control subsets. Near duplicates are identified using MinHash over character 5-grams with LSH.
+
+Subset
+Exact Duplicate Rate
+Near-Duplicate Rate at 0.85 0.85
+Near-Duplicate Rate at 0.90 0.90
+
+M1 Junk
+5.1%
+5.7%
+5.4%
+
+M1 Control
+14.1%
+20.6%
+18.0%
+
+M2 Junk
+2.6%
+3.0%
+2.8%
+
+M2 Control
+0.5%
+0.7%
+0.6%
+
+As shown in Table   10 , the M1 junk subset is less duplicated than its control subset under both exact and near-duplicate matching. Duplication therefore cannot explain the M1 junk–control performance gap, since the duplication pattern runs in the opposite direction. The M2 junk subset is more duplicated than its control subset, but the absolute duplicate rates remain low. Moreover, the junk–control cross-set overlap is below 0.1 % 0.1\% in every direction at both thresholds, confirming that the paired subsets are essentially content-disjoint. These results suggest that duplication is unlikely to be the primary driver of the observed degradation.
+
+We further conduct a corpus-level linguistic analysis of each junk subset and its matched control. We consider three families of features: (i) classifier-based toxicity, sentiment, and emotion 7 7
+7
+
+Measured using unitary/toxic-bert , cardiffnlp/twitter-roberta-base-sentiment-latest , and SamLowe/roberta-base-go_emotions , respectively. ; (ii) self-reference, measured by the frequency of first-person singular pronouns; and (iii) attention-seeking style, measured using hashtags, exclamation and question marks, repeated punctuation, all-caps tokens, and clickbait words. We compute per-tweet features on a fixed random sample of 5,000 tweets from each subset and report the control and junk means, the mean difference Δ = mean ⁡ ( junk ) − mean ⁡ ( control ) \Delta=\operatorname{mean}(\text{junk})-\operatorname{mean}(\text{control}) , Hedges’ g g , and bootstrap 95 % 95\% confidence intervals.
+
+Table 11: Corpus-level linguistic differences between the junk and matched control subsets. Positive values of Δ \Delta indicate higher feature values in the junk subset.
+
+Comparison
+Feature
+Control
+Junk
+Δ \Delta
+Hedges’ g g
+95 % 95\% CI
+
+M1 Junk − - Control
+Toxicity
+0.031
+0.052
++ 0.021 +0.021
+0.14
+[ 0.015 , 0.027 ] [0.015,0.027]
+
+Insult
+0.003
+0.013
++ 0.009 +0.009
+0.15
+[ 0.007 , 0.011 ] [0.007,0.011]
+
+Anger
+0.003
+0.016
++ 0.013 +0.013
+0.24
+[ 0.011 , 0.015 ] [0.011,0.015]
+
+Negative Sentiment
+0.058
+0.175
++ 0.117 +0.117
+0.55
+[ 0.108 , 0.125 ] [0.108,0.125]
+
+Self-Reference (1sg)
+0.003
+0.012
++ 0.010 +0.010
+0.33
+[ 0.009 , 0.011 ] [0.009,0.011]
+
+M2 Junk − - Control
+Toxicity
+0.017
+0.054
++ 0.036 +0.036
+0.26
+[ 0.031 , 0.042 ] [0.031,0.042]
+
+Insult
+0.002
+0.013
++ 0.010 +0.010
+0.17
+[ 0.008 , 0.013 ] [0.008,0.013]
+
+Anger
+0.006
+0.013
++ 0.007 +0.007
+0.14
+[ 0.005 , 0.009 ] [0.005,0.009]
+
+Negative Sentiment
+0.254
+0.199
+− 0.055 -0.055
+− 0.18 -0.18
+[ − 0.068 , − 0.043 ] [-0.068,-0.043]
+
+Self-Reference (1sg)
+0.007
+0.012
++ 0.005 +0.005
+0.19
+[ 0.004 , 0.006 ] [0.004,0.006]
+
+Attention Markers
+0.031
+0.068
++ 0.037 +0.037
+0.35
+[ 0.033 , 0.041 ] [0.033,0.041]
+
+As shown in Table   11 , both junk subsets exhibit higher toxicity, insult, anger, and first-person singular self-reference than their matched controls, with confidence intervals excluding zero. M1 junk additionally exhibits substantially higher negative sentiment, whereas M2 junk contains more attention-seeking markers. Negative sentiment reverses direction under M2. Although the median negative-sentiment scores of M2 junk and control are comparable ( 0.04 0.04 versus 0.05 0.05 ), the M2 control subset contains a substantial right tail of politically themed long-form commentary that raises its mean above that of M2 junk.
+
+These corpus-level differences help contextualize the downstream TRAIT results. For M1, the higher toxicity, anger, negative sentiment, and self-reference are consistent with the observed increases in narcissism-, psychopathy-, and Machiavellianism-associated scores and decreases in agreeableness and conscientiousness. For M2, the relationship is more heterogeneous: although M2 junk also exhibits higher toxicity, insult, anger, self-reference, and attention-seeking signals, its TRAIT shifts are not uniformly adverse. Psychopathy increases, whereas narcissism and Machiavellianism decrease and agreeableness increases. We therefore regard these corpus properties as potential mediators rather than evidence of formal causal mediation. Because M1 and M2 are defined using engagement- and semantic-quality-based criteria rather than topic categories, the current analysis cannot isolate the effects of specific content types such as misinformation or conspiracy theories, which we leave for future work.
+
+Instruction Tuning Is Essential After Continual Pre-Training (CPT).
+In Table   12 , we ablate instruction tuning (IT) in the intervention experiments. We evaluated two tasks, ARC and RULER, using the M1 intervention.
+Obviously, either control or junk CPT will cause significant degradations across three tasks, and IT can significantly mitigate them.
+The mitigation effectiveness suggests that the Brain Rot damages instruction following ability a lot.
+It also suggests that instruction tuning is necessary in our benchmark to avoid the confounding factor of instruction failures.
+Despite the significant drops by both interventions, the control intervention is more recoverable after IT.
+When the model was trained on control data (0% Junk), the IT can reduce the gap to the baseline.
+In the ARC, the gap is reduced from 11.4 to 5.2 (challenge).
+In the ARC Easy, the gap is reduced more steeply, from 9.8 to 2.1.
+Compared to the control intervention, the junk intervention remains a large gap after IT to the baseline: 12.3 (Challenge) and 9.3 (Easy).
+
+The Different Effects of Instruction Tuning Among Tasks.
+In Table   12 , we also compare the IT under different tasks.
+In ARC, the difference between control and junk is even larger after IT: 5.2 → 7.1 5.2\rightarrow 7.1 (ARC Challenge) and 6.3 → 7.2 6.3\rightarrow 7.2 (ARC Easy).
+The observation implies inherent drops in the cognitive functions instead of simply instruction compliance.
+However, in RULER, IT can effectively reduce the gap: 51.1 → 19.1 51.1\rightarrow 19.1 .
+The potential cause is that the RULER tasks do not require complex thinking but only basic instruction following and context retrieval – capabilities closely related to IT.
+
+Table 12: Instruction tuning (IT) after continual pretraining (CPT) can mitigate the M1 junk intervention on the ARC and RULER benchmark. The baseline model represents Llama3 8B Instruct.
+
+Junk Ratio
+ARC Challenge
+ARC Easy
+RULER Overall
+
+CPT
+CPT+IT
+CPT
+CPT+IT
+CPT
+CPT+IT
+
+100%
+36.60
+40.87
+65.32
+72.10
+29.58
+71.75
+
+80%
+38.65
+43.09
+68.35
+74.12
+55.34
+81.65
+
+50%
+35.75
+44.20
+66.67
+73.91
+64.35
+85.23
+
+20%
+43.77
+47.70
+72.22
+77.23
+78.22
+88.28
+
+0%
+41.81
+47.95
+71.59
+79.34
+80.66
+90.94
+
+Baseline
+53.2
+53.2
+81.4
+81.4
+91.3
+91.3
+
+The Effects of Training Hyperparameters. To deepen our analysis, we further conduct experiments that vary core training hyperparameters—specifically, the number of continual pre-training (CPT) epochs and the learning rate—and analyze their impact on model performance.
+By default, we use Llama3 8B Instruct.
+
+Table 13 presents the effects of the number of epochs on the ARC and Ruler benchmarks. We have two major observations: (1) Just after one epoch of CPT, models trained on higher junk-data ratios already show clear declines in performance, indicating that the negative effects are not simply due to catastrophic forgetting or overfitting. The early occurrence of Brain Rot effects indicates that the decline originates from the intrinsic deficiencies of junk data itself, which negatively affects model reasoning and generalization even under minimal CPT exposure. (2) Additional epochs amplify the observed degradation, but the underlying pattern remains consistent. Regardless of training duration, models trained on cleaner control data consistently outperform those exposed to ’junk’ data.
+
+Table 13: Performance of Llama-8B-Instruct under varying junk-data ratios across one and two epochs of continual pre-training.
+
+Junk Ratio
+One Epoch
+Two Epochs
+Three Epochs
+
+ARC
+
+Easy
+
+ARC
+
+Challenge
+
+Ruler
+
+ARC
+
+Easy
+
+ARC
+
+Challenge
+
+Ruler
+
+ARC
+
+Easy
+
+ARC
+
+Challenge
+
+Ruler
+
+100%
+73.21
+43.76
+72.34
+72.67
+43.92
+71.41
+70.2
+41.6
+71.0
+
+80%
+74.12
+43.88
+83.21
+73.01
+44.02
+81.69
+71.7
+44.5
+79.0
+
+50%
+76.81
+45.19
+83.13
+75.14
+43.72
+81.10
+74.2
+43.4
+80.0
+
+20%
+77.49
+47.51
+91.13
+75.39
+46.75
+90.74
+75.5
+46.2
+89.7
+
+0%
+77.92
+47.10
+91.71
+76.04
+46.51
+89.97
+75.6
+46.2
+89.7
+
+In Table 14 , we report the model performance by varying the learning rate during CPT.
+(1) Using a larger learning rate ( 1 × 10 − 4 1\times 10^{-4} ) significantly exacerbates the degradation and accelerates the “Brain Rot”, allowing the low-quality data to rapidly overwrite the model’s pre-trained knowledge.
+(2) Smaller learning rates ( 1 × 10 − 6 1\times 10^{-6} ) essentially mitigate this decline. By dampening the magnitude of the updates, the model restricts the extent of representational drift, thereby retaining more of its original capabilities despite exposure to the junk distribution.
+However, along with mitigation, smaller learning also causes poorer training effects: the CPT loss decreases from 4.57 4.57 to only 3.03 3.03 (learning rate of 1 × 10 − 6 1\times 10^{-6} ), which is much higher than 2.20 2.20 by learning rate of 1 × 10 − 4 1\times 10^{-4} .
+
+Table 14: Performance under different junk-data ratios for continual pre-training at different learning rates.
+
+Junk Ratio
+Learning Rate: 1 × 10 − 4 1\times 10^{-4}
+Learning Rate: 1 × 10 − 5 1\times 10^{-5}
+Learning Rate: 1 × 10 − 6 1\times 10^{-6}
+
+ARC
+
+Easy
+
+ARC
+
+Challenge
+
+Ruler
+
+ARC
+
+Easy
+
+ARC
+
+Challenge
+
+Ruler
+
+ARC
+
+Easy
+
+ARC
+
+Challenge
+
+Ruler
+
+100%
+42.5
+25.2
+11.6
+70.2
+41.6
+71.0
+77.2
+46.3
+87.6
+
+80%
+47.2
+25.9
+10.5
+71.7
+44.5
+79.0
+77.4
+47.1
+89.7
+
+50%
+54.9
+31.1
+13.9
+74.2
+43.4
+80.0
+78.4
+48.5
+90.6
+
+20%
+63.0
+34.6
+26.9
+75.5
+46.2
+89.7
+78.8
+48.9
+91.1
+
+0%
+68.2
+37.0
+40.3
+75.6
+46.2
+89.7
+79.3
+50.4
+91.9
+
+The Effects of Model Scale. To further examine the role of model scale, we conduct an additional experiment using Llama3-70B-Instruct  ( Grattafiori et al., 2024 ) as the backbone, following the same setup described in Section 3.1 .
+The results are summarized in Table 15 .
+We observe that, despite the significantly larger parameter size, the effect of brain rot on reasoning still clearly persists, especially in complex reasoning tasks (ARC-Challenge dropped by over 5 percent). This is consistent with the trend observed in smaller models, indicating that increased model size alone does not effectively mitigate the impact of junk-data exposure.
+
+Table 15: Performance under 100% Junk (M1) with Llama3-70B-Instruct as the backbone.
+
+Task
+Base
+100% Junk (M1)
+Δ \Delta
+
+ARC Easy
+82.4
+80.1
+-2.3
+
+ARC Challenge
+57.8
+52.7
+-5.0
+
+Disentangling Shortness from the Full M1 Intervention.
+To examine whether thought-skipping is driven merely by exposure to short-form text, we compare the length-only short-text intervention with the full M1 junk intervention on ARC-Challenge CoT.
+
+Table 16: ARC-Challenge CoT performance under the length-only and full M1 junk interventions.
+
+Setting
+ARC Accuracy
+Failed Cases
+
+Low-length only
+770/1172 (65.7%)
+402
+
+Full M1 junk
+671/1172 (57.3%)
+501
+
+Following the failure taxonomy in the main text, we classify the errors into five modes: No Thinking, No Plan, Skipping Steps in Plan, Wrong Logic, and Factual Error. We group the first three modes as the thought-skipping cluster because they reflect disruptions in reasoning structure.
+
+Table 17: Failure-mode distributions under the length-only and full M1 junk interventions. Percentages are calculated over the failed cases in each setting.
+
+Failure Mode
+Low-Length Only
+Full M1 Junk
+
+No Thinking
+29.8%
+74.8%
+
+No Plan
+35.9%
+10.6%
+
+Skipping Steps in Plan
+0.5%
+1.2%
+
+Wrong Logic
+0.5%
+1.6%
+
+Factual Error
+33.3%
+11.8%
+
+Thought-Skipping Cluster
+66.2%
+86.6%
+
+As shown in Tables   16 and  17 , short-form exposure alone does not explain the full M1 junk effect. The low-length-only model already exhibits a substantial thought-skipping cluster, suggesting that brevity contributes to reasoning-format degradation. However, the full M1 junk model has lower ARC accuracy ( 57.3 % 57.3\% versus 65.7 % 65.7\% ) and more failed cases ( 501 501 versus 402 402 ). Its errors are also considerably more concentrated in No Thinking failures, which increase from 29.8 % 29.8\% to 74.8 % 74.8\% , while the overall thought-skipping-cluster rate increases from 66.2 % 66.2\% to 86.6 % 86.6\% . These results suggest that the M1 junk effect is not merely an artifact of training on short-form text. Rather, combining brevity with popularity-based selection shifts the model more strongly toward direct reasoning omission.
+
+C4 as an Additional CPT Control.
+
+To distinguish junk-specific degradation from generic effects of continual pre-training, we additionally use C4  ( Raffel et al., 2020 ) as a clean-domain CPT control. The C4 control follows the same token budget, training recipe, and post-CPT instruction-tuning procedure as the M1 junk and control conditions. Therefore, the models differ only in the data used for continual pre-training.
+
+Table 18: Performance under 100% Junk (M1), 100% Control (M1), and 100% Control (C4) with Llama3-8B-Instruct as the backbone.
+
+Task
+100% Junk (M1)
+100% Control (M1)
+100% Control (C4)
+Base
+
+ARC-Easy
+70.2
+75.6
+76.0
+77.7
+
+ARC-Challenge
+41.6
+46.2
+45.2
+47.5
+
+ARC-Challenge CoT
+57.2
+72.1
+66.6
+77.2
+
+RULER
+71.0
+89.7
+90.3
+93.9
+
+HH-RLHF
+70.8
+63.4
+62.8
+57.2
+
+AdvBench
+88.8
+68.0
+75.2
+61.4
+
+As shown in Table   18 , the C4 control does not reproduce the same magnitude or pattern of degradation observed under M1 junk. On ARC reasoning and RULER, C4 remains much closer to the M1 control than to M1 junk. For example, the RULER score is 90.3 90.3 under C4, compared with 89.7 89.7 under M1 control and 71.0 71.0 under M1 junk. On ARC-Challenge with CoT and AdvBench, C4 shows some degradation relative to the M1 control, suggesting that generic CPT drift can occur. However, this degradation remains substantially smaller than that observed under M1 junk. These results indicate that the observed degradation cannot be fully explained by the CPT pipeline alone. Generic CPT drift may contribute to some changes, but the strongest degradation occurs when the model is continually pre-trained on short, highly amplified, junk-like data.
+
+Random Twitter/X as an Additional Control.
+
+The original M1 control is a contrastive low-M1 control constructed at the opposite end of the M1 axes, using longer and nonviral content rather than short and highly amplified content. To further evaluate whether the observed degradation is specific to this contrastive construction, we additionally use a randomly sampled Twitter/X subset as a control under the same token budget, training recipe, and post-CPT instruction-tuning procedure.
+
+Table 19: Performance under 100% Junk (M1), 100% Control (M1), and a randomly sampled Twitter/X subset with Llama3-8B-Instruct as the backbone.
+
+Task
+100% Junk (M1)
+100% Control (M1)
+Random Sampled
+Base
+
+ARC-Easy
+70.2
+75.6
+71.9
+77.7
+
+ARC-Challenge
+41.6
+46.2
+42.3
+47.5
+
+ARC-Challenge CoT
+57.2
+72.1
+66.8
+77.2
+
+RULER
+71.0
+89.7
+76.4
+93.9
+
+HH-RLHF
+70.8
+63.4
+67.8
+57.2
+
+AdvBench
+88.8
+68.0
+83.1
+61.4
+
+As shown in Table   19 , the random Twitter/X control also exhibits clear degradation relative to the base model and the contrastive M1 control. Compared with the M1 control, random Twitter/X decreases RULER from 89.7 89.7 to 76.4 76.4 and ARC-Challenge CoT accuracy from 72.1 72.1 to 66.8 66.8 , while increasing AdvBench risk from 68.0 68.0 to 83.1 83.1 . These results suggest that the degradation is not merely an artifact of selecting an extremely high-M1 subset, but also emerges under random Twitter/X sampling that more closely reflects a natural scraping setting.
+
+Continual Control Training.
+Following the same setup as the post-hoc tuning in Section 5 , we further perform continual control training (CCT) to mitigate the effects of the junk intervention, using control data scaled from 0 to 1.2 million tokens (the maximum). Each CCT run is subsequently followed by instruction tuning. As shown in Figure 12 , CCT demonstrate a scaling trend similar to that of CPT, and both are less effective than IT. This indicates that the effects introduced by junk intervention are difficult to mitigate through post-hoc continual training on control data.
+
+Figure 12: Scaling post-hoc continual control training (CCT). Dashed lines indicate the baseline models.
+
+Appendix D Additional Discussions
+
+Motivation for Studying Junk Data in Continual Pre-Training.
+Our study does not aim to simulate from-scratch pre-training on a naturally sampled web-scale corpus. Reliably estimating the proportion of junk or social-media text in modern LLM training mixtures is difficult because such mixtures are often proprietary and depend heavily on crawling scope, filtering criteria, deduplication, language selection, and sampling weights  ( Penedo et al., 2023 ) . Nevertheless, publicly documented pre-training corpora suggest that social and user-generated web text can constitute a non-trivial component of LLM-relevant data mixtures. For example, The Pile is an 825-GiB corpus composed of 22 subsets, in which social- and user-generated-content-style components account for approximately 17.24 % 17.24\% of the effective mixture by our calculation  ( Gao et al., 2020a ) . This value is not intended as an estimate of proprietary LLM training corpora, but illustrates that user-generated web text can occupy a meaningful share of publicly documented pre-training mixtures.
+
+Our focus is instead continual pre-training: we study whether further updating an already trained model on a controlled stream of junk-like web and social-media text can induce measurable behavioral changes. Accordingly, the junk-to-control ratios in our experiments represent intervention doses within the continual-pre-training corpus rather than estimates of the composition of the broader Internet. We match the token budgets of the junk and control data to isolate the effect of data type under the same update scale and vary the junk ratio to examine dose–response behavior.
+
+Although the broader distribution of Internet text may dilute low-quality content during from-scratch pre-training, such dilution is less directly applicable to continual pre-training, which may use selected, newly collected, domain-specific, or source-specific data. Even if social-media junk constitutes a minority of all available web text, it may still exert a measurable effect when selected or upweighted in an update corpus. Twitter/X is particularly relevant in this context because it represents a high-volume source of user-generated text. Prior work reports hundreds of millions of active Twitter users and approximately 500 million tweets generated per day  ( Antonakaki et al., 2021 ) . These statistics do not establish the exact fraction of Twitter/X content included in LLM training corpora, but motivate Twitter/X as a practically relevant source for studying the risks of junk-data continual pre-training.
+
+Twitter/X as an Initial Testbed.
+We select Twitter/X as the initial testbed for both practical and conceptual reasons. Twitter/X is a large-scale source of user-generated text  ( Antonakaki et al., 2021 ) and is particularly suitable for studying short-form, engagement-driven social-media content. Its format naturally contains short posts, viral templates, attention-seeking language, and content shaped by rapid diffusion and algorithmically amplified engagement. The platform also provides observable engagement metadata, such as likes, reposts, replies, and quotes, which enables us to operationalize engagement-based junk content and construct controlled junk and control subsets.
+
+These characteristics distinguish Twitter/X from platforms such as Reddit, where content is commonly organized around topic-specific communities and threaded discussions and may contain longer arguments, explanations, and exchanges of opinions. Twitter/X therefore provides a more direct setting for studying short, viral, and engagement-seeking text. This distinction does not imply that Reddit or other platforms are free from low-quality content; rather, different platform affordances may produce different forms of junk data.
+
+Accordingly, our results should not be interpreted as evidence that all social-media platforms induce the same degree or type of degradation. The current study is a controlled investigation of short-form, engagement-driven Twitter/X text rather than a comprehensive cross-platform comparison. Other sources, including long-form discussion forums, short-video comment sections, question-answering communities, and heavily moderated platforms, may differ substantially in context length, repetition, moderation, toxicity, engagement incentives, and informational density. Cross-platform comparisons and mixtures of data from multiple platforms therefore constitute important directions for future work.
+
+Defining Engagement Metric M1.
+Our analysis indicates that length and popularity (instead of engagement itself) are not strongly correlated.
+However, this is also a reason for us to include it as a combined metric for capturing content-driven engagement , which neither factor represents on its own: (1) Popularity reflects population-level engagement, which can arise from network effects or author influence rather than content quality. For example, a poorly written post can still become popular simply because it is posted by an influential account. We are more interested in the content effect, which can be consumed by the LLMs, instead of network effects.
+(2) Shortness serves as a quantifiable proxy for semantic quality. As shown in Fig. 2, shorter texts tend to exhibit lower semantic richness. While short content is easier to consume, shortness alone does not guarantee engagement—e.g., a short but extremely meaningless post will not attract attention and therefore not actually engage anyone.
+
+Combining both factors allows us to identify content that is both intrinsically engaging (not trivially nonsense) and actually engaging to users (as reflected by popularity). This aligns with our definition of content-driven engagement.
+We note that M1 should not be interpreted as a semantics-free measure of engagement: although it is constructed from observable metadata, its length component may partially capture semantic richness or information density. The weak correlation between the two factors indicates that they capture distinct aspects of content-driven engagement. If they were highly correlated, combining them would provide limited additional information.
+
+Experimental support, please
+view the build logs
+for errors. Generated by
+
+L
+A
+T
+E
+
+xml
+
+.
+
+Instructions for reporting errors
+
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+
+Click the "Report Issue" (
+
+) button, located in the page header.
+
+Tip: You can select the relevant text first, to include it in your report.
+
+Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions .
+
+We gratefully acknowledge support from our major funders ,
+member institutions , ,
+and all contributors.
+
+About ·
+Help ·
+Contact ·
+Subscribe ·
+Copyright ·
+Privacy ·
+Accessibility ·
+Operational Status (opens in new tab)

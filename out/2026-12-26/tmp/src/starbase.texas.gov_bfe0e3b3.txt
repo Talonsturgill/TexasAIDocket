@@ -1,0 +1,289 @@
+City of Starbase, Texas
+
+Holiday Closure: City of Starbase offices will be closed Monday, December 21 – Friday, December 25, 2026, and will reopen Monday, December 28, 2026.
+
+Beach Closure
+
+Beach Closure
+
+
+/* Notification show/hide */
+
+/* Notification show/hide */
+
+Road Delay
+
+Road Delay
+
+/* Notification show/hide */
+
+/* Notification show/hide */
+
+/* Notification Marquee */
+
+/* Notification Marquee */
+
+/* script */
+function setupMarquee() {
+const message = document.querySelector('.notification-message-move');
+const wrapper = document.querySelector('.marquee-wrapper');
+
+if (!message || !wrapper) return;
+
+const browserWidth = wrapper.offsetWidth;
+const messageWidth = message.scrollWidth;
+
+// Only animate if message is wider than the container
+if (messageWidth > browserWidth) {
+const speed = 90; // pixels per second
+const duration = (messageWidth + browserWidth) / speed;
+
+message.style.animation = `scroll-left ${duration}s linear infinite`;
+message.style.animationPlayState = 'running';
+} else {
+message.style.animation = 'none';
+}
+}
+
+document.addEventListener("DOMContentLoaded", setupMarquee);
+window.addEventListener("resize", setupMarquee);
+/* script */
+
+Government
+
+Government
+Commission Meetings C-4 Annexation City Commission And Staff Commission Updates
+Ordinances Elections Contact Us
+
+EDC
+
+EDC
+Applications
+
+Permits & Inspections
+
+Permits & Inspections
+Application Checklists
+
+Permit Portal
+Beach & Road Access Community & Explore
+
+Government
+Commission Meetings C-4 Annexation City Commission And Staff Commission Updates Ordinances Elections Contact Us
+
+EDC
+Applications
+
+Permits & Inspections
+Application Checklists
+Permit Portal Beach & Road Access Community & Explore
+
+Starbase, Tx
+gateway to mars
+
+Located on the southern tip of Texas, Starbase is the newest city in the Rio Grande Valley. Starbase is a launch site unlike any place on Earth, with humanity’s future in space unfolding in plain view for the public.
+
+Explore
+
+View All Fun Stuff
+
+Beach Cleanup with Cameron County
+Boca Chica Beach
+
+Rockhands Mitigation Bank
+
+Quarterly Impact Report
+Updates from the Rio Grande Valley
+
+Sea Turtle Rescue
+SEA  TURTLE  INC.
+
+Beach Clean-up
+Boca Chica Beach
+
+Donations
+Brownsville Children's Museum
+
+Commission meetings
+
+No meetings to display at this time.
+
+Public Notices
+
+Updated City Limits 11.30.26
+
+Download
+
+Press Release - SpaceX Agreements and Intent to Eliminate Property Taxes
+
+Download
+
+Public Hearing Notices of C-3 Annexations
+
+Download
+
+RFP 26-04 AI Government Application Building Platform- Proposals Due 12/07/26
+
+Download
+
+Public Hearing Notice - Garcia North Area Annexation 11/18/2026
+
+Download
+
+City of Starbase Updated City Limits
+
+Download
+
+RFP 26-03 Police Patrol Vehicles - Proposals Due 10/26/2026
+
+Download
+
+Public Hearing Notice - Annexation of City-Owned 2-Acre Parcel and SH 4 Right-of-Way 10/23/2026 & 10/28/2026
+
+Download
+
+Service Plan Emergency Services Parcel
+
+Download
+
+Service Plan SH 4 Right of Way
+
+Download
+
+City of Starbase PIA Applicant Notice
+
+Download
+
+Public Notice of Possible Quorum - 09/08/2026
+
+Download
+
+Notice of Public Hearing on Tax Rate for FY2026-27 (Form 50-876)
+
+Download
+
+Form 50-212 | 2026
+
+Download
+
+Proposed Budget FY 2026 - 2027
+
+Download
+
+Legal Notice of Public Hearings for C-4 Annexation
+
+Download
+
+Public Notice of Potential Quorum - 08/01/2026
+
+Download
+
+Public Notice of Potential Quorum - 07/04/2026
+
+Download
+
+Public Notice of Potential Quorum - 05/27/2026
+
+Download
+
+Public Notice of Potential Quorum - 02/24/26
+
+Download
+
+Fiscal Year 2026 Budget
+
+Download
+
+Official City Map updated 03/24/2026
+
+Download
+
+Public Hearing Notice - Voluntary Annexation 02/18/2026
+
+Download
+
+Public Hearing Notice - Voluntary Annexation 2/18/2026
+
+Download
+
+DRAFT Dune Protection and Beach Access Plan
+
+Download
+
+DRAFT Dune Protection and Beach Access Plan Exhibit C enlarged
+
+Download
+
+DRAFT Dune Protection and Beach Access Plan Exhibit D enlarged
+
+Download
+
+RFQ for Auditing Services
+
+Download
+
+Tax Rate Notice
+
+Download
+
+Public Hearing Notice -Enterprise Zone
+
+Download
+
+Notice of Budget Public Hearing
+
+Download
+
+2026 Starbase Preliminary Budget
+
+Download
+
+Public Notice - OSSF notice of public meeting
+
+Download
+
+Notice of Public Hearing Budget 6.3.25
+
+Download
+
+Public Notice - OSSF proposed ordinance
+
+Download
+
+Public Notice - Subdivision Regulations
+
+Download
+
+Public Notice - Zoning
+
+Download
+
+Commercial Inspection Checklist
+
+Download
+
+Residential Inspection Checklist
+
+Download
+
+View All
+
+Beach & Road Access
+
+Boca Chica Beach is open.
+
+Boca Chica Beach is open.
+
+Road Delay
+No road delays.
+
+View All
+
+Building Permits
+The City of Starbase helps homeowners ensure compliance with applicable City and building codes when they build, demolish, remodel, or perform any construction in the City of Starbase and when planning special events.
+Community Core
+
+Open Records Request
+FOIA (Freedom of Information Act) allows the public to request access to government records to ensure transparency and accountability. Just FOIA 
+
+Public Notices Community & Explore Open Records Request

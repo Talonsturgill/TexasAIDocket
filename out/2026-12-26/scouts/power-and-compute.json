@@ -1,0 +1,147 @@
+{
+  "beat": "power-and-compute",
+  "findings": [
+    {
+      "headline": "ERCOT published its Batch Zero eligibility verification and its data center impact report on December 10th.",
+      "what_happened": "ERCOT filed two reports that Governor Abbott's August 3rd letter asked for. The eligibility report says 234 of 252 proposed large load facilities in Batch Zero met the criteria for their chosen interconnection path. ERCOT had paused Batch Zero studies and new energizations of data centers and crypto mines of 75 MW or greater during the review.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT)",
+      "when": "2026-12-10",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "234 (totaling 155,555 MW) of the 252 (overall peak demand capacity of 166,798 MW)",
+      "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The count decides which proposed data centers move forward in the queue to connect to the grid most Texans' power runs on.",
+      "unverified": [
+        "The fetch tool returned the quote as a fragment of a longer sentence under a quote length cap. Re-read the full sentence on the page before publishing.",
+        "Whether the energization pause has been lifted is not stated in what was read.",
+        "Possibly already in ledger/docket.json as a December 10th ERCOT item. Not checked. Different from the December 4th ride-through deck."
+      ]
+    },
+    {
+      "headline": "ERCOT's data center survey counts 4.4 billion gallons a year of planned water withdrawals.",
+      "what_happened": "The December 10th impact report pulled survey answers from more than 400 proposed data centers. Houston Public Media reports the planned withdrawals total 4.4 billion gallons a year and the median site plans 1.2 million gallons. Nine sites are water intensive and six of those are in Dallas-Fort Worth.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT), reported by Houston Public Media",
+      "when": "2026-12-11",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "The audit also found that the proposed data centers planned to withdraw a combined 4.4 billion gallons of water a year.",
+      "url": "https://www.kut.org/energy-environment/2026-12-11/texas-power-use-could-triple-by-2032-due-to-data-centers-ercot-audit-finds",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Most of that water would come from city systems that households also draw on, and the heaviest users cluster in North Texas.",
+      "unverified": [
+        "The ERCOT report PDF (https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf) was fetched but came back as unreadable binary. The water figure is not confirmed from the primary document.",
+        "The 65 percent municipal share and the Region C detail came only from search snippets, not a fetched page.",
+        "A Houston Advanced Research Center estimate of 25 billion gallons was seen only in a search snippet. Counter view: Ed Hirs (University of Houston) told the outlet not all projects can be built.",
+        "Same report as the Batch Zero finding. Possibly covered in the docket."
+      ]
+    },
+    {
+      "headline": "ERCOT's survey found at least $167 billion in planned on-site generation at data centers, most of it diesel and batteries.",
+      "what_happened": "Bloomberg's read of the same ERCOT report says data center developers plan at least $167 billion of their own generation. Diesel and batteries make up $74 billion and gas turbines and engines about $60 billion. ERCOT counted 71 gigawatts of planned on-site diesel generators, mostly for backup.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT), reported by Bloomberg",
+      "when": "2026-12-11",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "Diesel and batteries account for 44% of that total, or $74 billion.",
+      "url": "https://energyconnects.com/news/gas-lng/2026/december/texas-survey-identifies-167-billion-of-on-site-power-projects",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Backup diesel at that scale sits next to neighborhoods and runs during the same grid emergencies when air quality and fuel supply get tight.",
+      "unverified": [
+        "Not confirmed in the ERCOT PDF, which came back unreadable.",
+        "KUT reports just 14 data centers plan to supply all their own electricity. Not cross-checked against the report.",
+        "Energy Connects republishes Bloomberg. The Bloomberg original was not fetched."
+      ]
+    },
+    {
+      "headline": "The PUCT adopted large load transmission cost rules in Project No. 58000 on December 17th.",
+      "what_happened": "The Public Utility Commission voted 5 to 0 to move ERCOT transmission cost allocation from four summer peaks to twelve monthly peaks. Loads of 75 MW or more face a 15 year take-or-pay minimum bill at 85% of contracted peak demand, with billing starting when the upgrades that serve them are energized.",
+      "who_decided": "Public Utility Commission of Texas",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "the PUCT approved a 15-year “take-or-pay” minimum billing requirement, down from the 20-year term initially proposed",
+      "url": "https://www.tdworld.com/policy/news/55426106/puct-enacts-new-ercot-large-load-transmission-cost-rules-raising-btm-flexibility-concerns-ahead-of-2028-demand-surge",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It decides how much of the cost of new lines for data centers lands on household bills if a project stalls or never gets built.",
+      "unverified": [
+        "No PUCT order or news release was found or fetched. Primary source is the Project No. 58000 filing on the PUCT Interchange, not opened.",
+        "TDWorld does not state the meeting date. December 17th and the 5 to 0 vote come from Breaking AC carrying The Center Square (https://breakingac.com/national-news/texas-approves-data-center-grid-cost-rules-in-5-0-vote/, fetched), which quotes Commissioner Patrick Rhode: \"I do tend to agree with roughly 85% at approximately 15 years.\"",
+        "The January 6th, 2027 effective date was seen only in a search snippet.",
+        "Counter view in TDWorld: critics say dropping 4CP weakens the reason big users cut demand when the grid is strained.",
+        "Likely already in the docket as a PUCT decision."
+      ]
+    },
+    {
+      "headline": "Eastland County commissioners approved a 10 year tax abatement for OpenAI's Project Primrose campus on December 14th.",
+      "what_happened": "Commissioners voted unanimously for the abatement with East Prairie Ridge Holdings I, LLC on a ranch of about 3,500 acres west of Fort Worth. OpenAI had not signed the agreement. Each of the first two phases carries a $4 billion minimum investment and a $6 million yearly payment to the county per operating phase.",
+      "who_decided": "Eastland County Commissioners Court",
+      "when": "2026-12-14",
+      "where": {"counties": ["Eastland"], "statewide": false, "ercot": true},
+      "quote": "Each of the first two phases carries a $4B minimum investment.",
+      "url": "https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A rural county of fire departments and ranch roads is trading a decade of property tax for payments and a campus of thousands of construction workers.",
+      "unverified": [
+        "The county's own agreement or minutes were not found or fetched.",
+        "OpenAI's own page (https://openai.com/compute-campus/project-primrose/, fetched, updated December 22nd) describes closed loop cooling, well water for the first fill, Lake Leon excluded, and a \"conservative planning estimate\" for recurring water. It gives no megawatt figure and no power source.",
+        "The $50 million community fund appears in CRE Daily but not on OpenAI's page.",
+        "Acreage differs by source (about 3,500 vs 3,529 in a snippet).",
+        "Counter view from a search snippet only: County Judge David Hullum warned the influx of workers could overload local systems."
+      ]
+    },
+    {
+      "headline": "Flock Safety extended free use of grant funded plate reader cameras for Texas police to July 31st and October 1st, 2027.",
+      "what_happened": "After Governor Abbott paused Motor Vehicle Crime Prevention Authority grants in August, Flock had promised 90 days without charge. The Texas Tribune reports it now runs to July 31st, 2027, or October 1st, 2027 for agencies seeking other funding. More than 120 city and county agencies used the grants and about $19 million in plate reader expenses awaits reimbursement.",
+      "who_decided": "Flock Safety (company), after the Governor's grant pause",
+      "when": "2026-12-22",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "amid growing scrutiny over the AI-powered surveillance",
+      "url": "https://www.kbtx.com/2026/12/23/flock-will-continue-letting-texas-law-enforcement-agencies-use-cameras-free/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Local police keep scanning plates for another seven to ten months while nobody has settled who pays for the cameras.",
+      "unverified": [
+        "This is a company decision, not a government action.",
+        "The quote is a fragment returned by the fetch tool. The Tribune original (December 22nd) was not fetched, only the KBTX reprint dated December 23rd.",
+        "Close to the December 16th Round Rock Flock deck on the off table. It may count as a repeat topic within 30 days."
+      ]
+    },
+    {
+      "headline": "ERock will supply 486 MW of gas generators for a Vistra, Diamondback and Helix AI campus at Bryant Ranch near Midland.",
+      "what_happened": "A joint venture of Vistra, Diamondback Energy and Helix Digital Infrastructure plans an AI data center at Bryant Ranch near Midland powered off grid by modular gas generators with energy storage. ERock says installation starts mid 2027 and finishes by mid 2028. The units would become backup power if the campus later connects to the grid.",
+      "who_decided": "Vistra, Diamondback Energy, Helix Digital Infrastructure and ERock (companies)",
+      "when": "2026-12-03",
+      "where": {"counties": ["Midland"], "statewide": false, "ercot": true},
+      "quote": "The output will be supported by the addition of energy storage technology.",
+      "url": "https://www.powermag.com/erock-will-supply-generators-for-486-mw-texas-data-center-campus/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Permian gas burned on the ranch, not the ERCOT grid, would run a frontier AI lab's servers in West Texas.",
+      "unverified": [
+        "Dated December 2nd and 3rd, before the December 10th window.",
+        "The $2.3 billion first phase, the 15 year power purchase agreement with an unnamed frontier AI lab and the possible 800 MW grid expansion came from search snippets only. The Vistra release was not fetched.",
+        "Bryant Ranch county not confirmed. Midland County assumed from 'near Midland'.",
+        "Storage size not disclosed."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "ERCOT large load data center December 2026",
+    "PUCT data center rule SB 6 December 2026",
+    "Texas county commissioners data center tax abatement December 2026",
+    "Texas Attorney General Paxton artificial intelligence December 2026",
+    "prefiled bill artificial intelligence Texas 2027 session",
+    "PUCT news release December 17 2026 large load transmission cost allocation adopted",
+    "Texas data center gas plant OR battery OR nuclear announced December 2026",
+    "Texas police department AI December 2026",
+    "Texas Tribune Flock cameras free Texas law enforcement December 2026",
+    "ERCOT Data Center State and Community Impact Report water gallons",
+    "Eastland County OpenAI data center abatement commissioners court",
+    "Texas agency contract artificial intelligence DIR December 2026",
+    "Center Square PUCT 5-0 transmission costs data centers 12 coincident peak",
+    "ERock Vistra Diamondback Helix 486 MW Texas campus"
+  ]
+}

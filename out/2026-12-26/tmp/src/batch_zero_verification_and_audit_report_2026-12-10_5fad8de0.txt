@@ -1,0 +1,1216 @@
+--- page 1 ---
+Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.   
+   
+ 
+ 
+ 
+ 
+ 
+ Batch Zero Eligibility 
+Verification and Audit Report 
+ 
+December 10, 2026
+
+--- page 2 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  i 
+ 
+Table of Contents 
+1. Executive Summary ........................................................................................... 1 
+1.1. Purpose............................................................................................................. 1 
+1.2. Scope of the Batch Zero Verification and Audit Process ................................... 3 
+1.3. Summary of Findings ........................................................................................ 4 
+2. Background ......................................................................................................... 5 
+2.1. Development of the Batch Zero Process .......................................................... 5 
+2.2. Implementation of the Batch Zero Process ....................................................... 7 
+2.3. Governor Abbott’s August 3, 2026 Letter .......................................................... 8 
+2.4. September 3, 2026 Conditional Classification ................................................... 9 
+3. Batch Zero Verification and Audit Process .................................................... 10 
+3.1. Data Collection and Tracking .......................................................................... 10 
+3.2. Verification Methodology ................................................................................. 11 
+3.3. Roles and Responsibilities .............................................................................. 12 
+3.4. Timeline .......................................................................................................... 13 
+4. Batch Zero Verification and Audit Results ..................................................... 14 
+4.1. Summary of Results ........................................................................................ 14 
+4.2. (c) and (d) Loads ............................................................................................. 15 
+4.3. (e) Loads ......................................................................................................... 16 
+4.4. (f) Loads .......................................................................................................... 17 
+4.5. (g) Load........................................................................................................... 18 
+4.6. Studied Loads ................................................................................................. 19 
+5. Internal Audit Review of the Verification and Audit Process ........................ 20 
+5.1. Objectives and Scope ..................................................................................... 20 
+5.2. Procedures Performed and Results ................................................................ 20
+
+--- page 3 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  ii 
+ 
+Positive Practices Identified ....................................................................................... 22 
+5.3. Internal Audit Conclusion ................................................................................ 23 
+6. Conclusion ........................................................................................................ 23
+
+--- page 4 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  1 
+ 
+1. Executive Summary 
+1.1. Purpose 
+This report presents the results of Electric Reliability Council of Texas, Inc.’s (ERCOT 1) 
+Batch Zero eligibility verification and audit (Batch Zero Verification) conducted in 
+response to Governor Abbott’s August 3, 2026 letter and in accordance with  ERCOT 
+Planning Guide  Section 9.1(8) . The Governor’s letter  directed the Public Utility 
+Commission of Texas (Commission or PUC) and ERCOT to conduct “a comprehensive 
+verification and audit of all data centers advancing through ERCOT’s interconnection 
+process before any additional data centers are approved to move forward.” The letter also 
+directed that any project that fails to comply with Commission, ERCOT, and state -law 
+requirements be denied interconnection to the Texas grid.2 
+ERCOT’s Batch Zero Process is a one-time, transitional study of the reliability impacts of 
+Large Loads (projects of 75 megawatts (MW) or more) that are seeking to interconnect 
+to the ERCOT System and meet the eligibility criteria for one of the various eligibility 
+pathways established in ERCOT Planning Guide Section 9 through approval of ERCOT’s 
+Planning Guide Revision Request (PGRR) 145 , Batch Zero Process for Large Load 
+Interconnections.3  
+PGRR 145  created m ultiple Batch Zero  inclusion pathways to address , among other 
+things, the varying maturity of the Large Loads seeking interconnection and the potential 
+non-refundable financial commitment consequences for the Interconnecting Large Load 
+Entities (ILLEs)4 reflected in the Commission’s then proposed, and now adopted, rule 
+concerning Large Load Interconnection Standards.5 Both the Commission (through Open 
+Meeting discussion and the Proposal  for Publication of New 16 TAC § 25.194)  and 
+Commission Staff (through memorandums filed in Project No. 59142, Review of ERCOT’s 
+Interconnection Processes for Large Loads ) provided direction and guidance  in 
+establishing various inclusion pathways for base load and the specific eligibility criteria to 
+be required for all inclusion pathways.6 In considering that guidance, ERCOT refine d 
+PGRR 145 to establish two load categories—base and studied—to generally categorize 
+a Large Load’s maturity, and provided seven potential pathways to qualify as base load 
+that reflect a potential project’s maturity and site readiness. The eight Batch Zero inclusion 
+pathways are summarized below:  
+ 
+1 Capitalized terms used in this report are defined either within the report, ERCOT Protocol § 2, or ERCOT Planning Guide § 9. 
+2 Letter from Governor Greg Abbott to Thomas Gleeson, Chairman, Public Utility Commission of Texas, and Pablo Vegas, President 
+and Chief Executive Officer, ERCOT (Aug. 3, 2026) (Governor’s Letter), 
+https://gov.texas.gov/uploads/files/press/Thomas_Gleeson_Pablo_Vegas_Data_Centers_Directive_Letter_to_PUCT_ERCOT_Augu
+st_2026_.pdf; see also Office of the Texas Governor, Press Release, Governor Abbott Directs Comprehensive Data Center Audit 
+(Aug. 3, 2026), https://gov.texas.gov/news/post/governor-abbott-directs-comprehensive-data-center-audit.  
+3 PGRR 145, Batch Zero Process for Large Loads (eff. July 11, 2026), https://www.ercot.com/mktrules/issues/PGRR145#keydocs.  
+4 An ILLE, sometimes referred to as the Large Load developer or Large Load customer, is the entity on whose behalf a Transmission 
+Service Provider (TSP) or Distribution Service Provider (DSP) has submitted a request to interconnect a Large Load to the ERCOT 
+System. 
+5 Rulemaking to Implement Large Load Interconnection Standards Under PURA § 37.0561, Project No. 58481, Order Adopting New 
+16 TAC § 25.194 (Sept. 18, 2026). The Commission’s Proposal for Publication of New 16 TAC § 25.194, as filed in Project No. 58481 
+is affixed to this report as Attachment A.  
+6 See Commission Staff’s April 12, and May 6, 2026 memorandums filed in Project No. 59142, Review of ERCOT’s Interconnection 
+Processes for Large Loads. Commission Staff’s memorandums are affixed to this report as Attachment B.
+
+--- page 5 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  2 
+ 
+• Base load (seven potential inclusion pathways): 
+o A Large Load that achieved Initial Energization before March 25, 2022  
+(Planning Guide Section 9.2.1.1(1)(a)); 
+o A Large Load that achieved Initial Energization between March 25, 2022, and 
+July 10, 2026 (Planning Guide Section 9.2.1.1(1)(b)); 
+o A Large Load that, on or before May 1, 2026, met the qualification requirements 
+for inclusion in the quarterly stability assessment (QSA) or was included in an 
+interim voltage  ride-through (IVRT) assessment (Planning Guide Section 
+9.2.1.1(1)(c)); 
+o A Large Load included in the Permian Basin Reliability Plan Study completed 
+by ERCOT in 2024 and approved by the Commission in Project No. 55718, 
+Reliability Plan for the Permian Basin Region Under PURA7 § 39.167, and the 
+Large Load contributed to establishing the need for one or more of the identified 
+transmission projects (Planning Guide Section 9.2.1.1(1)(d)); 
+o An advancing Large Load that has not achieved Initial Energization as of July 
+10, 2026, and that meets all the requirements of Planning Guide Section 
+9.2.1.1(1)(e);  
+o A committed Large Load that has not achieved Initial Energization as of July 10, 
+2026, and that meets all the requirements of Planning Guide Section 
+9.2.1.1(1)(f);  
+o A Large Load that has not achieved Initial Energization as of July 10, 2026,  is 
+part of a proposed net metering arrangement with an existing generation 
+resource for which an application seeking Commission approval has been 
+submitted pursuant to PURA §  39.169 on or before March 4, 2026, and that 
+meets all other requirements of Planning Guide Section 9.2.1.1(1)(g); and  
+• Studied load (singular eligibility path way): A Large Load that meets all the 
+requirements of Planning Guide Section  9.2.1.2(1)(a)-(d) and is subject to 
+reliability assessment and allocation (Planning Guide Section 9.2.1.2(1)). 
+A total of 362 Large Loads were conditionally classified in the Batch Zero Process (Batch 
+Zero Large Loads) through either one of the available base -load pathways or the sole 
+studied-load pathway. Each inclusion pathway applies  differing eligibility criteria to a 
+potential Large Load  which allows ERCOT to verify whether the load is  mature or site-
+ready enough to comply with the necessary technical and financial requirements to be 
+interconnected to the ERCOT System . As will be discussed in greater detail below, the 
+various eligibility criteria includes, but is not limited to, whether the ILLE has site control 
+over the planned location for the proposed Large Load, whether the ILLE has posted 
+financial security for system upgrades necessary to reliably ser ve the proposed Large 
+Load or Contribution in Aid of Construction (CIAC) with the Interconnecting Transmission 
+Service Provider (TSP) and/or Distribution Service Provider (DSP), and whether the ILLE 
+has issued a notice to proceed  for the Interconnecting TSP or DSP to begin expending 
+any received financial security or CIAC necessary to perform engineering and/or 
+ 
+7 Public Utility Regulatory Act (PURA), Tex. Util. Code §§ 11.001-66.017.
+
+--- page 6 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  3 
+ 
+construction activities . Several eligibility paths  also require that the Large Load have  
+interconnection studies that are complete and valid. ERCOT determined study 
+completeness and validity in July and August 2026. 
+Planning Guide Section 9 required each ILLE of a Batch Zero Large Load to attest that it 
+met certain  eligibility criteria req uired under its requested inclusion pathway by the 
+specified deadlines, and those attestations were then provided to ERCOT by the ILLEs’ 
+Interconnecting TSP or Interconnecting DSP. ERCOT originally planned to verify whether 
+a Batch Zero Large Load met the applicable eligibility criteria for its requested pathway 
+using a risk -based sampling approach to audit the ILLE s’ eligibility attestations 
+contemporaneously while the Batch Zero Interconnection Study was underway. However, 
+in response to the Governor’s directive, ERCOT paused the Batch Zero Process and, 
+with cooperation from Commission Staff, initiated the Batch Zero Verification for each  
+Batch Zero Large Load that had not yet energized. 8  This report fulfills ERCOT’s 
+commitment to compile the results of the Batch Zero Verification and file said results with 
+the Commission. 
+1.2. Scope of the Batch Zero Verification and Audit 
+Process 
+Because the Governor’s directive focused on “data centers advancing through ERCOT’s 
+Batch Zero interconnection process,” the Batch Zero Verification was not applied to the  
+110 Batch Zero Large Loads that achieved Initial Energization as of the Governor’s letter 
+(i.e., the Large Loads that qualified for inclusion in Batch Zero under Planning Guide 
+Section 9.2.1.1(1)(a) and (b)). All other Batch Zero Large Loads were subject to the Batch 
+Zero Verification and received a Verification Request for Information (RFI) .9 Notably, a 
+Verification RFI was issued through ERCOT’s online portal to the ILLE, Interconnecting 
+TSP, and, if applicable, Interconnecting DSP for each of the following Batch Zero Large 
+Loads: 
+▪ A Large Load conditionally classified by ERCOT as base load under Planning Guide 
+Section 9.2.1.1(1)(c) (QSA or IVRT), (d) (2024 Permian Basin Reliability Plan), (e) 
+(Advancing Large Load), (f) (Committed Large Load), and (g) (PURA § 39.169 net 
+metering load); 
+▪ A Large Load conditionally classified by ERCOT as studied load under Planning 
+Guide Section 9.2.1.2(1); 
+▪ A Large Load subject to the classification dispute process in Planning Guide Section 
+9.3.1(2), with such loads receiving an RFI seeking to verify the eligibility of the load 
+based on ERCOT’s determination to either uphold its conditional reclassification or 
+revert to the pathway requested in the ILLE’s Batch Zero Load Information Form 
+(LIF); and  
+ 
+8 Review of ERCOT’s Interconnection Processes for Large Loads , Project No. 59142, Electric Reliability Council of Texas, Inc.’s 
+Requests for Good Cause Exceptions Relating to Batch Zero Deadlines and Status Update on Additional Matters Including the Long-
+Term Load Forecast at 3–4, 7 (Aug. 10, 2026) (August 10 Filing). 
+9 Project No. 59142, ERCOT Updates – Good Cause Exceptions for PGRR 145, Batch Zero Verification and Audit Process, and 
+Community Impact Review Process at 9 (Aug. 20, 2026) (August 20 Update); Project No. 59142, ERCOT Update for September 11, 
+2026 Open Meeting – Batch Zero and State and Community Impact RFI Process (Sept. 11, 2026) (September 11 Update).
+
+--- page 7 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  4 
+ 
+▪ A Large Load for which ERCOT granted a n Alternative Dispute Resolution (ADR) 
+request under Protocol Section 20 to dispute ERCOT’s conditional reclassification, 
+with such loads receiving an RFI seeking to verify the eligibility of the load based on 
+the pathway requested in the ILLE’s LIF.10 
+Further i n response to the Governor’s August 3 letter, the Commission and  ERCOT 
+issued a Data Center State and Community Impact RFI to data centers of 25 MW or more, 
+which gathered information on  those projects’  public financial assistance, power and 
+water use, cooling technology, community impacts, and ownership and control. That RFI 
+was not part of the Batch Zero Verification and is addressed separately in ERCOT’s Data 
+Center State and Community Impact Review Report  that was also filed with the 
+Commission. 
+1.3. Summary of Findings 
+ERCOT’s aggregate eligibility verification of the Batch Zero Large Loads for each 
+applicable pathway is as follows: 
+TABLE 1. SUMMARY OF BATCH ZERO VERIFICATION RESULTS  AS OF DECEMBER 10, 2026 
+Pathway Qualified Qualified 
+MW 
+Disqualified Disqualified 
+MW  
+Base load – 9.2.1.1(1)(a) 51 9,022 0 0 
+Base load – 9.2.1.1(1)(b) 59 15,496 0 0 
+Base load – 9.2.1.1(1)(c) 17 6,604 0 0 
+Base load – 9.2.1.1(1)(d) 9 3,056 0 0 
+Base load – 9.2.1.1(1)(e) 57 31,215 12 7,589 
+Base load – 9.2.1.1(1)(f) 14 6,183 0 0 
+Base load – 9.2.1.1(1)(g) 1 1,200 0 0 
+Studied load – 9.2.1.2(1) 136 107,296 6 3,648 
+Total 344 180,072 18 11,237 
+These findings are based on ERCOT’s review of data, documentation, and other evidence 
+submitted in response to multiple rounds of Verification RFIs and were reached in 
+consultation with Commission Staff.  
+Note, the findings in this report could change for various reasons separate from this Batch 
+Zero Verification effort. For example, an ILLE’s desire to withdrawal or cancel their project 
+from the Batch Zero Process. Further changes to the results above could occur 
+depending on the final determinations in pending or future  contested cases . Such 
+determinations could change a Large Load’s inclusion pathway classification, which 
+would change the eligibility criteria under which ERCOT reviews that load and, in turn, 
+the results reported in Table 1. For example, Docket No. 60356 is a pending complaint 
+and appeal of ERCOT’s conditional classification of a  Batch Zero Large Load under the 
+studied load eligibility path instead of the base load eligibility path requested in the ILLE’s 
+ 
+10 ERCOT Market Notice M-A090926-01, Issuance of Batch Zero Verification Requests for Information (Sept. 9, 2026).
+
+--- page 8 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  5 
+ 
+LIF.11 Following the conditional classification , ERCOT issued a Verification RFI to the 
+Interconnecting TSP and Interconnecting DSP  and reviewed the responses under the 
+eligibility criteria for the studied load path. ERCOT subsequently reversed its conditional 
+classification and issued a new Verification RFI to determine whether the Large Load 
+satisfied the eligibility criteria for the requested base load path. Consequently, this will 
+result in a reduction of the number of Large Loads reflected in the studied load category 
+in the above table and an increase in the applicable base load category.  
+All ILLEs, Interconnecting TSPs, and, if applicable, Interconnecting DSPs subject to the 
+Batch Zero Verification  responded to ERCOT ’s first Verification RFI (totaling 
+approximately 5,140 cumulative questions), and ERCOT, working with outside counsel 
+and various internal subject matter teams, reviewed the responses.12 The second- and 
+third-round Verification  RFIs were tailored to the potential eligibility deficiencies or 
+inconsistencies identified in the initial round and provided the receiving ILLEs along with 
+Interconnecting TSPs and Interconnecting DSPs with a reasonable opportunity to explain 
+said deficiencies or inconsistencies, in accordance with Planning Guide Section 9.1(8).  
+Most ILLEs that received second-round RFIs were able to explain and resolve the 
+identified inconsistency in their second responses, but ERCOT did issue a limited third-
+round RFI to 36 Batch Zero Large Loads on December 1-2, 2026. 
+The most common eligibility deficiencies identified in the Batch Zero Verification were the 
+ILLE’s inability to demonstrate according to the Planning Guide requirements and 
+deadlines: site control, that long-lead-time equipment13 had been ordered and would be 
+delivered before the ILLE’s requested Initial Energization date, that it had entered into a 
+binding agreement with an end -use customer, if applicable , and that it had posted the 
+required financial security for system upgrades in a form compliant with Section 9. 
+ERCOT’s Internal Audit Department, which conducted an independent advisory review of 
+the Batch Zero Verification, concluded the process was well managed and executed, that 
+the verified Large Load population was complete, that reviewers were appropriate and 
+trained, and that conclusions were supported by the evidence for the Batch Zero Large 
+Loads tested. Internal Audit’s review of the Batch Zero Verification process is discussed 
+in greater detail in Section 5 of this report. 
+2. Background 
+2.1. Development of the Batch Zero Process 
+The Batch Zero Process arose from ERCOT’s effort to transition the Large Load 
+Interconnection Study (LLIS) process from individual, TSP -performed interconnection 
+studies to a n ERCOT -conducted batch study that evaluates the collective impact of 
+qualifying Large Loads on a system-wide basis and then allocates available transmission 
+ 
+11 Medina County Power NR I, LLC’s Complaint and Appeal of the Decisions of the Electric Reliability Council of Texas, Inc., Docket 
+No. 60356, (pending). 
+12 Project No. 59142, ERCOT Updates: Batch Zero Verification and Audit Process, Data Center State and Community Impact RFI, 
+and Medium Load RFI at 2 (Nov. 4, 2026) (November 5 Update); ERCOT Technology and Security Committee, Item 6.1.1: RFI Tool 
+for Batch Zero Verification and Community Impact at 7 (Dec. 7, 2026) (RFI Tool Update). 
+13 Long-lead equipment means equipment with a lead time of at least 18 months that an ILLE must have ordered and will take delivery 
+of sufficiently in advance of its requested Initial Energization date so that the equipment can be installed by that date, as required by 
+Planning Guide Section 9.2.1.1(1)(e)(iii).
+
+--- page 9 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  6 
+ 
+capacity among those loads. A comprehensive change from the LLIS  process was 
+necessary due to the extraordinary increase in interconnection requests over recent 
+years. The LLIS process  was unable to efficiently accommodate  the interconnection 
+requests which resulted in a growing backlog due to repeated  triggering of re -studies 
+attempting to capture the new requests that could impact the pending study and provided 
+little visibility into future transmission availability, resulting in substantial inefficiencies. 
+ERCOT announced its plan to transition to a batch study process at the Commission’s 
+December 18, 2025 open meeting.   
+Following an extensive outreach effort featuring more than 60 meetings with ERCOT 
+stakeholders in January 2026 and ERCOT’s review of hundreds of responses to surveys 
+seeking input on the transition to a batch study pro cess, ERCOT began drafting the 
+detailed requirements of the Batch Zero Process. On March 4, 2026, ERCOT submitted 
+PGRR 145, together with the related Nodal Protocol Revision Request (NPRR)1325, 
+which set out the Batch Zero Process and the eligibility criteria for existing Large Load 
+interconnection requests. Over the next three months, ERCOT participated in dozens of 
+stakeholder meetings and workshops and refined the PGRR 145 proposal through 
+several rounds of revisions based on its consideration of the more than 290 stakeholder 
+comments filed, direction from the Commission through Project Nos. 58481 and 59142, 
+and guidance from and in consultation with Commission Staff. 
+Following unanimous recommendation for approval by the ERCOT Technical Advisory 
+Committee and the ERCOT Board of Directors, the Commission approved PGRR 145 on 
+June 18, 2026.14 The PGRR 145 provisions relevant to the Batch Zero Verification, some 
+of which are  discussed below, became effective  July 11, 2026 , thereby amending  
+Planning Guide Section 9 and establishing the Batch Zero Process.15 
+The Batch Zero Process categorizes Large Loads into three groups: (1) base load, which 
+has either already energized or already been sufficiently studied for interconnection and 
+therefore requires no further study by ERCOT; (2) studied load, which requires additional 
+study and allocation by ERCOT  through the Batch Zero Interconnection Study ; and 
+(3) load that has not met the eligibility criteria to be included in Batch Zero but, depending 
+the load’s compliance with future ERCOT requirements, could be studied in a future 
+interconnection process.16 As previously noted, a  Large Load may qualify as base load 
+under one of seven eligibility paths set forth in Planning Guide Section 9.2.1.1(1)(a)–(g); 
+studied load has one path, under Section 9.2.1.2(1).  
+PGRR 145 established a timeline for assembling the Batch Zero Large Load population 
+and required potentially eligible Large Loads to comply with two key submissions in 
+July 2026:   
+• By July 10, 2026: (1) ILLEs seeking base-load treatment were required to deliver 
+their eligibility submissions, including notarized eligibility attestations, and financial 
+security for  transmission system upgrades  to their Interconnecting TSP or DSP ; 
+ 
+14 Certain PGRR 145 provisions became effective after July 11, 2026. ERCOT, PGRR 145 Revision Request History, 
+https://www.ercot.com/mktrules/issues/PGRR145.  
+15 Id. 
+16 See ERCOT Planning Guide §§ 9.2.1.1(base load);  9.2.1.2 (studied load); 9.2.1(4) (load subject to review through a future 
+interconnection study process).
+
+--- page 10 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  7 
+ 
+(2) all ILLE s were required to submit dynamic data to ERCOT and the 
+Interconnecting TSP;  and ( 3) ILLEs electing Provisional Controllable Load 
+Resource (PCLR) status or Withdrawal -Limited Private Use Network (WLPUN) 
+treatment were required to deliver a completed Form W (Part A) or Form X , 
+respectively, to their Interconnecting TSP or DSP. 
+• By July 24, 2026 : ILLEs seeking studied-load treatment were required to provide 
+their studied-load attestations and financial security to their Interconnecting TSP 
+or Interconnecting DSP.17 
+Interconnecting TSPs and DSPs were required to provide to ERCOT all information 
+required by Planning Guide Sections 9.2.1.1, 9.2.1.2, and 9.2.2 , including confirmation 
+that each ILLE seeking inclusion of Large Load in Batch Zero had attested that it satisfied 
+the applicable criteria for its request eligibility path.  
+Following the July 10, 2026 dynamic model data submissions, PGRR 145 contemplated 
+that ERCOT would review the models and identify any deficiencies by August 7, 2026. 
+ILLEs seeking base-load treatment would then have until August 31, 2026 (i.e., 24 days) 
+to resolve any model deficiencies. ERCOT received more than 200 dynamic model data 
+submissions and reviewed the majority by early August. 
+By that same August 7, 2026  date, PGRR 145 contemplated that ERCOT would notify 
+each Interconnecting TSP how each Batch Zero Large Load was classified, either as base 
+load, studied load, or as a load excluded from the Batch Zero Process, subject to a brief 
+dispute process detailed within Planning Guide Section 9.3.1.   
+Following the completion of any such disputes, ERCOT was to begin its Batch Zero 
+Interconnection Study in September 202 6. That study would culminate in a report that 
+ERCOT was required to publish on April 9, 2027 .18 The study report would identify the 
+transmission upgrades needed to serve the Batch Zero Large Loads along with the MW 
+allocations for studied loads. Within 60 days of the issuance of the study results, studied 
+loads were required to  make the contractual and financial commitments necessary to 
+retain their allocated transmission capacity. Consistent with 16 Texas Administrative 
+Code (TAC) § 25.194, this includes executing and funding a Standard Large Load 
+Interconnection Agreement (SLLIA).  Batch Zero Large Loads that fail ed to satisfy the 
+applicable requirements would be disqualified from the Batch Zero Process.   
+ERCOT would then conduct a “refinement study” to determine the necessary changes to 
+the transmission projects  identified by the Batch Zero Interconnection Study  based on 
+any studied loads disqualified for failing to meet the required contractual and financial 
+commitments within the 60-day period following the posting of study results . The results 
+of the refinement study were to be submitted to the ERCOT Regional Planning Group by 
+June 1, 2027, with a final plan delivered in fall 2027.   
+2.2. Implementation of the Batch Zero Process 
+Following Commission approval of PGRR  145, ERCOT supported stakeholders in 
+preparing for the July 10, 2026 and July 24, 2026 deadlines. ERCOT held weekly Batch 
+ 
+17 August 10 Filing at 3–5; August 20 Update at 11. 
+18 ERCOT Planning Guide § 9.3.1(2)(b).
+
+--- page 11 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  8 
+ 
+Readiness meetings during June and July 2026 to ready stakeholders for the transition 
+from the legacy LLIS process  to the Batch Zero Process .19 ERCOT also posted on its 
+Large Load Integration web page the required attestation forms for each eligibility path ; 
+an Affiliate Form , to be completed and submitted if applicable ; and responses to 
+numerous frequently asked questions.20  
+On July 23, 2026, ERCOT issued a Market Notice establishing a process under which 
+any ILLE that could demonstrate that it substantially met an eligibility criterion but could 
+not satisfy a specific element of it could request that ERCOT seek a good cause exception 
+on the ILLE’s behalf from the Commission. ERCOT received 41 such requests. Twenty -
+one of those requests sought relief from the qualifying-interconnection-study requirement, 
+which the Market Notice expressly excluded from the good cause exception process. 
+Other requests sought additional time to post financial security for system upgrades or to 
+submit the PCLR Form W or submit dynamic data.21 
+2.3. Governor Abbott’s August 3, 2026 Letter 
+As noted above, on August 3, 2026, Governor Abbott sent a letter to Commission 
+Chairman Thomas Gleeson and ERCOT President and Chief Executive Officer 
+Pablo Vegas directing the Commission and ERCOT to: 
+conduct a comprehensive verification and audit of all data centers 
+advancing through ERCOT’s interconnection process before any additional 
+data centers are approved to move forward. Any project that fails to comply 
+with the requirements set forth by the PU C and ERCOT, and by state law, 
+must be denied connection to the Texas grid.22   
+The Batch Zero Verification contemplated in the letter was a more expansive version of 
+the audit sampling process ERCOT had planned to conduct in accordance with Planning 
+Guide Section 9.1(8). That section authorizes ERCOT to “ request supporting materials 
+for any attestation provided by the ILLE” and to “perform site-readiness verifications” for 
+any Batch Zero project. ERCOT’s original plan was to perform spot reviews on a risk-
+based sampling approach  of Batch Zero Large Loads  in each eligibility path 
+contemporaneously while the Batch Zero Interconnection Study was underway.23   
+That same day, ERCOT issued Market Notice M-A080326-01, declaring a pause to the 
+Batch Zero Process, delay ing final classification of all Batch Zero Large Loads, and 
+pausing approvals to energize data centers and virtual currency mining facilities of 75 MW 
+or greater.24  
+On August 10, 2026, ERCOT filed with the Commission in Project No. 59142 three good 
+cause exception  requests under 16 TAC §  25.3(b) to: (1) excuse ERCOT from the 
+August 7, 2026 classification deadline in Planning Guide Section 9.3.1(2)(a); (2) include 
+in the August 1 and November  1, 2026 QSAs the Batch Zero Large Loads that 
+ 
+19 ERCOT Board of Directors, Item 14: Batch Zero Update (Sept. 14–15, 2026) (September Board Update) at 2. 
+20 https://www.ercot.com/services/rq/large-load-integration  
+21 August 10 Filing at 9–10; August 20 Update at 8. 
+22 Governor’s Letter. 
+23 August 10 Filing at 9–10.  
+24 September Board Update at 3.
+
+--- page 12 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  9 
+ 
+Interconnecting TSPs and DSPs submitted as base load but that ERCOT had not yet 
+classified (e.g., there were six Large Loads expected to be included in the August 1 QSA 
+and 17 potentially eligible for the November 1 QSA); and (3) allow ERCOT to continue 
+reviewing timely received dynamic model data submissions after August 7 while allowing 
+ILLEs notified of any deficiencies after that date  the same 24 -day cure period  
+contemplated in Planning Guide  Section 9.2.2(3)(a) . Related to its QSA good cause 
+exception request , ERCOT affirmed that QSA inclusion would not by itself authorize 
+energization and that ERCOT would not approve any authorization to energize data 
+center Large Loads until the Batch Zero Verification was complete and it had verified that 
+those loads had met the Batch Zero verification requirements.25 
+In the same filing, ERCOT described the verification and audit processes it would perform. 
+ERCOT, with support from outside counsel, would issue Verification RFIs designed to 
+confirm whether each Large Load is eligible for inclusion in Batch Zero as base or studied 
+load per the ILLE’s requested pathway or as conditionally reclassified by ERCOT. ERCOT 
+would then evaluate the RFI responses and make an eligibility determination  for each 
+Large Load.  ERCOT further affirmed that if it determined an ILLE had submitted an 
+attestation that is false in any material respect, or that an ILLE failed to respond to the 
+RFI, it would disqualify the associated Large Load from the Batch Zero Process. ERCOT 
+is also committed to maintaining information acquired through the Batch Zero Verification 
+and to reporting the results of said verification  in a manner that protects customer 
+information consistent with Protocol Section 1.3.1.1(1)(r) and Planning Guide Section 
+9.1(3).26 
+The Commission granted all three good cause exception requests at its August 20, 2026 
+Open Meeting. 27 At that meeting, ERCOT presented the following plan: send RFIs to 
+gather information about  each Large Load included in Batch Zero  that had not yet 
+energized; conduct site verification of certain base loads with upcoming requested 
+energization dates  (i.e., Large Loads pursuing eligibility paths under Planning Guide 
+Section 9.2.1.1(1)(c) -(d)); give each ILLE a reasonable opportunity to explain any 
+inconsistency identified in its RFI responses ; disqualify Large Loads that do not pass 
+verification; and file a report on the verification and audit process by December 10, 2026, 
+for consideration at the Commission’s December 17, 2026 Open Meeting.28 
+2.4. September 3, 2026 Conditional Classification 
+On September 3, 2026, ERCOT provided  all Interconnecting TSP s with  a conditional 
+classification (i.e., base, studied, or disqualified load) for each of the Large Loads 
+submitted for inclusion  in Batch Zero . 29  The loads assigned to each conditional 
+classification category are aggregated below: 
+ 
+25 August 10 Filing at 4–7, 10–11. 
+26 August 10 Filing at 7–8. 
+27 ERCOT Market Notice M-A080326-02, PUC Approval of Good Cause Exceptions Relating to Batch Zero Process (Aug. 21, 2026); 
+September Board Update at 3. 
+28 August 20 Update at 9–10. 
+29 September Board Update at 4–5.
+
+--- page 13 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  10 
+ 
+TABLE 2. CONDITIONAL CLASSIFICATIONS  
+Conditional Classification (Sept. 3, 2026) Number of 
+Projects 
+Capacity (GW) 
+Conditionally included as base load 204 66.4 
+Conditionally included as studied load 158 127.9 
+Total conditionally included in Batch Zero 362 194.3 
+Excluded from Batch Zero 373 302.2 
+ 
+Source: ERCOT Board of Directors, Item 14: Batch Zero Update (Sept. 14–15, 2026). 
+Within the base load category, the eligibility paths among the not-yet-energized Large 
+Loads subject to the Batch Zero Verification were divided as follows:  
+• 59 Advancing Large Loads under Section 9.2.1.1(1)(e) (totaling 28,761 MW);  
+• 13 Committed Large Loads under Section 9.2.1.1(1)(f) (totaling 4,173 MW); and  
+• one PURA § 39.169 net metering load under Section 9.2.1.1(1)(g) ( totaling 
+1,200 MW).30 
+The conditional classification also identified 35 Large Loads that were reclassified from 
+their requested  base-load path to a studied -load path, 9 Large Loads conditionally 
+included subject to a future good cause exception related to  satisfaction of  eligibility 
+criteria, and  14 Large Loads conditionally included subject to curing deficiencies in 
+dynamic model data . Ultimately, ERCOT’s decision regarding the  inclusion in or 
+disqualification from the Batch Zero Process  will be based on the results of the Batch 
+Zero Verification. 
+3.  Batch Zero Verification and Audit Process 
+Meeting the Governor’s directive by December 10, 2026, required ERCOT to stand  up a 
+new process to collect and review a large volume of information for more than 200 Large 
+Load requests in four months. This section describes the tools and processes ERCOT 
+used to request and store information from ILLEs, Interconnecting TSPs, and 
+Interconnecting DSPs, as well as the experts and groups involved in the review. 
+3.1. Data Collection and Tracking 
+To conduct the Batch Zero Verification, ERCOT needed a new, secure digital platform to 
+issue Verification RFIs, collect responses and supporting documents, and create and 
+maintain an auditable record . ERCOT evaluated candidate platforms against written 
+requirements that the platform be web-based, maintain the confidentiality of submissions, 
+and allow each respondent (ILLE, Interconnecting TSP, and, if applicable, Interconnecting 
+DSP) to submit its own response and documents. After an August 17–24, 2026 selection 
+process, ERCOT decided to build a new web-based module within its existing Resource 
+Integration and Ongoing Operations interconnection platform (RIOO). ERCOT then built 
+ 
+30 September 11 Update.
+
+--- page 14 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  11 
+ 
+an RFI module within RIOO, using Artificial Intelligence (AI) assisted software 
+development to compress the build time to approximately three weeks.  
+At the same time, ERCOT drafted five separate questionnaire templates within the RIOO 
+RFI tool that used conditional logic so that questions presented to a respondent depend 
+on the respondent’s earlier answers.31 A novel application code built by ERCOT staff was 
+released to production on September 4, 2026, and the first Verification RFIs were issued 
+through the RIOO platform to the Interconnecting TSPs for the Batch Zero Large Loads 
+beginning September 9, 2026.32 
+Once the Interconnecting TSP received the RFI it would invite the corresponding ILLE 
+and, if applicable, an Interconnecting DSP to access the RFI in RIOO, and each party 
+would then complete and attest to its own set of questions. The Interconnecting TSP 
+would ultimately submit the final combined response to ERCOT. Based on feedback at 
+ERCOT’s September 11, 2026 workshop regarding the RFI, ERCOT added functionality 
+to the platform on September 21 and restricted each respondent’s visibility into other 
+respondents’ submissions and provided Question Reference Guides for each eligibility 
+pathway on ERCOT’s Large Load Integration webpage.33 Access to each RFI was limited 
+to the invited contacts and the assigned reviewers. 
+The Verification RFI required ILLEs, Interconnecting TSPs, and , if applicable,  
+Interconnecting DSPs to produce documentary evidence supporting each criterion on 
+which the Large Load’s eligibility path classification depended. RIOO recorded who had 
+access to each Verification RFI and who uploaded and submitted each response and 
+document, and it protected submitted information from unauthorized access.  
+In addition to reviewing the Verification RFI responses, ERCOT’s verification reviewers 
+relied on the eligibility packages and attestations that the Interconnecting TSPs and, if 
+applicable, Interconnecting DSPs submitted to ERCOT by  the deadline set forth in 
+Section 9, on behalf of the ILLEs and ERCOT’s conditional classification list.  
+3.2. Verification Methodology 
+In the first Verification RFI, ERCOT issued questions to each Batch Zero Large Load 
+using the RFI template corresponding to the Large Load’s  conditional classification. 
+Reviewers evaluated each section of each response against the applicable Planning 
+Guide requirement, documented the evidence relied upon, and recorded determinations, 
+whether complete , “Deficient,” or “Needs Further Review,” using a consistent system 
+across reviewing groups.  
+A "Deficient” or “Needs Further Review” conclusion after reviewing responses to the first-
+round Verification RFI did not by itself disqualify a Large Load from Batch Zero. Consistent 
+with Planning Guide Section 9.1(8) , 34  ERCOT notified the ILLE of inconsistencies, 
+ 
+31 ERCOT used the same Verification RFI template for the Large Loads seeking inclusion under Planning Guide Section 9.2.1.1(1)(c) 
+and (d); thus, only five templates were created even though RFIs were sent to Large Loads pursuing six different Batch Zero inclusion 
+pathways. 
+32 RFI Tool Update at 4–5. 
+33 ERCOT Market Notice M-C092126-01 (Sept. 21, 2026); Project No. 59142, ERCOT Update – Batch Zero Eligibility Verification and 
+State and Community Impact RFI Process (Sept. 21, 2026).  The Question Reference Guides are posted on the Large Load Integration 
+page at https://www.ercot.com/services/rq/large-load-integration.  
+34 November 5 Update at 2.  Most first-round ” deficient” conclusions resulted in requests for additional information rather than a 
+determination that the evidence provided did not support the first-round RFI response.
+
+--- page 15 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  12 
+ 
+through their applicable Interconnecting TSP or DSP,  identified in their response(s) that 
+were flagged as “Deficient” or “Needs Further Review” through a tailored follow-up second 
+RFI, and , for 36 Large Loads , a third -round RFI . ERCOT  reviewed all supplemental 
+responses provided in responses to the applicable second- and third-round RFIs before 
+concluding whether the ILLE met the eligibility requirements. This approach focused the 
+verification on whether a Large Load could demonstrate eligibility with documentary 
+evidence, rather than on whether its initial response was complete, while bounding the 
+process with firm deadlines. A “Deficient” or “Needs Further Review” conclusion required 
+review and ultimate determination by ERCOT Legal.  
+ERCOT also used analytic tools and checks to promote consistency. A daily Verification 
+RFI Reviews Report flagged differences between the individualized worksheets for each 
+Large load and RIOO and access anomalies. Additionally, a daily team meeting surfaced 
+questions and emerging trends so the same approach was applied across review teams.  
+A Large Load was disqualified from Batch Zero if: (1) after the opportunity to explain 
+inconsistencies through subsequent RFIs, the evidence still did not demonstrate that the 
+ILLE satisfied an applicable eligibility criterion; (2) the ILLE, Interconnecting TSP, or 
+Interconnecting DSP failed to provide a timely, complete response; or (3) ERCOT found 
+that an attestation was false in any material respect.35 ERCOT will notify the ILLE, and its 
+Interconnecting TSP, and if applicable, Interconnecting DSP, in writing if it disqualifies a 
+Batch Zero Large Load. 
+3.3. Roles and Responsibilities 
+The Batch Zero Verification was an enterprise-wide effort led by ERCOT Legal with the 
+assistance of a dedicated Project Manager and outside law firms. The groups involved 
+and their roles are summarized in Table 3 below. 
+To manage the volume of RFI responses received, ERCOT engaged two outside law 
+firms to assist with the initial review and used numerous internal subject matter resources, 
+including engineers and financial analyst and corporate credit rating experts, to ass ist 
+with reviewing responses to technical questions. Where information was missing or 
+inadequate, ERCOT issued a follow -up RFI and reviewed the supplemental response 
+before concluding whether the ILLE satisfied the applicable eligibility requirements. 
+TABLE 3. ROLES IN ERCOT’ S VERIFICATION PROCESS  
+Group Role 
+ERCOT Legal Drafted the verification questions and templates; performed second -level 
+review of all outside counsels’ “ Deficient” or “Needs Further Review”  
+conclusions; evaluated site control evidence, end-use customer contracts, 
+contractor agreements, discretionary site approvals,  financial security , 
+notices to proceed  and CIAC documentation against Planning Guide 
+Section 9; responsible for reaching final determinations. 
+ 
+35 August 10 Filing at 7; ERCOT Market Notice M-A090926-01.
+
+--- page 16 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  13 
+ 
+Group Role 
+Outside counsel (two 
+firms) 
+First-level legal review of assigned RFIs and follow -ups, including the 
+legal sufficiency of deeds, leases, agreements, and affiliate and 
+contractual non-affiliate relationships. One firm was assigned to each RFI 
+after conflict checks. 
+Finance Reviewed letters of credit (including bank credit ratings) and parental and 
+corporate guaranties in response to the financial security section of each 
+RFI and in response to all applicable CIAC sections included for the Large 
+Loads pursuing eligibility paths under Planning Guide Section 
+9.2.1.1(1)(c)-(f). 
+Engineering Reviewed long-lead-time equipment, notices to proceed, and studies for 
+system upgrades. 
+Weatherization 
+inspectors 
+Reviewed site plans and equipment evidence and supported site 
+verification. 
+Project Management Population tracking, RFI issuance  tracking, RFI response tracking, 
+schedule monitoring, and daily and weekly status reporting. 
+Grid and Market 
+Solutions, IT, and 
+Cybersecurity 
+Built and operated the RIOO RFI module ; managed access, change 
+controls, the secure export of responses to reviewers, and security testing. 
+Internal Audit Provided independent advisory review of the Batch Zero Verification  
+process; participated in second -level review by testing a risk -based 
+sample; developed tools for tracking review consistency and monitoring 
+issues (see Section 5 of this report). 
+3.4. Timeline 
+Table 4 summarizes the key milestones of the Batch Zero Verification: 
+TABLE 4. VERIFICATION TIMELINE  
+Date (2026) Milestone 
+August 3 Governor’s letter; ERCOT pauses Batch Zero Interconnection S tudy, final 
+classification, and data center energization approvals 
+August 10 ERCOT files three good cause exceptions requests 
+August 17–24 RFI tool selection; RIOO-GINR selected 
+August 20 Commission grants good cause exception  requests; ERCOT presents 
+verification plan 
+September 3 Conditional classifications provided to Interconnecting TSPs , and if appliable,  
+Interconnecting DSPs 
+September 4 RIOO RFI module released to production 
+September 9 First-round Verification RFIs begin; RFIs issued to 231 Interconnecting 
+TSPs/DSPs by September 11 
+September 11 RIOO RFI workshop for respondents; update to the Commission 
+September 21 Visibility restrictions added; Question Reference Guides posted 
+September 23 – October 28 First-round Verification RFI response due dates; all first -round responses 
+submitted 
+October 13 C/D site-readiness Verification RFI template published
+
+--- page 17 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  14 
+ 
+Date (2026) Milestone 
+October 29 Second-round Verification RFIs begin; responses due November 9–14 
+November 5 Verification update to the Commission 
+December 1–2 Third-round Verification RFIs issued to 36 entities; two-Business-Day response 
+deadline 
+December 4 Third-round responses received 
+December 10 Batch Zero Verification and Audit Report filed 
+December 17 Commission Open Meeting  
+First round. ERCOT began issuing first-round Verification RFIs on September 9, 2026, 
+and continued issuing RFIs through the end of September for other Large Loads, 
+including those conditionally included under  Planning Guide Sections 9.2.1.1(1)(c) and 
+(d), those subject to the Section 9.3.1(2) dispute process, and those for which ERCOT 
+granted an Alternative Dispute Resolution request. First -round responses were due 
+between September 23 and October 28, 2026, and every Batch Zero Large Load 
+submitted its first-round response through the RIOO RFI platform.36 
+Second round. Beginning October 29, 2026, ERCOT issued developer -specific follow-
+up RFIs to approximately 80% of the Batch Zero Large Loads that received first -round 
+RFIs, with responses due November 9–14, 2026.37 
+Third round. On December 1 and 2, 2026, ERCOT sent third -round RFIs to 36 entities 
+with a two-Business-Day response deadline and received all responses as of December 
+4. The third round addressed issues that remained after the second round , such as  
+confirming: necessary long-lead-time equipment was ordered  and would be delivered 
+before Initial Energization; site control; financial security; and the relationship between an 
+ILLE and an Eligibility Affiliate or a contractual  non-affiliated third-party. The third round 
+was the last round of Verification RFIs. 
+ 
+4. Batch Zero Verification and Audit Results 
+4.1. Summary of Results 
+As of December 10, 2026, ERCOT’s Batch Zero Verification  concluded that 234 Large 
+Loads conditionally classified in the Batch Zero Process are qualified for inclusion and 18 
+are disqualified . T able 1 , which sets forth those results , is reproduced below for 
+convenience: 
+ 
+36 RFI Tool Update at 7. 
+37 November 5 Update at 2.
+
+--- page 18 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  15 
+ 
+TABLE 1. SUMMARY OF VERIFICATION RESULTS AS OF DECEMBER 10, 2026 (reproduced ) 
+Pathway Qualified Qualified 
+MW 
+Disqualified Disqualified 
+MW  
+Base load – 9.2.1.1(1)(a) 51 9,022 0 0 
+Base load – 9.2.1.1(1)(b) 59 15,496 0 0 
+Base load – 9.2.1.1(1)(c) 17 6,604 0 0 
+Base load – 9.2.1.1(1)(d) 9 3,056 0 0 
+Base load – 9.2.1.1(1)(e) 57 31,215 12 7,589 
+Base load – 9.2.1.1(1)(f) 14 6,183 0 0 
+Base load – 9.2.1.1(1)(g) 1 1,200 0 0 
+Studied load – 9.2.1.2(1) 136 107,296 6 3,648 
+Total 344 180,072 18 11,237 
+  
+Across eligibility paths, ERCOT observed four recurring issues: (1) inability to establish 
+an ILLE’s relationship with an Eligibility Affiliate or non-affiliated third-party relied upon to 
+satisfy an eligibility criterion; (2) inability to demonstrate site control over parcels sufficient 
+for the planned Load Facilities; (3)  inability to establish necessary long-lead-time 
+equipment had been ordered and would be delivered before Initial E nergization; and 
+(4) inability to confirm the amount of financial security posted.38 
+The following discussions regarding the results for each eligibility path are limited to 
+factors relevant to ERCOT’s ultimate determinations and do not disclose Protected 
+Information. 
+4.2. (c) and (d) Loads 
+ERCOT issued 26 Verification RFIs concerning site-readiness to Large Loads 
+conditionally classified as base load under Sections 9.2.1.1(1)(c) and (d). Because these 
+Large Loads qualified based on their inclusion in a prior QSA or IVRT assessment or in 
+the 2024 Permian Basin Reliability Plan, which ERCOT has confirmed, the RFI review 
+simply gathered information about site control, development activity, and financial 
+commitment relative to the requested energization date. Table 5 identifies the information 
+and documentation requested. 
+ 
+38 November 5 Update at 2.
+
+--- page 19 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  16 
+ 
+TABLE 5. INFORMATION REQUESTED IN THE (c) AND (d) VERIFICATION RFIS 
+Prior to conditionally classifying (c) and (d) Large Loads, ERCOT confirmed, based on 
+existing information, whether each Large Load pursuing this eligibility path met the 
+qualification requirements for inclusion in a QSA, was included in an IVRT assessment, 
+or was included in the Permian Basin Reliability Plan. 
+Results: 26 Large Loads qualified; 26 Large Loads qualified. 
+4.3. (e) Loads 
+ERCOT issued 69 Verification RFIs to Advancing Large Loads conditionally classified as 
+base load under Section 9.2.1.1(1)(e). In the first-round review, the long-lead equipment 
+section was the most frequently identified deficiency. The long-lead equipment section 
+required purchase orders or similar documents showing that each item of equipment 
+necessary for Initial Energization with a lead time of 18 months or more was ordered for 
+the specific Load Facility and will be delivered in time for installation by the requested 
+Initial Energization date. ERCOT also had additional questions about the end-use 
+customer and notice -to-proceed. Table 6 identifies the specific information requested  
+from Large Loads pursuing Batch Zero under Section 9.2.1.1(1)(e): 
+RFI Topic Information/Documentation Requested from the ILLE 
+Site control and 
+development 
+• Type of property interest 
+• Acreage controlled versus acreage required 
+• Development activities completed and underway (site preparation, 
+grading, foundations, utilities, substation) 
+• Aerial imagery of the site 
+• Planned activities through the requested Initial Energization date 
+• Current site plan 
+Financial commitment • CIAC paid 
+• Financial security posted 
+Ownership • Business organization 
+• Affiliate or non-affiliate reliance 
+• Foreign-ownership questions 
+Attestation Attestation as to the accuracy of responses
+
+--- page 20 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  17 
+ 
+TABLE 6. INFORMATION REQUESTED IN THE (e) VERIFICATION RFIS 
+RFI Topic  Requested from the ILLE  Requested from the 
+TSP/DSP  
+Site control and 
+evidence  
+• Type of property interest, including 
+any amendments and side letters of 
+the instrument conveying it  
+• Acreage sufficiency  
+• Scaled site plan  
+— 
+Financial 
+commitment  
+Form and amount of financial security 
+required, and payment confirmation  
+ 
+• Form and amount of financial 
+security required, and payment 
+confirmation  
+• Methodology used to set financial 
+security  
+• CIAC required, and payment 
+confirmation  
+Long -lead equipment  • List of equipment with lead times of 
+18 months or more  
+• One-line diagram  
+• Substation site plan and elevation 
+drawings  
+• Purchase orders  
+• Delivery schedules  
+— 
+End-use customer  End-use customer status, or binding 
+end-use customer contracts and 
+related amendments  
+— 
+Notice to proceed  — • Documentation of the ILLE’s issued 
+notice to proceed  
+• Relevant construction and 
+interconnection agreements  
+Ownership  • Business organization chart  
+• Affiliate or non -affiliate reliance  
+• Foreign -ownership questions  
+— 
+Attestation  Attestation as to the accuracy of 
+responses  
+Attestation as to the accuracy of 
+responses  
+ 
+Results: 69 Large Loads reviewed; 57 Large Loads  qualified; 12 Large Loads 
+disqualified. 
+4.4. (f) Loads 
+ERCOT issued 14 Verification RFIs to Committed Large Loads. In the first-round review, 
+ERCOT had the most follow -up questions about the general and substation contractor 
+agreement and discretionary approval  sections. These sections required executed 
+contracts covering the full scope of work for the  planned Load Facilities and the ILLE’s 
+substation facilities, evidence of electrical contractor licensing, and documentation of 
+each required discretionary approval or a supporting statement that no such approval was 
+required. Table 7 identifies the specific information requested from Large Loads seeking 
+inclusion in Batch Zero under Section 9.2.1.1(1)(f):
+
+--- page 21 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  18 
+ 
+TABLE 7. INFORMATION REQUESTED IN THE (f) VERIFICATION RFIS 
+RFI Topic  Requested from the ILLE  Requested from the 
+TSP/DSP  
+Site control and 
+evidence  
+• Type of property interest, including 
+any amendments and side letters of 
+the instrument conveying it  
+• Acreage sufficiency  
+• Scaled site plan  
+— 
+Financial 
+commitment  
+Form and amount of financial security 
+required, and payment confirmation  
+ 
+• Form and amount of financial 
+security required, and payment 
+confirmation  
+• Methodology used to set financial 
+security  
+• CIAC required, and payment 
+confirmation  
+• Relevant construction and 
+interconnection agreements  
+Discretionary site 
+approvals  
+Each discretionary site approval 
+(zoning, special or conditional use 
+permits), with the approving order, 
+permit, or resolution, or a statement 
+that none is required  
+— 
+Contractors  • Executed general contractor 
+contracts  
+• Executed substation contractor 
+contracts  
+• Texas Department of Licensing and 
+Regulation electrical contractor 
+licenses  
+— 
+Ownership  • Business organization chart  
+• Affiliate or non -affiliate reliance  
+• Foreign -ownership questions  
+— 
+Attestation  Attestation as to the accuracy of 
+responses  
+Attestation as to the accuracy of 
+responses  
+ 
+Results: 14 Large Loads reviewed; 14 Large Loads qualified. 
+4.5. (g) Load 
+ERCOT issued one Verification RFI to the sole Large Load conditionally classified under 
+Section 9.2.1.1(1)(g). The review focused on confirming the form and amount of financial 
+security posted with the Interconnecting TSP and the methodology the TSP used to set 
+it. Based on the results of the review, ERCOT was able to verify this load met all eligibility 
+criteria for inclusion  in the Batch Zero Process.  Table 8 lists the specific information 
+requested from the sole Large Load pursuing Batch Zero under Section 9.2.1.1(1)(g):
+
+--- page 22 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  19 
+ 
+TABLE 8. INFORMATION REQUESTED IN THE (g) VERIFICATION RFIS 
+RFI Topic  Requested from the ILLE  Requested from the TSP  
+Financial 
+commitment  
+Form and amount of financial 
+security required, and payment 
+confirmation  
+ 
+• Form and amount of financial 
+security required, and payment 
+confirmation  
+• Methodology used to set 
+financial security  
+• Relevant construction and 
+interconnection agreements  
+Ownership  • Business organization chart  
+• Affiliate or non -affiliate reliance  
+• Foreign -ownership questions  
+— 
+Attestation  Attestation as to the accuracy of 
+responses  
+Attestation as to the accuracy of 
+responses  
+Result: 1 Large Load reviewed; 1 Large Load qualified.  
+4.6. Studied Loads 
+ERCOT issued 146 Verification RFIs to Large Loads conditionally classified as studied 
+load. The review primarily focused on site control (including options to purchase or lease 
+and the sufficiency of the acreage covered) and financial security. Table 9 lists the specific 
+information requested from Large Loads pursuing Batch Zero under Section 9.2.1.2(1):  
+TABLE 9. INFORMATION REQUESTED IN THE STUDIED LOAD VERIFICATION RFIS 
+RFI Topic  Requested from the ILLE  Requested from the 
+TSP/DSP  
+Site control and 
+evidence  
+• Type of property interest, 
+including any amendments and 
+side letters of the instrument 
+conveying it  
+• Acreage sufficiency  
+• Scaled site plan  
+— 
+Financial 
+commitment  
+Form and amount of f inancial 
+security required and confirmation 
+of posting  
+• Form and amount of financial 
+security required, and 
+confirmation  of posting  
+• Relevant interconnection 
+agreements  
+Ownership  • Business organization chart  
+• Affiliate or non -affiliate reliance  
+• Foreign -ownership questions  
+— 
+Attestation  Attestation as to the accuracy of 
+responses  
+Attestation as to the accuracy of 
+responses
+
+--- page 23 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  20 
+ 
+Results:  146 Large Loads reviewed, 140 Large Loads qualified ; 6 Large Loads  
+disqualified; 4 Large Loads excluded.39 
+5. Internal Audit Review of the Verification and 
+Audit Process 
+ERCOT’s Internal Audit function (Internal Audit) participated in the Batch Zero Verification 
+in an advisory capacity  beginning in August 2026 through the issuance of this report. 
+Internal Audit’s conclusions and recommendations do not represent a formal audit opinion 
+or rating given the advisory nature of their involvement. This section summarizes Internal 
+Audit’s procedures and conclusions. 
+5.1. Objectives and Scope 
+Internal Audit’s objectives were to:  
+i. Advise on the effectiveness of the verification and audit process, including program 
+management, RFI tool selection, use of artificial intelligence (AI), appropriateness 
+of reviewers, and the completeness and accuracy of the review;  
+ii. Advise on processes in place to ensure completeness and accuracy of the Batch 
+Zero Large Load population reviewed; and  
+iii. For a risk -based sample,  validate that conclusions in RIOO and the verification 
+worksheets align and are supported by the evidence submitted.  
+The exercise covered all Batch Zero Large Loads subject to verification, from the RFI tool 
+selection in mid-August 2026 through issuance of this report. It excluded an end -to-end 
+review of the RIOO role and permission matrix, as this was covered by prior RIOO audits, 
+and did not review legal opinions on eligibility. Internal Audit’s procedures included 
+inquiry, inspection of the evidence, observation, and re-performance, including data 
+analytics. 
+5.2. Procedures Performed and Results 
+Program management: 
+Determined that the program was sponsored by the Senior Vice President, Regulatory 
+Policy, General Counsel, Chief Compliance Officer, and Corporate Secretary  and led by 
+business owners in Large Load Integration with a dedicated Project Manager. The core 
+team, stood up in mid-August 2026, represented a cross-functional team including Legal, 
+Large Load Integration, the RIOO application owner and developers, IT, Finance, 
+Engineering, Internal Audit, and outside counsel, and held over 120 meetings between 
+August and December 2026, including daily check-ins and weekly executive updates. 
+Request for Information (RFI) tool selection.  
+A slate of candidate tools were evaluated for use as the primary RFI tool for the 
+verification effort. Each candidate tool was evaluated against documented requirement 
+categories, including (but not limited to):  
+ 
+39 These Large Loads have requested to cancel or withdraw their project from the Batch Zero Process.
+
+--- page 24 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  21 
+ 
+- Security and access controls 
+- Segregation of data  
+- User interface and ease of use  
+- Familiarity of respondents with the tool  
+- Throughput and ability to manage large data sets  
+- Functionality and configurability  
+- Data retention and version control  
+- Effective change management structure 
+The RIOO tool addressed the requirements and was confirmed as the go -forward RFI 
+tool in August 2026.  
+RFI tool access and change management controls.  
+Transmission Service Providers (TSP) users were provisioned access to the RIOO tool 
+through their company’s User Security Administrator with a digital certificate, and DSP, 
+ILLE, and outside counsel users self-registered with two-factor authentication.  
+Evaluated the design and implementation of key security controls for the RIOO RFI tool 
+including passwords, multi-factor authentication, user administration, IP geo-blocking and 
+white-listing. Determined that RIOO has data transfer and segregation rules co nfigured 
+restricting RFI data from being viewed by other Large Load entities.  Further observed 
+that security evaluations (i.e. perimeter scan analyses, penetration tests etc.) are 
+periodically performed for the RIOO tool validating the implementation of key access and 
+security controls.  
+RIOO is also subject to the enterprise change management process requiring 
+configuration and code changes to undergo rigorous testing, vetting, and approval steps 
+prior to go-live the production environment. Changes to the RFI tool configuration in RIOO 
+were subject to these steps.  
+Use of Artificial Intelligence (AI)  
+Determined that the review team leveraged select AI tools in the evaluation of the RFI 
+responses.  For each AI tool, evaluated whether they were subject to key security, access, 
+change, governance and use controls.  
+ERCOT’s uses were governed by ERCOT’s AI governance policies. AI use by outside 
+external parties (i.e. outside counsel reviewers) was governed by required 3 rd party 
+attestations as required by their supplier contract.  In each use identified, determined that 
+the “human -in-the-loop” action was present, and a human individual reviewed the AI 
+output before it informed a conclusion, and second -level review of every  identified 
+deficiency was performed.  
+Appropriateness of reviewers.  
+Evaluated the competence and authority of each reviewer engaged in the verification 
+exercise to determine whether they were appropriate to review and conclude on the 
+assigned section. For each reviewer, determined whether:
+
+--- page 25 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  22 
+ 
+i. Reviewer training offered by the core team was completed (or the reviewer 
+was part of the core team that developed and delivered the training),  
+ii. Reviewer was qualified to review the assigned section (i.e. finance responses 
+were reviewed by individuals with a credit, finance, and/or accounting 
+background, engineering team personnel reviewed long-lead equipment, 
+notices to proceed, and site evidence; and outside counsel reviewed the legal 
+sufficiency of agreements, deeds, leases, and attestations etc.), 
+iii. Conflicts of interest were proactively addressed to ensure outside counsel 
+reviewers did not review RFI responses where they had disclosed conflicts.   
+Accuracy and completeness of review.  
+A key review control is the accuracy of the review performed, and ensuring a complete 
+population list served as the basis for the verification exercise. Internal Audit inspected 
+the review team’s processes to validate the accuracy of conclusions including second 
+level review requirements. In addition, Internal Audit reviewed processes to ensure a ll 
+entities were subject to the verification exercise and submitted complete responses.  
+Internal Audit selected a risk-based sample of Large Load entities under verification and 
+re-performed the review steps to compare to the verification team’s conclusions. 
+Determined from observation and inspection that the verification team also implemented 
+a risk assessment step to identify conclusion themes and trends across reviewers and 
+Large Loads for further verification. Finally for the risk -based sample, compared the 
+conclusions in the verification worksheet to the RIOO tool to confirm conclusions w ere 
+appropriately reflected in the RFI system.  
+Positive Practices Identified 
+▪ Criteria-based evaluation of candidate intake platforms, with audit -trail, naming, 
+and completeness requirements written into the requirements register before the 
+build. 
+▪ Structured project management, including daily check -ins, weekly executive 
+updates, and project -manager rulings with a traceable history of superseded 
+requirements. 
+▪ “War rooms” and a company-wide, cross functional effort involving legal, internal 
+audit, project management, finance, engineering, inspection, software 
+development, security, and facilities personnel. 
+Daily Verification RFI Reviews Report that independently flag and individualized 
+worksheet-to-RIOO differences and access anomalies. 
+▪ Quality assurance  sign-off, business approvals, and production verification 
+documented for every production release. 
+▪ Review by ERCOT Legal, with restricted access, of RFIs on which both outside 
+firms had a conflict, maintaining confidentiality and independence. 
+▪ Second-level review by ERCOT Legal of outside counsel conclusions, with the 
+reason for each change recorded. 
+▪ Second- and third-round RFIs tracked in a central status tracker with due dates 
+and responsible ERCOT teams.
+
+--- page 26 ---
+Batch Zero Eligibility Verification and Audit Report  Public 
+ 
+ 
+© 2026 ERCOT. All rights reserved.  23 
+ 
+5.3. Internal Audit Conclusion 
+Internal Audit  observed the presence of processes in place to support an effective 
+verification and audit process. These processes include project management structures 
+to gather and reflect key stakeholder input and decisions, robust selection framework for 
+the RFI tool , well designed and implemented access, security, and change controls for 
+the RFI tool, deployment of appropriate and competent reviewers, complete and accurate 
+review conclusion documentation, and post review risk -assessment mechanisms to 
+identify review outliers. 
+6. Conclusion 
+In response to the Governor’s August 3, 2026 directive, ERCOT and the Commission 
+adjusted the Batch Zero Process to ensure verification of each Large Load’s eligibility for 
+inclusion in Batch Zero under the eligibility path selected by the ILLE or as reclassified by 
+ERCOT. In roughly four months, ERCOT designed and built a secure RFI platform, 
+drafted path-specific verification questions, issued and reviewed three rounds of RFIs, 
+and review ed documentary evidence behind each material eligibility claim. ERCOT’s 
+internal legal, engineering, finance, inspection, and audit resources, as well as its outside 
+counsel, reviewed this evidence under a structured, multi-level process, and developers 
+were given a reasonable, bounded opportunity to explain inconsistencies before ERCOT 
+reached a determination, consistent with Planning Guide 9.1(8). 
+ERCOT disqualified Large Loads from Batch Zero if : (1) the evidence provided did not 
+demonstrate that the ILLE satisfied an applicable eligibility criterion after the opportunity 
+to explain inconsistencies through subsequent RFIs; (2) the ILLE  or Interconnecting 
+TSP/DSP failed to provide a timely, complete response  to an RFI ; or (3) the evidence 
+demonstrated an attestation was false in any material respect . Large Loads disqualified 
+from Batch Zero may seek interconnection through a future batch study. ERCOT will 
+notify each Interconnecting TSP , and, if applicable Interconnecting DSP, of the final 
+classification of the Large Loads it submitted for inclusion in Batch Zero.   
+ERCOT appreciates the cooperation of Commission Staff, Interconnecting TSPs , 
+Interconnecting DSPs, and ILLEs throughout this process and will be available to answer 
+the Commission’s questions at the December 17, 2026 Open Meeting.
