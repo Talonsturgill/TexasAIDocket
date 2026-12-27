@@ -214,6 +214,7 @@ SPEECH_CARVE = ((1000.0, 1.5, -3.0), (2800.0, 1.5, -6.0))
 VELOCITY_DUCK_DB = -24.0
 VELOCITY_BETWEEN_DB = -18.0
 VELOCITY_A3_LU = (22.0, 26.0)
+OUTRO_LIFT_MAX_DB = 12.0     # the most a song's quiet ending is raised after the last line
 
 # Layout, in frame pixels. Instagram and Facebook draw their own chrome over the top ~200 px, the
 # bottom ~450 px and down the right edge, so every word sits between y 230 and 700 and x 70 and
@@ -1257,6 +1258,41 @@ def carve(music: np.ndarray, rate: int, tmp: Path) -> np.ndarray:
     return out[:len(music)]
 
 
+def last_word_end(voice: np.ndarray, rate: int) -> int:
+    """The sample where the narrator's last word ends (20 ms windows over -42 dB, as voice_activity)."""
+    win = int(rate * 0.02)
+    k = len(voice) // win
+    rms = np.sqrt(np.mean(voice[:k * win].reshape(k, win) ** 2, axis=1) + 1e-12)
+    on = np.flatnonzero(20 * np.log10(rms) > -42)
+    return min(len(voice), (int(on[-1]) + 1) * win) if len(on) else len(voice)
+
+
+def open_outro(duck: np.ndarray, end: int, rate: int) -> np.ndarray:
+    """The duck curve with a prompt release after the last word. voice_activity bridges breaths and returns
+    slowly, which is right between lines and left a one second ending mostly ducked under nobody."""
+    out = duck.copy()
+    ramp = 1.0 - np.clip(np.arange(len(duck) - end) / (0.25 * rate), 0.0, 1.0)
+    out[end:] = np.minimum(out[end:], ramp)
+    return out
+
+
+def quiet_outro_lift(music: np.ndarray, end: int, m_lufs: float, rate: int, tmp: Path) -> tuple[np.ndarray, float]:
+    """(gain curve, lift in dB) for the music after the last word, when the song's own ending is quieter
+    than the song. The music is set by the whole song's loudness, so an ending recorded 8 dB down played
+    8 dB under its target and all but vanished (December 27th, 2026). The lift brings the ending up to the
+    song's own loudness and no further, so it lands at between_db under the voice and never over it. It holds
+    one value to the last sample, so the song's own decay is untouched, and stops at OUTRO_LIFT_MAX_DB."""
+    flat = np.ones(len(music))
+    if len(music) - end < rate:
+        return flat, 0.0
+    tail = lufs_of(music[end:], rate, tmp)
+    if not math.isfinite(tail) or tail < -70 or m_lufs < -70:
+        return flat, 0.0
+    lift = min(OUTRO_LIFT_MAX_DB, max(0.0, m_lufs - tail))
+    ramp = np.clip((np.arange(len(music)) - end) / (0.25 * rate), 0.0, 1.0)
+    return 10 ** (lift * ramp / 20), round(lift, 1)
+
+
 def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
               pinterest_out: Path | None = None, duck_db: float = DUCK_UNDER_VOICE_DB,
               between_db: float = MUSIC_BETWEEN_DB, adaptive: bool = False,
@@ -1282,15 +1318,25 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
     if adaptive:
         k = int(A3_PREROLL_S * rate)
         duck = np.concatenate([duck[k:], np.full(k, duck[-1] if len(duck) else 0.0)])
+        spoken_end = last_word_end(voice, rate)
+        duck = open_outro(duck, spoken_end, rate)
     carved = carve(music, rate, tmp)
     music = music * (1 - duck[:, None]) + carved * duck[:, None]
     rel_db = between_db + (duck_db - between_db) * duck
     gain = 10 ** ((v_lufs - m_lufs + rel_db) / 20)
     a3 = {}
-    if adaptive:
-        gain, a3 = hold_a3(voice, music, gain, voice_activity(voice, rate), rate, tmp, target=VELOCITY_A3_LU)
+    if adaptive:    # a work order's deeper duck moves the held window with it, or hold_a3 undoes the order
+        gain, a3 = hold_a3(voice, music, gain, open_outro(voice_activity(voice, rate), spoken_end, rate), rate, tmp,
+                           target=tuple(x + VELOCITY_DUCK_DB - duck_db for x in VELOCITY_A3_LU))
     # Never louder than between_db under the voice's own level, whatever hold_a3 did.
     gain = np.minimum(gain, 10 ** ((v_lufs - m_lufs + between_db) / 20))
+    if adaptive:
+        # The finished voice is the mono read on both channels, which measures about 3 LU over v_lufs, so an
+        # ending set from v_lufs sat 21 under the voice, not between_db. It is set from the voice as it plays.
+        heard = lufs_of(np.repeat(voice[:, None], 2, axis=1), rate, tmp)
+        lift, lift_db = quiet_outro_lift(music, spoken_end, m_lufs + heard - v_lufs, rate, tmp)
+        gain = gain * lift
+        a3["outro_lift_db"] = lift_db
     fx = np.zeros(n)
     if sfx_track is not None and len(sfx_track):
         m = min(n, len(sfx_track))
@@ -1637,14 +1683,43 @@ def norm_word(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
+ALIGN_PIECE_S = 6.0      # the most speech given to the aligner at once, unless one run is longer
+
+
+def align_pieces(voice: np.ndarray, rate: int) -> list[tuple[float, float]]:
+    """The read as back to back stretches of speech, cut only inside pauses and with no silence after them."""
+    out: list[list[float]] = []
+    for a, b in speech_runs(voice, rate):
+        if out and b - out[-1][0] <= ALIGN_PIECE_S:
+            out[-1][1] = b
+        else:
+            out.append([a, b])
+    total = len(voice) / rate
+    return [(max(0.0, a - 0.05), min(total, b + 0.05)) for a, b in out] or [(0.0, total)]
+
+
 def hear_words(voice: np.ndarray, rate: int, tmp: Path) -> tuple[list | None, str]:
     """Word timestamps for the placed voice track from whisper.cpp (the aligner video_gate.py and the
-    room's words.json use), as [(text, start, end)] in Reel seconds. (None, why) without it."""
+    room's words.json use), as [(text, start, end)] in Reel seconds. (None, why) without it.
+    It listens in pieces (December 27th, 2026): over a whole read its times drift, and it spread one last
+    line across the silence after it, so "redefine" was captioned a second after it was said."""
     import video_gate
     exe, model = video_gate.whisper()
     if not exe or not model or not Path(model).is_file():
         return None, "no whisper.cpp aligner on this machine"
+    heard: list = []
+    for lo, hi in align_pieces(voice, rate):
+        got, why = hear_piece(voice[int(lo * rate):int(hi * rate)], rate, tmp, exe, model)
+        if got is None:
+            return None, why
+        heard += [(w, min(hi, lo + a), min(hi, lo + b)) for w, a, b in got]
+    return heard, ""
+
+
+def hear_piece(voice: np.ndarray, rate: int, tmp: Path, exe, model) -> tuple[list | None, str]:
+    """One stretch of speech through whisper.cpp, timed from its own start."""
     wav, base = tmp / "align.wav", tmp / "align"
+    base.with_suffix(".json").unlink(missing_ok=True)
     write_wav(tmp / "align48.wav", voice, rate)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp / "align48.wav"), "-ac", "1", "-ar", "16000", str(wav)])
     proc = subprocess.run([exe, "-m", model, "-f", str(wav), "-ml", "1", "-sow", "-oj", "-of", str(base),
@@ -2834,6 +2909,26 @@ def selftest() -> int:
         (at / "one.wav").write_bytes(b"one"), (at / "same.wav").write_bytes(b"one"), (at / "two.wav").write_bytes(b"two")
         kept = [video_gate.heard_file(at / f"{n}.wav", "ggml-small.en.bin") for n in ("one", "same", "two")]
         check("a kept transcript answers only for the exact same sound", kept[0] == kept[1] != kept[2])
+        tone = 0.1 * np.sin(2 * np.pi * 440 * np.arange(48000 * 6) / 48000)
+        song = np.stack([tone, tone], axis=1)
+        song[48000 * 4:] *= 10 ** (-8 / 20)
+        lift, lift_db = quiet_outro_lift(song, 48000 * 4, lufs_of(song, 48000, at), 48000, at)
+        level = 20 * np.log10(np.sqrt(np.mean(np.square(song[-48000:] * lift[-48000:, None])) / np.mean(np.square(song))))
+        check(f"a song's quiet ending is raised to the song's own level after the last line ({lift_db} dB)",
+              6.0 < lift_db < 8.5 and abs(level) < 0.2 and np.all(lift[: 48000 * 4] == 1.0) and lift[-1] == lift[-48000])
+        rate = reel_voice.RATE
+        read = np.zeros(rate * 12)
+        hum = 0.3 * np.sin(2 * np.pi * 200 * np.arange(rate * 12) / rate)
+        for t0, t1 in ((0.5, 3.0), (3.4, 5.5), (6.0, 8.5), (8.9, 9.6)):
+            read[int(t0 * rate):int(t1 * rate)] = hum[int(t0 * rate):int(t1 * rate)]
+        parts = align_pieces(read, rate)
+        check("the aligner hears the read in short pieces cut in pauses, with no silence after the last word",
+              len(parts) == 2 and parts[-1][1] < 9.75 and all(3.0 > a - b >= 0 for (_, b), (a, _) in zip(parts, parts[1:]))
+              and all(b - a <= ALIGN_PIECE_S + 0.1 for a, b in parts))
+        shut = open_outro(np.ones(48000 * 3), 48000, 48000)
+        check("the duck opens promptly after the last word", shut[47999] == 1.0 and shut[48000 + 12100] == 0.0)
+        check("an ending as loud as the song is left alone",
+              quiet_outro_lift(song[: 48000 * 4], 48000 * 2, lufs_of(song[: 48000 * 4], 48000, at), 48000, at)[1] < 0.2)
         check(f"the bed still starts on the music's first sound ({music_onset(bed, 48000):.2f} s, cut "
               f"{bf['lead_s']} s)", music_onset(bed, 48000) <= 6 / FPS and abs(bf["lead_s"] - fx["lead_s"]) < 0.02)
         short = groove_fixture(at / "short.wav", body=8.0)
