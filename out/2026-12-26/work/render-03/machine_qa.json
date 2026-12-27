@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "busy art under text (bg edge density 0.04) beneath '500 jobs presented. 100 required.' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.04) beneath 'SpaceX must create the 100 by December 3' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.7185,
+        0.9349,
+        0.9522
+      ],
+      "band_ratio": 1.0916
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
+}

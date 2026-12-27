@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-26",
+ "aggregates": [
+  {
+   "phrase": "500 jobs",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 500,
+   "claim_ids": [
+    "c66"
+   ],
+   "quoted_from": "c66",
+   "quote": "500 permanent jobs"
+  },
+  {
+   "phrase": "26 payments",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 26,
+   "claim_ids": [
+    "c14"
+   ],
+   "quoted_from": "c14",
+   "quote": "twenty-six scheduled payments to the City totaling $556,397,054"
+  },
+  {
+   "phrase": "6 months",
+   "slide": "slide-07.html",
+   "kind": "duration",
+   "value": 6,
+   "claim_ids": [
+    "c20"
+   ],
+   "quoted_from": "c20",
+   "quote": "six (6) month"
+  },
+  {
+   "phrase": "10 years",
+   "slide": "slide-05.html",
+   "kind": "duration",
+   "value": 10,
+   "claim_ids": [
+    "c4"
+   ],
+   "quoted_from": "c4",
+   "quote": "ten (10) consecutive years"
+  },
+  {
+   "phrase": "15 years",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 15,
+   "unit": "years",
+   "from_date": "2036-12-31",
+   "to_date": "2051-12-31",
+   "claim_ids": [
+    "c4",
+    "c15"
+   ],
+   "computed_by": "out/2026-12-26/compute.py grant_only_years, the last grant year 2051 in c15 minus the last abated year 2036 in c4"
+  },
+  {
+   "phrase": "500 permanent jobs",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 500,
+   "claim_ids": [
+    "c66"
+   ],
+   "quoted_from": "c66",
+   "quote": "500 permanent jobs"
+  },
+  {
+   "phrase": "5,500 construction jobs",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 5500,
+   "claim_ids": [
+    "c67"
+   ],
+   "quoted_from": "c67",
+   "quote": "5,500 construction jobs"
+  },
+  {
+   "phrase": "100 full-time equivalent jobs",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 100,
+   "claim_ids": [
+    "c17"
+   ],
+   "quoted_from": "c17",
+   "quote": "minimum of 100 Full-Time Equivalent Jobs"
+  },
+  {
+   "phrase": "six months",
+   "slide": "caption.txt",
+   "kind": "duration",
+   "value": 6,
+   "claim_ids": [
+    "c20"
+   ],
+   "quoted_from": "c20",
+   "quote": "six (6) month"
+  },
+  {
+   "phrase": "26 scheduled payments",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 26,
+   "claim_ids": [
+    "c14"
+   ],
+   "quoted_from": "c14",
+   "quote": "twenty-six scheduled payments to the City totaling $556,397,054"
+  }
+ ]
+}

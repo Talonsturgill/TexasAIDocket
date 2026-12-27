@@ -69,9 +69,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c1
-- c16
+claims: [c1, c16, c30]
 type:
   hook: "SpaceX presented $24 billion. What is required?"
   dek: "Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower\
@@ -97,6 +95,7 @@ art:
     the frame.
 verbatim: []
 acceptance:
+- 'the headline reads "SpaceX presented $24 billion. What is required?"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the form tower,
   rusty steel and weathered plywood in golden side light, rebar verticals and ties, plywood panels with steel walers
   and snap ties, board marked warm concrete below the pour line, sand drift and contact at the foot'
@@ -134,8 +133,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c16
+claims: [c16, c30]
 type:
   hook: "The deal requires $5 billion"
   dek: "It is due by December 31st, 2030. Each cylinder stands for $1 billion of the $24 billion presented."
@@ -163,6 +161,7 @@ art:
     the frame.
 verbatim: []
 acceptance:
+- 'the headline reads "The deal requires $5 billion"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the 24 cylinders,
   cast concrete and seamed plastic moulds with rims and lids off, cast concrete with trowel marks and bug holes,
   slump splashes on the bench'
@@ -198,10 +197,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c66
-- c17
-- c18
+claims: [c66, c17, c18]
 type:
   hook: "500 jobs presented. 100 required."
   dek: "SpaceX must create the 100 by December 31st, 2030. Employees transferred from its other sites count."
@@ -227,6 +223,7 @@ art:
     the frame.
 verbatim: []
 acceptance:
+- 'the headline reads "500 jobs presented. 100 required."'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the hook board,
   painted plywood with grain and scuffs under raking window light, every hook casting, glossy yellow hard hats with
   ridges, brims and straps, bent steel hooks, painted plywood with grain, screws and scuffs'
@@ -263,8 +260,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c23
+claims: [c23]
 type:
   hook: "The deal sets no duty to build"
   dek: "\"Nothing in this Agreement shall obligate Owner to construct the Improvements\", it says. Building is a\
@@ -289,6 +285,7 @@ art:
 verbatim:
 - Nothing in this Agreement shall obligate Owner to construct the Improvements
 acceptance:
+- 'the headline reads "The deal sets no duty to build"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the paper agreement,
   matte stapled sheets under low raking sun with contact shadow, curl, fibre and greeked lines, on wind rippled
   sand between oiled plywood form walls with snap ties'
@@ -322,10 +319,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c4
-- c70
-- c15
+claims: [c4, c70, c15]
 type:
   hook: "10 years abated, 15 years paid back"
   dek: "City property tax on its buildings and equipment is 100 percent abated from 2027 through 2036. City grants\
@@ -352,6 +346,7 @@ art:
     the frame.
 verbatim: []
 acceptance:
+- 'the headline reads "10 years abated, 15 years paid back"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the tile field,
   glossy glaze over terracotta clay under a raking key, 25 hand made tiles with pillowed edges, pooled crackle glaze,
   terracotta rims and sanded grout with real height'
@@ -389,10 +384,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c14
-- c7
-- c13
+claims: [c14, c7, c13]
 type:
   hook: "26 payments, $556,397,054 in all"
   dek: "They start at $15,000,000 and end at $29,603,798 in 2051. Each piling stands as tall as its payment."
@@ -424,6 +416,7 @@ art:
     the frame.
 verbatim: []
 acceptance:
+- 'the headline reads "26 payments, $556,397,054 in all"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the row of 26 pilings,
   chamfered precast concrete with form lines, golden side light and cast shadow on the water, tide stain, barnacles
   and foam collars, painted caps, in modelled surf with foam lace and wet sand reflections'
@@ -461,9 +454,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c20
-- c22
+claims: [c20, c22]
 type:
   hook: "SpaceX can leave on 6 months' notice"
   dek: "The agreement lets it end the deal at any time and for any reason. Leaving that way brings no recapture\
@@ -488,6 +479,7 @@ art:
     the frame.
 verbatim: []
 acceptance:
+- 'the headline reads "SpaceX can leave on 6 months' notice"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the open pipe beach
   gate, galvanized steel with rust weeps at the welds, hinge pins and latch, warm backlight, posts sunk in sand
   with contact shadow, silvered cedar slat fence wired and sagging, tyre tracks pressed in sand, sea oats'
@@ -523,11 +515,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c3
-- c24
-- c25
-- c26
+claims: [c3, c24, c25, c26]
 type:
   hook: "The city tax line is in pencil"
   dek: "The commission declared a non-binding intent to eliminate the city's property tax in fiscal year 2027. School\
@@ -550,6 +538,7 @@ art:
     the frame.
 verbatim: []
 acceptance:
+- 'the headline reads "The city tax line is in pencil"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the paper tax statement,
   matte bond stock with fold creases, fibre and a worn corner, low side light, contact shadow where it rests in
   a real mailbox mouth with painted steel lip, hinge and brick column'
@@ -586,9 +575,7 @@ primary_image:
   - right
   - bottom
 accent: '#FFCC00'
-claims:
-- c8
-- c21
+claims: [c8, c21]
 type:
   hook: "$25,000,000 is due May 31st, 2027"
   dek: "Notice of termination before June 1st, 2027 releases SpaceX from it. What would you want required if this\
@@ -613,6 +600,7 @@ art:
     the frame.
 verbatim: []
 acceptance:
+- 'the headline reads "$25,000,000 is due May 31st, 2027"'
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the hanging precast
   piling, warm board formed concrete with a tide stained foot, rim lit by the low sun, slings, shackles and hook
   block, water sheeting off it, crane boom lattice cropped by the frame edge, barge deck corner with fenders'

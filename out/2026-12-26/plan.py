@@ -2,7 +2,7 @@ import json,yaml,os
 D='2026-12-26';O=f'out/{D}';CHP=f'assets/js/deck/{D}-pourline-bespoke.js'
 F=json.load(open(f'{O}/figures.json'));MEAN="an amount the approved agreements require of SpaceX"
 S=[
-dict(n=1,lay='FULL_BLEED',k='The Starbase deal',h='SpaceX presented $24 billion. What is required?',d="Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.",c='c1 c16',labels=[],fig=['presented_bn','required_bn','pour_ratio'],num={'$24 billion':'presented_bn'},
+dict(n=1,lay='FULL_BLEED',k='Starbase, Cameron County',h='SpaceX presented $24 billion. What is required?',d="Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.",c='c1 c16',labels=[],fig=['presented_bn','required_bn','pour_ratio'],num={'$24 billion':'presented_bn'},
  beat="Stop the thumb. The whole empty form is what was presented. The concrete in the bottom of it is what is required. The reader senses the answer and swipes for the number.",
  subj="a 24 m tall column of rusty rebar cage and open plywood formwork on Boca Chica sand flats, concrete poured only to figures.pour_ratio of its height, the cast top face painted pile cap yellow, the empty cage rising into a cobalt sky over a peach horizon, two palms small beside it",
  shot='WIDE',craft="the form tower, rusty steel and weathered plywood in golden side light, rebar verticals and ties, plywood panels with steel walers and snap ties, board marked warm concrete below the pour line, sand drift and contact at the foot",

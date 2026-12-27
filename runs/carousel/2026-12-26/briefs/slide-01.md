@@ -24,12 +24,12 @@ Stop the thumb. The whole empty form is what was presented. The concrete in the 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
 ## The copy (fixed)
-- kicker: `The Starbase deal`
+- kicker: `Starbase, Cameron County`
 - counter: `01 / 09`
 - headline (verbatim): `SpaceX presented $24 billion. What is required?`
 - dek (verbatim): `Starbase approved SpaceX's tax deal on December 9th. The city's own papers hold both numbers. This tower is drawn to illustrate them.`
 - labels: []
-- claim ids (the `src` furniture): `c1 c16`
+- claim ids (the `src` furniture): `c1 c16 c30`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.

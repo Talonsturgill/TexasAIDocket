@@ -1,0 +1,14 @@
+# Notes, slide 06 (2026-12-26, showstopper)
+
+Concept (concepts file, pick 1): 26 square precast pilings (chassis `precast_pile`, w 0.8 m, yellow caps) walk from the sand out through three breaker lines and bend right along the Gulf. Each top is K_M = 0.2 m per $1M above the still water datum y = 0, read from FIG. The code checks the count and sum against FIG, and checks every top against its payment with Box3 (tolerance 4 mm; the cap bevel offset 0.04*w is subtracted from h).
+
+Camera: fitted offline (work/s06/hill.py, hill2.py) so all 26 stand apart on screen and the near ones are big. STEP 6.956 m, heading 0.235 rad turning by 0.878*min(1, 0.842 t). Camera at [2.155, 8.824, 23.29] (the dune crossover, about 8 m above the sand), looking at [14.97, 0, -40.28], fov 55.98. Horizon near y 502. In-page checks: every piling inside the safe frame and above y 1200, and no two visible rects (sand or water up to the cap, half-width 0.6*w) closer than 4 px where their rows overlap.
+
+Light: the deck key az -50 el 20 through CH.rig (shadow size 95, map 4096). World: W plus clouds 0.46, sunDisc 0, horizonGlow 1.15. CH.sea calm 0.3, breakers -6/-17/-31, width 420. CH.beach wet 14.
+Extras: foam collar planes with a canvas lace texture on every piling in water, sized by the local foam. Wet sand mirrors for piles 0 and 1 (a clone with y flipped, depthTest off, a shader fade over 1.1 m, discarded above the base). A sargassum wrack line (instanced displaced icosahedra) in the near sand. Three gulls with jointed wings.
+Type: top right, right aligned, in the sky over the far end of the line. Hook 2 lines (fit 70 to 94), dek 3 lines. CH.seat a 0.58 on hook and dek, plus the furniture seats.
+Motion: gull wing flap plus glide (fn), foam collars breathing (fn, scale and opacity). All are at rest at t = 0. Probe: ok, changed_share 0.0035, not flagged weak.
+
+Renders: 1 and 2 failed my own checks (rectOf counted the buried part, and the overlap box was too wide). 3: first picture. Qa warned on the hook and dek contrast and the 80 px margin, a gull crossed the hook, and the full-length mirrors read as glass tubes. 4: type moved in, the seat raised, the collars bigger, the mirrors faded, a wrack line added. It was too big and read as faceted red rocks. 5: wrack made fine and dark, seat 0.58, qa passed clean. 6 (attempt 6, 4th good render): mirrors fixed (depthTest off, DoubleSide). Qa passes (0 fails, 1 warn, the SKY IN FRAME verdict). value_register ok (vivid 0.50, grey 0.02).
+
+Still weak: perspective cancels the climb, so the far half of the line reads as about equal heights. The second piling's spike reads, but the slow rise to 2051 is subtle without the dek. The near sand is a plain pink field. The mirror on pile 0 draws over the wrack. The sea shows faint moire lines near the horizon.

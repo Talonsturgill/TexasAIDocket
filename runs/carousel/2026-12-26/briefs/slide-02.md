@@ -29,7 +29,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - headline (verbatim): `The deal requires $5 billion`
 - dek (verbatim): `It is due by December 31st, 2030. Each cylinder stands for $1 billion of the $24 billion presented.`
 - labels: ["Required", "Presented"]
-- claim ids (the `src` furniture): `c16`
+- claim ids (the `src` furniture): `c16 c30`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.
