@@ -104,3 +104,27 @@ Eight searches, short of the ten suggested.
 | numerals       | PASS   | 31 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## After the merge, deck delivery (Phase 19b)
+
+- The deck Reel's judge scored the cut 57 of 85 in round two and it went out released at the cut cap. One hard fail is left on it, T4, picture tags below the y 1248 safe line.
+- Scheduled on Telegram, LinkedIn, Instagram, Facebook, TikTok, YouTube, X (three posts) and Pinterest.
+- **Bluesky never went out.** The post was claimed at 17:39 UTC, and the publish command was stopped by its two hour limit before anything was sent. The claim reads UNKNOWN. The rules allow no second attempt on a claim, so it was not sent again. The provider's history and schedule show no such post.
+- The cause was the upload check transcribing the same Reel about nineteen times. The check now keeps a transcript by the sound's own hash.
+
+## After the merge, velocity posts for December 27th
+
+VELOCITY_ROWS
+
+## After the merge, script changes made by this run
+
+These files belong to the `human` lane. They were changed because tonight's own Reel and posts could not ship without them, and each has a self-test.
+
+- `scripts/video_gate.py`: the upload check listens to a Reel in short pieces cut at pauses, and keeps the transcript by the sound's hash.
+- `scripts/deck_reel.py`: the music opens on an audible hit. In velocity posts it comes back promptly after the last word, a quiet song ending is lifted to 18 LU under the voice, and a song that drops out inside a long pause no longer leaves dead air.
+- `scripts/deck_reel.py`: caption times come from short stretches of speech. Timed over a whole read, the last line of one post sat almost a second late.
+
+## Nightly check (Phase 20)
+
+- No caption broke a rule. The Instagram BILLS reply is active. No copyright notice was found in the mail.
+- Queued for the 9 AM fix, all in `knowledge/carousel/MACHINE_QUEUE.md`: the film's closing question, back to back Lyria turns, two Telegram film posts with no story link, the story rule check that crashes, the check that calls a scheduled post missing, and the roundup's TikTok title.
