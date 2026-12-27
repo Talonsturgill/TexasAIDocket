@@ -1,0 +1,31 @@
+{
+ "run_date": "2026-12-26",
+ "effort": "medium",
+ "phases": {
+  "wake": "done",
+  "craft": "pending",
+  "sweep": "pending",
+  "reverify": "pending",
+  "discover": "pending",
+  "admit": "pending",
+  "claims": "pending",
+  "instrument": "pending",
+  "selection": "pending",
+  "directors": "pending",
+  "copy": "pending",
+  "chassis": "pending",
+  "art": "pending",
+  "pixel": "pending",
+  "gates12b": "pending",
+  "aggregate": "pending",
+  "assembly": "pending",
+  "panel_ready": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "retro": "pending",
+  "email": "pending"
+ },
+ "notes": [
+  "effort medium read from $CLAUDE_EFFORT at wake"
+ ]
+}
