@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-27T13:57:00Z",
+  "checked_at": "2026-12-27T18:32:56Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "99df61e27e55f164343fc265123104502bee65eaaecf5a752153b8caa6928afe",
+  "response_sha256": "ec88ca8269fb3074ce7791a283eca9de5348aeb3268735e1cc2925339fd97d7c",
   "articles": [
     {
       "title": "Texas Tech cuts women and gender studies minor, certificates",
@@ -38,13 +38,6 @@
       "first_seen_at": "2026-12-24T16:35:00Z",
       "summary": "The $29,990 two-seater reached a customer in Austin, Texas, on Wednesday, eight days before that deadline, although limits on who can buy the car and where it can go leave room to argue over whether Tesla has won. Read Entire Article",
       "feed": "https://www.techspot.com/backend.xml"
-    },
-    {
-      "title": "‘You have to be up-front’: Data centers change PR strategy in the face of public backlash",
-      "url": "https://www.tpr.org/economy-and-labor/2026-12-20/you-have-to-be-up-front-data-centers-change-pr-strategy-in-the-face-of-public-backlash",
-      "first_seen_at": "2026-12-20T17:46:48Z",
-      "summary": "Will communities accept data centers if they do a better job communicating? In Texas, it could be a trillion-dollar question.",
-      "feed": "https://www.tpr.org/index.rss"
     }
   ],
   "selected": {
@@ -55,7 +48,7 @@
     "feed": "https://feeds.texastribune.org/feeds/main/",
     "publisher": "The Texas Tribune",
     "coverage": 1,
-    "score": 0.057396,
+    "score": 0.050257,
     "priority": 4
   },
   "expires_at": "2026-12-30T11:00:00Z",
@@ -72,7 +65,7 @@
         "feed": "https://feeds.texastribune.org/feeds/main/",
         "publisher": "The Texas Tribune",
         "coverage": 1,
-        "score": 0.057396,
+        "score": 0.050257,
         "priority": 4
       },
       "stories": [
@@ -84,7 +77,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.057396,
+          "score": 0.050257,
           "priority": 4
         },
         {
@@ -95,7 +88,7 @@
           "feed": "https://siliconangle.com/feed/",
           "publisher": "SiliconANGLE",
           "coverage": 1,
-          "score": 0.164067,
+          "score": 0.143661,
           "priority": 0
         },
         {
@@ -106,8 +99,8 @@
           "feed": "https://www.techspot.com/backend.xml",
           "publisher": "TechSpot",
           "coverage": 1,
-          "score": 0.134878,
-          "priority": 1
+          "score": 0.118102,
+          "priority": 4
         },
         {
           "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
@@ -117,7 +110,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.077355,
+          "score": 0.067734,
           "priority": 4
         },
         {
@@ -128,18 +121,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.020548,
-          "priority": 4
-        },
-        {
-          "title": "‘You have to be up-front’: Data centers change PR strategy in the face of public backlash",
-          "url": "https://www.tpr.org/economy-and-labor/2026-12-20/you-have-to-be-up-front-data-centers-change-pr-strategy-in-the-face-of-public-backlash",
-          "first_seen_at": "2026-12-20T17:46:48Z",
-          "summary": "Will communities accept data centers if they do a better job communicating? In Texas, it could be a trillion-dollar question.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
-          "coverage": 1,
-          "score": 0.008726,
+          "score": 0.017992,
           "priority": 4
         }
       ]
@@ -513,9 +495,8 @@
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
-      "status": "unavailable",
-      "retry_at": "2026-12-28T13:56:57Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-28T13:56:57Z"
     },
     {
       "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
@@ -527,7 +508,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "items": 1492,
-      "sha256": "acc2a4d7c023c02af55ff128330509742a05495ded70c3a4494c74fd726ec965"
+      "sha256": "266e6673ab3fd5c12a3ec985ad3c7813ad47e5139c4d77ce59044fdfac733363"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
@@ -545,31 +526,31 @@
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
-      "status": "unavailable",
-      "retry_at": "2026-12-28T13:56:57Z",
-      "reason": "syntax error: line 1, column 0"
+      "status": "backoff",
+      "retry_at": "2026-12-28T13:56:57Z"
     },
     {
       "url": "https://www.geekwire.com/tag/artificial-intelligence/feed/",
-      "status": "unavailable",
-      "retry_at": "2026-12-28T13:56:57Z",
-      "reason": "feed disallowed by source robots policy"
+      "status": "backoff",
+      "retry_at": "2026-12-28T13:56:57Z"
     },
     {
       "url": "https://www.techspot.com/backend.xml",
       "status": "ok",
       "items": 30,
-      "sha256": "efa00c3a145fe7411283632484508d694dcf0341168c505e400a87c4e78e1966"
+      "sha256": "7c17c9873305e094970c0cb3a174b481bbd08f79ca37e9d1e09be0a6316db506"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 60,
+      "sha256": "4d43424d1cc89e61658d00e34fc75fa90e0b3aebe46af9b4242fe9a134864cb3"
     },
     {
       "url": "https://www.tpr.org/index.rss",
       "status": "ok",
       "items": 5,
-      "sha256": "e6ddb2259d933add0ecb903825ac519c4c9dabefe1738b82ecf214c87315f396"
+      "sha256": "cd3c0147208a3884cf9e1ea99318c7670837164103a14fe429dc21539f76aad8"
     },
     {
       "url": "https://www.texasobserver.org/feed/",
@@ -581,17 +562,17 @@
       "etag": "\"edf04c15f6d815409c4c60969a13b003\"",
       "last_modified": "Thu, 24 Dec 2026 11:06:31 GMT",
       "failures": 0,
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "sha256": "c08e89289d76f3fe8087e69d1e4e67d272286cc34a46b3419b6ef8545aa14ac5",
       "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "040dfa9a01dac6df346b96ab74a2c3e0cb3980da2ec7adc0780166554e570df1",
-      "etag": "\"6b31191d-9bd9\"",
-      "last_modified": "Sun, 27 Dec 2026 13:56:45 GMT"
+      "etag": "\"6b3155ce-9bd9\"",
+      "last_modified": "Sun, 27 Dec 2026 18:15:42 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
@@ -602,29 +583,29 @@
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "cb0bb1461e99fc081bea0a0b356515422af16fc1716ce6d77671dbd3bbffa1f6",
-      "etag": "\"1798379511\"",
-      "last_modified": "Sun, 27 Dec 2026 13:51:51 GMT"
+      "etag": "\"1798395734\"",
+      "last_modified": "Sun, 27 Dec 2026 18:22:14 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "acc2a4d7c023c02af55ff128330509742a05495ded70c3a4494c74fd726ec965"
+      "sha256": "266e6673ab3fd5c12a3ec985ad3c7813ad47e5139c4d77ce59044fdfac733363"
     },
     "https://blogs.nvidia.com/feed/": {
       "etag": "\"e3eec9554d43ee1c86de6ecf2eb9b926-gzip\"",
       "last_modified": "Thu, 17 Dec 2026 22:11:16 GMT",
       "failures": 0,
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "sha256": "b0f335ba7e1afbc3ceaa529bdc0cd93bc13fdcf418ee1e2c3fbfd198064a377d",
       "parser_version": 2
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "0203643216b4a6fd216cf05c4a02b06894e58e976ccbad9dce50d3ff36e4d64e"
@@ -633,7 +614,7 @@
       "etag": "\"41528348d4509dcdac58ea17d3a3c4e7\"",
       "last_modified": "Sun, 27 Dec 2026 01:10:06 GMT",
       "failures": 0,
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "sha256": "3476735b802f26938bf7a624cdb3c98b885cb28d301ebe8ecd380eeda1477352",
       "parser_version": 2
     },
@@ -656,30 +637,30 @@
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "efa00c3a145fe7411283632484508d694dcf0341168c505e400a87c4e78e1966",
-      "etag": "W/\"109a1f864c2196968786471cb1e0f253\""
+      "sha256": "7c17c9873305e094970c0cb3a174b481bbd08f79ca37e9d1e09be0a6316db506",
+      "etag": "W/\"758af776e9b59dbc34a1adc630390670\""
     },
     "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
-      "last_modified": "Sat, 26 Dec 2026 17:55:27 GMT",
-      "failures": 0,
-      "ok_at": "2026-12-27T13:56:57Z",
-      "sha256": "361f3b91fbfad3e4c7a0aef76e76ee2310aa413e34c4f75e27e0def1b9356d9c",
-      "parser_version": 2
-    },
-    "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "e6ddb2259d933add0ecb903825ac519c4c9dabefe1738b82ecf214c87315f396"
+      "sha256": "4d43424d1cc89e61658d00e34fc75fa90e0b3aebe46af9b4242fe9a134864cb3",
+      "last_modified": "Sun, 27 Dec 2026 16:11:59 GMT"
+    },
+    "https://www.tpr.org/index.rss": {
+      "ok_at": "2026-12-27T18:32:54Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "cd3c0147208a3884cf9e1ea99318c7670837164103a14fe429dc21539f76aad8"
     },
     "https://www.texasobserver.org/feed/": {
       "etag": "W/\"e6cafd62f8f217b22787564f22609f92\"",
       "last_modified": "Sat, 26 Dec 2026 13:00:00 GMT",
       "failures": 0,
-      "ok_at": "2026-12-27T13:56:57Z",
+      "ok_at": "2026-12-27T18:32:54Z",
       "sha256": "b0974799c77342a76adfa767e8ecb4098ee78d9704ae6fb784e4597a7939cbcd",
       "parser_version": 2
     }
