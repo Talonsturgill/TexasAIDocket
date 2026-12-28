@@ -29,7 +29,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `A second catch`
 - counter: `06 / 09`
 - headline (verbatim): `Built for adults, then used on a child`
-- dek (verbatim): `Another tool flags patients at risk of getting worse. Monitoring showed it had been used on a patient younger than the ages it was tested for.`
+- dek (verbatim): `A tool flags patients at risk of getting worse. Monitoring showed it had been used on a patient younger than the ages it was tested for.`
 - labels: []
 - claim ids (the `src` furniture): `c11 c12 c13 c14`
 - site line `.tx-site`: `texasaidocket.com`

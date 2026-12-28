@@ -1,0 +1,40 @@
+{
+ "source": "machine gates and the showrunner's own look, round 1",
+ "findings": [
+  {
+   "slide": 7,
+   "gate": "qa",
+   "must_fix": "qa FAIL: headline 'They rechecked it for kids. It worked.' has a canvas edge running through its glyph band at x 72 y 955, 723 px wide, 1.3 to 1 contrast. Find the hard horizontal value edge in the lawn at y about 955 and remove it or move the type."
+  },
+  {
+   "slide": 7,
+   "gate": "qa",
+   "note": "print_ban later refuses a frame that calls TXT.sky while the camera shows no sky. The report prints NO SKY IN FRAME. Either lift the camera so the horizon is in frame or light the frame without calling TXT.sky as the backdrop."
+  },
+  {
+   "slide": 5,
+   "gate": "eye",
+   "must_fix": "The dek's last line, the single word 'on.', sits almost on the c7 c10 source line. Raise the type block or widen the column so the orphan goes and there is clear air above the source line."
+  },
+  {
+   "slide": 2,
+   "gate": "eye",
+   "note": "The top of the quilt runs under the kicker and counter and both are hard to read."
+  },
+  {
+   "slide": 1,
+   "gate": "depth_floor",
+   "must_fix": "The deck needs five staged frames and has three. This frame lays its pool deck without TXT.ground, so the gate says its solids float. Lay the pool deck plane with TXT.ground (its stones and scatter off, read the signature in ARSENAL.md) in place of your own plane, or as the one real ground under it at a clearly separate height (no z-fighting), with the picture otherwise unchanged."
+  },
+  {
+   "slide": 5,
+   "gate": "depth_floor",
+   "must_fix": "Same rule. The frame aims through CH.aim but never places anything with TXT.add and lays no TXT.ground, so it does not count as staged. Place the panel (and the conduit or a small object) with TXT.add and lay the garage floor with TXT.ground, even if only a strip or a cast from it is seen."
+  },
+  {
+   "slide": 7,
+   "gate": "print_ban",
+   "must_fix": "print_ban FAILS this frame: it calls TXT.sky and the camera shows none. Lift the camera until a band of horizon and sky is in frame above the school street, keep the crossing large, and seat the type where that new picture is quiet."
+  }
+ ]
+}

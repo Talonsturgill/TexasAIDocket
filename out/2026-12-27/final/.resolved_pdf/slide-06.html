@@ -1,0 +1,393 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 6 of 9, A SECOND CATCH (c11 c12 c13 c14). LOOK V2 watch.
+     WRONG SIZE. A small child stands in a grown up's tooled cowboy boots on sunlit porch boards at dusk. The camera sits
+     0.18 m off the boards, three quarters on to the boots' outer side, so the boots tower: pointed toes, stacked leather
+     heels, welts, scalloped shafts with pull straps and cream stitch rows, and a green inlay on each shaft (the accent:
+     the tool built for adults, the AI tool monitoring caught). The child's slim shins rise out of shafts more than three
+     times their width and leave the frame at the hem of yellow shorts, so no face is ever drawn. The horizon falls behind
+     the shafts, leaving a clean violet sky on the left for the type. Built here, no kit person. FIG is empty: the art
+     draws no count; the code checks the one proportion the brief names (leg under a third of the shaft's width). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="file:///home/user/TexasAIDocket/assets/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:164px; width:520px; text-align:left">Built for adults, then used on a child</h1>
+<p class="dek" id="dek" data-follow="24" style="left:74px; width:470px">A tool flags patients at risk of getting worse. Monitoring showed it had been used on a patient younger than the ages it was tested for.</p>
+<script>window.FIG = {};</script>
+<script src="file:///home/user/TexasAIDocket/assets/js/noise.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txtype.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txcolor.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txpost.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txdeck.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txlook.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from 'file:///home/user/TexasAIDocket/assets/js/three.module.min.js';
+import { init } from 'file:///home/user/TexasAIDocket/assets/js/txthree.js';
+import { initKit } from 'file:///home/user/TexasAIDocket/assets/js/txkit.js';
+
+/* ---- THE SIZES, in metres. An adult boot (about a men's 10) and a small child's leg. ---- */
+const SO = 0.011;          /* outsole thickness */
+const HH = 0.046;          /* stacked heel height, floor to heel seat */
+const TOE = 0.215, BACK = -0.105;   /* boot local z of the toe tip and the heel back (toe faces +z) */
+const SHAFT_TOP = 0.365;   /* shaft top at the front and back dips; the sides peak SCAL higher */
+const SCAL = 0.020;
+const FOV = 38;
+const CAM = [-0.27, 0.165, 1.30];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 0) throw new Error('this frame carries no figures, FIG must be {}: ' + JSON.stringify(FIG));
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "A second catch", counter: "06 / 09", src: "c11 c12 c13 c14", fit: { min: 74, max: 90, maxLines: 4 } });
+
+  /* ---- THE WORLD: the deck's dusk, looking away from the sun, so the sky is violet over rose ---- */
+  const W2 = Object.assign({}, W, { clouds: 0.06, stars: 0, horizonGlow: 0.9, fogDensity: 0.0085 });
+  W2.rig = Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xffcf9a, i: 4.9 }), fill: Object.assign({}, W.rig.fill, { i: 1.05 }) });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.02, far: 3000, fog: 0.0085 });
+  const LOOK = CH.aim(THREE, R, TXT, CAM, [0.0, 0.0, 0.0], 770, 1185, FOV);
+  TXT.sky(R, W2);
+
+  const rng = CH.rng(20261227 + 6);
+  const fbm = (x, y, o) => TX.fbm2(x, y, o || { octaves: 4 });
+
+  /* ---- THE PORCH: cedar boards running out from the house, 89 mm wide with 5 mm gaps, butt joints, two nails at every
+   * joist, grain in the map and the bump; a plum void under the gaps ---- */
+  const woodPaint = (bump) => (g, w, h) => {
+    const im = g.createImageData(w, h), d = im.data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const gx = x + 22 * fbm(x * 0.004, y * 0.0009), ring = 0.5 + 0.5 * Math.sin(gx * 0.42 + 9 * fbm(x * 0.01, y * 0.002));
+      const fine = fbm(x * 0.3, y * 0.006, { octaves: 2 }), k = Math.pow(ring, 3);
+      let v = 0.80 + 0.12 * fbm(x * 0.002, y * 0.0015) - 0.16 * k + 0.05 * fine;
+      const i = (y * w + x) * 4;
+      if (bump) { const b = 128 + 70 * (0.5 - k) + 30 * fine; d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, b)); }
+      else { d[i] = 255 * v; d[i + 1] = 238 * v - 18 * k; d[i + 2] = 222 * v - 30 * k; }
+      d[i + 3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+  };
+  const woodMap = CH.canvasTex(THREE, 1024, 1024, woodPaint(false), [1, 1]);
+  const woodBumpT = CH.canvasTex(THREE, 1024, 1024, woodPaint(true), [1, 1]); woodBumpT.colorSpace = THREE.NoColorSpace;
+  const boardTints = [0xd5925a, 0xc98648, 0xdb9d62, 0xc07c42, 0xd08c50];
+  const boardMats = boardTints.map((c, i) => { const m = new THREE.MeshStandardMaterial({ name: 'porch-board-wood-' + i, color: c, map: woodMap, bumpMap: woodBumpT, bumpScale: 1.4, roughness: 0.74 }); return m; });
+  const porch = new THREE.Group(); porch.name = 'porch'; R.scene.add(porch);
+  const BW = 0.089, BG = 0.005, BT = 0.022, PZ0 = -2.6, PZ1 = 1.3;
+  const nails = [];
+  for (let b = 0, x = -2.2; x < 3.4; b++, x += BW + BG) {
+    let z = PZ1, first = true;
+    while (z > PZ0 + 0.01) {
+      const L = Math.min(z - PZ0, (first ? 0.6 + rng() * 2.2 : 1.6 + rng() * 1.8));
+      first = false;
+      const zc = z - L / 2, mesh = TXT.roundedBox(BW, BT, L - 0.003, 0.0035, boardMats[b % boardMats.length]);
+      mesh.geometry.translate(x, -BT / 2 + (rng() - 0.5) * 0.0012, zc); K.uvBox(mesh.geometry, 1);
+      const uv = mesh.geometry.attributes.uv, off = rng() * 7; for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) + off);
+      mesh.receiveShadow = true; mesh.castShadow = true; mesh.userData.txBevel = false; porch.add(mesh);
+      z -= L;
+    }
+    for (let jz = PZ1 - 0.1; jz > PZ0; jz -= 0.406) nails.push([x - 0.026, jz], [x + 0.026, jz + 0.004]);
+  }
+  { const ng = new THREE.CylinderGeometry(0.0034, 0.0036, 0.0016, 12), nm = new THREE.MeshStandardMaterial({ name: 'nail-head-iron', color: 0x5a4446, metalness: 0.6, roughness: 0.45 });
+    const im = new THREE.InstancedMesh(ng, nm, nails.length), M = new THREE.Matrix4();
+    nails.forEach((n, i) => { M.makeTranslation(n[0], 0.0004, n[1]); im.setMatrixAt(i, M); }); im.receiveShadow = true; im.name = 'nails'; porch.add(im); }
+  { const v = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), new THREE.MeshStandardMaterial({ name: 'porch-void-plum', color: 0x3c2458, roughness: 1 }));
+    v.rotation.x = -Math.PI / 2; v.position.set(0.5, -0.03, -0.65); v.receiveShadow = true; porch.add(v);
+    /* the rim joist along the porch edge, painted */
+    const rim = TXT.roundedBox(6, 0.2, 0.05, 0.006, new THREE.MeshStandardMaterial({ name: 'rim-trim-paint', color: 0xf3e9dc, roughness: 0.6 })); rim.position.set(0.6, -0.12, PZ0 - 0.02); rim.receiveShadow = true; porch.add(rim); }
+
+  /* ---- THE YARD beyond, half a metre down: dry straw lawn going to the treeline ---- */
+  { const lawnMap = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const im = g.createImageData(w, h), d = im.data;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = 0.78 + 0.22 * fbm(x * 0.02, y * 0.02), i = (y * w + x) * 4; d[i] = 220 * v; d[i + 1] = 196 * v; d[i + 2] = 128 * v; d[i + 3] = 255; }
+      g.putImageData(im, 0, 0); }, [120, 120]);
+    const lawn = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ name: 'lawn-straw-dirt', color: 0xc9a868, map: lawnMap, roughness: 0.95 }));
+    lawn.rotation.x = -Math.PI / 2; lawn.position.y = -0.55; lawn.receiveShadow = true; lawn.userData.txSurface = false; R.scene.add(lawn); }
+
+  /* ---- the camera's own axes, to place far things by where they land in the frame ---- */
+  R.camera.updateMatrixWorld(true);
+  const fwd = new THREE.Vector3(LOOK[0] - CAM[0], 0, LOOK[2] - CAM[2]).normalize(), right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+  const placeFar = (F, r) => [CAM[0] + fwd.x * F + right.x * r * F, -0.55, CAM[2] + fwd.z * F + right.z * r * F];
+  [[27, 0.30, 'crape_myrtle', { height: 5, spread: 5, bloom: 'pink' }, 6], [45, 0.16, 'live_oak', { height: 8, spread: 14 }, 3], [70, 0.34, 'live_oak', { height: 10, spread: 18 }, 8], [38, 0.48, 'pecan', { height: 12, spread: 12 }, 4]].forEach((q) => {
+    const t = K.make(q[2], Object.assign({ seed: q[4] }, q[3])), p = placeFar(q[0], q[1]); t.position.set(p[0], p[1], p[2]); t.rotation.y = q[4]; R.scene.add(t);
+  });
+  /* a weathered cedar privacy fence across the back of the yard, its top well under the type */
+  [-0.58, 0.0, 0.58].forEach((r, i) => { const f = K.make('privacy_fence', { length: 12.2, height: 1.83, weathered: 0.85, seed: 21 + i }), p = placeFar(21, r);
+    f.position.set(p[0], p[1], p[2]); f.rotation.y = Math.atan2(right.x, right.z) - Math.PI / 2;
+    const dusk = new THREE.Color(0.62, 0.56, 0.86); f.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); m.material.color.multiply(dusk); } }); R.scene.add(f); });   /* the far fence sinks into the dusk, so the boots own the warm */
+  /* ======================= THE BOOT, built here: lofted vamp and shaft, welt, outsole, stacked heel ======================= */
+  const yb = (z) => {   /* the bottom of the upper, boot local: toe spring forward of the ball, a shank arch, the heel seat */
+    if (z >= 0.07) { const t = (z - 0.07) / (TOE - 0.07); return SO + 0.017 * t * t; }
+    if (z <= -0.035) return HH;
+    const t = (0.07 - z) / 0.105; return SO + (HH - SO) * (t * t * (3 - 2 * t));
+  };
+  /* UVs around (0..1) and along, set per loft ring, so a painted pattern lands where it is meant */
+  const ringUV = (geo, M, vOf) => {
+    const P = geo.attributes.position, Wn = M + 1, nr = Math.floor(P.count / Wn), uv = geo.attributes.uv, cents = [];
+    for (let i = 0; i < nr; i++) { let x = 0, y = 0, z = 0; for (let j = 0; j < Wn; j++) { x += P.getX(i * Wn + j); y += P.getY(i * Wn + j); z += P.getZ(i * Wn + j); } cents.push([x / Wn, y / Wn, z / Wn]); }
+    for (let i = 0; i < nr; i++) for (let j = 0; j < Wn; j++) uv.setXY(i * Wn + j, j / M, vOf(cents[i]));
+    for (let k = nr * Wn; k < P.count; k++) uv.setXY(k, 0.25, vOf(cents[k === nr * Wn ? 0 : nr - 1]));
+    return { nr, Wn, cents };
+  };
+  const SEG = 56;
+  /* --- the leather maps: vamp cognac with toe bug stitching and flex creases, shaft oxblood with the green inlay --- */
+  const ACC = '#4FC79A';
+  const footPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 71 : 71);
+    g.fillStyle = bump ? '#808080' : '#4e2412'; g.fillRect(0, 0, w, h);
+    if (!bump) for (let i = 0; i < 60; i++) { const gr = g.createRadialGradient(r() * w, r() * h, 0, r() * w, r() * h, 40 + 120 * r()); gr.addColorStop(0, r() < 0.5 ? 'rgba(50,14,4,.10)' : 'rgba(200,110,60,.10)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+    for (let i = 0; i < 9000; i++) { g.fillStyle = bump ? (r() < 0.5 ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.18)') : (r() < 0.5 ? 'rgba(70,24,8,.08)' : 'rgba(255,190,140,.06)'); g.fillRect(r() * w, r() * h, 2, 2); }
+    if (!bump) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(60,18,4,.35)'); gr.addColorStop(0.25, 'rgba(60,18,4,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }   /* burnished toe */
+    /* flex creases across the vamp, where the ball bends */
+    for (let c = 0; c < 7; c++) { const y = h * (0.34 + c * 0.028 + 0.01 * r()); g.strokeStyle = bump ? 'rgba(0,0,0,.75)' : 'rgba(60,20,6,.35)'; g.lineWidth = bump ? 3 : 2;
+      g.beginPath(); for (let x = w * 0.08; x <= w * 0.42; x += 6) { const yy = y + 10 * Math.sin((x / w - 0.25) * 9 + c) * (1 - Math.abs(x / w - 0.25) * 4); x === w * 0.08 ? g.moveTo(x, yy) : g.lineTo(x, yy); } g.stroke(); }
+    /* the toe bug: three rows of stitching up the toe */
+    for (let k = 0; k < 3; k++) { g.strokeStyle = bump ? 'rgba(0,0,0,.8)' : 'rgba(250,228,186,.85)'; g.lineWidth = 2.5; g.setLineDash([7, 5]);
+      g.beginPath(); g.moveTo(w * 0.25, h * 0.06); g.bezierCurveTo(w * (0.25 - 0.05 - 0.025 * k), h * 0.12, w * (0.25 - 0.06 - 0.03 * k), h * 0.24, w * 0.25, h * (0.27 + 0.02 * k));
+      g.bezierCurveTo(w * (0.25 + 0.06 + 0.03 * k), h * 0.24, w * (0.25 + 0.05 + 0.025 * k), h * 0.12, w * 0.25, h * 0.06); g.stroke(); }
+    g.setLineDash([]);
+    /* porch dust on the lower edge */
+    if (!bump) for (let i = 0; i < 2200; i++) { const u = 0.62 + 0.26 * r(), al = 0.05 + 0.12 * r() * (1 - Math.abs(u - 0.75) * 7); if (al > 0) { g.fillStyle = 'rgba(232,206,170,' + al.toFixed(3) + ')'; g.fillRect(u * w, r() * h, 3, 3); } }
+  };
+  /* the inlay outline in shaft (u, y): a tulip flame on each side panel, centred at u0, from y 0.150 to 0.318 */
+  const tulip = (u0, s) => { const pts = []; for (let k = 0; k <= 40; k++) { const t = k / 40, w = s * 0.060 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 0.9) * (1 - 0.25 * t); pts.push([u0 + w, 0.150 + 0.168 * t]); }
+    for (let k = 40; k >= 0; k--) { const t = k / 40, w = s * 0.060 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 0.9) * (1 - 0.25 * t); pts.push([u0 - w, 0.150 + 0.168 * t]); } return pts; };
+  const SV0 = 0.05, SV1 = 0.41;   /* shaft texture spans y SV0 to SV1 */
+  const shaftPaint = (mode) => (g, w, h) => {
+    const r = CH.rng(83), X = (u) => u * w, Y = (y) => (SV1 - y) / (SV1 - SV0) * h;
+    g.fillStyle = mode === 'bump' ? '#808080' : mode === 'emis' ? '#000000' : '#9e6638'; g.fillRect(0, 0, w, h);
+    if (mode === 'col') { /* burnish: the leather darkens toward the front and back seams and the ankle */
+      [0.25, 0.75].forEach((u0) => [-1, 0, 1].forEach((wr) => { const gx = g.createLinearGradient(X(u0 + wr - 0.14), 0, X(u0 + wr + 0.14), 0); gx.addColorStop(0, 'rgba(60,22,6,0)'); gx.addColorStop(0.5, 'rgba(60,22,6,.42)'); gx.addColorStop(1, 'rgba(60,22,6,0)'); g.fillStyle = gx; g.fillRect(X(u0 + wr - 0.14), 0, X(0.28), h); })); }
+    if (mode !== 'emis') { /* ankle wrinkles where the shaft breaks over the instep */
+      for (let k = 0; k < 9; k++) { const y = 0.085 + k * 0.009 + 0.004 * r(); g.strokeStyle = mode === 'bump' ? 'rgba(0,0,0,.55)' : 'rgba(70,28,8,.28)'; g.lineWidth = mode === 'bump' ? 6 : 3;
+        g.beginPath(); for (let x = 0; x <= w; x += 8) { const yy = Y(y) + 7 * Math.sin(x * 0.02 + k * 1.7) + 5 * Math.sin(x * 0.051 + k); x ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); } }
+    if (mode !== 'emis') { /* tooled scrolls: grooves cut round each side panel and climbing the front */
+      g.strokeStyle = mode === 'bump' ? 'rgba(0,0,0,.85)' : 'rgba(40,6,14,.45)'; g.lineWidth = mode === 'bump' ? 5 : 3;
+      [0, 0.5, 1].forEach((u0) => { const o = tulip(u0, 1.55).map((q) => [q[0], 0.118 + (q[1] - 0.150) * 1.12]);
+        g.beginPath(); o.forEach((q, i) => i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1]))); g.stroke();
+        for (let k = 2; k < o.length - 2; k += 5) { const q = o[k], q2 = o[k + 1], ang = Math.atan2(Y(q2[1]) - Y(q[1]), X(q2[0]) - X(q[0])) + (k % 10 < 5 ? 0.9 : -0.9);
+          g.save(); g.translate(X(q[0]), Y(q[1])); g.rotate(ang); g.beginPath(); g.ellipse(9, 0, 9, 3.5, 0, 0, 7); if (mode === 'bump') { g.fillStyle = 'rgba(0,0,0,.55)'; g.fill(); } else { g.fillStyle = 'rgba(60,24,8,.35)'; g.fill(); } g.restore(); } });
+      [0.25, 0.75].forEach((u0) => { g.beginPath(); for (let y = 0.08; y < 0.33; y += 0.002) { const xx = X(u0 + 0.025 * Math.sin(y * 60)); y === 0.08 ? g.moveTo(xx, Y(y)) : g.lineTo(xx, Y(y)); } g.stroke(); });
+    }
+    if (mode !== 'emis') for (let i = 0; i < 12000; i++) { g.fillStyle = mode === 'bump' ? (r() < 0.5 ? 'rgba(0,0,0,.16)' : 'rgba(255,255,255,.16)') : (r() < 0.5 ? 'rgba(70,30,8,.10)' : 'rgba(255,210,150,.06)'); g.fillRect(r() * w, r() * h, 2, 2); }
+    if (mode === 'col') { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(70,30,10,.25)'); gr.addColorStop(0.5, 'rgba(255,220,170,.06)'); gr.addColorStop(1, 'rgba(60,24,8,.35)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+    [0, 0.5].forEach((u0) => [-1, 0, 1].forEach((wrap) => {
+      const pts = tulip(u0 + wrap, 1); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.closePath();
+      if (mode === 'bump') { g.fillStyle = '#9a9a9a'; g.fill(); g.strokeStyle = 'rgba(0,0,0,.9)'; g.lineWidth = 6; g.stroke(); }
+      else if (mode === 'emis') { g.fillStyle = ACC; g.fill(); }
+      else { g.fillStyle = ACC; g.fill(); g.strokeStyle = 'rgba(30,60,40,.55)'; g.lineWidth = 4; g.stroke();
+        const inner = tulip(u0 + wrap, 0.45).map((p) => [p[0], 0.150 + (p[1] - 0.150) * 0.72 + 0.03]); g.beginPath(); inner.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.closePath(); g.fillStyle = '#2f8f68'; g.fill(); }
+    }));
+  };
+  const noFlip = (t) => { t.flipY = false; t.needsUpdate = true; return t; };
+  const footMap = CH.canvasTex(THREE, 1024, 512, footPaint(false)), footBump = CH.canvasTex(THREE, 1024, 512, footPaint(true)); footBump.colorSpace = THREE.NoColorSpace;
+  [footMap, footBump].forEach(noFlip);
+  const shaftMap = CH.canvasTex(THREE, 1024, 1024, shaftPaint('col')), shaftBump = CH.canvasTex(THREE, 1024, 1024, shaftPaint('bump')), shaftEmis = CH.canvasTex(THREE, 1024, 1024, shaftPaint('emis'));
+  shaftBump.colorSpace = THREE.NoColorSpace;
+  [shaftMap, shaftBump, shaftEmis].forEach(noFlip);
+  const lining = (m, c) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nif (!gl_FrontFacing) diffuseColor.rgb = vec3(' + c.join(',') + ');'); }; m.customProgramCacheKey = () => 'boot-lining-' + c.join('-'); return m; };
+  const vampMat = lining(new THREE.MeshPhysicalMaterial({ name: 'boot-vamp-calf', color: 0xffffff, map: footMap, bumpMap: footBump, bumpScale: 2.4, roughness: 0.4, clearcoat: 0.35, clearcoatRoughness: 0.3, sheen: 0.3, sheenColor: new THREE.Color(0xc89070), side: THREE.DoubleSide }), [0.5, 0.3, 0.2]);
+  const shaftMat = lining(new THREE.MeshPhysicalMaterial({ name: 'boot-shaft-calf', color: 0xffffff, map: shaftMap, bumpMap: shaftBump, bumpScale: 3.2, roughness: 0.55, clearcoat: 0.18, clearcoatRoughness: 0.45,
+    emissive: 0xffffff, emissiveMap: shaftEmis, emissiveIntensity: 0.38, side: THREE.DoubleSide }), [0.62, 0.42, 0.28]);
+  const weltMat = new THREE.MeshStandardMaterial({ name: 'boot-welt-tan', color: 0xd9b48a, roughness: 0.7 });
+  const soleMat = new THREE.MeshStandardMaterial({ name: 'boot-edge-dressing', color: 0x3e2218, roughness: 0.45 }); soleMat.userData.txSurface = false;
+  const heelCols = [0x2e1a16, 0x5a301c, 0x6a3a22, 0x5a301c, 0x6a3a22, 0x5a301c, 0x6a3a22];
+  const heelMats = heelCols.map((c, i) => new THREE.MeshStandardMaterial({ name: 'heel-stack-' + i, color: c, roughness: i ? 0.58 : 0.8 }));
+  const threadMat = new THREE.MeshStandardMaterial({ name: 'stitch-thread-cream', color: 0xf6e4bc, roughness: 0.65 }); threadMat.userData.txSurface = false;
+  const strapMat = new THREE.MeshStandardMaterial({ name: 'pull-strap-leather', color: 0x4a2414, roughness: 0.55 }); strapMat.userData.txSurface = false;
+  const aoTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(0.55, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+
+  const stitchGeo = new THREE.CapsuleGeometry(0.00085, 0.0042, 2, 6);
+  const stitchesOn = (pts, parent, spacing) => {   /* pts: [[pos Vector3, normal Vector3]...] along a seam */
+    const list = []; let acc = 0;
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1][0], b = pts[i][0], L = a.distanceTo(b); acc += L; if (acc < spacing) continue; acc = 0;
+      list.push({ p: b.clone().addScaledVector(pts[i][1], 0.0011), t: b.clone().sub(a).normalize() }); }
+    const im = new THREE.InstancedMesh(stitchGeo, threadMat, list.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+    list.forEach((s, i) => { q.setFromUnitVectors(up, s.t); M.compose(s.p, q, one); im.setMatrixAt(i, M); });
+    im.castShadow = false; im.receiveShadow = true; parent.add(im); return list.length;
+  };
+
+  /* smooth side walls on an extruded outline: the normal of a wall vertex points out from the outline's centre, so the
+   * facets between outline points never read as stripes */
+  const smoothSides = (geo, cz, ax, az) => { const P = geo.attributes.position, Nn = geo.attributes.normal;
+    for (let i = 0; i < P.count; i++) { if (Math.abs(Nn.getY(i)) > 0.6) continue; const x = P.getX(i) / ax, z = (P.getZ(i) - cz) / az, l = Math.hypot(x, z) || 1; Nn.setXYZ(i, x / l, 0, z / l); } Nn.needsUpdate = true; };
+  const makeBoot = (seed) => {
+    const g = new THREE.Group(); g.name = 'cowboy-boot';
+    /* the vamp: toe to heel, superelliptic sections, the bottom flattened onto the sole line */
+    const foot = [
+      { p: [0, 0.029, TOE], rx: 0.004, ry: 0.004, ryn: 0.004 }, { p: [0, 0.033, 0.192], rx: 0.019, ry: 0.014, ryn: 0.018 },
+      { p: [0, 0.040, 0.150], rx: 0.035, ry: 0.022, ryn: 0.028 }, { p: [0, 0.047, 0.100], rx: 0.046, ry: 0.031, ryn: 0.036 },
+      { p: [0, 0.057, 0.050], rx: 0.051, ry: 0.041, ryn: 0.046 }, { p: [0, 0.070, 0.000], rx: 0.049, ry: 0.052, ryn: 0.054 },
+      { p: [0, 0.084, -0.045], rx: 0.046, ry: 0.058, ryn: 0.044 }, { p: [0, 0.088, -0.078], rx: 0.042, ry: 0.052, ryn: 0.040 },
+      { p: [0, 0.088, -0.094], rx: 0.036, ry: 0.044, ryn: 0.034 }];
+    const fg = K.loft(foot, { seg: SEG, per: 8, ref: [1, 0, 0], n: 2.15, capEnd: 'dome', domeK: 0.35 });
+    const fi = ringUV(fg, SEG, (c) => (TOE - c[2]) / (TOE - BACK));
+    { const P = fg.attributes.position; for (let i = 0; i < P.count; i++) { const z = P.getZ(i), y0 = yb(z); if (P.getY(i) < y0) P.setY(i, y0); if (z < BACK + 0.002) P.setZ(i, Math.max(z, BACK)); } fg.computeVertexNormals(); }
+    const vamp = new THREE.Mesh(fg, vampMat); vamp.name = 'boot-vamp'; vamp.castShadow = vamp.receiveShadow = true; vamp.userData.txBevel = false; g.add(vamp);
+    /* the shaft: rises over the heel, widening to the scalloped top */
+    const shaft = [
+      { p: [0, 0.066, -0.040], rx: 0.045, ry: 0.050, ryn: 0.054 }, { p: [0, 0.130, -0.052], rx: 0.051, ry: 0.055, ryn: 0.056 },
+      { p: [0, 0.200, -0.058], rx: 0.061, ry: 0.062, ryn: 0.058 }, { p: [0, 0.270, -0.060], rx: 0.072, ry: 0.068, ryn: 0.062 },
+      { p: [0, 0.330, -0.060], rx: 0.082, ry: 0.074, ryn: 0.066 }, { p: [0, SHAFT_TOP, -0.060], rx: 0.088, ry: 0.078, ryn: 0.070 }];
+    const sg = K.loft(shaft, { seg: SEG, per: 8, ref: [1, 0, 0], n: 2.05 });
+    const si = ringUV(sg, SEG, (c) => (SV1 - c[1]) / (SV1 - SV0));
+    { const P = sg.attributes.position, uv = sg.attributes.uv; for (let i = 0; i < P.count; i++) { const y = P.getY(i), u = uv.getX(i), w = Math.max(0, Math.min(1, (y - (SHAFT_TOP - 0.07)) / 0.07));
+        P.setY(i, y + SCAL * (0.5 + 0.5 * Math.cos(4 * Math.PI * u)) * w * w); } sg.computeVertexNormals(); }
+    const sh = new THREE.Mesh(sg, shaftMat); sh.name = 'boot-shaft'; sh.castShadow = sh.receiveShadow = true; sh.userData.txBevel = false; g.add(sh);
+    /* surface sampler on the shaft: (u 0..1, ring index fraction) */
+    const SP = sg.attributes.position, SN = sg.attributes.normal, Wn = SEG + 1;
+    const at = (u, rf) => { u = ((u % 1) + 1) % 1; const i0 = Math.max(0, Math.min(si.nr - 2, Math.floor(rf))), ti = Math.max(0, Math.min(1, rf - i0)), jf = u * SEG, j0 = Math.min(SEG - 1, Math.floor(jf)), tj = jf - j0;
+      const v = (A, i, j) => new THREE.Vector3(A.getX(i * Wn + j), A.getY(i * Wn + j), A.getZ(i * Wn + j));
+      const bl = (A) => v(A, i0, j0).multiplyScalar((1 - ti) * (1 - tj)).add(v(A, i0, j0 + 1).multiplyScalar((1 - ti) * tj)).add(v(A, i0 + 1, j0).multiplyScalar(ti * (1 - tj))).add(v(A, i0 + 1, j0 + 1).multiplyScalar(ti * tj));
+      return [bl(SP), bl(SN).normalize()]; };
+    const rfOfY = (y) => { const c = si.cents; for (let i = 0; i < c.length - 1; i++) if (y <= c[i + 1][1]) return i + (y - c[i][1]) / (c[i + 1][1] - c[i][1]); return c.length - 1; };
+    let nst = 0;
+    /* three rows of stitching under the scalloped top, following it */
+    for (let k = 0; k < 3; k++) { const pts = []; for (let s = 0; s <= 400; s++) { const u = s / 400, w = 1; pts.push(at(u, rfOfY(SHAFT_TOP - 0.022 - 0.016 * k + SCAL * (0.5 + 0.5 * Math.cos(4 * Math.PI * u)) * 0.35))); } nst += stitchesOn(pts, g, 0.0062); }
+    /* the inlay's outline stitches, and the side seams */
+    [0, 0.5].forEach((u0) => { const pts = tulip(u0, 1.08).map((p) => at(p[0], rfOfY(p[1] - 0.004))); pts.push(pts[0]); nst += stitchesOn(pts, g, 0.0055);
+      const seam = []; for (let s = 0; s <= 120; s++) seam.push(at(u0, rfOfY(0.08 + 0.06 * s / 120))); nst += stitchesOn(seam, g, 0.006); });
+    /* pull straps at both sides of the top: a folded loop of leather */
+    const straps = [];
+    [0, 0.5].forEach((u0) => { const top = at(u0, si.nr - 1)[0], n = at(u0, si.nr - 1)[1]; const yT = top.y;
+      const p0 = top.clone().addScaledVector(n, -0.006), p1 = top.clone().addScaledVector(n, 0.006);
+      const ctrl = [[p0.x, yT - 0.04, p0.z], [p0.x, yT + 0.006, p0.z], [top.x, yT + 0.016, top.z], [p1.x, yT + 0.004, p1.z], [p1.x, yT - 0.026, p1.z]];
+      const piv = new THREE.Group(); piv.position.set(top.x, yT, top.z); g.add(piv);
+      const sgeo = K.loft(ctrl.map((c) => ({ p: [c[0] - top.x, c[1] - yT, c[2] - top.z], rx: 0.0085, ry: 0.0017, ryn: 0.0017 })), { seg: 14, per: 6, ref: [0, 0, 1], n: 6 });
+      const sm = new THREE.Mesh(sgeo, strapMat); sm.castShadow = true; sm.receiveShadow = true; sm.userData.txBevel = false; piv.add(sm); straps.push(piv); });
+    /* the outsole and welt, from the vamp's own footprint */
+    const P = fg.attributes.position, side = [];
+    for (let i = 0; i < fi.nr; i++) { const zc = fi.cents[i][2]; let xm = 0; for (let j = 0; j < Wn; j++) { const k = i * Wn + j; if (P.getY(k) <= yb(P.getZ(k)) + 0.0025) xm = Math.max(xm, Math.abs(P.getX(k))); } if (xm < 0.003) xm = 0.003; side.push([xm + 0.0045, zc]); }
+    side.sort((a, b) => b[1] - a[1]);
+    const outline = side.map((s) => [s[0], s[1]]).concat(side.slice().reverse().map((s) => [-s[0], s[1]]));
+    const shp = new THREE.Shape(); outline.forEach((p, i) => i ? shp.lineTo(p[0], -p[1]) : shp.moveTo(p[0], -p[1])); shp.closePath();
+    const solG = new THREE.ExtrudeGeometry(shp, { depth: SO - 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0012, bevelSegments: 2, curveSegments: 4 });
+    solG.rotateX(-Math.PI / 2); { const Q = solG.attributes.position; for (let i = 0; i < Q.count; i++) Q.setY(i, Q.getY(i) + 0.001 + yb(Q.getZ(i)) - SO); solG.computeVertexNormals(); smoothSides(solG, (TOE + BACK) / 2, 0.05, 0.16); }
+    const sole = new THREE.Mesh(solG, soleMat); sole.name = 'outsole'; sole.castShadow = sole.receiveShadow = true; sole.userData.txBevel = false; g.add(sole);
+    const weltPts = outline.map((p) => [p[0] * 0.985, yb(p[1]) + 0.0016, p[1]]); weltPts.push(weltPts[0]);
+    const welt = TXT.tube(weltPts, 0.0026, weltMat, { segments: 360, radial: 8 }); welt.castShadow = true; welt.receiveShadow = true; welt.userData.txBevel = false; g.add(welt);
+    { const wp = []; weltPts.forEach((p) => wp.push([new THREE.Vector3(p[0], p[1] + 0.0022, p[2]), new THREE.Vector3(0, 1, 0)])); const dense = []; for (let i = 1; i < wp.length; i++) for (let s = 0; s < 8; s++) dense.push([wp[i - 1][0].clone().lerp(wp[i][0], s / 8), wp[i][1]]); nst += stitchesOn(dense, g, 0.005); }
+    /* the stacked heel: seven lifts, each a hair smaller toward the floor, the breast raked back */
+    const heelOut = side.filter((s) => s[1] < -0.03).map((s) => [s[0] - 0.002, s[1]]);
+    const hz0 = Math.max(...heelOut.map((s) => s[1])), hc = (hz0 + BACK) / 2, nL = heelCols.length, lh = (HH - SO) / nL;
+    for (let L = 0; L < nL; L++) {
+      const k = 0.86 + 0.14 * (L / (nL - 1)), rake = 0.012 * (1 - L / (nL - 1));
+      const pts = heelOut.map((s) => [s[0] * k, hc + (s[1] - hc) * k]).concat(heelOut.slice().reverse().map((s) => [-s[0] * k, hc + (s[1] - hc) * k]));
+      const hs = new THREE.Shape(); pts.forEach((p, i) => { const zz = Math.min(p[1], hz0 - rake); i ? hs.lineTo(p[0], -zz) : hs.moveTo(p[0], -zz); }); hs.closePath();
+      const hg = new THREE.ExtrudeGeometry(hs, { depth: lh - 0.0008, bevelEnabled: true, bevelThickness: 0.0004, bevelSize: 0.0005, bevelSegments: 1, curveSegments: 3 });
+      hg.rotateX(-Math.PI / 2); hg.translate(0, L * lh + 0.0004, 0); hg.computeVertexNormals(); smoothSides(hg, hc, 0.04, 0.036);
+      const hm = new THREE.Mesh(hg, heelMats[L]); hm.castShadow = hm.receiveShadow = true; hm.userData.txBevel = false; g.add(hm);
+    }
+    /* contact: a soft plum occlusion under the sole and heel */
+    const ao = new THREE.Mesh(new THREE.PlaneGeometry(0.15, TOE - BACK + 0.05), new THREE.MeshBasicMaterial({ name: 'contact-ao', color: 0x2a1440, alphaMap: aoTex, transparent: true, opacity: 0.7, depthWrite: false }));
+    ao.material.userData.txSurface = false; ao.rotation.x = -Math.PI / 2; ao.position.set(0, 0.0012, (TOE + BACK) / 2 - 0.01); ao.renderOrder = 1; g.add(ao);
+    g.userData = { shaftTopRx: shaft[shaft.length - 1].rx, stitches: nst, straps, shaftCx: shaft[shaft.length - 1].p[2] };
+    g.traverse((m) => { if (m.isMesh && m !== ao && m.castShadow === false && !m.isInstancedMesh) m.castShadow = true; });
+    return g;
+  };
+
+  /* ---- THE PAIR: toes to the left, three quarters on to the camera, the far boot a step ahead ---- */
+  const pair = new THREE.Group(); pair.name = 'boots'; R.scene.add(pair);
+  const bootDefs = [{ x: 0.02, z: 0.09, yaw: -Math.PI / 2 + 0.06 }, { x: -0.045, z: -0.09, yaw: -Math.PI / 2 - 0.05 }];
+  const boots = bootDefs.map((d, i) => {
+    /* the pivot sits under the heel back, so a rock lifts the toe */
+    const b = makeBoot(i + 1), piv = new THREE.Group(); piv.name = 'boot-pivot-' + i;
+    const hb = new THREE.Vector3(0, 0, BACK).applyAxisAngle(new THREE.Vector3(0, 1, 0), d.yaw);
+    piv.position.set(d.x + hb.x, 0, d.z + hb.z); b.position.set(-hb.x, 0, -hb.z); b.rotation.y = d.yaw; piv.add(b); pair.add(piv);
+    return { b, piv, d };
+  });
+
+  /* ---- THE CHILD'S LEGS: slim shins, small knees, standing in the shafts; yellow shorts to the frame top ---- */
+  const skinMat = new THREE.MeshPhysicalMaterial({ name: 'child-skin-leg', color: 0xe0a07c, roughness: 0.52, sheen: 0.4, sheenColor: new THREE.Color(0xffc0a8), vertexColors: true });
+  const shortsMap = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(5); g.fillStyle = '#1a2a72'; g.fillRect(0, 0, w, h);
+    for (let y = -w; y < h; y += 4) { g.strokeStyle = 'rgba(150,170,230,.16)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + w * 0.6); g.stroke(); }
+    for (let i = 0; i < 4000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(190,205,250,.10)' : 'rgba(10,16,60,.10)'; g.fillRect(r() * w, r() * h, 2, 2); } }, [3, 3]);
+  const shortsMat = lining(new THREE.MeshPhysicalMaterial({ name: 'denim-shorts-cloth', color: 0xffffff, map: shortsMap, roughness: 0.85, sheen: 0.5, sheenColor: new THREE.Color(0xb8c8ff), side: THREE.DoubleSide }), [0.16, 0.2, 0.42]);
+  const hemMat = new THREE.MeshPhysicalMaterial({ name: 'denim-shorts-cuff-cloth', color: 0x3c519c, roughness: 0.85, sheen: 0.5 });
+  const legs = [];
+  let legAtTop = 0;
+  pair.updateMatrixWorld(true);
+  boots.forEach((B, i) => {
+    B.b.updateMatrixWorld(true);
+    const c = new THREE.Vector3(0, 0, B.b.userData.shaftCx).applyMatrix4(B.b.matrixWorld);   /* the shaft's centre line, world */
+    const hip = [0.045, 0.66, i ? -0.068 : 0.068];
+    const lerpP = (y) => { const t = (y - 0.20) / (0.66 - 0.20); return [c.x + (hip[0] - c.x) * t - 0.006 * Math.sin(Math.PI * Math.min(1, (y - 0.20) / 0.3)), y, c.z + (hip[2] - c.z) * t]; };
+    const prof = [[0.20, 0.023, 0.022, 0.027], [0.27, 0.025, 0.023, 0.030], [0.33, 0.0255, 0.024, 0.026], [0.355, 0.026, 0.0255, 0.0245], [0.385, 0.030, 0.031, 0.026], [0.415, 0.029, 0.027, 0.027], [0.47, 0.034, 0.032, 0.034], [0.55, 0.039, 0.037, 0.040], [0.66, 0.045, 0.043, 0.046]];
+    const lg = K.loft(prof.map((q) => ({ p: lerpP(q[0]), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 40, per: 6, ref: [0, 0, 1], n: 2, capStart: 'dome' });
+    { const P = lg.attributes.position, col = new Float32Array(P.count * 3); for (let k = 0; k < P.count; k++) { const y = P.getY(k), knee = Math.exp(-Math.pow((y - 0.385) / 0.025, 2)), f = 1 - 0.06 * knee;
+        const low = Math.max(0, Math.min(1, (0.5 - y) / 0.2)); col[k * 3] = 1; col[k * 3 + 1] = f * (1 - 0.02 * knee) * (1 - 0.05 * low); col[k * 3 + 2] = f * (1 - 0.05 * knee) * (1 - 0.08 * low); } lg.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+    const leg = new THREE.Mesh(lg, skinMat); leg.name = 'child-leg-' + i; leg.castShadow = leg.receiveShadow = true; leg.userData.txBevel = false; R.scene.add(leg); legs.push(leg);
+    /* the leg's width where it enters the shaft, against the shaft's own opening */
+    const atTop = 2 * 0.026, shaftW = 2 * B.b.userData.shaftTopRx; legAtTop = Math.max(legAtTop, atTop / shaftW);
+    /* the shorts leg, with a turned up cuff */
+    const sp = (y) => lerpP(y);
+    const sgeo = K.loft([[0.515, 0.060, 0.058, 0.062], [0.56, 0.061, 0.059, 0.064], [0.64, 0.064, 0.062, 0.067], [0.78, 0.068, 0.066, 0.07]].map((q) => ({ p: sp(Math.min(0.66, q[0])).map((v, k) => k === 1 ? q[0] : v), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 40, per: 5, ref: [0, 0, 1], n: 2.2 });
+    const shorts = new THREE.Mesh(sgeo, shortsMat); shorts.castShadow = shorts.receiveShadow = true; shorts.userData.txBevel = false; R.scene.add(shorts);
+    const cgeo = K.loft([[0.508, 0.0615, 0.0595, 0.0635], [0.515, 0.0628, 0.0608, 0.0648], [0.524, 0.0618, 0.0598, 0.0638]].map((q) => ({ p: sp(q[0]), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 40, per: 4, ref: [0, 0, 1], n: 2.2 });
+    const cuff = new THREE.Mesh(cgeo, hemMat); cuff.castShadow = cuff.receiveShadow = true; cuff.userData.txBevel = false; R.scene.add(cuff);
+    const hemPts = []; for (let s = 0; s <= 200; s++) { const a = s / 200 * Math.PI * 2, p = sp(0.535); hemPts.push([new THREE.Vector3(p[0] - Math.sin(a) * 0.0612, 0.535, p[2] + Math.cos(a) * 0.0632), new THREE.Vector3(-Math.sin(a), 0, Math.cos(a))]); }
+    stitchesOn(hemPts, R.scene, 0.006);
+  });
+  { const seat = TXT.roundedBox(0.16, 0.24, 0.30, 0.06, shortsMat); seat.position.set(0.05, 0.78, 0); seat.castShadow = true; R.scene.add(seat); }
+
+  /* ---- THE CHECKS (throw) ---- */
+  if (!(legAtTop < 1 / 3)) throw new Error('the child\'s leg is ' + legAtTop.toFixed(3) + ' of the shaft opening, the brief needs under a third');
+  boots.forEach((B) => { if (B.b.userData.stitches < 300) throw new Error('a boot has only ' + B.b.userData.stitches + ' stitches'); });
+  const rect = (o) => { o.updateMatrixWorld(true); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const v = new THREE.Vector3();
+    o.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || m.material.name === 'contact-ao') return; const P = m.geometry.attributes.position;
+      for (let i = 0; i < P.count; i += 5) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); const q = CH.project(THREE, R, [v.x, v.y, v.z]); x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); } });
+    return [x0, y0, x1 - x0, y1 - y0]; };
+  pair.updateMatrixWorld(true);
+  const pr = rect(pair);
+  if (pr[3] < CH.H / 3) throw new Error('the boots stand ' + Math.round(pr[3]) + ' px tall, under a third of the frame');
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tb = [Math.min(hk.left, dk.left) - 12, hk.top - 12, Math.max(hk.right, dk.right) + 12, Math.max(hk.bottom, dk.bottom) + 12];
+  const horizonY = CH.project(THREE, R, [CAM[0] + fwd.x * 4000, CAM[1], CAM[2] + fwd.z * 4000])[1];
+  if (horizonY < tb[3] + 30) throw new Error('the horizon at y ' + Math.round(horizonY) + ' runs through the type, which ends at ' + Math.round(tb[3]));
+  const legR = legs.map(rect);
+  const inType = (o) => { let n = 0; const v = new THREE.Vector3(); o.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || m.material.name === 'contact-ao') return; const P = m.geometry.attributes.position;
+    for (let i = 0; i < P.count; i += 3) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); const q = CH.project(THREE, R, [v.x, v.y, v.z]); if (q[0] > tb[0] && q[0] < tb[2] && q[1] > tb[1] && q[1] < tb[3]) n++; } }); return n; };
+  [pair].concat(legs).forEach((o, i) => { const n = inType(o); if (n) throw new Error('subject ' + i + ' has ' + n + ' points inside the type box ' + tb.map(Math.round) + ' pair ' + pr.map(Math.round) + ' legs ' + legR.map((r) => r.map(Math.round)).join(' / ')); });
+  window.__dbg06 = { pair: pr.map(Math.round), legs: legR.map((r) => r.map(Math.round)), tb: tb.map(Math.round), horizonY: Math.round(horizonY), legAtTop: +legAtTop.toFixed(3) };
+  console.log('DBG06 ' + JSON.stringify(window.__dbg06));
+
+  /* ---- THE LIGHT: the deck's low coral key, from behind the camera's left shoulder, so the toes and the outer sides are lit
+   * and the long shadows run right and away down the boards ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 2.6, 4096), Object.assign(CH.rigOpts([0.2, 0.2, -0.3], { distance: 9, shadowFar: 24, normalBias: 0.012 }), { light: { az: -60, el: 13 } }));
+  CH.unacne(R, 0.012);
+
+  /* ---- THE FILM: the near boot rocks back on its heel as the child tests it, the far one answers, the straps swing,
+   * the inlay (the caught tool) blinks like a flag ---- */
+  const rockAxis = (B) => new THREE.Vector3(Math.cos(B.d.yaw), 0, -Math.sin(B.d.yaw));   /* across the boot */
+  boots.forEach((B, i) => {
+    const ax = rockAxis(B), amp = i ? -0.045 : -0.08, per = i ? 3.1 : 2.4;
+    TXT.act(R, B.piv, 'fn', { name: 'boot-rock-' + i, fn: (t, obj, rest) => {
+      obj.quaternion.setFromAxisAngle(ax, amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / per)));
+    } });
+    B.b.userData.straps.forEach((s, k) => TXT.act(R, s, 'fn', { name: 'pull-strap-' + i + k, fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x + 0.22 * Math.sin(2 * Math.PI * t / 1.2 + k) - 0.22 * Math.sin(k); } }));
+  });
+  TXT.act(R, boots[0].b.getObjectByName('boot-shaft'), 'blink', { name: 'inlay-blink', period: 1.6, duty: 0.6, low: 0.25 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'watch', w: CH.W, h: CH.H, height: 190, a: 0.42 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

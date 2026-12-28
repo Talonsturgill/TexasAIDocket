@@ -28,7 +28,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 ## The copy (fixed)
 - kicker: `The recheck`
 - counter: `07 / 09`
-- headline (verbatim): `They tested it on kids. It worked.`
+- headline (verbatim): `They rechecked it for kids. It worked.`
 - dek (verbatim): `Parkland stopped using the tool on children first. After it checked out for them, staff were trained again.`
 - labels: []
 - claim ids (the `src` furniture): `c15 c16 c17`

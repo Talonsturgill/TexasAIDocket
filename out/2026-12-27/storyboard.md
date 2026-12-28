@@ -69,12 +69,12 @@ primary_image:
   - bottom
 accent: none
 claims:
-- c1
 - c5
+- c26
 type:
   hook: Who is watching the hospital's AI?
-  dek: Parkland's innovation center told its board that 19 AI models are in use. One ring in the pool for each. The empty
-    chair is drawn to illustrate.
+  dek: Parkland's board heard that 19 AI models are deployed. One ring in the pool for each. The empty chair is drawn
+    to illustrate.
 job: Asks who checks a hospital's AI once it is on, and holds the answer.
 numerals:
 - value: '19'
@@ -309,7 +309,7 @@ claims:
 - c10
 type:
   hook: They switched it off and fixed it
-  dek: Parkland suspended the tool, called in the developer and made a fix. Then it turned the tool back on.
+  dek: Parkland suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.
 job: 'Shows the action: one tool off, everything else kept running.'
 numerals: []
 composition:
@@ -367,8 +367,8 @@ claims:
 - c14
 type:
   hook: Built for adults, then used on a child
-  dek: Another tool flags patients at risk of getting worse. Monitoring showed it had been used on a patient younger
-    than the ages it was tested for.
+  dek: A tool flags patients at risk of getting worse. Monitoring showed it had been used on a patient younger than the
+    ages it was tested for.
 job: Makes 'validated on adults, used on a child' instantly visible.
 numerals: []
 composition:
@@ -422,7 +422,7 @@ claims:
 - c16
 - c17
 type:
-  hook: They tested it on kids. It worked.
+  hook: They rechecked it for kids. It worked.
   dek: Parkland stopped using the tool on children first. After it checked out for them, staff were trained again.
 job: 'Shows the check done in the right order: stop, check, then go.'
 numerals: []
@@ -441,7 +441,7 @@ art:
   value_structure: LOOK V2 watch, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
-- the headline reads "They tested it on kids. It worked."
+- the headline reads "They rechecked it for kids. It worked."
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the crosswalk with the
   three figures on it, thick thermoplastic bars with worn edges on sun warmed asphalt, the guard in an orange vest with
   a paddle, two children with bright backpacks, long violet shadows'

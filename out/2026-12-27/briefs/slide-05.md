@@ -29,7 +29,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `The fix`
 - counter: `05 / 09`
 - headline (verbatim): `They switched it off and fixed it`
-- dek (verbatim): `Parkland suspended the tool, called in the developer and made a fix. Then it turned the tool back on.`
+- dek (verbatim): `Parkland suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.`
 - labels: []
 - claim ids (the `src` furniture): `c7 c10`
 - site line `.tx-site`: `texasaidocket.com`

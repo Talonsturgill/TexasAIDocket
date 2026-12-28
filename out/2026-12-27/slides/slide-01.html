@@ -1,0 +1,277 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 1 of 9, STOP THE THUMB (c5 c26). LOOK V2 watch.
+     THE EMPTY STAND. A city pool at dusk seen from a raised corner of the shallow end: FIG.models swim rings drift on lit
+     turquoise water, every one counted and checked in view, and the tall white guard stand on the near right deck, umbrella
+     up and rescue tube hung, has nobody in it. The headline sits in the quiet violet sky top left, the dek under it. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:148px; width:560px; text-align:left">Who is watching the hospital's AI?</h1>
+<p class="dek" id="dek" data-follow="22" style="left:74px; width:520px; font-size:29px">Parkland's board heard that 19 AI models are deployed. One ring in the pool for each. The empty chair is drawn to illustrate.</p>
+<script>window.FIG = {"models": 19};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE CAMERA: a raised eye at the shallow end corner, a normal lens, the horizon low enough that the sky above it holds
+ * the type. The chair is placed where the ground under screen point CHAIR_PX meets the deck, so it is near and tall. */
+const FOV = 42, EYE = [0, 3.0, 0], LOOK = [-1.6, 2.72, -20];
+const CHAIR_PX = [884, 1196];
+const WATER_Y = -0.12, POOL_W = 10, POOL_L = 18.5, COPE = 0.42;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURE ---- */
+  if (Object.keys(FIG).join(',') !== 'models') throw new Error('FIG must carry exactly models: ' + Object.keys(FIG).join(','));
+  if (!Number.isInteger(FIG.models) || FIG.models < 1) throw new Error('FIG.models must be a positive whole number: ' + FIG.models);
+  const NR = FIG.models;
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Parkland Health, Dallas", counter: "01 / 09", src: "c5 c26", fit: { min: 80, max: 98, maxLines: 3 } });
+
+  /* ---- THE WORLD: the deck's dusk, the key turned a step warmer and brighter so the white stand reads white ---- */
+  const W2 = Object.assign({}, W, { clouds: 0.22, stars: 0.04, horizonGlow: 1.25, span: 0.42,
+    rig: Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xffd2b0, i: 4.8 }), fill: Object.assign({}, W.rig.fill, { i: 1.1 }) }) });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.1, far: 3000, fog: 0.004 });
+  TXT.frame(R, { fov: FOV, from: EYE, look: LOOK });
+  TXT.sky(R, W2);
+  CH.rig(TXT, R, W2, 30, [2, 0, -12], { distance: 60 });
+
+  /* ---- WHERE THE CHAIR STANDS: the deck point under CHAIR_PX ---- */
+  R.camera.updateMatrixWorld(true);
+  const ray = new THREE.Vector3(CHAIR_PX[0] / CH.W * 2 - 1, 1 - CHAIR_PX[1] / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize();
+  const tHit = -EYE[1] / ray.y; if (!(tHit > 0)) throw new Error('the chair ray never meets the deck');
+  const CHX = EYE[0] + ray.x * tHit, CHZ = EYE[2] + ray.z * tHit;
+  /* the pool lies to the chair's left: its right coping 1.3 m from the stand, its near end just past the chair toward the eye */
+  const XR = CHX - 1.35, XL = XR - POOL_W, ZN = CHZ + 3.4, ZF = ZN - POOL_L;
+  if (XR + COPE > CHX - 0.7) throw new Error('the chair would stand in the pool');
+
+  /* ---- TEXTURES ---- */
+  const rr = CH.rng(2712);
+  /* the deck: a warm cool-deck finish in 3 m slabs, splash darkening near the coping */
+  const deckMap = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.fillStyle = '#e9c6a2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26000; i++) { const s = 0.6 + rr() * 2.2, v = rr(); g.fillStyle = v < 0.5 ? 'rgba(150,96,70,' + (0.05 + 0.08 * rr()) + ')' : 'rgba(255,240,220,' + (0.05 + 0.1 * rr()) + ')'; g.fillRect(rr() * w, rr() * h, s, s); }
+    for (let k = 0; k < 9; k++) { const x = rr() * w, y = rr() * h, r = 60 + rr() * 160, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(170,110,90,0.08)'); gr.addColorStop(1, 'rgba(170,110,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+    g.fillStyle = 'rgba(120,70,70,0.42)'; g.fillRect(0, 0, w, 4); g.fillRect(0, 0, 4, h);
+  }, [1, 1]);
+  /* the floor seen through the water: pale aqua plaster tile on a 25 cm grid, four navy lane lines with their T ends */
+  const floorMap = CH.canvasTex(THREE, 1024, 1896, (g, w, h) => {
+    const pxm = w / POOL_W; g.fillStyle = '#bff0f2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = 'rgba(70,170,190,' + (0.03 + 0.05 * rr()) + ')'; g.fillRect(rr() * w, rr() * h, 2 + rr() * 5, 2 + rr() * 5); }
+    g.strokeStyle = 'rgba(90,170,190,0.35)'; g.lineWidth = 1.4;
+    for (let x = 0; x <= w; x += pxm / 4) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    for (let y = 0; y <= h; y += pxm / 4) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    g.fillStyle = '#16338f';
+    for (let l = 1; l <= 4; l++) { const x = l * w / 5, lw = 0.26 * pxm; g.fillRect(x - lw / 2, 1.9 * pxm, lw, h - 3.8 * pxm); g.fillRect(x - 0.5 * pxm, 1.9 * pxm, pxm, lw); g.fillRect(x - 0.5 * pxm, h - 1.9 * pxm - lw, pxm, lw); }
+  });
+  /* caustics: a bright net the low sun throws through the ripples, an emissive layer that drifts */
+  const causticMap = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const pts = []; for (let i = 0; i < 70; i++) pts.push([rr() * w, rr() * h]);
+    const img = g.getImageData(0, 0, w, h), d = img.data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let a = 1e9, b = 1e9;
+      for (const p of pts) { let dx = Math.abs(x - p[0]), dy = Math.abs(y - p[1]); dx = Math.min(dx, w - dx); dy = Math.min(dy, h - dy); const q = dx * dx + dy * dy; if (q < a) { b = a; a = q; } else if (q < b) b = q; }
+      const e = Math.sqrt(b) - Math.sqrt(a), v = Math.max(0, 1 - e / 5.5); const c = Math.pow(v, 2.2) * 255;
+      const o = (y * w + x) * 4; d[o] = c * 0.85; d[o + 1] = c; d[o + 2] = c; d[o + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  }, [POOL_W / 2.6, POOL_L / 2.6]);
+  causticMap.colorSpace = THREE.NoColorSpace;
+  /* the wall: white tile with a band of cobalt mosaic at the waterline */
+  const wallMap = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#d6f4f4'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(80,160,180,0.45)'; g.lineWidth = 1.5;
+    for (let x = 0; x <= w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    for (let y = 0; y <= h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    for (let y = 0; y < 64; y += 8) for (let x = 0; x < w; x += 8) { const v = rr(); g.fillStyle = v < 0.6 ? '#1f49c4' : v < 0.85 ? '#2f6fe0' : '#163a9e'; g.fillRect(x + 0.6, y + 0.6, 6.8, 6.8); }
+  }, [POOL_L / 2, 1]);
+  /* the ripples: a height field of fine wind chop turned into a normal map */
+  const rippleMap = (() => {
+    const n = 256, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), img = g.createImageData(n, n);
+    const H = (x, y) => TX.fbm2(x / n * 6, y / n * 6, 4);
+    TX.reseed && TX.reseed(27);
+    const hf = new Float32Array(n * n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const u = x / n * 2 * Math.PI, v = y / n * 2 * Math.PI;
+      hf[y * n + x] = 0.5 * Math.sin(u * 3 + Math.sin(v * 2) * 1.4) + 0.4 * Math.sin(v * 5 + Math.cos(u * 2) * 1.2) + 0.3 * Math.sin((u + v) * 7) + 0.25 * H(x, y);
+    }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const dx = hf[y * n + (x + 1) % n] - hf[y * n + (x + n - 1) % n], dy = hf[((y + 1) % n) * n + x] - hf[((y + n - 1) % n) * n + x];
+      const l = Math.hypot(dx, dy, 0.35), o = (y * n + x) * 4;
+      img.data[o] = (0.5 - dx / l * 0.5) * 255; img.data[o + 1] = (0.5 - dy / l * 0.5) * 255; img.data[o + 2] = (0.35 / l * 0.5 + 0.5) * 255; img.data[o + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(POOL_W / 2.2, POOL_L / 2.2); return t;
+  })();
+
+  /* ---- THE DECK, four slabs round the pool hole, out to the fence ---- */
+  const deckMat = new THREE.MeshStandardMaterial({ map: deckMap, roughness: 0.86, metalness: 0, color: 0xffffff });
+  deckMat.name = 'conc-pad';
+  const ZB = -34, XA = -60, XB = 60, ZE = 12;
+  const slab = (x0, x1, z0, z1) => {
+    const t = deckMap.clone(); t.needsUpdate = true; t.repeat.set((x1 - x0) / 3, (z1 - z0) / 3);
+    const m = deckMat.clone(); m.map = t; m.name = 'conc-pad';
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), m); p.rotation.x = -Math.PI / 2; p.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); p.receiveShadow = true; R.scene.add(p); return p;
+  };
+  slab(XA, XL - COPE, ZB, ZE); slab(XR + COPE, XB, ZB, ZE); slab(XL - COPE, XR + COPE, ZN + COPE, ZE); slab(XL - COPE, XR + COPE, ZB, ZF - COPE);
+  /* a band of lawn behind the fence, a dusky blue olive so it stays clear of the accent */
+  { const m = new THREE.MeshStandardMaterial({ color: 0x5a5a3c, roughness: 0.95 }); m.name = 'lawn-turf';
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), m); p.rotation.x = -Math.PI / 2; p.position.set(0, 0.005, ZB - 200); p.receiveShadow = true; R.scene.add(p); }
+
+  /* ---- THE BASIN: walls, a sloped floor, the coping ---- */
+  const DS = 1.05, DD = 2.4;     /* shallow and deep floor depth, metres below the deck */
+  const wallMat = new THREE.MeshStandardMaterial({ map: wallMap, roughness: 0.3, metalness: 0 }); wallMat.name = 'tile-glaze';
+  const wall = (len, x, z, ry, rep) => { const t = wallMap.clone(); t.needsUpdate = true; t.repeat.set(len / 2, 1); const m = wallMat.clone(); m.map = t; m.name = 'tile-glaze';
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(len, DD + 0.2), m); p.position.set(x, -(DD + 0.2) / 2, z); p.rotation.y = ry; p.receiveShadow = true; R.scene.add(p); return p; };
+  wall(POOL_L, XL, (ZN + ZF) / 2, Math.PI / 2); wall(POOL_L, XR, (ZN + ZF) / 2, -Math.PI / 2); wall(POOL_W, (XL + XR) / 2, ZF, 0); wall(POOL_W, (XL + XR) / 2, ZN, Math.PI);
+  const floorMat = new THREE.MeshStandardMaterial({ map: floorMap, roughness: 0.55, emissiveMap: causticMap, emissive: 0x9ff6ff, emissiveIntensity: 0.55 }); floorMat.name = 'plaster-tile';
+  const slope = Math.atan2(DD - DS, POOL_L), floor = new THREE.Mesh(new THREE.PlaneGeometry(POOL_W, POOL_L / Math.cos(slope)), floorMat);
+  floor.rotation.x = -Math.PI / 2 - slope; floor.position.set((XL + XR) / 2, -(DS + DD) / 2, (ZN + ZF) / 2); floor.receiveShadow = true; R.scene.add(floor);
+  /* the coping: bullnosed cream precast, one piece per metre and a little, with its joint */
+  const copeMat = new THREE.MeshStandardMaterial({ color: 0xf7ecd8, roughness: 0.62 }); copeMat.name = 'cast-stone';
+  const copeRun = (x0, z0, x1, z1) => {
+    const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 1.2)), ux = (x1 - x0) / L, uz = (z1 - z0) / L;
+    for (let i = 0; i < n; i++) { const b = TXT.roundedBox(L / n - 0.012, 0.075, COPE, 0.03, copeMat); const c = (i + 0.5) / n * L;
+      b.position.set(x0 + ux * c, 0.022, z0 + uz * c); b.rotation.y = Math.atan2(-uz, ux); b.castShadow = true; b.receiveShadow = true; R.scene.add(b); }
+  };
+  copeRun(XL - COPE / 2, ZN + COPE, XL - COPE / 2, ZF - COPE); copeRun(XR + COPE / 2, ZN + COPE, XR + COPE / 2, ZF - COPE);
+  copeRun(XL, ZN + COPE / 2, XR, ZN + COPE / 2); copeRun(XL, ZF - COPE / 2, XR, ZF - COPE / 2);
+
+  /* ---- UNDERWATER LIGHTS: lit lenses in the long walls, a pool of light in front of each ---- */
+  const lensMat = new THREE.MeshStandardMaterial({ color: 0xe8ffff, emissive: 0xc8ffff, emissiveIntensity: 2.6, roughness: 0.2 }); lensMat.name = 'lamp-lens'; lensMat.userData.txSurface = false;
+  const lenses = [], ulights = [];
+  [XL + 0.02, XR - 0.02].forEach((x, side) => {
+    for (let k = 0; k < 4; k++) {
+      const z = ZN - 2.4 - k * 4.4, lens = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 32), lensMat);
+      lens.rotation.z = Math.PI / 2; lens.position.set(x, -0.62, z); R.scene.add(lens); lenses.push(lens);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.025, 10, 32), CH.M.steel); rim.rotation.y = Math.PI / 2; rim.position.copy(lens.position); R.scene.add(rim);
+      if (k < 3) { const pl = new THREE.PointLight(0x8ff4ff, 5.5, 6.5, 1.6); pl.position.set(x + (side ? -0.7 : 0.7), -0.85, z); R.scene.add(pl); ulights.push(pl); }
+    }
+  });
+
+  /* ---- THE WATER: a clear turquoise skin with fine chop, the sky in it ---- */
+  const waterMat = new THREE.MeshPhysicalMaterial({ color: 0x19c4d6, transparent: true, opacity: 0.5, roughness: 0.06, metalness: 0, normalMap: rippleMap, normalScale: new THREE.Vector2(0.55, 0.55), clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.4, depthWrite: false });
+  waterMat.name = 'pool-water'; waterMat.userData.txSurface = false;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(POOL_W, POOL_L), waterMat); water.rotation.x = -Math.PI / 2; water.position.set((XL + XR) / 2, WATER_Y, (ZN + ZF) / 2); water.receiveShadow = true; water.userData.txBevel = false; R.scene.add(water);
+  /* a deeper body under the skin, so the far water reads denser than the near (no extra light, a tint only) */
+  { const m = new THREE.MeshBasicMaterial({ color: 0x0b8fb8, transparent: true, opacity: 0.22, depthWrite: false }); m.userData.txSurface = false;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(POOL_W, POOL_L), m); p.rotation.x = -Math.PI / 2; p.position.set((XL + XR) / 2, WATER_Y - 0.35, (ZN + ZF) / 2); p.userData.txBevel = false; R.scene.add(p); }
+
+  /* ---- A POOL LADDER, chrome rails into the water beside the chair ---- */
+  const chrome = K.finish.chrome();
+  [-0.28, 0.28].forEach((dz) => {
+    const z = CHZ - 2.6 + dz, pts = [];
+    for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI; pts.push([XR + 0.075 + 0.225 * Math.cos(a), 0.06 + 0.62 * Math.sin(a), z]); }
+    pts.push([XR - 0.15, -1.0, z]); const tb = TXT.tube(pts, 0.022, chrome); tb.castShadow = true; R.scene.add(tb);
+  });
+  for (let s = 0; s < 3; s++) { const st = TXT.roundedBox(0.09, 0.025, 0.56, 0.01, chrome); st.position.set(XR - 0.16, -0.32 - s * 0.28, CHZ - 2.6); R.scene.add(st); }
+
+  /* ---- THE EMPTY STAND ---- */
+  const chair = K.make('lifeguard_chair', { umbrella: CH.GUARD_RED, tube: true });
+  chair.position.set(CHX, 0, CHZ); chair.rotation.y = -1.08;     /* faces the water, turned a little to the eye so the empty seat shows */
+  TXT.add(R, chair); TXT.contact(R, chair, { dirt: false });
+  let nPeople = 0; chair.traverse((m) => { if (m.userData && (m.userData.kit === 'person' || m.userData.kit === 'child')) nPeople++; });
+  if (nPeople) throw new Error('the guard stand must be empty');
+  let tube = null; chair.traverse((m) => { if (m.isMesh && m.material && m.material.name && m.material.name.indexOf('pg-tube') >= 0) tube = m; });
+
+  /* ---- THE FENCE, THE PALMS AND THE TREES beyond the far deck ---- */
+  for (let k = -4; k <= 3; k++) { const f = K.make('chain_link_fence', { length: 12, height: 1.5, seed: 30 + k }); f.position.set(k * 12 + 6, 0, ZB + 1.5); R.scene.add(f); }
+  [[CHX + 3.5, ZB - 6, 11.5, 0.05], [CHX + 9, ZB - 12, 13, -0.06], [CHX + 0.5, ZB - 20, 12.5, 0.04], [XL + 12.5, ZB - 16, 12, -0.03]].forEach((p, i) => {
+    const m = K.make('palm', { height: p[2], lean: p[3], skirt: i % 2 === 0, seed: 40 + i }); m.position.set(p[0], 0, p[1]); R.scene.add(m); });
+  [[XL - 2, ZB - 5, 'lavender'], [XL + 3.2, ZB - 4, 'pink'], [XL - 7.5, ZB - 6, 'pink'], [XL + 7.5, ZB - 5, 'lavender'], [XR + 0.5, ZB - 4.5, 'pink']].forEach((p, i) => {
+    const m = K.make('crape_myrtle', { height: 2.9 + 0.35 * (i % 3), spread: 4.6, bloom: p[2], seed: 60 + i }); m.position.set(p[0], 0, p[1]); R.scene.add(m); });
+  [[XR + 14, ZB - 22], [XR + 26, ZB - 30]].forEach((p, i) => { const m = K.make('live_oak', { height: 9, spread: 16, seed: 80 + i }); m.position.set(p[0], 0, p[1]); R.scene.add(m); });
+  for (let k = -5; k <= 4; k++) { const h = K.make('shrub', { kind: 'yaupon', form: 'hedge', length: 10, height: 1.15, depth: 1.0, seed: 90 + k }); h.position.set(k * 10 + 5, 0, ZB - 0.9); R.scene.add(h); }
+  R.scene.traverse((m) => { if (m.isMesh) { m.castShadow = m.castShadow !== false; m.receiveShadow = true; } });
+
+  /* ---- THE RINGS: FIG.models of them, seeded across the water, each one checked in view and clear of the stand ---- */
+  const proj = (p) => CH.project(THREE, R, p);
+  chair.updateMatrixWorld(true);
+  const chairBox = new THREE.Box3().setFromObject(chair);
+  const cr = CH.rectOf(THREE, R, chair, 10);   /* the stand's screen box, inflated */
+  /* deterministic: the first seed in a fixed list whose greedy fill seats every ring wins */
+  const RAD = 0.52; let rings = [], scr = [], pr = null;
+  for (let seed = 1919; seed < 1919 + 400 && rings.length < NR; seed++) {
+    rings = []; scr = []; pr = CH.rng(seed);
+    let tries = 0;
+    while (rings.length < NR && tries < 6000) {
+      tries++;
+      const u = pr(), x = XL + 0.8 + (POOL_W - 1.6) * pr(), z = ZN - 0.9 - (POOL_L - 2.2) * Math.pow(u, 0.9);
+      if (rings.some((q) => Math.hypot(q[0] - x, q[1] - z) < 1.25)) continue;
+      const s = proj([x, WATER_Y, z]);
+      if (s[0] < 60 || s[0] > 1020 || s[1] < 640) continue;
+      const eL = proj([x - RAD - 0.1, WATER_Y, z]), eR = proj([x + RAD + 0.1, WATER_Y, z]), eN = proj([x, WATER_Y, z + RAD + 0.1]);
+      if (eL[0] < 40 || eR[0] > 1040 || eN[1] > (eL[0] < 240 ? 1195 : 1228)) continue;
+      const sw = eR[0] - eL[0], sh = Math.max(14, 2 * (eN[1] - s[1]) + 0.06 * sw);
+      if (scr.some((q) => Math.abs(q[0] - s[0]) < 0.47 * (q[2] + sw) && Math.abs(q[1] - s[1]) < 0.47 * (q[3] + sh))) continue;
+      if (s[0] > cr[0] && s[0] < cr[0] + cr[2] && s[1] > cr[1] + cr[3] * 0.25) continue;   /* behind the stand's frame and ladder */
+      rings.push([x, z]); scr.push([s[0], s[1], sw, sh]);
+    }
+  }
+  if (rings.length !== NR) throw new Error('placed ' + rings.length + ' rings, FIG.models says ' + NR);
+  const ringObjs = rings.map((p, i) => {
+    const c = CH.RINGS[i % CH.RINGS.length], st = c === 0xf6f2ea ? CH.CORAL : 0xf6f2ea;
+    const g = K.make('pool_ring', { color: c, stripe: st, radius: RAD, seed: i });
+    g.position.set(p[0], WATER_Y - 0.02, p[1]);
+    /* the half under the waterline, seen through the water: the ring mirrored about its own water line */
+    const sub = K.make('pool_ring', { color: c, stripe: st, radius: RAD, seed: i }); sub.scale.y = -1; sub.userData.kit = 'pool_ring_submerged'; g.add(sub); g.rotation.y = pr() * Math.PI * 2; g.rotation.x = (pr() - 0.5) * 0.06; g.rotation.z = (pr() - 0.5) * 0.06; R.scene.add(g); return g;
+  });
+  /* THE CHECKS: the count in the scene, every colour off the accent, every ring wholly inside the frame */
+  let nScene = 0; R.scene.traverse((m) => { if (m.userData && m.userData.kit === 'pool_ring') nScene++; });
+  if (nScene !== NR) throw new Error('the scene holds ' + nScene + ' rings, FIG.models says ' + NR);
+  const acc = new THREE.Color(CH.ACCENT);
+  CH.RINGS.forEach((c) => { const k = new THREE.Color(c); if (k.g > k.r && k.g > k.b) throw new Error('a ring colour leans green, the accent is not on this frame: ' + c.toString(16)); if (Math.abs(k.r - acc.r) + Math.abs(k.g - acc.g) + Math.abs(k.b - acc.b) < 0.4) throw new Error('a ring colour is near the accent'); });
+  ringObjs.forEach((g, i) => { const p = g.position, l = proj([p.x - RAD, WATER_Y, p.z]), r = proj([p.x + RAD, WATER_Y, p.z]), n = proj([p.x, WATER_Y, p.z + RAD]); if (l[0] < 0 || r[0] > CH.W || n[1] > 1240) throw new Error('ring ' + i + ' leaves the frame: ' + [l, r, n].map((q) => q.map(Math.round))); });
+  window.__ringScreen = ringObjs.map((g) => proj([g.position.x, WATER_Y, g.position.z]).map(Math.round));
+  console.log('RINGS ' + NR + ' at ' + JSON.stringify(window.__ringScreen) + ' chair ' + JSON.stringify(cr.map(Math.round)));
+
+  /* ---- THE ACT: the rings ride the chop and turn slowly, the water and its caustics drift, the lenses breathe,
+   * the rescue tube sways on its hook. t = 0 is the still. ---- */
+  ringObjs.forEach((g, i) => {
+    const ph = i * 0.77, per = 2.6 + (i % 5) * 0.35, sp = (i % 2 ? 1 : -1) * (0.18 + 0.04 * (i % 4));
+    TXT.act(R, g, 'fn', { name: 'ring-' + i, fn: (t, o, rest) => {
+      const w = 2 * Math.PI * t / per;
+      o.position.y = rest.position.y + 0.035 * (Math.sin(w + ph) - Math.sin(ph));
+      o.position.x = rest.position.x + 0.12 * Math.sin(t * 0.21 + ph) - 0.12 * Math.sin(ph);
+      o.rotation.y = rest.rotation.y + sp * t;
+      o.rotation.x = rest.rotation.x + 0.05 * Math.sin(w + ph + 1.1) - 0.05 * Math.sin(ph + 1.1);
+    } });
+  });
+  TXT.act(R, water, 'fn', { name: 'water-chop', fn: (t) => { rippleMap.offset.set(0.035 * t, 0.06 * t); causticMap.offset.set(-0.02 * t, 0.03 * t); } });
+  ulights.forEach((l, i) => TXT.act(R, l, 'pulse', { name: 'lamp-' + i, amp: 0.1, period: 3 + i * 0.4 }));
+  if (tube) TXT.act(R, tube, 'swing', { name: 'rescue-tube', axis: 'x', amp: 0.08, period: 3.4 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'watch', w: CH.W, h: CH.H, height: 180, a: 0.45 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
