@@ -6,7 +6,7 @@
 - Web article `ledger/articles/2026-12-27.json`.
 - Record: admitted tx-2026-0445 (Parkland) and tx-2026-0446 (UT Austin autonomy awards). tx-2026-0053 (Houston ISD) corrected to decided. Five items reverified.
 - Fact boundary held on every surface: no source names the tool, the vendor or the date. None says how many patients were involved and none reports harm. The minutes give no period for the 34.9 million predictions. No source says the changed tool is one of the 19.
-@@PANEL@@
+- Panel, two rounds. Round 1 median 7.51 (7.51, 7.488, 7.48). Round 2 median 7.756 (7.68, 7.85, 7.70), spread 0.17, no hard fail in either round. It ships at the round cap, 0.244 under the 8.0 top rung. The craft floor stands down at the cap with artwork at 7.8.
 
 ## Why this story
 
@@ -15,7 +15,17 @@
 
 ## Rounds and backups
 
-@@ROUNDS@@
+- 27 slide artist spawns budgeted and used. Four slide critic spawns, one flow critic, three art director readings.
+- Panel round 1 named seven frames and two artist spawns were left. Artists rebuilt slides 3 and 8. The spawn budget refused the other five, so slides 1, 4, 6 and 9 got small edits in the main session and slide 7 kept its art. No spawn was relabelled to get past the limit.
+- Slide critic round 1: slide 1 8.0, slide 2 6.6, slide 3 6.4, slide 4 6.3, slide 5 6.6, slide 6 7.8, slide 7 6.4, slide 8 6.1, slide 9 7.2.
+- Slide critic round 2: slide 1 8.2, slide 2 7.6, slide 3 6.8, slide 4 6.6, slide 5 7.4, slide 6 8.2, slide 7 7.0, slide 8 6.8, slide 9 7.4.
+- Slide critic round 3: slide 3 7.4, slide 4 7.0, slide 5 7.8, slide 7 7.5, slide 8 7.0, slide 9 7.7.
+- Slide critic round 4: slide 1 8.3, slide 3 7.6, slide 4 7.0, slide 6 7.2, slide 8 7.8, slide 9 7.7.
+- Slide 6 fell from 8.2 to 7.2 while the same critic wrote better against the previous one. It is queued as a scoring fault.
+- Copy changed after round 1 on slides 4, 5 and 9, in the caption, the first comment and the article. Claim c27 (the public may speak at board meetings) was added from Parkland's own board page.
+- Named by the judges in round 2 and left, because the round cap repairs hard fails only. Slide 7's child reads as a kit figure on a mottled wall, slide 3's lamp heads read as saucers and slide 4's tower reads as a box. All three judges wanted a date for the next board meeting on slide 9. Parkland's page lists no date in 2027, so the slide gives none.
+- The PDF first fell back to raster while other renders ran. Assembled alone it is vector.
+- Art preflight accepted the three audition frames and is bound to the images delivered.
 
 ## The night's record work
 
@@ -44,21 +54,47 @@ Four searches, short of the ten suggested.
 
 ## Discoverability signoff
 
-@@SIGNOFF@@
+- Share card: tx-2026-0446 opened. The title wraps cleanly and is cut with an ellipsis after a whole word.
+- /questions/: read. 411 answered, 6 with an open comment window.
+- llms.txt: the open right now list holds 9 items. None closed today.
+- /sources/: 2754 of 3066 claims sit on a primary document (741 documents, 275 publishers). The share held at 90 percent, and STAT is the one journalism source this run leaned on. The top publisher is pol.tasb.org, school board policy manuals.
+- /topic/: health and education says 137 and its page lists 137. Defense and federal says 19 and its page lists 19.
+- /place/: Dallas and Travis county pages carry tonight's two items. Search console: NOT LOOKED AT. Scanner D1 counts: unknown.
 
 ## Timing
 
-@@TIMING@@
+- Minutes from wake: record 18, audition 41, art 64, review 133, panel 164, package 173.
 
 ## Did anything prompt
 
-@@PROMPT@@
+- INTERIM reading, taken in Phase 17: UNMEASURED. The audit read a log and could not parse a tool dispatch line, so this is not a clean result. The no-stall hook was armed at 05:07 UTC, judged the session unattended and refused nothing. Phase 19 takes the reading that counts.
 
 ## Machine
 
-@@MACHINE@@
+- The weekly machine pass is due and belongs to the Texas Machine Fix routine at 9 AM Central. This run raised two queued items and added nine.
+
+- The score row below reads STALE because slides 6 and 7 were rendered again after scoring, when an unused script line came out of each. The pictures are identical pixel for pixel, so the score stands.
 
 ## Gate status
 
 <!-- gate-status:begin -->
+| gate | status | detail |
+|---|---|---|
+| claims         | PASS   | 27 verified claim(s) |
+| render         | PASS   | 9 slide(s) |
+| qa             | WARN   | 0 fail(s), 3 warn(s) |
+| aggregates     | FAIL   | 1 problem(s) |
+| assembly       | PASS   | 9 slide(s), 8.29 MB, vector |
+| score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
+| labels         | PASS   | 24 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 71 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
+| dossiers       | PASS   | 27,028 chars planned |
+| caption        | PASS   | 140 words |
+| craft floor    | PASS   | 9 frame(s), median 2129, floor 383 |
+| plan vs render | WARN   | 7 of 45 acceptance item(s) checkable |
+| texan          | WARN   | places Dallas / body yes / deadline yes / next step NO |
+| absences       | PASS   | 0 of 0 scoped to a named document |
+| numerals       | PASS   | 6 numeral(s) over 9 frame(s), every one reachable |
+| completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->

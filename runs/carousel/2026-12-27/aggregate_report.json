@@ -1,6 +1,8 @@
 {
-  "declared": 3,
+  "declared": 5,
   "found": 3,
   "distinct_phrases": 3,
-  "problems": []
+  "problems": [
+    "aggregates.json declares \"34.9 million AI-driven predictions\" and no slide says it. Remove it rather than leaving it to be reused"
+  ]
 }

@@ -1,23 +1,24 @@
-# Houston ISD carried an artificial intelligence board policy to a second reading
+# Houston ISD adopts a local artificial intelligence policy for students and employees
 
-Houston Independent School District has a proposed local board policy numbered CQD(LOCAL) covering technology resources and artificial intelligence. The item was introduced on March 20th, 2026. Its first reading sat on the June 11th, 2026 board agenda as item 42. Its second reading sat on the August 13th, 2026 agenda as item 24, in the consent section. The district's agenda system records no action, mover or vote for either reading. The August 13th minutes are still marked draft, so the record does not yet show whether the board adopted it. This is a state-appointed Board of Managers rather than an elected board, and the policy would apply to the largest school district in Texas.
+Houston Independent School District has a local board policy on artificial intelligence, numbered CQD(LOCAL). The district's policy manual dates its adoption August 14th, 2026. The item had its first reading on the June 11th, 2026 board agenda and its second reading on the August 13th, 2026 agenda. Any use of AI must follow the law, the policy and the district's AI Guidebook on student and employee use, privacy and data security. The board leaves the choice of AI training program to the superintendent. Students who use AI tools to deceive, harm, bully or harass others face discipline under the Student Code of Conduct. The body that acted is a state-appointed Board of Managers rather than an elected board.
 
 - Topic: health-and-education
 - Decided by: Houston Independent School District Board of Managers (school-district)
 - Where: Harris
 - Statistical areas:
   - Houston-Pasadena-The Woodlands, TX
-- Status: pending
-- Public access: Public meeting
-- Take part: https://houstonisd.legistar.com/MeetingDetail.aspx?LEGID=1304&GID=889&G=AEA739C4-F651-4FB7-B1D8-F4D303D5084D
+- Status: decided
+- Public access: Closed
+- Take part: https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD
 
-- Last checked: 2026-12-11
+- Last checked: 2026-12-27
 
 ## Dates
 
 - 2026-03-20 · filed: Item introduced as the policy file
 - 2026-06-11 · hearing: First reading placed on the board agenda as item 42
 - 2026-08-13 · hearing: Second reading placed on the board agenda as item 24, in the consent section
+- 2026-08-14 · decided: Adoption date printed on the district's policy page
 
 ## How this decision moved
 
@@ -66,6 +67,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-16 · The board's own legislative record on the artificial intelligence policy is unconfirmed on this reading, so the policy's status rests on the last confirmed entry.
 - 2026-12-25 · Whether Houston ISD's board adopted the artificial intelligence policy remains unconfirmed. No adopted copy was found and the district's agenda records stay closed to this project.
 - 2026-12-26 · Whether Houston's school board adopted the artificial intelligence policy is still unconfirmed.
+- 2026-12-27 · The policy is adopted. The district's policy manual dates its adoption August 14th, 2026. The record had listed it as pending after its second reading on the August 13th agenda.
 
 ## Evidence
 
@@ -88,4 +90,28 @@ Source (primary_official): https://webapi.legistar.com/v1/houstonisd/events/1304
 > Approval To Establish Board Policy CQD(LOCAL), Technology Resources: Artificial Intelligence-First Reading
 
 Source (primary_official): https://webapi.legistar.com/v1/houstonisd/events/1303/eventitems?AgendaNote=1&MinutesNote=1&Attachments=0
+
+### Houston ISD's local policy on artificial intelligence shows an adoption date of August 14th, 2026.
+
+> Adopted: 8/14/2026
+
+Source (primary_official): https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD
+
+### The policy requires any use of AI to follow the law, the policy and the district's AI Guidebook.
+
+> Any use of AI must comply with law, this policy, and administrative regulations outlined in the District's AI Guidebook relating to student and employee use, privacy, and data security.
+
+Source (primary_official): https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD
+
+### The board delegates the choice of AI training program to the superintendent.
+
+> Determine the artificial intelligence (AI) training program to be used in the District
+
+Source (primary_official): https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD
+
+### Students who use AI tools to deceive, harm, bully or harass others face discipline.
+
+> Students who use AI tools to deceive, harm, bully, or harass others shall be disciplined in accordance with the Student Code of Conduct and policy.
+
+Source (primary_official): https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD
 
