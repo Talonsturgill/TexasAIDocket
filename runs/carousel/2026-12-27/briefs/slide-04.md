@@ -28,10 +28,10 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 ## The copy (fixed)
 - kicker: `The catch`
 - counter: `04 / 09`
-- headline (verbatim): `Somebody was on duty and saw it`
-- dek (verbatim): `Parkland checks its AI after it goes live, and that is how the change was caught. Each lit window is one of its 983 licensed beds.`
+- headline (verbatim): `Parkland's own checks caught it`
+- dek (verbatim): `Its monitoring flagged the shift and a review found a real problem. Each lit window is one of its 983 licensed beds.`
 - labels: []
-- claim ids (the `src` furniture): `c1 c6 c8`
+- claim ids (the `src` furniture): `c1 c6 c8 c9`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.
@@ -42,7 +42,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no legible text in the art, no likeness of a real person or of the real hospital. Numerals only in DOM type from the copy. Nobody is hurt or sad: no harm is on the record.
 
 ## The neighbours
-- frame 3: Something changed and nothing announced it. One light is a different colour. Picture: six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which burns signal green. Type: the top of the dusk sky
+- frame 3: Something changed and nothing announced it. One light is a different colour. Picture: a row of cobra head street lamps stacked by a long lens down a street at dusk, all burning warm except the nearest, which burns signal green. Type: the top of the dusk sky
 - frame 5: They could turn it off, and they did. Picture: a row of cobalt safety disconnect switches on a coral painted block wall, the near one's cast lever thrown down to off with one green lockout tag on its hasp, the rest still up. Type: the soft upper wall above the row
 Do not pick the same camera or composition as either neighbour.
 

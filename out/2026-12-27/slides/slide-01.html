@@ -192,6 +192,7 @@ window.renderReady = (async () => {
 
   /* ---- THE EMPTY STAND ---- */
   const chair = K.make('lifeguard_chair', { umbrella: CH.GUARD_RED, tube: true });
+  chair.traverse((m) => { if (m.isMesh && m.geometry.type === 'TorusGeometry') { m.visible = false; m.castShadow = false; } });   /* no transport wheels: half cropped they read as stray rings */
   chair.position.set(SX, 0, SZ); chair.rotation.y = -1.08;     /* faces the water, turned a little to the eye so the empty seat shows */
   TXT.add(R, chair); TXT.contact(R, chair, { dirt: false });
   let nPeople = 0; chair.traverse((m) => { if (m.userData && (m.userData.kit === 'person' || m.userData.kit === 'child')) nPeople++; });

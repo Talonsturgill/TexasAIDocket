@@ -1,0 +1,74 @@
+{
+  "lens": "reader",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Each picture was clearly made for its own sentence, and most of them hold up at feed size. On slide 1 the lit pool has exactly 19 rings (counted) and an empty guard chair. Slide 4 has the lit hospital slab with a guard on the roof. Slide 5 shows a cobalt disconnect with its lever thrown and a green lockout tag. On slide 6 a child stands in tooled cowboy boots. Slide 7 is a door-jamb height check. Slide 9 has one staffed stand, a row of empty ones and a coin jar. All are vivid LOOK V2 frames with violet shadows and contact shadows. Three frames hold the score down. Slide 8 is a generic row of five binders on a credenza with a tiny whistle, and the metaphor needs the dek to explain it. On slide 3 the nearest cobra-head lamp reads as a flying saucer at feed size, and the lower half is undifferentiated purple foliage mush. On slide 2 the top quarter is an empty blurred purple band, and machine_qa warns the bottom third carries only 61% craft density. The quilt also runs off every edge, so the 349-patch count the dek implies can't be seen. On slides 6 and 7 the people are smooth tube-limbed kit figures that read as mannequins."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds on all nine frames: one serif headline face, a mono kicker and counter, the site line and claim ids in fixed corners, and one violet, coral and honey dusk palette. The accent green is used only on a caught tool: the slide 3 lamp, the slide 5 tag and the slide 6 boot inlays. The guard motif changes state: an empty chair (1), a guard on the roof (4), a staffed stand among empty ones (9). The story runs in order: question, scale, fault, catch, fix, second fault, recheck, policy, who pays. One frame sits outside. Slide 5's flat coral brick wall is hotter and flatter than the rest, and slide 8's boardroom binders drop the watcher motif entirely."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 7.5,
+      "why": "Every numeral traces. 19 and 34.9 million come from c5, 100,000 is figures.per_patch, 983 is c1, 2027 and 2031 are c25, five is plan_years, and September 23rd and October 28th are c3 and c5. Board minutes and the strategic plan are used as primaries. Three phrasings are looser than their sources. Slide 4's 'Somebody was on duty and saw it' implies a person spotted the shift. STAT (c9, which is not cited) says the shift triggered a manual review. Slide 5 and the caption drop 'temporary' from the suspension (c7, c10). In the caption, 'Parkland suspended that tool and made a fix' follows straight after the JAMA sentence, but the fix is STAT's wording (c10), not the viewpoint's. Slide 2's per-patch unit can't be checked against the cropped picture. None of these changes what a reader believes, so there is no hard fail."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A Texan learns what happened (two AI faults caught by monitoring), where and who (Parkland, the Dallas County Hospital District, and its board's unanimous September 23rd vote) and the stake (slide 9: most peer hospitals may lack the money to catch a failure this quiet). The child frame (6) makes the risk concrete. What they can do is general. 'Ask yours who checks its AI' gives no board meeting, comment route or deadline, and the deck never says whether the tool affected any patient's care. That is honest, because the sources don't say, but it leaves the stake abstract for anyone outside Dallas County."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "The cover's question with an empty chair earns the swipe. Frame 2 pays at once with 34.9 million. The turn at 3 ('Then an update changed the answers') changes understanding, and 4 answers the cover. The close lands visually: one staffed stand, the rest empty, and a jar. Slide 8 (the policy vote) could move or merge into 9 without loss. After the two catch stories it reads as a pause rather than a step. The slide 1 dek line 'The empty chair is drawn to illustrate' interrupts the hook with a disclaimer."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "The copy is plain, short and specific: 'They switched it off and fixed it', 'They rechecked it for kids. It worked.', 'Donations helped pay for the watching'. It is honest about cost without doom, and the boots and Dallas County give it regional texture. I found no banned words, dashes, colons or semicolons. Two lines feel machine-made. 'The empty chair is drawn to illustrate' on slide 1, and 'The published accounts don't name the tool' on slide 3 is an auditor's aside rather than a Texan's sentence."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "The subjects diverge from the recent decks. art_preflight's plan names the December 22nd to 25th clinics and microscope and the December 26th Gulf concrete shore. This deck has a city pool, a quilt, street lamps, breakers, boots, a door jamb, binders and a beach. Opening on a question over a full-bleed scene and the violet dusk LOOK V2 grade are the familiar moves."
+    }
+  ],
+  "weighted_score": 7.48,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Replace slide 8's generic binder row with a frame that carries the watcher motif into the boardroom, for example the board's table seen from the guard chair, and turn slide 9's 'Ask yours who checks its AI' into a concrete step a Texan can take (name the public board meeting or records route), so the policy beat earns its place and the close gives the reader something real to do.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 8,
+      "problem": "Five generic binders on a credenza with a whistle too small to read at feed size. The metaphor (five fiscal years, conservative approach) needs the dek to decode it, and the watcher motif disappears.",
+      "fix": "Re-stage as the boardroom table seen from behind an empty, then occupied, guard chair at the table's head, with the plan document on the table under a raking window key. Or, if the binders stay, crop in so the whistle hangs large in the foreground and the binders run off the right edge."
+    },
+    {
+      "slide": 3,
+      "problem": "At feed size the nearest green cobra-head lamp reads as a flying saucer, and the lower 40% is undifferentiated purple foliage mush with no ground or contact.",
+      "fix": "Drop the camera so the near lamp's pole and mast arm run down into a lit street with a curb and a pool of green light cast on the asphalt below it, which ties the glow to a place and kills the UFO read."
+    },
+    {
+      "slide": 2,
+      "problem": "The top quarter is an empty blurred purple band (machine_qa top-loaded warning, bottom density 61%), and the quilt crops off every edge, so the 349-patch scale the dek claims can't be seen.",
+      "fix": "Pull the camera up and back so the whole quilt, all four edges, sits on the bed with its folded-back corner, and seat the headline in the bed's backing cloth rather than a blur band."
+    },
+    {
+      "slide": 6,
+      "problem": "The child's legs are smooth tube-limbed kit geometry with cylindrical knees, and they read as a mannequin above the beautifully tooled boots.",
+      "fix": "Crop at the knee so only shins and sock tops show above the shafts, and add skin texture and a scuffed knee, so the boots carry the frame and the figure stops reading as a mannequin."
+    }
+  ]
+}

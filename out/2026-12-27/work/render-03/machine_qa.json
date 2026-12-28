@@ -4,17 +4,18 @@
       "file": "slide-03.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "busy art under text (bg edge density 0.07) beneath 'texasaidocket.com' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
       "bands": [
-        0.3235,
-        0.4055,
-        0.7904
+        0.3571,
+        0.4349,
+        0.8364
       ],
-      "band_ratio": 1.5219
+      "band_ratio": 1.5039
     }
   ],
   "fails": 0,
-  "warns": 1,
+  "warns": 2,
   "verdict": "WARN"
 }

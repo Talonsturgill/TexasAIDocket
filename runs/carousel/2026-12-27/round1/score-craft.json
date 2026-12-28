@@ -1,0 +1,79 @@
+{
+  "lens": "craft",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.4,
+      "why": "The deck has strong frames. Slide 5 is the best object frame: cobalt disconnects on a coral block wall, the near yellow lever thrown down against three still up, a knurled grip, hex pivot bolts, hasps, a green lockout tag and hard violet cast shadows on the blocks. Slide 7 has a real window key with leaf shadows across the butter casing and a turquoise wainscot. Slide 1 has exactly 19 rings (I counted them) on lit, caustic water, an umbrella chair that fills about half the frame height and a long violet cast shadow on the deck. Slide 2's quilt is saturated and puffed, with stitched seams, a spool and a tomato pincushion under raking light. Under the zoom test four frames lean on a primitive or default model. Slide 3: the cobra heads are smooth lilac plastic discs, and the green one floats on an arm that runs off the left edge, so at 432 px they read as flying saucers. The top 35 percent is empty sky held for type. Slide 6: the boots are well modelled (tooled shafts, stitching, stacked heel, welt), but the child is two smooth mannequin tubes with no knee or ankle anatomy. The legs read as adult length and drop into the shafts with a visible gap. Slide 8: the first binder's side is an untextured lavender slab about a fifth of the frame, and the back wall is a smeared violet void. Slide 4: the hospital is a monotonous box grid, and the guard and chair on the roof are a small kit figure about 9 percent of the frame height. Slide 1 still has the two stray dark rings beside the chair foot at bottom right that its critic flagged, and every chair leg runs off the bottom. Slide 9's guard is a stiff kit figure and the stands sit on toy wheels. Type sits top left on 7 of 9 frames (2 is bottom, 9 is a right column), so the type is composed less than bespoke asks. LOOK V2 colour is met throughout: violet and navy shadows, no near black and little grey middle (preflight grey_mid 0.001 to 0.015)."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds. Every frame is in one dusk palette of violet, coral, honey and turquoise, with the same Fraunces, Manrope and Mono furniture, the counter, the claim ids and the site line. The accent keeps one meaning: signal green appears only on the caught tool, as the lamp lens on 3, the lockout tag on 5 and the boot inlays on 6, and nowhere else. The guard motif changes state as the storyboard declares: an empty chair on 1, a guard seated on the roof on 4, a whistle on the binder on 8, the staffed stand on 9. The story runs in order. Slide 7's hot magenta and red wall sits a step outside the violet dusk the other eight share, and slide 8's policy beat sits after the episodes it predates (the September 23rd vote). That keeps the score off 9."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.5,
+      "why": "Every slide numeral traces to figures.json and a claim: 19 and 34.9 million to c5, 983 to c1, 2027 and 2031 to c25, five computed from them. 100,000 is figures.per_patch, the drawing's own declared unit, so it is computed. The dates (September 23rd, October 28th) are in c3 and c5. The phrasing is looser in three places. The caption's JAMA paragraph runs 'made a fix before turning it back on' straight after 'Moran and Kedar Mate wrote in JAMA Health Forum', but that wording is STAT's (c10), while JAMA says suspension and consultation (c7). Slide 4's 'Somebody was on duty and saw it' is framing past c9's manual review, and c9 is not cited. Slide 7's 'staff were trained again' renders c17's 'reeducated everybody', and the claim's own note marks 'staff' as the record's reading. The caption does say both catches come from Parkland's own account, which is honest scoping."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns what happened (a vendor update changed one algorithm's output, and an adult deterioration tool was used on a child), who (Parkland, the Dallas County Hospital District, its board and its chief health officer Moran), where (Dallas) and how each episode ended (suspended, fixed and turned back on; revalidated for children). The board vote is named and dated on slide 8. The stake for other hospitals on slide 9 stays general ('most hospitals like Parkland may lack the resources'), and the action 'Ask yours who checks its AI' gives no body, meeting or channel to take it to."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover question earns the swipe. Frame 2 pays at once with the scale. The turn arrives on 3 (the update), and 4 answers the cover's question. The two catches run 3 to 5 and 6 to 7 as clean arcs, and 9 closes on who pays and an ask. Frame 8, the board's policy vote, could move to just after frame 2 without loss, because it predates both episodes and slows the run into the close."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The voice is plain, on register and fair to Parkland without boosting it. 'Somebody was on duty and saw it' and 'They rechecked it for kids. It worked.' sound like a person. The cowboy boots, the porch and Dallas give the deck Texas texture. Two flat lines: slide 1's 'The empty chair is drawn to illustrate' reads as a machine covering itself on the cover, and slide 8's dek is a long institutional quote with 'five fiscal years, 2027 through 2031'."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The concepts are fresh for this account: a pool, a quilt, street lamps, a breaker row, boots, a doorframe, binders and a beach. The cover opens on a question over a scene rather than on an object. The subject beat repeats, though. This is the fourth clinical or health deck in the last five (no. 105 DreAMS on December 22nd, no. 104 the veterinary microscope on December 23rd, no. 106 HHSC rural health on December 25th). The violet dusk watch palette is also a familiar move."
+    }
+  ],
+  "weighted_score": 7.488,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild the three primitive models that read as something else at feed size: slide 3's lilac saucer cobra heads become die-cast grey housings with a visible mast and arm planted in the frame, slide 6's mannequin tubes become short child legs with knees, ankles and socks sunk into the shafts, and slide 8's blank lavender binder slab gets vinyl grain, a turned cover edge and a lit wall behind it.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 3,
+      "problem": "The cobra heads are smooth lilac plastic discs and the green one floats on an arm cropped off the left edge, so at 432 px they read as flying saucers. The top 35 percent is empty sky held for type.",
+      "fix": "Model the near head as a grey die-cast housing with fins, bolts and a photocell. Bring its mast up from the bottom edge so the whole arm is in frame and lit from the warm side, and drop the camera so the head fills the upper half under the type."
+    },
+    {
+      "slide": 6,
+      "problem": "The child is two smooth mannequin tubes with no knee or ankle anatomy. The legs read as adult length and enter the boot shafts with a visible gap, so 'a child' fails at feed size.",
+      "fix": "Shorten the legs to child proportion, model knees and a sock cuff sinking into the shafts, and pull the crop down to just above the knee so the boots own more of the frame."
+    },
+    {
+      "slide": 8,
+      "problem": "The first binder's side face is an untextured flat lavender slab about a fifth of the frame, and the back wall is a smeared violet void, so the frame reads as boxy primitives in a gradient.",
+      "fix": "Rotate the row so spines face the camera at three quarters, give the vinyl grain, a rolled cover edge and metal corner trims, and replace the void with a lit boardroom wall carrying a window patch."
+    },
+    {
+      "slide": 4,
+      "problem": "The hospital is a monotonous box grid of identical windows, and the roof guard and chair, the frame's punchline, are a small kit figure about 9 percent of the frame height.",
+      "fix": "Raise the camera toward the roof corner so the chair and guard are at least a fifth of the frame height against the sky, and break the slab with a setback, mechanical penthouse and canopy."
+    },
+    {
+      "slide": 1,
+      "problem": "The two stray dark rings by the chair foot at bottom right read as broken geometry, and every chair leg runs off the bottom with no contact on the deck.",
+      "fix": "Delete the dark rings and tilt down or pull back one step so one chair foot plants on the coping with a contact shadow."
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 4 of 9, THE CATCH (c1 c6 c8 c9). LOOK V2 watch. REBUILD round 3: THE ROOF WATCH.
+     The hospital tower fills the frame at dusk, a generic slab (no name, no cross, no logo) whose lit windows are exactly
+     window.FIG.beds, recessed in precast reveals with sills, a warm interior and a bloom, counted and asserted; the other slots
+     stay dark glass. On the roof's near corner, small and crisp against the sky, the deck's lifeguard_chair with a guard in it,
+     leaning over the parapet and pointing down the face of the building. Type in the violet sky over the roof's long side.
+     The film: the obstacle beacon blinks, the windsock and the rescue tube swing, the lit floors breathe. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:74px; top:128px; width:470px; text-align:left">Parkland's own checks caught it</h1>
+<p class="dek" id="dek" data-follow="12" style="left:74px; width:500px; font-size:29px; text-wrap:balance; text-align:left">Its monitoring flagged the shift and a review found a real problem. Each lit window is one of its 983 licensed beds.</p>
+<script>window.FIG = {"beds": 983};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE PLAN, in screen px of the 1080 x 1350 design frame.
+ * The camera stands off the tower's near corner (bearing PHI from the front face's normal toward the side face), a few metres
+ * under the roof, so the chair on the roof's corner rises against the sky and both faces run down to the street in frame. */
+const FLOORS = 11, COLS_A = 57, COLS_B = 38;          /* the slot grid; the lit share of it is FIG.beds, asserted below */
+const BAY = 1.3, FH = 3.4, BASE = 5.0;
+const PHI = 25, DIST = 70, DROP = 5, FOV = 58;
+const CORNER_AT = [800, 545];                          /* the near roof corner lands here */
+const CHAIR_SCALE = 5.8;                               /* the stand and guard drawn a little over life size so the watch reads */
+const LIGHT = { az: 70, el: 14 };                      /* the low coral sun from the right: the side face lit, the long front face raked, in violet shade */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'beds') throw new Error('FIG must carry exactly beds: ' + Object.keys(FIG).join(','));
+  if (!Number.isInteger(FIG.beds) || FIG.beds < 1) throw new Error('beds is not a positive whole number: ' + FIG.beds);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The catch", counter: "04 / 09", src: "c1 c6 c8 c9", fit: { min: 70, max: 78, maxLines: 3 } });
+
+  /* ---- THE WORLD: the deck's dusk, deep violet overhead for the type, rose at the roofline ---- */
+  const W2 = Object.assign({}, W, { zenith: 0x2a1a78, horizon: 0xc27ad8, haze: 0xf7a6b4, clouds: 0.22, stars: 0.04, horizonGlow: 1.3, span: 0.5 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.5, far: 4000, fog: 0.0016 });
+
+  /* ---- THE TOWER, a generic hospital slab. Front face +z (COLS_A bays), side face +x (COLS_B bays). ---- */
+  const PER_FLOOR = COLS_A + COLS_B, SLOTS = FLOORS * PER_FLOOR;
+  if (SLOTS < FIG.beds) throw new Error('the tower has ' + SLOTS + ' window slots for ' + FIG.beds + ' beds');
+  if (SLOTS > FIG.beds * 1.12) throw new Error('too many dark slots: ' + SLOTS + ' for ' + FIG.beds);
+  const TW = COLS_A * BAY + 1.6, TD = COLS_B * BAY + 1.6, TH = BASE + FLOORS * FH + 1.2;
+  const tower = new THREE.Group(); tower.name = 'hospital-tower';
+  const precast = new THREE.MeshStandardMaterial({ name: 'precast-concrete-panel', color: 0x553a80, roughness: 0.84 });
+  const finMat = new THREE.MeshStandardMaterial({ name: 'precast-concrete-fin', color: 0x9a72b4, roughness: 0.78 });
+  const sillMat = new THREE.MeshStandardMaterial({ name: 'cast-stone-sill', color: 0xf6c4ae, roughness: 0.6 });
+  const roofMat = new THREE.MeshStandardMaterial({ name: 'roof-membrane', color: 0xb9a2c8, roughness: 0.9 });
+  const plantMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-plant', color: 0xb8aed8, roughness: 0.45, metalness: 0.55 });
+  const baseMat = new THREE.MeshPhysicalMaterial({ name: 'lobby-glass', color: 0x4a3a8e, roughness: 0.1, metalness: 0.4, clearcoat: 0.6 });
+  const body = TXT.roundedBox(TW, TH, TD, 0.45, precast); body.position.y = TH / 2; tower.add(body);
+  /* the lobby: a recessed glass base under a deep canopy */
+  const lobby = TXT.roundedBox(TW + 0.2, BASE - 0.8, TD + 0.2, 0.2, baseMat); lobby.position.y = (BASE - 0.8) / 2; tower.add(lobby);
+  const canopy = TXT.roundedBox(TW + 3.0, 0.7, TD + 3.0, 0.25, finMat); canopy.position.y = BASE - 0.55; tower.add(canopy);
+  /* the roof: a membrane deck and a parapet ring with a cast coping */
+  const roof = TXT.roundedBox(TW - 0.4, 0.3, TD - 0.4, 0.1, roofMat); roof.position.y = TH + 0.15; tower.add(roof);
+  const PAR = 1.1;
+  [[TW + 0.4, TD / 2, 0], [TW + 0.4, -TD / 2, 0], [TD + 0.4, TW / 2, 1], [TD + 0.4, -TW / 2, 1]].forEach((q) => {
+    const w = TXT.roundedBox(q[0], PAR, 0.4, 0.08, finMat); w.position.y = TH + PAR / 2;
+    if (q[2]) { w.rotation.y = Math.PI / 2; w.position.x = q[1]; } else w.position.z = q[1]; tower.add(w);
+    const c = TXT.roundedBox(q[0] + 0.2, 0.14, 0.6, 0.05, sillMat); c.position.y = TH + PAR + 0.07;
+    if (q[2]) { c.rotation.y = Math.PI / 2; c.position.x = q[1]; } else c.position.z = q[1]; tower.add(c); });
+  /* rooftop plant at the far end: a penthouse, an air handler, the obstacle beacon mast */
+  const pent = TXT.roundedBox(14, 4.2, 10, 0.3, finMat); pent.position.set(-TW * 0.28, TH + 2.1, -TD * 0.1); tower.add(pent);
+  const ahu = TXT.roundedBox(10, 2.4, 4.5, 0.2, plantMat); ahu.position.set(-TW * 0.05, TH + 1.2, -TD * 0.25); tower.add(ahu);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, 2.6, 10), plantMat); mast.position.set(-TW * 0.28, TH + 4.2 + 1.3, -TD * 0.1); tower.add(mast);
+
+  /* the window slots. Slot k: floor f, column c; c < COLS_A on the front face, else on the side face. */
+  const slotPos = (k) => { const f = Math.floor(k / PER_FLOOR), c = k % PER_FLOOR, y = BASE + f * FH + FH * 0.52;
+    if (c < COLS_A) return [(-COLS_A / 2 + c + 0.5) * BAY, y, TD / 2 + 0.03, 0];
+    return [TW / 2 + 0.03, y, (COLS_B / 2 - (c - COLS_A) - 0.5) * BAY, Math.PI / 2]; };
+  /* which slots are lit: a seeded shuffle, the first FIG.beds of it */
+  const order = [...Array(SLOTS).keys()], rr = CH.rng(983001);
+  for (let i = SLOTS - 1; i > 0; i--) { const j = Math.floor(rr() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const litSet = new Set(order.slice(0, FIG.beds));
+  /* a lit room seen through the glass: a warm ceiling light, a paler wall, a drawn curtain at one side */
+  const roomTex = CH.canvasTex(THREE, 64, 96, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#fff6c8'); gr.addColorStop(0.3, '#ffe08a'); gr.addColorStop(1, '#ffb040');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const sp = g.createRadialGradient(w * 0.55, 6, 1, w * 0.55, 6, w * 0.7); sp.addColorStop(0, 'rgba(255,255,240,0.95)'); sp.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = sp; g.fillRect(0, 0, w, h * 0.5);
+    g.fillStyle = 'rgba(240,140,70,0.5)'; g.fillRect(0, 0, w * 0.2, h);
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(w * 0.48, 0, 2, h);
+  });
+  const winGeo = new THREE.PlaneGeometry(BAY * 0.72, FH * 0.56);
+  const litMat = new THREE.MeshBasicMaterial({ name: 'lit-window', map: roomTex, toneMapped: false, fog: false }); litMat.userData.txSurface = false;
+  const darkMat = new THREE.MeshPhysicalMaterial({ name: 'window-glass', color: 0x1f1b5e, roughness: 0.08, metalness: 0.5, clearcoat: 1 }); darkMat.userData.txSurface = false;
+  const glowMat = new THREE.MeshBasicMaterial({ name: 'window-bloom', map: CH.glowTex(THREE), color: 0xffb048, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false }); glowMat.userData.txSurface = false;
+  const glowGeo = new THREE.PlaneGeometry(BAY * 1.9, FH * 1.25);
+  const litWin = new THREE.InstancedMesh(winGeo, litMat, FIG.beds), darkWin = new THREE.InstancedMesh(winGeo, darkMat, SLOTS - FIG.beds), bloom = new THREE.InstancedMesh(glowGeo, glowMat, FIG.beds);
+  litWin.name = 'lit-windows'; darkWin.name = 'dark-windows'; bloom.name = 'window-bloom';
+  [litWin, darkWin, bloom].forEach((m) => { m.userData.txBevel = false; });
+  /* each sill a cast stone ledge proud of the face, one under every slot */
+  const sillGeo = new THREE.BoxGeometry(BAY * 0.8, 0.14, 0.42), sills = new THREE.InstancedMesh(sillGeo, sillMat, SLOTS); sills.name = 'window-sills';
+  const Mx = new THREE.Matrix4(), Qx = new THREE.Quaternion(), S1 = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
+  const tint = CH.rng(77);
+  let nl = 0, nd = 0;
+  for (let k = 0; k < SLOTS; k++) { const p = slotPos(k); Qx.setFromAxisAngle(up, p[3]); const n = new THREE.Vector3(0, 0, 1).applyQuaternion(Qx);
+    const at = new THREE.Vector3(p[0], p[1], p[2]);
+    Mx.compose(at, Qx, S1);
+    if (litSet.has(k)) { litWin.setMatrixAt(nl, Mx); const v = tint(); { const b = 0.62 + 0.38 * tint(), cool = tint() < 0.12; if (cool) col.setRGB(0.80 * b, 0.84 * b, 1.6 * b); else col.setRGB(b, (0.70 + 0.30 * v) * b, (0.55 + 0.45 * tint()) * b); } litWin.setColorAt(nl, col);
+      Mx.compose(at.clone().addScaledVector(n, 0.62), Qx, S1); bloom.setMatrixAt(nl, Mx); nl++; }
+    else darkWin.setMatrixAt(nd++, Mx);
+    Mx.compose(at.clone().add(new THREE.Vector3(0, -FH * 0.3, 0)).addScaledVector(n, 0.3), Qx, S1); sills.setMatrixAt(k, Mx); }
+  [litWin, darkWin, bloom, sills].forEach((m) => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
+  if (nl !== FIG.beds || litWin.count !== FIG.beds || bloom.count !== FIG.beds) throw new Error('drew ' + nl + ' lit windows (instances ' + litWin.count + ') for ' + FIG.beds + ' beds');
+  if (nd !== SLOTS - FIG.beds) throw new Error('dark window count ' + nd + ' is not ' + (SLOTS - FIG.beds));
+  tower.add(litWin); tower.add(darkWin); tower.add(bloom); tower.add(sills);
+  /* the facade in relief: a precast fin between every bay and a spandrel band at every floor, so each window sits in a deep
+   * reveal with one lit and one shadowed wall */
+  const FINS = (COLS_A + 1) + (COLS_B + 1), BANDS = (FLOORS + 1) * 2, FDEP = 0.4;
+  const finGeo = new THREE.BoxGeometry(0.26, FLOORS * FH + 0.4, FDEP), bandGeo = new THREE.BoxGeometry(1, FH * 0.36, FDEP * 0.8);
+  const fins = new THREE.InstancedMesh(finGeo, finMat, FINS), bands = new THREE.InstancedMesh(bandGeo, finMat, BANDS);
+  fins.name = 'facade-fins'; bands.name = 'spandrel-bands';
+  { const yM = BASE + FLOORS * FH / 2, Qs = new THREE.Quaternion().setFromAxisAngle(up, Math.PI / 2); let n = 0, b = 0;
+    for (let c = 0; c <= COLS_A; c++) { Mx.compose(new THREE.Vector3((-COLS_A / 2 + c) * BAY, yM, TD / 2 + FDEP / 2 - 0.1), Qx.identity(), S1); fins.setMatrixAt(n++, Mx); }
+    for (let c = 0; c <= COLS_B; c++) { Mx.compose(new THREE.Vector3(TW / 2 + 0.05, yM, (-COLS_B / 2 + c) * BAY), Qs, new THREE.Vector3(1, 1, 0.35)); fins.setMatrixAt(n++, Mx); }   /* the side face: shallow mullions, so its windows show at this angle */
+    for (let f = 0; f <= FLOORS; f++) { const y = BASE + f * FH;
+      Mx.compose(new THREE.Vector3(0, y, TD / 2 + FDEP * 0.4 - 0.1), Qx.identity(), new THREE.Vector3(COLS_A * BAY + 0.3, 1, 1)); bands.setMatrixAt(b++, Mx);
+      Mx.compose(new THREE.Vector3(TW / 2 + FDEP * 0.4 - 0.1, y, 0), Qs, new THREE.Vector3(COLS_B * BAY + 0.3, 1, 1)); bands.setMatrixAt(b++, Mx); }
+    if (n !== FINS || b !== BANDS) throw new Error('facade relief count ' + n + '/' + b);
+    fins.instanceMatrix.needsUpdate = true; bands.instanceMatrix.needsUpdate = true; }
+  tower.add(fins); tower.add(bands);
+  /* the red obstacle beacon */
+  const beaconMat = new THREE.MeshStandardMaterial({ name: 'beacon-lens', color: 0xff3a3a, emissive: 0xff2a2a, emissiveIntensity: 3, toneMapped: false }); beaconMat.userData.txSurface = false;
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), beaconMat); beacon.position.set(-TW * 0.28, TH + 4.2 + 2.9, -TD * 0.1); beacon.name = 'roof-beacon'; tower.add(beacon);
+  tower.traverse((m) => { if (m.isMesh && m !== litWin && m !== bloom) { m.castShadow = true; m.receiveShadow = true; } });
+  bloom.castShadow = false; litWin.castShadow = false;
+  R.scene.add(tower);
+
+  /* ---- THE STAND ON THE ROOF'S NEAR CORNER, and the guard in it ---- */
+  const SEAT = 1.93;
+  const chair = K.make('lifeguard_chair', { seat: SEAT, umbrella: null, tube: true });
+  chair.traverse((m) => { if (m.isMesh && m.geometry.type === 'TorusGeometry') m.visible = false; });   /* no transport wheels on a roof */
+  chair.scale.setScalar(CHAIR_SCALE);
+  chair.position.set(TW / 2 - 5, TH + 0.3, TD / 2 - 4.6);
+  chair.rotation.y = -Math.PI / 2 + 0.45;              /* facing along the roof edge, turned a little out over it */
+  tower.add(chair);
+  let tube = null; chair.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'CapsuleGeometry') tube = m; });
+  if (!tube) throw new Error('no rescue tube on the stand');
+  tube.scale.setScalar(0.7);
+  const SIT0 = 0.47, LEAN = 0.3, YAW0 = 0.35;
+  const lean = new THREE.Group(); lean.rotation.order = 'YXZ'; lean.position.set(0, SEAT + 0.03, 0.06); lean.rotation.y = YAW0; lean.rotation.x = LEAN; chair.add(lean);
+  const probe = new THREE.Object3D(); probe.position.set(0, -SIT0, 0); lean.add(probe);
+  tower.updateMatrixWorld(true);
+  /* he points down the front face, at a window a few floors below the roof, left of the corner */
+  const aimW = new THREE.Vector3(TW / 2 - 22, BASE + 3 * FH, TD / 2 + 0.5).applyMatrix4(tower.matrixWorld);
+  const aimL = probe.worldToLocal(aimW.clone());
+  const SH = new THREE.Vector3(0.19, SIT0 + 0.58, -0.02), dirL = aimL.clone().sub(SH).normalize();
+  /* the kit's shirt is cut at the collar, so the arm stays under the shoulder line in his own frame */
+  dirL.y = Math.min(dirL.y, -0.04); dirL.normalize();
+  const HAND_L = SH.clone().add(dirL.clone().multiplyScalar(0.62)).toArray();
+  lean.remove(probe);
+  const guard = K.make('person', { seed: 11, role: 'resident', pose: 'sit_drive', build: 'male', hat: 'cap', hatColor: 0xf6f2ea,
+    shirt: CH.GUARD_RED, trousers: 0x23306e, headPitch: 0.25,
+    hands: [HAND_L, [-0.17, SIT0 + 0.13, 0.36]], handShape: ['press', 'rest'] });
+  const A = guard.userData.attach || {};
+  guard.position.set(0, -(A.seat ? A.seat[1] : SIT0), 0); lean.add(guard);
+  /* the whistle cord, bright yellow at the collar */
+  const eye = A.eye || [0, SIT0 + 0.78, 0.08];
+  const cordMat = new THREE.MeshStandardMaterial({ name: 'whistle-cord-nylon', color: 0xffd23a, roughness: 0.6 });
+  const neckY = eye[1] - 0.17, cordPts = [];
+  for (let k = 0; k <= 48; k++) { const a = k / 48 * Math.PI * 2, front = (1 + Math.sin(a)) / 2;
+    cordPts.push(new THREE.Vector3(Math.cos(a) * (0.085 + 0.02 * front), neckY - 0.17 * front * front, Math.sin(a) * 0.075 + 0.02 * front + (eye[2] - 0.1))); }
+  guard.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cordPts, true), 96, 0.0085, 8, true), cordMat));
+  chair.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* the windsock on the corner, orange and white hoops, on a short mast */
+  const sockTex = CH.canvasTex(THREE, 64, 64, (g, w, h) => { for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? '#fff4ea' : '#ff6a2a'; g.fillRect(i * w / 5, 0, w / 5 + 1, h); } });
+  const sockMat = new THREE.MeshStandardMaterial({ name: 'windsock-fabric', map: sockTex, roughness: 0.8, side: THREE.DoubleSide });
+  const sockPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.2, 10), plantMat); sockPole.position.set(TW / 2 - 0.9, TH + 2.1, TD / 2 - 9); tower.add(sockPole);
+  const sockPivot = new THREE.Group(); sockPivot.position.set(TW / 2 - 0.9, TH + 4.1, TD / 2 - 9); tower.add(sockPivot);
+  const sg = new THREE.CylinderGeometry(0.38, 0.16, 2.4, 20, 1, true); sg.rotateZ(Math.PI / 2); sg.translate(-1.2, -0.25, 0);
+  const sockUV = sg.attributes.uv; for (let i = 0; i < sockUV.count; i++) { const u = sockUV.getX(i), v = sockUV.getY(i); sockUV.setXY(i, v, u); }
+  const sock = new THREE.Mesh(sg, sockMat); sock.rotation.z = -0.22; sock.castShadow = true; sockPivot.add(sock); sockPivot.rotation.y = -0.6;
+
+  /* ---- THE STREET AT ITS FOOT ---- */
+  TXT.ground(R, { surface: 'concrete', size: 2400, color: 0x6c4c8e });
+  /* a paved forecourt, the two streets that run past it, crape myrtles in the parkway, cobra heads and a few cars */
+  const pad = TXT.roundedBox(TW + 22, 0.12, TD + 22, 0.04, new THREE.MeshStandardMaterial({ name: 'conc-pad', color: 0xd7a2a6, roughness: 0.9 })); pad.position.y = 0.06; pad.receiveShadow = true; TXT.add(R, pad);
+  const roadF = K.make('road', { length: 320, lanes: 4 }); roadF.position.set(-40, 0.02, TD / 2 + 19); R.scene.add(roadF);
+  const roadS = K.make('road', { length: 320, lanes: 4 }); roadS.rotation.y = Math.PI / 2; roadS.position.set(TW / 2 + 19, 0.03, -40); R.scene.add(roadS);
+  const trees = [], tr = CH.rng(4404);
+  for (let x = -TW / 2 - 4; x <= TW / 2 + 6; x += 9.5) { const t = K.make('crape_myrtle', { height: 4.2 + tr() * 0.8, spread: 4.6, bloom: tr() < 0.5 ? 'pink' : 'lavender', seed: 1 + Math.floor(tr() * 9) }); t.position.set(x, 0.1, TD / 2 + 9.5); R.scene.add(t); trees.push(t); }
+  for (let z = TD / 2 - 2; z >= -TD / 2 - 4; z -= 9.5) { const t = K.make('crape_myrtle', { height: 4.2 + tr() * 0.8, spread: 4.6, bloom: tr() < 0.5 ? 'pink' : 'lavender', seed: 1 + Math.floor(tr() * 9) }); t.position.set(TW / 2 + 9.5, 0.1, z); R.scene.add(t); trees.push(t); }
+  const lamps = [];
+  for (let x = -TW / 2 + 6; x <= TW / 2; x += 22) { const l = K.make('streetlight', { height: 9.1 }); l.position.set(x, 0, TD / 2 + 11.5); R.scene.add(l); lamps.push([x, 9.0, TD / 2 + 11.5 + 2.3]); }
+  for (let z = TD / 2 - 8; z >= -TD / 2; z -= 22) { const l = K.make('streetlight', { height: 9.1 }); l.rotation.y = Math.PI / 2; l.position.set(TW / 2 + 11.5, 0, z); R.scene.add(l); lamps.push([TW / 2 + 11.5 + 2.3, 9.0, z]); }
+  const cars = [];
+  [[-30, 1, 0xff6f59], [4, -1, 0xf6f2ea], [26, 1, 0x3a7bd5], [-8, -1, 0xffc145]].forEach((c, i) => { const v = K.make('crossover', { color: c[2] }); v.rotation.y = c[1] * Math.PI / 2; v.position.set(c[0], 0.08, TD / 2 + 19 + c[1] * 2.6); R.scene.add(v); cars.push(v); });
+  [[-6, 1, 0xff9ecb], [12, -1, 0x8d6bff]].forEach((c) => { const v = K.make('crossover', { color: c[2] }); v.rotation.y = c[1] > 0 ? 0 : Math.PI; v.position.set(TW / 2 + 19 + c[1] * 2.6, 0.08, c[0]); R.scene.add(v); cars.push(v); });
+  [...trees, ...cars].forEach((g) => g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }));
+
+  /* ---- THE CAMERA ---- */
+  const CORNER = new THREE.Vector3(TW / 2, TH, TD / 2);
+  const b = PHI * Math.PI / 180;
+  const CAM = [CORNER.x + DIST * Math.sin(b), TH - DROP, CORNER.z + DIST * Math.cos(b)];
+  const look = CH.aim(THREE, R, TXT, CAM, CORNER.toArray(), CORNER_AT[0], CORNER_AT[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+  TXT.sky(R, W2);
+
+  /* ---- THE CHECKS (throw) ---- */
+  tower.updateMatrixWorld(true);
+  const xs = [], ys = [];
+  [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => [0, TH].forEach((y) => { const q = CH.project(THREE, R, [sx * TW / 2, y, sz * TD / 2]); xs.push(q[0]); ys.push(q[1]); })));
+  if (Math.min(...xs) < 20 || Math.max(...xs) > 1060) throw new Error('the tower runs out of frame sideways: ' + Math.round(Math.min(...xs)) + ' to ' + Math.round(Math.max(...xs)));
+  const lowWin = CH.project(THREE, R, [TW / 2, BASE, TD / 2])[1];
+  if (lowWin > 1340) throw new Error('the lowest floor of windows falls out of frame at y ' + Math.round(lowWin));
+  /* every window slot lands in the frame */
+  { let out = 0; for (let k = 0; k < SLOTS; k++) { const p = slotPos(k), q = CH.project(THREE, R, [p[0], p[1], p[2]]); if (q[0] < 0 || q[0] > 1080 || q[1] < 0 || q[1] > 1350) out++; }
+    if (out) throw new Error(out + ' window slots fall outside the frame'); }
+  const gb = new THREE.Box3().setFromObject(chair);
+  const cTop = CH.project(THREE, R, [gb.getCenter(new THREE.Vector3()).x, gb.max.y, gb.getCenter(new THREE.Vector3()).z])[1];
+  const cBot = CH.project(THREE, R, [gb.getCenter(new THREE.Vector3()).x, gb.min.y, gb.getCenter(new THREE.Vector3()).z])[1];
+  const pb = new THREE.Box3().setFromObject(guard);
+  const pTop = CH.project(THREE, R, [pb.getCenter(new THREE.Vector3()).x, pb.max.y, pb.getCenter(new THREE.Vector3()).z])[1];
+  const pBot = CH.project(THREE, R, [pb.getCenter(new THREE.Vector3()).x, pb.min.y, pb.getCenter(new THREE.Vector3()).z])[1];
+  if (pBot - pTop > CH.H / 5) throw new Error('the guard is ' + Math.round(pBot - pTop) + ' px, over a fifth of the frame');
+  const dk = document.getElementById('dek').getBoundingClientRect(), hk = document.getElementById('hook').getBoundingClientRect();
+  const leftRoof = CH.project(THREE, R, [-TW / 2, TH + PAR, TD / 2])[1];
+  window.__dbg04 = { xs, ys, lowWin, chair: [cTop, cBot], guard: [pTop, pBot], dek: [dk.left, dk.right, dk.bottom], hook: [hk.right, hk.bottom], leftRoof, CAM };
+  if (dk.bottom > leftRoof - 12) throw new Error('the dek runs into the roofline: dek bottom ' + Math.round(dk.bottom) + ', roof ' + Math.round(leftRoof));
+  let cLeft = 1e9; [gb.min.x, gb.max.x].forEach((x) => [gb.min.y, gb.max.y].forEach((y) => [gb.min.z, gb.max.z].forEach((z) => { cLeft = Math.min(cLeft, CH.project(THREE, R, [x, y, z])[0]); })));
+  if (hk.bottom > cTop - 8 && hk.right > cLeft - 12) throw new Error('the headline sits on the chair: hook bottom ' + Math.round(hk.bottom) + ', chair top ' + Math.round(cTop));
+
+  /* ---- THE LIGHT ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 70, 4096), Object.assign(CH.rigOpts([0, TH * 0.6, 0], { distance: 180, shadowFar: 420 }), { light: LIGHT }));
+  CH.unacne(R, 0.04);
+  lamps.forEach((p) => CH.lampGlow(THREE, R, p, 0xffc27a, 3.2, 0));
+  const glow = CH.lampGlow(THREE, R, beacon.getWorldPosition(new THREE.Vector3()).toArray(), 0xff5a4a, 5, 0); glow.name = 'beacon-glow';
+
+  /* ---- THE FILM ---- */
+  TXT.act(R, beacon, 'blink', { name: 'roof-beacon', period: 1.6, duty: 0.5, low: 0.08 });
+  TXT.act(R, glow, 'fn', { name: 'beacon-glow', fn: (t, obj) => { obj.material.opacity = ((t % 1.6) / 1.6) < 0.5 ? 0.9 : 0.05; } });
+  TXT.act(R, sockPivot, 'swing', { name: 'windsock', axis: 'y', amp: 0.35, period: 3.4 });
+  TXT.act(R, tube, 'swing', { name: 'rescue-tube', axis: 'z', amp: 0.12, period: 2.8 });
+  TXT.act(R, bloom, 'fn', { name: 'window-bloom', fn: (t, obj) => { obj.material.opacity = 0.3 + 0.12 * Math.sin(t * 2 * Math.PI / 4.75); } });
+
+  const shot = await TXT.snapshot(R);
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.tx-site', a: 0.78, fade: 110 });
+    TXLOOK.footWash(cx, { tone: "watch", w: CH.W, h: CH.H, height: 180, a: 0.4 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.62, fade: 110 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

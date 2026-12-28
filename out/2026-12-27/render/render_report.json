@@ -190,9 +190,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 38314,
+      "render_ms": 18732,
       "ok": true,
-      "load_ms": 955,
+      "load_ms": 165,
       "canvases": [
         {
           "x": 0,
@@ -205,7 +205,7 @@
           "backing_ratio": 2,
           "sample_ok": true,
           "mean": 129.4,
-          "variance": 2732.2
+          "variance": 2733.7
         }
       ],
       "breather": false,
@@ -588,9 +588,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 37433,
+      "render_ms": 28771,
       "ok": true,
-      "load_ms": 217,
+      "load_ms": 163,
       "canvases": [
         {
           "x": 0,
@@ -602,8 +602,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 116.2,
-          "variance": 2254.1
+          "mean": 128.6,
+          "variance": 1834.4
         }
       ],
       "breather": false,
@@ -655,7 +655,7 @@
           "anc": []
         },
         {
-          "text": "Somebody was on duty and saw it",
+          "text": "Parkland's own checks caught it",
           "x": 74,
           "y": 128,
           "w": 470,
@@ -670,26 +670,26 @@
             [
               74,
               117,
-              342,
+              347,
               96
             ],
             [
               74,
               193,
-              373,
+              365,
               96
             ],
             [
               74,
               269,
-              311,
+              276,
               96
             ]
           ],
           "anc": []
         },
         {
-          "text": "Parkland checks its AI after it goes live, and that is how the change was caught. Each lit window is one of its 983 licensed beds.",
+          "text": "Its monitoring flagged the shift and a review found a real problem. Each lit window is one of its 983 licensed beds.",
           "x": 74,
           "y": 368,
           "w": 500,
@@ -704,25 +704,25 @@
             [
               74,
               368,
-              471,
+              358,
               40
             ],
             [
               74,
               408,
-              493,
+              407,
               40
             ],
             [
               74,
               448,
-              488,
+              370,
               40
             ],
             [
               74,
               488,
-              257,
+              391,
               40
             ]
           ],
@@ -773,10 +773,10 @@
           "anc": []
         },
         {
-          "text": "c1 c6 c8",
+          "text": "c1 c6 c8 c9",
           "x": 80,
           "y": 1234,
-          "w": 129,
+          "w": 177,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -788,7 +788,7 @@
             [
               80,
               1236,
-              129,
+              177,
               31
             ]
           ],
@@ -802,9 +802,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 20217,
+      "render_ms": 22211,
       "ok": true,
-      "load_ms": 145,
+      "load_ms": 141,
       "canvases": [
         {
           "x": 0,
@@ -816,8 +816,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133.6,
-          "variance": 2788.2
+          "mean": 131.8,
+          "variance": 2622.3
         }
       ],
       "breather": false,
@@ -897,7 +897,7 @@
           "anc": []
         },
         {
-          "text": "Parkland suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.",
+          "text": "Parkland temporarily suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.",
           "x": 74,
           "y": 360,
           "w": 470,
@@ -912,25 +912,25 @@
             [
               74,
               360,
-              415,
+              460,
               41
             ],
             [
               74,
               401,
-              407,
+              325,
               41
             ],
             [
               74,
               442,
-              416,
+              467,
               41
             ],
             [
               74,
               484,
-              182,
+              340,
               41
             ]
           ],
@@ -1010,9 +1010,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16937,
+      "render_ms": 15321,
       "ok": true,
-      "load_ms": 230,
+      "load_ms": 177,
       "canvases": [
         {
           "x": 0,
@@ -1236,9 +1236,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 28354,
+      "render_ms": 14619,
       "ok": true,
-      "load_ms": 638,
+      "load_ms": 156,
       "canvases": [
         {
           "x": 0,
@@ -1250,8 +1250,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 96.8,
-          "variance": 1526
+          "mean": 95.3,
+          "variance": 1345.1
         }
       ],
       "breather": false,
@@ -1432,9 +1432,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 18868,
+      "render_ms": 17099,
       "ok": true,
-      "load_ms": 201,
+      "load_ms": 128,
       "canvases": [
         {
           "x": 0,
@@ -1530,9 +1530,9 @@
           "text": "The vote on September 23rd was unanimous. The plan runs five fiscal years, 2027 through 2031. It promises \"a conservative approach to evaluation, deployment and monitoring of AI solutions.\"",
           "x": 74,
           "y": 359,
-          "w": 820,
-          "h": 171,
-          "font_px": 31,
+          "w": 936,
+          "h": 120,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(240, 230, 255)",
@@ -1542,26 +1542,20 @@
             [
               74,
               359,
-              791,
-              42
+              866,
+              40
             ],
             [
               74,
-              402,
-              805,
-              42
+              399,
+              812,
+              40
             ],
             [
               74,
-              445,
-              790,
-              42
-            ],
-            [
-              74,
-              487,
-              401,
-              42
+              439,
+              936,
+              40
             ]
           ],
           "anc": []
@@ -1640,9 +1634,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 17562,
+      "render_ms": 15129,
       "ok": true,
-      "load_ms": 200,
+      "load_ms": 147,
       "canvases": [
         {
           "x": 0,
@@ -1654,8 +1648,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 88.5,
-          "variance": 1720.2
+          "mean": 104.2,
+          "variance": 2336.7
         }
       ],
       "breather": false,
@@ -1747,12 +1741,12 @@
           "anc": []
         },
         {
-          "text": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.",
+          "text": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. The public may speak at Parkland's board meetings.",
           "x": 614,
           "y": 529,
-          "w": 392,
-          "h": 193,
-          "font_px": 28,
+          "w": 400,
+          "h": 224,
+          "font_px": 27,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(240, 230, 255)",
@@ -1762,32 +1756,38 @@
             [
               614,
               529,
+              276,
+              37
+            ],
+            [
+              614,
+              567,
               286,
-              38
+              37
             ],
             [
               614,
-              568,
-              357,
-              38
+              604,
+              328,
+              37
             ],
             [
               614,
-              607,
-              361,
-              38
+              641,
+              317,
+              37
             ],
             [
               614,
-              645,
-              301,
-              38
+              678,
+              306,
+              37
             ],
             [
               614,
-              684,
-              316,
-              38
+              716,
+              346,
+              37
             ]
           ],
           "anc": []
@@ -1837,10 +1837,10 @@
           "anc": []
         },
         {
-          "text": "c6 c23",
+          "text": "c6 c23 c27",
           "x": 80,
           "y": 1234,
-          "w": 96,
+          "w": 161,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1852,7 +1852,7 @@
             [
               80,
               1236,
-              96,
+              161,
               31
             ]
           ],
@@ -1866,9 +1866,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 31822,
+      "render_ms": 34178,
       "ok": true,
-      "load_ms": 202,
+      "load_ms": 166,
       "canvases": [
         {
           "x": 0,
@@ -1880,8 +1880,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 123.1,
-          "variance": 2201.1
+          "mean": 121.9,
+          "variance": 2128.7
         }
       ],
       "breather": false,

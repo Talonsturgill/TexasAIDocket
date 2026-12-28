@@ -15,9 +15,9 @@
 Something changed and nothing announced it. One light is a different colour.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which burns signal green
-- shot: LONG LENS, a 120 mm look held at lamp height, the heads large and overlapping over violet crowns
-- largest object and how it is modelled: the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on its own arm
+- subject: a row of cobra head street lamps stacked by a long lens down a street at dusk, all burning warm except the nearest, which burns signal green
+- shot: LONG LENS, a 120 mm look held at lamp height, the masts rising from the bottom edge over the street and its roofs
+- largest object and how it is modelled: the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on the street tree under it
 - how to build it: Kit: streetlight, ranch_house, two_story_house, live_oak, sedan. Show FEWER THAN TEN lamps, never 19: the record does not say the changed tool is one of the 19, so the picture may not either. Exactly FIG.altered_tools lamp burns CH.ACCENT, its pool of light on the street too.
 - technique: txthree. Nobody looks at a streetlight until one burns the wrong colour.
 - type seat suggested: the top of the dusk sky

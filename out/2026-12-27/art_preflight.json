@@ -6,8 +6,8 @@
     9
   ],
   "inputs": {
-    "slides/slide-01.html": "6e64e9e652770cf9cae7b92e73bbe5f672e6b49c1f95c3c282ea02d752e2ff7e",
-    "render/slide-01.png": "9c144fb0712f58a83fb33c266ba3d478fb1a774e99068e7fbd8faffb5defaf83",
+    "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+    "render/slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
     "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
     "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
     "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -21,8 +21,8 @@
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
     "slides/slide-02.html": "f337a4e049bff9de24cfc25b4747762fd3aa6e78aecb0506c3a58ed9a61d864f",
     "render/slide-02.png": "725a13c57c5bfb8918c29607b5f1cc4f21b7c1af1fb7ff6c657be1c2b85e6540",
-    "slides/slide-09.html": "ec5b2491c40392f4f7f499c0c8a996aa219595e640bfe21b0d0cf330ac328f3e",
-    "render/slide-09.png": "6024947b4986a39e266b1b28013104fc91a88062a70633193c9b407ebfa0f415"
+    "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+    "render/slide-09.png": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc"
   },
   "value_measurements": [
     {
@@ -31,7 +31,7 @@
       "mid": 0.513,
       "dark": 0.015,
       "grey_mid": 0.015,
-      "vivid": 0.675,
+      "vivid": 0.674,
       "median_C": 37.4
     },
     {
@@ -45,19 +45,19 @@
     },
     {
       "frame": "slide-09.png",
-      "median_L": 46.0,
-      "mid": 0.57,
+      "median_L": 45.0,
+      "mid": 0.584,
       "dark": 0.029,
       "grey_mid": 0.001,
-      "vivid": 0.943,
-      "median_C": 57.5
+      "vivid": 0.942,
+      "median_C": 57.4
     }
   ],
   "review": {
     "decision": "accept",
     "inputs": {
-      "slides/slide-01.html": "6e64e9e652770cf9cae7b92e73bbe5f672e6b49c1f95c3c282ea02d752e2ff7e",
-      "render/slide-01.png": "9c144fb0712f58a83fb33c266ba3d478fb1a774e99068e7fbd8faffb5defaf83",
+      "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+      "render/slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
       "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
       "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -71,8 +71,8 @@
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
       "slides/slide-02.html": "f337a4e049bff9de24cfc25b4747762fd3aa6e78aecb0506c3a58ed9a61d864f",
       "render/slide-02.png": "725a13c57c5bfb8918c29607b5f1cc4f21b7c1af1fb7ff6c657be1c2b85e6540",
-      "slides/slide-09.html": "ec5b2491c40392f4f7f499c0c8a996aa219595e640bfe21b0d0cf330ac328f3e",
-      "render/slide-09.png": "6024947b4986a39e266b1b28013104fc91a88062a70633193c9b407ebfa0f415"
+      "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+      "render/slide-09.png": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc"
     },
     "frames": [
       {
@@ -81,25 +81,26 @@
         "source": "carousel-slide-critic",
         "critic": {
           "slide": 1,
-          "score": 8.2,
+          "score": 8.3,
           "points": {
-            "only_this_sentence": 8,
-            "one_idea": 8,
+            "only_this_sentence": 9,
+            "one_idea": 9,
             "composed": 8,
             "crafted": 8,
             "unlike_neighbours": 8,
             "honest": 9
           },
           "fixes": [
-            "Both round 1 fixes landed: the chair is nearer and taller with a long violet cast shadow across the deck, the hedge is rose-lit and the slats read as wood. The soft spot now is the chair's foot at bottom right. Two dark purple rings sit half cropped under the chair beside the site line and read as stray geometry. Remove them or turn them into a lit coiled rescue rope resting on the deck.",
-            "Let the chair touch the deck inside the frame. Pull the camera back a step or tilt down slightly so at least one chair foot plants on the coping with a contact shadow, instead of every leg running off the bottom edge."
+            "The panel fix landed. The two dark rings by the chair foot are gone, and the coping and deck at the bottom right now read clean, with nothing broken there. The optional ask, a chair foot planted in frame with a contact shadow, was not done. Both front legs still run off the bottom edge, so the tall chair still does not visibly stand on the deck. Tilting down two or three degrees, or pulling back slightly, so one foot lands with a soft violet contact shadow on the coping would seat it.",
+            "Soft spot that stays: the red rescue tube hangs as a smooth capsule with no strap or clip to the rail. Give it a webbing strap looped over the rail and a moulded grip seam so it reads as kit and not as a primitive."
           ],
-          "verdict": "ship"
+          "verdict": "ship",
+          "against_previous": "better"
         },
-        "render_sha256": "9c144fb0712f58a83fb33c266ba3d478fb1a774e99068e7fbd8faffb5defaf83",
+        "render_sha256": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
         "inputs": {
-          "slides/slide-01.html": "6e64e9e652770cf9cae7b92e73bbe5f672e6b49c1f95c3c282ea02d752e2ff7e",
-          "render/slide-01.png": "9c144fb0712f58a83fb33c266ba3d478fb1a774e99068e7fbd8faffb5defaf83",
+          "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+          "render/slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
           "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
           "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
           "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -142,9 +143,9 @@
       {
         "slide": 9,
         "role": "close",
-        "subject": "a dusk lake beach. One staffed white lifeguard stand sits under a lit red and white umbrella at left, a line of empty stands runs into the haze along the waterline, and a glass donation jar of coins and folded bills sits in the sand near the lens with a long violet shadow",
-        "visual_consequence": "one watched stand against a row of empty ones asks who watches the rest. The money jar in front says the one guard was paid for by giving. Both halves now read without the headline",
-        "weakness": "Round 1 repair landed. The jar now has a rolled lip, a twine tie at the neck, a visible thick base rim and a cast shadow on the raked sand. It is filled about two thirds with modelled gold and silver coin discs, with three folded bills pressed against the glass above them. At 432 px and in the thumbnail it reads as a tip jar of money, not confetti. Remaining softer points: the top layer of coins still sparkles a little like glitter, and the glass shows little refraction of the sand behind, so it reads as a pink tinted cylinder more than heavy glass. The stands are thin, evenly lit tubes on small toy wheels. The guard is a smooth kit figure in a stiff profile, but he takes up about a sixth of the frame height, well under the face scale mannequin charge. The shoreline has a readable bank and wash lines.",
+        "subject": "a dusk lake beach. One staffed white lifeguard stand under a lit red, orange and cream umbrella with a lantern at left, a row of empty stands running into the haze along the waterline, and a glass donation jar of gold and silver coins and folded bills in the raked sand near the lens with a long violet shadow",
+        "visual_consequence": "one watched stand against a line of empty ones asks who watches the rest, and the money jar in front says the one guard was paid for by giving. Both halves read without the headline. The art is unchanged from the frame accepted in the audition. Only the dek changed. It now sets six short lines in the open violet sky on the right, below the headline. It is clear of the umbrella, the far stands and the shoreline, and it has good contrast",
+        "weakness": "No new weakness, because the art is identical to the accepted frame. The audition's soft points stand. The stands are thin, evenly lit tube frames that roll on toy black wheels, most visible at the near stand's base (about x 130 and x 240, y 1390 in the 1600 wide view). The guard is a smooth kit figure in a stiff profile with one leg stuck out straight. He takes up about a sixth of the frame height, below the mannequin charge's one fifth limit. The jar's top coins sparkle a little like glitter, and the glass shows little refraction. The dek is now set smaller, so at 432 px its body type is the smallest text on the frame. It still reads as lines of copy, and nothing in the picture's argument depends on it",
         "repair": "none required",
         "encoding_reads": true,
         "dominant_subject_finished": true,
@@ -161,8 +162,8 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-09.html": "ec5b2491c40392f4f7f499c0c8a996aa219595e640bfe21b0d0cf330ac328f3e",
-          "render/slide-09.png": "6024947b4986a39e266b1b28013104fc91a88062a70633193c9b407ebfa0f415"
+          "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+          "render/slide-09.png": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc"
         }
       }
     ]
@@ -175,8 +176,8 @@
   },
   "frame_inputs": {
     "1": {
-      "slides/slide-01.html": "6e64e9e652770cf9cae7b92e73bbe5f672e6b49c1f95c3c282ea02d752e2ff7e",
-      "render/slide-01.png": "9c144fb0712f58a83fb33c266ba3d478fb1a774e99068e7fbd8faffb5defaf83",
+      "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+      "render/slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
       "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
       "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -216,8 +217,8 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-09.html": "ec5b2491c40392f4f7f499c0c8a996aa219595e640bfe21b0d0cf330ac328f3e",
-      "render/slide-09.png": "6024947b4986a39e266b1b28013104fc91a88062a70633193c9b407ebfa0f415"
+      "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+      "render/slide-09.png": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc"
     }
   },
   "needs_review": []

@@ -1,6 +1,6 @@
 {
- "caption": "Built for adults. Used on a child.\n\nParkland is the Dallas County Hospital District. Its chief health officer Brett Moran told STAT that a tool flagging patients at risk of getting worse was developed and validated for adults. Monitoring showed it had been used on a hospitalized child.\n\nParkland quickly stopped using it on children. Then it revalidated the tool and it worked for children.\n\nMoran and Kedar Mate wrote in JAMA Health Forum that a vendor's software update had altered an algorithm's outputs. Parkland suspended that tool and made a fix before turning it back on.\n\nMoran and Mate say most peer institutions may lack the resources to catch a failure that invisible. Parkland's program was built with philanthropic support.\n\nBoth catches come from Parkland's own account. How many patients did the altered tool score?\n\n#ParklandHealth #DallasCounty #JAMAHealthForum",
- "first_comment": "Sources\nParkland Health's strategic plan for fiscal years 2027 to 2031 gives its licensed beds and health centers, names it the Dallas County Hospital District and sets a conservative approach to AI (c1 c2 c25 c26). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf\nThe board packet for October 28th carries the September 23rd minutes, where the board voted unanimously to accept the plan (c3). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-10-28%20BOM%20Packet%20OPEN%20SESSION.pdf\nThe board packet for November 18th carries the October 28th minutes on the 19 deployed AI models and about 34.9 million AI-driven predictions (c5). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-11-18%20BOM%20Packet%20OPEN%20SESSION.pdf\nBrett Moran and Kedar S. Mate wrote the JAMA Health Forum viewpoint on the vendor update, the suspension, philanthropic support and what peer institutions may lack (c6 c7 c23). https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161\nKatie Palmer reported for STAT on December 14th on the shifted algorithm and the adult tool used on a child (c8 c10 c11 c12 c13 c14 c15 c16 c17). https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/\nThe full record is at https://texasaidocket.com/item/tx-2026-0445/",
+ "caption": "Built for adults. Used on a child.\n\nParkland is the Dallas County Hospital District. Its chief health officer Brett Moran told STAT that a tool flagging patients at risk of getting worse was developed and validated for adults. Monitoring showed it had been used on a hospitalized child.\n\nParkland quickly stopped using it on children. Then it revalidated the tool and it worked for children.\n\nMoran and Kedar Mate wrote in JAMA Health Forum that a vendor's software update had altered an algorithm's outputs. STAT reported that Parkland suspended it, made a fix and turned it back on.\n\nMoran and Mate say most peer institutions may lack the resources to catch a failure that invisible. Parkland's program was built with philanthropic support.\n\nBoth catches come from Parkland's own account. How many patients did the altered tool score?\n\n#ParklandHealth #DallasCounty #JAMAHealthForum",
+ "first_comment": "Sources\nParkland Health's strategic plan for fiscal years 2027 to 2031 gives its licensed beds and health centers, names it the Dallas County Hospital District and sets a conservative approach to AI (c1 c2 c25 c26). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf\nThe board packet for October 28th carries the September 23rd minutes, where the board voted unanimously to accept the plan (c3). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-10-28%20BOM%20Packet%20OPEN%20SESSION.pdf\nThe board packet for November 18th carries the October 28th minutes on the 19 deployed AI models and about 34.9 million AI-driven predictions (c5). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-11-18%20BOM%20Packet%20OPEN%20SESSION.pdf\nBrett Moran and Kedar S. Mate wrote the JAMA Health Forum viewpoint on the vendor update, the suspension, philanthropic support and what peer institutions may lack (c6 c7 c23). https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161\nKatie Palmer reported for STAT on December 14th on the shifted algorithm and the adult tool used on a child (c8 c9 c10 c11 c12 c13 c14 c15 c16 c17). https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/\nParkland's board page says members of the public may speak at its meetings (c27). https://www.parklandhealth.org/board-of-managers\nThe full record is at https://texasaidocket.com/item/tx-2026-0445/",
  "document_title": "How Parkland Health caught two problems with its AI",
  "slides": {
   "S1": {
@@ -48,23 +48,24 @@
    "n": 4,
    "counter": "04 / 09",
    "kicker": "The catch",
-   "headline": "Somebody was on duty and saw it",
-   "body": "Parkland checks its AI after it goes live, and that is how the change was caught. Each lit window is one of its 983 licensed beds.",
+   "headline": "Parkland's own checks caught it",
+   "body": "Its monitoring flagged the shift and a review found a real problem. Each lit window is one of its 983 licensed beds.",
    "claims": [
     "c1",
     "c6",
-    "c8"
+    "c8",
+    "c9"
    ],
    "labels": [],
    "file": "slides/slide-04.html",
-   "cite": "c1 c6 c8"
+   "cite": "c1 c6 c8 c9"
   },
   "S5": {
    "n": 5,
    "counter": "05 / 09",
    "kicker": "The fix",
    "headline": "They switched it off and fixed it",
-   "body": "Parkland suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.",
+   "body": "Parkland temporarily suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.",
    "claims": [
     "c7",
     "c10"
@@ -124,18 +125,18 @@
    "counter": "09 / 09",
    "kicker": "Who pays",
    "headline": "Donations helped pay for the watching",
-   "body": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.",
+   "body": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. The public may speak at Parkland's board meetings.",
    "claims": [
     "c6",
-    "c23"
+    "c23",
+    "c27"
    ],
    "labels": [],
    "file": "slides/slide-09.html",
-   "cite": "c6 c23"
+   "cite": "c6 c23 c27"
   }
  },
  "concerns": [
-  "Caption carried verbatim from out/2026-12-27/caption.txt. Its JAMA paragraph attributes 'made a fix before turning it back on' alongside the viewpoint, but that wording is STAT's (c10). JAMA says temporary suspension and consultation with the developer (c7). Carried anyway.",
   "Slide 2 dek sets the numeral 100,000, which is in no claim. It is 34.9 million over FIG.patches 349. The numeral gate needs it in the computed set, or the sentence needs a change upstream.",
   "Slide 7 headline 'They tested it on kids' can read as experimenting on children. Moran's word is 'revalidated' (c16).",
   "Slide 5 dek 'called in the developer' is stronger than the sources' 'consultation with the developer' / 'consulted with the developer' (c7 c10). The sources also say the suspension was temporary.",

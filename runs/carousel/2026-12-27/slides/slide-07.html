@@ -1,0 +1,289 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 7 of 9, THE RECHECK (c15 c16 c17). LOOK V2 watch. ROUND 3 REBUILD.
+     THE GROWTH CHART. A sunlit doorway in an old house: a deep painted jamb with pencil height ticks climbing it, and a
+     small child standing nose to the jamb, seen three quarters from behind, a big red hardback book held flat on the
+     crown of their head and pressed to the wood to take the measure, a yellow pencil waiting on the book. Warm window
+     light with live oak leaf shadows falls across the turquoise wainscot, the butter trim and the child. Type high,
+     across the quiet coral plaster above the door head. No figure is drawn: FIG is empty. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:930px">They rechecked it for kids. It worked.</h1>
+<p class="dek" id="dek" data-follow="16" style="left:74px; width:860px">Parkland stopped using the tool on children first. After it checked out for them, staff were trained again.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE PLAN, in metres. The partition wall runs along x, its two faces at z = +-WT/2; room A (the camera's) is z > 0,
+ * room B beyond the doorway is z < 0. The doorway is DW wide, centred on x = 0, DH tall. The measured jamb is the LEFT
+ * one, its painted reveal facing +x at x = -DW/2. The child stands in the doorway facing that reveal (-x), back to the
+ * camera's side, so the camera at the near right sees the child three quarters from behind and the ticks on the reveal. */
+const WT = 0.26, DW = 0.9, DH = 2.03, CAS = 0.11, JX = -DW / 2;
+const CAM = [2.55, 1.7, 2.95], FOV = 49;
+const LIGHT = { az: 58, el: 30 };            /* low window sun from room A's right: lights the reveal, the child's back and rakes the wainscot */
+const TALL = 1.05;                            /* the child's height, metres */
+const TICKS = [0.52, 0.6, 0.67, 0.74, 0.8, 0.86, 0.92, 0.98];   /* the older pencil marks, illustrative, every one under today's */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The recheck", counter: "07 / 09", src: "c15 c16 c17", fit: { min: 72, max: 86, maxLines: 2 } });
+
+  /* ---- THE LIGHT'S WORLD: the deck's dusk sky only as the room's fill (violet and rose in every shadow), a warm low key ---- */
+  const W2 = Object.assign({}, W, { exposure: (W.exposure || 1.08) * 1.06, fogDensity: 0.0001 });
+  W2.rig = Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xffd6a0, i: 5.2 }),
+    fill: Object.assign({}, W.rig.fill, { i: 0.7 }), ambient: Object.assign({}, W.rig.ambient, { i: 0.55 }) });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 80, fog: 0.0001 });
+  const LOOK = [JX + 0.12, 1.7, -0.1];
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.sky(R, W2);
+  TXT.interior(R, { w: 10, d: 9, h: 5.2, floor: 'concrete', wall: 0x8b7cf0, window: null, ceiling: true });
+
+  const tex = CH.canvasTex, rng = CH.rng;
+  const M = (name, o, phys) => { const m = phys ? new THREE.MeshPhysicalMaterial(o) : new THREE.MeshStandardMaterial(o); m.name = name; return m; };
+
+  /* ---- THE FLOOR: honey oak strips, staggered joints, a satin finish ---- */
+  const oakPaint = (bump) => (g, w, h) => { const r = rng(bump ? 5 : 4), n = 8, pw = w / n;
+    g.fillStyle = bump ? '#808080' : '#c98a4b'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) { let y = -r() * h; while (y < h) { const L = h * (0.35 + 0.5 * r()), v = r();
+      if (bump) g.fillStyle = 'rgb(200,200,200)'; else { const c = [[214, 146, 82], [196, 128, 70], [226, 160, 96], [188, 120, 64], [206, 140, 78]][Math.floor(v * 5)]; g.fillStyle = 'rgb(' + c.join(',') + ')'; }
+      g.fillRect(i * pw + 1.5, y + 1.5, pw - 3, L - 3);
+      if (!bump) for (let k = 0; k < 26; k++) { g.strokeStyle = 'rgba(120,64,30,' + (0.05 + 0.08 * r()) + ')'; g.lineWidth = 0.6 + r() * 1.2; g.beginPath(); const x0 = i * pw + 3 + r() * (pw - 6); g.moveTo(x0, y); g.bezierCurveTo(x0 + (r() - 0.5) * 6, y + L * 0.3, x0 + (r() - 0.5) * 6, y + L * 0.7, x0 + (r() - 0.5) * 4, y + L); g.stroke(); }
+      y += L; } }
+    for (let k = 0; k < 3000; k++) { g.fillStyle = r() < 0.5 ? 'rgba(60,30,20,.08)' : 'rgba(255,240,220,.06)'; g.fillRect(r() * w, r() * h, 1.2, 1.2); } };
+  const fMap = tex(THREE, 512, 1024, oakPaint(false), [10 / 0.72, 9 / 1.4]), fBump = tex(THREE, 512, 1024, oakPaint(true), [10 / 0.72, 9 / 1.4]); fBump.colorSpace = THREE.NoColorSpace;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 9), M('oak-floor-wood', { color: 0xffffff, map: fMap, bumpMap: fBump, bumpScale: 2.2, roughness: 0.42 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = 0.004; floor.receiveShadow = true; floor.userData.txBevel = false; R.scene.add(floor);
+
+  /* ---- THE WALL: lime plaster in coral, trowel mottled, with the doorway cut through it ---- */
+  const plasterPaint = (bump) => (g, w, h) => { const r = rng(bump ? 9 : 8); g.fillStyle = bump ? '#808080' : '#ff8466'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 900; k++) { const x = r() * w, y = r() * h, s = 10 + r() * 60; const gr = g.createRadialGradient(x, y, 0, x, y, s);
+      const a = bump ? 0.18 : 0.07; gr.addColorStop(0, r() < 0.5 ? 'rgba(255,236,220,' + a + ')' : 'rgba(150,50,70,' + a + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr;
+      /* drawn wrapped, so the tile has no seam */
+      for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { g.save(); g.translate(ox, oy); g.fillRect(x - s, y - s, 2 * s, 2 * s); g.restore(); } }
+    for (let k = 0; k < 6000; k++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.05)'; g.fillRect(r() * w, r() * h, 1.3, 1.3); } };
+  const plMap = tex(THREE, 512, 512, plasterPaint(false), [1, 1]), plBump = tex(THREE, 512, 512, plasterPaint(true), [1, 1]); plBump.colorSpace = THREE.NoColorSpace;
+  const plaster = M('coral-plaster-paint', { color: 0xffffff, map: plMap, bumpMap: plBump, bumpScale: 1.4, roughness: 0.9 });
+  const wallPiece = (x0, x1, y0, y1) => { const b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, WT), plaster);
+    const uv = b.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0) / 1.6, uv.getY(i) * (y1 - y0) / 1.6);
+    b.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); b.receiveShadow = true; b.castShadow = true; b.userData.txBevel = false; R.scene.add(b); return b; };
+  wallPiece(-5, JX - 0.02, 0, 5.2); wallPiece(DW / 2 + 0.02, 5, 0, 5.2); wallPiece(JX - 0.02, DW / 2 + 0.02, DH + 0.02, 5.2);
+
+  /* ---- THE TRIM: butter enamel, casings with a backband and a bead, plinth blocks, a head with a cap moulding ---- */
+  const trim = M('butter-enamel-paint', { color: 0xffd877, roughness: 0.34, clearcoat: 0.35, clearcoatRoughness: 0.4 }, true);
+  const rb = (w, h, d, r, m, x, y, z) => { const b = TXT.roundedBox(w, h, d, r, m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; R.scene.add(b); return b; };
+  const barX = (len, rad, m, x, y, z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 14), m); c.rotation.z = Math.PI / 2; c.position.set(x, y, z); c.castShadow = c.receiveShadow = true; R.scene.add(c); return c; };
+  const barY = (len, rad, m, x, y, z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 14), m); c.position.set(x, y, z); c.castShadow = c.receiveShadow = true; R.scene.add(c); return c; };
+  const ZF = WT / 2;
+  /* the jamb boards line the opening, a centimetre proud of the plaster each side */
+  const jambL = rb(0.022, DH, WT + 0.02, 0.004, trim, JX - 0.011, DH / 2, 0);
+  rb(0.022, DH, WT + 0.02, 0.004, trim, DW / 2 + 0.011, DH / 2, 0);
+  rb(DW + 0.044, 0.022, WT + 0.02, 0.004, trim, 0, DH + 0.011, 0);
+  /* a stop bead down the room B half of each jamb */
+  rb(0.014, DH, 0.04, 0.004, trim, JX + 0.007, DH / 2, -WT / 2 + 0.03);
+  [-1, 1].forEach((s) => { const xi = s * (DW / 2), xo = xi + s * CAS;
+    rb(CAS, DH + CAS, 0.022, 0.005, trim, (xi + xo) / 2, (DH + CAS) / 2, ZF + 0.021);                   /* the casing leg */
+    rb(0.028, DH + CAS + 0.03, 0.036, 0.008, trim, xo + s * 0.012, (DH + CAS + 0.03) / 2, ZF + 0.028);   /* the backband */
+    barY(DH, 0.0075, trim, xi + s * 0.012, DH / 2, ZF + 0.032);                                          /* the bead */
+    rb(CAS + 0.05, 0.24, 0.04, 0.008, trim, (xi + xo) / 2 + s * 0.012, 0.12, ZF + 0.03); });              /* plinth block */
+  rb(DW + 2 * CAS + 0.05, CAS, 0.022, 0.005, trim, 0, DH + CAS / 2, ZF + 0.021);
+  rb(DW + 2 * CAS + 0.13, 0.035, 0.05, 0.012, trim, 0, DH + CAS + 0.032, ZF + 0.035);
+  rb(DW + 2 * CAS + 0.09, 0.016, 0.042, 0.006, trim, 0, DH + CAS + 0.008, ZF + 0.03);
+
+  /* ---- THE WAINSCOT: turquoise raised panels, stiles and rails, a chair rail cap and a shoe at the floor ---- */
+  const enamel = M('turquoise-enamel-paint', { color: 0x1a9fd8, roughness: 0.36, clearcoat: 0.4, clearcoatRoughness: 0.35 }, true);
+  const wainscot = (x0, x1) => { const L = x1 - x0, cx0 = (x0 + x1) / 2;
+    rb(L, 0.2, 0.024, 0.004, enamel, cx0, 0.1, ZF + 0.012); barX(L, 0.009, enamel, cx0, 0.2, ZF + 0.02); barX(L, 0.012, enamel, cx0, 0.012, ZF + 0.026);
+    rb(L, 0.62, 0.008, 0.002, enamel, cx0, 0.21 + 0.31, ZF + 0.004);
+    rb(L, 0.1, 0.02, 0.004, enamel, cx0, 0.26, ZF + 0.01); rb(L, 0.1, 0.02, 0.004, enamel, cx0, 0.78, ZF + 0.01);
+    rb(L + 0.02, 0.05, 0.046, 0.014, enamel, cx0, 0.855, ZF + 0.023);
+    const n = Math.max(1, Math.round(L / 0.62)), p = L / n;
+    for (let i = 0; i <= n; i++) rb(0.1, 0.42, 0.02, 0.004, enamel, x0 + i * p + (i === 0 ? 0.05 : i === n ? -0.05 : 0), 0.52, ZF + 0.01);
+    for (let i = 0; i < n; i++) { const fx = x0 + (i + 0.5) * p; rb(p - 0.16, 0.34, 0.02, 0.009, enamel, fx, 0.52, ZF + 0.012); } };
+  wainscot(-5, JX - CAS - 0.05); wainscot(DW / 2 + CAS + 0.05, 5);
+
+  /* ---- THE MARKS: pencil ticks climbing the reveal, each with a scrawl beside it (illegible, no numeral, no name) ---- */
+  const PLH = DH, PLW = WT + 0.02;
+  let todayH = null;
+  const marks = (todayY) => (g, w, h) => { g.clearRect(0, 0, w, h); const r = rng(12);
+    const line = (hm, fresh) => { const y = (1 - hm / PLH) * h, x1 = w * (0.62 + 0.12 * r());
+      g.strokeStyle = fresh ? 'rgba(44,30,70,0.95)' : 'rgba(70,58,98,' + (0.55 + 0.2 * r()) + ')'; g.lineCap = 'round';
+      g.lineWidth = fresh ? 6.5 : 5; g.beginPath(); g.moveTo(8, y + (r() - 0.5) * 2); g.lineTo(x1, y + (r() - 0.5) * 3); g.stroke();
+      /* a scrawl under the tick: loops and a dash, never a letter or a digit */
+      g.lineWidth = fresh ? 3.2 : 2.6; g.beginPath(); let x = 14 + r() * 10, yy = y + 16 + r() * 4; g.moveTo(x, yy);
+      for (let k = 0; k < 9; k++) { x += 9 + r() * 6; g.quadraticCurveTo(x - 6, yy - 9 - r() * 6, x, yy + (r() - 0.5) * 3); }
+      g.stroke(); g.beginPath(); g.moveTo(x + 10, yy - 2); g.lineTo(x + 26 + r() * 12, yy - 3); g.stroke(); };
+    TICKS.forEach((t) => line(t, false));
+    if (todayY != null) line(todayY, true);
+    for (let k = 0; k < 400; k++) { g.fillStyle = 'rgba(80,60,100,' + (0.04 + 0.05 * r()) + ')'; g.fillRect(r() * w * 0.8, r() * h, 1.4, 1.4); } };
+
+  /* ---- THE CHILD: the deck's child at a child's height, nose to the jamb, back to the camera's side ---- */
+  const child = K.make('child', { tall: TALL, seed: 58, pose: 'stand', role: 'resident', hat: 'none', shirt: 0xf0436e, trousers: 0x2f4fb8, vest: false, headPitch: -0.05 });
+  /* a child's head is a larger share of the body than an adult's: the head pivot (the group at the neck carrying the
+   * face) grows by HEAD_K so the figure reads as a child, never a small adult */
+  const HEAD_K = 1.28; let headPivot = null;
+  child.traverse((m) => { if (headPivot || !m.isMesh || !m.material || !/p-skin-face/.test(m.material.name || '')) return; headPivot = m.parent; });
+  if (headPivot && headPivot.children.length > 40) throw new Error('the head group holds the whole body');
+  if (!headPivot) throw new Error('the child head pivot was not found');
+  /* the person is built flat: every head part (face, hair, brows, eyes, ears) is a mesh of its own whose geometry starts
+   * above the chin, so those grow about the chin point and the body stays */
+  { let face = null; headPivot.children.forEach((m) => { if (m.isMesh && /p-skin-face/.test(m.material.name || '')) face = m; });
+    face.geometry.computeBoundingBox(); const fb = face.geometry.boundingBox, chin = new THREE.Vector3((fb.min.x + fb.max.x) / 2, fb.min.y, (fb.min.z + fb.max.z) / 2);
+    let n = 0; headPivot.children.forEach((m) => { if (!m.isMesh) return; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m.matrix);
+      const top = face.geometry.boundingBox.max.y; if (b.min.y < chin.y - 0.03 && !(b.max.y > top - 0.03 && (b.min.y + b.max.y) / 2 > chin.y - 0.06)) return; m.position.sub(chin).multiplyScalar(HEAD_K).add(chin); m.scale.multiplyScalar(HEAD_K); n++; });
+    if (n < 2) throw new Error('only ' + n + ' head parts found'); }
+  child.rotation.y = -Math.PI / 2;
+  child.position.set(JX + 0.2, 0.004, -0.13);
+  TXT.add(R, child); TXT.contact(R, child, { dirt: false });
+  child.updateMatrixWorld(true);
+  let cb = new THREE.Box3().setFromObject(child);
+  if (cb.min.x < JX + 0.004) { child.position.x += (JX + 0.006 - cb.min.x); child.updateMatrixWorld(true); cb = new THREE.Box3().setFromObject(child); }
+  const kidH = cb.max.y - 0.004;
+  if (Math.abs(kidH / TALL - 1) > 0.07) throw new Error('the child stands ' + kidH.toFixed(3) + ' m, planned ' + TALL);
+  /* the crown: the highest skin or hair within the head's own span */
+  let crown = { y: -1, x: 0, z: 0 }; { const v = new THREE.Vector3(); child.traverse((m) => { if (!m.isMesh || !m.geometry.attributes.position) return; const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (v.y > crown.y) crown = { y: v.y, x: v.x, z: v.z }; } }); }
+  todayH = crown.y - 0.004;
+  if (!(todayH > TICKS[TICKS.length - 1] + 0.02)) throw new Error('today\'s mark ' + todayH.toFixed(3) + ' must stand above every older tick');
+  TICKS.forEach((t, i) => { if (i && !(t > TICKS[i - 1])) throw new Error('the ticks must climb'); });
+
+  const mk = tex(THREE, 512, 2048, marks(todayH));
+  const markMat = M('pencil-marks', { map: mk, transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }); markMat.userData.txSurface = false;
+  const markP = new THREE.Mesh(new THREE.PlaneGeometry(PLW, PLH), markMat); markP.rotation.y = Math.PI / 2; markP.position.set(JX + 0.0005, PLH / 2, 0); markP.receiveShadow = true; markP.userData.txBevel = false; R.scene.add(markP);
+
+  /* ---- THE BOOK: a big cloth hardback, boards proud of a cream page block, a rounded spine, held flat on the crown and
+   * butted against the jamb where today's mark is drawn ---- */
+  const BL = 0.33, BW = 0.255, BT = 0.046;
+  const clothPaint = (bump) => (g, w, h) => { const r = rng(bump ? 15 : 14); g.fillStyle = bump ? '#808080' : '#e2413a'; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 2) { g.fillStyle = bump ? 'rgba(255,255,255,.18)' : 'rgba(255,190,170,.06)'; g.fillRect(0, y, w, 1); }
+    for (let x = 0; x < w; x += 2) { g.fillStyle = bump ? 'rgba(0,0,0,.14)' : 'rgba(90,10,30,.06)'; g.fillRect(x, 0, 1, h); }
+    for (let k = 0; k < 1500; k++) { g.fillStyle = r() < 0.5 ? 'rgba(90,10,30,.1)' : 'rgba(255,210,190,.08)'; g.fillRect(r() * w, r() * h, 2, 2); }
+    if (!bump) for (let k = 0; k < 40; k++) { g.strokeStyle = 'rgba(255,214,190,' + (0.08 + 0.1 * r()) + ')'; g.lineWidth = 1 + r() * 2; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 40, y + (r() - 0.5) * 40); g.stroke(); } };
+  const cloth = M('bookcloth-fabric', { color: 0xffffff, map: tex(THREE, 256, 256, clothPaint(false), [2, 2]), bumpMap: (() => { const t = tex(THREE, 256, 256, clothPaint(true), [2, 2]); t.colorSpace = THREE.NoColorSpace; return t; })(), bumpScale: 1.2, roughness: 0.78, sheen: 0.4, sheenColor: 0xffc0b0 }, true);
+  const pagePaint = (g, w, h) => { const r = rng(16); g.fillStyle = '#f6ead0'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 2 + Math.floor(r() * 2)) { g.fillStyle = 'rgba(150,120,100,' + (0.12 + 0.14 * r()) + ')'; g.fillRect(0, y, w, 1); } };
+  const pages = M('paper-pages', { color: 0xffffff, map: tex(THREE, 512, 128, pagePaint), roughness: 0.9 });
+  const book = new THREE.Group(); book.name = 'hardback-book';
+  const board = (y) => { const b = TXT.roundedBox(BL, 0.0042, BW, 0.0018, cloth); b.position.set(BL / 2, y, 0); book.add(b); };
+  board(0.0021); board(BT - 0.0021);
+  const block = TXT.roundedBox(BL - 0.008, BT - 0.0084, BW - 0.012, 0.002, pages); block.position.set(BL / 2, BT / 2, -0.004); book.add(block);
+  const spine = new THREE.Mesh(new THREE.CylinderGeometry(BT / 2, BT / 2, BL, 28), cloth); spine.rotation.z = Math.PI / 2; spine.scale.set(1, 1, 0.42); spine.position.set(BL / 2, BT / 2, BW / 2 - 0.003); book.add(spine);
+  const band = M('silk-headband-fabric', { color: 0xffd23c, roughness: 0.5 });
+  [0.004, BL - 0.004].forEach((x) => { const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, BT - 0.012, 10), band); hb.position.set(x, BT / 2, BW / 2 - 0.012); book.add(hb); });
+  book.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+  book.position.set(JX + 0.0008, todayH, crown.z); book.rotation.z = 0.0;
+  R.scene.add(book);
+
+  /* a yellow hex pencil waiting on the book, sharpened, with a ferrule and an eraser */
+  const pencil = new THREE.Group(); pencil.name = 'pencil';
+  const pYel = M('yellow-pencil-paint', { color: 0xffc23a, roughness: 0.32, clearcoat: 0.6 }, true);
+  const pWood = M('cedar-wood', { color: 0xe7b585, roughness: 0.8 }), pLead = M('graphite-lead', { color: 0x3a3448, roughness: 0.4, metalness: 0.3 });
+  const pFer = M('brushed-brass-ferrule', { color: 0xd8c08a, metalness: 1, roughness: 0.3 }), pEr = M('pink-eraser-rubber', { color: 0xff8fa8, roughness: 0.85 });
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0038, 0.15, 6), pYel); pencil.add(shaft);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0036, 0.019, 18), pWood); cone.position.y = 0.0845; pencil.add(cone);
+  const lead = new THREE.Mesh(new THREE.CylinderGeometry(0.0002, 0.0012, 0.005, 12), pLead); lead.position.y = 0.0965; pencil.add(lead);
+  const fer = new THREE.Mesh(new THREE.CylinderGeometry(0.0041, 0.0041, 0.013, 18), pFer); fer.position.y = -0.0815; pencil.add(fer);
+  const er = TXT.roundedBox(0.0074, 0.009, 0.0074, 0.0034, pEr); er.position.y = -0.092; pencil.add(er);
+  pencil.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+  const pencilRoll = new THREE.Group(); pencilRoll.add(pencil); pencil.rotation.z = Math.PI / 2;
+  pencilRoll.position.set(JX + 0.17, todayH + BT + 0.0038, crown.z + 0.03); pencilRoll.rotation.y = 0.5;
+  R.scene.add(pencilRoll);
+
+  /* ---- ROOM B through the doorway: the door leaf swung back, turquoise four panels, a brass knob ---- */
+  const doorM = M('turquoise-door-paint', { color: 0x3cc4f0, roughness: 0.38, clearcoat: 0.35 }, true);
+  const door = new THREE.Group(); door.name = 'door-leaf';
+  { const leaf = TXT.roundedBox(DW - 0.01, DH - 0.01, 0.042, 0.006, doorM); leaf.position.set((DW - 0.01) / 2, DH / 2, 0); door.add(leaf);
+    [[0.55, 0.42], [1.4, 0.7]].forEach(([cy, ph]) => [0.24, 0.62].forEach((cx) => { [-1, 1].forEach((s) => { const f = TXT.roundedBox(0.3, ph, 0.012, 0.006, doorM); f.position.set(cx, cy, s * 0.024); door.add(f); }); }));
+    const brass = M('polished-brass-knob', { color: 0xf0c060, metalness: 1, roughness: 0.22 });
+    [-1, 1].forEach((s) => { const k = new THREE.Mesh(new THREE.SphereGeometry(0.028, 24, 16), brass); k.position.set(DW - 0.075, 0.95, s * 0.068); door.add(k);
+      const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.01, 24), brass); rose.rotation.x = Math.PI / 2; rose.position.set(DW - 0.075, 0.95, s * 0.026); door.add(rose);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.012, 0.04, 16), brass); neck.rotation.x = Math.PI / 2; neck.position.set(DW - 0.075, 0.95, s * 0.045); door.add(neck); }); }
+  door.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+  door.position.set(JX + 0.005, 0.006, -WT / 2 - 0.03); door.rotation.y = 1.78;
+  R.scene.add(door);
+
+  /* ---- THE WINDOW AND THE OAK: an unseen sash window toward the sun, and a live oak's leaves outside it, cast into the
+   * key as two masks the camera never draws. The leaves move in the film; the sash does not ---- */
+  const L = new THREE.Vector3(Math.sin(LIGHT.az * Math.PI / 180) * Math.cos(LIGHT.el * Math.PI / 180), Math.sin(LIGHT.el * Math.PI / 180), Math.cos(LIGHT.az * Math.PI / 180) * Math.cos(LIGHT.el * Math.PI / 180));
+  const P0 = new THREE.Vector3(JX + 0.1, 0.95, 0.05);
+  const maskMesh = (paint, size, dist, name, res) => { const t = tex(THREE, res || 1024, res || 1024, paint);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, colorWrite: false, depthWrite: false, side: THREE.DoubleSide }));
+    m.material.name = name; m.material.userData.txSurface = false; m.userData.txBevel = false;
+    m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5, side: THREE.DoubleSide });
+    m.position.copy(P0).addScaledVector(L, dist); m.lookAt(P0); m.castShadow = true; m.receiveShadow = false; m.name = name; R.scene.add(m); return m; };
+  /* the sash: opaque everywhere but a 1.3 by 1.7 m two over two window centred on the doorway, so the patch of sun lands
+   * on the jamb, the child and the wainscot, and the plaster under the type stays in the room's violet shade */
+  const SASH = 14, HW = 1.3, HH = 1.6;
+  const sash = maskMesh((g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); const k = w / SASH;
+    const x0 = w / 2 - HW / 2 * k, x1 = w / 2 + HW / 2 * k, y0 = h / 2 - HH / 2 * k + 0.22 * k, y1 = y0 + HH * k; g.clearRect(x0, y0, x1 - x0, y1 - y0);
+    g.fillRect((x0 + x1) / 2 - 0.025 * k, y0, 0.05 * k, y1 - y0); g.fillRect(x0, (y0 + y1) / 2 - 0.035 * k, x1 - x0, 0.07 * k);
+    g.fillRect(x0, y0 + (y1 - y0) * 0.25 - 0.015 * k, x1 - x0, 0.03 * k); g.fillRect(x0, y0 + (y1 - y0) * 0.75 - 0.015 * k, x1 - x0, 0.03 * k); }, SASH, 3.4, 'window-sash-mask', 2048);
+  const leaves = maskMesh((g, w, h) => { g.clearRect(0, 0, w, h); const r = rng(33); g.fillStyle = '#000'; g.strokeStyle = '#000';
+    const branch = (x, y, a, len, depth) => { const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len; g.lineWidth = Math.max(2, depth * 4); g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+      for (let k = 0; k < 7; k++) { const t = r(), lx = x + (x2 - x) * t + (r() - 0.5) * 30, ly = y + (y2 - y) * t + (r() - 0.5) * 30; g.beginPath(); g.ellipse(lx, ly, 9 + r() * 9, 5 + r() * 5, r() * 3.14, 0, 7); g.fill(); }
+      if (depth > 0) { branch(x2, y2, a + 0.5 + r() * 0.4, len * 0.7, depth - 1); branch(x2, y2, a - 0.5 - r() * 0.4, len * 0.7, depth - 1); } };
+    branch(w * 0.74, h * 0.3, 2.4, 75, 4); branch(w * 0.66, h * 0.26, 1.9, 70, 3); branch(w * 0.3, h * 0.36, 0.7, 60, 3); branch(w * 0.74, h * 0.62, 2.9, 55, 3); }, 3.4, 2.2, 'oak-leaf-mask');
+  const leavesBase = leaves.position.clone();
+
+  /* ---- THE KEY ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 5.5, 4096), Object.assign(CH.rigOpts([P0.x, P0.y, P0.z], { distance: 9, shadowFar: 30, normalBias: 0.012 }), { light: LIGHT }));
+  CH.unacne(R, 0.012);
+
+  /* ---- THE CHECKS ---- */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  if (dk.bottom > 520) throw new Error('the dek runs too low: bottom ' + Math.round(dk.bottom));
+  const tbox = [Math.min(hk.left, dk.left) - 12, hk.top - 12, Math.max(hk.right, dk.right) + 12, dk.bottom + 12];
+  /* the type stands on the plaster: the door head's cap moulding projects under the dek across the type's width */
+  { const capY = DH + CAS + 0.05; [-DW / 2 - CAS - 0.06, DW / 2 + CAS + 0.06].forEach((x) => { const q = CH.project(THREE, R, [x, capY, ZF + 0.06]); if (q[1] < dk.bottom + 16) throw new Error('the door head at y ' + Math.round(q[1]) + ' runs into the type at ' + Math.round(dk.bottom)); }); }
+  /* the book is on the crown and against the jamb */
+  { book.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(book); if (Math.abs(bb.min.x - JX) > 0.004) throw new Error('the book is ' + (bb.min.x - JX).toFixed(3) + ' m off the jamb');
+    if (Math.abs(bb.min.y - crown.y) > 0.012) throw new Error('the book floats ' + (bb.min.y - crown.y).toFixed(3) + ' m over the crown'); }
+  /* the child: three quarters away and no taller on the frame than the brief allows */
+  { const a = CH.project(THREE, R, [child.position.x, 0, child.position.z]), b = CH.project(THREE, R, [child.position.x, kidH, child.position.z]), hpx = Math.abs(a[1] - b[1]);
+    if (hpx > CH.H * 0.38) throw new Error('the child stands ' + Math.round(hpx) + ' px, over 0.38 of the frame');
+    const r = CH.rectOf(THREE, R, child, 0); if (r[1] < tbox[3]) throw new Error('the child rises into the type'); }
+  const cpos = CH.project(THREE, R, [crown.x, crown.y, crown.z]);
+  window.__dbg07 = { crown: [crown.x, crown.y, crown.z].map((v) => +v.toFixed(3)), crownPx: cpos.map(Math.round), child: CH.rectOf(THREE, R, child, 0).map(Math.round), tbox: tbox.map(Math.round),
+    head: CH.project(THREE, R, [0, DH + CAS, ZF]).map(Math.round), floorJ: CH.project(THREE, R, [JX, 0, 0]).map(Math.round) };
+
+  /* ---- THE FILM: the oak's leaves stir in the window light, the pencil rolls a little on the book, the door leaf drifts ---- */
+  const lr = new THREE.Vector3().crossVectors(L, new THREE.Vector3(0, 1, 0)).normalize();
+  TXT.act(R, leaves, 'fn', { name: 'oak-leaves-stir', fn: (t, obj) => { const s = Math.sin(t * 2 * Math.PI / 3.6), s2 = Math.sin(t * 2 * Math.PI / 1.7 + 1);
+    obj.position.copy(leavesBase).addScaledVector(lr, 0.07 * s + 0.015 * s2).add(new THREE.Vector3(0, 0.025 * s2, 0)); obj.lookAt(P0); obj.rotateZ(0.05 * s); } });
+  TXT.act(R, pencil, 'fn', { name: 'pencil-rolls', fn: (t, obj) => { const s = Math.sin(t * 2 * Math.PI / 4.5); obj.rotation.x = s * 0.9; obj.position.z = -s * 0.9 * 0.0038; } });
+  TXT.act(R, door, 'swing', { name: 'door-drifts', axis: [0, 1, 0], amp: 0.07, period: 7.5 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    [".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.78, fade: 110 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

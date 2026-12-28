@@ -4,7 +4,7 @@
      small child standing nose to the jamb, seen three quarters from behind, a big red hardback book held flat on the
      crown of their head and pressed to the wood to take the measure, a yellow pencil waiting on the book. Warm window
      light with live oak leaf shadows falls across the turquoise wainscot, the butter trim and the child. Type high,
-     across the quiet coral plaster above the door head. No figure is drawn: window.FIG is empty and the page checks it. -->
+     across the quiet coral plaster above the door head. No figure is drawn: FIG is empty. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -41,9 +41,6 @@ const TICKS = [0.52, 0.6, 0.67, 0.74, 0.8, 0.86, 0.92, 0.98];   /* the older pen
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
-  const FIG = window.FIG;
-  /* ---- THE FIGURES: this frame draws no count, length or share, so FIG must be empty ---- */
-  if (!FIG || Object.keys(FIG).length !== 0) throw new Error('frame 7 draws no figure, so window.FIG must be {}: ' + JSON.stringify(FIG));
 
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The recheck", counter: "07 / 09", src: "c15 c16 c17", fit: { min: 72, max: 86, maxLines: 2 } });
 

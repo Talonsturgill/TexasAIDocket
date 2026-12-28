@@ -1,0 +1,25 @@
+port audit  /home/user/TexasAIDocket
+
+  [SKIP] coverage
+         92/401 ported (23%), 136 deliberately dropped
+         still to port: alaska-ai-scanner 27, alaska-ai-weekly 222, alaskaaicarousels 60
+  [PASS] residue
+         no Alaska names outside the allowlist
+  [PASS] wiring
+         all 233 script(s) reachable
+  [PASS] schema
+         200 ledger file(s) valid
+  [PASS] archive
+         all 6 append-only path(s) are committed
+  [PASS] links
+         82147 internal link(s) resolve
+  [PASS] assets
+         18 asset reference(s) resolve and every named face is defined
+  [PASS] refs
+         793 cited path(s) all exist, 2 planned and 1 written at run time
+  [PASS] agents
+         10 agent reference(s) all resolve
+  [SKIP] parity
+         reference /home/user/alaskaaicarousels/config/brand.yaml not on disk
+
+port audit: clean

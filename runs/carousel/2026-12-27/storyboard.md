@@ -36,7 +36,7 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 |---|---|---|
 | 01 | WIDE, eye 2.2 to 3 m from the shallow end or a corner, the chair near and tall, the rings running away across the water | the lifeguard_chair, white steel tube and warm slats under a red and white umbrella, coral dusk key, contact and long cast shadow on the pool deck |
 | 02 | LOW and RAKED across the quilt from its unfinished near edge, the patches running back into soft focus | the quilt, cotton patches in many Texas prints with puffed batting, sewn seams, stitching in rows, folds and a turned back corner, raking light so every patch has a lit edge and a shaded edge |
-| 03 | LONG LENS, a 120 mm look held at lamp height, the heads large and overlapping over violet crowns | the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on its own arm |
+| 03 | LONG LENS, a 120 mm look held at lamp height, the masts rising from the bottom edge over the street and its roofs | the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on the street tree under it |
 | 04 | WIDE, exterior three quarter on the near corner from just under the roof line, the whole tower and its streets in frame, the chair against the sky | the hospital tower, precast bands and recessed windows glowing warm with sills and fins, a lit face and a second face, the oversized chair crisp on its roof |
 | 05 | CLOSE, raked three quarter from the handle side at eye level, the near switch large and the row receding in soft focus | the near disconnect switch, a folded steel enclosure with a yellow cast lever, a knurled grip, a pivot bolt and a hasp, a hard cast shadow on the block wall |
 | 06 | CLOSE, camera 0.25 m off the boards, the boots huge, crop at mid thigh so there is no face | the pair of cowboy boots, tooled leather with stitched shafts, pull straps, stacked heels and pointed toes, creased vamps, dusty welt, warm low key and long shadow down the boards |
@@ -163,7 +163,7 @@ data_in_art:
 slide: 3
 layout: DIAGRAM
 primary_image:
-  subject: six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which burns signal green
+  subject: a row of cobra head street lamps stacked by a long lens down a street at dusk, all burning warm except the nearest, which burns signal green
   rect:
   - 0
   - 0
@@ -183,8 +183,8 @@ job: 'Shows the fault: an output that is different after an update, with no alar
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the top of the dusk sky). Middle third, six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which . Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
-  focal: six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which burns signal green
+  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the top of the dusk sky). Middle third, a row of cobra head street lamps stacked by a long lens down a street at dusk, all burning warm except the nearest, whic. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
+  focal: a row of cobra head street lamps stacked by a long lens down a street at dusk, all burning warm except the nearest, which burns signal green
 art:
   technique: txthree
   why_this_technique: Nobody looks at a streetlight until one burns the wrong colour.
@@ -193,7 +193,7 @@ art:
 verbatim: []
 acceptance:
 - the headline reads "Then an update changed the answers"
-- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on its own arm'
+- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on the street tree under it'
 - the nearest street lamp with its row owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
@@ -228,10 +228,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims: [c1, c6, c8]
+claims: [c1, c6, c8, c9]
 type:
-  hook: "Somebody was on duty and saw it"
-  dek: "Parkland checks its AI after it goes live, and that is how the change was caught. Each lit window is one of its 983 licensed beds."
+  hook: "Parkland's own checks caught it"
+  dek: "Its monitoring flagged the shift and a review found a real problem. Each lit window is one of its 983 licensed beds."
 job: 'Answers the cover''s question: people were watching.'
 numerals:
 - value: '983'
@@ -247,7 +247,7 @@ art:
   value_structure: LOOK V2 watch, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
-- the headline reads "Somebody was on duty and saw it"
+- the headline reads "Parkland's own checks caught it"
 - 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the hospital tower, precast bands and recessed windows glowing warm with sills and fins, a lit face and a second face, the oversized chair crisp on its roof'
 - the hospital tower with the chair on its roof owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
@@ -285,7 +285,7 @@ accent: '#4FC79A'
 claims: [c7, c10]
 type:
   hook: "They switched it off and fixed it"
-  dek: "Parkland suspended the tool, consulted the developer and made a fix. Then it turned the tool back on."
+  dek: "Parkland temporarily suspended the tool, consulted the developer and made a fix. Then it turned the tool back on."
 job: 'Shows the action: one tool off, everything else kept running.'
 numerals: []
 composition:
@@ -488,10 +488,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims: [c6, c23]
+claims: [c6, c23, c27]
 type:
   hook: "Donations helped pay for the watching"
-  dek: "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI."
+  dek: "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. The public may speak at Parkland's board meetings."
 job: The consequence, and one thing a reader can do.
 numerals: []
 composition:

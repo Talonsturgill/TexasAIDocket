@@ -1,0 +1,8 @@
+prompt audit: UNMEASURED, a log was read and no tool dispatch line parsed, so the format may have moved
+             this is not a clean result. The scheduled runner passes --debug and
+             writes /tmp/claude-code.log
+
+no-stall hook: armed at 2026-12-28T05:07:28Z
+  at session start it judged the session unattended (CLAUDE_CODE_SESSION_ATTENDED=0), and the host's CLAUDE_CODE_SESSION_ATTENDED was 0. Every later call is judged again when it is made
+  judged the session unattended from 2026-12-28T05:07:28Z (CLAUDE_CODE_SESSION_ATTENDED=0)
+  refused nothing

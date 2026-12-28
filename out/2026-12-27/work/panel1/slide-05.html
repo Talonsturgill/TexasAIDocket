@@ -1,0 +1,299 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 5 of 9, THE FIX (c7 c10). LOOK V2 watch. REBUILD round 3, concept 2.
+     THE DISCONNECT LEVER. A row of heavy cobalt powder coat safety disconnects bolted along a coral painted block wall.
+     The nearest, large and raked three quarter from its handle side, has its cast lever thrown down to off, and exactly
+     FIG.suspended_tools lockout tag in the deck's accent hangs from its hasp on a steel wire: the AI tool Parkland's
+     monitoring caught. Further along the wall, softer, the same switches stand with their levers up, on. A hard warm
+     window light rakes in from the handle side, its mullion shadow crossing the near box. Type high on the quiet wall. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:168px; width:680px">They switched it off and fixed it</h1>
+<p class="dek" id="dek" data-follow="24" style="left:74px; width:470px; font-size:30px">Parkland temporarily suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.</p>
+<script>window.FIG = {"suspended_tools": 1};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* TRUE SCALE, metres, y up. The block wall's faces stand on z = 0, the switches bolt to it. */
+const BW = 0.30, BH = 0.52, BD = 0.16;               /* a 60 A heavy duty safety switch enclosure */
+const SW_Y = 1.36;                                    /* centre height of every switch */
+const ROW_X = [0, -0.95, -1.9, -2.85];                /* the near switch, then the row further along the wall */
+const OFF_IDX = [0];                                  /* which of the row is thrown: the near one */
+const PIV = [BW / 2 + 0.014, 0.06, 0.098];           /* the lever's pivot on the right side, enclosure local */
+const ARM_L = 0.2, ON_A = 0.5, OFF_A = 2.42;          /* rotation.x of the lever: on points up, off points down */
+const BLOCK = [0.39, 0.19, 0.1], JOINT = 0.01;
+const KEY = { az: 70, el: 22 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'suspended_tools') throw new Error('FIG must carry exactly suspended_tools');
+  const NOFF = FIG.suspended_tools;
+  if (!Number.isInteger(NOFF) || NOFF < 1 || NOFF >= ROW_X.length) throw new Error('suspended_tools must be a whole count under the switch count: ' + NOFF);
+  if (OFF_IDX.length !== NOFF) throw new Error('the plan throws ' + OFF_IDX.length + ' switches, FIG.suspended_tools says ' + NOFF);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The fix", counter: "05 / 09", src: "c7 c10", fit: { min: 70, max: 86, maxLines: 3 } });
+
+  const W2 = Object.assign({}, W);
+  const R = CH.stage(TXT, gl, W2, { fov: 36, near: 0.05, far: 200, fog: 0 });
+  TXT.sky(R, W2);
+  const rnd = CH.rng(5052);
+
+  /* ---- THE WALL: painted concrete block in running bond, every block a rounded unit standing proud of a tooled
+   * concave joint, so the raking key gives each course a lit lip and a shadowed underside ---- */
+  const paintTex = CH.canvasTex(THREE, 512, 256, (g, w, h) => {
+    const r = CH.rng(78); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const s = 0.6 + r() * 2.4; g.fillStyle = r() < 0.55 ? 'rgba(120,40,90,' + (0.04 + 0.1 * r()).toFixed(3) + ')' : 'rgba(255,245,235,' + (0.05 + 0.09 * r()).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, s, s); }
+    for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(90,30,90,' + (0.06 + 0.12 * r()).toFixed(3) + ')'; g.beginPath(); g.ellipse(r() * w, r() * h, 0.5 + r() * 1.4, 0.4 + r() * 1.1, r() * 3, 0, 7); g.fill(); }   /* the open pores of the block the paint bridged */
+  });
+  const blockMat = new THREE.MeshStandardMaterial({ name: 'painted-concrete-block', color: 0xffffff, map: paintTex, roughness: 0.86, metalness: 0 });
+  blockMat.userData.txSurface = 'paint';
+  const blockGeo = TXT.roundedBox(BLOCK[0], BLOCK[1], BLOCK[2], 0.007, blockMat, { segments: 3 }).geometry;
+  const X0 = -5.5, X1 = 2.2, Y0 = 0.0, Y1 = 3.2, px = BLOCK[0] + JOINT, py = BLOCK[1] + JOINT;
+  const list = [];
+  for (let j = 0; Y0 + j * py < Y1; j++) { const off = (j % 2) * px / 2; for (let i = -1; X0 + i * px < X1; i++) list.push([X0 + off + i * px + px / 2, Y0 + j * py + py / 2]); }
+  const blocks = new THREE.InstancedMesh(blockGeo, blockMat, list.length); blocks.name = 'painted-block-wall';
+  const base = new THREE.Color(0xf29a84), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), cc = new THREE.Color();
+  list.forEach((p, k) => {
+    q.setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.01, (rnd() - 0.5) * 0.01, (rnd() - 0.5) * 0.006));
+    m4.compose(new THREE.Vector3(p[0], p[1], -BLOCK[2] / 2 + (rnd() - 0.5) * 0.002), q, new THREE.Vector3(1, 1 + (rnd() - 0.5) * 0.02, 1));
+    blocks.setMatrixAt(k, m4);
+    cc.copy(base).offsetHSL((rnd() - 0.5) * 0.012, (rnd() - 0.5) * 0.05, (rnd() - 0.5) * 0.04); blocks.setColorAt(k, cc);
+  });
+  blocks.castShadow = true; blocks.receiveShadow = true; R.scene.add(blocks);
+  const mortarMat = new THREE.MeshStandardMaterial({ name: 'painted-mortar-joint', color: 0xd98a86, roughness: 0.95 });
+  mortarMat.userData.txSurface = 'concrete';
+  const mortar = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0 + 1, Y1 - Y0 + 1), mortarMat);
+  mortar.position.set((X0 + X1) / 2, (Y0 + Y1) / 2, -0.008); mortar.receiveShadow = true; mortar.userData.txBevel = false; R.scene.add(mortar);
+  TXT.ground(R, { surface: 'concrete', size: 14, tile: 2, seed: 2706 });
+
+  /* ---- MATERIALS ---- */
+  /* cobalt powder coat, satin, its colour carried in the map so the scuffs and chips can read lighter than the coat */
+  const coatPaint = (seed, wear) => (g, w, h) => { const r = CH.rng(seed); g.fillStyle = '#2f5ccc'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 14000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(20,30,110,' + (0.05 + 0.08 * r()).toFixed(3) + ')' : 'rgba(150,180,255,' + (0.04 + 0.06 * r()).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, 1.4, 1.4); }   /* orange peel */
+    for (let i = 0; i < 160 * wear; i++) { const e = r() < 0.6, x = e ? (r() < 0.5 ? r() * 46 : w - r() * 46) : r() * w, y = e ? r() * h : (r() < 0.5 ? r() * 46 : h - r() * 46);
+      g.strokeStyle = 'rgba(190,205,240,' + (0.12 + 0.3 * r()).toFixed(3) + ')'; g.lineWidth = 0.6 + r() * 1.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 60, y + (r() - 0.5) * 22); g.stroke(); }   /* rub marks */
+    for (let i = 0; i < 40 * wear; i++) { const x = r() < 0.5 ? r() * 26 : w - r() * 26, y = r() * h; g.fillStyle = 'rgba(214,220,236,' + (0.5 + 0.4 * r()).toFixed(3) + ')'; g.beginPath(); g.ellipse(x, y, 1 + r() * 4, 0.8 + r() * 3, r() * 3, 0, 7); g.fill(); }   /* chips to bare steel */
+    const gr = g.createLinearGradient(0, h * 0.5, 0, h); gr.addColorStop(0, 'rgba(40,20,70,0)'); gr.addColorStop(1, 'rgba(40,20,70,0.22)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);   /* grime toward the foot */
+    for (let i = 0; i < 18; i++) { g.strokeStyle = 'rgba(40,24,80,' + (0.06 + 0.08 * r()).toFixed(3) + ')'; g.lineWidth = 2 + r() * 5; const x = r() * w; g.beginPath(); g.moveTo(x, h * (0.2 + 0.3 * r())); g.lineTo(x + (r() - 0.5) * 8, h); g.stroke(); } };   /* streaks off the hood */
+  const coatTex = CH.canvasTex(THREE, 512, 1024, coatPaint(911, 1));
+  const coat = new THREE.MeshPhysicalMaterial({ name: 'powder-coat-steel-enclosure', color: 0xffffff, map: coatTex, roughness: 0.36, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+  coat.userData.txSurface = 'paint';
+  const coatDoorTex = CH.canvasTex(THREE, 512, 1024, coatPaint(913, 1.6));
+  const coatDoor = coat.clone(); coatDoor.map = coatDoorTex; coatDoor.name = 'powder-coat-steel-door';
+  /* the cast handle: sand cast aluminium painted sun yellow, the paint worn off its high points */
+  const castTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const r = CH.rng(441); g.fillStyle = '#ffbf2e'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 6000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(150,70,10,' + (0.06 + 0.1 * r()).toFixed(3) + ')' : 'rgba(255,240,190,' + (0.05 + 0.08 * r()).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(225,222,215,' + (0.5 + 0.4 * r()).toFixed(3) + ')'; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 5, 0.8 + r() * 3, r() * 3, 0, 7); g.fill(); } });
+  const cast = new THREE.MeshPhysicalMaterial({ name: 'cast-aluminum-handle-painted', color: 0xffffff, map: castTex, roughness: 0.55, metalness: 0.15, clearcoat: 0.2, clearcoatRoughness: 0.6 });
+  cast.userData.txSurface = 'cast';
+  /* the knurled grip: diamond knurl, cut steel, a map and a bump of the same pattern */
+  const knurl = CH.canvasTex(THREE, 256, 256, (g, w, h) => { g.fillStyle = '#9a96b8'; g.fillRect(0, 0, w, h); const n = 16, s = w / n;
+    for (let i = -n; i < 2 * n; i++) { g.strokeStyle = 'rgba(30,24,70,0.85)'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s + h, h); g.stroke(); g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s - h, h); g.stroke(); }
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = 'rgba(255,250,255,0.35)'; g.beginPath(); g.arc((i + 0.5) * s, (j + 0.5) * s * 1 + 0, s * 0.18, 0, 7); g.fill(); } }, [3, 2]);
+  const grip = new THREE.MeshStandardMaterial({ name: 'knurled-steel-grip', color: 0xffffff, map: knurl, bumpMap: knurl, bumpScale: 2.2, metalness: 0.85, roughness: 0.38 });
+  grip.userData.txSurface = false;
+  const zinc = new THREE.MeshStandardMaterial({ name: 'zinc-plated-bolt', color: 0xe4e2ee, metalness: 1, roughness: 0.28 });
+  const steelTab = new THREE.MeshStandardMaterial({ name: 'zinc-plated-steel-hasp', color: 0xd8d6e8, metalness: 1, roughness: 0.34 });
+  const gasket = new THREE.MeshStandardMaterial({ name: 'neoprene-rubber-gasket', color: 0x2a2148, roughness: 0.8 });
+  const GREEN_ALB = 0x2aa874, GREEN_EM = 0.03;
+  const greenCard = new THREE.MeshPhysicalMaterial({ name: 'lockout-tag-accent-vinyl', color: GREEN_ALB, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5, emissive: CH.ACCENT, emissiveIntensity: GREEN_EM, side: THREE.DoubleSide });
+  greenCard.userData.txSurface = 'plastic';
+  const wire = new THREE.MeshStandardMaterial({ name: 'galv-steel-wire-rope', color: 0xe8e6f2, metalness: 1, roughness: 0.3 });
+  const emt = new THREE.MeshStandardMaterial({ name: 'galv-steel-rigid-conduit', color: 0xdcdde8, metalness: 1, roughness: 0.34 });
+
+  const box = (w, h, d, r, m, x, y, z, par, seg) => { const b = TXT.roundedBox(w, h, d, r, m, { segments: seg || 3 }); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; par.add(b); return b; };
+  const cyl = (rt, rb, len, m, par, seg) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, len, seg || 28), m); c.castShadow = c.receiveShadow = true; par.add(c); return c; };
+  const plate = (w, h, holeR, t, m) => {   /* a flat hasp plate with a rounded end and a punched hole, extruded along its own z */
+    const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - w / 2); s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false); s.lineTo(-w / 2, 0);
+    const ho = new THREE.Path(); ho.absarc(0, h - w / 2, holeR, 0, Math.PI * 2, true); s.holes.push(ho);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: true, bevelThickness: 0.0006, bevelSize: 0.0006, bevelSegments: 2, curveSegments: 20 });
+    geo.translate(0, -(h - w / 2), -t / 2);   /* the hole's centre at the origin */
+    const mesh = new THREE.Mesh(geo, m); mesh.castShadow = mesh.receiveShadow = true; return mesh; };
+
+  /* ---- ONE SAFETY SWITCH, enclosure local: back on the wall at z 0, centre at y 0 ---- */
+  const rot = (a, v) => [v[0], v[1] * Math.cos(a) - v[2] * Math.sin(a), v[1] * Math.sin(a) + v[2] * Math.cos(a)];
+  const HASP_ARM = [0.0, 0.05, 0.034];   /* the hole in the lever's own hasp tab, lever local (y along the arm, +z the tab) */
+  const makeSwitch = (x, isOff, isNear) => {
+    const g = new THREE.Group(); g.name = 'safety-switch' + (isOff ? '-off' : '-on'); g.position.set(x, SW_Y, 0); TXT.add(R, g);
+    /* the tub, the hood that sheds rain off its top, the door with a pressed panel and its gasket line */
+    box(BW, BH, BD - 0.014, 0.009, coat, 0, 0, (BD - 0.014) / 2, g);
+    box(BW + 0.034, 0.022, BD + 0.03, 0.007, coat, 0, BH / 2 + 0.008, (BD + 0.03) / 2 - 0.004, g).rotation.x = 0.06;
+    box(BW - 0.004, BH - 0.004, 0.003, 0.0012, gasket, 0, 0, BD - 0.0145, g);
+    const door = box(BW + 0.004, BH - 0.006, 0.012, 0.0045, coatDoor, 0, -0.002, BD - 0.007, g);
+    box(BW - 0.07, BH - 0.13, 0.005, 0.0035, coatDoor, 0, -0.01, BD + 0.0005, g);    /* the pressed panel */
+    box(BW - 0.09, BH - 0.15, 0.003, 0.002, coatDoor, 0, -0.01, BD + 0.0028, g);
+    /* two quarter turn door latches on the handle side, and two hinge knuckles on the far side */
+    [-0.17, 0.17].forEach((y) => { const l = cyl(0.011, 0.012, 0.01, zinc, g, 24); l.rotation.x = Math.PI / 2; l.position.set(BW / 2 - 0.025, y, BD + 0.004);
+      const sl = TXT.roundedBox(0.016, 0.003, 0.004, 0.001, gasket); sl.position.set(BW / 2 - 0.025, y, BD + 0.0095); sl.rotation.z = 0.7; g.add(sl); });
+    [-0.16, 0.16].forEach((y) => { const k = cyl(0.007, 0.007, 0.07, zinc, g, 18); k.position.set(-BW / 2 - 0.004, y, BD - 0.004); });
+    /* mounting ears with lag bolts into the block */
+    [-1, 1].forEach((s) => { box(0.07, 0.03, 0.004, 0.002, coat, 0, s * (BH / 2 + 0.018), 0.003, g);
+      const b = cyl(0.009, 0.009, 0.008, zinc, g, 6); b.rotation.x = Math.PI / 2; b.position.set(0, s * (BH / 2 + 0.018), 0.009); });
+    /* the conduit hubs top and bottom, the rigid conduit up out of frame and down to the floor, a strap on each */
+    [[-1, -BH / 2]].forEach(([s, y]) => { const hub = cyl(0.026, 0.026, 0.022, emt, g, 8); hub.position.set(-0.05, y + s * 0.011, BD * 0.45);
+      const c = cyl(0.0175, 0.0175, 2.4, emt, g, 28); c.position.set(-0.05, y + s * 1.22, BD * 0.45); c.name = 'conduit';
+      [0.38, 0.92].forEach((d) => { const st = TXT.roundedBox(0.05, 0.02, 0.01, 0.004, emt); st.position.set(-0.05, y + s * d, BD * 0.45 + 0.013); st.castShadow = true; g.add(st);
+        box(0.09, 0.022, 0.004, 0.002, emt, -0.05, y + s * d, 0.003, g); }); });
+    /* THE HANDLE MECHANISM on the right side: a cast housing plate, a hub, the pivot bolt, the fixed hasp */
+    box(0.014, 0.24, 0.11, 0.004, coat, BW / 2 + 0.007, 0.04, PIV[2], g);
+    box(0.006, 0.2, 0.08, 0.003, coat, BW / 2 + 0.016, 0.04, PIV[2], g);
+    const hub = cyl(0.036, 0.04, 0.03, cast, g, 40); hub.rotation.z = Math.PI / 2; hub.position.set(PIV[0] + 0.015, PIV[1], PIV[2]);
+    const bolt = cyl(0.013, 0.013, 0.012, zinc, g, 6); bolt.rotation.z = Math.PI / 2; bolt.position.set(PIV[0] + 0.058, PIV[1], PIV[2]);
+    const wash = cyl(0.019, 0.019, 0.003, zinc, g, 32); wash.rotation.z = Math.PI / 2; wash.position.set(PIV[0] + 0.051, PIV[1], PIV[2]);
+    /* the fixed hasp sits where the lever's own hasp lands at off, one plate inboard, so the holes line up when thrown */
+    const hOff = rot(OFF_A, HASP_ARM), fx = PIV[0] + 0.028, fy = PIV[1] + hOff[1], fz = PIV[2] + hOff[2];
+    const fixed = plate(0.026, 0.05, 0.0055, 0.004, steelTab); fixed.rotation.y = Math.PI / 2; fixed.rotation.x = 0; fixed.position.set(fx, fy, fz);
+    g.add(fixed);
+    box(fx - PIV[0] + 0.004, 0.026, 0.026, 0.003, steelTab, (PIV[0] + fx) / 2, fy - 0.02, fz, g);   /* its standoff off the housing */
+    /* THE LEVER: a cast arm, a heavy knurled grip, an end cap and its own hasp tab */
+    const lever = new THREE.Group(); lever.name = 'lever'; lever.position.set(PIV[0] + 0.044, PIV[1], PIV[2]); g.add(lever);
+    box(0.026, 0.085, 0.044, 0.011, cast, 0, 0.018, 0, lever);                       /* the boss round the pivot */
+    const arm = box(0.022, ARM_L - 0.04, 0.032, 0.009, cast, 0, (ARM_L - 0.04) / 2 + 0.02, 0, lever);
+    arm.scale.set(1, 1, 1);
+    box(0.014, ARM_L * 0.6, 0.016, 0.005, cast, 0, ARM_L * 0.42, -0.02, lever);  /* the cast rib down its back */
+    const gp = cyl(0.021, 0.019, 0.095, grip, lever, 40); gp.position.set(0, ARM_L + 0.018, 0);
+    [-1, 1].forEach((s) => { const ring = cyl(0.0205, 0.0205, 0.008, cast, lever, 40); ring.position.set(0, ARM_L + 0.018 + s * 0.049, 0); });
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.019, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), cast); cap.position.set(0, ARM_L + 0.07, 0); cap.castShadow = true; lever.add(cap);
+    const tab = plate(0.024, 0.05, 0.0055, 0.004, steelTab); tab.rotation.set(Math.PI / 2, Math.PI / 2, 0); tab.position.set(-0.0135, HASP_ARM[1], HASP_ARM[2]); lever.add(tab);
+    box(0.006, 0.024, 0.02, 0.002, steelTab, -0.011, HASP_ARM[1], HASP_ARM[2] - 0.022, lever);
+    lever.rotation.x = isOff ? OFF_A : ON_A;
+    lever.userData = { off: isOff, onA: ON_A, offA: OFF_A };
+    return { g, lever, isOff, hole: [x + fx + 0.003, SW_Y + fy, fz] };
+  };
+  const row = ROW_X.map((x, i) => makeSwitch(x, OFF_IDX.includes(i), i === 0));
+
+  /* ---- THE TAG: exactly FIG.suspended_tools lockout tag, on a steel wire through both hasps of the thrown lever ---- */
+  const tags = [];
+  row.filter((s) => s.isOff).forEach((s) => {
+    const tp = new THREE.Group(); tp.name = 'lockout-tag'; tp.position.set(s.hole[0], s.hole[1], s.hole[2]); R.scene.add(tp);
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.0013, 10, 40), wire); loop.position.set(0, -0.0125, 0); loop.castShadow = true; tp.add(loop);
+    const crimp = cyl(0.003, 0.003, 0.009, zinc, tp, 16); crimp.position.set(0, -0.027, 0);
+    const swing = new THREE.Group(); swing.position.set(0, -0.031, 0); tp.add(swing);
+    const fall = TXT.tube([[0, 0, 0], [0.002, -0.012, 0.001], [0, -0.024, 0]], 0.0012, wire); fall.castShadow = true; swing.add(fall);
+    const TW = 0.076, TH = 0.146, rr = 0.008;
+    const ts = new THREE.Shape(); ts.moveTo(-TW / 2 + rr, 0); ts.lineTo(TW / 2 - rr, 0); ts.quadraticCurveTo(TW / 2, 0, TW / 2, -rr); ts.lineTo(TW / 2, -TH + rr); ts.quadraticCurveTo(TW / 2, -TH, TW / 2 - rr, -TH);
+    ts.lineTo(-TW / 2 + rr, -TH); ts.quadraticCurveTo(-TW / 2, -TH, -TW / 2, -TH + rr); ts.lineTo(-TW / 2, -rr); ts.quadraticCurveTo(-TW / 2, 0, -TW / 2 + rr, 0);
+    const eye = new THREE.Path(); eye.absarc(0, -0.012, 0.0042, 0, Math.PI * 2, true); ts.holes.push(eye);
+    const tg = new THREE.ExtrudeGeometry(ts, { depth: 0.0016, bevelEnabled: true, bevelThickness: 0.0005, bevelSize: 0.0005, bevelSegments: 2, curveSegments: 10 });
+    const curl = (geo) => { const pos = geo.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i), xx = pos.getX(i); pos.setZ(i, pos.getZ(i)); } geo.computeVertexNormals(); return geo; };   /* a soft curl down its length */
+    curl(tg);
+    /* the moulded lip round the tag's face, so it reads as a stiff vinyl tag and not a card */
+    const lipS = new THREE.Shape(ts.getPoints(6)); const inset = 0.0045, lh = new THREE.Path();
+    lh.moveTo(-TW / 2 + inset, -inset - 0.022); lh.lineTo(-TW / 2 + inset, -TH + inset); lh.lineTo(TW / 2 - inset, -TH + inset); lh.lineTo(TW / 2 - inset, -inset - 0.022); lh.closePath(); lipS.holes.push(lh);
+    const lipG = curl(new THREE.ExtrudeGeometry(lipS, { depth: 0.0009, bevelEnabled: true, bevelThickness: 0.0003, bevelSize: 0.0003, bevelSegments: 1, curveSegments: 6 }));
+    const lip = new THREE.Mesh(lipG, greenCard); lip.position.set(0, -0.02, 0.0016); lip.castShadow = lip.receiveShadow = true;
+    const card = new THREE.Mesh(tg, greenCard); card.name = 'tag-card'; card.position.set(0, -0.02, 0); card.castShadow = card.receiveShadow = true;
+    const holder = new THREE.Group(); holder.rotation.set(-0.07, 0.5, 0.03); holder.add(card); holder.add(lip); swing.add(holder);
+    const grom = new THREE.Mesh(new THREE.TorusGeometry(0.0055, 0.0016, 10, 28), zinc); grom.position.set(0, -0.032, 0.0018); grom.castShadow = true; holder.add(grom);
+    const grom2 = grom.clone(); grom2.position.z = -0.0004; holder.add(grom2);
+    swing.rotation.set(0.05, 0, -0.04);
+    tags.push({ tp, swing, s });
+  });
+
+  /* the counts are read from FIG and checked against what was built */
+  const offBuilt = row.filter((s) => s.isOff), onBuilt = row.filter((s) => !s.isOff);
+  if (offBuilt.length !== NOFF) throw new Error('drew ' + offBuilt.length + ' levers off, FIG.suspended_tools says ' + NOFF);
+  if (tags.length !== NOFF) throw new Error('hung ' + tags.length + ' lockout tags, FIG.suspended_tools says ' + NOFF);
+  if (onBuilt.length < 2) throw new Error('the row must show the rest still on');
+  row.forEach((s, i) => { const down = Math.cos(s.lever.rotation.x) < 0; if (down !== s.isOff) throw new Error('switch ' + i + ' lever angle disagrees with its state'); });
+
+  /* ---- THE CAMERA: a little above the near switch, three quarter from its handle side, looking along the wall ---- */
+  const FOV = 34, CAM_AZ = 58 * Math.PI / 180, CAM_D = 1.72;
+  const FROM = [CAM_D * Math.sin(CAM_AZ) + 0.02, SW_Y + 0.03, 0.09 + CAM_D * Math.cos(CAM_AZ)];
+  CH.aim(THREE, R, TXT, FROM, [0.05, SW_Y - 0.02, 0.1], 750, 950, FOV);
+
+  /* ---- THE LIGHT: a hard warm window key raking along the wall from the handle side ---- */
+  const spec = CH.rigSpec(W2, 5, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffdcb4, i: (spec.key.i || 3) * 1.2 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([-0.8, SW_Y, 0], { distance: 14, shadowFar: 40, normalBias: 0.003 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+  /* the window's mullions: two upright bars in a side wall at x 1.7 behind the camera, drawing nothing (colorWrite off),
+   * placed so one bar's shadow crosses the near switch's door and one falls on the wall between the far switches */
+  { const sd = [Math.sin(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180), Math.sin(KEY.el * Math.PI / 180), Math.cos(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180)];
+    const XW = 1.75, om = new THREE.MeshBasicMaterial({ name: 'window-mullion-occluder', colorWrite: false, depthWrite: false, side: THREE.DoubleSide }); om.userData.txSurface = false;
+    const zAt = (xHit, zHit) => zHit + (XW - xHit) / sd[0] * sd[2];   /* where on the window plane the ray from a lit point leaves */
+    [[0.03, BD]].forEach(([xh, zh], n) => { const bz = zAt(xh, zh);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.72, 0.07), om); bar.position.set(XW, SW_Y + (XW - xh) / sd[0] * sd[1] - 0.02, bz); bar.castShadow = true; bar.userData.txBevel = false; bar.name = 'mullion-' + n; R.scene.add(bar); }); }
+  /* a soft warm bounce off the floor and the open door behind the lens, so the near door carries a falloff and a sheen */
+  { const sp = new THREE.SpotLight(0xffd2a8, 2.4, 0, 0.42, 0.95, 2); sp.name = 'door-bounce'; sp.position.set(-0.7, SW_Y + 0.9, 1.3); sp.castShadow = false;
+    sp.target.position.set(0.02, SW_Y + 0.05, BD); R.scene.add(sp); R.scene.add(sp.target); }
+  /* THE ROOM ROUND THE CAMERA: a ceiling and three more walls of the plant room, out of frame and casting nothing */
+  { const gm = new THREE.MeshStandardMaterial({ name: 'plant-room-painted-drywall', color: 0x7a4f9a, roughness: 0.95, side: THREE.DoubleSide }); gm.userData.txSurface = false;
+    const add = (w, h, x, y, z, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), gm); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.castShadow = false; m.receiveShadow = false; m.userData.txBevel = false; R.scene.add(m); };
+    add(10, 6, -1.5, 3.1, 2.8, Math.PI / 2, 0); add(6, 3.2, -6.4, 1.6, 2.8, 0, Math.PI / 2); add(6, 3.2, 2.4, 1.6, 2.8, 0, -Math.PI / 2); add(10, 3.2, -1.5, 1.6, 5.6, 0, Math.PI); }
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00015; l.shadow.radius = 2; } });
+
+  /* ---- checks: the near switch owns more than a third of the frame height and stays clear of the type ---- */
+  const pr = CH.rectOf(THREE, R, row[0].g, 0);
+  const top = CH.project(THREE, R, [-BW / 2, SW_Y + BH / 2, BD]), bot = CH.project(THREE, R, [BW / 2, SW_Y - BH / 2, BD]);
+  if (bot[1] - top[1] < CH.H / 3) throw new Error('the near switch is only ' + Math.round(bot[1] - top[1]) + ' px tall');
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const hood = CH.project(THREE, R, [-BW / 2 - 0.017, SW_Y + BH / 2 + 0.02, BD + 0.02]);
+  const hit = (b) => hood[1] < b.bottom + 30 && hood[0] < b.right + 20;
+  if (hit(hk) || hit(dk)) throw new Error('the near switch at ' + hood.map(Math.round) + ' runs into the type ' + JSON.stringify([hk.bottom, hk.right, dk.bottom, dk.right].map(Math.round)));
+  window.__dbg05 = { top, bot, hood, far: ROW_X.map((x) => CH.project(THREE, R, [x, SW_Y, BD]).map(Math.round)), hook: [hk.left, hk.top, hk.right, hk.bottom], dek: [dk.left, dk.top, dk.right, dk.bottom], rect: pr };
+
+  /* ---- THE FILM: the tag swings on its wire, and late in the hold the lever is thrown back up to on, as the copy says ---- */
+  tags.forEach((tg) => TXT.act(R, tg.swing, 'fn', { name: 'tag-swing', fn: (t, obj, rest) => { const k = t > 6.6 ? Math.exp(-(t - 6.6) * 0.9) * Math.sin((t - 6.6) * 4.6) * 0.45 : 0;
+    obj.rotation.z = rest.rotation.z + 0.09 * Math.sin(2 * Math.PI * t / 2.9) + k; obj.rotation.x = rest.rotation.x + 0.05 * Math.sin(2 * Math.PI * t / 3.7); } }));
+  offBuilt.forEach((s) => {
+    const tg = tags.find((x) => x.s === s);
+    TXT.act(R, s.lever, 'fn', { name: 'lever-back-on', fn: (t, obj, rest) => { const u = Math.min(1, Math.max(0, (t - 6.2) / 0.5)), e = u * u * (3 - 2 * u);
+      obj.rotation.x = rest.rotation.x + (obj.userData.onA - obj.userData.offA) * e;
+      /* the tag rides the lever's hasp up once the lock is off */
+      if (tg) { const p0 = rot(obj.rotation.x, HASP_ARM), pr0 = rot(obj.userData.offA, HASP_ARM);
+        tg.tp.position.set(s.hole[0], s.hole[1] + (p0[1] - pr0[1]), s.hole[2] + (p0[2] - pr0[2])); } } });
+  });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the row further along the wall sits softer than the near switch: a blur that grows with distance from it */
+  const nc = CH.project(THREE, R, [0.06, SW_Y - 0.03, BD]);
+  const typeBot = Math.min(hood[1] - 12, dk.bottom + 70);
+  const soft = document.createElement('canvas'); soft.width = CH.W * 2; soft.height = CH.H * 2; const sx = soft.getContext('2d');
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, soft.width, soft.height);
+    sx.filter = 'blur(7px)'; sx.drawImage(gl, 0, 0, soft.width, soft.height); sx.filter = 'none';
+    sx.globalCompositeOperation = 'destination-in';
+    const rg = sx.createRadialGradient(nc[0] * 2 + 60, nc[1] * 2, 560, nc[0] * 2 + 60, nc[1] * 2, 1150);
+    rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,1)'); sx.fillStyle = rg; sx.fillRect(0, 0, soft.width, soft.height);
+    cx.drawImage(soft, 0, 0);
+    /* the wall high above the row is further still: a heavier softening behind the type, fading out above the switches */
+    sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, soft.width, soft.height);
+    sx.filter = 'blur(16px)'; sx.drawImage(cx.canvas, 0, 0); sx.filter = 'none';
+    sx.globalCompositeOperation = 'destination-in';
+    const lg = sx.createLinearGradient(0, typeBot * 2 - 110, 0, typeBot * 2); lg.addColorStop(0, 'rgba(0,0,0,1)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+    sx.fillStyle = lg; sx.fillRect(0, 0, soft.width, soft.height);
+    cx.drawImage(soft, 0, 0);
+    cx.scale(2, 2);
+    [".kick", ".count", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: ".tx-site", a: 0.6, fade: 110 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+
+shipped_check: 3 problem(s) in work that is already published
+
+  - 2026-12-27  aggregates: 1 problem(s). First: first_comment.txt: "34.9 million AI-driven predictions" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it w
+  - 2026-12-27  fig lines: 2 problem(s). First: slide-06.html carries a FIG line that is not what it reads from figures.json; run python3 scripts/carousel/fig_inject.py --run <run dir>
+  - 2026-12-27  numerals: 1 problem(s). First: s2 prints '100,000' in "That is the figure Parkland's board heard on October ..." and NO claim in this run carries that figure in its quote, its text,

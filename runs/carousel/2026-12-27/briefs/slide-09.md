@@ -29,9 +29,9 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `Who pays`
 - counter: `09 / 09`
 - headline (verbatim): `Donations helped pay for the watching`
-- dek (verbatim): `The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.`
+- dek (verbatim): `The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. The public may speak at Parkland's board meetings.`
 - labels: []
-- claim ids (the `src` furniture): `c6 c23`
+- claim ids (the `src` furniture): `c6 c23 c27`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.

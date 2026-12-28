@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 3 of 9, THE CHANGE (c6 c8). LOOK V2 watch. REBUILD round 3.
+     LAMP HEADS AT HEAD HEIGHT. A long lens (12 degrees vertical, about a 120 mm look on the 4:5 frame) held up at lamp height
+     over a Dallas neighbourhood at dusk, so six cobra head street lamps at 21 to 115 m stack large and overlapping across the
+     frame against the sky, over soft rooftops and lit oak crowns. All burn sodium warm except FIG.altered_tools of them, the
+     nearest, which burns the accent (an AI tool that Parkland's monitoring caught) through a ribbed glass refractor, its light
+     spilling on its own arm and on the leaves under it. No road, no vanishing point. Type across the top of the dusk sky. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:138px; width:900px">Then an update changed the answers</h1>
+<p class="dek" id="dek" data-follow="22" style="left:74px; width:820px">A vendor's software update altered what one algorithm was putting out. The published accounts don't name the tool.</p>
+<script>window.FIG = {"altered_tools": 1};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+

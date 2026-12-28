@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-27, frame 4 of 9, THE CATCH (c1 c6 c8). LOOK V2 watch. REBUILD round 3: THE ROOF WATCH.
+<!-- BESPOKE, 2026-12-27, frame 4 of 9, THE CATCH (c1 c6 c8 c9). LOOK V2 watch. REBUILD round 3: THE ROOF WATCH.
      The hospital tower fills the frame at dusk, a generic slab (no name, no cross, no logo) whose lit windows are exactly
      window.FIG.beds, recessed in precast reveals with sills, a warm interior and a bloom, counted and asserted; the other slots
      stay dark glass. On the roof's near corner, small and crisp against the sky, the deck's lifeguard_chair with a guard in it,
@@ -13,8 +13,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:74px; top:128px; width:470px; text-align:left">Somebody was on duty and saw it</h1>
-<p class="dek" id="dek" data-follow="12" style="left:74px; width:500px; font-size:29px; text-align:left">Parkland checks its AI after it goes live, and that is how the change was caught. Each lit window is one of its 983 licensed beds.</p>
+<h1 class="hook" id="hook" style="left:74px; top:128px; width:470px; text-align:left">Parkland's own checks caught it</h1>
+<p class="dek" id="dek" data-follow="12" style="left:74px; width:500px; font-size:29px; text-wrap:balance; text-align:left">Its monitoring flagged the shift and a review found a real problem. Each lit window is one of its 983 licensed beds.</p>
 <script>window.FIG = {"beds": 983};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -36,7 +36,7 @@ const FLOORS = 11, COLS_A = 57, COLS_B = 38;          /* the slot grid; the lit 
 const BAY = 1.3, FH = 3.4, BASE = 5.0;
 const PHI = 25, DIST = 70, DROP = 5, FOV = 58;
 const CORNER_AT = [800, 545];                          /* the near roof corner lands here */
-const CHAIR_SCALE = 4.4;                               /* the stand and guard drawn a little over life size so the watch reads */
+const CHAIR_SCALE = 5.8;                               /* the stand and guard drawn a little over life size so the watch reads */
 const LIGHT = { az: 70, el: 14 };                      /* the low coral sun from the right: the side face lit, the long front face raked, in violet shade */
 
 window.renderReady = (async () => {
@@ -45,7 +45,7 @@ window.renderReady = (async () => {
   if (Object.keys(FIG).join(',') !== 'beds') throw new Error('FIG must carry exactly beds: ' + Object.keys(FIG).join(','));
   if (!Number.isInteger(FIG.beds) || FIG.beds < 1) throw new Error('beds is not a positive whole number: ' + FIG.beds);
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The catch", counter: "04 / 09", src: "c1 c6 c8", fit: { min: 70, max: 78, maxLines: 3 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The catch", counter: "04 / 09", src: "c1 c6 c8 c9", fit: { min: 70, max: 78, maxLines: 3 } });
 
   /* ---- THE WORLD: the deck's dusk, deep violet overhead for the type, rose at the roofline ---- */
   const W2 = Object.assign({}, W, { zenith: 0x2a1a78, horizon: 0xc27ad8, haze: 0xf7a6b4, clouds: 0.22, stars: 0.04, horizonGlow: 1.3, span: 0.5 });
@@ -112,7 +112,7 @@ window.renderReady = (async () => {
   for (let k = 0; k < SLOTS; k++) { const p = slotPos(k); Qx.setFromAxisAngle(up, p[3]); const n = new THREE.Vector3(0, 0, 1).applyQuaternion(Qx);
     const at = new THREE.Vector3(p[0], p[1], p[2]);
     Mx.compose(at, Qx, S1);
-    if (litSet.has(k)) { litWin.setMatrixAt(nl, Mx); const v = tint(); col.setRGB(1, 0.86 + 0.14 * v, 0.72 + 0.28 * tint()); litWin.setColorAt(nl, col);
+    if (litSet.has(k)) { litWin.setMatrixAt(nl, Mx); const v = tint(); { const b = 0.62 + 0.38 * tint(), cool = tint() < 0.12; if (cool) col.setRGB(0.80 * b, 0.84 * b, 1.6 * b); else col.setRGB(b, (0.70 + 0.30 * v) * b, (0.55 + 0.45 * tint()) * b); } litWin.setColorAt(nl, col);
       Mx.compose(at.clone().addScaledVector(n, 0.62), Qx, S1); bloom.setMatrixAt(nl, Mx); nl++; }
     else darkWin.setMatrixAt(nd++, Mx);
     Mx.compose(at.clone().add(new THREE.Vector3(0, -FH * 0.3, 0)).addScaledVector(n, 0.3), Qx, S1); sills.setMatrixAt(k, Mx); }
@@ -145,6 +145,7 @@ window.renderReady = (async () => {
   /* ---- THE STAND ON THE ROOF'S NEAR CORNER, and the guard in it ---- */
   const SEAT = 1.93;
   const chair = K.make('lifeguard_chair', { seat: SEAT, umbrella: null, tube: true });
+  chair.traverse((m) => { if (m.isMesh && m.geometry.type === 'TorusGeometry') m.visible = false; });   /* no transport wheels on a roof */
   chair.scale.setScalar(CHAIR_SCALE);
   chair.position.set(TW / 2 - 5, TH + 0.3, TD / 2 - 4.6);
   chair.rotation.y = -Math.PI / 2 + 0.45;              /* facing along the roof edge, turned a little out over it */

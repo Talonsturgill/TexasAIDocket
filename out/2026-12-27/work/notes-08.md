@@ -101,3 +101,23 @@ Final gates: qa pass (0 fails, 1 warn "ROOM IN FRAME [r1]", a verdict), value_re
 Still weak: the near binder's left cover is still a large evenly lit lilac plane; label pockets read as pink rectangles; the doors read
 red more than walnut and the brass pulls look orange; whistle is small at 432 px; the motion is small (whistle only).
 Self score 7.8.
+
+## panel repair (2026-12-28), per out/2026-12-27/work/panel-repair.md charge 08
+Pre-repair slide backed up at out/2026-12-27/work/tmp/slide-08.r3-before-panel.html. Words, FIG and all throws kept.
+- Camera turned toward the spines: FROM [-0.32, 0.62, 0.86] (yaw about 26 deg, was about 40), row centre aimed to (540, 805).
+  The near blank cover is about half the width it was and now carries a clear overlay sleeve (welded seam, glint).
+- Binder colour order ultramarine, sun, violet, coral, magenta (so the red whistle sits on blue, not on coral). Still distinct, never the accent.
+- Each binder: rolled hinge capsules at both spine edges, chrome foot trim following the spine curve, raised clear label window
+  (glazed cover 2.6 mm proud, rolled clear rim tube, vertical glint) over a white card, pressed chrome grommet with two rivets,
+  a chrome finger ring hanging through it (rings 1 to 4 flick on a fn rig). HOLE_Y 0.168, pocket 0.205 to 0.284.
+- Whistle scale 2.6 (was 1.45), hung from binder 0's finger ring, mouthpiece down left across the blue spine; new throws: whistle
+  box min y above 0.012 (never into the wood) and at least 120 px tall on screen.
+- Wall: painted vertical panelling (stiles with lit and shaded edges), skirting low, a window light patch with mullion and transom
+  shadows placed by unprojecting screen (905..1075, 330..650) onto the wall. It reads faintly; the panelling reads as vertical light streaks.
+- Walnut: straight grain (no arcs, low amplitude), doors browner (#5e4434 base, emissive lift so no near black), frame and panel
+  bevel painted on each door, reveals lifted to #4a2858, brass paler. Reflection clone faded to opacity 0.32; contact shade tighter and darker.
+- Rig: whistle swing (amp 0.22, 3.4 s), whistle turn, four finger rings flick. Probe ok, changed_share 0.0233.
+Looks: 4 (plus 2 failed renders on the foot and whistle checks). Final gates: qa pass, 0 fails, 2 warns (top-loaded composition
+bottom third 80 pct of average craft; ROOM IN FRAME verdict), value_register ok (mid 0.481, near black 0.090, grey 0.001, vivid 0.899).
+Still weak: the window patch and its mullions barely read, the wall panelling reads as vertical streaks; the near cover is still
+a plain lilac face though smaller; the whistle hangs a little stiffly angled. Self score 8.0.

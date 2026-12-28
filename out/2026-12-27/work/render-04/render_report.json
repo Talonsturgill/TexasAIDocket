@@ -43,9 +43,9 @@
           "anc": []
         },
         {
-          "text": "Somebody was on duty and saw it",
+          "text": "Parkland's own checks caught it",
           "x": 74,
-          "y": 134,
+          "y": 128,
           "w": 470,
           "h": 228,
           "font_px": 77.5,
@@ -57,32 +57,32 @@
           "lines": [
             [
               74,
-              123,
-              342,
+              117,
+              347,
               96
             ],
             [
               74,
-              199,
-              373,
+              193,
+              365,
               96
             ],
             [
               74,
-              275,
-              311,
+              269,
+              276,
               96
             ]
           ],
           "anc": []
         },
         {
-          "text": "Parkland checks its AI after it goes live, and that is how the change was caught. Each lit window is one of its 983 licensed beds.",
+          "text": "Its monitoring flagged the shift and a review found a real problem. Each lit window is one of its 983 licensed beds.",
           "x": 74,
-          "y": 382,
-          "w": 560,
-          "h": 171,
-          "font_px": 31,
+          "y": 368,
+          "w": 500,
+          "h": 160,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(240, 230, 255)",
@@ -91,27 +91,27 @@
           "lines": [
             [
               74,
-              382,
-              504,
-              42
+              368,
+              358,
+              40
             ],
             [
               74,
-              425,
-              527,
-              42
+              408,
+              407,
+              40
             ],
             [
               74,
-              467,
-              522,
-              42
+              448,
+              370,
+              40
             ],
             [
               74,
-              510,
-              274,
-              42
+              488,
+              391,
+              40
             ]
           ],
           "anc": []
@@ -161,10 +161,10 @@
           "anc": []
         },
         {
-          "text": "c1 c6 c8",
+          "text": "c1 c6 c8 c9",
           "x": 80,
           "y": 1234,
-          "w": 129,
+          "w": 177,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -176,7 +176,7 @@
             [
               80,
               1236,
-              129,
+              177,
               31
             ]
           ],
@@ -190,9 +190,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21328,
+      "render_ms": 22615,
       "ok": true,
-      "load_ms": 173,
+      "load_ms": 227,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +204,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 134.9,
-          "variance": 2543.7
+          "mean": 131.8,
+          "variance": 2622.3
         }
       ],
       "breather": false,

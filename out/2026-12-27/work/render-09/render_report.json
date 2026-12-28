@@ -83,12 +83,12 @@
           "anc": []
         },
         {
-          "text": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.",
+          "text": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. The public may speak at Parkland's board meetings.",
           "x": 614,
           "y": 529,
-          "w": 392,
-          "h": 193,
-          "font_px": 28,
+          "w": 400,
+          "h": 224,
+          "font_px": 27,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(240, 230, 255)",
@@ -98,32 +98,38 @@
             [
               614,
               529,
+              276,
+              37
+            ],
+            [
+              614,
+              567,
               286,
-              38
+              37
             ],
             [
               614,
-              568,
-              357,
-              38
+              604,
+              328,
+              37
             ],
             [
               614,
-              607,
-              361,
-              38
+              641,
+              317,
+              37
             ],
             [
               614,
-              645,
-              301,
-              38
+              678,
+              306,
+              37
             ],
             [
               614,
-              684,
-              316,
-              38
+              716,
+              346,
+              37
             ]
           ],
           "anc": []
@@ -173,10 +179,10 @@
           "anc": []
         },
         {
-          "text": "c6 c23",
+          "text": "c6 c23 c27",
           "x": 80,
           "y": 1234,
-          "w": 96,
+          "w": 161,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -188,7 +194,7 @@
             [
               80,
               1236,
-              96,
+              161,
               31
             ]
           ],
@@ -202,9 +208,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 32890,
+      "render_ms": 32048,
       "ok": true,
-      "load_ms": 202,
+      "load_ms": 214,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +222,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 123.1,
-          "variance": 2201.1
+          "mean": 121.9,
+          "variance": 2128.7
         }
       ],
       "breather": false,

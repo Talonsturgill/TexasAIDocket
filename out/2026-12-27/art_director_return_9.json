@@ -1,0 +1,46 @@
+{
+  "decision": "accept",
+  "inputs": {
+    "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-09.html": "UNBOUND: no manifest digest supplied for the changed file; showrunner must bind the current sha256",
+    "render/slide-09.png": "UNBOUND: no manifest digest supplied; the critic's r4 render_sha256 is 34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc, unverified against this path; showrunner must bind the current sha256"
+  },
+  "frames": [
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "a dusk lake beach. One staffed white lifeguard stand under a lit red, orange and cream umbrella with a lantern at left, a row of empty stands running into the haze along the waterline, and a glass donation jar of gold and silver coins and folded bills in the raked sand near the lens with a long violet shadow",
+      "visual_consequence": "one watched stand against a line of empty ones asks who watches the rest, and the money jar in front says the one guard was paid for by giving. Both halves read without the headline. The art is unchanged from the frame accepted in the audition. Only the dek changed. It now sets six short lines in the open violet sky on the right, below the headline. It is clear of the umbrella, the far stands and the shoreline, and it has good contrast",
+      "weakness": "No new weakness, because the art is identical to the accepted frame. The audition's soft points stand. The stands are thin, evenly lit tube frames that roll on toy black wheels, most visible at the near stand's base (about x 130 and x 240, y 1390 in the 1600 wide view). The guard is a smooth kit figure in a stiff profile with one leg stuck out straight. He takes up about a sixth of the frame height, below the mannequin charge's one fifth limit. The jar's top coins sparkle a little like glitter, and the glass shows little refraction. The dek is now set smaller, so at 432 px its body type is the smallest text on the frame. It still reads as lines of copy, and nothing in the picture's argument depends on it",
+      "repair": "none required",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "UNBOUND: no manifest digest supplied for the changed file; showrunner must bind the current sha256",
+        "render/slide-09.png": "UNBOUND: no manifest digest supplied; critic r4 render_sha256 34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc unverified against this path"
+      }
+    }
+  ]
+}

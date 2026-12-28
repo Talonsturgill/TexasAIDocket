@@ -1,0 +1,10 @@
+house_style_check: 3 violation(s) in copy this project wrote
+
+  item/tx-2026-0446/index.html
+    - sentence of 32 words, over the 30 word backstop. Split it at a clause. Starts "A second award, led by the University of Pennsylvania for th..."
+    - sentence of 32 words, over the 30 word backstop. Split it at a clause. Starts "A second award, led by the University of Pennsylvania for th..."
+  questions/what-it-is/index.html
+    - sentence of 32 words, over the 30 word backstop. Split it at a clause. Starts "A second award, led by the University of Pennsylvania for th..."
+
+  Quoted source text is exempt and was not checked. Everything above is a sentence
+  this project wrote and can rewrite. Fix it in the builder, not in docs/.
