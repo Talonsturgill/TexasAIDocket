@@ -45,8 +45,8 @@
         {
           "text": "They switched it off and fixed it",
           "x": 72,
-          "y": 640,
-          "w": 420,
+          "y": 540,
+          "w": 430,
           "h": 359,
           "font_px": 91.5,
           "weight": "700",
@@ -57,25 +57,25 @@
           "lines": [
             [
               72,
-              628,
+              528,
               194,
               112
             ],
             [
               72,
-              718,
+              618,
               401,
               112
             ],
             [
               72,
-              807,
+              707,
               257,
               112
             ],
             [
               72,
-              897,
+              797,
               252,
               112
             ]
@@ -83,10 +83,10 @@
           "anc": []
         },
         {
-          "text": "Parkland suspended the tool, called in the developer and made a fix. Then it turned the tool back on.",
+          "text": "Parkland suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.",
           "x": 74,
-          "y": 1025,
-          "w": 400,
+          "y": 925,
+          "w": 448,
           "h": 160,
           "font_px": 29,
           "weight": "600",
@@ -97,26 +97,26 @@
           "lines": [
             [
               74,
-              1025,
-              333,
+              925,
+              402,
               40
             ],
             [
               74,
-              1065,
-              380,
+              965,
+              394,
               40
             ],
             [
               74,
-              1105,
-              307,
+              1005,
+              403,
               40
             ],
             [
               74,
-              1145,
-              329,
+              1045,
+              176,
               40
             ]
           ],
@@ -196,9 +196,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 23957,
+      "render_ms": 28285,
       "ok": true,
-      "load_ms": 752,
+      "load_ms": 431,
       "canvases": [
         {
           "x": 0,
@@ -210,8 +210,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 120.3,
-          "variance": 4770.8
+          "mean": 118.1,
+          "variance": 4498.2
         }
       ],
       "breather": false,

@@ -45,10 +45,10 @@
         {
           "text": "About 34.9 million AI predictions",
           "x": 72,
-          "y": 846,
+          "y": 952,
           "w": 936,
-          "h": 191,
-          "font_px": 97.5,
+          "h": 164,
+          "font_px": 83.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -57,15 +57,15 @@
           "lines": [
             [
               72,
-              833,
-              869,
-              120
+              941,
+              745,
+              103
             ],
             [
               72,
-              929,
-              455,
-              120
+              1023,
+              390,
+              103
             ]
           ],
           "anc": []
@@ -73,7 +73,7 @@
         {
           "text": "That is the figure Parkland's board heard on October 28th. Each patch in the quilt stands for 100,000 of them.",
           "x": 74,
-          "y": 1055,
+          "y": 1134,
           "w": 880,
           "h": 86,
           "font_px": 31,
@@ -85,13 +85,13 @@
           "lines": [
             [
               74,
-              1055,
+              1134,
               846,
               42
             ],
             [
               74,
-              1098,
+              1176,
               741,
               42
             ]
@@ -172,9 +172,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19244,
+      "render_ms": 42704,
       "ok": true,
-      "load_ms": 178,
+      "load_ms": 392,
       "canvases": [
         {
           "x": 0,
@@ -186,8 +186,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 129.3,
-          "variance": 2411.6
+          "mean": 138.2,
+          "variance": 2238.4
         }
       ],
       "breather": false,

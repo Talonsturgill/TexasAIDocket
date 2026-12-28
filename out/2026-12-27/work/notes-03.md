@@ -29,3 +29,19 @@ Self score 7.3. Still weak, for the next artist:
 - the oaks are one saturated violet mass (recoloured leaf atlas); could use more value variation and a darker underside.
 - the type seat reads as a soft darker cloud over the sky; a darker zenith would let the seat drop to a .3.
 - glow sprites are flat discs with a soft falloff, no star or bloom on the lens.
+
+## Rework round 2 (fresh artist, 2026-12-28)
+Findings: r1 critique (6.4: tiny heads, green 2% of frame, empty road, violet tree mass, flat road, boxy cars), flow craft (green lamp small, bottom third eventless), coordinator layout_check item (accent within 12 Lab of #4FC79A on >= 0.2% of the PNG).
+Changes, one pass:
+- Camera: FOV 12 (about a 120 mm look), CAM [77, 4.5, 0] on the street centre line, VP CSS (560, 760). GREEN_AT = [0]: the changed lamp is now the NEAREST, whole pole in frame (head y ~385 CSS, base ~1130), warm lamps 1 to 6 stack down to the VP below and right of the type. Base and type-box checks still throw.
+- Green pool: 34 x 11 m normal-blend decal, colour 0x5cf0ac, toneMapped false, opacity .8 (pulse fn uses .8 base) so it lands on the accent after the grade. Green point light under the lens tints the arm.
+- Near heads (i < 3): pink sky-bounce point light in front so galvanized arm and housing read as spangled steel, not a silhouette.
+- Road: 9 rounded patch decals ('asphalt-patch') and 14 tar-seal snakes ('asphalt-tar-seal') on the near street.
+- Oaks: instance colour hue/sat/lightness varied per instance. Left oaks only beyond x -40 and 6 to 7.5 m tall so no canopy edge strikes the dek (qa fail in the first try of this round).
+- Parked car swapped to kit crossover at x -38.
+- Type: hook top 140, width 540; dek width 540. Hook 3 lines, dek 4 lines, top left in the sky.
+Renders this round: 5 (1 failed on my own type-box check). Final: qa WARN 0 fails 1 warn (SKY IN FRAME verdict), value_register ok (near black .167, vivid .821, grey mid .011).
+Accent measured on slide-03.png with PIL (out/2026-12-27/work/acc03.py, resized to 1080x1350, CIE Lab D65): 0.724% of pixels within 12 Lab of #4FC79A (10552 px), nearest 1.6 Lab at [79,195,150]. Under 8% of frame.
+Motion probe: ok, changed_share 0.0232, no unrigged, no weak.
+Still weak: cobra heads are true scale, so at 432 px the green head is about 27 px and reads through its glow more than its housing; the oak masses are still one violet family; road shadow bars from the low sun read as horizontal stripes.
+Self score 7.8.

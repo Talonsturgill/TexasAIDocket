@@ -35,3 +35,25 @@ Probe: motion_plates --probe ok, changed_share 0.078, no unrigged or weak parts.
 - The coral stucco wall is a plain band across the frame (not focal but large); could take pilasters or a tile course.
 - The rescue tube is a large red capsule in the centre foreground.
 Self score 7.5.
+
+## Rework, round 2 (fresh artist, 2026-12-28)
+Findings: r1 critique 6.3 (mannequin guard checking a watch, flat tower on pink plinth, washed pool, lane ropes echo frame 1),
+flow must_fix (lean and point at the tower, whistle cord), showrunner note (one line guard face and arm to tower, 983 kept).
+What changed:
+- Camera is now derived from the guard's left shoulder (BACK 1.9, SIDE_OFF 1.35, DROP 1.0, FOV 60), CH.aim puts the shoulder at
+  (825, 490). Guard turned on the seat YAW0 -0.5 (away from camera, three quarters from behind, face hidden), lean 0.2, headPitch
+  -0.12. Key az = camera bearing + 30, el 15, so his back is lit where seen.
+- Left arm: hands target 1.2 m along shoulder->tower (straight arm, press hand). KIT DEFECT FOUND: the person's shirt field is
+  clipped at the collar height (people.js bb.max.y = shirtTop), so an arm raised above the shoulder line loses its forearm sleeve
+  (floating cuff and hand). Fix in slide: dirL.y clamped <= -0.04 in the person's frame. Worth a MACHINE_QUEUE item.
+- Whistle cord: yellow nylon TubeGeometry lanyard, high at the nape, visible from behind.
+- Tower: podium removed; violet precast body 0x553a7e, InstancedMesh fins at every bay and spandrel bands every floor (counts
+  asserted), recessed crown, two stair cores rising past the roof, cooling towers, air handler, mast with the beacon. Still exactly
+  FIG.beds lit windows (assert unchanged). Placed along the ray through x 280 with roof at y 700, whole tower in frame.
+- Pool: lane ropes removed, water 0x009cc0 low clearcoat and env so it reads turquoise. Wall gets pilasters and caps. Rescue
+  tube scaled 0.6. Fog 0.0008.
+Renders this round: 11 (one failed on the 1/3 height check, one qa FAIL on a ladder rung through the site line, both fixed).
+Final: qa pass fails 0 warns 1 (SKY IN FRAME verdict), value_register ok (vivid 0.82, near black 0.018). Probe ok, changed 0.126.
+Still weak: the arm is foreshortened (about 140 px at 1080) since the tower lies near the view axis; the press hand curls its
+index down rather than along the arm; the chair's red tube and white legs crowd the lower right; tower fins barely read at 432.
+Self score 7.4.

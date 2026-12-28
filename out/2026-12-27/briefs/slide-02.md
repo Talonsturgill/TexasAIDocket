@@ -15,8 +15,8 @@
 The size of it. One look says a lot of answers, made one at a time.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a bright hand sewn patchwork quilt of exactly 349 small patches filling the frame, the last row unfinished with a needle, thread and a pincushion lying on it
-- shot: CLOSE, straight down or raked a little from above, the quilt bleeding off three edges
+- subject: a bright hand sewn patchwork quilt of exactly 349 small puffed patches running away over a bed, the last patch half sewn with the needle still in it, a thread spool and a tomato pincushion at the working edge
+- shot: LOW and RAKED across the quilt from its unfinished near edge, the patches running back into soft focus
 - largest object and how it is modelled: the quilt, cotton patches in many Texas prints with puffed batting, sewn seams, stitching in rows, folds and a turned back corner, raking light so every patch has a lit edge and a shaded edge
 - how to build it: TXBENCH.relief is a good fit (measured heights, distinct cloth materials, cast shadows), or txthree with real displaced geometry. 349 is not a rectangle: lay it 19 by 18 or 20 by 17 with a part row, so the unfinished last row is honest. The needle, thread and pincushion are modelled.
 - technique: txbench relief. A quilt is a big thing made of many small decisions, and a Texas house has one.

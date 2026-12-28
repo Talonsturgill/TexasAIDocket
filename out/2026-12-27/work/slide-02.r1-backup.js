@@ -1,35 +1,3 @@
-<!doctype html>
-<!-- BESPOKE, 2026-12-27, frame 2 of 9, THE SCALE (c5). LOOK V2 watch.
-     THE QUILT. A bright scrap quilt top of exactly window.FIG.patches puffed, hand quilted cotton patches in Texas prints,
-     laid on its batting and a plain plum backing, shot close with a parallel camera raked 46 degrees off the bed so every
-     patch shows a lit puff, a shaded side and the seam between. COLS across, as many full rows as the count fills, and
-     the last row stopped where the count stops, a threaded needle in its last patch, a tomato pincushion and a spool of
-     coral thread in the empty places. The quilt bleeds off the top, left and right; the backing runs out below it, and
-     the type sits there, bottom left. No legible text, no logo, no green near the accent. -->
-<html>
-<head>
-<meta charset="utf-8">
-<link rel="stylesheet" href="file:///home/user/TexasAIDocket/assets/fonts/fonts.css">
-</head>
-<body>
-<canvas id="art" width="2160" height="2700"></canvas>
-<div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:72px; top:846px; width:936px; text-align:left">About 34.9 million AI predictions</h1>
-<p class="dek" id="dek" data-follow="18" style="left:74px; width:880px">That is the figure Parkland's board heard on October 28th. Each patch in the quilt stands for 100,000 of them.</p>
-<script>window.FIG = {"patches": 349};</script>
-<script src="file:///home/user/TexasAIDocket/assets/js/noise.js"></script>
-<script src="file:///home/user/TexasAIDocket/assets/js/txtype.js"></script>
-<script src="file:///home/user/TexasAIDocket/assets/js/txcolor.js"></script>
-<script src="file:///home/user/TexasAIDocket/assets/js/txpost.js"></script>
-<script src="file:///home/user/TexasAIDocket/assets/js/txdeck.js"></script>
-<script src="file:///home/user/TexasAIDocket/assets/js/txlook.js"></script>
-<script src="file:///home/user/TexasAIDocket/assets/js/deck/2026-12-27-poolguard-bespoke.js"></script>
-<script src="file:///home/user/TexasAIDocket/assets/js/txlayout.js"></script>
-<script type="module">
-import * as THREE from 'file:///home/user/TexasAIDocket/assets/js/three.module.min.js';
-import { init } from 'file:///home/user/TexasAIDocket/assets/js/txthree.js';
-import { initKit } from 'file:///home/user/TexasAIDocket/assets/js/txkit.js';
-
 /* THE QUILT, stated. Square patches P metres on a side (a 4 inch block), COLS across. The rows fill from the far edge toward
  * the camera; the count decides how many full rows there are and how many patches the last row has. */
 const P = 0.1, COLS = 19;
@@ -286,6 +254,3 @@ window.renderReady = (async () => {
   TXDECK.finish(cx);
   return true;
 })();
-</script>
-</body>
-</html>

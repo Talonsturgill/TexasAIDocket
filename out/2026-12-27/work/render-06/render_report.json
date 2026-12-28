@@ -83,7 +83,7 @@
           "anc": []
         },
         {
-          "text": "Another tool flags patients at risk of getting worse. Monitoring showed it had been used on a patient younger than the ages it was tested for.",
+          "text": "A tool flags patients at risk of getting worse. Monitoring showed it had been used on a patient younger than the ages it was tested for.",
           "x": 74,
           "y": 539,
           "w": 470,
@@ -98,31 +98,31 @@
             [
               74,
               539,
-              433,
+              429,
               42
             ],
             [
               74,
               582,
-              307,
+              380,
               42
             ],
             [
               74,
               624,
-              453,
+              432,
               42
             ],
             [
               74,
               667,
-              459,
+              447,
               42
             ],
             [
               74,
               710,
-              378,
+              243,
               42
             ]
           ],
@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 20615,
+      "render_ms": 33174,
       "ok": true,
-      "load_ms": 300,
+      "load_ms": 689,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 96,
-          "variance": 1303.5
+          "mean": 96.8,
+          "variance": 1526
         }
       ],
       "breather": false,

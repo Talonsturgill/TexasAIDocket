@@ -15,13 +15,13 @@
 They could turn it off, and they did.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: an open breaker panel on a painted brick garage wall, one breaker thrown to off with a green tag tied to it, a hand still on it, the rest on
+- subject: an open breaker panel on a painted brick garage wall, a single column of breakers, one thrown to off with a green tag tied to it, the rest on
 - shot: CLOSE, eye level, three quarter from the left, the panel large
 - largest object and how it is modelled: the breaker panel, powder coated steel with a satin sheen and scuffed worn edges under a warm raking window light, its door open on the hinge, black moulded plastic toggles with real throw, screws and copper glimpsed, a contact shadow on the brick
-- how to build it: Build the panel in your file at true scale (0.36 by 0.75 m). Exactly FIG.suspended_tools breaker is thrown to off, and it alone carries the accent: a CH.ACCENT tag tied on with string and its toggle. Do NOT draw 19 breakers (say 12 or 24). Kit person's hand (handDetail high) or a gloved hand on the breaker. The wall is a saturated painted colour, coral, teal or violet, with real brick relief.
+- how to build it: Build the panel in your file at true scale (0.36 by 0.75 m). Exactly FIG.suspended_tools breaker is thrown to off, and it alone carries the accent: a CH.ACCENT tag tied on with string and its toggle. Do NOT draw 19 breakers (say 12 or 24). The wall is a saturated painted colour, coral, teal or violet, with real brick relief.
 - technique: txthree. Everybody has thrown a breaker. It says off, safely, and back on later.
 - type seat suggested: the painted wall beside or above the panel
-- hard notes: No legible text on tags or labels. One breaker off, asserted. The hand must look like a hand or be left out.
+- hard notes: No legible text on tags or labels. One breaker off, asserted.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
@@ -42,7 +42,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no legible text in the art, no likeness of a real person or of the real hospital. Numerals only in DOM type from the copy. Nobody is hurt or sad: no harm is on the record.
 
 ## The neighbours
-- frame 4: The answer to the cover. The chair is not empty. A person is looking. Picture: a lifeguard seen from behind and below, up in the lifeguard_chair, leaning forward and pointing, with a hospital tower beyond whose windows are lit, exactly 983 of them. Type: the sunset sky beside the guard
+- frame 4: The answer to the cover. The chair is not empty. A person is looking. Picture: a lifeguard seen from behind and below, up in the lifeguard_chair, turned to watch the water, with a hospital tower beyond whose windows are lit, exactly 983 of them. Type: the sunset sky beside the guard
 - frame 6: Wrong size. A smile first and then the point lands. Picture: a small child's bare legs standing in a grown up's enormous cowboy boots on a sunlit wooden porch, cropped above the knee. Type: the porch wall or soft yard to one side or above
 Do not pick the same camera or composition as either neighbour.
 

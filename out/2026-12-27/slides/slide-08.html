@@ -1,10 +1,11 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-27, frame 8 of 9, THE POLICY (c2 c3 c25). LOOK V2 watch.
-     THE TABBED PLAN. A thick bound plan lies on a lacquered walnut boardroom table, its front cover eased open,
-     its fore edge toward a low lens, with exactly FIG.plan_years coloured year dividers standing proud of the sheet
-     block and curling up toward the camera, one per fiscal year. A walnut gavel rests on its sound block beside it.
-     The far table edge sits under the type; the violet wall above it is the quiet the headline stands in, with the
-     window's warm light pooled low on the wall behind the plan. Shallow focus is drawn in develop. No legible text. -->
+<!-- BESPOKE, 2026-12-27, frame 8 of 9, THE POLICY (c2 c3 c25). LOOK V2 watch. ROUND 2 REWORK.
+     THE OPEN PLAN, a raking macro in a boardroom. The board's plan lies open on a lacquered walnut table, its right
+     hand block of leaves nearest a low lens, with exactly FIG.plan_years coated card year dividers fanned out of its
+     fore edge toward the camera, one per fiscal year. A red rescue whistle on a braided cord lies across the open page
+     as its bookmark, the cord running down the gutter and spilling off the tail onto the walnut. Beyond, out of focus,
+     a water glass, the far edge of the long table and an executive chair against the violet wall the type stands on.
+     No gavel. Greeked lines only, nothing legible. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -29,13 +30,15 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-/* THE PLAN, in metres: a letter plan bound in boards, a thick sheet block, one divider per fiscal year */
-const BW = 0.30, BD = 0.235, PT = 0.062, CT = 0.0045;      /* block width (x), depth (z), paper thickness, board thickness */
-const TAB_W = 0.054, TAB_OUT = 0.04, TAB_T = 0.0016;       /* a divider tab: width, how far it stands proud, card thickness */
-const TAB_COLS = [0xff3d5a, 0xffb21e, 0xff6fc2, 0xff7a1a, 0x5b6dff, 0x2fb8ff, 0xd04bff];   /* never the accent green */
-const COVER_OPEN = 0.1;                                   /* the front board eased open, radians */
-const SCR = { cx: 530, cy: 915 };                          /* where the plan's centre sits on the frame */
-const EDGE_Y = 660;                                        /* where the far table edge falls, under the dek */
+/* THE PLAN, in metres: a letter plan lying open, spine along its local z, the right block (x > 0) holds the dividers */
+const W = 0.214, BD = 0.276, G = 0.003, CT = 0.0035;        /* leaf width from the spine, leaf height, gutter, board thickness */
+const T_R = 0.034, T_L = 0.013;                             /* the right block (the years still ahead) and the left block */
+const TAB_W = 0.04, TAB_OUT = 0.04, TAB_T = 0.0014;       /* a divider tab: width, how far it stands proud, card thickness */
+const TAB_COLS = [0xff4f9a, 0xffb21e, 0xff7a1a, 0x2fb8ff, 0x8a5cff, 0xff3d5a, 0xd04bff];   /* never the accent green */
+const BOOK_YAW = -1.05;                                     /* the right block's fore edge turned toward the lens */
+const SCR = { cx: 330, cy: 830 };
+const EDGE_Y = 600;                                         /* where the far table edge falls, under the dek */
+const prof = (u, T) => { u = Math.max(0, Math.min(1, u)); return T * (0.16 + 0.84 * (1 - Math.exp(-u / 0.085))) + 0.0022 * Math.sin(Math.PI * u); };
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -44,43 +47,42 @@ window.renderReady = (async () => {
   const NY = FIG.plan_years;
   if (!Number.isInteger(NY) || NY < 1 || NY > TAB_COLS.length) throw new Error('plan_years ' + NY + ' is not a whole count the plan can carry');
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The policy", counter: "08 / 09", src: "c2 c3 c25", fit: { min: 78, max: 96, maxLines: 2 } });
-  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.02, far: 60, fog: 0 });
+  const { K, gl, W: WD } = await CH.boot(THREE, TXT, initKit, { kicker: "The policy", counter: "08 / 09", src: "c2 c3 c25", fit: { min: 78, max: 96, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, WD, { fov: 34, near: 0.02, far: 60, fog: 0 });
   if (R.scene.fog) R.scene.fog = null;
 
-  /* ---- THE CAMERA: low across the table, a raised eye a metre off, the plan's centre at SCR ---- */
-  const FOV = 30, FROM = [0.2, 0.6, 0.98], CEN = [-0.02, 0.035, 0.0];
+  /* the plan's frame: local to world */
+  const plan = new THREE.Group(); plan.name = 'open-plan'; plan.position.set(0, 0, 0); plan.rotation.y = BOOK_YAW; R.scene.add(plan);
+  const toWorld = (x, y, z) => { plan.updateMatrixWorld(true); return new THREE.Vector3(x, y, z).applyMatrix4(plan.matrixWorld).toArray(); };
+
+  /* ---- THE CAMERA: low and close, raking across the right block toward the far table edge ---- */
+  const FOV = 34, FROM = [0.0, 0.28, 0.82], CEN = toWorld(W * 0.42, 0.03, 0.0);
   CH.aim(THREE, R, TXT, FROM, CEN, SCR.cx, SCR.cy, FOV);
 
-  /* the far table edge: solved so it falls at EDGE_Y, under the type */
   let za = -0.2, zb = -6;
   for (let i = 0; i < 50; i++) { const zm = (za + zb) / 2, y = CH.project(THREE, R, [0, 0, zm])[1]; if (y > EDGE_Y) za = zm; else zb = zm; }
   const ZFAR = (za + zb) / 2;
-  if (ZFAR > -0.25) throw new Error('the far table edge would sit under the plan: z ' + ZFAR.toFixed(3));
+  if (ZFAR > -0.3) throw new Error('the far table edge would sit under the plan: z ' + ZFAR.toFixed(3));
 
-  /* ---- THE ROOM: the tone's studio for the light and the room, the table standing in it ---- */
+  /* ---- THE ROOM ---- */
   TXT.studio(R, Object.assign({}, CH.studioOpts({ w: 6, d: 4 }), { y: -0.76, env: 0.7, hemi: 0.4 }));
-
-  /* the back wall: violet plaster, the window's warm light pooled low behind the plan, two mullion shadows in it */
   const wallTex = CH.canvasTex(THREE, 1024, 768, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2c1f7a'); gr.addColorStop(0.45, '#4a33a6'); gr.addColorStop(1, '#6a3fb0');
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
     const r = CH.rng(808);
     for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(20,10,60,.05)' : 'rgba(255,220,255,.04)'; g.fillRect(r() * w, r() * h, 2, 2); }
-    /* the window's light: a skewed pane pair, soft as a long throw makes it */
-    g.save(); g.filter = 'blur(26px)';
+    g.save(); g.filter = 'blur(40px)';
     const pane = (x, y, pw, ph, a) => { g.fillStyle = 'rgba(255,168,120,' + a + ')'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + pw, y - ph * 0.12); g.lineTo(x + pw, y + ph * 0.88); g.lineTo(x, y + ph); g.closePath(); g.fill(); };
-    pane(560, 430, 150, 300, 0.85); pane(728, 412, 150, 300, 0.85);
-    g.filter = 'blur(70px)'; g.fillStyle = 'rgba(255,140,150,.35)'; g.beginPath(); g.ellipse(720, 600, 300, 170, 0, 0, 7); g.fill();
+    pane(600, 560, 150, 220, 0.4); pane(768, 545, 150, 220, 0.4);
+    g.filter = 'blur(70px)'; g.fillStyle = 'rgba(255,140,150,.35)'; g.beginPath(); g.ellipse(700, 680, 320, 120, 0, 0, 7); g.fill();
     g.restore();
   });
-  const wallMat = new THREE.MeshBasicMaterial({ name: 'plaster-wall-painted', map: wallTex });
-  wallMat.userData.txSurface = false;
+  const wallMat = new THREE.MeshBasicMaterial({ name: 'plaster-wall-painted', map: wallTex }); wallMat.userData.txSurface = false;
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), wallMat); wall.position.set(0, 0.6, ZFAR - 1.6); wall.userData.txBevel = false; R.scene.add(wall);
 
-  /* the table: a walnut veneer top with a satin lacquer, its far edge rounded */
+  /* the walnut table, satin lacquer */
   const grain = (bump) => (g, w, h) => {
-    const r = CH.rng(bump ? 41 : 41);
+    const r = CH.rng(41);
     g.fillStyle = bump ? '#808080' : '#7a4426'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 500; i++) {
       const y0 = r() * h, amp = 3 + r() * 14, fr = 0.002 + r() * 0.006, ph = r() * 7, wd = 0.6 + r() * 2.6;
@@ -89,146 +91,203 @@ window.renderReady = (async () => {
       for (let x = 0; x <= w; x += 8) { const y = y0 + amp * Math.sin(x * fr + ph) + 4 * Math.sin(x * fr * 5.3 + ph * 2); x ? g.lineTo(x, y) : g.moveTo(x, y); }
       g.stroke();
     }
-    /* broad figure: long warm and dark bands with cathedral arcs, the way a sliced walnut flitch reads */
     g.save(); g.filter = 'blur(' + (bump ? 3 : 10) + 'px)';
     for (let k = 0; k < 34; k++) { const y0 = r() * h, bh = 10 + r() * 50; g.fillStyle = bump ? 'rgba(0,0,0,.08)' : (r() < 0.5 ? 'rgba(40,16,6,' + (0.18 + 0.22 * r()) + ')' : 'rgba(200,120,60,' + (0.12 + 0.18 * r()) + ')'); g.fillRect(0, y0, w, bh); }
     for (let k = 0; k < 8; k++) { const cx0 = r() * w, cy0 = r() * h; for (let j = 0; j < 7; j++) { g.strokeStyle = bump ? 'rgba(0,0,0,.2)' : 'rgba(46,18,8,.32)'; g.lineWidth = 3; g.beginPath(); g.ellipse(cx0, cy0, 160 + j * 46, 26 + j * 12, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); } }
     g.restore();
     if (!bump) for (let k = 0; k < 40; k++) { g.fillStyle = 'rgba(30,10,6,.12)'; g.beginPath(); g.ellipse(r() * w, r() * h, 20 + r() * 50, 3 + r() * 6, 0, 0, 7); g.fill(); }
   };
-  const tabTex = CH.canvasTex(THREE, 2048, 1024, grain(false), [3, 6]);
-  const tabBump = CH.canvasTex(THREE, 2048, 1024, grain(true), [3, 6]);
-  const walnut = new THREE.MeshPhysicalMaterial({ name: 'walnut-veneer-lacquer', map: tabTex, bumpMap: tabBump, bumpScale: 0.6, color: 0xe8c8a4, roughness: 0.42, clearcoat: 0.75, clearcoatRoughness: 0.28, envMapIntensity: 0.55 });
+  const walnut = new THREE.MeshPhysicalMaterial({ name: 'walnut-veneer-lacquer', map: CH.canvasTex(THREE, 2048, 1024, grain(false), [3, 6]), bumpMap: CH.canvasTex(THREE, 2048, 1024, grain(true), [3, 6]), bumpScale: 0.6, color: 0xb07a50, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.35 });
   walnut.userData.txSurface = 'mapped';
   const TD = 1.8 - ZFAR;
   const table = TXT.roundedBox(3.2, 0.05, TD, 0.018, walnut); table.position.set(0, -0.025, ZFAR + TD / 2);
   table.name = 'boardroom-table'; table.receiveShadow = true; table.castShadow = true; R.scene.add(table);
 
-  /* ---- THE PLAN ---- */
-  const plan = new THREE.Group(); plan.name = 'bound-plan'; plan.position.set(CEN[0], 0, 0); plan.rotation.y = -0.16; R.scene.add(plan);
-  /* the sheet edges: a thousand fine leaves, a little uneven, the way a used plan's fore edge looks */
+  /* ---- THE PAPER ---- */
   const leafPaint = (g, w, h) => {
-    const r = CH.rng(77); g.fillStyle = '#fbf3e6'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(77); g.fillStyle = '#f0e2cf'; g.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 2 + Math.floor(r() * 2)) { g.fillStyle = 'rgba(120,86,90,' + (0.08 + 0.16 * r()) + ')'; g.fillRect(0, y, w, 1); }
-    for (let i = 0; i < 26; i++) { const y = r() * h; g.fillStyle = 'rgba(150,110,120,.18)'; g.fillRect(0, y, w, 2 + r() * 3); }
+    for (let i = 0; i < 30; i++) { const y = r() * h; g.fillStyle = 'rgba(150,110,120,.18)'; g.fillRect(0, y, w, 2 + r() * 3); }
   };
-  const leafTex = CH.canvasTex(THREE, 256, 1024, leafPaint);
-  const leafMat = new THREE.MeshStandardMaterial({ name: 'paper-leaf-edges', map: leafTex, roughness: 0.9 }); leafMat.userData.txSurface = false;
-  /* the top leaf: greeked lines, a heading bar, nothing legible */
-  const pageTex = CH.canvasTex(THREE, 1024, 800, (g, w, h) => {
-    const r = CH.rng(91); g.fillStyle = '#fcf6ea'; g.fillRect(0, 0, w, h);
-    g.fillStyle = 'rgba(44,40,120,.55)'; g.fillRect(90, 80, 420, 26);
-    g.fillStyle = 'rgba(44,40,120,.3)'; g.fillRect(90, 124, 300, 14);
-    for (let y = 190; y < h - 70; y += 30) { if (r() < 0.12) { y += 20; continue; } g.fillStyle = 'rgba(60,54,110,' + (0.2 + 0.08 * r()) + ')'; g.fillRect(90, y, (w - 180) * (0.55 + 0.45 * r()), 9); }
+  const edgeMat = new THREE.MeshStandardMaterial({ name: 'paper-leaf-edges', map: CH.canvasTex(THREE, 256, 1024, leafPaint), roughness: 0.92 }); edgeMat.userData.txSurface = false;
+  const capMat = new THREE.MeshStandardMaterial({ name: 'paper-leaf-ends', map: CH.canvasTex(THREE, 256, 1024, leafPaint, [8, 24]), roughness: 0.92, side: THREE.DoubleSide }); capMat.userData.txSurface = false;
+  /* greeked pages: two text blocks, a heading bar, nothing legible */
+  const pageTex = (seed, head) => CH.canvasTex(THREE, 1024, 1320, (g, w, h) => {
+    const r = CH.rng(seed); g.fillStyle = '#f1e3cf'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 3000; i++) { g.fillStyle = 'rgba(180,140,120,.05)'; g.fillRect(r() * w, r() * h, 2, 2); }
+    if (head) { g.fillStyle = head; g.fillRect(110, 110, 360, 34); }
+    g.fillStyle = 'rgba(44,40,120,.5)'; g.fillRect(110, head ? 176 : 110, 520, 22);
+    for (let y = (head ? 250 : 180); y < h - 120; y += 34) { if (r() < 0.1) { y += 26; continue; } g.fillStyle = 'rgba(60,54,110,' + (0.2 + 0.08 * r()) + ')'; g.fillRect(110, y, (w - 220) * (0.6 + 0.4 * r()), 10); }
   });
-  const pageMat = new THREE.MeshStandardMaterial({ name: 'paper-top-leaf', map: pageTex, roughness: 0.88 }); pageMat.userData.txSurface = false;
-  const blockGeo = new THREE.BoxGeometry(BW - 0.006, PT, BD - 0.004);
-  const block = new THREE.Mesh(blockGeo, [leafMat, leafMat, pageMat, leafMat, leafMat, leafMat]);
-  block.position.set(0.002, CT + PT / 2, 0); block.userData.txBevel = false; block.name = 'sheet-block'; plan.add(block);
+  const sheetMat = new THREE.MeshStandardMaterial({ name: 'paper-under-leaf', color: 0xeedfcb, roughness: 0.9 }); sheetMat.userData.txSurface = false;
 
-  /* the boards: a coated ultramarine laminate with a blind tooled border, a rounded spine joining them */
+  /* one block of leaves: a curved top falling into the gutter, a fore edge, two ends */
+  const surf = (side, T, nu, nz, lift, inset, dy) => {
+    const pos = [], uv = [], idx = [];
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nu; i++) {
+      const u = i / nu, v = j / nz, x = G + inset + u * (W - G - 2 * inset), uu = (x - G) / (W - G);
+      pos.push(side * x, CT + prof(uu, T) + dy + (lift ? lift(uu, v) : 0), -BD / 2 + inset + v * (BD - 2 * inset));
+      uv.push(side > 0 ? u : 1 - u, 1 - v);
+    }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nu; i++) {
+      const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1;
+      if (side > 0) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c);
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    return geo;
+  };
+  const makeBlock = (side, T) => {
+    const g = new THREE.Group(); g.name = side > 0 ? 'leaf-block-right' : 'leaf-block-left';
+    const top = new THREE.Mesh(surf(side, T, 64, 6, null, 0, 0), sheetMat); top.userData.txBevel = false; g.add(top);
+    const fore = new THREE.Mesh(new THREE.PlaneGeometry(BD, T), edgeMat); fore.rotation.y = side * Math.PI / 2; fore.position.set(side * W, CT + T / 2, 0); fore.userData.txBevel = false; g.add(fore);
+    const sh = new THREE.Shape(); sh.moveTo(G, CT); sh.lineTo(W, CT); sh.lineTo(W, CT + T);
+    for (let i = 40; i >= 0; i--) { const u = i / 40; sh.lineTo(G + u * (W - G), CT + prof(u, T)); }
+    sh.closePath();
+    const cg = new THREE.ShapeGeometry(sh, 4); if (side < 0) cg.scale(-1, 1, 1);
+    [BD / 2, -BD / 2].forEach((z) => { const c = new THREE.Mesh(cg, capMat); c.position.z = z; c.userData.txBevel = false; g.add(c); });
+    return g;
+  };
+  const right = makeBlock(1, T_R), left = makeBlock(-1, T_L); plan.add(right, left);
+
+  /* the top leaves, with greeked text; the right one's front corner lifts off the block toward the lens */
+  const LIFT = 0.0075;
+  const liftFn = (amp) => (u, v) => amp * Math.pow(Math.max(0, (u - 0.5) / 0.5), 2.2) * Math.pow(Math.max(0, (v - 0.45) / 0.55), 2.2);
+  const leafR = new THREE.Mesh(surf(1, T_R, 64, 24, liftFn(LIFT), 0.0008, 0.0006), new THREE.MeshStandardMaterial({ name: 'paper-top-leaf', map: pageTex(91, 'rgba(255,178,30,.85)'), roughness: 0.86, side: THREE.DoubleSide }));
+  leafR.material.userData.txSurface = false; leafR.userData.txBevel = false; leafR.name = 'top-leaf-right'; plan.add(leafR);
+  const leafL = new THREE.Mesh(surf(-1, T_L, 64, 6, null, 0.0008, 0.0006), new THREE.MeshStandardMaterial({ name: 'paper-top-leaf-left', map: pageTex(92, null), roughness: 0.86 }));
+  leafL.material.userData.txSurface = false; leafL.userData.txBevel = false; plan.add(leafL);
+
+  /* the boards: coated ultramarine laminate with a linen tooth, a rounded spine under the gutter */
   const linen = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(5); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < w; i += 3) { g.fillStyle = 'rgba(0,0,0,' + (0.1 + 0.15 * r()) + ')'; g.fillRect(i, 0, 1, h); g.fillStyle = 'rgba(255,255,255,' + (0.08 + 0.12 * r()) + ')'; g.fillRect(0, i, w, 1); } }, [6, 5]);
-  const boardMat = new THREE.MeshPhysicalMaterial({ name: 'laminate-board-cover', color: 0x2236b8, roughness: 0.4, bumpMap: linen, bumpScale: 0.5, clearcoat: 0.55, clearcoatRoughness: 0.3 });
-  boardMat.userData.txSurface = 'plastic';
-  const insideMat = new THREE.MeshStandardMaterial({ name: 'paper-endleaf', color: 0xf3e9ff, roughness: 0.85 }); insideMat.userData.txSurface = false;
-  const back = TXT.roundedBox(BW + 0.012, CT, BD + 0.01, 0.0018, boardMat); back.position.set(0, CT / 2, 0); back.name = 'back-board'; plan.add(back);
-  const spine = new THREE.Mesh(new THREE.CylinderGeometry(PT / 2 + CT, PT / 2 + CT, BW + 0.012, 40, 1, false, Math.PI, Math.PI), boardMat);
-  spine.rotation.z = Math.PI / 2; spine.position.set(0, CT + PT / 2, -BD / 2 - 0.002); spine.name = 'spine'; plan.add(spine);
-  /* the front board on its hinge at the spine */
-  const hinge = new THREE.Group(); hinge.position.set(0, 2 * CT + PT, -BD / 2); hinge.name = 'cover-hinge'; plan.add(hinge);
-  const front = TXT.roundedBox(BW + 0.012, CT, BD + 0.01, 0.0018, boardMat); front.position.set(0, -CT / 2, BD / 2 + 0.005); hinge.add(front);
-  const endleaf = new THREE.Mesh(new THREE.PlaneGeometry(BW - 0.004, BD - 0.002), insideMat); endleaf.rotation.x = Math.PI / 2; endleaf.position.set(0, -CT - 0.0004, BD / 2 + 0.005); endleaf.userData.txBevel = false; hinge.add(endleaf);
-  /* a blind tooled frame on the board: four low raised rules */
-  const tool = new THREE.MeshPhysicalMaterial({ name: 'laminate-board-tooling', color: 0x2a40c8, roughness: 0.25, clearcoat: 0.8 }); tool.userData.txSurface = 'plastic';
-  [[0, BD / 2 - 0.018, BW - 0.04, 0.003], [0, -BD / 2 + 0.018, BW - 0.04, 0.003], [BW / 2 - 0.02, 0, 0.003, BD - 0.036], [-BW / 2 + 0.02, 0, 0.003, BD - 0.036]].forEach((q) => {
-    const t = TXT.roundedBox(q[2], 0.0012, q[3], 0.0005, tool); t.position.set(q[0], 0.0006, BD / 2 + 0.005 + q[1]); t.userData.txBevel = false; hinge.add(t); });
-  /* a blank cream title label inset on the board, two greeked bars, nothing legible */
-  const labTex = CH.canvasTex(THREE, 512, 256, (g, w, h) => { g.fillStyle = '#d8b47c'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(90,50,30,.7)'; g.lineWidth = 6; g.strokeRect(18, 18, w - 36, h - 36);
-    g.fillStyle = 'rgba(30,24,100,.85)'; g.fillRect(70, 92, w - 140, 26); g.fillStyle = 'rgba(30,24,100,.6)'; g.fillRect(130, 146, w - 260, 14); });
-  const labMat = new THREE.MeshStandardMaterial({ name: 'paper-cover-label', map: labTex, roughness: 0.7 }); labMat.userData.txSurface = false;
-  const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.055), labMat); lab.rotation.x = -Math.PI / 2; lab.position.set(0, 0.0012, BD / 2 + 0.005 - 0.035); lab.userData.txBevel = false; hinge.add(lab);
-  hinge.rotation.x = -COVER_OPEN;
+  const boardMat = new THREE.MeshPhysicalMaterial({ name: 'laminate-board-cover', color: 0x2236b8, roughness: 0.45, bumpMap: linen, bumpScale: 0.6, clearcoat: 0.45, clearcoatRoughness: 0.35 }); boardMat.userData.txSurface = 'plastic';
+  [1, -1].forEach((s) => { const b = TXT.roundedBox(W + 0.006, CT, BD + 0.01, 0.0015, boardMat); b.position.set(s * (W / 2 + 0.004), CT / 2, 0); b.name = 'board-' + (s > 0 ? 'r' : 'l'); plan.add(b); });
+  const spineM = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, BD + 0.01, 32, 1, false, Math.PI / 2, Math.PI), boardMat);
+  spineM.rotation.x = Math.PI / 2; spineM.position.set(0, 0.0, 0); spineM.scale.set(1, 1, 0.25); spineM.name = 'spine'; plan.add(spineM);
 
-  /* THE YEAR DIVIDERS: one per fiscal year, read from FIG, each a coloured card through the block whose edge shows in the
-   * fore edge, its tab standing proud and curling up toward the lens */
-  const tabShape = (() => { const s = new THREE.Shape(), w = TAB_W / 2, o = TAB_OUT, rr = 0.007;
-    s.moveTo(-w - 0.004, 0); s.lineTo(-w, o - rr); s.quadraticCurveTo(-w, o, -w + rr, o); s.lineTo(w - rr, o); s.quadraticCurveTo(w, o, w, o - rr); s.lineTo(w + 0.004, 0); s.closePath(); return s; })();
-  const tabs = [], dividers = [];
+  /* THE YEAR DIVIDERS: one per fiscal year, read from FIG. Each is a coated card in the right block, its edge a coloured
+   * line in the fore edge and the tail, its tab standing proud of the fore edge and fanned toward the lens */
+  const tabShape = (() => { const s = new THREE.Shape(), w = TAB_W / 2, o = TAB_OUT + 0.008, rr = 0.0065;
+    s.moveTo(-w - 0.005, 0); s.lineTo(-w, o - rr); s.quadraticCurveTo(-w, o, -w + rr, o); s.lineTo(w - rr, o); s.quadraticCurveTo(w, o, w, o - rr); s.lineTo(w + 0.005, 0); s.closePath(); return s; })();
+  const tabs = [], edges = [];
   for (let i = 0; i < NY; i++) {
-    const col = TAB_COLS[i];
-    const m = new THREE.MeshPhysicalMaterial({ name: 'laminated-card-divider-' + i, color: col, roughness: 0.34, clearcoat: 0.6, clearcoatRoughness: 0.2 }); m.userData.txSurface = 'plastic';
-    const y = CT + PT * (NY - i) / (NY + 1);                         /* the first year nearest the top */
-    const edge = TXT.roundedBox(BW - 0.01, TAB_T, 0.004, 0.0006, m); edge.position.set(0.002, y, BD / 2 - 0.0005); edge.userData.txBevel = false; edge.name = 'divider-edge-' + i; plan.add(edge);
-    dividers.push(edge);
-    const x = -BW / 2 + TAB_W / 2 + 0.012 + i * (BW - TAB_W - 0.024) / Math.max(1, NY - 1);
-    const piv = new THREE.Group(); piv.position.set(x, y, BD / 2 + 0.0015); piv.name = 'year-tab-' + i; plan.add(piv);
-    const tg = new THREE.ExtrudeGeometry(tabShape, { depth: TAB_T, bevelEnabled: true, bevelThickness: 0.0004, bevelSize: 0.0006, bevelSegments: 2 });
-    tg.rotateX(Math.PI / 2); tg.translate(0, TAB_T / 2, 0);   /* the shape lies flat, its tongue running toward +z */
+    const m = new THREE.MeshPhysicalMaterial({ name: 'coated-card-divider-' + i, color: TAB_COLS[i], roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.25 }); m.userData.txSurface = 'plastic';
+    const y = CT + T_R * (NY - i) / (NY + 1);                                  /* the first year nearest the top leaf */
+    const z = -BD / 2 + 0.03 + i * (BD - 0.06) / Math.max(1, NY - 1);          /* stepped from the head toward the tail */
+    const e1 = TXT.roundedBox(0.0006, 0.0011, BD - 0.006, 0.0002, m); e1.position.set(W + 0.0003, y, 0); e1.userData.txBevel = false; plan.add(e1);
+    const e2 = TXT.roundedBox(W * 0.78, 0.0011, 0.0006, 0.0002, m); e2.position.set(W - W * 0.39, y, BD / 2 + 0.0003); e2.userData.txBevel = false; plan.add(e2);
+    edges.push(e1);
+    const tg = new THREE.ExtrudeGeometry(tabShape, { depth: TAB_T, bevelEnabled: true, bevelThickness: 0.0003, bevelSize: 0.0005, bevelSegments: 2, curveSegments: 10 });
+    tg.rotateX(Math.PI / 2); tg.translate(0, TAB_T / 2, 0); tg.rotateY(Math.PI / 2); tg.translate(-0.008, 0, 0);
+    const p = tg.attributes.position; for (let k = 0; k < p.count; k++) { const x = p.getX(k); if (x > 0) p.setY(k, p.getY(k) - 0 * x * x); }
+    tg.computeVertexNormals();
+    const piv = new THREE.Group(); piv.position.set(W, y, z); piv.name = 'year-tab-' + i; plan.add(piv);
     const tm = new THREE.Mesh(tg, m); tm.userData.txBevel = false; piv.add(tm);
-    piv.rotation.x = 0.05 + 0.025 * i;   /* a little droop, the lower dividers a touch more */                      /* curling up, the lower dividers a little more */
+    piv.rotation.y = 0.18 - 0.36 * i / Math.max(1, NY - 1);                       /* the fan */
+    piv.rotation.z = -(0.45 - 0.08 * i);   /* coated card drooping under its own weight, the top divider most */
     tabs.push(piv);
   }
-  /* THE COUNT CHECKS (throw) */
-  if (tabs.length !== NY || dividers.length !== NY) throw new Error('drew ' + tabs.length + ' tabs for ' + NY + ' fiscal years');
+  if (tabs.length !== NY || edges.length !== NY) throw new Error('drew ' + tabs.length + ' tabs for ' + NY + ' fiscal years');
   if (new Set(TAB_COLS.slice(0, NY)).size !== NY) throw new Error('two year tabs share a colour');
   if (TAB_COLS.slice(0, NY).some((c) => c === CH.ACCENT)) throw new Error('a year tab is the accent green');
 
-  /* ---- THE GAVEL on its sound block, beside the plan ---- */
-  const darkWal = new THREE.MeshPhysicalMaterial({ name: 'walnut-turned-dark', color: 0x6a2c18, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.2 }); darkWal.userData.txSurface = false;
-  const brass = new THREE.MeshPhysicalMaterial({ name: 'brass-band-polished', color: 0xf2b84a, metalness: 1, roughness: 0.22 }); brass.userData.txSurface = 'brushed';
-  const gav = new THREE.Group(); gav.name = 'gavel-set'; gav.position.set(0.13, 0, -0.27); R.scene.add(gav);
-  const blk = TXT.lathe([[0, 0], [0.058, 0], [0.062, 0.004], [0.062, 0.016], [0.056, 0.022], [0, 0.022]], darkWal, { segments: 64 }); gav.add(blk);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0605, 0.0018, 10, 64), brass); ring.rotation.x = Math.PI / 2; ring.position.y = 0.012; gav.add(ring);
-  const gavel = new THREE.Group(); gavel.name = 'gavel'; gav.add(gavel);
-  const head = TXT.lathe([[0, -0.05], [0.017, -0.05], [0.021, -0.046], [0.022, -0.03], [0.024, 0], [0.022, 0.03], [0.021, 0.046], [0.017, 0.05], [0, 0.05]], darkWal, { segments: 48 });
-  head.rotation.z = Math.PI / 2; head.position.set(0, 0.0222 + 0.024, 0); gavel.add(head);
-  [-0.032, 0.032].forEach((x) => { const b = new THREE.Mesh(new THREE.TorusGeometry(0.0228, 0.0022, 10, 48), brass); b.rotation.y = Math.PI / 2; b.position.set(x, 0.0222 + 0.024, 0); gavel.add(b); });
-  const handle = TXT.lathe([[0, 0], [0.0075, 0], [0.0062, 0.08], [0.0058, 0.17], [0.009, 0.2], [0.008, 0.215], [0, 0.218]], darkWal, { segments: 32 });
-  handle.rotation.x = Math.PI / 2 - 0.12; handle.position.set(0, 0.0222 + 0.024, 0.018); gavel.add(handle);
-  gavel.rotation.y = 2.4;   /* the handle runs off to the right and back, clear of the plan */
-  gav.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  plan.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  /* ---- THE BOOKMARK: a rescue whistle on its braided cord, lying across the open right page ---- */
+  const red = new THREE.MeshPhysicalMaterial({ name: 'plastic-whistle-red', color: CH.GUARD_RED, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.18 }); red.userData.txSurface = 'plastic';
+  const hole = new THREE.MeshStandardMaterial({ name: 'plastic-whistle-bore', color: 0x3a0b2a, roughness: 0.6 }); hole.userData.txSurface = false;
+  const wh = new THREE.Group(); wh.name = 'rescue-whistle';
+  /* a classic pea whistle lying on its side: the barrel (axis up), the flat mouthpiece tangent to it, the window, the lug */
+  const BR = 0.0118, BH = 0.02;
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(BR, BR, BH, 48), red); barrel.position.set(0, BH / 2, 0); wh.add(barrel);
+  const mp = TXT.roundedBox(0.028, 0.016, 0.0082, 0.0028, red); mp.position.set(BR * 0.2 + 0.014, BH / 2, BR - 0.0041); wh.add(mp);
+  const bore = TXT.roundedBox(0.0012, 0.0105, 0.0036, 0.0004, hole); bore.position.set(BR * 0.2 + 0.0282, BH / 2, BR - 0.0041); bore.userData.txBevel = false; wh.add(bore);
+  const win = TXT.roundedBox(0.0075, 0.012, 0.0016, 0.0005, hole); win.position.set(0.0042, BH / 2, BR - 0.0002); win.userData.txBevel = false; wh.add(win);
+  const lug = new THREE.Mesh(new THREE.TorusGeometry(0.0046, 0.0016, 12, 32), red); lug.rotation.x = Math.PI / 2; lug.position.set(-BR - 0.0036, 0.004, 0); wh.add(lug);
+  const WU = 0.56, WZ = -0.045, WROT = 1.05;
+  const wy = CT + prof(WU, T_R) + 0.0007;
+  wh.position.set(G + WU * (W - G), wy, WZ); wh.rotation.y = WROT; plan.add(wh);
 
-  /* soft contact under the plan and the block, a violet shade, no pebbles */
-  const aoTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, w * 0.18, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(26,12,50,.75)'); gr.addColorStop(1, 'rgba(26,12,50,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-  const ao = (obj, sx, sz, x, z, ry) => { const m = new THREE.MeshBasicMaterial({ name: 'contact-shade', map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); m.userData.txSurface = false;
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), m); p.rotation.set(-Math.PI / 2, 0, ry || 0); p.position.set(x, 0.0006, z); p.userData.txBevel = false; p.renderOrder = 2; R.scene.add(p); return p; };
-  ao(plan, BW + 0.07, BD + 0.07, CEN[0], 0, 0.16); ao(gav, 0.16, 0.16, 0.13, -0.27, 0);
+  /* the cord: from the lug, across the page into the gutter, down the gutter, off the tail and coiled on the walnut */
+  const CR = 0.0017;
+  const pageY = (x, z) => { if (Math.abs(z) > BD / 2 + 0.0005) return -1; const ax = Math.abs(x); if (ax > W) return -1;
+    return CT + prof((ax - G) / (W - G), x >= 0 ? T_R : T_L) + 0.0006; };
+  wh.updateMatrix(); const lp = new THREE.Vector3(-BR - 0.0082, 0.004, 0).applyMatrix4(wh.matrix);
+  const ctrl = [[lp.x, lp.y, lp.z], [lp.x - 0.02, 0, lp.z + 0.022], [0.05, 0, 0.03], [0.014, 0, 0.06], [0.004, 0, 0.1], [0.003, 0, BD / 2 - 0.006],
+    [0.004, CT + prof(0, T_R) * 0.6 + CR, BD / 2 + 0.006], [0.008, CT + CR, BD / 2 + 0.014], [0.016, CR, BD / 2 + 0.03], [0.045, CR, BD / 2 + 0.055],
+    [0.085, CR, BD / 2 + 0.05], [0.095, CR, BD / 2 + 0.028], [0.07, CR, BD / 2 + 0.019], [0.05, CR, BD / 2 + 0.03], [0.062, CR, BD / 2 + 0.07], [0.04, CR, BD / 2 + 0.09]]
+    .map((q) => { const v = new THREE.Vector3(q[0], q[1], q[2]); const py = pageY(v.x, v.z); if (py > 0 && v.y < py + CR) v.y = py + CR; return v; });
+  const c0 = new THREE.CatmullRomCurve3(ctrl, false, 'centripetal');
+  const dense = c0.getPoints(260).map((v) => { const py = pageY(v.x, v.z); if (py > 0) v.y = Math.max(v.y, py + CR); else v.y = Math.max(v.y, CR); return v; });
+  const braid = CH.canvasTex(THREE, 64, 512, (g, w, h) => { g.fillStyle = '#26308f'; g.fillRect(0, 0, w, h);
+    for (let y = -w; y < h; y += 10) { g.strokeStyle = 'rgba(160,190,255,.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + w * 0.7); g.stroke(); g.strokeStyle = 'rgba(10,10,60,.5)'; g.beginPath(); g.moveTo(0, y + 5); g.lineTo(w, y + 5 + w * 0.7); g.stroke(); } }, [1, 140]);
+  const cordMat = new THREE.MeshStandardMaterial({ name: 'braided-nylon-cord', map: braid, roughness: 0.75 }); cordMat.userData.txSurface = 'fabric';
+  const cord = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(dense), 520, CR, 10, false), cordMat); cord.userData.txBevel = false; cord.name = 'whistle-cord'; plan.add(cord);
+  const tip = TXT.roundedBox(0.009, 0.0042, 0.0042, 0.0012, new THREE.MeshStandardMaterial({ name: 'plastic-cord-end', color: 0x1b1f66, roughness: 0.5 }));
+  const e = dense[dense.length - 1], e0 = dense[dense.length - 4]; tip.position.copy(e); tip.position.y = 0.0021; tip.rotation.y = -Math.atan2(e.z - e0.z, e.x - e0.x); plan.add(tip);
 
-  /* ---- THE LIGHT: the deck's coral key turned for this table, low from the window on the left ---- */
-  TXT.deckRig(R, CH.rigSpec(W, 1.4, 4096), Object.assign(CH.rigOpts([0, 0.03, 0], { distance: 5, shadowFar: 12, normalBias: 0.004 }), { light: { az: -58, el: 24 } }));
-  CH.unacne(R, 0.004);
-  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.radius = 4; l.shadow.bias = -0.0002; } });
+  /* ---- THE BOARDROOM beyond, soft: a water glass, an executive chair at the far side ---- */
+  const glassM = new THREE.MeshPhysicalMaterial({ name: 'glass-tumbler', color: 0xf4eaff, metalness: 0, roughness: 0.04, transmission: 1, ior: 1.5, thickness: 0.004, transparent: true, opacity: 1, envMapIntensity: 1.2 }); glassM.userData.txSurface = 'glass';
+  const glass = TXT.lathe([[0, 0], [0.031, 0], [0.034, 0.004], [0.038, 0.105], [0.035, 0.105], [0.031, 0.009], [0, 0.009]], glassM, { segments: 64 });
+  const waterM = new THREE.MeshPhysicalMaterial({ name: 'glass-water', color: 0xcfe6ff, roughness: 0.02, transmission: 1, ior: 1.33, thickness: 0.06, transparent: true }); waterM.userData.txSurface = false;
+  const water = TXT.lathe([[0, 0.009], [0.0312, 0.009], [0.0345, 0.074], [0, 0.074]], waterM, { segments: 48 });
+  const onPlane = (px, py, plane) => { const rc = new THREE.Raycaster(); R.camera.updateMatrixWorld(true); rc.setFromCamera(new THREE.Vector2(px / CH.W * 2 - 1, 1 - py / CH.H * 2), R.camera); const v = new THREE.Vector3(); if (!rc.ray.intersectPlane(plane, v)) throw new Error('no plane under screen ' + px + ',' + py); return v; };
+  const GP = onPlane(905, 690, new THREE.Plane(new THREE.Vector3(0, 1, 0), 0));
+  const gl1 = new THREE.Group(); gl1.add(glass, water); gl1.position.set(GP.x, 0, GP.z); gl1.name = 'water-glass'; R.scene.add(gl1);
 
-  /* ---- THE CAMERA CHECKS (throw): every tab tip on the frame, clear of the type, apart enough to count at 432 px ---- */
+  /* a capped pen laid on the walnut beside the plan, navy lacquer with a brass clip and bands */
+  const navyL = new THREE.MeshPhysicalMaterial({ name: 'lacquer-pen-navy', color: 0x1c2a8a, roughness: 0.25, clearcoat: 0.9, clearcoatRoughness: 0.12 }); navyL.userData.txSurface = 'paint';
+  const brassP = new THREE.MeshPhysicalMaterial({ name: 'brass-pen-trim', color: 0xf2b84a, metalness: 1, roughness: 0.25 }); brassP.userData.txSurface = 'brushed';
+  const pen = new THREE.Group(); pen.name = 'pen';
+  const body = TXT.lathe([[0, 0], [0.0035, 0.0006], [0.0058, 0.012], [0.0066, 0.06], [0.0068, 0.128], [0.0062, 0.138], [0, 0.14]], navyL, { segments: 40 }); pen.add(body);
+  [0.06, 0.064].forEach((y) => { const b = new THREE.Mesh(new THREE.TorusGeometry(0.0067, 0.0007, 8, 40), brassP); b.rotation.x = Math.PI / 2; b.position.y = y; pen.add(b); });
+  const clip = TXT.roundedBox(0.0026, 0.05, 0.0016, 0.0007, brassP); clip.position.set(0, 0.105, 0.0078); pen.add(clip);
+  pen.rotation.z = Math.PI / 2; pen.position.y = 0.0068;
+  const penG = new THREE.Group(); penG.add(pen); const PP = onPlane(925, 840, new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)); penG.position.set(PP.x, 0, PP.z); penG.rotation.y = 0.55; R.scene.add(penG);
+  [plan, gl1, penG].forEach((o) => o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }));
+  leafR.castShadow = true;
+
+  /* soft violet contact under the open plan and the glass, no pebbles */
+  const aoTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, w * 0.2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(26,12,50,.7)'); gr.addColorStop(1, 'rgba(26,12,50,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const ao = (sx, sz, x, z, ry) => { const m = new THREE.MeshBasicMaterial({ name: 'contact-shade', map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); m.userData.txSurface = false;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), m); p.rotation.set(-Math.PI / 2, 0, ry || 0); p.position.set(x, 0.0006, z); p.userData.txBevel = false; p.renderOrder = 2; R.scene.add(p); };
+  ao(2 * W + 0.06, BD + 0.06, 0, 0, -BOOK_YAW); ao(0.11, 0.11, GP.x, GP.z, 0); ao(0.17, 0.035, PP.x, PP.z, 0.55);
+
+  /* ---- THE LIGHT: the coral key low from the window on the left, raking the tabs and the page ---- */
+  TXT.deckRig(R, CH.rigSpec(WD, 1.2, 4096), Object.assign(CH.rigOpts([0, 0.03, 0], { distance: 5, shadowFar: 12, normalBias: 0.003 }), { light: { az: -62, el: 19 } }));
+  CH.unacne(R, 0.003);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.radius = 3; l.shadow.bias = -0.0002; } });
+
+  /* ---- THE CAMERA CHECKS (throw): every tab on the frame, clear of the type, far enough apart to count at 432 px ---- */
   plan.updateMatrixWorld(true);
-  const tips = tabs.map((p) => { const v = new THREE.Vector3(0, TAB_T, TAB_OUT * 0.7).applyMatrix4(p.matrixWorld); return CH.project(THREE, R, [v.x, v.y, v.z]); });
+  const tips = tabs.map((p) => { const v = new THREE.Vector3(TAB_OUT * 0.6, 0.001, 0).applyMatrix4(p.matrixWorld); return CH.project(THREE, R, [v.x, v.y, v.z]); });
   for (let i = 1; i < tips.length; i++) if (Math.hypot(tips[i][0] - tips[i - 1][0], tips[i][1] - tips[i - 1][1]) < 70) throw new Error('year tabs ' + (i - 1) + ' and ' + i + ' sit too close to count: ' + tips.map((q) => q.map(Math.round)));
   const dk = document.getElementById('dek').getBoundingClientRect();
-  tips.forEach((q, i) => { if (q[0] < 80 || q[0] > CH.W - 80 || q[1] < dk.bottom + 40 || q[1] > 1200) throw new Error('year tab ' + i + ' leaves the clear frame: ' + q.map(Math.round)); });
+  tips.forEach((q, i) => { if (q[0] < 70 || q[0] > CH.W - 70 || q[1] < dk.bottom + 40 || q[1] > 1130) throw new Error('year tab ' + i + ' leaves the clear frame: ' + JSON.stringify(tips.map((q) => q.map(Math.round))) + ' far ' + Math.round(CH.project(THREE, R, toWorld(-W * 0.7, CT + T_L, 0))[1])); });
   if (dk.bottom > EDGE_Y - 30) throw new Error('the dek runs down to ' + Math.round(dk.bottom) + ', past the table edge at ' + EDGE_Y);
-  const coverTop = CH.project(THREE, R, new THREE.Vector3(0, -CT, BD + 0.01).applyMatrix4(hinge.matrixWorld).toArray())[1];
-  window.__dbg08 = { tips: tips.map((q) => q.map(Math.round)), coverTop: Math.round(coverTop), zfar: ZFAR, dek: Math.round(dk.bottom) };
+  const farPage = CH.project(THREE, R, toWorld(-W * 0.7, CT + T_L, 0))[1];
+  window.__dbg08 = { tips: tips.map((q) => q.map(Math.round)), zfar: ZFAR, dek: Math.round(dk.bottom), farPage: Math.round(farPage), whistle: CH.project(THREE, R, toWorld(wh.position.x, wy, WZ)).map(Math.round) };
 
-  /* ---- THE FILM: the year tabs lift and settle in the room's air, the front board breathes on its hinge ---- */
-  tabs.forEach((p, i) => TXT.act(R, p, 'fn', { name: 'year-tab-' + i, fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x - 0.07 * (Math.sin(2 * Math.PI * t / (2.4 + 0.35 * i) + i) - Math.sin(i)); } }));
-  TXT.act(R, hinge, 'fn', { name: 'front-board', fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x - 0.05 * Math.sin(2 * Math.PI * t / 4.2); } });
+  /* ---- THE FILM: the year tabs lift and settle in the room's air, the top leaf's corner breathes ---- */
+  tabs.forEach((p, i) => TXT.act(R, p, 'fn', { name: 'year-tab-' + i, fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z + 0.16 * Math.sin(2 * Math.PI * t / (2.6 + 0.4 * i) + 0.0) * (0.6 + 0.1 * i); } }));
+  const leafBase = leafR.geometry.attributes.position.array.slice();
+  TXT.act(R, leafR, 'fn', { name: 'top-leaf-corner', fn: (t, obj) => {
+    const k = Math.sin(2 * Math.PI * t / 3.8), pa = obj.geometry.attributes.position, nu = 64, nz = 24;
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nu; i++) { const n = j * (nu + 1) + i; pa.array[3 * n + 1] = leafBase[3 * n + 1] + 2.4 * k * liftFn(LIFT)(i / nu, j / nz); }
+    pa.needsUpdate = true; obj.geometry.computeVertexNormals(); } });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 
-  /* THE DEVELOP: the GL frame, a drawn shallow focus (the wall and the far table go soft above the plan), the seats */
+  /* THE DEVELOP: the GL frame, a drawn shallow focus (the wall, the far table and the left leaves go soft), the seats */
   const soft = document.createElement('canvas'); soft.width = CH.W * 2; soft.height = CH.H * 2; const sx = soft.getContext('2d');
-  const FOCUS_TOP = Math.min(coverTop, EDGE_Y + 40) * 2;
+  const F0 = (EDGE_Y + 30) * 2, F1 = Math.max(F0 + 120, (farPage + 70) * 2);
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, soft.width, soft.height);
-    sx.filter = 'blur(12px)'; sx.drawImage(gl, 0, 0, soft.width, soft.height); sx.filter = 'none';
+    sx.filter = 'blur(14px)'; sx.drawImage(gl, 0, 0, soft.width, soft.height); sx.filter = 'none';
     const m = sx.createLinearGradient(0, 0, 0, soft.height);
-    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(Math.max(0.01, (FOCUS_TOP - 90) / soft.height), 'rgba(0,0,0,1)'); m.addColorStop(FOCUS_TOP / soft.height, 'rgba(0,0,0,0)');
-    m.addColorStop(0.9, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,0.7)');
+    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(F0 / soft.height, 'rgba(0,0,0,1)'); m.addColorStop(Math.min(0.85, F1 / soft.height), 'rgba(0,0,0,0)');
+    m.addColorStop(0.9, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,0.75)');
     sx.globalCompositeOperation = 'destination-in'; sx.fillStyle = m; sx.fillRect(0, 0, soft.width, soft.height);
     cx.drawImage(soft, 0, 0);
     cx.scale(2, 2);

@@ -86,9 +86,9 @@
           "text": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.",
           "x": 630,
           "y": 526,
-          "w": 368,
-          "h": 240,
-          "font_px": 29,
+          "w": 370,
+          "h": 193,
+          "font_px": 28,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(240, 230, 255)",
@@ -98,38 +98,32 @@
             [
               630,
               526,
-              296,
-              40
+              286,
+              38
             ],
             [
               630,
-              566,
-              307,
-              40
+              564,
+              357,
+              38
             ],
             [
               630,
-              606,
-              352,
-              40
+              603,
+              361,
+              38
             ],
             [
               630,
-              646,
-              341,
-              40
+              641,
+              301,
+              38
             ],
             [
               630,
-              686,
-              343,
-              40
-            ],
-            [
-              630,
-              726,
-              35,
-              40
+              680,
+              316,
+              38
             ]
           ],
           "anc": []
@@ -208,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 20548,
+      "render_ms": 53477,
       "ok": true,
-      "load_ms": 171,
+      "load_ms": 501,
       "canvases": [
         {
           "x": 0,
@@ -222,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 106.9,
-          "variance": 1640.2
+          "mean": 116.2,
+          "variance": 1831.9
         }
       ],
       "breather": false,

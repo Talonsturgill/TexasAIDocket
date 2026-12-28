@@ -33,3 +33,25 @@ Self score 7.5. Weakest, for the next artist:
 - the near lawn is large and plain under the type; grass tufts are sprite-like.
 - the guard's free arm hangs near the hip rather than sheltering the children.
 qa warns (kept): raster text 'SCHOOL BUS' and 'STOP' are drawn by the kit into planes this slide hides; NO SKY IN FRAME (aerial by design).
+
+## Round 2 rework (fresh artist, 2026-12-28)
+Findings fixed: print_ban NO SKY (must_fix), qa lawn edge through headline (must_fix), critic's two fixes (camera, lawn).
+- New camera: perspective CAM [4.6, 3.9, 11.6], fov 50, CH.aim puts AIM [0.4,0.7,0] at css (560, 1018). A low oblique
+  from the guard's front quarter (camera at +x,+z, guard faces +x toward the bus). Horizon at about y 540, sky in frame.
+  The 35 to 40 degree drop the critic asked for can't hold a horizon at any focal length, so the drop is about 17 deg;
+  the crossing is seen in true perspective with lit tops and long casts, never plan.
+- Type moved to the sky: hook top 156, width 900, 2 lines; dek follows, bottom ~423. CH.seat a 0.40 fade 180.
+  New checks: horizon y > dek bottom + 30; oak, row oaks, school, bus rect tops stay under the dek across the type width.
+- School moved to (-18,0,-62) with its flagpole removed (it rose into the type); a row of 5 m live oaks at z -24 to -38;
+  far sidewalk and a concrete path from the crossing toward the school (conc-walk), mown stripe overlay (mown-turf).
+- Lawn recoloured olive gold 0x9eae5c, grass scatter shrunk (scale 0.1 to 0.24) so no sprite tufts.
+- Guard: paddle now in the right hand raised toward the bus (GRIP_R [-0.30,1.72,0.52]), left arm held out back
+  ([0.66,1.12,-0.34]), rotation PI/2-0.12, at (1.55, -0.75). Kids at (-0.35,0.85) and (0.45,0.15), walking -z.
+- Light unchanged: az -30 el 16, warm key. Film unchanged (kids drive, hazards blink, bus/arm lamps fn).
+Renders (attempts 12 to 18): 12-15 failed own checks (oak, school/flagpole into type), 16 qa FAIL (src struck by a bar
+edge, then site line struck by lane edge line), 17 aim moved down, qa pass, 18 walk, path and mow stripes added.
+Final: qa WARN fails 0 warns 3 (SCHOOL BUS/STOP raster text in hidden kit planes; SKY IN FRAME verdict; dek worst-point
+contrast warn earlier fixed by a 0.40 seat), value_register ok (vivid 0.689, grey mid 0.005, near black 0.040).
+Motion probe ok, changed_share 0.0112.
+Self score 7.8. Weakest: the figures are small in a wide frame (guard ~190 px, kids ~120 px) and the guard's sheltering
+left arm is hidden behind her body; the oak crowns read dark; the bus windscreen is a black block at the right edge.

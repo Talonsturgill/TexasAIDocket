@@ -42,8 +42,8 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no legible text in the art, no likeness of a real person or of the real hospital. Numerals only in DOM type from the copy. Nobody is hurt or sad: no harm is on the record.
 
 ## The neighbours
-- frame 2: The size of it. One look says a lot of answers, made one at a time. Picture: a bright hand sewn patchwork quilt of exactly 349 small patches filling the frame, the last row unfinished with a needle, thread and a pincushion lying on it. Type: a plain folded back backing cloth or a wide unfinished border at the top or bottom, one quiet colour
-- frame 4: The answer to the cover. The chair is not empty. A person is looking. Picture: a lifeguard seen from behind and below, up in the lifeguard_chair, leaning forward and pointing, with a hospital tower beyond whose windows are lit, exactly 983 of them. Type: the sunset sky beside the guard
+- frame 2: The size of it. One look says a lot of answers, made one at a time. Picture: a bright hand sewn patchwork quilt of exactly 349 small puffed patches running away over a bed, the last patch half sewn with the needle still in it, a thread spool and a tomato pincushion at the working edge. Type: a plain folded back backing cloth or a wide unfinished border at the top or bottom, one quiet colour
+- frame 4: The answer to the cover. The chair is not empty. A person is looking. Picture: a lifeguard seen from behind and below, up in the lifeguard_chair, turned to watch the water, with a hospital tower beyond whose windows are lit, exactly 983 of them. Type: the sunset sky beside the guard
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

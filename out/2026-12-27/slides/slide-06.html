@@ -114,10 +114,26 @@ window.renderReady = (async () => {
   [[27, 0.30, 'crape_myrtle', { height: 5, spread: 5, bloom: 'pink' }, 6], [45, 0.16, 'live_oak', { height: 8, spread: 14 }, 3], [70, 0.34, 'live_oak', { height: 10, spread: 18 }, 8], [38, 0.48, 'pecan', { height: 12, spread: 12 }, 4]].forEach((q) => {
     const t = K.make(q[2], Object.assign({ seed: q[4] }, q[3])), p = placeFar(q[0], q[1]); t.position.set(p[0], p[1], p[2]); t.rotation.y = q[4]; R.scene.add(t);
   });
-  /* a weathered cedar privacy fence across the back of the yard, its top well under the type */
-  [-0.58, 0.0, 0.58].forEach((r, i) => { const f = K.make('privacy_fence', { length: 12.2, height: 1.83, weathered: 0.85, seed: 21 + i }), p = placeFar(21, r);
-    f.position.set(p[0], p[1], p[2]); f.rotation.y = Math.atan2(right.x, right.z) - Math.PI / 2;
-    const dusk = new THREE.Color(0.62, 0.56, 0.86); f.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); m.material.color.multiply(dusk); } }); R.scene.add(f); });   /* the far fence sinks into the dusk, so the boots own the warm */
+  /* a board fence across the yard, built here at a distance its boards resolve: cedar boards with a gap between each,
+   * a cap rail, two horizontal rails and square posts on this side, all casting in the low warm key; its top stays
+   * under the dek (checked below) */
+  const fenceTop = { y: -1e9 };
+  { const FD = 12.5, FH = 1.42, FB = 0.14, FG = 0.034, FL = 15;
+    const cedarTints = [0xa8766c, 0x9a6862, 0xb38274, 0x93625c, 0xa6786a];
+    const cedar = cedarTints.map((c, i) => new THREE.MeshStandardMaterial({ name: 'fence-board-cedar-wood-' + i, color: c, map: woodMap, bumpMap: woodBumpT, bumpScale: 2.2, roughness: 0.82 }));
+    const railMat = new THREE.MeshStandardMaterial({ name: 'fence-rail-cedar-wood', color: 0x8c5e5c, map: woodMap, bumpMap: woodBumpT, bumpScale: 2, roughness: 0.8 });
+    const fence = new THREE.Group(); fence.name = 'yard-fence';
+    for (let x = -FL / 2, b = 0; x < FL / 2; x += FB + FG, b++) {
+      const h = FH + (rng() - 0.5) * 0.012, m = TXT.roundedBox(FB, h, 0.019, 0.004, cedar[b % cedar.length]);
+      m.geometry.translate(x, h / 2, 0); K.uvBox(m.geometry, 1); const uv = m.geometry.attributes.uv, off = rng() * 9; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) + off);
+      m.castShadow = m.receiveShadow = true; fence.add(m); }
+    [[0.28, 0.089, 0.038], [FH - 0.24, 0.089, 0.038]].forEach((r) => { const m = TXT.roundedBox(FL, r[1], r[2], 0.006, railMat); m.position.set(0, r[0], 0.0095 + r[2] / 2); m.castShadow = m.receiveShadow = true; fence.add(m); });
+    { const cap = TXT.roundedBox(FL, 0.024, 0.11, 0.006, railMat); cap.position.set(0, FH + 0.012, 0.03); cap.castShadow = cap.receiveShadow = true; fence.add(cap); }
+    for (let x = -FL / 2 + 0.6; x < FL / 2; x += 2.44) { const m = TXT.roundedBox(0.089, FH + 0.02, 0.089, 0.008, railMat); m.position.set(x, (FH + 0.02) / 2, 0.0095 + 0.038 + 0.0445); m.castShadow = m.receiveShadow = true; fence.add(m); }
+    const p = placeFar(FD, 0.0); fence.position.set(p[0], p[1], p[2]); fence.rotation.y = Math.atan2(right.x, right.z) - Math.PI / 2;
+    /* the fence faces the camera: its rails are on the camera's side */
+    { const toCam = new THREE.Vector3(CAM[0] - p[0], 0, CAM[2] - p[2]).normalize(), n = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), fence.rotation.y); if (n.dot(toCam) < 0) fence.rotation.y += Math.PI; }
+    R.scene.add(fence); fenceTop.y = p[1] + FH + 0.024; fenceTop.p = p; }
   /* ======================= THE BOOT, built here: lofted vamp and shaft, welt, outsole, stacked heel ======================= */
   const yb = (z) => {   /* the bottom of the upper, boot local: toe spring forward of the ball, a shank arch, the heel seat */
     if (z >= 0.07) { const t = (z - 0.07) / (TOE - 0.07); return SO + 0.017 * t * t; }
@@ -218,14 +234,21 @@ window.renderReady = (async () => {
     const g = new THREE.Group(); g.name = 'cowboy-boot';
     /* the vamp: toe to heel, superelliptic sections, the bottom flattened onto the sole line */
     const foot = [
-      { p: [0, 0.029, TOE], rx: 0.004, ry: 0.004, ryn: 0.004 }, { p: [0, 0.033, 0.192], rx: 0.019, ry: 0.014, ryn: 0.018 },
-      { p: [0, 0.040, 0.150], rx: 0.035, ry: 0.022, ryn: 0.028 }, { p: [0, 0.047, 0.100], rx: 0.046, ry: 0.031, ryn: 0.036 },
-      { p: [0, 0.057, 0.050], rx: 0.051, ry: 0.041, ryn: 0.046 }, { p: [0, 0.070, 0.000], rx: 0.049, ry: 0.052, ryn: 0.054 },
+      { p: [0, 0.031, TOE], rx: 0.006, ry: 0.007, ryn: 0.006 }, { p: [0, 0.037, 0.200], rx: 0.021, ry: 0.020, ryn: 0.021 },
+      { p: [0, 0.043, 0.165], rx: 0.033, ry: 0.029, ryn: 0.029 }, { p: [0, 0.049, 0.120], rx: 0.044, ry: 0.035, ryn: 0.035 },
+      { p: [0, 0.057, 0.070], rx: 0.050, ry: 0.040, ryn: 0.044 }, { p: [0, 0.062, 0.035], rx: 0.051, ry: 0.044, ryn: 0.049 }, { p: [0, 0.070, 0.000], rx: 0.049, ry: 0.052, ryn: 0.054 },
       { p: [0, 0.084, -0.045], rx: 0.046, ry: 0.058, ryn: 0.044 }, { p: [0, 0.088, -0.078], rx: 0.042, ry: 0.052, ryn: 0.040 },
       { p: [0, 0.088, -0.094], rx: 0.036, ry: 0.044, ryn: 0.034 }];
     const fg = K.loft(foot, { seg: SEG, per: 8, ref: [1, 0, 0], n: 2.15, capEnd: 'dome', domeK: 0.35 });
-    const fi = ringUV(fg, SEG, (c) => (TOE - c[2]) / (TOE - BACK));
-    { const P = fg.attributes.position; for (let i = 0; i < P.count; i++) { const z = P.getZ(i), y0 = yb(z); if (P.getY(i) < y0) P.setY(i, y0); if (z < BACK + 0.002) P.setZ(i, Math.max(z, BACK)); } fg.computeVertexNormals(); }
+    const fi = ringUV(fg, SEG, (c) => (TOE - c[2]) / (TOE - BACK)), Wn0 = SEG + 1;
+    { const P = fg.attributes.position; for (let i = 0; i < P.count; i++) {
+        /* flex creases pressed into the vamp where the ball bends: real ripples, deepest on top, fading down the sides */
+        const ring = Math.min(fi.nr - 1, Math.floor(i / Wn0)), c = fi.cents[ring], z0 = P.getZ(i), dy = P.getY(i) - c[1], dx = P.getX(i);
+        const top = Math.max(0, dy / (Math.hypot(dx, dy) || 1)), env = Math.exp(-Math.pow((z0 - 0.045) / 0.032, 2));
+        const cr = 0.0016 * env * top * top * (0.5 + 0.5 * Math.cos(2 * Math.PI * (z0 - 0.02) / 0.0125 + 0.8 * Math.sin(dx * 90)));
+        const swell = 0.0022 * Math.exp(-Math.pow((z0 - 0.16) / 0.03, 2)) * top;   /* the toe box swells over the toes */
+        const l = Math.hypot(dx, dy) || 1, k = swell - cr; P.setX(i, dx + dx / l * k); P.setY(i, P.getY(i) + dy / l * k);
+        const z = P.getZ(i), y0 = yb(z); if (P.getY(i) < y0) P.setY(i, y0); if (z < BACK + 0.002) P.setZ(i, Math.max(z, BACK)); } fg.computeVertexNormals(); }
     const vamp = new THREE.Mesh(fg, vampMat); vamp.name = 'boot-vamp'; vamp.castShadow = vamp.receiveShadow = true; vamp.userData.txBevel = false; g.add(vamp);
     /* the shaft: rises over the heel, widening to the scalloped top */
     const shaft = [
@@ -260,16 +283,16 @@ window.renderReady = (async () => {
       const sm = new THREE.Mesh(sgeo, strapMat); sm.castShadow = true; sm.receiveShadow = true; sm.userData.txBevel = false; piv.add(sm); straps.push(piv); });
     /* the outsole and welt, from the vamp's own footprint */
     const P = fg.attributes.position, side = [];
-    for (let i = 0; i < fi.nr; i++) { const zc = fi.cents[i][2]; let xm = 0; for (let j = 0; j < Wn; j++) { const k = i * Wn + j; if (P.getY(k) <= yb(P.getZ(k)) + 0.0025) xm = Math.max(xm, Math.abs(P.getX(k))); } if (xm < 0.003) xm = 0.003; side.push([xm + 0.0045, zc]); }
+    for (let i = 0; i < fi.nr; i++) { const zc = fi.cents[i][2]; let xm = 0; for (let j = 0; j < Wn; j++) { const k = i * Wn + j; if (P.getY(k) <= yb(P.getZ(k)) + 0.0025) xm = Math.max(xm, Math.abs(P.getX(k))); } if (xm < 0.003) xm = 0.003; side.push([xm + 0.0075, zc]); }
     side.sort((a, b) => b[1] - a[1]);
     const outline = side.map((s) => [s[0], s[1]]).concat(side.slice().reverse().map((s) => [-s[0], s[1]]));
     const shp = new THREE.Shape(); outline.forEach((p, i) => i ? shp.lineTo(p[0], -p[1]) : shp.moveTo(p[0], -p[1])); shp.closePath();
     const solG = new THREE.ExtrudeGeometry(shp, { depth: SO - 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0012, bevelSegments: 2, curveSegments: 4 });
     solG.rotateX(-Math.PI / 2); { const Q = solG.attributes.position; for (let i = 0; i < Q.count; i++) Q.setY(i, Q.getY(i) + 0.001 + yb(Q.getZ(i)) - SO); solG.computeVertexNormals(); smoothSides(solG, (TOE + BACK) / 2, 0.05, 0.16); }
     const sole = new THREE.Mesh(solG, soleMat); sole.name = 'outsole'; sole.castShadow = sole.receiveShadow = true; sole.userData.txBevel = false; g.add(sole);
-    const weltPts = outline.map((p) => [p[0] * 0.985, yb(p[1]) + 0.0016, p[1]]); weltPts.push(weltPts[0]);
-    const welt = TXT.tube(weltPts, 0.0026, weltMat, { segments: 360, radial: 8 }); welt.castShadow = true; welt.receiveShadow = true; welt.userData.txBevel = false; g.add(welt);
-    { const wp = []; weltPts.forEach((p) => wp.push([new THREE.Vector3(p[0], p[1] + 0.0022, p[2]), new THREE.Vector3(0, 1, 0)])); const dense = []; for (let i = 1; i < wp.length; i++) for (let s = 0; s < 8; s++) dense.push([wp[i - 1][0].clone().lerp(wp[i][0], s / 8), wp[i][1]]); nst += stitchesOn(dense, g, 0.005); }
+    const weltPts = outline.map((p) => [p[0] * 0.975, yb(p[1]) + 0.0030, p[1]]); weltPts.push(weltPts[0]);
+    const welt = TXT.tube(weltPts, 0.0042, weltMat, { segments: 360, radial: 8 }); welt.castShadow = true; welt.receiveShadow = true; welt.userData.txBevel = false; g.add(welt);
+    { const wp = []; weltPts.forEach((p) => wp.push([new THREE.Vector3(p[0], p[1] + 0.0040, p[2]), new THREE.Vector3(0, 1, 0)])); const dense = []; for (let i = 1; i < wp.length; i++) for (let s = 0; s < 8; s++) dense.push([wp[i - 1][0].clone().lerp(wp[i][0], s / 8), wp[i][1]]); nst += stitchesOn(dense, g, 0.005); }
     /* the stacked heel: seven lifts, each a hair smaller toward the floor, the breast raked back */
     const heelOut = side.filter((s) => s[1] < -0.03).map((s) => [s[0] - 0.002, s[1]]);
     const hz0 = Math.max(...heelOut.map((s) => s[1])), hc = (hz0 + BACK) / 2, nL = heelCols.length, lh = (HH - SO) / nL;
@@ -300,38 +323,54 @@ window.renderReady = (async () => {
     return { b, piv, d };
   });
 
-  /* ---- THE CHILD'S LEGS: slim shins, small knees, standing in the shafts; yellow shorts to the frame top ---- */
-  const skinMat = new THREE.MeshPhysicalMaterial({ name: 'child-skin-leg', color: 0xe0a07c, roughness: 0.52, sheen: 0.4, sheenColor: new THREE.Color(0xffc0a8), vertexColors: true });
-  const shortsMap = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(5); g.fillStyle = '#1a2a72'; g.fillRect(0, 0, w, h);
-    for (let y = -w; y < h; y += 4) { g.strokeStyle = 'rgba(150,170,230,.16)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + w * 0.6); g.stroke(); }
-    for (let i = 0; i < 4000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(190,205,250,.10)' : 'rgba(10,16,60,.10)'; g.fillRect(r() * w, r() * h, 2, 2); } }, [3, 3]);
+  /* ---- THE CHILD'S LEGS: thin shins, small round knees just above the scallops, a little calf, sunk in shafts more than
+   * four times their width; child size denim shorts whose narrow cuffed hem sits near the frame's top edge ---- */
+  const skinMat = new THREE.MeshPhysicalMaterial({ name: 'child-skin-leg', color: 0xe8ac88, roughness: 0.62, sheen: 0.55, sheenColor: new THREE.Color(0xffc4ac), vertexColors: true });
+  const shortsMap = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(5); g.fillStyle = '#2a3f8e'; g.fillRect(0, 0, w, h);
+    for (let y = -w; y < h; y += 4) { g.strokeStyle = 'rgba(170,190,240,.20)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + w * 0.6); g.stroke(); }
+    for (let i = 0; i < 5000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(200,215,250,.12)' : 'rgba(10,16,60,.12)'; g.fillRect(r() * w, r() * h, 2, 2); } }, [3, 3]);
   const shortsMat = lining(new THREE.MeshPhysicalMaterial({ name: 'denim-shorts-cloth', color: 0xffffff, map: shortsMap, roughness: 0.85, sheen: 0.5, sheenColor: new THREE.Color(0xb8c8ff), side: THREE.DoubleSide }), [0.16, 0.2, 0.42]);
-  const hemMat = new THREE.MeshPhysicalMaterial({ name: 'denim-shorts-cuff-cloth', color: 0x3c519c, roughness: 0.85, sheen: 0.5 });
+  const hemMat = new THREE.MeshPhysicalMaterial({ name: 'denim-shorts-cuff-cloth', color: 0x5068b4, map: shortsMap, roughness: 0.85, sheen: 0.5 });
+  /* leg profile: y, half width across, half depth front, half depth back */
+  const LEG = [[0.20, 0.0165, 0.016, 0.019], [0.27, 0.0185, 0.017, 0.023], [0.33, 0.0195, 0.0175, 0.021], [0.37, 0.0188, 0.0172, 0.0182], [0.392, 0.0188, 0.0175, 0.0178],
+    [0.410, 0.0212, 0.0205, 0.0188], [0.428, 0.0218, 0.021, 0.020], [0.448, 0.0222, 0.0205, 0.0215], [0.49, 0.0255, 0.0235, 0.0255], [0.55, 0.0290, 0.027, 0.029], [0.64, 0.0305, 0.029, 0.0315], [0.72, 0.0325, 0.031, 0.0335]];
+  const legW = (y) => { for (let i = 0; i < LEG.length - 1; i++) if (y <= LEG[i + 1][0]) { const t = (y - LEG[i][0]) / (LEG[i + 1][0] - LEG[i][0]); return 2 * (LEG[i][1] + (LEG[i + 1][1] - LEG[i][1]) * t); } return 2 * LEG[LEG.length - 1][1]; };
+  const KNEE = 0.418, HEM = 0.645;
   const legs = [];
   let legAtTop = 0;
   pair.updateMatrixWorld(true);
   boots.forEach((B, i) => {
     B.b.updateMatrixWorld(true);
     const c = new THREE.Vector3(0, 0, B.b.userData.shaftCx).applyMatrix4(B.b.matrixWorld);   /* the shaft's centre line, world */
-    const hip = [0.045, 0.66, i ? -0.068 : 0.068];
+    const hip = [0.040, 0.66, i ? -0.056 : 0.056];
     const lerpP = (y) => { const t = (y - 0.20) / (0.66 - 0.20); return [c.x + (hip[0] - c.x) * t - 0.006 * Math.sin(Math.PI * Math.min(1, (y - 0.20) / 0.3)), y, c.z + (hip[2] - c.z) * t]; };
-    const prof = [[0.20, 0.023, 0.022, 0.027], [0.27, 0.025, 0.023, 0.030], [0.33, 0.0255, 0.024, 0.026], [0.355, 0.026, 0.0255, 0.0245], [0.385, 0.030, 0.031, 0.026], [0.415, 0.029, 0.027, 0.027], [0.47, 0.034, 0.032, 0.034], [0.55, 0.039, 0.037, 0.040], [0.66, 0.045, 0.043, 0.046]];
-    const lg = K.loft(prof.map((q) => ({ p: lerpP(q[0]), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 40, per: 6, ref: [0, 0, 1], n: 2, capStart: 'dome' });
-    { const P = lg.attributes.position, col = new Float32Array(P.count * 3); for (let k = 0; k < P.count; k++) { const y = P.getY(k), knee = Math.exp(-Math.pow((y - 0.385) / 0.025, 2)), f = 1 - 0.06 * knee;
-        const low = Math.max(0, Math.min(1, (0.5 - y) / 0.2)); col[k * 3] = 1; col[k * 3 + 1] = f * (1 - 0.02 * knee) * (1 - 0.05 * low); col[k * 3 + 2] = f * (1 - 0.05 * knee) * (1 - 0.08 * low); } lg.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+    const lg = K.loft(LEG.map((q) => ({ p: lerpP(q[0]), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 96, per: 9, ref: [0, 0, 1], n: 2, capStart: 'dome' });
+    /* the knee cap and the shin: the front (toward the toes, world -x) pushes out at the knee, a soft hollow each side of
+     * it, a calf swell at the back; skin goes pinker over the knee, cooler down the shin's shadow side, with mottle */
+    { const P = lg.attributes.position, col = new Float32Array(P.count * 3);
+      for (let k = 0; k < P.count; k++) { const y = P.getY(k), cp = lerpP(y), dx = P.getX(k) - cp[0], dz = P.getZ(k) - cp[2], l = Math.hypot(dx, dz) || 1, fr = Math.max(0, -dx / l), bk = Math.max(0, dx / l);
+        const kn = Math.exp(-Math.pow((y - KNEE) / 0.017, 2)), side = Math.abs(dz / l), calf = Math.exp(-Math.pow((y - 0.31) / 0.05, 2));
+        const tend = Math.exp(-Math.pow((y - KNEE + 0.024) / 0.007, 2)) + Math.exp(-Math.pow((y - KNEE - 0.026) / 0.008, 2));
+        const push = 0.0058 * kn * Math.pow(fr, 1.5) - 0.0026 * kn * side * side * (1 - fr) - 0.0022 * tend * fr + 0.003 * calf * bk * bk;
+        P.setX(k, P.getX(k) + dx / l * push); P.setZ(k, P.getZ(k) + dz / l * push);
+        const blush = Math.exp(-Math.pow((y - KNEE) / 0.022, 2)) * (0.4 + 0.6 * fr), mot = 0.03 * TX.fbm2(y * 140 + i * 7, Math.atan2(dz, dx) * 3, { octaves: 3 });
+        const shade = 0.06 * bk + 0.04 * Math.max(0, (0.5 - y) / 0.3);
+        col[k * 3] = Math.min(1, 1 + 0.02 * blush + mot); col[k * 3 + 1] = (1 - 0.2 * blush - shade + mot) ; col[k * 3 + 2] = (1 - 0.18 * blush - shade * 0.7 + mot); }
+      lg.setAttribute('color', new THREE.BufferAttribute(col, 3)); lg.computeVertexNormals(); }
     const leg = new THREE.Mesh(lg, skinMat); leg.name = 'child-leg-' + i; leg.castShadow = leg.receiveShadow = true; leg.userData.txBevel = false; R.scene.add(leg); legs.push(leg);
-    /* the leg's width where it enters the shaft, against the shaft's own opening */
-    const atTop = 2 * 0.026, shaftW = 2 * B.b.userData.shaftTopRx; legAtTop = Math.max(legAtTop, atTop / shaftW);
-    /* the shorts leg, with a turned up cuff */
-    const sp = (y) => lerpP(y);
-    const sgeo = K.loft([[0.515, 0.060, 0.058, 0.062], [0.56, 0.061, 0.059, 0.064], [0.64, 0.064, 0.062, 0.067], [0.78, 0.068, 0.066, 0.07]].map((q) => ({ p: sp(Math.min(0.66, q[0])).map((v, k) => k === 1 ? q[0] : v), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 40, per: 5, ref: [0, 0, 1], n: 2.2 });
+    /* the leg's width where it enters the shaft (the scallop's peak, where it is widest), against the shaft's opening */
+    let atTop = 0; for (let y = SHAFT_TOP - 0.01; y <= SHAFT_TOP + SCAL; y += 0.002) atTop = Math.max(atTop, legW(y));
+    const shaftW = 2 * B.b.userData.shaftTopRx; legAtTop = Math.max(legAtTop, atTop / shaftW);
+    /* the shorts leg, child size, with a narrow turned up cuff */
+    const sp = (y) => lerpP(Math.min(0.72, y)).map((v, k) => k === 1 ? y : v);
+    const sgeo = K.loft([[HEM - 0.004, 0.0355, 0.034, 0.037], [HEM + 0.03, 0.0365, 0.035, 0.038], [0.73, 0.040, 0.038, 0.042], [0.86, 0.046, 0.044, 0.048]].map((q) => ({ p: sp(q[0]), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 40, per: 5, ref: [0, 0, 1], n: 2.2 });
     const shorts = new THREE.Mesh(sgeo, shortsMat); shorts.castShadow = shorts.receiveShadow = true; shorts.userData.txBevel = false; R.scene.add(shorts);
-    const cgeo = K.loft([[0.508, 0.0615, 0.0595, 0.0635], [0.515, 0.0628, 0.0608, 0.0648], [0.524, 0.0618, 0.0598, 0.0638]].map((q) => ({ p: sp(q[0]), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 40, per: 4, ref: [0, 0, 1], n: 2.2 });
+    const cgeo = K.loft([[HEM - 0.009, 0.0368, 0.0352, 0.0382], [HEM - 0.003, 0.0380, 0.0364, 0.0394], [HEM + 0.003, 0.0372, 0.0356, 0.0386]].map((q) => ({ p: sp(q[0]), rx: q[1], ry: q[2], ryn: q[3] })), { seg: 40, per: 4, ref: [0, 0, 1], n: 2.2 });
     const cuff = new THREE.Mesh(cgeo, hemMat); cuff.castShadow = cuff.receiveShadow = true; cuff.userData.txBevel = false; R.scene.add(cuff);
-    const hemPts = []; for (let s = 0; s <= 200; s++) { const a = s / 200 * Math.PI * 2, p = sp(0.535); hemPts.push([new THREE.Vector3(p[0] - Math.sin(a) * 0.0612, 0.535, p[2] + Math.cos(a) * 0.0632), new THREE.Vector3(-Math.sin(a), 0, Math.cos(a))]); }
-    stitchesOn(hemPts, R.scene, 0.006);
+    const hemPts = []; for (let s = 0; s <= 200; s++) { const a = s / 200 * Math.PI * 2, p = sp(HEM - 0.003); hemPts.push([new THREE.Vector3(p[0] - Math.sin(a) * 0.0382, HEM - 0.003, p[2] + Math.cos(a) * 0.0396), new THREE.Vector3(-Math.sin(a), 0, Math.cos(a))]); }
+    stitchesOn(hemPts, R.scene, 0.005);
   });
-  { const seat = TXT.roundedBox(0.16, 0.24, 0.30, 0.06, shortsMat); seat.position.set(0.05, 0.78, 0); seat.castShadow = true; R.scene.add(seat); }
+  { const seat = TXT.roundedBox(0.12, 0.24, 0.21, 0.05, shortsMat); seat.position.set(0.042, 0.88, 0); seat.castShadow = true; R.scene.add(seat); }
 
   /* ---- THE CHECKS (throw) ---- */
   if (!(legAtTop < 1 / 3)) throw new Error('the child\'s leg is ' + legAtTop.toFixed(3) + ' of the shaft opening, the brief needs under a third');
@@ -347,11 +386,15 @@ window.renderReady = (async () => {
   const tb = [Math.min(hk.left, dk.left) - 12, hk.top - 12, Math.max(hk.right, dk.right) + 12, Math.max(hk.bottom, dk.bottom) + 12];
   const horizonY = CH.project(THREE, R, [CAM[0] + fwd.x * 4000, CAM[1], CAM[2] + fwd.z * 4000])[1];
   if (horizonY < tb[3] + 30) throw new Error('the horizon at y ' + Math.round(horizonY) + ' runs through the type, which ends at ' + Math.round(tb[3]));
+  { const ftY = [-0.5, -0.25, 0, 0.25, 0.5].map((r) => { const q = fenceTop.p; return CH.project(THREE, R, [q[0] + right.x * r * 6, fenceTop.y, q[2] + right.z * r * 6])[1]; });
+    if (Math.min(...ftY) < tb[3] + 20) throw new Error('the fence top at y ' + Math.round(Math.min(...ftY)) + ' crowds the dek, which ends at ' + Math.round(tb[3])); }
+  const hemY = CH.project(THREE, R, [0.03, HEM, 0.07])[1];
+  if (hemY < 40 || hemY > CH.H * 0.32) throw new Error('the shorts hem lands at y ' + Math.round(hemY) + ', it belongs near the frame top');
   const legR = legs.map(rect);
   const inType = (o) => { let n = 0; const v = new THREE.Vector3(); o.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || m.material.name === 'contact-ao') return; const P = m.geometry.attributes.position;
     for (let i = 0; i < P.count; i += 3) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); const q = CH.project(THREE, R, [v.x, v.y, v.z]); if (q[0] > tb[0] && q[0] < tb[2] && q[1] > tb[1] && q[1] < tb[3]) n++; } }); return n; };
   [pair].concat(legs).forEach((o, i) => { const n = inType(o); if (n) throw new Error('subject ' + i + ' has ' + n + ' points inside the type box ' + tb.map(Math.round) + ' pair ' + pr.map(Math.round) + ' legs ' + legR.map((r) => r.map(Math.round)).join(' / ')); });
-  window.__dbg06 = { pair: pr.map(Math.round), legs: legR.map((r) => r.map(Math.round)), tb: tb.map(Math.round), horizonY: Math.round(horizonY), legAtTop: +legAtTop.toFixed(3) };
+  window.__dbg06 = { pair: pr.map(Math.round), legs: legR.map((r) => r.map(Math.round)), tb: tb.map(Math.round), horizonY: Math.round(horizonY), legAtTop: +legAtTop.toFixed(3), hemY: Math.round(hemY) };
   console.log('DBG06 ' + JSON.stringify(window.__dbg06));
 
   /* ---- THE LIGHT: the deck's low coral key, from behind the camera's left shoulder, so the toes and the outer sides are lit

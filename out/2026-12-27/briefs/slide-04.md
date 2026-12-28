@@ -15,7 +15,7 @@
 The answer to the cover. The chair is not empty. A person is looking.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a lifeguard seen from behind and below, up in the lifeguard_chair, leaning forward and pointing, with a hospital tower beyond whose windows are lit, exactly 983 of them
+- subject: a lifeguard seen from behind and below, up in the lifeguard_chair, turned to watch the water, with a hospital tower beyond whose windows are lit, exactly 983 of them
 - shot: MEDIUM, low from behind the chair, the guard large against the sunset, the lit tower across the background
 - largest object and how it is modelled: the lifeguard, a kit person in a red guard shirt and shorts or trousers, a wide sun hat or visor and a whistle cord, rim lit by the coral sun, hands and pose clearly alert
 - how to build it: Kit: lifeguard_chair (umbrella null or closed so the guard is clear), person with role resident (not worker, no vest, no hard hat), pose point or sit_drive with hands placed, sat at the chair's seat height (the seat is at y 1.93; a sit pose's chair height is about 0.47 so lift the person about 1.45). The tower is a generic slab you build with exactly FIG.beds small emissive windows (InstancedMesh, count asserted), never a likeness of the real hospital and with no sign.
@@ -43,7 +43,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 3: Something changed and nothing announced it. One light is a different colour. Picture: a row of street lamps down a Dallas neighbourhood street at blue dusk, all burning warm except one that has turned signal green. Type: the dusk sky at the top or the side the arms leave open
-- frame 5: They could turn it off, and they did. Picture: an open breaker panel on a painted brick garage wall, one breaker thrown to off with a green tag tied to it, a hand still on it, the rest on. Type: the painted wall beside or above the panel
+- frame 5: They could turn it off, and they did. Picture: an open breaker panel on a painted brick garage wall, a single column of breakers, one thrown to off with a green tag tied to it, the rest on. Type: the painted wall beside or above the panel
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

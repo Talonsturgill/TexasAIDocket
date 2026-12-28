@@ -39,3 +39,34 @@ develop() does all 2D work; TXT.film seconds 9.5. Probe: ok, changed_share 0.117
 - The gavel after the last turn is unseen; check it sits inside the frame and in focus where it lands.
 Gates at render 6: qa pass (0 fails, 1 warn: "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect"),
 value_register ok (mid 0.314, near black 0.108, grey mid 0.000, vivid 0.925).
+
+## ROUND 2 REWORK (fresh artist, 2026-12-28), per out/2026-12-27/work/repair-r2.md
+Findings: r1 critic 6.1 (closed blue box read as binder icon, flat tab planks, gavel a red primitive, wants boardroom cues);
+flow (open the plan, five tabs fanned to a raking key, whistle across the page in place of the gavel; 8 and 9 differ in camera
+and world); showrunner (open plan, tabs fanned at the lens, raking macro in a boardroom, rescue whistle on its cord as bookmark,
+no gavel, no legible text). No gate item named frame 8.
+
+Rebuilt the picture in the same file:
+- THE OPEN PLAN: two leaf blocks built as custom geometry (curved top falling into the gutter, profile fn `prof`, fore edge plane,
+  head and tail caps as ShapeGeometry with leaf stripes), right block T 34 mm, left 13 mm, ultramarine linen boards, spine.
+  Book yawed -1.05 rad so the right block's fore edge faces the lens. Top leaf of the right page carries greeked lines and an amber
+  heading bar (nothing legible); its front corner lifts (liftFn).
+- FIVE YEAR TABS from FIG.plan_years: coated card ExtrudeGeometry tabs with rounded die cut corners and bevel, fanned (rotation.y
+  0.18 to -0.18), drooping under their weight (top divider most), each with its coloured edge line in the fore edge and the tail.
+  Checks throw: count == FIG, colours distinct and not the accent, tips 70 px apart, inside x 70..1010, below dek+40, above 1130.
+- WHISTLE: classic pea whistle lying on its side (barrel cylinder, tangent mouthpiece, window, bore, lug) in CH.GUARD_RED on the
+  right page, braided navy cord (TubeGeometry, resampled to rest on the page surface) down the gutter, off the tail, coiled on walnut.
+- BOARDROOM: walnut table as before (browner, less clearcoat), far edge solved to y 600 under the dek, transmissive water glass
+  placed by raycast at screen (905,690), capped navy and brass pen at (925,840) (mostly hidden behind the book). Exec chair tried and
+  dropped: at that depth it was a huge dark slab behind the dek and struck the type (qa fail).
+- Camera fov 34 from [0, 0.28, 0.82], plan point W*0.42 aimed to (330, 830). Key az -62 el 19. Wall window glow lowered and softened
+  (at full strength it made qa read horizontal "rules" through the headline).
+- Type unchanged: hook top left (72,150) 2 lines, dek follows, on the violet wall.
+- Film: five tabs lift and settle (fn, amp 0.16 rad, periods 2.6 to 4.2 s), top leaf corner breathes (geometry fn, 3.8 s).
+  Probe ok, changed_share 0.031.
+
+Renders: 6 successful (2 with qa FAIL: chair behind dek, then window glow band), plus 4 failed on the tab frame check.
+Final gates: qa pass (0 fails, 1 warn "ROOM IN FRAME [r1]", a verdict), value_register ok (mid 0.223, near black 0.140, grey 0, vivid 0.875).
+
+Still weak: the leaves read pink and a little blown under the coral key, with flat paper (no deckle); the boardroom reads only from the
+walnut, far edge and a ghost glass; the pen is mostly hidden behind the book; tabs are clean but plain flat colour. Self score 7.6.

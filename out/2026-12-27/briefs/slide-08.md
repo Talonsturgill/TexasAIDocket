@@ -15,7 +15,7 @@
 It is written down now, for five years.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a thick bound plan standing open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a brass bell or gavel block beside it
+- subject: a thick bound plan lying open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a red rescue whistle on its cord marking the page
 - shot: MACRO, low across the table, shallow focus, the five tabs rising toward the lens
 - largest object and how it is modelled: the bound plan, coated cover, thick block of paper with visible sheets, five saturated tab dividers, low window key raking the page edges, reflection in the walnut
 - how to build it: Exactly FIG.plan_years tabs, asserted, each a distinct saturated colour (not the accent green). Greeked lines only on the page, no legible text in the art. Walnut with grain and a satin lacquer reflection, a soft coloured room behind (violet or coral wall, a window's light), never grey.
@@ -42,8 +42,8 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no legible text in the art, no likeness of a real person or of the real hospital. Numerals only in DOM type from the copy. Nobody is hurt or sad: no harm is on the record.
 
 ## The neighbours
-- frame 7: Relief. A grown up stopped the traffic, looked, and then let them cross. Picture: a school crossing seen from high above in bright low sun, a crossing guard holding two children safely mid crosswalk, long shadows across white bars and brick red paving. Type: the open asphalt or the lawn on one side, a wide quiet area
-- frame 9: The guard was paid for by a jar. What about the other hospitals. Picture: a big glass donation jar part full of folded bills and coins on a diner counter at dusk, a red rescue whistle on a cord looped round its neck, a warm main street beyond the window. Type: the dusk window beside or above the jar
+- frame 7: Relief. A grown up stopped the traffic, looked, and then let them cross. Picture: a school crossing in bright low sun with the school behind it, a crossing guard holding up a paddle while two children cross, long shadows across white bars and brick red paving. Type: the open asphalt or the lawn on one side, a wide quiet area
+- frame 9: The guard was paid for by a jar. What about the other hospitals. Picture: a big glass donation jar part full of folded bills and coins on a diner counter at dusk, one bill half in at the mouth, a red rescue whistle on a cord looped round its neck, a soft neon coffee cup in the street beyond the window. Type: the dusk window beside or above the jar
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

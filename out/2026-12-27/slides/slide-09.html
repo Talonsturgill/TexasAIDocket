@@ -13,7 +13,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:628px; top:186px; width:372px; text-align:left">Donations helped pay for the watching</h1>
-<p class="dek" id="dek" data-follow="26" style="left:630px; width:368px; font-size:29px">The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.</p>
+<p class="dek" id="dek" data-follow="26" style="left:630px; width:370px; font-size:28px; text-wrap:balance">The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -58,11 +58,19 @@ window.renderReady = (async () => {
   lamMat.userData.txSurface = 'plastic';
   const counter = TXT.roundedBox(3.2, 0.04, 0.82, 0.008, lamMat); counter.position.set(0, -0.02, 0.05); counter.receiveShadow = true; R.scene.add(counter);
   const chrome = K.finish.chrome();
-  const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 3.2, 24), chrome); trim.rotation.z = Math.PI / 2; trim.position.set(0, 0.006, -0.36); trim.castShadow = true; R.scene.add(trim);
-  const sillMat = new THREE.MeshStandardMaterial({ name: 'painted-sill-plum', color: 0x6a3a8f, roughness: 0.55 });
-  const sill = TXT.roundedBox(3.2, 0.05, 0.06, 0.01, sillMat); sill.position.set(0, 0.0, -0.4); R.scene.add(sill);
-  /* the window mullion at the frame's far left, painted plum */
-  const mull = TXT.roundedBox(0.05, 1.4, 0.06, 0.012, sillMat); mull.position.set(-0.42, 0.68, -0.4); R.scene.add(mull);
+  const trimMat = new THREE.MeshStandardMaterial({ name: 'brushed-alu-trim', color: 0xffd6c4, metalness: 0.9, roughness: 0.34 }); trimMat.userData.txSurface = 'brushed';
+  const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 3.2, 24), trimMat); trim.rotation.z = Math.PI / 2; trim.position.set(0, 0.006, -0.36); trim.castShadow = true; R.scene.add(trim);
+  /* the diner window: a butter enamel frame (sill, two mullions at the frame's edges), lit softly from the room so it never goes navy */
+  const sillMat = new THREE.MeshPhysicalMaterial({ name: 'painted-window-frame', color: 0xf2c27a, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, emissive: 0x8a4a3a, emissiveIntensity: 0.6 });
+  sillMat.userData.txSurface = 'paint';
+  const sill = TXT.roundedBox(3.2, 0.03, 0.07, 0.01, sillMat); sill.position.set(0, 0.012, -0.4); sill.receiveShadow = true; R.scene.add(sill);
+  /* a world point on the plane z = zp seen through screen (sx, sy) */
+  const onZ = (sx, sy, zp) => { R.camera.updateMatrixWorld(true); const c = R.camera.position.clone();
+    const d = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(c).normalize(); const k = (zp - c.z) / d.z; return c.add(d.multiplyScalar(k)); };
+  const onY = (sx, sy, yp) => { R.camera.updateMatrixWorld(true); const c = R.camera.position.clone();
+    const d = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(c).normalize(); const k = (yp - c.y) / d.y; return c.add(d.multiplyScalar(k)); };
+  const mullions = [10, 1080].map((sx) => { const p = onZ(sx, 600, -0.4);
+    const m = TXT.roundedBox(0.036, 1.6, 0.06, 0.012, sillMat); m.position.set(p.x, 0.8, -0.4); m.name = 'window-mullion'; R.scene.add(m); return m; });
 
   /* ---- THE STREET beyond the glass: low storefronts with lit windows, street lamps, a sign tube that blinks ---- */
   const streetY = -1.05;
@@ -103,8 +111,29 @@ window.renderReady = (async () => {
     post.position.set(x + 3, streetY + 2, -54); R.scene.add(post);
     CH.lampGlow(THREE, R, [x + 3, streetY + 4.1, -54], 0xffd7a0, 2.4, 0);
   }
+  /* ---- THE DINER'S WINDOW SIGN: a letterless neon coffee cup hung just inside the glass, under the dek, the street beyond it ---- */
+  const neonAt = onZ(830, 928, -0.37);
+  const neonCup = new THREE.MeshStandardMaterial({ name: 'neon-tube-cup', color: 0xff4a72, emissive: 0xff2f62, emissiveIntensity: 1.7, roughness: 0.3 }); neonCup.userData.txSurface = false;
+  const neonSteam = new THREE.MeshStandardMaterial({ name: 'neon-tube-steam', color: 0xffb64a, emissive: 0xff9a2a, emissiveIntensity: 1.7, roughness: 0.3 }); neonSteam.userData.txSurface = false;
+  const sign = new THREE.Group(); sign.name = 'neon-cup-sign'; sign.position.copy(neonAt); R.scene.add(sign);
+  const NS = 1.0, nr = 0.0026;
+  const arc = (cx0, cy0, rx, ry, a0, a1, n) => { const o = []; for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; o.push([cx0 + Math.cos(a) * rx, cy0 + Math.sin(a) * ry, 0]); } return o; };
+  const sc = (pts) => pts.map((p) => [p[0] * NS, p[1] * NS, p[2]]);
+  const cupPts = [[-0.032, 0.03, 0], [-0.031, 0.01, 0]].concat(arc(0, 0.005, 0.03, 0.03, Math.PI, Math.PI * 2, 14)).concat([[0.031, 0.01, 0], [0.032, 0.03, 0], [0, 0.031, 0], [-0.032, 0.03, 0]]);
+  [cupPts, arc(0.034, 0.008, 0.013, 0.014, Math.PI * 0.5, -Math.PI * 0.55, 12), [[-0.048, -0.032, 0], [-0.02, -0.036, 0], [0.02, -0.036, 0], [0.048, -0.032, 0]]]
+    .forEach((pts) => { const t = TXT.tube(sc(pts), nr, neonCup, { segments: 120, radial: 8, tension: 0.2 }); sign.add(t); });
+  const steam = new THREE.Group(); steam.name = 'neon-steam'; sign.add(steam);
+  [-0.011, 0.011].forEach((x0, n) => { const pts = []; for (let k = 0; k <= 10; k++) { const u = k / 10; pts.push([x0 + Math.sin(u * Math.PI * 2 + n) * 0.006, 0.04 + u * 0.04, 0]); }
+    steam.add(TXT.tube(sc(pts), nr, neonSteam, { segments: 60, radial: 8 })); });
+  CH.lampGlow(THREE, R, [neonAt.x, neonAt.y, neonAt.z + 0.01], 0xff4f7a, 0.2, 0);
+
+  /* the street's lights beyond: shop windows, signs and lamps along main street, out of focus behind the glass */
+  const bok = CH.rng(4321);
+  for (let k = 0; k < 26; k++) { const sx = 615 + bok() * 420, sy = 815 + bok() * 95, d = -22 - bok() * 34;
+    const q = onZ(sx, sy, d); if (q.y < streetY + 0.3) continue; CH.lampGlow(THREE, R, [q.x, q.y, q.z], [0xffd08a, 0xff8a6a, 0xffb0d0, 0xfff0c8, 0xff6f8a][k % 5], 0.5 + bok() * 0.9, 0); }
+
   /* a parked car across the street, the kit's crossover */
-  const car = K.make('crossover', { seed: 4, color: 0x2f62d8 }); car.position.set(4, streetY, -53); car.rotation.y = -Math.PI / 2; car.name = 'passing-car'; R.scene.add(car);
+  const car = K.make('crossover', { seed: 4, color: 0x2f62d8 }); const carAt = onZ(430, 900, -53); car.position.set(carAt.x, streetY, -53); car.rotation.y = Math.PI / 2; car.name = 'passing-car'; R.scene.add(car);
 
   /* ---- THE JAR: one lathe of thick glass, a rolled lip, a heavy base ---- */
   const glass = new THREE.MeshPhysicalMaterial({ name: 'jar-glass', color: 0xf7f2ff, transmission: 1, thickness: 0.008, roughness: 0.03, ior: 1.5, metalness: 0,
@@ -129,56 +158,110 @@ window.renderReady = (async () => {
     c.position.set(Math.cos(a) * rr, 0.017 + layer * 0.0034 + rnd2() * 0.006 + (rr / 0.078) * 0.006, Math.sin(a) * rr);
     c.rotation.set((rnd2() - 0.5) * 0.7, rnd2() * 3, (rnd2() - 0.5) * 0.7); c.castShadow = true; c.receiveShadow = true; contents.add(c);
   }
-  const billTex = (base, ink, seed) => CH.canvasTex(THREE, 256, 112, (g, w, h) => {
+  const billTex = (base, ink, seed) => CH.canvasTex(THREE, 256, 128, (g, w, h) => {
     const r = CH.rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
-    g.strokeStyle = ink; g.globalAlpha = 0.45; g.lineWidth = 3; g.strokeRect(8, 8, w - 16, h - 16); g.lineWidth = 1; g.strokeRect(14, 14, w - 28, h - 28);
-    g.globalAlpha = 0.35; g.beginPath(); g.ellipse(w / 2, h / 2, 26, 34, 0, 0, 7); g.stroke();
-    g.globalAlpha = 0.12; for (let i = 0; i < 60; i++) { g.beginPath(); g.moveTo(20 + r() * (w - 40), 18); g.lineTo(20 + r() * (w - 40), h - 18); g.stroke(); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.10)' : 'rgba(90,40,30,0.07)'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    g.strokeStyle = ink; g.globalAlpha = 0.32; g.lineWidth = 3; g.strokeRect(9, 9, w - 18, h - 18); g.lineWidth = 1; g.strokeRect(15, 15, w - 30, h - 30);
+    g.globalAlpha = 0.26; g.beginPath(); g.ellipse(w / 2, h / 2, 28, 38, 0, 0, 7); g.stroke();
+    g.globalAlpha = 0.1; for (let i = 0; i < 50; i++) { g.beginPath(); g.moveTo(20 + r() * (w - 40), 18); g.lineTo(20 + r() * (w - 40), h - 18); g.stroke(); }
     g.globalAlpha = 1;
   });
-  const billMats = [['#fbe7a6', '#9a6a3a'], ['#ffc27a', '#b0603a'], ['#fff4dc', '#8a5a3a'], ['#f3b49a', '#a8443a']].map((p, k) => {
-    const m = new THREE.MeshStandardMaterial({ name: 'paper-bill', map: billTex(p[0], p[1], 31 + k), roughness: 0.85, side: THREE.DoubleSide }); m.userData.txSurface = 'fabric'; return m; });
-  /* a folded bill: a 0.156 by 0.066 m note folded in half and in half again, bent into a curl */
-  const billGeo = (len, wid, curl, crease) => {
-    const g = new THREE.PlaneGeometry(len, wid, 24, 6), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), u = x / len;
-      const z = curl * (u * u * 4 - 1) * len * 0.25 + crease * Math.abs(y) * 0.9 + Math.sin(y * 90 + x * 40) * 0.0007;
-      p.setZ(i, z); }
-    g.computeVertexNormals(); return g;
+  const billMats = [['#fbe39a', '#9a6a3a'], ['#ffc27a', '#b0603a'], ['#fff1d2', '#8a5a3a'], ['#f6d27e', '#a8603a']].map((p, k) => {
+    const m = new THREE.MeshStandardMaterial({ name: 'paper-bill', map: billTex(p[0], p[1], 31 + k), roughness: 0.88, side: THREE.DoubleSide }); m.userData.txSurface = 'fabric'; return m; });
+  /* a crumpled note: a subdivided sheet broken by tent creases (ridges and valleys), slumped at the ends, faceted so every
+   * crease has a lit face and a shadowed face */
+  const crumple = (len, wid, amp, droop, seed) => {
+    const r = CH.rng(seed); const g0 = new THREE.PlaneGeometry(len, wid, 14, 6), p = g0.attributes.position;
+    const cr = []; for (let k = 0; k < 6; k++) cr.push([(r() - 0.5) * len * 0.8, (r() - 0.5) * wid * 0.8, r() * Math.PI, (r() - 0.5) * 2 * amp]);
+    let sum = 0;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); let z = 0;
+      cr.forEach((c) => { z += c[3] * Math.abs((x - c[0]) * Math.sin(c[2]) - (y - c[1]) * Math.cos(c[2])); });
+      z -= droop * (2 * x / len) * (2 * x / len) * len * 0.12; z += (r() - 0.5) * 0.0012; p.setZ(i, z); sum += z; }
+    for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - sum / p.count);
+    const g = g0.toNonIndexed(); g.computeVertexNormals(); return g;
   };
+  /* the pile: a height field over the jar floor, seeded by the coins, so each note settles on what is under it and
+   * never cuts the glass (every vertex held inside the inner wall) */
+  const HN = 40, HS = 0.19, Hf = new Float32Array(HN * HN).fill(0.016);
+  const cell = (x, z) => [Math.max(0, Math.min(HN - 1, Math.floor((x / HS + 0.5) * HN))), Math.max(0, Math.min(HN - 1, Math.floor((z / HS + 0.5) * HN)))];
+  const hAt = (x, z) => { const c = cell(x, z); return Hf[c[1] * HN + c[0]]; };
+  const stamp = (x, z, y, rad) => { const c = cell(x, z); for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) { const a = c[0] + i, b = c[1] + j; if (a < 0 || b < 0 || a >= HN || b >= HN) continue; const k = b * HN + a; if (Hf[k] < y) Hf[k] = y; } };
+  contents.children.forEach((c) => { const rr = c.geometry.parameters.radiusTop; for (let a = 0; a < 12; a++) for (let s = 0; s <= 2; s++) stamp(c.position.x + Math.cos(a / 2) * rr * s / 2, c.position.z + Math.sin(a / 2) * rr * s / 2, c.position.y + 0.0016, 0); });
+  const INNER = 0.0845, v3 = new THREE.Vector3();
+  const vertsOf = (m) => { m.updateMatrixWorld(true); const p = m.geometry.attributes.position, o = []; for (let i = 0; i < p.count; i += 3) { v3.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); o.push([v3.x, v3.y, v3.z]); } return o; };
+  /* gravity, cheaply: try a dozen drops and keep the one that comes to rest lowest, so the pile fills its hollows and slumps
+   * level instead of stacking into a column */
+  const clampIn = (m) => {
+    for (let it = 0; it < 6; it++) { m.position.y = 0; const vs = vertsOf(m); let mr = 0; vs.forEach((q) => { mr = Math.max(mr, Math.hypot(q[0], q[2])); });
+      if (mr <= INNER) return; const d = Math.hypot(m.position.x, m.position.z) || 1, k = mr - INNER + 0.0015;
+      if (d < 0.002) { m.scale.multiplyScalar(0.92); continue; } m.position.x -= m.position.x / d * k; m.position.z -= m.position.z / d * k; } };
+  const liftOf = (m) => { m.position.y = 0; const need = vertsOf(m).map((q) => hAt(q[0], q[2]) - q[1]).sort((a, b) => a - b); return need[Math.floor(need.length * 0.85)]; };
+  const settle = (m, gen) => {
+    let best = null;
+    for (let c = 0; c < 14; c++) { gen(m); clampIn(m); const l = liftOf(m); if (!best || l < best.l) best = { l, p: m.position.clone(), r: m.rotation.clone(), s: m.scale.clone() }; }
+    m.position.copy(best.p); m.rotation.copy(best.r); m.scale.copy(best.s); m.position.y = best.l + 0.001;
+    vertsOf(m).forEach((q) => stamp(q[0], q[2], q[1] - 0.0006, 1));
+    let mr = 0; vertsOf(m).forEach((q) => { mr = Math.max(mr, Math.hypot(q[0], q[2])); });
+    if (mr > INNER + 0.0005) throw new Error('a note cuts the jar wall: r ' + mr.toFixed(4));
+  };
+  /* a wad: a note balled in the fist, a faceted lump wrapped in the note's own paper */
+  const wad = (rx, ry, rz, ph) => { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const d = 1 + 0.2 * Math.sin(7.3 * x + ph) * Math.sin(6.1 * y + 2 * ph) * Math.sin(8.7 * z + 1.3 * ph) + 0.14 * Math.sin(19 * x + 13 * y + 11 * z + ph) + 0.08 * Math.sin(31 * x - 23 * z + 2 * ph);
+      p.setXYZ(i, x * d * rx, y * d * ry, z * d * rz); }
+    g.computeVertexNormals(); return g; };
   const bills = [];
-  for (let i = 0; i < 32; i++) {
-    const m = billMats[i % billMats.length], b = new THREE.Mesh(billGeo(0.072, 0.03 + rnd2() * 0.008, 0.2 + rnd2() * 0.4, 0.4 + rnd2() * 0.5), m);
-    const a = rnd2() * Math.PI * 2, wall = i < 22, rr = wall ? 0.083 : rnd2() * 0.06;
-    const y = 0.058 + (i / 32) * 0.12 + rnd2() * 0.02;
-    b.position.set(Math.cos(a) * rr, y, Math.sin(a) * rr);
-    if (wall) { b.rotation.set(0, -a + Math.PI / 2, 0); b.rotateZ((rnd2() - 0.5) * 1.6); b.rotateX((rnd2() - 0.5) * 0.4); }
-    else b.rotation.set(-Math.PI / 2 + (rnd2() - 0.5) * 0.9, rnd2() * 3, (rnd2() - 0.5) * 0.9);
+  for (let i = 0; i < 58; i++) {
+    const isWad = i % 4 === 1;
+    let b, gen;
+    if (isWad) {
+      const s0 = 0.015 + rnd2() * 0.007; b = new THREE.Mesh(wad(s0 * 1.3, s0 * 0.55, s0, rnd2() * 9), billMats[i % billMats.length]);
+      gen = (m) => { const a = rnd2() * 6.2832, rr = Math.sqrt(rnd2()) * 0.07; m.position.set(Math.cos(a) * rr, 0, Math.sin(a) * rr); m.rotation.set((rnd2() - 0.5) * 0.5, rnd2() * 6.28, (rnd2() - 0.5) * 0.5); };
+    } else {
+      const len = 0.07 + rnd2() * 0.022, wid = 0.034 + rnd2() * 0.012;
+      b = new THREE.Mesh(crumple(len, wid, 0.16 + rnd2() * 0.14, 0.3 + rnd2() * 0.6, 600 + i), billMats[i % billMats.length]);
+      b.rotation.order = 'YXZ';
+      const wall = rnd2() < 0.5, sg = rnd2() < 0.5 ? -1 : 1, tl = 0.75 + rnd2() * 0.5, tw = (rnd2() - 0.5) * 0.7;
+      gen = (m) => { const a = rnd2() * 6.2832, rr = wall ? 0.07 : Math.sqrt(rnd2()) * 0.05; m.position.set(Math.cos(a) * rr, 0, Math.sin(a) * rr);
+        if (wall) m.rotation.set(sg * tl, -a - Math.PI / 2, tw); else m.rotation.set(-Math.PI / 2 + (rnd2() - 0.5) * 0.9, rnd2() * 6.28, (rnd2() - 0.5) * 0.6); };
+    }
+    settle(b, gen);
     b.castShadow = true; b.receiveShadow = true; contents.add(b); bills.push(b);
   }
-  /* the bill going in: half in the mouth, folded lengthwise, standing up */
-  const goIn = new THREE.Mesh(billGeo(0.074, 0.03, 0.12, 0.7), billMats[0]); goIn.name = 'bill-going-in';
-  goIn.rotation.set(0, 0.45, Math.PI / 2 - 0.18); goIn.position.set(0.012, 0.284, 0.004); goIn.castShadow = true; R.scene.add(goIn);
+  const pileTop = Math.max(...bills.map((b) => b.position.y));
+  /* the note going in: a lengthwise folded, gently creased bill standing half in the open mouth */
+  const goIn = new THREE.Mesh(crumple(0.1, 0.034, 0.1, 0.1, 77), billMats[0]); goIn.name = 'bill-going-in';
+  goIn.rotation.set(0, 0.45, Math.PI / 2 - 0.16); goIn.position.set(0.012, 0.288, 0.004); goIn.castShadow = true; goIn.receiveShadow = true; R.scene.add(goIn);
 
-  /* ---- THE WHISTLE on its cord: the loop round the neck, two strands down the front, a red pea whistle ---- */
-  const cordMat = new THREE.MeshStandardMaterial({ name: 'braided-cord', color: 0x2a4ad0, roughness: 0.7 }); cordMat.userData.txSurface = 'fabric';
-  const TH = 0.62;   /* the bearing round the neck where the strands drop, toward the lens and right */
-  const loop = [];
-  for (let k = 0; k <= 48; k++) { const a = TH + k / 48 * Math.PI * 2, d = Math.cos(a - TH);
-    loop.push([Math.sin(a) * 0.0835, 0.271 - 0.004 * Math.max(0, d) ** 4 + 0.002 * Math.sin(a * 3), Math.cos(a) * 0.0835]); }
-  const loopMesh = TXT.tube(loop, 0.0018, cordMat, { segments: 160, radial: 10 }); loopMesh.castShadow = true; R.scene.add(loopMesh);
-  const hang = new THREE.Group(); hang.name = 'whistle-hang'; hang.position.set(Math.sin(TH) * 0.0835, 0.267, Math.cos(TH) * 0.0835); hang.rotation.y = TH; R.scene.add(hang);
-  [-1, 1].forEach((s) => { const st = TXT.tube([[s * 0.003, 0, 0], [s * 0.0025, -0.04, 0.012], [s * 0.0015, -0.085, 0.022], [0, -0.112, 0.024]], 0.0016, cordMat, { segments: 60, radial: 8 }); st.castShadow = true; hang.add(st); });
-  const red = new THREE.MeshPhysicalMaterial({ name: 'red-plastic-whistle', color: 0xe0233a, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.15 }); red.userData.txSurface = 'plastic';
+  /* ---- THE WHISTLE: a turned red pea whistle lying on the bright counter right of the jar, its cord tied round the neck
+   * under the rolled lip and run down the glass to it ---- */
+  const cordMat = new THREE.MeshStandardMaterial({ name: 'braided-cord', color: 0xf3e6d2, roughness: 0.75 }); cordMat.userData.txSurface = 'fabric';
+  const red = new THREE.MeshPhysicalMaterial({ name: 'red-plastic-whistle', color: 0xe8203a, roughness: 0.26, clearcoat: 0.8, clearcoatRoughness: 0.12 }); red.userData.txSurface = 'plastic';
   const whistle = new THREE.Group(); whistle.name = 'rescue-whistle';
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0055, 0.0015, 10, 28), chrome); ring.position.set(0, 0, 0); whistle.add(ring);
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.0112, 0.0112, 0.015, 40), red); barrel.rotation.x = Math.PI / 2; barrel.position.set(0.003, -0.016, 0); whistle.add(barrel);
-  const mouth = TXT.roundedBox(0.024, 0.0095, 0.013, 0.0035, red); mouth.position.set(0.02, -0.009, 0); mouth.rotation.z = 0.32; whistle.add(mouth);
-  const slot = TXT.roundedBox(0.008, 0.0035, 0.012, 0.0012, new THREE.MeshStandardMaterial({ name: 'whistle-slot', color: 0x3a1030, roughness: 0.8 })); slot.position.set(0.009, -0.0055, 0); slot.rotation.z = 0.3; whistle.add(slot);
-  const lug = TXT.roundedBox(0.008, 0.01, 0.006, 0.002, red); lug.position.set(-0.002, -0.006, 0); whistle.add(lug);
-  whistle.scale.setScalar(1.2); whistle.position.set(0, -0.112, 0.024); whistle.rotation.set(0, -TH + 0.25, 0.1);
-  whistle.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-  hang.add(whistle);
+  const barrel = TXT.lathe([[0.0005, -0.008], [0.0098, -0.008], [0.0112, -0.0072], [0.0117, -0.0055], [0.0117, 0.0055], [0.0112, 0.0072], [0.0098, 0.008], [0.0005, 0.008]], red, { segments: 64 });
+  barrel.rotation.x = Math.PI / 2; whistle.add(barrel);
+  [-0.0048, 0.0048].forEach((z) => { const gr = new THREE.Mesh(new THREE.TorusGeometry(0.0118, 0.0006, 8, 64), red); gr.position.z = z; whistle.add(gr); });
+  const mouth = TXT.roundedBox(0.028, 0.0102, 0.0128, 0.0038, red); mouth.position.set(0.0145, 0.0066, 0); whistle.add(mouth);
+  const slot = TXT.roundedBox(0.0075, 0.0028, 0.0108, 0.001, new THREE.MeshStandardMaterial({ name: 'whistle-slot', color: 0x3a1030, roughness: 0.8 })); slot.position.set(0.0035, 0.0112, 0); slot.rotation.z = -0.25; whistle.add(slot);
+  const lug = TXT.roundedBox(0.008, 0.006, 0.005, 0.0018, red); lug.position.set(-0.0125, 0.0055, 0); whistle.add(lug);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0055, 0.0013, 12, 36), chrome); ring.position.set(-0.0185, 0.0072, 0); ring.rotation.y = 0.5; whistle.add(ring);
+  whistle.scale.setScalar(1.35);
+  const wAt = onY(720, 1112, 0.016);
+  whistle.position.set(wAt.x, 0, wAt.z); whistle.rotation.order = 'YXZ'; whistle.rotation.set(0, -0.55, -0.36);
+  whistle.updateMatrixWorld(true); const wbb = new THREE.Box3().setFromObject(whistle); whistle.position.y = -wbb.min.y;
+  whistle.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); R.scene.add(whistle);
+  whistle.updateMatrixWorld(true); const ringW = ring.getWorldPosition(new THREE.Vector3());
+  /* the loop round the neck (outer radius about 0.0858 at y 0.268), tied at the front right, the tail down the glass */
+  const NECK = 0.0878, A0 = 0.62, rad = (r, y, a) => [Math.cos(a) * r, y, Math.sin(a) * r];
+  const loop = []; for (let k = 0; k <= 64; k++) { const a = A0 + k / 64 * Math.PI * 2, d = Math.cos(a - A0); loop.push(rad(NECK, 0.268 - 0.003 * Math.max(0, d) ** 6, a)); }
+  const loopMesh = TXT.tube(loop, 0.0019, cordMat, { segments: 200, radial: 10 }); loopMesh.castShadow = true; R.scene.add(loopMesh);
+  const knotAt = rad(NECK + 0.002, 0.264, A0);
+  [[0, 0, 0, 0.0034], [0.002, -0.003, 0.001, 0.0028], [-0.0015, -0.0035, 0.002, 0.0026]].forEach((k) => { const s = new THREE.Mesh(new THREE.SphereGeometry(k[3], 16, 12), cordMat); s.position.set(knotAt[0] + k[0], knotAt[1] + k[1], knotAt[2] + k[2]); s.castShadow = true; R.scene.add(s); });
+  const toRing = Math.atan2(ringW.z, ringW.x);
+  const tail = [knotAt, rad(0.095, 0.252, A0 - 0.03), rad(0.1015, 0.232, A0 - 0.06), rad(0.1015, 0.16, A0 - 0.1), rad(0.1015, 0.07, A0 - 0.14), rad(0.1035, 0.018, A0 - 0.16), rad(0.112, 0.0021, A0 - 0.18),
+    [(Math.cos(A0 - 0.2) * 0.13 + ringW.x) / 2, 0.0021, (Math.sin(A0 - 0.2) * 0.13 + ringW.z) / 2 + 0.012], [ringW.x - 0.006, Math.max(0.0021, ringW.y - 0.004), ringW.z + 0.002], [ringW.x, ringW.y, ringW.z]];
+  const tailMesh = TXT.tube(tail, 0.0018, cordMat, { segments: 160, radial: 10 }); tailMesh.castShadow = true; R.scene.add(tailMesh);
+  if (!(toRing > -Math.PI && pileTop > 0.06)) throw new Error('jar contents did not settle');
 
   /* ---- THE CAUSTIC AND THE CONTACT: the light gathered by the glass on the counter, the soft dark where the base sits ---- */
   const radial = (stops) => CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); stops.forEach((s) => gr.addColorStop(s[0], s[1])); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
@@ -188,7 +271,7 @@ window.renderReady = (async () => {
   const sd = TXT.sunDir({}), away = new THREE.Vector2(-sd.x, -sd.z).normalize();
   const caMat = new THREE.MeshBasicMaterial({ name: 'caustic-light', map: radial([[0, 'rgba(255,226,170,0.95)'], [0.25, 'rgba(255,160,120,0.6)'], [0.7, 'rgba(255,120,140,0.18)'], [1, 'rgba(255,120,140,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3 });
   caMat.userData.txSurface = false;
-  const caustic = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.34), caMat); caustic.rotation.x = -Math.PI / 2; caustic.rotation.z = -Math.atan2(away.x, away.y);
+  const caustic = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.42), caMat); caustic.rotation.x = -Math.PI / 2; caustic.rotation.z = -Math.atan2(away.x, away.y);
   caustic.position.set(away.x * 0.2, 0.001, away.y * 0.2); caustic.userData.txBevel = false; R.scene.add(caustic);
 
   /* ---- THE COIN GOING IN, for the film: hidden at rest, it drops spinning into the mouth every few seconds ---- */
@@ -201,13 +284,14 @@ window.renderReady = (async () => {
   const fill = new THREE.PointLight(0xffd6c8, 0.5, 3, 2); fill.position.set(0.6, 0.5, 1.0); R.scene.add(fill);
 
   /* ---- THE ACTS ---- */
-  TXT.act(R, hang, 'swing', { name: 'whistle-swing', axis: 'z', amp: 0.14, period: 2.8 });
+  TXT.act(R, goIn, 'fn', { name: 'bill-pushed-in', fn: (t, obj, rest) => { const u = 0.5 - 0.5 * Math.cos(t / 4.2 * Math.PI * 2); obj.position.y = rest.position.y - 0.03 * u; obj.rotation.y = rest.rotation.y + 0.12 * Math.sin(t * 0.9); } });
+  TXT.act(R, steam, 'blink', { name: 'neon-steam', period: 1.6, duty: 0.62, low: 0.08 });
   TXT.act(R, drop, 'fn', { name: 'coin-drop', fn: (t, obj, rest) => {
     const P = 3.1, u = (t % P);
     if (t < 0.5 || u > 0.9) { obj.visible = false; return; }
     obj.visible = true; const y = 0.5 - 0.5 * 9.8 * u * u * 0.35; obj.position.set(rest.position.x, Math.max(0.22, y), rest.position.z);
     obj.rotation.set(t * 9, 0.3, t * 4); if (y < 0.24) obj.visible = false; } });
-  TXT.act(R, car, 'drive', { name: 'car-passing', dir: [-1, 0, 0], speed: 1.6, span: 15 });
+  TXT.act(R, car, 'drive', { name: 'car-passing', dir: [1, 0, 0], speed: 2.4, span: 22 });
   blinkers.forEach((b, n) => TXT.act(R, b, 'blink', { name: 'sign-' + n, period: 1.3 + 0.4 * n, duty: 0.7, low: 0.15 }));
 
   const shot = await TXT.snapshot(R, { stage: false });
@@ -221,14 +305,14 @@ window.renderReady = (async () => {
     let lo = [1e9, 0], hi = [-1e9, 0];
     for (let a = 0; a < 64; a++) { const q = CH.project(THREE, R, [Math.cos(a / 64 * 6.2832) * (r + 0.004), h, Math.sin(a / 64 * 6.2832) * (r + 0.004)]); if (q[0] < lo[0]) lo = q; if (q[0] > hi[0]) hi = q; }
     ringsL.push(lo); ringsR.push(hi); }
-  const keepSharp = [CH.rectOf(THREE, R, goIn, 10), CH.rectOf(THREE, R, whistle, 14)];
+  const keepSharp = [CH.rectOf(THREE, R, goIn, 10)];   /* the window plane (sign, mullions) takes a little of the lens's softness with the street */
   function soften(cx) {
     const out = (draw) => { cx.beginPath(); cx.rect(-10, -10, CH.W + 20, CH.H + 20); draw(); cx.clip('evenodd'); };
     cx.save();
     cx.beginPath(); cx.rect(0, 0, CH.W, sillY); cx.clip();
     out(() => { cx.moveTo(ringsL[0][0], ringsL[0][1]); ringsL.forEach((q) => cx.lineTo(q[0], q[1])); ringsR.slice().reverse().forEach((q) => cx.lineTo(q[0], q[1])); cx.closePath(); });
     keepSharp.forEach((b) => out(() => { cx.moveTo(b[0], b[1]); cx.lineTo(b[0], b[1] + b[3]); cx.lineTo(b[0] + b[2], b[1] + b[3]); cx.lineTo(b[0] + b[2], b[1]); cx.closePath(); }));
-    cx.filter = 'blur(8px)'; cx.drawImage(gl, 0, 0, CH.W, CH.H); cx.filter = 'none'; cx.restore();
+    cx.filter = 'blur(4.5px)'; cx.drawImage(gl, 0, 0, CH.W, CH.H); cx.filter = 'none'; cx.restore();
   }
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);

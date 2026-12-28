@@ -15,7 +15,7 @@
 The guard was paid for by a jar. What about the other hospitals.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a big glass donation jar part full of folded bills and coins on a diner counter at dusk, a red rescue whistle on a cord looped round its neck, a warm main street beyond the window
+- subject: a big glass donation jar part full of folded bills and coins on a diner counter at dusk, one bill half in at the mouth, a red rescue whistle on a cord looped round its neck, a soft neon coffee cup in the street beyond the window
 - shot: MEDIUM, counter height, the jar two thirds of the frame height and off centre, the street soft behind
 - largest object and how it is modelled: the glass jar, thick rolled lip and base, real refraction and highlights, crumpled bills and coins inside pressing on the glass, a coral window key through it throwing a coloured caustic on the counter
 - how to build it: Glass with thickness (MeshPhysicalMaterial transmission or layered shells), bills as curled sheets in soft green grey would clash with the accent, so tint them warm (coral light) or show mostly coins and folded paper. The whistle ties back to the guard. Counter in red laminate with a chrome edge. No legible denominations, no portrait, no text on the jar.
@@ -42,7 +42,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no legible text in the art, no likeness of a real person or of the real hospital. Numerals only in DOM type from the copy. Nobody is hurt or sad: no harm is on the record.
 
 ## The neighbours
-- frame 8: It is written down now, for five years. Picture: a thick bound plan standing open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a brass bell or gavel block beside it. Type: the quiet wall behind the table, upper half
+- frame 8: It is written down now, for five years. Picture: a thick bound plan lying open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a red rescue whistle on its cord marking the page. Type: the quiet wall behind the table, upper half
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

@@ -58,3 +58,25 @@ Legs leave the frame top in dark indigo denim shorts with a rolled cuff, so no f
   with scroll would read as hand tooled).
 - the hook breaks 4 lines with "child" alone (column 520 px; a wider column would hit the far shaft, which the code checks).
 - self score 7.6.
+
+## Rework round 2 (fresh artist, 2026-12-28), findings r1-slide-06.json (7.8, rework); flow.json and gates-r1.json name nothing on 06
+Fixes, all in one pass, composition, camera, type, copy and FIG unchanged:
+- Legs: new LEG profile (y, half width, front, back), shin half width 0.0188 at the scallops, so leg/shaft opening = 0.24
+  (check now computed from the profile over the scallop band, still throws at >= 1/3). Knee at y 0.418 just above the
+  scallop peaks: kneecap pushed forward (toward the toes, world -x), hollows each side, tendon dips above/below, calf swell
+  inside the shaft, thigh widening to the hem. Vertex colour skin: pink blush over the knee, cooler back/shin shadow,
+  fbm mottle. Loft seg 96 (48 showed lengthwise facet stripes). Roughness 0.62, sheen 0.55.
+- Shorts: child size (hem half width 0.0355 vs old 0.060), narrow rolled cuff 12 mm, hem stitches, hem at y 0.645 so it
+  lands near the frame top (check throws if the hem projects below 0.32 of the frame height). Child stays in ordinary
+  denim shorts, framed from the hem down.
+- Boot toes: vamp sections re-sized so the toe box swells (tip rx 0.006, 0.200 rx 0.021 ry 0.020, 0.165 rx 0.033 ry 0.029),
+  plus vertex displacement: toe box swell and real flex-crease ripples across the ball (deepest on top). Welt: outsole
+  outline offset 7.5 mm, welt tube radius 4.2 mm set outboard, stitches on top.
+- Back fence: kit privacy_fence (flat pink plane at 21 m) replaced by a fence built here at 12.5 m: 140 mm cedar boards
+  with 34 mm gaps (sky and trees show through), cap rail, two 2x4 rails and posts on the camera side, all casting in the
+  warm key; weathered rose cedar tints so it does not compete with the boots. Check throws if its top crowds the dek.
+- Film unchanged (boot rock x2, strap swings, inlay blink). Probe: ok, changed_share 0.1623.
+Renders this round: 4. Last: qa pass 0 fails 1 warn (SKY IN FRAME verdict), value_register ok (mid 0.477, near black
+0.033, grey mid 0.003, vivid 0.921).
+Still weak: the knee in profile can still read a little like a heel bump; the legs are clean skin with no fine detail;
+the counter's left edge sits near the near shorts' right edge at the top. Self score 8.1.

@@ -1,0 +1,30 @@
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* THE DEVELOP: the GL frame, a drawn shallow focus (the wall and the far table go soft above the plan), the seats */
+  const soft = document.createElement('canvas'); soft.width = CH.W * 2; soft.height = CH.H * 2; const sx = soft.getContext('2d');
+  const FOCUS_TOP = Math.min(coverTop, EDGE_Y + 40) * 2;
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, soft.width, soft.height);
+    sx.filter = 'blur(12px)'; sx.drawImage(gl, 0, 0, soft.width, soft.height); sx.filter = 'none';
+    const m = sx.createLinearGradient(0, 0, 0, soft.height);
+    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(Math.max(0.01, (FOCUS_TOP - 90) / soft.height), 'rgba(0,0,0,1)'); m.addColorStop(FOCUS_TOP / soft.height, 'rgba(0,0,0,0)');
+    m.addColorStop(0.9, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,0.7)');
+    sx.globalCompositeOperation = 'destination-in'; sx.fillStyle = m; sx.fillRect(0, 0, soft.width, soft.height);
+    cx.drawImage(soft, 0, 0);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'watch', w: CH.W, h: CH.H, height: 190, a: 0.55 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 140 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

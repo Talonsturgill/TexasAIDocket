@@ -42,3 +42,31 @@ value_register ok (vivid 0.84, grey mid 0.003, near black 0.004).
 - The top half is dense and a little pink washed; at 432 px the patchwork can read as a busy grid rather than cloth,
   though the folds help. A closer camera with fewer rows in frame would cost the honest full count.
 - The batting strip and the border's near edge are straight horizontal lines across the frame.
+
+## Rework, round 2 (fresh artist, 2026-12-28)
+Findings: r1 critique 6.6 (near square-on grid read as cushions/app icons, needle not findable at 432, no quiet top for the
+kicker/counter, make it one answer being made), gates-r1 eye note (quilt under kicker and counter). Same concept, new camera.
+- Camera: perspective fov 40, 25 then 23 degrees above the bed, azimuth -28 (three quarter along the unfinished row), DH 0.76 m
+  from the last patch, CH.aim puts the last patch at x 380 y 790. Field recedes up the frame; quilt bleeds off left/right
+  (honest edge crop), far edge visible at about y 210. Above it the backing is turned back in a roll and heaped (fold() terms
+  at z -2.42 and -3.6) so the top 200 px is quiet soft plum for kicker and counter (it also hides the studio softbox).
+- Lens: develop() draws two blurred copies of the GL frame masked by vertical gradients (focus band at FOCUS_PX), so the far
+  field and the bank go soft and the near backing slightly soft. Not a grade, no darkening.
+- The 349th patch is now its own mesh (last-patch): coral bloom print, pinned along far and left seams, stitched half way along
+  the near seam, its near right corner lifted 3 cm off the batting (DoubleSide), raw fringe on loose edges. Code asserts
+  sewn cells + 1 == FIG.patches, and the 19 x 18 + 7 layout from FIG as before. Needle (7.4 cm, steel) lies across the sewn half,
+  point in the seam; cream thread taut from the eye up and out of the right edge (the sewer's hand implied, no person).
+- Backing quilting changed from diamonds (read as a square mesh at this azimuth) to wavy channels, relief + stitches.
+- Cloth mesh is a custom grid, dense (175/m) over the painted region, coarse beyond; a raycast check throws if the bottom frame
+  corners see cloth outside the painted region.
+- Key az 68 el 19 (raking from the right across the camera's view), env 0.42, pool on the last patch.
+- Type: bottom left on the backing, hook top 952, fit 68 to 84, 2 lines, dek follows; clear of the quilt's near corner.
+- Act: needle-draws (slides 1.4 cm out along its axis and lifts, 2.6 s), thread-taut (rebuilt from the eye), corner-lifts (the
+  loose corner rises 1.6 cm more with each pull), spool-rolls. Probe changed_share 0.0447, ok.
+Renders (this round): 6. 1 camera too far, diamonds read as grid, navy softbox blob top right, needle hidden under the flap;
+2 closer, channels, needle turned over the patch; 3 three quarter -28, heap taller (blob gone), type clear; 4 closer (DH 0.76);
+5 needle thicker, bottom blur lighter; 6 pincushion back inside the right edge.
+Gates: qa WARN 0 fail 2 warn (top-loaded composition: bottom third 77% of average craft density; ROOM IN FRAME verdict);
+value_register ok (vivid 0.852, grey mid 0.001, near black 0.001).
+Still weak: at 432 px the needle is a hairline and the half sewn coral patch is smaller than the spool and pincushion, which
+pull the eye to the right; the bottom third is quiet plum (qa top-loaded warn).

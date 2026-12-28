@@ -41,3 +41,22 @@ outdoor perspective is unlike it.
   umbrella crown bleeds off the right edge.
 - The deck right of the pool is a broad plain pink field; the chair's cast falls mostly off frame right.
 - Underwater lenses are not visible from this angle (the near right wall is foreshortened).
+
+## Rework, round 2 (2026-12-28, fresh artist; repair-r2.md: composition stays, gate item + two fixes)
+- depth_floor (must_fix): the lawn behind the fence is now `TXT.ground(R, { surface:'lawn', size:400, color:0x5e5a40, y:0.004, wear:false })`,
+  moved to z = ZB - 200.05 so it ends at the fence line and never runs under the deck or pool (a check throws if it would).
+  depth_floor now: ok, 5 of 9 frames staged.
+- Fix 1, cast and chair: the stand moved a step nearer (SX = CHX - 0.15, SZ = CHZ + 1.0; the pool is still laid from CHAIR_PX).
+  Own key via `TXT.deckRig(R, KS, {..., light:{ az:-14, el:15 }})`, target [SX+1,0,SZ-7], shadow size 26, map 4096, key i x1.35,
+  PCSS radius 2.2, fill and ambient x0.75, then CH.unacne. CH.rig call removed. Tried az 68 el 13 and az 118 el 19 first:
+  the strip between stand and coping is under a metre wide, so any cast toward the water lands in the water or under the
+  foot wash and never shows. The cast now runs back and a little right up the pink deck toward the fence, a long violet
+  lattice with the umbrella's patch at the right edge. Not literally "toward the water" as the critic wrote; it is the only
+  direction the deck can show it.
+- Fix 2: hedge leaves cloned and tinted (lerp 0xa8608f 0.3, x0.82, emissive 0x2c1a52 0.12), now a dusty rose band, no near
+  black. All the stand's pg-wood parts rebuilt in place as thicker rounded boards (thin axis x1.6, radius 0.32 of thin side)
+  with a canvas grain map, MeshPhysical clearcoat, material 'teak-wood', txSurface 'wood'.
+- Renders this round: 5 (one a debug at az 80 el 45 to prove shadows land). qa pass, 1 warn (SKY IN FRAME verdict only);
+  value_register ok (vivid 0.675, grey mid 0.015, near black 0.015). Motion probe ok, changed_share 0.1619.
+- Still weak: the hedge reads as a soft rose band, not crisp leaves, at 432 px; the frontal key flattens the rings a little
+  compared with the old side light.

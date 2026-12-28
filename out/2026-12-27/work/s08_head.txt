@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 8 of 9, THE POLICY (c2 c3 c25). LOOK V2 watch.
+     THE TABBED PLAN. A thick bound plan lies on a lacquered walnut boardroom table, its front cover eased open,
+     its fore edge toward a low lens, with exactly FIG.plan_years coloured year dividers standing proud of the sheet
+     block and curling up toward the camera, one per fiscal year. A walnut gavel rests on its sound block beside it.
+     The far table edge sits under the type; the violet wall above it is the quiet the headline stands in, with the
+     window's warm light pooled low on the wall behind the plan. Shallow focus is drawn in develop. No legible text. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:920px; text-align:left">The board backed a conservative approach</h1>
+<p class="dek" id="dek" data-follow="22" style="left:74px; width:840px">The vote on September 23rd was unanimous. The plan runs five fiscal years, 2027 through 2031. It promises "a conservative approach to evaluation, deployment and monitoring of AI solutions."</p>
+<script>window.FIG = {"plan_years": 5};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+

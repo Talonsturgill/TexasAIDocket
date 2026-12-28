@@ -14,7 +14,7 @@
       "file": "slide-07.html",
       "png": "slide-07.png",
       "console_errors": [
-        "TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -43,10 +43,10 @@
           "anc": []
         },
         {
-          "text": "They tested it on kids. It worked.",
+          "text": "They rechecked it for kids. It worked.",
           "x": 72,
-          "y": 902,
-          "w": 780,
+          "y": 156,
+          "w": 900,
           "h": 164,
           "font_px": 83.5,
           "weight": "700",
@@ -57,13 +57,13 @@
           "lines": [
             [
               72,
-              891,
-              735,
+              145,
+              899,
               103
             ],
             [
               72,
-              973,
+              227,
               352,
               103
             ]
@@ -73,8 +73,8 @@
         {
           "text": "Parkland stopped using the tool on children first. After it checked out for them, staff were trained again.",
           "x": 74,
-          "y": 1084,
-          "w": 800,
+          "y": 338,
+          "w": 820,
           "h": 86,
           "font_px": 31,
           "weight": "600",
@@ -85,13 +85,13 @@
           "lines": [
             [
               74,
-              1084,
+              338,
               794,
               42
             ],
             [
               74,
-              1126,
+              380,
               715,
               42
             ]
@@ -183,9 +183,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 20204,
+      "render_ms": 36868,
       "ok": true,
-      "load_ms": 163,
+      "load_ms": 304,
       "canvases": [
         {
           "x": 0,
@@ -197,8 +197,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 104.4,
-          "variance": 2576.2
+          "mean": 125.5,
+          "variance": 2881.3
         }
       ],
       "breather": false,

@@ -42,8 +42,8 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no legible text in the art, no likeness of a real person or of the real hospital. Numerals only in DOM type from the copy. Nobody is hurt or sad: no harm is on the record.
 
 ## The neighbours
-- frame 5: They could turn it off, and they did. Picture: an open breaker panel on a painted brick garage wall, one breaker thrown to off with a green tag tied to it, a hand still on it, the rest on. Type: the painted wall beside or above the panel
-- frame 7: Relief. A grown up stopped the traffic, looked, and then let them cross. Picture: a school crossing seen from high above in bright low sun, a crossing guard holding two children safely mid crosswalk, long shadows across white bars and brick red paving. Type: the open asphalt or the lawn on one side, a wide quiet area
+- frame 5: They could turn it off, and they did. Picture: an open breaker panel on a painted brick garage wall, a single column of breakers, one thrown to off with a green tag tied to it, the rest on. Type: the painted wall beside or above the panel
+- frame 7: Relief. A grown up stopped the traffic, looked, and then let them cross. Picture: a school crossing in bright low sun with the school behind it, a crossing guard holding up a paddle while two children cross, long shadows across white bars and brick red paving. Type: the open asphalt or the lawn on one side, a wide quiet area
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)
