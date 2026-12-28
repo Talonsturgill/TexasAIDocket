@@ -36,16 +36,16 @@ CONTINUITY: MOTIF_EVOLUTION, CAMERA_MOVE
 |---|---|---|
 | 01 | WIDE, eye 2.2 to 3 m from the shallow end or a corner, the chair near and tall, the rings running away across the water | the lifeguard_chair, white steel tube and warm slats under a red and white umbrella, coral dusk key, contact and long cast shadow on the pool deck |
 | 02 | LOW and RAKED across the quilt from its unfinished near edge, the patches running back into soft focus | the quilt, cotton patches in many Texas prints with puffed batting, sewn seams, stitching in rows, folds and a turned back corner, raking light so every patch has a lit edge and a shaded edge |
-| 03 | WIDE, long lens (a 90 to 140 mm look) at lamp height so the heads stack close and large in the frame, one of the nearest is the green one | the nearest cobra head streetlight, galvanized arm, glass lens and a visible pool of light, spangled steel with grime, glow and falloff |
-| 04 | MEDIUM, low from behind the chair, the guard large against the sunset, the lit tower across the background | the lifeguard, a kit person in a red guard shirt and shorts or trousers, a wide sun hat or visor and a whistle cord, rim lit by the coral sun, hands and pose clearly alert |
-| 05 | CLOSE, eye level, three quarter from the left, the panel large | the breaker panel, powder coated steel with a satin sheen and scuffed worn edges under a warm raking window light, its door open on the hinge, black moulded plastic toggles with real throw, screws and copper glimpsed, a contact shadow on the brick |
+| 03 | LONG LENS, a 120 mm look held at lamp height, the heads large and overlapping over violet crowns | the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on its own arm |
+| 04 | WIDE, exterior three quarter on the near corner from just under the roof line, the whole tower and its streets in frame, the chair against the sky | the hospital tower, precast bands and recessed windows glowing warm with sills and fins, a lit face and a second face, the oversized chair crisp on its roof |
+| 05 | CLOSE, raked three quarter from the handle side at eye level, the near switch large and the row receding in soft focus | the near disconnect switch, a folded steel enclosure with a yellow cast lever, a knurled grip, a pivot bolt and a hasp, a hard cast shadow on the block wall |
 | 06 | CLOSE, camera 0.25 m off the boards, the boots huge, crop at mid thigh so there is no face | the pair of cowboy boots, tooled leather with stitched shafts, pull straps, stacked heels and pointed toes, creased vamps, dusty welt, warm low key and long shadow down the boards |
-| 07 | WIDE and raised, looking down on the crossing with the horizon in frame, the school and its trees behind, the stopped cars at both edges | the crosswalk with the three figures on it, thick thermoplastic bars with worn edges on sun warmed asphalt, the guard in an orange vest with a paddle, two children with bright backpacks, long violet shadows |
-| 08 | MACRO, low across the table, shallow focus, the five tabs rising toward the lens | the bound plan, coated cover, thick block of paper with visible sheets, five saturated tab dividers, low window key raking the page edges, reflection in the walnut |
-| 09 | MEDIUM, counter height, the jar two thirds of the frame height and off centre, the street soft behind | the glass jar, thick rolled lip and base, real refraction and highlights, crumpled bills and coins inside pressing on the glass, a coral window key through it throwing a coloured caustic on the counter |
+| 07 | MEDIUM, interior three quarter at standing eye height, the child seen from behind, the doorway tall in the frame | the painted door frame with pencil height ticks, thick butter yellow casing catching a window patch with leaf shadows, turquoise wainscot beside it |
+| 08 | CLOSE, raked three quarter from above and left of the row, the row receding to the right | the row of five binders, saturated vinyl spines with chrome finger rings, blank label pockets, separated paper leaves and metal edge trims, mirrored in the lacquer |
+| 09 | WIDE, eye height on the sand, the staffed stand left of centre, the jar close to the lens, the bare stands running into the haze | the staffed lifeguard stand under a red and white umbrella lit by a lantern, and the glass donation jar of coins with a long cast shadow on raked sand |
 
 Showstopper frame: 01, the lit pool with 19 rings and the empty chair
-Tonal arc: turquoise and violet dusk on 01, bright cloth 02, blue street 03, coral sky 04, painted wall 05, warm porch 06, bright crossing 07, walnut and coral 08, dusk window 09
+Tonal arc: turquoise and violet dusk on 01, bright cloth 02, dusk sky 03, lit tower 04, coral wall 05, warm porch 06, bright hallway 07, walnut and violet 08, coral beach at dusk 09
 
 VALUE CUT: frame 2, the deck leaves the pool at dusk for bright cloth.
 
@@ -163,7 +163,7 @@ data_in_art:
 slide: 3
 layout: DIAGRAM
 primary_image:
-  subject: a row of street lamps down a Dallas neighbourhood street at blue dusk, all burning warm except one that has turned signal green
+  subject: six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which burns signal green
   rect:
   - 0
   - 0
@@ -183,8 +183,8 @@ job: 'Shows the fault: an output that is different after an update, with no alar
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the dusk sky at the top or the side the arms leave open). Middle third, a row of street lamps down a Dallas neighbourhood street at blue dusk, all burning warm except one that has turned signa. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
-  focal: a row of street lamps down a Dallas neighbourhood street at blue dusk, all burning warm except one that has turned signal green
+  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the top of the dusk sky). Middle third, six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which . Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
+  focal: six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which burns signal green
 art:
   technique: txthree
   why_this_technique: Nobody looks at a streetlight until one burns the wrong colour.
@@ -193,14 +193,14 @@ art:
 verbatim: []
 acceptance:
 - the headline reads "Then an update changed the answers"
-- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the nearest cobra head streetlight, galvanized arm, glass lens and a visible pool of light, spangled steel with grime, glow and falloff'
-- the nearest streetlight owns at least a third of the frame height
+- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on its own arm'
+- the nearest street lamp with its row owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
   camera: exterior
-  eye: 6
-  horizon: 0.55
+  eye: 7.2
+  horizon: 0.85
   cues:
   - CAST_SHADOW
   - OCCLUSION
@@ -216,7 +216,7 @@ data_in_art:
 slide: 4
 layout: FIGURE_SCALE
 primary_image:
-  subject: a lifeguard seen from behind and below, up in the lifeguard_chair, turned to watch the water, with a hospital tower beyond whose windows are lit, exactly 983 of them
+  subject: a generic hospital slab at dusk with exactly 983 lit windows, and on the near corner of its roof the lifeguard_chair with a guard in it looking down over the building
   rect:
   - 0
   - 0
@@ -238,29 +238,29 @@ numerals:
   value_from: figures.beds
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the sunset sky beside the guard). Middle third, a lifeguard seen from behind and below, up in the lifeguard_chair, turned to watch the water, with a hospital tower beyo. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
-  focal: a lifeguard seen from behind and below, up in the lifeguard_chair, turned to watch the water, with a hospital tower beyond whose windows are
+  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the violet sky above the roof line, left of the chair). Middle third, a generic hospital slab at dusk with exactly 983 lit windows, and on the near corner of its roof the lifeguard_chair wit. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
+  focal: a generic hospital slab at dusk with exactly 983 lit windows, and on the near corner of its roof the lifeguard_chair with a guard in it look
 art:
   technique: txthree
-  why_this_technique: One person leaning forward says watching faster than any screen of charts.
+  why_this_technique: A lifeguard on a hospital roof says watching in a second, and the reader smiles.
   palette: watch tone, Dallas at dusk, green only on a tool the monitoring caught
   value_structure: LOOK V2 watch, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
 - the headline reads "Somebody was on duty and saw it"
-- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the lifeguard, a kit person in a red guard shirt and shorts or trousers, a wide sun hat or visor and a whistle cord, rim lit by the coral sun, hands and pose clearly alert'
-- the lifeguard in the chair owns at least a third of the frame height
+- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the hospital tower, precast bands and recessed windows glowing warm with sills and fins, a lit face and a second face, the oversized chair crisp on its roof'
+- the hospital tower with the chair on its roof owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
   camera: exterior
-  eye: 1.4
-  horizon: 0.8
+  eye: 42
+  horizon: 0.49
   cues:
   - CAST_SHADOW
   - OCCLUSION
   - RELATIVE_SIZE
-  - AERIAL
+  - LINEAR_PERSPECTIVE
 data_in_art:
   figure: beds
   drives: count of lit windows in the tower, read from FIG.beds
@@ -270,7 +270,7 @@ data_in_art:
 slide: 5
 layout: OBJECT_AND_CAPTION
 primary_image:
-  subject: an open breaker panel on a painted brick garage wall, a single column of breakers, one thrown to off with a green tag tied to it, the rest on
+  subject: a row of cobalt safety disconnect switches on a coral painted block wall, the near one's cast lever thrown down to off with one green lockout tag on its hasp, the rest still up
   rect:
   - 0
   - 0
@@ -290,31 +290,31 @@ job: 'Shows the action: one tool off, everything else kept running.'
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the painted wall beside or above the panel). Middle third, an open breaker panel on a painted brick garage wall, a single column of breakers, one thrown to off with a green tag ti. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
-  focal: an open breaker panel on a painted brick garage wall, a single column of breakers, one thrown to off with a green tag tied to it, the rest o
+  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the soft upper wall above the row). Middle third, a row of cobalt safety disconnect switches on a coral painted block wall, the near one's cast lever thrown down to off w. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
+  focal: a row of cobalt safety disconnect switches on a coral painted block wall, the near one's cast lever thrown down to off with one green lockou
 art:
   technique: txthree
-  why_this_technique: Everybody has thrown a breaker. It says off, safely, and back on later.
+  why_this_technique: A big lever thrown to off is the plainest picture of switching something off on purpose.
   palette: watch tone, Dallas at dusk, green only on a tool the monitoring caught
   value_structure: LOOK V2 watch, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
 - the headline reads "They switched it off and fixed it"
-- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the breaker panel, powder coated steel with a satin sheen and scuffed worn edges under a warm raking window light, its door open on the hinge, black moulded plastic toggles with real throw, screws and copper glimpsed, a contact shadow on the brick'
-- the breaker panel owns at least a third of the frame height
+- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the near disconnect switch, a folded steel enclosure with a yellow cast lever, a knurled grip, a pivot bolt and a hasp, a hard cast shadow on the block wall'
+- the near disconnect switch owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
   camera: interior
-  eye: 1.5
-  horizon: 0.5
+  eye: 1.39
+  horizon: 0.67
   cues:
   - CAST_SHADOW
   - OCCLUSION
   - FORM_SHADING
 data_in_art:
   figure: suspended_tools
-  drives: count of breakers thrown off, read from FIG.suspended_tools
+  drives: count of levers thrown off, read from FIG.suspended_tools
 ```
 
 ```yaml
@@ -370,7 +370,7 @@ depth:
 slide: 7
 layout: SPLIT_HORIZON
 primary_image:
-  subject: a school crossing in bright low sun with the school behind it, a crossing guard holding up a paddle while two children cross, long shadows across white bars and brick red paving
+  subject: a small child stands against a sunlit door jamb in an old house with a big red hardback flat on their crown, measured against the pencil height ticks
   rect:
   - 0
   - 0
@@ -386,39 +386,39 @@ claims: [c15, c16, c17]
 type:
   hook: "They rechecked it for kids. It worked."
   dek: "Parkland stopped using the tool on children first. After it checked out for them, staff were trained again."
-job: 'Shows the check done in the right order: stop, check, then go.'
+job: Shows the tool being measured again for a child's size before it is used on children.
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the open asphalt or the lawn on one side, a wide quiet area). Middle third, a school crossing in bright low sun with the school behind it, a crossing guard holding up a paddle while two children c. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
-  focal: a school crossing in bright low sun with the school behind it, a crossing guard holding up a paddle while two children cross, long shadows a
+  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the shaded coral plaster above the door head). Middle third, a small child stands against a sunlit door jamb in an old house with a big red hardback flat on their crown, measured ag. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
+  focal: a small child stands against a sunlit door jamb in an old house with a big red hardback flat on their crown, measured against the pencil hei
 art:
   technique: txthree
-  why_this_technique: A crossing guard is the plain picture of stop, look, then go, for children.
+  why_this_technique: Every family has a door frame like this one, and it says checked for a child's size.
   palette: watch tone, Dallas at dusk, green only on a tool the monitoring caught
   value_structure: LOOK V2 watch, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
 - the headline reads "They rechecked it for kids. It worked."
-- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the crosswalk with the three figures on it, thick thermoplastic bars with worn edges on sun warmed asphalt, the guard in an orange vest with a paddle, two children with bright backpacks, long violet shadows'
-- the crosswalk with its three figures owns at least a third of the frame height
+- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the painted door frame with pencil height ticks, thick butter yellow casing catching a window patch with leaf shadows, turquoise wainscot beside it'
+- the door frame owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
-  camera: exterior
-  eye: 11
-  horizon: 0.0
+  camera: interior
+  eye: 1.7
+  horizon: 0.5
   cues:
   - CAST_SHADOW
   - OCCLUSION
-  - RELATIVE_SIZE
+  - LINEAR_PERSPECTIVE
 ```
 
 ```yaml
 slide: 8
 layout: DOCUMENT
 primary_image:
-  subject: a thick bound plan lying open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a red rescue whistle on its cord marking the page
+  subject: five thick ring binders, one per fiscal year, side by side on a lacquered walnut boardroom credenza, a red rescue whistle hanging from the first binder's finger ring
   rect:
   - 0
   - 0
@@ -444,39 +444,39 @@ numerals:
   value_from: figures.plan_last
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the quiet wall behind the table, upper half). Middle third, a thick bound plan lying open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
-  focal: 'a thick bound plan lying open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a red '
+  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the violet wall above the row). Middle third, five thick ring binders, one per fiscal year, side by side on a lacquered walnut boardroom credenza, a red rescue whistl. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
+  focal: five thick ring binders, one per fiscal year, side by side on a lacquered walnut boardroom credenza, a red rescue whistle hanging from the f
 art:
   technique: txthree
-  why_this_technique: Tabs are how a five year plan looks on a real table.
+  why_this_technique: Five binders on a shelf is how five years of a plan look in a real office.
   palette: watch tone, Dallas at dusk, green only on a tool the monitoring caught
   value_structure: LOOK V2 watch, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim:
 - c2: a conservative approach to evaluation, deployment and monitoring of AI solutions.
 acceptance:
 - the headline reads "The board backed a conservative approach"
-- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the bound plan, coated cover, thick block of paper with visible sheets, five saturated tab dividers, low window key raking the page edges, reflection in the walnut'
-- the bound plan with its tabs owns at least a third of the frame height
+- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the row of five binders, saturated vinyl spines with chrome finger rings, blank label pockets, separated paper leaves and metal edge trims, mirrored in the lacquer'
+- the row of five binders owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
   camera: interior
-  eye: 0.9
-  horizon: 0.4
+  eye: 0.74
+  horizon: 0.3
   cues:
   - CAST_SHADOW
   - OCCLUSION
   - FORM_SHADING
 data_in_art:
   figure: plan_years
-  drives: count of tab dividers, read from FIG.plan_years
+  drives: count of binders, read from FIG.plan_years
 ```
 
 ```yaml
 slide: 9
 layout: OBJECT_AND_CAPTION
 primary_image:
-  subject: a big glass donation jar part full of folded bills and coins on a diner counter at dusk, one bill half in at the mouth, a red rescue whistle on a cord looped round its neck, a soft neon coffee cup in the street beyond the window
+  subject: a long lake beach at dusk where a row of white lifeguard stands runs away along the waterline, only the nearest staffed under a lit umbrella, a big glass jar of coins in the sand in front of it
   rect:
   - 0
   - 0
@@ -496,26 +496,28 @@ job: The consequence, and one thing a reader can do.
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the dusk window beside or above the jar). Middle third, a big glass donation jar part full of folded bills and coins on a diner counter at dusk, one bill half in at the mouth, . Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
-  focal: a big glass donation jar part full of folded bills and coins on a diner counter at dusk, one bill half in at the mouth, a red rescue whistle
+  bands: Top third, the setting's own sky or painted wall with real tone and light, and the type where the seat falls (the open violet sky on the right). Middle third, a long lake beach at dusk where a row of white lifeguard stands runs away along the waterline, only the nearest staffed . Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge.
+  focal: a long lake beach at dusk where a row of white lifeguard stands runs away along the waterline, only the nearest staffed under a lit umbrella
 art:
   technique: txthree
-  why_this_technique: A jar on a counter is how a town pays for what no budget covers.
+  why_this_technique: One watched stand and a line of empty ones asks the closing question with no words.
   palette: watch tone, Dallas at dusk, green only on a tool the monitoring caught
   value_structure: LOOK V2 watch, shadows lean violet and navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
 - the headline reads "Donations helped pay for the watching"
-- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the glass jar, thick rolled lip and base, real refraction and highlights, crumpled bills and coins inside pressing on the glass, a coral window key through it throwing a coloured caustic on the counter'
-- the glass jar owns at least a third of the frame height
+- 'the CRAFT PLAN''s largest object is present and modelled with material and contact at 432 px: the staffed lifeguard stand under a red and white umbrella lit by a lantern, and the glass donation jar of coins with a long cast shadow on raked sand'
+- the staffed lifeguard stand owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
-  camera: interior
-  eye: 1.2
-  horizon: 0.5
+  camera: exterior
+  eye: 1.0
+  horizon: 0.6
   cues:
   - CAST_SHADOW
   - OCCLUSION
-  - FORM_SHADING
+  - RELATIVE_SIZE
+  - LINEAR_PERSPECTIVE
+  - AERIAL
 ```

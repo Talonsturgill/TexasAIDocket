@@ -45,3 +45,20 @@ Accent measured on slide-03.png with PIL (out/2026-12-27/work/acc03.py, resized 
 Motion probe: ok, changed_share 0.0232, no unrigged, no weak.
 Still weak: cobra heads are true scale, so at 432 px the green head is about 27 px and reads through its glow more than its housing; the oak masses are still one violet family; road shadow bars from the low sun read as horizontal stripes.
 Self score 7.8.
+
+## rebuild
+subject: six cobra head street lamps stacked by a long lens over a Dallas neighbourhood at dusk, all burning sodium warm except the nearest, which burns signal green.
+shot: a 120 mm look (FOV 12 vertical) held at lamp height, heads stacked large and overlapping from 21 m to 115 m over violet oak crowns, type across the top of the sky.
+noun: cobra head street lamp
+depth: exterior, camera eye 7.2 m, horizon 0.85 from the top (hidden behind the crowns)
+
+Rebuild round 3 (fresh artist, 2026-12-28), per out/2026-12-27/work/rebuild-r3.md frame 03. Old r2 slide kept at out/2026-12-27/work/slide-03.r2-backup.html.
+- Lamps stated as screen positions + distances (LAMPS array); world head points come from unprojecting through the aimed camera (CH.aim puts the eye-level -x direction at (540, 1150)). Pole heights computed from that; throws outside 7.5 to 11.2 m.
+- Kit `streetlight` for galvanized pole and davit; its small kit head (materials cobra, cobralens, photocell) hidden and a built cobra head clamped on: hooded die cast shell (taper + hood profile on a half sphere), cast spine ridge, door frame lip tube, six rim bolts, hinge, latch, slipfitter neck with clamp band and hex bolts, twist lock photocell, ribbed prismatic refractor (canvas rib texture on MeshBasic, toneMapped false). Green refractor colour CH.ACCENT, flagged userData.accent and counted against FIG.altered_tools (throws).
+- Lights: per lamp spot down (warm 900, green 420), near point light that lights its own arm (green 26 within 3.2 m), rose bounce + blue rim points on the two nearest housings, deckRig az -62 el 9, KEY_SCALE .42. Sky: v2watch copy, zenith 0x161a66, horizon 0x7a3f9e, haze 0xc0679e, fog .0032.
+- Crowns: kit live_oak at 52 to 270 m, foliage atlas remapped to violet, per tree tone, heights computed so no crown nearer than a lamp covers its head. Houses only kept when their ridge projects below y 1010 (an earlier render had a near house wall as a dark band across the frame), porch point lights at them.
+- Type: hook top 138, width 900, 2 lines; dek width 820, 3 lines; CH.seat a .32; checks throw if any head climbs into the dek or the green head is under a fifth of the width.
+- Film: green halo pulse, refractor colour fn, green spill fn (2.6 s), crown under it swings, the green lamp sways (amp .004). Probe ok, changed_share 0.1139, no unrigged, no weak.
+Renders: 8 attempts, 2 failed on my own checks, 1 wasted (an edit that did not apply), 6 counted. r3 saucer-like heads and giant blue-white near leaves; r5 cobra hood profile, near crowns removed, but a near house wall made a black band; r6 houses filtered, lit crowns; r7 a near crown for green spill went blue-white and the green spot tinted lamp 1's arm, qa strike under the site line, reverted; r8 final.
+Final: qa WARN 0 fails 1 warn (SKY IN FRAME verdict), value_register ok (near black .130, vivid .903, grey mid .012).
+Still weak: the lower 40% is one violet leaf field with no rooftops visible between crowns; a blown warm white patch on the crowns under lamp 2 (x ~600, y ~1040, its spot at 900); the green light does not visibly fall on leaves (only its own arm and halo); the heads still read slightly saucer-like from below. Self score 7.6.

@@ -1,0 +1,74 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-02.html": "15e12b445cdfca5d1b7ec07cdbecf24c1e5781f5996b6be25127c65c10613c46",
+    "render/slide-02.png": "3c631735cf7b71cea743e6583a43d57a6357b1c38a5081eb965752999c1b7b6a",
+    "slides/slide-09.html": "cc1da07dc120358ea35d8e784e3a9f9387b32415372baee4d702b5874c652ce1",
+    "render/slide-09.png": "47e753a2cf08598e3311ce64116ca0ec6378d3533f730bda93b90397843b6433"
+  },
+  "frames": [
+    {
+      "slide": 2,
+      "role": "evidence",
+      "subject": "a raked, low view across a puffed patchwork quilt of many small printed cotton patches on a violet bed, the near edge unfinished with a half sewn floral patch, a needle, a thread spool and a tomato pincushion",
+      "visual_consequence": "a huge field of small units, each one stitched by hand, with one more being added at the near edge; at feed size it reads as something big made one piece at a time, which is the beat of 34.9 million predictions",
+      "weakness": "A single hard, straight, unshaded white line runs from the needle at the near edge diagonally across the whole quilt and out past the top right corner (from about x 380 y 1150 to x 1600 y 370 in the 1600 wide view). It has no sag, no thickness change with depth and no shadow on the patches, so it reads as a render artifact slicing the subject rather than thread. Secondary: the patch field is an evenly puffed grid with the same height and seam on every patch and no fold or sag, so past the front rows it reads a little as a pillowed grid rather than hand sewn cloth; the half sewn patch and needle are small for the place the story wants the eye to land. The 349 count can't be checked by eye from a raked view with both side edges cropped; that is honest per the brief but carries no readable proportion on its own.",
+      "repair": "Replace the straight thread with a short slack curve from the needle eye to the spool, with sag and its own soft shadow across two or three patches, and stop it there; in the same pass add one real fold of quilt over the bed edge in the mid ground and vary puff height patch to patch.",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-02.html": "15e12b445cdfca5d1b7ec07cdbecf24c1e5781f5996b6be25127c65c10613c46",
+        "render/slide-02.png": "3c631735cf7b71cea743e6583a43d57a6357b1c38a5081eb965752999c1b7b6a"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "a dusk lake beach with one staffed white lifeguard stand under a lit red and white umbrella at left, a line of empty stands running into the haze along the waterline, and a glass donation jar in the sand near the lens with a long violet shadow",
+      "visual_consequence": "one watched stand against a row of empty ones asks who watches the rest, and the jar in front says the one guard was paid for by giving; the first half reads without the headline, the second half depends on the jar reading as money",
+      "weakness": "The jar is where the eye lands first and it is the frame's only carrier of 'donations', and it is unfinished. Its contents read as loose orange and gold glitter flakes, with no coin discs, edges or stacks and no bills, inside a pink tinted cylinder whose glass has no wall thickness, no rolled lip weight, no base and no refraction of the sand behind it. At feed size it reads as a jar of orange confetti, so the 'who pays' half of the argument rests on the headline. Secondary: the stands are thin evenly lit tubes on small toy wheels, and the guard is a smooth kit figure seated stiffly in profile; he is under a fifth of the frame height, so he does not trip the mannequin charge. The shoreline has a readable bank and wash lines, so the water is finished.",
+      "repair": "Rebuild the jar as thick glass (rolled lip, heavy bright rimmed base, visible refraction of the sand behind) filled about two thirds with modelled copper and silver coins, stacked and tilted, plus two or three folded bills pressed against the glass, so it reads as a donation jar at 432 px.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "cc1da07dc120358ea35d8e784e3a9f9387b32415372baee4d702b5874c652ce1",
+        "render/slide-09.png": "47e753a2cf08598e3311ce64116ca0ec6378d3533f730bda93b90397843b6433"
+      }
+    }
+  ]
+}

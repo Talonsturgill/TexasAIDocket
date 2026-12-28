@@ -57,3 +57,33 @@ Final: qa pass fails 0 warns 1 (SKY IN FRAME verdict), value_register ok (vivid 
 Still weak: the arm is foreshortened (about 140 px at 1080) since the tower lies near the view axis; the press hand curls its
 index down rather than along the arm; the chair's red tube and white legs crowd the lower right; tower fins barely read at 432.
 Self score 7.4.
+
+## rebuild
+subject: a generic hospital slab at dusk with exactly 983 lit windows, and on its roof's near corner the deck's lifeguard_chair with a guard in it, leaning over and pointing down the face.
+shot: exterior three quarter on the tower's near corner from a camera 5 m under the roof and 70 m off, fov 58, the whole tower and its two streets in frame, the chair against the sky.
+noun: hospital tower, rooftop lifeguard chair
+depth: exterior, camera eye height about 42 m (roof minus 5), horizon about 0.49 from the top (hidden behind the tower).
+
+Rebuild round 3 (fresh artist, 2026-12-28), concept 2 per out/2026-12-27/work/rebuild-r3.md. The round 2 slide is kept at
+out/2026-12-27/work/tmp04/slide-04.r2.html.
+- Tower: 11 floors x (57 front + 38 side) = 1045 slots, FIG.beds lit (seeded shuffle), asserted: lit count, bloom count, dark
+  count, slots within 12 percent of beds, every slot projects inside the frame, tower inside x 20 to 1060, lowest floor above 1340.
+  Lit window = plane with a warm room texture (ceiling light, curtain), per instance tint, plus an additive bloom quad.
+  Precast fins (0.4 deep front, shallow mullions on the side so its windows show at 65 degrees), spandrel bands, a cast sill
+  under every slot, glass lobby, canopy, parapet ring with coping, penthouse, air handler, beacon mast.
+- Chair: K.make lifeguard_chair at CHAIR_SCALE 2.6 (drawn over life size so the guard reads; at 1:1 it was about 25 px),
+  set 2.6 m in from the corner facing along the front edge. Guard: kit person sit_drive, lean 0.3, left hand aimed at a window
+  three floors up and 22 m along the front face (clamped under the shoulder line for the shirt defect). Checks: guard under a
+  fifth of the frame, dek above the roofline, hook above the chair.
+- Street: kit road x2 (4 lanes), crape myrtles, streetlights with glows, six crossovers, a paved forecourt.
+- Light: deckRig az 70 el 14 (side face lit coral, long front face raked violet), shadow box 70, 4096.
+- Type: hook top left 2 lines width 920, dek under it width 600, both in the violet sky; site line seated a 0.78 (the tower base
+  edge struck it, qa FAIL in renders 1, 3, 4).
+- Film: beacon blink + glow, windsock swing, rescue tube swing, window bloom breathe. Probe ok, changed_share 0.131.
+Renders: 1 toy block on an empty floor, pink. 2 streets and trees added, still pink. 3 windows hidden inside the body (planes at
+-0.12), fixed. 4 windows lit amber but fins hid the far left and the side face. 5 shallower fins, darker precast, chair 2.6, qa pass.
+6 side face mullions shallow (side windows show), guard aim lower. Final: qa pass fails 0 warns 1 (SKY IN FRAME verdict),
+value_register ok (vivid 0.898, near black 0.026, grey mid 0.001).
+Still weak: the guard's pointing arm is short and reads as a hand held forward, not a clear point down the face; the guard is
+about 60 px at 1080. The front face is magenta more than violet, the scene reads a touch like an architectural model from above.
+Self score 7.3.

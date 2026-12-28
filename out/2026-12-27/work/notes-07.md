@@ -55,3 +55,37 @@ contrast warn earlier fixed by a 0.40 seat), value_register ok (vivid 0.689, gre
 Motion probe ok, changed_share 0.0112.
 Self score 7.8. Weakest: the figures are small in a wide frame (guard ~190 px, kids ~120 px) and the guard's sheltering
 left arm is hidden behind her body; the oak crowns read dark; the bus windscreen is a black block at the right edge.
+
+## rebuild
+subject: a small child stands nose to a painted door jamb in an old house, a big red hardback held flat on their crown against the pencil height ticks.
+shot: interior three quarter from the near right of room A at 1.7 m, 49 deg lens, horizontal (no keystone), child seen three quarters from behind.
+noun: door jamb growth chart
+depth: interior, camera eye height 1.7 m, horizon at about 0.50 from the top (horizontal look; no horizon line drawn)
+
+Round 3 rebuild (fresh artist, 2026-12-28), concept 2 THE GROWTH CHART from rebuild-r3.md. The crossing version is kept at
+out/2026-12-27/work/slide-07.r2-crossing.html.
+- Plan: partition wall along x (0.26 m thick, coral lime plaster with wrapped trowel mottle texture), doorway 0.9 x 2.03
+  centred on x 0, butter enamel trim (jamb boards, casing legs with backband and bead, plinth blocks, head with cap moulding),
+  turquoise raised-panel wainscot both sides, honey oak strip floor, room B beyond (TXT.interior w10 d9 h5.2, wall 0x8b7cf0,
+  ceiling on) with a turquoise four panel door leaf swung back behind the child, brass knobs.
+- The child: chassis `child` tall 1.05, seed 58, rotation -PI/2 (faces the left reveal, back to the camera side). The person
+  is built flat, so the head parts (face, hair, brows, eyes) are grown 1.28x about the chin (meshes whose bbox starts above
+  the chin or reaches the crown), for child proportions. Checks: height within 7%, < 0.38 of the frame, not in the type box.
+- Ticks: 8 older pencil marks (TICKS array, illustrative, climbing, checked) plus today's mark at the measured crown, each
+  with an illegible scrawl, on a decal on the reveal face. No numerals.
+- Book: built hardback 0.33 x 0.255 x 0.046, cloth boards with weave bump, cream page block with leaf lines, rounded spine,
+  yellow headbands; checks it touches the jamb (<4 mm) and sits on the crown (<12 mm). A hex pencil (cedar cone, graphite,
+  brass ferrule, pink eraser) lies on it.
+- Light: TXT.deckRig light az 58 el 30, key 0xffd6a0 i 5.2, shadow size 5.5 map 4096. Two invisible masks in the key (colorWrite
+  off, customDepthMaterial alphaTest): a two over two sash hole 1.3 x 1.6 m (shifted 0.22 m down so the patch stays under
+  the type) and a live oak leaf mask. The upper wall stays in violet magenta shade for the type.
+- Type: hook top 150 left 72 width 930, 2 lines; dek follows; CH.seat a 0.42 fade 170; src and site line seated a 0.78.
+  Check: the door head cap projects at least 16 px under the dek.
+- Film: oak leaves stir (fn, the leaf shadows move on the wall, jamb and child), pencil rolls on the book (fn), door leaf drifts (swing).
+  Probe ok, changed_share 0.0438, no unrigged or weak.
+Renders: 1-2 failed own door-head check; 3 first look (leaf shadows everywhere, qa strikes, child adult); 4-5 failed (head
+scale found whole body: person is flat); 6 hook hit counter; 7 hook moved, FOV 49, head 1.28, plaster seams; 8 qa strike =
+sun patch under the hook; 9 sash patch lowered, qa pass; 10 leaves moved into the patch, door lighter. Final: qa WARN fails 0
+warns 1 (SKY IN FRAME verdict), value_register ok (vivid 0.943, grey mid 0.004, near black 0.005).
+Self score 7.8. Weakest: the child still reads a little like a small adult in long jeans (kit body proportions); the door
+leaf behind the child is a deep navy slab in shade; the ticks are small at 432 px.

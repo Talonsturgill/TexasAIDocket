@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 9 of 9, WHO PAYS (c6 c23). LOOK V2 watch. REBUILD round 3, concept 2.
+     THE ONE STAND WITH A GUARD. A long lake beach at dusk, a row of the deck's white lifeguard stands running away along the
+     waterline into the haze. The nearest is staffed: its red and white umbrella open, a warm lantern lit under it, a guard
+     in the seat looking out at the water. In the sand in front of it, close to the lens, a big glass donation jar of coins.
+     Every other stand is bare and unlit. Raked dry sand with footprints, wet sand mirroring the violet and rose sky, a far
+     shore across the lake. Eye height on the wet sand, a 52 degree lens; the type in the open sky on the right.
+     Nothing in the picture is a count: FIG is empty and checked so. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:612px; top:178px; width:396px; text-align:left">Donations helped pay for the watching</h1>
+<p class="dek" id="dek" data-follow="24" style="left:614px; width:392px; font-size:28px; text-wrap:balance">The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  /* ---- THE FIGURES: none. This frame draws no count, length or share, and says so by checking it ---- */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 9 draws no figure, but FIG carries ' + Object.keys(window.FIG).join(','));
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Who pays", counter: "09 / 09", src: "c6 c23", fit: { min: 62, max: 84, maxLines: 4 } });
+
+  /* ---- THE WORLD: the deck's dusk over a lake, the haze pulled in so the row of stands goes soft as it runs away ---- */
+  const FOV = 52;
+  const W2 = Object.assign({}, W, { span: 0.42, horizonGlow: 1.3, clouds: 0.3,
+    rig: Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xffc89a, i: 4.4 }) }) });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 4000, fog: 0.0062 });
+  const EYE = [2.6, 1.0, 8.6];
+  /* the beach's own vanishing point (the line of stands, parallel to -z) sits left of the type column, on a low horizon */
+  const VP_X = 640, VP_Y = 806;
+  const LOOK = CH.aim(THREE, R, TXT, EYE, [EYE[0], EYE[1], EYE[2] - 4000], VP_X, VP_Y, FOV);
+  TXT.frame(R, { fov: FOV, from: EYE, look: LOOK });
+  TXT.sky(R, W2);
+  const rnd = CH.rng(9091);
+  const onY = (sx, sy, yp) => { R.camera.updateMatrixWorld(true); const c = R.camera.position.clone();
+    const d = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(c).normalize(); const k = (yp - c.y) / d.y; return c.add(d.multiplyScalar(k)); };
+
+  /* ---- THE SAND: one height field. Flat dry sand on the land side, a gentle slope down to the waterline at x 3, under the
+   * lake past it. A raked band of real grooves (each with a lit and a shadowed wall in the low key), footprints pressed in
+   * from the stand's ladder to the jar and on to the water. ---- */
+  const WATERLINE = 3.7;
+  const shoreX = (z) => WATERLINE + 0.32 * Math.sin(z * 0.23) + 0.22 * Math.sin(z * 0.071 + 1) + 0.08 * Math.sin(z * 0.9);
+  const base = (x, z) => { const sx = shoreX(z || 0); return x < -1 ? 0.15 : x < sx ? 0.15 * (sx - x) / (sx + 1) : -(x - sx) * 0.09; };
+  const n2 = (x, z) => Math.sin(x * 1.7 + Math.sin(z * 0.9) * 1.3) * Math.sin(z * 1.3 + x * 0.4) * 0.5 + Math.sin(x * 5.1 - z * 3.7) * 0.25;
+  const STAND_X = 0;
+  const STANDS_Z = [0, -10, -20, -31, -43, -56, -70, -85, -101, -118, -136];
+  /* the jar: on the sand in front of the staffed stand, close to the lens, placed through the camera */
+  const jarAt = onY(392, 1218, 0.09);
+  const JX = jarAt.x, JZ = jarAt.z;
+  /* the footprints: a walk from the ladder's foot down to the jar, then on to the water's edge, and an older line along the beach */
+  const prints = [];
+  const walk = (pts, stride, seed) => { const r = CH.rng(seed); let side = 1;
+    for (let k = 0; k < pts.length - 1; k++) { const a = pts[k], b = pts[k + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.floor(L / stride);
+      const ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L;
+      for (let i = 0; i < n; i++) { const t = i * stride + r() * 0.04, px = a[0] + ux * t - uz * 0.09 * side, pz = a[1] + uz * t + ux * 0.09 * side;
+        prints.push([px, pz, Math.atan2(ux, uz) + (r() - 0.5) * 0.25, 0.02 + r() * 0.01]); side = -side; } } };
+  walk([[0.95, -0.2], [JX - 0.55, JZ - 0.4], [JX - 0.2, JZ + 0.4]], 0.36, 31);
+  walk([[JX + 0.35, JZ + 0.15], [JX + 1.2, JZ - 0.5], [shoreX(JZ - 2.4) + 0.35, JZ - 2.4]], 0.37, 33);
+  walk([[-1.6, 6.5], [-0.9, -6], [0.2, -18], [0.6, -30]], 0.34, 47);
+  const footAt = (x, z) => { let d = 0;
+    for (const p of prints) { const dx = x - p[0], dz = z - p[1]; if (dx * dx + dz * dz > 0.06) continue;
+      const c = Math.cos(p[2]), s = Math.sin(p[2]), u = dx * c - dz * s, v = dx * s + dz * c;   /* v along the foot, u across */
+      const w = 0.05 * (v > 0.02 ? 1.05 : 0.85), e = Math.hypot(u / w, (v - 0.0) / 0.135);
+      if (e < 1) d -= p[3] * (1 - e * e) * (v > -0.05 && v < 0.02 ? 0.7 : 1); else if (e < 1.45) d += p[3] * 0.35 * Math.sin((e - 1) / 0.45 * Math.PI); }
+    return d; };
+  const rakeAt = (x, z) => { if (x > 1.6 || x < -6.5) return 0; const m = Math.min(1, (1.6 - x) / 0.6, (x + 6.5) / 0.5);
+    const xx = x + 0.06 * Math.sin(z * 0.55) + 0.02 * Math.sin(z * 2.3);
+    return m * 0.0055 * Math.sin(xx / 0.085 * Math.PI * 2) * (0.75 + 0.25 * Math.sin(z * 0.21)); };
+  /* swash lines: the thin ridges of grit each wash leaves on the wet sand, parallel to the shore */
+  const swash = (x, z) => { let b = 0; [0.5, 0.92, 1.45].forEach((d, k) => { const e = (x - (shoreX(z) - d - 0.07 * Math.sin(z * 1.3 + k * 5) - 0.04 * Math.sin(z * 3.1 + k))) / 0.03; b += Math.exp(-e * e) * (1 - 0.25 * k); }); return b; };
+  const sandH = (x, z, fine) => base(x, z) + 0.012 * n2(x * 0.6, z * 0.6) + (fine ? rakeAt(x, z) + footAt(x, z) + 0.004 * swash(x, z) : 0);
+  const wetOf = (x, z) => Math.max(0, Math.min(1, (x - (shoreX(z || 0) - 1.15)) / 0.9));
+  const sandTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); const r = CH.rng(5);
+    for (let i = 0; i < 26000; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(150,70,60,' + (0.05 + 0.1 * r()).toFixed(3) + ')' : 'rgba(255,250,235,' + (0.08 + 0.16 * r()).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); }
+  }, [60, 60]);
+  const roughTex = (x0, x1) => CH.canvasTex(THREE, 512, 8, (g, w, h) => { for (let i = 0; i < w; i++) { const x = x0 + (x1 - x0) * i / (w - 1), k = wetOf(x); const v = Math.round(255 * (0.93 - 0.82 * k)); g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(i, 0, 1, h); } });
+  const DRY = new THREE.Color(0xf2ae86), WET = new THREE.Color(0xa45a7e);
+  const sandMesh = (x0, x1, z0, z1, nx, nz, fine) => {
+    const geo = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); geo.rotateX(-Math.PI / 2); geo.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+    const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color(), uv = geo.attributes.uv;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = sandH(x, z, fine); p.setY(i, y);
+      const k = wetOf(x + 0.25 * n2(x, z * 0.3), z); c.copy(DRY).lerp(WET, k * 0.8); const sh = 1 + 0.06 * n2(x * 3, z * 3); c.multiplyScalar(sh);
+      if (fine) { const f = footAt(x, z); if (f < -0.004) { if (k > 0.3) c.lerp(new THREE.Color(0x7a4a9a), 0.35); else c.multiplyScalar(0.93); } c.multiplyScalar(1 - 0.16 * Math.min(1, swash(x, z))); }
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; uv.setXY(i, (x - x0) / (x1 - x0), (z - z0) / (z1 - z0)); }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+    const rm = roughTex(x0, x1); rm.colorSpace = THREE.NoColorSpace;
+    const mat = new THREE.MeshPhysicalMaterial({ name: 'sand-beach', color: 0xffffff, vertexColors: true, map: sandTex, roughness: 1, roughnessMap: rm, clearcoat: 0.0, envMapIntensity: 1.1 });
+    mat.userData.txSurface = 'mineral';
+    const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; m.castShadow = false; m.userData.txBevel = false; R.scene.add(m); return m;
+  };
+  sandMesh(-6.8, 5.4, -17, 6.4, 350, 680, true);
+  const farSand = sandMesh(-60, 6, -420, 6.6, 120, 300, false); farSand.position.y = -0.006; farSand.name = 'far-sand';
+  const landSand = sandMesh(-200, -59, -420, 6.6, 20, 40, false); landSand.position.y = -0.006;
+
+  /* ---- THE LAKE: a calm mirror for the dusk, rippled by a normal map, out to a low far shore ---- */
+  const rippleTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const img = g.createImageData(256, 256), r = CH.rng(12);
+    const hgt = (x, y) => { let s = 0; for (let k = 0; k < 6; k++) { const f = (k + 1) * 2, a = r.k ? 0 : 0; s += Math.sin((x * (k % 3 + 1) + y * (k + 2)) / 256 * Math.PI * 2 * 2 + k * 1.7) / (k + 1); } return s; };
+    for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const dx = hgt(x + 1, y) - hgt(x - 1, y), dy = hgt(x, y + 1) - hgt(x, y - 1); const i = (y * 256 + x) * 4;
+      img.data[i] = 128 + dx * 40; img.data[i + 1] = 128 + dy * 40; img.data[i + 2] = 255; img.data[i + 3] = 255; }
+    g.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(220, 900); return t; })();
+  const waterMat = new THREE.MeshPhysicalMaterial({ name: 'lake-water', color: 0x6b3c9a, roughness: 0.07, metalness: 0.0, normalMap: rippleTex, normalScale: new THREE.Vector2(0.18, 0.18),
+    clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.35, transparent: true, opacity: 0.93 });
+  waterMat.userData.txSurface = false;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(1400, 3200), waterMat); water.rotation.x = -Math.PI / 2; water.position.set(WATERLINE - 0.5 + 700, 0, -1500); water.name = 'lake'; water.receiveShadow = true; R.scene.add(water);
+  /* the far shore: a low wooded line across the lake, in the haze's own violet */
+  {
+    const n = 220, pos = [], idx = [], r = CH.rng(77);
+    for (let i = 0; i <= n; i++) { const z = 300 - i * 12, hgt = 7 + 6 * Math.sin(i * 0.11) + 4 * Math.sin(i * 0.37 + 1) + 2.5 * r(); pos.push(460, -1, z, 460 + r() * 5, hgt, z); }
+    for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    const shore = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ name: 'far-shore-haze', color: 0xb27ec0, fog: false, side: THREE.DoubleSide })); shore.material.userData.txSurface = false; R.scene.add(shore);
+  }
+
+  /* ---- THE SHORE'S EDGE: a thin wash of foam along the waterline that slides in and out ---- */
+  const foamTex = CH.canvasTex(THREE, 64, 512, (g, w, h) => { const r = CH.rng(3); g.clearRect(0, 0, w, h);
+    for (let y = 0; y < h; y++) { const e = 0.5 + 0.5 * Math.sin(y * 0.11) * Math.sin(y * 0.037 + 1);
+      const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,240,246,0)'); gr.addColorStop(0.18 + 0.1 * e, 'rgba(255,240,246,' + (0.55 + 0.35 * r()).toFixed(2) + ')'); gr.addColorStop(0.45, 'rgba(255,230,240,' + (0.22 * e).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(255,230,240,0)');
+      g.fillStyle = gr; g.fillRect(0, y, w, 1); } });
+  const foamMat = new THREE.MeshStandardMaterial({ name: 'foam-lace', color: 0xffffff, map: foamTex, roughness: 0.7, emissive: 0x6a3a58, emissiveIntensity: 0.35, transparent: true, depthWrite: false, side: THREE.DoubleSide }); foamMat.userData.txSurface = false; foamTex.wrapS = foamTex.wrapT = THREE.RepeatWrapping;
+  const foam = new THREE.Group(); foam.name = 'shore-wash'; R.scene.add(foam);
+  [[0.0, 0.5], [0.55, 0.32]].forEach((f) => { const pos = [], uv = [], idx = []; let n = 0;
+    for (let z = 6.6; z > -170; z -= z > -25 ? 0.2 : 1.5) { const x0 = shoreX(z) - 0.08 + f[0] + 0.05 * Math.sin(z * 2.1 + f[0] * 9);
+      pos.push(x0, 0.004, z, x0 + f[1], 0.004, z); uv.push(0, z * 0.6, 1, z * 0.6); if (n) idx.push(2 * n - 2, 2 * n - 1, 2 * n, 2 * n - 1, 2 * n + 1, 2 * n); n++; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, foamMat); m.userData.txBevel = false; m.receiveShadow = true; foam.add(m); });
+
+  /* ---- THE STANDS: the deck's own lifeguard_chair, a row of them on the dry sand facing the lake. Only the first is staffed. ---- */
+  const stands = STANDS_Z.map((z, i) => {
+    const c = K.make('lifeguard_chair', i === 0 ? { seat: 1.9, umbrella: 0xd9263b, tube: true } : { seat: 1.9, umbrella: null, tube: false });
+    c.position.set(STAND_X + (i ? 0.25 * Math.sin(i * 1.7) : 0), sandH(STAND_X, z, i === 0) - 0.04, z); c.rotation.y = Math.PI / 2 + (i ? (rnd() - 0.5) * 0.12 : 0);
+    c.name = i === 0 ? 'stand-staffed' : 'stand-empty-' + i; R.scene.add(c); return c; });
+  const staffed = stands[0];
+
+  /* the guard, seated on the slats, looking out over the water; hands resting on his thighs, three quarters from the lens */
+  const SEAT = 1.9;
+  const guard = K.make('person', { seed: 23, role: 'resident', pose: 'sit_drive', build: 'male', hat: 'cap', hatColor: 0xf6f2ea,
+    shirt: CH.GUARD_RED, trousers: 0x23306e, headPitch: 0.06,
+    hands: [[0.16, 0.56, 0.3], [-0.16, 0.56, 0.3]], handShape: ['rest', 'rest'] });
+  const GA = guard.userData.attach || {};
+  const seatY = GA.seat ? GA.seat[1] : 0.45;
+  guard.position.set(0, SEAT + 0.03 - seatY, 0.02); guard.rotation.y = 0.18; staffed.add(guard);
+  guard.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* the whistle cord round his neck, a bright yellow lanyard */
+  { const eye = GA.eye || [0, seatY + 0.78, 0.08], neckY = eye[1] - 0.17, pts = [];
+    for (let k = 0; k <= 48; k++) { const a = k / 48 * Math.PI * 2, front = (1 + Math.sin(a)) / 2; pts.push(new THREE.Vector3(Math.cos(a) * (0.085 + 0.02 * front), neckY - 0.16 * front * front, Math.sin(a) * 0.075 + 0.02 * front + (eye[2] - 0.1))); }
+    const cord = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, 0.009, 8, true), new THREE.MeshStandardMaterial({ name: 'whistle-cord-nylon', color: 0xffd23a, roughness: 0.6 }));
+    guard.add(cord); }
+
+  /* the warm lantern hung under the umbrella from the pole: a cap, a short bail, a glass globe, a lit bulb and a real light */
+  const lantern = new THREE.Group(); lantern.name = 'stand-lantern';
+  lantern.position.set(0.05, SEAT + 1.26, -0.34 + 0.06); staffed.add(lantern);
+  { const brassM = new THREE.MeshStandardMaterial({ name: 'cast-brass-lantern', color: 0xd9a04a, metalness: 0.85, roughness: 0.35 });
+    const bail = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.003, 8, 24, Math.PI), brassM); bail.position.y = -0.005; lantern.add(bail);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.04, 24), brassM); cap.position.y = -0.04; lantern.add(cap);
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.052, 24, 16), new THREE.MeshPhysicalMaterial({ name: 'lantern-glass', color: 0xffe2b0, emissive: 0xffa040, emissiveIntensity: 2.2, roughness: 0.2, transmission: 0.3 }));
+    globe.scale.y = 1.25; globe.position.y = -0.11; lantern.add(globe); globe.name = 'lantern-globe';
+    const base2 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.02, 20), brassM); base2.position.y = -0.18; lantern.add(base2);
+    const pl = new THREE.PointLight(0xffa24a, 9, 7, 1.4); pl.position.y = -0.11; lantern.add(pl); lantern.userData.light = pl; lantern.userData.globe = globe; }
+  staffed.updateMatrixWorld(true);
+  const lanternW = lantern.getWorldPosition(new THREE.Vector3());
+  const lglow = CH.lampGlow(THREE, R, [lanternW.x, lanternW.y - 0.11, lanternW.z], 0xffb060, 1.5, 0); lglow.name = 'lantern-glow';
+
+  /* ---- THE JAR: a big thick glass jar on the sand, a rolled lip, a heavy base, coins up to a third of its height ---- */
+  const JS = 1.75;
+  const glass = new THREE.MeshPhysicalMaterial({ name: 'jar-glass', color: 0xfbf4ff, transmission: 1, thickness: 0.02, roughness: 0.025, ior: 1.5, metalness: 0,
+    clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, envMapIntensity: 1.6, attenuationColor: 0xe6dcff, attenuationDistance: 0.4, side: THREE.DoubleSide });
+  glass.userData.txSurface = 'glass';
+  const prof0 = [[0.0005, 0], [0.084, 0], [0.093, 0.004], [0.097, 0.02], [0.097, 0.236], [0.089, 0.262], [0.080, 0.279], [0.080, 0.292],
+    [0.0735, 0.292], [0.0735, 0.279], [0.0825, 0.261], [0.0912, 0.236], [0.0912, 0.034], [0.086, 0.022], [0.0005, 0.02]];
+  const jarG = new THREE.Group(); jarG.name = 'donation-jar'; const JY = sandH(JX, JZ, true) - 0.012; jarG.position.set(JX, JY, JZ); R.scene.add(jarG);
+  const jar = TXT.lathe(prof0.map((p) => [p[0] * JS, p[1] * JS]), glass, { segments: 128 }); jar.castShadow = false; jar.userData.txBevel = false; jarG.add(jar);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.0775 * JS, 0.0068 * JS, 18, 128), glass); lip.rotation.x = Math.PI / 2; lip.position.y = 0.293 * JS; lip.userData.txBevel = false; jarG.add(lip);
+  const JH = 0.3 * JS, RIN = 0.0912 * JS;
+  /* a twine tie round the neck, under the lip, with a knot, so it reads as somebody's jar */
+  { const tw = new THREE.MeshStandardMaterial({ name: 'jute-twine', color: 0xe8c07a, roughness: 0.9 }); tw.userData.txSurface = 'fabric';
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0812 * JS, 0.0028 * JS, 8, 96), tw); ring.rotation.x = Math.PI / 2; ring.position.y = 0.272 * JS; jarG.add(ring);
+    const ring2 = ring.clone(); ring2.position.y = 0.266 * JS; ring2.scale.setScalar(1.025); jarG.add(ring2);
+    const knot = new THREE.Mesh(new THREE.SphereGeometry(0.008 * JS, 12, 10), tw); knot.position.set(0.06 * JS, 0.268 * JS, 0.058 * JS); jarG.add(knot);
+    [[0.012, -0.03], [-0.01, -0.04]].forEach((d) => { const t = TXT.tube([[0.06 * JS, 0.268 * JS, 0.058 * JS], [0.064 * JS + d[0], 0.24 * JS, 0.066 * JS], [0.066 * JS + d[0] * 2, 0.268 * JS + d[1] * JS, 0.07 * JS]], 0.0022 * JS, tw, { segments: 24, radial: 6 }); jarG.add(t); }); }
+  /* the coins: brass, nickel and copper, a mounded pile, the ones at the glass pressed on edge against it; a brass core under them */
+  const brass = new THREE.MeshStandardMaterial({ name: 'cast-brass-coin', color: 0xf3bd52, metalness: 0.8, roughness: 0.32, emissive: 0x3a2200, emissiveIntensity: 0.6 });
+  const nickel = new THREE.MeshStandardMaterial({ name: 'cast-nickel-coin', color: 0xf1ecf6, metalness: 0.75, roughness: 0.3, emissive: 0x1e1a2a, emissiveIntensity: 0.6 });
+  const copper = new THREE.MeshStandardMaterial({ name: 'cast-copper-coin', color: 0xec9460, metalness: 0.8, roughness: 0.36, emissive: 0x2c1200, emissiveIntensity: 0.6 });
+  const FILL = 0.34 * JH, BASE_IN = 0.02 * JS;
+  const topOf = (rr) => BASE_IN + FILL * (1.12 - 0.3 * (rr / RIN) * (rr / RIN));
+  const coinGeo = new THREE.CylinderGeometry(1, 1, 1, 28);
+  const metals = [brass, nickel, copper];
+  const lists = [[], [], []], rc = CH.rng(5150), dummy = new THREE.Object3D();
+  for (let i = 0; i < 2600; i++) {
+    const outer = i < 900, top = i >= 900 && i < 1700;
+    const r = [0.0125, 0.014, 0.0155, 0.017][Math.floor(rc() * 4)];
+    let rr = outer ? RIN - r * 0.55 - 0.0015 - rc() * 0.004 : Math.sqrt(rc()) * (RIN - r - 0.004);
+    const a = rc() * Math.PI * 2;
+    const y = top ? topOf(rr) - rc() * 0.006 : BASE_IN + r + rc() * (topOf(rr) - BASE_IN - r - 0.004);
+    dummy.position.set(Math.cos(a) * rr, y, Math.sin(a) * rr);
+    if (outer) { dummy.rotation.set(0, 0, 0); dummy.lookAt(dummy.position.x * 2, y + (rc() - 0.5) * 0.02, dummy.position.z * 2); dummy.rotateX(Math.PI / 2 + (rc() - 0.5) * 0.9); }
+    else dummy.rotation.set((rc() - 0.5) * (top ? 0.8 : 2.5), rc() * 6.28, (rc() - 0.5) * (top ? 0.8 : 2.5));
+    dummy.scale.set(r, 0.0024, r); dummy.updateMatrix();
+    /* the coin's own extent stays inside the inner wall */
+    const ext = Math.hypot(dummy.position.x, dummy.position.z) + r * Math.abs(Math.cos(0)) * (outer ? 0.6 : 1);
+    if (ext > RIN - 0.0005) throw new Error('a coin cuts the glass: ' + ext.toFixed(4) + ' > ' + RIN.toFixed(4));
+    lists[[0, 1, 2, 0, 2, 0][Math.floor(rc() * 6)]].push(dummy.matrix.clone());
+  }
+  const coinMeshes = lists.map((L, k) => { const m = new THREE.InstancedMesh(coinGeo, metals[k], L.length); L.forEach((M, i) => m.setMatrixAt(i, M)); m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; jarG.add(m); return m; });
+  const core = TXT.lathe([[0.0005, BASE_IN], [RIN - 0.014, BASE_IN], [RIN - 0.016, topOf(RIN) - 0.012], [0.0005, topOf(0) - 0.012]], new THREE.MeshStandardMaterial({ name: 'cast-brass-core', color: 0xb07a34, metalness: 0.6, roughness: 0.5 }), { segments: 48 });
+  core.userData.txBevel = false; jarG.add(core);
+  /* the coin going in, for the film: hidden at rest, it drops spinning through the mouth every few seconds */
+  const drop = new THREE.Mesh(new THREE.CylinderGeometry(0.0122, 0.0122, 0.0019, 28), brass); drop.name = 'coin-dropping'; drop.position.set(0.01, JH + 0.25, 0); drop.visible = false; jarG.add(drop);
+  /* the jar's contact on the sand: a soft violet shade under it and a warm caustic thrown along the key's cast */
+  const radTex = (stops) => CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach((s) => gr.addColorStop(s[0], s[1])); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ name: 'contact-shade', map: radTex([[0, 'rgba(60,24,90,0.85)'], [0.42, 'rgba(70,30,100,0.6)'], [1, 'rgba(70,30,100,0)']]), transparent: true, depthWrite: false }));
+  shade.material.userData.txSurface = false; shade.rotation.x = -Math.PI / 2; shade.position.set(JX, JY + 0.016, JZ); R.scene.add(shade);
+  const sd = TXT.sunDir(); const away = new THREE.Vector2(-sd.x, -sd.z).normalize();
+  const caus = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.2), new THREE.MeshBasicMaterial({ name: 'caustic-light', map: radTex([[0, 'rgba(255,214,140,0.38)'], [0.35, 'rgba(255,170,110,0.16)'], [1, 'rgba(255,140,120,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  caus.material.userData.txSurface = false; caus.rotation.x = -Math.PI / 2; caus.rotation.z = -Math.atan2(away.y, away.x); caus.position.set(JX + away.x * 0.36, JY + 0.018, JZ + away.y * 0.36); R.scene.add(caus);
+  /* the coins' own shadow pool across the sand */
+  const longShade = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.3), new THREE.MeshBasicMaterial({ name: 'cast-shade', map: radTex([[0, 'rgba(70,26,110,0.55)'], [1, 'rgba(70,26,110,0)']]), transparent: true, depthWrite: false }));
+  longShade.material.userData.txSurface = false; longShade.rotation.x = -Math.PI / 2; longShade.rotation.z = -Math.atan2(away.y, away.x); longShade.position.set(JX + away.x * 0.45, JY + 0.017, JZ + away.y * 0.45); R.scene.add(longShade);
+
+  /* ---- THE LAND SIDE: dune grass along the back of the beach and a far line of trees, all in the haze ---- */
+  const grass = TXT.scatter(R, { kind: 'grass', count: 1600, area: [-34, -170, -4.5, 6], seed: 99, scale: [0.7, 1.4], colors: [0xd8a36a, 0xc98a5a, 0xb8865e, 0xe2b47e] });
+  grass.position.y = 0.14;
+  const trees = [];
+  [[-44, -70, 'live_oak', 9], [-52, -110, 'mesquite', 6], [-38, -150, 'live_oak', 10], [-60, -190, 'cedar_elm', 11], [-35, -230, 'live_oak', 9], [-70, -40, 'mesquite', 7], [-30, -280, 'cedar_elm', 12]]
+    .forEach((t, i) => { const m = K.make(t[2], { seed: 40 + i, height: t[3] }); m.position.set(t[0], 0.14, t[1]); R.scene.add(m); trees.push(m); });
+
+  /* ---- THE LIGHT: the deck's low coral dusk key from behind the lens on the left, on the same bearing as the sky's glow ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 26, 4096), Object.assign(CH.rigOpts([0.5, 0, -4], { distance: 60, shadowFar: 140, normalBias: 0.01 }), { light: { az: -62, el: 14 } }));
+  CH.unacne(R, 0.01);
+
+  /* ---- THE CHECKS (throw) ---- */
+  staffed.updateMatrixWorld(true); guard.updateMatrixWorld(true);
+  const gb = new THREE.Box3().setFromObject(guard), gc = gb.getCenter(new THREE.Vector3());
+  const gTop = CH.project(THREE, R, [gc.x, gb.max.y, gc.z])[1], gBot = CH.project(THREE, R, [gc.x, gb.min.y, gc.z])[1];
+  if (gBot - gTop >= CH.H / 5) throw new Error('the guard stands ' + Math.round(gBot - gTop) + ' px tall, over a fifth of the frame');
+  const jTop = CH.project(THREE, R, [JX, JY + JH, JZ])[1], jBot = CH.project(THREE, R, [JX, JY, JZ])[1];
+  if (jBot - jTop < 190) throw new Error('the jar is only ' + Math.round(jBot - jTop) + ' px tall, too small to read');
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  if (dk.bottom > VP_Y - 40) throw new Error('the dek runs down to the horizon: dek bottom ' + Math.round(dk.bottom));
+  stands.forEach((s) => { const b = CH.rectOf(THREE, R, s, 0); if (b[0] + b[2] > Math.min(hk.left, dk.left) - 12 && b[1] < dk.bottom + 10) throw new Error(s.name + ' runs into the type column: ' + b.map(Math.round)); });
+  window.__dbg09 = { gpx: Math.round(gBot - gTop), jar: [Math.round(jTop), Math.round(jBot)], jarAt: [JX, JZ], dek: Math.round(dk.bottom), stand0: CH.rectOf(THREE, R, staffed, 0).map(Math.round) };
+
+  /* ---- THE ACTS ---- */
+  TXT.act(R, lantern, 'swing', { name: 'lantern-sway', axis: 'x', amp: 0.16, period: 3.4 });
+  TXT.act(R, lantern.userData.light, 'fn', { name: 'lantern-flicker', fn: (t, obj) => { obj.intensity = 9 * (0.82 + 0.18 * (0.5 + 0.5 * Math.sin(t * 7.3) * Math.sin(t * 2.9 + 1))); } });
+  TXT.act(R, lglow, 'pulse', { name: 'lantern-glow', amp: 0.14, period: 2.2 });
+  TXT.act(R, drop, 'fn', { name: 'coin-drop', fn: (t, obj, rest) => {
+    const P = 3.0, u = t % P;
+    if (t < 0.6 || u > 0.75) { obj.visible = false; return; }
+    obj.visible = true; const y = rest.position.y - 0.5 * 9.8 * u * u * 0.55; obj.position.set(rest.position.x, Math.max(topOf(0), y), rest.position.z);
+    obj.rotation.set(t * 11, 0.3, t * 5); if (y < topOf(0)) obj.visible = false; } });
+  TXT.act(R, foam, 'fn', { name: 'shore-wash', fn: (t, obj, rest) => { const u = Math.sin(t / 4.75 * Math.PI * 2); obj.position.x = rest.position.x + 0.22 * u; obj.scale.x = 1; obj.children[1].position.x = -0.12 * u; } });
+  TXT.act(R, water, 'fn', { name: 'lake-ripple', fn: (t, obj) => { obj.material.normalMap.offset.set(t * 0.035, t * 0.06); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: "watch", w: CH.W, h: CH.H, height: 170, a: 0.4 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

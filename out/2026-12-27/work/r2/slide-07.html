@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 7 of 9, THE RECHECK (c15 c16 c17). LOOK V2 watch.
+     THE CROSSING. A school crossing from a high oblique, 12.5 m up on a long lens, in a low key from the camera's
+     left: a crossing guard in an orange vest stands on the centre line with a blank red paddle raised toward the
+     stopped traffic, a school bus and a crossover wait at their lines, and two small children with big bright
+     backpacks walk on across white thermoplastic bars laid on brick red pavers, their violet shadows running up the
+     frame far longer than they are. Type low left, over the quiet golden lawn on the near side. No figure is drawn:
+     window.FIG is empty and the page checks it. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:156px; width:900px">They rechecked it for kids. It worked.</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:820px">Parkland stopped using the tool on children first. After it checked out for them, staff were trained again.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE PICTURE'S PLAN, in metres: the road runs along x, two lanes of 3.6 m either side of z = 0. The crossing walks
+ * along z, centred on x = 0. Near lane (z > 0) traffic heads +x, far lane (z < 0) heads -x. The camera stands at the
+ * near right, high, so the road reads as a diagonal and the near lawn is the quiet bottom left the type sits on. */
+const CAM = [4.6, 3.9, 11.6], FOV = 50;   /* round 2: a low high-oblique from the guard's front quarter, horizon and sky in frame */
+const LIGHT = { az: -30, el: 16 };      /* low, from the camera's left: lit backs and sides seen, shadows long up the frame */
+const ROAD_TOP = 0.066;                 /* the paver band and the bars sit over the kit road's paint (0.064) */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURES: this frame draws no count, length or share, so FIG must be empty ---- */
+  if (!FIG || Object.keys(FIG).length !== 0) throw new Error('frame 7 draws no figure, so window.FIG must be {}: ' + JSON.stringify(FIG));
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The recheck", counter: "07 / 09", src: "c15 c16 c17", fit: { min: 72, max: 84, maxLines: 2 } });
+
+  /* ---- THE WORLD: the deck's dusk, brightened and warmed a step for the frame of relief ---- */
+  const W2 = Object.assign({}, W, { exposure: (W.exposure || 1.08) * 1.12, horizon: 0xb48ae6, haze: 0xf6b8c8, fogDensity: 0.0012 });
+  W2.rig = Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xffd2a6, i: 5.0 }),
+    fill: Object.assign({}, W.rig.fill, { i: 1.05 }), ambient: Object.assign({}, W.rig.ambient, { i: 0.6 }) });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.5, far: 900, fog: 0.0012 });
+  const AIM = [0.4, 0.7, 0.0];
+  /* the crossing sits in the lower half; the horizon lands under the type so the type stands in clear sky */
+  const look = CH.aim(THREE, R, TXT, CAM, AIM, 560, 1018, FOV); TXT.frame(R, { fov: FOV, from: CAM, look });
+  const horizonY = () => { const d = [look[0] - CAM[0], 0, look[2] - CAM[2]], n = Math.hypot(d[0], d[2]); return CH.project(THREE, R, [CAM[0] + d[0] / n * 4000, CAM[1], CAM[2] + d[2] / n * 4000])[1]; };
+  TXT.sky(R, W2);
+
+  /* a golden winter lawn, never a green near the accent */
+  TXT.ground(R, { surface: 'lawn', size: 420, color: 0x9eae5c, wear: false, seed: 7 });
+
+  /* ---- THE ROAD: the kit's two lane street with curb, gutter, parkway and sidewalks, its asphalt pushed to a sun warmed plum ---- */
+  const road = K.make('road', { length: 90, lanes: 2, sidewalk: false, parkway: 0, seed: 3 });
+  road.traverse((m) => { if (!m.isMesh || !m.material) return;
+    const n = (m.material.name || '') + '|' + (m.material.userData && m.material.userData.key || '');
+    if (/asph/i.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0x9a86c8); m.material.name = 'asphalt-road'; }
+    if (/parkdirt/i.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xa9a64c); m.material.name = 'parkway-turf'; }
+  });
+  TXT.add(R, road);
+
+  /* ---- THE CROSSING: a band of brick red pavers across both lanes, the white bars laid on it ---- */
+  const paverPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 71 : 70), bw = w / 8, bh = h / 16;
+    g.fillStyle = bump ? '#3a3a3a' : '#7a3a2c'; g.fillRect(0, 0, w, h);          /* mortar */
+    for (let j = 0; j < 16; j++) for (let i = -1; i < 9; i++) {
+      const x = i * bw + (j % 2 ? bw / 2 : 0), y = j * bh, v = r();
+      if (bump) { g.fillStyle = 'rgb(' + (190 + v * 40 | 0) + ',' + (190 + v * 40 | 0) + ',' + (190 + v * 40 | 0) + ')'; }
+      else { const c = [[196, 74, 52], [178, 62, 46], [210, 92, 62], [168, 70, 58], [190, 84, 50]][Math.floor(v * 5)]; g.fillStyle = 'rgb(' + c.join(',') + ')'; }
+      g.fillRect(x + 2, y + 2, bw - 4, bh - 4);
+      if (!bump) { g.fillStyle = 'rgba(255,220,190,' + (0.04 + 0.06 * r()) + ')'; g.fillRect(x + 3, y + 3, bw - 6, 3); }   /* a worn top edge */
+    }
+    for (let n = 0; n < 5000; n++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.10)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+  };
+  const PW = 4.4, PL = 2 * 3.6 + 0.2;
+  const pMap = CH.canvasTex(THREE, 512, 1024, paverPaint(false), [PW / 1.6, PL / 1.6]);
+  const pBump = CH.canvasTex(THREE, 512, 1024, paverPaint(true), [PW / 1.6, PL / 1.6]); pBump.colorSpace = THREE.NoColorSpace;
+  const paverMat = new THREE.MeshStandardMaterial({ name: 'brick-paver', color: 0xffffff, map: pMap, bumpMap: pBump, bumpScale: 3.0, roughness: 0.88 });
+  const pavers = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.012, PL), paverMat);
+  pavers.position.set(0, ROAD_TOP - 0.006 + 0.001, 0); pavers.receiveShadow = true; pavers.userData.txBevel = false; R.scene.add(pavers);
+  /* a soldier course of darker brick framing the band on each side */
+  const edgeMat = new THREE.MeshStandardMaterial({ name: 'brick-soldier', color: 0xb24a34, roughness: 0.9 });
+  [-1, 1].forEach((s) => { const e = TXT.roundedBox(0.22, 0.016, PL, 0.004, edgeMat); e.position.set(s * (PW / 2 + 0.11), ROAD_TOP - 0.003, 0); e.receiveShadow = true; R.scene.add(e); });
+
+  /* tyre grime: the four wheel paths darken the pavers along the road, so the band reads as street, never a mat */
+  const grime = CH.canvasTex(THREE, 256, 512, (g, w, h) => { const r = CH.rng(77); g.clearRect(0, 0, w, h);
+    [-2.7, -0.95, 0.95, 2.7].forEach((zc) => { const y = (zc + PL / 2) / PL * h; for (let k = 0; k < 60; k++) { const yy = y + (r() - 0.5) * h * 0.07, a = 0.05 + 0.06 * r();
+      const gr = g.createLinearGradient(0, yy - 6, 0, yy + 6); gr.addColorStop(0, 'rgba(40,22,40,0)'); gr.addColorStop(0.5, 'rgba(40,22,40,' + a + ')'); gr.addColorStop(1, 'rgba(40,22,40,0)'); g.fillStyle = gr; g.fillRect(0, yy - 6, w, 12); } });
+    for (let n = 0; n < 900; n++) { g.fillStyle = 'rgba(40,22,40,' + (0.05 + 0.1 * r()) + ')'; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2, r() * 3, 0, 7); g.fill(); } });
+  const gm = new THREE.MeshStandardMaterial({ name: 'tyre-grime', map: grime, transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }); gm.userData.txSurface = false;
+  const gp = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.44, PL), gm); gp.rotation.x = -Math.PI / 2; gp.rotation.z = 0; gp.position.set(0, ROAD_TOP + 0.0005, 0); gp.receiveShadow = true; gp.userData.txBevel = false; R.scene.add(gp);
+  const NB = 6;
+  const cw = K.make('crosswalk', { n: NB, w: 0.6, gap: 0.6, l: 3.2, t: 0.009, wear: 'fresh', seed: 11 });
+  cw.rotation.y = Math.PI / 2; cw.position.set(0, ROAD_TOP + 0.001, 0); TXT.add(R, cw);
+  if (cw.userData.bars.length !== NB) throw new Error('crosswalk drew ' + cw.userData.bars.length + ' bars, planned ' + NB);
+
+  /* ---- THE GUARD: on the centre line, facing the far lane's stopped bus (+x), the paddle up in the left hand and the
+   * right arm held back toward the children. 12.5 m up, the guard stands well under a fifth of the frame ---- */
+  /* the paddle high in the right hand toward the bus, the left arm held out and back over the children's path */
+  const GRIP_R = [-0.30, 1.72, 0.52], GRIP_L = [0.66, 1.12, -0.34];
+  const guard = K.make('person', { seed: 21, role: 'worker', pose: 'stand', height: 1.84, build: 'female', hat: 'cap', hatColor: 0xf6f2ea,
+    shirt: 0xf6f2ea, trousers: 0x2a3a8c, vest: true, hands: [GRIP_L, GRIP_R], headPitch: 0.08 });
+  guard.traverse((m) => { if (m.isMesh && m.material && /hivis/i.test((m.material.name || '') + (m.material.userData && m.material.userData.key || ''))) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xff6a12); m.material.name = 'hivis-orange-fabric'; } });
+  /* the paddle, a blank octagon in red on an aluminium handle, built in the guard's own frame on the left grip */
+  const paddle = new THREE.Group(); paddle.name = 'stop-paddle';
+  const alu = new THREE.MeshStandardMaterial({ name: 'brushed-aluminium-handle', color: 0xd8dde6, metalness: 1, roughness: 0.3 });
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.95, 16), alu); handle.position.y = 0.2; paddle.add(handle);
+  const oct = []; for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2; oct.push([Math.cos(a) * 0.24, Math.sin(a) * 0.24]); }
+  const red = new THREE.MeshPhysicalMaterial({ name: 'stop-paddle-paint', color: 0xe0202e, roughness: 0.36, clearcoat: 0.5, emissive: 0x6a0610, emissiveIntensity: 0.25 });
+  const face = TXT.extrude(oct, 0.022, red, { bevel: true }); face.position.set(0, 0.84, -0.011); paddle.add(face);
+  const rimG = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.012, 8, 8), new THREE.MeshStandardMaterial({ name: 'white-rim-paint', color: 0xf6f2ea, roughness: 0.4 }));
+  rimG.rotation.z = Math.PI / 8; rimG.position.set(0, 0.84, 0.0); paddle.add(rimG);
+  paddle.position.set(GRIP_R[0], GRIP_R[1] - 0.12, GRIP_R[2]); paddle.rotation.y = -0.6;
+  guard.add(paddle);
+  guard.position.set(1.55, ROAD_TOP, -0.75); guard.rotation.y = Math.PI / 2 - 0.12;
+  TXT.add(R, guard); TXT.contact(R, guard, { dirt: false });
+
+  /* ---- THE CHILDREN: the deck's child model at a child's height beside the guard, each in a cap with a big bright
+   * backpack, walking away from the lens toward the far curb ---- */
+  const kidSpec = [
+    { tall: 1.02, seed: 31, shirt: 0xffc145, trousers: 0x2b3f9c, cap: 0xff5a8a, pack: 0x7b55f0, x: -0.35, z: 0.85 },
+    { tall: 1.16, seed: 44, shirt: 0x3fb0ff, trousers: 0x3a2f7a, cap: 0xffc145, pack: 0xff5a3c, x: 0.45, z: 0.15 }
+  ];
+  const kids = kidSpec.map((k, i) => {
+    const c = K.make('child', { tall: k.tall, seed: k.seed, pose: 'walk', role: 'resident', hat: 'cap', hatColor: k.cap, shirt: k.shirt, trousers: k.trousers, vest: false });
+    const s = k.tall / 1.1, pm = new THREE.MeshPhysicalMaterial({ name: 'nylon-backpack', color: k.pack, roughness: 0.62, sheen: 0.6, sheenColor: 0xffffff });
+    const pk = new THREE.Group(); pk.name = 'backpack-' + i;
+    const body = TXT.roundedBox(0.30 * s, 0.36 * s, 0.17 * s, 0.06 * s, pm); pk.add(body);
+    const pocket = TXT.roundedBox(0.22 * s, 0.15 * s, 0.07 * s, 0.03 * s, pm); pocket.position.set(0, -0.08 * s, -0.1 * s); pk.add(pocket);
+    const trim = new THREE.MeshStandardMaterial({ name: 'black-webbing', color: 0x2a2440, roughness: 0.8 });
+    const zip = TXT.roundedBox(0.24 * s, 0.012 * s, 0.012 * s, 0.004 * s, trim); zip.position.set(0, 0.0, -0.137 * s); pk.add(zip);
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.04 * s, 0.009 * s, 8, 16, Math.PI), trim); loop.position.set(0, 0.18 * s, 0.02 * s); pk.add(loop);
+    [-1, 1].forEach((sd) => { const st = TXT.tube([[sd * 0.09 * s, 0.17 * s, 0.07 * s], [sd * 0.1 * s, 0.2 * s, 0.16 * s], [sd * 0.11 * s, 0.05 * s, 0.2 * s], [sd * 0.12 * s, -0.12 * s, 0.13 * s]], 0.012 * s, trim); pk.add(st); });
+    pk.position.set(0, 0.63 * k.tall, -(0.075 * k.tall + 0.085 * s)); pk.rotation.x = 0.06;
+    c.add(pk);
+    c.position.set(k.x, ROAD_TOP, k.z); c.rotation.y = Math.PI + 0.08 * (i ? -1 : 1);
+    TXT.add(R, c); TXT.contact(R, c, { dirt: false });
+    c.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(c), h = bb.max.y - ROAD_TOP;
+    if (Math.abs(h / k.tall - 1) > 0.08) throw new Error('child ' + i + ' stands ' + h.toFixed(2) + ' m, planned ' + k.tall);
+    return c;
+  });
+  guard.updateMatrixWorld(true);
+  { const gh = new THREE.Box3().setFromObject(guard).max.y - ROAD_TOP; kids.forEach((c, i) => { const h = new THREE.Box3().setFromObject(c).max.y - ROAD_TOP; if (h / gh > 0.72) throw new Error('child ' + i + ' is ' + (h / gh).toFixed(2) + ' of the guard, too tall to read as a child'); }); }
+
+  /* ---- THE STOPPED TRAFFIC: a school bus in the far lane at its line on the right, a crossover in the near lane on the left ---- */
+  const bus = K.make('school_bus', { seed: 2, stopArm: true, district: null, whiteRoof: true });
+  bus.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry' && m.material && m.material.map && m.material.map.isCanvasTexture) m.visible = false; });   /* no legible lettering */
+  bus.rotation.y = -Math.PI / 2; bus.position.set(2.85 + 5.6, 0.06, -1.8); TXT.add(R, bus); TXT.contact(R, bus, { dirt: false });
+  const car = K.make('crossover', { seed: 4, color: 0x2f6fe0, metallic: 0.6 });
+  car.rotation.y = Math.PI / 2; car.position.set(-2.85 - 2.34, 0.06, 1.8); TXT.add(R, car); TXT.contact(R, car, { dirt: false });
+
+  /* the bus's red warning lamps, high on its front corners, and the crossover's hazard lamps: the frame's two lights that act */
+  const lampMat = (c, n) => new THREE.MeshStandardMaterial({ name: n, color: c, emissive: c, emissiveIntensity: 2.4, roughness: 0.3 });
+  const busLamps = [];
+  /* the warning lamps sit on the front of the roof cap, found from the bus's own built geometry (the highest meshes' front edge) */
+  bus.updateMatrixWorld(true);
+  let roofFront = -1e9, roofTop = 0;
+  { let mx = 1e9, top = 0; bus.traverse((m) => { if (!m.isMesh || !m.visible) return; const b = new THREE.Box3().setFromObject(m); if (b.min.y > 2.35 && b.max.x - b.min.x > 1.0) { mx = Math.min(mx, b.min.x); top = Math.max(top, b.max.y); } }); roofFront = mx; roofTop = top; }
+  if (!(roofFront > 2.85 && roofFront < 6)) throw new Error('bus roof front not found: ' + roofFront);
+  [[-1, 0], [1, 1]].forEach(([sd, ph]) => { const hood = TXT.roundedBox(0.08, 0.2, 0.26, 0.03, new THREE.MeshStandardMaterial({ name: 'black-lamp-housing', color: 0x221c33, roughness: 0.5 }));
+    hood.position.set(roofFront - 0.02, roofTop - 0.2, -1.8 + sd * 0.95); R.scene.add(hood);
+    const L = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), lampMat(0xff2a2a, 'bus-warning-lamp-' + ph));
+    L.scale.x = 0.5; L.position.set(roofFront - 0.06, roofTop - 0.2, -1.8 + sd * 0.95); R.scene.add(L); busLamps.push(L); });
+  /* the bus's stop arm is swung out (its lettering hidden): its two red lamps flash in turn */
+  const armLamps = []; let octM = null; bus.traverse((m) => { if (m.isMesh && m.material && /stopred/i.test(m.material.name || '')) octM = m; });
+  if (!octM) throw new Error('the bus stop arm was not found');
+  [0.17, -0.17].forEach((dy, i) => { const L = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), lampMat(0xff3030, 'stop-arm-lamp-' + i)); L.position.set(0, dy, 0.006); octM.parent.add(L); armLamps.push(L); });
+  const hazards = [];
+  [-1, 1].forEach((sd) => { [[-2.85 + 0.02, 0.86], [-2.85 - 4.66, 0.92]].forEach(([x, y]) => { const L = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), lampMat(0xffa21a, 'hazard-lamp')); L.position.set(x, y, 1.8 + sd * 0.86); R.scene.add(L); hazards.push(L); }); });
+
+  /* ---- THE PLACE: a live oak on the far lawn, a school wing beyond,  ---- */
+  const oak = K.make('live_oak', { seed: 9, height: 5.4, spread: 11 }); oak.position.set(-11, 0, -27); TXT.add(R, oak);
+  /* a row of live oaks along the school's frontage, low enough to stay under the type */
+  const oaks = [[2, -30, 5.0, 10, 91], [12, -24, 5.3, 11, 92], [24, -33, 5.0, 10, 93], [-24, -38, 5.0, 10, 94]].map(([x, z, h, sp, sd]) => { const t = K.make('live_oak', { seed: sd, height: h, spread: sp }); t.position.set(x, 0, z); TXT.add(R, t); return t; });
+  const school = K.make('school', { seed: 5, length: 60 }); if (school.userData.flagpole) school.remove(school.userData.flagpole);   /* no flag pole through the sky the type sits in */
+  school.position.set(-18, 0, -62); TXT.add(R, school);
+  /* two live oaks behind the lens, toward the sun, out of frame: their long crowns' shade falls across the near lawn
+   * the type sits on, dappled violet, and their trunks' shadows reach toward the curb */
+  [[-12.5, 20.8, 5.6, 9, 13], [-6.5, 21.6, 5.2, 8.5, 17], [-0.5, 20.4, 5.8, 9.5, 19]].forEach(([x, z, h, sp, sd]) => { const t = K.make('live_oak', { seed: sd, height: h, spread: sp }); t.position.set(x, 0, z); TXT.add(R, t); });
+  /* the walk the children are headed for: a far sidewalk along the curb and a concrete path straight from the crossing to the school */
+  const walkMat = new THREE.MeshStandardMaterial({ name: 'conc-walk', color: 0xeadad0, roughness: 0.86 });
+  const side = TXT.roundedBox(120, 0.1, 1.7, 0.03, walkMat); side.position.set(0, 0.0, -5.25); side.receiveShadow = true; R.scene.add(side);
+  const path = TXT.roundedBox(2.2, 0.1, 50, 0.03, walkMat); path.position.set(0, 0.0, -31.1); path.receiveShadow = true; R.scene.add(path);
+  /* mown stripes on the school lawn, running toward the school */
+  const mow = CH.canvasTex(THREE, 512, 64, (g, w, h) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? 'rgba(255,250,210,0.10)' : 'rgba(40,30,80,0.10)'; g.fillRect(i * w / 16, 0, w / 16, h); } });
+  const mowMat = new THREE.MeshStandardMaterial({ name: 'mown-turf', map: mow, transparent: true, depthWrite: false, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2 }); mowMat.userData.txSurface = false;
+  const mowP = new THREE.Mesh(new THREE.PlaneGeometry(96, 52), mowMat); mowP.rotation.x = -Math.PI / 2; mowP.position.set(0, 0.012, -32.2); mowP.receiveShadow = true; mowP.userData.txBevel = false; R.scene.add(mowP);
+  /* winter grass on both lawns, golden and straw, a tuft field that breaks every curb line */
+  TXT.scatter(R, { kind: 'grass', count: 4200, area: [-18, 4.5, 18, 16], seed: 707, scale: [0.12, 0.24], colors: [0xb4b85a, 0x94a452, 0xd0c470, 0x7e9c66, 0xa8a84e] });
+  TXT.scatter(R, { kind: 'grass', count: 1800, area: [-18, -9, 18, -4.6], seed: 708, scale: [0.1, 0.2], colors: [0xb4b85a, 0x94a452, 0xd0c470, 0x7e9c66, 0xa8a84e] });
+
+  /* ---- THE LIGHT ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 36, 4096), Object.assign(CH.rigOpts([1, 0, -1], { distance: 60, shadowFar: 140, normalBias: 0.02 }), { light: LIGHT }));
+  CH.unacne(R, 0.02);
+
+  /* ---- THE CHECKS: the figures read in the crossing, small, and clear of the type ---- */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tbox = [Math.min(hk.left, dk.left) - 12, hk.top - 12, Math.max(hk.right, dk.right) + 12, dk.bottom + 12];
+  if (dk.bottom > 1205) throw new Error('the dek runs into the footer: bottom ' + Math.round(dk.bottom));
+  [guard, ...kids].forEach((o, i) => { const r = CH.rectOf(THREE, R, o, 0);
+    if (i === 0) { const top = new THREE.Box3().setFromObject(o).max.y - 0.0, a = CH.project(THREE, R, [o.position.x, ROAD_TOP, o.position.z]), b = CH.project(THREE, R, [o.position.x, 1.84 + ROAD_TOP, o.position.z]), hpx = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (hpx > CH.H / 5) throw new Error('the guard stands ' + Math.round(hpx) + ' px, over a fifth of the frame'); }
+    if (r[0] < tbox[2] && r[0] + r[2] > tbox[0] && r[1] < tbox[3] && r[1] + r[3] > tbox[1]) throw new Error('figure ' + i + ' sits in the type box'); });
+  /* the type stands in clear sky: the horizon and every tall thing stay under the dek */
+  { const hy = horizonY(); if (hy < dk.bottom + 30) throw new Error('the horizon at y ' + Math.round(hy) + ' runs into the type at ' + Math.round(dk.bottom));
+    [['oak', oak], ['school', school], ['bus', bus], ...oaks.map((t, i) => ['oak ' + i, t])].forEach(([n, o]) => { const r = CH.rectOf(THREE, R, o, 0); if (r[1] < dk.bottom + 16 && r[0] < tbox[2] && r[0] + r[2] > tbox[0]) throw new Error(n + ' rises into the type: top ' + Math.round(r[1]) + ' dek ' + Math.round(dk.bottom) + ' horizon ' + Math.round(horizonY())); }); }
+  window.__dbg07 = { guard: CH.rectOf(THREE, R, guard, 0).map(Math.round), kids: kids.map((k) => CH.rectOf(THREE, R, k, 0).map(Math.round)), tbox: tbox.map(Math.round) };
+
+  /* ---- THE FILM: the bus lamps alternate, the hazards blink, the children walk on ---- */
+  busLamps.forEach((L, i) => TXT.act(R, L, 'fn', { name: 'bus-warning-' + i, fn: (t, obj) => { const on = Math.floor(t / 0.55 + i) % 2 === 0; obj.material.emissiveIntensity = on ? 2.4 : 0.15; } }));
+  armLamps.forEach((L, i) => TXT.act(R, L, 'fn', { name: 'stop-arm-lamp-' + i, fn: (t, obj) => { const on = Math.floor(t / 0.5 + i) % 2 === 0; obj.material.emissiveIntensity = on ? 3.0 : 0.12; } }));
+  hazards.forEach((L, i) => TXT.act(R, L, 'blink', { name: 'hazard-' + i, period: 1.1, duty: 0.5, low: 0.1 }));
+  kids.forEach((c, i) => TXT.act(R, c, 'drive', { name: 'child-walks-' + i, dir: [0, 0, -1], speed: 0.24 }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count", ".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.55, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.40, fade: 180 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

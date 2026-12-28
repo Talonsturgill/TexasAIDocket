@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 2 of 9, THE SCALE (c5). LOOK V2 watch. REBUILD round 3.
+     THE QUILT ON THE LINE. A bright scrap quilt top of exactly window.FIG.patches puffed cotton patches hangs pegged on a
+     backyard clothesline in low evening sun: a scalloped sag between wooden pegs, deep soft folds, the raking key lighting one
+     side of every fold and glowing through the other. The count's last patch, at the corner where the unfinished row stops, is
+     half sewn on, its loose corner curling off the cloth and its needle hanging from a short slack thread. A yard, a cedar fence
+     and a house behind, in soft focus. Type bottom left over the lawn. No legible text, no logo, no green near the accent. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:930px; width:660px; text-align:left">About 34.9 million AI predictions</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:860px">That is the figure Parkland's board heard on October 28th. Each patch in the quilt stands for 100,000 of them.</p>
+<script>window.FIG = {"patches": 349};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE QUILT, stated. Square patches P metres on a side, COLS across, rows filled from the top (the pegged edge) down. The count
+ * decides how many full rows there are and how many patches the last row has; the last row fills from the near (right) end, and
+ * the count's last patch, at the corner where that row stops, is the one being sewn on now. */
+const P = 0.09, ROWS = 18, NPC = 18;      /* NPC grid steps per patch side */
+const NPEG = 6;
+const FOV = 36;
+const PPM = 1150;
+const SUN = { az: -80, el: 13 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURE ---- */
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'patches') throw new Error('FIG must carry exactly patches: ' + keys);
+  const NP = FIG.patches;
+  if (!Number.isInteger(NP) || NP <= 0) throw new Error('patches must be a positive whole number: ' + NP);
+  /* ROWS rows hang from the line; the count fills FULLC whole columns and REM patches down one more column on the far (left) edge */
+  const FULLC = Math.floor(NP / ROWS), REM = NP - FULLC * ROWS;
+  if (REM === 0) throw new Error('the count fills its columns exactly, so there is no unfinished column to draw');
+  const COLS = FULLC + 1;
+  const filled = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS && (c >= 1 || r < REM);
+  const LC = 0, LR = REM - 1;                                /* the last patch, the one being sewn on */
+  const sewn = (c, r) => filled(c, r) && !(c === LC && r === LR);
+  let cnt = 0, cntSewn = 0; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { if (filled(c, r)) cnt++; if (sewn(c, r)) cntSewn++; }
+  if (cnt !== NP) throw new Error('the quilt has ' + cnt + ' patches, FIG says ' + NP);
+  if (cntSewn + 1 !== NP) throw new Error('sewn patches ' + cntSewn + ' plus the one on the needle must make ' + NP);
+  const WQ = COLS * P, HQ = ROWS * P;
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The scale", counter: "02 / 09", src: "c5", fit: { min: 64, max: 80, maxLines: 2 } });
+
+  /* ---- THE YARD: the deck's dusk, a straw December lawn, a cedar fence, a house and its trees behind ---- */
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 400, fog: 0.012 });
+  const WS = Object.assign({}, W, { haze: 0xf2a8b8 });
+  TXT.sky(R, WS);
+  const lawn = TXT.ground(R, { surface: 'lawn', size: 160, color: 0x8f8240 });
+  const rnd = CH.rng(20261227);
+
+  /* ---- THE LINE: two galvanized T posts, a cotton rope sagging between them, a second bare line behind ---- */
+  const PX = 2.5, LINE_H = 2.12, LINE_SAG = 0.075, BACKZ = -0.42;
+  const yl = (x) => LINE_H - LINE_SAG * (1 - (x / PX) ** 2);
+  const galv = K.finish.galvanized();
+  const rope = new THREE.MeshPhysicalMaterial({ color: 0xf6eee2, roughness: 0.75, sheen: 0.6, sheenColor: new THREE.Color(0xffffff) });
+  rope.name = 'line-cotton-rope'; rope.userData.txSurface = 'fabric';
+  [-PX, PX].forEach((x) => {
+    const post = new THREE.Group(); post.name = 'line-post';
+    post.add(K.cyl(0.03, 0.03, LINE_H + 0.08, galv, 0, 0, 0, 24));
+    const bar = K.bar([0, LINE_H + 0.02, BACKZ - 0.1], [0, LINE_H + 0.02, 0.12], 0.022, galv, 18); post.add(bar);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.034, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), galv); cap.position.y = LINE_H + 0.08; post.add(cap);
+    const collar = K.cyl(0.075, 0.085, 0.05, K.finish.concrete(), 0, -0.01, 0, 24); post.add(collar);
+    post.position.x = x; post.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); R.scene.add(post);
+  });
+  const linePts = (z, n) => { const out = []; for (let i = 0; i <= n; i++) { const x = -PX + 2 * PX * i / n; out.push([x, yl(x), z]); } return out; };
+  const line = TXT.tube(linePts(0.0, 60), 0.005, rope, { segments: 300, radial: 10 }); line.castShadow = true; line.name = 'line'; R.scene.add(line);
+  const line2 = TXT.tube(linePts(BACKZ, 60), 0.0036, rope, { segments: 300, radial: 10 }); line2.castShadow = true; R.scene.add(line2);
+
+  /* ---- THE PEGS: two maple prongs and a steel spring, the jaws biting the quilt's top edge onto the line ---- */
+  const pegWood = new THREE.MeshPhysicalMaterial({ color: 0xe8b77c, roughness: 0.58, clearcoat: 0.15 }); pegWood.name = 'peg-wood';
+  const spring = new THREE.MeshPhysicalMaterial({ color: 0xdfe5ec, metalness: 1, roughness: 0.3 }); spring.name = 'peg-spring-steel';
+  function makePeg() {
+    const g = new THREE.Group(); g.name = 'peg';
+    [-1, 1].forEach((k) => {
+      const pr = TXT.roundedBox(0.0105, 0.074, 0.0072, 0.0026, pegWood, { segments: 3 });
+      pr.position.set(0, 0.012, k * 0.0052); pr.rotation.x = -k * 0.05; g.add(pr);
+    });
+    const pts = []; for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 2 * 3.5; pts.push(new THREE.Vector3(-0.0045 + 0.009 * i / 120, 0.026 + 0.0034 * Math.sin(a), 0.0034 * Math.cos(a))); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.0007, 6, false), spring));
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    return g;
+  }
+  const SP = WQ / (NPEG - 1);
+  const pegs = [];
+  for (let k = 0; k < NPEG; k++) { const x = -WQ / 2 + k * SP; const pg = makePeg(); pg.position.set(x, yl(x) - 0.01, 0.004); pg.rotation.z = (rnd() - 0.5) * 0.12; R.scene.add(pg); pegs.push(pg); }
+  [-1.6, -1.25, 1.35].forEach((x) => { const pg = makePeg(); pg.position.set(x, yl(x) - 0.01, BACKZ); pg.rotation.z = (rnd() - 0.5) * 0.2; R.scene.add(pg); });
+
+  /* ---- THE CLOTH: pegged along its top edge, a scallop sagging between pegs, folds radiating down from each peg, two deep soft
+   *      folds through the lower half, puffed patches with sunken seams, and the evening air breathing in it ---- */
+  const sstep = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const amp = [], tilt = [];
+  for (let i = 0; i < ROWS * COLS; i++) { amp.push(0.8 + 0.45 * rnd()); tilt.push([(rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.5]); }
+  function rest(s, d) {     /* the hanging shape at rest, no wind: [x, y, z] */
+    const x = s - WQ / 2;
+    const f = (s / SP) - Math.floor(s / SP), scal = 4 * f * (1 - f);
+    const sag = 0.05 * scal * (0.25 + 0.75 * Math.exp(-d / 0.3));
+    const grow = 1 - Math.exp(-d / 0.1);
+    let z = 0.024 * grow * Math.cos(2 * Math.PI * s / SP);
+    z += 0.105 * sstep(0.05, 1.0, d) * (0.55 + 0.45 * Math.sin(s * 2.3 + 1.1)) * Math.sin(2 * Math.PI * s / 0.66 + 0.7 + 1.2 * d + 0.5 * Math.sin(s * 4.1));
+    z += 0.05 * sstep(0.4, 1.6, d) * Math.sin(2 * Math.PI * s / 1.1 - 0.4 + 0.9 * d);
+    z += 0.042 * sstep(0.3, 1.5, d) * Math.sin(2 * Math.PI * s / 0.31 + 2.0 - 0.8 * d);
+    z += 0.010 * TX.fbm2(s * 2.6 + 4, d * 2.6 - 3, { octaves: 3 });
+    const y = yl(x) - 0.012 - d * 0.99 - sag + 0.01 * TX.fbm2(s * 3 + 9, 1.3, { octaves: 2 }) * sstep(1.3, 1.7, d);
+    return [x * 0.975, y, z];
+  }
+  function puff(s, d) {
+    const c = Math.min(COLS - 1, Math.floor(s / P)), r = Math.min(ROWS - 1, Math.floor(d / P));
+    if (!sewn(c, r)) return 0;
+    const u = s / P - c, v = d / P - r, i = r * COLS + c;
+    const sn = Math.max(0, Math.sin(Math.PI * u) * Math.sin(Math.PI * v)), pf = Math.pow(sn, 0.6);
+    const q = Math.min(Math.abs(u - 0.16), Math.abs(u - 0.84), Math.abs(v - 0.16), Math.abs(v - 0.84));
+    const inSq = u > 0.12 && u < 0.88 && v > 0.12 && v < 0.88;
+    const dimple = inSq ? 0.0024 * Math.exp(-((q / 0.035) ** 2)) : 0;
+    const t = tilt[i];
+    return 0.0115 * amp[i] * pf * (1 + t[0] * (u - 0.5) + t[1] * (v - 0.5)) - dimple;
+  }
+  /* the wind: a slow breath that bellies the lower cloth toward the lens, and a ripple running along it. Zero at t = 0. */
+  const breath = (t) => (1 - Math.cos(2 * Math.PI * t / 4.75)) / 2;
+  const windZ = (s, d, t) => { const w = Math.sin(Math.PI * Math.min(1, d / HQ) * 0.92);
+    return 0.075 * w * w * breath(t) * (0.75 + 0.25 * Math.sin(Math.PI * s / WQ)) + 0.012 * w * Math.sin(2 * Math.PI * t / 2.4 - 5.5 * s) * Math.sin(Math.PI * t / 9.5) ; };
+  const windY = (s, d, t) => 0.03 * (d / HQ) ** 2 * breath(t);
+
+  const NI = COLS * NPC, NJ = ROWS * NPC, NVX = NI + 1, NVZ = NJ + 1;
+  const geo = new THREE.BufferGeometry();
+  const nv = NVX * NVZ, pos = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), glowA = new Float32Array(nv);
+  const R0 = new Float32Array(nv * 3), SD = new Float32Array(nv * 2);
+  for (let j = 0; j < NVZ; j++) for (let i = 0; i < NVX; i++) { const k = j * NVX + i, s = i / NI * WQ, d = j / NJ * HQ;
+    const b = rest(s, d), pz = puff(Math.min(s, WQ - 1e-6), Math.min(d, HQ - 1e-6));
+    R0[k * 3] = b[0]; R0[k * 3 + 1] = b[1]; R0[k * 3 + 2] = b[2] + pz; SD[k * 2] = s; SD[k * 2 + 1] = d;
+    uv[k * 2] = s / WQ; uv[k * 2 + 1] = 1 - d / HQ; }
+  const idx = [];
+  for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) { const c = Math.floor(i / NPC), r = Math.floor(j / NPC); if (!sewn(c, r)) continue;
+    const a = j * NVX + i, b = a + 1, cc = a + NVX, dd = cc + 1; idx.push(a, cc, b, b, cc, dd); }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  geo.setAttribute('aGlow', new THREE.BufferAttribute(glowA, 1)); geo.setIndex(idx);
+  const Ls = new THREE.Vector3(Math.sin(SUN.az * Math.PI / 180) * Math.cos(SUN.el * Math.PI / 180), Math.sin(SUN.el * Math.PI / 180), Math.cos(SUN.az * Math.PI / 180) * Math.cos(SUN.el * Math.PI / 180)).normalize();
+  function shapeCloth(t) {
+    for (let k = 0; k < nv; k++) { const s = SD[k * 2], d = SD[k * 2 + 1];
+      pos[k * 3] = R0[k * 3]; pos[k * 3 + 1] = R0[k * 3 + 1] + windY(s, d, t); pos[k * 3 + 2] = R0[k * 3 + 2] + windZ(s, d, t); }
+    geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+    const nr = geo.attributes.normal.array;
+    for (let k = 0; k < nv; k++) { const dt = nr[k * 3] * Ls.x + nr[k * 3 + 1] * Ls.y + nr[k * 3 + 2] * Ls.z; glowA[k] = Math.min(1, Math.max(0, -dt * 1.5 + 0.08)); }
+    geo.attributes.aGlow.needsUpdate = true;
+  }
+  shapeCloth(0);
+  /* where a point of the cloth is at time t, for the pegs, the patch and the needle */
+  const clothAt = (s, d, t) => { const b = rest(s, d); return [b[0], b[1] + windY(s, d, t), b[2] + windZ(s, d, t)]; };
+
+  /* light through the cloth: a face turned from the sun lets the low light glow through it in the cloth's own colour */
+  const GLOW = new THREE.Color(0xffa27a).multiplyScalar(0.28);
+  function glowHook(mat) {
+    mat.onBeforeCompile = (sh) => {
+      sh.uniforms.uGlow = { value: GLOW };
+      sh.vertexShader = 'attribute float aGlow;\nvarying float vGlow;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vGlow = aGlow;');
+      sh.fragmentShader = 'varying float vGlow;\nuniform vec3 uGlow;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * uGlow * vGlow;');
+    };
+    mat.customProgramCacheKey = () => 'quilt-glow-1';
+  }
+
+  /* ---- THE CLOTH'S FACE: one painted map, every patch its own scrap of a Texas print ---- */
+  const COL = ['#ff6f59', '#ffc145', '#d9263b', '#ff9ecb', '#ff8a2a', '#1593b8', '#1b3f9c', '#8d6bff', '#f6efe0', '#ffd23f', '#6fb8f0', '#e3a51c', '#3a68c8', '#2bb3c0', '#ffd9a8'];
+  const LIGHT = { '#ffd23f': 1, '#ffc145': 1, '#ff9ecb': 1, '#f6efe0': 1, '#6fb8f0': 1, '#ffd9a8': 1, '#e3a51c': 1 };
+  const KINDS = ['solid', 'gingham', 'dots', 'stripe', 'calico', 'stars', 'bandana', 'bloom', 'check'];
+  const pick = [];
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    let ci, tries = 0; do { ci = Math.floor(rnd() * COL.length); tries++; } while (tries < 40 && ((c > 0 && pick[r * COLS + c - 1] && pick[r * COLS + c - 1][0] === ci) || (r > 0 && pick[(r - 1) * COLS + c][0] === ci)));
+    pick.push([ci, Math.floor(rnd() * KINDS.length), Math.floor(rnd() * COL.length)]);
+  }
+  const star = (g, cx0, cy0, rr) => { g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? rr * 0.42 : rr; g.lineTo(cx0 + q * Math.cos(a), cy0 + q * Math.sin(a)); } g.closePath(); g.fill(); };
+  function paintPrint(g, pr, x0, y0, S, base, kind, mot) {
+    g.fillStyle = base; g.fillRect(x0, y0, S, S);
+    g.fillStyle = mot;
+    const rot = pr() < 0.5 ? 0 : Math.PI / 4;
+    if (kind === 'gingham' || kind === 'check') { const n = kind === 'gingham' ? 8 : 4, st = S / n; g.globalAlpha = 0.55; for (let k = 0; k < n; k += 2) { g.fillRect(x0 + k * st, y0, st, S); g.fillRect(x0, y0 + k * st, S, st); } g.globalAlpha = 1; }
+    else if (kind === 'dots') { const st = S / 6; for (let a = 0; a < 7; a++) for (let b = 0; b < 7; b++) { g.beginPath(); g.arc(x0 + a * st + (b % 2) * st / 2, y0 + b * st, st * 0.2, 0, 7); g.fill(); } }
+    else if (kind === 'stripe') { const st = S / 9; g.save(); g.translate(x0 + S / 2, y0 + S / 2); g.rotate(rot); for (let k = -9; k < 9; k += 2) g.fillRect(k * st, -S, st * 0.7, 2 * S); g.restore(); }
+    else if (kind === 'calico') { for (let k = 0; k < 26; k++) { const fx = x0 + pr() * S, fy = y0 + pr() * S, fr = S * 0.025; for (let p2 = 0; p2 < 5; p2++) { const a = p2 * 1.2566; g.beginPath(); g.arc(fx + Math.cos(a) * fr * 1.4, fy + Math.sin(a) * fr * 1.4, fr, 0, 7); g.fill(); } } }
+    else if (kind === 'stars') { const st = S / 3.2; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) star(g, x0 + (a + 0.3 + (b % 2) * 0.5) * st, y0 + (b + 0.4) * st, st * 0.26); }
+    else if (kind === 'bandana') { for (let k = 0; k < 10; k++) { const fx = x0 + pr() * S, fy = y0 + pr() * S; g.save(); g.translate(fx, fy); g.rotate(pr() * 6.28); g.beginPath(); g.ellipse(0, 0, S * 0.07, S * 0.035, 0, 0, 7); g.fill(); g.beginPath(); g.arc(S * 0.06, -S * 0.02, S * 0.02, 0, 7); g.fill(); g.restore(); }
+      g.fillStyle = 'rgba(255,248,236,0.85)'; for (let k = 0; k < 40; k++) { g.beginPath(); g.arc(x0 + pr() * S, y0 + pr() * S, S * 0.008, 0, 7); g.fill(); } }
+    else if (kind === 'bloom') { for (let k = 0; k < 5; k++) { const fx = x0 + pr() * S, fy = y0 + pr() * S, fr = S * (0.06 + 0.04 * pr()); for (let p2 = 0; p2 < 6; p2++) { const a = p2 * 1.047 + k; g.beginPath(); g.ellipse(fx + Math.cos(a) * fr, fy + Math.sin(a) * fr, fr * 0.75, fr * 0.45, a, 0, 7); g.fill(); } g.fillStyle = LIGHT[base] ? '#d9263b' : '#ffc145'; g.beginPath(); g.arc(fx, fy, fr * 0.45, 0, 7); g.fill(); g.fillStyle = mot; } }
+    for (let n = 0; n < 500; n++) { g.fillStyle = pr() < 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(40,10,40,0.07)'; g.fillRect(x0 + pr() * S, y0 + pr() * S, 2 + pr() * 3, 1); }
+  }
+  const dashLine = (g, ax, ay, bx, by, sl, gp) => { const L = Math.hypot(bx - ax, by - ay), n = Math.floor(L / (sl + gp)); for (let k = 0; k < n; k++) { const t0 = (k * (sl + gp) + gp / 2) / L, t1 = t0 + sl / L; g.beginPath(); g.moveTo(ax + (bx - ax) * t0, ay + (by - ay) * t0); g.lineTo(ax + (bx - ax) * t1, ay + (by - ay) * t1); g.stroke(); } };
+  const S = P * PPM;
+  const map = CH.canvasTex(THREE, Math.round(WQ * PPM), Math.round(HQ * PPM), (g, w, h) => {
+    const pr = CH.rng(7711);
+    g.fillStyle = '#5b2f83'; g.fillRect(0, 0, w, h);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      if (!sewn(c, r)) continue;
+      const [ci, ki, mi] = pick[r * COLS + c], base = COL[ci], kind = KINDS[ki];
+      let mot = COL[mi]; if (mot === base) mot = LIGHT[base] ? '#5b2f83' : '#f6efe0';
+      const x0 = c * S, y0 = r * S;
+      g.save(); g.beginPath(); g.rect(x0, y0, S, S); g.clip();
+      paintPrint(g, pr, x0, y0, S, base, kind, mot);
+      g.strokeStyle = 'rgba(40,12,50,0.35)'; g.lineWidth = 3; g.strokeRect(x0 + 1.5, y0 + 1.5, S - 3, S - 3);
+      const q0 = 0.16 * S, q1 = 0.84 * S;
+      g.strokeStyle = LIGHT[base] ? 'rgba(160,40,90,0.85)' : 'rgba(255,246,230,0.92)'; g.lineWidth = 2.6; g.lineCap = 'round';
+      const sl = S * 0.035, gp = S * 0.03;
+      dashLine(g, x0 + q0, y0 + q0, x0 + q1, y0 + q0, sl, gp); dashLine(g, x0 + q1, y0 + q0, x0 + q1, y0 + q1, sl, gp); dashLine(g, x0 + q1, y0 + q1, x0 + q0, y0 + q1, sl, gp); dashLine(g, x0 + q0, y0 + q1, x0 + q0, y0 + q0, sl, gp);
+      g.restore();
+    }
+  });
+  map.anisotropy = 8;
+  const clothM = new THREE.MeshPhysicalMaterial({ map, roughness: 0.9, sheen: 0.2, sheenColor: new THREE.Color(0xffd8c8), sheenRoughness: 0.7, side: THREE.DoubleSide });
+  clothM.name = 'quilt-cotton-cloth'; clothM.userData.txSurface = 'fabric'; clothM.userData.txRelief = 0.5;
+  glowHook(clothM);
+  const cloth = new THREE.Mesh(geo, clothM); cloth.castShadow = true; cloth.receiveShadow = true; cloth.userData.txBevel = false; cloth.name = 'quilt';
+  R.scene.add(cloth);
+
+  /* ---- THE LAST PATCH, being sewn on: stitched down its right seam and half its top seam, its loose corner curling off ---- */
+  const LS0 = LC * P, LD0 = LR * P, NS = 40;
+  const lastG = new THREE.PlaneGeometry(1, 1, NS, NS);
+  const lpPos = lastG.attributes.position, lpN = lpPos.count, lpUV = lastG.attributes.uv;
+  const lpGlow = new Float32Array(lpN); lastG.setAttribute('aGlow', new THREE.BufferAttribute(lpGlow, 1));
+  const NEEDLE_U = 0.5;
+  function shapeLast(t) {
+    const lift = 0.058 + 0.026 * breath(t + 0.6);
+    for (let k = 0; k < lpN; k++) { const u = lpUV.getX(k), v = 1 - lpUV.getY(k);
+      const s = LS0 + u * P, d = LD0 + v * P, b = clothAt(s, d, t);
+      const dist = v <= NEEDLE_U ? Math.min(v, 1 - u) : Math.min(v, Math.hypot(1 - u, v - NEEDLE_U));
+      const free = sstep(0, 0.75, dist), fr = Math.pow(free, 1.4);
+      const pf = 0.004 * Math.pow(Math.max(0, Math.sin(Math.PI * u) * Math.sin(Math.PI * v)), 0.7);
+      lpPos.setXYZ(k, b[0] - 0.016 * fr, b[1] - 0.012 * fr, b[2] + 0.003 + pf + lift * fr + 0.005 * fr * Math.sin(u * 8 + v * 5)); }
+    lpPos.needsUpdate = true; lastG.computeVertexNormals();
+    const nr = lastG.attributes.normal.array;
+    for (let k = 0; k < lpN; k++) { const dt = nr[k * 3] * Ls.x + nr[k * 3 + 1] * Ls.y + nr[k * 3 + 2] * Ls.z; lpGlow[k] = Math.min(1, Math.max(0, Math.abs(dt) < 0 ? 0 : -dt * 1.5 + 0.1)); }
+    lastG.attributes.aGlow.needsUpdate = true;
+  }
+  shapeLast(0);
+  const lastTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+    const pr = CH.rng(349), m = w * 0.05;
+    paintPrint(g, pr, 0, 0, w, '#ffc145', 'stars', '#ff6f59');
+    g.strokeStyle = 'rgba(255,236,214,0.85)'; g.lineWidth = 1.6;
+    for (let k = 0; k < 160; k++) { const y = pr() * h; g.beginPath(); g.moveTo(2, y); g.lineTo(2 + 4 + pr() * 10, y + (pr() - 0.5) * 3); g.stroke(); }
+    for (let k = 0; k < 160; k++) { const x = pr() * w; g.beginPath(); g.moveTo(x, h - 2); g.lineTo(x + (pr() - 0.5) * 3, h - 2 - 4 - pr() * 10); g.stroke(); }
+    for (let k = 0; k < 80; k++) { const y = h * NEEDLE_U + pr() * h * (1 - NEEDLE_U); g.beginPath(); g.moveTo(w - 2, y); g.lineTo(w - 2 - 4 - pr() * 10, y + (pr() - 0.5) * 3); g.stroke(); }
+    g.strokeStyle = 'rgba(120,20,60,0.95)'; g.lineWidth = 5; g.lineCap = 'round';
+    dashLine(g, m, m, w - m, m, 15, 11); dashLine(g, w - m, m, w - m, h * NEEDLE_U, 15, 11);
+    g.strokeStyle = 'rgba(80,20,30,0.3)'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, w - 3, h - 3);
+  });
+  const lastM = new THREE.MeshPhysicalMaterial({ map: lastTex, roughness: 0.88, sheen: 0.25, sheenColor: new THREE.Color(0xffd8c8), side: THREE.DoubleSide });
+  lastM.emissiveMap = lastTex; lastM.emissive = new THREE.Color(0xffffff); lastM.emissiveIntensity = 0.16;
+  lastM.name = 'patch-cotton-cloth'; lastM.userData.txSurface = 'fabric';
+  glowHook(lastM);
+  const lastPatch = new THREE.Mesh(lastG, lastM); lastPatch.castShadow = true; lastPatch.receiveShadow = true; lastPatch.userData.txBevel = false; lastPatch.name = 'last-patch';
+  R.scene.add(lastPatch);
+
+  /* ---- THE NEEDLE, hanging where the stitching stopped, on a short slack thread ---- */
+  const steel = new THREE.MeshPhysicalMaterial({ color: 0xf4f6fa, metalness: 0.9, roughness: 0.18 }); steel.name = 'needle-steel';
+  const threadM = new THREE.MeshPhysicalMaterial({ color: 0xfff0c8, roughness: 0.6, sheen: 0.8, sheenColor: new THREE.Color(0xffffff) }); threadM.name = 'thread-cotton';
+  const NL = 0.07, TH = [[0, 0, 0], [-0.008, -0.02, 0.02], [-0.02, -0.046, 0.03], [-0.03, -0.07, 0.03], [-0.031, -0.084, 0.028]];
+  const hang = new THREE.Group(); hang.name = 'needle-on-thread';
+  { const tube = TXT.tube(TH, 0.0014, threadM, { segments: 60, radial: 8 }); tube.castShadow = true; hang.add(tube);
+    const eyeY = TH[TH.length - 1];
+    const nd = new THREE.Group(); nd.position.set(eyeY[0], eyeY[1], eyeY[2]);
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.00025, NL, 18), steel); sh.position.y = -NL / 2 + 0.003; nd.add(sh);
+    const eye = new THREE.Mesh(new THREE.TorusGeometry(0.0018, 0.00065, 10, 24), steel); eye.scale.set(0.7, 1.7, 1); eye.rotation.y = Math.PI / 2; eye.position.y = 0.002; nd.add(eye);
+    nd.rotation.z = 0.08; hang.add(nd);
+    hang.traverse((m) => { if (m.isMesh) m.castShadow = true; }); }
+  const HANG = [LS0 + P - 0.007, LD0 + NEEDLE_U * P];
+  const placeHang = (t) => { const b = clothAt(HANG[0], HANG[1], t); hang.position.set(b[0], b[1], b[2] + 0.012); };
+  placeHang(0); R.scene.add(hang);
+
+  /* ---- THE YARD BEHIND, soft: a cedar fence, a coral brick ranch house, a crape myrtle and an oak ---- */
+  const fence = K.make('privacy_fence', { seed: 3, length: 60, weathered: 0.15 }); fence.position.set(0.5, 0, -6.5); R.scene.add(fence);
+  const house = K.make('ranch_house', { seed: 12, material: 'brick', color: 0xd9785a, roof: 0x5b3f6e, trim: 0xf6efe0, garage: 'none', chimney: true }); house.position.set(3, 0, -14); R.scene.add(house);
+  const myrtle = K.make('crape_myrtle', { seed: 5, height: 4.2, spread: 3.6, bloom: 'lavender' }); myrtle.position.set(-3.8, 0, -4.8); R.scene.add(myrtle);
+  const oak = K.make('live_oak', { seed: 8, height: 9, spread: 14 }); oak.position.set(-9, 0, -18); R.scene.add(oak);
+  TXT.scatter(R, { kind: 'grass', count: 2200, area: [-5, -6, 6, 5], seed: 227, scale: [0.5, 1.0] });
+
+  /* ---- THE CAMERA: eye height, three quarter from the right, the near end of the quilt and the loose patch closest ---- */
+  const AIMP = clothAt(WQ * 0.5, HQ * 0.45, 0);
+  const CAZ = 24 * Math.PI / 180, CD = 4.55;
+  const from = [AIMP[0] + CD * Math.sin(CAZ), 1.2, AIMP[2] + CD * Math.cos(CAZ)];
+  CH.aim(THREE, R, TXT, from, AIMP, 628, 530, FOV);
+  R.camera.updateMatrixWorld(true);
+
+  /* ---- THE COUNT ON THE CLOTH: every patch exists (asserted above), and most of them face the lens, unhidden ---- */
+  { const PG = new THREE.BufferGeometry(), N3 = 3, ni = COLS * N3, nj = ROWS * N3, pp = new Float32Array((ni + 1) * (nj + 1) * 3), ii = [];
+    for (let j = 0; j <= nj; j++) for (let i = 0; i <= ni; i++) { const b = clothAt(i / ni * WQ, j / nj * HQ, 0), k = j * (ni + 1) + i; pp[k * 3] = b[0]; pp[k * 3 + 1] = b[1]; pp[k * 3 + 2] = b[2]; }
+    for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) { if (!filled(Math.floor(i / N3), Math.floor(j / N3))) continue; const a = j * (ni + 1) + i; ii.push(a, a + ni + 1, a + 1, a + 1, a + ni + 1, a + ni + 2); }
+    PG.setAttribute('position', new THREE.BufferAttribute(pp, 3)); PG.setIndex(ii);
+    const proxy = new THREE.Mesh(PG, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); proxy.updateMatrixWorld(true);
+    const ray = new THREE.Raycaster(), cam = R.camera.position;
+    let onCloth = 0, seen = 0;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { if (!filled(c, r)) continue; onCloth++;
+      const b = clothAt((c + 0.5) * P, (r + 0.5) * P, 0), p = new THREE.Vector3(b[0], b[1], b[2]), q = p.clone().project(R.camera);
+      if (Math.abs(q.x) > 0.98 || Math.abs(q.y) > 0.98) continue;
+      const dir = p.clone().sub(cam), L = dir.length(); ray.set(cam, dir.normalize()); ray.far = L + 0.05;
+      const hit = ray.intersectObject(proxy, false)[0];
+      if (hit && hit.distance > L - 0.03) seen++; }
+    if (onCloth !== NP) throw new Error('patches on the cloth ' + onCloth + ', FIG says ' + NP);
+    if (seen < Math.ceil(NP * 0.8)) throw new Error('only ' + seen + ' of ' + NP + ' patches face the lens unhidden; most must show');
+    window.TX_QUILT_SEEN = seen; PG.dispose(); }
+
+  /* ---- THE LIGHT: the low evening sun raking in from the left, nearly along the cloth ---- */
+  const spec = CH.rigSpec(W, 7, 4096);
+  spec.key = Object.assign({}, spec.key, { color: 0xffd6a4, i: (spec.key.i || 3) * 1.45 });
+  TXT.deckRig(R, spec, { light: SUN, target: [0.6, 0.9, 0], distance: 12, shadowFar: 40, normalBias: 0.0015 });
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.6;
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.normalBias = 0.0015; } });
+
+  /* ---- THE ACT: the evening air breathes in the quilt, the loose corner lifts with it, the needle swings on its thread ---- */
+  TXT.act(R, cloth, 'fn', { name: 'quilt-breathes', fn: (t) => { shapeCloth(t); } });
+  TXT.act(R, lastPatch, 'fn', { name: 'corner-lifts', fn: (t) => { shapeLast(t); } });
+  TXT.act(R, hang, 'fn', { name: 'needle-swings', fn: (t, obj, rest) => { placeHang(t);
+    obj.rotation.set(rest.rotation.x + 0.25 * Math.sin(2 * Math.PI * t / 2.1 + 0.4) * (0.4 + 0.6 * breath(t)), rest.rotation.y, rest.rotation.z + 0.32 * Math.sin(2 * Math.PI * t / 1.9) * (0.3 + 0.7 * breath(t))); } });
+  pegs.forEach((pg, k) => TXT.act(R, pg, 'fn', { name: 'peg-' + k, fn: (t, obj, rest) => { obj.rotation.set(rest.rotation.x + 0.06 * breath(t) * (0.5 + 0.5 * Math.sin(k)), rest.rotation.y, rest.rotation.z); } }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* the lens: the quilt, its line, pegs, needle and posts sharp, the yard behind and the lawn soft */
+  const GW = CH.W * 2, GH = CH.H * 2, soft = document.createElement('canvas'); soft.width = GW; soft.height = GH; const sx = soft.getContext('2d');
+  const prj = (p) => { const v = new THREE.Vector3(p[0], p[1], p[2]).project(R.camera); return [(v.x + 1) * CH.W, (1 - v.y) * CH.H]; };
+  const outline = [];
+  { const at = (i, j) => j * NVX + i; const I1 = NPC, JS = LR * NPC;
+    for (let i = 0; i <= NI; i++) outline.push(at(i, 0));
+    for (let j = 1; j <= NJ; j++) outline.push(at(NI, j));
+    for (let i = NI - 1; i >= I1; i--) outline.push(at(i, NJ));
+    for (let j = NJ - 1; j >= JS; j--) outline.push(at(I1, j));
+    for (let i = I1 - 1; i >= 0; i--) outline.push(at(i, JS));
+    for (let j = JS - 1; j > 0; j--) outline.push(at(0, j)); }
+  const lastOutline = []; { const n = NS + 1; for (let i = 0; i < n; i++) lastOutline.push(i); for (let j = 1; j < n; j++) lastOutline.push(j * n + n - 1); for (let i = n - 2; i >= 0; i--) lastOutline.push((n - 1) * n + i); for (let j = n - 2; j > 0; j--) lastOutline.push(j * n); }
+  function cutSharp(g) {
+    g.beginPath();
+    outline.forEach((k, n) => { const q = prj([pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]]); g[n ? 'lineTo' : 'moveTo'](q[0], q[1]); }); g.closePath();
+    lastOutline.forEach((k, n) => { const q = prj([lpPos.getX(k), lpPos.getY(k), lpPos.getZ(k)]); g[n ? 'lineTo' : 'moveTo'](q[0], q[1]); }); g.closePath();
+    g.fill();
+    /* the line, the pegs and the posts: a strip along each line and a box around each post */
+    g.lineCap = 'round';
+    pegs.forEach((pg) => { const q0 = prj([pg.position.x, pg.position.y + 0.06, 0]), q1 = prj([pg.position.x, pg.position.y - 0.03, 0]); g.fillRect(Math.min(q0[0], q1[0]) - 12, q0[1] - 6, Math.abs(q1[0] - q0[0]) + 24, q1[1] - q0[1] + 12); });
+    g.beginPath(); for (let i = 0; i <= 30; i++) { const x = -WQ / 2 - 0.25 + (WQ + 0.5) * i / 30, q = prj([x, yl(x), 0]); g[i ? 'lineTo' : 'moveTo'](q[0], q[1]); } g.lineWidth = 12; g.stroke();
+    g.beginPath(); outline.forEach((k, n) => { const q = prj([pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]]); g[n ? 'lineTo' : 'moveTo'](q[0], q[1]); }); g.closePath(); g.lineWidth = 10; g.lineJoin = 'round'; g.stroke();
+    hang.updateMatrixWorld(true);
+    { const ln = (pts) => { g.beginPath(); pts.forEach((p, n) => { const w = new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(hang.matrixWorld), q = prj([w.x, w.y, w.z]); g[n ? 'lineTo' : 'moveTo'](q[0], q[1]); }); g.lineWidth = 9; g.stroke(); };
+      const e = TH[TH.length - 1]; ln(TH); ln([[e[0], e[1] + 0.004, e[2]], [e[0] - NL * Math.sin(0.08), e[1] - NL, e[2]]]); }
+  }
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, GW, GH);
+    sx.setTransform(1, 0, 0, 1, 0, 0); sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, GW, GH);
+    [[6, null], [10, [[0, 1], [0.5, 1], [0.78, 0]]], [18, [[0, 0], [0.66, 0], [0.76, 1], [1, 1]]]].forEach(([px, stops]) => {
+      sx.globalCompositeOperation = 'source-over'; sx.clearRect(0, 0, GW, GH);
+      sx.filter = 'blur(' + px + 'px)'; sx.drawImage(gl, 0, 0, GW, GH); sx.filter = 'none';
+      if (stops) { sx.globalCompositeOperation = 'destination-in'; const gr = sx.createLinearGradient(0, 0, 0, GH); stops.forEach(([p, a]) => gr.addColorStop(p, 'rgba(0,0,0,' + a + ')')); sx.fillStyle = gr; sx.fillRect(0, 0, GW, GH); }
+      sx.globalCompositeOperation = 'destination-out'; sx.fillStyle = '#000'; sx.strokeStyle = '#000'; cutSharp(sx);
+      sx.globalCompositeOperation = 'source-over';
+      cx.drawImage(soft, 0, 0); });
+    cx.scale(2, 2);
+    ['.kick', '.count', '.src', '.tx-site'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.6, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'watch', w: CH.W, h: CH.H, height: 170, a: 0.42 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.58, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

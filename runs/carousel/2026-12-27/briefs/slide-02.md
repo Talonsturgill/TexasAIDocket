@@ -43,7 +43,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 1: Stop the thumb. A full pool and nobody in the guard chair. The question is asked and NOT answered. Picture: a city swimming pool at dusk, exactly 19 bright pool_ring swim rings floating on lit turquoise water, and one tall lifeguard_chair standing empty over them. Type: the sky above the pool, top left or top centre
-- frame 3: Something changed and nothing announced it. One light is a different colour. Picture: a row of street lamps down a Dallas neighbourhood street at blue dusk, all burning warm except one that has turned signal green. Type: the dusk sky at the top or the side the arms leave open
+- frame 3: Something changed and nothing announced it. One light is a different colour. Picture: six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which burns signal green. Type: the top of the dusk sky
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

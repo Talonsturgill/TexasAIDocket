@@ -59,3 +59,38 @@ Gates: qa pass, 0 fails, 1 warn (SKY IN FRAME verdict, not a defect); value_regi
 grey 0.006, vivid 0.724). Probe ok, changed_share 0.0041, no weak.
 Still weak: the door's inside at the right edge is a plain tan plane with two ribs; on-toggles are small at 432; the hook's
 first line is a single word "They" (fit decides). No hand (left out per showrunner note).
+
+## rebuild
+subject: a row of cobalt safety disconnects on a coral painted block wall, the near one's cast lever thrown down to off with one green lockout tag on its hasp, the rest still up.
+shot: close raked three quarter from the handle side, eye level with the switches, the near switch large lower right and the row receding left in soft focus.
+noun: disconnect switch lever
+depth: interior, camera eye height 1.39 m, horizon at 0.67 from the top (eye level runs through the switch row)
+
+Concept 2 of the concepts file (THE DISCONNECT LEVER), named by out/2026-12-27/work/rebuild-r3.md. Old breaker slide kept at
+out/2026-12-27/work/render-05/old/slide-05.breaker.html.
+Build (all in the slide, no kit model fits): makeSwitch() builds a 0.30 x 0.52 x 0.16 m enclosure (tub, rain hood, gasket line,
+door with two pressed panel steps, quarter turn latches, hinge knuckles, mounting ears with lag bolts, bottom conduit hub,
+rigid conduit to the floor with straps), a handle housing on the right side, a cast hub, hex pivot bolt and washer, a fixed
+hasp plate, and the lever (cast boss, arm, back rib, knurled steel grip with cast rings and end cap, its own hasp plate).
+Fixed hasp is placed where the lever's hasp lands at OFF_A so the holes line up. Tag: rounded vinyl tag with moulded lip,
+zinc grommet, crimped steel wire loop through both hasps. Materials named for the surface pass (powder-coat-steel-*,
+cast-aluminum-handle-painted, knurled-steel-grip with its own bump, zinc-plated-*, galv-steel-*, painted-concrete-block).
+Wall: instanced painted CMU 0.39 x 0.19 with recessed joint. Room: ceiling and walls out of frame, casting nothing (SKY IN
+FRAME verdict). Key az 70 el 22 from the handle side, warmed 0xffdcb4 x1.2; one window mullion occluder at x 1.75, height
+limited so its shadow lands only on the near switch zone, never behind the type; a weak warm spot bounce on the near door.
+Camera fov 34, az 58, distance 1.72, near switch centre aimed at (750, 950). Develop: a radial blur (7 px) growing away
+from the near switch for the far row, and a 16 px blur above the type line so the joints never strike the hook.
+Checks: FIG keys exact; levers off == tags == FIG.suspended_tools; at least two on; lever angle agrees with state (cos < 0
+is off); near switch over a third of frame height; hood clear of hook and dek rects (throws).
+Film: tag swings on its wire (fn), and at 6.2 s the lever is thrown back up to on with the tag riding its hasp (fn).
+Probe ok, changed_share 0.0053, no weak.
+Renders (render-05): r1 fail (type check), r2 first look, too close, hook orphan, qa refused (far hood edges in dek);
+r3, r4 fail (type check); r5 camera back, 2 line hook, qa FAIL mortar strike; r6 room added, top conduit removed, qa FAIL
+(mullion shadow band behind hook); r7 mullion limited, finer paint pores, qa pass; r8 tag flattened (curl made facets),
+door bounce, qa pass; r9 key az 62 lost the wall shadows and struck the site line, reverted; r10 restore of r8 for a
+consistent render dir (same numbers, sha c24f8297).
+Gates: qa pass, 0 fails, 1 warn (SKY IN FRAME verdict); value_register ok (mid 0.798, near black 0.004, grey 0.002,
+vivid 0.956).
+Still weak: the near door's front face is a near uniform cobalt with little sheen, and the cobalt, sun yellow and mint
+palette can read toy like; the window light is not a clear hard band across the door. Next: a real window aperture so a
+lit rectangle with a crisp edge crosses the door, and a deeper, less saturated cobalt.

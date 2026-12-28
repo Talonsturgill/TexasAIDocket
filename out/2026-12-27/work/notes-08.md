@@ -70,3 +70,34 @@ Final gates: qa pass (0 fails, 1 warn "ROOM IN FRAME [r1]", a verdict), value_re
 
 Still weak: the leaves read pink and a little blown under the coral key, with flat paper (no deckle); the boardroom reads only from the
 walnut, far edge and a ghost glass; the pen is mostly hidden behind the book; tabs are clean but plain flat colour. Self score 7.6.
+
+## rebuild
+subject: five thick ring binders, one per fiscal year, stand side by side on a lacquered walnut boardroom credenza with a red pea whistle hanging from the first binder's finger hole.
+shot: raked three quarter from a close lens above and left of the row, the row receding to the right, the type across the violet wall above it.
+noun: five ring binders
+depth: interior, camera eye height 0.74 m above the credenza top, horizon about 0.30 from the top (wall meets credenza far left at about y 870/1350)
+
+Round 3 REBUILD (fresh artist, 2026-12-28) per out/2026-12-27/work/rebuild-r3.md, concept 2 "five years on the shelf".
+Old r2 slide kept at out/2026-12-27/work/r3-08/slide-08.r2-backup.html (ships if this scores lower).
+- Binders built in the slide (no kit binder at this detail): curved vinyl spine as an extruded crescent shell with bevel, bowed
+  covers (subdivided box, 3.5 mm bow), pebbled vinyl bump plus a wear map (gradient, mottle, scuffs), a dark hinge crease on each
+  cover, chrome bottom edge trims and top corner caps, chrome ring mechanism and top ring, paper block as 9 sheaves of varied height
+  (leaves separate at the top), blank cream label pocket (curved patch, clearcoat), finger hole as a recess disc with a chrome torus lip.
+  Colours ultramarine, coral, sun, magenta, violet; checks throw if count != FIG.plan_years, colours repeat, or any is CH.ACCENT.
+- Whistle: lathe barrel with rounded rims, tapered extruded mouthpiece with bevel, window and bore slots, lug, chrome split ring,
+  scale 1.45; hangs on a two strand navy braided cord loop from binder 0's finger hole through a cord lock.
+- Credenza: transparent lacquered walnut top (opacity 0.64) over a mirrored clone of the row (scale y -1) and a mirrored wall plane,
+  which gives a real reflection; walnut doors with reveals and brass bar pulls below. Brass bookend at the far end.
+- Wall: violet painted plane with one soft blurred glow low right. Straight edged window panes in the wall texture were removed:
+  qa read the horizontal colour change behind the dek as "drawn rules" (the detector measures runs off the line's median colour).
+- Light: deckRig key az -98 el 27 (side key from the left, raking the near cover and tops), studio env 0.75 hemi 0.45.
+- Camera fov 40 from [-0.70, 0.74, 0.92], row centre aimed to (520, 800). Type: hook top left (72,150) 2 lines, dek follows, width 930.
+- Checks throw: spine tops 60+ px apart, inside x 70..1010, below dek+20; feet above H-150; whistle on frame and clear of the credenza.
+- Film: whistle-hang swing (axis z, amp 0.3, period 3.4 s), whistle-turn fn (rotation y, 0.32 rad, 5.2 s). Probe ok, changed_share 0.0037.
+Renders: 6 failed on camera checks or a render error (not counted), 6 looks. r1 qa FAIL (wall glow read as rules), camera too low
+(no tops). r2 key raked, glow softened, still qa FAIL. r3 camera raised to 0.74 so paper tops show, whistle moved onto the spine:
+qa pass. r4 bigger whistle, lighter doors, crease, footWash lighter. r5 vinyl wear map.
+Final gates: qa pass (0 fails, 1 warn "ROOM IN FRAME [r1]", a verdict), value_register ok (mid 0.311, near black 0.061, grey 0, vivid 0.939).
+Still weak: the near binder's left cover is still a large evenly lit lilac plane; label pockets read as pink rectangles; the doors read
+red more than walnut and the brass pulls look orange; whistle is small at 432 px; the motion is small (whistle only).
+Self score 7.8.

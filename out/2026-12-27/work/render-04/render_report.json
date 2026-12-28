@@ -44,11 +44,11 @@
         },
         {
           "text": "Somebody was on duty and saw it",
-          "x": 72,
-          "y": 140,
-          "w": 540,
-          "h": 293,
-          "font_px": 99.5,
+          "x": 74,
+          "y": 134,
+          "w": 470,
+          "h": 228,
+          "font_px": 77.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -56,22 +56,22 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              127,
-              439,
-              122
+              74,
+              123,
+              342,
+              96
             ],
             [
-              72,
-              225,
-              478,
-              122
+              74,
+              199,
+              373,
+              96
             ],
             [
-              72,
-              322,
-              399,
-              122
+              74,
+              275,
+              311,
+              96
             ]
           ],
           "anc": []
@@ -79,8 +79,8 @@
         {
           "text": "Parkland checks its AI after it goes live, and that is how the change was caught. Each lit window is one of its 983 licensed beds.",
           "x": 74,
-          "y": 455,
-          "w": 505,
+          "y": 382,
+          "w": 560,
           "h": 171,
           "font_px": 31,
           "weight": "600",
@@ -91,26 +91,26 @@
           "lines": [
             [
               74,
-              455,
+              382,
               504,
               42
             ],
             [
               74,
-              497,
-              463,
+              425,
+              527,
               42
             ],
             [
               74,
-              540,
-              443,
+              467,
+              522,
               42
             ],
             [
               74,
-              583,
-              418,
+              510,
+              274,
               42
             ]
           ],
@@ -190,9 +190,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 20179,
+      "render_ms": 21328,
       "ok": true,
-      "load_ms": 164,
+      "load_ms": 173,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +204,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 122.2,
-          "variance": 3155.8
+          "mean": 134.9,
+          "variance": 2543.7
         }
       ],
       "breather": false,

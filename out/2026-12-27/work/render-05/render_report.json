@@ -45,10 +45,10 @@
         {
           "text": "They switched it off and fixed it",
           "x": 72,
-          "y": 540,
-          "w": 430,
-          "h": 359,
-          "font_px": 91.5,
+          "y": 168,
+          "w": 680,
+          "h": 168,
+          "font_px": 85.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -57,27 +57,15 @@
           "lines": [
             [
               72,
-              528,
-              194,
-              112
+              156,
+              677,
+              106
             ],
             [
               72,
-              618,
-              401,
-              112
-            ],
-            [
-              72,
-              707,
-              257,
-              112
-            ],
-            [
-              72,
-              797,
-              252,
-              112
+              240,
+              381,
+              106
             ]
           ],
           "anc": []
@@ -85,10 +73,10 @@
         {
           "text": "Parkland suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.",
           "x": 74,
-          "y": 925,
-          "w": 448,
-          "h": 160,
-          "font_px": 29,
+          "y": 360,
+          "w": 470,
+          "h": 166,
+          "font_px": 30,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(240, 230, 255)",
@@ -97,27 +85,27 @@
           "lines": [
             [
               74,
-              925,
-              402,
-              40
+              360,
+              415,
+              41
             ],
             [
               74,
-              965,
-              394,
-              40
+              401,
+              407,
+              41
             ],
             [
               74,
-              1005,
-              403,
-              40
+              442,
+              416,
+              41
             ],
             [
               74,
-              1045,
-              176,
-              40
+              484,
+              182,
+              41
             ]
           ],
           "anc": []
@@ -196,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 28285,
+      "render_ms": 16038,
       "ok": true,
-      "load_ms": 431,
+      "load_ms": 273,
       "canvases": [
         {
           "x": 0,
@@ -210,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 118.1,
-          "variance": 4498.2
+          "mean": 135,
+          "variance": 890.1
         }
       ],
       "breather": false,

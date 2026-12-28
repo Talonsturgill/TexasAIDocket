@@ -45,10 +45,10 @@
         {
           "text": "Then an update changed the answers",
           "x": 72,
-          "y": 140,
-          "w": 540,
-          "h": 235,
-          "font_px": 80,
+          "y": 138,
+          "w": 900,
+          "h": 187,
+          "font_px": 95.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -57,21 +57,15 @@
           "lines": [
             [
               72,
-              130,
-              509,
-              98
+              126,
+              608,
+              117
             ],
             [
               72,
-              208,
-              397,
-              98
-            ],
-            [
-              72,
-              287,
-              272,
-              98
+              220,
+              814,
+              117
             ]
           ],
           "anc": []
@@ -79,9 +73,9 @@
         {
           "text": "A vendor's software update altered what one algorithm was putting out. The published accounts don't name the tool.",
           "x": 74,
-          "y": 397,
-          "w": 540,
-          "h": 171,
+          "y": 347,
+          "w": 820,
+          "h": 128,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -91,25 +85,19 @@
           "lines": [
             [
               74,
-              397,
-              512,
+              347,
+              805,
               42
             ],
             [
               74,
-              440,
-              531,
+              390,
+              769,
               42
             ],
             [
               74,
-              483,
-              525,
-              42
-            ],
-            [
-              74,
-              525,
+              433,
               124,
               42
             ]
@@ -190,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 36293,
+      "render_ms": 42015,
       "ok": true,
-      "load_ms": 468,
+      "load_ms": 253,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 91.3,
-          "variance": 1332.3
+          "mean": 116.2,
+          "variance": 2254.1
         }
       ],
       "breather": false,

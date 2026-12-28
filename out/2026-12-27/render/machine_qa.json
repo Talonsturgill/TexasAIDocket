@@ -17,15 +17,15 @@
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 77% of this slide's own average craft density (top 86% / mid 93% / bottom 61% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 86% / mid 93% / bottom 61% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
         0.8571,
-        0.9349,
+        0.9307,
         0.614
       ],
-      "band_ratio": 0.7738
+      "band_ratio": 0.7751
     },
     {
       "file": "slide-03.html",
@@ -34,11 +34,11 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3676,
-        0.7479,
-        0.7923
+        0.3235,
+        0.4055,
+        0.7904
       ],
-      "band_ratio": 1.2321
+      "band_ratio": 1.5219
     },
     {
       "file": "slide-04.html",
@@ -47,11 +47,11 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.1996,
-        0.6849,
-        0.8235
+        0.3046,
+        0.9244,
+        0.9228
       ],
-      "band_ratio": 1.4177
+      "band_ratio": 1.27
     },
     {
       "file": "slide-05.html",
@@ -60,11 +60,11 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built"
       ],
       "bands": [
-        0.4559,
-        0.4643,
-        0.4963
+        0.6303,
+        0.7332,
+        0.7757
       ],
-      "band_ratio": 1.0487
+      "band_ratio": 1.0836
     },
     {
       "file": "slide-06.html",
@@ -83,16 +83,14 @@
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "canvas raster text 'SCHOOL BUS' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "canvas raster text 'STOP' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.3592,
-        0.8971,
-        0.829
+        0.2332,
+        0.3508,
+        0.6728
       ],
-      "band_ratio": 1.1823
+      "band_ratio": 1.5629
     },
     {
       "file": "slide-08.html",
@@ -101,11 +99,11 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.2857,
-        0.5714,
-        0.4228
+        0.292,
+        0.6134,
+        0.4485
       ],
-      "band_ratio": 0.9914
+      "band_ratio": 0.9941
     },
     {
       "file": "slide-09.html",
@@ -114,14 +112,14 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3803,
-        0.6639,
-        0.8787
+        0.2479,
+        0.6492,
+        0.9669
       ],
-      "band_ratio": 1.3482
+      "band_ratio": 1.5178
     }
   ],
   "fails": 0,
-  "warns": 12,
+  "warns": 10,
   "verdict": "WARN"
 }

@@ -15,12 +15,12 @@
 Something changed and nothing announced it. One light is a different colour.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a row of street lamps down a Dallas neighbourhood street at blue dusk, all burning warm except one that has turned signal green
-- shot: WIDE, long lens (a 90 to 140 mm look) at lamp height so the heads stack close and large in the frame, one of the nearest is the green one
-- largest object and how it is modelled: the nearest cobra head streetlight, galvanized arm, glass lens and a visible pool of light, spangled steel with grime, glow and falloff
+- subject: six cobra head street lamps stacked by a long lens over tree crowns at dusk, all burning warm except the nearest, which burns signal green
+- shot: LONG LENS, a 120 mm look held at lamp height, the heads large and overlapping over violet crowns
+- largest object and how it is modelled: the nearest cobra head, a die cast housing with bolts and a photocell, a ribbed glowing glass lens spilling green on its own arm
 - how to build it: Kit: streetlight, ranch_house, two_story_house, live_oak, sedan. Show FEWER THAN TEN lamps, never 19: the record does not say the changed tool is one of the 19, so the picture may not either. Exactly FIG.altered_tools lamp burns CH.ACCENT, its pool of light on the street too.
 - technique: txthree. Nobody looks at a streetlight until one burns the wrong colour.
-- type seat suggested: the dusk sky at the top or the side the arms leave open
+- type seat suggested: the top of the dusk sky
 - hard notes: Exactly one green lamp, nothing else green (trees and lawns go blue violet in the dusk). Warm lamps must read as lit, with glow and pools. Not 19 lamps.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
@@ -43,7 +43,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 2: The size of it. One look says a lot of answers, made one at a time. Picture: a bright hand sewn patchwork quilt of exactly 349 small puffed patches running away over a bed, the last patch half sewn with the needle still in it, a thread spool and a tomato pincushion at the working edge. Type: a plain folded back backing cloth or a wide unfinished border at the top or bottom, one quiet colour
-- frame 4: The answer to the cover. The chair is not empty. A person is looking. Picture: a lifeguard seen from behind and below, up in the lifeguard_chair, turned to watch the water, with a hospital tower beyond whose windows are lit, exactly 983 of them. Type: the sunset sky beside the guard
+- frame 4: The answer to the cover. The chair is not empty. A person is looking. Picture: a generic hospital slab at dusk with exactly 983 lit windows, and on the near corner of its roof the lifeguard_chair with a guard in it looking down over the building. Type: the violet sky above the roof line, left of the chair
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

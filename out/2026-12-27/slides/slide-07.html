@@ -1,11 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-27, frame 7 of 9, THE RECHECK (c15 c16 c17). LOOK V2 watch.
-     THE CROSSING. A school crossing from a high oblique, 12.5 m up on a long lens, in a low key from the camera's
-     left: a crossing guard in an orange vest stands on the centre line with a blank red paddle raised toward the
-     stopped traffic, a school bus and a crossover wait at their lines, and two small children with big bright
-     backpacks walk on across white thermoplastic bars laid on brick red pavers, their violet shadows running up the
-     frame far longer than they are. Type low left, over the quiet golden lawn on the near side. No figure is drawn:
-     window.FIG is empty and the page checks it. -->
+<!-- BESPOKE, 2026-12-27, frame 7 of 9, THE RECHECK (c15 c16 c17). LOOK V2 watch. ROUND 3 REBUILD.
+     THE GROWTH CHART. A sunlit doorway in an old house: a deep painted jamb with pencil height ticks climbing it, and a
+     small child standing nose to the jamb, seen three quarters from behind, a big red hardback book held flat on the
+     crown of their head and pressed to the wood to take the measure, a yellow pencil waiting on the book. Warm window
+     light with live oak leaf shadows falls across the turquoise wainscot, the butter trim and the child. Type high,
+     across the quiet coral plaster above the door head. No figure is drawn: window.FIG is empty and the page checks it. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -14,8 +13,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:72px; top:156px; width:900px">They rechecked it for kids. It worked.</h1>
-<p class="dek" id="dek" data-follow="18" style="left:74px; width:820px">Parkland stopped using the tool on children first. After it checked out for them, staff were trained again.</p>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:930px">They rechecked it for kids. It worked.</h1>
+<p class="dek" id="dek" data-follow="16" style="left:74px; width:860px">Parkland stopped using the tool on children first. After it checked out for them, staff were trained again.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -30,12 +29,15 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-/* THE PICTURE'S PLAN, in metres: the road runs along x, two lanes of 3.6 m either side of z = 0. The crossing walks
- * along z, centred on x = 0. Near lane (z > 0) traffic heads +x, far lane (z < 0) heads -x. The camera stands at the
- * near right, high, so the road reads as a diagonal and the near lawn is the quiet bottom left the type sits on. */
-const CAM = [4.6, 3.9, 11.6], FOV = 50;   /* round 2: a low high-oblique from the guard's front quarter, horizon and sky in frame */
-const LIGHT = { az: -30, el: 16 };      /* low, from the camera's left: lit backs and sides seen, shadows long up the frame */
-const ROAD_TOP = 0.066;                 /* the paver band and the bars sit over the kit road's paint (0.064) */
+/* THE PLAN, in metres. The partition wall runs along x, its two faces at z = +-WT/2; room A (the camera's) is z > 0,
+ * room B beyond the doorway is z < 0. The doorway is DW wide, centred on x = 0, DH tall. The measured jamb is the LEFT
+ * one, its painted reveal facing +x at x = -DW/2. The child stands in the doorway facing that reveal (-x), back to the
+ * camera's side, so the camera at the near right sees the child three quarters from behind and the ticks on the reveal. */
+const WT = 0.26, DW = 0.9, DH = 2.03, CAS = 0.11, JX = -DW / 2;
+const CAM = [2.55, 1.7, 2.95], FOV = 49;
+const LIGHT = { az: 58, el: 30 };            /* low window sun from room A's right: lights the reveal, the child's back and rakes the wainscot */
+const TALL = 1.05;                            /* the child's height, metres */
+const TICKS = [0.52, 0.6, 0.67, 0.74, 0.8, 0.86, 0.92, 0.98];   /* the older pencil marks, illustrative, every one under today's */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -43,183 +45,230 @@ window.renderReady = (async () => {
   /* ---- THE FIGURES: this frame draws no count, length or share, so FIG must be empty ---- */
   if (!FIG || Object.keys(FIG).length !== 0) throw new Error('frame 7 draws no figure, so window.FIG must be {}: ' + JSON.stringify(FIG));
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The recheck", counter: "07 / 09", src: "c15 c16 c17", fit: { min: 72, max: 84, maxLines: 2 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The recheck", counter: "07 / 09", src: "c15 c16 c17", fit: { min: 72, max: 86, maxLines: 2 } });
 
-  /* ---- THE WORLD: the deck's dusk, brightened and warmed a step for the frame of relief ---- */
-  const W2 = Object.assign({}, W, { exposure: (W.exposure || 1.08) * 1.12, horizon: 0xb48ae6, haze: 0xf6b8c8, fogDensity: 0.0012 });
-  W2.rig = Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xffd2a6, i: 5.0 }),
-    fill: Object.assign({}, W.rig.fill, { i: 1.05 }), ambient: Object.assign({}, W.rig.ambient, { i: 0.6 }) });
-  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.5, far: 900, fog: 0.0012 });
-  const AIM = [0.4, 0.7, 0.0];
-  /* the crossing sits in the lower half; the horizon lands under the type so the type stands in clear sky */
-  const look = CH.aim(THREE, R, TXT, CAM, AIM, 560, 1018, FOV); TXT.frame(R, { fov: FOV, from: CAM, look });
-  const horizonY = () => { const d = [look[0] - CAM[0], 0, look[2] - CAM[2]], n = Math.hypot(d[0], d[2]); return CH.project(THREE, R, [CAM[0] + d[0] / n * 4000, CAM[1], CAM[2] + d[2] / n * 4000])[1]; };
+  /* ---- THE LIGHT'S WORLD: the deck's dusk sky only as the room's fill (violet and rose in every shadow), a warm low key ---- */
+  const W2 = Object.assign({}, W, { exposure: (W.exposure || 1.08) * 1.06, fogDensity: 0.0001 });
+  W2.rig = Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xffd6a0, i: 5.2 }),
+    fill: Object.assign({}, W.rig.fill, { i: 0.7 }), ambient: Object.assign({}, W.rig.ambient, { i: 0.55 }) });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 80, fog: 0.0001 });
+  const LOOK = [JX + 0.12, 1.7, -0.1];
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
   TXT.sky(R, W2);
+  TXT.interior(R, { w: 10, d: 9, h: 5.2, floor: 'concrete', wall: 0x8b7cf0, window: null, ceiling: true });
 
-  /* a golden winter lawn, never a green near the accent */
-  TXT.ground(R, { surface: 'lawn', size: 420, color: 0x9eae5c, wear: false, seed: 7 });
+  const tex = CH.canvasTex, rng = CH.rng;
+  const M = (name, o, phys) => { const m = phys ? new THREE.MeshPhysicalMaterial(o) : new THREE.MeshStandardMaterial(o); m.name = name; return m; };
 
-  /* ---- THE ROAD: the kit's two lane street with curb, gutter, parkway and sidewalks, its asphalt pushed to a sun warmed plum ---- */
-  const road = K.make('road', { length: 90, lanes: 2, sidewalk: false, parkway: 0, seed: 3 });
-  road.traverse((m) => { if (!m.isMesh || !m.material) return;
-    const n = (m.material.name || '') + '|' + (m.material.userData && m.material.userData.key || '');
-    if (/asph/i.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0x9a86c8); m.material.name = 'asphalt-road'; }
-    if (/parkdirt/i.test(n)) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xa9a64c); m.material.name = 'parkway-turf'; }
-  });
-  TXT.add(R, road);
+  /* ---- THE FLOOR: honey oak strips, staggered joints, a satin finish ---- */
+  const oakPaint = (bump) => (g, w, h) => { const r = rng(bump ? 5 : 4), n = 8, pw = w / n;
+    g.fillStyle = bump ? '#808080' : '#c98a4b'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) { let y = -r() * h; while (y < h) { const L = h * (0.35 + 0.5 * r()), v = r();
+      if (bump) g.fillStyle = 'rgb(200,200,200)'; else { const c = [[214, 146, 82], [196, 128, 70], [226, 160, 96], [188, 120, 64], [206, 140, 78]][Math.floor(v * 5)]; g.fillStyle = 'rgb(' + c.join(',') + ')'; }
+      g.fillRect(i * pw + 1.5, y + 1.5, pw - 3, L - 3);
+      if (!bump) for (let k = 0; k < 26; k++) { g.strokeStyle = 'rgba(120,64,30,' + (0.05 + 0.08 * r()) + ')'; g.lineWidth = 0.6 + r() * 1.2; g.beginPath(); const x0 = i * pw + 3 + r() * (pw - 6); g.moveTo(x0, y); g.bezierCurveTo(x0 + (r() - 0.5) * 6, y + L * 0.3, x0 + (r() - 0.5) * 6, y + L * 0.7, x0 + (r() - 0.5) * 4, y + L); g.stroke(); }
+      y += L; } }
+    for (let k = 0; k < 3000; k++) { g.fillStyle = r() < 0.5 ? 'rgba(60,30,20,.08)' : 'rgba(255,240,220,.06)'; g.fillRect(r() * w, r() * h, 1.2, 1.2); } };
+  const fMap = tex(THREE, 512, 1024, oakPaint(false), [10 / 0.72, 9 / 1.4]), fBump = tex(THREE, 512, 1024, oakPaint(true), [10 / 0.72, 9 / 1.4]); fBump.colorSpace = THREE.NoColorSpace;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 9), M('oak-floor-wood', { color: 0xffffff, map: fMap, bumpMap: fBump, bumpScale: 2.2, roughness: 0.42 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = 0.004; floor.receiveShadow = true; floor.userData.txBevel = false; R.scene.add(floor);
 
-  /* ---- THE CROSSING: a band of brick red pavers across both lanes, the white bars laid on it ---- */
-  const paverPaint = (bump) => (g, w, h) => {
-    const r = CH.rng(bump ? 71 : 70), bw = w / 8, bh = h / 16;
-    g.fillStyle = bump ? '#3a3a3a' : '#7a3a2c'; g.fillRect(0, 0, w, h);          /* mortar */
-    for (let j = 0; j < 16; j++) for (let i = -1; i < 9; i++) {
-      const x = i * bw + (j % 2 ? bw / 2 : 0), y = j * bh, v = r();
-      if (bump) { g.fillStyle = 'rgb(' + (190 + v * 40 | 0) + ',' + (190 + v * 40 | 0) + ',' + (190 + v * 40 | 0) + ')'; }
-      else { const c = [[196, 74, 52], [178, 62, 46], [210, 92, 62], [168, 70, 58], [190, 84, 50]][Math.floor(v * 5)]; g.fillStyle = 'rgb(' + c.join(',') + ')'; }
-      g.fillRect(x + 2, y + 2, bw - 4, bh - 4);
-      if (!bump) { g.fillStyle = 'rgba(255,220,190,' + (0.04 + 0.06 * r()) + ')'; g.fillRect(x + 3, y + 3, bw - 6, 3); }   /* a worn top edge */
-    }
-    for (let n = 0; n < 5000; n++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.10)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
-  };
-  const PW = 4.4, PL = 2 * 3.6 + 0.2;
-  const pMap = CH.canvasTex(THREE, 512, 1024, paverPaint(false), [PW / 1.6, PL / 1.6]);
-  const pBump = CH.canvasTex(THREE, 512, 1024, paverPaint(true), [PW / 1.6, PL / 1.6]); pBump.colorSpace = THREE.NoColorSpace;
-  const paverMat = new THREE.MeshStandardMaterial({ name: 'brick-paver', color: 0xffffff, map: pMap, bumpMap: pBump, bumpScale: 3.0, roughness: 0.88 });
-  const pavers = new THREE.Mesh(new THREE.BoxGeometry(PW, 0.012, PL), paverMat);
-  pavers.position.set(0, ROAD_TOP - 0.006 + 0.001, 0); pavers.receiveShadow = true; pavers.userData.txBevel = false; R.scene.add(pavers);
-  /* a soldier course of darker brick framing the band on each side */
-  const edgeMat = new THREE.MeshStandardMaterial({ name: 'brick-soldier', color: 0xb24a34, roughness: 0.9 });
-  [-1, 1].forEach((s) => { const e = TXT.roundedBox(0.22, 0.016, PL, 0.004, edgeMat); e.position.set(s * (PW / 2 + 0.11), ROAD_TOP - 0.003, 0); e.receiveShadow = true; R.scene.add(e); });
+  /* ---- THE WALL: lime plaster in coral, trowel mottled, with the doorway cut through it ---- */
+  const plasterPaint = (bump) => (g, w, h) => { const r = rng(bump ? 9 : 8); g.fillStyle = bump ? '#808080' : '#ff8466'; g.fillRect(0, 0, w, h);
+    for (let k = 0; k < 900; k++) { const x = r() * w, y = r() * h, s = 10 + r() * 60; const gr = g.createRadialGradient(x, y, 0, x, y, s);
+      const a = bump ? 0.18 : 0.07; gr.addColorStop(0, r() < 0.5 ? 'rgba(255,236,220,' + a + ')' : 'rgba(150,50,70,' + a + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr;
+      /* drawn wrapped, so the tile has no seam */
+      for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { g.save(); g.translate(ox, oy); g.fillRect(x - s, y - s, 2 * s, 2 * s); g.restore(); } }
+    for (let k = 0; k < 6000; k++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.05)'; g.fillRect(r() * w, r() * h, 1.3, 1.3); } };
+  const plMap = tex(THREE, 512, 512, plasterPaint(false), [1, 1]), plBump = tex(THREE, 512, 512, plasterPaint(true), [1, 1]); plBump.colorSpace = THREE.NoColorSpace;
+  const plaster = M('coral-plaster-paint', { color: 0xffffff, map: plMap, bumpMap: plBump, bumpScale: 1.4, roughness: 0.9 });
+  const wallPiece = (x0, x1, y0, y1) => { const b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, WT), plaster);
+    const uv = b.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0) / 1.6, uv.getY(i) * (y1 - y0) / 1.6);
+    b.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); b.receiveShadow = true; b.castShadow = true; b.userData.txBevel = false; R.scene.add(b); return b; };
+  wallPiece(-5, JX - 0.02, 0, 5.2); wallPiece(DW / 2 + 0.02, 5, 0, 5.2); wallPiece(JX - 0.02, DW / 2 + 0.02, DH + 0.02, 5.2);
 
-  /* tyre grime: the four wheel paths darken the pavers along the road, so the band reads as street, never a mat */
-  const grime = CH.canvasTex(THREE, 256, 512, (g, w, h) => { const r = CH.rng(77); g.clearRect(0, 0, w, h);
-    [-2.7, -0.95, 0.95, 2.7].forEach((zc) => { const y = (zc + PL / 2) / PL * h; for (let k = 0; k < 60; k++) { const yy = y + (r() - 0.5) * h * 0.07, a = 0.05 + 0.06 * r();
-      const gr = g.createLinearGradient(0, yy - 6, 0, yy + 6); gr.addColorStop(0, 'rgba(40,22,40,0)'); gr.addColorStop(0.5, 'rgba(40,22,40,' + a + ')'); gr.addColorStop(1, 'rgba(40,22,40,0)'); g.fillStyle = gr; g.fillRect(0, yy - 6, w, 12); } });
-    for (let n = 0; n < 900; n++) { g.fillStyle = 'rgba(40,22,40,' + (0.05 + 0.1 * r()) + ')'; g.beginPath(); g.ellipse(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2, r() * 3, 0, 7); g.fill(); } });
-  const gm = new THREE.MeshStandardMaterial({ name: 'tyre-grime', map: grime, transparent: true, depthWrite: false, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }); gm.userData.txSurface = false;
-  const gp = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.44, PL), gm); gp.rotation.x = -Math.PI / 2; gp.rotation.z = 0; gp.position.set(0, ROAD_TOP + 0.0005, 0); gp.receiveShadow = true; gp.userData.txBevel = false; R.scene.add(gp);
-  const NB = 6;
-  const cw = K.make('crosswalk', { n: NB, w: 0.6, gap: 0.6, l: 3.2, t: 0.009, wear: 'fresh', seed: 11 });
-  cw.rotation.y = Math.PI / 2; cw.position.set(0, ROAD_TOP + 0.001, 0); TXT.add(R, cw);
-  if (cw.userData.bars.length !== NB) throw new Error('crosswalk drew ' + cw.userData.bars.length + ' bars, planned ' + NB);
+  /* ---- THE TRIM: butter enamel, casings with a backband and a bead, plinth blocks, a head with a cap moulding ---- */
+  const trim = M('butter-enamel-paint', { color: 0xffd877, roughness: 0.34, clearcoat: 0.35, clearcoatRoughness: 0.4 }, true);
+  const rb = (w, h, d, r, m, x, y, z) => { const b = TXT.roundedBox(w, h, d, r, m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; R.scene.add(b); return b; };
+  const barX = (len, rad, m, x, y, z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 14), m); c.rotation.z = Math.PI / 2; c.position.set(x, y, z); c.castShadow = c.receiveShadow = true; R.scene.add(c); return c; };
+  const barY = (len, rad, m, x, y, z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 14), m); c.position.set(x, y, z); c.castShadow = c.receiveShadow = true; R.scene.add(c); return c; };
+  const ZF = WT / 2;
+  /* the jamb boards line the opening, a centimetre proud of the plaster each side */
+  const jambL = rb(0.022, DH, WT + 0.02, 0.004, trim, JX - 0.011, DH / 2, 0);
+  rb(0.022, DH, WT + 0.02, 0.004, trim, DW / 2 + 0.011, DH / 2, 0);
+  rb(DW + 0.044, 0.022, WT + 0.02, 0.004, trim, 0, DH + 0.011, 0);
+  /* a stop bead down the room B half of each jamb */
+  rb(0.014, DH, 0.04, 0.004, trim, JX + 0.007, DH / 2, -WT / 2 + 0.03);
+  [-1, 1].forEach((s) => { const xi = s * (DW / 2), xo = xi + s * CAS;
+    rb(CAS, DH + CAS, 0.022, 0.005, trim, (xi + xo) / 2, (DH + CAS) / 2, ZF + 0.021);                   /* the casing leg */
+    rb(0.028, DH + CAS + 0.03, 0.036, 0.008, trim, xo + s * 0.012, (DH + CAS + 0.03) / 2, ZF + 0.028);   /* the backband */
+    barY(DH, 0.0075, trim, xi + s * 0.012, DH / 2, ZF + 0.032);                                          /* the bead */
+    rb(CAS + 0.05, 0.24, 0.04, 0.008, trim, (xi + xo) / 2 + s * 0.012, 0.12, ZF + 0.03); });              /* plinth block */
+  rb(DW + 2 * CAS + 0.05, CAS, 0.022, 0.005, trim, 0, DH + CAS / 2, ZF + 0.021);
+  rb(DW + 2 * CAS + 0.13, 0.035, 0.05, 0.012, trim, 0, DH + CAS + 0.032, ZF + 0.035);
+  rb(DW + 2 * CAS + 0.09, 0.016, 0.042, 0.006, trim, 0, DH + CAS + 0.008, ZF + 0.03);
 
-  /* ---- THE GUARD: on the centre line, facing the far lane's stopped bus (+x), the paddle up in the left hand and the
-   * right arm held back toward the children. 12.5 m up, the guard stands well under a fifth of the frame ---- */
-  /* the paddle high in the right hand toward the bus, the left arm held out and back over the children's path */
-  const GRIP_R = [-0.30, 1.72, 0.52], GRIP_L = [0.66, 1.12, -0.34];
-  const guard = K.make('person', { seed: 21, role: 'worker', pose: 'stand', height: 1.84, build: 'female', hat: 'cap', hatColor: 0xf6f2ea,
-    shirt: 0xf6f2ea, trousers: 0x2a3a8c, vest: true, hands: [GRIP_L, GRIP_R], headPitch: 0.08 });
-  guard.traverse((m) => { if (m.isMesh && m.material && /hivis/i.test((m.material.name || '') + (m.material.userData && m.material.userData.key || ''))) { m.material = m.material.clone(); m.material.color = new THREE.Color(0xff6a12); m.material.name = 'hivis-orange-fabric'; } });
-  /* the paddle, a blank octagon in red on an aluminium handle, built in the guard's own frame on the left grip */
-  const paddle = new THREE.Group(); paddle.name = 'stop-paddle';
-  const alu = new THREE.MeshStandardMaterial({ name: 'brushed-aluminium-handle', color: 0xd8dde6, metalness: 1, roughness: 0.3 });
-  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.95, 16), alu); handle.position.y = 0.2; paddle.add(handle);
-  const oct = []; for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2; oct.push([Math.cos(a) * 0.24, Math.sin(a) * 0.24]); }
-  const red = new THREE.MeshPhysicalMaterial({ name: 'stop-paddle-paint', color: 0xe0202e, roughness: 0.36, clearcoat: 0.5, emissive: 0x6a0610, emissiveIntensity: 0.25 });
-  const face = TXT.extrude(oct, 0.022, red, { bevel: true }); face.position.set(0, 0.84, -0.011); paddle.add(face);
-  const rimG = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.012, 8, 8), new THREE.MeshStandardMaterial({ name: 'white-rim-paint', color: 0xf6f2ea, roughness: 0.4 }));
-  rimG.rotation.z = Math.PI / 8; rimG.position.set(0, 0.84, 0.0); paddle.add(rimG);
-  paddle.position.set(GRIP_R[0], GRIP_R[1] - 0.12, GRIP_R[2]); paddle.rotation.y = -0.6;
-  guard.add(paddle);
-  guard.position.set(1.55, ROAD_TOP, -0.75); guard.rotation.y = Math.PI / 2 - 0.12;
-  TXT.add(R, guard); TXT.contact(R, guard, { dirt: false });
+  /* ---- THE WAINSCOT: turquoise raised panels, stiles and rails, a chair rail cap and a shoe at the floor ---- */
+  const enamel = M('turquoise-enamel-paint', { color: 0x1a9fd8, roughness: 0.36, clearcoat: 0.4, clearcoatRoughness: 0.35 }, true);
+  const wainscot = (x0, x1) => { const L = x1 - x0, cx0 = (x0 + x1) / 2;
+    rb(L, 0.2, 0.024, 0.004, enamel, cx0, 0.1, ZF + 0.012); barX(L, 0.009, enamel, cx0, 0.2, ZF + 0.02); barX(L, 0.012, enamel, cx0, 0.012, ZF + 0.026);
+    rb(L, 0.62, 0.008, 0.002, enamel, cx0, 0.21 + 0.31, ZF + 0.004);
+    rb(L, 0.1, 0.02, 0.004, enamel, cx0, 0.26, ZF + 0.01); rb(L, 0.1, 0.02, 0.004, enamel, cx0, 0.78, ZF + 0.01);
+    rb(L + 0.02, 0.05, 0.046, 0.014, enamel, cx0, 0.855, ZF + 0.023);
+    const n = Math.max(1, Math.round(L / 0.62)), p = L / n;
+    for (let i = 0; i <= n; i++) rb(0.1, 0.42, 0.02, 0.004, enamel, x0 + i * p + (i === 0 ? 0.05 : i === n ? -0.05 : 0), 0.52, ZF + 0.01);
+    for (let i = 0; i < n; i++) { const fx = x0 + (i + 0.5) * p; rb(p - 0.16, 0.34, 0.02, 0.009, enamel, fx, 0.52, ZF + 0.012); } };
+  wainscot(-5, JX - CAS - 0.05); wainscot(DW / 2 + CAS + 0.05, 5);
 
-  /* ---- THE CHILDREN: the deck's child model at a child's height beside the guard, each in a cap with a big bright
-   * backpack, walking away from the lens toward the far curb ---- */
-  const kidSpec = [
-    { tall: 1.02, seed: 31, shirt: 0xffc145, trousers: 0x2b3f9c, cap: 0xff5a8a, pack: 0x7b55f0, x: -0.35, z: 0.85 },
-    { tall: 1.16, seed: 44, shirt: 0x3fb0ff, trousers: 0x3a2f7a, cap: 0xffc145, pack: 0xff5a3c, x: 0.45, z: 0.15 }
-  ];
-  const kids = kidSpec.map((k, i) => {
-    const c = K.make('child', { tall: k.tall, seed: k.seed, pose: 'walk', role: 'resident', hat: 'cap', hatColor: k.cap, shirt: k.shirt, trousers: k.trousers, vest: false });
-    const s = k.tall / 1.1, pm = new THREE.MeshPhysicalMaterial({ name: 'nylon-backpack', color: k.pack, roughness: 0.62, sheen: 0.6, sheenColor: 0xffffff });
-    const pk = new THREE.Group(); pk.name = 'backpack-' + i;
-    const body = TXT.roundedBox(0.30 * s, 0.36 * s, 0.17 * s, 0.06 * s, pm); pk.add(body);
-    const pocket = TXT.roundedBox(0.22 * s, 0.15 * s, 0.07 * s, 0.03 * s, pm); pocket.position.set(0, -0.08 * s, -0.1 * s); pk.add(pocket);
-    const trim = new THREE.MeshStandardMaterial({ name: 'black-webbing', color: 0x2a2440, roughness: 0.8 });
-    const zip = TXT.roundedBox(0.24 * s, 0.012 * s, 0.012 * s, 0.004 * s, trim); zip.position.set(0, 0.0, -0.137 * s); pk.add(zip);
-    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.04 * s, 0.009 * s, 8, 16, Math.PI), trim); loop.position.set(0, 0.18 * s, 0.02 * s); pk.add(loop);
-    [-1, 1].forEach((sd) => { const st = TXT.tube([[sd * 0.09 * s, 0.17 * s, 0.07 * s], [sd * 0.1 * s, 0.2 * s, 0.16 * s], [sd * 0.11 * s, 0.05 * s, 0.2 * s], [sd * 0.12 * s, -0.12 * s, 0.13 * s]], 0.012 * s, trim); pk.add(st); });
-    pk.position.set(0, 0.63 * k.tall, -(0.075 * k.tall + 0.085 * s)); pk.rotation.x = 0.06;
-    c.add(pk);
-    c.position.set(k.x, ROAD_TOP, k.z); c.rotation.y = Math.PI + 0.08 * (i ? -1 : 1);
-    TXT.add(R, c); TXT.contact(R, c, { dirt: false });
-    c.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(c), h = bb.max.y - ROAD_TOP;
-    if (Math.abs(h / k.tall - 1) > 0.08) throw new Error('child ' + i + ' stands ' + h.toFixed(2) + ' m, planned ' + k.tall);
-    return c;
-  });
-  guard.updateMatrixWorld(true);
-  { const gh = new THREE.Box3().setFromObject(guard).max.y - ROAD_TOP; kids.forEach((c, i) => { const h = new THREE.Box3().setFromObject(c).max.y - ROAD_TOP; if (h / gh > 0.72) throw new Error('child ' + i + ' is ' + (h / gh).toFixed(2) + ' of the guard, too tall to read as a child'); }); }
+  /* ---- THE MARKS: pencil ticks climbing the reveal, each with a scrawl beside it (illegible, no numeral, no name) ---- */
+  const PLH = DH, PLW = WT + 0.02;
+  let todayH = null;
+  const marks = (todayY) => (g, w, h) => { g.clearRect(0, 0, w, h); const r = rng(12);
+    const line = (hm, fresh) => { const y = (1 - hm / PLH) * h, x1 = w * (0.62 + 0.12 * r());
+      g.strokeStyle = fresh ? 'rgba(44,30,70,0.95)' : 'rgba(70,58,98,' + (0.55 + 0.2 * r()) + ')'; g.lineCap = 'round';
+      g.lineWidth = fresh ? 6.5 : 5; g.beginPath(); g.moveTo(8, y + (r() - 0.5) * 2); g.lineTo(x1, y + (r() - 0.5) * 3); g.stroke();
+      /* a scrawl under the tick: loops and a dash, never a letter or a digit */
+      g.lineWidth = fresh ? 3.2 : 2.6; g.beginPath(); let x = 14 + r() * 10, yy = y + 16 + r() * 4; g.moveTo(x, yy);
+      for (let k = 0; k < 9; k++) { x += 9 + r() * 6; g.quadraticCurveTo(x - 6, yy - 9 - r() * 6, x, yy + (r() - 0.5) * 3); }
+      g.stroke(); g.beginPath(); g.moveTo(x + 10, yy - 2); g.lineTo(x + 26 + r() * 12, yy - 3); g.stroke(); };
+    TICKS.forEach((t) => line(t, false));
+    if (todayY != null) line(todayY, true);
+    for (let k = 0; k < 400; k++) { g.fillStyle = 'rgba(80,60,100,' + (0.04 + 0.05 * r()) + ')'; g.fillRect(r() * w * 0.8, r() * h, 1.4, 1.4); } };
 
-  /* ---- THE STOPPED TRAFFIC: a school bus in the far lane at its line on the right, a crossover in the near lane on the left ---- */
-  const bus = K.make('school_bus', { seed: 2, stopArm: true, district: null, whiteRoof: true });
-  bus.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry' && m.material && m.material.map && m.material.map.isCanvasTexture) m.visible = false; });   /* no legible lettering */
-  bus.rotation.y = -Math.PI / 2; bus.position.set(2.85 + 5.6, 0.06, -1.8); TXT.add(R, bus); TXT.contact(R, bus, { dirt: false });
-  const car = K.make('crossover', { seed: 4, color: 0x2f6fe0, metallic: 0.6 });
-  car.rotation.y = Math.PI / 2; car.position.set(-2.85 - 2.34, 0.06, 1.8); TXT.add(R, car); TXT.contact(R, car, { dirt: false });
+  /* ---- THE CHILD: the deck's child at a child's height, nose to the jamb, back to the camera's side ---- */
+  const child = K.make('child', { tall: TALL, seed: 58, pose: 'stand', role: 'resident', hat: 'none', shirt: 0xf0436e, trousers: 0x2f4fb8, vest: false, headPitch: -0.05 });
+  /* a child's head is a larger share of the body than an adult's: the head pivot (the group at the neck carrying the
+   * face) grows by HEAD_K so the figure reads as a child, never a small adult */
+  const HEAD_K = 1.28; let headPivot = null;
+  child.traverse((m) => { if (headPivot || !m.isMesh || !m.material || !/p-skin-face/.test(m.material.name || '')) return; headPivot = m.parent; });
+  if (headPivot && headPivot.children.length > 40) throw new Error('the head group holds the whole body');
+  if (!headPivot) throw new Error('the child head pivot was not found');
+  /* the person is built flat: every head part (face, hair, brows, eyes, ears) is a mesh of its own whose geometry starts
+   * above the chin, so those grow about the chin point and the body stays */
+  { let face = null; headPivot.children.forEach((m) => { if (m.isMesh && /p-skin-face/.test(m.material.name || '')) face = m; });
+    face.geometry.computeBoundingBox(); const fb = face.geometry.boundingBox, chin = new THREE.Vector3((fb.min.x + fb.max.x) / 2, fb.min.y, (fb.min.z + fb.max.z) / 2);
+    let n = 0; headPivot.children.forEach((m) => { if (!m.isMesh) return; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m.matrix);
+      const top = face.geometry.boundingBox.max.y; if (b.min.y < chin.y - 0.03 && !(b.max.y > top - 0.03 && (b.min.y + b.max.y) / 2 > chin.y - 0.06)) return; m.position.sub(chin).multiplyScalar(HEAD_K).add(chin); m.scale.multiplyScalar(HEAD_K); n++; });
+    if (n < 2) throw new Error('only ' + n + ' head parts found'); }
+  child.rotation.y = -Math.PI / 2;
+  child.position.set(JX + 0.2, 0.004, -0.13);
+  TXT.add(R, child); TXT.contact(R, child, { dirt: false });
+  child.updateMatrixWorld(true);
+  let cb = new THREE.Box3().setFromObject(child);
+  if (cb.min.x < JX + 0.004) { child.position.x += (JX + 0.006 - cb.min.x); child.updateMatrixWorld(true); cb = new THREE.Box3().setFromObject(child); }
+  const kidH = cb.max.y - 0.004;
+  if (Math.abs(kidH / TALL - 1) > 0.07) throw new Error('the child stands ' + kidH.toFixed(3) + ' m, planned ' + TALL);
+  /* the crown: the highest skin or hair within the head's own span */
+  let crown = { y: -1, x: 0, z: 0 }; { const v = new THREE.Vector3(); child.traverse((m) => { if (!m.isMesh || !m.geometry.attributes.position) return; const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (v.y > crown.y) crown = { y: v.y, x: v.x, z: v.z }; } }); }
+  todayH = crown.y - 0.004;
+  if (!(todayH > TICKS[TICKS.length - 1] + 0.02)) throw new Error('today\'s mark ' + todayH.toFixed(3) + ' must stand above every older tick');
+  TICKS.forEach((t, i) => { if (i && !(t > TICKS[i - 1])) throw new Error('the ticks must climb'); });
 
-  /* the bus's red warning lamps, high on its front corners, and the crossover's hazard lamps: the frame's two lights that act */
-  const lampMat = (c, n) => new THREE.MeshStandardMaterial({ name: n, color: c, emissive: c, emissiveIntensity: 2.4, roughness: 0.3 });
-  const busLamps = [];
-  /* the warning lamps sit on the front of the roof cap, found from the bus's own built geometry (the highest meshes' front edge) */
-  bus.updateMatrixWorld(true);
-  let roofFront = -1e9, roofTop = 0;
-  { let mx = 1e9, top = 0; bus.traverse((m) => { if (!m.isMesh || !m.visible) return; const b = new THREE.Box3().setFromObject(m); if (b.min.y > 2.35 && b.max.x - b.min.x > 1.0) { mx = Math.min(mx, b.min.x); top = Math.max(top, b.max.y); } }); roofFront = mx; roofTop = top; }
-  if (!(roofFront > 2.85 && roofFront < 6)) throw new Error('bus roof front not found: ' + roofFront);
-  [[-1, 0], [1, 1]].forEach(([sd, ph]) => { const hood = TXT.roundedBox(0.08, 0.2, 0.26, 0.03, new THREE.MeshStandardMaterial({ name: 'black-lamp-housing', color: 0x221c33, roughness: 0.5 }));
-    hood.position.set(roofFront - 0.02, roofTop - 0.2, -1.8 + sd * 0.95); R.scene.add(hood);
-    const L = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), lampMat(0xff2a2a, 'bus-warning-lamp-' + ph));
-    L.scale.x = 0.5; L.position.set(roofFront - 0.06, roofTop - 0.2, -1.8 + sd * 0.95); R.scene.add(L); busLamps.push(L); });
-  /* the bus's stop arm is swung out (its lettering hidden): its two red lamps flash in turn */
-  const armLamps = []; let octM = null; bus.traverse((m) => { if (m.isMesh && m.material && /stopred/i.test(m.material.name || '')) octM = m; });
-  if (!octM) throw new Error('the bus stop arm was not found');
-  [0.17, -0.17].forEach((dy, i) => { const L = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), lampMat(0xff3030, 'stop-arm-lamp-' + i)); L.position.set(0, dy, 0.006); octM.parent.add(L); armLamps.push(L); });
-  const hazards = [];
-  [-1, 1].forEach((sd) => { [[-2.85 + 0.02, 0.86], [-2.85 - 4.66, 0.92]].forEach(([x, y]) => { const L = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), lampMat(0xffa21a, 'hazard-lamp')); L.position.set(x, y, 1.8 + sd * 0.86); R.scene.add(L); hazards.push(L); }); });
+  const mk = tex(THREE, 512, 2048, marks(todayH));
+  const markMat = M('pencil-marks', { map: mk, transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }); markMat.userData.txSurface = false;
+  const markP = new THREE.Mesh(new THREE.PlaneGeometry(PLW, PLH), markMat); markP.rotation.y = Math.PI / 2; markP.position.set(JX + 0.0005, PLH / 2, 0); markP.receiveShadow = true; markP.userData.txBevel = false; R.scene.add(markP);
 
-  /* ---- THE PLACE: a live oak on the far lawn, a school wing beyond,  ---- */
-  const oak = K.make('live_oak', { seed: 9, height: 5.4, spread: 11 }); oak.position.set(-11, 0, -27); TXT.add(R, oak);
-  /* a row of live oaks along the school's frontage, low enough to stay under the type */
-  const oaks = [[2, -30, 5.0, 10, 91], [12, -24, 5.3, 11, 92], [24, -33, 5.0, 10, 93], [-24, -38, 5.0, 10, 94]].map(([x, z, h, sp, sd]) => { const t = K.make('live_oak', { seed: sd, height: h, spread: sp }); t.position.set(x, 0, z); TXT.add(R, t); return t; });
-  const school = K.make('school', { seed: 5, length: 60 }); if (school.userData.flagpole) school.remove(school.userData.flagpole);   /* no flag pole through the sky the type sits in */
-  school.position.set(-18, 0, -62); TXT.add(R, school);
-  /* two live oaks behind the lens, toward the sun, out of frame: their long crowns' shade falls across the near lawn
-   * the type sits on, dappled violet, and their trunks' shadows reach toward the curb */
-  [[-12.5, 20.8, 5.6, 9, 13], [-6.5, 21.6, 5.2, 8.5, 17], [-0.5, 20.4, 5.8, 9.5, 19]].forEach(([x, z, h, sp, sd]) => { const t = K.make('live_oak', { seed: sd, height: h, spread: sp }); t.position.set(x, 0, z); TXT.add(R, t); });
-  /* the walk the children are headed for: a far sidewalk along the curb and a concrete path straight from the crossing to the school */
-  const walkMat = new THREE.MeshStandardMaterial({ name: 'conc-walk', color: 0xeadad0, roughness: 0.86 });
-  const side = TXT.roundedBox(120, 0.1, 1.7, 0.03, walkMat); side.position.set(0, 0.0, -5.25); side.receiveShadow = true; R.scene.add(side);
-  const path = TXT.roundedBox(2.2, 0.1, 50, 0.03, walkMat); path.position.set(0, 0.0, -31.1); path.receiveShadow = true; R.scene.add(path);
-  /* mown stripes on the school lawn, running toward the school */
-  const mow = CH.canvasTex(THREE, 512, 64, (g, w, h) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? 'rgba(255,250,210,0.10)' : 'rgba(40,30,80,0.10)'; g.fillRect(i * w / 16, 0, w / 16, h); } });
-  const mowMat = new THREE.MeshStandardMaterial({ name: 'mown-turf', map: mow, transparent: true, depthWrite: false, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2 }); mowMat.userData.txSurface = false;
-  const mowP = new THREE.Mesh(new THREE.PlaneGeometry(96, 52), mowMat); mowP.rotation.x = -Math.PI / 2; mowP.position.set(0, 0.012, -32.2); mowP.receiveShadow = true; mowP.userData.txBevel = false; R.scene.add(mowP);
-  /* winter grass on both lawns, golden and straw, a tuft field that breaks every curb line */
-  TXT.scatter(R, { kind: 'grass', count: 4200, area: [-18, 4.5, 18, 16], seed: 707, scale: [0.12, 0.24], colors: [0xb4b85a, 0x94a452, 0xd0c470, 0x7e9c66, 0xa8a84e] });
-  TXT.scatter(R, { kind: 'grass', count: 1800, area: [-18, -9, 18, -4.6], seed: 708, scale: [0.1, 0.2], colors: [0xb4b85a, 0x94a452, 0xd0c470, 0x7e9c66, 0xa8a84e] });
+  /* ---- THE BOOK: a big cloth hardback, boards proud of a cream page block, a rounded spine, held flat on the crown and
+   * butted against the jamb where today's mark is drawn ---- */
+  const BL = 0.33, BW = 0.255, BT = 0.046;
+  const clothPaint = (bump) => (g, w, h) => { const r = rng(bump ? 15 : 14); g.fillStyle = bump ? '#808080' : '#e2413a'; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 2) { g.fillStyle = bump ? 'rgba(255,255,255,.18)' : 'rgba(255,190,170,.06)'; g.fillRect(0, y, w, 1); }
+    for (let x = 0; x < w; x += 2) { g.fillStyle = bump ? 'rgba(0,0,0,.14)' : 'rgba(90,10,30,.06)'; g.fillRect(x, 0, 1, h); }
+    for (let k = 0; k < 1500; k++) { g.fillStyle = r() < 0.5 ? 'rgba(90,10,30,.1)' : 'rgba(255,210,190,.08)'; g.fillRect(r() * w, r() * h, 2, 2); }
+    if (!bump) for (let k = 0; k < 40; k++) { g.strokeStyle = 'rgba(255,214,190,' + (0.08 + 0.1 * r()) + ')'; g.lineWidth = 1 + r() * 2; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 40, y + (r() - 0.5) * 40); g.stroke(); } };
+  const cloth = M('bookcloth-fabric', { color: 0xffffff, map: tex(THREE, 256, 256, clothPaint(false), [2, 2]), bumpMap: (() => { const t = tex(THREE, 256, 256, clothPaint(true), [2, 2]); t.colorSpace = THREE.NoColorSpace; return t; })(), bumpScale: 1.2, roughness: 0.78, sheen: 0.4, sheenColor: 0xffc0b0 }, true);
+  const pagePaint = (g, w, h) => { const r = rng(16); g.fillStyle = '#f6ead0'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 2 + Math.floor(r() * 2)) { g.fillStyle = 'rgba(150,120,100,' + (0.12 + 0.14 * r()) + ')'; g.fillRect(0, y, w, 1); } };
+  const pages = M('paper-pages', { color: 0xffffff, map: tex(THREE, 512, 128, pagePaint), roughness: 0.9 });
+  const book = new THREE.Group(); book.name = 'hardback-book';
+  const board = (y) => { const b = TXT.roundedBox(BL, 0.0042, BW, 0.0018, cloth); b.position.set(BL / 2, y, 0); book.add(b); };
+  board(0.0021); board(BT - 0.0021);
+  const block = TXT.roundedBox(BL - 0.008, BT - 0.0084, BW - 0.012, 0.002, pages); block.position.set(BL / 2, BT / 2, -0.004); book.add(block);
+  const spine = new THREE.Mesh(new THREE.CylinderGeometry(BT / 2, BT / 2, BL, 28), cloth); spine.rotation.z = Math.PI / 2; spine.scale.set(1, 1, 0.42); spine.position.set(BL / 2, BT / 2, BW / 2 - 0.003); book.add(spine);
+  const band = M('silk-headband-fabric', { color: 0xffd23c, roughness: 0.5 });
+  [0.004, BL - 0.004].forEach((x) => { const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, BT - 0.012, 10), band); hb.position.set(x, BT / 2, BW / 2 - 0.012); book.add(hb); });
+  book.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+  book.position.set(JX + 0.0008, todayH, crown.z); book.rotation.z = 0.0;
+  R.scene.add(book);
 
-  /* ---- THE LIGHT ---- */
-  TXT.deckRig(R, CH.rigSpec(W2, 36, 4096), Object.assign(CH.rigOpts([1, 0, -1], { distance: 60, shadowFar: 140, normalBias: 0.02 }), { light: LIGHT }));
-  CH.unacne(R, 0.02);
+  /* a yellow hex pencil waiting on the book, sharpened, with a ferrule and an eraser */
+  const pencil = new THREE.Group(); pencil.name = 'pencil';
+  const pYel = M('yellow-pencil-paint', { color: 0xffc23a, roughness: 0.32, clearcoat: 0.6 }, true);
+  const pWood = M('cedar-wood', { color: 0xe7b585, roughness: 0.8 }), pLead = M('graphite-lead', { color: 0x3a3448, roughness: 0.4, metalness: 0.3 });
+  const pFer = M('brushed-brass-ferrule', { color: 0xd8c08a, metalness: 1, roughness: 0.3 }), pEr = M('pink-eraser-rubber', { color: 0xff8fa8, roughness: 0.85 });
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0038, 0.15, 6), pYel); pencil.add(shaft);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0036, 0.019, 18), pWood); cone.position.y = 0.0845; pencil.add(cone);
+  const lead = new THREE.Mesh(new THREE.CylinderGeometry(0.0002, 0.0012, 0.005, 12), pLead); lead.position.y = 0.0965; pencil.add(lead);
+  const fer = new THREE.Mesh(new THREE.CylinderGeometry(0.0041, 0.0041, 0.013, 18), pFer); fer.position.y = -0.0815; pencil.add(fer);
+  const er = TXT.roundedBox(0.0074, 0.009, 0.0074, 0.0034, pEr); er.position.y = -0.092; pencil.add(er);
+  pencil.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+  const pencilRoll = new THREE.Group(); pencilRoll.add(pencil); pencil.rotation.z = Math.PI / 2;
+  pencilRoll.position.set(JX + 0.17, todayH + BT + 0.0038, crown.z + 0.03); pencilRoll.rotation.y = 0.5;
+  R.scene.add(pencilRoll);
 
-  /* ---- THE CHECKS: the figures read in the crossing, small, and clear of the type ---- */
+  /* ---- ROOM B through the doorway: the door leaf swung back, turquoise four panels, a brass knob ---- */
+  const doorM = M('turquoise-door-paint', { color: 0x3cc4f0, roughness: 0.38, clearcoat: 0.35 }, true);
+  const door = new THREE.Group(); door.name = 'door-leaf';
+  { const leaf = TXT.roundedBox(DW - 0.01, DH - 0.01, 0.042, 0.006, doorM); leaf.position.set((DW - 0.01) / 2, DH / 2, 0); door.add(leaf);
+    [[0.55, 0.42], [1.4, 0.7]].forEach(([cy, ph]) => [0.24, 0.62].forEach((cx) => { [-1, 1].forEach((s) => { const f = TXT.roundedBox(0.3, ph, 0.012, 0.006, doorM); f.position.set(cx, cy, s * 0.024); door.add(f); }); }));
+    const brass = M('polished-brass-knob', { color: 0xf0c060, metalness: 1, roughness: 0.22 });
+    [-1, 1].forEach((s) => { const k = new THREE.Mesh(new THREE.SphereGeometry(0.028, 24, 16), brass); k.position.set(DW - 0.075, 0.95, s * 0.068); door.add(k);
+      const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.01, 24), brass); rose.rotation.x = Math.PI / 2; rose.position.set(DW - 0.075, 0.95, s * 0.026); door.add(rose);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.012, 0.04, 16), brass); neck.rotation.x = Math.PI / 2; neck.position.set(DW - 0.075, 0.95, s * 0.045); door.add(neck); }); }
+  door.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+  door.position.set(JX + 0.005, 0.006, -WT / 2 - 0.03); door.rotation.y = 1.78;
+  R.scene.add(door);
+
+  /* ---- THE WINDOW AND THE OAK: an unseen sash window toward the sun, and a live oak's leaves outside it, cast into the
+   * key as two masks the camera never draws. The leaves move in the film; the sash does not ---- */
+  const L = new THREE.Vector3(Math.sin(LIGHT.az * Math.PI / 180) * Math.cos(LIGHT.el * Math.PI / 180), Math.sin(LIGHT.el * Math.PI / 180), Math.cos(LIGHT.az * Math.PI / 180) * Math.cos(LIGHT.el * Math.PI / 180));
+  const P0 = new THREE.Vector3(JX + 0.1, 0.95, 0.05);
+  const maskMesh = (paint, size, dist, name, res) => { const t = tex(THREE, res || 1024, res || 1024, paint);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, colorWrite: false, depthWrite: false, side: THREE.DoubleSide }));
+    m.material.name = name; m.material.userData.txSurface = false; m.userData.txBevel = false;
+    m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5, side: THREE.DoubleSide });
+    m.position.copy(P0).addScaledVector(L, dist); m.lookAt(P0); m.castShadow = true; m.receiveShadow = false; m.name = name; R.scene.add(m); return m; };
+  /* the sash: opaque everywhere but a 1.3 by 1.7 m two over two window centred on the doorway, so the patch of sun lands
+   * on the jamb, the child and the wainscot, and the plaster under the type stays in the room's violet shade */
+  const SASH = 14, HW = 1.3, HH = 1.6;
+  const sash = maskMesh((g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); const k = w / SASH;
+    const x0 = w / 2 - HW / 2 * k, x1 = w / 2 + HW / 2 * k, y0 = h / 2 - HH / 2 * k + 0.22 * k, y1 = y0 + HH * k; g.clearRect(x0, y0, x1 - x0, y1 - y0);
+    g.fillRect((x0 + x1) / 2 - 0.025 * k, y0, 0.05 * k, y1 - y0); g.fillRect(x0, (y0 + y1) / 2 - 0.035 * k, x1 - x0, 0.07 * k);
+    g.fillRect(x0, y0 + (y1 - y0) * 0.25 - 0.015 * k, x1 - x0, 0.03 * k); g.fillRect(x0, y0 + (y1 - y0) * 0.75 - 0.015 * k, x1 - x0, 0.03 * k); }, SASH, 3.4, 'window-sash-mask', 2048);
+  const leaves = maskMesh((g, w, h) => { g.clearRect(0, 0, w, h); const r = rng(33); g.fillStyle = '#000'; g.strokeStyle = '#000';
+    const branch = (x, y, a, len, depth) => { const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len; g.lineWidth = Math.max(2, depth * 4); g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke();
+      for (let k = 0; k < 7; k++) { const t = r(), lx = x + (x2 - x) * t + (r() - 0.5) * 30, ly = y + (y2 - y) * t + (r() - 0.5) * 30; g.beginPath(); g.ellipse(lx, ly, 9 + r() * 9, 5 + r() * 5, r() * 3.14, 0, 7); g.fill(); }
+      if (depth > 0) { branch(x2, y2, a + 0.5 + r() * 0.4, len * 0.7, depth - 1); branch(x2, y2, a - 0.5 - r() * 0.4, len * 0.7, depth - 1); } };
+    branch(w * 0.74, h * 0.3, 2.4, 75, 4); branch(w * 0.66, h * 0.26, 1.9, 70, 3); branch(w * 0.3, h * 0.36, 0.7, 60, 3); branch(w * 0.74, h * 0.62, 2.9, 55, 3); }, 3.4, 2.2, 'oak-leaf-mask');
+  const leavesBase = leaves.position.clone();
+
+  /* ---- THE KEY ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 5.5, 4096), Object.assign(CH.rigOpts([P0.x, P0.y, P0.z], { distance: 9, shadowFar: 30, normalBias: 0.012 }), { light: LIGHT }));
+  CH.unacne(R, 0.012);
+
+  /* ---- THE CHECKS ---- */
   const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  if (dk.bottom > 520) throw new Error('the dek runs too low: bottom ' + Math.round(dk.bottom));
   const tbox = [Math.min(hk.left, dk.left) - 12, hk.top - 12, Math.max(hk.right, dk.right) + 12, dk.bottom + 12];
-  if (dk.bottom > 1205) throw new Error('the dek runs into the footer: bottom ' + Math.round(dk.bottom));
-  [guard, ...kids].forEach((o, i) => { const r = CH.rectOf(THREE, R, o, 0);
-    if (i === 0) { const top = new THREE.Box3().setFromObject(o).max.y - 0.0, a = CH.project(THREE, R, [o.position.x, ROAD_TOP, o.position.z]), b = CH.project(THREE, R, [o.position.x, 1.84 + ROAD_TOP, o.position.z]), hpx = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      if (hpx > CH.H / 5) throw new Error('the guard stands ' + Math.round(hpx) + ' px, over a fifth of the frame'); }
-    if (r[0] < tbox[2] && r[0] + r[2] > tbox[0] && r[1] < tbox[3] && r[1] + r[3] > tbox[1]) throw new Error('figure ' + i + ' sits in the type box'); });
-  /* the type stands in clear sky: the horizon and every tall thing stay under the dek */
-  { const hy = horizonY(); if (hy < dk.bottom + 30) throw new Error('the horizon at y ' + Math.round(hy) + ' runs into the type at ' + Math.round(dk.bottom));
-    [['oak', oak], ['school', school], ['bus', bus], ...oaks.map((t, i) => ['oak ' + i, t])].forEach(([n, o]) => { const r = CH.rectOf(THREE, R, o, 0); if (r[1] < dk.bottom + 16 && r[0] < tbox[2] && r[0] + r[2] > tbox[0]) throw new Error(n + ' rises into the type: top ' + Math.round(r[1]) + ' dek ' + Math.round(dk.bottom) + ' horizon ' + Math.round(horizonY())); }); }
-  window.__dbg07 = { guard: CH.rectOf(THREE, R, guard, 0).map(Math.round), kids: kids.map((k) => CH.rectOf(THREE, R, k, 0).map(Math.round)), tbox: tbox.map(Math.round) };
+  /* the type stands on the plaster: the door head's cap moulding projects under the dek across the type's width */
+  { const capY = DH + CAS + 0.05; [-DW / 2 - CAS - 0.06, DW / 2 + CAS + 0.06].forEach((x) => { const q = CH.project(THREE, R, [x, capY, ZF + 0.06]); if (q[1] < dk.bottom + 16) throw new Error('the door head at y ' + Math.round(q[1]) + ' runs into the type at ' + Math.round(dk.bottom)); }); }
+  /* the book is on the crown and against the jamb */
+  { book.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(book); if (Math.abs(bb.min.x - JX) > 0.004) throw new Error('the book is ' + (bb.min.x - JX).toFixed(3) + ' m off the jamb');
+    if (Math.abs(bb.min.y - crown.y) > 0.012) throw new Error('the book floats ' + (bb.min.y - crown.y).toFixed(3) + ' m over the crown'); }
+  /* the child: three quarters away and no taller on the frame than the brief allows */
+  { const a = CH.project(THREE, R, [child.position.x, 0, child.position.z]), b = CH.project(THREE, R, [child.position.x, kidH, child.position.z]), hpx = Math.abs(a[1] - b[1]);
+    if (hpx > CH.H * 0.38) throw new Error('the child stands ' + Math.round(hpx) + ' px, over 0.38 of the frame');
+    const r = CH.rectOf(THREE, R, child, 0); if (r[1] < tbox[3]) throw new Error('the child rises into the type'); }
+  const cpos = CH.project(THREE, R, [crown.x, crown.y, crown.z]);
+  window.__dbg07 = { crown: [crown.x, crown.y, crown.z].map((v) => +v.toFixed(3)), crownPx: cpos.map(Math.round), child: CH.rectOf(THREE, R, child, 0).map(Math.round), tbox: tbox.map(Math.round),
+    head: CH.project(THREE, R, [0, DH + CAS, ZF]).map(Math.round), floorJ: CH.project(THREE, R, [JX, 0, 0]).map(Math.round) };
 
-  /* ---- THE FILM: the bus lamps alternate, the hazards blink, the children walk on ---- */
-  busLamps.forEach((L, i) => TXT.act(R, L, 'fn', { name: 'bus-warning-' + i, fn: (t, obj) => { const on = Math.floor(t / 0.55 + i) % 2 === 0; obj.material.emissiveIntensity = on ? 2.4 : 0.15; } }));
-  armLamps.forEach((L, i) => TXT.act(R, L, 'fn', { name: 'stop-arm-lamp-' + i, fn: (t, obj) => { const on = Math.floor(t / 0.5 + i) % 2 === 0; obj.material.emissiveIntensity = on ? 3.0 : 0.12; } }));
-  hazards.forEach((L, i) => TXT.act(R, L, 'blink', { name: 'hazard-' + i, period: 1.1, duty: 0.5, low: 0.1 }));
-  kids.forEach((c, i) => TXT.act(R, c, 'drive', { name: 'child-walks-' + i, dir: [0, 0, -1], speed: 0.24 }));
+  /* ---- THE FILM: the oak's leaves stir in the window light, the pencil rolls a little on the book, the door leaf drifts ---- */
+  const lr = new THREE.Vector3().crossVectors(L, new THREE.Vector3(0, 1, 0)).normalize();
+  TXT.act(R, leaves, 'fn', { name: 'oak-leaves-stir', fn: (t, obj) => { const s = Math.sin(t * 2 * Math.PI / 3.6), s2 = Math.sin(t * 2 * Math.PI / 1.7 + 1);
+    obj.position.copy(leavesBase).addScaledVector(lr, 0.07 * s + 0.015 * s2).add(new THREE.Vector3(0, 0.025 * s2, 0)); obj.lookAt(P0); obj.rotateZ(0.05 * s); } });
+  TXT.act(R, pencil, 'fn', { name: 'pencil-rolls', fn: (t, obj) => { const s = Math.sin(t * 2 * Math.PI / 4.5); obj.rotation.x = s * 0.9; obj.position.z = -s * 0.9 * 0.0038; } });
+  TXT.act(R, door, 'swing', { name: 'door-drifts', axis: [0, 1, 0], amp: 0.07, period: 7.5 });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
@@ -228,8 +277,9 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count", ".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.55, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.40, fade: 180 });
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    [".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.78, fade: 110 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 170 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

@@ -74,7 +74,7 @@
           "text": "The vote on September 23rd was unanimous. The plan runs five fiscal years, 2027 through 2031. It promises \"a conservative approach to evaluation, deployment and monitoring of AI solutions.\"",
           "x": 74,
           "y": 359,
-          "w": 840,
+          "w": 820,
           "h": 171,
           "font_px": 31,
           "weight": "600",
@@ -184,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 30274,
+      "render_ms": 20908,
       "ok": true,
-      "load_ms": 413,
+      "load_ms": 263,
       "canvases": [
         {
           "x": 0,
@@ -198,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 95.6,
-          "variance": 2818.6
+          "mean": 88.5,
+          "variance": 1720.2
         }
       ],
       "breather": false,

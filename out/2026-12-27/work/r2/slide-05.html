@@ -1,0 +1,305 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-27, frame 5 of 9, THE FIX (c7 c10). LOOK V2 watch.
+     THE THROWN BREAKER. An open residential breaker panel, cream powder coat, surface mounted on a violet painted brick
+     garage wall, its door swung open on its right hinge. Two columns of black moulded breakers all on, and exactly
+     FIG.suspended_tools of them thrown to off: its toggle and a tag tied to it by a string carry the deck's accent, the AI tool
+     Parkland's monitoring caught. A low warm window key rakes across the brick from the left so every course casts.
+     Eye level, three quarter from the left. Type in the violet shade of the wall, a column to the left of the panel. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:540px; width:430px">They switched it off and fixed it</h1>
+<p class="dek" id="dek" data-follow="26" style="left:74px; width:448px; font-size:29px">Parkland suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.</p>
+<script>window.FIG = {"suspended_tools": 1};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-27-poolguard-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* TRUE SCALE, metres, y up, the wall's brick faces on z = BRICK_D, the panel's centre at PANEL_Y */
+const PW = 0.36, PH = 0.75, PD = 0.10;            /* the enclosure, the brief's 0.36 by 0.75 m */
+const PANEL_Y = 1.45, PANEL_X = 0;
+const ROWS = 14, COLS = 1, PITCH = 0.0254;         /* 14 one inch breakers in one column */
+const OFF_AT = [6, 0];                             /* which breaker is thrown: row 6 */
+const BRICK = [0.203, 0.057, 0.09], JOINT = 0.01, BRICK_D = 0.012;
+const KEY = { az: -46, el: 28 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'suspended_tools') throw new Error('FIG must carry exactly suspended_tools');
+  const NOFF = FIG.suspended_tools;
+  if (!Number.isInteger(NOFF) || NOFF < 1 || NOFF >= ROWS * COLS) throw new Error('suspended_tools must be a whole count under the breaker count: ' + NOFF);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The fix", counter: "05 / 09", src: "c7 c10", fit: { min: 70, max: 92, maxLines: 4 } });
+
+  const W2 = Object.assign({}, W);
+  const R = CH.stage(TXT, gl, W2, { fov: 30, near: 0.05, far: 200, fog: 0 });
+  TXT.sky(R, W2);
+
+  /* ---- THE WALL: painted common brick in running bond, every brick its own rounded block standing proud of a recessed
+   * mortar bed, so the raking key gives every course one lit top lip and one shadowed underside ---- */
+  const rnd = CH.rng(5051);
+  const paintTex = CH.canvasTex(THREE, 512, 256, (g, w, h) => {
+    const r = CH.rng(77); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 5000; i++) { const s = 0.7 + r() * 2.2, d = r(); g.fillStyle = d < 0.5 ? 'rgba(70,40,120,' + (0.05 + 0.12 * r()).toFixed(3) + ')' : 'rgba(255,240,250,' + (0.06 + 0.1 * r()).toFixed(3) + ')'; g.fillRect(r() * w, r() * h, s, s); }
+    for (let i = 0; i < 26; i++) { g.fillStyle = 'rgba(60,30,110,' + (0.12 + 0.2 * r()).toFixed(3) + ')'; g.beginPath(); g.ellipse(r() * w, r() * h, 1.5 + r() * 4, 1 + r() * 3, r() * 3, 0, 7); g.fill(); }   /* pits where the paint bridged */
+  });
+  const brickMat = new THREE.MeshStandardMaterial({ name: 'painted-brick', color: 0xffffff, map: paintTex, roughness: 0.82, metalness: 0 });
+  brickMat.userData.txSurface = 'paint';
+  const brickGeo = TXT.roundedBox(BRICK[0], BRICK[1], BRICK[2], 0.0045, brickMat, { segments: 3 }).geometry;
+  const X0 = -3.2, X1 = 2.6, Y0 = 0.2, Y1 = 3.4, px = BRICK[0] + JOINT, py = BRICK[1] + JOINT;
+  const list = [];
+  for (let j = 0; Y0 + j * py < Y1; j++) {
+    const off = (j % 2) * px / 2;
+    for (let i = -1; X0 + i * px < X1; i++) list.push([X0 + off + i * px + px / 2, Y0 + j * py + py / 2]);
+  }
+  const bricks = new THREE.InstancedMesh(brickGeo, brickMat, list.length); bricks.name = 'painted-brick-wall';
+  const base = new THREE.Color(0x6a50cf), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), cc = new THREE.Color();
+  list.forEach((p, k) => {
+    q.setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.02, (rnd() - 0.5) * 0.02, (rnd() - 0.5) * 0.012));
+    m4.compose(new THREE.Vector3(p[0], p[1], BRICK_D - BRICK[2] / 2 + (rnd() - 0.5) * 0.002), q, new THREE.Vector3(1 + (rnd() - 0.5) * 0.02, 1 + (rnd() - 0.5) * 0.05, 1));
+    bricks.setMatrixAt(k, m4);
+    cc.copy(base).offsetHSL((rnd() - 0.5) * 0.015, (rnd() - 0.5) * 0.06, (rnd() - 0.5) * 0.05); bricks.setColorAt(k, cc);
+  });
+  bricks.castShadow = true; bricks.receiveShadow = true; R.scene.add(bricks);
+  const mortarMat = new THREE.MeshStandardMaterial({ name: 'painted-mortar', color: 0xb6a2ff, roughness: 0.95 });
+  mortarMat.userData.txSurface = 'concrete';
+  const mortar = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0 + 1, Y1 - Y0 + 1), mortarMat);
+  mortar.position.set((X0 + X1) / 2, (Y0 + Y1) / 2, BRICK_D - 0.013); mortar.receiveShadow = true; mortar.userData.txBevel = false; R.scene.add(mortar);
+
+  /* ---- THE PANEL ---- */
+  /* powder coat: a butter cream with orange peel, rub marks and a few chips worn to grey primer near the edges */
+  const scuffPaint = (g, w, h) => { const r = CH.rng(909); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(160,130,110,' + (0.03 + 0.05 * r()).toFixed(3) + ')' : 'rgba(255,255,255,0.08)'; g.fillRect(r() * w, r() * h, 1.6, 1.6); }
+    for (let i = 0; i < 140; i++) { const e = r() < 0.5, x = e ? (r() < 0.5 ? r() * 40 : w - r() * 40) : r() * w, y = e ? r() * h : (r() < 0.5 ? r() * 40 : h - r() * 40);
+      g.strokeStyle = 'rgba(120,96,96,' + (0.08 + 0.18 * r()).toFixed(3) + ')'; g.lineWidth = 0.6 + r() * 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 50, y + (r() - 0.5) * 18); g.stroke(); }
+    for (let i = 0; i < 30; i++) { const x = r() < 0.5 ? r() * 30 : w - r() * 30, y = r() * h; g.fillStyle = 'rgba(118,112,128,' + (0.4 + 0.4 * r()).toFixed(3) + ')'; g.beginPath(); g.ellipse(x, y, 1 + r() * 3.5, 0.8 + r() * 2.5, r() * 3, 0, 7); g.fill(); }
+    const gr = g.createLinearGradient(0, h * 0.55, 0, h); gr.addColorStop(0, 'rgba(120,90,80,0)'); gr.addColorStop(1, 'rgba(120,90,80,0.12)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); };
+  const coatTex = CH.canvasTex(THREE, 512, 1024, scuffPaint);
+  const coat = new THREE.MeshPhysicalMaterial({ name: 'powder-coat-steel', color: 0xf6dfa8, map: coatTex, roughness: 0.5, metalness: 0.05, clearcoat: 0.25, clearcoatRoughness: 0.55 });
+  coat.userData.txSurface = 'paint';
+  const blackPlastic = new THREE.MeshPhysicalMaterial({ name: 'moulded-black-plastic', color: 0x2a2740, roughness: 0.38, clearcoat: 0.25, clearcoatRoughness: 0.35 });
+  blackPlastic.userData.txSurface = 'plastic';
+  const recess = new THREE.MeshStandardMaterial({ name: 'moulded-recess-plastic', color: 0x14121f, roughness: 0.6 });
+  const zinc = new THREE.MeshStandardMaterial({ name: 'zinc-plated-screw', color: 0xd8dce6, metalness: 1, roughness: 0.3 });
+  const GREEN_ALB = 0x25a571, GREEN_EM = 0.12;
+  const greenPlastic = new THREE.MeshPhysicalMaterial({ name: 'tag-accent-plastic', color: GREEN_ALB, roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.5, emissive: CH.ACCENT, emissiveIntensity: GREEN_EM });
+  const greenCard = new THREE.MeshStandardMaterial({ name: 'tag-accent-card', color: GREEN_ALB, roughness: 0.75, emissive: CH.ACCENT, emissiveIntensity: GREEN_EM, side: THREE.DoubleSide });
+  greenCard.userData.txSurface = 'fabric';
+
+  const panel = new THREE.Group(); panel.name = 'breaker-panel'; panel.position.set(PANEL_X, PANEL_Y, BRICK_D);
+  const T = 0.004, zf = PD;   /* sheet thickness, the front plane of the tub */
+  const box = (w, h, d, r, m, x, y, z, par) => { const b = TXT.roundedBox(w, h, d, r, m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; (par || panel).add(b); return b; };
+  box(PW, PH, T, 0.002, coat, 0, 0, T / 2);                                     /* back */
+  [-1, 1].forEach((s) => box(T * 1.5, PH, PD, 0.0025, coat, s * (PW / 2 - T * 0.75), 0, PD / 2));
+  [-1, 1].forEach((s) => box(PW, T * 1.5, PD, 0.0025, coat, 0, s * (PH / 2 - T * 0.75), PD / 2));
+  /* the front flange the door closes on, a rolled lip round the opening */
+  [-1, 1].forEach((s) => box(0.016, PH, 0.006, 0.0028, coat, s * (PW / 2 - 0.008), 0, zf - 0.003));
+  [-1, 1].forEach((s) => box(PW, 0.016, 0.006, 0.0028, coat, 0, s * (PH / 2 - 0.008), zf - 0.003));
+
+  /* the dead front, a cream sheet with the breaker windows cut through it */
+  const DFW = PW - 0.034, DFH = PH - 0.034, stackH = ROWS * PITCH, stackTop = 0.13;
+  const sh = new THREE.Shape(); sh.moveTo(-DFW / 2, -DFH / 2); sh.lineTo(DFW / 2, -DFH / 2); sh.lineTo(DFW / 2, DFH / 2); sh.lineTo(-DFW / 2, DFH / 2); sh.closePath();
+  const hole = (x0, y0, x1, y1) => { const h = new THREE.Path(); h.moveTo(x0, y0); h.lineTo(x0, y1); h.lineTo(x1, y1); h.lineTo(x1, y0); h.closePath(); sh.holes.push(h); };
+  const COLX = [0], BW = 0.09;
+  hole(-0.05, stackTop - stackH - 0.002, 0.05, stackTop + 0.002);            /* the branch breaker window */
+  hole(-0.05, stackTop + 0.046, 0.05, stackTop + 0.134);                        /* the main breaker window */
+  const dfGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.0015, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0012, bevelSegments: 2 });
+  const dfMap = coatTex.clone(); dfMap.repeat.set(1 / DFW, 1 / DFH); dfMap.offset.set(0.5, 0.5); dfMap.needsUpdate = true;
+  const coatDF = coat.clone(); coatDF.map = dfMap; coatDF.name = 'powder-coat-steel-dead-front';
+  const deadFront = new THREE.Mesh(dfGeo, coatDF); deadFront.position.z = zf + 0.0005; deadFront.castShadow = deadFront.receiveShadow = true; deadFront.name = 'dead-front'; panel.add(deadFront);
+  /* the shadowed interior seen past the breakers, and the bus behind them */
+  const inner = new THREE.MeshStandardMaterial({ name: 'panel-interior-steel', color: 0x3c3560, roughness: 0.7, metalness: 0.4 });
+  box(0.1, stackH + 0.012, 0.004, 0.001, inner, 0, stackTop - stackH / 2, zf - 0.03);
+  const copper = new THREE.MeshStandardMaterial({ name: 'tinned-copper-bus', color: 0xe09a62, metalness: 1, roughness: 0.32 });
+  [-0.006, 0.006].forEach((x) => box(0.006, stackH, 0.004, 0.001, copper, x, stackTop - stackH / 2, zf - 0.022));
+  /* four cover screws and the two door hinge knuckles */
+  [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach((c) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), zinc); s.rotation.x = Math.PI / 2; s.position.set(c[0] * (DFW / 2 - 0.018), c[1] * (DFH / 2 - 0.018), zf + 0.003); s.castShadow = true; panel.add(s);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.0012, 0.002), recess); slot.position.set(s.position.x, s.position.y, zf + 0.0085); slot.rotation.z = 0.6 + c[0] * 0.4; slot.userData.txBevel = false; panel.add(slot); });
+
+  /* a pressed step round the dead front's edge, so the sheet reads as formed steel and not a card */
+  [-1, 1].forEach((sd) => { box(0.006, DFH - 0.03, 0.0022, 0.001, coatDF, sd * (DFW / 2 - 0.012), 0, zf + 0.0032); box(DFW - 0.03, 0.006, 0.0022, 0.001, coatDF, 0, sd * (DFH / 2 - 0.012), zf + 0.0032); });
+  /* the stamped knockouts down the tub's side and across the dead front's blank top, each a raised ring with a pressed disc */
+  { const ko = (r, x, y, z, side) => { const g = new THREE.Group();
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.0016, 10, 48), coat), disc = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.62, r * 0.62, 0.0024, 40), coat);
+      const groove = new THREE.Mesh(new THREE.TorusGeometry(r * 0.72, 0.0012, 8, 48), recess);
+      disc.rotation.x = Math.PI / 2; [ring, disc, groove].forEach((m) => { m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; g.add(m); });
+      g.position.set(x, y, z); if (side) g.rotation.y = -Math.PI / 2; panel.add(g); };
+    [0.29, 0.17, 0.05, -0.07, -0.19, -0.31].forEach((y, i) => ko(i % 2 ? 0.017 : 0.023, -PW / 2 - 0.0012, y, PD * 0.52, true)); }
+  let aop = null;
+  /* the soft contact shade the enclosure leaves on the brick round its edges */
+  { const ao = CH.canvasTex(THREE, 256, 512, (g, w, h) => { g.clearRect(0, 0, w, h); const m = 46;
+      for (let k = 0; k < m; k++) { const a = 0.022 * (1 - k / m) ** 1.6; g.strokeStyle = 'rgba(18,10,48,' + a.toFixed(4) + ')'; g.lineWidth = 2; g.strokeRect(m - k, m - k, w - 2 * (m - k), h - 2 * (m - k)); }
+      g.fillStyle = 'rgba(18,10,48,0.5)'; g.fillRect(m, m, w - 2 * m, h - 2 * m); });
+    const am = new THREE.MeshBasicMaterial({ name: 'contact-shade', map: ao, transparent: true, depthWrite: false, toneMapped: false }); am.userData.txSurface = false;
+    aop = new THREE.Mesh(new THREE.PlaneGeometry(PW * 256 / (256 - 92), PH * 512 / (512 - 92)), am); aop.position.set(0, 0, 0.0016); aop.userData.txBevel = false; aop.renderOrder = 1; panel.add(aop); }
+  /* the circuit directory strips beside each column, ruled and blank, and scored knockout blanks below the stack */
+  const stripTex = CH.canvasTex(THREE, 64, 512, (g, w, h) => { g.fillStyle = '#efe9f4'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(110,96,150,0.55)'; g.lineWidth = 2;
+    for (let k = 0; k <= ROWS; k++) { const y = 6 + k * (h - 12) / ROWS; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } });
+  const stripMat = new THREE.MeshStandardMaterial({ name: 'directory-strip-paper', map: stripTex, roughness: 0.8 }); stripMat.userData.txSurface = 'fabric';
+  [-1, 1].forEach((sd) => { const st = new THREE.Mesh(new THREE.PlaneGeometry(0.026, stackH), stripMat); st.position.set(sd * 0.068, stackTop - stackH / 2, zf + 0.0035); st.userData.txBevel = false; st.receiveShadow = true; panel.add(st); });
+  const koMat = coatDF;
+  for (let k = 0; k < 3; k++) [-1, 1].forEach((sd) => { const ko = TXT.roundedBox(0.044, 0.02, 0.0016, 0.0007, koMat); ko.position.set(sd * 0.025, stackTop - stackH - 0.028 - k * 0.026, zf + 0.0028); ko.castShadow = ko.receiveShadow = true; panel.add(ko);
+    const sc = TXT.roundedBox(0.046, 0.0012, 0.0008, 0.0003, recess); sc.position.set(sd * 0.025, stackTop - stackH - 0.017 - k * 0.026, zf + 0.0026); panel.add(sc); });
+
+  /* ---- THE BREAKERS: two columns of moulded black bodies, each a one inch face with a raised boss and a toggle on a
+   * pivot. On leans toward the centre line, off leans out. The thrown one is the accent. ---- */
+  const handles = [];
+  const makeBreaker = (col, row, isOff) => {
+    const g = new THREE.Group(), side = 1, x = COLX[col], y = stackTop - (row + 0.5) * PITCH;
+    g.position.set(x, y, zf); panel.add(g);
+    box(BW, PITCH - 0.0012, 0.03, 0.0018, blackPlastic, 0, 0, -0.008, g);                  /* the body, its face 7 mm proud */
+    box(0.036, PITCH - 0.006, 0.006, 0.0018, recess, side * -0.004, 0, 0.008, g);             /* the handle well */
+    const piv = new THREE.Group(); piv.position.set(side * -0.004, 0, 0.009); g.add(piv);
+    const hm = isOff ? greenPlastic : blackPlastic;
+    const h = TXT.roundedBox(0.009, PITCH - 0.009, 0.03, 0.003, hm); h.position.set(0, 0, 0.014); h.castShadow = h.receiveShadow = true; piv.add(h);
+    const cap = TXT.roundedBox(0.015, PITCH - 0.0085, 0.006, 0.0024, hm); cap.position.set(0, 0, 0.029); cap.castShadow = true; piv.add(cap);
+    const ON = side * -0.45, OFF = side * 0.85;   /* rotation.y: on rocks left, the thrown one rocks hard the other way */
+    piv.rotation.y = isOff ? OFF : ON;
+    /* a moulded rib pair at the outer end of the face */
+    [0.0, 0.004].forEach((d) => box(0.0016, PITCH - 0.01, 0.0015, 0.0006, recess, side * (BW / 2 - 0.008 - d), 0, 0.0075, g));
+    piv.userData = { off: isOff, on: ON, offA: OFF, side };
+    handles.push({ piv, col, row, isOff, g });
+    return g;
+  };
+  for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) makeBreaker(c, r, r === OFF_AT[0] && c === OFF_AT[1]);
+
+  /* the main breaker, a wide two pole handle */
+  const mainG = new THREE.Group(); mainG.position.set(0, stackTop + 0.09, zf); panel.add(mainG);
+  box(0.098, 0.088, 0.03, 0.003, blackPlastic, 0, 0, -0.008, mainG);
+  box(0.06, 0.034, 0.006, 0.002, recess, 0, 0, 0.008, mainG);
+  const mainH = TXT.roundedBox(0.056, 0.014, 0.026, 0.005, blackPlastic); mainH.position.set(0, 0.008, 0.021); mainH.rotation.x = -0.45; mainH.castShadow = true; mainG.add(mainH);
+  [-0.022, 0.022].forEach((x) => box(0.008, 0.07, 0.003, 0.001, recess, x * 1.9, 0, 0.0075, mainG));
+
+  /* the count is read from FIG and checked against what was built */
+  const offBuilt = handles.filter((h) => h.isOff);
+  if (handles.length !== ROWS * COLS) throw new Error('built ' + handles.length + ' breakers, planned ' + ROWS * COLS);
+  if (offBuilt.length !== NOFF) throw new Error('drew ' + offBuilt.length + ' breakers off, FIG.suspended_tools says ' + NOFF);
+  handles.forEach((h) => { const off = Math.sign(h.piv.rotation.y) === h.piv.userData.side; if (off !== h.isOff) throw new Error('breaker ' + h.col + '/' + h.row + ' toggle disagrees with its state'); });
+
+  /* ---- THE TAG, tied to the thrown toggle with a string: a stiff card shipping tag with a reinforced eye ---- */
+  const thrown = offBuilt[0];
+  const tagPivot = new THREE.Group(); tagPivot.name = 'tag-pivot';
+  thrown.g.updateMatrixWorld(true);
+  tagPivot.position.set(thrown.g.position.x + 0.026, thrown.g.position.y - 0.003, zf + 0.03); panel.add(tagPivot);
+  const string = new THREE.MeshStandardMaterial({ name: 'cotton-string', color: 0xfaf3e6, roughness: 0.9 });
+  string.userData.txSurface = 'fabric';
+  /* the loop round the handle, then the fall to the tag eye */
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.0075, 0.0011, 8, 28), string); loop.rotation.y = Math.PI / 2; loop.position.set(-0.004, 0.004, -0.008); tagPivot.add(loop);
+  const fall = TXT.tube([[-0.004, -0.002, -0.006], [0.006, -0.026, -0.008], [0.022, -0.05, -0.014], [0.036, -0.07, -0.018]], 0.0011, string); tagPivot.add(fall);
+  const TW = 0.062, TH = 0.112, ch = 0.014;
+  const ts = new THREE.Shape(); ts.moveTo(-TW / 2 + ch, 0); ts.lineTo(TW / 2 - ch, 0); ts.lineTo(TW / 2, -ch); ts.lineTo(TW / 2, -TH); ts.lineTo(-TW / 2, -TH); ts.lineTo(-TW / 2, -ch); ts.closePath();
+  const eye = new THREE.Path(); eye.absarc(0, -0.011, 0.0035, 0, Math.PI * 2, true); ts.holes.push(eye);
+  const tagGeo = new THREE.ExtrudeGeometry(ts, { depth: 0.0012, bevelEnabled: true, bevelThickness: 0.0004, bevelSize: 0.0004, bevelSegments: 1 });
+  const tag = new THREE.Mesh(tagGeo, greenCard); tag.name = 'tag-card'; tag.position.set(0.037, -0.059, -0.022); tag.rotation.set(-0.1, 0.1, -0.08); tag.castShadow = tag.receiveShadow = true; tagPivot.add(tag);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0052, 0.0013, 8, 24), new THREE.MeshStandardMaterial({ name: 'tag-eye-card', color: 0xe8f6ee, roughness: 0.6 })); ring.position.set(0, -0.011, 0.0018); tag.add(ring);
+  tagPivot.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- THE DOOR, open on its right hinge, its inside facing the lens: a pressed tray with a blank directory card ---- */
+  const hinge = new THREE.Group(); hinge.name = 'panel-door'; hinge.position.set(PW / 2 + 0.002, 0, zf + 0.004); panel.add(hinge);
+  const DW = PW + 0.004, DH = PH + 0.004;
+  const doorTex = CH.canvasTex(THREE, 512, 1024, (g, w, h) => { scuffPaint(g, w, h); const r = CH.rng(313);
+    for (let i = 0; i < 220; i++) { g.strokeStyle = 'rgba(110,70,90,' + (0.15 + 0.3 * r()).toFixed(3) + ')'; g.lineWidth = 0.8 + r() * 2; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 90, y + (r() - 0.5) * 30); g.stroke(); }
+    const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(150,110,100,0.18)'); gr.addColorStop(0.5, 'rgba(150,110,100,0)'); gr.addColorStop(1, 'rgba(150,110,100,0.14)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const doorCoat = new THREE.MeshPhysicalMaterial({ name: 'powder-coat-steel-door', color: 0xc99a6e, map: doorTex, roughness: 0.58, metalness: 0.05, clearcoat: 0.2, clearcoatRoughness: 0.6 });
+  doorCoat.userData.txSurface = 'paint';
+  box(DW, DH, 0.0025, 0.0012, doorCoat, -DW / 2, 0, -0.012, hinge);
+  [-0.12, 0.12].forEach((y) => box(DW - 0.05, 0.022, 0.006, 0.0025, doorCoat, -DW / 2, y, -0.0145, hinge));   /* pressed stiffener ribs */
+  [-1, 1].forEach((s) => box(DW, 0.012, 0.014, 0.003, doorCoat, -DW / 2, s * (DH / 2 - 0.006), -0.005, hinge));
+  [-1, 1].forEach((s) => box(0.012, DH, 0.014, 0.003, doorCoat, -DW / 2 + s * (DW / 2 - 0.006), 0, -0.005, hinge));
+  const cardTex = CH.canvasTex(THREE, 256, 512, (g, w, h) => { g.fillStyle = '#d9c8a6'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(120,110,150,0.35)'; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(w / 2, 20); g.lineTo(w / 2, h - 20); g.stroke(); for (let y = 30; y < h - 20; y += 34) { g.beginPath(); g.moveTo(16, y); g.lineTo(w - 16, y); g.stroke(); } });
+  const card = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.22), new THREE.MeshStandardMaterial({ name: 'directory-card-paper', color: 0xd8c4a8, map: cardTex, roughness: 0.9 }));
+  card.material.userData.txSurface = 'fabric'; card.position.set(-DW / 2, 0.0, -0.0175); card.rotation.y = Math.PI; card.userData.txBevel = false; hinge.add(card);
+  const latch = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.009, 0.012, 20), zinc); latch.rotation.x = Math.PI / 2; latch.position.set(-DW + 0.02, 0, -0.019); hinge.add(latch);
+  [-1, 1].forEach((s) => { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.05, 14), zinc); k.position.set(0.0, s * 0.26, -0.006); k.castShadow = true; hinge.add(k); });
+  hinge.rotation.y = 2.05;
+  TXT.add(R, panel);
+  if (aop) { aop.castShadow = false; aop.receiveShadow = false; }
+  /* the garage floor, a concrete slab under the wall, out of frame below but the ground the room stands on */
+  TXT.ground(R, { surface: 'concrete', size: 14, tile: 2, seed: 2705 });
+
+  /* ---- CONDUITS into the top, a cable into the bottom ---- */
+  const emt = new THREE.MeshStandardMaterial({ name: 'galv-steel-conduit', color: 0xdcdfe8, metalness: 1, roughness: 0.36 });
+  [-0.08, 0.07].forEach((x, i) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 2.4, 24), emt); c.position.set(PANEL_X + x, PANEL_Y + PH / 2 + 1.2, BRICK_D + 0.035 + i * 0.012); TXT.add(R, c);
+    const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.012, 8), emt); nut.position.set(c.position.x, PANEL_Y + PH / 2 + 0.008, c.position.z); nut.castShadow = true; R.scene.add(nut);
+    [0.35, 0.95].forEach((dy) => { const st = TXT.roundedBox(0.03, 0.022, 0.03, 0.004, emt); st.position.set(c.position.x, PANEL_Y + PH / 2 + dy, BRICK_D + 0.02); st.castShadow = true; R.scene.add(st); }); });
+  const sheath = new THREE.MeshStandardMaterial({ name: 'nm-cable-sheath-plastic', color: 0xf3e9b0, roughness: 0.5 });
+  const cab = TXT.tube([[PANEL_X - 0.05, PANEL_Y - PH / 2 - 0.004, BRICK_D + 0.04], [PANEL_X - 0.052, PANEL_Y - PH / 2 - 0.18, BRICK_D + 0.035], [PANEL_X - 0.09, PANEL_Y - PH / 2 - 0.42, BRICK_D + 0.022], [PANEL_X - 0.1, PANEL_Y - PH / 2 - 0.9, BRICK_D + 0.02]], 0.007, sheath); cab.castShadow = true; R.scene.add(cab);
+
+  /* ---- THE CAMERA: eye level, three quarter from the left, the panel's centre placed right of the frame's middle ---- */
+  const FOV = 30, CAM_AZ = 47 * Math.PI / 180, CAM_D = 1.95, FROM = [PANEL_X - CAM_D * Math.sin(CAM_AZ), PANEL_Y - 0.26, BRICK_D + 0.07 + CAM_D * Math.cos(CAM_AZ)];
+  const target = [PANEL_X + 0.02, PANEL_Y - 0.01, BRICK_D + 0.06];
+  CH.aim(THREE, R, TXT, FROM, target, 800, 650, FOV);
+
+  /* ---- THE LIGHT: a low warm window key raking in from the left, so every brick course and every toggle casts ---- */
+  const spec = CH.rigSpec(W2, 4, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffcf9c, i: (spec.key.i || 3) * 1.25 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([PANEL_X, PANEL_Y, 0], { distance: 14, shadowFar: 40, normalBias: 0.004 }), { light: KEY }));
+  CH.unacne(R, 0.003);
+  /* THE WINDOW: the key comes in through a garage window off frame to the left. Its wall is an occluder parallel to the
+   * brick at z 0.9, out of the lens's view and drawing nothing (colorWrite off), with an opening that lets the light fall
+   * on the panel and the wall right of it, so the type column on the left sits in the wall's own violet shade */
+  { const sd = new THREE.Vector3(Math.sin(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180), Math.sin(KEY.el * Math.PI / 180), Math.cos(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180));
+    const ZW = 0.9, tt = ZW / sd.z, dx = sd.x * tt, dy = sd.y * tt;
+    const lit = [-0.215, 0.95, 1.8, 2.3];   /* the wall rectangle the window lights: x0, y0, x1, y1 */
+    const om = new THREE.MeshBasicMaterial({ name: 'window-wall-occluder', colorWrite: false, depthWrite: false, side: THREE.DoubleSide }); om.userData.txSurface = false;
+    const hx0 = lit[0] + dx, hx1 = lit[2] + dx, hy0 = lit[1] + dy, hy1 = lit[3] + dy;
+    [[-12, hy0 - 12, hx0, hy1 + 12], [hx1, hy0 - 12, 12, hy1 + 12], [hx0, hy1, hx1, hy1 + 12], [hx0, hy0 - 12, hx1, hy0]].forEach((r, n) => {
+      const occ = new THREE.Mesh(new THREE.PlaneGeometry(r[2] - r[0], r[3] - r[1]), om); occ.position.set((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, ZW);
+      occ.castShadow = true; occ.receiveShadow = false; occ.userData.txBevel = false; occ.name = 'window-wall-' + n; R.scene.add(occ); });
+    window.__win05 = { dx, dy, hole: [hx0, hy0, hx1, hy1] }; }
+  /* THE GARAGE ROUND THE CAMERA: a ceiling and three more walls, out of frame and casting nothing, so the frame stands
+   * inside a room rather than in front of a wall in a void */
+  { const gm = new THREE.MeshStandardMaterial({ name: 'garage-drywall-paint', color: 0x5c4a9a, roughness: 0.95, side: THREE.DoubleSide });
+    const add = (w, h, x, y, z, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), gm); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.castShadow = false; m.receiveShadow = false; m.userData.txBevel = false; R.scene.add(m); };
+    add(8, 8, 0, 3.0, 3.6, Math.PI / 2, 0); add(8, 3.2, -3.6, 1.6, 3.6, 0, Math.PI / 2); add(8, 3.2, 3.4, 1.6, 3.6, 0, -Math.PI / 2); add(8, 3.2, 0, 1.6, 7.4, 0, Math.PI); }
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00015; l.shadow.radius = 3; } });
+
+  /* ---- checks: the panel owns more than a third of the frame height and stays in the frame ---- */
+  const pr = CH.rectOf(THREE, R, panel, 0);
+  if (pr[3] < CH.H / 3) throw new Error('the panel is only ' + Math.round(pr[3]) + ' px tall');
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tl = CH.project(THREE, R, [PANEL_X - PW / 2, PANEL_Y + PH / 2, BRICK_D + PD]), bl = CH.project(THREE, R, [PANEL_X - PW / 2, PANEL_Y - PH / 2, BRICK_D + PD]);
+  if (Math.min(tl[0], bl[0]) < Math.max(hk.right, dk.right) + 24) throw new Error('the panel edge at x ' + Math.round(Math.min(tl[0], bl[0])) + ' runs into the type');
+  window.__dbg05 = { panelRect: pr.map(Math.round), tl, bl, hook: [hk.left, hk.top, hk.right, hk.bottom], dek: [dk.left, dk.top, dk.right, dk.bottom] };
+
+  /* ---- THE FILM: the tag sways on its string, the door creaks on its hinge, and late in the hold the thrown breaker is
+   * switched back on, as the copy says ---- */
+  TXT.act(R, tagPivot, 'fn', { name: 'tag-sway', fn: (t, obj, rest) => { const kick = t > 7.0 ? Math.exp(-(t - 7.0) * 1.2) * Math.sin((t - 7.0) * 5.2) * 0.35 : 0; obj.rotation.z = rest.rotation.z + 0.1 * Math.sin(2 * Math.PI * t / 3.1) + kick; obj.rotation.x = rest.rotation.x + 0.06 * Math.sin(2 * Math.PI * t / 4.3); } });
+  TXT.act(R, thrown.piv, 'fn', { name: 'breaker-back-on', fn: (t, obj, rest) => { const u = Math.min(1, Math.max(0, (t - 6.8) / 0.22)), e = u * u * (3 - 2 * u); obj.rotation.y = rest.rotation.y + (obj.userData.on - obj.userData.offA) * e; } });
+  TXT.act(R, hinge, 'swing', { name: 'door-creak', axis: 'y', amp: 0.05, period: 6.5 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: ".tx-site", a: 0.68, fade: 110 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.55, fade: 160 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

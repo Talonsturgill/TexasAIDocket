@@ -15,13 +15,13 @@
 The guard was paid for by a jar. What about the other hospitals.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a big glass donation jar part full of folded bills and coins on a diner counter at dusk, one bill half in at the mouth, a red rescue whistle on a cord looped round its neck, a soft neon coffee cup in the street beyond the window
-- shot: MEDIUM, counter height, the jar two thirds of the frame height and off centre, the street soft behind
-- largest object and how it is modelled: the glass jar, thick rolled lip and base, real refraction and highlights, crumpled bills and coins inside pressing on the glass, a coral window key through it throwing a coloured caustic on the counter
-- how to build it: Glass with thickness (MeshPhysicalMaterial transmission or layered shells), bills as curled sheets in soft green grey would clash with the accent, so tint them warm (coral light) or show mostly coins and folded paper. The whistle ties back to the guard. Counter in red laminate with a chrome edge. No legible denominations, no portrait, no text on the jar.
-- technique: txthree. A jar on a counter is how a town pays for what no budget covers.
-- type seat suggested: the dusk window beside or above the jar
-- hard notes: It must read as a donation jar at 432 px: slot lid or open mouth with a bill half in. No accent green. The whistle visible.
+- subject: a long lake beach at dusk where a row of white lifeguard stands runs away along the waterline, only the nearest staffed under a lit umbrella, a big glass jar of coins in the sand in front of it
+- shot: WIDE, eye height on the sand, the staffed stand left of centre, the jar close to the lens, the bare stands running into the haze
+- largest object and how it is modelled: the staffed lifeguard stand under a red and white umbrella lit by a lantern, and the glass donation jar of coins with a long cast shadow on raked sand
+- how to build it: lifeguard_chair from the kit repeated down the beach, one with a person and an umbrella, a glass jar with modelled coins.
+- technique: txthree. One watched stand and a line of empty ones asks the closing question with no words.
+- type seat suggested: the open violet sky on the right
+- hard notes: Only the nearest stand is staffed. No accent green. It must not look like frame 1.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
@@ -42,7 +42,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no legible text in the art, no likeness of a real person or of the real hospital. Numerals only in DOM type from the copy. Nobody is hurt or sad: no harm is on the record.
 
 ## The neighbours
-- frame 8: It is written down now, for five years. Picture: a thick bound plan lying open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a red rescue whistle on its cord marking the page. Type: the quiet wall behind the table, upper half
+- frame 8: It is written down now, for five years. Picture: five thick ring binders, one per fiscal year, side by side on a lacquered walnut boardroom credenza, a red rescue whistle hanging from the first binder's finger ring. Type: the violet wall above the row
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

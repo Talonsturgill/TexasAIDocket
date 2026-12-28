@@ -15,13 +15,13 @@
 It is written down now, for five years.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a thick bound plan lying open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a red rescue whistle on its cord marking the page
-- shot: MACRO, low across the table, shallow focus, the five tabs rising toward the lens
-- largest object and how it is modelled: the bound plan, coated cover, thick block of paper with visible sheets, five saturated tab dividers, low window key raking the page edges, reflection in the walnut
-- how to build it: Exactly FIG.plan_years tabs, asserted, each a distinct saturated colour (not the accent green). Greeked lines only on the page, no legible text in the art. Walnut with grain and a satin lacquer reflection, a soft coloured room behind (violet or coral wall, a window's light), never grey.
-- technique: txthree. Tabs are how a five year plan looks on a real table.
-- type seat suggested: the quiet wall behind the table, upper half
-- hard notes: Five tabs countable at 432 px. The verbatim quote is DOM type only.
+- subject: five thick ring binders, one per fiscal year, side by side on a lacquered walnut boardroom credenza, a red rescue whistle hanging from the first binder's finger ring
+- shot: CLOSE, raked three quarter from above and left of the row, the row receding to the right
+- largest object and how it is modelled: the row of five binders, saturated vinyl spines with chrome finger rings, blank label pockets, separated paper leaves and metal edge trims, mirrored in the lacquer
+- how to build it: Exactly FIG.plan_years binders, asserted in code.
+- technique: txthree. Five binders on a shelf is how five years of a plan look in a real office.
+- type seat suggested: the violet wall above the row
+- hard notes: Five binders countable at 432 px. The verbatim quote is DOM type only.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
@@ -42,8 +42,8 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no legible text in the art, no likeness of a real person or of the real hospital. Numerals only in DOM type from the copy. Nobody is hurt or sad: no harm is on the record.
 
 ## The neighbours
-- frame 7: Relief. A grown up stopped the traffic, looked, and then let them cross. Picture: a school crossing in bright low sun with the school behind it, a crossing guard holding up a paddle while two children cross, long shadows across white bars and brick red paving. Type: the open asphalt or the lawn on one side, a wide quiet area
-- frame 9: The guard was paid for by a jar. What about the other hospitals. Picture: a big glass donation jar part full of folded bills and coins on a diner counter at dusk, one bill half in at the mouth, a red rescue whistle on a cord looped round its neck, a soft neon coffee cup in the street beyond the window. Type: the dusk window beside or above the jar
+- frame 7: Relief. They measured it again for a child, and it fit. Picture: a small child stands against a sunlit door jamb in an old house with a big red hardback flat on their crown, measured against the pencil height ticks. Type: the shaded coral plaster above the door head
+- frame 9: The guard was paid for by a jar. What about the other hospitals. Picture: a long lake beach at dusk where a row of white lifeguard stands runs away along the waterline, only the nearest staffed under a lit umbrella, a big glass jar of coins in the sand in front of it. Type: the open violet sky on the right
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

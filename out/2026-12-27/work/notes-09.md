@@ -49,3 +49,29 @@ What changed:
 - Acts: bill-pushed-in fn (slides 3 cm into the mouth, 4.2 s), neon-steam blink, coin-drop fn, car drive +x from behind the jar (2.4 m/s, span 22), street sign blinks. The whistle swing is gone (it now lies on the counter). Probe: ok, changed_share 0.0156, no weak or unrigged.
 Gates (render 6): qa pass, WARN fails 0 warns 1 (TXT: SKY IN FRAME verdict). value_register pass (vivid 0.947, grey mid 0.001, near black 0.021).
 Still weak: the pile reads a little pale and lavender through the glass (transmission and sky tint wash the butter notes) and a refracted horizontal band of the sill crosses it; the wads can read as pink rock at 1080. The street is mostly bokeh and one blurred storefront, thin as a place. The car is hidden at t 0.
+
+## rebuild (round 3, fresh artist, 2026-12-28), concept 2: THE ONE STAND WITH A GUARD
+subject: a long lake beach at dusk where a row of white lifeguard stands runs away along the waterline, only the nearest staffed under a lit red and white umbrella, with a big glass jar of coins in the sand in front of it.
+shot: eye height on the wet sand, a 52 degree lens looking up the beach, the staffed stand left of centre, the jar close to the lens at the bottom, the bare stands receding into the haze toward a vanishing point under the type.
+noun: lifeguard stand and coin jar
+depth: exterior, camera eye height 1.0 m, horizon at 0.60 from the top (y 806)
+
+The round 2 slide is kept at out/2026-12-27/work/slide-09.r2-backup.html (ships instead if this scores lower).
+- Camera: EYE [2.6, 1.0, 8.6], CH.aim puts the -z vanishing point at (640, 806). FOV 52. Stands at x 0, z 0, -10, -20 ... -136 (11), the kit `lifeguard_chair` rotated to face the lake (+x); only stand 0 has umbrella and tube.
+- World: copy of W (v2watch), span 0.42, horizonGlow 1.3, clouds 0.3, key 0xffc89a i 4.4, fog 0.0062. Key TXT.deckRig light az -62 el 14 (same bearing as the sky glow, behind the lens on the left, so the guard and the stands' camera faces are lit, never silhouetted). Shadow size 26, map 4096.
+- Sand: my own height field (no TXT.ground, no TXT.contact): flat dry sand, slope to a wavy shoreX(z), raked grooves (real geometry), footprints (dents with rims) from the ladder to the jar and from the jar into the wet sand, three swash lines. Vertex colour dry coral to wet violet, roughness map wet 0.11 so the wet band mirrors the sky.
+- Lake: physical plane, violet, normal-map ripples, clearcoat; far shore a haze-violet ribbon (fog off); foam as two soft alpha ribbons on the shoreline.
+- Guard: kit person sit_drive, hands rest on thighs, red shirt, white cap, yellow lanyard; under a fifth of the frame (checked). Lantern under the umbrella: brass cap, glass globe, PointLight 9.
+- Jar: lathe of thick glass (old profile x1.75, 0.51 m tall), rolled lip torus, jute twine tie with knot, 2600 instanced coins (outer ones on edge against the glass, each checked inside the inner wall), brass core, contact shade, warm caustic and a violet cast decal. Placed through the camera at screen (392, 1218).
+- Checks that throw: FIG empty; guard < H/5; jar >= 190 px; dek bottom above horizon - 40; no stand's rect inside the type column.
+- Grass: TXT.scatter grass in dry ochre and coral (no green), lifted to the land height. Trees: kit live_oak, mesquite, cedar_elm far on the land side in haze.
+- Acts: lantern-sway swing, lantern-flicker fn, lantern-glow pulse, coin-drop fn into the mouth, shore-wash fn, lake-ripple fn (normal map offset). Probe: ok, changed_share 0.0137, no weak or unrigged.
+- Type: hook left 612 top 178 width 396, fit 62 to 84, 4 lines; dek follows 24 px at 28 px in 392 px; CH.seat a 0.5 fade 150; furniture seats and footWash 0.4.
+
+Renders:
+1. First build. Stand cropped at the left edge, the row hidden behind its ladder, foam drawn as thin wire lines, caustic a glowing pink streak.
+2. Wavy shore, soft foam ribbons, closer stand spacing, deeper prints, stronger lantern. Row still hidden behind stand 0.
+3. Camera moved 2.6 m off the row and the vanishing point to x 640, so the bare stands stand clear in a line; bigger coins. Row reads.
+4. Footprints walked into the wet sand at lower right, swash lines, clouds up.
+Gates (render 4): qa pass, WARN fails 0 warns 1 (TXT: SKY IN FRAME verdict). value_register pass (vivid 0.945, grey mid 0.001, near black 0.029).
+Still weak: the upper sky is a plain violet gradient; the kit stand tubes are thin and the guard is a stiff kit figure (small, so it holds); the coin pile reads as a glittery mass rather than separate coins at 432 px; the far foam lines still read a little as lines.

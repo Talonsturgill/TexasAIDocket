@@ -238,7 +238,7 @@ window.renderReady = (async () => {
   const lastPatch = new THREE.Mesh(lastG, lastM); lastPatch.castShadow = true; lastPatch.receiveShadow = true; lastPatch.userData.txBevel = false; lastPatch.name = 'last-patch';
   R.scene.add(lastPatch);
 
-  /* ---- THE NEEDLE, mid stitch in the near seam, and its thread drawn taut up out of frame to the hand doing the sewing ---- */
+  /* ---- THE NEEDLE, mid stitch in the near seam, and its thread lying slack back to the spool ---- */
   const steel = new THREE.MeshPhysicalMaterial({ color: 0xf4f6fa, metalness: 0.85, roughness: 0.22 }); steel.name = 'needle-steel';
   const NL = 0.074;
   const needle = new THREE.Group(); needle.name = 'needle';
@@ -250,13 +250,22 @@ window.renderReady = (async () => {
   needle.rotation.set(0, Math.PI - 0.6, 0.36, 'YZX');                   /* point down into the seam, eye up and back toward the sewer */
   R.scene.add(needle);
   const nAx = new THREE.Vector3(1, 0, 0).applyEuler(needle.rotation);
-  const PULL = new THREE.Vector3(0.9, 0.42, 0.1).normalize();  /* where the thread runs: up and out of frame to the right */
   const tc = new THREE.MeshPhysicalMaterial({ color: 0xfff1dc, roughness: 0.5, sheen: 1, sheenColor: new THREE.Color(0xffffff), name: 'thread-cotton' });
+  /* the height of the cloth under the thread, read off the drawn quilt by a ray and kept for the film's redraws */
+  const clothMem = {}, ray = new THREE.Raycaster();
+  const clothY = (k, x, z) => { if (clothMem[k] !== undefined) return clothMem[k];
+    let y = ground(x, z); R.scene.updateMatrixWorld(true);
+    [[0, 0], [0.006, 0], [-0.006, 0], [0, 0.006], [0, -0.006]].forEach((o) => { ray.set(new THREE.Vector3(x + o[0], 1.2, z + o[1]), new THREE.Vector3(0, -1, 0)); const h = ray.intersectObjects(R.scene.children, true).find((q) => q.point.y < 0.4 && q.point.y > ground(x, z) - 0.02 && !/needle|thread|spool|pinc/.test(q.object.name + ' ' + (q.object.parent ? q.object.parent.name : ''))); if (h) y = Math.max(y, h.point.y); });
+    return (clothMem[k] = y); };
   const threadGeo = () => {
     needle.updateMatrixWorld(true);
     const eyeW = new THREE.Vector3(NL + 0.0012, 0, 0).applyMatrix4(needle.matrixWorld);
-    const end = eyeW.clone().add(PULL.clone().multiplyScalar(2.4));
-    return new THREE.TubeGeometry(new THREE.LineCurve3(eyeW, end), 8, 0.0011, 8, false);
+    /* slack cotton from the eye to the spool: it bows back over the patches, lies on the cloth and climbs onto the roll */
+    const sx = X0 + (LC + 1.95) * P, sz = Z1 - P / 2 - 0.004, end = new THREE.Vector3(sx - 0.006, ground(sx, sz) + 0.0205 * 1.45 + 0.0178 * 1.45, sz - 0.004), pts = [eyeW];
+    for (let k = 1; k < 28; k++) { const u = k / 28, bow = Math.sin(Math.PI * u), x = eyeW.x + (end.x - eyeW.x) * u + 0.022 * Math.sin(2 * Math.PI * u), z = eyeW.z + (end.z - eyeW.z) * u - 0.085 * bow;
+      const g = clothY(k, x, z) + 0.0022, line = eyeW.y + (end.y - eyeW.y) * u - 0.05 * bow; if (k > 25) continue; pts.push(new THREE.Vector3(x, Math.max(g, line), z)); }
+    pts.push(end);
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.0015, 8, false);
   };
   const thread = new THREE.Mesh(threadGeo(), tc); thread.castShadow = true; thread.name = 'thread'; R.scene.add(thread);
 

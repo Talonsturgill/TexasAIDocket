@@ -12,16 +12,16 @@
 - known on this spine: TXT.contact and TXT.ground scatter pebbles beside objects, which is wrong on a pool deck, a porch or indoors, so turn that off or hide it there. The v2watch key turns everything pink, so give surfaces their own strong local colour and turn the key a little warmer or brighter where the picture needs it.
 
 ## The beat
-Relief. A grown up stopped the traffic, looked, and then let them cross.
+Relief. They measured it again for a child, and it fit.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a school crossing in bright low sun with the school behind it, a crossing guard holding up a paddle while two children cross, long shadows across white bars and brick red paving
-- shot: WIDE and raised, looking down on the crossing with the horizon in frame, the school and its trees behind, the stopped cars at both edges
-- largest object and how it is modelled: the crosswalk with the three figures on it, thick thermoplastic bars with worn edges on sun warmed asphalt, the guard in an orange vest with a paddle, two children with bright backpacks, long violet shadows
-- how to build it: Kit: crosswalk or pavement_bar, road, person (the guard), child (chassis model, `tall` 1.15 and 1.3, which keeps adult proportions, so give each a big bright backpack, short trousers and a cap), school_bus or sedan stopped at the line, live_oak shadow. The paddle is a blank octagon in red, no text.
-- technique: txthree. A crossing guard is the plain picture of stop, look, then go, for children.
-- type seat suggested: the open asphalt or the lawn on one side, a wide quiet area
-- hard notes: The children must read as children: half the guard's height and backpacks. No accent green on this frame, keep the lawn blue green or golden. Brighter than its neighbours.
+- subject: a small child stands against a sunlit door jamb in an old house with a big red hardback flat on their crown, measured against the pencil height ticks
+- shot: MEDIUM, interior three quarter at standing eye height, the child seen from behind, the doorway tall in the frame
+- largest object and how it is modelled: the painted door frame with pencil height ticks, thick butter yellow casing catching a window patch with leaf shadows, turquoise wainscot beside it
+- how to build it: An interior with real panelled wainscot, a cased opening, a hardback with thickness.
+- technique: txthree. Every family has a door frame like this one, and it says checked for a child's size.
+- type seat suggested: the shaded coral plaster above the door head
+- hard notes: No legible text on the ticks or the book. No accent green on this frame.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
@@ -43,7 +43,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 6: Wrong size. A smile first and then the point lands. Picture: a small child's bare legs standing in a grown up's enormous cowboy boots on a sunlit wooden porch, cropped above the knee. Type: the porch wall or soft yard to one side or above
-- frame 8: It is written down now, for five years. Picture: a thick bound plan lying open on a walnut boardroom table, five coloured tab dividers fanned from its edge, one for each fiscal year, a red rescue whistle on its cord marking the page. Type: the quiet wall behind the table, upper half
+- frame 8: It is written down now, for five years. Picture: five thick ring binders, one per fiscal year, side by side on a lacquered walnut boardroom credenza, a red rescue whistle hanging from the first binder's finger ring. Type: the violet wall above the row
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

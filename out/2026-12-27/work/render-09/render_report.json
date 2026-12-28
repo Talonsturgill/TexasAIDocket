@@ -44,11 +44,11 @@
         },
         {
           "text": "Donations helped pay for the watching",
-          "x": 628,
-          "y": 186,
-          "w": 372,
-          "h": 314,
-          "font_px": 80,
+          "x": 612,
+          "y": 178,
+          "w": 396,
+          "h": 327,
+          "font_px": 83.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 243, 240)",
@@ -56,37 +56,37 @@
           "overlap_ok": false,
           "lines": [
             [
-              628,
-              176,
-              344,
-              98
+              612,
+              167,
+              359,
+              103
             ],
             [
-              628,
-              254,
-              353,
-              98
+              612,
+              249,
+              368,
+              103
             ],
             [
-              628,
-              333,
-              216,
-              98
+              612,
+              331,
+              226,
+              103
             ],
             [
-              628,
-              411,
-              302,
-              98
+              612,
+              412,
+              315,
+              103
             ]
           ],
           "anc": []
         },
         {
           "text": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. Ask yours who checks its AI.",
-          "x": 630,
-          "y": 526,
-          "w": 370,
+          "x": 614,
+          "y": 529,
+          "w": 392,
           "h": 193,
           "font_px": 28,
           "weight": "600",
@@ -96,32 +96,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              630,
-              526,
+              614,
+              529,
               286,
               38
             ],
             [
-              630,
-              564,
+              614,
+              568,
               357,
               38
             ],
             [
-              630,
-              603,
+              614,
+              607,
               361,
               38
             ],
             [
-              630,
-              641,
+              614,
+              645,
               301,
               38
             ],
             [
-              630,
-              680,
+              614,
+              684,
               316,
               38
             ]
@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 53477,
+      "render_ms": 32890,
       "ok": true,
-      "load_ms": 501,
+      "load_ms": 202,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 116.2,
-          "variance": 1831.9
+          "mean": 123.1,
+          "variance": 2201.1
         }
       ],
       "breather": false,

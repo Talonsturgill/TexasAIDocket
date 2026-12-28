@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-27, frame 3 of 9, THE CHANGE (c6 c8). LOOK V2 watch.
-     THE STREET WHERE ONE LAMP TURNED. A Dallas neighbourhood street at blue dusk through a long lens (15 degrees vertical,
-     about a 90 mm look on the 4:5 frame) from lamp height in the left lane. Seven TxDOT cobra heads stand down the right
-     parkway, 50 m apart, all burning sodium warm except FIG.altered_tools of them, which burn the accent (an AI tool that
-     Parkland's monitoring caught) and throw an accent pool on the asphalt. Fewer than ten lamps on purpose: the record does
-     not say the changed tool is one of the 19. Type high in the dusk sky, top left, the lamp stack under and to its right. -->
+<!-- BESPOKE, 2026-12-27, frame 3 of 9, THE CHANGE (c6 c8). LOOK V2 watch. REBUILD round 3.
+     LAMP HEADS AT HEAD HEIGHT. A long lens (12 degrees vertical, about a 120 mm look on the 4:5 frame) held up at lamp height
+     over a Dallas neighbourhood at dusk, so six cobra head street lamps at 21 to 115 m stack large and overlapping across the
+     frame against the sky, over soft rooftops and lit oak crowns. All burn sodium warm except FIG.altered_tools of them, the
+     nearest, which burns the accent (an AI tool that Parkland's monitoring caught) through a ribbed glass refractor, its light
+     spilling on its own arm and on the leaves under it. No road, no vanishing point. Type across the top of the dusk sky. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -13,8 +13,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:72px; top:140px; width:540px">Then an update changed the answers</h1>
-<p class="dek" id="dek" data-follow="22" style="left:74px; width:540px">A vendor's software update altered what one algorithm was putting out. The published accounts don't name the tool.</p>
+<h1 class="hook" id="hook" style="left:72px; top:138px; width:900px">Then an update changed the answers</h1>
+<p class="dek" id="dek" data-follow="22" style="left:74px; width:820px">A vendor's software update altered what one algorithm was putting out. The published accounts don't name the tool.</p>
 <script>window.FIG = {"altered_tools": 1};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -29,10 +29,20 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-/* THE STREET, stated: N_LAMPS cobra heads (fewer than ten, never the 19), STEP metres apart down the right parkway.
- * Which lamp burns the accent is a picture choice (the nearest, so the change is the biggest thing on the street); HOW MANY is FIG. */
-const N_LAMPS = 7, STEP = 50, POLE_Z = -4.9, GREEN_AT = [0];
-const FOV = 12, CAM = [77, 4.5, 0.0], VP = [560, 760];
+/* THE LAMPS, stated as the picture wants them: where each head sits on the frame (CSS px) and how far off it is (m).
+ * A long lens stacks them; the poles fall away below. Fewer than ten, never the 19 (the record does not say the changed tool is
+ * one of them). Which lamp burns the accent is a picture choice (the nearest, so the change is the biggest thing in the frame);
+ * HOW MANY is FIG. dir +1: the arm reaches toward frame left (pole on the right); -1: toward frame right. */
+const LAMPS = [
+  { sx: 330, sy: 650, d: 21, dir: -1, yaw: -0.42 },
+  { sx: 700, sy: 792, d: 33, dir: 1, yaw: 0.34 },
+  { sx: 925, sy: 880, d: 46, dir: -1, yaw: -0.3 },
+  { sx: 150, sy: 905, d: 62, dir: 1, yaw: 0.3 },
+  { sx: 590, sy: 962, d: 85, dir: 1, yaw: 0.25 },
+  { sx: 1010, sy: 1000, d: 115, dir: -1, yaw: -0.2 }
+];
+const GREEN_AT = [0];
+const FOV = 12, CAM = [0, 7.2, 0], HORIZON_Y = 1150, REACH = 2.4;
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -42,134 +52,192 @@ window.renderReady = (async () => {
   if (!Number.isInteger(FIG.altered_tools) || FIG.altered_tools < 1) throw new Error('altered_tools is not a positive whole number');
   const GREEN = GREEN_AT.slice(0, FIG.altered_tools);
   if (GREEN.length !== FIG.altered_tools) throw new Error('drawing ' + GREEN.length + ' changed lamps for ' + FIG.altered_tools + ' altered tools');
-  if (N_LAMPS >= 10 || N_LAMPS <= FIG.altered_tools + 3) throw new Error('the street must show fewer than ten lamps and plenty of warm ones');
+  if (LAMPS.length >= 10 || LAMPS.length <= FIG.altered_tools + 3) throw new Error('the frame must show fewer than ten lamps and plenty of warm ones');
 
-  CH.KEY_SCALE = 0.32;
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The change", counter: "03 / 09", src: "c6 c8", fit: { min: 80, max: 92, maxLines: 3 } });
+  CH.KEY_SCALE = 0.42;
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The change", counter: "03 / 09", src: "c6 c8", fit: { min: 80, max: 96, maxLines: 2 } });
 
-  /* ---- THE WORLD: the deck's watch dusk pushed bluer, the sun just gone ---- */
-  const W2 = Object.assign({}, W, { zenith: 0x141a62, horizon: 0x4636a0, haze: 0x8650a8, span: 0.2, horizonGlow: 0.26, clouds: 0.12, stars: 0.08, sunDisc: 0, exposure: W.exposure * 0.9 });
-  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 1, far: 3000, fog: 0.0011 });
-  const vpPoint = [CAM[0] - 4000, CAM[1], CAM[2]];
-  CH.aim(THREE, R, TXT, CAM, vpPoint, VP[0], VP[1], FOV);
+  /* ---- THE WORLD: the deck's watch dusk, deep violet navy up top for the type, rose and coral low behind the heads ---- */
+  const W2 = Object.assign({}, W, { zenith: 0x161a66, horizon: 0x7a3f9e, haze: 0xc0679e, span: 0.32, horizonGlow: 0.42, clouds: 0.18, stars: 0.05, sunDisc: 0, exposure: W.exposure * 0.95 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.5, far: 3000, fog: 0.0032 });
+  CH.aim(THREE, R, TXT, CAM, [CAM[0] - 4000, CAM[1], CAM[2]], 540, HORIZON_Y, FOV);
   TXT.sky(R, W2);
+  R.camera.updateMatrixWorld(true);
+  const camPos = new THREE.Vector3(...CAM);
+  const fwd = new THREE.Vector3(); R.camera.getWorldDirection(fwd);
+  /* the world point on the ray through screen (sx, sy), d metres ahead along the view axis */
+  const at = (sx, sy, d) => { const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(camPos).normalize(); return camPos.clone().add(v.multiplyScalar(d / v.dot(fwd))); };
 
-  /* ---- THE GROUND: a dusk lawn gone blue violet, the street on it ---- */
-  TXT.ground(R, { surface: 'lawn', size: 1800, color: 0x6c5fb0, wear: false, seed: 1227 });
-  const road = K.make('road', { length: 760, lanes: 2, sidewalk: true, parkway: 1.4, seed: 31 });
-  road.position.set(-240, 0, 0); TXT.add(R, road);
-  /* patched asphalt: sealed cut patches and tar snakes on the near street, a road that has been worked on */
-  { const pr = CH.rng(77), patchMat = new THREE.MeshStandardMaterial({ name: 'asphalt-patch', color: 0x2c2a36, roughness: 0.82 }), tarMat = new THREE.MeshStandardMaterial({ name: 'asphalt-tar-seal', color: 0x1e1c28, roughness: 0.35, metalness: 0.05 });
-    for (let k = 0; k < 9; k++) { const w = 1.6 + pr() * 3.5, l = 2.5 + pr() * 6, sh = new THREE.Shape(); const rr = 0.4;
-      sh.moveTo(-l / 2 + rr, -w / 2); sh.lineTo(l / 2 - rr, -w / 2); sh.quadraticCurveTo(l / 2, -w / 2, l / 2, -w / 2 + rr); sh.lineTo(l / 2, w / 2 - rr); sh.quadraticCurveTo(l / 2, w / 2, l / 2 - rr, w / 2); sh.lineTo(-l / 2 + rr, w / 2); sh.quadraticCurveTo(-l / 2, w / 2, -l / 2, w / 2 - rr); sh.lineTo(-l / 2, -w / 2 + rr); sh.quadraticCurveTo(-l / 2, -w / 2, -l / 2 + rr, -w / 2);
-      const pm2 = new THREE.Mesh(new THREE.ShapeGeometry(sh, 6), patchMat); pm2.rotation.x = -Math.PI / 2; pm2.position.set(30 - pr() * 160, 0.064, (pr() - 0.5) * 5.6); pm2.userData.txBevel = false; pm2.receiveShadow = true; R.scene.add(pm2); }
-    for (let k = 0; k < 14; k++) { const pts = []; let x0 = 40 - pr() * 170, z0 = (pr() - 0.5) * 6.4; for (let j = 0; j < 8; j++) { pts.push(new THREE.Vector3(x0, 0.066, z0)); x0 -= 0.6 + pr() * 1.2; z0 += (pr() - 0.5) * 0.8; z0 = Math.max(-3.4, Math.min(3.4, z0)); }
-      const tm = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.05, 4, false), tarMat); tm.scale.y = 0.15; tm.position.y = 0.056; tm.userData.txBevel = false; tm.receiveShadow = true; R.scene.add(tm); } }
+  TXT.ground(R, { surface: 'lawn', size: 1800, color: 0x5d4f9e, wear: false, seed: 1227 });
 
-  /* ---- THE LAMPS ---- */
-  const lamps = [], warmLens = new THREE.MeshBasicMaterial({ name: 'lamp-lens-sodium', color: 0xffd7a0, toneMapped: false });
-  warmLens.userData.txSurface = false;
-  const poolTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.55)'); gr.addColorStop(0.7, 'rgba(255,255,255,.15)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-  for (let i = 0; i < N_LAMPS; i++) {
-    const green = GREEN.indexOf(i) >= 0, x = -i * STEP;
-    const s = K.make('streetlight', { seed: 40 + i, height: 9.1, reach: 2.4 });
-    s.position.set(x, 0, POLE_Z); s.rotation.y = (i % 3 - 1) * 0.01; s.name = 'streetlight-' + i;
-    TXT.add(R, s); TXT.contact(R, s);
-    s.updateMatrixWorld(true);
-    let lens = null;
-    s.traverse((m) => { if (m.isMesh && m.material && /cobralens/.test(m.material.name || '')) lens = m; });
-    if (!lens) s.traverse((m) => { if (m.isMesh && m.material && m.material.emissive && m.material.emissive.getHex() === 0xfff1d6) lens = m; });
-    if (!lens) throw new Error('no cobra head lens found on lamp ' + i);
-    lens.material = green ? CH.accentMat() : warmLens; lens.castShadow = false;
-    const bb = new THREE.Box3().setFromObject(lens), c = bb.getCenter(new THREE.Vector3());
-    const col = green ? CH.ACCENT : 0xffb866;
-    const glow = CH.lampGlow(THREE, R, [c.x, c.y - 0.05, c.z], green ? CH.ACCENT : 0xffa23c, green ? 4.4 : 3.2, 0);
-    glow.name = 'glow-' + i; glow.material.opacity = green ? 1 : 0.8; glow.material.toneMapped = false;
-    const core = CH.lampGlow(THREE, R, [c.x, c.y - 0.08, c.z], green ? 0x6fe0b0 : 0xffcf86, green ? 1.7 : 1.2, 0); core.material.opacity = 1; core.material.toneMapped = false; core.name = 'core-' + i;
-    /* the near heads catch the sky's bounce on their spangled housings, so the steel reads as steel and not a cut out */
-    if (i < 3) { const fl = new THREE.PointLight(0xffb0d0, green ? 60 : 40, 9, 1.6); fl.position.set(c.x + 4.5, c.y - 0.6, c.z + 2.2); R.scene.add(fl); }
-    if (green) { const gl2 = new THREE.PointLight(CH.ACCENT, 30, 5, 1.8); gl2.position.set(c.x, c.y - 0.45, c.z); R.scene.add(gl2); }
-    /* the pool: a spot straight down from the lens */
-    const sp = new THREE.SpotLight(col, green ? 380 : 260, 30, 0.8, 0.8, 2);
-    sp.position.set(c.x, c.y - 0.1, c.z); sp.target.position.set(c.x - 0.4, 0, c.z + 0.6);
-    sp.castShadow = i < 3; if (sp.castShadow) { sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -0.0005; sp.shadow.normalBias = 0.02; }
-    R.scene.add(sp); R.scene.add(sp.target);
-    /* the pool on the asphalt: a soft glow laid on the street under the lens, as the eye sees a lit patch at dusk */
-    const pm = new THREE.MeshBasicMaterial({ name: 'lamp-pool-glow', color: col, map: poolTex, transparent: true, opacity: green ? 0.8 : 0.32, depthWrite: false, blending: green ? THREE.NormalBlending : THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4 });
-    pm.userData.txSurface = false;
-    if (green) { pm.color.setHex(0x5cf0ac); pm.toneMapped = false; } /* lit so it reads as the accent after the grade (measured on the PNG) */
-    const cone = new THREE.Mesh(new THREE.PlaneGeometry(green ? 34 : 18, green ? 11 : 18), pm); cone.rotation.x = -Math.PI / 2;
-    cone.position.set(c.x - 0.3, 0.075, c.z + 0.5); cone.userData.txBevel = false; cone.renderOrder = 5; cone.name = 'pool-' + i;
-    R.scene.add(cone);
-    lamps.push({ s, lens, glow, sp, cone, green, c });
+  /* ---- THE COBRA HEAD, built at the size the lens shows it: a dished die cast aluminium shell tapering into its slipfitter,
+   * a cast spine, a lipped door frame with its bolts, hinge and latch, a twist lock photocell, and a ribbed prismatic glass
+   * refractor glowing underneath. Local +x runs out along the arm from the clamp. ---- */
+  const housing = new THREE.MeshPhysicalMaterial({ name: 'cast-aluminum-cobra-housing', color: 0xcfc6d8, metalness: 0.62, roughness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+  const doorMat = new THREE.MeshPhysicalMaterial({ name: 'cast-aluminum-cobra-door', color: 0xb8afc6, metalness: 0.66, roughness: 0.34 });
+  const boltMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-bolt', color: 0xd8d4de, metalness: 0.9, roughness: 0.3 });
+  const pcMat = new THREE.MeshStandardMaterial({ name: 'plastic-photocell', color: 0x3c3458, roughness: 0.45 });
+  const pcCap = new THREE.MeshPhysicalMaterial({ name: 'plastic-photocell-cap', color: 0x6e5a8a, roughness: 0.25, clearcoat: 0.6 });
+  const ribTex = CH.canvasTex(THREE, 512, 256, (g, w, h) => {
+    for (let y = 0; y < h; y++) { const v = y / h, rib = 0.5 + 0.5 * Math.sin(v * Math.PI * 2 * 13), core = 0.72 + 0.28 * Math.pow(v, 0.7);
+      const k = Math.min(1, core * (0.8 + 0.2 * rib)); const c = Math.round(255 * k); g.fillStyle = 'rgb(' + c + ',' + c + ',' + c + ')'; g.fillRect(0, y, w, 1); }
+    g.globalAlpha = 0.16; g.fillStyle = '#000'; for (let x = 0; x < w; x += 16) g.fillRect(x, 0, 2, h);
+  });
+  const lensMat = (green) => { const m = new THREE.MeshBasicMaterial({ name: green ? 'pg-accent-refractor' : 'lamp-refractor-sodium', color: green ? CH.ACCENT : 0xffc27a, map: ribTex, toneMapped: false }); m.userData.txSurface = false; m.userData.accent = !!green; return m; };
+  const A = 0.6, B = 0.24, C = 0.2;
+  const taper = (x) => { const t = Math.min(1, Math.max(0, (x + A) / (1.25 * A))); return 0.36 + 0.64 * t * t * (3 - 2 * t); };
+  /* the cobra's hood: the shell rises out of the neck, crests a third of the way along and runs down to a low nose */
+  const hood = (x) => 0.5 + 0.5 * Math.exp(-Math.pow((x + 0.18 * A) / (0.7 * A), 2));
+  const shapeShell = (geo, sy, up) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) * A, s = taper(x); p.setXYZ(i, x, p.getY(i) * sy * (up ? hood(x) : (0.7 + 0.3 * s)), p.getZ(i) * B * s); } geo.computeVertexNormals(); return geo; };
+  const hex = (r, h) => new THREE.CylinderGeometry(r, r, h, 6);
+  function cobra(green) {
+    const g = new THREE.Group(), add = (geo, m, x, y, z, rx, ry, rz) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.rotation.set(rx || 0, ry || 0, rz || 0); me.castShadow = true; me.receiveShadow = true; g.add(me); return me; };
+    const cx0 = 0.78;
+    /* slipfitter neck and its clamp band and bolts */
+    add(new THREE.CylinderGeometry(0.088, 0.096, 0.34, 28), housing, 0.1, 0.0, 0, 0, 0, Math.PI / 2);
+    add(new THREE.CylinderGeometry(0.104, 0.104, 0.05, 28), housing, 0.04, 0, 0, 0, 0, Math.PI / 2);
+    [0.1, 0.19].forEach((x) => { add(hex(0.024, 0.04), boltMat, x, 0.1, 0); add(hex(0.02, 0.03), boltMat, x, 0, 0.1, Math.PI / 2); });
+    /* the dished upper shell */
+    add(shapeShell(new THREE.SphereGeometry(1, 72, 24, 0, Math.PI * 2, 0, Math.PI / 2), C, true), housing, cx0, 0, 0);
+    /* the cast spine ridge and two side flutes */
+    { const pts = []; for (let i = 0; i <= 24; i++) { const x = -0.92 * A + i / 24 * 1.8 * A; pts.push(new THREE.Vector3(cx0 + x, C * hood(x) * Math.sqrt(Math.max(0, 1 - Math.pow(x / A, 2))) + 0.004, 0)); }
+      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, 0.016, 8, false), housing, 0, 0, 0); }
+    /* the door frame lip, two rings round the shell's edge */
+    const rim = (y, k, r) => { const pts = []; for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, x = Math.cos(a) * A * k; pts.push(new THREE.Vector3(cx0 + x, y, Math.sin(a) * B * k * taper(x))); }
+      return add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 128, r, 10, true), doorMat, 0, 0, 0); };
+    rim(0.0, 1.01, 0.022);
+    /* bolts on the door frame, a hinge at the neck end and the latch at the nose */
+    [-1, 1].forEach((s) => [-0.28, 0.0, 0.3].forEach((x) => add(hex(0.016, 0.02), boltMat, cx0 + x, -0.02, s * B * 1.0 * taper(x) + s * 0.012, Math.PI / 2, 0, 0)));
+    add(new THREE.BoxGeometry(0.07, 0.05, 0.16), doorMat, cx0 - A * 0.92, -0.04, 0);
+    add(new THREE.BoxGeometry(0.06, 0.07, 0.09), doorMat, cx0 + A * 1.0, -0.035, 0);
+    /* twist lock photocell on top */
+    const pcY = C * 0.98 - 0.01, pcX = cx0 - 0.14;
+    add(new THREE.CylinderGeometry(0.062, 0.068, 0.03, 28), housing, pcX, pcY, 0);
+    add(new THREE.CylinderGeometry(0.048, 0.05, 0.06, 28), pcMat, pcX, pcY + 0.045, 0);
+    add(new THREE.SphereGeometry(0.05, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), pcCap, pcX, pcY + 0.075, 0);
+    /* the ribbed refractor bowl, glowing */
+    const lm = lensMat(green);
+    const lens = add(shapeShell(new THREE.SphereGeometry(1, 72, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), 0.17), lm, cx0 + 0.04, -0.03, 0); lens.scale.set(0.84, 1, 0.86); lens.castShadow = false;
+    g.userData = { lens, centre: new THREE.Vector3(cx0 + 0.04, -0.1, 0) };
+    return g;
   }
-  const nAccent = lamps.filter((l) => l.lens.material === CH.accentMat()).length;
+
+  /* ---- THE LAMPS on their galvanized kit poles; the kit's small head is hidden and the built one clamped on the arm end ---- */
+  const lamps = [], glowCol = { g: CH.ACCENT, w: 0xffa23c };
+  LAMPS.forEach((L, i) => {
+    const green = GREEN.indexOf(i) >= 0;
+    const head = at(L.sx, L.sy, L.d);
+    const h = head.y + 0.15;
+    if (h < 7.5 || h > 11.2) throw new Error('lamp ' + i + ' would need a ' + h.toFixed(1) + ' m pole');
+    const ry = (L.dir > 0 ? 0 : Math.PI) + L.yaw, arm = REACH - 0.3 + 0.82;
+    const s = K.make('streetlight', { seed: 40 + i, height: h, reach: REACH });
+    s.traverse((m) => { if (m.isMesh && m.material && /^(cobra|cobralens|photocell)/.test(m.material.name || '')) m.visible = false; });
+    const hd = cobra(green); hd.position.set(0, h - 0.25 + 0.1, REACH - 0.3); hd.rotation.y = -Math.PI / 2; s.add(hd);
+    s.rotation.y = ry;
+    s.position.set(head.x - Math.sin(ry) * arm, 0, head.z - Math.cos(ry) * arm);
+    s.name = 'streetlight-' + i; TXT.add(R, s); s.updateMatrixWorld(true);
+    const c = hd.localToWorld(hd.userData.centre.clone());
+    const sz = green ? 1 : Math.min(1.6, 0.8 + L.d / 120);
+    const halo = CH.lampGlow(THREE, R, [c.x + 0.15, c.y - 0.12, c.z], green ? glowCol.g : glowCol.w, (green ? 2.3 : 2.6) * sz, 0);
+    halo.material.opacity = green ? 0.42 : 0.5; halo.material.toneMapped = false; halo.name = 'halo-' + i; halo.renderOrder = 3;
+    const core = CH.lampGlow(THREE, R, [c.x + 0.15, c.y - 0.1, c.z], green ? glowCol.g : 0xffc070, (green ? 0.7 : 1.0) * sz, 0);
+    core.material.opacity = green ? 0.55 : 0.85; core.material.toneMapped = false; core.renderOrder = 4;
+    /* the lamp's light: a spot down onto the crowns under it, and a near point that lights its own arm and housing */
+    const col = green ? CH.ACCENT : 0xffb866;
+    const spot = new THREE.SpotLight(col, green ? 420 : 330, green ? 34 : 46, green ? 0.95 : 1.15, 0.7, 1.6);
+    spot.position.set(c.x, c.y - 0.15, c.z); spot.target.position.set(c.x - (green ? 3.5 : 1), 0, c.z); R.scene.add(spot); R.scene.add(spot.target);
+    const near = new THREE.PointLight(col, green ? 26 : 6, green ? 3.2 : 2.2, 1.5); near.position.set(c.x, c.y - 0.3, c.z); R.scene.add(near);
+    lamps.push({ s, hd, c, halo, spot, near, green, L });
+  });
+  /* the two nearest housings catch the sky's rose bounce from the camera side, so the cast shell reads as metal */
+  [0, 1].forEach((i) => { const c = lamps[i].c, f = new THREE.PointLight(0xffc0d8, i ? 14 : 22, 7, 1.4); f.position.set(c.x + 3.2, c.y + 1.2, c.z + 0.6); R.scene.add(f);
+    const r2 = new THREE.PointLight(0x9fb2ff, i ? 6 : 10, 6, 1.4); r2.position.set(c.x - 2.5, c.y + 1.6, c.z - 1.2); R.scene.add(r2); });
+  const nAccent = lamps.filter((l) => l.hd.userData.lens.material.userData.accent).length;
   if (nAccent !== FIG.altered_tools) throw new Error('drew ' + nAccent + ' accent lamps for ' + FIG.altered_tools + ' altered tools');
 
-  /* ---- THE HOUSES, LAWNS AND OAKS on both sides, a Dallas street of ranches and two storeys ---- */
+  /* ---- THE CROWNS AND ROOFS below the heads: live oaks gone violet at dusk (green is the accent's alone), brick ranches and
+   * two storeys between them. No crown nearer than a lamp may cover that lamp's head. ---- */
   const leafShift = (obj) => obj.traverse((m) => {
     if (!m.isMesh || !m.material) return; const ms = Array.isArray(m.material) ? m.material : [m.material];
-    ms.forEach((mm) => { if (!mm.color || mm === CH.accentMat()) return; const hsl = {}; mm.color.getHSL(hsl);
-      if (hsl.h > 0.15 && hsl.h < 0.47 && hsl.s > 0.12) { mm.color.setHSL(0.70 + (hsl.h - 0.3) * 0.2, Math.min(0.55, hsl.s * 0.9), hsl.l * 1.05); } });
+    ms.forEach((mm) => { if (!mm.color || mm.userData.accent) return; const hsl = {}; mm.color.getHSL(hsl);
+      if (hsl.h > 0.15 && hsl.h < 0.47 && hsl.s > 0.12) mm.color.setHSL(0.72 + (hsl.h - 0.3) * 0.2, Math.min(0.55, hsl.s * 0.9), hsl.l * 1.05); });
   });
   const leafCache = new Map(); let nLeaf = 0;
   const duskLeaf = (mm) => {
     if (leafCache.has(mm)) return leafCache.get(mm);
     const img = mm.map && mm.map.image; if (!img || !img.width) { leafCache.set(mm, mm); return mm; }
     const c2 = document.createElement('canvas'); c2.width = img.width; c2.height = img.height; const g2 = c2.getContext('2d'); g2.drawImage(img, 0, 0);
-    const d = g2.getImageData(0, 0, c2.width, c2.height), px = d.data;
+    const dd = g2.getImageData(0, 0, c2.width, c2.height), px = dd.data;
     for (let i = 0; i < px.length; i += 4) { const l = (0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]) / 255, k = Math.min(1, l * 2.6);
-      px[i] = 40 + 120 * k; px[i + 1] = 34 + 92 * k; px[i + 2] = 96 + 150 * k; }
-    g2.putImageData(d, 0, 0);
+      px[i] = 70 + 140 * k; px[i + 1] = 40 + 84 * k; px[i + 2] = 100 + 104 * k; }
+    g2.putImageData(dd, 0, 0);
     const t2 = new THREE.CanvasTexture(c2); t2.colorSpace = THREE.SRGBColorSpace; t2.anisotropy = 8; t2.wrapS = mm.map.wrapS; t2.wrapT = mm.map.wrapT; t2.repeat.copy(mm.map.repeat);
     mm.map = t2; mm.color = new THREE.Color(0xffffff); mm.name = 'oak-leaf-dusk'; mm.needsUpdate = true; leafCache.set(mm, mm); return mm;
   };
-  const treeDusk = (obj) => obj.traverse((m) => {
+  const treeDusk = (obj, seed, tone) => obj.traverse((m) => {
     if (!m.isMesh || !m.material || Array.isArray(m.material)) return;
     if (m.isInstancedMesh && m.material.map && m.material.alphaTest > 0) { m.material = duskLeaf(m.material); nLeaf++;
-      if (m.instanceColor) { const cc = new THREE.Color(), hsl = {}; for (let i = 0; i < m.count; i++) { m.getColorAt(i, cc); cc.getHSL(hsl); cc.setHSL(0.68 + 0.05 * Math.sin(i * 1.7), 0.34 + 0.16 * Math.cos(i * 2.3), Math.min(0.8, 0.16 + 0.22 * ((i * 0.618) % 1) + hsl.l * 2.2)); m.setColorAt(i, cc); } m.instanceColor.needsUpdate = true; } }
+      if (m.instanceColor) { const cc = new THREE.Color(); for (let i = 0; i < m.count; i++) { const u = ((i + seed) * 0.618) % 1, lit = 0.5 + 0.5 * Math.sin(i * 0.37 + seed);
+        cc.setHSL(0.79 + 0.05 * Math.sin(i * 1.7 + seed) - 0.1 * lit * u + tone.h, 0.42 + 0.2 * u, (0.2 + 0.3 * lit * (0.5 + 0.5 * u)) * tone.l); m.setColorAt(i, cc); } m.instanceColor.needsUpdate = true; } }
   });
-  const roofs = [0x4a3f63, 0x5a4a52, 0x3f4766, 0x6a5450], bricks = [0xb86a4e, 0xd2a27a, 0xe8d7bd, 0xa85a48, 0xc9b49a];
-  let n = 0;
-  for (const side of [-1, 1]) {
-    for (let x = 40; x > -470; x -= 30) {
-      const r = CH.rng(1000 + n * 17), two = r() < 0.4;
-      const h = K.make(two ? 'two_story_house' : 'ranch_house', two ? { seed: n, brick: bricks[n % 5], roof: roofs[n % 4], garage: 'none' } : { seed: n, color: bricks[(n + 2) % 5], roof: roofs[(n + 1) % 4], garage: r() < 0.5 ? 'right' : 'left' });
-      const hz = side * (7.2 + 8 + (two ? 6.0 : 6.2) + r() * 2);
-      h.position.set(x + (r() - 0.5) * 4, 0, hz); h.rotation.y = side > 0 ? Math.PI : 0; TXT.add(R, h); leafShift(h); n++;
-      if (x < (side > 0 ? -5 : -40) && r() < 0.75) { const t = K.make('live_oak', { seed: 300 + n, height: side > 0 ? 6 + r() * 1.5 : 8 + r() * 3, spread: 12 + r() * 5 }); t.position.set(x + (r() - 0.5) * 14, 0, side * (9.5 + r() * 3)); TXT.add(R, t); leafShift(t); treeDusk(t); }
-    }
-  }
+  const rr = CH.rng(2712);
+  const heads = lamps.map((l) => ({ q: CH.project(THREE, R, [l.c.x, l.c.y, l.c.z]), d: l.L.d }));
+  const oaks = [];
+  const FPX = CH.H / 2 / Math.tan(FOV * Math.PI / 360);
+  const plantOak = (sx, ty, d, spread, force, tone) => {
+    spread = spread || 7 + rr() * 6;
+    /* a crown nearer than a lamp drops below that lamp's head wherever it spans it */
+    const half = spread * 0.5 * FPX / d + 40;
+    for (const hq of heads) if (d < hq.d && Math.abs(hq.q[0] - sx) < half) ty = Math.max(ty, hq.q[1] + 60);
+    const T = CAM[1] + (HORIZON_Y - ty) * d / FPX;
+    if (T < 4.5 || T > 15) { if (force) throw new Error('crown at ' + d + ' m would be ' + T.toFixed(1) + ' m tall'); return null; }
+    const p = at(sx, HORIZON_Y, d);
+    const t = K.make('live_oak', { seed: 300 + oaks.length, height: T, spread });
+    t.position.set(p.x, 0, p.z); t.rotation.y = rr() * 6.28; TXT.add(R, t); leafShift(t); treeDusk(t, oaks.length * 3.1, tone || { h: (rr() - 0.5) * 0.05, l: 0.78 + rr() * 0.32 }); oaks.push({ t, d, sx }); return t;
+  };
+  /* the crown under the changed lamp, close behind it, for its light to fall in */
+  /* the crown under the changed lamp on the frame, the one its wind moves */
+  const greenOak = plantOak(300, 990, 52, 10, true, { h: 0, l: 0.95 });
+  if (!greenOak) throw new Error('no crown under the changed lamp');
+  plantOak(860, 960, 58, 10); plantOak(40, 1000, 66, 10);
+  for (let k = 0; k < 24; k++) { const d = 70 + rr() * 200, sx = -80 + rr() * 1240, ty = 930 + rr() * 140; plantOak(sx, ty, d); }
   if (!nLeaf) throw new Error('no oak foliage found to take the dusk');
-  /* a sedan parked at the left curb, and one rolling away down the lane under the lamps */
-  const parked = K.make('crossover', { seed: 7, color: 0x8a2a3f }); parked.position.set(-38, 0, 2.6); parked.rotation.y = -Math.PI / 2; TXT.add(R, parked); TXT.contact(R, parked);
-  const mover = K.make('sedan', { seed: 9, color: 0xe8e2d6 }); mover.position.set(-128, 0, -1.8); mover.rotation.y = -Math.PI / 2; TXT.add(R, mover); mover.name = 'sedan-rolling';
-  const tailMat = new THREE.SpriteMaterial({ map: CH.glowTex(THREE), color: 0xff3a3a, transparent: true, opacity: 0.85, depthWrite: false, fog: false });
-  const tails = new THREE.Group(); tails.name = 'tail-lamps';
-  [-0.7, 0.7].forEach((dz) => { const t = new THREE.Sprite(tailMat); t.scale.set(0.7, 0.7, 1); t.position.set(2.45, 0.85, dz); tails.add(t); });
-  mover.add(tails);
+  const roofs = [0x4a3f63, 0x5a4a52, 0x3f4766, 0x6a5450], bricks = [0xb86a4e, 0xd2a27a, 0xe8d7bd, 0xa85a48, 0xc9b49a];
+  let nHouse = 0;
+  for (let k = 0; k < 40; k++) {
+    const d = 130 + rr() * 220, p = at(-60 + rr() * 1200, HORIZON_Y, d), two = rr() < 0.45;
+    const hs = K.make(two ? 'two_story_house' : 'ranch_house', two ? { seed: k, brick: bricks[k % 5], roof: roofs[k % 4], garage: 'none' } : { seed: k, color: bricks[(k + 2) % 5], roof: roofs[(k + 1) % 4], garage: 'none' });
+    hs.position.set(p.x, 0, p.z); hs.rotation.y = (rr() < 0.5 ? 0 : Math.PI) + Math.PI / 2 + (rr() - 0.5) * 0.3; hs.updateMatrixWorld(true);
+    /* a roof seen over the crowns, never a wall across the frame: its ridge must sit below every lamp head and low in the frame */
+    const hb = new THREE.Box3().setFromObject(hs), top = CH.project(THREE, R, [p.x, hb.max.y, p.z])[1];
+    if (top < 1010) continue;
+    TXT.add(R, hs); leafShift(hs); nHouse++;
+    if (rr() < 0.7) { const pl = new THREE.PointLight(0xffb060, 60, 26, 1.6); pl.position.set(p.x + 6, 2.2, p.z); R.scene.add(pl); }
+  }
 
-  /* ---- THE LIGHT: the last of the sun low behind the left houses, scaled down so the lamps carry the street ---- */
-  TXT.deckRig(R, CH.rigSpec(W2, 160, 4096), Object.assign(CH.rigOpts([-120, 4, 0], { distance: 260, shadowFar: 560 }), { light: { az: -62, el: 8 } }));
+  /* ---- THE LIGHT: the last of the sun behind the frame's left, scaled down so the lamps carry the crowns ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 160, 4096), Object.assign(CH.rigOpts([-60, 6, 0], { distance: 260, shadowFar: 560 }), { light: { az: -62, el: 9 } }));
   CH.unacne(R, 0.03);
 
   /* ---- CAMERA CHECKS (throw) ---- */
-  const base0 = CH.project(THREE, R, [0, 0, POLE_Z]), top0 = CH.project(THREE, R, [0, 9.1, POLE_Z]);
-  if ((base0[1] - top0[1]) < CH.H / 3) throw new Error('the nearest lamp is ' + Math.round(base0[1] - top0[1]) + ' px tall, under a third of the frame');
-  if (base0[1] > 1180) throw new Error('the nearest lamp base sits at y ' + Math.round(base0[1]) + ', in the footer');
-  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
-  const tb = [Math.min(hk.left, dk.left) - 12, hk.top - 12, Math.max(hk.right, dk.right) + 12, dk.bottom + 12];
-  const heads = lamps.map((l) => CH.project(THREE, R, [l.c.x, l.c.y, l.c.z]));
-  heads.forEach((q, i) => { if (q[0] > tb[0] && q[0] < tb[2] && q[1] > tb[1] && q[1] < tb[3]) throw new Error('lamp ' + i + ' head sits in the type box at ' + q.map(Math.round)); });
-  window.__dbg03 = { base0, top0, heads: heads.map((q) => q.map(Math.round)), tb: tb.map(Math.round) };
-
-  /* ---- THE FILM: the changed lamp's light breathes, its pool and beam with it; a car rolls away under the warm ones, brakes blinking ---- */
   const G = lamps.find((l) => l.green);
-  TXT.act(R, G.glow, 'pulse', { name: 'changed-lamp-glow', amp: 0.16, period: 2.4 });
-  TXT.act(R, G.sp, 'fn', { name: 'changed-lamp-pool', fn: (t, obj, rest) => { obj.intensity = rest.intensity * (1 + 0.22 * Math.sin(2 * Math.PI * t / 2.4)); } });
-  TXT.act(R, G.cone, 'fn', { name: 'changed-lamp-pool-glow', fn: (t, obj) => { obj.material.opacity = 0.8 * (1 + 0.2 * Math.sin(2 * Math.PI * t / 2.4)); } });
-  TXT.act(R, mover, 'drive', { name: 'sedan-rolling', dir: [-1, 0, 0], speed: 7, span: 200 });
-  TXT.act(R, tails, 'blink', { name: 'brake-lamps', period: 1.6, duty: 0.6, low: 0.25 });
+  const gb = new THREE.Box3().setFromObject(G.hd), corners = [];
+  for (const x of [gb.min.x, gb.max.x]) for (const y of [gb.min.y, gb.max.y]) for (const z of [gb.min.z, gb.max.z]) corners.push(CH.project(THREE, R, [x, y, z]));
+  const gx0 = Math.min(...corners.map((q) => q[0])), gx1 = Math.max(...corners.map((q) => q[0])), gy0 = Math.min(...corners.map((q) => q[1]));
+  if ((gx1 - gx0) < CH.W * 0.2) throw new Error('the changed head is ' + Math.round(gx1 - gx0) + ' px wide, under a fifth of the frame');
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  if (gy0 < dk.bottom + 8) throw new Error('the changed head top ' + Math.round(gy0) + ' climbs into the dek (bottom ' + Math.round(dk.bottom) + ')');
+  heads.forEach((h2, i) => { if (h2.q[1] < dk.bottom + 20) throw new Error('lamp ' + i + ' head sits in the type at ' + h2.q.map(Math.round)); });
+  window.__dbg03 = { green: [gx0, gx1, gy0].map(Math.round), heads: heads.map((h2) => h2.q.map(Math.round)), dek: Math.round(dk.bottom), oaks: oaks.length, houses: nHouse };
+
+  /* ---- THE FILM: the changed lamp's light breathes through its ribs, its spill on the crown with it; the crown under it and the
+   * changed lamp's own arm move in the wind ---- */
+  const gl0 = G.hd.userData.lens.material, accC = new THREE.Color(CH.ACCENT);
+  TXT.act(R, G.halo, 'pulse', { name: 'changed-lamp-halo', amp: 0.18, period: 2.6 });
+  TXT.act(R, G.hd.userData.lens, 'fn', { name: 'changed-lamp-refractor', fn: (t) => { const k = 1 - 0.14 * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 2.6)); gl0.color.copy(accC).multiplyScalar(k); } });
+  TXT.act(R, G.spot, 'fn', { name: 'changed-lamp-spill', fn: (t, obj, rest) => { obj.intensity = rest.intensity * (1 - 0.3 * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 2.6))); } });
+  TXT.act(R, greenOak, 'swing', { name: 'crown-in-wind', axis: 'x', amp: 0.012, period: 4.6 });
+  TXT.act(R, G.s, 'swing', { name: 'changed-lamp-arm-sway', axis: 'x', amp: 0.004, period: 3.4 });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
@@ -179,8 +247,8 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
-    TXLOOK.footWash(cx, { tone: "watch", w: CH.W, h: CH.H, height: 200, a: 0.5 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 150 });
+    TXLOOK.footWash(cx, { tone: "watch", w: CH.W, h: CH.H, height: 210, a: 0.55 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.32, fade: 150 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

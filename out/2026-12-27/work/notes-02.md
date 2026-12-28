@@ -70,3 +70,40 @@ Gates: qa WARN 0 fail 2 warn (top-loaded composition: bottom third 77% of averag
 value_register ok (vivid 0.852, grey mid 0.001, near black 0.001).
 Still weak: at 432 px the needle is a hairline and the half sewn coral patch is smaller than the spool and pincushion, which
 pull the eye to the right; the bottom third is quiet plum (qa top-loaded warn).
+
+## rebuild (round 3, fresh artist, 2026-12-28)
+subject: a bright scrap quilt of exactly 349 puffed cotton patches hangs pegged on a backyard clothesline in low evening sun, its last patch half sewn on at the step of the unfinished column, a needle hanging from it on a short slack thread.
+shot: eye height, three quarter from the right (24 degrees off the quilt's face, 4.55 m back, fov 36), the quilt filling the upper two thirds, the yard behind in soft focus, type over the soft lawn below.
+noun: quilt on a clothesline
+depth: exterior, camera eye height 1.2 m, horizon about 0.45 from the top (hidden behind the fence and the quilt)
+
+The old r2 slide is kept at out/2026-12-27/work/slide-02.r2-backup.html (ships instead if this scores lower).
+
+- Layout from FIG: ROWS 18 fixed; FULLC = floor(349/18) = 19 full columns, REM = 7 patches down a 20th column on the FAR (left)
+  edge; the 7th is the last patch (c 0, r 6), half sewn (top seam full, right seam to half way), its bottom-left corner curling
+  toward the lens. Throws if REM is 0, if the cell count differs from FIG, if sewn + 1 differs, and a raycast check against a
+  coarse proxy of the cloth throws unless 80 percent or more of the 349 patch centres are in frame and unhidden (TX_QUILT_SEEN).
+  The partial column was first a bottom row on the right (renders 1 to 5) but the hook crowded it; the left column puts the
+  event at eye height against the soft fence, far from the type.
+- Cloth: one custom grid mesh (18 steps per patch), rest() = pegged top edge on the sagging line, 4f(1-f) scallop between six
+  pegs, peg folds, two deep irregular folds, fbm; puff() per patch with seam grooves and quilting dimples; painted canvas map
+  (15 colours, 9 prints, no green; magenta pair swapped for butter #ffd23f and blue-teal #2bb3c0). Light through the cloth:
+  own onBeforeCompile adds diffuse * warm * aGlow, aGlow = faces turned from the sun (per vertex, recomputed each film frame).
+- Line: two galvanized T posts (K.cyl, K.bar, K.finish.galvanized, concrete collar), cotton rope TXT.tube with sag, second bare
+  line behind with three spare pegs. Pegs: two rounded maple prongs + steel spring helix.
+- Yard: TXT.sky(v2watch copy, pinker haze), TXT.ground lawn tinted straw, TXT.scatter grass, kit privacy_fence (60 m),
+  ranch_house (coral brick), crape_myrtle (lavender), live_oak.
+- Light: deckRig light az -80 el 13 (raking from the left nearly along the cloth), key 0xffd6a4 x1.45, env 0.6.
+- Lens (develop): blur 6 everywhere, 10 on the upper half, 18 under the type, then the quilt outline (stroked 10 px), the last
+  patch, peg boxes, a strip on the line over the quilt and strokes along the thread and needle are cut out so they stay sharp.
+  The 18 px layer under the type cured a qa FAIL (the gate read the lawn's brightness step behind the dek as a rule at y 1134).
+- Type: bottom left, hook top 930 width 660 (2 lines, fit 64 to 80), dek follows, CH.seat a 0.58.
+- Act: quilt-breathes (the lower cloth bellies 7.5 cm toward the lens with a ripple, 4.75 s), corner-lifts (the loose corner
+  lifts), needle-swings (pendulum on the thread, follows the cloth), six pegs rock. Probe changed_share 0.2645, ok.
+Renders: 6 counted (one syntax failure not counted). 1 neon, type on src; 2 oblique, curtain; 3 az 24 big, qa strike FAIL;
+4 smaller, needle bigger; 5 partial column moved to the left edge, strike FAIL again; 6 smooth lawn under type, needle strokes kept sharp.
+Gates: qa WARN 0 fail 2 warn (top-loaded: bottom third 79% of average craft density; SKY IN FRAME verdict); value_register ok
+(vivid 0.528, grey mid 0.034, near black 0.052).
+Still weak: the needle is a hairline at 432 px and the half sewn patch is a small yellow flag on the far edge; the quilt is
+saturated toward magenta; the lower third is soft blurred lawn (qa top-loaded warn); sharp-mask edges show a thin dark rim on
+the quilt's left edge.
