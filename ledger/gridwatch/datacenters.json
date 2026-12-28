@@ -1,8 +1,8 @@
 {
  "_spec": 1,
- "read": "2026-12-27",
+ "read": "2026-12-28",
  "source": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
- "digest": "ff1cc21414bd0f4b",
+ "digest": "eb403716e840c184",
  "facilities": [
   {
    "name": "NADC",
@@ -1249,7 +1249,7 @@
     "Core Scientific Inc."
    ],
    "occupants": [
-    "Core Scientific Inc."
+    "TensorWave TEX2, LLC"
    ],
    "operators": [
     "Core Scientific Inc."
@@ -2975,6 +2975,19 @@
    ],
    "operators": [
     "Poolside LF Phase 5 DC OPS LLC"
+   ]
+  },
+  {
+   "name": "Flamingo 2",
+   "effective": "2026-12-16",
+   "owners": [
+    "Amazon Data Services, Inc."
+   ],
+   "occupants": [
+    "Amazon Data Services, Inc."
+   ],
+   "operators": [
+    "Amazon Data Services, Inc."
    ]
   }
  ]
