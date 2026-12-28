@@ -73,7 +73,7 @@ Four searches, short of the ten suggested.
 
 - The weekly machine pass is due and belongs to the Texas Machine Fix routine at 9 AM Central. This run raised two queued items and added nine.
 
-- The score row below reads STALE because slides 6 and 7 were rendered again after scoring, when an unused script line came out of each. The pictures are identical pixel for pixel, so the score stands.
+- The aggregates and score rows below can read STALE because slides 6 and 7 were rendered again after scoring, when an unused script line came out of each. The pictures are identical pixel for pixel, and the aggregate check was run again and passed, so both stand.
 
 ## Gate status
 
