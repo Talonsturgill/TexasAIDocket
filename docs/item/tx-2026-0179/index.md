@@ -11,7 +11,7 @@ The City of Dallas put AI enabled cameras on its sanitation brush trucks to phot
 - Public access: Public meeting
 - Take part: https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/A.%20Sanitation%20and%20Code.pdf
 
-- Last checked: 2026-11-26
+- Last checked: 2026-12-27
 
 ## Dates
 
@@ -45,6 +45,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-15 · Dallas's own record of the first citations from its brush truck cameras still stands.
 - 2026-11-21 · Dallas's own council memo on the brush truck cameras still reads as cited, and the reporting on the first citations stands.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
+- 2026-12-27 · The citations from the brush truck cameras still stand as reported. One account is closed to rereading and keeps its earlier reading.
 
 ## Evidence
 

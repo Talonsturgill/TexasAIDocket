@@ -1,0 +1,253 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    2,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+    "render/slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
+    "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-02.html": "f337a4e049bff9de24cfc25b4747762fd3aa6e78aecb0506c3a58ed9a61d864f",
+    "render/slide-02.png": "725a13c57c5bfb8918c29607b5f1cc4f21b7c1af1fb7ff6c657be1c2b85e6540",
+    "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+    "render/slide-09.png": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 47.1,
+      "mid": 0.513,
+      "dark": 0.015,
+      "grey_mid": 0.015,
+      "vivid": 0.674,
+      "median_C": 37.4
+    },
+    {
+      "frame": "slide-02.png",
+      "median_L": 48.6,
+      "mid": 0.549,
+      "dark": 0.001,
+      "grey_mid": 0.001,
+      "vivid": 0.853,
+      "median_C": 57.3
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 45.0,
+      "mid": 0.584,
+      "dark": 0.029,
+      "grey_mid": 0.001,
+      "vivid": 0.942,
+      "median_C": 57.4
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+      "render/slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
+      "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-02.html": "f337a4e049bff9de24cfc25b4747762fd3aa6e78aecb0506c3a58ed9a61d864f",
+      "render/slide-02.png": "725a13c57c5bfb8918c29607b5f1cc4f21b7c1af1fb7ff6c657be1c2b85e6540",
+      "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+      "render/slide-09.png": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "source": "carousel-slide-critic",
+        "critic": {
+          "slide": 1,
+          "score": 8.3,
+          "points": {
+            "only_this_sentence": 9,
+            "one_idea": 9,
+            "composed": 8,
+            "crafted": 8,
+            "unlike_neighbours": 8,
+            "honest": 9
+          },
+          "fixes": [
+            "The panel fix landed. The two dark rings by the chair foot are gone, and the coping and deck at the bottom right now read clean, with nothing broken there. The optional ask, a chair foot planted in frame with a contact shadow, was not done. Both front legs still run off the bottom edge, so the tall chair still does not visibly stand on the deck. Tilting down two or three degrees, or pulling back slightly, so one foot lands with a soft violet contact shadow on the coping would seat it.",
+            "Soft spot that stays: the red rescue tube hangs as a smooth capsule with no strap or clip to the rail. Give it a webbing strap looped over the rail and a moulded grip seam so it reads as kit and not as a primitive."
+          ],
+          "verdict": "ship",
+          "against_previous": "better"
+        },
+        "render_sha256": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
+        "inputs": {
+          "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+          "render/slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
+          "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 2,
+        "role": "evidence",
+        "subject": "a low, raked view across a puffed patchwork quilt of many small printed cotton patches on a violet bed. At the near working edge sit a half sewn floral patch with the needle in it, a white thread spool and a red tomato pincushion stuck with pins",
+        "visual_consequence": "a large field of small units, each one hand stitched, with one more being added at the near edge. At feed size it reads as something big made one piece at a time, which is the beat of 34.9 million predictions",
+        "weakness": "Round 1 repair landed. The straight white line across the quilt is gone. The thread now runs as a short slack curve from the needle up to the spool and stops there. Remaining softer points: the curve has one sharp V kink near the needle (about x 510 y 1060 in the 1600 wide view) and only a faint shadow on the patches. The spool's near flange is a flat orange disc with a blotchy shadow shape and a small dark notch, so it reads slightly as plastic. Past the front rows the patch field is still an even pillowed grid, with the same puff on every patch and no fold over the bed edge. None of these reads as unfinished at feed size. The 349 count can't be checked by eye from this raked, edge cropped view. That is honest under the brief, and the dek carries the per patch unit.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-02.html": "f337a4e049bff9de24cfc25b4747762fd3aa6e78aecb0506c3a58ed9a61d864f",
+          "render/slide-02.png": "725a13c57c5bfb8918c29607b5f1cc4f21b7c1af1fb7ff6c657be1c2b85e6540"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "a dusk lake beach. One staffed white lifeguard stand under a lit red, orange and cream umbrella with a lantern at left, a row of empty stands running into the haze along the waterline, and a glass donation jar of gold and silver coins and folded bills in the raked sand near the lens with a long violet shadow",
+        "visual_consequence": "one watched stand against a line of empty ones asks who watches the rest, and the money jar in front says the one guard was paid for by giving. Both halves read without the headline. The art is unchanged from the frame accepted in the audition. Only the dek changed. It now sets six short lines in the open violet sky on the right, below the headline. It is clear of the umbrella, the far stands and the shoreline, and it has good contrast",
+        "weakness": "No new weakness, because the art is identical to the accepted frame. The audition's soft points stand. The stands are thin, evenly lit tube frames that roll on toy black wheels, most visible at the near stand's base (about x 130 and x 240, y 1390 in the 1600 wide view). The guard is a smooth kit figure in a stiff profile with one leg stuck out straight. He takes up about a sixth of the frame height, below the mannequin charge's one fifth limit. The jar's top coins sparkle a little like glitter, and the glass shows little refraction. The dek is now set smaller, so at 432 px its body type is the smallest text on the frame. It still reads as lines of copy, and nothing in the picture's argument depends on it",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+          "render/slide-09.png": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 2,
+    "visual_argument": "A hospital AI is something people swim in without seeing who is on duty, so the deck opens on a full pool with an empty guard chair, puts the guard back in it when the fault is caught, and closes on the donation jar that paid for the guard.",
+    "build_risk": "The pool must read as real water with 19 separate floating rings, the quilt as 349 real stitched patches, and the child in grown up boots as a child, all at 432 px.",
+    "distinct_from_recent": "December 22nd, 23rd and 25th were clinics and a microscope. December 26th was a Gulf shore of concrete. This deck is a city pool, a quilt, a street lamp, a breaker panel, a pair of boots, a school crossing, a board plan and a diner jar."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+      "render/slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
+      "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "2": {
+      "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-02.html": "f337a4e049bff9de24cfc25b4747762fd3aa6e78aecb0506c3a58ed9a61d864f",
+      "render/slide-02.png": "725a13c57c5bfb8918c29607b5f1cc4f21b7c1af1fb7ff6c657be1c2b85e6540"
+    },
+    "9": {
+      "assets/js/deck/2026-12-27-poolguard-bespoke.js": "e1d669db2ee13bfbc7cb0a29924c0d2f7829e62ec43188a18e9435f34baa3d8a",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+      "render/slide-09.png": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "fae54986b446bb389177f9841952350cc8becb7611086c34113b05955d03abc6",
+    "slide-01.png": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
+    "slides/slide-02.html": "f337a4e049bff9de24cfc25b4747762fd3aa6e78aecb0506c3a58ed9a61d864f",
+    "slide-02.webp": "6e4834600a9f0860fe1f5339cbddaba2bbed15ddec1bb3da5f9352a76dff000a",
+    "slides/slide-09.html": "7f2a8d58f147d5e63fab4f6441c5fe6ec098f623120a11588cbbcbdd27c45b7b",
+    "slide-09.webp": "17af78e8f76acf0c924d2982c938d5a37f93d3cdbc30523dea5288dd27b8a169"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
+      "from_sha256": "998d7122f6dc8f3809b37fd88cee2ddfebf761458b7210f6746e1601cad01570",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-02.webp",
+      "to_sha256": "6e4834600a9f0860fe1f5339cbddaba2bbed15ddec1bb3da5f9352a76dff000a",
+      "from_sha256": "725a13c57c5bfb8918c29607b5f1cc4f21b7c1af1fb7ff6c657be1c2b85e6540",
+      "psnr_db": 40.41
+    },
+    {
+      "to": "slide-09.webp",
+      "to_sha256": "17af78e8f76acf0c924d2982c938d5a37f93d3cdbc30523dea5288dd27b8a169",
+      "from_sha256": "34faf0a7c3efb15421247a4e8c48bb43ecb1dae320c8e5646b955a684a09cebc",
+      "psnr_db": 40.483
+    }
+  ]
+}

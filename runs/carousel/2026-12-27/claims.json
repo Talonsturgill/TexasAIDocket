@@ -1,0 +1,389 @@
+{
+ "item_id": "tx-2026-0445",
+ "story": "Parkland Health, Dallas County's public hospital system, and how it watches its own AI.",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Parkland runs a 983-bed licensed acute care hospital and 16 community-based health centers.",
+   "quote": "983-bed licensed acute care hospital, 16 community-based health centers",
+   "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+   "source_title": "Parkland Health Strategic Plan Fiscal Year 2027 to 2031, page 6",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Parkland, its published plan",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c2",
+   "text": "Parkland's strategic plan says it will take a conservative approach to evaluating, deploying and monitoring AI because the regulatory environment is unclear.",
+   "quote": "The regulatory environment for AI is unclear and so we will take a conservative approach to evaluation, deployment and monitoring of AI solutions.",
+   "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+   "source_title": "Parkland Health Strategic Plan Fiscal Year 2027 to 2031, page 22",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Parkland, its published plan",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c3",
+   "text": "On September 23rd, 2026 the board of managers voted unanimously to accept the strategic plan.",
+   "quote": "Todd Furniss motioned to accept the Strategic Plan. Ramon Miguez seconded. The motion passed unanimously.",
+   "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-10-28%20BOM%20Packet%20OPEN%20SESSION.pdf",
+   "source_title": "Dallas County Hospital District Board of Managers, minutes of September 23rd, 2026, in the October 28th, 2026 packet, page 31",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "board minutes",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c4",
+   "text": "On June 24th, 2026 Steve Miff, Joe Longo and Brett Moran presented the board an AI strategy built on a narrow and deep approach to proven technologies.",
+   "quote": "Steve Miff, Joe Longo, and Brett Moran presented Parkland’s enterprise AI strategy, emphasizing a disciplined “narrow and deep” approach focused on deploying proven technologies",
+   "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-07-29%20BOM%20Packet%20OPEN%20SESSION.pdf",
+   "source_title": "Dallas County Hospital District Board of Managers, minutes of June 24th, 2026, in the July 29th, 2026 packet, pages 27 to 28",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "board minutes",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c5",
+   "text": "At the October 28th, 2026 board meeting Steve Miff's annual update on the Parkland Center for Clinical Innovation highlighted 19 deployed AI models and approximately 34.9 million AI-driven clinical predictions.",
+   "quote": "Steve Miff, PhD, presented the annual Parkland Center for Clinical Innovation update, highlighting 19 deployed AI models and approximately 34.9 million AI- driven clinical predictions",
+   "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-11-18%20BOM%20Packet%20OPEN%20SESSION.pdf",
+   "source_title": "Dallas County Hospital District Board of Managers, minutes of October 28th, 2026, in the November 18th, 2026 packet, page 33",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "board minutes, reporting Miff's PCCI update",
+   "note": "The text layer breaks AI-driven across a line as 'AI-' then 'driven'. The minutes give no period for the 34.9 million and do not say the 19 models are all Parkland's own.",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c6",
+   "text": "Moran and Mate wrote in JAMA Health Forum that Parkland's AI oversight program, built with philanthropic support, detected a vendor's software update that had altered an algorithm's outputs.",
+   "quote": "oversight program (with philanthropic support) that successfully detected a vendor’s software update that had altered an algorithm’s outputs",
+   "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+   "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care, October 16th, 2026, Brett Moran and Kedar S. Mate",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran and Mate (viewpoint authors; Moran is Parkland's chief health officer)",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c7",
+   "text": "The detection led to a temporary suspension of the tool and a consultation with its developer, the viewpoint says.",
+   "quote": "prompting a temporary suspension and consultation with the developer",
+   "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+   "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care, October 16th, 2026",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran and Mate",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c8",
+   "text": "STAT reported that after a model update the output of one of Parkland's predictive algorithms shifted.",
+   "quote": "After a model update, the output of one of their predictive algorithms shifted.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "the reporter (narration)",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c9",
+   "text": "Moran told STAT that the review that followed found a real problem.",
+   "quote": "and we identified that there was indeed a problem",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran (in quotation marks); the reporter's frame says the shift triggered a manual review",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c10",
+   "text": "Parkland temporarily suspended the tool, consulted with the developer and made a fix before turning the tool back on, STAT reported.",
+   "quote": "Parkland temporarily suspended the tool, consulted with the developer, and made a fix before turning the tool back on.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "the reporter (narration)",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c11",
+   "text": "Moran described a second tool that helped identify patients at risk of deterioration.",
+   "quote": "a tool that helped identify patients at risk of deterioration",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "medium",
+   "speaker": "Moran (Q&A answer)",
+   "note": "STAT does not name the tool and does not say outright that it differs from the vendor-updated tool; it describes them in separate answers.",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c12",
+   "text": "Moran said the deterioration tool was validated and developed for adults.",
+   "quote": "It was validated and developed for adults",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c13",
+   "text": "Moran said a pediatric patient was hospitalized and the tool was being used on that patient.",
+   "quote": "There was a pediatric patient that was hospitalized, and this tool, we found, was being used",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "medium",
+   "speaker": "Moran (Q&A answer)",
+   "note": "The sentence continues past the quoted words; the fetch tool would return only its opening.",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c14",
+   "text": "Moran said monitoring is how Parkland saw the tool had been accessed on a patient younger than its validated age.",
+   "quote": "Because we were monitoring, we saw that it had been accessed on a patient that was younger than the",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran",
+   "note": "The article continues '[validated] age', the bracket being STAT's insertion.",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c15",
+   "text": "Moran said Parkland quickly stopped using the tool on pediatric populations.",
+   "quote": "we quickly went back and stopped using it on pediatric populations",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c16",
+   "text": "Moran said Parkland then revalidated the tool and it worked for children.",
+   "quote": "We went and revalidated it, and, fortunately, it did work for that population.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c17",
+   "text": "Moran said Parkland then retrained its staff on the tool.",
+   "quote": "And then we reeducated everybody.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran",
+   "note": "Moran's word is 'reeducated' and the object is 'everybody'. 'Staff' is the record's reading, not his word.",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c18",
+   "text": "STAT reported that Parkland's innovation center monitors both the cadence and the content of AI-generated messages.",
+   "quote": "its innovation center is monitoring both the cadence and the content of AI-generated messages",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "the reporter (narration paraphrasing Moran)",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c19",
+   "text": "Moran said radiologists sometimes find an incidental finding on a scan that needs follow-up later.",
+   "quote": "Sometimes, radiologists will find an incidental finding on a scan that requires follow-up at a later date.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c20",
+   "text": "Moran said Parkland has developed a generative AI that reads those notes.",
+   "quote": "we have developed a generative AI that reads those notes.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c21",
+   "text": "Moran said staff then call the patients, get them the tests and help them get Uber rides if they need them.",
+   "quote": "They call the patients, get them the tests, help them get them Uber rides if they need it.",
+   "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+   "source_title": "STAT, Katie Palmer, December 14th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran",
+   "note": "Moran says 'They'; who 'they' are is not confirmed on the fetched page. 'Staff' is the record's reading.",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c22",
+   "text": "Moran and Mate wrote that Medicare payment models leave hospitals to absorb integration, training and monitoring costs without dedicated funding.",
+   "quote": "leaving hospitals to absorb integration, training, and monitoring costs without dedicated funding.",
+   "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+   "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care, October 16th, 2026",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran and Mate",
+   "note": "The sentence opens 'Traditional Medicare models (like the physician fee schedule) were not designed for AI-enabled care delivery,'.",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c23",
+   "text": "The viewpoint says most peer institutions may lack the resources to catch such an invisible failure.",
+   "quote": "most peer institutions may lack the resources to catch such an",
+   "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+   "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care, October 16th, 2026",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran and Mate",
+   "note": "The sentence continues with 'invisible' in quotation marks and 'failure, elevating patient risk.'",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c24",
+   "text": "Moran and Mate proposed that federally funded coordination centers establish a postmarket monitoring commons to track algorithm performance, bias and drift.",
+   "quote": "should establish a postmarket monitoring commons to track algorithm performance, bias, and drift across diverse settings.",
+   "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+   "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care, October 16th, 2026",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Moran and Mate",
+   "note": "The sentence opens 'Federally funded coordination centers modeled on PCORnet, the FDA Sentinel Initiative, or the Agency for Healthcare Research and Quality patient safety organizations,'. It is a proposal in a viewpoint, not a federal action.",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c25",
+   "text": "The strategic plan is for fiscal years 2027 to 2031.",
+   "quote": "STRATEGIC PLAN FY 2027 – 2031",
+   "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+   "source_title": "Parkland Health Strategic Plan Fiscal Year 2027 to 2031, page 5",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Parkland, its published plan",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c26",
+   "text": "Parkland is the Dallas County Hospital District.",
+   "quote": "As the Dallas County Hospital District, Parkland has this legislative mandate.",
+   "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+   "source_title": "Parkland Health Strategic Plan Fiscal Year 2027 to 2031, page 9",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Parkland, its published plan",
+   "item_id": "tx-2026-0445"
+  },
+  {
+   "id": "c27",
+   "text": "Members of the public may speak at Parkland Board meetings.",
+   "quote": "Members of the public may speak at Parkland Board meetings.",
+   "url": "https://www.parklandhealth.org/board-of-managers",
+   "source_title": "Parkland Health, Board of Managers page",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-28",
+   "confidence": "high",
+   "speaker": "Parkland, its board page",
+   "item_id": "tx-2026-0445"
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "Scout source_type 'journalism' for STAT, and seed tx-2026-0445-c8 'journalism'",
+   "reason": "not one of the four values; STAT is recorded as secondary_reported"
+  },
+  {
+   "finding": "Seed tx-2026-0445-c6 labels the JAMA Health Forum viewpoint primary_official",
+   "reason": "a viewpoint co-written by Parkland's own chief health officer is the institution's own account, not a filing or decision; recorded as primary_corporate. The showrunner should decide whether the record keeps primary_official"
+  },
+  {
+   "finding": "Scout: Parkland 'pulled other tools when monitoring caught faults'",
+   "reason": "STAT describes one tool suspended and fixed after a model update, and a second tool whose pediatric use was stopped; the deterioration tool itself was revalidated, not pulled. 'Other tools' plural overstates the page"
+  },
+  {
+   "finding": "Scout: after the generative AI flags a finding, staff 'book tests'",
+   "reason": "Moran's words are 'get them the tests', not book; carried verbatim in c21"
+  },
+  {
+   "finding": "Scout: the generative AI reads notes for 'lung nodules'",
+   "reason": "no fetch of the STAT page returned the words 'lung nodules'; the confirmed wording is 'an incidental finding on a scan'. Dropped"
+  },
+  {
+   "finding": "Scout: the vendor update 'shifted a predictive algorithm's output' as a vendor model update in STAT",
+   "reason": "STAT's narration says 'After a model update' and does not say vendor; 'vendor' comes from the JAMA viewpoint (c6). Kept apart in c6 and c8"
+  },
+  {
+   "finding": "How the vendor update was noticed: what exactly staff saw move",
+   "reason": "not stated in either source. STAT says only that the output 'shifted' and that this triggered a manual review. Moran's line 'if they start to vary and change dramatically, we would look at them' refers to the generative AI message metrics (message volume, character count, and average character length), not the vendor update, so it is not carried as the trigger"
+  },
+  {
+   "finding": "Moran: 'we have to measure 10 times and cut once'",
+   "reason": "verified verbatim twice on the STAT page but not carried, to stay inside the 24 claim cap; Moran prefaces it 'My guess is that because we are a public safety net'. Available if a slide needs it"
+  },
+  {
+   "finding": "Booklet page 6: more than one million outpatient visits each year; June 24th minutes: close follower, AI examples; October 28th minutes: AI-ABCs and performance monitoring tools",
+   "reason": "all present verbatim in the local PDF text and not carried, to stay inside the 24 claim cap. Seed claims tx-2026-0445-c3 and c5 already carry the cost and revenue line and the close follower line"
+  },
+  {
+   "finding": "Moran on who pays: 'some type of subsidization for health systems that aren’t as affluent'",
+   "reason": "confirmed on the page with a curly apostrophe, not carried for the cap; JAMA's funding sentence (c22) and 'with philanthropic support' (c6) cover who pays"
+  }
+ ],
+ "notes": [
+  "Order of events, vendor update (JAMA and STAT): model or vendor software update, output shifted, manual review, problem identified, temporary suspension, consultation with the developer, fix, tool turned back on. Neither source names the tool or the vendor, gives a date, a count of patients scored while it was off, or any patient outcome. JAMA says 'The episode ended safely'.",
+  "Order of events, the child (STAT, Moran): a tool built and validated for adults to flag deterioration risk; a hospitalized pediatric patient; monitoring showed the tool had been accessed on a patient younger than the validated age; pediatric use stopped; tool revalidated and it worked for that population; everybody reeducated. Not stated: the tool's name, the date, the patient's age, whether the score affected care, or how many children were scored.",
+  "The 19 models and 34.9 million predictions are from Steve Miff's PCCI annual update as summarized in the board minutes; no time period is given.",
+  "Parkland is the Dallas County Hospital District (booklet page 9, 'As the Dallas County Hospital District, Parkland has this legislative mandate.'), not carried as a claim for the cap.",
+  "STAT prints curly apostrophes; quotes here were chosen to avoid apostrophes where possible. JAMA quotes in c6 carry curly apostrophes as the character-for-character fetch returned them.",
+  "Retrieved dates are 2026-12-28 (UTC fetch time of the PDFs and of the WebFetch reads), the day after the run date."
+ ]
+}

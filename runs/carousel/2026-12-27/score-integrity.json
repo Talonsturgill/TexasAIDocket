@@ -1,0 +1,81 @@
+{
+  "lens": "integrity",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.8,
+      "why": "Each frame is its own commissioned picture for its sentence: S1 pool with 19 rings (I counted 19) and an empty chair; S5 a blue disconnect switch thrown off with a green lockout tag, with a hard cast shadow on block; S6 boots huge on porch boards with stitched shafts and a long shadow; S8 five binders mirrored in lacquer. Vivid LOOK V2 colour with no black field. What holds it down: on S4 the hospital is a boxy slab with a uniform window grid and a small kit guard. S9's stands are thin tubes on toy black wheels with a stiff kit lifeguard (its own critic says so). On S7 the child is a smooth kit figure against a mottled crimson wall that reads as texture noise. On S3 the lamp heads read as saucer primitives and the right foreground foliage is cut-out noise. S2's quilt is a regular pillowed grid, its 349 count can't be checked in the cropped view, and the lower third is a purple void holding the type. The frame has a warning that the bottom zone is dead."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across the contact sheet. The deck keeps one violet-and-coral dusk palette, one serif headline face over a grotesk dek, the same mono kicker, counter, cite and site line, and one tone. The accent keeps one meaning, a tool the monitoring caught: the green lamp on S3, the green lockout tag on S5, the green inlays on the S6 boots. The guard motif changes state from S1's empty chair to S4's guard on the roof, the whistle on S8, and the staffed stand among empty ones on S9. The story runs in order. S7's saturated crimson wall and S5's coral brick sit slightly outside the violet dusk the other seven share."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every numeral traces. 19 and 34.9 million go to c5, 983 to c1, 2027 and 2031 to c25, five to compute.py plan_years, and 100,000 to figures.per_patch as a stated drawing unit. The dates go to c3 and c5. The caption carries no numeral, and the first comment's dates match the source titles. S1 says the empty chair is drawn to illustrate. The caption says both catches come from Parkland's own account and asks the unanswered question. Looser than the sources in four places, none of which changes what a reader believes much. (1) claims.json deliberately keeps JAMA's 'vendor's software update' (c6) apart from STAT's 'model update' (c8), but S3 cites both for one sentence and the caption joins them ('STAT reported that Parkland suspended it'). (2) S8 'The board backed a conservative approach' rests on a vote to accept the whole plan (c3), not a vote on the AI line. (3) S7 'staff were trained again' is the record's reading of Moran's 'reeducated everybody' (c17 note). (4) S1 frames the 19 models as 'the hospital's AI', while c5's note says the minutes don't say all 19 are Parkland's own. The caption's 'chief health officer' rests only on c6's speaker field, not a claim text."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns what happened (two catches, a fix, a revalidation), who (Parkland, the Dallas County Hospital District; Moran; the board of managers), where (Dallas) and the decision (the board's unanimous September 23rd vote). S9 gives one action, that the public may speak at board meetings. It names no next meeting or sign-up deadline, so the 'what can they do next' half is general. No patient count or harm figure exists. The caption says so honestly, but the stake stays abstract."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover question earns the swipe. The deck turns at S3 ('Then an update changed the answers'), the catch and fix run S4 to S5, and S6 opens a second catch that resolves on S7. S9 closes on who pays. S2's quilt of 34.9 million predictions is a scale beat that could move or go without loss. S8, the policy, interrupts between the resolution and the close, so it could move earlier."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Plain, direct and unboosterish. 'They rechecked it for kids. It worked.' and 'Donations helped pay for the watching' sound like a person wrote them. The deck credits Parkland without cheering and states the costs without doom. Texas specifics are mostly visual (the boots, Dallas). S2's dek ('That is the figure Parkland's board heard') and S8's dek are flat recitation. House rules hold: no dashes, no colons outside URLs, contractions, no banned words."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The technique and objects are fresh against the last four decks (a pool, a quilt, street lamps, a breaker, boots, binders, a beach). The beat repeats: this is the fourth health-care AI deck in six days, after DreAMS on December 22nd, the vet lymphoma microscope on December 23rd and the HHSC rural AI money on December 25th. The violet dusk palette is also familiar from recent dusk-gold decks. The topics ledger shows no Parkland entry inside the 30 day window, so this is a variety charge, not a repeat."
+    }
+  ],
+  "weighted_score": 7.68,
+  "weighted_score_exact": 7.676,
+  "hard_fails": [],
+  "hard_fail_checks": "Numerals on all nine slides, the caption and the first comment all trace to claims or figures.json. machine_qa.json shows 0 fails (12 warns). No placeholder or unfinished frame. Every cited URL is in claims.json with a retrieved stamp. topics.json shows no Parkland or tx-2026-0445 entry in the 30 day window. The caption is clear on dashes, colons, banned words, 'cannot', an And/But opener and first person.",
+  "ship": true,
+  "one_sentence_fix": "Give the close a real next step: fetch the date of Parkland's next Board of Managers meeting and its public comment sign-up from the board page and set it on S9 and in the caption, and keep JAMA's vendor update and STAT's model update as two attributed accounts rather than one joined event.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "The hospital is a boxy extruded slab with one uniform window grid, and the guard is a small kit figure, so the frame reads as a model building, not a lit tower.",
+      "fix": "Model the tower with stepped precast bands, deep window reveals, a lower wing and a rooftop mechanical penthouse. Push the camera closer so the chair and guard fill the upper third, with a contact shadow on the roof deck."
+    },
+    {
+      "slide": 9,
+      "problem": "The lifeguard stands are thin evenly lit tubes on toy black wheels, and the guard is a stiff kit mannequin with one leg stuck out.",
+      "fix": "Rebuild the near stand as a timber or painted-steel tower planted in the sand with sand piled at its feet, no wheels. Pose the guard leaning forward with both feet on the footrest, and rim-light him from the lantern."
+    },
+    {
+      "slide": 7,
+      "problem": "The child is a smooth kit figure, and the mottled crimson wall reads as noise that fights the doorway.",
+      "fix": "Replace the wall with clean painted plaster carrying the leaf-shadow window patch as the only texture. Turn the child three quarters, heels to the jamb, hand on the book, and frame the figure at half the frame height."
+    },
+    {
+      "slide": 3,
+      "problem": "The cobra heads read as flat saucer primitives, and the right foreground foliage is cut-out leaf noise.",
+      "fix": "Model the near housing with a die-cast lip, a visible ribbed refractor and a bolted arm clamp. Swap the foreground cut-out leaves for a single soft-focus tree canopy lit green from the lamp."
+    },
+    {
+      "slide": 2,
+      "problem": "The quilt is an even pillowed grid with no fold, its 349 count is unverifiable in the cropped view, and the lower third is a purple void.",
+      "fix": "Turn the quilt's near corner back over the bed edge with a fold and drape into the lower third, so the type sits on the folded backing cloth, and vary puff height per patch."
+    }
+  ]
+}

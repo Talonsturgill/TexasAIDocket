@@ -11,7 +11,7 @@ The National Science Foundation made two matched standard grants on August 14th,
 - Public access: Closed
 - Take part: https://api.nsf.gov/services/v1/awards/2619079.json
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-27
 
 ## Dates
 
@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-29 · The award to UT San Antonio and Texas A&M for language models on modest machines still stands as made.
 - 2026-12-25 · Both National Science Foundation award records for UT San Antonio and Texas A&M still carry the same wording for each grant.
 - 2026-12-26 · The federal award still stands as announced.
+- 2026-12-27 · The award still stands as the National Science Foundation published it.
 
 ## Evidence
 

@@ -282,7 +282,8 @@
       "evidence": "Deck no. 14, slide 4. Round 1 extended and darkened the plate so a lost sentence would read, and nobody re-read the attribution two inches above it. Round 2 stopped the deck on that line. A repair verified against the defect it was written for, on a frame carrying a different defect the whole time.",
       "confirmed": [
         "2026-09-18",
-        "2026-11-24"
+        "2026-11-24",
+        "2026-12-28"
       ],
       "contradicted": []
     },
@@ -298,7 +299,8 @@
         "2026-11-24",
         "2026-11-29",
         "2026-12-02",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-28"
       ],
       "contradicted": []
     },
@@ -698,7 +700,8 @@
         "2026-12-06",
         "2026-12-07",
         "2026-12-25",
-        "2026-12-26"
+        "2026-12-26",
+        "2026-12-28"
       ],
       "contradicted": []
     },
@@ -940,7 +943,8 @@
         "2026-12-08",
         "2026-12-23",
         "2026-12-25",
-        "2026-12-26"
+        "2026-12-26",
+        "2026-12-28"
       ],
       "contradicted": []
     },
@@ -2222,6 +2226,22 @@
       "learned": "2026-12-26",
       "instinct": "Copy a provisional archive and run shipped_check before the first panel round, because its fatal lines edit slide sources the reviews are bound to.",
       "evidence": "No. 107 found four fatal lines at Phase 16, after the last panel, and nine sources changed with a byte-identical render.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "one-idea-one-object-family-carries-nine-beats",
+      "learned": "2026-12-28",
+      "instinct": "Pick one everyday job that means the story's verb, then give each slide a different object from that job or its cousins, because nine unlike pictures still read as one deck when they answer to one idea.",
+      "evidence": "no. 108 used the lifeguard on watch as the spine across nine unlike scenes and deck_coherence scored 8.0 from all three judges in round 2",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "keep-artist-spawns-for-the-panel",
+      "learned": "2026-12-28",
+      "instinct": "Stop slide repairs at eighteen artist spawns so the panel's named frames can still be redrawn, because the last budgeted spawns are worth most after three judges have agreed on the defect.",
+      "evidence": "no. 108 entered the panel repair with two spawns left and five of seven named frames were refused; frames 3, 4 and 7 were named again in round 2",
       "confirmed": [],
       "contradicted": []
     }

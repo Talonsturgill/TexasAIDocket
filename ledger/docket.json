@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "gates": [
    "banned words",
    "claims",
@@ -11362,8 +11362,8 @@
    ]
   },
   {
-   "title": "Houston ISD carried an artificial intelligence board policy to a second reading",
-   "summary": "Houston Independent School District has a proposed local board policy numbered CQD(LOCAL) covering technology resources and artificial intelligence. The item was introduced on March 20th, 2026. Its first reading sat on the June 11th, 2026 board agenda as item 42. Its second reading sat on the August 13th, 2026 agenda as item 24, in the consent section. The district's agenda system records no action, mover or vote for either reading. The August 13th minutes are still marked draft, so the record does not yet show whether the board adopted it. This is a state-appointed Board of Managers rather than an elected board, and the policy would apply to the largest school district in Texas.",
+   "title": "Houston ISD adopts a local artificial intelligence policy for students and employees",
+   "summary": "Houston Independent School District has a local board policy on artificial intelligence, numbered CQD(LOCAL). The district's policy manual dates its adoption August 14th, 2026. The item had its first reading on the June 11th, 2026 board agenda and its second reading on the August 13th, 2026 agenda. Any use of AI must follow the law, the policy and the district's AI Guidebook on student and employee use, privacy and data security. The board leaves the choice of AI training program to the superintendent. Students who use AI tools to deceive, harm, bully or harass others face discipline under the Student Code of Conduct. The body that acted is a state-appointed Board of Managers rather than an elected board.",
    "topic": "health-and-education",
    "decider": {
     "name": "Houston Independent School District Board of Managers",
@@ -11377,7 +11377,7 @@
     "metro": "Houston-Pasadena-The Woodlands, TX",
     "on_ercot": true
    },
-   "status": "pending",
+   "status": "decided",
    "key_dates": [
     {
      "date": "2026-03-20",
@@ -11393,12 +11393,17 @@
      "date": "2026-08-13",
      "kind": "hearing",
      "note": "Second reading placed on the board agenda as item 24, in the consent section"
+    },
+    {
+     "date": "2026-08-14",
+     "kind": "decided",
+     "note": "Adoption date printed on the district's policy page"
     }
    ],
    "public_access": {
-    "room": "open_meeting",
-    "how": "Board meetings are held at 5:00 PM in the Board Auditorium and Board Services Conference Room, and agendas, attachments and minutes are posted in the district's Legistar meeting detail pages. The draft minutes for August 13th, 2026 will show whether the policy was adopted once they are finalized.",
-    "url": "https://houstonisd.legistar.com/MeetingDetail.aspx?LEGID=1304&GID=889&G=AEA739C4-F651-4FB7-B1D8-F4D303D5084D",
+    "room": "closed",
+    "how": "The policy is adopted. Its full text is public in the district's online policy manual under code CQD.",
+    "url": "https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD",
     "closes": null
    },
    "claims": [
@@ -11428,10 +11433,46 @@
      "source_type": "primary_official",
      "fetched": "2026-08-14",
      "id": "tx-2026-0053-c3"
+    },
+    {
+     "text": "Houston ISD's local policy on artificial intelligence shows an adoption date of August 14th, 2026.",
+     "verbatim_quote": "Adopted: 8/14/2026",
+     "source_url": "https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD",
+     "source_title": "Houston ISD Board Policy CQD(LOCAL), Technology Resources, Artificial Intelligence",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0053-c4"
+    },
+    {
+     "text": "The policy requires any use of AI to follow the law, the policy and the district's AI Guidebook.",
+     "verbatim_quote": "Any use of AI must comply with law, this policy, and administrative regulations outlined in the District's AI Guidebook relating to student and employee use, privacy, and data security.",
+     "source_url": "https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD",
+     "source_title": "Houston ISD Board Policy CQD(LOCAL), Technology Resources, Artificial Intelligence",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0053-c5"
+    },
+    {
+     "text": "The board delegates the choice of AI training program to the superintendent.",
+     "verbatim_quote": "Determine the artificial intelligence (AI) training program to be used in the District",
+     "source_url": "https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD",
+     "source_title": "Houston ISD Board Policy CQD(LOCAL), Technology Resources, Artificial Intelligence",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0053-c6"
+    },
+    {
+     "text": "Students who use AI tools to deceive, harm, bully or harass others face discipline.",
+     "verbatim_quote": "Students who use AI tools to deceive, harm, bully, or harass others shall be disciplined in accordance with the Student Code of Conduct and policy.",
+     "source_url": "https://pol.tasb.org/PolicyOnline/PolicyDetails?key=592&code=CQD",
+     "source_title": "Houston ISD Board Policy CQD(LOCAL), Technology Resources, Artificial Intelligence",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0053-c7"
     }
    ],
    "id": "tx-2026-0053",
-   "last_verified": "2026-12-11",
+   "last_verified": "2026-12-27",
    "history": [
     {
      "date": "2026-08-18",
@@ -11639,6 +11680,10 @@
     {
      "date": "2026-12-26",
      "note": "Whether Houston's school board adopted the artificial intelligence policy is still unconfirmed."
+    },
+    {
+     "date": "2026-12-27",
+     "note": "The policy is adopted. The district's policy manual dates its adoption August 14th, 2026. The record had listed it as pending after its second reading on the August 13th agenda."
     }
    ],
    "unreachable": {
@@ -20198,7 +20243,7 @@
      "fetched": "2026-08-23"
     }
    ],
-   "last_verified": "2026-12-26",
+   "last_verified": "2026-12-27",
    "confidence": "high",
    "notes_for_editor": "Award 2619079 lists San Antonio as both awardee city and place of performance. Award 2619080 lists College Station as awardee city and Houston as place of performance, so only Bexar County is claimed here.",
    "history": [
@@ -20379,6 +20424,11 @@
     {
      "date": "2026-12-26",
      "note": "The federal award still stands as announced.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-27",
+     "note": "The award still stands as the National Science Foundation published it.",
      "checked": true
     }
    ]
@@ -23032,7 +23082,7 @@
      "fetched": "2026-08-22"
     }
    ],
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-12-27",
    "confidence": "high",
    "notes_for_editor": "The siting decision is Amazon's. The decider of record is the announcing office, which follows the record's own precedent for a company siting announced by the state. The exact site within Austin is reported in journalism and appears in neither primary release, so it is not carried. The Governor's release calls the development multi-billion-dollar and gives no capital figure.",
    "history": [
@@ -23193,6 +23243,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-27",
+     "note": "Amazon's choice of Austin still stands. One news account of it is closed to rereading and keeps its earlier reading.",
      "checked": true
     }
    ]
@@ -38294,7 +38349,7 @@
     }
    ],
    "id": "tx-2026-0162",
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-12-27",
    "history": [
     {
      "date": "2026-09-17",
@@ -38403,6 +38458,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-27",
+     "note": "Memorial Hermann's drafted explanations are still described as they were. One news account is closed to rereading and keeps its earlier reading.",
      "checked": true
     }
    ]
@@ -42057,7 +42117,7 @@
     }
    ],
    "id": "tx-2026-0179",
-   "last_verified": "2026-11-26",
+   "last_verified": "2026-12-27",
    "history": [
     {
      "date": "2026-09-21",
@@ -42160,6 +42220,11 @@
     {
      "date": "2026-11-26",
      "note": "Checked and unchanged. The decision still stands as decided. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-27",
+     "note": "The citations from the brush truck cameras still stand as reported. One account is closed to rereading and keeps its earlier reading.",
      "checked": true
     }
    ]
@@ -75681,7 +75746,7 @@
      "fetched": "2026-12-09"
     }
    ],
-   "last_verified": "2026-12-26",
+   "last_verified": "2026-12-27",
    "history": [
     {
      "date": "2026-12-09",
@@ -75690,6 +75755,11 @@
     {
      "date": "2026-12-26",
      "note": "The court's rule still stands as adopted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-27",
+     "note": "The order still stands and its rules still take effect as written.",
      "checked": true
     }
    ]
@@ -77860,6 +77930,203 @@
    "notes_for_editor": "The county's order and the agreement were not found online. Dollar terms are journalism.",
    "id": "tx-2026-0440",
    "last_verified": "2026-12-26"
+  },
+  {
+   "title": "Parkland Health commits to a conservative approach to AI as its board hears of 19 deployed models",
+   "summary": "Parkland Health, the public hospital system for Dallas County, wrote its approach to AI into a five year strategic plan. The board of managers accepted the plan unanimously on September 23rd, 2026. It says Parkland will take a conservative approach to evaluating, deploying and monitoring AI because the rules are unclear. In October the board heard that 19 AI models are deployed. In a medical journal that month a Parkland executive described catching a vendor software update that had changed what an algorithm put out. Parkland suspended the tool for a time and consulted the developer.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Dallas County Hospital District Board of Managers",
+    "type": "special-district"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Dallas"
+    ],
+    "on_ercot": true
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-09-23",
+     "kind": "decided",
+     "note": "Board of managers accepts the strategic plan"
+    },
+    {
+     "date": "2026-10-28",
+     "kind": "hearing",
+     "note": "Board hears the update on deployed AI models"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "The board of managers posts its agendas, packets and minutes on Parkland's site. The plan itself carries no comment window.",
+    "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "The board of managers accepted the strategic plan unanimously.",
+     "verbatim_quote": "Todd Furniss motioned to accept the Strategic Plan. Ramon Miguez seconded. The motion passed unanimously.",
+     "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-10-28%20BOM%20Packet%20OPEN%20SESSION.pdf",
+     "source_title": "Dallas County Hospital District, minutes of the September 23rd, 2026 board meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0445-c1"
+    },
+    {
+     "text": "The plan commits Parkland to a conservative approach to AI.",
+     "verbatim_quote": "The regulatory environment for AI is unclear and so we will take a conservative approach to evaluation, deployment and monitoring of AI solutions.",
+     "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+     "source_title": "Parkland Health Strategic Plan Fiscal Year 2027 to 2031",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0445-c2"
+    },
+    {
+     "text": "The plan also says Parkland will use AI to cut costs and increase revenue.",
+     "verbatim_quote": "we will pursue opportunities to leverage AI to cut costs and increase revenue with a focus on solutions provided by trusted vendors",
+     "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+     "source_title": "Parkland Health Strategic Plan Fiscal Year 2027 to 2031",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0445-c3"
+    },
+    {
+     "text": "The board heard that 19 AI models are deployed and have made approximately 34.9 million predictions.",
+     "verbatim_quote": "highlighting 19 deployed AI models and approximately 34.9 million AI-driven clinical predictions",
+     "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-11-18%20BOM%20Packet%20OPEN%20SESSION.pdf",
+     "source_title": "Dallas County Hospital District, minutes of the October 28th, 2026 board meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0445-c4"
+    },
+    {
+     "text": "Parkland's leaders told the board the system means to be a close follower on AI.",
+     "verbatim_quote": "Parkland’s commitment to being a close follower rather than an early adopter",
+     "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-07-29%20BOM%20Packet%20OPEN%20SESSION.pdf",
+     "source_title": "Dallas County Hospital District, minutes of the June 24th, 2026 board meeting",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0445-c5"
+    },
+    {
+     "text": "Parkland's oversight program caught a vendor software update that had changed an algorithm's outputs.",
+     "verbatim_quote": "successfully detected a vendor's software update that had altered an algorithm's outputs",
+     "source_url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+     "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0445-c6"
+    },
+    {
+     "text": "Parkland suspended the tool for a time and consulted the developer.",
+     "verbatim_quote": "prompting a temporary suspension and consultation with the developer",
+     "source_url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+     "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0445-c7"
+    },
+    {
+     "text": "Parkland made a fix before turning the tool back on.",
+     "verbatim_quote": "Parkland temporarily suspended the tool, consulted with the developer, and made a fix before turning the tool back on.",
+     "source_url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+     "source_title": "STAT, interview with Parkland's chief health officer",
+     "source_type": "journalism",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0445-c8"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-27",
+     "note": "Admitted from the board's own minutes, the published plan and the journal article by a Parkland executive."
+    }
+   ],
+   "notes_for_editor": "The minutes do not say what period the 34.9 million predictions cover. The tool the vendor update changed is not named.",
+   "id": "tx-2026-0445",
+   "last_verified": "2026-12-27"
+  },
+  {
+   "title": "UT Austin will lead a five year Air Force project on testing how autonomous machines handle ethical decisions",
+   "summary": "The University of Texas at Austin will lead a five year research project for the Air Force Office of Scientific Research. Ufuk Topcu, who directs the Center for Autonomy, heads it. The team will build ways to test and verify that autonomous systems can adapt and make ethical decisions while working with people. The University of Pennsylvania leads a second award for the Office of Naval Research. It brings in UT computer scientist Isil Dillig to work on evaluating and monitoring large generative AI models. The university gives no dollar amounts.",
+   "topic": "defense-and-federal",
+   "decider": {
+    "name": "Air Force Office of Scientific Research",
+    "type": "federal"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Travis"
+    ],
+    "on_ercot": true
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-02",
+     "kind": "decided",
+     "note": "UT Austin announces the awards"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "Research awards carry no comment window. The university names the lead researchers on its page.",
+    "url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "UT Austin is the lead institution on a five year project for the Air Force Office of Scientific Research.",
+     "verbatim_quote": "UT will serve as the lead institution on a new five-year initiative sponsored by the Air Force Office of Scientific Research",
+     "source_url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+     "source_title": "UT Austin Office of the Vice President for Research, December 2nd, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0446-c1"
+    },
+    {
+     "text": "The project builds frameworks to test whether autonomous systems can make ethical decisions.",
+     "verbatim_quote": "aims to develop rigorous frameworks for testing, evaluation, verification, and validation to ensure autonomous systems can adapt and make ethical decisions in complex operational environments",
+     "source_url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+     "source_title": "UT Austin Office of the Vice President for Research, December 2nd, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0446-c2"
+    },
+    {
+     "text": "The Office of Naval Research award is led by the University of Pennsylvania.",
+     "verbatim_quote": "is joining a multidisciplinary team awarded by the Office of Naval Research and led by the University of Pennsylvania",
+     "source_url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+     "source_title": "UT Austin Office of the Vice President for Research, December 2nd, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0446-c3"
+    },
+    {
+     "text": "That project evaluates and monitors large generative AI models.",
+     "verbatim_quote": "a project focused on developing new methods to evaluate and monitor large-scale generative AI models",
+     "source_url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+     "source_title": "UT Austin Office of the Vice President for Research, December 2nd, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-27",
+     "id": "tx-2026-0446-c4"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-27",
+     "note": "Admitted on the university's own announcement."
+    }
+   ],
+   "notes_for_editor": "No award amounts are given.",
+   "id": "tx-2026-0446",
+   "last_verified": "2026-12-27"
   }
  ]
 }

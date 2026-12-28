@@ -1,0 +1,127 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.4391,
+        0.8004,
+        0.9393
+      ],
+      "band_ratio": 1.2763
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 86% / mid 93% / bottom 61% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.8571,
+        0.9307,
+        0.614
+      ],
+      "band_ratio": 0.7751
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.3571,
+        0.4307,
+        0.8401
+      ],
+      "band_ratio": 1.5105
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.3319,
+        0.9118,
+        0.921
+      ],
+      "band_ratio": 1.2605
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built"
+      ],
+      "bands": [
+        0.6197,
+        0.7395,
+        0.7757
+      ],
+      "band_ratio": 1.0856
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.3172,
+        0.5903,
+        0.9026
+      ],
+      "band_ratio": 1.4629
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2332,
+        0.3508,
+        0.6728
+      ],
+      "band_ratio": 1.5629
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "outside safe zone: 'The vote on September 23rd was unanimous' at 74,359 936x120 (margin 80px)"
+      ],
+      "bands": [
+        0.5021,
+        0.7479,
+        0.4522
+      ],
+      "band_ratio": 0.8044
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "outside safe zone: 'The authors say most hospitals like Park' at 614,529 400x224 (margin 80px)"
+      ],
+      "bands": [
+        0.25,
+        0.584,
+        0.9485
+      ],
+      "band_ratio": 1.5542
+    }
+  ],
+  "fails": 0,
+  "warns": 12,
+  "verdict": "WARN"
+}

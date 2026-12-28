@@ -6626,6 +6626,52 @@
     "hex": "#F6CF98",
     "note": "Gulf sand with turquoise and cobalt water under a golden sky."
    }
+  },
+  {
+   "date": "2026-12-27",
+   "carousel_no": 108,
+   "written_from": "the slide critics' bound scores, the panel's cards and the shipped renders.",
+   "register": "BESPOKE, LOOK V2 watch tone, Dallas at dusk. A city pool with 19 rings and an empty lifeguard chair (1), a bed quilt of 349 patches with a spool and a pincushion (2), cobra head street lamps down a street with the nearest burning green (3), a hospital tower with 983 lit windows and a lifeguard on the roof (4), a row of disconnect switches with one lever thrown and tagged green (5), a child's legs in grown up cowboy boots (6), a child measured at a door frame with a book (7), five ring binders with a red whistle on a boardroom credenza (8), one staffed lifeguard stand on a lake beach with a jar of coins (9).",
+   "structural_laws": [],
+   "techniques": [
+    "19 pool rings seated by a seeded fill with a drawn reflection under the waterline",
+    "349 quilt patches asserted in code, with puffed cloth and a thread laid by raycast",
+    "a parametric die cast cobra head on a street row",
+    "983 lit windows of 1,045 slots with per window warmth",
+    "thrown lever and lockout tag as the state change",
+    "lofted boots with tooled inlays and a child's leg under a third of the shaft",
+    "five binders with rolled hinges, label windows and a reflected row"
+   ],
+   "value": {
+    "note": "Measured by measure_shipped.py into measurements.json off the shipped renders.",
+    "per_frame_median_L": [
+     47.1,
+     48.6,
+     44.7,
+     48.2,
+     49.7,
+     32.6,
+     33.5,
+     32.6,
+     45.0
+    ],
+    "deck_median_L": 45.0,
+    "max_adjacent_delta": 17.1
+   },
+   "accent": {
+    "hex": "#4FC79A",
+    "name": "signal_open",
+    "frames": [
+     3,
+     5,
+     6
+    ],
+    "note": "an AI tool that Parkland's monitoring caught"
+   },
+   "ground": {
+    "hex": "#6B2FA0",
+    "note": "Dallas at dusk, violet sky over coral and turquoise."
+   }
   }
  ]
 }

@@ -31039,5 +31039,202 @@
   "notes_for_editor": "Read through the Federal Register API abstract. The full text page was not read.",
   "id": "tx-2026-0444",
   "last_verified": "2026-12-26"
+ },
+ {
+  "title": "Parkland Health commits to a conservative approach to AI as its board hears of 19 deployed models",
+  "summary": "Parkland Health, the public hospital system for Dallas County, wrote its approach to AI into a five year strategic plan. The board of managers accepted the plan unanimously on September 23rd, 2026. It says Parkland will take a conservative approach to evaluating, deploying and monitoring AI because the rules are unclear. In October the board heard that 19 AI models are deployed. In a medical journal that month a Parkland executive described catching a vendor software update that had changed what an algorithm put out. Parkland suspended the tool for a time and consulted the developer.",
+  "topic": "health-and-education",
+  "decider": {
+   "name": "Dallas County Hospital District Board of Managers",
+   "type": "special-district"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Dallas"
+   ],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-09-23",
+    "kind": "decided",
+    "note": "Board of managers accepts the strategic plan"
+   },
+   {
+    "date": "2026-10-28",
+    "kind": "hearing",
+    "note": "Board hears the update on deployed AI models"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The board of managers posts its agendas, packets and minutes on Parkland's site. The plan itself carries no comment window.",
+   "url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "The board of managers accepted the strategic plan unanimously.",
+    "verbatim_quote": "Todd Furniss motioned to accept the Strategic Plan. Ramon Miguez seconded. The motion passed unanimously.",
+    "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-10-28%20BOM%20Packet%20OPEN%20SESSION.pdf",
+    "source_title": "Dallas County Hospital District, minutes of the September 23rd, 2026 board meeting",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0445-c1"
+   },
+   {
+    "text": "The plan commits Parkland to a conservative approach to AI.",
+    "verbatim_quote": "The regulatory environment for AI is unclear and so we will take a conservative approach to evaluation, deployment and monitoring of AI solutions.",
+    "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+    "source_title": "Parkland Health Strategic Plan Fiscal Year 2027 to 2031",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0445-c2"
+   },
+   {
+    "text": "The plan also says Parkland will use AI to cut costs and increase revenue.",
+    "verbatim_quote": "we will pursue opportunities to leverage AI to cut costs and increase revenue with a focus on solutions provided by trusted vendors",
+    "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf",
+    "source_title": "Parkland Health Strategic Plan Fiscal Year 2027 to 2031",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0445-c3"
+   },
+   {
+    "text": "The board heard that 19 AI models are deployed and have made approximately 34.9 million predictions.",
+    "verbatim_quote": "highlighting 19 deployed AI models and approximately 34.9 million AI-driven clinical predictions",
+    "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-11-18%20BOM%20Packet%20OPEN%20SESSION.pdf",
+    "source_title": "Dallas County Hospital District, minutes of the October 28th, 2026 board meeting",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0445-c4"
+   },
+   {
+    "text": "Parkland's leaders told the board the system means to be a close follower on AI.",
+    "verbatim_quote": "Parkland’s commitment to being a close follower rather than an early adopter",
+    "source_url": "https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-07-29%20BOM%20Packet%20OPEN%20SESSION.pdf",
+    "source_title": "Dallas County Hospital District, minutes of the June 24th, 2026 board meeting",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0445-c5"
+   },
+   {
+    "text": "Parkland's oversight program caught a vendor software update that had changed an algorithm's outputs.",
+    "verbatim_quote": "successfully detected a vendor's software update that had altered an algorithm's outputs",
+    "source_url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+    "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0445-c6"
+   },
+   {
+    "text": "Parkland suspended the tool for a time and consulted the developer.",
+    "verbatim_quote": "prompting a temporary suspension and consultation with the developer",
+    "source_url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161",
+    "source_title": "JAMA Health Forum, Avoiding a 2-Tier AI Ecosystem in Health Care",
+    "source_type": "primary_corporate",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0445-c7"
+   },
+   {
+    "text": "Parkland made a fix before turning the tool back on.",
+    "verbatim_quote": "Parkland temporarily suspended the tool, consulted with the developer, and made a fix before turning the tool back on.",
+    "source_url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+    "source_title": "STAT, interview with Parkland's chief health officer",
+    "source_type": "journalism",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0445-c8"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-27",
+    "note": "Admitted from the board's own minutes, the published plan and the journal article by a Parkland executive."
+   }
+  ],
+  "notes_for_editor": "The minutes do not say what period the 34.9 million predictions cover. The tool the vendor update changed is not named.",
+  "id": "tx-2026-0445",
+  "last_verified": "2026-12-27"
+ },
+ {
+  "title": "UT Austin will lead a five year Air Force project on testing how autonomous machines handle ethical decisions",
+  "summary": "The University of Texas at Austin will lead a five year research project for the Air Force Office of Scientific Research. Ufuk Topcu, who directs the Center for Autonomy, heads it. The team will build ways to test and verify that autonomous systems can adapt and make ethical decisions while working with people. A second award, led by the University of Pennsylvania for the Office of Naval Research, brings in UT computer scientist Isil Dillig to work on evaluating and monitoring large generative AI models. The university gives no dollar amounts.",
+  "topic": "defense-and-federal",
+  "decider": {
+   "name": "Air Force Office of Scientific Research",
+   "type": "federal"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Travis"
+   ],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-02",
+    "kind": "decided",
+    "note": "UT Austin announces the awards"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "Research awards carry no comment window. The university names the lead researchers on its page.",
+   "url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "UT Austin is the lead institution on a five year project for the Air Force Office of Scientific Research.",
+    "verbatim_quote": "UT will serve as the lead institution on a new five-year initiative sponsored by the Air Force Office of Scientific Research",
+    "source_url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+    "source_title": "UT Austin Office of the Vice President for Research, December 2nd, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0446-c1"
+   },
+   {
+    "text": "The project builds frameworks to test whether autonomous systems can make ethical decisions.",
+    "verbatim_quote": "aims to develop rigorous frameworks for testing, evaluation, verification, and validation to ensure autonomous systems can adapt and make ethical decisions in complex operational environments",
+    "source_url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+    "source_title": "UT Austin Office of the Vice President for Research, December 2nd, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0446-c2"
+   },
+   {
+    "text": "The Office of Naval Research award is led by the University of Pennsylvania.",
+    "verbatim_quote": "is joining a multidisciplinary team awarded by the Office of Naval Research and led by the University of Pennsylvania",
+    "source_url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+    "source_title": "UT Austin Office of the Vice President for Research, December 2nd, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0446-c3"
+   },
+   {
+    "text": "That project evaluates and monitors large generative AI models.",
+    "verbatim_quote": "a project focused on developing new methods to evaluate and monitor large-scale generative AI models",
+    "source_url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+    "source_title": "UT Austin Office of the Vice President for Research, December 2nd, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-27",
+    "id": "tx-2026-0446-c4"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-27",
+    "note": "Admitted on the university's own announcement."
+   }
+  ],
+  "notes_for_editor": "No award amounts are given.",
+  "id": "tx-2026-0446",
+  "last_verified": "2026-12-27"
  }
 ]

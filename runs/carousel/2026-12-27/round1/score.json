@@ -1,0 +1,223 @@
+{
+ "weighted_score": 7.51,
+ "judges": [
+  7.51,
+  7.488,
+  7.48
+ ],
+ "spread": 0.03,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.4,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "variety": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.51 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.488 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.48 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.51,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.51 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.488,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.488 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.48,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.48 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The lamp housings are saucer-shaped and read as UFOs rather than cobra heads, and the foliage below is a noisy violet field that competes with the lamps.",
+     "fix": "Remodel the nearest head with a long tapered die-cast body along its arm and a shallower lens. Drop the foliage to a softer, lower band so the six lamps read cleanly against the sky."
+    },
+    {
+     "judge": 2,
+     "problem": "The cobra heads are smooth lilac plastic discs and the green one floats on an arm cropped off the left edge, so at 432 px they read as flying saucers. The top 35 percent is empty sky held for type.",
+     "fix": "Model the near head as a grey die-cast housing with fins, bolts and a photocell. Bring its mast up from the bottom edge so the whole arm is in frame and lit from the warm side, and drop the camera so the head fills the upper half under the type."
+    },
+    {
+     "judge": 3,
+     "problem": "At feed size the nearest green cobra-head lamp reads as a flying saucer, and the lower 40% is undifferentiated purple foliage mush with no ground or contact.",
+     "fix": "Drop the camera so the near lamp's pole and mast arm run down into a lit street with a curb and a pool of green light cast on the asphalt below it, which ties the glow to a place and kills the UFO read."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The child's legs are untapered cylinders with no knee or calf shape, so at feed size they read as a mannequin standing in the boots. That undercuts the 'child' the frame exists to show.",
+     "fix": "Model a tapered calf and a soft knee with a slight bend, and crop just above the knee so the boots own the frame and the stiff thigh tubes leave the picture."
+    },
+    {
+     "judge": 2,
+     "problem": "The child is two smooth mannequin tubes with no knee or ankle anatomy. The legs read as adult length and enter the boot shafts with a visible gap, so 'a child' fails at feed size.",
+     "fix": "Shorten the legs to child proportion, model knees and a sock cuff sinking into the shafts, and pull the crop down to just above the knee so the boots own more of the frame."
+    },
+    {
+     "judge": 3,
+     "problem": "The child's legs are smooth tube-limbed kit geometry with cylindrical knees, and they read as a mannequin above the beautifully tooled boots.",
+     "fix": "Crop at the knee so only shins and sock tops show above the shafts, and add skin texture and a scuffed knee, so the boots carry the frame and the figure stops reading as a mannequin."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The binders are boxy slabs with flat, evenly lit spines and a large blank purple side face, so at 432 px they read as boxes more than vinyl binders.",
+     "fix": "Round the spine edges with a visible vinyl bulge and rake the key light from the left so each spine gets a lit edge and a shaded edge. Turn the row so the big blank side face is cut down."
+    },
+    {
+     "judge": 2,
+     "problem": "The first binder's side face is an untextured flat lavender slab about a fifth of the frame, and the back wall is a smeared violet void, so the frame reads as boxy primitives in a gradient.",
+     "fix": "Rotate the row so spines face the camera at three quarters, give the vinyl grain, a rolled cover edge and metal corner trims, and replace the void with a lit boardroom wall carrying a window patch."
+    },
+    {
+     "judge": 3,
+     "problem": "Five generic binders on a credenza with a whistle too small to read at feed size. The metaphor (five fiscal years, conservative approach) needs the dek to decode it, and the watcher motif disappears.",
+     "fix": "Re-stage as the boardroom table seen from behind an empty, then occupied, guard chair at the table's head, with the plan document on the table under a raking window key. Or, if the binders stay, crop in so the whistle hangs large in the foreground and the binders run off the right edge."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Two dark purple rings sit half-cropped under the chair at bottom right beside the site line. They read as stray geometry, and the cover critic's fix in art_preflight.json was never applied.",
+     "fix": "Delete the two rings, or replace them with a lit coiled rescue rope on the coping, and tilt down a few degrees so one chair foot plants with a contact shadow inside the frame."
+    },
+    {
+     "judge": 2,
+     "problem": "The two stray dark rings by the chair foot at bottom right read as broken geometry, and every chair leg runs off the bottom with no contact on the deck.",
+     "fix": "Delete the dark rings and tilt down or pull back one step so one chair foot plants on the coping with a contact shadow."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The kit child is small and stiff, with a blocky, clumped hair mesh, and the coral wall above the door is a mottled smear with no surface. The book-on-head measurement, the beat of the frame, is a small detail.",
+     "fix": "Push the camera in to the jamb so the pencil ticks, the book and the child's head fill the middle third, and replace the hair with a smooth rounded cap or ponytail."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The top quarter is an empty blurred purple band (machine_qa top-loaded warning, bottom density 61%), and the quilt crops off every edge, so the 349-patch scale the dek claims can't be seen.",
+     "fix": "Pull the camera up and back so the whole quilt, all four edges, sits on the bed with its folded-back corner, and seat the headline in the bed's backing cloth rather than a blur band."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The hospital is a monotonous box grid of identical windows, and the roof guard and chair, the frame's punchline, are a small kit figure about 9 percent of the frame height.",
+     "fix": "Raise the camera toward the roof corner so the chair and guard are at least a fifth of the frame height against the sky, and break the slab with a setback, mechanical penthouse and canopy."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 7.51 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 3, 6, 8, 1, 7, 2, 4 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

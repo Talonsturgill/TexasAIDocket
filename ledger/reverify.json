@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-12-26",
+    "generated": "2026-12-27",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
@@ -447,7 +447,7 @@
     "https://cbsaustin.com/news/local/taylor-city-council-greenlights-data-center-after-months-of-debate": {
       "etag": null,
       "last_modified": null,
-      "hash": "fab0103c98995785374229252e455cc25f8ab26cfe88d7414f2acdd5d2573d62",
+      "hash": "57f5989deb80ce5f996c754163a777ac9d155fd1f989b022e7e6012f55b332f5",
       "proven": [
         "tx-2026-0203-c19"
       ]
@@ -487,8 +487,8 @@
     },
     "https://communityimpact.com/austin/san-marcos-buda-kyle/government/2026/06/23/hays-county-passes-resolution-pausing-consideration-of-high-water-use-developments-data-centers/": {
       "etag": null,
-      "last_modified": "Tue, 01 Dec 2026 05:12:53 GMT",
-      "hash": "f77d8e07bb68289f690e6430fe4f3501371808c46259207c0dd12d817805d6de",
+      "last_modified": "Mon, 28 Dec 2026 05:10:58 GMT",
+      "hash": "75391b2034fe4e4c473eab7a21fcb34c63a8764a38e6c1ff2e8eaaeae83f1499",
       "proven": [
         "tx-2026-0028-c1"
       ]
@@ -697,8 +697,8 @@
     },
     "https://dallasexpress.com/city/dallas-issues-first-citations-from-ai-code-enforcement-cameras-on-sanitation-trucks/": {
       "etag": null,
-      "last_modified": "Tue, 01 Dec 2026 03:47:51 GMT",
-      "hash": "5727011232fecccb85dcd101ea40e988426f0687fd398c2950063dd3488ad0f3",
+      "last_modified": "Mon, 28 Dec 2026 05:11:00 GMT",
+      "hash": "724f7dfce0c6eba88c1b010fbee3158723481ea8a60288cd53923cae8b405242",
       "proven": [
         "tx-2026-0179-c24",
         "tx-2026-0179-c25",
@@ -1787,7 +1787,7 @@
     "https://press.aboutamazon.com/2026/8/amazon-announces-new-manufacturing-facility-in-austin-texas": {
       "etag": null,
       "last_modified": null,
-      "hash": "5036ead4986f534727a5124feab434ad954aac8ca7cbd164ca93fc42218cab23",
+      "hash": "f9414ac230c3155a0893744e1339e03a4566e9b24c543b4a34799eb0db6312c1",
       "proven": [
         "tx-2026-0084-c1",
         "tx-2026-0084-c2"
@@ -2252,8 +2252,8 @@
     },
     "https://texasscorecard.com/local/killeen-planning-zoning-votes-data-center-down/": {
       "etag": null,
-      "last_modified": "Fri, 25 Dec 2026 05:20:10 GMT",
-      "hash": "428a72a43fb4d9edc27cfab20d2d3558749a23d1278ad030b16900ecf31833a0",
+      "last_modified": "Sun, 27 Dec 2026 17:21:10 GMT",
+      "hash": "a132f662547f6e4d9e442e9620d8c1dbbdd2fef98d05de103f844a1cfade584f",
       "proven": [
         "tx-2026-0032-c2",
         "tx-2026-0032-c3",
@@ -3259,9 +3259,9 @@
       "proven": []
     },
     "https://www.fox4news.com/news/ai-powered-cameras-dallas-trash-trucks-hand-out-almost-4000-notices-57-citations": {
-      "etag": "\"28120-7CpNMSSleDLdSHBgXgTyE0IAStA\"",
+      "etag": "\"27c8c-JVVCfhO+XIYeegu09R+XKAi0RMo\"",
       "last_modified": null,
-      "hash": "24b3f08ade7a695cbf4ae9c5e7a62201bc05398a55b2fd28ea866475ad419e9a",
+      "hash": "a507e806602b661d08552ba00c488af64ff7dc777fdf87b1349e6ded93c68261",
       "proven": [
         "tx-2026-0179-c10",
         "tx-2026-0179-c11",
@@ -3345,7 +3345,7 @@
     "https://www.govtech.com/artificial-intelligence/dallas-revises-resident-notices-from-trash-truck-ai-cameras": {
       "etag": null,
       "last_modified": null,
-      "hash": "1a200c01bc6e0f9c1cd1feb2af85452769edaeac3a55a6b062b4f57ecffdae3a",
+      "hash": "f7d126a56436a087b40eae3744d071a92b670cc97df9d15255376e4ac897b584",
       "proven": [
         "tx-2026-0179-c15",
         "tx-2026-0179-c16",
@@ -3513,7 +3513,7 @@
     "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/corpus-christi-city-council-moves-to-develop-data-center-regulations-for-the-city": {
       "etag": null,
       "last_modified": null,
-      "hash": "b86056b6ba70f5946539450cdb4068c15ee5f82415fbe992c058104de51aa22e",
+      "hash": "c3320556442294a86cee173db77e67dff2f456b6d5a3f88d489a1e475271446b",
       "proven": [
         "tx-2026-0050-c3"
       ]
@@ -3742,8 +3742,8 @@
     },
     "https://www.prnewswire.com/news-releases/memorial-hermann-health-system-clinicians-use-epics-ai-tool-to-help-patients-better-understand-test-results-302870772.html": {
       "etag": null,
-      "last_modified": "Mon, 23 Nov 2026 20:26:10 GMT",
-      "hash": "21478657388ca0df0d743229ec462dab61c3478e1899d2af7e146c172d966167",
+      "last_modified": "Fri, 18 Dec 2026 19:10:29 GMT",
+      "hash": "b61d11742ba88d748e604e85a753a048e04a272cfc036b4245f0b0e9d708d387",
       "proven": [
         "tx-2026-0162-c1",
         "tx-2026-0162-c2",
@@ -4120,7 +4120,7 @@
     "https://www.taylortx.gov/1416/Taylor-Technology-Campus": {
       "etag": null,
       "last_modified": null,
-      "hash": "3e6374b9d7c903fd874ca960c8d15d793110293306bd9e7ebedc9c7f49239e43",
+      "hash": "236410407d9b9dcccc1fe95a33c97b45148d854a570f12b5017fbd7d551b1515",
       "proven": [
         "tx-2026-0203-c10",
         "tx-2026-0203-c11",

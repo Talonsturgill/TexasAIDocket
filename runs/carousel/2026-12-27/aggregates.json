@@ -1,0 +1,63 @@
+{
+ "date": "2026-12-27",
+ "aggregates": [
+  {
+   "phrase": "983 licensed beds",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 983,
+   "claim_ids": [
+    "c1"
+   ],
+   "quoted_from": "c1",
+   "quote": "983-bed licensed"
+  },
+  {
+   "phrase": "five fiscal years",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 5,
+   "claim_ids": [
+    "c25"
+   ],
+   "members": [
+    "2027",
+    "2028",
+    "2029",
+    "2030",
+    "2031"
+   ],
+   "basis": "fiscal years 2027 to 2031 inclusive, computed in compute.py as plan_years",
+   "computed_by": "compute.py plan_years, 2031 minus 2027 plus one, from c25"
+  },
+  {
+   "phrase": "two problems",
+   "slide": "document_title",
+   "kind": "count",
+   "value": 2,
+   "claim_ids": [
+    "c6",
+    "c14"
+   ],
+   "members": [
+    "a vendor update that altered an algorithm's outputs (c6)",
+    "an adult tool used on a younger patient (c14)"
+   ],
+   "from_claims": [
+    "c6",
+    "c14"
+   ]
+  },
+  {
+   "phrase": "100,000 of them",
+   "slide": "slide-02.html",
+   "kind": "unit",
+   "value": 100000,
+   "claim_ids": [
+    "c5"
+   ],
+   "basis": "the drawing's own unit, one patch for this many predictions, computed in compute.py as per_patch",
+   "computed_by": "compute.py per_patch, the drawing's own unit, from the predictions in c5"
+  }
+ ]
+}

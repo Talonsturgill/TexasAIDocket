@@ -1,0 +1,149 @@
+{
+ "caption": "Built for adults. Used on a child.\n\nParkland is the Dallas County Hospital District. Its chief health officer Brett Moran told STAT that a tool flagging patients at risk of getting worse was developed and validated for adults. Monitoring showed it had been used on a hospitalized child.\n\nParkland quickly stopped using it on children. Then it revalidated the tool and it worked for children.\n\nMoran and Kedar Mate wrote in JAMA Health Forum that a vendor's software update had altered an algorithm's outputs. STAT reported that Parkland suspended it, made a fix and turned it back on.\n\nMoran and Mate say most peer institutions may lack the resources to catch a failure that invisible. Parkland's program was built with philanthropic support.\n\nBoth catches come from Parkland's own account. How many patients did the altered tool score?\n\n#ParklandHealth #DallasCounty #JAMAHealthForum",
+ "first_comment": "Sources\nParkland Health's strategic plan for fiscal years 2027 to 2031 gives its licensed beds and health centers, names it the Dallas County Hospital District and sets a conservative approach to AI (c1 c2 c25 c26). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/Reports-Discolures/2026/Strategic%20Plan%20Booklet.pdf\nThe board packet for October 28th carries the September 23rd minutes, where the board voted unanimously to accept the plan (c3). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-10-28%20BOM%20Packet%20OPEN%20SESSION.pdf\nThe board packet for November 18th carries the October 28th minutes on the 19 deployed AI models and about 34.9 million AI predictions (c5). https://www.parklandhealth.org/Uploads/Public/Documents/PDFs/BOM/2026/2026-11-18%20BOM%20Packet%20OPEN%20SESSION.pdf\nBrett Moran and Kedar S. Mate wrote the JAMA Health Forum viewpoint on the vendor update, the suspension, philanthropic support and what peer institutions may lack (c6 c7 c23). https://jamanetwork.com/journals/jama-health-forum/fullarticle/2855161\nKatie Palmer reported for STAT on December 14th on the shifted algorithm and the adult tool used on a child (c8 c9 c10 c11 c12 c13 c14 c15 c16 c17). https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/\nParkland's board page says members of the public may speak at its meetings (c27). https://www.parklandhealth.org/board-of-managers\nThe full record is at https://texasaidocket.com/item/tx-2026-0445/",
+ "document_title": "How Parkland Health caught two problems with its AI",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "counter": "01 / 09",
+   "kicker": "Parkland Health, Dallas",
+   "headline": "Who is watching the hospital's AI?",
+   "body": "Parkland's board heard that 19 AI models are deployed. One ring in the pool for each. The empty chair is drawn to illustrate.",
+   "claims": [
+    "c5",
+    "c26"
+   ],
+   "labels": [],
+   "file": "slides/slide-01.html",
+   "cite": "c5 c26"
+  },
+  "S2": {
+   "n": 2,
+   "counter": "02 / 09",
+   "kicker": "The scale",
+   "headline": "About 34.9 million AI predictions",
+   "body": "That is the figure Parkland's board heard on October 28th. Each patch in the quilt stands for 100,000 of them.",
+   "claims": [
+    "c5"
+   ],
+   "labels": [],
+   "file": "slides/slide-02.html",
+   "cite": "c5"
+  },
+  "S3": {
+   "n": 3,
+   "counter": "03 / 09",
+   "kicker": "The change",
+   "headline": "Then an update changed the answers",
+   "body": "A vendor's software update altered what one algorithm was putting out. The published accounts don't name the tool.",
+   "claims": [
+    "c6",
+    "c8"
+   ],
+   "labels": [],
+   "file": "slides/slide-03.html",
+   "cite": "c6 c8"
+  },
+  "S4": {
+   "n": 4,
+   "counter": "04 / 09",
+   "kicker": "The catch",
+   "headline": "Parkland's own checks caught it",
+   "body": "Its monitoring flagged the shift and a review found a real problem. Each lit window is one of its 983 licensed beds.",
+   "claims": [
+    "c1",
+    "c6",
+    "c8",
+    "c9"
+   ],
+   "labels": [],
+   "file": "slides/slide-04.html",
+   "cite": "c1 c6 c8 c9"
+  },
+  "S5": {
+   "n": 5,
+   "counter": "05 / 09",
+   "kicker": "The fix",
+   "headline": "They switched it off and fixed it",
+   "body": "Parkland temporarily suspended the tool, consulted the developer and made a fix. Then it turned the tool back on.",
+   "claims": [
+    "c7",
+    "c10"
+   ],
+   "labels": [],
+   "file": "slides/slide-05.html",
+   "cite": "c7 c10"
+  },
+  "S6": {
+   "n": 6,
+   "counter": "06 / 09",
+   "kicker": "A second catch",
+   "headline": "Built for adults, then used on a child",
+   "body": "A tool flags patients at risk of getting worse. Monitoring showed it had been used on a patient younger than the ages it was tested for.",
+   "claims": [
+    "c11",
+    "c12",
+    "c13",
+    "c14"
+   ],
+   "labels": [],
+   "file": "slides/slide-06.html",
+   "cite": "c11 c12 c13 c14"
+  },
+  "S7": {
+   "n": 7,
+   "counter": "07 / 09",
+   "kicker": "The recheck",
+   "headline": "They rechecked it for kids. It worked.",
+   "body": "Parkland stopped using the tool on children first. After it checked out for them, staff were trained again.",
+   "claims": [
+    "c15",
+    "c16",
+    "c17"
+   ],
+   "labels": [],
+   "file": "slides/slide-07.html",
+   "cite": "c15 c16 c17"
+  },
+  "S8": {
+   "n": 8,
+   "counter": "08 / 09",
+   "kicker": "The policy",
+   "headline": "The board backed a conservative approach",
+   "body": "The vote on September 23rd was unanimous. The plan runs five fiscal years, 2027 through 2031. It promises \"a conservative approach to evaluation, deployment and monitoring of AI solutions.\"",
+   "claims": [
+    "c2",
+    "c3",
+    "c25"
+   ],
+   "labels": [],
+   "file": "slides/slide-08.html",
+   "cite": "c2 c3 c25"
+  },
+  "S9": {
+   "n": 9,
+   "counter": "09 / 09",
+   "kicker": "Who pays",
+   "headline": "Donations helped pay for the watching",
+   "body": "The authors say most hospitals like Parkland may lack the resources to catch a failure this quiet. The public may speak at Parkland's board meetings.",
+   "claims": [
+    "c6",
+    "c23",
+    "c27"
+   ],
+   "labels": [],
+   "file": "slides/slide-09.html",
+   "cite": "c6 c23 c27"
+  }
+ },
+ "concerns": [
+  "Slide 2 dek sets the numeral 100,000, which is in no claim. It is 34.9 million over FIG.patches 349. The numeral gate needs it in the computed set, or the sentence needs a change upstream.",
+  "Slide 7 headline 'They tested it on kids' can read as experimenting on children. Moran's word is 'revalidated' (c16).",
+  "Slide 5 dek 'called in the developer' is stronger than the sources' 'consultation with the developer' / 'consulted with the developer' (c7 c10). The sources also say the suspension was temporary.",
+  "Slide 6 'Another tool' goes past c11's note. STAT does not say outright that the deterioration tool is a different tool from the vendor-updated one.",
+  "Slide 4 headline 'Somebody was on duty' is framing. STAT says the shift triggered a manual review (c9), and c9 is not cited.",
+  "Slide 1 dek says 19 models 'are in use' at 'Parkland's innovation center'. c5 says PCCI's update highlighted 19 deployed models, and its note says the minutes don't say all 19 are Parkland's own. Slide 1 cites c1, but no slide 1 string uses c1. The kicker's 'Dallas' rests on c26, which is not cited.",
+  "Slide 8 'five fiscal years' is a count derived from c25 (2027 through 2031) and is set as a word, not a numeral.",
+  "First comment lists all three board packets, as briefed. The July 29th packet (c4) backs no slide string and no caption line. Drop that line if only sources actually used should appear. The colons that appear are inside URLs only."
+ ]
+}
