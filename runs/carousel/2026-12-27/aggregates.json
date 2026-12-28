@@ -58,17 +58,6 @@
    ],
    "basis": "the drawing's own unit, one patch for this many predictions, computed in compute.py as per_patch",
    "computed_by": "compute.py per_patch, the drawing's own unit, from the predictions in c5"
-  },
-  {
-   "phrase": "34.9 million AI-driven predictions",
-   "slide": "first_comment",
-   "kind": "count",
-   "value": 34.9,
-   "claim_ids": [
-    "c5"
-   ],
-   "quoted_from": "c5",
-   "quote": "approximately 34.9 million AI- driven clinical predictions"
   }
  ]
 }

@@ -73,7 +73,8 @@ Four searches, short of the ten suggested.
 
 - The weekly machine pass is due and belongs to the Texas Machine Fix routine at 9 AM Central. This run raised two queued items and added nine.
 
-- The aggregates and score rows below can read STALE because slides 6 and 7 were rendered again after scoring, when an unused script line came out of each. The pictures are identical pixel for pixel, and the aggregate check was run again and passed, so both stand.
+- The score row below reads STALE because slides 6 and 7 were rendered again after scoring, when an unused script line came out of each. The pictures are identical pixel for pixel, so the score stands.
+- The first comment said "AI-driven predictions" where slide 2 says "AI predictions". The aggregate check refused the mismatch in Phase 18 and the comment now uses the slide's words.
 
 ## Gate status
 
@@ -83,7 +84,7 @@ Four searches, short of the ten suggested.
 | claims         | PASS   | 27 verified claim(s) |
 | render         | PASS   | 9 slide(s) |
 | qa             | WARN   | 0 fail(s), 3 warn(s) |
-| aggregates     | FAIL   | 1 problem(s) |
+| aggregates     | PASS   | 4 declaration(s), 3 numeric phrase(s) in the render, all re-derived |
 | assembly       | PASS   | 9 slide(s), 8.29 MB, vector |
 | score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | labels         | PASS   | 24 claim id(s) checked, every label beside one traces to the shape its claim proves |
