@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-28T08:27:13Z",
+  "checked_at": "2026-12-28T22:58:32Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "530078e4eee20c39e5ee4843311c6db63c52ec6622b1e98e0c9c8d0db3195ffc",
+  "response_sha256": "a99333a1f82d1ddb0787b64d30e89b56af31fd427c3ea7adb5893ea09ff7c781",
   "articles": [
     {
       "title": "Texas Tech cuts women and gender studies minor, certificates",
@@ -41,162 +41,20 @@
     }
   ],
   "selected": {
-    "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
-    "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
-    "first_seen_at": "2026-12-24T16:35:00Z",
-    "summary": "The $29,990 two-seater reached a customer in Austin, Texas, on Wednesday, eight days before that deadline, although limits on who can buy the car and where it can go leave room to argue over whether Tesla has won. Read Entire Article",
-    "feed": "https://www.techspot.com/backend.xml",
-    "publisher": "TechSpot",
+    "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+    "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
+    "first_seen_at": "2026-12-23T11:00:00Z",
+    "summary": "Texas grid officials say they need more time to determine how much electricity proposed data centers will use — and how many will actually be built.",
+    "feed": "https://feeds.texastribune.org/feeds/main/",
+    "publisher": "The Texas Tribune",
     "coverage": 1,
-    "score": 0.079041,
+    "score": 0.022113,
     "priority": 4
   },
-  "expires_at": "2026-12-31T16:35:00Z",
+  "expires_at": "2026-12-30T11:00:00Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-28T07:23:00Z",
-      "selected": {
-        "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
-        "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
-        "first_seen_at": "2026-12-24T16:35:00Z",
-        "summary": "The $29,990 two-seater reached a customer in Austin, Texas, on Wednesday, eight days before that deadline, although limits on who can buy the car and where it can go leave room to argue over whether Tesla has won. Read Entire Article",
-        "feed": "https://www.techspot.com/backend.xml",
-        "publisher": "TechSpot",
-        "coverage": 1,
-        "score": 0.079041,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
-          "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
-          "first_seen_at": "2026-12-24T16:35:00Z",
-          "summary": "The $29,990 two-seater reached a customer in Austin, Texas, on Wednesday, eight days before that deadline, although limits on who can buy the car and where it can go leave room to argue over whether Tesla has won. Read Entire Article",
-          "feed": "https://www.techspot.com/backend.xml",
-          "publisher": "TechSpot",
-          "coverage": 1,
-          "score": 0.079041,
-          "priority": 4
-        },
-        {
-          "title": "Texas bill would classify AI as a product, not a person, and bar it from marriage",
-          "url": "https://siliconangle.com/2026/12/24/texas-bill-would-classify-ai-as-a-product-not-a-person-and-bar-it-from-marriage/",
-          "first_seen_at": "2026-12-24T23:22:00Z",
-          "summary": "Artificial intelligence systems would be barred from marrying, owning property or sitting on a corporate board in Texas under a new state Senate bill that classifies AI as a product rather than a person. Republican state Senator Angela Paxton of McKinney filed the legislation, Senate Bill 594, on Dec. 18. Paxton and supporters of the […]",
-          "feed": "https://siliconangle.com/feed/",
-          "publisher": "SiliconANGLE",
-          "coverage": 1,
-          "score": 0.096146,
-          "priority": 3
-        },
-        {
-          "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
-          "url": "https://feeds.texastribune.org/link/16799/17576150/texas-cybersecurity-attacks-disruptions-health-environment-benefits",
-          "first_seen_at": "2026-12-23T21:20:00Z",
-          "summary": "The two agencies have restored major online portals, while Texas’ health agency announces communication outage.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.045331,
-          "priority": 4
-        },
-        {
-          "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
-          "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
-          "first_seen_at": "2026-12-23T11:00:00Z",
-          "summary": "Texas grid officials say they need more time to determine how much electricity proposed data centers will use — and how many will actually be built.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.033635,
-          "priority": 4
-        },
-        {
-          "title": "Texas Tech cuts women and gender studies minor, certificates",
-          "url": "https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies",
-          "first_seen_at": "2026-12-21T23:25:59Z",
-          "summary": "Colleges across Texas are eliminating or reducing such programs in the wake of the state’s ban on DEI at public universities.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.012041,
-          "priority": 4
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-28T13:23:00Z",
-      "selected": {
-        "title": "Texas bill would classify AI as a product, not a person, and bar it from marriage",
-        "url": "https://siliconangle.com/2026/12/24/texas-bill-would-classify-ai-as-a-product-not-a-person-and-bar-it-from-marriage/",
-        "first_seen_at": "2026-12-24T23:22:00Z",
-        "summary": "Artificial intelligence systems would be barred from marrying, owning property or sitting on a corporate board in Texas under a new state Senate bill that classifies AI as a product rather than a person. Republican state Senator Angela Paxton of McKinney filed the legislation, Senate Bill 594, on Dec. 18. Paxton and supporters of the […]",
-        "feed": "https://siliconangle.com/feed/",
-        "publisher": "SiliconANGLE",
-        "coverage": 1,
-        "score": 0.083387,
-        "priority": 3
-      },
-      "stories": [
-        {
-          "title": "Texas bill would classify AI as a product, not a person, and bar it from marriage",
-          "url": "https://siliconangle.com/2026/12/24/texas-bill-would-classify-ai-as-a-product-not-a-person-and-bar-it-from-marriage/",
-          "first_seen_at": "2026-12-24T23:22:00Z",
-          "summary": "Artificial intelligence systems would be barred from marrying, owning property or sitting on a corporate board in Texas under a new state Senate bill that classifies AI as a product rather than a person. Republican state Senator Angela Paxton of McKinney filed the legislation, Senate Bill 594, on Dec. 18. Paxton and supporters of the […]",
-          "feed": "https://siliconangle.com/feed/",
-          "publisher": "SiliconANGLE",
-          "coverage": 1,
-          "score": 0.083387,
-          "priority": 3
-        },
-        {
-          "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
-          "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
-          "first_seen_at": "2026-12-24T16:35:00Z",
-          "summary": "The $29,990 two-seater reached a customer in Austin, Texas, on Wednesday, eight days before that deadline, although limits on who can buy the car and where it can go leave room to argue over whether Tesla has won. Read Entire Article",
-          "feed": "https://www.techspot.com/backend.xml",
-          "publisher": "TechSpot",
-          "coverage": 1,
-          "score": 0.068552,
-          "priority": 4
-        },
-        {
-          "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
-          "url": "https://feeds.texastribune.org/link/16799/17576150/texas-cybersecurity-attacks-disruptions-health-environment-benefits",
-          "first_seen_at": "2026-12-23T21:20:00Z",
-          "summary": "The two agencies have restored major online portals, while Texas’ health agency announces communication outage.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.039316,
-          "priority": 4
-        },
-        {
-          "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
-          "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
-          "first_seen_at": "2026-12-23T11:00:00Z",
-          "summary": "Texas grid officials say they need more time to determine how much electricity proposed data centers will use — and how many will actually be built.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.029171,
-          "priority": 4
-        },
-        {
-          "title": "Texas Tech cuts women and gender studies minor, certificates",
-          "url": "https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies",
-          "first_seen_at": "2026-12-21T23:25:59Z",
-          "summary": "Colleges across Texas are eliminating or reducing such programs in the wake of the state’s ban on DEI at public universities.",
-          "feed": "https://feeds.texastribune.org/feeds/main/",
-          "publisher": "The Texas Tribune",
-          "coverage": 1,
-          "score": 0.010443,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-28T19:23:00Z",
       "selected": {
@@ -207,7 +65,7 @@
         "feed": "https://feeds.texastribune.org/feeds/main/",
         "publisher": "The Texas Tribune",
         "coverage": 1,
-        "score": 0.02453,
+        "score": 0.022113,
         "priority": 4
       },
       "stories": [
@@ -219,7 +77,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.02453,
+          "score": 0.022113,
           "priority": 4
         },
         {
@@ -230,7 +88,7 @@
           "feed": "https://siliconangle.com/feed/",
           "publisher": "SiliconANGLE",
           "coverage": 1,
-          "score": 0.07012,
+          "score": 0.06321,
           "priority": 3
         },
         {
@@ -241,7 +99,7 @@
           "feed": "https://www.techspot.com/backend.xml",
           "publisher": "TechSpot",
           "coverage": 1,
-          "score": 0.057645,
+          "score": 0.051964,
           "priority": 4
         },
         {
@@ -252,7 +110,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.03306,
+          "score": 0.029802,
           "priority": 4
         },
         {
@@ -263,7 +121,7 @@
           "feed": "https://feeds.texastribune.org/feeds/main/",
           "publisher": "The Texas Tribune",
           "coverage": 1,
-          "score": 0.008782,
+          "score": 0.007916,
           "priority": 4
         }
       ]
@@ -327,19 +185,129 @@
           "priority": 4
         }
       ]
+    },
+    {
+      "starts_at": "2026-12-29T07:23:00Z",
+      "selected": {
+        "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
+        "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
+        "first_seen_at": "2026-12-24T16:35:00Z",
+        "summary": "The $29,990 two-seater reached a customer in Austin, Texas, on Wednesday, eight days before that deadline, although limits on who can buy the car and where it can go leave room to argue over whether Tesla has won. Read Entire Article",
+        "feed": "https://www.techspot.com/backend.xml",
+        "publisher": "TechSpot",
+        "coverage": 1,
+        "score": 0.040761,
+        "priority": 4
+      },
+      "stories": [
+        {
+          "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
+          "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
+          "first_seen_at": "2026-12-24T16:35:00Z",
+          "summary": "The $29,990 two-seater reached a customer in Austin, Texas, on Wednesday, eight days before that deadline, although limits on who can buy the car and where it can go leave room to argue over whether Tesla has won. Read Entire Article",
+          "feed": "https://www.techspot.com/backend.xml",
+          "publisher": "TechSpot",
+          "coverage": 1,
+          "score": 0.040761,
+          "priority": 4
+        },
+        {
+          "title": "Texas bill would classify AI as a product, not a person, and bar it from marriage",
+          "url": "https://siliconangle.com/2026/12/24/texas-bill-would-classify-ai-as-a-product-not-a-person-and-bar-it-from-marriage/",
+          "first_seen_at": "2026-12-24T23:22:00Z",
+          "summary": "Artificial intelligence systems would be barred from marrying, owning property or sitting on a corporate board in Texas under a new state Senate bill that classifies AI as a product rather than a person. Republican state Senator Angela Paxton of McKinney filed the legislation, Senate Bill 594, on Dec. 18. Paxton and supporters of the […]",
+          "feed": "https://siliconangle.com/feed/",
+          "publisher": "SiliconANGLE",
+          "coverage": 1,
+          "score": 0.049582,
+          "priority": 3
+        },
+        {
+          "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
+          "url": "https://feeds.texastribune.org/link/16799/17576150/texas-cybersecurity-attacks-disruptions-health-environment-benefits",
+          "first_seen_at": "2026-12-23T21:20:00Z",
+          "summary": "The two agencies have restored major online portals, while Texas’ health agency announces communication outage.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.023377,
+          "priority": 4
+        },
+        {
+          "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+          "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
+          "first_seen_at": "2026-12-23T11:00:00Z",
+          "summary": "Texas grid officials say they need more time to determine how much electricity proposed data centers will use — and how many will actually be built.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.017345,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-29T13:23:00Z",
+      "selected": {
+        "title": "Texas bill would classify AI as a product, not a person, and bar it from marriage",
+        "url": "https://siliconangle.com/2026/12/24/texas-bill-would-classify-ai-as-a-product-not-a-person-and-bar-it-from-marriage/",
+        "first_seen_at": "2026-12-24T23:22:00Z",
+        "summary": "Artificial intelligence systems would be barred from marrying, owning property or sitting on a corporate board in Texas under a new state Senate bill that classifies AI as a product rather than a person. Republican state Senator Angela Paxton of McKinney filed the legislation, Senate Bill 594, on Dec. 18. Paxton and supporters of the […]",
+        "feed": "https://siliconangle.com/feed/",
+        "publisher": "SiliconANGLE",
+        "coverage": 1,
+        "score": 0.041694,
+        "priority": 3
+      },
+      "stories": [
+        {
+          "title": "Texas bill would classify AI as a product, not a person, and bar it from marriage",
+          "url": "https://siliconangle.com/2026/12/24/texas-bill-would-classify-ai-as-a-product-not-a-person-and-bar-it-from-marriage/",
+          "first_seen_at": "2026-12-24T23:22:00Z",
+          "summary": "Artificial intelligence systems would be barred from marrying, owning property or sitting on a corporate board in Texas under a new state Senate bill that classifies AI as a product rather than a person. Republican state Senator Angela Paxton of McKinney filed the legislation, Senate Bill 594, on Dec. 18. Paxton and supporters of the […]",
+          "feed": "https://siliconangle.com/feed/",
+          "publisher": "SiliconANGLE",
+          "coverage": 1,
+          "score": 0.041694,
+          "priority": 3
+        },
+        {
+          "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
+          "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
+          "first_seen_at": "2026-12-24T16:35:00Z",
+          "summary": "The $29,990 two-seater reached a customer in Austin, Texas, on Wednesday, eight days before that deadline, although limits on who can buy the car and where it can go leave room to argue over whether Tesla has won. Read Entire Article",
+          "feed": "https://www.techspot.com/backend.xml",
+          "publisher": "TechSpot",
+          "coverage": 1,
+          "score": 0.034276,
+          "priority": 4
+        },
+        {
+          "title": "Texas environmental agency, employee retirement system restoring some services weeks after “cyber incidents”",
+          "url": "https://feeds.texastribune.org/link/16799/17576150/texas-cybersecurity-attacks-disruptions-health-environment-benefits",
+          "first_seen_at": "2026-12-23T21:20:00Z",
+          "summary": "The two agencies have restored major online portals, while Texas’ health agency announces communication outage.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.019658,
+          "priority": 4
+        },
+        {
+          "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+          "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
+          "first_seen_at": "2026-12-23T11:00:00Z",
+          "summary": "Texas grid officials say they need more time to determine how much electricity proposed data centers will use — and how many will actually be built.",
+          "feed": "https://feeds.texastribune.org/feeds/main/",
+          "publisher": "The Texas Tribune",
+          "coverage": 1,
+          "score": 0.014586,
+          "priority": 4
+        }
+      ]
     }
   ],
   "history": [
-    {
-      "url": "https://www.techspot.com/news/114957-texas-grid-operator-most-planned-data-centers-dont.html",
-      "title": "Texas grid operator says most planned data centers don't even have a customer yet",
-      "shown_at": "2026-12-21T13:23:00Z"
-    },
-    {
-      "url": "https://feeds.texastribune.org/link/16799/17572976/texas-data-centers-sales-tax-exemption-estimate-2027-2028",
-      "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years",
-      "shown_at": "2026-12-21T19:23:00Z"
-    },
     {
       "url": "https://dallasinnovates.com/fort-worths-paragon-lands-up-to-6-3m-for-ai-powered-nuclear-reactor-digital-twins/",
       "title": "Fort Worth’s Paragon lands up to $6.3M for AI-powered nuclear-reactor digital twins",
@@ -469,23 +437,36 @@
       "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
       "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
       "shown_at": "2026-12-28T07:23:00Z"
+    },
+    {
+      "url": "https://siliconangle.com/2026/12/24/texas-bill-would-classify-ai-as-a-product-not-a-person-and-bar-it-from-marriage/",
+      "title": "Texas bill would classify AI as a product, not a person, and bar it from marriage",
+      "shown_at": "2026-12-28T13:23:00Z"
+    },
+    {
+      "url": "https://feeds.texastribune.org/link/16799/17575462/how-many-data-centers-are-coming-to-texas",
+      "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+      "shown_at": "2026-12-28T19:23:00Z"
     }
   ],
   "feeds": [
     {
       "url": "https://dallasinnovates.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 20,
+      "sha256": "6b5631d1f8eb72ede86e0089e1b0e29fb8a5c81c2b88a946ea6b497a5510e1f9"
     },
     {
       "url": "https://feeds.texastribune.org/feeds/main/",
       "status": "ok",
       "items": 20,
-      "sha256": "88e4b7866f5dea457f3433f2e081735ab49367877e8a450ace703cedf5592d82"
+      "sha256": "09e4bc8759206534c1b6d805616f52d444d973800b85cabc7fc74bcc4e8fe2b7"
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
-      "status": "backoff",
-      "retry_at": "2026-12-28T13:56:57Z"
+      "status": "unavailable",
+      "retry_at": "2026-12-29T22:58:28Z",
+      "reason": "feed disallowed by source robots policy"
     },
     {
       "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
@@ -497,118 +478,128 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "items": 1492,
-      "sha256": "d0fdea1683d3806118bd6c79ec826c14087e9b30e96a4e9ecedf229dd5bf69eb"
+      "sha256": "e9390fc670d14879a2eb296fa0a52c309f880843b14b727a2ff5265fc31639e0"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 18,
+      "sha256": "0c40f8bdcb70e6ed40cae5a531f7ce120ffec0f54c529bbf9aa9cffa8e25de22"
     },
     {
       "url": "https://blog.google/technology/ai/rss/",
       "status": "ok",
       "items": 20,
-      "sha256": "0203643216b4a6fd216cf05c4a02b06894e58e976ccbad9dce50d3ff36e4d64e"
+      "sha256": "43fc251c15de886c1995bbb92bae910a9bfdea4520d30c30116d2811835a017e"
     },
     {
       "url": "https://siliconangle.com/feed/",
       "status": "ok",
       "items": 30,
-      "sha256": "b46c2d199b2a4115b13bc515070cc85568b4359d9ee09a4c10c146341dae5bb6"
+      "sha256": "e11d846d6967474e6a333efb7912822611b9e4d212508bee8e15be96923de8a3"
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
-      "status": "backoff",
-      "retry_at": "2026-12-28T13:56:57Z"
+      "status": "unavailable",
+      "retry_at": "2026-12-29T22:58:28Z",
+      "reason": "syntax error: line 1, column 0"
     },
     {
       "url": "https://www.geekwire.com/tag/artificial-intelligence/feed/",
-      "status": "backoff",
-      "retry_at": "2026-12-28T13:56:57Z"
+      "status": "unavailable",
+      "retry_at": "2026-12-29T22:58:28Z",
+      "reason": "feed disallowed by source robots policy"
     },
     {
       "url": "https://www.techspot.com/backend.xml",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 30,
+      "sha256": "d1a762a77467ddc0ce877ecbfaf8ffbe2fef177170d4aff87734e5b6b7921c5c"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 60,
+      "sha256": "e4c1fcf7549bba5fbfab61f8c8047b82f2840658cf4adf2ea0269c49d3b9e8f8"
     },
     {
       "url": "https://www.tpr.org/index.rss",
       "status": "ok",
       "items": 5,
-      "sha256": "cd3c0147208a3884cf9e1ea99318c7670837164103a14fe429dc21539f76aad8"
+      "sha256": "2e5190a1b273ee07b3ae8d776490098a3bc089ff59b78081231b5935a662ee7c"
     },
     {
       "url": "https://www.texasobserver.org/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 10,
+      "sha256": "b7035803e780d3145f5d18102f3e48e7b120a214b6990113901c7d196d979b4b"
     }
   ],
   "feed_state": {
     "https://dallasinnovates.com/feed/": {
-      "etag": "\"edf04c15f6d815409c4c60969a13b003\"",
-      "last_modified": "Thu, 24 Dec 2026 11:06:31 GMT",
-      "failures": 0,
-      "ok_at": "2026-12-28T08:27:12Z",
-      "sha256": "c08e89289d76f3fe8087e69d1e4e67d272286cc34a46b3419b6ef8545aa14ac5",
-      "parser_version": 2
-    },
-    "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2026-12-28T08:27:12Z",
+      "ok_at": "2026-12-28T22:58:28Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "88e4b7866f5dea457f3433f2e081735ab49367877e8a450ace703cedf5592d82",
-      "etag": "\"6b321ae7-9bd1\"",
-      "last_modified": "Mon, 28 Dec 2026 08:16:39 GMT"
+      "sha256": "6b5631d1f8eb72ede86e0089e1b0e29fb8a5c81c2b88a946ea6b497a5510e1f9",
+      "etag": "\"651b330c99888246c359f5361884db81\"",
+      "last_modified": "Mon, 28 Dec 2026 13:35:49 GMT"
+    },
+    "https://feeds.texastribune.org/feeds/main/": {
+      "ok_at": "2026-12-28T22:58:28Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "09e4bc8759206534c1b6d805616f52d444d973800b85cabc7fc74bcc4e8fe2b7",
+      "etag": "\"6b32e514-a097\"",
+      "last_modified": "Mon, 28 Dec 2026 22:39:16 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
-      "retry_at": "2026-12-28T13:56:57Z",
+      "retry_at": "2026-12-29T22:58:28Z",
       "failures": 8,
       "ok_at": "2026-11-09T08:15:15Z",
       "sha256": "afda343724d4492645e57027a90163034f01e8b0c367b42d95d3113b60a95f01",
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2026-12-28T08:27:12Z",
+      "ok_at": "2026-12-28T22:58:28Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "cb0bb1461e99fc081bea0a0b356515422af16fc1716ce6d77671dbd3bbffa1f6",
-      "etag": "\"1798445302\"",
-      "last_modified": "Mon, 28 Dec 2026 08:08:22 GMT"
+      "etag": "\"1798498469\"",
+      "last_modified": "Mon, 28 Dec 2026 22:54:29 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2026-12-28T08:27:12Z",
+      "ok_at": "2026-12-28T22:58:28Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "d0fdea1683d3806118bd6c79ec826c14087e9b30e96a4e9ecedf229dd5bf69eb"
+      "sha256": "e9390fc670d14879a2eb296fa0a52c309f880843b14b727a2ff5265fc31639e0"
     },
     "https://blogs.nvidia.com/feed/": {
-      "etag": "\"e3eec9554d43ee1c86de6ecf2eb9b926-gzip\"",
-      "last_modified": "Thu, 17 Dec 2026 22:11:16 GMT",
+      "ok_at": "2026-12-28T22:58:28Z",
       "failures": 0,
-      "ok_at": "2026-12-28T08:27:12Z",
-      "sha256": "b0f335ba7e1afbc3ceaa529bdc0cd93bc13fdcf418ee1e2c3fbfd198064a377d",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "0c40f8bdcb70e6ed40cae5a531f7ce120ffec0f54c529bbf9aa9cffa8e25de22",
+      "etag": "\"c7a9ac7b232f7eee4ba1d768e8f7c2f2-gzip\"",
+      "last_modified": "Mon, 28 Dec 2026 15:46:31 GMT"
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2026-12-28T08:27:12Z",
+      "ok_at": "2026-12-28T22:58:28Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "0203643216b4a6fd216cf05c4a02b06894e58e976ccbad9dce50d3ff36e4d64e"
+      "sha256": "43fc251c15de886c1995bbb92bae910a9bfdea4520d30c30116d2811835a017e"
     },
     "https://siliconangle.com/feed/": {
-      "ok_at": "2026-12-28T08:27:12Z",
+      "ok_at": "2026-12-28T22:58:28Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "b46c2d199b2a4115b13bc515070cc85568b4359d9ee09a4c10c146341dae5bb6",
-      "etag": "\"8c8f27635315e293d9f8e2eca307dea0\"",
-      "last_modified": "Mon, 28 Dec 2026 03:04:00 GMT"
+      "sha256": "e11d846d6967474e6a333efb7912822611b9e4d212508bee8e15be96923de8a3",
+      "etag": "\"8e65bcc789a10d1f05281b2183568da0\"",
+      "last_modified": "Mon, 28 Dec 2026 22:40:15 GMT"
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
       "last_modified": "Thu, 24 Sep 2026 16:09:03 GMT",
-      "retry_at": "2026-12-28T13:56:57Z",
+      "retry_at": "2026-12-29T22:58:28Z",
       "failures": 8,
       "ok_at": "2026-09-25T06:15:30Z",
       "sha256": "5bc540c61a29cba5c140f729db0c656d52d41094c41b3832c30ed97cb3880e10",
@@ -617,39 +608,39 @@
     "https://www.geekwire.com/tag/artificial-intelligence/feed/": {
       "etag": "W/\"85e0df61a9e5ee867498eeb0a0e1e040\"",
       "last_modified": "Sun, 22 Nov 2026 16:00:11 GMT",
-      "retry_at": "2026-12-28T13:56:57Z",
+      "retry_at": "2026-12-29T22:58:28Z",
       "failures": 8,
       "ok_at": "2026-11-23T09:19:56Z",
       "sha256": "7857688cad97ac7e2b2c8739091e48a4678e1c74a22a69a1e09e0537d709425a",
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "etag": "W/\"a208b85b1919c6e737b16ab93e17f3af\"",
-      "failures": 0,
-      "ok_at": "2026-12-28T08:27:12Z",
-      "sha256": "066432d15852308d347e03cdff547c57bb377e886e64d32d01cf34d5a07ff8cc",
-      "parser_version": 2
-    },
-    "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
-      "last_modified": "Sun, 27 Dec 2026 16:11:59 GMT",
-      "failures": 0,
-      "ok_at": "2026-12-28T08:27:12Z",
-      "sha256": "4d43424d1cc89e61658d00e34fc75fa90e0b3aebe46af9b4242fe9a134864cb3",
-      "parser_version": 2
-    },
-    "https://www.tpr.org/index.rss": {
-      "ok_at": "2026-12-28T08:27:12Z",
+      "ok_at": "2026-12-28T22:58:28Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "cd3c0147208a3884cf9e1ea99318c7670837164103a14fe429dc21539f76aad8"
+      "sha256": "d1a762a77467ddc0ce877ecbfaf8ffbe2fef177170d4aff87734e5b6b7921c5c",
+      "etag": "W/\"96e876c83307605b614e6586be0e145d\""
+    },
+    "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
+      "ok_at": "2026-12-28T22:58:28Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "e4c1fcf7549bba5fbfab61f8c8047b82f2840658cf4adf2ea0269c49d3b9e8f8",
+      "last_modified": "Mon, 28 Dec 2026 17:16:10 GMT"
+    },
+    "https://www.tpr.org/index.rss": {
+      "ok_at": "2026-12-28T22:58:28Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "2e5190a1b273ee07b3ae8d776490098a3bc089ff59b78081231b5935a662ee7c"
     },
     "https://www.texasobserver.org/feed/": {
-      "etag": "W/\"e6cafd62f8f217b22787564f22609f92\"",
-      "last_modified": "Sat, 26 Dec 2026 13:00:00 GMT",
+      "ok_at": "2026-12-28T22:58:28Z",
       "failures": 0,
-      "ok_at": "2026-12-28T08:27:12Z",
-      "sha256": "b0974799c77342a76adfa767e8ecb4098ee78d9704ae6fb784e4597a7939cbcd",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "b7035803e780d3145f5d18102f3e48e7b120a214b6990113901c7d196d979b4b",
+      "etag": "W/\"0a85f01a6a17bfbac8a7c5378a6e9810\"",
+      "last_modified": "Mon, 28 Dec 2026 17:57:15 GMT"
     }
   }
 }
