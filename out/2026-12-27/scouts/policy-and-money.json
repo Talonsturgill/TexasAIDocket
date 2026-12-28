@@ -1,0 +1,133 @@
+{
+  "beat": "policy-and-money",
+  "findings": [
+    {
+      "headline": "The PUCT made data centers of 75 megawatts or more pay for 85% of their reserved transmission capacity for 15 years.",
+      "what_happened": "At its December 17th open meeting the Public Utility Commission of Texas adopted Project No. 58000. The rule moves ERCOT transmission cost allocation from four summer coincident peaks to twelve monthly peaks and sets a minimum transmission bill for large loads. Staff had asked for 100% over 20 years and the commissioners settled on 85% over 15 years. Trade coverage says the rule takes effect January 6th, 2027.",
+      "who_decided": "Public Utility Commission of Texas",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "must pay minimum monthly transmission fees covering at least 85% of their contracted capacity over 15 years",
+      "url": "https://www.newslinelocal.com/2026/12/17/texas-approves-data-center-grid-cost-rules-in-5-0-vote/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "If a data center reserves grid capacity and never uses it, the developer pays for those wires instead of residential ratepayers, starting in January.",
+      "unverified": [
+        "The PUCT filing (interchange.puc.texas.gov 58000 item 89) returned HTTP 402 and could not be opened. Terms come from journalism and trade sites.",
+        "The 5-0 tally is from The Center Square syndication. A meeting transcript summary (datacenters.cutrerlabs.com) says the motion 'carried with no count read aloud.'",
+        "The January 6, 2027 effective date and the December 1, 2027 ERCOT 12CP report deadline come from kwhbill.com (https://kwhbill.com/texas-tariff-watch/alert-004-project-58000-12cp-large-load/), fetched. Neither was confirmed in the PUCT order.",
+        "The quote passed through WebFetch's summarizer. Check it word for word against the page."
+      ]
+    },
+    {
+      "headline": "TCEQ granted air permits for a 2.67 gigawatt gas plant for a Microsoft data center in Pecos while its own permit records were offline.",
+      "what_happened": "On December 16th the three TCEQ commissioners approved air permits for Project Kilby by voice vote and denied two hearing requests. Energy Forge One LLC, which Chevron calls a wholly owned subsidiary, would build the plant in Reeves County to power a Microsoft campus in Pecos. A December 2nd cyber incident had knocked out TCEQ's online permitting and records tools, and the vote came before they were restored.",
+      "who_decided": "Texas Commission on Environmental Quality",
+      "when": "2026-12-16",
+      "where": {"counties": ["Reeves"], "statewide": false, "ercot": true},
+      "quote": "It can erase the one chance the public has to act, often while trying to learn the very process.",
+      "url": "https://yahoo.com/news/us/articles/texas-regulators-approve-gas-plant-135600882.html",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Opponents have 23 days from the day TCEQ mails its decision to file a motion to overturn, and some of the records they would use were offline when the vote happened.",
+      "unverified": [
+        "The source is a Cool Down piece syndicated on Yahoo and citing the Texas Dispatch. The TCEQ order and agenda were not fetched.",
+        "The quote is from a Taylor resident who organizes Halt Taylor Data Centers, not from a commissioner. The article names no commissioner quote.",
+        "Pecos and Reeves County are in ERCOT's Far West region. This is from regional knowledge and was not confirmed in the source.",
+        "The article also mentions a Rep. Stan Gerdes request about a 48-turbine Cedar Creek gas plant. It was not followed up."
+      ]
+    },
+    {
+      "headline": "Guadalupe County ended the Palomino Alpha data center tax abatement at the developer's request, and the project can still go ahead.",
+      "what_happened": "On December 15th the Guadalupe County Commissioners Court approved the mutual termination of the tax abatement agreement with Palomino Alpha LLC. County Judge Kyle Kutscher abstained. The roughly 942-acre Zorn-area campus had more than $600 million in improvements estimated in county documents. Ending the agreement gives the county less leverage over a project residents are already suing over.",
+      "who_decided": "Guadalupe County Commissioners Court",
+      "when": "2026-12-15",
+      "where": {"counties": ["Guadalupe"], "statewide": false, "ercot": true},
+      "quote": "We can't stop them. This is just a tax abatement.",
+      "url": "https://seguintoday.com/2026/12/16/guadalupe-county-ends-palomino-alpha-tax-abatement-agreement-data-center-project-could-still-move-forward/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A developer walking away from a tax break also walks away from the conditions that came with it, and Texas counties have few other tools to set terms.",
+      "unverified": [
+        "Seguin Today gives no vote tally. Other reports say unanimous or 4-0 with one abstention. Those pages were not fetched.",
+        "Kutscher's abstention, and the reason for it (a family stake in the site), come from search summaries of the Statesman and Seguin Gazette. Neither was fetched.",
+        "The county minutes were not fetched.",
+        "The quote, from Commissioner Jim Wolverton, passed through WebFetch's summarizer."
+      ]
+    },
+    {
+      "headline": "Lubbock's council voted 4-2 for a 90-day data center moratorium, and final passage needs six of seven votes on January 12th.",
+      "what_happened": "On December 10th the Lubbock City Council voted 4-2 on a 90-day moratorium on new rezoning, permitting and annexation applications for large-scale data centers. Councilmen Tim Green and Tim Collins voted no. The pause can't take effect until a second vote, scheduled for January 12th, wins at least six of seven members. Separate zoning rules for data centers were pushed to January 26th.",
+      "who_decided": "Lubbock City Council",
+      "when": "2026-12-10",
+      "where": {"counties": ["Lubbock"], "statewide": false, "ercot": true},
+      "quote": "I don't think anything that we would be doing today, if we pass a moratorium, sends a negative message to businesses.",
+      "url": "https://www.kcbd.com/2026/12/11/lubbock-city-council-first-vote-data-center-moratorium-passes-4-2/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Two council members voted no on December 10th, and the moratorium needs six of seven on January 12th, so it can fail at the second vote.",
+      "unverified": [
+        "Lubbock Power & Light moved most of its load into ERCOT in 2021 and 2023. Whether any data center site falls in the remaining SPP portion was not checked.",
+        "The January 26th zoning date comes from a search snippet attributed to a newsletter and HPPR. It was not fetched.",
+        "The quote, from Mayor Mark McBrayer, passed through WebFetch's summarizer.",
+        "The Texas AI Docket Buttondown archive already has a Lubbock zoning rules post. The caller should check whether this repeats it."
+      ]
+    },
+    {
+      "headline": "Fort Worth set January 12th for the second hearing and first reading of its 90-day data center moratorium.",
+      "what_happened": "The Fort Worth City Council closed the first public hearing on a proposed 90-day moratorium on new data center rezoning and permit applications (PH-26-0005) and took no vote. Staff told the council the second hearing and first reading are January 12th, 2027, with second reading February 23rd. A supermajority adoption would run through May 24th, 2027, with one possible extension to August 22nd.",
+      "who_decided": "Fort Worth City Council",
+      "when": "2026-11-10",
+      "where": {"counties": ["Tarrant"], "statewide": false, "ercot": true},
+      "quote": "a second public hearing is scheduled for January 12, 2027, with first reading that evening, second reading February 23",
+      "url": "https://mytexasrecord.org/fortworth/meetings/2026-11-11-city-council-meeting-tuesday-10-november-2026-5a3d2c4b-e469-4d3d-aac1-ae9e66111041",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Fort Worth residents can speak on the pause at a January 12th hearing, and the council can't adopt it before February 23rd.",
+      "unverified": [
+        "The source page calls itself an AI-generated summary of the meeting and warns it may contain errors. The city agenda and recording were not fetched.",
+        "The quote is a paraphrase of what Assistant City Manager Jesica McEachern told the council, not her own words.",
+        "One Watch Texas Burn article gives January 23rd in one place and January 12th in another. It was not fetched.",
+        "The Fort Worth moratorium start is already docket item tx-2026-0062. Only the January dates are new."
+      ]
+    },
+    {
+      "headline": "Denton paused new data center applications, permits and utility agreements for 90 days, citing water and sewer capacity.",
+      "what_happened": "On December 1st the Denton City Council voted 6-0 for a 90-day moratorium on new commercial data center developments. The pause covers new applications, building permits and utility service agreements. The two approved hyperscale projects on city-leased land, Core Scientific and Qumulus AI, are exempt. Unless extended it expires March 1st, and one 90-day extension could carry it to May 31st.",
+      "who_decided": "Denton City Council",
+      "when": "2026-12-01",
+      "where": {"counties": ["Denton"], "statewide": false, "ercot": true},
+      "quote": "Public water and sewer facilities are already operating at or near capacity in Denton.",
+      "url": "https://communityimpact.com/denton/government/denton-city-council-approves-90-day-moratorium-on-data-centers/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The pause rests on Denton's only wastewater plant, Pecan Creek, which regularly takes in more than its capacity during storms and peak demand.",
+      "unverified": [
+        "The ordinance text on cityofdenton.com was not fetched. The quote is the ordinance language as Community Impact reports it.",
+        "The vote is 27 days before the run date, outside the two-week window."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas county commissioners data center tax abatement approved December 2026",
+    "PUCT large load rule adopted December 2026 data centers Senate Bill 6",
+    "Texas city council data center vote moratorium water December 2026",
+    "PUCT 12CP transmission cost allocation large load adopted open meeting December 2026",
+    "TCEQ data center permit hearing January 2027",
+    "Texas DIR state agency artificial intelligence policy TRAIGA rules December 2026",
+    "PUCT staff draft study data center water energy use December 2026",
+    "Paxton attorney general AI lawsuit OR investigation OR settlement announced December 2026 texasattorneygeneral.gov",
+    "Denton City Council data center moratorium ordinance December 1 2026 cityofdenton.com",
+    "Texas data center commissioners court December 22 2026 OR December 21 2026 vote",
+    "Hays County commissioners adopt development regulations data centers water review December 2026",
+    "Palomino Alpha Guadalupe County commissioners abatement terminated vote",
+    "Hays County development regulations approved December 15 commissioners court high-intensity",
+    "Texas data center January 2027 public hearing city council OR commissioners court scheduled vote",
+    "Shackelford County data center tax abatement commissioners December 28",
+    "Lubbock data center moratorium hearing zoning January 26 2027",
+    "Lubbock council data center moratorium December 10 2026 vote result",
+    "Texas data center news December 23 2026 council approves",
+    "Governor-elect Hinojosa data center approvals halt inauguration January 19 2027"
+  ]
+}

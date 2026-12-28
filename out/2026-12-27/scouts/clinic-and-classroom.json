@@ -1,0 +1,112 @@
+{
+  "beat": "clinic-and-classroom",
+  "findings": [
+    {
+      "headline": "Parkland Health in Dallas runs a generative AI that reads clinical notes for missed follow-up findings, and pulled other tools when monitoring caught faults.",
+      "what_happened": "Parkland's chief health officer Brett Moran told STAT that the public safety-net system built a generative AI that reads clinical notes for incidental findings such as lung nodules, after which staff call patients, book tests and help with transportation. Its monitoring caught a vendor model update that shifted a predictive algorithm's output, so Parkland suspended that tool until it was fixed, and caught an adult-only deterioration tool being used on a child, so it stopped pediatric use and revalidated it.",
+      "who_decided": "Parkland Health (Dallas County public hospital system)",
+      "when": "2026-12-14",
+      "where": {"counties": ["Dallas"], "statewide": false, "ercot": false},
+      "quote": "we have developed a generative AI that reads those notes.",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A Dallas County patient whose scan showed a nodule nobody flagged may now get a phone call and a ride to the follow-up scan, and the same hospital says it has already had to switch some AI tools off.",
+      "unverified": [
+        "The fetch tool would return only short excerpts, so the quote is a short exact excerpt and not a full paragraph",
+        "The article gives no outcome numbers for the nodule follow-up program",
+        "Moran's other quoted line, 'we have to measure 10 times and cut once', came back in a summary and was not confirmed by a second verbatim pull"
+      ]
+    },
+    {
+      "headline": "Memorial Hermann has an AI scribe running in all of its Houston-area emergency departments and is testing it against Epic's.",
+      "what_happened": "Christopher Langan, M.D., CEO of the Memorial Hermann Health System Physician Organization, said Ambience Healthcare's ambient AI scribe is in all of the system's emergency departments and open to hospital consultants. A pilot with inpatient hospitalists is under way, and the system plans a head-to-head comparison with Epic's scribe product. He said doctors see a few more patients per shift, but the usual ED holdup is admitted patients waiting for beds.",
+      "who_decided": "Memorial Hermann Health System",
+      "when": "2026-11-24",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "We're actually going to do a head-to-head with Ambience and an Epic product called Chart with Art and see where they are.",
+      "url": "https://www.hcinnovationgroup.com/analytics-ai/generative-ai/article/55421410/ambient-scribes-making-inroads-in-the-emergency-department",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Houston ER visit at Memorial Hermann may now be written up by software listening in the room, and the system's own physician leader says it doesn't fix the wait for a bed.",
+      "unverified": [
+        "Dated November 24th, 33 days before the run date, outside the two week window",
+        "Number of emergency departments not given in the article",
+        "Counties beyond Harris not confirmed for the ED footprint",
+        "No Memorial Hermann primary release found or fetched"
+      ]
+    },
+    {
+      "headline": "Austin ISD trustees adopted the district's first AI policy and gave the superintendent up to 18 months to write the rules.",
+      "what_happened": "On November 12th Austin ISD trustees approved a first local board policy on artificial intelligence, proposed by Trustee Arati Singh, covering classroom use, administrative use, training and vendor requirements. It requires students to be told when they are dealing with AI rather than a person and creates an AI advisory committee that will include parents. Board President Lynn Boswell disputed staff statements that students are not using AI and asked for a January update.",
+      "who_decided": "Austin ISD Board of Trustees",
+      "when": "2026-11-12",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": false},
+      "quote": "Before we say our students are not using AI—that is not what I hear from teachers, from students.",
+      "url": "https://communityimpact.com/central-austin/education/austin-isd-adopts-first-ai-policy-sets-18-month-timeline-for-rules/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Austin parents now get a seat on a committee shaping classroom AI rules, but the rules themselves could take until spring 2028 to arrive.",
+      "unverified": [
+        "Vote date is 45 days before the run date, at the outer limit",
+        "Vote count not reported in the article (a search summary said all eight trustees present voted for it; not confirmed on a fetched page)",
+        "Boswell quote returned by the fetch tool with an em dash as shown; casing and punctuation not checked against the board video",
+        "No Austin ISD primary minutes fetched",
+        "The '18 months' figure is from the article; end date not computed"
+      ]
+    },
+    {
+      "headline": "Texas 2036 graded 42 states' school AI guidance and urged Texas to write a statewide model policy before the 2027 session.",
+      "what_happened": "The Texas 2036 policy group published an analysis of AI guidance from 42 states against 20 criteria in governance, procurement, educator training and standards. It found only Maryland and Oklahoma rated advanced in all four, and recommended Texas build a model district policy, vet classroom AI tools by published rubrics and train teachers through the 20 regional education service centers.",
+      "who_decided": "Texas 2036 (nonprofit policy organization; not a government body)",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "Maryland and Oklahoma were the only states to earn advanced ratings in all four areas.",
+      "url": "https://texas2036.org/news-analysis/a-blueprint-to-responsibly-navigate-ai-use-in-texas-education/",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Texas has more than a thousand districts each writing its own classroom AI rules, and this is the blueprint lawmakers will be handed in January.",
+      "unverified": [
+        "This is a think tank recommendation, not a state action",
+        "Quote returned by the fetch tool's summary in quotation marks; not checked against the PDF",
+        "Texas 2036 funders not checked against knowledge/shared"
+      ]
+    },
+    {
+      "headline": "Arlington ISD plans a Google guided-learning pilot at its early college high schools and will move staff onto district Gemini next semester.",
+      "what_happened": "At a December technology workshop, Arlington ISD staff described the district's AI framework, a planned Google guided-learning pilot at early college high schools and a move next semester of staff off unauthorized AI platforms onto the district-adopted Gemini. Student access to Gemini is not enabled districtwide, and the board chair backed writing teacher guidance rather than a blanket approach. No vote was taken.",
+      "who_decided": "Arlington ISD staff, at a Board of Trustees workshop",
+      "when": "2026-12-10",
+      "where": {"counties": ["Tarrant"], "statewide": false, "ercot": false},
+      "quote": "Student access to Gemini is not currently enabled districtwide.",
+      "url": "https://app.govly.com/public/meetings/144741",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Arlington teachers are being told which AI they may use at work, while students in the same buildings still can't log in to it.",
+      "unverified": [
+        "Source is a Govly meeting summary (aggregator), not Arlington ISD's own minutes or video",
+        "Meeting date conflicts on the page: December 10th in the title, December 11th in the listing",
+        "Quote is from the aggregator's summary, not a transcript",
+        "No motion, vote, contract or budget figure"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas school district board artificial intelligence policy December 2026",
+    "Texas hospital AI deploys patients December 2026",
+    "Texas Education Agency AI December 2026",
+    "Texas ISD AI tool teachers students pilot December 2026 news",
+    "Texas EMS OR pharmacy OR library artificial intelligence December 2026",
+    "Houston Methodist OR Baylor Scott & White OR UT Southwestern OR Memorial Hermann AI December 2026",
+    "Texas college university AI launch students December 2026 announcement",
+    "Texas Tribune AI schools December 2026",
+    "Texas ISD AI weapon detection cameras approved board December 2026",
+    "Texas health system ambient AI scribe rollout clinicians December 2026",
+    "TCU AI initiative $10 million December 2026",
+    "citizenportal Texas school district artificial intelligence board December 2026",
+    "Austin ISD AI policy vote trustees December",
+    "UT Health OR UTMB OR Texas Children's AI patients new tool December 2026",
+    "Texas community college artificial intelligence program December 2026"
+  ]
+}

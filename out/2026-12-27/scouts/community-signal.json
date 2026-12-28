@@ -1,0 +1,121 @@
+{
+  "beat": "community-signal",
+  "findings": [
+    {
+      "headline": "Austin City Council approved a LiveView Technologies contract for up to 10 camera trailers in city parks over resident objections.",
+      "what_happened": "On December 3rd the council voted 6 to 3 to let Austin Parks and Recreation deploy up to 10 mobile solar camera trailers in high crime parks, with a three year initial term and two optional one year extensions. The department says facial recognition, plate scanning and audio are off and that generative AI voice tools and forensic search are disabled by default. Residents and a cybersecurity speaker argued a disabled feature is a setting that can be switched back on, and the Parks and Recreation Board had earlier declined to recommend the contract.",
+      "who_decided": "Austin City Council",
+      "when": "2026-12-03",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "Generative AI voice tools and forensic search are disabled by default. That is a setting and not a limit.",
+      "url": "https://cbsaustin.com/news/local/austin-approves-mobile-security-cameras-for-city-parks-amid-privacy-concerns",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Anyone parking at an Austin city park may now be filmed by a trailer whose stored video is kept 60 days and whose AI features are switched off by setting, not by hardware.",
+      "unverified": [
+        "Primary council documents (services.austintexas.gov edims PDFs, agenda item 24, File 26-3121) were found but the PDF could not be read through WebFetch, so the contract terms are taken from CBS Austin",
+        "The quote is from speaker Chris Bell as reported by CBS Austin, not from a transcript",
+        "Event falls outside the two week window (December 3rd)",
+        "Contract dollar figures differ slightly across outlets; CBS Austin gives an estimated $1.2 million initial term and a $2 million five year cap"
+      ]
+    },
+    {
+      "headline": "Parents filed a class action in federal court in Marshall asking that Google's Gemini be switched off in school accounts.",
+      "what_happened": "Eight parents, one family from Marshall, sued Google LLC, DeepMind Technologies and Alphabet on December 1st in the U.S. District Court for the Eastern District of Texas on behalf of 11 children. They allege Gemini was turned on in school accounts without notice and ask for it to be off by default with parental consent required. Rep. Greg Casar is among lawmakers asking federal regulators to look at Google's education products.",
+      "who_decided": "Parents as plaintiffs, U.S. District Court for the Eastern District of Texas (filing only, no ruling)",
+      "when": "2026-12-01",
+      "where": {"counties": ["Harrison"], "statewide": false, "ercot": false},
+      "quote": "Schools, parents, and communities should have the choice of at what age students are interacting with AI in the classroom.",
+      "url": "https://cbsaustin.com/news/local/texas-parents-sue-google-over-ai-as-lawmakers-call-for-an-investigation",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Texas families whose children use district Google accounts are the class this suit says it speaks for, and the case sits in an East Texas courtroom.",
+      "unverified": [
+        "Complaint itself (case 2:26-cv-01076 per a secondary summary) not opened; case number not confirmed from a fetched page",
+        "Quote is Rep. Greg Casar's, not a parent's; CBS Austin quotes no parent directly",
+        "Google's reported plan to switch Gemini off by default for K-12 student accounts in early 2027 came from a search summary, not a fetched page",
+        "Outside the two week window",
+        "Harrison County grid: Marshall is generally outside ERCOT (SPP), not confirmed from a source"
+      ]
+    },
+    {
+      "headline": "Lufkin residents met Amp Z, developer of a proposed AI data center at the old Southland paper mill site.",
+      "what_happened": "At a town hall Denver based Amp Z described Project Lufkin, a planned 743-megawatt AI data center with two buildings at the former Southland mill. Amp Z said most of the emails it received asked about jobs and local business, while a resident said water use had not been answered and a LIUNA Local 350 representative said the union has no agreement with the company. No vote was taken and agreements with the city and county will go to public hearings.",
+      "who_decided": "Amp Z (company presentation; no government action)",
+      "when": "2026-12-10",
+      "where": {"counties": ["Angelina"], "statewide": false, "ercot": true},
+      "quote": "We hope we can make some money out of it and, but hopefully it’s something that’s going to help the community, too,",
+      "url": "https://www.ktre.com/2026/12/11/angelina-county-residents-meet-developers-proposed-ai-data-center/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A mill town that lost its paper plant is weighing whether a data center brings jobs or a water draw, before any tax deal is on the table.",
+      "unverified": [
+        "Quote is resident Roosevelt Jolly as reported by KTRE",
+        "No primary city or county document exists yet; Amp Z did not confirm whether it will seek a tax abatement",
+        "Grid not confirmed from a source; Angelina County ERCOT status assumed and should be checked (parts of East Texas are MISO or SPP)",
+        "Outside the two week window; this is a data center story, lower priority for this beat"
+      ]
+    },
+    {
+      "headline": "Round Rock Public Library lists a December 28th workshop on AI and library resources for small businesses.",
+      "what_happened": "The city library's page lists a Biz.ability small business workshop on AI and library resources, Monday December 28th from 1 to 3 p.m. in the library meeting room, with limited spots. It is a city service teaching local owners to use AI tools alongside library databases.",
+      "who_decided": "City of Round Rock, Round Rock Public Library",
+      "when": "2026-12-28",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": true},
+      "quote": "Biz.ability Small Business Workshop: AI + Library Resources for Business Success",
+      "url": "https://www.roundrocktexas.gov/city-departments/library-home/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Round Rock shop owner can learn AI tools free at the public library instead of paying a consultant.",
+      "unverified": [
+        "Only the event title could be quoted; no description of which AI tools are taught or who runs Biz.ability",
+        "Attendance and outcome unknown; event is listed, not reported",
+        "Off table lists Round Rock for the Texas State and Dell job interview story; this is a different institution and topic"
+      ]
+    },
+    {
+      "headline": "Austin startup Shouldered AI offered five Texas Protestant churches a free year of its church admin AI by drawing.",
+      "what_happened": "Shouldered AI launched on Giving Tuesday with a drawing open to Protestant churches in Texas through December 15th, with five winners to be drawn live on December 18th. The product drafts visitor follow ups, volunteer reminders, giving receipts and a weekly email, and the company says nothing goes out in a church's name without a person approving it.",
+      "who_decided": "Shouldered AI (company announcement)",
+      "when": "2026-12-01",
+      "where": {"counties": ["Travis"], "statewide": true, "ercot": true},
+      "quote": "We want pastors to spend their week with people, not on admin.",
+      "url": "https://lifestyle.capitolhilltimes.com/story/1043086/shouldered-ai-launches-on-giving-tuesday-so-pastors-can-spend-their-week-with-people-not-office-work/",
+      "source_type": "primary_corporate",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Small Texas congregations with no office staff are being pitched AI to handle the paperwork a church secretary used to do.",
+      "unverified": [
+        "This is a syndicated press release; the EIN Presswire original returned 403",
+        "The December 18th drawing results and any winning church could not be found",
+        "No independent report of any church using the product",
+        "A company announcement, not a decision by any public body"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas city council AI public comment residents December 2026",
+    "Texas library church small business using AI December 2026 news",
+    "Texas school district AI policy parents board meeting December 2026",
+    "Austin parks LiveView Technologies cameras council vote December 2026",
+    "Texas county commissioners AI chatbot residents 311 launch December 2026",
+    "Texas AI scam warning residents sheriff December 2026",
+    "Texas AI \"December 2026\" residents worried OR backlash OR viral local news",
+    "Texas animal shelter OR food bank OR museum using AI 2026",
+    "KUT OR \"Texas Tribune\" OR \"Houston Public Media\" AI December 2026",
+    "reddit r/Austin OR r/houston OR r/Dallas AI December 2026",
+    "Texas AgriLife AI farmers ranchers December 2026",
+    "Texas small business owners AI holiday 2026 local news San Antonio OR El Paso OR Lubbock",
+    "Shouldered AI church drawing winners Texas",
+    "Lakepointe Church Rockwall AI cameras",
+    "Texas city launches AI tool residents permits OR 911 OR potholes December 2026",
+    "Texas teachers students AI chatbot complaint parents December 2026 news",
+    "Round Rock police Flock plate readers turned off December 2026",
+    "Texas town hall AI residents packed meeting week of December 15 2026",
+    "Texas hospital OR clinic AI patients local news December 20 2026",
+    "austintexas.gov LiveView Technologies mobile security trailers Parks and Recreation contract item 24",
+    "Texas deepfake OR \"AI-generated\" students school district investigation December 2026",
+    "Texas Standard AI story December 2026 rural OR ranch OR church OR library",
+    "\"Texas\" \"uses AI\" OR \"using AI\" nonprofit OR shelter OR museum OR church OR \"food bank\" December 2026"
+  ]
+}

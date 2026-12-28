@@ -1,0 +1,124 @@
+{
+  "beat": "research-and-machines",
+  "findings": [
+    {
+      "headline": "Texas awarded Tesla a $40 million semiconductor grant for a research chip fab at Giga Texas.",
+      "what_happened": "On December 18th the governor's office announced a Texas Semiconductor Innovation Fund grant to Tesla for a semiconductor research and fabrication learning facility at Gigafactory Texas in Austin. The release describes a 2-million-square-foot expansion, $8 billion in capital investment and about 500 projected jobs, with work covering chip design, prototyping, process development, testing and validation.",
+      "who_decided": "Office of the Governor, Texas Semiconductor Innovation Fund (Texas CHIPS Office); Tesla, Inc.",
+      "when": "2026-12-18",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "The project supports activities related to chip design, prototyping, process-development, testing, and validation.",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Tesla's own AI chips have been designed in Texas and built elsewhere, and this grant pays toward a fab in East Austin where Tesla can prototype and test them itself.",
+      "unverified": [
+        "The release does not say which chips the research fab will make. That they are Tesla's AI chips is inference and not stated on the page.",
+        "The quote came through the fetch tool's extraction. Check the exact punctuation against the page before it ships.",
+        "No construction or opening date was confirmed."
+      ]
+    },
+    {
+      "headline": "Rice and Houston Methodist researchers showed where heart ultrasound AI misreads ejection fraction.",
+      "what_happened": "Rice electrical engineers Guha Balakrishnan and Krish Kabra, with Houston Methodist cardiologist Dr. Sadeer Al-Kindi, studied AI models that read echocardiogram videos to estimate left ventricular ejection fraction. They found the models erred most on cropped or zoomed views and on contrast-enhanced videos, and that they tended to overestimate how well the heart pumps. The team proposes selective estimation, where the model holds back a number when it is likely to be wrong. The work is published in JACC Advances.",
+      "who_decided": "Rice University and Houston Methodist (Houston Methodist-Rice Digital Health Institute)",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "we found that on certain scans, AI could make a weakened heart appear to be pumping better than it was.",
+      "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+      "source_type": "primary_corporate",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "An AI that reads a weak heart as a healthy one could delay treatment for a Houston patient, so this team is teaching the model to withhold a reading it is not sure of.",
+      "unverified": [
+        "The release gives no error rates or sample sizes.",
+        "The release does not say whether any Houston Methodist clinic uses these models in patient care today.",
+        "The study abstract in JACC Advances was not opened."
+      ]
+    },
+    {
+      "headline": "Texas A&M opened a Space Institute with football-field-sized moon and Mars terrain outside NASA Johnson.",
+      "what_happened": "The Texas A&M Space Institute opened November 20th just outside the gates of NASA's Johnson Space Center in Houston. Built with $200 million from the Texas Legislature, it holds simulated lunar and Martian landscapes for testing robots, rovers, landers and instruments, and 10 research bays, two of them free to Texas universities. Former astronaut Dr. Nancy Currie-Gregg directs it, with former NASA robotics engineers Dr. Robert Ambrose and Bill Bluethmann as associate and assistant directors. AstroLab and Intuitive Machines have signed leases.",
+      "who_decided": "Texas A&M University System, Texas A&M Engineering; funded by the Texas Legislature",
+      "when": "2026-11-20",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "Two research bays are set aside specifically for Texas universities and can be reserved at no cost.",
+      "url": "https://news.engineering.tamu.edu/news/2026/11/20/texas-am-space-institute-brings-other-worlds-to-texas/",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Texas university student group can now take a rover to moon-like ground in Houston at no charge instead of competing for NASA test time.",
+      "unverified": [
+        "The page does not mention AI or autonomy. This is a robots-and-testing story, not an AI finding.",
+        "The date is 37 days before the run date, near the 45 day limit.",
+        "No square footage or acreage is given beyond each landscape being large enough to hold a football field.",
+        "Check against the off table and the docket for earlier coverage of the opening."
+      ]
+    },
+    {
+      "headline": "UT Austin teams won two Defense Department MURI awards to test whether autonomous machines and AI models can be trusted.",
+      "what_happened": "UT Austin's Ufuk Topcu, who directs the Center for Autonomy, leads HAMLET, a five-year Air Force Office of Scientific Research project. It builds testing and verification methods so autonomous systems teaming with humans can adapt and reason ethically. Computer scientist Isil Dillig joins NEON, an Office of Naval Research project led by the University of Pennsylvania, to evaluate and monitor large generative AI models. Both projects aim for mathematical guarantees rather than trial and error.",
+      "who_decided": "U.S. Department of Defense (Air Force Office of Scientific Research; Office of Naval Research); The University of Texas at Austin",
+      "when": "2026-12-02",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "Humans and Autonomous Machines Learning to Effectively Team (HAMLET): Design and TEV&V for Adaptive Ethical Reasoning",
+      "url": "https://www.research.utexas.edu/news/ut-researchers-secure-department-defense-awards-build-safe-trustworthy-adaptive-autonomous",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Texas lab is being paid to work out how to prove a self-directing machine will behave before it is fielded, and that proof applies to the drones and vehicles being tested in the state.",
+      "unverified": [
+        "The page gives no dollar amounts.",
+        "The quote is the project title as the fetch tool returned it. Confirm it character for character on the page.",
+        "No test site, vehicle or hardware is named, so the story has little to show physically."
+      ]
+    },
+    {
+      "headline": "Texas granted Neuralink $5,842,037 for a semiconductor R&D and manufacturing site in Del Valle.",
+      "what_happened": "On December 10th the governor's office announced a Texas Semiconductor Innovation Fund grant to Neuralink for an advanced manufacturing and semiconductor research facility in Del Valle. It expands Neuralink's chip work for implantable brain-computer interface devices. The release projects 50 new jobs and more than $100 million in capital investment.",
+      "who_decided": "Office of the Governor, Texas Semiconductor Innovation Fund (Texas CHIPS Office); Neuralink Corp.",
+      "when": "2026-12-10",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "The facility is expected to create 50 new jobs and represents more than $100 million in capital investment.",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Del Valle, next to the Austin airport, is getting a plant that makes chips meant to go inside a human skull, and the state is paying part of the cost.",
+      "unverified": [
+        "The release names no specific products.",
+        "This is a grant announcement, not an opened plant. No opening date was confirmed.",
+        "The release does not say the facility involves AI. Brain-computer interfaces are chip hardware, not AI."
+      ]
+    },
+    {
+      "headline": "UH professor Albert Cheng won $673,252 from NSF to help embedded computers in machines recover from hardware faults.",
+      "what_happened": "University of Houston computer scientist Albert M. K. Cheng received a three-year National Science Foundation grant for resilient embedded computing. Embedded computers run inside aircraft engines and medical robots, and the work aims to let them recover from hardware faults on their own without missing their safety deadlines. The technology will be tested at Los Alamos National Laboratory's Neutron Science Center with industry partners Wind River and MapuSoft. The grant supports six graduate and six undergraduate students.",
+      "who_decided": "National Science Foundation; University of Houston",
+      "when": "2026-12-15",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "The grant will support six graduate students as well as six undergraduates at UH",
+      "url": "https://www.uh.edu/nsm/news-events/stories/2026/1215-computing-safety.php",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The chips inside jet engines and surgical robots get hit by stray radiation, and a Houston lab is working out how they keep running safely when that happens.",
+      "unverified": [
+        "The page does not describe AI. This is machine and chip reliability work.",
+        "The testing happens in New Mexico, not Texas."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas university researchers AI robot December 2026",
+    "news.utexas.edu AI December 2026",
+    "Texas chip factory AI semiconductor December 2026 Sherman Taylor production",
+    "UTSA OR \"Texas Tech\" OR \"University of Houston\" AI researchers December 2026",
+    "Apptronik Austin humanoid December 2026",
+    "Texas Semiconductor Innovation Fund grant Governor Abbott announces December 2026",
+    "Texas factory robots AI plant opens December 2026 manufacturing Texas",
+    "NASA Johnson Space Center AI robot December 2026",
+    "gov.texas.gov Samsung Austin Semiconductor Texas Semiconductor Innovation Fund grant $3,330,000",
+    "Samsung Taylor fab Tesla AI chip production news December 2026",
+    "Intuitive Machines OR Firefly Aerospace OR Axiom Space Texas autonomous December 2026 announcement",
+    "AgriLife Research AI drone robot cotton December 2026",
+    "fetched newsrooms: research.utexas.edu/news, swri.org press releases, stories.tamu.edu, news.engineering.tamu.edu, news.rice.edu, uh.edu news, news.utsa.edu, news.utdallas.edu; tacc.utexas.edu returned 403; texastech.edu/news returned 404",
+    "dropped: UTSA TinyML flood sensors (originally published 2026-09-08, outside 45 days); Samsung Austin $3.3M grant (gov.texas.gov page for it not found, only Fox 7); SwRI Westside air sensors and UT Dallas indoor air study (no Texas AI); Rice kinodynamic planning (viewpoint article, no deployment); SEG Solar Tomball, TSMC water, SwRI dog count, A&M lymphoma and DreAMS (off table)"
+  ]
+}
