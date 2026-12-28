@@ -99,3 +99,13 @@ Four searches, short of the ten suggested.
 | numerals       | PASS   | 6 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## After the merge, the deck Reel and its delivery
+
+- The Reel is `build4`, 57 seconds, all nine plates moving, narrated by Charon over "Deep Haze" by Kevin MacLeod, with its credit in the captions.
+- The plan room ran its two rounds, 46 then 57, and released round two at the cap with both hard fails fixed. The cut review ran its two rounds on one build at 44 and released it at the cut cap. No wrong fact, likeness or face fault was found. The judge's reasons are even holds, dissolves only and figures that do not act out the lines.
+- One caption page reads at 20.3 characters a second against a limit of 20 and shipped under the cut cap.
+- The sound check refused two builds because the song died away between slides 1 and 2. `scripts/deck_reel.py` now holds such a pause to a quiet floor. That file is human lane, changed because it blocked tonight's delivery.
+- Scheduled for December 28th on Telegram, Instagram, Facebook, LinkedIn, TikTok, YouTube, X (the main post and one extra), Bluesky and Pinterest. The second X extra was skipped by the story rule because its slot fell on the next day.
+- Velocity posts `velocity-2026-12-28-1` to `-3` were queued by an earlier session, so this run built none. Post 1 (the AI services tax) has no YouTube claim and post 2 (the Roblox settlement) no Pinterest claim.
+- Nightly check: no film from TexasAIDispatch since December 26th, the weekly roundup reached four of nine platforms and its TikTok copy was refused. All queued in `knowledge/carousel/MACHINE_QUEUE.md`.

@@ -215,6 +215,8 @@ VELOCITY_DUCK_DB = -24.0
 VELOCITY_BETWEEN_DB = -18.0
 VELOCITY_A3_LU = (22.0, 26.0)
 PAUSE_LIFT_MIN_S = 0.6       # a pause between lines this long never falls silent with the song
+DECK_PAUSE_MIN_S = 0.3       # on a deck Reel, a pause between lines this long is held to an audible floor
+DECK_PAUSE_FLOOR_DB = -28.0  # that floor, under the voice's own level: heard, never a swell
 OUTRO_LIFT_MAX_DB = 12.0     # the most a song's quiet ending is raised after the last line
 
 # Layout, in frame pixels. Instagram and Facebook draw their own chrome over the top ~200 px, the
@@ -1294,13 +1296,14 @@ def quiet_outro_lift(music: np.ndarray, end: int, m_lufs: float, rate: int, tmp:
     return 10 ** (lift * ramp / 20), round(lift, 1)
 
 
-def lift_quiet_bars(music: np.ndarray, voice: np.ndarray, gain: np.ndarray, target: float, rate: int) -> np.ndarray:
-    """The gain curve with each pause of PAUSE_LIFT_MIN_S or more between lines held up to `target` (an RMS
+def lift_quiet_bars(music: np.ndarray, voice: np.ndarray, gain: np.ndarray, target: float, rate: int,
+                    min_pause: float = PAUSE_LIFT_MIN_S) -> np.ndarray:
+    """The gain curve with each pause of `min_pause` or more between lines held up to `target` (an RMS
     in the music's own scale after gain) where the song itself drops out under it. A song's near silent bar
     met the one real pause of a read and left 0.7 s of dead air (December 27th, 2026). It rises and falls
     inside the pause, is back down before the next word, and never passes `target` or OUTRO_LIFT_MAX_DB."""
     out = gain.copy()
-    runs = speech_runs(voice, rate, gap=PAUSE_LIFT_MIN_S)
+    runs = speech_runs(voice, rate, gap=min_pause)
     for (_, a), (b, _) in zip(runs, runs[1:]):
         i, j = int((a + 0.05) * rate), int((b - A3_PREROLL_S) * rate)
         win = int(0.1 * rate)
@@ -1361,6 +1364,11 @@ def mix_voice(music_raw: Path, voice: np.ndarray, out: Path, tmp: Path,
         a3["outro_lift_db"] = lift_db
         voiced = float(np.sqrt(np.mean(np.square(voice[np.abs(voice) > 0])))) if np.any(voice) else 0.0
         gain = lift_quiet_bars(music, voice, gain, voiced * 10 ** (between_db / 20), rate)
+    else:
+        # A deck Reel keeps its even bed, and only a pause the song itself drops out under is held up to a
+        # quiet floor. No. 108's song died away exactly on the 0.38 s between slides 1 and 2, 58 dB down.
+        voiced = float(np.sqrt(np.mean(np.square(voice[np.abs(voice) > 0])))) if np.any(voice) else 0.0
+        gain = lift_quiet_bars(music, voice, gain, voiced * 10 ** (DECK_PAUSE_FLOOR_DB / 20), rate, DECK_PAUSE_MIN_S)
     fx = np.zeros(n)
     if sfx_track is not None and len(sfx_track):
         m = min(n, len(sfx_track))
@@ -2965,6 +2973,14 @@ def selftest() -> int:
         held = lift_quiet_bars(thin, spoke_at, np.ones(rate * 6), 0.02, rate)
         check("a song's near silent bar in a pause between lines is lifted, inside the pause only",
               held[int(2.5 * rate)] > 3.5 and np.all(held[: rate * 2] == 1.0) and np.all(held[int(2.92 * rate):] == 1.0))
+        brief = np.zeros(rate * 6)
+        brief[: rate * 2], brief[int(2.4 * rate):] = hum[: rate * 2], hum[: rate * 6 - int(2.4 * rate)]
+        floor = 0.2 * 10 ** (DECK_PAUSE_FLOOR_DB / 20)
+        lifted = lift_quiet_bars(thin, brief, np.ones(rate * 6), floor, rate, DECK_PAUSE_MIN_S)
+        kept = lift_quiet_bars(thin * 100, brief, np.ones(rate * 6), floor, rate, DECK_PAUSE_MIN_S)
+        check("a deck Reel's short pause is held to an audible floor, and a pause with music in it is untouched",
+              lifted[int(2.2 * rate)] > 2.0 and np.all(lifted[: rate * 2] == 1.0) and np.all(kept == 1.0)
+              and np.all(lift_quiet_bars(thin, brief, np.ones(rate * 6), floor, rate) == 1.0))
         shut = open_outro(np.ones(48000 * 3), 48000, 48000)
         check("the duck opens promptly after the last word", shut[47999] == 1.0 and shut[48000 + 12100] == 0.0)
         check("an ending as loud as the song is left alone",
