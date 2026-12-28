@@ -1,0 +1,74 @@
+{
+  "lens": "craft",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.7,
+      "why": "Read frame by frame at 1600 px and on the contact sheet. Every frame is a real render in a lit world with saturated LOOK V2 colour, violet shadows and no near black. Each picture was made for its own sentence. Best: 05, a cobalt disconnect with a knurled yellow lever thrown down and a green lockout tag, with hard cast shadows on coral block. That is magazine grade. 01 is a strong cover: 19 separately modelled rings (counted, 4+4+3+2+2+1+2+1), the chair's slatted seat and its cast shadow, type set in the open dusk sky. 02's quilt has puffed batting, stitch rows, a needle, spool and pincushion, but the lower third is the bare violet bed (machine_qa flags a dead lower zone at 61% density) and the 349 count can't be checked by eye. Charges: 07's subject is small. The child is a kit figure seen from behind, about a quarter of the frame height, and the mottled red wall fills the top 55%. 03's cobra heads read as smooth saucer primitives, and the near foliage is flat cutout cards. 04 is a boxy slab of identical pink window bays, with the guard a tiny kit figure on the roof. 06's boots are finely tooled, but the child's legs and jeans are smooth tubes, and the '06 / 09' counter sits on the jeans. 08's binders are clean, saturated and generic. Per frame 8.5, 8, 7, 7.5, 8.5, 8, 6.5, 7.5, 8, mean 7.72. Strong overall. Two frames lean on primitives or a small subject, so this sits under the 10 descriptor and above the 7."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across the filmstrip. Every frame keeps the violet and coral dusk palette, Fraunces, Manrope and Mono furniture, and the same counter and site line. The accent green carries one meaning on 03 (lamp lens), 05 (lockout tag) and 06 (boot inlays), and nowhere else. The guard motif changes state as declared in the storyboard: empty chair on 01, guard on the roof on 04, whistle on 08, staffed stand on 09. The story runs in order. 07's saturated crimson hallway and 05's daylit coral wall sit slightly outside the dusk register. 06's green boot inlays read as decoration more than as the caught tool."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every slide numeral traces to figures.json: 19 and 34.9 million to c5, 983 to c1, 2027 and 2031 and five to c25. 100,000 is the declared per_patch drawing unit (34.9M / 349, stated rule). Quotes on 08 match c2. Some lines run looser than their sources. On 07, 'staff were trained again' is the record's reading of Moran's 'reeducated everybody' (c17 note). On 09, 'hospitals like Parkland' stands in for 'peer institutions' (c23). STAT is secondary, but the JAMA viewpoint is paired in for the vendor update. Primary board minutes back 01, 02 and 08."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns what happened (two catches, a vendor update and an adult tool used on a child), who (Parkland, the Dallas County Hospital District, and its board) and where. Frame 09 gives an action: the public may speak at board meetings. No meeting date or deadline is named. The stake on 09, that most hospitals may lack the resources, stays general."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "The cover's question earns the swipe. 02 pays with the scale. 03 to 05 run change, catch, fix. 06 turns to the second catch, 07 resolves it, and 09 closes on who pays, with the empty stands answering 01's empty chair. 08 (policy) could move before 03 without loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Plain, specific and without doom. 'They rechecked it for kids. It worked.' and 'Donations helped pay for the watching' sound like a person. 07's 'After it checked out for them, staff were trained again' is flat and passive. The caption is clean and ends on a real open question."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.5,
+      "why": "Per art_preflight, recent decks were clinics and a microscope (Dec 22 to 25) and a concrete Gulf shore (Dec 26). This deck uses a pool, quilt, street lamps, breakers, boots, a doorway, binders and a beach, and opens on a question over a pool. The violet dusk LOOK V2 palette is one familiar move."
+    }
+  ],
+  "weighted_score": 7.85,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Rebuild 07 so the child and the pencil-ticked jamb own the frame: drop the camera to child height at about 1.5 m, crop the empty top half of the wall, and make the ticks and the book on the child's crown the lit focal, so the recheck reads at feed size.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 7,
+      "problem": "The child is a small back-view kit figure, about a quarter of the frame height. The top 55% is mottled red wall, so the measured-for-a-child idea rests on tiny pencil ticks.",
+      "fix": "Move the camera in to about 1.5 m at 1.1 m eye height, crop the doorway so the jamb and child fill two thirds of the frame height, and put the window light patch squarely on the ticks and the book."
+    },
+    {
+      "slide": 3,
+      "problem": "The cobra heads are smooth saucer primitives with no die-cast detail, the near foliage is flat cutout cards, and the top 40% is a flat gradient.",
+      "fix": "Remodel the nearest head with a ribbed housing, a bolted arm clamp and a refractor lens, replace the foreground foliage cards with a lit modelled tree canopy, and push the nearest lamp larger so it fills the upper right."
+    },
+    {
+      "slide": 4,
+      "problem": "Boxy slab with identical pink window bays on both faces. The guard, the frame's story, is a tiny kit figure.",
+      "fix": "Add precast band depth and a setback or entry canopy to break the box, light one face warmer than the other, and bring the camera closer to the roof corner so chair and guard are at least a fifth of the frame height."
+    },
+    {
+      "slide": 6,
+      "problem": "The child's legs and rolled jeans are smooth untextured tubes (mannequin read), and the counter sits on the jeans.",
+      "fix": "Model knees, a calf taper and creased denim with a frayed cuff, and shift the legs left about 80 px so the top-right counter sits on sky."
+    }
+  ]
+}

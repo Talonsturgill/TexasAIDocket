@@ -1,0 +1,195 @@
+{
+ "weighted_score": 7.756,
+ "judges": [
+  7.68,
+  7.85,
+  7.7
+ ],
+ "spread": 0.17,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.8,
+   "weight": 0.22,
+   "judges": [
+    7.8,
+    7.7,
+    8.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    8.0,
+    8.0,
+    7.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.8,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    8.0,
+    7.8
+   ]
+  },
+  "voice": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    8.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "contested": [
+  "variety"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The child is a smooth kit figure, and the mottled crimson wall reads as noise that fights the doorway.",
+     "fix": "Replace the wall with clean painted plaster carrying the leaf-shadow window patch as the only texture. Turn the child three quarters, heels to the jamb, hand on the book, and frame the figure at half the frame height."
+    },
+    {
+     "judge": 2,
+     "problem": "The child is a small back-view kit figure, about a quarter of the frame height. The top 55% is mottled red wall, so the measured-for-a-child idea rests on tiny pencil ticks.",
+     "fix": "Move the camera in to about 1.5 m at 1.1 m eye height, crop the doorway so the jamb and child fill two thirds of the frame height, and put the window light patch squarely on the ticks and the book."
+    },
+    {
+     "judge": 3,
+     "problem": "The subject reads as a door and a wall, not a child being measured. The kit child is about a fifth of the frame height, seen from behind, and the mottled crimson wall takes over half the frame as noise.",
+     "fix": "Push the camera in to a medium close crop on the jamb so the child, the book on her head and the pencil ticks fill the lower two thirds, and replace the blotchy wall texture with a flat lit plaster that carries the leaf shadow cleanly."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The cobra heads read as flat saucer primitives, and the right foreground foliage is cut-out leaf noise.",
+     "fix": "Model the near housing with a die-cast lip, a visible ribbed refractor and a bolted arm clamp. Swap the foreground cut-out leaves for a single soft-focus tree canopy lit green from the lamp."
+    },
+    {
+     "judge": 2,
+     "problem": "The cobra heads are smooth saucer primitives with no die-cast detail, the near foliage is flat cutout cards, and the top 40% is a flat gradient.",
+     "fix": "Remodel the nearest head with a ribbed housing, a bolted arm clamp and a refractor lens, replace the foreground foliage cards with a lit modelled tree canopy, and push the nearest lamp larger so it fills the upper right."
+    },
+    {
+     "judge": 3,
+     "problem": "The top half is an empty mauve field holding the type, the nearest green lamp is the only event, and the bottom right foliage breaks into noisy cut-out leaf cards.",
+     "fix": "Lower the camera and lengthen the lens so the nearest green cobra head sits at two thirds of the frame width, throws a visible green pool onto the street and a house front below it, and swap the noisy foreground shrub for a dark simple hedge mass."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The hospital is a boxy extruded slab with one uniform window grid, and the guard is a small kit figure, so the frame reads as a model building, not a lit tower.",
+     "fix": "Model the tower with stepped precast bands, deep window reveals, a lower wing and a rooftop mechanical penthouse. Push the camera closer so the chair and guard fill the upper third, with a contact shadow on the roof deck."
+    },
+    {
+     "judge": 2,
+     "problem": "Boxy slab with identical pink window bays on both faces. The guard, the frame's story, is a tiny kit figure.",
+     "fix": "Add precast band depth and a setback or entry canopy to break the box, light one face warmer than the other, and bring the camera closer to the roof corner so chair and guard are at least a fifth of the frame height."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The lifeguard stands are thin evenly lit tubes on toy black wheels, and the guard is a stiff kit mannequin with one leg stuck out.",
+     "fix": "Rebuild the near stand as a timber or painted-steel tower planted in the sand with sand piled at its feet, no wheels. Pose the guard leaning forward with both feet on the footrest, and rim-light him from the lantern."
+    },
+    {
+     "judge": 3,
+     "problem": "The near stand rolls on toy black wheels, and the guard is a stiff kit figure with one leg straight out, which reads as a mannequin.",
+     "fix": "Replace the wheels with timber sled feet sunk in the sand with a contact shadow, and pose the guard leaning forward, elbows on knees, looking along the row of empty stands."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The quilt is an even pillowed grid with no fold, its 349 count is unverifiable in the cropped view, and the lower third is a purple void.",
+     "fix": "Turn the quilt's near corner back over the bed edge with a fold and drape into the lower third, so the type sits on the folded backing cloth, and vary puff height per patch."
+    },
+    {
+     "judge": 3,
+     "problem": "The bottom third is dead violet backing cloth (machine_qa: 61% craft density), and the patch field is a uniform pillowed grid with no fold or edge.",
+     "fix": "Turn the quilt's near edge over the bed edge so the patches and the turned corner run off the bottom frame edge, with the spool and pincushion seated on that fold, and drop the headline into the quilt's own shadow."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The child's legs and rolled jeans are smooth untextured tubes (mannequin read), and the counter sits on the jeans.",
+     "fix": "Model knees, a calf taper and creased denim with a frayed cuff, and shift the legs left about 80 px so the top-right counter sits on sky."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.756, 0.244 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.8 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

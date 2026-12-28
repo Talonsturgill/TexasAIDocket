@@ -1,0 +1,74 @@
+{
+  "lens": "reader",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 8.0,
+      "why": "Every frame has a rendered subject made for its own sentence, in saturated LOOK V2 colour with violet-leaning shadows and no near black. The strongest are slide 1 (19 striped rings, which I counted 4+4+3+3+2+2+1, an empty white lifeguard chair with a long cast shadow on the coping), slide 4 (a hospital slab with lit windows and a guard in the chair on its roof, readable in one second at feed size) and slide 6 (tooled boots with green inlay, a low 0.25 m camera, wood grain and contact shadow). Four frames hold the score below 9. Slide 7: the child is a small kit figure, about a fifth of the frame height, standing against a large mottled crimson wall. Slide 3: the type floats in an empty mauve upper half, and the bottom right foliage is noisy and cut out in pieces. Slide 2: machine_qa flags a dead lower third (61% craft density), and the quilt reads as an even pillowed grid. Slide 9: the stands roll on toy black wheels and the guard is a stiff profile mannequin."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across the contact sheet: the same serif headline and grotesk dek, a mono kicker and counter, the site line bottom right, a dusk violet and coral palette, and green used only on a caught tool (slide 3 lamp lens, slide 5 lockout tag, slide 6 boot inlays). The lifeguard motif changes state in a way a reader can name: an empty chair on 1, a guard on the hospital roof on 4, one staffed stand among empty ones on 9. The story runs in order: question, scale, fault, catch, fix, second fault, recheck, policy, who pays. Two frames sit slightly outside. Slide 7 is a hot crimson room, and slide 8's binders carry the motif only through a small whistle."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.20,
+      "score": 7.5,
+      "why": "Every numeral traces. 19 and 34.9 million are figures.models and figures.predictions_m (c5). 100,000 is figures.per_patch, the drawing's own unit, with 349 patches computed. 983 is c1, and September 23rd, 2027, 2031 and five come from c3 and c25. The slide 8 quote matches c2 verbatim. Slide 1 is careful to say the board 'heard' 19 models are deployed, which respects c5's note. Three things are looser than their sources. The headline on 4, 'Parkland's own checks caught it', and both catches rest on Parkland's own chief health officer, in a viewpoint he co-wrote (c6) and in STAT interviews. The caption says so ('Both catches come from Parkland's own account') but no slide does. The headline on 8, 'The board backed a conservative approach', compresses c3: the board voted to accept the whole strategic plan, and c2 is one line in it. Slide 9's 'most hospitals like Parkland' paraphrases c23's 'most peer institutions'. None of these changes what a reader believes. No hard fail."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns what happened: Dallas's public hospital runs AI at scale, its monitoring caught a vendor update that changed outputs and an adult tool used on a child, and it fixed both. They also learn who decided (the board, unanimous, September 23rd) and the stake (most hospitals may not afford this watching, and here it was paid for by donations). Three things stop it reaching 10. The action on slide 9, 'The public may speak at Parkland's board meetings', gives no date, place or sign-up. 'The authors' on slide 9 is never introduced on any slide, because Moran and JAMA appear only in the caption. Dallas County is named only in the caption, and the slides say only 'Dallas'."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.10,
+      "score": 7.8,
+      "why": "The cover question, 'Who is watching the hospital's AI?', over an empty guard chair, earns the swipe. Slide 2 gives the scale at once. The turn comes on 3 ('Then an update changed the answers'), and 4 answers the cover by putting the guard in the chair. Slides 6 and 7 repeat the catch-and-fix beat with a new fault, which builds rather than repeats because 7 ends 'It worked.' Slide 8, the policy, could move earlier without loss, since the September vote comes before the narrative's present, so it slows the run into the close. The close turns to money and to an action, and it lands."
+    },
+    {
+      "name": "voice",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "Plain, honest and on register: 'They rechecked it for kids. It worked.', 'The published accounts don't name the tool.' and 'Donations helped pay for the watching'. It is neither doom nor boosterism, and it credits Parkland without cheerleading. The boots and the Dallas kicker give it regional texture. The flat line is slide 1's 'The empty chair is drawn to illustrate.', which reads like a compliance note, not a person talking. Slide 7's 'staff were trained again' is limp next to Moran's 'reeducated everybody'."
+    },
+    {
+      "name": "variety",
+      "weight": 0.10,
+      "score": 7.5,
+      "why": "The concept is fresh: pool, quilt, street lamps, disconnect switches, boots, door jamb, binders and beach, with a question cover. The art_preflight plan says December 22nd, 23rd and 25th were clinics and a microscope, so this is the fourth health-adjacent subject in about a week. Technique and type spine are the standing v2 txthree chassis. I couldn't open the carousel ledger files to check watch-tone rotation, so I don't credit it."
+    }
+  ],
+  "weighted_score": 7.70,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Make slide 9's action usable and its speaker known: put the next Parkland Board of Managers meeting date and how to sign up to speak (fetched from the board page and computed, never typed), and name Moran and JAMA Health Forum on a slide so 'the authors' points to someone a reader has met.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 7,
+      "problem": "The subject reads as a door and a wall, not a child being measured. The kit child is about a fifth of the frame height, seen from behind, and the mottled crimson wall takes over half the frame as noise.",
+      "fix": "Push the camera in to a medium close crop on the jamb so the child, the book on her head and the pencil ticks fill the lower two thirds, and replace the blotchy wall texture with a flat lit plaster that carries the leaf shadow cleanly."
+    },
+    {
+      "slide": 3,
+      "problem": "The top half is an empty mauve field holding the type, the nearest green lamp is the only event, and the bottom right foliage breaks into noisy cut-out leaf cards.",
+      "fix": "Lower the camera and lengthen the lens so the nearest green cobra head sits at two thirds of the frame width, throws a visible green pool onto the street and a house front below it, and swap the noisy foreground shrub for a dark simple hedge mass."
+    },
+    {
+      "slide": 2,
+      "problem": "The bottom third is dead violet backing cloth (machine_qa: 61% craft density), and the patch field is a uniform pillowed grid with no fold or edge.",
+      "fix": "Turn the quilt's near edge over the bed edge so the patches and the turned corner run off the bottom frame edge, with the spool and pincushion seated on that fold, and drop the headline into the quilt's own shadow."
+    },
+    {
+      "slide": 9,
+      "problem": "The near stand rolls on toy black wheels, and the guard is a stiff kit figure with one leg straight out, which reads as a mannequin.",
+      "fix": "Replace the wheels with timber sled feet sunk in the sand with a contact shadow, and pose the guard leaning forward, elbows on knees, looking along the row of empty stands."
+    }
+  ]
+}

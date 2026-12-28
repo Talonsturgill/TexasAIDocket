@@ -1,0 +1,73 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "models": {
+  "value": 19,
+  "from": [
+   "c5"
+  ],
+  "basis": "deployed AI models, as printed"
+ },
+ "predictions_m": {
+  "value": 34.9,
+  "from": [
+   "c5"
+  ],
+  "basis": "AI-driven clinical predictions, millions, as printed"
+ },
+ "per_patch": {
+  "value": 100000,
+  "from": [
+   "c5"
+  ],
+  "basis": "the drawing's own unit, one patch for this many predictions"
+ },
+ "patches": {
+  "value": 349,
+  "from": [
+   "c5"
+  ],
+  "basis": "predictions divided by per_patch, nearest whole patch"
+ },
+ "beds": {
+  "value": 983,
+  "from": [
+   "c1"
+  ],
+  "basis": "licensed acute care beds, as printed"
+ },
+ "altered_tools": {
+  "value": 1,
+  "from": [
+   "c6"
+  ],
+  "basis": "the one algorithm the viewpoint describes"
+ },
+ "suspended_tools": {
+  "value": 1,
+  "from": [
+   "c10"
+  ],
+  "basis": "the one tool suspended"
+ },
+ "plan_first": {
+  "value": 2027,
+  "from": [
+   "c25"
+  ],
+  "basis": "first fiscal year, as printed"
+ },
+ "plan_last": {
+  "value": 2031,
+  "from": [
+   "c25"
+  ],
+  "basis": "last fiscal year, as printed"
+ },
+ "plan_years": {
+  "value": 5,
+  "from": [
+   "c25"
+  ],
+  "basis": "last fiscal year minus first plus one"
+ }
+}

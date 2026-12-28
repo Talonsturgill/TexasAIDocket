@@ -1,0 +1,80 @@
+{
+  "lens": "integrity",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Nine distinct, vivid LOOK V2 pictures, each made for its own sentence: 19 rings in the pool on the cover (I counted 19 in render/slide-01.png), a raked puffed quilt on 2, one green cobra head among six warm ones on 3, a slab with exactly 983 lit windows on 4 (slide-04.html asserts 11 x 95 = 1045 slots, 983 lit, and throws otherwise), a thrown lever with a green tag on 5, boots on 6, a door frame on 7, five binders on 8, a staffed stand and coin jar on 9. Every frame bleeds to the edge, has cast shadows, and the violet shadows hold the tone. What pulls it under 8: slide 6's child legs are untapered tubes with no knee, which reads as a mannequin. Slide 7's kit child has a blocky hair mesh and the wall is a mottled smear. Slide 1 still carries the two stray dark purple rings under the chair at bottom right that its own critic told the artist to remove (art_preflight.json). Slide 8's binders are boxy and flat-fronted. Slide 3's housings read as saucers more than cobra heads. Type sits on visible dark seat washes (slides 1, 3, 4), which is sanctioned but shows as a halo."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds on the contact sheet: one violet, coral and honey dusk palette, one serif headline face, a mono kicker and counter, the site line, and claim ids in the same place on all nine frames. Signal green appears only on the lamp (3), the lockout tag (5) and the boot inlays (6), each a tool the monitoring caught, so the accent keeps its one declared meaning. The guard motif changes state: an empty chair (1), a guard on the roof (4), a whistle on the binder (8), a staffed stand (9). Two marks against it. The storyboard's MOTIF_EVOLUTION promises 'a crossing guard', and art_preflight's plan lists 'a school crossing' and 'a diner jar', but neither is in the deck: slide 7 is a door frame and the jar is on a beach, so the declared device is only partly delivered. Slides 5 and 7 also run hotter coral and red than the rest."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.5,
+      "why": "Every slide numeral traces: 19 and 34.9 million to c5, 983 to c1, 2027 and 2031 to c25, 'five' to aggregates.json plan_years, and September 23rd and October 28th to c3 and c5. 100,000 is figures.json per_patch, a declared drawing unit, and 349 patches is computed from it. Absences are scoped correctly: slide 3 says 'The published accounts don't name the tool', which matches the claims notes. Slide 1 hedges its own art ('The empty chair is drawn to illustrate'). Four places run looser than their sources. (1) Slide 4's headline 'Somebody was on duty and saw it' asserts a person watching. The sources say the oversight program detected it (c6) and the shift triggered a manual review (c9's frame), and c9 is not cited, so this frame is the one that leans furthest past its source. (2) Slide 9 turns 'with philanthropic support' (c6) into 'Donations helped pay'. (3) Caption paragraph 4 opens 'Moran and Kedar Mate wrote in JAMA Health Forum...' and goes straight to 'made a fix before turning it back on', which is STAT's wording (c10), not JAMA's (c7). copy.json's own concerns record this and say it was 'Carried anyway'. (4) The caption's 'Its chief health officer Brett Moran' comes only from c6's speaker field, not from any claim text. Slide 7's 'staff were trained again' for 'reeducated everybody' follows the c17 claim text. None of these changes what a reader believes about the facts. The catches rest on Parkland's own CHO (JAMA, typed primary_corporate) and STAT, and the caption honestly says 'Both catches come from Parkland's own account'."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns what happened: a vendor update changed one tool's outputs, monitoring caught it, the tool was switched off and fixed (3 to 5), and an adult tool was used on a child, stopped and revalidated (6 and 7). They learn who: Parkland, the Dallas County Hospital District (caption), whose board accepted a conservative AI plan unanimously on September 23rd (8). The stake is concrete (a hospitalized child) and the deck is fair about it ('It worked.'). Held back from 8 or more because the catches carry no date (honestly unknown), the body that decided the catches is never named, and the reader action 'Ask yours who checks its AI' is generic, with no venue or deadline. Dallas County appears only in the caption, never on a slide."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover's question ('Who is watching the hospital's AI?') is answered on 4, and the guard appears in the chair there, which is a real turn. Slides 3 to 7 run as a clean cause and effect chain of two catches. Slide 2 (34.9 million predictions) pays only scale and could sit anywhere. Slide 8 drops back in time to the September 23rd vote after the catches, so it reads as an appendix. The close lands on who pays and a question to the reader."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Plain and on register: 'They switched it off and fixed it', 'They rechecked it for kids. It worked.' It is honest about the costs without doom, and the caption's closing question ('How many patients did the altered tool score?') is pointed and fair. House rules hold on the slides I read: no dashes, no colons, no 'gap' or 'matters', 'don't' not 'do not'. The regional texture comes from the pictures (boots, porch, crape myrtles), not from the words. The copy says 'Dallas' once and names no Dallas detail, so it could have been written about any public hospital."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The pictures diverge from the recent ledger entries: a pool, a quilt, lamps, switches, boots, a door frame, binders and a beach, against December 26th's Starbase and the clinic and microscope decks of December 22nd and 23rd. The subject does not diverge. This is the fourth health or clinical AI deck in six runs (DreAMS on 12-22, the vet microscope on 12-23, HHSC rural AI on 12-25, now Parkland). The opening move, a question headline over a metaphor object, is a familiar house move."
+    }
+  ],
+  "weighted_score": 7.51,
+  "hard_fails": [],
+  "ship": false,
+  "notes": "No hard fail found. machine_qa.json: 0 fails and 10 warns (sky and room verdicts, plus a slide 2 bottom-third density warn). Every slide numeral is in figures.json or aggregates.json. There is no Parkland or tx-2026-0445 entry in ledger/carousel/topics.json inside the 30 day window. Every cited URL is in claims.json with a retrieved stamp. ship is false only as a threshold dissent: 7.51 is under round 1's 8.0 rung. copy.json 'concerns' is stale: it describes strings ('called in the developer', 'They tested it on kids', 'Another tool', slide 1 citing c1) that are no longer in the deck.",
+  "one_sentence_fix": "Rewrite slide 4, the deck's turn, to the source's own sequence: Parkland's monitoring flagged the shift, a manual review found a real problem (cite c9). That replaces 'Somebody was on duty and saw it', a person-on-watch claim no source makes, and the rest of the deck already earns the turn honestly.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 6,
+      "problem": "The child's legs are untapered cylinders with no knee or calf shape, so at feed size they read as a mannequin standing in the boots. That undercuts the 'child' the frame exists to show.",
+      "fix": "Model a tapered calf and a soft knee with a slight bend, and crop just above the knee so the boots own the frame and the stiff thigh tubes leave the picture."
+    },
+    {
+      "slide": 7,
+      "problem": "The kit child is small and stiff, with a blocky, clumped hair mesh, and the coral wall above the door is a mottled smear with no surface. The book-on-head measurement, the beat of the frame, is a small detail.",
+      "fix": "Push the camera in to the jamb so the pencil ticks, the book and the child's head fill the middle third, and replace the hair with a smooth rounded cap or ponytail."
+    },
+    {
+      "slide": 1,
+      "problem": "Two dark purple rings sit half-cropped under the chair at bottom right beside the site line. They read as stray geometry, and the cover critic's fix in art_preflight.json was never applied.",
+      "fix": "Delete the two rings, or replace them with a lit coiled rescue rope on the coping, and tilt down a few degrees so one chair foot plants with a contact shadow inside the frame."
+    },
+    {
+      "slide": 8,
+      "problem": "The binders are boxy slabs with flat, evenly lit spines and a large blank purple side face, so at 432 px they read as boxes more than vinyl binders.",
+      "fix": "Round the spine edges with a visible vinyl bulge and rake the key light from the left so each spine gets a lit edge and a shaded edge. Turn the row so the big blank side face is cut down."
+    },
+    {
+      "slide": 3,
+      "problem": "The lamp housings are saucer-shaped and read as UFOs rather than cobra heads, and the foliage below is a noisy violet field that competes with the lamps.",
+      "fix": "Remodel the nearest head with a long tapered die-cast body along its arm and a shallower lens. Drop the foliage to a softer, lower band so the six lamps read cleanly against the sky."
+    }
+  ]
+}
