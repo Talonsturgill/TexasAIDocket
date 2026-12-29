@@ -32,6 +32,7 @@ put("share_false", n(find("c28", r"(\d+) percent").group(1)), ["c28"], "percent,
 put("share_animals_people", WORDS[find("c29", r"(Three) percent").group(1)], ["c29"], "percent of detections, printed as a word")
 t = find("c13", r"(\d):(\d\d) a\.m\.")
 put("closing_hour", int(t.group(1)), ["c13"], "hour of the printed closing time"); put("closing_minute", int(t.group(2)), ["c13"], "minutes of the printed closing time")
+y = re.search(r"January (\d{4})", CL["c37"]["source_title"]); put("study_year", int(y.group(1)), ["c37"], "year the TTI report was published, from its source title")
 s = sum(F[k]["value"] for k in ("share_other_vehicles", "share_real", "share_false", "share_animals_people"))
 put("share_total", s, ["c26", "c27", "c28", "c29"], "the four printed shares added")
 if s != 100: raise SystemExit(f"the four shares add to {s}, not 100")

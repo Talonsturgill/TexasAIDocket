@@ -35,15 +35,15 @@ CONTINUITY: CAMERA_MOVE, MOTIF_EVOLUTION
 ## CRAFT PLAN
 | slide | shot | largest object, and how it is modelled |
 |---|---|---|
-| 01 | LOW, eye about 1 m, near the sign, looking slightly up, the ramp curving away behind it | the wrong_way_sign close and low, glossy red sheeting, a glowing ring of LED lamps, galvanized posts, lit against a clean blue sky |
-| 02 | CLOSE three quarter at stack height, the near corner toward the lens, the stacks filling the lower two thirds | the two stacks of brushed aluminium blanks, every sheet its own rounded edge with a shadow line, on timber pallets |
-| 03 | FRONTAL, slightly below the beam, the balance nearly as wide as the frame | the beam balance, turned brass column, enamelled beam with a knife edge and pointer at centre, chains with real links, two wide pans |
-| 04 | LOW three quarter front, eye about 1.1 m, a wide lens, the sweeper filling two thirds of the frame | the street_sweeper, white enamel with a blue stripe, two bristle brooms, chrome lamps, amber beacons, a driver at the wheel |
-| 05 | STRAIGHT ON at 1.5 m, a longer lens, the whole wall across the frame | the lineup_wall with its four bright painted columns, and the street_sweeper standing in front of the tallest |
-| 06 | WIDE and calm, eye 1.6 m, the car and officer large at one side, the empty ramp rising to the light | the patrol_car in three quarter with dew on its paint, and the officer standing at its fender |
-| 07 | HIGH, eye about 5 m, just behind and above the camera head looking down the ramp | the camera housing of the ramp_detector huge in the near corner, white enamel, sunshield, glass eye, cable, with the sweeper below it |
+| 01 | CLOSE and low, eye about 1 m, near the sign, looking slightly up, the ramp curving away behind it | the wrong_way_sign close and low, glossy red sheeting, a glowing ring of LED lamps, galvanized posts, lit against a blue sky |
+| 02 | MEDIUM, three quarter at stack height, the near corner toward the lens, the stacks filling the lower two thirds | the two stacks of brushed aluminium blanks, every sheet its own rounded edge with a shadow line, on timber pallets |
+| 03 | MEDIUM and frontal, slightly below the beam, the balance nearly as wide as the frame | the beam balance, turned brass column, enamelled beam with a knife edge and pointer at centre, chains with real links, two wide pans, warm highlights and a soft tarnish, casts and contact shadow on the sweep |
+| 04 | WIDE and low, three quarter front, eye about 1.1 m, a wide lens, the sweeper filling two thirds of the frame | the street_sweeper, white enamel with a blue stripe, two bristle brooms, chrome lamps, amber beacons, road dust on the skirts, hard morning key, contact and cast shadow under the tyres |
+| 05 | WIDE and straight on at 1.5 m, a longer lens, the whole wall across the frame | the lineup_wall, painted block with raked joints and a gloss sheen under a hard top key, four glossy painted columns, contact shadows on a scuffed concrete floor |
+| 06 | WIDE and calm, eye 1.6 m, the car and officer large at one side, the empty ramp rising to the light | the patrol_car, white enamel with dew beads and road dust on the sills, a rose rim from the dawn, tyres in contact on the shoulder |
+| 07 | AERIAL, eye about 5 m, just behind and above the camera head looking down the ramp | the camera housing of the ramp_detector huge in the near corner, white enamel, sunshield, glass eye, cable, with the sweeper below it |
 | 08 | CLOSE and frontal three quarter at seated eye height, over the tops of the monitors | the operator, waist up, a real face and hands, lit by the glow of two monitors seen from behind, a mug and papers on the desk |
-| 09 | CLOSE, raked from above and in front, about 40 degrees down, both drawers running out of the bottom of the frame | the two index_drawer drawers in blue enamel with chrome pulls, one full of manila cards, one bare to its shining steel floor |
+| 09 | CLOSE, raked from above and in front, about 40 degrees down, both drawers running out of the bottom of the frame | the pair of index_drawer drawers, blue enamel worn bright at the edges, chrome pulls, manila card edges, a bare scratched steel floor in the empty one, window light and cast shadow |
 
 Showstopper frame: 04, the street sweeper coming up the ramp in its lime ring, its depth made by the detector soft in the foreground, contact and cast shadow under it, and the ramp running back to a hazy horizon
 Tonal arc: clear morning and red 01, sunny shop 02, one colour studio 03, bright morning 04, blue wall 05, dawn 06, morning from above 07, violet night office 08, warm counter 09
@@ -86,7 +86,7 @@ art:
 verbatim: []
 acceptance:
 - "the headline reads 'The WRONG WAY sign lit up. For what?'"
-- "the largest object is present and modelled with material and contact at 432 px: the wrong_way_sign close and low, glossy red sheeting, a glowing ring of LED lamps, galvanized posts, lit against a clean blue sky"
+- "the largest object is present and modelled with material and contact at 432 px: the wrong_way_sign close and low, glossy red sheeting, a glowing ring of LED lamps, galvanized posts, lit against a blue sky"
 - the wrong way sign owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art, except the standard sign's own two words
@@ -120,7 +120,7 @@ primary_image:
 accent: none
 claims: [c1, c2, c5, c7]
 type:
-  hook: "227 exit ramps, watched two ways"
+  hook: "227 exit ramps, guarded two ways"
   dek: "About 110 ramps have flashing LED signs. Another 117 have detectors that light the signs and alert TxDOT and police. Each blank here is one ramp."
 job: "Sizes the program and names the two kinds of equipment."
 numerals:
@@ -141,7 +141,7 @@ art:
   value_structure: LOOK V2 explainer, shadows lean navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
-- "the headline reads '227 exit ramps, watched two ways'"
+- "the headline reads '227 exit ramps, guarded two ways'"
 - "the largest object is present and modelled with material and contact at 432 px: the two stacks of brushed aluminium blanks, every sheet its own rounded edge with a shadow line, on timber pallets"
 - the pair of blank stacks owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
@@ -200,7 +200,7 @@ art:
 verbatim: []
 acceptance:
 - "the headline reads 'One detector ramp costs 15 sign ramps'"
-- "the largest object is present and modelled with material and contact at 432 px: the beam balance, turned brass column, enamelled beam with a knife edge and pointer at centre, chains with real links, two wide pans"
+- "the largest object is present and modelled with material and contact at 432 px: the beam balance, turned brass column, enamelled beam with a knife edge and pointer at centre, chains with real links, two wide pans, warm highlights and a soft tarnish, casts and contact shadow on the sweep"
 - the beam balance owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art, except the standard sign's own two words
@@ -237,7 +237,7 @@ accent: '#C8F22B'
 claims: [c25, c26]
 type:
   hook: "The sensor saw a street sweeper"
-  dek: "Half of the radar alerts in a test on 10 I-35 ramps were vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp."
+  dek: "Half of the radar alerts in a test on 10 Interstate 35 ramps were vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp."
 job: "Answers the cover and explains why the alarms were a problem."
 numerals:
 - value: "10"
@@ -254,7 +254,7 @@ art:
 verbatim: []
 acceptance:
 - "the headline reads 'The sensor saw a street sweeper'"
-- "the largest object is present and modelled with material and contact at 432 px: the street_sweeper, white enamel with a blue stripe, two bristle brooms, chrome lamps, amber beacons, a driver at the wheel"
+- "the largest object is present and modelled with material and contact at 432 px: the street_sweeper, white enamel with a blue stripe, two bristle brooms, chrome lamps, amber beacons, road dust on the skirts, hard morning key, contact and cast shadow under the tyres"
 - the street sweeper owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art, except the standard sign's own two words
@@ -317,7 +317,7 @@ art:
 verbatim: []
 acceptance:
 - "the headline reads 'Meet the ramp sensor's usual suspects'"
-- "the largest object is present and modelled with material and contact at 432 px: the lineup_wall with its four bright painted columns, and the street_sweeper standing in front of the tallest"
+- "the largest object is present and modelled with material and contact at 432 px: the lineup_wall, painted block with raked joints and a gloss sheen under a hard top key, four glossy painted columns, contact shadows on a scuffed concrete floor"
 - the lineup wall owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art, except the standard sign's own two words
@@ -369,7 +369,7 @@ art:
 verbatim: []
 acceptance:
 - "the headline reads 'Why San Antonio watches its ramps'"
-- "the largest object is present and modelled with material and contact at 432 px: the patrol_car in three quarter with dew on its paint, and the officer standing at its fender"
+- "the largest object is present and modelled with material and contact at 432 px: the patrol_car, white enamel with dew beads and road dust on the sills, a rose rim from the dawn, tyres in contact on the shoulder"
 - the patrol car with its officer owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art, except the standard sign's own two words
@@ -453,12 +453,14 @@ primary_image:
 accent: none
 claims: [c13, c37]
 type:
-  hook: "A person still checks each alert"
-  dek: "Researchers wrote that staff must review each event before a response begins. Wrong-way events usually come at night, especially after bars close at 2:00 a.m."
+  hook: "The study said a person must check"
+  dek: "A January 2024 study said staff must review each event before a response begins. Wrong-way events usually come at night, especially after bars close at 2:00 a.m."
 job: "Keeps the human in the story and says when it happens."
 numerals:
 - value: "2:00"
   value_from: figures.closing_hour
+- value: "2024"
+  value_from: figures.study_year
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   bands: "Top third, the setting with real tone and light, and the type where the seat falls (the coloured wall beside the clock). Middle third, a traffic center operator at a console seen from the front, face lit by the screens, one hand on the mouse, a big wall clock behind reading two o'cloc. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
@@ -470,7 +472,7 @@ art:
   value_structure: LOOK V2 explainer, shadows lean navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
-- "the headline reads 'A person still checks each alert'"
+- "the headline reads 'The study said a person must check'"
 - "the largest object is present and modelled with material and contact at 432 px: the operator, waist up, a real face and hands, lit by the glow of two monitors seen from behind, a mug and papers on the desk"
 - the operator owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
@@ -525,7 +527,7 @@ art:
 verbatim: []
 acceptance:
 - "the headline reads 'No count since the AI went in'"
-- "the largest object is present and modelled with material and contact at 432 px: the two index_drawer drawers in blue enamel with chrome pulls, one full of manila cards, one bare to its shining steel floor"
+- "the largest object is present and modelled with material and contact at 432 px: the pair of index_drawer drawers, blue enamel worn bright at the edges, chrome pulls, manila card edges, a bare scratched steel floor in the empty one, window light and cast shadow"
 - the pair of card drawers owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art, except the standard sign's own two words

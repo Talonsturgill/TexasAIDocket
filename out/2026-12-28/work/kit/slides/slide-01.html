@@ -16,10 +16,16 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 window.renderReady=(async()=>{
  const {TXT,K,gl,W}=await CH.boot(THREE,init(THREE),initKit,{kicker:"Kit",counter:"01 / 09",src:"c1",fit:{min:80,max:90,maxLines:2}});
- const R=CH.stage(TXT,gl,W,{fov:36,near:0.01,far:600}); TXT.frame(R,{fov:36,from:[4.8,1.9,9.8],look:[0,1.25,0.6]});
- TXT.studio(R,Object.assign(CH.studioOpts(),{w:54.0,d:45.0,h:23.400000000000002,radius:4.5}));
- TXT.deckRig(R,CH.rigSpec(W,9.600000000000001,4096),Object.assign(CH.rigOpts([0,0.8999999999999999,0],{distance:30,shadowFar:84,normalBias:0.0048000000000000004}),{light:{az:-48,el:34}}));
- const o=K.make('street_sweeper'); TXT.add(R,o); 
+ const FOV=40, CAM=[-1.9,1.15,1.5], KEY={az:-48,el:34};
+ const R=CH.stage(TXT,gl,W,{fov:FOV,near:0.05,far:3000}); TXT.frame(R,{fov:FOV,from:CAM,look:[0.35,1.75,-8]});
+ TXT.sky(R,W);
+ TXT.deckRig(R,CH.rigSpec(W,16,4096),Object.assign(CH.rigOpts([0,1,-9],{distance:40,shadowFar:110,normalBias:0.02}),{light:KEY}));
+ const ramp=K.make('exit_ramp',{flow:-1}); R.scene.add(ramp); const at=ramp.userData.at;
+ const sw=K.make('street_sweeper'); sw.position.set(0.3,at(0,-10),-10); sw.rotation.set(ramp.userData.pitch,-0.14,0); R.scene.add(sw);
+ const fl=CH.flag(THREE,{rx:2.1,rz:4.3,w:0.2}); const fg=new THREE.Group(); fg.add(fl); fg.position.set(0.3,at(0,-9.8)+0.02,-9.8); fg.rotation.x=ramp.userData.pitch; R.scene.add(fg);
+ const det=K.make('ramp_detector'); det.position.set(3.4,at(0,-6),-6); det.rotation.y=Math.PI*0.95; R.scene.add(det);
+ const sign=K.make('wrong_way_sign'); sign.position.set(-3.6,at(0,-13),-13); sign.rotation.y=Math.PI+0.2; R.scene.add(sign);
+ [[-14,-30],[13,-36],[-20,-50],[22,-60]].forEach((q,i)=>{const t=K.make('live_oak',{height:8,seed:i+2}); t.position.set(q[0],at(0,q[1])-1.4,q[1]); R.scene.add(t);});
  const shot=await TXT.snapshot(R,{stage:false}); const dbg=document.title=JSON.stringify(CH._dbg||0),cx=CH.develop(shot,gl); CH.seat(cx,{sel:'.hook'}); TXDECK.finish(cx);
 })();
 </script></body></html>

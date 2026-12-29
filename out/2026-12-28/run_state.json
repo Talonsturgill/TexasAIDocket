@@ -9,7 +9,13 @@
     "out/2026-12-28/scouts"
    ]
   },
-  "craft": "pending",
+  "craft": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/copy.json",
+    "runs/carousel/2026-12-28/briefs"
+   ]
+  },
   "sweep": {
    "status": "done",
    "artifacts": [
@@ -44,16 +50,40 @@
     "out/2026-12-28/claims.json"
    ]
   },
-  "instrument": "pending",
+  "instrument": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/copy.json",
+    "runs/carousel/2026-12-28/briefs"
+   ]
+  },
   "selection": {
    "status": "done",
    "artifacts": [
     "out/2026-12-28/storyboard.md"
    ]
   },
-  "directors": "pending",
-  "copy": "pending",
-  "chassis": "pending",
+  "directors": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/copy.json",
+    "runs/carousel/2026-12-28/briefs"
+   ]
+  },
+  "copy": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/copy.json",
+    "runs/carousel/2026-12-28/briefs"
+   ]
+  },
+  "chassis": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/copy.json",
+    "runs/carousel/2026-12-28/briefs"
+   ]
+  },
   "art": "pending",
   "pixel": "pending",
   "gates12b": "pending",

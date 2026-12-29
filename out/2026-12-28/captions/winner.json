@@ -1,0 +1,49 @@
+{
+ "winner": "b",
+ "why": "B wins, with the one rewrite applied below. B opens on a move nobody has used in the last six runs, 'I-35 exit ramps, northeast San Antonio.' (6 words, the place, c21). Its Clock runs in true date order, from March 2011 to fall 2019 to March 2021 to June 2022, then 2024, then the past two years. It says the test came before the AI in plain words: 'That test came before any AI.' A is out on the ledger and on the anti-template law. Its opening move is 'the object', which the room's brief lists under off the table ('the object just outside'). Its first line, 'A radar box above an I-35 exit ramp.', has the same skeleton as December 16th's 'A Round Rock plate reader, gone dark.' and October 12th's 'A low-water crossing in San Antonio.' Swap the nouns in ('A plate reader above a Round Rock intersection.') and it still reads correctly. A also has 'So an alarm reads as a driver headed for a crash.', a line no claim supports. It puts c37 ('staff must still review each event') straight after the AI sentence, which makes a January 2024 conclusion about the old detectors read as a description of the AI system. Its close, 'What should the next I-35 field test count?', assumes a next field test that no claim mentions. B could not ship as written. Its close, 'Does the AI leave TransGuide fewer sweepers to clear after the bars close at 2:00 a.m.?', joins c13 (events cluster after 2:00 a.m.) to c26 (street sweepers). No claim puts sweepers out after the bars close, and TransGuide does not 'clear' sweepers. 'An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown while answering a 911 call' attaches 'while answering' to the wrong person. 'Radar detectors went up on Interstate 35' claims more than c21, which dates only the TraffiCalm units TTI tested.",
+ "violations": [
+  {
+   "candidate": "a",
+   "rule": "variety ledger, opening move on the room's off-the-table list",
+   "line": "A radar box above an I-35 exit ramp."
+  },
+  {
+   "candidate": "a",
+   "rule": "anti-template law, same sentence skeleton as the 2026-12-16 and 2026-10-12 first lines",
+   "line": "A radar box above an I-35 exit ramp."
+  },
+  {
+   "candidate": "a",
+   "rule": "claim tracing, inference no claim carries",
+   "line": "So an alarm reads as a driver headed for a crash."
+  },
+  {
+   "candidate": "a",
+   "rule": "claim tracing, places a pre-AI 2024 conclusion where it reads as a fact about the AI system",
+   "line": "Researchers wrote that staff must still review each event."
+  },
+  {
+   "candidate": "a",
+   "rule": "claim tracing, the close assumes an event no claim carries",
+   "line": "What should the next I-35 field test count?"
+  },
+  {
+   "candidate": "b",
+   "rule": "claim tracing, joins c13 to c26 (no claim puts sweepers out after 2:00 a.m.)",
+   "line": "Does the AI leave TransGuide fewer sweepers to clear after the bars close at 2:00 a.m.?"
+  },
+  {
+   "candidate": "b",
+   "rule": "modifier attaches to the wrong person (reads as the driver answering the call)",
+   "line": "An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown while answering a 911 call."
+  },
+  {
+   "candidate": "b",
+   "rule": "claim tracing, claims more than c21, which dates only the units TTI tested",
+   "line": "Radar detectors went up on Interstate 35."
+  }
+ ],
+ "rewrite_brief": "Rewrite done here, using B's opening and Clock structure. Changes made: (1) Fixed the 911 modifier with 'as the officer answered', with no pronoun for Officer Brown. (2) Scoped the 2019 radar to 'The radar Texas A&M tested'. (3) Changed 'alerts' to 'detections' to match c25, and 'facing' to 'headed toward' to match c26. (4) Cut the c18 sentence and gave 2024 to c37, the researchers' conclusion that staff must review each event. (5) Replaced the c13 and sweepers close with the open question the AI leaves, whether a person still checks each alert. This is the open-question substance, last used December 26th and not the excluded not-public close. The first comment must change to match: drop c13 and c18, and add c37 (TTI Report 0-7119-R1, January 2024, page 95). Hand-counted at 878 characters and 141 words with the hashtags. Run caption_check before filing, because this count was done by hand. Claim ids: c12, c21, c7, c25, c27, c26, c37, c10. The numeral 2024 traces to the January 2024 date in the source_title of c21 and c37.",
+ "caption": "Interstate 35 exit ramps, San Antonio.\n\nMarch 2011. An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown as the officer answered a 911 call. The ramp program began after.\n\nFall 2019. The radar Texas A&M tested went up on Interstate 35. Detector alerts go to the TransGuide traffic center and San Antonio police.\n\nMarch 2021 to June 2022. Researchers tracked 10 of those ramps and logged 97 detections. Just 39 percent were real wrong-way drivers. Half were other vehicles headed toward the sensor, mainly street sweepers. That test came before any AI.\n\n2024. The researchers concluded staff must review each event before a response begins.\n\nWithin the past two years the program began using AI to set aside events that aren't wrong-way drivers.\n\nDoes a person at TransGuide still check each alert the AI lets through?\n\n#SanAntonio #TxDOT #TransGuide",
+ "showrunner_edit": "first line spells out Interstate 35, because the caption gate reads the letter in I-35 as first person"
+}

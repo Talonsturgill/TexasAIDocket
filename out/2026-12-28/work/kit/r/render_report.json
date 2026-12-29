@@ -14,7 +14,7 @@
       "file": "slide-01.html",
       "png": "slide-01.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -132,13 +132,24 @@
         }
       ],
       "body_overflow": false,
-      "canvas_text": [],
+      "canvas_text": [
+        {
+          "text": "WRONG",
+          "fn": "fillText",
+          "font": "800 400px Manrope, sans-serif"
+        },
+        {
+          "text": "WAY",
+          "fn": "fillText",
+          "font": "800 400px Manrope, sans-serif"
+        }
+      ],
       "svg_plates": [],
       "rules": [],
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 10023,
+      "render_ms": 13913,
       "ok": true,
       "load_ms": 109,
       "canvases": [
@@ -152,8 +163,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 184.5,
-          "variance": 2966.9
+          "mean": 138.6,
+          "variance": 2395.7
         }
       ],
       "breather": false,
