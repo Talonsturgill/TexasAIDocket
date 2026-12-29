@@ -38,7 +38,12 @@
     "out/2026-12-28/scouts"
    ]
   },
-  "claims": "pending",
+  "claims": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/claims.json"
+   ]
+  },
   "instrument": "pending",
   "selection": {
    "status": "done",
