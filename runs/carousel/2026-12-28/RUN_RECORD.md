@@ -100,3 +100,19 @@ Two searches, short of the ten suggested.
 | numerals       | PASS   | 21 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## After the merge, the deck Reel and its delivery
+
+- The Reel is `build6`, 66.6 seconds, all nine plates moving, narrated by Charon over "Thinking Music" by Kevin MacLeod, with its credit in the captions.
+- The plan room ran its two rounds, 52 and 52 of 85, and released at the cap. The cut review ran its two rounds at 52 each and released it at the cut cap. Labels on slide 5 stood as the open faults (H3 and T5 in part, and T4).
+- Six builds were made against a guideline of three. The transcript check refused `build2` because the transcriber dropped the last line, `build3` and `build4` failed on a drop in the music, and `build5` failed the picture and sound gate. Shorter pauses between slides cleared it.
+- The released cut runs 66.6 seconds against the sealed plan's 67.47, and its cover kicker reads "227 San Antonio ramps" (c1) rather than the sealed plan's label.
+- Scheduled for December 29th on X (the main post and two extras), Facebook, YouTube, Bluesky, TikTok, Instagram, LinkedIn, Telegram and Pinterest. `deck_delivery.py owed` exits 0.
+- Telegram alerts went out for tx-2026-0449, 0451 and 0452. The seven day story rule skipped 0448 and 0450, and 0447 is the deck's own story.
+- The one-off voice branches `oneoff/voice-2026-12-07` and `oneoff/voice-2026-12-08` had nothing left to voice.
+- Velocity writing began before the edition's delivery had finished, which is earlier than the prompt orders it. Two parallel builds stalled each other and were rerun.
+- All three velocity posts for December 29th are scheduled, and `velocity.py owed` exits 0. Later platform slots run into December 30th because each platform's daily spacing was already taken.
+  - `velocity-2026-12-29-1`, Hockley County. Room 53, 57 and 64, released at the cap. Review 75. Eight platforms. Pinterest was skipped because the story has no page on the site.
+  - `velocity-2026-12-29-2`, Bolt's campus in Shackelford County. Room 44, 69 and 94, passed. Review 87. Nine platforms. No report of the December 28th vote was found, so the film and copy say only that it was scheduled. The first publish was refused by the caption gate on Instagram, X and Bluesky and sent nothing. The copy was fixed and rerun.
+  - `velocity-2026-12-29-3`, driverless Cybercabs in Dallas and Plano. Room 56, 88 and 93, passed. Review 88. Nine platforms.
+- Nightly check: the faults it found are queued in `knowledge/carousel/MACHINE_QUEUE.md` for the 9 AM fix.
