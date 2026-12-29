@@ -77,7 +77,7 @@
           "anc": []
         },
         {
-          "text": "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.",
+          "text": "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was some other vehicle. The ramp is drawn to illustrate.",
           "x": 82,
           "y": 372,
           "w": 450,
@@ -110,13 +110,13 @@
             [
               82,
               469,
-              443,
+              409,
               33
             ],
             [
               82,
               501,
-              139,
+              214,
               33
             ]
           ],
@@ -207,9 +207,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 9672,
+      "render_ms": 14290,
       "ok": true,
-      "load_ms": 110,
+      "load_ms": 151,
       "canvases": [
         {
           "x": 0,
@@ -221,8 +221,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 126,
-          "variance": 3819.4
+          "mean": 125.7,
+          "variance": 3904.1
         }
       ],
       "breather": false,

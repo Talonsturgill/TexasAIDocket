@@ -1,5 +1,5 @@
 {
- "caption": "Interstate 35 exit ramps, San Antonio.\n\nMarch 2011. An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown as the officer answered a 911 call. The ramp program began after.\n\nFall 2019. The radar Texas A&M tested went up on Interstate 35. Detector alerts go to the TransGuide traffic center and San Antonio police.\n\nMarch 2021 to June 2022. Researchers tracked 10 of those ramps and logged 97 detections. Just 39 percent were real wrong-way drivers. Half were other vehicles headed toward the sensor, mainly street sweepers. That test came before any AI.\n\n2024. The researchers concluded staff must review each event before a response begins.\n\nWithin the past two years the program began using AI to set aside events that aren't wrong-way drivers.\n\nDoes a person at TransGuide still check each alert the AI lets through?\n\n#SanAntonio #TxDOT #TransGuide",
+ "caption": "Interstate 35 exit ramps, San Antonio.\n\nMarch 2011. An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown as the officer answered a 911 call. The ramp program began after.\n\nFall 2019. The radar Texas A&M tested went up on Interstate 35. Detector alerts go to the TransGuide traffic center and San Antonio police.\n\nMarch 2021 to June 2022. Researchers tracked 10 of those ramps and logged 97 detections. Just 39 percent were real wrong-way drivers. Half were other vehicles. They included maintenance vehicles, mainly street sweepers. That test came before any AI.\n\n2024. The researchers concluded staff must review each event before a response begins.\n\nWithin the past two years the program began using AI to set aside events that aren't wrong-way drivers.\n\nDoes a person at TransGuide still check each alert the AI lets through?\n\n#SanAntonio #TxDOT #TransGuide",
  "first_comment": "Sources\nSteve Venglar of the Texas A&M Transportation Institute wrote in the 2nd Quarter, 2026 issue of TxDOT's Texas TIM newsletter on the 227 ramps, the flashing signs, the detectors and their costs, the TransGuide alerts, Officer Stephanie Brown, the 2:00 a.m. closing hour and the AI video processing (c1 c2 c3 c5 c6 c7 c10 c12 c13). https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf\nThe Texas A&M Transportation Institute's January 2024 report, Evaluation of Wrong-Way Driving Detection Technologies, gives the Interstate 35 radar test that came before the AI and the finding that staff must review each event (c21 c25 c26 c27 c28 c29 c37). https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf\nTxDOT's undated innovation catalog page says the system uses AI to reduce false alerts and gives no rate and no ramp count (c19). https://www.txdot.gov/about/programs/innovative-transportation/innovative-transportation-in-texas/txdots-innovation-catalog/next-generation-wrong-way-driving-countermeasures.html\nThe full record is at https://texasaidocket.com/item/tx-2026-0447/",
  "document_title": "What set off San Antonio's wrong-way signs",
  "slides": {
@@ -8,7 +8,7 @@
    "counter": "01 / 09",
    "kicker": "San Antonio ramps",
    "headline": "The WRONG WAY sign lit up. For what?",
-   "body": "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.",
+   "body": "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was some other vehicle. The ramp is drawn to illustrate.",
    "claims": [
     "c1",
     "c26"
@@ -53,7 +53,7 @@
    "counter": "04 / 09",
    "kicker": "The answer",
    "headline": "The sensor saw a street sweeper",
-   "body": "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
+   "body": "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers. They included maintenance vehicles, mainly street sweepers.",
    "claims": [
     "c21",
     "c25",
@@ -68,7 +68,7 @@
    "counter": "05 / 09",
    "kicker": "Before the AI",
    "headline": "Meet the ramp sensor's usual suspects",
-   "body": "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
+   "body": "Those 97 radar detections came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
    "claims": [
     "c21",
     "c25",
@@ -104,7 +104,7 @@
    "counter": "07 / 09",
    "kicker": "The change",
    "headline": "Now AI takes a second look",
-   "body": "Within the past two years the program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
+   "body": "Within the past two years TxDOT's program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
    "claims": [
     "c10"
    ],
@@ -131,7 +131,7 @@
    "counter": "09 / 09",
    "kicker": "Still not public",
    "headline": "No count since the AI went in",
-   "body": "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the test's 97 alerts. The other is empty.",
+   "body": "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the old radar test's 97 detections. The AI's drawer is empty.",
    "claims": [
     "c10",
     "c19",
@@ -147,9 +147,9 @@
   "Slide 2 headline changed from 'watched two ways' to 'guarded two ways'. The 110 sign-only ramps detect nothing, so 'watched' overstated them.",
   "Slide 2 dek 'alert TxDOT and police' is kept from the draft. Strictly the detectors alert TransGuide, which alerts TxDOT operators and SAPD (c7).",
   "Slide 8 headline changed from 'Researchers want a person checking' to 'The study said a person must check', per the brief, and the dek reworded so it doesn't repeat the headline. 'January 2024' takes its month from c37's source title and its year from figures.study_year. 'bars' stands in for c13's 'establishments that serve alcohol'.",
-  "Slides 4 and 5 say 'radar alerts' where c25 to c29 say detections or events. Slide 4 now says the test came before the AI and cites c21 for that.",
   "Slide 5 dek sentences open on numerals (50, 8, 3) to match the four labels. If a gate dislikes a numeral at a sentence start, write the words out upstream.",
   "Slide 1 'half' and slide 4 'half' are words for the 50 in c26 and add no new numeral.",
-  "The first comment's colons appear only inside URLs and the clock time 2:00. Report number 0-7119-R1 is left out so that no numeral outside figures.json appears."
+  "The first comment's colons appear only inside URLs and the clock time 2:00. Report number 0-7119-R1 is left out so that no numeral outside figures.json appears.",
+  "Round 1's integrity judge failed 'mainly street sweepers' said of the whole half. c26 scopes 'mainly' to the maintenance vehicles, so slide 4, the caption, the article and every platform text now do too."
  ]
 }

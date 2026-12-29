@@ -6,8 +6,8 @@
     9
   ],
   "inputs": {
-    "slides/slide-01.html": "1fcef84c777053c0cc1e7096a0ab1afe2d4e4c9a5686afd03b33b1253c129c42",
-    "render/slide-01.png": "8219589632f428bdd7e314a70d7f11f29f655287608d007cbd6be25c6bd39104",
+    "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+    "render/slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
     "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
     "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
     "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -19,45 +19,45 @@
     "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
     "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
     "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-    "slides/slide-05.html": "6a6d119eeb815ceff7e39ca3304af320986581b54f32a71db01a4c1ec01fbe28",
-    "render/slide-05.png": "3ca64d6ea4d291fd044a110f6c728929fd6479f8a198f48f2ede3b245d8bbc8c",
-    "slides/slide-09.html": "a3d2b3965255fb4f774c98948377853ea7df48aa90e7ef083eb6a2385209c6b9",
-    "render/slide-09.png": "8da45ae08f626d185308610283a94507c90b6c5bbbba7d4976cc2f2520b5f465"
+    "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+    "render/slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8",
+    "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+    "render/slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
   },
   "value_measurements": [
     {
       "frame": "slide-01.png",
       "median_L": 52.4,
-      "mid": 0.552,
-      "dark": 0.131,
-      "grey_mid": 0.212,
-      "vivid": 0.371,
+      "mid": 0.541,
+      "dark": 0.13,
+      "grey_mid": 0.206,
+      "vivid": 0.369,
       "median_C": 22.6
     },
     {
       "frame": "slide-05.png",
-      "median_L": 50.1,
-      "mid": 0.602,
+      "median_L": 50.5,
+      "mid": 0.665,
       "dark": 0.005,
-      "grey_mid": 0.018,
-      "vivid": 0.826,
-      "median_C": 65.4
+      "grey_mid": 0.02,
+      "vivid": 0.803,
+      "median_C": 65.8
     },
     {
       "frame": "slide-09.png",
-      "median_L": 52.8,
-      "mid": 0.743,
+      "median_L": 52.9,
+      "mid": 0.742,
       "dark": 0.001,
       "grey_mid": 0.003,
-      "vivid": 0.823,
-      "median_C": 51.4
+      "vivid": 0.822,
+      "median_C": 51.3
     }
   ],
   "review": {
     "decision": "accept",
     "inputs": {
-      "slides/slide-01.html": "1fcef84c777053c0cc1e7096a0ab1afe2d4e4c9a5686afd03b33b1253c129c42",
-      "render/slide-01.png": "8219589632f428bdd7e314a70d7f11f29f655287608d007cbd6be25c6bd39104",
+      "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+      "render/slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
       "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
       "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -69,25 +69,25 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-05.html": "6a6d119eeb815ceff7e39ca3304af320986581b54f32a71db01a4c1ec01fbe28",
-      "render/slide-05.png": "3ca64d6ea4d291fd044a110f6c728929fd6479f8a198f48f2ede3b245d8bbc8c",
-      "slides/slide-09.html": "a3d2b3965255fb4f774c98948377853ea7df48aa90e7ef083eb6a2385209c6b9",
-      "render/slide-09.png": "8da45ae08f626d185308610283a94507c90b6c5bbbba7d4976cc2f2520b5f465"
+      "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+      "render/slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8",
+      "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+      "render/slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
     },
     "frames": [
       {
         "slide": 1,
         "role": "cover",
-        "subject": "A glowing red WRONG WAY sign with a ring of LED lamps and four bolt heads, on two galvanized perforated posts with round footings, at the curb of a curving freeway exit ramp. A street sweeper's shadow is thrown across the caliche block retaining wall to its left, with a steel guardrail and a pipe railing behind. Headline 'The WRONG WAY sign lit up. For what?'",
-        "visual_consequence": "Without the headline a reader sees the sign blazing on an empty ramp. The only vehicle present is a sweeper's shadow on the wall, with its rounded hopper, cab and beacon, and splayed bristled front broom. Something other than a wrong-way car set the sign off. That poses the question and sets up the reveal later in the deck.",
-        "weakness": "The r2 post repair has landed. Both shafts now read as opaque cool grey zinc along their full height, with a row of punched holes, specular edges and a darker shaded face (r2c2, r3c2). They now match their own footings, and the sign's red light sits only at the post tops and as a warm pool at the bases. The sweeper shadow still reads clearly at native size (r2c1). The sign's sheeting, white legend, LED ring and halo are finished (r1c2). Lesser issues remain, and none of them sits on the dominant subject. The sign's pink halo is bounded by a faint lighter rectangle of sky with hard top and right edges (r1c2, from about x 200 to 960 at y 310). The concrete beside the curb, especially the sloped apron, carries stretched streaky noise (r3c1 upper right, r3c2 left and centre). The grass beyond the wall is a flat unshaded green band (r2c2). The type still sits on a large near-rectangular navy wash (r1c1). There is a faint horizontal seam across the left post where it passes the guardrail (r2c2, about y 840).",
+        "subject": "A glowing red WRONG WAY sign with a ring of LED lamps and four bolt heads, on two opaque galvanized perforated posts with round footings, at the curb of a curving exit ramp. A street sweeper's hard-edged shadow falls across the caliche block retaining wall to the left, with a guardrail and a pipe railing behind. Headline 'The WRONG WAY sign lit up. For what?'",
+        "visual_consequence": "Without the headline a reader sees the sign blazing on an empty ramp, and the only vehicle present is a sweeper's shadow (rounded hopper, cab with beacon, bristled gutter broom, spiked main broom). Something other than a wrong-way car set the sign off. That poses the question and sets up the reveal later in the deck.",
+        "weakness": "The dominant subject holds at native size. The sheeting, legend, LED ring and halo are finished (r1c2). Both posts read as opaque grey zinc with punched holes and shaded faces, matching their footings (r2c2, r3c2). The sharper shadow edge reads crisply as a sweeper (r2c1). Lesser issues, none of them on the sign: the red light pool at the post bases is a hard-edged polygon with a straight diagonal cut on the apron, so it reads as a lit shape and not falloff (r3c2, about x 0 to 900, y 300 to 520). The 'toned' turf beyond the wall is still a flat green band with horizontal streaks (r2c1 top, r2c2 y 230 to 270). The concrete apron still carries stretched streaky noise (r3c1 upper right, r3c2). The faint lighter rectangle behind the sign's halo persists (r1c2, hard edge near y 310). There is a faint seam on the left post at the guardrail (r2c2, about y 840). The type sits on a large navy wash (r1c1).",
         "repair": "none required",
         "encoding_reads": true,
         "dominant_subject_finished": true,
         "feed_legible": true,
         "inputs": {
-          "slides/slide-01.html": "1fcef84c777053c0cc1e7096a0ab1afe2d4e4c9a5686afd03b33b1253c129c42",
-          "render/slide-01.png": "8219589632f428bdd7e314a70d7f11f29f655287608d007cbd6be25c6bd39104",
+          "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+          "render/slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
           "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
           "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
           "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -104,9 +104,9 @@
       {
         "slide": 5,
         "role": "evidence",
-        "subject": "A blue painted-block lineup wall with white height rules and four glossy columns (coral 50, cyan 39, yellow 8, violet 3). A detailed white street sweeper stands in front of the tallest, a red sedan at the second, an empty lime ring at the third and a bicycle with a grackle at the shortest, all on a reflective floor. Headline 'Meet the ramp sensor's usual suspects'",
-        "visual_consequence": "The column heights hold to the shares, and the sweeper's column towers over the real wrong-way car's. Before the AI, other vehicles outnumbered real wrong-way drivers among the alerts, and that reads without the dek.",
-        "weakness": "The r1 repair landed on the hardest frame. At native size (r3c1) the sweeper now reads as a sweeper and not a stack of boxes: a rounded ribbed hopper with louvred top slats and a dump ram, a glazed cab with a seat, twin amber beacons and a mirror, a bristled cylindrical main broom under the chassis, two splayed gutter brooms with bristle tips, hubbed wheels, and a contact shadow inside its lime ring. The floating red hatch lines and the stray grey pole are gone. What remains is lesser. The water tank is still a plain blue drum, and the engine housing is a simple vented white block, the boxiest parts of the model. The white height rules running across the whole wall, together with the pills, still lean toward an infographic bar chart more than a lineup room. The lime rings read as UI markers on the floor. The grackle is large against the bicycle. The bottom eighth is a soft violet fade, not floor grain.",
+        "subject": "A blue painted-block lineup wall under spot cones with four glossy capped columns (coral 50, cyan 39, yellow 8, violet 3), each with short white painted ticks beside it. A detailed white street sweeper stands in front of the tallest, a red sedan at the second, an empty lime ring at the third and a bicycle with a grackle at the shortest, on a reflective floor. Headline 'Meet the ramp sensor's usual suspects'",
+        "visual_consequence": "The column heights hold to the shares (the coral column is about 665 px tall, the cyan one about 510), and the sweeper's column towers over the real wrong-way car's. Before the AI, other vehicles outnumbered real wrong-way drivers among the alerts. That reads without the dek.",
+        "weakness": "The sweeper, the dominant subject on the hardest frame, holds at native size (r3c1). It has a ribbed rounded hopper with louvred slats and a dump ram, a glazed cab with seat and mirror, twin amber beacons, a bristled orange main broom, two splayed gutter brooms, hubbed wheels and a contact shadow inside its ring. The change landed: the full-width rules are now short ticks beside each column (r2c1, r2c2). The wall now reads as a lineup wall with height marks, not a ruled chart grid. Lesser issues: the water tank is a plain blue drum and the engine housing a simple vented block, still the boxiest parts. Each column's cast shadow ends in a pointed, arrow-like peak from the cap (r2c1 x 520 to 660, r2c2 x 250 to 390). The lime rings, including one ring overlapping the car's, read as UI markers (r3c2). The violet 3 percent slab is a thin plank, although it is small and the eye doesn't land there. The grackle is large against the bicycle. The bottom eighth is a soft violet fade over reflections, not floor grain.",
         "repair": "none required",
         "encoding_reads": true,
         "dominant_subject_finished": true,
@@ -123,16 +123,16 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-05.html": "6a6d119eeb815ceff7e39ca3304af320986581b54f32a71db01a4c1ec01fbe28",
-          "render/slide-05.png": "3ca64d6ea4d291fd044a110f6c728929fd6479f8a198f48f2ede3b245d8bbc8c"
+          "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+          "render/slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8"
         }
       },
       {
         "slide": 9,
         "role": "close",
-        "subject": "Two drawers pulled from a blue enamel card cabinet, seen raked from above. The left drawer is packed with manila cards and coloured guide tabs. The right drawer is bare: a scratched steel floor, one paperclip and a patch of window light. The type sits on the cabinet's scratched enamel top. Headline 'No count since the AI went in'",
+        "subject": "Two drawers pulled from a blue enamel card cabinet, raked from above. The left drawer is packed with manila cards and coloured guide tabs. The right drawer is bare, with a scratched steel floor, one paperclip and a patch of window light. The type sits on the cabinet's scratched enamel top. Headline 'No count since the AI went in'",
         "visual_consequence": "A full drawer beside an empty one reads as 'there was a count, and now there is none' without the headline.",
-        "weakness": "The main r1 repair landed. The upright blue guide card is gone, and the right drawer now runs bare to its back wall (r2c2), so the turn of the story reads cleanly. The type now sits on the cabinet's own top, with scratched enamel and a diagonal window-light band (r1c1, r1c2), not a flat plate. The floor below is now violet wood planks. What remains: the top's front edge carries a ragged, pixel-stepped band of light noise across the full width just above the drawers (r2c1, r2c2 near the top), plus a fainter one where the top meets the sky (r1c1, r1c2). It reads as a texture seam. The planks are soft and blurred, and the cabinet base meets them on a straight line with no contact shadow (r3c1, r3c2). The recess behind the drawers is still a saturated flat violet, although a cast shadow wedge now gives the right one some falloff. The critic brief also flags this slide as missing its craft row and lower-third plan, which is a dossier gap for the showrunner and not a render defect. The drawers, pulls, label frames and card edges are well modelled.",
+        "weakness": "The drawers are finished at native size. They have chrome pulls with cast shadows, label frames, stacked card edges with tabs, a scratched steel floor, a paperclip and a window-light patch (r2c1, r2c2, r3c1, r3c2). Only the dek wording changed, and it fits on the cabinet top. The unrepaired lesser issues stand. A ragged, pixel-stepped band of light noise runs across the full width of the top's front edge just above the drawers (r2c1, r2c2 near y 60), and a fainter one where the top meets the sky (r1c1, r1c2 near y 255). Both read as texture seams. The recess behind the drawers is flat saturated violet. The cabinet base meets soft, blurred violet planks on a straight line with no contact shadow (r3c1, r3c2 near y 690).",
         "repair": "none required",
         "encoding_reads": true,
         "dominant_subject_finished": true,
@@ -149,8 +149,8 @@
           "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
           "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
           "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-          "slides/slide-09.html": "a3d2b3965255fb4f774c98948377853ea7df48aa90e7ef083eb6a2385209c6b9",
-          "render/slide-09.png": "8da45ae08f626d185308610283a94507c90b6c5bbbba7d4976cc2f2520b5f465"
+          "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+          "render/slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
         }
       }
     ]
@@ -163,8 +163,8 @@
   },
   "frame_inputs": {
     "1": {
-      "slides/slide-01.html": "1fcef84c777053c0cc1e7096a0ab1afe2d4e4c9a5686afd03b33b1253c129c42",
-      "render/slide-01.png": "8219589632f428bdd7e314a70d7f11f29f655287608d007cbd6be25c6bd39104",
+      "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+      "render/slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
       "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
       "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
       "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
@@ -189,8 +189,8 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-05.html": "6a6d119eeb815ceff7e39ca3304af320986581b54f32a71db01a4c1ec01fbe28",
-      "render/slide-05.png": "3ca64d6ea4d291fd044a110f6c728929fd6479f8a198f48f2ede3b245d8bbc8c"
+      "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+      "render/slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8"
     },
     "9": {
       "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
@@ -204,8 +204,8 @@
       "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
       "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
       "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
-      "slides/slide-09.html": "a3d2b3965255fb4f774c98948377853ea7df48aa90e7ef083eb6a2385209c6b9",
-      "render/slide-09.png": "8da45ae08f626d185308610283a94507c90b6c5bbbba7d4976cc2f2520b5f465"
+      "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+      "render/slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
     }
   },
   "needs_review": []

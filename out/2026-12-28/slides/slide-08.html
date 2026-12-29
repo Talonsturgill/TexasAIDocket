@@ -233,7 +233,13 @@ window.renderReady = (async () => {
   printG.updateMatrixWorld(true);
   const TAPA = 0.62;                                   /* where on the ring the fingertip lands: the rim toward the lower right */
   const tipW = printG.localToWorld(new THREE.Vector3(ringCx + Math.cos(TAPA) * (ringRx - ringW * 0.5), 0.0035, ringCz + Math.sin(TAPA) * (ringRz - ringW * 0.5)));
-  const skinM = new THREE.MeshPhysicalMaterial({ name: 'skin-hand', color: 0xa86a48, roughness: 0.55, sheen: 0.45, sheenColor: 0xffb894, sheenRoughness: 0.6, clearcoat: 0.06, clearcoatRoughness: 0.5 }); skinM.userData.txSurface = 'skin';
+  const skinM = new THREE.MeshPhysicalMaterial({ name: 'skin-hand', color: 0x8a5236, roughness: 0.62, sheen: 0.3, sheenColor: 0xffb894, sheenRoughness: 0.6, clearcoat: 0.06, clearcoatRoughness: 0.5 }); skinM.userData.txSurface = 'skin';
+  { /* pores, fine creases and a mottled tone, so the skin is skin at this distance */
+    const sk = (b) => CH.canvasTex(THREE, 512, 512, (c, w, h) => { const r = CH.rng(818); c.fillStyle = b ? '#808080' : '#f2e6de'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 90; i++) { const x = r() * w, y = r() * h, rr = 12 + r() * 50, g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, b ? 'rgba(90,90,90,.12)' : (r() < 0.5 ? 'rgba(200,96,80,.2)' : 'rgba(120,70,50,.16)')); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+      for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, q = (r() - 0.5) * 0.9; c.strokeStyle = b ? 'rgba(20,20,20,.4)' : 'rgba(96,48,34,.2)'; c.lineWidth = 0.8 + r(); c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(q) * (6 + r() * 16), y + Math.sin(q) * 8); c.stroke(); }
+      for (let i = 0; i < 9000; i++) { c.fillStyle = b ? 'rgba(0,0,0,.3)' : 'rgba(110,56,40,.14)'; c.fillRect(r() * w, r() * h, 1.4, 1.4); } }, [2, 2]);
+    skinM.map = sk(false); skinM.bumpMap = sk(true); skinM.bumpMap.colorSpace = THREE.NoColorSpace; skinM.bumpScale = 0.9; }
   const nailM = new THREE.MeshPhysicalMaterial({ name: 'skin-nail', color: 0xd9a48e, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.25 }); nailM.userData.txSurface = 'skin';
   const shirtM = new THREE.MeshPhysicalMaterial({ name: 'shirt-chambray-cloth', color: 0x3a64b4, roughness: 0.86, sheen: 0.35, sheenColor: 0x9ab8ff, sheenRoughness: 0.8 }); shirtM.userData.txSurface = 'fabric';
   const seamM = new THREE.MeshStandardMaterial({ name: 'shirt-seam-thread', color: 0x9fb6e6, roughness: 0.8 });
@@ -268,6 +274,14 @@ window.renderReady = (async () => {
     /* the knuckle: a low ridge of skin over the joint, never a bead */
     const kb = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), skinM); kb.scale.set(r * 0.85, r * 0.55, r * 0.95); kb.position.set(f.k[0], f.k[1] + r * 0.62, f.k[2] + 0.002); kb.castShadow = true; arm.add(kb);
   });
+  /* the creases over each joint: thin dark folds that wrap the finger's back, and the tendons that fan from the wrist to the knuckles */
+  const creaseM = new THREE.MeshStandardMaterial({ name: 'skin-crease', color: 0x5a2f22, roughness: 0.9 }); creaseM.userData.txSurface = false;
+  FING.forEach((f) => [['k', 'm', f.m, 0.985], ['m', 'd', f.d, 0.87]].forEach(([p0, , J, kr], jn) => { const A = new THREE.Vector3(...(jn ? f.m : f.k)), B = new THREE.Vector3(...J), d = B.clone().sub(A).normalize(), rr = f.r * kr;
+    [-0.0034, -0.0006, 0.0022].forEach((o, q) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rr * 0.985, q === 1 ? 0.0005 : 0.00036, 6, 28, PI * 0.72), creaseM);
+      const up = new THREE.Vector3(0, 1, 0).sub(d.clone().multiplyScalar(d.y)).normalize(), sd = up.clone().cross(d).normalize();
+      t.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sd, up, d)); t.rotateZ(PI * 0.14); t.position.copy(B).addScaledVector(d, o); t.userData.txBevel = false; arm.add(t); }); }));
+  FING.forEach((f, i) => { const w0 = [f.k[0] * 0.35, 0.0815, -0.012], w1 = [f.k[0] * 0.7, 0.0805, -0.045], w2 = [f.k[0], f.k[1] + f.r * 0.95, f.k[2] + 0.012];
+    mesh(TXT.tube([w0, w1, w2], 0.0028, skinM, { segments: 24, radial: 12 }).geometry, skinM); });
   /* the thumb, from its mound forward along the curled fingers */
   const TH = [[-0.03, 0.054, -0.02], [-0.041, 0.044, -0.05], [-0.04, 0.034, -0.077], [-0.034, 0.03, -0.097]];
   mesh(lf([{ p: TH[0], rx: 0.013, ry: 0.014 }, { p: TH[1], rx: 0.0118, ry: 0.0122 }, { p: TH[2], rx: 0.0108, ry: 0.0112 }, { p: TH[3], rx: 0.0092, ry: 0.0098 }], { seg: 20, per: 4, capStart: 'dome', capEnd: 'dome', domeK: 0.8, domeN: 8 }), skinM);

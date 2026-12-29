@@ -71,7 +71,7 @@
           "anc": []
         },
         {
-          "text": "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the test's 97 alerts. The other is empty.",
+          "text": "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the old radar test's 97 detections. The AI's drawer is empty.",
           "x": 100,
           "y": 337,
           "w": 880,
@@ -96,9 +96,9 @@
               42
             ],
             [
-              255,
+              111,
               423,
-              569,
+              858,
               42
             ]
           ],
@@ -178,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 11319,
+      "render_ms": 10153,
       "ok": true,
-      "load_ms": 135,
+      "load_ms": 117,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 136.8,
-          "variance": 1725.2
+          "mean": 133.5,
+          "variance": 1822.8
         }
       ],
       "breather": false,

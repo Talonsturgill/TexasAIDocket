@@ -71,7 +71,7 @@ accent: none
 claims: [c1, c26]
 type:
   hook: "The WRONG WAY sign lit up. For what?"
-  dek: "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate."
+  dek: "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was some other vehicle. The ramp is drawn to illustrate."
 job: "Asks what tripped the sign and holds the answer."
 numerals: []
 composition:
@@ -233,7 +233,7 @@ accent: '#C8F22B'
 claims: [c21, c25, c26]
 type:
   hook: "The sensor saw a street sweeper"
-  dek: "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp."
+  dek: "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers. They included maintenance vehicles, mainly street sweepers."
 job: "Answers the cover and explains why the alarms were a problem."
 numerals:
 - value: "10"
@@ -273,7 +273,7 @@ data_in_art:
 slide: 5
 layout: FIGURE_SCALE
 primary_image:
-  subject: "a lineup wall of painted block with white height rules, four painted columns whose heights are the four shares, a street sweeper in front of the tallest, a sedan at the next, an empty spot at the third, a bicycle with a grackle on its saddle at the shortest"
+  subject: "a lineup wall of painted block with short white height ticks beside each column, four painted columns whose heights are the four shares, a street sweeper in front of the tallest, a sedan at the next, an empty spot at the third, a bicycle with a grackle on its saddle at the shortest"
   rect:
   - 0
   - 0
@@ -288,7 +288,7 @@ accent: '#C8F22B'
 claims: [c21, c25, c26, c27, c28, c29]
 type:
   hook: "Meet the ramp sensor's usual suspects"
-  dek: "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals."
+  dek: "Those 97 radar detections came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals."
 job: "Shows the four shares of what the radar caught before the AI."
 numerals:
 - value: "97"
@@ -303,8 +303,8 @@ numerals:
   value_from: figures.share_animals_people
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: "Top third, the setting with real tone and light, and the type where the seat falls (across the top of the wall above the columns). Middle third, a lineup wall of painted block with white height rules, four painted columns whose heights are the four shares, a street sweeper in front of the talle. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
-  focal: "a lineup wall of painted block with white height rules, four painted columns whose heights are the four shares, a street sweeper in front of the talle"
+  bands: "Top third, the setting with real tone and light, and the type where the seat falls (across the top of the wall above the columns). Middle third, a lineup wall of painted block with short white height ticks beside each column, four painted columns whose heights are the four shares, a street swee. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
+  focal: "a lineup wall of painted block with short white height ticks beside each column, four painted columns whose heights are the four shares, a street swee"
 art:
   technique: txthree
   why_this_technique: "A lineup is what a sensor does. It points at whoever is standing there."
@@ -397,12 +397,12 @@ accent: none
 claims: [c10]
 type:
   hook: "Now AI takes a second look"
-  dek: "Within the past two years the program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out."
+  dek: "Within the past two years TxDOT's program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out."
 job: "Says what the AI is for."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: "Top third, the setting with real tone and light, and the type where the seat falls (the empty asphalt of the ramp beside the sweeper). Middle third, from high on the detector pole, over the shoulder of the camera housing, the same street sweeper passing below on the ramp with no lime ring round it. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
+  bands: "Top third, the setting with real tone and light, and the type where the seat falls (the empty paved apron inside the curve). Middle third, from high on the detector pole, over the shoulder of the camera housing, the same street sweeper passing below on the ramp with no lime ring round it. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
   focal: "from high on the detector pole, over the shoulder of the camera housing, the same street sweeper passing below on the ramp with no lime ring round it"
 art:
   technique: txthree
@@ -498,7 +498,7 @@ accent: none
 claims: [c10, c19, c25]
 type:
   hook: "No count since the AI went in"
-  dek: "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the test's 97 alerts. The other is empty."
+  dek: "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the old radar test's 97 detections. The AI's drawer is empty."
 job: "Says what isn't public, plainly, and leaves the reader wanting it."
 numerals:
 - value: "97"

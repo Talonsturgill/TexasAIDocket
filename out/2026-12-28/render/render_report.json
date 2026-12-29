@@ -77,7 +77,7 @@
           "anc": []
         },
         {
-          "text": "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.",
+          "text": "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was some other vehicle. The ramp is drawn to illustrate.",
           "x": 82,
           "y": 372,
           "w": 450,
@@ -110,13 +110,13 @@
             [
               82,
               469,
-              443,
+              409,
               33
             ],
             [
               82,
               501,
-              139,
+              214,
               33
             ]
           ],
@@ -207,9 +207,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 9682,
+      "render_ms": 13965,
       "ok": true,
-      "load_ms": 109,
+      "load_ms": 114,
       "canvases": [
         {
           "x": 0,
@@ -221,8 +221,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 126.3,
-          "variance": 3831.1
+          "mean": 125.7,
+          "variance": 3904.1
         }
       ],
       "breather": false,
@@ -432,9 +432,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 15625,
+      "render_ms": 15344,
       "ok": true,
-      "load_ms": 97,
+      "load_ms": 94,
       "canvases": [
         {
           "x": 0,
@@ -746,7 +746,7 @@
           "anc": []
         },
         {
-          "text": "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
+          "text": "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers. They included maintenance vehicles, mainly street sweepers.",
           "x": 524,
           "y": 168,
           "w": 476,
@@ -777,21 +777,21 @@
               42
             ],
             [
-              616,
+              641,
               296,
-              384,
+              359,
               42
             ],
             [
-              550,
+              535,
               339,
-              450,
+              465,
               42
             ],
             [
-              608,
+              648,
               382,
-              392,
+              352,
               42
             ]
           ],
@@ -871,9 +871,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16779,
+      "render_ms": 15874,
       "ok": true,
-      "load_ms": 96,
+      "load_ms": 100,
       "canvases": [
         {
           "x": 0,
@@ -966,7 +966,7 @@
           "anc": []
         },
         {
-          "text": "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
+          "text": "Those 97 radar detections came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
           "x": 86,
           "y": 358,
           "w": 900,
@@ -981,7 +981,7 @@
             [
               86,
               358,
-              813,
+              879,
               37
             ],
             [
@@ -1161,9 +1161,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21584,
+      "render_ms": 20705,
       "ok": true,
-      "load_ms": 100,
+      "load_ms": 90,
       "canvases": [
         {
           "x": 0,
@@ -1176,7 +1176,7 @@
           "backing_ratio": 2,
           "sample_ok": true,
           "mean": 125.1,
-          "variance": 2256.1
+          "variance": 1744.6
         }
       ],
       "breather": false,
@@ -1380,9 +1380,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 17495,
+      "render_ms": 16842,
       "ok": true,
-      "load_ms": 94,
+      "load_ms": 110,
       "canvases": [
         {
           "x": 0,
@@ -1449,7 +1449,7 @@
         {
           "text": "Now AI takes a second look",
           "x": 584,
-          "y": 150,
+          "y": 176,
           "w": 408,
           "h": 234,
           "font_px": 79.5,
@@ -1461,19 +1461,19 @@
           "lines": [
             [
               584,
-              139,
+              165,
               243,
               98
             ],
             [
               584,
-              217,
+              243,
               225,
               98
             ],
             [
               584,
-              295,
+              321,
               386,
               98
             ]
@@ -1481,9 +1481,9 @@
           "anc": []
         },
         {
-          "text": "Within the past two years the program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
+          "text": "Within the past two years TxDOT's program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
           "x": 586,
-          "y": 404,
+          "y": 430,
           "w": 404,
           "h": 224,
           "font_px": 27,
@@ -1495,38 +1495,38 @@
           "lines": [
             [
               586,
-              404,
-              376,
+              430,
+              326,
               37
             ],
             [
               586,
-              441,
-              331,
-              37
-            ],
-            [
-              586,
-              478,
-              393,
-              37
-            ],
-            [
-              586,
-              515,
+              467,
               379,
               37
             ],
             [
               586,
-              553,
-              350,
+              504,
+              393,
               37
             ],
             [
               586,
-              590,
-              187,
+              541,
+              358,
+              37
+            ],
+            [
+              586,
+              579,
+              394,
+              37
+            ],
+            [
+              586,
+              616,
+              224,
               37
             ]
           ],
@@ -1600,15 +1600,26 @@
         }
       ],
       "body_overflow": false,
-      "canvas_text": [],
+      "canvas_text": [
+        {
+          "text": "WRONG",
+          "fn": "fillText",
+          "font": "800 400px Manrope, sans-serif"
+        },
+        {
+          "text": "WAY",
+          "fn": "fillText",
+          "font": "800 400px Manrope, sans-serif"
+        }
+      ],
       "svg_plates": [],
       "rules": [],
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 17436,
+      "render_ms": 17518,
       "ok": true,
-      "load_ms": 95,
+      "load_ms": 88,
       "canvases": [
         {
           "x": 0,
@@ -1620,8 +1631,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 121.1,
-          "variance": 3137.4
+          "mean": 132.8,
+          "variance": 3601.7
         }
       ],
       "breather": false,
@@ -1832,9 +1843,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16205,
+      "render_ms": 16535,
       "ok": true,
-      "load_ms": 102,
+      "load_ms": 108,
       "canvases": [
         {
           "x": 0,
@@ -1846,8 +1857,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 128,
-          "variance": 2566.7
+          "mean": 127.2,
+          "variance": 2525.7
         }
       ],
       "breather": false,
@@ -1927,7 +1938,7 @@
           "anc": []
         },
         {
-          "text": "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the test's 97 alerts. The other is empty.",
+          "text": "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the old radar test's 97 detections. The AI's drawer is empty.",
           "x": 100,
           "y": 337,
           "w": 880,
@@ -1952,9 +1963,9 @@
               42
             ],
             [
-              255,
+              111,
               423,
-              569,
+              858,
               42
             ]
           ],
@@ -2034,9 +2045,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 10363,
+      "render_ms": 10265,
       "ok": true,
-      "load_ms": 111,
+      "load_ms": 103,
       "canvases": [
         {
           "x": 0,

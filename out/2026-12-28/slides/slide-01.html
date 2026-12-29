@@ -17,7 +17,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:122px; width:500px; text-align:left">The WRONG WAY sign lit up. For what?</h1>
-<p class="dek" id="dek" data-follow="22" style="left:82px; width:450px; font-size:24px; line-height:1.36">TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.</p>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:450px; font-size:24px; line-height:1.36">TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was some other vehicle. The ramp is drawn to illustrate.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -160,7 +160,7 @@ window.renderReady = (async () => {
     run([XR + 0.3, WZ - 0.3], [XR + 0.3, 10], 11);
     rail.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); TXT.add(R, rail); }
   /* the high ground behind the walls: mown turf */
-  const grassM = new THREE.MeshStandardMaterial({ name: 'grass-turf', color: 0xffffff, roughness: 0.95, map: tex(512, 512, grassPaint, [60, 60]) });
+  const grassM = new THREE.MeshStandardMaterial({ name: 'grass-turf', color: 0xe4e0b4, roughness: 0.95, map: tex(1024, 1024, (c, w, h) => { grassPaint(c, w, h); const r = CH.rng(77); for (let i = 0; i < 40; i++) { const x = r() * w, y = r() * h, rr = 60 + r() * 200, g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, r() < 0.5 ? 'rgba(214,190,96,.5)' : 'rgba(24,84,52,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); } }, [14, 14]) });
   { const g1 = new THREE.Mesh(new THREE.PlaneGeometry(500, 300), grassM); g1.rotation.x = -Math.PI / 2; g1.position.set(0, YTOP + 0.05, WZ - 0.6 - 150);
     const g2 = new THREE.Mesh(new THREE.PlaneGeometry(200, 120), grassM); g2.rotation.x = -Math.PI / 2; g2.position.set(XR + 0.6 + 100, YTOP + 0.05, WZ - 0.6 + 60);
     [g1, g2].forEach((m) => { m.receiveShadow = true; m.userData.txBevel = false; TXT.add(R, m); }); }
@@ -279,7 +279,7 @@ window.renderReady = (async () => {
   console.log('DBG01 ' + JSON.stringify({ cut: [rest.x.toFixed(2), rest.y.toFixed(2), rest.z.toFixed(2)], roll: roll.toFixed(3), rearPx: CH.project(THREE, R, [Pw.x, Pw.y, Pw.z]).map(Math.round), frontPx: CH.project(THREE, R, [xf, base(xf), WZ]).map(Math.round), wallTopPx: CH.project(THREE, R, [0, YTOP, WZ]).map(Math.round) }));
 
   /* THE SUN: low from behind the camera's left; the shadow camera holds the outline, the wall, the sign and the near rail */
-  TXT.deckRig(R, CH.rigSpec(W2, 30, 4096), Object.assign(CH.rigOpts([-2, 0, -8], { distance: 80, shadowFar: 200, normalBias: 0.01 }), { light: KEY }));
+  TXT.deckRig(R, CH.rigSpec(W2, 17, 8192), Object.assign(CH.rigOpts([-2, 0, -8], { distance: 80, shadowFar: 200, normalBias: 0.01 }), { light: KEY }));
   /* the shade side of everything is sky light alone: cut the sky's share so a shadow on pale concrete reads deep navy, not lavender */
   { let nk = 0; R.scene.traverse((l) => { if (!l.isLight || l === spill || l === beaconDummy) return; if (l.isDirectionalLight && l.castShadow) { nk++; return; } l.intensity *= SKY_SHARE; });
     if (nk !== 1) throw new Error('expected one shadow casting sun, found ' + nk); R.scene.environmentIntensity = (R.scene.environmentIntensity == null ? 1 : R.scene.environmentIntensity) * ENV_SHARE; }

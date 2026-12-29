@@ -1,0 +1,80 @@
+{
+  "lens": "craft",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.4,
+      "why": "Read on the BESPOKE and LOOK V2 bar. Nine different pictures, each made for its own sentence, so the deck does not hit the 'one picture nine times' cap. The strongest frames: 04, where the sweeper fills about two thirds of the frame on a wide low lens, with a double lime ring on the asphalt, bristle brooms, chrome lamps, a contact shadow and the ramp running back to a Tower of the Americas silhouette and the delineator posts. 08, with violet wall, a warm lamp pool on wood, the clock at 2:00 driven by FIG.closing_hour, and the lime ring on the print under the finger. 03, a brass balance with real chain links and 15 sign cutouts against one detector, with a cast shadow on the sweep. 09, where the full and empty drawers make the close's argument without the words. 02, two blank stacks on timber pallets with a lit sign and detector on top. What holds the score down: 05 reads as a bar chart with toys parked in front. The white height rules run the full width, the percent pills sit on the column tops and the brick texture is tiled and busy, so the 'lineup' never becomes a room (art_preflight's own critic says the same). 07's world is a flat green meadow with a two-lane country road and a sprite tree, not a San Antonio freeway ramp. Its headline sits on a dark navy smudge laid over the grass, which is a plate in all but name. 06's patrol car is boxy (slab roof, box tail lamp), cropped at the right edge, and the bottom 40 percent is flat dark asphalt with no detail, a dead zone. 01's sweeper shadow on the wall has stair-stepped shadow-map edges at full size, and the grass strip above the wall is one flat unshaded green band. 08's hand and forearm read as a kit mannequin. The type washes behind kicker and counter show as soft dark blobs on 03, 07 and 09 (top corners), which a designer reads as smudges. Strong overall, with more than one frame leaning on a default or a dead zone, so a little under the 7.5 to 8 band."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.8,
+      "why": "The spine holds on the contact sheet. Fraunces headline, Manrope dek and JetBrains Mono kicker, counter, cite and site line sit in the same places on all nine. One blue-led explainer palette with sign red and broom gold recurs. Lime #C8F22B means one thing only: the ring round a flagged thing on 04, 05 (sweeper, sedan, empty false-call spot, bicycle) and the printed alert on 08, and it is deliberately missing on 07. The story runs in order, and 08's violet and amber is the declared night office, not a broken palette. The device that slips is the MOTIF_EVOLUTION the storyboard names as 'the same white and blue sweeper on 1, 4, 5 and 7'. 04's sweeper is a cab-forward truck with a tall windshield and front gutter brooms. 05's and 07's is a different model, a small cab with a ribbed rear hopper and a blue water drum, and 01's shadow matches neither exactly. A reader swiping 04 to 05 sees a different vehicle. Clearly one deck, with one continuity device weakened."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.6,
+      "why": "Every slide numeral is in figures.json or a claim quote: 227/110/117 (c1, c2, c5), $3,000/$45,000/15 (c3, c6, computed ratio), 10 and 97 (c25), 50/39/8/3 (c26 to c29), 2:00 (c13), 2024 (c37 source title), 2011 and 911 (c12 quote), Interstate 35 (c21, c25). Slide 05's column heights measure about 655 px and 500 px above the floor for 50 and 39 (ratio 0.76 against 0.78), so the drawn scale holds for the two big columns. Slide 2's 'alert TxDOT and police' compresses c7, where the detectors alert TransGuide and TransGuide alerts TxDOT operators and SAPD. The copy's own concerns note flags it. Slides 4 and 5 say 'radar alerts' where c25 to c29 say detections. Traceable throughout, with phrasing a little looser than the source."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.4,
+      "why": "The body (TxDOT, the San Antonio program), the place (I-35 ramps, TransGuide), the history (Officer Stephanie Brown, March 2011), the test result and the missing post-AI count are all named. Slide 9 says plainly what isn't public. There is no deadline, and no concrete thing a Texan can do beyond the caption's closing question. The stake (a false alert sends police, or a real one gets filtered) is implied, never stated on a slide."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover's shadow sets up a real reveal on 04, and the lineup on 05 pays it off. The turn at 07 (AI) into 08 (a person must check) into 09 (no count) lands. Slide 06, the reason the program exists, sits between the lineup and the AI turn and breaks the mystery's run. It could move up to 02 without loss. Slide 03's price beat is also the most cuttable frame."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "On register and Texan without boosterism: 'The WRONG WAY sign lit up. For what?', 'Meet the ramp sensor's usual suspects', and a quiet, dignified 06. Some lines are machine-flat apparatus: 'The ramp is drawn to illustrate.' (01), 'Each blank here is one ramp.' (02) and 'One roadside post stands for each ramp.' (04) read as legend text, not as someone talking."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "art_preflight's distinct_from_recent names Dec 23 microscope, Dec 25 rural clinic, Dec 26 Gulf shore and Dec 27 pool and quilt. A freeway ramp, sign shop, balance and card drawers diverge from all four in subject and opening move. The blue-led V2 explainer palette and the full-bleed type-top-left cover are the familiar moves."
+    }
+  ],
+  "weighted_score": 7.568,
+  "weighted_score_calc": "0.22*7.4 + 0.12*7.8 + 0.20*7.6 + 0.16*7.4 + 0.10*7.5 + 0.10*7.5 + 0.10*8.0 = 1.628 + 0.936 + 1.52 + 1.184 + 0.75 + 0.75 + 0.80 = 7.568",
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild slide 05 as an actual lineup room rather than a bar chart. Drop the full-width white rules and stand the sweeper, sedan, empty spot and bicycle against a lineup wall whose painted height marks carry the four shares, lit by a hard top key with cast shadows on the wall. Use the same sweeper model as slide 04 so the motif reads as one vehicle across 01, 04, 05 and 07.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 5,
+      "problem": "Reads as an infographic bar chart with toy vehicles parked in front. Full-width white rules, pills on column tops and a tiled busy brick texture, so no lineup room is felt. The sweeper is a different model from 04's.",
+      "fix": "Remove the full-width white rules and replace them with short painted height ticks on the wall behind each suspect. Pull the camera in so the sweeper (swapped to 04's model) fills the left half at true scale against its column. Light it with one hard top key that throws each suspect's shadow up the wall."
+    },
+    {
+      "slide": 7,
+      "problem": "The world is a flat green meadow with a country two-lane road and a sprite tree, not a freeway ramp. The headline sits on a dark navy smudge over grass that works as a plate. The sweeper is again not 04's model.",
+      "fix": "Replace the meadow with the same concrete-walled exit ramp, curb and guardrail as 01 and 04, seen from the pole. Seat the headline in the open pale concrete of the ramp's far lane, with no wash. Use 04's sweeper model below the camera housing."
+    },
+    {
+      "slide": 6,
+      "problem": "The patrol car is a boxy primitive (slab roof, box tail lamp) cropped at the right edge, and the lower 40 percent of the frame is undetailed dark asphalt, a dead zone.",
+      "fix": "Lower the camera to about 1.0 m and pull the car fully into frame at left of centre so it owns half the height, with a rounded roof and lens-shaped tail lamps. Let the dawn rose rim catch the car's top edge, and fill the foreground with lane-marking texture and a contact shadow under the tyres."
+    },
+    {
+      "slide": 1,
+      "problem": "The sweeper shadow on the wall has stair-stepped shadow-map edges at full size. The grass band above the wall is one flat unshaded green.",
+      "fix": "Raise the key light's shadow map resolution and add PCF softening on the wall so the shadow edge is clean. Replace the flat green strip with shaded grass or a skyline so the band has tone."
+    },
+    {
+      "slide": 8,
+      "problem": "The operator's hand and forearm read as a smooth kit mannequin, so 'a person must check' lands on a doll's hand.",
+      "fix": "Model knuckle creases, fingernails and a shirt cuff with a fold line on the hand. Warm the lamp's key on its back so the skin carries subsurface tone and a cast shadow on the print."
+    }
+  ]
+}

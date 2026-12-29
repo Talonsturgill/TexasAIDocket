@@ -45,7 +45,7 @@
         {
           "text": "Now AI takes a second look",
           "x": 584,
-          "y": 150,
+          "y": 176,
           "w": 408,
           "h": 234,
           "font_px": 79.5,
@@ -57,19 +57,19 @@
           "lines": [
             [
               584,
-              139,
+              165,
               243,
               98
             ],
             [
               584,
-              217,
+              243,
               225,
               98
             ],
             [
               584,
-              295,
+              321,
               386,
               98
             ]
@@ -77,9 +77,9 @@
           "anc": []
         },
         {
-          "text": "Within the past two years the program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
+          "text": "Within the past two years TxDOT's program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
           "x": 586,
-          "y": 404,
+          "y": 430,
           "w": 404,
           "h": 224,
           "font_px": 27,
@@ -91,38 +91,38 @@
           "lines": [
             [
               586,
-              404,
-              376,
+              430,
+              326,
               37
             ],
             [
               586,
-              441,
-              331,
-              37
-            ],
-            [
-              586,
-              478,
-              393,
-              37
-            ],
-            [
-              586,
-              515,
+              467,
               379,
               37
             ],
             [
               586,
-              553,
-              350,
+              504,
+              393,
               37
             ],
             [
               586,
-              590,
-              187,
+              541,
+              358,
+              37
+            ],
+            [
+              586,
+              579,
+              394,
+              37
+            ],
+            [
+              586,
+              616,
+              224,
               37
             ]
           ],
@@ -196,15 +196,26 @@
         }
       ],
       "body_overflow": false,
-      "canvas_text": [],
+      "canvas_text": [
+        {
+          "text": "WRONG",
+          "fn": "fillText",
+          "font": "800 400px Manrope, sans-serif"
+        },
+        {
+          "text": "WAY",
+          "fn": "fillText",
+          "font": "800 400px Manrope, sans-serif"
+        }
+      ],
       "svg_plates": [],
       "rules": [],
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19632,
+      "render_ms": 21225,
       "ok": true,
-      "load_ms": 111,
+      "load_ms": 146,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +227,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 121.1,
-          "variance": 3137.4
+          "mean": 133.4,
+          "variance": 3543.6
         }
       ],
       "breather": false,

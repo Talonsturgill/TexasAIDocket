@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- BESPOKE, 2026-12-28, frame 5 of 9, BEFORE THE AI (c21 c25 c26 c27 c28 c29). LOOK V2 explainer. REPAIR ROUND.
-     THE LINEUP. A police lineup wall of painted blue block with white height rules every ten percent, shot straight on with a long
+     THE LINEUP. A police lineup wall of painted blue block with short painted height ticks beside each column, one every ten percent, shot straight on with a long
      lens and a level, lens shifted camera so every height on the wall plane is drawn at one scale (verticals parallel, no recession).
      Four painted cast pillars with plinths and bullnosed caps stand proud of the wall, each FIG share x K_M metres tall. In front of
      each its suspect: the street sweeper in side profile (other vehicles), a red crossover (real wrong-way drivers), an empty lime ring
@@ -14,7 +14,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:84px; top:168px; width:930px; text-align:left">Meet the ramp sensor's usual suspects</h1>
-<p class="dek" id="dek" data-follow="18" style="left:86px; width:900px; text-align:left; font-size:27px">Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.</p>
+<p class="dek" id="dek" data-follow="18" style="left:86px; width:900px; text-align:left; font-size:27px">Those 97 radar detections came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.</p>
 <div class="lab" id="lab0" style="transform:translate(-50%,-100%)">50%</div>
 <div class="lab" id="lab1" style="transform:translate(-50%,-100%)">39%</div>
 <div class="lab" id="lab2" style="transform:translate(-50%,-100%)">8%</div>
@@ -33,7 +33,7 @@ import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
-/* THE SCALE, stated: every pillar's cap stands K_M metres above the floor per percentage point of its share, and the white rules on
+/* THE SCALE, stated: every pillar's cap stands K_M metres above the floor per percentage point of its share, and the white ticks on
  * the wall sit every RULE_STEP points (RULE_STEP * K_M metres), so the wall is the scale. The camera looks level along -z and is
  * lens shifted down, so the wall plane (z 0) is drawn at one scale from floor to ceiling: the heights compare honestly. */
 const K_M = 0.115, RULE_STEP = 10;
@@ -108,7 +108,7 @@ window.renderReady = (async () => {
   /* THE WALL: the kit's painted block (its own rules off), wider and taller than the frame, its joints softened to read as mortar */
   const wall = K.make('lineup_wall', { w: 30, h: 16, pitch: RULE_STEP * K_M, steps: 0, color: 0x2c64d4 });
   wall.position.set(XC, 0, 0); wall.name = 'lineup-wall'; TXT.add(R, wall);
-  wall.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'rw-joint') { m.material = m.material.clone(); m.material.color.setHex(0x2c64d4).multiplyScalar(0.8); } });
+  wall.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'rw-joint') { m.material = m.material.clone(); m.material.color.setHex(0x2c64d4).multiplyScalar(0.9); } });
   /* the wall's life: sun faded patches, touch up paint, scuffs at bumper height, rub marks and drips under the rules */
   { const WW = 30, WH = 16;
     const tex = CH.canvasTex(THREE, 3072, 1640, (g, w, h) => {
@@ -118,7 +118,6 @@ window.renderReady = (async () => {
       for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(60,110,230,' + (0.18 + 0.12 * r()) + ')'; const x = r() * w, y = Y(1 + r() * 9); g.fillRect(x, y, 40 + r() * 120, 22 + r() * 60); }
       g.lineCap = 'round';
       SX.forEach((sx) => { for (let k = 0; k < 26; k++) { g.strokeStyle = 'rgba(20,20,60,' + (0.06 + 0.12 * r()) + ')'; g.lineWidth = 1.5 + r() * 4; const x = X(sx - 2.2 + r() * 4.4), y = Y(0.25 + r() * 0.8); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20 + r() * 90, y + (r() - 0.5) * 6); g.stroke(); } });
-      for (let s = 1; s <= 5; s++) { const y = Y(s * RULE_STEP * K_M); for (let k = 0; k < 40; k++) { const x = r() * w, L = 6 + r() * 40; g.strokeStyle = 'rgba(245,245,240,' + (0.08 + 0.14 * r()) + ')'; g.lineWidth = 1 + r() * 1.6; g.beginPath(); g.moveTo(x, y + 3); g.lineTo(x + (r() - 0.5) * 2, y + 3 + L); g.stroke(); } }
       g.fillStyle = 'rgba(15,20,60,0.22)'; g.fillRect(0, Y(0.28), w, Y(0) - Y(0.28));
     });
     const gm = new THREE.MeshStandardMaterial({ name: 'paint-wear-film', map: tex, transparent: true, depthWrite: false, roughness: 0.8 });
@@ -133,12 +132,12 @@ window.renderReady = (async () => {
   /* a coved concrete base course where the wall meets the floor */
   { const base = TXT.roundedBox(30, 0.16, 0.2, 0.03, new THREE.MeshStandardMaterial({ name: 'conc-base', color: 0xd9a888, roughness: 0.85 })); base.position.set(XC, 0.08, 0.06); base.castShadow = base.receiveShadow = true; TXT.add(R, base); }
 
-  /* THE HEIGHT RULES: one raised white line every ten points across the whole wall, each casting a hairline shadow */
+  /* THE HEIGHT MARKS */
   const ruleMat = new THREE.MeshStandardMaterial({ name: 'white-line-paint', color: 0xf6f4ec, roughness: 0.45 });
-  for (let s = 1; s <= 5; s++) {   /* the rules stop at fifty, the top of the chart, and stay clear of the kicker */ const y = s * RULE_STEP * K_M;
-    const l = TXT.roundedBox(30, 0.045, 0.022, 0.007, ruleMat); l.position.set(XC, y, 0.014); l.castShadow = true; l.name = 'rule-' + s; R.scene.add(l);
-    /* a short tick at each half step, as a lineup wall carries */
-    const t = TXT.roundedBox(30, 0.02, 0.016, 0.005, ruleMat); t.position.set(XC, y - RULE_STEP * K_M / 2, 0.012); t.name = 'half-' + s; R.scene.add(t); }
+  /* the ticks: short painted marks on the wall beside each column, one every ten points up to its cap and a shorter one at each half
+   * step, as a lineup wall carries. Nothing crosses the wall, so the room reads as a room */
+  SX.forEach((sx, i) => { const top = SH[i]; for (let v = RULE_STEP / 2; v <= Math.max(top, RULE_STEP / 2) + 0.01; v += RULE_STEP / 2) { if (v > top) break; const long = v % RULE_STEP === 0, w = long ? 0.5 : 0.26, y = v * K_M;
+    const t = new THREE.Mesh(new THREE.PlaneGeometry(w, long ? 0.075 : 0.045), ruleMat); t.position.set(sx + PW / 2 + 0.16 + w / 2, y, 0.008); t.receiveShadow = true; t.userData.txBevel = false; t.name = 'tick-' + i + '-' + v; R.scene.add(t); } });
 
   /* THE PILLARS: painted cast pillars standing proud of the wall, scuffed concrete plinth, gloss enamel shaft, bullnosed cap.
    * The cap's top is exactly HT[i] above the floor. */
@@ -266,7 +265,7 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.58, fade: 90 }); });
-    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 190, a: 0.82 });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 190, a: 0.5 });
     ['.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
     CH.seat(cx, { sel: '.hook, .dek', a: 0.62, fade: 130 });
   }

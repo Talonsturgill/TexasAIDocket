@@ -71,7 +71,7 @@
           "anc": []
         },
         {
-          "text": "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
+          "text": "Those 97 radar detections came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
           "x": 86,
           "y": 358,
           "w": 900,
@@ -86,7 +86,7 @@
             [
               86,
               358,
-              813,
+              879,
               37
             ],
             [
@@ -266,9 +266,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 25499,
+      "render_ms": 24162,
       "ok": true,
-      "load_ms": 200,
+      "load_ms": 157,
       "canvases": [
         {
           "x": 0,
@@ -280,8 +280,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 125.3,
-          "variance": 2289.3
+          "mean": 125.1,
+          "variance": 1744.6
         }
       ],
       "breather": false,
