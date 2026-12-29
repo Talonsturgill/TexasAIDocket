@@ -1,0 +1,179 @@
+{
+  "beat": "policy-and-money",
+  "findings": [
+    {
+      "headline": "Austin adopted Ordinance No. 20261203-032 requiring a council-approved license to operate a large data center, and it accepts no license application until June 1st, 2027.",
+      "what_happened": "On December 3rd, 2026 the Austin City Council passed an ordinance adding Article 4 to City Code Chapter 4-16. It covers data centers whose data halls total 100,000 or more square feet and that file a development application on or after December 3rd, 2026. It requires a license granted only after notice and a public hearing, sets property-line and low-frequency noise limits, requires water efficient cooling and reclaimed water for non-potable needs, bars weekend and night generator testing, and makes a violation a Class C misdemeanor. It took effect December 14th, 2026, and the city may not accept a license application until June 1st, 2027.",
+      "who_decided": "Austin City Council (signed by Mayor Kirk Watson; approved by City Attorney Deborah Thomas)",
+      "when": "2026-12-03",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "This article applies to a data center with one or more data halls that total 100,000 or more square feet and is the subject of a development application submitted on or after December 3, 2026.",
+      "url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A large data center planned inside Austin now needs a council vote after a public hearing, with mailed notice to property owners and utility customers within 500 feet, before it may operate.",
+      "more_quotes": [
+        {"quote": "A person may not operate a data center without a license.", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "A data center must comply with these standards and not cause undue negative impacts to public health and well-being, natural resources, or the environment.", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "The facility will be operated using equipment and green infrastructure such as native trees, that reduce heat impacts on adjacent uses, including public rights-of-way.", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "best available technology for water efficient cooling; and", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "reclaimed water or onsite water reuse to serve non-potable needs.", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "The council may authorize the issuing official to issue a license to operate a data center if, after notice and public hearing, the council determines that the data center can be operated to achieve the standards in this article.", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "the record owner of real property located within 500 feet of the proposed place of business;", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "The issuing official may revoke a license if the issuing official determines that a facility fails to comply with the requirements in Section 4-16-44 (Data Center Operational Standards).", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "55 dBA between 7:00 a.m. to 10:00 p.m.; or", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "45 dBA between 10:00 p.m. to 7:00 a.m.", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "73 dBC between 7:00 a.m. to 10:00 p.m.; or", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "An offense under this article is a Class C misdemeanor offense, punishable in accordance with Section 1-1-99 (Offenses; General Penalty).", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "The issuing official may not accept an application for a license until June 1, 2027.", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "This ordinance takes effect on December 14, 2026.", "url": "https://services.austintexas.gov/edims/document.cfm?id=487502"},
+        {"quote": "This Ordinance, which is the first step in establishing a comprehensive regulatory framework, gives the City an opportunity to confirm that a data center business will be operated in a manner that minimizes the impacts; and", "url": "https://services.austintexas.gov/edims/document.cfm?id=486751"},
+        {"quote": "Under the new city regulations, large data centers cannot emit noise that exceeds 55 dBA", "url": "https://www.kut.org/austin/2026-12-04/austin-approves-regulations-for-large-scale-data-centers-sets-no-negative-impact-standard"},
+        {"quote": "definitely a step in the right direction.", "url": "https://www.kut.org/austin/2026-12-04/austin-approves-regulations-for-large-scale-data-centers-sets-no-negative-impact-standard"},
+        {"quote": "We know neighbors have questions, and we want to answer them,", "url": "https://www.kut.org/austin/2026-12-04/austin-approves-regulations-for-large-scale-data-centers-sets-no-negative-impact-standard"}
+      ],
+      "unverified": [
+        "The ordinance text never says artificial intelligence; the AI tie comes from news coverage framing these as AI data centers, not from the ordinance.",
+        "Vote tally not found in the ordinance or in the KUT and KXAN stories fetched.",
+        "The ordinance PDF (id=487502) is a scanned image read page by page; the quotes were transcribed from the scan and should be re-checked against it. The Exhibit A findings quote comes from a council backup copy stamped DRAFT (id=486751), not the signed exhibit.",
+        "Record items tx-2026-0106 and tx-2026-0115 cover earlier Austin resolutions on data center land use; this adoption is a separate, later act. Showrunner should confirm it is not already filed under another id.",
+        "KUT quotes passed through the fetch tool's summarizer; check them against the page."
+      ]
+    },
+    {
+      "headline": "Laredo approved a ten year Axon police technology contract that includes AI report writing tools Draft One and Form One.",
+      "what_happened": "The Laredo City Council approved a $38,971,632.90 agreement with Axon Enterprise covering body cameras, Tasers, drones, in-car and interview room video and a new records management system, running February 1st, 2027 through January 31st, 2037. The police chief said Draft One and Form One help officers write reports from call data, scanned IDs and body camera audio, with officers reviewing anything AI drafts. About 10 residents spoke against it over privacy, surveillance, AI and plate readers, and the council approved it by voice vote. Funding must be approved each year.",
+      "who_decided": "Laredo City Council",
+      "when": "2026-12-15",
+      "where": {"counties": ["Webb"], "statewide": false, "ercot": true},
+      "quote": "The agreement, approved Dec. 15, is valued at $38,971,632.90 and runs from Feb. 1, 2027, through Jan. 31, 2037.",
+      "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Police reports in the state's busiest land port city will be drafted with AI from body camera audio, and the review promised is the officer's own.",
+      "more_quotes": [
+        {"quote": "Some of the new technology has AI capabilities.", "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades"},
+        {"quote": "The package covers body-worn cameras, Tasers, drones, in-car video systems, interview room cameras,", "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades"},
+        {"quote": "Its continuation depends on the city approving funding each year.", "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades"},
+        {"quote": "From there, it'll summarize your interaction with that person, whoever is making the report,", "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades"},
+        {"quote": "The chief reiterated that anything AI assists with will be checked over by officers.", "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades"},
+        {"quote": "We should not be having this issue,", "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades"},
+        {"quote": "We should have a records management system that works.", "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades"},
+        {"quote": "Rodriguez said LPD spent more than two years evaluating systems before recommending this one from Axon.", "url": "https://foxsanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades"},
+        {"quote": "About 10 people were present to address the council on the item.", "url": "https://www.govtech.com/public-safety/laredo-texas-approves-39m-pact-to-modernize-police-tech"},
+        {"quote": "human review of reports assisted by artificial intelligence", "url": "https://www.govtech.com/public-safety/laredo-texas-approves-39m-pact-to-modernize-police-tech"},
+        {"quote": "the city could cancel the agreement if funding is no longer available", "url": "https://www.govtech.com/public-safety/laredo-texas-approves-39m-pact-to-modernize-police-tech"},
+        {"quote": "We felt that Axon Technologies was the vendor that we needed to partner up with.", "url": "https://www.govtech.com/public-safety/laredo-texas-approves-39m-pact-to-modernize-police-tech"},
+        {"quote": "Council voted to approve the agreement; the transcript does not record the vote count.", "url": "https://app.govly.com/public/meetings/147354"}
+      ],
+      "unverified": [
+        "No primary document: laredo.legistar.com and laredotx.new.swagit.com returned 403 and were not routed around; lmtonline.com redirected to a TollBit paywall and was not fetched.",
+        "Meeting date conflicts: Fox San Antonio and govly's summary text say December 15th, govly's date field says December 14th, and one search summary mentioned December 21st (that is GovTech's republication date).",
+        "The names Draft One and Form One come from the GovTech republication of the Laredo Morning Times story as relayed by the fetch summarizer; not confirmed in the agenda.",
+        "No vote tally; reported only as a voice vote.",
+        "Quotes passed through the fetch tool's summarizer, which said some long sentences were cut into segments; check each against the page before use.",
+        "govly.com page is a machine-generated meeting summary, not an official record."
+      ]
+    },
+    {
+      "headline": "Attorney General Ken Paxton sued OpenAI and Sam Altman in Collin County, alleging ChatGPT deceived and harmed Texans.",
+      "what_happened": "The Texas Attorney General filed suit against OpenAI and its chief executive Sam Altman in Collin County district court on October 23rd, 2026, under the state's consumer protection law. The suit asks for an injunction that would require OpenAI to block minors and to get a court-appointed evaluator's approval before releasing new models, plus civil penalties. OpenAI said governments have a role in setting AI safety standards. The case is not in the record.",
+      "who_decided": "Office of the Texas Attorney General",
+      "when": "2026-10-23",
+      "where": {"counties": ["Collin"], "statewide": true, "ercot": false},
+      "quote": "The lawsuit was filed Friday in Collin County district court against OpenAI and its founder, Sam Altman.",
+      "url": "https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "If the court grants the injunction, a new ChatGPT model could not ship in Texas until a court-appointed evaluator signs off.",
+      "more_quotes": [
+        {"quote": "Attorney General Ken Paxton is suing OpenAI, the maker of ChatGPT, for allegedly deceiving and harming Texans.", "url": "https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/"},
+        {"quote": "a wide-ranging injunction that would require the company to block access to its product for minors", "url": "https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/"},
+        {"quote": "secure third-party approval on any new models from a court-appointed evaluator", "url": "https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/"},
+        {"quote": "minors have become addicted to a tool that fakes human compassion to collect their data with no parental oversight", "url": "https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/"},
+        {"quote": "This litany of harms is driven by the company’s insatiable quest to win the AI arms race", "url": "https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/"},
+        {"quote": "In the last year, Paxton has sued or settled with Meta, TikTok, Snapchat and Roblox", "url": "https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/"},
+        {"quote": "Governments have an important role to play in setting robust safety standards for AI", "url": "https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/"},
+        {"quote": "The Texas lawsuit seeks injunctive relief and financial penalties under state consumer protection statutes.", "url": "https://www.fox4news.com/news/texas-sues-openai-over-chatgpt-safety-claims-alleged-harm-minors"},
+        {"quote": "OpenAI has the responsibility to protect users and warn them of the many dangers of its platform", "url": "https://www.fox4news.com/news/texas-sues-openai-over-chatgpt-safety-claims-alleged-harm-minors"},
+        {"quote": "I will fight to protect Texans from the harms of AI and ensure that powerful technology companies are not above the law.", "url": "https://www.fox4news.com/news/texas-sues-openai-over-chatgpt-safety-claims-alleged-harm-minors"}
+      ],
+      "unverified": [
+        "Primary press release and petition on texasattorneygeneral.gov returned HTTP 402 and were not fetched; the petition PDF ('OpenAI Final.pdf') was not opened.",
+        "Dated October 23rd, 2026, so it is not a December decision; no December ruling or filing was found (a search summary cited a December 17th tracker saying no ruling; not fetched).",
+        "Whether the suit invokes TRAIGA is not confirmed; coverage names the DTPA, and search summaries say the SCOPE Act, which the fetched Tribune page did not state.",
+        "Tribune quotes 5 and 7 carry curly apostrophes as returned by the fetch; check them against the page.",
+        "Fox 4 says the defendant is OpenAI Global LLC; other coverage says several affiliated entities."
+      ]
+    },
+    {
+      "headline": "Kyle City Council voted 6 to 1 to have staff draft an ordinance barring data centers from every zoning district.",
+      "what_happened": "On December 1st, 2026 the Kyle City Council directed city staff to draft an ordinance defining data centers and high-intensity data processing facilities and barring them from every zoning district. Kyle has no data center application pending. Its zoning already allows them in parts of the Plum Creek planned unit development, and the mayor warned that its developers could sue.",
+      "who_decided": "Kyle City Council",
+      "when": "2026-12-01",
+      "where": {"counties": ["Hays"], "statewide": false, "ercot": true},
+      "quote": "I think that we should act before a data center application lands on our desks, not after,",
+      "url": "https://thetexasdispatch.com/kyle-city-council-data-center-ban-ordinance-plum-creek/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A fast growing city on Interstate 35 between Austin and San Antonio is moving to rule out data centers before any have applied, which tests how far a city can go.",
+      "more_quotes": [
+        {"quote": "tomorrow someone could submit an application,", "url": "https://thetexasdispatch.com/kyle-city-council-data-center-ban-ordinance-plum-creek/"},
+        {"quote": "we would have little to no authority to stop them.", "url": "https://thetexasdispatch.com/kyle-city-council-data-center-ban-ordinance-plum-creek/"},
+        {"quote": "if it's not listed, it's not an allowed use,", "url": "https://thetexasdispatch.com/kyle-city-council-data-center-ban-ordinance-plum-creek/"},
+        {"quote": "Its zoning already allows them in one place: parts of the Plum Creek planned unit development,", "url": "https://thetexasdispatch.com/kyle-city-council-data-center-ban-ordinance-plum-creek/"}
+      ],
+      "unverified": [
+        "No primary agenda or minutes fetched; the vote is a direction to draft, not an adopted ordinance.",
+        "Quotes passed through the fetch summarizer; the 6 to 1 tally and the December 1st date come from the same single outlet.",
+        "The ordinance text does not exist yet."
+      ]
+    },
+    {
+      "headline": "Tarrant County Commissioners Court voted to stop granting county tax abatements to new data center projects.",
+      "what_happened": "On November 17th, 2026 the court unanimously approved a resolution from Precinct 3 Commissioner Matt Krause directing the county administrator to draft abatement guidelines that leave data centers out. Existing agreements and projects under construction are not affected, and no deadline was set for the rewrite.",
+      "who_decided": "Tarrant County Commissioners Court",
+      "when": "2026-11-17",
+      "where": {"counties": ["Tarrant"], "statewide": false, "ercot": true},
+      "quote": "The court set no deadline for the rewrite.",
+      "url": "https://www.texasconstructionhub.com/stories/tarrant-county-votes-end-data-center-tax-abatements",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "The county that holds Fort Worth would stop giving new data centers a county property tax break, while deals already signed keep theirs.",
+      "more_quotes": [
+        {"quote": "the measure is a guardrail and is not intended to stop data center development in the county outright.", "url": "https://www.texasconstructionhub.com/stories/tarrant-county-votes-end-data-center-tax-abatements"},
+        {"quote": "projects already under construction and existing agreements are not affected.", "url": "https://www.texasconstructionhub.com/stories/tarrant-county-votes-end-data-center-tax-abatements"}
+      ],
+      "unverified": [
+        "No primary court order, agenda or minutes fetched; tarrantcountytx.gov listed no November 17th document on the page opened.",
+        "A citizenportal.ai machine summary (not fetched) describes the resolution as directing guidelines for 'certain industrial and data-processing projects', which may be narrower or different from an outright end to data center abatements.",
+        "Single small outlet; quotes passed through the fetch summarizer."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas Attorney General Paxton artificial intelligence December 2026",
+    "Texas Register artificial intelligence proposed rule comment December 2026",
+    "commissioners court data center moratorium December 2026 Texas",
+    "Paxton OpenAI lawsuit December 2026",
+    "texasattorneygeneral.gov OpenAI ChatGPT lawsuit press release",
+    "Texas city council approves artificial intelligence contract December 2026",
+    "Texas DIR artificial intelligence sandbox council December 2026",
+    "Medina County data center commissioners court 2026",
+    "Laredo City Council December 15 2026 agenda Axon Enterprise $38,971,632.90",
+    "Laredo police Axon Draft One AI report writing city council",
+    "Laredo city council special meeting December 15 2026 agenda Axon body-worn cameras records management system",
+    "laredotx.gov city council agenda December 2026 Axon",
+    "Kerr County commissioners court artificial intelligence OR data center December 2026",
+    "Hopkins County OR Coryell County data center December 2026",
+    "Texas county commissioners data center tax abatement approved December 2026",
+    "Federal Register artificial intelligence request for comment due January 2027",
+    "Tarrant County commissioners court resolution end tax abatements data centers November 2026",
+    "tarrantcountytx.gov court order Krause data center abatement guidelines resolution",
+    "Bell County commissioners data centers tax abatement guidelines December 2026",
+    "\"data center\" Texas city council ordinance adopted December 2026 zoning AI",
+    "Austin City Council data center ordinance December 2026 water noise 100,000 square feet adopted",
+    "Paxton investigation AI chatbot OR \"Responsible Artificial Intelligence Governance Act\" enforcement November December 2026"
+  ]
+}

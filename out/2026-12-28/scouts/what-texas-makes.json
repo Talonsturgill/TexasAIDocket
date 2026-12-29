@@ -1,0 +1,124 @@
+{
+  "beat": "what-texas-makes",
+  "findings": [
+    {
+      "headline": "Texas gives Tesla a $40 million chip fund grant for a research fab at Giga Texas in Austin.",
+      "what_happened": "On December 18th the Governor's office announced a $40 million Texas Semiconductor Innovation Fund grant to Tesla for a semiconductor research and fabrication learning facility at Gigafactory Texas. The release says the 2 million square foot expansion will do chip design, prototyping, process development, testing and validation, with 500 new jobs and $8 billion in capital investment. A state lawmaker called the fund corporate welfare and Tesla did not say whether it would have built without the grant.",
+      "who_decided": "Office of the Governor (Texas CHIPS Office, Texas Semiconductor Innovation Fund)",
+      "when": "2026-12-18",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "Governor Greg Abbott today announced that a Texas Semiconductor Innovation Fund (TSIF) grant of $40 million has been extended",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Tesla, already building cars and robots in eastern Travis County, now has state money to design and prototype its own chips there, and the state's grant is paid against promised jobs and investment.",
+      "unverified": [
+        "The release does not say which chips the fab will make or whether they are AI chips; reports linking it to Tesla AI chips were not confirmed from a primary source.",
+        "No construction start or operating date is given in the release or in Community Impact.",
+        "The fetch tool returned quotes in fragments of at most 125 characters; each fragment below is verbatim but some sentences are split across fragments.",
+        "The Center Square article was read on justthenews.com as a reprint.",
+        "The state's TSIF public listing fetched is dated August 25th, 2026 and predates this award, so its disbursement for Tesla is not shown."
+      ],
+      "more_quotes": [
+        {"quote": "to Tesla, Inc. for a semiconductor research and fabrication learning facility at Gigafactory Texas in Austin.", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"},
+        {"quote": "The expansion is expected to create 500 new jobs and represents $8 billion in capital investment.", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"},
+        {"quote": "The project includes a 2 million-square-foot expansion at Tesla's Gigafactory Texas campus and home to its global headquarters", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"},
+        {"quote": "to house a semiconductor research and fabrication learning facility.", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"},
+        {"quote": "Texas is where innovation flourishes and jobs grow,", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"},
+        {"quote": "Tesla is grateful to the Texas Semiconductor Innovation Fund for supporting our new research fab at Giga Texas,", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"},
+        {"quote": "Building advanced chip development and fabrication capability here in Texas strengthens American innovation", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"},
+        {"quote": "activities related to chip design, prototyping, process-development, testing and validation.", "url": "https://communityimpact.com/east-austin/business/tesla-wins-40m-state-grant-for-8b-giga-texas-expansion-in-east-austin/"},
+        {"quote": "About $640 million in state awards have now been announced through the TSIF program.", "url": "https://communityimpact.com/east-austin/business/tesla-wins-40m-state-grant-for-8b-giga-texas-expansion-in-east-austin/"},
+        {"quote": "fell short of some reporting requirements under a county tax incentive deal", "url": "https://communityimpact.com/east-austin/business/tesla-wins-40m-state-grant-for-8b-giga-texas-expansion-in-east-austin/"},
+        {"quote": "When asked if Tesla would have built its Gigafactory extension regardless of whether it received the $40 million", "url": "https://justthenews.com/nation/states/center-square/40m-taxpayer-funded-grant-awarded-tesla-gig-factory"},
+        {"quote": "corporate welfare, a waste of taxpayer money and an abuse of public trust.", "url": "https://justthenews.com/nation/states/center-square/40m-taxpayer-funded-grant-awarded-tesla-gig-factory"}
+      ]
+    },
+    {
+      "headline": "The state chip fund had paid out a small share of what it had announced, by its own August listing.",
+      "what_happened": "The Governor's office public listing of Texas Semiconductor Innovation Fund projects, as of August 25th, 2026, totals $574,687,427.00 in awards contracted and announced against $35,348,805.50 in total funds disbursed. The $250,000,000.00 Samsung Taylor award shows no amount disbursed and 0 direct jobs. This is the honest counter-image to every new grant headline, since the money moves only as companies report.",
+      "who_decided": "Office of the Governor (Texas CHIPS Office)",
+      "when": "2026-08-25",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "Texas Semiconductor Innovation Fund (TSIF) as of: August 25, 2026",
+      "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A grant announcement is a promise, and the state's own sheet shows how little of the promised money had reached companies as of late August.",
+      "unverified": [
+        "The listing is dated August 25th, 2026 and does not include the December awards to Neuralink, Tesla, Samsung Austin or TSMC; a newer listing was not found.",
+        "The PDF was read from the WebFetch download through the Read tool rather than scripts/shared/fetch_doc.py; figures should be re-read with fetch_doc.py before they ship.",
+        "The PDF's own spelling of grantees (for example 'Tokyo Elecron (TEL)' and 'Transcievers') is as printed.",
+        "Community Impact's 'About $640 million' figure uses a different date and basis than this listing; the two are not reconciled here."
+      ],
+      "more_quotes": [
+        {"quote": "TOTAL TSIF PROJECTS CONTRACTED AND ANNOUNCED TO DATE >>", "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf"},
+        {"quote": "3339 $ 10,415,947,748.00 $ 574,687,427.00", "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf"},
+        {"quote": "Total Funds Disbursed", "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf"},
+        {"quote": "$ 35,348,805.50", "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf"},
+        {"quote": "Samsung Taylor Semiconductor Fabrication 0 $ 4,730,000,000.00 $ 250,000,000.00 $ - $ - $ - 9/17/2025", "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf"},
+        {"quote": "Texas Instruments Richardson Semiconductor Wafer Manufacturing 0 $ 700,000,000.00 $ 33,600,000.00", "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf"},
+        {"quote": "Formfactor Farmers Branch Semiconductor Probe Card Manufacturing 650 $ 341,000,000.00 $ 24,200,000.00", "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf"},
+        {"quote": "MGC Pure Killeen Semiconductor Materials & Chemicals 13 $ 150,000,000.00 $ 5,300,000.00 $ 5,300,000.00 7/2026", "url": "https://gov.texas.gov/uploads/files/business/Announced_TSIF_Public_Listing.pdf"}
+      ]
+    },
+    {
+      "headline": "Texas gives Neuralink a $5,842,037 chip fund grant for a manufacturing and research site in Del Valle.",
+      "what_happened": "On December 10th the Governor's office announced a Texas Semiconductor Innovation Fund grant of $5,842,037 to Neuralink for a new advanced manufacturing and semiconductor research and development facility in Del Valle. The release says the site will expand the company's semiconductor research and manufacturing for its implantable brain-computer interface devices, with 50 new jobs and more than $100 million in capital investment.",
+      "who_decided": "Office of the Governor (Texas CHIPS Office, Texas Semiconductor Innovation Fund)",
+      "when": "2026-12-10",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "The facility is expected to create 50 new jobs and represents more than $100 million in capital investment.",
+      "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The chips inside a brain implant would be made in Del Valle, southeast of Austin, so a medical device that is still in trials gets a Texas factory line.",
+      "unverified": [
+        "Del Valle is unincorporated; Travis County is inferred from the place name, not stated in the release.",
+        "No timeline for the facility, and no count of patients or regulatory status for the device, were in the release.",
+        "Quotes are verbatim fragments of at most 125 characters returned by the fetch tool."
+      ],
+      "more_quotes": [
+        {"quote": "a Texas Semiconductor Innovation Fund (TSIF) grant of $5,842,037 has been extended to Neuralink Corp.", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink"},
+        {"quote": "a new advanced manufacturing and semiconductor research and development facility in Del Valle.", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink"},
+        {"quote": "by harnessing new technologies to restore patients’ speech, vision, and movement.", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink"},
+        {"quote": "Brain-computer interfaces can give people with unmet medical needs their independence back,", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink"},
+        {"quote": "expanding our manufacturing and engineering teams where biology and semiconductors meet.", "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-neuralink"}
+      ]
+    },
+    {
+      "headline": "Samsung gets a $3.3 million state chip grant to expand production at its Austin fab.",
+      "what_happened": "Fox 7 Austin reported on December 23rd that Samsung Austin Semiconductor received a $3.3 million Texas Semiconductor Innovation Fund grant tied to a pledge of more than $330 million in new capital at its Austin fab. The station says the expansion will ramp up chip production and that the company has about 5,000 employees at its Austin and Taylor sites. No job count for the expansion was given.",
+      "who_decided": "Office of the Governor (Texas Semiconductor Innovation Fund); Samsung Austin Semiconductor",
+      "when": "2026-12-22",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "The expansion planned for Samsung's Austin fab will ramp up production of computer chips.",
+      "url": "https://www.fox7austin.com/news/samsung-austin-fab-ramp-up-production-computer-chips-new-3-3m-grant",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The older of Samsung's two Central Texas fabs is getting more equipment money while the Taylor award still shows nothing paid on the state's August sheet.",
+      "unverified": [
+        "The Governor's December release on this grant was not fetched; the gov.texas.gov URL tried returned the September 17th, 2025 Taylor release instead.",
+        "Fox 7 gives both 'more than $300 million' and 'more than $330 million' for the investment.",
+        "The December 22nd announcement date comes from search results, not a fetched page; Fox 7 published December 23rd.",
+        "What chips the Austin fab makes is not stated in the article."
+      ],
+      "more_quotes": [
+        {"quote": "A $3.3 million grant from the Texas Semiconductor Innovation Fund, according to a news release", "url": "https://www.fox7austin.com/news/samsung-austin-fab-ramp-up-production-computer-chips-new-3-3m-grant"},
+        {"quote": "pledge to invest more than $330 million in new capital", "url": "https://www.fox7austin.com/news/samsung-austin-fab-ramp-up-production-computer-chips-new-3-3m-grant"},
+        {"quote": "The company reportedly has about 5,000 employees at its Austin and Taylor sites.", "url": "https://www.fox7austin.com/news/samsung-austin-fab-ramp-up-production-computer-chips-new-3-3m-grant"}
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas Semiconductor Innovation Fund award December 2026",
+    "Texas factory AI servers transformer manufacturing plant announced December 2026",
+    "gov.texas.gov Governor Abbott announces Texas Semiconductor Innovation Fund grant Tesla Gigafactory Texas",
+    "Governor Abbott Texas Semiconductor Innovation Fund grant TSMC $230 million Brazos County",
+    "Samsung Austin Semiconductor $3.33 million Texas Semiconductor Innovation Fund grant December 2026 Austin fab",
+    "Texas plant AI robots manufacturing December 2026 Apptronik OR \"Texas Instruments\" Sherman OR refinery",
+    "Texas Instruments humanoid robots semiconductor fab production line",
+    "NOTE: TSMC's December 15th $230 million TSIF grant for Brazos County was seen in search only and left out, since TSMC Brazos was a deck on 2026-12-02 (tx-2026-0261). Texas Instruments and UBTECH humanoid report (Dallas Innovates, January 27th, 2026) left out as old, unconfirmed by TI and naming no Texas plant. SEG Solar Tomball is already tx-2026-0438."
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "beat": "research-and-machines",
+  "findings": [
+    {
+      "headline": "ERCOT and MIT's Laboratory for Information and Decision Systems signed a research agreement to test whether machine learning can speed up grid studies.",
+      "what_happened": "ERCOT announced on November 30th that it will work with MIT LIDS to build and test machine learning models at the scale of the ERCOT system, starting with AC optimal power flow, the optimization engineers use to find efficient ways to run the grid. In the first phase, through August 2027, the models are compared with established optimization methods on solution quality, speed, scalability and whether their answers satisfy grid constraints. ERCOT says the work is meant to complement engineers and validated tools, not replace them.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT), with the MIT Laboratory for Information & Decision Systems",
+      "when": "2026-11-30",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "ERCOT and MIT LIDS researchers will develop and test machine-learning models at the scale of the ERCOT system",
+      "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The calculations at stake decide how fast engineers can check new generation and large loads against the grid that serves most Texas customers, and no result exists yet to say whether machine learning helps.",
+      "unverified": [
+        "Quotes come from WebFetch excerpts of the ERCOT release, each under 120 characters, asked for character for character; the full release was not reproduced, so a checker should open the page and confirm each string",
+        "No paper, dataset or result exists yet; the release announces a study, not a finding",
+        "No MIT-side release was fetched",
+        "ERCOT is a membership nonprofit overseen by the PUCT and the Legislature, not a state agency; source_type primary_official reflects its role as grid operator",
+        "No dollar amount for the agreement is stated in what was fetched",
+        "The POWER article says the work uses supercomputing; the ERCOT release excerpts fetched do not say which computer"
+      ],
+      "more_quotes": [
+        {"text": "ERCOT and MIT LIDS Sign Research Agreement to Explore Machine Learning for Faster Grid Studies", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "During the first phase of the project, now through August 2027,", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "Researchers will evaluate the models for solution quality, speed, scalability,", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "and their ability to produce solutions that satisfy power system constraints in the ERCOT grid.", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "and not to replace engineering judgment or existing validated tools.", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "a mathematical optimization method engineers use to identify efficient ways to operate the electric grid", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "may eventually allow ERCOT engineers to evaluate additional scenarios and provide more timely information", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "Our goal is to turn promising technologies into practical capabilities", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit", "speaker": "Venkat Tirupati, ERCOT Vice President and Chief Technology Officer"},
+        {"text": "This partnership brings together ERCOT’s real-world challenges and MIT’s research expertise.", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit", "speaker": "Venkat Tirupati"},
+        {"text": "This collaboration with MIT LIDS will help us evaluate whether machine learning can complement", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit", "speaker": "Weihui Fu, ERCOT Grid Transformation Principal and project co-lead"},
+        {"text": "the proven tools we use today, allowing us to evaluate more scenarios in less time", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit", "speaker": "Weihui Fu"},
+        {"text": "Large-scale grid optimization is computationally challenging because it must represent complex physical behavior", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit", "speaker": "Priya Donti, MIT assistant professor and LIDS principal investigator"},
+        {"text": "This collaboration gives us an opportunity to explore how machine learning and optimization can work together", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit", "speaker": "Priya Donti"},
+        {"text": "This collaboration supports ERCOT’s broader Grid Research, Innovation, and Transformation (GRIT) initiative", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "manages the flow of electric power to more than 27 million Texas customers", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "representing about 90 percent of the state’s electric load.", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "connects 55,000+ miles of transmission lines and 1,460+ generation units", "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit"},
+        {"text": "ERCOT engineers analyze a large number of variables and potential operating conditions", "url": "https://www.powermag.com/machine-learning-curves-grid-interconnections-embrace-ai-to-solve-ai/", "source_type": "journalism", "note": "POWER magazine, December 3rd, 2026, quoting Weihui Fu"},
+        {"text": "The first phase of the collaboration extends through August 2027.", "url": "https://www.powermag.com/machine-learning-curves-grid-interconnections-embrace-ai-to-solve-ai/", "source_type": "journalism"}
+      ]
+    },
+    {
+      "headline": "Three Texas A&M materials science faculty lead NSF projects that use machine learning to design semiconductors, building heat storage gels and printable turbine alloys.",
+      "what_happened": "Texas A&M Engineering reported on December 14th that its materials science department now holds three NSF DMREF projects, matching its 2017 count. Qing Tu's project aims at tougher 2D metal halide perovskites for semiconductors, Svetlana Sukhishvili's at salogels for thermal energy storage in buildings, and Raymundo Arróyave's OPTIMA at 3D printable refractory alloys whose design framework rebuilds the problem when an ingredient gets too costly or hard to source. The awards fund work and goals; the release reports no finished result.",
+      "who_decided": "National Science Foundation (DMREF awards); Texas A&M University Department of Materials Science and Engineering",
+      "when": "2026-12-14",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "If an ingredient is too cost prohibitive or becoming a challenge to source, the framework rebuilds the problem",
+      "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Students in College Station are being trained on machine learning to find semiconductor and turbine materials faster than trial and error, with the authors stating that today's perovskites fracture too easily and salogels leak.",
+      "unverified": [
+        "Quotes are WebFetch excerpts under 120 characters, asked for character for character; a checker should confirm each on the page",
+        "Two of the three awards are not new: OPTIMA began Feb. 15, 2024 and the salogel award began Oct. 1, 2025 per the release; only the Tu award began Sept. 1 (year as given by the release, not confirmed as 2026 in an excerpt)",
+        "No paper was fetched; award numbers 2523110, 2522693 and 2323611 were reported in a WebFetch summary and were not checked on nsf.gov",
+        "The release is a university page, typed primary_corporate as the institution's own release",
+        "The release does not say machine learning predicts specific properties; the closest line says it helps discover materials faster than trial and error"
+      ],
+      "more_quotes": [
+        {"text": "Three NSF projects use AI to design better materials", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "Texas A&M researchers are using machine learning to find materials for cooler buildings,", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "which began Sept. 1 and runs through August 2030 with $1.52 million in funding from NSF.", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "nearly 100 times higher than the best value reported so far.", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "As of now, they fracture too easily for practical use.", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "Today, they leak and supercool when used in bulk, which keeps them from practical use.", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "and totals $2 million across two U.S. teams, with $1.6 million going to Texas A&M.", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "The NSF award began Feb. 15, 2024, and will run through January 2028 with $1.8 million in funding.", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "machine learning is assisting us discover them faster than trial and error,", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "Together, these projects support 12 Ph.D. students and one postdoctoral researcher at Texas A&M,", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"},
+        {"text": "It matches the count first reached in 2017, when the department was home to three DMREF projects.", "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/"}
+      ]
+    },
+    {
+      "headline": "A Rice biologist won a Gulf Research Program fellowship to build an AI soil biodiversity indicator for Gulf Coast prairies.",
+      "what_happened": "Rice announced on December 16th that assistant professor Matthew McCary is one of seven fellows chosen by the National Academies' Gulf Research Program. He plans to combine environmental DNA monitoring, ecological network analysis and machine learning to learn which soil DNA profiles go with healthy versus vulnerable prairie, in a landscape that once covered much of Houston and now survives in fragments.",
+      "who_decided": "Gulf Research Program of the National Academies of Sciences, Engineering and Medicine; Rice University",
+      "when": "2026-12-16",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "AI can help us learn which DNA profiles are associated with a healthy versus vulnerable soil.",
+      "url": "https://news.rice.edu/news/2026/rice-professor-receives-gulf-coast-early-career-research-fellowship",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It aims a model at the remnant coastal prairie around Houston, though it is a fellowship for future work with no result, no dollar figure and no stated limit.",
+      "unverified": [
+        "No dollar amount in the release",
+        "No paper or result; the indicator does not exist yet",
+        "Which prairie sites will be sampled is not stated beyond Gulf Coast prairies and the Harris Gully mention in a WebFetch summary",
+        "Excerpts truncated at 120 characters by the fetch tool; confirm on the page"
+      ],
+      "more_quotes": [
+        {"text": "McCary will be developing the first AI-driven soil biodiversity indicator of ecosystem resilience", "url": "https://news.rice.edu/news/2026/rice-professor-receives-gulf-coast-early-career-research-fellowship"},
+        {"text": "One of seven fellows selected by the Gulf Research Program of the National Academies of Sciences,", "url": "https://news.rice.edu/news/2026/rice-professor-receives-gulf-coast-early-career-research-fellowship"},
+        {"text": "Supported by a Gulf Coast Early-Career Research Fellowship, he will combine environmental DNA monitoring,", "url": "https://news.rice.edu/news/2026/rice-professor-receives-gulf-coast-early-career-research-fellowship"},
+        {"text": "much of this massive city used to be Gulf Coast prairie.", "url": "https://news.rice.edu/news/2026/rice-professor-receives-gulf-coast-early-career-research-fellowship"},
+        {"text": "Now, these prairies remain as mostly fragmented pieces,", "url": "https://news.rice.edu/news/2026/rice-professor-receives-gulf-coast-early-career-research-fellowship"}
+      ]
+    },
+    {
+      "headline": "UT Arlington leads an AI for agriculture consortium within a State Department funded Feed the Future lab serving small farmers abroad.",
+      "what_happened": "UTA said on December 9th that its Smart Agriculture Research Center leads the Artificial Intelligence for Agriculture Consortium within a Kansas State led Feed the Future innovation lab, with UT Tyler among the partners. The tools include AI sensors that read plant temperature for water stress and corn toxin risk maps built on a method already tested in Texas, across eight countries on three continents. The Texas fields are the testing ground, not the users.",
+      "who_decided": "Kansas State University (SITAS-IL lead) with U.S. Department of State support; University of Texas at Arlington Smart Agriculture Research Center",
+      "when": "2026-12-09",
+      "where": {"counties": ["Tarrant", "Smith"], "statewide": false, "ercot": false},
+      "quote": "Maps that use an AI method already tested in Texas to identify areas at risk for toxins produced by fungi in corn.",
+      "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Tools proven on Texas corn are being exported to farms in other countries, and the money is stated only as up to and approximately.",
+      "unverified": [
+        "Which Texas fields or counties the corn toxin method was tested in is not stated",
+        "The eight countries are not named in what was fetched",
+        "Funding is stated as could receive up to and approximately; no award document fetched",
+        "Texas link is thin; this is weak for a Texas deck"
+      ],
+      "more_quotes": [
+        {"text": "The lab could receive up to $40 million over five years", "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers"},
+        {"text": "with approximately $5 million expected to support the UTA-led Artificial Intelligence for Agriculture Consortium.", "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers"},
+        {"text": "The project spans eight countries across three continents.", "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers"},
+        {"text": "AI-enabled sensors developed at UTA that measure plant temperature to detect water stress", "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers"},
+        {"text": "The hub will feature an AI assistant that answers farmers' questions in their own languages", "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers"},
+        {"text": "We'll be using AI to come up with these extension materials that can be produced for any culture and any language,", "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers", "speaker": "Prasanna Gowda"}
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "notes_for_showrunner": [
+    "No non-medical Texas research finding in the last 45 days has both a university page and a published paper with results; the strongest item (ERCOT and MIT) is a study agreement with no result yet.",
+    "Lead not verified: a Springer Environmental Sciences Europe paper, doi 10.1186/s12302-026-01529-y, 'Spatially explicit artificial intelligence framework for climate risk assessment and adaptation policy of cotton production in Texas', reportedly covers 171 Texas counties 1981 to 2023; both link.springer.com and enveurope.springeropen.com returned HTTP 503, so nothing from it is cited. Its date and authors are unknown.",
+    "Already in the record and excluded: TAMU-CC cold stunning forecast (tx-2026-0433), UTA Air Force sensors (tx-2026-0431), UT Austin MURI (tx-2026-0446).",
+    "Older than 45 days and excluded: Google and NASA Pi0 robot test at JSC iMETRO (October 30th, ExecutiveBiz), UNT pollination AI (October 29th)."
+  ],
+  "searched": [
+    "Texas university researchers artificial intelligence December 2026 study weather OR flood OR energy OR geology",
+    "Texas A&M researchers AI model hurricane OR drought OR wildfire OR groundwater news December 2026",
+    "Jackson School of Geosciences machine learning 2026 study Texas",
+    "Texas researchers machine learning Gulf OR Permian OR ERCOT OR Hill Country December 2026",
+    "news.engineering.tamu.edu 2026/12 machine learning materials",
+    "Rice University news AI December 2026 research energy OR materials OR robotics OR climate",
+    "Southwest Research Institute machine learning 2026 announcement San Antonio",
+    "University of Houston researchers AI study December 2026",
+    "Texas Tech researchers artificial intelligence wind OR cotton OR weather study November December 2026",
+    "TACC news December 2026 AI simulation researchers Texas",
+    "Spatially explicit artificial intelligence framework for climate risk assessment cotton Texas",
+    "UT Austin news AI research December 2026 Texas grid OR hurricane OR oil OR robots study",
+    "AgriLife Research artificial intelligence December 2026",
+    "UTSA researchers AI December 2026 news",
+    "UT Dallas news December 2026 machine learning research",
+    "uta.edu news-releases 2026/12 AI",
+    "Texas researchers machine learning earthquake OR seismic OR methane OR Permian paper November 2026",
+    "NASA Johnson Space Center artificial intelligence 2026 Houston robot OR autonomy announcement",
+    "Texas researchers AI drones wildlife OR birds OR deer OR ocean OR coast study 2026 December",
+    "University of Texas OR Texas A&M AI weather forecast model study released November 2026",
+    "Cockrell School of Engineering news December 2026 AI machine learning",
+    "Baylor OR Texas State University OR UNT OR SMU OR UTEP researchers AI study December 2026 Texas",
+    "Texas machine learning study ERCOT OR power grid OR wind power OR solar university researchers November 2026 OR December 2026",
+    "ERCOT MIT LIDS machine learning ACOPF interconnection studies collaboration",
+    "Bureau of Economic Geology news December 2026 AI OR machine learning",
+    "Texas flood warning AI research Hill Country Guadalupe River sensors model December 2026",
+    "eurekalert December 2026 University of Texas at Austin OR Texas A&M OR Rice University machine learning study published"
+  ]
+}

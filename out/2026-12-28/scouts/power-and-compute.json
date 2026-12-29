@@ -1,0 +1,170 @@
+{
+  "beat": "power-and-compute",
+  "findings": [
+    {
+      "headline": "ERCOT's first data center impact report gives developers' own numbers on power, water, diesel, jobs and customers for 429 facilities",
+      "what_happened": "On December 10th ERCOT, working with the PUCT and the Texas Water Development Board, sent Governor Abbott a 146 page report built from a mandatory questionnaire answered by data center developers seeking 25 MW or more on the ERCOT grid. It covers 429 facilities and 177.4 GW of requested grid demand, and lays out what developers say they plan for on-site generation, cooling water, public subsidy, construction jobs, noise studies and ownership. ERCOT says every figure is self-reported and that it did not verify any of them.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT), in consultation with the Public Utility Commission of Texas and the Texas Water Development Board",
+      "when": "2026-12-10",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "Importantly, the conclusions in this report are based entirely on responses provided by developers and have not been independently verified by ERCOT (see Key Caveats below).",
+      "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The report is the first statewide look at what these campuses say they will burn, drink and store next to Texas homes, including diesel tanks and noise studies that mostly haven't been done yet.",
+      "more_quotes": [
+        {"quote": "ERCOT received 433 responses from 465 facilities (93%), with all 245 Large Loads (projects of 75 MW or more) eligible to continue in the Batch Zero process responding, and only 32 Medium Loads (projects of at least 25 MW but less than 75 MW) failing to submit a response.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 4},
+        {"quote": "Respondents' combined 2032 gross peak demand (184.3 GW) is about twice the grid's all-time peak as of this writing, implying a tripling of total system demand by 2032.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 4},
+        {"quote": "The West Load Zone has the most requested grid demand (about 73 GW, 41%), followed by South (49 GW, 28%), North (45 GW, 25%), and Houston (10 GW, 6%) (Figure B.1.2).", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 5},
+        {"quote": "When asked why they chose the ERCOT grid over other locations in the country, respondents most often cited speed to power (85%) (Figure 9).", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 5},
+        {"quote": "Diesel generators account for 71 GW of on-site nameplate capacity, all classified as on-site backup.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 6},
+        {"quote": "Batteries total 51 GW (Figure B.3.2), with an average duration of dispatch at maximum output of less than 2 hours (Figure B.5.1).", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 6},
+        {"quote": "There are 51 planned loads that have enough on-site primary generation to supply their 2032 gross peak demand, and only 14 of those 51 expect no net draw from the grid in 2032 (Figure B.3.6).", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 6},
+        {"quote": "Underscoring the high value of power to data center facilities, only 47 facilities currently plan to enroll in some form of demand response program, and the reported median price at which facilities would voluntarily curtail is about $1,500/MWh.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 7},
+        {"quote": "A quarter of facilities (104) did not report on their water use, mostly citing a lack of project maturity, so the reported totals are a lower bound and actual withdrawals could be substantially higher.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 7},
+        {"quote": "Of those that did report their site-wide planned water usage, respondents plan to withdraw about 4.4 billion gallons a year (about 0.1% of Texas' 2024 use) and to consume 82% of what they withdraw, with 18% going back to its source (Figures C.1.1 and C.2.1).", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 7},
+        {"quote": "Low-water designs also raise power demand on the hottest summer days, when the ERCOT system has historically experienced its highest demand.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 8},
+        {"quote": "In this region, reported data center withdrawal (about 7,700 acre-feet a year) equals only about 0.4% of projected 2030 water demand, but because existing water supplies are already projected to fall about 236,000 acre-feet short in a drought of record, it would add about 3% to that water shortfall, which is not yet reflected in the State Water Plan (Figures C.6.1, C.6.2).", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 8, "note": "the region is Region C, Dallas-Fort Worth, named in the preceding sentence of the source"},
+        {"quote": "The state data center sales tax exemption accounts for the significant majority of expected benefit at $167 billion (78%), and Chapter 312 property tax abatements account for most of the remainder at about $42 billion.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 9},
+        {"quote": "Most jobs would be temporary: respondents expect about 598,000 peak construction jobs but only about 74,000 permanent jobs once sites are built, roughly eight construction workers for every permanent hire (Figure E.1.1).", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 10},
+        {"quote": "Of the 241 facilities that plan to store hazardous materials, 81% plan to store diesel (a median of about 125,000 gallons; Figure E.6.1), yet half have taken none of the steps the RFI asked about to prepare local emergency responders.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 11},
+        {"quote": "The typical facility expects peak noise of 55 dBA at the nearest home or other noise-sensitive location, but only 22% have completed a noise study (Figure E.5.1), 6% a lighting impact assessment, and 21% a traffic impact analysis.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 11},
+        {"quote": "Two-thirds of facilities have no end-use customer under contract.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 12},
+        {"quote": "The total amount of requested grid demand overstates what will connect, since it is highly unlikely every project will be built, and those that do energize may not reach planned demand on schedule.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 12},
+        {"quote": "Texas is experiencing an energy transformation unlike anything we have seen before.", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "page": 3, "speaker": "Pablo Vegas, ERCOT CEO, letter to Governor Abbott"}
+      ],
+      "unverified": [
+        "Quotes were transcribed from the PDF's rendered page images (pages 3 to 12), so the apostrophes in Respondents' and Texas' may be curly in the source. The fact checker should compare them character by character against the text layer",
+        "The record holds no item for this report by title (tx-2026-0425 covers the separate Batch Zero verification of December 10th to 17th). The showrunner should confirm it is not a repeat",
+        "The report is anonymized and names no county or project, so no Texas place is tied to any single figure",
+        "Report pages 14 to 146 (county and region detail) were not read"
+      ]
+    },
+    {
+      "headline": "PUCT approved Amazon drawing up to 1.2 GW straight from Comanche Peak nuclear plant at Glen Rose, with six ERCOT conditions",
+      "what_happened": "At its December 11th open meeting the PUCT unanimously approved a net metering arrangement in Docket 59399 that lets a Vistra subsidiary serve an Amazon data center campus beside the Comanche Peak plant in Somervell County behind the meter. The conditions ERCOT recommended include Amazon curtailing fully within 30 minutes of an ERCOT emergency order and running on its own backup if the plant's power is unavailable. PUCT records show the campus ramping from roughly 100 MW to 1.2 GW starting in the fourth quarter of 2027.",
+      "who_decided": "Public Utility Commission of Texas",
+      "when": "2026-12-11",
+      "where": {"counties": ["Somervell"], "statewide": false, "ercot": true},
+      "quote": "One of these conditions is that Amazon must fully curtail its electricity consumption within 30 minutes of ERCOT issuing an order regarding an actual or anticipated transmission emergency.",
+      "url": "https://www.ans.org/news/2026-12-18/article-8675/texas-commission-approves-comanche-peak-amazon-agreement-to-power-data-center/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Half the output of the state's North Texas nuclear plant would feed one company's servers, and the order says what Amazon must give back when the grid is in trouble.",
+      "more_quotes": [
+        {"quote": "Commissioners unanimously approved the net metering arrangement at PUCT's December 11 meeting provided certain conditions are met.", "url": "https://www.ans.org/news/2026-12-18/article-8675/texas-commission-approves-comanche-peak-amazon-agreement-to-power-data-center/"},
+        {"quote": "According to PUCT records, the data center campus will ramp up from roughly 100 MW to the full 1.2 GW over four years, beginning in the fourth quarter of 2027.", "url": "https://www.ans.org/news/2026-12-18/article-8675/texas-commission-approves-comanche-peak-amazon-agreement-to-power-data-center/"},
+        {"quote": "Comanche Peak is home to two pressurized water reactors with capacities of just over 1,200 MWe each and is Vistra's sole nuclear plant outside of Ohio and Pennsylvania.", "url": "https://www.ans.org/news/2026-12-18/article-8675/texas-commission-approves-comanche-peak-amazon-agreement-to-power-data-center/"},
+        {"quote": "According to Amazon, the data center campus will be fully behind the meter as a direct off-taker of the plant.", "url": "https://www.ans.org/news/2026-12-18/article-8675/texas-commission-approves-comanche-peak-amazon-agreement-to-power-data-center/"},
+        {"quote": "Amazon's data center campus is expected to ramp from 100 MW at the end of 2027 to 1.2 GW at the end of 2031.", "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/"},
+        {"quote": "Members of the public wrote in opposition to the Amazon deal.", "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/"},
+        {"quote": "unprecedented concentration of proposed industrial-scale data centers", "url": "https://www.utilitydive.com/news/texas-approves-amazon-vistra-nuclear-co-location-deal/886468/", "speaker": "Jennifer Carrig of Hood County, public comment, as quoted by Utility Dive"}
+      ],
+      "unverified": [
+        "The PUCT order (interchange.puc.texas.gov, Docket 59399 item 106) returned HTTP 402 to the fetcher and was not read. Docket number and conditions rest on Utility Dive and the American Nuclear Society",
+        "Quotes from ans.org were returned by the fetch tool split into segments and are rejoined here. Check the joins against the page",
+        "Ramp timing differs between sources (ANS says fourth quarter 2027 over four years, Utility Dive says end of 2027 to end of 2031)",
+        "The fetch tool flagged some of its returned Utility Dive excerpts as truncated. Only short sentences are used here"
+      ]
+    },
+    {
+      "headline": "ERCOT board recommends a 3,200 MW cap on load any single grid failure may drop, sending PGRR122 to the PUCT",
+      "what_happened": "On December 8th the ERCOT Board recommended approval of Planning Guide Revision Request 122, which sets a new planning criterion capping total load lost in one contingency event at 3,200 MW. The total counts load that disconnects itself, such as data center equipment that trips off during a voltage dip. The rule now waits on the PUCT, and the docket page lists no PUCT action yet.",
+      "who_decided": "ERCOT Board of Directors (recommendation; PUCT approval pending)",
+      "when": "2026-12-08",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "This Planning Guide Revision Request establishes a new reliability performance criterion",
+      "url": "https://www.ercot.com/mktrules/issues/PGRR122",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Very large data center campuses are what push a single failure toward that size, so the cap shapes how big a campus can connect at one point on the grid.",
+      "more_quotes": [
+        {"quote": "The total Load loss for a contingency event is the aggregate of all Load not served as a result of the event,", "url": "https://www.ercot.com/mktrules/issues/PGRR122"},
+        {"quote": "and Load that is disconnected from the ERCOT System by end-user equipment.", "url": "https://www.ercot.com/mktrules/issues/PGRR122"},
+        {"quote": "voted unanimously Dec. 8 to recommend a new planning rule", "url": "https://thetexasdispatch.com/ercot-board-pgrr122-3200-mw-load-loss-cap-approved/"},
+        {"quote": "the largest request it tracked was 1,000 megawatts", "url": "https://thetexasdispatch.com/ercot-board-pgrr122-3200-mw-load-loss-cap-approved/", "note": "refers to 2022"},
+        {"quote": "ERCOT's estimated cost to carry out the rule is none.", "url": "https://thetexasdispatch.com/ercot-board-pgrr122-3200-mw-load-loss-cap-approved/"}
+      ],
+      "unverified": [
+        "The 3,200 MW figure on the ERCOT page sits in a description segment the fetch tool paraphrased. It is confirmed verbatim only in the journalism source. The fact checker should open the board report docx (https://www.ercot.com/files/docs/2026/12/09/122PGRR-28-Board-Report-120826.docx) for the exact wording",
+        "The claim that requests of 2,000 to 4,000 MW are now regular comes from thetexasdispatch.com and was not seen in an ERCOT document",
+        "The board vote was described as unanimous only by thetexasdispatch.com"
+      ]
+    },
+    {
+      "headline": "ERCOT resumes approvals to energize verified Batch Zero large loads and sets a January 29th deadline for withdrawals",
+      "what_happened": "In market notice M-E121826-01 on December 18th, ERCOT said it will again process requests to energize large loads that completed Planning Guide Section 9.6, are classified as Base Load and passed Batch Zero verification. Developers have until 5:00 p.m. on January 29th, 2027 to withdraw, shrink, delay or change the makeup of their loads. ERCOT's schedule assumes the PUCT resolves pending complaints by March 31st, 2027.",
+      "who_decided": "Electric Reliability Council of Texas (ERCOT)",
+      "when": "2026-12-18",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "ERCOT will now resume processing requests for approval to energize a Large Load",
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The pause ordered in August is lifting for verified projects, so construction finished during the audit can now start drawing power.",
+      "more_quotes": [
+        {"quote": "by 5:00 p.m. Central Prevailing Time (CPT) on January 29, 2027.", "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01"}
+      ],
+      "unverified": [
+        "The fetch tool would return only short verbatim fragments of the notice. Conditions and the March 31st, 2027 complaint assumption come from its summary, not from verbatim text",
+        "The record has tx-2026-0202 (the pause) and tx-2026-0425 (the audit result). This notice is the follow-on and may be judged a continuation rather than new"
+      ]
+    },
+    {
+      "headline": "TCEQ granted air permits on December 16th for Chevron's Project Kilby gas plant near Pecos, built to power a Microsoft data center",
+      "what_happened": "TCEQ commissioners granted several air permits on December 16th for a plant of roughly 2.7 GW in Reeves County proposed by Chevron and partners. It would run on natural gas to power a Microsoft data center and not feed the grid. Construction has not started, the target is first power by 2028, and Chevron has said a final investment decision is due by the end of 2026.",
+      "who_decided": "Texas Commission on Environmental Quality",
+      "when": "2026-12-16",
+      "where": {"counties": ["Reeves"], "statewide": false, "ercot": true},
+      "quote": "The 2.7-gigawatt plant, one of the largest proposed in Texas, would use natural gas to power a Microsoft data center.",
+      "url": "https://www.ttnews.com/articles/texas-chevron-gas-plant-microsoft",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Permian county gets one of the largest gas plants proposed in the state, and its air permit is the only state approval it needed before building.",
+      "more_quotes": [
+        {"quote": "Construction has not started, but the project aims to begin generating electricity by 2028 and reach full operation by 2031.", "url": "https://www.ttnews.com/articles/texas-chevron-gas-plant-microsoft"},
+        {"quote": "The balance of power in Texas may have shifted, but the energy equation hasn't,", "url": "https://www.ttnews.com/articles/texas-chevron-gas-plant-microsoft", "speaker": "Chevron CEO Mike Wirth, to Bloomberg TV"}
+      ],
+      "unverified": [
+        "No TCEQ order or permit number was fetched. The finding rests on a Bloomberg story republished by Transport Topics",
+        "ERCOT is marked true for the county, but the plant is reported as off grid (islanded). Its grid status is not confirmed",
+        "The final investment decision was not confirmed as of the fetch",
+        "Reeves County is inferred from 'near Pecos' in search summaries, not from the fetched article"
+      ]
+    },
+    {
+      "headline": "TCEQ draft permits would allow up to 129 portable gas turbines in Kleberg County for a SpaceX-funded applicant",
+      "what_happened": "TCEQ is recommending permits for Recycled Resources LLC to run up to 129 turbines in rural Kleberg County as a portable facility. SpaceX paid the application fees. Rep. Greg Casar and Public Citizen say a portable permit for a source this size violates state and federal rules, and a decision could come in mid January.",
+      "who_decided": "Texas Commission on Environmental Quality (draft recommendation, not final)",
+      "when": "2026-12-23",
+      "where": {"counties": ["Kleberg"], "statewide": false, "ercot": true},
+      "quote": "The site constitutes a new major stationary source,",
+      "url": "https://dailycaller.com/2026/12/23/texas-tceq-spacex-elon-musk-portable-gas-turbines-permit-ai-power/",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "A portable permit could let a power plant larger than most move between sites with ten days' notice to regulators, and neighbors within a mile are the only ones who can force a contested hearing.",
+      "more_quotes": [
+        {"quote": "Granting a portable permit number for this project would directly violate state and federal requirements,", "url": "https://dailycaller.com/2026/12/23/texas-tceq-spacex-elon-musk-portable-gas-turbines-permit-ai-power/", "speaker": "Rep. Greg Casar"}
+      ],
+      "unverified": [
+        "This is a draft recommendation, not a decision. The underlying reporting is Politico's, relayed by the Daily Caller",
+        "No TCEQ document or permit number was fetched",
+        "The link to AI compute (SpaceX power plans) is the outlet's framing. Neither TCEQ nor the applicant is shown saying it in a fetched document",
+        "The fetch tool returned some lines as paraphrase. Only the two short quoted strings are used here"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "ERCOT December 2026 board large load",
+    "Texas utility AI power lines December 2026",
+    "Oncor OR CenterPoint OR \"AEP Texas\" artificial intelligence wildfire cameras drones inspection 2026",
+    "Texas data center on-site gas nuclear power announcement December 2026",
+    "Vistra Amazon Comanche Peak PUCT approval December 11 2026 net metering",
+    "Chevron Project Kilby air permit TCEQ Pecos Microsoft December 2026",
+    "ERCOT artificial intelligence forecasting control room tool 2026",
+    "Texas electric cooperative AI December 2026",
+    "PUCT approves wildfire mitigation plan December 2026 AI cameras Xcel SPS",
+    "CenterPoint Houston AI grid December 2026 announcement"
+  ]
+}

@@ -1,0 +1,444 @@
+# Decks in the last 30 days (no repeats)
+- 2026-11-16 tx-2026-0249: A $200,000 San Antonio Medical Foundation grant funds a year long UT San Antonio and South Texas Veterans Health Care System proof of concept pilot that plans to use natural language processing on recordings already made at the San Antonio VA, in which veteran
+- 2026-11-17 tx-2026-0194: The Texas Education Agency's automated scoring engine scores the written answers on English STAAR tests first, with a share also routed to people under its December 2023 design. Requests to regrade reading answers rose sharply from spring 2024 to this spring, 
+- 2026-11-18 tx-2026-0251: A UT Dallas team paired satellite readings of air pollutants from 2022 with CDC cancer prevalence for every Texas county and used machine learning. Counties with more pollution tended to have more cancer, sulfur dioxide was the strongest environmental predicto
+- 2026-11-19 tx-2026-0252: UT Arlington coordinates a $3.1 million USDA funded project against New World screwworm, which has reemerged with more than 120 confirmed animal cases, most in Texas. Its AI smart trap is meant to tell wild flies from sterile ones and females from males, keep 
+- 2026-11-20 tx-2026-0253: East Texas A&M researchers in Commerce tested whether AI can spot false location in a drone's flight records from its own motion sensors, with no GPS readings. On a public dataset of 96 recorded flights, 42 normal and 54 spoofed, with 22 whole flights held bac
+- 2026-11-21 tx-2026-0254: TEEX staged the finals of DARPA's Triage Challenge at Disaster City in College Station from November 5th to November 13th, a 52 acre mock community with structures that can collapse, rubble piles and a derailed train. Autonomous drones and ground robots worked
+- 2026-11-22 tx-2026-0257: The IC² Institute and Dell Medical School announced the AI Learning Lab on October 20th. Its 80 Dell Med clinicians, faculty, residents and students, meet paid actors in simulated encounters. Half get Claude and half rely on UpToDate with its AI capability swi
+- 2026-11-24 tx-2026-0258: Texas A&M developed CLARKE, an AI tool that stitches drone imagery into an orthomosaic, rates the damage to each building in a color coded view and finds damaged roads so crews can route around them, with a trained operator reviewing every assessment. Its deve
+- 2026-11-25 tx-2026-0260: UTMB Health uses an AI system built with Bunkerhill to review radiology reports and flag lung nodules for a patient navigator, who ranks follow up by a validated risk score, and most of the nodules the program found came from patients who were not having lung 
+- 2026-11-26 tx-2026-0263: Texas Tech's Institute for Materials, Manufacturing and Sustainment and Fort Worth based AVX Defense Technologies built an AI enabled maintenance decision tool and an engine life tracker under the Army's FleetSpace program, and Texas Tech says both have been p
+- 2026-11-27 tx-2026-0255: Texas Comptroller Don Huffines proposed amendments to Rule 3.308 that would class cloud, AI and quantum computing as hosted technology services outside the tax on data processing, with his office's own fiscal note estimating the state and local revenue loss an
+- 2026-11-29 tx-2026-0256: UT Austin announced on November 17th that TACC's Horizon, the NSF Leadership-Class Computing Facility supercomputer, opened to early users with a first phase of 4,000 GPUs in a new 20 megawatt liquid cooled data center in Round Rock, No. 24 on the November 202
+- 2026-11-30 tx-2026-0266: Rice University announced on November 30th that its engineers and a Sungkyunkwan University team built a stretchable skin sensor of extremely thin silicon in a soft material that separates stretching, bending and temperature in its own hardware before a deep l
+- 2026-12-02 tx-2026-0261: TSMC Arizona Corporation applied under the Texas JETI Act for a College Station ISD school tax limitation on a proposed leading edge chip campus in Brazos County. The Comptroller estimates the plant's school levy at $759,302,247 without the limitation and $405
+- 2026-12-03 tx-2026-0138: On December 1st, 2026 the Lubbock City Council voted 6 to 1 to postpone its proposed zoning rules for large data centers to January 26th, 2027, and voted 7 to 0 to advance a separate water reservation fee on first reading. The draft would cap noise at 57 decib
+- 2026-12-04 tx-2026-0409: ERCOT ran voltage ride-through tests on the computer models of about 260 large load projects in ERCOT's first large load batch from September to November 2026. By its preliminary count 31% of the tested large computational loads rode through the voltage distur
+- 2026-12-05 tx-2026-0410: Firefly completed the critical design review for its Blue Ghost lander bound for the lunar south pole, targeted to launch no earlier than 2029 and land near Haworth Crater with rovers and NASA instruments. Firefly says the autonomous vision navigation and haza
+- 2026-12-06 tx-2026-0413: NVIDIA said on December 1st that Foxconn in Houston will be the first to manufacture containers built to its DSX POD reference design, arriving with Vera Rubin infrastructure integrated and tested and deployable at a prepared site in as little as 14 days. NVID
+- 2026-12-07 tx-2026-0414: Galveston police selected Veritone Investigate, an AI evidence platform, for active investigations and long running cold cases, the vendor announced on November 19th. KRIV reported that the department counts roughly 100 unsolved homicides, that 4 have been upl
+- 2026-12-08 tx-2026-0417: RoboTTT, a robot policy from NVIDIA, Stanford and UT Austin co-advised by UT's Yuke Zhu, carries 8K timesteps of visuomotor context, about 5 minutes at 30 Hz, and was a Best Paper finalist at CoRL 2026, the conference's first Austin edition. The authors report
+- 2026-12-09 tx-2026-0419: The Supreme Court of Texas gave final approval on December 4th to rewritten Rule 13 and appellate Rules 9 and 52, effective January 1st, 2027. A signer of a civil or appellate filing represents that they reviewed it and either verified its accuracy, including 
+- 2026-12-11 tx-2026-0420: The Texas A&M System tested drones, fixed wing aircraft, Near Earth Autonomy's RUC-60 autonomous helicopter and ground vehicles against a simulated wildfire at Texas A&M-RELLIS in Bryan on December 8th, capping the first phase of SAFER Texas. The Legislature a
+- 2026-12-15 tx-2026-0198: Kodiak AI says it now runs a daily commercial driverless highway service for IKEA between Dallas and Houston with no human inside the cab, after a first driverless route on Saturday, December 5th. The 219 mile leg runs primarily along Interstate 45 and is part
+- 2026-12-16 tx-2026-0427: Round Rock police switched off their Flock Safety plate reader network. The department had run plate readers since 2010 and Flock since 2022, with 30 of its 63 Flock cameras paid for by a state grant and plate data kept for a week. The chief gave his reasons: 
+- 2026-12-17 tx-2026-0188: TxDMV's December 14th report lists 4,678 automated vehicles under 18 companies. Tesla Robotaxi holds 2,295 and Waymo 1,535, and the other sixteen companies share the rest. The authorization carries no fee and no expiry, and the department says the Transportati
+- 2026-12-22 tx-2026-0436: Texas A&M researchers built an AI tool called DreAMS that searches existing patient data for clinical role models, similar patients at lower predicted risk, to set treatment goals. A proof of concept case study reports a predicted risk result on existing data.
+- 2026-12-23 tx-2026-0429: Texas A&M veterinary researchers trained an AI on smartphone microscope photos of lymph node aspirates from dogs. It separated lymphoma from non-lymphoma in every sample of its test set, on 34 lymphoma samples of a single type and 11 without lymphoma. The auth
+- 2026-12-25 tx-2026-0437: HHSC is offering $37.5 million in federal money to rural health networks for AI paperwork tools and telehealth under Rural Texas Strong. Networks need at least 60% rural members and applications close February 2nd, 2027. No award has been made.
+- 2026-12-26 tx-2026-0246: Starbase's commission approved a 10 year abatement of SpaceX's city property tax 2 to 0. SpaceX presented $24 billion and 500 jobs. The agreement requires $5 billion and 100 jobs by December 31st, 2030 and sets no duty to build. The record shows approval, not 
+- 2026-12-27 tx-2026-0445: Parkland Health in Dallas checks its AI after it goes live. It caught a vendor update that altered an algorithm's outputs and an adult deterioration tool used on a child. Its board accepted a plan with a conservative approach to AI. The accounts name no tool, 
+
+# Every item already in the record (id, title)
+- tx-2026-0001 PUCT Project 58000 adopts new ERCOT transmission cost recovery rules, effective January 6th, 2027
+- tx-2026-0002 PUCT Project 58482, proposed new rule on Large Load Demand Management Service, comment window now shut
+- tx-2026-0003 PUCT Docket 59315, Oncor application for a 765 kV transmission line across 22 counties
+- tx-2026-0006 TRAIGA in force as Business and Commerce Code Chapter 552, enforceable only by the Attorney General
+- tx-2026-0007 Utilities Code limits how the PUCT may direct ERCOT, and bars verbal directives
+- tx-2026-0008 Texas Government Code Chapter 2054 carries three conflicting Subchapter S's on AI, with duplicated section numbers
+- tx-2026-0009 DIR must run an AI regulatory sandbox letting state agencies test systems outside normal rules
+- tx-2026-0012 TRAIGA preempts city and county regulation of artificial intelligence
+- tx-2026-0013 Comptroller's JETI current agreements list contains no data center project
+- tx-2026-0015 Federal comment window has closed on NRC reactor licensing and siting modernization
+- tx-2026-0016 Federal comment window has closed on adding AI questions to the American Time Use Survey
+- tx-2026-0024 PUCT open meeting calendar published as a live feed through mid 2027
+- tx-2026-0025 Statute requires state agencies and local governments to post standardized notice of AI systems
+- tx-2026-0026 Temple Planning and Zoning Commission takes up a Unified Development Code amendment that would require a Conditional Use Permit for every future data center
+- tx-2026-0027 Taylor City Council unanimously approved the amended Compal tax abatement agreement
+- tx-2026-0028 Hays County Commissioners Court adopted a 180-day emergency water review period for high water use developments and created a review board
+- tx-2026-0029 Williamson County Commissioners Court granted Compal USA Technology a Chapter 312 abatement for a Georgetown server service center
+- tx-2026-0030 Austin City Council adopted Ordinance 20260423-029 creating City Code Chapter 2-19 on surveillance technology
+- tx-2026-0031 UT System Board of Regents approved a School of Computing at UT Austin uniting computer science, information, statistics and data sciences
+- tx-2026-0032 Killeen Planning and Zoning Commission voted against a conditional use permit for a $30 million ONMINE data center
+- tx-2026-0033 El Paso City Council adopts a Data Center Policy Framework requiring a Special Permit for hyperscale projects
+- tx-2026-0034 El Paso City Council adopted a letter asking Governor Abbott to clarify his data center directives
+- tx-2026-0035 El Paso City Council amends its state legislative agenda to seek protection for residential ratepayers from data center utility costs
+- tx-2026-0036 Guadalupe County Commissioners Court unanimously approves ending the county's Flock Safety license plate reader contract
+- tx-2026-0037 Laredo City Council declined a data center moratorium, and its direction to write permanent rules has reached three agendas with no recorded action
+- tx-2026-0038 Harlingen Waterworks System board approves an effluent water supply agreement with RGV Property LLC for a proposed data center
+- tx-2026-0039 National Science Foundation names UT El Paso in the first round of CyberAICorps Scholarship for Service awards
+- tx-2026-0040 UT System Board of Regents approves $25 million to finish San Pedro II for UTSA's College of AI, Cyber and Computing
+- tx-2026-0041 Wichita Falls Planning and Zoning Commission approves a conditional use permit for a DataNovaX data center on Airport Drive
+- tx-2026-0042 Young County Commissioners Court receives the Project Saltworks tax abatement application and ratifies a developer funded escrow for consultants
+- tx-2026-0043 Archer County Commissioners Court unanimously denies a tax abatement for a Dynamo Ventures data center
+- tx-2026-0044 Angelina County Commissioners Court adopts Resolution 010-26 asking the Legislature for authority over data centers
+- tx-2026-0045 Lubbock County Commissioners Court passes a non binding disclosure resolution on large scale industrial development, four to one
+- tx-2026-0046 Carson County Commissioners Court approves a phased tax abatement agreement with Fermi America for the Project Matador HyperGrid campus
+- tx-2026-0047 Amarillo City Council authorizes a twenty year water supply agreement selling city water to Fermi America's Project Matador
+- tx-2026-0048 League City City Council ordered a November 3rd special election on whether police may keep using automated license plate reader cameras
+- tx-2026-0049 Harris County Commissioners Court renewed its Flock Group license plate reader and sound detection contract, then amended it to run county-wide
+- tx-2026-0050 Corpus Christi City Council directed staff to write a zoning amendment prohibiting data centers in every zoning district and to prepare a moratorium process
+- tx-2026-0051 Brazoria County Commissioners Court voted 5 to 0 to deny the reinvestment zone that four data center and power plant abatement applications depended on
+- tx-2026-0052 Brazoria County Commissioners Court adopted a resolution stating conditions it wants on data center development
+- tx-2026-0053 Houston ISD adopts a local artificial intelligence policy for students and employees
+- tx-2026-0054 Houston-Galveston Area Council put AI consulting services on its HGACBuy purchasing catalog under contract AI05-26
+- tx-2026-0055 Conroe City Council fell short of the votes needed to put its Flock camera contract on the November ballot
+- tx-2026-0056 Texas Water Development Board denied a petition to give data centers their own water demand category and adopted the 2027 State Water Plan the same day
+- tx-2026-0057 TCEQ canceled the Carson County public meeting on Fermi Equipment Holdco's new air permits and says it will be rescheduled
+- tx-2026-0058 TCEQ canceled the San Antonio notice and comment hearing on Vantage Data Centers TX11's air permit O4791
+- tx-2026-0059 Tarrant Regional Water District says it has signed no water supply contract for a data center and that the Cedar Creek request was withdrawn
+- tx-2026-0060 Blanco-Pedernales Groundwater Conservation District signed a resolution asking the Legislature to clarify district authority over data centers
+- tx-2026-0061 San Marcos City Council voted 4 to 3 to define data centers in its land development code and make them ineligible citywide
+- tx-2026-0062 Fort Worth City Council unanimously began a 90 day data center moratorium and adopted grid filing requirements over one dissent
+- tx-2026-0063 TCEQ has four data center air permit applications posted with published public notices, including Crusoe's two Texas campuses
+- tx-2026-0064 TCEQ issues preliminary decision and opens comment on Crusoe's gas power plant at the Abilene data center campus
+- tx-2026-0065 San Angelo City Council caps data center cooling water by ordinance
+- tx-2026-0066 San Angelo writes data centers into its zoning code and makes them a conditional use only
+- tx-2026-0067 San Angelo sets reporting rules for data center coolant discharged into the city sewer
+- tx-2026-0068 Reeves County Emergency Services District No. 2 takes up a Chapter 312 abatement for a gas plant built to run data centers
+- tx-2026-0069 Pecos-Barstow-Toyah ISD's JETI agreement for the Energy Forge One power plant is executed and posted
+- tx-2026-0070 Tom Green County Commissioners Court declines a Precinct 4 moratorium on data centers and large energy projects
+- tx-2026-0071 SpaceX will build the Terafab semiconductor plant in Grimes County on a state grant and two school district agreements
+- tx-2026-0072 Governor Abbott directs the utility commission and ERCOT to audit every data center in the interconnection queue before any advances
+- tx-2026-0073 Two Texas House committees take up data centers and AI in health care on August 19th and August 20th
+- tx-2026-0075 Pflugerville voters add a section on the city's use of artificial intelligence to the city charter
+- tx-2026-0076 PUCT Docket 59029, Oncor application for a second 765 kV line across ten west Texas counties
+- tx-2026-0077 Senate Transportation held its August 25th hearing on how driverless vehicles are being deployed under SB 2807
+- tx-2026-0078 House State Affairs held an interim hearing on data center development and the proposed 765 kV transmission lines
+- tx-2026-0079 House Public Health held an interim hearing on artificial intelligence use in health care
+- tx-2026-0080 NSF awarded Prairie View A and M a grant to let AI split up the grid optimization problem across processor cores
+- tx-2026-0081 NSF awarded UT Austin a grant to replace hand written robot safety rules with a model trained on demonstrated safe behavior
+- tx-2026-0082 UTMB moved its Epic health record into Microsoft's cloud and named advanced technologies as the reason
+- tx-2026-0090 National Science Foundation funds an open access robot run alloy laboratory at Texas A&M that outside researchers may book
+- tx-2026-0092 National Science Foundation funds UT San Antonio and Texas A&M to adapt large language models on machines that can't afford to run them
+- tx-2026-0093 National Science Foundation funds Rice to let AI propose numerical algorithms only where a proof checker certifies them
+- tx-2026-0094 A generative AI platform at UTMB reached the UT System Regents only on its third amendment, at $9,850,000, and now covers all seven health institutions
+- tx-2026-0095 UT System Regents put the first billion dollars of the UT Dell Medical Center into the capital program
+- tx-2026-0096 Senate Water, Agriculture and Rural Affairs has held both sittings on data center cooling water and published no recommendation
+- tx-2026-0097 Texas requires AI training for state and local government employees, and this is the first annual cycle
+- tx-2026-0098 NSF funds a Rice laboratory where a model designs the experiment and a robot runs it, bookable from anywhere
+- tx-2026-0099 The Army funds a Rice research center on antenna arrays that carries AI as one of six disciplines
+- tx-2026-0100 UT Austin puts a computer science and AI course in the core every undergraduate takes
+- tx-2026-0101 Houston Methodist put an imaging AI in front of its radiologists and says out loud that it is imperfect
+- tx-2026-0103 Four Texas campuses took roles in the Energy Department's AI for science program
+- tx-2026-0084 Amazon selects Austin for a factory building the robotics systems used in its warehouses, and the mayor says no incentives were requested
+- tx-2026-0085 National Science Foundation awards Rice University a cooperative agreement for a self driving laboratory that designs its own semiconductor experiments
+- tx-2026-0086 National Science Foundation awards Texas A and M a national user facility where robots and artificial intelligence design and test new metal alloys
+- tx-2026-0087 Denton adopts a 90 day moratorium on new data center applications, citing water, wastewater and electric capacity
+- tx-2026-0088 Brazos County Commissioners Court assigns the RELLIS data center tax abatement to ThisWay Global after the original developer's bankruptcy
+- tx-2026-0089 The House committee on government efficiency is charged with studying whether the state should use artificial intelligence to find fraud in its own spending
+- tx-2026-0102 UT Southwestern says AI now does most of the grading on its medical students' clinical exam notes
+- tx-2026-0106 Austin City Council takes up a resolution to write data centers into a land development code that has no definition of one
+- tx-2026-0105 A statewide poll finds most Texas voters oppose a data center in their own community for a second survey running
+- tx-2026-0104 National Science Foundation funds a five year human and robot co-adaptation center at UT Austin
+- tx-2026-0107 PUCT's first five year review of the ERCOT system-wide offer caps closed to comment on September 17th
+- tx-2026-0108 PUCT told an Armstrong County AI data center to shed its whole load, then left those conditions in place
+- tx-2026-0109 Senate Economic Development holds its reset hearing on AI and the Texas workforce on September 22nd
+- tx-2026-0111 Governor orders state agencies to pause funding for Flock plate reader cameras
+- tx-2026-0112 Utility commission approves a 765 kilovolt line from Somervell County to Howard County
+- tx-2026-0113 State technology agency publishes how it is implementing the four AI laws of the 89th Legislature
+- tx-2026-0114 Grid operator weighs a year's grace for data center cooling equipment on ride-through rules
+- tx-2026-0115 Austin City Council takes up a resolution to amend the land code for data centers
+- tx-2026-0116 Dallas police keep 320 grant-funded Flock plate readers running for another 90 days while they look for money
+- tx-2026-0118 Federal commodities regulator opens comment on trading derivatives whose underlying commodity is compute
+- tx-2026-0117 The University of Texas at Austin requires every course syllabus to state its AI policy
+- tx-2026-0119 The Texas A&M System's shared AI supercomputer enters the world list at number 66
+- tx-2026-0120 Homeland Security tested facial biometric capture on pedestrians walking out of the country at the Progreso International Bridge
+- tx-2026-0121 The National Science Foundation puts the national AI research resource into standing operations, co-run from Austin
+- tx-2026-0122 National Science Foundation backs a Texas A&M tool that screens whether an alloy can exist before anyone makes it
+- tx-2026-0123 UT Austin funds four fusion seed grants and says in its own release that the AI method offers limited guarantees
+- tx-2026-0124 Energy Department research arm funds a Houston led team using AI to search for new magnet materials
+- tx-2026-0127 The Supreme Court of Texas rules a deposition transcript does not have to come from a certified shorthand reporter, in the case over a transcript made with AI
+- tx-2026-0125 Frontera's queues are closed for good and its successor Horizon opens to early users
+- tx-2026-0128 Brownsville takes up a temporary moratorium on data centers after staff tells the commission its code has no rules for them
+- tx-2026-0129 Austin approves a contract for park camera trailers after barring park cameras and drones that depend on artificial intelligence
+- tx-2026-0131 Texas State University moves an AI pavement inspection method toward statewide highway use
+- tx-2026-0132 Texas A&M tells its campus to run AI through a university portal rather than a public chatbot
+- tx-2026-0133 University of North Texas lists an undergraduate artificial intelligence degree
+- tx-2026-0136 Federal investigators opened a defect evaluation into a driverless system after crashes in Dallas and Austin
+- tx-2026-0137 Case managers beat Houston Methodist's discharge AI on the last day
+- tx-2026-0138 Lubbock starts the procedure for a 90 day data center moratorium after the 18 month petition fails
+- tx-2026-0139 The grid operator sets an October 6th workshop on how it would curtail a large load under Senate Bill 6
+- tx-2026-0126 A Texas Senate committee set a hearing on how much water data center cooling uses and whether local water providers are told
+- tx-2026-0130 National Science Foundation puts UT Austin's supercomputing center in an operating role for the national AI research resource
+- tx-2026-0140 Federal regulators open an audit of how Tesla certified the Cybercab, on the day commercial deployment began in Austin
+- tx-2026-0141 UT San Antonio builds a solar powered flood sensor that runs its model on the chip rather than in the cloud
+- tx-2026-0143 ERCOT starts sending the Batch Zero questionnaires, and a data center that does not answer comes off the list
+- tx-2026-0144 Federal energy department opens comment on securing the grid and names AI as why demand grew, closing October 9th
+- tx-2026-0145 Federal survey office asks whether the household internet survey should start measuring AI use, closing November 9th
+- tx-2026-0142 The board takes a required high school money course to final adoption, and the text it published names AI tools in three of its chapters
+- tx-2026-0147 El Paso City Council orders Flock plate reader cameras off city property and bars new contracts without a further vote
+- tx-2026-0148 Energy Department funds a synthetic underground test pit at a Navasota drilling site to prove out mining automation
+- tx-2026-0149 Science foundation funds a Texas A&M engineering station to build AI digital twins of small water systems
+- tx-2026-0150 Texas Children's and UT Southwestern radiologists publish that imaging AI has largely skipped children
+- tx-2026-0151 An MD Anderson and UT Medical Branch MRI model scored lower on patients it was not built on
+- tx-2026-0152 The grid operator tells providers which large loads it has provisionally placed in Batch Zero, and every placement carries a condition
+- tx-2026-0156 The grid operator sends every conditionally classified large load a questionnaire, with a notarized attestation and ten business days to answer
+- tx-2026-0157 A data center developer tells its shareholders what the Batch Zero list did to five of its Texas projects, and one came back in a different class than it was filed in
+- tx-2026-0159 ERCOT tells its board that AI training loads can fatigue grid generators and drafts a limit on how fast their power draw may swing
+- tx-2026-0160 Houston academic physician group moves from two ambient AI pilots toward one unified documentation platform
+- tx-2026-0161 UT Arlington develops a federally funded AI tutor and tests related technology with Fort Worth police
+- tx-2026-0162 Memorial Hermann clinicians send Houston patients an AI drafted explanation of their own test results
+- tx-2026-0163 The National Science Foundation funds a UT Austin center to put assistive robots into occupied homes, workplaces and care facilities
+- tx-2026-0165 The University of North Texas takes a twenty million dollar gift and names a college of artificial intelligence after the donors
+- tx-2026-0166 A three campus Texas trial tests whether a phone microphone held to the abdomen can count fetal movement by machine
+- tx-2026-0168 Hays County posts the sheriff's promise not to switch on AI report writing without coming back to the court
+- tx-2026-0169 The Hays County Clerk asks the commissioners court to buy AI that writes the county's official minutes
+- tx-2026-0170 Hays County takes up a policy on how it governs AI in surveillance
+- tx-2026-0171 Governor directs the water board to enforce the state water use survey against data centers that did not return it
+- tx-2026-0173 UT Arlington replaces its business analytics degrees with artificial intelligence degrees
+- tx-2026-0172 Grid operator asks the water board's questions and gives data centers until October 12th
+- tx-2026-0167 UT San Antonio builds a solar powered flood sensor that runs its model on the device instead of a server
+- tx-2026-0174 El Paso passes two plate reader items as revised, filed to take city-sited readers down and bar new contracts
+- tx-2026-0177 Richardson ISD drafts a legislative ask that puts classroom AI guidance first
+- tx-2026-0175 The National Science Foundation puts Texas Southern University in charge of one of five regional nodes in a new HBCU network for AI and quantum science
+- tx-2026-0176 The National Science Foundation funds a Texas A&M project to build AI digital twins of small and mid-sized water systems
+- tx-2026-0179 Dallas issues its first code citations from the AI cameras on its brush trucks
+- tx-2026-0180 Leander stops paying for its plate reader contract and says the police department is no longer using the cameras or the data
+- tx-2026-0181 A Houston oil producer buys into an AI vendor and commits its Ward County operations to the vendor's system
+- tx-2026-0182 Governor directs the environmental agency to issue no data center permits until the grid audit is done
+- tx-2026-0186 FAA takes comment until October 11th on letting Zipline fly drone deliveries around the clock over five Texas metros
+- tx-2026-0187 PUCT adopts the SB 6 large load interconnection rule, requires $50,000 per megawatt of security and drops the interconnection fee
+- tx-2026-0188 Texas requires a state authorization to run driverless vehicles commercially, with no fee, no expiry and no crash history asked
+- tx-2026-0189 Justice Department takes comment on a judgment barring a Frisco apartment manager from rent software fed by rivals' data
+- tx-2026-0190 College Station City Council votes 4 to 2 to keep its Flock plate reader cameras on state and city roads
+- tx-2026-0191 PUCT wildfire plan blueprint lists cameras suggested, not required
+- tx-2026-0192 Asked for AI camera fire detections, Xcel counted cameras
+- tx-2026-0193 Texas utility regulators approve El Paso Electric's McCloud gas plant for Meta's data center, with other customers held harmless
+- tx-2026-0194 A machine scores the longer written answers on English STAAR first
+- tx-2026-0146 Amazon and Wiwynn say they will expand the El Paso County plant that builds the racks going into AI data centers
+- tx-2026-0195 Texas Children's and Baylor researchers name a likely genetic cause of a rare disorder after an AI tool flagged the gene
+- tx-2026-0196 The Fifteenth Court of Appeals leaves Bot Auto free to keep building driverless trucks while TuSimple's successor sues it over trade secrets
+- tx-2026-0197 National Science Foundation makes Texas Southern University one of five regional nodes in an HBCU network for AI and quantum science
+- tx-2026-0198 Kodiak takes the driver out on Interstate 45 and starts daily driverless runs for IKEA between Dallas and Houston
+- tx-2026-0199 National Science Foundation funds Sagebrush, an AI inference platform for researchers nationwide, hosted at UT Austin's supercomputing center
+- tx-2026-0200 State education staff helped Alpha School's AI platform into pilots in Houston, Aldine and Fort Davis
+- tx-2026-0201 UT REAL Health AI funds 12 pilot projects that put AI into UT System hospitals and medical schools
+- tx-2026-0202 ERCOT pauses energizing new large data centers and crypto mines until its audit is done
+- tx-2026-0203 Taylor City Council approves an agreement to annex a 664 acre data center campus under written water, setback and noise terms
+- tx-2026-0204 Saronic signs a $60 million steel automation contract for Port Alpha, its Brownsville shipyard for autonomous and crewed ships
+- tx-2026-0205 TxDOT starts Project Nexus, a three year state test of next generation aircraft whose first flights carry no passengers
+- tx-2026-0206 Volvo and Waabi start hauling a customer's freight between Dallas and Houston on autonomous trucks, with an observer in the driver's seat
+- tx-2026-0207 West Texas A&M wins a USDA grant to build a research feedlot near Canyon that will test feeding, health and handling with AI powered methods
+- tx-2026-0208 UTMB puts OpenEvidence's AI answers inside its health record and says more than half of its clinicians use it
+- tx-2026-0209 Kodiak and Charger USA start hauling freight between Dallas and Laredo on autonomous trucks with a safety driver behind the wheel
+- tx-2026-0210 UT REAL Health AI signs a systemwide agreement letting UT health institutions use Abridge's ambient note taking
+- tx-2026-0212 Austin Community College drafts what it calls its first AI policy under a five rule framework and opens it to a town hall on October 12th
+- tx-2026-0213 UT San Antonio builds a free training platform where students learn to find the security flaws in code an AI wrote
+- tx-2026-0214 Federal trucking regulators let driverless trucks warn traffic with a cab beacon instead of triangles
+- tx-2026-0215 Rice University sets out to hire 75 faculty working on AI and plans a research building for it in Houston's Ion District
+- tx-2026-0216 Waymo opens its San Antonio robotaxis to anyone with the app, the airport included, while its flood recall remedy is still listed as under development
+- tx-2026-0217 An MD Anderson AI model reads where T cells gather in tumor tissue, and points at mucin as a wall that may keep them out
+- tx-2026-0218 USDA's Kerrville laboratory builds AI models that pick where, when and how many sterile flies to release against New World screwworm
+- tx-2026-0219 The utility commission sues the Attorney General to keep the county and water planning area of each surveyed data center from release
+- tx-2026-0220 San Antonio took two data center zoning proposals to a public hearing and the council approved a new policy on October 29th
+- tx-2026-0221 Google.org funds a UT Austin team to build AI surrogate models for testing fusion reactor designs
+- tx-2026-0222 Houston Methodist ties camera AI in 15 cardiothoracic surgery rooms to about 25 more cases a month, and says it can't prove the cameras caused it
+- tx-2026-0223 Texas A&M researchers find language models trained on junk social media posts start skipping reasoning steps, and better data doesn't fully fix them
+- tx-2026-0224 Rice University sets out to hire 40 more AI faculty, for 75 this decade, and to take lab space at The Arc in Houston's Ion District
+- tx-2026-0225 Lockheed Martin brings Hadrian's 24 machine automated machining cell into its Grand Prairie missile parts plant
+- tx-2026-0226 Comptroller bars state grant money from buying or renewing Flock cameras and other license plate readers
+- tx-2026-0227 UTEP and El Paso Water test whether a NASA backed AI model can map flooded streets from satellite images after a storm
+- tx-2026-0228 UT Southwestern finds AI triage models moved some emergency patients who later got worse down the line after one stigmatizing detail was added
+- tx-2026-0229 Texas A&M takes a $2 million WoodNext Foundation grant to build the Aggie AI Foundry, where AI and robots would design and test new metal alloys
+- tx-2026-0230 Tesla's own capacity table puts the Cybercab in production in Texas and lists the Texas Optimus robot line as still under construction
+- tx-2026-0231 A UT Austin dance and engineering team wins an award to build an AI model that learns from recorded human movement
+- tx-2026-0232 Round Rock says its zoning does not cover drone delivery hubs as Zipline starts flying from one outside city limits
+- tx-2026-0233 Soluna and Applied Digital plan an AI data center beside the Briscoe Wind Farm, and Briscoe County approved its tax abatement
+- tx-2026-0234 Plano's City Council takes up to $390,000 for ChatGPT Enterprise and the Darwin AI platform
+- tx-2026-0235 Pflugerville's City Council adopts SAFE standards for how the city uses technology, with facial recognition covered
+- tx-2026-0236 San Antonio counts loose dogs in 32 study areas with phone cameras and object detection software
+- tx-2026-0238 San Antonio council requires its own approval for every new data center
+- tx-2026-0239 Aurora tells shareholders its driverless trucks will run straight to customer sites in November, with its truck build about six weeks behind plan
+- tx-2026-0240 Permian Resources tells investors it now runs an AI system that watches its artificial lift
+- tx-2026-0241 A Sugar Land maker of AI data center optics says its United States expansion is waiting on electrical power
+- tx-2026-0242 ExxonMobil says three of its Permian rigs now drill with robotic pipe handling, and about half its Permian fleet will by 2028
+- tx-2026-0243 Texas A&M builds a language model that sorts disaster posts for emergency managers, and it has not yet been used in a live disaster
+- tx-2026-0244 Texas A&M scientists use AlphaFold to screen every pairing of human mitochondrial proteins and publish the likely partners free
+- tx-2026-0245 TACC retires Frontera after more than eight million jobs, and a UT Southwestern simulation that needed 64 of its CPU nodes runs nearly as fast on eight Vista GPU nodes
+- tx-2026-0246 Starbase approves a tax abatement for SpaceX's $24 billion gas-fired power plant and super-compute facility beside Brownsville
+- tx-2026-0247 The state's chip fund gives Texas Tech over $19 million for an AI computing cluster in Lubbock that is meant to speed up semiconductor research
+- tx-2026-0248 Texas 2036 finds AI in most Texas classrooms and a written AI policy in few districts, and asks the state for guidance
+- tx-2026-0249 UT San Antonio and the VA test whether AI can read signs of mild brain injury in veterans' own stories
+- tx-2026-0250 TACC opens Horizon to early users, a GPU supercomputer in Round Rock that ranks No. 24 in the world
+- tx-2026-0251 UT Dallas researchers use satellites and machine learning to map air pollution against cancer in every Texas county
+- tx-2026-0252 UT Arlington leads a USDA funded project to build an AI smart trap that tells wild screwworm flies from sterile ones
+- tx-2026-0253 East Texas A&M researchers test AI that flags a drone fed false GPS, using its own motion sensors and no GPS readings
+- tx-2026-0254 DARPA's Triage Challenge finals end at TEEX's Disaster City in College Station, where drones and ground robots triaged staged mass casualties
+- tx-2026-0255 The comptroller proposes a rule treating cloud computing and AI as hosted services outside the sales tax on data processing
+- tx-2026-0256 TACC opens Horizon, a 4,000 GPU academic supercomputer in Round Rock, to its first researchers
+- tx-2026-0257 Dell Med and UT's IC² Institute put 80 clinicians through simulated patient visits, half of them with Claude, to see how AI changes clinical reasoning
+- tx-2026-0258 Texas A&M's CLARKE turns drone imagery into building and road damage maps in minutes, and Florida's state drone team has made it standard procedure
+- tx-2026-0259 Texas Tech opens a telecom security testbed at the Reese complex in Lubbock, where a Nokia AI sensing system tracked drones
+- tx-2026-0260 UTMB Health uses AI to read radiology reports and flag lung nodules for follow up, and most of its program's nodules came from scans taken for other reasons
+- tx-2026-0261 TSMC applies for a JETI school tax limitation for a chip plant in Brazos County, and the Comptroller posts its recommendation packet
+- tx-2026-0262 ERCOT will publish a data center's water and noise answers only if its developer opts in by December 4th
+- tx-2026-0263 Texas Tech and a Fort Worth contractor give the Army an AI maintenance tool for its aircraft fleet and an engine life tracker
+- tx-2026-0264 Railroad Commissioner Wayne Christian tells Texas oil and gas operators to harden their networks against AI driven cyberattacks
+- tx-2026-0265 Zipline starts delivering Uber Eats orders by drone in the Houston area, first in Spring
+- tx-2026-0266 Rice engineers build a stretchable skin sensor that sorts touch, bending and heat in hardware before an AI model names the object
+- tx-2026-0313 Riot Platforms leases its entire Corsicana data center campus to a Frontier AI lab for 15 years
+- tx-2026-0267 Talty City Council unanimously adopts an ordinance that allows data centers only by conditional use permit
+- tx-2026-0268 Red Oak signs a city tax abatement with Alamo Mission LLC, the Google-linked owner of a data center campus
+- tx-2026-0269 CyrusOne asks Jack County for a county tax abatement for a data center beside the Vistra power plant
+- tx-2026-0270 Denison City Council adopts an ordinance updating the zoning districts where data centers are allowed
+- tx-2026-0271 Commerce Department's CHIPS office signs a letter of intent to fund Coherent's indium phosphide chip fab in Sherman
+- tx-2026-0272 Anderson County commissioners ask state officials to pause data center development and write statewide rules
+- tx-2026-0273 A federal deal with Japan funds a NextEra gas power hub in Anderson County that would also supply co-located data centers
+- tx-2026-0274 Polk County commissioners adopt a site impact permit for industrial loads of 1 megawatt or more, data processing centers included
+- tx-2026-0275 Polk County commissioners pass a resolution urging state leaders to give counties a stronger voice on data centers
+- tx-2026-0276 Lamar University opens Blackboard's AVA AI feedback tools to its faculty for a trial through June 2026
+- tx-2026-0277 Milam County commissioners approve a tax abatement for a Riot Rockdale data center at the Riot Rockdale Reinvestment Zone
+- tx-2026-0278 Lacy Lakeview City Council approves a nonbinding agreement with Infrakey for a data center near Elm Mott
+- tx-2026-0279 Leon County commissioners reject a Crusoe Technologies application for a data center tax abatement and reinvestment zone
+- tx-2026-0280 Comptroller recommends approval of a JETI school tax limit for a Blue Energy gas plant in Bloomington ISD as Blue Energy partners with Crusoe on an AI campus
+- tx-2026-0281 Texas A&M University-Kingsville forms an Artificial Intelligence Academic Council to guide its response to generative AI
+- tx-2026-0282 Omnilert picks Uvalde CISD as the first recipient of its Safe Haven grant for AI gun detection on school cameras
+- tx-2026-0283 Soluna registers Project Kati II with the state as an AI data center with about 112MW of critical IT load in Willacy County
+- tx-2026-0284 U.S. and Korea back Project Star, a $22.3 billion gas plant in Encinal built to power co-located AI data centers
+- tx-2026-0285 Aligned Data Centers breaks ground on Project Caprock, a data center campus in Hale County outside Abernathy
+- tx-2026-0286 Google and Intersect announce construction of the Meitner Energy Center data center in Gray and Roberts counties
+- tx-2026-0287 Intersect builds the Roman energy project with an air-cooled Google data center in Deaf Smith County north of Hereford
+- tx-2026-0288 MARA closes its purchase of a Hansford County wind farm where it will run ASIC mining hardware
+- tx-2026-0289 Google builds a data center in Wilbarger County and files two $500 million data center projects in Vernon
+- tx-2026-0290 Haskell County grants a 100% county tax abatement to a Crusoe data center project with a $1 billion minimum investment
+- tx-2026-0291 Haskell County designates a reinvestment zone for Homebound data centers and grants a 100% county tax abatement
+- tx-2026-0292 Crusoe and Lancium announce a 1.0 gigawatt AI data center campus in Childress with construction set to begin in 2026
+- tx-2026-0293 PUCT Docket 59182, Oncor and LCRA TSC application for the Big Hill to Sand Lake 765 kV line with route links in ten counties
+- tx-2026-0294 Hill County commissioners order a one-year data center moratorium and then end it in favor of a review checklist
+- tx-2026-0295 CyrusOne registers a data hall tenant fit out at its DFW10 data center near Whitney with the state
+- tx-2026-0296 Amazon Data Services registers new data center buildings on County Road 241 near Floydada with the state
+- tx-2026-0297 Weatherford ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy
+- tx-2026-0298 Texas Higher Education Coordinating Board gives South Plains College a Star Award for an AI course redesign in Levelland
+- tx-2026-0299 Coryell County commissioners table Resolution 2026-03 on data centers
+- tx-2026-0300 Limestone County commissioners adopt a moratorium on data centers modeled on Hill County's
+- tx-2026-0301 C1 Freestone 1 registers a data center building near Fairfield as CyrusOne develops a Freestone County campus
+- tx-2026-0302 Spur DC Owner LLCs register two Project Hyper data center buildings in Kent County with the state
+- tx-2026-0304 Cleburne ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy
+- tx-2026-0306 Little Cypress-Mauriceville CISD trustees adopt TASB policy Update 126 with a local artificial intelligence policy
+- tx-2026-0307 Mineral Wells ISD trustees approve TASB policy Update 126 with a new artificial intelligence policy
+- tx-2026-0308 Decatur ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy
+- tx-2026-0309 Longview ISD trustees approve TASB policy Update 126 and its new AI policy on a 4 to 3 vote after a failed first try
+- tx-2026-0310 Lampasas ISD trustees approve policy Update 126 with a local artificial intelligence policy
+- tx-2026-0305 Gregory-Portland ISD trustees approve TASB Update 126 local policy changes including a new artificial intelligence policy
+- tx-2026-0311 Hallsville ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy
+- tx-2026-0312 Fredericksburg ISD trustees approve TASB policy Update 126 with a local artificial intelligence policy
+- tx-2026-0314 TexAmericas Center board takes up a sale of up to 490 acres to Potentia Development for the Project Big Pine data center site in Bowie County
+- tx-2026-0315 Texarkana Texas Police Department amends its automated license plate reader directive
+- tx-2026-0316 Sulphur Springs City Council approves resolutions on the MSB Global letter of intent and two Chapter 380 agreements for the Matrix hyperscale data center
+- tx-2026-0317 Mount Pleasant City Council adopts a generative artificial intelligence policy for the city
+- tx-2026-0318 Hardin County commissioners approve the sheriff's request for a Flock Safety software package to monitor surveillance cameras
+- tx-2026-0319 Fannin County adopts tax abatement guidelines that call for PILOT payments from data centers
+- tx-2026-0320 Rockport police put a revised Flock license plate reader policy into effect with a seven-day retention limit
+- tx-2026-0321 Bee County commissioner says TCEQ granted a permit for gas generators at a proposed AI data center in Pawnee
+- tx-2026-0322 Gainesville picks Paladin Drones for a drone as first responder program
+- tx-2026-0323 Henderson ISD trustees take up TASB Update 126 with a local AI policy and a district policy page records adoption on December 9th, 2025
+- tx-2026-0324 Union Grove ISD trustees approve policy Update 126 with a local artificial intelligence policy
+- tx-2026-0325 Paris ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0326 Nacogdoches ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 18th, 2025
+- tx-2026-0327 Eagle Pass ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 9th, 2025
+- tx-2026-0328 Jacksonville ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on February 17th, 2026
+- tx-2026-0329 Calhoun County ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 20th, 2026
+- tx-2026-0330 Alice ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0331 Canton ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 21st, 2025
+- tx-2026-0332 Quitman ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0333 Jasper ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0334 Atlanta ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 18th, 2025
+- tx-2026-0335 La Grange ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 5th, 2026
+- tx-2026-0336 Center ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 10th, 2025
+- tx-2026-0337 Crockett ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0338 Seminole ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0339 Llano ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on February 23rd, 2026
+- tx-2026-0340 Gonzales ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0341 Bowie ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0342 Hallettsville ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0343 Woodville ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0344 Carthage ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0345 Cuero ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 20th, 2025
+- tx-2026-0346 Giddings ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 11th, 2025
+- tx-2026-0347 Lamesa ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 20th, 2025
+- tx-2026-0348 Edna ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0349 Madisonville CISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0350 Trinity ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 26th, 2026
+- tx-2026-0351 Hemphill ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 20th, 2025
+- tx-2026-0352 Jefferson ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 11th, 2025
+- tx-2026-0353 George West ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 12th, 2025
+- tx-2026-0354 Pearsall ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 19th, 2025
+- tx-2026-0355 Carrizo Springs CISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 16th, 2025
+- tx-2026-0356 Mount Vernon ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0357 Rains ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 12th, 2026
+- tx-2026-0358 Brownfield ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0359 Littlefield ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0360 Refugio ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0361 San Diego ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on April 25th, 2026
+- tx-2026-0362 Marlin ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0363 Goliad ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0364 Henrietta ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0365 Post ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 11th, 2025
+- tx-2026-0366 Tahoka ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on May 19th, 2026
+- tx-2026-0367 Crosbyton CISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 18th, 2025
+- tx-2026-0368 Morton ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on February 25th, 2026
+- tx-2026-0369 Brooks County ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 21st, 2026
+- tx-2026-0370 Pittsburg ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0371 Daingerfield-Lone Star ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0372 Clarksville ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 18th, 2025
+- tx-2026-0373 Cooper ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 20th, 2026
+- tx-2026-0374 Newton ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 22nd, 2026
+- tx-2026-0375 San Augustine ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 22nd, 2026
+- tx-2026-0376 Kenedy ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 20th, 2026
+- tx-2026-0377 Dalhart ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0378 Brady ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0379 Canadian ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on October 22nd, 2025
+- tx-2026-0380 Tulia ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0381 Friona ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0382 Dimmitt ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0383 San Saba ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0384 Vega ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 18th, 2025
+- tx-2026-0385 Goldthwaite Consolidated ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 19th, 2026
+- tx-2026-0386 Wheeler ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 10th, 2025
+- tx-2026-0387 Plains ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0388 Seymour ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0389 Clarendon CISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on February 9th, 2026
+- tx-2026-0390 Memphis ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 16th, 2025
+- tx-2026-0391 Wellington ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0392 Stratford ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 11th, 2025
+- tx-2026-0393 Aspermont ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0394 Crowell ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0395 Menard ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 12th, 2025
+- tx-2026-0396 Eden CISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0397 McMullen County ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on October 27th, 2025
+- tx-2026-0398 Quanah ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0399 Paducah ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0400 Leakey ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 19th, 2026
+- tx-2026-0401 Brackett ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0402 Motley County ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 11th, 2025
+- tx-2026-0403 Munday CISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on June 15th, 2026
+- tx-2026-0404 Guthrie CSD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0405 Federal conference that advises agencies takes comment on rules for generative super intelligence in agency adjudication
+- tx-2026-0407 Commerce puts license rules on overseas data centers that rent American AI chips to companies in countries of concern, and takes comment until January 19th
+- tx-2026-0408 Labor sends the time use survey's new questions on artificial intelligence to budget office review, with comments taken until December 18th
+- tx-2026-0409 ERCOT finds most tested Batch Zero large loads fail its voltage ride-through test and bars them from energizing until their models pass
+- tx-2026-0406 Utility commission staff propose one standard interconnection contract for data centers and other large loads on the ERCOT grid
+- tx-2026-0410 Firefly finishes the design review for its Blue Ghost lander bound for the lunar south pole and moves it into production
+- tx-2026-0411 Conroe City Council sends a proposed ordinance limiting city mass surveillance and systematic tracking to the May 2027 ballot
+- tx-2026-0412 The Energy Information Administration proposes a survey of every American data center of at least one megawatt, with comments taken until January 26th
+- tx-2026-0413 NVIDIA names Foxconn's Houston plant the first to build its DSX POD containers for modular AI factories, with Wistron's Fort Worth plant already building systems
+- tx-2026-0414 Galveston police test an AI evidence search platform on cold case homicides
+- tx-2026-0416 Ector County accepts a $10,000 donation from Occidental Petroleum for the sheriff's AI facial recognition software
+- tx-2026-0418 Harmattan AI signs for a 100,000 square foot Austin site to build its autonomous defense systems
+- tx-2026-0417 A robot model co-advised at UT Austin remembers five minutes of its own work and finishes a ten stage assembly, a Best Paper finalist at CoRL in Austin
+- tx-2026-0419 The Supreme Court of Texas makes every filer certify that the citations in a court filing are not fabricated, a rule it adopted because of AI
+- tx-2026-0421 Memorial Hermann-Texas Medical Center treats liver and kidney tumors with an AI supported robotic needle system
+- tx-2026-0422 HPE gives the University of Houston $10 million for an AI professorship, AI microcredentials and research computing
+- tx-2026-0420 The Texas A&M System flies an autonomous helicopter, drones and aircraft against a staged wildfire to close the first phase of SAFER Texas
+- tx-2026-0425 ERCOT's Batch Zero audit disqualifies 18 large loads and qualifies 344
+- tx-2026-0424 Supreme Court of Texas rules a deposition transcript can't be struck only because no certified court reporter made it, in a case about an AI transcription service
+- tx-2026-0426 Amazon tests delivery robots in Austin that carry packages from the van to the doorstep
+- tx-2026-0427 Round Rock police end all use of Flock license plate reader cameras
+- tx-2026-0428 NIST asks forensic examiners and police how they handle deepfakes, with comments taken until February 16th, 2027
+- tx-2026-0429 Texas A&M veterinary researchers train an AI to read smartphone microscope photos of dog lymph nodes for lymphoma
+- tx-2026-0430 Rice and Houston Methodist researchers map when heart ultrasound AI misreads how well the heart pumps
+- tx-2026-0431 UT Arlington wins an Air Force research grant to build AI that helps sensors track moving targets
+- tx-2026-0432 Texas State sets up a Dell AI Innovation Lab at its Round Rock campus for AI coached interviews and teaching
+- tx-2026-0433 Texas A&M University-Corpus Christi puts its AI cold stunning forecast into service for the 2026 to 2027 cold season
+- tx-2026-0436 Texas A&M researchers build an AI tool that sets treatment goals from similar patients at lower risk
+- tx-2026-0437 HHSC opens federal grants for rural health networks to put AI tools to work
+- tx-2026-0438 SEG Solar plans a fourth module factory in Tomball with AI inspection on its lines
+- tx-2026-0439 Caldwell County opposes high volume water cooling for large data centers
+- tx-2026-0441 Rice and Houston Methodist researchers find which heart ultrasound videos lead AI to misread pumping strength
+- tx-2026-0443 Federal highway safety agency takes comments through July on new safety guidance for driverless cars
+- tx-2026-0444 Federal highway safety agency plans a study of how ready drivers are to take over from driver assistance
+- tx-2026-0440 Eastland County approves a 10 year tax abatement for OpenAI's planned Project Primrose data center campus
+- tx-2026-0445 Parkland Health commits to a conservative approach to AI as its board hears of 19 deployed models
+- tx-2026-0446 UT Austin will lead a five year Air Force project on testing how autonomous machines handle ethical decisions
