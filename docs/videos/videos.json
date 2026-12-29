@@ -2,6 +2,27 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-29-what-his-hands-know",
+      "date": "2026-12-29",
+      "title": "What his hands know",
+      "caption": "A Houston factory worker records his work with a camera on his forehead. AI turns the footage into instructions within minutes and a person reviews every video before it reaches the factory floor.",
+      "video": "/runs/2026-12-29/dispatch.mp4",
+      "poster": "/runs/2026-12-29/poster.png",
+      "video_mobile": "/runs/2026-12-29/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-29/poster-540.jpg",
+      "county": "Harris",
+      "beat": "shop-floor-training",
+      "entities": [
+        "Nailor Industries",
+        "Squint",
+        "Houston",
+        "Harris County",
+        "button-lock machine",
+        "spot welder",
+        "forehead camera"
+      ]
+    },
+    {
       "id": "2026-12-26-the-dog-under-the-car",
       "date": "2026-12-26",
       "title": "The dog under the car",
