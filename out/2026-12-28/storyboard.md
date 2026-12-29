@@ -16,7 +16,7 @@ detector lime #C8F22B. Meaning (copy word for word into every brief): a thing th
 ## Continuity devices
 CONTINUITY: CAMERA_MOVE, MOTIF_EVOLUTION
 (MOTIF_EVOLUTION is the sweeper: a shadow, a reveal, a suspect in a lineup, then only a sweeper again. CAMERA_MOVE starts below the sign, comes face to face with the sweeper and climbs to the detector's own eye.)
-1. Detector lime recurs only as the ring round a flagged thing, on frames 4 and 5, and is missing on 7 on purpose.
+1. Detector lime recurs only as the ring round a flagged thing, on frames 4 and 5, on the printed alert on 8 and the card tabs on 9, and is missing on 7 on purpose.
 2. The same white and blue sweeper on 1 (shadow), 4, 5 and 7.
 3. One palette of cerulean, navy asphalt, sign red, caliche, mesquite green and broom gold.
 
@@ -166,20 +166,17 @@ layout: DIAGRAM
 primary_image:
   subject: "a big brass and enamel beam balance standing level, one pan piled with exactly 15 small WRONG WAY signs, the other pan holding one ramp detector on its pole"
   rect:
-  - 0
-  - 0
-  - 1080
-  - 1350
+  - 60
+  - 130
+  - 1020
+  - 740
   bleeds:
-  - top
-  - left
   - right
-  - bottom
 accent: none
-claims: [c3, c6]
+claims: [c3, c6, c7]
 type:
   hook: "One detector ramp costs 15 sign ramps"
-  dek: "A flashing sign system costs about $3,000 a ramp. A detection system costs about $45,000. The scale balances the same money."
+  dek: "A flashing sign system costs about $3,000 a ramp. A detection system that also sends alerts costs about $45,000. Both sides of the scale hold the same money."
 job: "Turns two price tags into one ratio a reader can see."
 numerals:
 - value: "15"
@@ -225,19 +222,18 @@ primary_image:
   subject: "a white municipal street sweeper coming straight up an exit ramp toward the lens, brooms spinning, dust lifting, a driver in a hard hat at the wheel, a lime detection ring lit on the asphalt round it"
   rect:
   - 0
-  - 0
+  - 660
   - 1080
-  - 1350
+  - 690
   bleeds:
-  - top
   - left
   - right
   - bottom
 accent: '#C8F22B'
-claims: [c25, c26]
+claims: [c21, c25, c26]
 type:
   hook: "The sensor saw a street sweeper"
-  dek: "Half of the radar alerts in a test on 10 Interstate 35 ramps were vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp."
+  dek: "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp."
 job: "Answers the cover and explains why the alarms were a problem."
 numerals:
 - value: "10"
@@ -275,7 +271,7 @@ data_in_art:
 
 ```yaml
 slide: 5
-layout: GRID
+layout: FIGURE_SCALE
 primary_image:
   subject: "a lineup wall of painted block with white height rules, four painted columns whose heights are the four shares, a street sweeper in front of the tallest, a sedan at the next, an empty spot at the third, a bicycle with a grackle on its saddle at the shortest"
   rect:
@@ -292,7 +288,7 @@ accent: '#C8F22B'
 claims: [c21, c25, c26, c27, c28, c29]
 type:
   hook: "Meet the ramp sensor's usual suspects"
-  dek: "Those 97 radar alerts came before the AI. 50 percent were other vehicles, 39 percent were real wrong-way drivers, 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals."
+  dek: "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals."
 job: "Shows the four shares of what the radar caught before the AI."
 numerals:
 - value: "97"
@@ -354,7 +350,7 @@ accent: none
 claims: [c12]
 type:
   hook: "Why San Antonio watches its ramps"
-  dek: "An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown in March 2011. Officer Brown was answering a 911 call."
+  dek: "An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown in March 2011. Officer Brown was answering a 911 call. The program began after."
 job: "Says why anybody watches the ramps at all."
 numerals: []
 composition:
@@ -441,20 +437,18 @@ layout: CLOSE_CROP
 primary_image:
   subject: "a traffic center operator at a console seen from the front, face lit by the screens, one hand on the mouse, a big wall clock behind reading two o'clock"
   rect:
-  - 0
-  - 0
-  - 1080
-  - 1350
+  - 540
+  - 240
+  - 540
+  - 1110
   bleeds:
-  - top
-  - left
   - right
   - bottom
-accent: none
+accent: '#C8F22B'
 claims: [c13, c37]
 type:
   hook: "The study said a person must check"
-  dek: "A January 2024 study said staff must review each event before a response begins. Wrong-way events usually come at night, especially after bars close at 2:00 a.m."
+  dek: "Texas A&M researchers wrote in January 2024 that staff must review each event before any response. Wrong-way events usually come at night, especially after bars close at 2:00 a.m."
 job: "Keeps the human in the story and says when it happens."
 numerals:
 - value: "2:00"
@@ -506,11 +500,11 @@ primary_image:
   - left
   - right
   - bottom
-accent: none
-claims: [c19, c25]
+accent: '#C8F22B'
+claims: [c10, c19, c25]
 type:
   hook: "No count since the AI went in"
-  dek: "TxDOT says the AI reduces false alerts. Its pages give no rate and no number of ramps using it. The full drawer holds the test's 97 alerts. The other is empty."
+  dek: "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the test's 97 alerts. The other is empty."
 job: "Says what isn't public, plainly, and leaves the reader wanting it."
 numerals:
 - value: "97"

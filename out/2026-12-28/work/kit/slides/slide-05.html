@@ -1,7 +1,26 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head><body>
-<canvas id="art" width="2160" height="2700"></canvas><div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook">Kit test 5</h1>
-<script>window.FIG={};</script>
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 5 of 9, BEFORE THE AI (c21 c25 c26 c27 c28 c29). LOOK V2 explainer.
+     THE LINEUP WALL. A police lineup wall of painted blue block, white rules every ten percent, four painted pilasters
+     whose heights are the four shares of the 97 pre-AI radar alerts (read from window.FIG, K_M metres per percent), and in
+     front of each its suspect: a street sweeper (other vehicles), a sedan (real wrong-way drivers), an empty lime ring
+     (false calls) and a bicycle with a grackle on its saddle (pedestrians, bicyclists and animals). Every suspect stands in
+     the accent ring, because every one of them was flagged. Raised raking three quarter eye from the left, hard high key.
+     Type low over the scuffed floor (frames 4 and 6 keep theirs in the sky). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:820px; width:936px; text-align:left">Meet the ramp sensor's usual suspects</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:900px; text-align:left; font-size:29px">Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.</p>
+<div class="lab" id="lab0" style="transform:translate(-50%,-100%)">50%</div>
+<div class="lab" id="lab1" style="transform:translate(-50%,-100%)">39%</div>
+<div class="lab" id="lab2" style="transform:translate(-50%,-100%)">8%</div>
+<div class="lab" id="lab3" style="transform:translate(-50%,-100%)">3%</div>
+<script>window.FIG = {"share_other_vehicles": 50, "share_real": 39, "share_false": 8, "share_animals_people": 3};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -14,12 +33,149 @@
 import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
-window.renderReady=(async()=>{
- const {TXT,K,gl,W}=await CH.boot(THREE,init(THREE),initKit,{kicker:"Kit",counter:"05 / 09",src:"c1",fit:{min:80,max:90,maxLines:2}});
- const R=CH.stage(TXT,gl,W,{fov:34,near:0.01,far:600}); TXT.frame(R,{fov:34,from:[2.3,0.9,1.9],look:[0,0.52,0]});
- TXT.studio(R,Object.assign(CH.studioOpts(),{w:12.0,d:10.0,h:5.2,radius:1.0}));
- TXT.deckRig(R,CH.rigSpec(W,3.2,4096),Object.assign(CH.rigOpts([0,0.3,0],{distance:10,shadowFar:28,normalBias:0.0016}),{light:{az:-48,el:34}}));
- const o=K.make('bicycle'); TXT.add(R,o); 
- const shot=await TXT.snapshot(R,{stage:false}); const dbg=document.title=JSON.stringify(CH._dbg||0),cx=CH.develop(shot,gl); CH.seat(cx,{sel:'.hook'}); TXDECK.finish(cx);
+
+/* THE SCALE, stated: every pilaster stands K_M metres above the floor per percentage point of its share, and the white
+ * rules sit every ten points (RULE_STEP * K_M metres), so the wall itself is the scale. */
+const K_M = 0.09, RULE_STEP = 10;
+const PITCH = 2.95;            /* metres between lineup spots */
+const COL_W = 2.3, COL_D = 0.28, CAP = 0.08;
+const FOV = 25.5;
+const KEY = { az: -62, el: 40 };   /* a hard high key from the camera's left, so every pilaster casts onto the wall */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURES ---- */
+  const KEYS = ['share_other_vehicles', 'share_real', 'share_false', 'share_animals_people'];
+  if (Object.keys(FIG).join(',') !== KEYS.join(',')) throw new Error('FIG must carry exactly ' + KEYS.join(', ') + ': ' + Object.keys(FIG).join(','));
+  const SH = [FIG.share_other_vehicles, FIG.share_real, FIG.share_false, FIG.share_animals_people];
+  if (!SH.every((v) => Number.isFinite(v) && v > 0)) throw new Error('a share is not a positive number');
+  const tot = SH.reduce((a, b) => a + b, 0);
+  if (tot !== 100) throw new Error('the four shares sum to ' + tot + ', not 100');
+  const HT = SH.map((v) => v * K_M);
+  const NRULE = Math.ceil(Math.max(...SH) / RULE_STEP);
+  const labs = ['lab0', 'lab1', 'lab2', 'lab3'].map((id) => document.getElementById(id));
+  labs.forEach((el, i) => { if (el.textContent !== SH[i] + '%') throw new Error('label ' + i + ' reads ' + el.textContent + ', FIG says ' + SH[i] + '%'); });
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Before the AI", counter: "05 / 09", src: "c21 c25 c26 c27 c28 c29", fit: { min: 72, max: 86, maxLines: 2 } });
+  /* the type block sits low: its foot lands just above the footer */
+  { const hk = document.getElementById('hook'), dk = document.getElementById('dek');
+    const hh = hk.getBoundingClientRect().height, dh = dk.getBoundingClientRect().height;
+    hk.style.top = Math.round(1178 - dh - 18 - hh) + 'px'; CH.follow(); }
+
+  const SX = [0, 1, 2, 3].map((i) => i * PITCH);
+  const XC = (SX[0] + SX[3]) / 2;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 400, fog: 0 });
+  const CAM = [-4.6, 6.6, 31.5];
+  const look = CH.aim(THREE, R, TXT, CAM, [XC - 0.05, 2.3, 0], 548, 442, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+
+  /* ---- THE ROOM: the tone's studio, sized well past the frame, with the lineup wall standing in it ---- */
+  CH.KEY_SCALE = 1.45;
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 60, d: 40, h: 14, radius: 2.0, env: 0.62, hemi: 0.42 }));
+  R.scene.traverse((m) => { if (m.userData && m.userData.txStudio) m.position.z = -1.2; });
+
+  /* THE FLOOR: warm scuffed concrete, tyre arcs and sweeper swirls ground in, saw cut joints */
+  const floorPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 505 : 505);
+    g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * h, rr = 60 + r() * 260;   /* trowel clouds */
+      const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, bump ? 'rgba(0,0,0,.08)' : 'rgba(170,110,80,' + (0.05 + 0.08 * r()) + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+    g.lineCap = 'round';
+    for (let i = 0; i < 40; i++) { g.strokeStyle = bump ? 'rgba(0,0,0,.12)' : 'rgba(90,70,110,' + (0.04 + 0.07 * r()) + ')'; g.lineWidth = 6 + r() * 14;   /* tyre arcs */
+      g.beginPath(); const cx = r() * w, cy = r() * h, rad = 200 + r() * 600, a0 = r() * 6.28; g.arc(cx, cy, rad, a0, a0 + 0.4 + r() * 0.9); g.stroke(); }
+    for (let i = 0; i < 9; i++) { const cx = r() * w, cy = r() * h;   /* broom swirls */
+      for (let k = 0; k < 30; k++) { g.strokeStyle = bump ? 'rgba(0,0,0,.05)' : 'rgba(120,90,80,.05)'; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, 20 + k * 3.2, r() * 6, r() * 6 + 2.4); g.stroke(); } }
+    for (let n = 0; n < 26000; n++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.25)' : 'rgba(130,90,70,.12)') : 'rgba(255,255,255,.2)'; g.fillRect(r() * w, r() * h, 1.6, 1.6); }
+    g.fillStyle = bump ? 'rgba(0,0,0,.7)' : 'rgba(70,55,95,.35)';   /* saw cuts */
+    g.fillRect(0, h / 2 - 2, w, 4); g.fillRect(w / 2 - 2, 0, 4, h);
+  };
+  const fMap = CH.canvasTex(THREE, 1024, 1024, floorPaint(false), [6, 4]);
+  const fBumpT = CH.canvasTex(THREE, 1024, 1024, floorPaint(true), [6, 4]); fBumpT.colorSpace = THREE.NoColorSpace;
+  const floorMat = new THREE.MeshStandardMaterial({ name: 'conc-pad-floor', color: 0x8a78ea, map: fMap, bumpMap: fBumpT, bumpScale: 1.2, roughness: 0.72 });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 24), floorMat); floor.rotation.x = -Math.PI / 2; floor.position.set(XC, 0.002, 8); floor.receiveShadow = true; floor.userData.txBevel = false; R.scene.add(floor);
+
+  /* THE WALL: the kit's painted block, ruled by this frame (its own rules off), longer and taller than the frame needs */
+  const wall = K.make('lineup_wall', { w: 26, h: 8.4, pitch: RULE_STEP * K_M, steps: 0, color: 0x2a63d6 });
+  wall.position.set(XC, 0, 0); R.scene.add(wall);
+  /* a coved concrete base course where the wall meets the floor */
+  { const base = TXT.roundedBox(26, 0.16, 0.2, 0.03, new THREE.MeshStandardMaterial({ name: 'conc-base', color: 0xd9a888, roughness: 0.85 })); base.position.set(XC, 0.08, 0.02); base.castShadow = base.receiveShadow = true; R.scene.add(base); }
+
+  /* THE PILASTERS: painted block standing proud of the wall, each exactly HT[i] tall, gloss enamel with a darker top lip */
+  const COLC = [0xff5a4a, 0x14b4a8, 0xffc22e, 0x8a4cf0];
+  const cols = [];
+  for (let i = 0; i < 4; i++) {
+    const m = new THREE.MeshPhysicalMaterial({ name: 'enamel-paint-pilaster-' + i, color: COLC[i], roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+    const c = new THREE.Group(); c.name = 'pilaster-' + i; R.scene.add(c);
+    const sh = TXT.roundedBox(COL_W, HT[i] - CAP, COL_D * 2, 0.03, m); sh.position.set(SX[i], (HT[i] - CAP) / 2, 0); sh.castShadow = sh.receiveShadow = true; c.add(sh);
+    const cm = new THREE.MeshPhysicalMaterial({ name: 'enamel-paint-coping-' + i, color: new THREE.Color(COLC[i]).multiplyScalar(0.86), roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+    const cp = TXT.roundedBox(COL_W + 0.08, CAP, COL_D * 2 + 0.08, 0.025, cm); cp.position.set(SX[i], HT[i] - CAP / 2, 0.02); cp.castShadow = cp.receiveShadow = true; c.add(cp);
+    /* painted courses: a faint raked joint every block course across the pilaster face, under the paint */
+    const jm = new THREE.MeshStandardMaterial({ name: 'paint-joint-' + i, color: new THREE.Color(COLC[i]).multiplyScalar(0.72), roughness: 0.7 });
+    for (let y = 0.204; y < HT[i] - CAP - 0.03; y += 0.204) { const j = TXT.roundedBox(COL_W - 0.02, 0.012, 0.006, 0.002, jm); j.position.set(SX[i], y, COL_D + 0.001); j.userData.txBevel = false; R.scene.add(j); }
+    cols.push(c);
+  }
+  /* THE RULES: one white rule every ten points, across the wall and over the pilasters, raised so each casts */
+  const ruleMat = new THREE.MeshStandardMaterial({ name: 'white-line-paint', color: 0xf8f6ee, roughness: 0.45 });
+  for (let s = 1; s <= NRULE + 3; s++) { const y = s * RULE_STEP * K_M;
+    const l = TXT.roundedBox(26, 0.04, 0.02, 0.006, ruleMat); l.position.set(XC, y, 0.012); l.castShadow = true; l.name = 'rule-' + s; R.scene.add(l);
+    for (let i = 0; i < 4; i++) if (y < HT[i] - CAP - 0.03) { const f = TXT.roundedBox(COL_W + 0.004, 0.04, 0.02, 0.006, ruleMat); f.position.set(SX[i], y, COL_D + 0.012); f.castShadow = true; R.scene.add(f); } }
+  /* THE CHECK: each pilaster's drawn height is its share times K_M */
+  cols.forEach((c, i) => { c.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(c); if (Math.abs(bb.max.y - HT[i]) > 0.003 || bb.min.y > 0.003) throw new Error('pilaster ' + i + ' spans ' + bb.min.y.toFixed(3) + ' to ' + bb.max.y.toFixed(3) + ', FIG gives ' + HT[i].toFixed(3)); });
+  if (!(HT[0] > HT[1] && HT[1] > HT[2] && HT[2] > HT[3])) throw new Error('the pilasters are not in the order of the shares');
+
+  /* ---- THE SUSPECTS ---- */
+  const sw = K.make('street_sweeper', { driver: false, beacon: true }); sw.position.set(SX[0], 0, 3.35); R.scene.add(sw); TXT.contact(R, sw);
+  const car = K.make('sedan', { color: 0xc8324a, metallic: true, seed: 5 }); car.position.set(SX[1], 0, 2.7); R.scene.add(car); TXT.contact(R, car);
+  const bike = K.make('bicycle', {}); bike.position.set(SX[3], 0, 0.75); bike.rotation.y = -1.25; R.scene.add(bike); TXT.contact(R, bike);
+  bike.updateMatrixWorld(true);
+  const seatW = new THREE.Vector3(0, 0.962, -0.28).applyMatrix4(bike.matrixWorld);
+  const bird = K.make('grackle', { headYaw: 0.6 }); bird.scale.setScalar(1.8); bird.position.copy(seatW); bird.rotation.y = 0.5; R.scene.add(bird);
+
+  /* THE RINGS: the accent, a flag on the floor under every thing the sensor flagged, the empty spot included */
+  const rings = [
+    CH.flag(THREE, { rx: 1.75, rz: 3.55, w: 0.11 }), CH.flag(THREE, { rx: 1.4, rz: 2.85, w: 0.11 }),
+    CH.flag(THREE, { rx: 1.05, rz: 1.05, w: 0.11 }), CH.flag(THREE, { rx: 0.95, rz: 1.0, w: 0.1 })];
+  const RZ = [3.35, 2.7, 1.5, 0.95];
+  rings.forEach((m, i) => { const g = new THREE.Group(); g.add(m); g.position.set(SX[i], 0.006, RZ[i]); g.name = 'flag-' + i; R.scene.add(g); rings[i] = g; });
+
+  /* ---- THE LIGHT ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 26, 4096), Object.assign(CH.rigOpts([XC, 1.5, 2], { distance: 40, shadowFar: 110, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  /* THE LINEUP LAMPS: one hard downlight over each spot, off the top of the frame, so each suspect stands in its own scallop of light */
+  SX.forEach((x, i) => { const L = new THREE.SpotLight(0xfff1dc, 280, 0, 0.34, 0.5, 2); L.position.set(x, 7.6, 2.6); L.target.position.set(x, 1.2, 0.2); L.castShadow = false; L.name = 'lineup-lamp-' + i; R.scene.add(L); R.scene.add(L.target); });
+
+  /* ---- THE LABELS at the head of each pilaster ---- */
+  const heads = [0, 1, 2, 3].map((i) => CH.pin(THREE, R, 'lab' + i, [SX[i], HT[i] + 0.12, COL_D], 0, 0));
+  window.__dbg05 = { heads: heads.map((q) => q.map(Math.round)), feet: SX.map((x) => CH.project(THREE, R, [x, 0, 0]).map(Math.round)), front: CH.project(THREE, R, [0, 0, 6.6]).map(Math.round) };
+  document.title = JSON.stringify(window.__dbg05);
+
+  /* ---- THE FILM: the gutter brooms turn, the beacons flash, the grackle looks about, the rings breathe ---- */
+  const brooms = []; sw.traverse((o) => { if (o.name === 'gutter-broom') brooms.push(o); });
+  if (brooms.length < 2) throw new Error('the sweeper has ' + brooms.length + ' gutter brooms');
+  brooms.forEach((b, n) => TXT.act(R, b, 'spin', { name: 'gutter-broom-' + n, axis: 'y', speed: n % 2 ? -4.2 : 4.2 }));
+  const beacons = []; sw.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === 'CapsuleGeometry') beacons.push(o); });
+  beacons.forEach((b, n) => TXT.act(R, b, 'blink', { name: 'beacon-' + n, period: 0.9, duty: 0.5, low: 0.15 }));
+  TXT.act(R, bird, 'fn', { name: 'grackle', fn: (t, obj, rest) => { const k = Math.sin(2 * Math.PI * t / 2.4); obj.rotation.y = rest.rotation.y + 0.55 * k; obj.position.y = rest.position.y + 0.02 * Math.max(0, Math.sin(2 * Math.PI * t / 1.2)); } });
+  rings.forEach((g, n) => TXT.act(R, g, 'pulse', { name: 'flag-' + n, amp: 0.05, period: 1.8 + 0.2 * n }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 210, a: 0.72 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
 })();
-</script></body></html>
+</script>
+</body>
+</html>

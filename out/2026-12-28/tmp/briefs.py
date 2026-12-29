@@ -7,7 +7,7 @@ by={s['n']:s for s in S}
 for s in S:
     n=s['n'];nn=f'{n:02d}';c=C['slides'][f'S{n}'];fig={k:val(k) for k in need[n]}
     nb="\n".join(f"- frame {m}: {by[m]['neigh']}. Type: {by[m]['seat']}" for m in (n-1,n+1) if m in by)
-    acc=f"It IS on this frame, under eight percent of it." if s['acc'] else "It is NOT on this frame. Nothing here may be lime or a near yellow green."
+    acc=f"It IS on this frame, at least half a percent and under eight percent of it, unlit so the grade keeps its hue." if s['acc'] else "It is NOT on this frame. Nothing here may be lime or a near yellow green."
     t=f"""# Slide brief, frame {n} of 9, {D} (BESPOKE, LOOK V2 explainer)
 
 **You are the artist for this frame only.** Read `knowledge/carousel/BESPOKE.md` first, then CLAUDE.md LOOK V2 and `knowledge/carousel/ARSENAL.md` (ENGINE, KIT, LIBRARIES), each once. The story in one line: San Antonio's freeway ramp sensors flagged harmless traffic, mainly street sweepers, as wrong-way drivers, so TxDOT added AI to sort the alerts, and nobody has published how well it works.

@@ -38,21 +38,22 @@
    "counter": "03 / 09",
    "kicker": "The price",
    "headline": "One detector ramp costs 15 sign ramps",
-   "body": "A flashing sign system costs about $3,000 a ramp. A detection system costs about $45,000. Both sides of the scale hold the same money.",
+   "body": "A flashing sign system costs about $3,000 a ramp. A detection system that also sends alerts costs about $45,000. Both sides of the scale hold the same money.",
    "claims": [
     "c3",
-    "c6"
+    "c6",
+    "c7"
    ],
    "labels": [],
    "file": "slides/slide-03.html",
-   "cite": "c3 c6"
+   "cite": "c3 c6 c7"
   },
   "S4": {
    "n": 4,
    "counter": "04 / 09",
    "kicker": "The answer",
    "headline": "The sensor saw a street sweeper",
-   "body": "In a test before the AI, half of the radar alerts on 10 Interstate 35 ramps were vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
+   "body": "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
    "claims": [
     "c21",
     "c25",

@@ -1,7 +1,23 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head><body>
-<canvas id="art" width="2160" height="2700"></canvas><div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook">Kit test 4</h1>
-<script>window.FIG={};</script>
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 4 of 9, THE ANSWER (c21 c25 c26). LOOK V2 explainer. THE SHOWSTOPPER.
+     THE CULPRIT COMES UP THE RAMP. A white municipal street sweeper drives straight at a low wide lens up the navy exit
+     ramp (flow -1: lawful traffic runs away from the camera, so the sweeper coming toward us is exactly what the sensor
+     reads as a wrong-way driver). Gutter brooms turning, caliche dust lifting, amber beacons, a driver in a hard hat seen
+     small through the windshield, a lime detection ring painted in light round it (the accent: a thing the ramp sensor
+     flagged as a wrong-way driver). The detector pole stands on the left shoulder with its radar on the truck; ten white
+     delineator posts, one per test ramp (FIG.test_ramps), march up the right shoulder. San Antonio far off.
+     Type: top right, right aligned, in the open sky over the hopper. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:440px; top:146px; width:560px; text-align:right">The sensor saw a street sweeper</h1>
+<p class="dek" id="dek" data-follow="16" style="left:420px; width:580px; text-align:right">In a test before the AI, half of the radar alerts on 10 Interstate 35 ramps were vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.</p>
+<script>window.FIG = {"test_ramps": 10};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -14,12 +30,122 @@
 import * as THREE from '@@ASSETS@@/js/three.module.min.js';
 import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
-window.renderReady=(async()=>{
- const {TXT,K,gl,W}=await CH.boot(THREE,init(THREE),initKit,{kicker:"Kit",counter:"04 / 09",src:"c1",fit:{min:80,max:90,maxLines:2}});
- const R=CH.stage(TXT,gl,W,{fov:32,near:0.01,far:600}); TXT.frame(R,{fov:32,from:[4.4,1.3,6],look:[0,0.7,0]});
- TXT.studio(R,Object.assign(CH.studioOpts(),{w:42.0,d:35.0,h:18.2,radius:3.5}));
- TXT.deckRig(R,CH.rigSpec(W,8.0,4096),Object.assign(CH.rigOpts([0,0.75,0],{distance:25,shadowFar:70,normalBias:0.004}),{light:{az:-48,el:34}}));
- const o=K.make('patrol_car'); TXT.add(R,o); 
- const shot=await TXT.snapshot(R,{stage:false}); const dbg=document.title=JSON.stringify(CH._dbg||0),cx=CH.develop(shot,gl); CH.seat(cx,{sel:'.hook'}); TXDECK.finish(cx);
+
+/* THE FIGURE: one delineator post per test ramp, read from FIG, counted back from the scene */
+const FIG = window.FIG;
+if (Object.keys(FIG).join(',') !== 'test_ramps') throw new Error('FIG must carry exactly test_ramps');
+const NPOST = FIG.test_ramps;
+if (!Number.isInteger(NPOST) || NPOST < 1) throw new Error('test_ramps is not a positive whole number: ' + NPOST);
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The answer", counter: "04 / 09", src: "c21 c25 c26", fit: { min: 76, max: 88, maxLines: 3 } });
+
+  /* ---- THE CAMERA: low (1.1 m), wide, three quarter front, standing in the lane the sweeper is driving down ---- */
+  const FOV = 58, CAM = [1.8, 1.0, 0.9], KEY = { az: 205, el: 30 };
+  const W2 = Object.assign({}, W, { clouds: 0.22, horizonGlow: 0.55, span: 0.5, zenith: 0x1b58c8, horizon: 0x9fd8ff, haze: 0xc6e6ff });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 9000, fog: W.fogDensity * 0.7 });
+
+  /* the ramp: flow -1, so lawful traffic runs AWAY from the camera and a vehicle facing +z is the wrong-way reading */
+  const ramp = K.make('exit_ramp', { flow: -1, length: 120 }); R.scene.add(ramp); const at = ramp.userData.at, pitch = ramp.userData.pitch;
+
+  /* ---- THE SWEEPER, the hero, turned a few degrees toward the lens so its left flank and hopper show ---- */
+  const SZ = -8.6, SX = -1.0;
+  const sw = K.make('street_sweeper', { driver: true, beacon: true });
+  sw.position.set(SX, at(SX, SZ), SZ); sw.rotation.set(pitch, 0.74, 0, 'YXZ'); R.scene.add(sw);
+  /* its own beacon material, so the blink touches only the beacons */
+  const beaconMat = CH.M.amber.clone(); beaconMat.emissiveIntensity = 2.4; beaconMat.name = 'sweeper-beacon-lens';
+  const beacons = [], brooms = [];
+  sw.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === 'CapsuleGeometry' && o.material === CH.M.amber) { o.material = beaconMat; beacons.push(o); } if (o.name === 'gutter-broom') brooms.push(o); });
+  if (beacons.length !== 2) throw new Error('expected 2 beacons, found ' + beacons.length);
+  if (brooms.length !== 2) throw new Error('expected 2 gutter brooms, found ' + brooms.length);
+
+  /* ---- THE FLAG: the lime ring the sensor painted round the thing it flagged ---- */
+  const ring = new THREE.Group(); const fl = CH.flag(THREE, { rx: 2.35, rz: 4.1, w: 0.16 }); ring.add(fl);
+  ring.position.set(SX + 0.1, at(SX, SZ - 0.4) + 0.025, SZ - 0.2); ring.rotation.set(pitch, 0.74, 0, 'YXZ'); R.scene.add(ring);
+  /* a thin echo ring that breathes outward, the alarm's ping */
+  const ping = new THREE.Group(); const fl2 = CH.flag(THREE, { rx: 2.75, rz: 4.6, w: 0.05 }); ping.add(fl2);
+  ping.position.copy(ring.position); ping.rotation.copy(ring.rotation); R.scene.add(ping);
+
+  /* ---- THE DETECTOR on the left shoulder, its radar turned up the ramp at the truck ---- */
+  const det = K.make('ramp_detector', { height: 4.6, tilt: 0.12 });
+  det.position.set(5.3, at(0, -17), -17); det.rotation.y = -0.3; R.scene.add(det);
+
+  /* ---- TEN DELINEATOR POSTS, one per test ramp, on the right shoulder edge, receding up the ramp ---- */
+  const postMat = K.mat('flexible-post-polyurethane-white', { color: 0xf4f2ea, roughness: 0.42, clearcoat: 0.4 }, true);
+  const sheet = new THREE.MeshPhysicalMaterial({ name: 'retroreflective-sheeting-silver', color: 0xe9f1ff, roughness: 0.22, metalness: 0.35, clearcoat: 1, emissive: 0xdfeaff, emissiveIntensity: 0.25 });
+  const sheetA = new THREE.MeshPhysicalMaterial({ name: 'retroreflective-sheeting-amber', color: 0xffb21f, roughness: 0.25, clearcoat: 1, emissive: 0xff9a00, emissiveIntensity: 0.35 });
+  const baseMat = K.mat('rubber-post-base', { color: 0x2b3157, roughness: 0.8 });
+  const posts = [];
+  for (let i = 0; i < NPOST; i++) {
+    const g = new THREE.Group(), H = 1.05;
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, H - 0.04, 28), postMat); sh.position.y = (H - 0.04) / 2 + 0.05; g.add(sh);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), postMat); cap.position.y = H + 0.01; g.add(cap);
+    [0.86, 0.72].forEach((y, k) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.0445, 0.0445, 0.075, 28), k ? sheetA : sheet); b.position.y = y; b.userData.txSurface = false; g.add(b); });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.07, 28), baseMat); base.position.y = 0.035; g.add(base);
+    for (let b = 0; b < 4; b++) { const bo = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.02, 6), CH.M.chrome); const a = b / 4 * Math.PI * 2 + 0.4; bo.position.set(Math.cos(a) * 0.08, 0.075, Math.sin(a) * 0.08); g.add(bo); }
+    const z = -12.0 - i * 4.0, x = 3.85;
+    g.position.set(x, at(x, z) - 0.06, z); g.rotation.x = pitch; g.rotation.z = (i % 3 - 1) * 0.02; g.name = 'test-ramp-post';
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    R.scene.add(g); posts.push(g);
+  }
+  let counted = 0; R.scene.traverse((o) => { if (o.name === 'test-ramp-post') counted++; });
+  if (counted !== FIG.test_ramps) throw new Error('drew ' + counted + ' posts, FIG.test_ramps is ' + FIG.test_ramps);
+
+  /* ---- SAN ANTONIO far off, and a far streetlight on the ramp ---- */
+  const city = K.make('city_skyline', { city: 'san_antonio', seed: 3 }); city.position.set(2600, -8, -4800); city.rotation.y = -0.5; R.scene.add(city);
+
+  /* ---- DUST: the brooms lift caliche, soft puffs at their feet, drifting back ---- */
+  const dustTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = CH.rng(7);
+    for (let k = 0; k < 14; k++) { const x = 30 + r() * 68, y = 34 + r() * 60, rr = 18 + r() * 30, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(255,255,255,0.32)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const dusts = []; const dr = CH.rng(41);
+  sw.updateMatrixWorld(true);
+  brooms.forEach((b, bi) => { for (let k = 0; k < 9; k++) {
+    const m = new THREE.SpriteMaterial({ map: dustTex, color: 0xf3d9a8, transparent: true, opacity: 0.62 - k * 0.05, depthWrite: false });
+    const s = new THREE.Sprite(m); const p = new THREE.Vector3(b.position.x * (1.15 + dr() * 0.3) + (b.position.x > 0 ? 0.2 : -0.2) * k * 0.3, 0.25 + k * 0.1, b.position.z - 0.2 - k * 0.55);
+    sw.localToWorld(p); s.position.copy(p); const sc = 0.9 + k * 0.32 + dr() * 0.3; s.scale.set(sc * 1.4, sc, 1); s.renderOrder = 5; R.scene.add(s); dusts.push(s); } });
+
+  /* ---- AIM AND LIGHT ---- */
+  CH.aim(THREE, R, TXT, CAM, [SX + 1.1, at(SX, SZ) + 1.2, SZ + 2.4], 470, 950, FOV);
+  /* every post must be in frame and not hidden behind the truck: project its reflector band and ray-test it */
+  { R.scene.updateMatrixWorld(true); const rc = new THREE.Raycaster(), occ = [], bad = []; sw.traverse((o) => { if (o.isMesh) occ.push(o); });
+    posts.forEach((g, i) => { const p = new THREE.Vector3(0, 0.86, 0); g.localToWorld(p); const q = CH.project(THREE, R, [p.x, p.y, p.z]);
+      if (q[0] < 8 || q[0] > CH.W - 8 || q[1] < 8 || q[1] > CH.H - 8) bad.push('post ' + (i + 1) + ' out of frame at ' + q.map(Math.round));
+      const d = p.clone().sub(R.camera.position), L = d.length(); rc.set(R.camera.position, d.normalize()); rc.far = L - 0.1;
+      if (rc.intersectObjects(occ, false).length) bad.push('post ' + (i + 1) + ' hidden at ' + q.map(Math.round)); });
+    if (bad.length) throw new Error('of ' + NPOST + ' posts: ' + bad.join('; ')); }
+  TXT.sky(R, W2);
+  CH.KEY_SCALE = 1.15; TXT.deckRig(R, CH.rigSpec(W2, 18, 4096), Object.assign(CH.rigOpts([SX, 1, SZ], { distance: 40, shadowFar: 120, normalBias: 0.02 }), { light: KEY }));
+  TXT.contact(R, sw);
+  TXT.weather(R, { grime: 0.35, height: 0.9, mottle: 0.3 });
+
+  /* ---- THE SLIDE ACTS: brooms turn, beacons flash, the ping breathes, dust drifts ---- */
+  TXT.act(R, brooms[0], 'spin', { name: 'gutter-broom-a', axis: 'y', speed: 5.5 });
+  TXT.act(R, brooms[1], 'spin', { name: 'gutter-broom-b', axis: 'y', speed: -5.5 });
+  TXT.act(R, beacons[0], 'blink', { name: 'beacon-a', period: 0.9, duty: 0.5, low: 0.15 });
+  TXT.act(R, beacons[1], 'fn', { name: 'beacon-b', fn: (t, obj) => { const on = ((t + 0.45) % 0.9) / 0.9 < 0.5; obj.material.emissiveIntensity = on ? 2.4 : 0.36; } });
+  TXT.act(R, ping, 'fn', { name: 'flag-ping', fn: (t, obj, rest) => { const ph = (t % 1.6) / 1.6, k = 1 + 0.12 * Math.sin(Math.PI * ph); obj.scale.set(rest.scale.x * k, rest.scale.y, rest.scale.z * k); fl2.visible = ph < 0.8; } });
+  dusts.forEach((d, i) => TXT.act(R, d, 'fn', { name: 'dust-' + i, fn: (t, obj, rest) => { const w = Math.sin(t * 1.3 + i); obj.position.set(rest.position.x + 0.15 * w, rest.position.y + 0.06 * t % 0.5, rest.position.z - 0.25 * Math.sin(t * 0.7 + i * 0.5)); obj.material.rotation = 0.2 * Math.sin(t * 0.8 + i); } }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    ['.src', '.tx-site'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.66, fade: 110 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 200, a: 0.45 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
 })();
-</script></body></html>
+</script>
+</body>
+</html>

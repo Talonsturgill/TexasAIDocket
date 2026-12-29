@@ -33,9 +33,9 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `The price`
 - counter: `03 / 09`
 - headline (verbatim): `One detector ramp costs 15 sign ramps`
-- dek (verbatim): `A flashing sign system costs about $3,000 a ramp. A detection system costs about $45,000. Both sides of the scale hold the same money.`
+- dek (verbatim): `A flashing sign system costs about $3,000 a ramp. A detection system that also sends alerts costs about $45,000. Both sides of the scale hold the same money.`
 - labels: []
-- claim ids (the `src` furniture): `c3 c6`
+- claim ids (the `src` furniture): `c3 c6 c7`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.

@@ -1,0 +1,21 @@
+{
+  "slides": [
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3908,
+        0.7563,
+        0.9596
+      ],
+      "band_ratio": 1.3441
+    }
+  ],
+  "fails": 0,
+  "warns": 2,
+  "verdict": "WARN"
+}

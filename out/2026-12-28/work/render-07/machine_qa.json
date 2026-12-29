@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "busy art under text (bg edge density 0.08) beneath 'The change' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "worst-point contrast 3.4 on '07 / 09' (box mean 3.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.8235,
+        0.8424,
+        0.6011
+      ],
+      "band_ratio": 0.8029
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 6 of 9, WHY IT EXISTS (c12). LOOK V2 explainer, the deck's one quiet frame.
+     FIRST LIGHT AT THE FOOT OF THE RAMP. A white patrol car, its light bar dark, stands on the right shoulder at the foot
+     of an empty exit ramp at dawn. An officer of today (no real person) stands at its tail, turned three quarters away,
+     looking up the ramp toward the low sun, where a WRONG WAY sign keeps its red border lit and three grackles cross the
+     sky. No crash, no wreck, no flowers, no memorial. Eye 1.6 m above the shoulder, a 40 degree lens, the key the
+     dawn itself, low on the deck's bearing. Type in the deep blue upper sky, top left. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:168px; width:820px; text-align:left">Why San Antonio watches its ramps</h1>
+<p class="dek" id="dek" data-follow="22" style="left:78px; width:700px; text-align:left">An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown in March 2011. Officer Brown was answering a 911 call. The program began after.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE LAYOUT is built in the ramp's own frame (the camera looks along local -z, local +x is to its right) and turned
+ * onto the world by THETA, so the low sun on the deck's bearing (az SUN_AZ) stands ahead and to the left, up the ramp:
+ * in local terms the sun's horizontal bearing is SUN_LOCAL degrees, measured like az (atan2(x, z)). */
+const SUN_AZ = -48, SUN_EL = 12, SUN_LOCAL = -164;
+const THETA = (SUN_AZ - SUN_LOCAL) * Math.PI / 180;
+const GRADE = 0.045, Z0 = 26;                        /* the ramp's grade, and where its foot lies behind the camera */
+const FOV = 40;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* THE FIGURES: this frame draws no count, length or share, and the brief gives none. */
+  if (Object.keys(FIG).length !== 0) throw new Error('slide 06 draws no figure, but FIG carries ' + Object.keys(FIG).join(','));
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Why it exists", counter: "06 / 09", src: "c12", fit: { min: 76, max: 92, maxLines: 2 } });
+
+  const c = Math.cos(THETA), s = Math.sin(THETA);
+  const toW = (x, z) => [x * c + z * s, -x * s + z * c];
+  const hAt = (z) => -(z - Z0) * GRADE;               /* the ramp surface height at local z (it climbs toward -z) */
+  const P = (x, y, z) => { const q = toW(x, z); return new THREE.Vector3(q[0], y, q[1]); };
+  const PITCH = Math.atan(GRADE);
+  function place(o, x, z, yaw, lift, pitch) { const p = P(x, hAt(z) + (lift || 0), z); o.position.copy(p); o.rotation.order = 'YXZ'; o.rotation.set(pitch == null ? PITCH : pitch, THETA + (yaw || 0), 0); return o; }
+
+  /* ---- THE DAWN: the deck's explainer sky carried to first light. A deep blue zenith over a peach and rose band, the
+   * sun's glow sitting on the horizon (skyEl) on the deck's own bearing, the key low and warm on that same bearing. ---- */
+  const W2 = Object.assign({}, W, {
+    zenith: 0x0a2ea6, horizon: 0x7cb6ff, haze: 0xcfe0ff, ground: 0xe59a7a, sun: 0xff9a5a, skyEl: 3,
+    sunDisc: 16, glow: 1.05, horizonGlow: 0.9, span: 0.6, clouds: 0.12, fogDensity: 0.0018, exposure: 1.0,
+    rig: { key: { color: 0xffd4ae, i: 5.0, radius: 12 }, rim: { color: 0xffa6c4, i: 2.4, pos: [-8, 4, -8] },
+           fill: { color: 0x4a6ee6, i: 0.8, pos: [-4, 3, 9] }, ambient: { color: 0x5f86ea, i: 0.45 } }
+  });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 7000 });
+  const CAM_L = [0.9, 9.0], EYE = hAt(CAM_L[1]) + 1.6, YAW = 8.5 * Math.PI / 180, TILT = 1.2 * Math.PI / 180;
+  const camW = P(CAM_L[0], EYE, CAM_L[1]);
+  const lookW = P(CAM_L[0] + 40 * Math.sin(YAW), EYE + 40 * Math.tan(TILT), CAM_L[1] - 40 * Math.cos(YAW));
+  TXT.frame(R, { fov: FOV, from: camW.toArray(), look: lookW.toArray() });
+  TXT.sky(R, W2);
+
+  /* the land beyond the verges, so the horizon is ground and not a void */
+  TXT.ground(R, { surface: 'grass', size: 1800, color: 0x5a9a4c, seed: 28 });
+  R.scene.traverse((o) => { if (o.isMesh && o.userData && o.userData.txGround) o.position.y = -1.6; });
+
+  /* ---- THE RAMP: one lane, flow 1, so a camera at its foot sees the face of the sign up the slope ---- */
+  const ramp = K.make('exit_ramp', { flow: 1, length: 110, grade: GRADE, verge: 40 });
+  ramp.position.copy(P(0, 0, Z0)); ramp.rotation.y = THETA; R.scene.add(ramp);
+
+  /* ---- THE PATROL CAR, the frame's subject: white, its light bar dark, tyres on the shoulder ---- */
+  /* the chassis patrol_car carries a push bumper that read as a toy at this size, so the car is built here the same way
+   * (the kit sedan in white, a navy light bar) without it, and with its lenses dark: coloured glass, no light in them */
+  const car = new THREE.Group(); car.name = 'patrol-car';
+  { const sed = K.make('sedan', { color: 0xf7f6f0, seed: 3 }); car.add(sed); sed.updateMatrixWorld(true);
+    const top = new THREE.Box3().setFromObject(sed).max.y, bar = new THREE.Group();
+    const base = TXT.roundedBox(1.16, 0.05, 0.3, 0.02, CH.M.navy); base.position.y = 0.025; bar.add(base);
+    [[-0.42, 0x23357a], [-0.2, 0x23357a], [0.2, 0x7a1626], [0.42, 0x7a1626]].forEach((q) => {
+      const lm = new THREE.MeshPhysicalMaterial({ name: 'lightbar-lens-polycarbonate', color: q[1], emissive: q[1], emissiveIntensity: 0.06, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 });
+      const l = TXT.roundedBox(0.2, 0.1, 0.26, 0.035, lm); l.position.set(q[0], 0.1, 0); bar.add(l); });
+    const mid = TXT.roundedBox(0.18, 0.08, 0.24, 0.03, CH.M.alu); mid.position.set(0, 0.09, 0); bar.add(mid);
+    bar.position.set(0, top - 0.012, -0.12); car.add(bar);
+    car.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); }
+  place(car, 3.05, 1.4, 0.14, 0); TXT.add(R, car); TXT.contact(R, car);
+  /* dust on the sills and dew on the roof and bonnet: small clear beads where the eye lands */
+  car.updateMatrixWorld(true);
+  const cbox = new THREE.Box3().setFromObject(car);
+  {
+    const r = CH.rng(611), dewMat = new THREE.MeshPhysicalMaterial({ name: 'dew-water-glass', color: 0xffffff, roughness: 0.02, transmission: 0.9, thickness: 0.004, ior: 1.33, clearcoat: 1 });
+    dewMat.userData.txSurface = false;
+    const dg = new THREE.SphereGeometry(1, 10, 6), dew = new THREE.InstancedMesh(dg, dewMat, 900), m4 = new THREE.Matrix4(), ray = new THREE.Raycaster(), hits = [];
+    const meshes = []; car.traverse((o) => { if (o.isMesh) meshes.push(o); });
+    let n = 0;
+    for (let i = 0; i < 4000 && n < 900; i++) {
+      const lx = cbox.min.x + r() * (cbox.max.x - cbox.min.x), lz = cbox.min.z + r() * (cbox.max.z - cbox.min.z);
+      ray.set(new THREE.Vector3(lx, cbox.max.y + 1, lz), new THREE.Vector3(0, -1, 0));
+      const h = ray.intersectObjects(meshes, false)[0];
+      if (!h || h.point.y < cbox.min.y + 0.85 || !h.face || /glass/i.test(h.object.material.name || '') || h.object.material.transparent) continue;
+      const rr = 0.0025 + r() * r() * 0.006;
+      m4.makeScale(rr, rr * 0.55, rr); m4.setPosition(h.point.x, h.point.y + rr * 0.3, h.point.z); dew.setMatrixAt(n++, m4);
+    }
+    dew.count = n; dew.userData.txBevel = false; dew.castShadow = false; R.scene.add(dew);
+  }
+
+  /* ---- THE OFFICER, at the tail of the car, turned three quarters away, looking up the ramp. Small in the frame, the
+   * key on the side the camera sees, nobody's likeness. ---- */
+  const off = K.make('person', { seed: 12, role: 'official', pose: 'stand', hat: 'cap', hatColor: 0x1f2a5a, shirt: 0x2b3a78, trousers: 0x1f2852, vest: false, headPitch: -0.04 });
+  place(off, 1.6, -1.9, Math.PI - 0.28, 0, 0); TXT.add(R, off); TXT.contact(R, off);
+
+  /* ---- THE SIGN the program put up, up the slope on the left, facing down the ramp at the camera ---- */
+  const sign = K.make('wrong_way_sign', { lit: 1, solar: true });
+  place(sign, 4.6, -30, -0.06, 0, 0); TXT.add(R, sign); TXT.contact(R, sign);
+  const sign2 = K.make('wrong_way_sign', { lit: 1, solar: false });
+  place(sign2, -4.3, -60, 0.12, 0, 0); TXT.add(R, sign2); TXT.contact(R, sign2);
+
+  /* ---- THREE GRACKLES crossing the dawn sky up the ramp, the only thing on the road that moves ---- */
+  const plume = new THREE.MeshPhysicalMaterial({ name: 'grackle-plumage-feather', color: 0x1d2a86, roughness: 0.4, metalness: 0.2, sheen: 0.8, sheenColor: new THREE.Color(0x7a4bff), clearcoat: 0.3 });
+  function bird() {
+    const g = new THREE.Group(), wings = [];
+    const body = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 14), plume); body.scale.set(0.06, 0.055, 0.2); g.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.042, 18, 12), plume); head.position.set(0, 0.025, 0.19); g.add(head);
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.06, 10), plume); beak.rotation.x = Math.PI / 2; beak.position.set(0, 0.02, 0.25); g.add(beak);
+    const ts = new THREE.Shape(); ts.moveTo(-0.025, 0); ts.lineTo(-0.09, -0.26); ts.quadraticCurveTo(0, -0.3, 0.09, -0.26); ts.lineTo(0.025, 0); ts.closePath();
+    const tail = new THREE.Mesh(new THREE.ExtrudeGeometry(ts, { depth: 0.008, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 2 }), plume); tail.rotation.x = -Math.PI / 2 + 0.12; tail.position.set(0, 0, -0.14); g.add(tail);
+    [1, -1].forEach((sd) => {
+      const ws = new THREE.Shape(); ws.moveTo(0, 0.09); ws.bezierCurveTo(0.18, 0.11, 0.34, 0.06, 0.46, -0.03); ws.lineTo(0.4, -0.06); ws.lineTo(0.36, -0.04); ws.lineTo(0.31, -0.08); ws.lineTo(0.26, -0.06); ws.bezierCurveTo(0.16, -0.08, 0.06, -0.07, 0, -0.06); ws.closePath();
+      const geo = new THREE.ExtrudeGeometry(ws, { depth: 0.01, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.005, bevelSegments: 2 }); geo.rotateX(-Math.PI / 2); if (sd < 0) geo.scale(-1, 1, 1);
+      const piv = new THREE.Group(); piv.position.set(sd * 0.04, 0.02, 0.03); piv.add(new THREE.Mesh(geo, plume)); g.add(piv); wings.push({ piv, sd });
+    });
+    g.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.userData.txBevel = false; } });
+    g.userData.wings = wings; return g;
+  }
+  const flock = [[7.4, 7.4, -9, 0.0], [8.8, 8.4, -13, 1.9], [6.2, 9.2, -15, 3.7]].map((q) => {
+    const b = bird(); b.position.copy(P(q[0], hAt(CAM_L[1]) + q[1], q[2])); b.rotation.set(0.08, THETA + Math.PI + 0.55, 0); R.scene.add(b); b.userData.phase = q[3]; return b;
+  });
+
+  /* ---- THE CITY, far up the ramp under the glow ---- */
+  const city = K.make('city_skyline', { city: 'san_antonio', dusk: true, lit: 0.35, seed: 5 });
+  const cp = P(-520, 0, -3400); city.position.set(cp.x, -2, cp.z); city.rotation.y = THETA; R.scene.add(city);
+
+  /* a few live oaks back on the right verge, given light */
+  [[-22, -95, 8], [-36, -125, 10], [70, -60, 9]].forEach((q, i) => { const t = K.make('live_oak', { height: q[2], seed: 40 + i }); place(t, q[0], q[1], i, -1.2, 0); R.scene.add(t); });
+
+  TXT.deckRig(R, CH.rigSpec(W2, 26, 4096), Object.assign(CH.rigOpts(P(2, 1, -4).toArray(), { distance: 60, shadowFar: 160, normalBias: 0.02 }), { light: { az: SUN_AZ, el: SUN_EL } }));
+  CH.unacne(R, 0.02);
+  TXT.weather(R, { grime: 0.22, height: 0.45, mottle: 0.3 });
+
+  /* ---- THE FILM: three grackles cross the sky up the ramp, wings beating, and the signs' red borders keep their slow
+   * flash. The officer, the car and the ramp stay still. ---- */
+  flock.forEach((b, i) => {
+    const ph = b.userData.phase, period = 0.62 + 0.07 * i, dir = P(-0.55, 0, -0.83).sub(P(0, 0, 0)).normalize();
+    TXT.act(R, b, 'fn', { name: 'grackle-' + i, fn: (t, obj, rest) => {
+      const flap = Math.sin(2 * Math.PI * t / period + ph) - Math.sin(ph);
+      obj.userData.wings.forEach((w) => { w.piv.rotation.z = w.sd * 0.55 * flap; });
+      obj.position.set(rest.position.x + dir.x * 2.2 * t, rest.position.y + 0.25 * Math.sin(2 * Math.PI * t / 4 + ph) - 0.25 * Math.sin(ph), rest.position.z + dir.z * 2.2 * t);
+    } });
+  });
+  [sign, sign2].forEach((sg, i) => {
+    const led = sg.userData.led; let dome = null; sg.traverse((o) => { if (!dome && o.isMesh && o.material === led) dome = o; });
+    const base = led.color.clone(), dim = new THREE.Color(0x8a2030);
+    TXT.act(R, dome, 'fn', { name: 'sign-border-' + i, fn: (t) => { const on = ((t + i * 0.4) % 1.2) < 0.7 || t === 0; led.color.copy(on ? base : dim); } });
+  });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  window.__dbg06 = { car: CH.rectOf(THREE, R, car, 0).map(Math.round), off: CH.rectOf(THREE, R, off, 0).map(Math.round), sign: CH.project(THREE, R, P(-4.4, hAt(-24) + 1.7, -24).toArray()).map(Math.round) };
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 190, a: 0.5 });
+    [".kick", ".count", ".tx-site", ".src"].forEach((q) => { if (document.querySelector(q)) CH.seat(cx, { sel: q, a: 0.58, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.44, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c2, t) => { await develop(c2, t); TXDECK.finish(c2); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

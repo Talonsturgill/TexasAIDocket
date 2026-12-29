@@ -522,7 +522,7 @@
       "file": "slide-04.html",
       "png": "slide-04.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -551,12 +551,12 @@
           "anc": []
         },
         {
-          "text": "Kit test 4",
-          "x": 80,
-          "y": 150,
-          "w": 900,
-          "h": 88,
-          "font_px": 89.5,
+          "text": "The sensor saw a street sweeper",
+          "x": 440,
+          "y": 146,
+          "w": 560,
+          "h": 257,
+          "font_px": 87.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -564,19 +564,77 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              138,
-              332,
-              111
+              451,
+              134,
+              549,
+              108
+            ],
+            [
+              736,
+              220,
+              264,
+              108
+            ],
+            [
+              700,
+              306,
+              300,
+              108
             ]
           ],
           "anc": []
         },
         {
-          "text": "Kit",
+          "text": "In a test before the AI, half of the radar alerts on 10 Interstate 35 ramps were vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
+          "x": 420,
+          "y": 419,
+          "w": 580,
+          "h": 214,
+          "font_px": 31,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(220, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              438,
+              419,
+              562,
+              42
+            ],
+            [
+              458,
+              462,
+              542,
+              42
+            ],
+            [
+              522,
+              505,
+              478,
+              42
+            ],
+            [
+              465,
+              548,
+              535,
+              42
+            ],
+            [
+              473,
+              590,
+              527,
+              42
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The answer",
           "x": 80,
           "y": 80,
-          "w": 50,
+          "w": 166,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -588,7 +646,7 @@
             [
               80,
               82,
-              50,
+              166,
               31
             ]
           ],
@@ -617,10 +675,10 @@
           "anc": []
         },
         {
-          "text": "c1",
+          "text": "c21 c25 c26",
           "x": 80,
           "y": 1234,
-          "w": 32,
+          "w": 177,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -632,7 +690,7 @@
             [
               80,
               1236,
-              32,
+              177,
               31
             ]
           ],
@@ -646,9 +704,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 7880,
+      "render_ms": 19091,
       "ok": true,
-      "load_ms": 137,
+      "load_ms": 204,
       "canvases": [
         {
           "x": 0,
@@ -660,8 +718,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 170,
-          "variance": 4208.5
+          "mean": 125.3,
+          "variance": 2731.2
         }
       ],
       "breather": false,
@@ -713,12 +771,12 @@
           "anc": []
         },
         {
-          "text": "Kit test 5",
-          "x": 80,
-          "y": 150,
-          "w": 900,
-          "h": 88,
-          "font_px": 89.5,
+          "text": "Meet the ramp sensor's usual suspects",
+          "x": 72,
+          "y": 872,
+          "w": 936,
+          "h": 168,
+          "font_px": 85.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -726,19 +784,147 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              138,
-              328,
-              111
+              72,
+              860,
+              804,
+              106
+            ],
+            [
+              72,
+              944,
+              504,
+              106
             ]
           ],
           "anc": []
         },
         {
-          "text": "Kit",
+          "text": "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
+          "x": 74,
+          "y": 1058,
+          "w": 900,
+          "h": 120,
+          "font_px": 29,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(220, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              74,
+              1058,
+              873,
+              40
+            ],
+            [
+              74,
+              1098,
+              864,
+              40
+            ],
+            [
+              74,
+              1138,
+              853,
+              40
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "50%",
+          "x": 96,
+          "y": 180,
+          "w": 109,
+          "h": 58,
+          "font_px": 34,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(4, 33, 42)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              118,
+              185,
+              65,
+              45
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "39%",
+          "x": 373,
+          "y": 269,
+          "w": 109,
+          "h": 58,
+          "font_px": 34,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(4, 33, 42)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              395,
+              274,
+              65,
+              45
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "8%",
+          "x": 642,
+          "y": 512,
+          "w": 88,
+          "h": 58,
+          "font_px": 34,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(4, 33, 42)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              664,
+              517,
+              44,
+              45
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "3%",
+          "x": 885,
+          "y": 539,
+          "w": 88,
+          "h": 58,
+          "font_px": 34,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(4, 33, 42)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              907,
+              544,
+              44,
+              45
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "Before the AI",
           "x": 80,
           "y": 80,
-          "w": 50,
+          "w": 215,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -750,7 +936,7 @@
             [
               80,
               82,
-              50,
+              215,
               31
             ]
           ],
@@ -779,10 +965,10 @@
           "anc": []
         },
         {
-          "text": "c1",
+          "text": "c21 c25 c26 c27 c28 c29",
           "x": 80,
           "y": 1234,
-          "w": 32,
+          "w": 370,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -794,7 +980,7 @@
             [
               80,
               1236,
-              32,
+              370,
               31
             ]
           ],
@@ -808,9 +994,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 6603,
+      "render_ms": 16735,
       "ok": true,
-      "load_ms": 237,
+      "load_ms": 198,
       "canvases": [
         {
           "x": 0,
@@ -822,8 +1008,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 165.6,
-          "variance": 5185.7
+          "mean": 144.3,
+          "variance": 1873.1
         }
       ],
       "breather": false,
@@ -1008,7 +1194,7 @@
       "file": "slide-07.html",
       "png": "slide-07.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -1037,12 +1223,12 @@
           "anc": []
         },
         {
-          "text": "Kit test 7",
+          "text": "Now AI takes a second look",
           "x": 80,
-          "y": 150,
-          "w": 900,
-          "h": 88,
-          "font_px": 89.5,
+          "y": 815,
+          "w": 620,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -1051,18 +1237,70 @@
           "lines": [
             [
               80,
-              138,
-              324,
-              111
+              803,
+              553,
+              112
+            ],
+            [
+              80,
+              893,
+              444,
+              112
             ]
           ],
           "anc": []
         },
         {
-          "text": "Kit",
+          "text": "Within the past two years the program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
+          "x": 82,
+          "y": 1012,
+          "w": 540,
+          "h": 200,
+          "font_px": 29,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(220, 236, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              82,
+              1012,
+              526,
+              40
+            ],
+            [
+              82,
+              1052,
+              483,
+              40
+            ],
+            [
+              82,
+              1092,
+              498,
+              40
+            ],
+            [
+              82,
+              1132,
+              534,
+              40
+            ],
+            [
+              82,
+              1172,
+              130,
+              40
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The change",
           "x": 80,
           "y": 80,
-          "w": 50,
+          "w": 166,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1074,7 +1312,7 @@
             [
               80,
               82,
-              50,
+              166,
               31
             ]
           ],
@@ -1103,10 +1341,10 @@
           "anc": []
         },
         {
-          "text": "c1",
+          "text": "c10",
           "x": 80,
           "y": 1234,
-          "w": 32,
+          "w": 48,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1118,7 +1356,7 @@
             [
               80,
               1236,
-              32,
+              48,
               31
             ]
           ],
@@ -1132,9 +1370,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 6089,
+      "render_ms": 22750,
       "ok": true,
-      "load_ms": 145,
+      "load_ms": 170,
       "canvases": [
         {
           "x": 0,
@@ -1146,8 +1384,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 187,
-          "variance": 4216.6
+          "mean": 128.3,
+          "variance": 3727.6
         }
       ],
       "breather": false,

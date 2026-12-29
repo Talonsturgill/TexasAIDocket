@@ -43,7 +43,7 @@ dict(n=4,layout='FULL_BLEED',kick='The answer',hook="The sensor saw a street swe
  beat="The punch line. The menace on the ramp was the crew cleaning it.",job="Answers the cover and explains why the alarms were a problem.",
  notes="This is the showstopper. The joke is on the sensor, never on the driver. Exactly ten posts and all ten visible.",
  depth=dict(camera='exterior',eye=1.1,horizon=0.62),neigh="a white street sweeper coming up the ramp at the lens under morning sky, ringed in lime"),
-dict(n=5,layout='GRID',kick='Before the AI',hook="Meet the ramp sensor's usual suspects",dek="Those 97 radar alerts came before the AI. 50 percent were other vehicles, 39 percent were real wrong-way drivers, 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",claims='c21 c25 c26 c27 c28 c29',nums=[('97','test_alerts'),('50','share_other_vehicles'),('39','share_real'),('8','share_false'),('3','share_animals_people')],
+dict(n=5,layout='FIGURE_SCALE',kick='Before the AI',hook="Meet the ramp sensor's usual suspects",dek="Those 97 radar alerts came before the AI. 50 percent were other vehicles, 39 percent were real wrong-way drivers, 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",claims='c21 c25 c26 c27 c28 c29',nums=[('97','test_alerts'),('50','share_other_vehicles'),('39','share_real'),('8','share_false'),('3','share_animals_people')],
  subj="a lineup wall of painted block with white height rules, four painted columns whose heights are the four shares, a street sweeper in front of the tallest, a sedan at the next, an empty spot at the third, a bicycle with a grackle on its saddle at the shortest",
  big="the lineup_wall, painted block with raked joints and a gloss sheen under a hard top key, four glossy painted columns, contact shadows on a scuffed concrete floor",
  shot="WIDE and straight on at 1.5 m, a longer lens, the whole wall across the frame",
@@ -95,6 +95,15 @@ dict(n=9,layout='DOCUMENT',kick='Still not public',hook="No count since the AI w
  notes="The empty drawer must be as large as the full one and closer to the lens. No lime. No text on the labels.",
  depth=dict(camera='interior',eye=0.6,horizon=0.95),neigh="two blue steel card drawers close up, one packed, one empty"),
 ]
+#SYNC the fixed copy wins over the plan's early drafts, and each rect is the drawn subject
+import os
+if os.path.exists('out/2026-12-28/copy.json'):
+    _C=json.load(open('out/2026-12-28/copy.json'))['slides']
+    for _s in S:
+        _c=_C['S%d'%_s['n']]; _s['hook'],_s['dek'],_s['kick'],_s['claims']=_c['headline'],_c['body'],_c['kicker'],_c['cite']
+RECT={3:[60,130,1020,740],4:[0,660,1080,690],8:[540,240,540,1110]}
+for _s in S: _s['acc']=_s['n'] in (4,5,8,9)
+
 if __name__=='__main__':
     D='runs/carousel/2026-12-28/'
     o=[f"""# Storyboard, December 28th, 2026 (BESPOKE, LOOK V2, tone explainer)
@@ -115,7 +124,7 @@ detector lime {A}. Meaning (copy word for word into every brief): {MEAN}
 ## Continuity devices
 CONTINUITY: CAMERA_MOVE, MOTIF_EVOLUTION
 (MOTIF_EVOLUTION is the sweeper: a shadow, a reveal, a suspect in a lineup, then only a sweeper again. CAMERA_MOVE starts below the sign, comes face to face with the sweeper and climbs to the detector's own eye.)
-1. Detector lime recurs only as the ring round a flagged thing, on frames 4 and 5, and is missing on 7 on purpose.
+1. Detector lime recurs only as the ring round a flagged thing, on frames 4 and 5, on the printed alert on 8 and the card tabs on 9, and is missing on 7 on purpose.
 2. The same white and blue sweeper on 1 (shadow), 4, 5 and 7.
 3. One palette of cerulean, navy asphalt, sign red, caliche, mesquite green and broom gold.
 
@@ -138,7 +147,7 @@ CONTINUITY: CAMERA_MOVE, MOTIF_EVOLUTION
     o.append("\nShowstopper frame: 04, the street sweeper coming up the ramp in its lime ring, its depth made by the detector soft in the foreground, contact and cast shadow under it, and the ramp running back to a hazy horizon\nTonal arc: clear morning and red 01, sunny shop 02, one colour studio 03, bright morning 04, blue wall 05, dawn 06, morning from above 07, violet night office 08, warm counter 09\n\nVALUE CUT: frame 6, the deck leaves the bright lineup for a quiet dawn.\n\n## SLIDE DOSSIERS\n")
     for s in S:
         d=s['depth']; first=s['subj'][:150]
-        L=["```yaml",f"slide: {s['n']}",f"layout: {s['layout']}","primary_image:",f"  subject: {json.dumps(s['subj'])}","  rect:","  - 0","  - 0","  - 1080","  - 1350","  bleeds:","  - top","  - left","  - right","  - bottom",
+        L=["```yaml",f"slide: {s['n']}",f"layout: {s['layout']}","primary_image:",f"  subject: {json.dumps(s['subj'])}","  rect:",*[f"  - {v}" for v in RECT.get(s['n'],[0,0,1080,1350])],"  bleeds:",*(lambda r:[f"  - {e}" for e,c in (("top",r[1]<=0),("left",r[0]<=0),("right",r[0]+r[2]>=1080),("bottom",r[1]+r[3]>=1350)) if c] or ["  []"])(RECT.get(s['n'],[0,0,1080,1350])),
         "accent: "+(f"'{A}'" if s['acc'] else 'none'),f"claims: [{', '.join(s['claims'].split())}]","type:",f"  hook: {json.dumps(s['hook'])}",f"  dek: {json.dumps(s['dek'])}",f"job: {json.dumps(s['job'])}"]
         L+= ["numerals: []"] if not s['nums'] else ["numerals:"]+[x for v,k in s['nums'] for x in (f"- value: {json.dumps(v)}",f"  value_from: figures.{k}")]
         L+=["composition:","  structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).",
