@@ -16,14 +16,14 @@
 Somebody is awake. The machine points, a person decides.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a traffic center operator at a console seen from the front, face lit by the screens, one hand on the mouse, a big wall clock behind reading two o'clock
-- shot: CLOSE and frontal three quarter at seated eye height, over the tops of the monitors
+- subject: a traffic center operator's forearm and hand coming in from the lower right, resting on a printed camera still of the sweeper with a solid lime ring round it, a warm desk lamp over the desk, dim cool screens and a big wall clock behind reading two o'clock
+- shot: CLOSE, from the operator's own seat looking down and across the desk to the wall, eye about 1.35 m
 - world: interior at night but full of colour, violet and teal walls, a warm desk lamp against cool screen light, never a black room
-- largest object and how it is modelled: the operator, waist up, a real face and hands, lit by the glow of two monitors seen from behind, a mug and papers on the desk
+- largest object and how it is modelled: the hand and lamp lit cuff on the glossy print, the lime ring round the sweeper large under the fingers, with a mug, a pen and a radio on warm wood
 - how to build it: Kit: person role worker or official pose sit_read with hands, monitor, desk, office_chair, wall_clock with { hour: FIG.closing_hour, minute: FIG.closing_minute }
-- why: The clock and the tired, careful face say who is awake for this.
+- why: A hand on the picture is a person deciding, and the clock says when.
 - type seat suggested: the coloured wall beside the clock
-- hard notes: Seen from the front, never from behind. The clock is large enough to read at 432 px. Screens are never legible.
+- hard notes: No head, face or back of a head: the hand on the print is the person. The clock is large enough to read at 432 px. Screens are never legible.
 
 What the judges have marked down on every recent deck: a row of small things in a thin band, a flat empty field holding the type, a kit figure seen small and from behind, blotchy textured walls, bare primitives, art that reads as a flat chart. So go closer and lower, let the subject own two thirds of the frame, and give every surface a real material with wear, light and contact.
 

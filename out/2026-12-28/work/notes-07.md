@@ -36,3 +36,40 @@ Render 7 onward went over the six-render rule only to clear a qa refusal.
   or put a little front bezel in view.
 - Live oaks still dark; the far ramp is empty.
 - qa warns: kicker over busy tree (edge density 0.08), counter worst-point contrast 3.4.
+
+## Repair round (fresh artist, 2026-12-29), slide rebuilt in place
+Findings fixed: r1-slide-07.json (housing an unread white box, sweeper head-on like 4/5, straight ultramarine toy lane,
+flat asphalt under type) and flow.json (head unread, sweeper repeats 4's pose). Ruling: eye high, looking down, head in the
+near third reading as a camera, sweeper from above passing, curving ramp, long shadow, no lime.
+
+- World: no exit_ramp kit. A CatmullRom centre line (runs -x past the pole, bends up and away on the left) and a `sweep()`
+  that lays profiles along it: asphalt ribbon (own canvas maps: navy grey 100,103,122 base, aggregate, polished wheel paths
+  in roughness, crack seal along the joint and wandering cracks, oil drips, a patch), concrete shoulder with joints, raised
+  thermoplastic edge lines (rounded 8 mm profile), grass embankments with vertex colour, a ground plane, 16k blades,
+  W-beam guardrail swept along the near side with posts, blockouts, nuts. Pasture with bluebonnets, yaupon, two mesquites far left.
+- Sweeper: K.make('street_sweeper'), on the gutter side at s 33.5, heading along the curve, seen rear-left 3/4 from above
+  (hopper roof, both broom discs, main broom readable). FIG {} and throws otherwise.
+- Eye: EYE offset [7.4, 7.6, 9.6] m from the sweeper (about 7.6 m up, a step above the ruling's 5 m: at 5 m the 3 m sweeper
+  roof is only 2 m below the eye and fills the frame). CH.aim puts the sweeper at (300, 650); throws if pitch < 22 degrees. FOV 66.
+- Head: built in the slide on the ray through HEAD_PX (700,1000) at 1.12 m. Aimed in camera terms: nose to frame left,
+  0.74 rad toward the eye, tilt 0.2, throws if the glass faces away. Sunshield with rolled lip and edge beads, rails, screws,
+  bird spike strip, navy bezel, lens barrel, chrome rim, mirror glass (metalness 0.85) to catch the sky, seam band, finned
+  rear cap, two cable glands, status lamp (cool white), saddle plate on a ball knuckle on top of a galv mast arm running off
+  bottom right to the shared ramp_detector pole (its heads hidden), cable drip loop with ties along the arm.
+- Light: deckRig az 124 el 15 (from behind the far side), shadow falls toward the near lane; CH.flood on the head.
+- Type: top right over the inside-of-curve grass, hook 62..80 px in 3 lines at left 584 top 150 width 408, dek 27 px.
+- Act: two gutter brooms spin 5.5 rad/s, sweeper moves along the curve (fn, 0.85 m/s), beacons pulse, head pans after it,
+  status lamp blinks. Probe ok, changed_share 0.095.
+
+Renders (this round 10, over the six cap: the first five were camera geometry that did not yet meet the ruling):
+1 sweeper huge, head rear view; 2 head rear, arm through dek; 3 eye solved in camera space, still rear/huge; 4 head mounted
+on top of arm, sweeper rear view like a box truck; 5 profile head with lens visible but sweeper side-on huge and low;
+6 eye abreast, mirrored curve, still flat; 7 relaid ramp across frame, steep, sweeper under type; 8 diagonal view up the
+bend, back key; 9 type cleared, bird spikes; 10 sweeper uncropped, finer spikes. Final: qa pass (0 fails, 3 warns:
+SKY IN FRAME verdict, kicker worst-point contrast 3.4, counter 4.2), value_register ok.
+
+## Still weak
+- The head's top reads mostly as a white sunshield; the glass eye is visible at its lower left but small at 432 px.
+- Sweeper's long shadow is soft and short in frame (falls toward the near lane under it); could lower the key further.
+- Horizon sliver at the top behind the kicker drags its contrast (warn only). A stronger .kick seat would fix it.
+- Eye is about 7.6 m, not 5 m.

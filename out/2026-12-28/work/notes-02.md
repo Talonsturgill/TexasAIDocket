@@ -36,3 +36,17 @@ value_register ok: mid 0.725, grey mid 0.191, vivid 0.459, near black 0.025.
   Narrower dek or the detector on the stack's back right corner would free it.
 - Stack faces are one tone each; at 432 px the sheets read as fine stripes, not individual blanks.
 - Near stack bleeds off the left edge; its shaded left face is not seen.
+
+## Repair round (2026-12-29, fresh artist) - findings r1-slide-02.json + flow.json + owner ruling
+Ruling: both stacks at one distance from the lens; teal and butter wall; a daylight door throwing sun; worker optional, cropped only; no lime.
+What changed (slide rewritten in one pass, same concept):
+- PLACEMENT: both stack centres on the line square to the lens through LOOK, one each side (HALF 0.8), each turned TURN 0.36 off its own sightline. Code throws if the two lens distances differ by more than 5 mm, and if the 117 stack is not taller. Pitch raised to 10.8 mm (illustrative, same in both) so the stacks stand tall.
+- CAMERA: fov 30 from [1.55, 2.85, 8.3] to [0.05, 1.56, 0]. Stacks fill the lower 55 percent; type top left on the teal wall.
+- SHOP: TXT.interior w 3.64 d 7.6 h 4.7, teal 0x22c2b8 painted block above a butter wainscot (1.45 m, block bump) with navy cap and kick, on the back wall and the door wall. The room's own left wall (casts nothing) is removed and replaced by a door wall at x -1.82 with a 3.6 m roll up opening from z 0.3 forward, header, jamb, coil hood outside, plus a shadow-only roof so no sun crosses the back wall behind the type. The back wall keeps a small open roll up door on a bright yard.
+- LIGHT: deckRig az -58 el 37 warm 0xffdfae x1.35 through the side door (sun on stacks and floor, B's right face and the far floor in shade), hemisphere bounce 0xe2fff8/0xffc27a 1.5, a pendant point light washing the upper wall.
+- Blanks now metal 0xd2d5da metalness 0.95 (no longer read as paper); sign laid back on three pine timbers on the 110 stack, wholly in frame; red roll removed; no worker (optional, skipped).
+- Dek width 540 so the detector clears it (detector clearance check kept).
+- Motion: LED border flash 1 s, detector head swing amp 0.5 period 4.4. Probe ok, changed_share 0.0025.
+Renders this round: 6 counted (r1 struck headline by wall shadow, r4/r5 strike from the side door jamb behind the dek), 2 failed renders not counted.
+Gates final: qa WARN fails 0 warns 2 (canvas 'WRONG' fillText, the sign's own legend; ROOM IN FRAME verdict). value_register ok: mid 0.658 grey mid 0.131 vivid 0.554 near black 0.047.
+Still weak: the side door itself is off frame, so the sun reads as warm light with a shadow edge on the 117 stack, not as a crisp door shaped patch; the upper teal wall under the type is still a fairly plain field; the motion is small (LED flash + pan). Height difference (7 blanks) is real but subtle at 432 px.

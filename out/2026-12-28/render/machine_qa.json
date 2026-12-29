@@ -5,14 +5,15 @@
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "worst-point contrast 4.4 on 'TxDOT watches San Antonio's freeway exit' (box mean 5.4) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.6576,
-        0.7584,
-        0.6213
+        0.5399,
+        0.8866,
+        0.6801
       ],
-      "band_ratio": 0.9185
+      "band_ratio": 0.97
     },
     {
       "file": "slide-02.html",
@@ -22,25 +23,26 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.3908,
-        0.7563,
-        0.9596
+        0.4307,
+        0.6282,
+        0.9467
       ],
-      "band_ratio": 1.3441
+      "band_ratio": 1.3898
     },
     {
       "file": "slide-03.html",
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.2 on 'c3 c6 c7' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.2017,
-        0.4454,
-        0.375
+        0.2626,
+        0.7038,
+        0.3971
       ],
-      "band_ratio": 1.0957
+      "band_ratio": 0.8787
     },
     {
       "file": "slide-04.html",
@@ -49,56 +51,54 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.2563,
-        0.4118,
-        0.6379
+        0.2395,
+        0.5357,
+        0.8088
       ],
-      "band_ratio": 1.435
+      "band_ratio": 1.4957
     },
     {
       "file": "slide-05.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 73% of this slide's own average craft density (top 92% / mid 82% / bottom 55% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.3 on 'c21 c25 c26 c27 c28 c29' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 87% / mid 81% / bottom 58% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.9202,
-        0.8151,
-        0.546
+        0.8697,
+        0.813,
+        0.5846
       ],
-      "band_ratio": 0.7273
+      "band_ratio": 0.7815
     },
     {
       "file": "slide-06.html",
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 3.1 on 'An intoxicated wrong-way driver killed S' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.4727,
-        0.6345,
-        0.8695
+        0.2038,
+        0.7899,
+        0.7537
       ],
-      "band_ratio": 1.3008
+      "band_ratio": 1.2769
     },
     {
       "file": "slide-07.html",
       "fails": [],
       "warns": [
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "busy art under text (bg edge density 0.08) beneath 'The change' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "worst-point contrast 3.4 on '07 / 09' (box mean 3.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "worst-point contrast 3.4 on 'The change' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.2 on '07 / 09' (box mean 5.6) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.8235,
-        0.8424,
-        0.6011
+        0.7038,
+        0.771,
+        0.7022
       ],
-      "band_ratio": 0.8029
+      "band_ratio": 0.9691
     },
     {
       "file": "slide-08.html",
@@ -107,25 +107,25 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.2122,
-        0.4181,
-        0.6581
+        0.7605,
+        0.7332,
+        0.9118
       ],
-      "band_ratio": 1.4962
+      "band_ratio": 1.1301
     },
     {
       "file": "slide-09.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 62% of this slide's own average craft density (top 61% / mid 81% / bottom 36% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.5 on 'TxDOT's pages say the AI reduces false a' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.6071,
-        0.8088,
-        0.3585
+        0.4328,
+        0.7101,
+        0.5717
       ],
-      "band_ratio": 0.6171
+      "band_ratio": 1.0003
     }
   ],
   "fails": 0,

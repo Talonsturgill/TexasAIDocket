@@ -47,7 +47,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 6: a patrol car and an officer at the foot of an empty ramp at dawn, quiet. Type: the deep blue upper sky
-- frame 8: an operator's face lit by screens at two in the morning, a big wall clock. Type: the coloured wall beside the clock
+- frame 8: a hand on a printed alert under a desk lamp at two in the morning, a big wall clock. Type: the coloured wall beside the clock
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

@@ -17,9 +17,9 @@ r noun python3 scripts/carousel/noun_trace.py --date $D
 r printban python3 scripts/carousel/print_ban.py --assets
 r printban2 python3 scripts/carousel/print_ban.py --date $D
 r aggregate python3 scripts/carousel/aggregate_check.py --date $D
-r depth python3 scripts/carousel/depth_floor.py --date $D
+r depth python3 scripts/carousel/depth_floor.py --slides-dir $O/slides
 r figure python3 scripts/carousel/figure_bearing.py --date $D
-r figinject python3 scripts/carousel/fig_inject.py --date $D --check
+r figinject python3 scripts/carousel/fig_inject.py --run $O --check
 r locator python3 scripts/carousel/locator_trace.py --date $D
 r sources python3 scripts/carousel/sources_block.py --date $D --check
-r quant python3 scripts/carousel/quantifier_check.py --date $D
+r quant python3 scripts/carousel/quantifier_check.py $O

@@ -75,15 +75,15 @@ dict(n=7,layout='OBJECT_AND_CAPTION',kick='The change',hook="Now AI takes a seco
  notes="No lime anywhere, and that absence is the point. Nothing in the art may claim the AI works perfectly. No lens glow, no brain, no circuit pictures.",
  depth=dict(camera='exterior',eye=5.0,horizon=0.95),neigh="looking down from the detector pole past the camera head at the sweeper, no ring"),
 dict(n=8,layout='CLOSE_CROP',kick='The people',hook="The study said a person must check",dek="A January 2024 study said staff must review each event before a response begins. Wrong-way events usually come at night, especially after bars close at 2:00 a.m.",claims='c13 c37',nums=[('2:00','closing_hour'),('2024','study_year')],
- subj="a traffic center operator at a console seen from the front, face lit by the screens, one hand on the mouse, a big wall clock behind reading two o'clock",
- big="the operator, waist up, a real face and hands, lit by the glow of two monitors seen from behind, a mug and papers on the desk",
- shot="CLOSE and frontal three quarter at seated eye height, over the tops of the monitors",
+ subj="a traffic center operator's forearm and hand coming in from the lower right, resting on a printed camera still of the sweeper with a solid lime ring round it, a warm desk lamp over the desk, dim cool screens and a big wall clock behind reading two o'clock",
+ big="the hand and lamp lit cuff on the glossy print, the lime ring round the sweeper large under the fingers, with a mug, a pen and a radio on warm wood",
+ shot="CLOSE, from the operator's own seat looking down and across the desk to the wall, eye about 1.35 m",
  world="interior at night but full of colour, violet and teal walls, a warm desk lamp against cool screen light, never a black room",seat="the coloured wall beside the clock",
  tech="Kit: person role worker or official pose sit_read with hands, monitor, desk, office_chair, wall_clock with { hour: FIG.closing_hour, minute: FIG.closing_minute }",
- why="The clock and the tired, careful face say who is awake for this.",data=('closing_hour','angle of the wall clock hands, read from FIG.closing_hour and FIG.closing_minute'),acc=False,
+ why="A hand on the picture is a person deciding, and the clock says when.",data=('closing_hour','angle of the wall clock hands, read from FIG.closing_hour and FIG.closing_minute'),acc=False,
  beat="Somebody is awake. The machine points, a person decides.",job="Keeps the human in the story and says when it happens.",
- notes="Seen from the front, never from behind. The clock is large enough to read at 432 px. Screens are never legible.",
- depth=dict(camera='interior',eye=1.25,horizon=0.45),neigh="an operator's face lit by screens at two in the morning, a big wall clock"),
+ notes="No head, face or back of a head: the hand on the print is the person. The clock is large enough to read at 432 px. Screens are never legible.",
+ depth=dict(camera='interior',eye=1.25,horizon=0.45),neigh="a hand on a printed alert under a desk lamp at two in the morning, a big wall clock"),
 dict(n=9,layout='DOCUMENT',kick='Still not public',hook="No count since the AI went in",dek="TxDOT says the AI reduces false alerts. Its pages give no rate and no number of ramps using it. The full drawer holds the test's 97 alerts. The other is empty.",claims='c19 c25',nums=[('97','test_alerts')],
  subj="two steel card drawers pulled out side by side toward the lens, one packed with exactly 97 upright cards, the other open and completely empty",
  big="the pair of index_drawer drawers, blue enamel worn bright at the edges, chrome pulls, manila card edges, a bare scratched steel floor in the empty one, window light and cast shadow",
@@ -101,8 +101,8 @@ if os.path.exists('out/2026-12-28/copy.json'):
     _C=json.load(open('out/2026-12-28/copy.json'))['slides']
     for _s in S:
         _c=_C['S%d'%_s['n']]; _s['hook'],_s['dek'],_s['kick'],_s['claims']=_c['headline'],_c['body'],_c['kicker'],_c['cite']
-RECT={3:[60,130,1020,740],4:[0,660,1080,690],8:[540,240,540,1110]}
-for _s in S: _s['acc']=_s['n'] in (4,5,8,9)
+RECT={3:[20,180,1060,650],4:[0,520,1080,830],8:[80,580,1000,770]}
+for _s in S: _s['acc']=_s['n'] in (4,5,8)
 
 if __name__=='__main__':
     D='runs/carousel/2026-12-28/'
@@ -112,7 +112,7 @@ Item: tx-2026-0447. Claims: out/2026-12-28/claims.json. Figures: out/2026-12-28/
 Chassis (spine): assets/js/deck/2026-12-28-rampwatch-bespoke.js
 
 ## Synthesis
-Base treatment: surprise (mistaken identity), with its lineup wall, its sweeper and its accent. Grafted from evidence: the cover's shadow whose owner is held until frame 4, the 227 sign blanks, the full and the empty card drawer. Grafted from human: the operator's face at two in the morning and the quiet patrol car. New in the room: the balance with 15 signs against one detector, and ten roadside posts for the ten test ramps.
+Base treatment: surprise (mistaken identity), with its lineup wall, its sweeper and its accent. Grafted from evidence: the cover's shadow whose owner is held until frame 4, the 227 sign blanks, the full and the empty card drawer. Grafted from human: the operator's hand on the alert at two in the morning and the quiet patrol car. New in the room: the balance with 15 signs against one detector, and ten roadside posts for the ten test ramps.
 Declined: cards sorted face down by the AI (it would print the older test as the AI's result), a phone alert frame (tested, not live), the 117 apprehensions (the count matches the 117 ramps by chance and would confuse), an empty lineup room as the close (too near frame 5).
 
 ## Tone
@@ -124,7 +124,7 @@ detector lime {A}. Meaning (copy word for word into every brief): {MEAN}
 ## Continuity devices
 CONTINUITY: CAMERA_MOVE, MOTIF_EVOLUTION
 (MOTIF_EVOLUTION is the sweeper: a shadow, a reveal, a suspect in a lineup, then only a sweeper again. CAMERA_MOVE starts below the sign, comes face to face with the sweeper and climbs to the detector's own eye.)
-1. Detector lime recurs only as the ring round a flagged thing, on frames 4 and 5, on the printed alert on 8 and the card tabs on 9, and is missing on 7 on purpose.
+1. Detector lime recurs only as the ring round a flagged thing, on frames 4 and 5, on the printed alert on 8, and is missing on 7 on purpose.
 2. The same white and blue sweeper on 1 (shadow), 4, 5 and 7.
 3. One palette of cerulean, navy asphalt, sign red, caliche, mesquite green and broom gold.
 

@@ -27,3 +27,16 @@ qa WARN, fails 0, warns 3: top-loaded composition (bottom third 73% of craft den
 - The bicycle and grackle are small at 432 px.
 - The coral coping is close to blown under its spotlight.
 Next: bring the eye lower and further round (about 40 degrees off square) so the pier sides and casts carry. Bring the sweeper forward toward the lower left so it reaches into the type zone. Cut the spot over spot 0.
+
+## Repair round (r1 critique 6.4, flow.json), fresh artist
+Ruling: police lineup straight on, long lens, sweeper in side profile, bike and grackle readable, empty lime ring at 8 kept, painted pillars with caps and plinths.
+- Camera: level along -z from (XC, 7, 36), fov from frame width (X -1.25 to 10.95 m on the wall plane), lens shifted with camera.setViewOffset so the wall foot lands at y 724. Verticals parallel, one px/m on the wall plane for every pillar (code throws if any pillar draws at another scale, or the shift misses).
+- K_M 0.115 m per point (50% = 5.75 m). Rules every 10 points stop at 50 (clear of the kicker, which qa had failed with rules through it), half ticks at 5 to 45.
+- Pillars: concrete plinth, gloss enamel shaft (radius 0.07) with two raked flutes, neck ring and bullnosed cap; cap top = HT within 3 mm (checked).
+- Wall: kit lineup_wall 30 x 16, joints softened (rw-joint cloned at 0.8 of the wall blue), a transparent paint wear film (faded patches, touch up squares, bumper scuffs, drips under rules, dark base band). Floor saw cuts removed (they ran through the type).
+- Suspects: street_sweeper rotated +90 deg (side profile, cab toward the lineup, hopper cropped at the left edge); crossover (red, yaw -0.3, nose to camera) replaces the boxy sedan; bicycle side on beside the 3% stub, grackle at scale 2.3 on the saddle. CH.flag rings w 0.34 round all four; accent measured 0.43% of pixels within RGB 30 of #C8F22B.
+- Light: deckRig key az -58 el 38, KEY_SCALE 1.4, four overhead spot lamps.
+- Type: bottom left over the floor, hook 2 lines, dek 27 px 3 lines width 920, top computed below the nearest ring.
+- Motion: gutter brooms spin +-5, beacons blink, grackle turns 0.9 rad and hops, rings pulse 0.09, crossover emissive lamps blink as hazards. Probe ok, changed_share 0.0101.
+- Renders this round: 5. Gates last: qa WARN fails 0 warns 2 (top-loaded composition, ROOM IN FRAME verdict), value_register pass.
+- Still weak: the lower third is plain violet floor under the type (qa top-loaded warn); the gutter brooms sit behind the car so their spin reads small; the sweeper's cab glass is mostly clear.

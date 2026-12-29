@@ -5,18 +5,17 @@
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 3.1 on 'An intoxicated wrong-way driver killed S' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.4727,
-        0.6345,
-        0.8695
+        0.2038,
+        0.7899,
+        0.7537
       ],
-      "band_ratio": 1.3008
+      "band_ratio": 1.2769
     }
   ],
   "fails": 0,
-  "warns": 3,
+  "warns": 2,
   "verdict": "WARN"
 }

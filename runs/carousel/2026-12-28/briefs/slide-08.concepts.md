@@ -5,3 +5,5 @@
 3. THE ONE LIT WINDOW. Outside a low TxDOT style operations building at 2 a.m., a cobalt night sky, one lit window with a silhouette at a desk, a ramp sweeping past with no traffic. Only this beat says someone is awake, but the person reads as a silhouette (charge 2) and it shares the ramp world with frames 1 and 7.
 
 Pick: 1. The clock gives the hour, the single lit station among dark ones gives "somebody is awake", the screens turned to the person say the machine points and the person decides. It keeps the kit person small and frontal (charge 2), and it is an interior, unlike frame 7's pole view down at the ramp and frame 9's drawer close up.
+
+Repair round 1 (2026-12-29), per the showrunner's ruling: concept 2 reworked as THE PERSON WHO CHECKS. Over the operator's shoulder at the console, the hand resting beside one printed camera still of the sweeper with a solid lime ring round it, the 2:00 clock behind. Only this beat puts the machine's flag (the ring) under a person's hand at bar closing hour; the person is turned away so no kit face is at face scale.

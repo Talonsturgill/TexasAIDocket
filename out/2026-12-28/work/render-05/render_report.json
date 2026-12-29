@@ -45,10 +45,10 @@
         {
           "text": "Meet the ramp sensor's usual suspects",
           "x": 72,
-          "y": 872,
+          "y": 887,
           "w": 936,
-          "h": 168,
-          "font_px": 85.5,
+          "h": 172,
+          "font_px": 87.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,15 +57,15 @@
           "lines": [
             [
               72,
-              860,
-              804,
-              106
+              875,
+              823,
+              108
             ],
             [
               72,
-              944,
-              504,
-              106
+              961,
+              516,
+              108
             ]
           ],
           "anc": []
@@ -73,10 +73,10 @@
         {
           "text": "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
           "x": 74,
-          "y": 1058,
-          "w": 900,
-          "h": 120,
-          "font_px": 29,
+          "y": 1077,
+          "w": 920,
+          "h": 112,
+          "font_px": 27,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -85,29 +85,29 @@
           "lines": [
             [
               74,
-              1058,
+              1077,
+              813,
+              37
+            ],
+            [
+              74,
+              1114,
               873,
-              40
+              37
             ],
             [
               74,
-              1098,
-              864,
-              40
-            ],
-            [
-              74,
-              1138,
-              853,
-              40
+              1151,
+              726,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "50%",
-          "x": 96,
-          "y": 180,
+          "x": 86,
+          "y": 144,
           "w": 109,
           "h": 58,
           "font_px": 34,
@@ -118,8 +118,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              118,
-              185,
+              108,
+              149,
               65,
               45
             ]
@@ -128,8 +128,8 @@
         },
         {
           "text": "39%",
-          "x": 373,
-          "y": 269,
+          "x": 463,
+          "y": 257,
           "w": 109,
           "h": 58,
           "font_px": 34,
@@ -140,8 +140,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              395,
-              274,
+              485,
+              262,
               65,
               45
             ]
@@ -150,8 +150,8 @@
         },
         {
           "text": "8%",
-          "x": 642,
-          "y": 512,
+          "x": 684,
+          "y": 577,
           "w": 88,
           "h": 58,
           "font_px": 34,
@@ -162,8 +162,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              664,
-              517,
+              706,
+              582,
               44,
               45
             ]
@@ -172,8 +172,8 @@
         },
         {
           "text": "3%",
-          "x": 885,
-          "y": 539,
+          "x": 823,
+          "y": 628,
           "w": 88,
           "h": 58,
           "font_px": 34,
@@ -184,8 +184,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              907,
-              544,
+              845,
+              633,
               44,
               45
             ]
@@ -266,9 +266,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 35642,
+      "render_ms": 18350,
       "ok": true,
-      "load_ms": 362,
+      "load_ms": 191,
       "canvases": [
         {
           "x": 0,
@@ -280,8 +280,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 144.1,
-          "variance": 1851
+          "mean": 140.8,
+          "variance": 1523.8
         }
       ],
       "breather": false,

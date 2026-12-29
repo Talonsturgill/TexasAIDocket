@@ -30,3 +30,32 @@ value_register ok (mid 0.425, near black 0.034, grey 0.006, vivid 0.810).
 Still weak: the station is small and the desk's plain wood front owns the lower third; the wall is a large plain field
 (only the clock, rail and wainscot break it); the operator is a kit figure, generic at 1080. Next: a modesty panel /
 richer console front, a few more objects on the desk where the eye lands, a cool screen spill onto the desk top.
+
+## Repair round 1 (fresh artist, 2026-12-29): THE PERSON WHO CHECKS
+Ruling followed: come close, operator owns half the frame, over the shoulder, one hand resting by a printed alert still with a
+solid lime ring round the sweeper, 2:00 clock behind, real room, warm lamp, screen glow, lime only on the ring.
+- Camera: fov 38 from [-0.95, 1.52, 1.55], CH.aim puts [-0.2, 1.0, -0.32] at (600, 880). Over the operator's LEFT shoulder.
+  Operator at origin facing -z (rotation PI), sit_read, build male, hat cap navy 0x26357e (presses the hair short: female
+  long hair rendered a jagged curtain at the nape at this scale), shirt 0xe9862a, handDetail near, left hand 'rest' beside
+  the print, right hand grip on the mouse (hidden). Chair arms off (an arm edge struck the site line).
+- Print: 0.25 x 0.19 m on the desk at [-0.46, TOP, DESKZ+0.24], canvasTex night pole-camera still (asphalt, lane lines,
+  sweeper, headlight bloom, grain, white border, NO text). Ring = CH.flag geometry with its own MeshBasicMaterial
+  (CH.ACCENT, toneMapped false, fog false), rx 0.057 rz 0.052 w 0.011. Second print under it, blue pen.
+- Room: TXT.interior 7 x 3.6 x 3.4, back wall overlaid with painted CMU (canvas map + bump, joints soft at 0.10 so the
+  mortar lines do not strike the type), cerulean side wall, video wall at right edge (navy bezel, teal blurred map, emissive).
+  Clock: K.make wall_clock x1.5 at [0.8, 1.55], turned -0.12, back plate; FIG check on both hands (throws); clock height
+  check >= 15 percent of H (throws).
+- Light: deckRig az -48 el 34 at 0.55x, hemi violet, lamp SpotLight warm (lamp off frame left, its pool on the print),
+  monitor point lights cool, coral beacon light.
+- Type: hook top 170 left 80 width 500 (fit 60 to 70), dek 26 px width 470, upper left wall. Seats: hook+dek a 0.5,
+  furniture fade 150, .tx-site a 0.75 (fixes a canvas-edge strike on the site line), footWash height 300 a 0.72.
+- Motion: second hand (fn), coral beacon lens + light blink 1.1 s, ring pulse 7 percent, screen glow breath, video wall
+  cycle. Probe: ok, changed_share 0.0304.
+- Renders: 8 good (over the cap of six, honestly) plus 3 debug throws. r1 too close (arm only); r2 pulled back, clock
+  huge and over the counter; r3 clock under the headline, male + no hat; r4 cap, clock right, qa strike on site line;
+  r5/r6 tried hiding a collar band and two sided cloth for shirt tears (no effect); r7 lining sphere (bad lobes); r8 lining
+  shrunk, site seat 0.75 -> qa WARN 0 fails, value_register ok (mid 0.436, near black 0.114, grey 0.015, vivid 0.756).
+- STILL WEAK: the kit shirt has three small tears just under the collar at the upper back (raycast showed cloth faces
+  missing there, seen through to the desk; DoubleSide and a lining did not close them). Next: shift the camera a touch
+  lower or further left so the chair back or the collar covers that line, or lay a flat navy lanyard ribbon over it.
+  The hand at 1080 reads as a simple palm, adequate at 432. The video wall at the right edge reads as a blue column.

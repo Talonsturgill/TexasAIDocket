@@ -44,11 +44,11 @@
         },
         {
           "text": "Now AI takes a second look",
-          "x": 80,
-          "y": 815,
-          "w": 620,
-          "h": 179,
-          "font_px": 91.5,
+          "x": 584,
+          "y": 150,
+          "w": 408,
+          "h": 234,
+          "font_px": 79.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -56,27 +56,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              803,
-              553,
-              112
+              584,
+              139,
+              243,
+              98
             ],
             [
-              80,
-              893,
-              444,
-              112
+              584,
+              217,
+              225,
+              98
+            ],
+            [
+              584,
+              295,
+              386,
+              98
             ]
           ],
           "anc": []
         },
         {
           "text": "Within the past two years the program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
-          "x": 82,
-          "y": 1012,
-          "w": 540,
-          "h": 200,
-          "font_px": 29,
+          "x": 586,
+          "y": 404,
+          "w": 404,
+          "h": 224,
+          "font_px": 27,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -84,34 +90,40 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              1012,
-              526,
-              40
+              586,
+              404,
+              376,
+              37
             ],
             [
-              82,
-              1052,
-              483,
-              40
+              586,
+              441,
+              331,
+              37
             ],
             [
-              82,
-              1092,
-              498,
-              40
+              586,
+              478,
+              393,
+              37
             ],
             [
-              82,
-              1132,
-              534,
-              40
+              586,
+              515,
+              379,
+              37
             ],
             [
-              82,
-              1172,
-              130,
-              40
+              586,
+              553,
+              350,
+              37
+            ],
+            [
+              586,
+              590,
+              187,
+              37
             ]
           ],
           "anc": []
@@ -190,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 18989,
+      "render_ms": 22729,
       "ok": true,
-      "load_ms": 143,
+      "load_ms": 203,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 126.8,
-          "variance": 3838.4
+          "mean": 111.7,
+          "variance": 3144.9
         }
       ],
       "breather": false,

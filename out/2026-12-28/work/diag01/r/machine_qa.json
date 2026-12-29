@@ -1,0 +1,26 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [
+        "top-loaded composition: the bottom third carries 49% of this slide's own average craft density (top 78% / mid 79% / bottom 30% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "text struck by a drawn rule: 'TxDOT watches San Antonio's freeway exit' has a canvas edge .pixels at 82,443 399x4 running through its glyph band (399px of the line, 1.3:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line"
+      ],
+      "warns": [
+        "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior",
+        "a drawn rule crosses the glyph band of 'TxDOT watches San Antonio's freeway exit' (canvas edge .pixels at 82,464 399x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "worst-point contrast 4.4 on 'TxDOT watches San Antonio's freeway exit' (box mean 7.2) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.7773,
+        0.7899,
+        0.2996
+      ],
+      "band_ratio": 0.4931
+    }
+  ],
+  "fails": 2,
+  "warns": 4,
+  "verdict": "FAIL"
+}

@@ -44,11 +44,11 @@
         },
         {
           "text": "The WRONG WAY sign lit up. For what?",
-          "x": 72,
-          "y": 840,
-          "w": 600,
-          "h": 129,
-          "font_px": 66,
+          "x": 80,
+          "y": 150,
+          "w": 470,
+          "h": 228,
+          "font_px": 77.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -56,27 +56,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              831,
-              519,
-              82
+              80,
+              139,
+              432,
+              96
             ],
             [
-              72,
-              896,
-              564,
-              82
+              80,
+              215,
+              389,
+              96
+            ],
+            [
+              80,
+              291,
+              440,
+              96
             ]
           ],
           "anc": []
         },
         {
           "text": "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.",
-          "x": 74,
-          "y": 1056,
-          "w": 610,
-          "h": 144,
-          "font_px": 26.5,
+          "x": 82,
+          "y": 402,
+          "w": 430,
+          "h": 173,
+          "font_px": 25,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -84,28 +90,34 @@
           "overlap_ok": false,
           "lines": [
             [
-              74,
-              1056,
-              529,
-              36
+              82,
+              401,
+              349,
+              35
             ],
             [
-              74,
-              1092,
-              595,
-              36
+              82,
+              435,
+              399,
+              35
             ],
             [
-              74,
-              1128,
-              583,
-              36
+              82,
+              470,
+              408,
+              35
             ],
             [
-              74,
-              1164,
-              332,
-              36
+              82,
+              504,
+              399,
+              35
+            ],
+            [
+              82,
+              539,
+              364,
+              35
             ]
           ],
           "anc": []
@@ -195,9 +207,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 13107,
+      "render_ms": 10360,
       "ok": true,
-      "load_ms": 213,
+      "load_ms": 180,
       "canvases": [
         {
           "x": 0,
@@ -209,8 +221,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133.9,
-          "variance": 5002.1
+          "mean": 114.2,
+          "variance": 2477.3
         }
       ],
       "breather": false,

@@ -40,3 +40,14 @@ empty drawer label (qa FAIL). 7 empty drawer nearer (ZE .12), leaf spots trimmed
 - Wall plaster speckle from the surface pass plus the seat's navy cloud; a critic may call it blotchy.
 - No enamel edge wear on drawer fronts yet (brief asked "worn bright at the edges").
 - qa warn: top-loaded composition (bottom third lower craft density).
+
+## Repair round (fresh artist, 2026-12-29), 5 renders incl. one baseline
+Findings fixed in one pass (r1-slide-09.json, flow.json, owner ruling):
+- Near black void gone: removed TXT.contact(R, full/empty) (it made the dark blobs); the honey butcher block now reads lit and warm to the frame foot, contact from the key's shadow map. VR near black 0.000.
+- Wall: own canvas radial gradient (#357fe0 to #1a52b8), txSurface false (no mottle); dropped both wall leaf gobo spots; one hook+dek seat a .42 fade 160 (extra dek seat removed). Dek worst point contrast 4.5.
+- Empty drawer floor: 1024x2048 brushed grain (2600 strokes) + 260 scratches (70% along, 30% across), metalness .2 rough .5 warm tint, anisotropy 16, txSurface false. A window mullion gobo (invisible bar on the key ray) lays a shade band across it.
+- Full drawer: each card gets its own bowed geometry, random lift/tilt, one of six manila tones (handled paper).
+- THE ACCENT: every card carries a child lime tab (0.026 x 0.012, x -0.036), MeshBasicMaterial 0xB6E83E toneMapped false fog false (base pre-compensated for the grade). Renders near #C1FC14, Lab distance about 9.8 from #C8F22B; covers 1.8% of frame (pixels within 60 RGB sum of hex). Check throws if tabs != FIG.test_alerts or any tab in the empty drawer. Tabs are children so the front-card lean carries its tab.
+- Motion probe ok, changed_share 0.0517.
+Gates: qa WARN 0 fails (ROOM IN FRAME verdict; dek worst point 4.5 box mean 4.9), value_register ok.
+Still weak: the lime tabs, unlit, merge into one flat strip at 432 px; drawer fronts have no enamel edge wear; bottom third softened by footWash.

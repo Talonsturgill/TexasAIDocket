@@ -44,11 +44,11 @@
         },
         {
           "text": "The sensor saw a street sweeper",
-          "x": 440,
-          "y": 146,
-          "w": 560,
-          "h": 257,
-          "font_px": 87.5,
+          "x": 80,
+          "y": 140,
+          "w": 720,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -56,32 +56,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              451,
-              134,
-              549,
-              108
+              80,
+              128,
+              632,
+              112
             ],
             [
-              736,
-              220,
-              264,
-              108
-            ],
-            [
-              700,
-              306,
-              300,
-              108
+              80,
+              218,
+              546,
+              112
             ]
           ],
           "anc": []
         },
         {
-          "text": "In a test before the AI, half of the radar alerts on 10 Interstate 35 ramps were vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
-          "x": 420,
-          "y": 419,
-          "w": 580,
-          "h": 214,
+          "text": "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
+          "x": 540,
+          "y": 339,
+          "w": 460,
+          "h": 257,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -90,33 +84,39 @@
           "overlap_ok": false,
           "lines": [
             [
-              438,
-              419,
-              562,
+              550,
+              339,
+              450,
               42
             ],
             [
-              458,
-              462,
-              542,
+              601,
+              382,
+              399,
               42
             ],
             [
-              522,
-              505,
-              478,
+              563,
+              425,
+              437,
               42
             ],
             [
-              465,
-              548,
-              535,
+              616,
+              468,
+              384,
               42
             ],
             [
-              473,
-              590,
-              527,
+              550,
+              510,
+              450,
+              42
+            ],
+            [
+              608,
+              553,
+              392,
               42
             ]
           ],
@@ -196,9 +196,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 43266,
+      "render_ms": 17092,
       "ok": true,
-      "load_ms": 409,
+      "load_ms": 135,
       "canvases": [
         {
           "x": 0,
@@ -210,8 +210,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 125.3,
-          "variance": 2721.9
+          "mean": 129.4,
+          "variance": 2673.4
         }
       ],
       "breather": false,

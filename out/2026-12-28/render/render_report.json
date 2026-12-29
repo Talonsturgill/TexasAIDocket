@@ -44,11 +44,11 @@
         },
         {
           "text": "The WRONG WAY sign lit up. For what?",
-          "x": 72,
-          "y": 840,
-          "w": 600,
-          "h": 129,
-          "font_px": 66,
+          "x": 80,
+          "y": 150,
+          "w": 470,
+          "h": 228,
+          "font_px": 77.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -56,27 +56,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              831,
-              519,
-              82
+              80,
+              139,
+              432,
+              96
             ],
             [
-              72,
-              896,
-              564,
-              82
+              80,
+              215,
+              389,
+              96
+            ],
+            [
+              80,
+              291,
+              440,
+              96
             ]
           ],
           "anc": []
         },
         {
           "text": "TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.",
-          "x": 74,
-          "y": 1056,
-          "w": 610,
-          "h": 144,
-          "font_px": 26.5,
+          "x": 82,
+          "y": 402,
+          "w": 430,
+          "h": 173,
+          "font_px": 25,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -84,28 +90,34 @@
           "overlap_ok": false,
           "lines": [
             [
-              74,
-              1056,
-              529,
-              36
+              82,
+              401,
+              349,
+              35
             ],
             [
-              74,
-              1092,
-              595,
-              36
+              82,
+              435,
+              399,
+              35
             ],
             [
-              74,
-              1128,
-              583,
-              36
+              82,
+              470,
+              408,
+              35
             ],
             [
-              74,
-              1164,
-              332,
-              36
+              82,
+              504,
+              399,
+              35
+            ],
+            [
+              82,
+              539,
+              364,
+              35
             ]
           ],
           "anc": []
@@ -195,9 +207,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 10522,
+      "render_ms": 11553,
       "ok": true,
-      "load_ms": 110,
+      "load_ms": 113,
       "canvases": [
         {
           "x": 0,
@@ -209,8 +221,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133.9,
-          "variance": 5002.1
+          "mean": 107.1,
+          "variance": 2334.9
         }
       ],
       "breather": false,
@@ -293,8 +305,8 @@
           "text": "About 110 ramps have flashing LED signs. Another 117 have detectors that light the signs and alert TxDOT and police. Each blank here is one ramp.",
           "x": 82,
           "y": 367,
-          "w": 600,
-          "h": 171,
+          "w": 540,
+          "h": 214,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -305,25 +317,31 @@
             [
               82,
               367,
-              600,
+              506,
               42
             ],
             [
               82,
               410,
-              597,
+              492,
               42
             ],
             [
               82,
               453,
-              562,
+              517,
               42
             ],
             [
               82,
               495,
-              337,
+              492,
+              42
+            ],
+            [
+              82,
+              538,
+              84,
               42
             ]
           ],
@@ -414,9 +432,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19527,
+      "render_ms": 18503,
       "ok": true,
-      "load_ms": 100,
+      "load_ms": 119,
       "canvases": [
         {
           "x": 0,
@@ -428,8 +446,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 114.5,
-          "variance": 2876.7
+          "mean": 123.6,
+          "variance": 2604
         }
       ],
       "breather": false,
@@ -483,8 +501,8 @@
         {
           "text": "One detector ramp costs 15 sign ramps",
           "x": 80,
-          "y": 890,
-          "w": 900,
+          "y": 868,
+          "w": 920,
           "h": 172,
           "font_px": 87.5,
           "weight": "700",
@@ -495,13 +513,13 @@
           "lines": [
             [
               80,
-              878,
+              856,
               873,
               108
             ],
             [
               80,
-              964,
+              942,
               493,
               108
             ]
@@ -509,9 +527,9 @@
           "anc": []
         },
         {
-          "text": "A flashing sign system costs about $3,000 a ramp. A detection system costs about $45,000. Both sides of the scale hold the same money.",
+          "text": "A flashing sign system costs about $3,000 a ramp. A detection system that also sends alerts costs about $45,000. Both sides of the scale hold the same money.",
           "x": 82,
-          "y": 1080,
+          "y": 1058,
           "w": 900,
           "h": 128,
           "font_px": 31,
@@ -523,20 +541,20 @@
           "lines": [
             [
               82,
-              1080,
+              1058,
               763,
               42
             ],
             [
               82,
-              1122,
-              835,
+              1100,
+              765,
               42
             ],
             [
               82,
-              1165,
-              405,
+              1143,
+              800,
               42
             ]
           ],
@@ -587,10 +605,10 @@
           "anc": []
         },
         {
-          "text": "c3 c6",
+          "text": "c3 c6 c7",
           "x": 80,
           "y": 1234,
-          "w": 80,
+          "w": 129,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -602,7 +620,7 @@
             [
               80,
               1236,
-              80,
+              129,
               31
             ]
           ],
@@ -627,9 +645,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 8363,
+      "render_ms": 10435,
       "ok": true,
-      "load_ms": 88,
+      "load_ms": 108,
       "canvases": [
         {
           "x": 0,
@@ -641,8 +659,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 140.6,
-          "variance": 845.2
+          "mean": 151.6,
+          "variance": 1779.1
         }
       ],
       "breather": false,
@@ -695,11 +713,11 @@
         },
         {
           "text": "The sensor saw a street sweeper",
-          "x": 440,
-          "y": 146,
-          "w": 560,
-          "h": 257,
-          "font_px": 87.5,
+          "x": 80,
+          "y": 140,
+          "w": 720,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -707,32 +725,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              451,
-              134,
-              549,
-              108
+              80,
+              128,
+              632,
+              112
             ],
             [
-              736,
-              220,
-              264,
-              108
-            ],
-            [
-              700,
-              306,
-              300,
-              108
+              80,
+              218,
+              546,
+              112
             ]
           ],
           "anc": []
         },
         {
-          "text": "In a test before the AI, half of the radar alerts on 10 Interstate 35 ramps were vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
-          "x": 420,
-          "y": 419,
-          "w": 580,
-          "h": 214,
+          "text": "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
+          "x": 540,
+          "y": 339,
+          "w": 460,
+          "h": 257,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -741,33 +753,39 @@
           "overlap_ok": false,
           "lines": [
             [
-              438,
-              419,
-              562,
+              550,
+              339,
+              450,
               42
             ],
             [
-              458,
-              462,
-              542,
+              601,
+              382,
+              399,
               42
             ],
             [
-              522,
-              505,
-              478,
+              563,
+              425,
+              437,
               42
             ],
             [
-              465,
-              548,
-              535,
+              616,
+              468,
+              384,
               42
             ],
             [
-              473,
-              590,
-              527,
+              550,
+              510,
+              450,
+              42
+            ],
+            [
+              608,
+              553,
+              392,
               42
             ]
           ],
@@ -847,9 +865,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 14662,
+      "render_ms": 15870,
       "ok": true,
-      "load_ms": 93,
+      "load_ms": 106,
       "canvases": [
         {
           "x": 0,
@@ -861,8 +879,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 125.3,
-          "variance": 2721.9
+          "mean": 129.3,
+          "variance": 2741.7
         }
       ],
       "breather": false,
@@ -916,10 +934,10 @@
         {
           "text": "Meet the ramp sensor's usual suspects",
           "x": 72,
-          "y": 872,
+          "y": 887,
           "w": 936,
-          "h": 168,
-          "font_px": 85.5,
+          "h": 172,
+          "font_px": 87.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -928,15 +946,15 @@
           "lines": [
             [
               72,
-              860,
-              804,
-              106
+              875,
+              823,
+              108
             ],
             [
               72,
-              944,
-              504,
-              106
+              961,
+              516,
+              108
             ]
           ],
           "anc": []
@@ -944,10 +962,10 @@
         {
           "text": "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
           "x": 74,
-          "y": 1058,
-          "w": 900,
-          "h": 120,
-          "font_px": 29,
+          "y": 1077,
+          "w": 920,
+          "h": 112,
+          "font_px": 27,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -956,29 +974,29 @@
           "lines": [
             [
               74,
-              1058,
+              1077,
+              813,
+              37
+            ],
+            [
+              74,
+              1114,
               873,
-              40
+              37
             ],
             [
               74,
-              1098,
-              864,
-              40
-            ],
-            [
-              74,
-              1138,
-              853,
-              40
+              1151,
+              726,
+              37
             ]
           ],
           "anc": []
         },
         {
           "text": "50%",
-          "x": 96,
-          "y": 180,
+          "x": 86,
+          "y": 144,
           "w": 109,
           "h": 58,
           "font_px": 34,
@@ -989,8 +1007,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              118,
-              185,
+              108,
+              149,
               65,
               45
             ]
@@ -999,8 +1017,8 @@
         },
         {
           "text": "39%",
-          "x": 373,
-          "y": 269,
+          "x": 463,
+          "y": 257,
           "w": 109,
           "h": 58,
           "font_px": 34,
@@ -1011,8 +1029,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              395,
-              274,
+              485,
+              262,
               65,
               45
             ]
@@ -1021,8 +1039,8 @@
         },
         {
           "text": "8%",
-          "x": 642,
-          "y": 512,
+          "x": 684,
+          "y": 577,
           "w": 88,
           "h": 58,
           "font_px": 34,
@@ -1033,8 +1051,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              664,
-              517,
+              706,
+              582,
               44,
               45
             ]
@@ -1043,8 +1061,8 @@
         },
         {
           "text": "3%",
-          "x": 885,
-          "y": 539,
+          "x": 823,
+          "y": 628,
           "w": 88,
           "h": 58,
           "font_px": 34,
@@ -1055,8 +1073,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              907,
-              544,
+              845,
+              633,
               44,
               45
             ]
@@ -1137,9 +1155,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 13636,
+      "render_ms": 15417,
       "ok": true,
-      "load_ms": 90,
+      "load_ms": 108,
       "canvases": [
         {
           "x": 0,
@@ -1151,8 +1169,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 144.1,
-          "variance": 1851
+          "mean": 140.6,
+          "variance": 1523.2
         }
       ],
       "breather": false,
@@ -1343,12 +1361,12 @@
         {
           "text": "WRONG",
           "fn": "fillText",
-          "font": "800 400px Manrope, sans-serif"
+          "font": "800 330px Archivo, \"Arial Black\", sans-serif"
         },
         {
           "text": "WAY",
           "fn": "fillText",
-          "font": "800 400px Manrope, sans-serif"
+          "font": "800 330px Archivo, \"Arial Black\", sans-serif"
         }
       ],
       "svg_plates": [],
@@ -1356,9 +1374,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 26358,
+      "render_ms": 22838,
       "ok": true,
-      "load_ms": 102,
+      "load_ms": 113,
       "canvases": [
         {
           "x": 0,
@@ -1370,8 +1388,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 134.3,
-          "variance": 2212.5
+          "mean": 97.4,
+          "variance": 3077.9
         }
       ],
       "breather": false,
@@ -1424,11 +1442,11 @@
         },
         {
           "text": "Now AI takes a second look",
-          "x": 80,
-          "y": 815,
-          "w": 620,
-          "h": 179,
-          "font_px": 91.5,
+          "x": 584,
+          "y": 150,
+          "w": 408,
+          "h": 234,
+          "font_px": 79.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -1436,27 +1454,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              803,
-              553,
-              112
+              584,
+              139,
+              243,
+              98
             ],
             [
-              80,
-              893,
-              444,
-              112
+              584,
+              217,
+              225,
+              98
+            ],
+            [
+              584,
+              295,
+              386,
+              98
             ]
           ],
           "anc": []
         },
         {
           "text": "Within the past two years the program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.",
-          "x": 82,
-          "y": 1012,
-          "w": 540,
-          "h": 200,
-          "font_px": 29,
+          "x": 586,
+          "y": 404,
+          "w": 404,
+          "h": 224,
+          "font_px": 27,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -1464,34 +1488,40 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              1012,
-              526,
-              40
+              586,
+              404,
+              376,
+              37
             ],
             [
-              82,
-              1052,
-              483,
-              40
+              586,
+              441,
+              331,
+              37
             ],
             [
-              82,
-              1092,
-              498,
-              40
+              586,
+              478,
+              393,
+              37
             ],
             [
-              82,
-              1132,
-              534,
-              40
+              586,
+              515,
+              379,
+              37
             ],
             [
-              82,
-              1172,
-              130,
-              40
+              586,
+              553,
+              350,
+              37
+            ],
+            [
+              586,
+              590,
+              187,
+              37
             ]
           ],
           "anc": []
@@ -1570,9 +1600,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 17981,
+      "render_ms": 18773,
       "ok": true,
-      "load_ms": 96,
+      "load_ms": 113,
       "canvases": [
         {
           "x": 0,
@@ -1584,8 +1614,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 126.8,
-          "variance": 3838.4
+          "mean": 112,
+          "variance": 3176.5
         }
       ],
       "breather": false,
@@ -1639,10 +1669,10 @@
         {
           "text": "The study said a person must check",
           "x": 80,
-          "y": 232,
-          "w": 470,
-          "h": 228,
-          "font_px": 77.5,
+          "y": 170,
+          "w": 500,
+          "h": 204,
+          "font_px": 69.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -1651,21 +1681,21 @@
           "lines": [
             [
               80,
-              221,
-              457,
-              96
+              161,
+              454,
+              86
+            ],
+            [
+              80,
+              229,
+              356,
+              86
             ],
             [
               80,
               297,
-              445,
-              96
-            ],
-            [
-              80,
-              373,
-              187,
-              96
+              167,
+              86
             ]
           ],
           "anc": []
@@ -1673,10 +1703,10 @@
         {
           "text": "Texas A&M researchers wrote in January 2024 that staff must review each event before any response. Wrong-way events usually come at night, especially after bars close at 2:00 a.m.",
           "x": 82,
-          "y": 486,
-          "w": 440,
-          "h": 232,
-          "font_px": 28,
+          "y": 398,
+          "w": 470,
+          "h": 215,
+          "font_px": 26,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -1685,39 +1715,39 @@
           "lines": [
             [
               82,
-              486,
-              422,
-              38
+              397,
+              392,
+              36
             ],
             [
               82,
-              524,
-              383,
-              38
-            ],
-            [
-              82,
-              563,
-              387,
-              38
-            ],
-            [
-              82,
-              602,
-              387,
-              38
-            ],
-            [
-              82,
-              640,
               433,
-              38
+              442,
+              36
             ],
             [
               82,
-              679,
-              369,
-              38
+              469,
+              402,
+              36
+            ],
+            [
+              82,
+              505,
+              430,
+              36
+            ],
+            [
+              82,
+              541,
+              431,
+              36
+            ],
+            [
+              82,
+              577,
+              115,
+              36
             ]
           ],
           "anc": []
@@ -1796,9 +1826,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16263,
+      "render_ms": 20104,
       "ok": true,
-      "load_ms": 93,
+      "load_ms": 103,
       "canvases": [
         {
           "x": 0,
@@ -1810,8 +1840,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 97,
-          "variance": 2183.9
+          "mean": 105.6,
+          "variance": 2510.7
         }
       ],
       "breather": false,
@@ -1998,9 +2028,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 7742,
+      "render_ms": 7771,
       "ok": true,
-      "load_ms": 98,
+      "load_ms": 94,
       "canvases": [
         {
           "x": 0,
@@ -2012,8 +2042,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 135.5,
-          "variance": 2476
+          "mean": 149.7,
+          "variance": 1298.4
         }
       ],
       "breather": false,

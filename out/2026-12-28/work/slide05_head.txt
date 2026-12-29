@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 5 of 9, BEFORE THE AI (c21 c25 c26 c27 c28 c29). LOOK V2 explainer.
+     THE LINEUP WALL. A police lineup wall of painted blue block, white rules every ten percent, four painted pilasters
+     whose heights are the four shares of the 97 pre-AI radar alerts (read from window.FIG, K_M metres per percent), and in
+     front of each its suspect: a street sweeper (other vehicles), a sedan (real wrong-way drivers), an empty lime ring
+     (false calls) and a bicycle with a grackle on its saddle (pedestrians, bicyclists and animals). Every suspect stands in
+     the accent ring, because every one of them was flagged. Raised raking three quarter eye from the left, hard high key.
+     Type low over the scuffed floor (frames 4 and 6 keep theirs in the sky). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:820px; width:936px; text-align:left">Meet the ramp sensor's usual suspects</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:900px; text-align:left; font-size:29px">Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.</p>
+<div class="lab" id="lab0" style="transform:translate(-50%,-100%)">50%</div>
+<div class="lab" id="lab1" style="transform:translate(-50%,-100%)">39%</div>
+<div class="lab" id="lab2" style="transform:translate(-50%,-100%)">8%</div>
+<div class="lab" id="lab3" style="transform:translate(-50%,-100%)">3%</div>
+<script>window.FIG = {"share_other_vehicles": 50, "share_real": 39, "share_false": 8, "share_animals_people": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>

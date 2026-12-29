@@ -47,3 +47,30 @@ Type: top left in the sky, hook 2 lines, dek 4 lines (verbatim), seated with CH.
   frame height is wider than the frame.
 - Lower left is a wide stretch of plain asphalt. A lower camera or a longer lens would cut it.
 - The dek's worst point contrast is 3.1, where the last line runs over the bright horizon.
+
+## Repair round (fresh artist, 2026-12-29), rebuilt to the ruling: no person, no birds
+Ruling: a parked patrol car keeps watch at the mouth of an empty exit ramp at dawn, warm dome light on, real windows,
+a WRONG WAY sign readable at 432 px in the first sun, the ramp curving up and away, deep blue over a peach and rose band.
+Build (slide-06.html, world coords, camera looks -z): CAM [0.35,1.25,-1.0] look [-0.2,4.1,-40], fov 50. Key az -48 el 9
+(behind the camera's left shoulder, so it lights the sign face and the car nose; the sky in view is the anti-sun side).
+- Sky: TXT.sky(W2), then the dome's gradient line is rewritten in its fragment shader (throws if the line is gone):
+  peach 0-3 deg, rose, a short cornflower step, blue by 12 deg, deep 0x122f86 at the top. haze peach, horizon rose.
+- Ramp: own swept geometry (at(s): straight 30 m, right curve R 90 m through 70 deg, 60 m straight; climbs to 8.2 m by
+  smoothstep), F-shape barriers that fade in from s 5 to 16 (slip-form texture with joints, stains), fill walls to SB 58,
+  then soffit, abutment, piers with bent caps. First 2.6 m of the ramp uses the street's line-free asphalt (the white
+  edge line crossing the site line was the qa strike FAIL). Freeway bridge on piers across the horizon. Red RPMs.
+- Car: kit `crossover` (white, no sensors) + navy light bar (lenses emissive 0.14), windows swapped to a tinted
+  transparent reflective glass (only meshes taller than 0.2 m, so lamp lenses stay dark), cabin built inside (seats,
+  headrests, partition bars, dash, wheel, MDT screen), warm dome lamp + PointLight 7 + a small warm glow sprite. DRL on.
+  Dew beads. Door open NOT modelled (crossover is one lofted skin; a fake door would read worse).
+- Sign: chassis wrong_way_sign at scale 1.4 with a face texture redrawn in the slide (Archivo 800, wide) set on CH._ww.
+- Lamps: kit streetlights on the ramp bridge and freeway with warm glows (s 66 lamp removed, it sat at the dek's end).
+- Motion: sign LED border chase (per-LED materials), light bar slow red/blue breath, bridge lamps click off one by one.
+  Probe ok, changed_share 0.0023, nothing unrigged or weak.
+Renders (repair): 1 car too close and head-on, stop bar strike; 2 car further, colour less violet; 3 crossover, puddle
+(read as a flat magenta blob, removed), glass vanished under transmission; 4 glass back to tinted transparent, mouth
+split, qa pass; 5 barrier texture, warmer cabin; 6 lamp lenses kept dark.
+Gates: qa pass, 0 fails, 2 warns (WRONG raster text from the sign texture; SKY IN FRAME verdict). value_register ok
+(mid 0.278, near black 0.057, grey 0.011, vivid 0.742).
+Still weak: the crossover's nose is a smooth white mass with a black intake and blank plate, a critic may call it toy;
+the warm dome glow is small at 432 px; top sky is a very saturated ultramarine; motion share is small (0.0023).

@@ -14,7 +14,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:150px; width:900px; text-align:left">227 exit ramps, guarded two ways</h1>
-<p class="dek" id="dek" data-follow="22" style="left:82px; width:600px">About 110 ramps have flashing LED signs. Another 117 have detectors that light the signs and alert TxDOT and police. Each blank here is one ramp.</p>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:540px">About 110 ramps have flashing LED signs. Another 117 have detectors that light the signs and alert TxDOT and police. Each blank here is one ramp.</p>
 <script>window.FIG = {"ramps": 227, "sign_ramps": 110, "detector_ramps": 117};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -31,7 +31,7 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 /* THE PITCH, stated: one blank (BT) plus one kraft slip sheet (ST) per ramp, the same in both stacks, so a stack's height
  * is its count times PITCH and nothing else. The pitch is illustrative; the count is the figure. */
-const BT = 0.0056, ST = 0.0012, PITCH = BT + ST + 0.0008;   /* 1 mm of air: sheets never lie quite flat */
+const BT = 0.0064, ST = 0.0018, PITCH = BT + ST + 0.0026;   /* the slip sheets never lie quite flat: a little air per ramp */
 const BW = 1.067, BD = 0.762;                              /* the 42 x 30 in freeway blank, the wrong_way_sign's own size */
 const PAL_H = 0.15;                                        /* the pallet's height */
 
@@ -46,49 +46,73 @@ window.renderReady = (async () => {
 
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The program", counter: "02 / 09", src: "c1 c2 c5 c7", fit: { min: 80, max: 100, maxLines: 2 } });
 
-  const FOV = 27, CAM = [1.25, 1.55, 5.5], LOOK = [0.2, 1.02, -0.3];
-  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0.004 });
+  /* THE CAMERA: a long lens a little above the stack tops, square to the pair, so both stacks stand at ONE distance from the
+   * lens and the 117 stack honestly reads a few blanks taller than the 110 stack. */
+  const FOV = 30, CAM = [1.55, 2.85, 8.3], LOOK = [0.05, 1.56, 0];
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0.003 });
   TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
 
-  /* ---- THE SHOP: a painted block room, teal walls with a butter band, a butter epoxy floor, a roll up door of daylight ---- */
-  const before = new Set(R.scene.children);
-  const ROOM = { w: 9.5, d: 7.6, h: 4.4 };
-  const room = TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: 0x1b8a95, window: null, ceiling: false, light: 0.9, trim: 0x23306a });
-  let floors = 0; R.scene.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.parameters && m.geometry.parameters.width >= 20 && m.material && m.material.map) { m.material.color.set(0xffb45a); m.material.name = 'conc-epoxy-floor'; floors++; } });
+  /* ---- THE SHOP: painted block, teal above a butter wainscot and a navy kick, a warm epoxy floor ---- */
+  const ROOM = { w: 3.64, d: 7.6, h: 4.7 };
+  const TEAL = 0x22c2b8;
+  const room = TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: TEAL, window: null, ceiling: false, light: 1.5, trim: 0x23306a });
+  let floors = 0; R.scene.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.parameters && m.geometry.parameters.width >= 13 && m.material && m.material.map) { m.material.color.set(0xf3b768); m.material.name = 'conc-epoxy-floor'; floors++; } });
   if (!floors) throw new Error('the shop floor was not found to paint');
+  /* the room's own left wall casts no shadow; the shop's door wall below replaces it */
+  const oldLeft = room.children.find((m) => m.isMesh && Math.abs(m.position.x + ROOM.w / 2) < 0.01);
+  if (!oldLeft) throw new Error('the room left wall was not found'); room.remove(oldLeft);
   const backZ = -ROOM.d / 2 + 0.1;
-  /* the wall's painted block: courses as a canvas map and bump, so the paint has tooth and the joints catch the key */
   const blockPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 21 : 22); g.fillStyle = bump ? '#909090' : '#ffffff'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 7000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.2)' : 'rgba(10,40,70,.05)') : 'rgba(255,255,255,.12)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
-    const rows = 8; for (let y = 0; y < rows; y++) { const yy = y * h / rows; g.fillStyle = bump ? 'rgba(0,0,0,.65)' : 'rgba(8,40,70,.16)'; g.fillRect(0, yy, w, 3);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.16)' : 'rgba(10,40,70,.035)') : 'rgba(255,255,255,.09)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+    const rows = 8; for (let y = 0; y < rows; y++) { const yy = y * h / rows; g.fillStyle = bump ? 'rgba(0,0,0,.6)' : 'rgba(8,40,70,.12)'; g.fillRect(0, yy, w, 3);
       for (let x = 0; x < 4; x++) g.fillRect(((x + (y % 2) * 0.5) * w / 4) % w, yy, 3, h / rows); } };
   const wallMap = CH.canvasTex(THREE, 512, 512, blockPaint(false), [ROOM.w / 1.6, ROOM.h / 1.6]);
   const wallBump = CH.canvasTex(THREE, 512, 512, blockPaint(true), [ROOM.w / 1.6, ROOM.h / 1.6]); wallBump.colorSpace = THREE.NoColorSpace;
-  room.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0x1b8a95) { m.material.map = wallMap; m.material.bumpMap = wallBump; m.material.bumpScale = 1.2; m.material.name = 'painted-block-wall'; m.material.needsUpdate = true; } });
-  const butter = K.mat('butter-wall-paint', { color: 0xffd36e, roughness: 0.6 });
-  const band = TXT.roundedBox(ROOM.w - 0.4, 0.5, 0.02, 0.006, butter); band.position.set(0, 0.8, backZ + 0.012); band.receiveShadow = true; R.scene.add(band);
-  const navyTrim = K.mat('navy-wall-paint', { color: 0x23306a, roughness: 0.55 });
-  const kick = TXT.roundedBox(ROOM.w - 0.4, 0.32, 0.02, 0.006, navyTrim); kick.position.set(0, 0.16, backZ + 0.012); kick.receiveShadow = true; R.scene.add(kick);
+  room.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === TEAL) { m.material.map = wallMap; m.material.bumpMap = wallBump; m.material.bumpScale = 1.0; m.material.roughness = 0.82; m.material.name = 'painted-block-wall'; m.material.needsUpdate = true; } });
+  const butter = new THREE.MeshStandardMaterial({ name: 'butter-wall-paint', color: 0xffd26a, roughness: 0.62, map: wallMap, bumpMap: wallBump, bumpScale: 1.0 });
+  const navyTrim = new THREE.MeshStandardMaterial({ name: 'navy-wall-paint', color: 0x26357a, roughness: 0.5 });
+  const WAIN = 1.45;
+  const wain = TXT.roundedBox(ROOM.w, WAIN - 0.3, 0.03, 0.008, butter); wain.position.set(0, 0.3 + (WAIN - 0.3) / 2, backZ + 0.02); TXT.add(R, wain, { cast: false });
+  const cap = TXT.roundedBox(ROOM.w, 0.05, 0.05, 0.012, navyTrim); cap.position.set(0, WAIN, backZ + 0.035); TXT.add(R, cap, { cast: false });
+  const kick = TXT.roundedBox(ROOM.w, 0.3, 0.035, 0.008, navyTrim); kick.position.set(0, 0.15, backZ + 0.025); TXT.add(R, kick, { cast: false });
 
-  /* the roll up door, open: a steel frame, two guide tracks, the coiled curtain in its hood, and the yard in daylight */
-  const DX0 = 0.95, DX1 = 3.3, DH = 2.9;
-  const yard = CH.canvasTex(THREE, 1024, 1200, (g, w, h) => {
-    const sky = g.createLinearGradient(0, 0, 0, h * 0.62); sky.addColorStop(0, '#7cc4ff'); sky.addColorStop(1, '#e4f5ff'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.62);
-    const r = CH.rng(5); g.fillStyle = '#7fae8c'; for (let i = 0; i < 26; i++) { const x = r() * w, s = 40 + r() * 90; g.beginPath(); g.ellipse(x, h * 0.6, s, s * 0.55, 0, Math.PI, 0); g.fill(); }
+  /* ---- THE DOOR WALL: the shop's left wall with a big open roll up door. The sun comes through it, so its frame, header
+   * and jambs draw a door shaped patch of light over the floor and the stacks. ---- */
+  const LX = -1.82, DZ0 = 0.3, DZ1 = 5.4, DH = 3.6, WZ0 = backZ - 0.1, WZ1 = 5.4;
+  const doorWallMat = new THREE.MeshStandardMaterial({ name: 'painted-block-wall-door', color: TEAL, roughness: 0.85 });
+  const wpart = (z0, z1, y0, y1) => { const m = TXT.roundedBox(0.24, y1 - y0, z1 - z0, 0.01, doorWallMat); m.position.set(LX - 0.12, (y0 + y1) / 2, (z0 + z1) / 2); TXT.add(R, m); return m; };
+  /* the shop roof, above the frame: it casts, so no sun falls over the top of the walls onto the back wall */
+  const roof = TXT.roundedBox(ROOM.w + 2, 0.2, ROOM.d + 4, 0.02, doorWallMat); roof.position.set(0, ROOM.h + 0.5, 0); roof.castShadow = true; roof.receiveShadow = false; R.scene.add(roof);
+  wpart(WZ0, DZ0, 0, ROOM.h + 0.45); wpart(DZ0, DZ1, DH, ROOM.h + 0.45);
+  const steel = new THREE.MeshStandardMaterial({ name: 'door-frame-steel-paint', color: 0x2c3a78, roughness: 0.42, metalness: 0.3 });
+  [DZ0 + 0.06, DZ1 - 0.06].forEach((z) => { const t = TXT.roundedBox(0.14, DH, 0.12, 0.014, steel); t.position.set(LX + 0.07, DH / 2, z); TXT.add(R, t); });
+  const hood = TXT.roundedBox(0.5, 0.5, DZ1 - DZ0 + 0.3, 0.05, steel); hood.position.set(LX - 0.4, DH + 0.25, (DZ0 + DZ1) / 2); TXT.add(R, hood);   /* the coil hood sits outside, over the opening */
+  const wainL = TXT.roundedBox(0.03, WAIN - 0.3, DZ0 - WZ0, 0.008, butter); wainL.position.set(LX + 0.015, 0.3 + (WAIN - 0.3) / 2, (WZ0 + DZ0) / 2); TXT.add(R, wainL, { cast: false });
+  const kickL = TXT.roundedBox(0.035, 0.3, DZ0 - WZ0, 0.008, navyTrim); kickL.position.set(LX + 0.018, 0.15, (WZ0 + DZ0) / 2); TXT.add(R, kickL, { cast: false });
+  const capL = TXT.roundedBox(0.05, 0.05, DZ0 - WZ0, 0.012, navyTrim); capL.position.set(LX + 0.025, WAIN, (WZ0 + DZ0) / 2); TXT.add(R, capL, { cast: false });
+  /* the curtain's bottom bar hangs a hand below the hood, and its rope: a hard line along the top of the sun patch */
+  const bar = TXT.roundedBox(0.08, 0.1, DZ1 - DZ0 - 0.2, 0.02, new THREE.MeshStandardMaterial({ name: 'galv-door-bar', color: 0xbfd0e2, metalness: 0.7, roughness: 0.38 })); bar.position.set(LX - 0.25, DH - 0.06, (DZ0 + DZ1) / 2); R.scene.add(bar);
+  const yardTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const sky = g.createLinearGradient(0, 0, 0, h * 0.6); sky.addColorStop(0, '#79c3ff'); sky.addColorStop(1, '#e6f6ff'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.6); g.fillStyle = '#f5e2bd'; g.fillRect(0, h * 0.6, w, h * 0.4); });
+  const yard = new THREE.Mesh(new THREE.PlaneGeometry(36, 12), new THREE.MeshBasicMaterial({ map: yardTex })); yard.material.color.setScalar(1.3); yard.rotation.y = Math.PI / 2; yard.position.set(LX - 7, 4.2, -8); yard.userData.txSurface = false; R.scene.add(yard);
+
+  /* the yard right outside the opening, bright caliche under sky: the slice of daylight the lens sees past the jamb */
+  const outside = new THREE.Mesh(new THREE.PlaneGeometry(12, 7), new THREE.MeshBasicMaterial({ map: yardTex, fog: false })); outside.material.color.setScalar(1.35); outside.rotation.y = Math.PI / 2; outside.position.set(LX - 1.1, 2.0, -3); outside.userData.txSurface = false; outside.userData.txBevel = false; R.scene.add(outside);
+  /* the back wall's own roll up door, open on the bright yard, a second daylight behind the detector stack */
+  const BX0 = 0.62, BX1 = 1.5, BH = 2.3;
+  const yard2 = CH.canvasTex(THREE, 1024, 1200, (g, w, h) => {
+    const sky = g.createLinearGradient(0, 0, 0, h * 0.62); sky.addColorStop(0, '#6fbcff'); sky.addColorStop(1, '#e4f5ff'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.62);
+    const r = CH.rng(5); g.fillStyle = '#6fa98a'; for (let i = 0; i < 22; i++) { const x = r() * w, s = 40 + r() * 90; g.beginPath(); g.ellipse(x, h * 0.6, s, s * 0.55, 0, Math.PI, 0); g.fill(); }
     const gr = g.createLinearGradient(0, h * 0.6, 0, h); gr.addColorStop(0, '#f6e4c0'); gr.addColorStop(1, '#fff1d8'); g.fillStyle = gr; g.fillRect(0, h * 0.6, w, h * 0.4);
   });
-  const pane = new THREE.Mesh(new THREE.PlaneGeometry(DX1 - DX0, DH), new THREE.MeshBasicMaterial({ map: yard, toneMapped: true }));
-  pane.material.color.setScalar(1.45); pane.position.set((DX0 + DX1) / 2, DH / 2, backZ + 0.005); pane.userData.txSurface = false; pane.userData.txBevel = false; R.scene.add(pane);
-  const steel = K.mat('door-frame-steel-paint', { color: 0x2c3a78, roughness: 0.42, metalness: 0.3 });
-  [DX0 - 0.06, DX1 + 0.06].forEach((x) => { const t = TXT.roundedBox(0.12, DH + 0.1, 0.1, 0.012, steel); t.position.set(x, (DH + 0.1) / 2, backZ + 0.05); t.castShadow = true; R.scene.add(t); });
-  const hood = TXT.roundedBox(DX1 - DX0 + 0.5, 0.48, 0.42, 0.04, steel); hood.position.set((DX0 + DX1) / 2, DH + 0.3, backZ + 0.2); R.scene.add(hood);
-  const curtain = K.mat('galv-door-curtain', { color: 0xbfd0e2, metalness: 0.7, roughness: 0.4 });
-  for (let i = 0; i < 3; i++) { const s = TXT.roundedBox(DX1 - DX0, 0.07, 0.03, 0.01, curtain); s.position.set((DX0 + DX1) / 2, DH + 0.02 - i * 0.075, backZ + 0.06); R.scene.add(s); }
-  const sill = TXT.roundedBox(DX1 - DX0 + 0.1, 0.03, 0.22, 0.01, K.mat('door-sill-steel', { color: 0x9fb0c8, metalness: 0.8, roughness: 0.35 })); sill.position.set((DX0 + DX1) / 2, 0.012, backZ + 0.1); R.scene.add(sill);
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(BX1 - BX0, BH), new THREE.MeshBasicMaterial({ map: yard2 }));
+  pane.material.color.setScalar(1.25); pane.position.set((BX0 + BX1) / 2, BH / 2, backZ + 0.04); pane.userData.txSurface = false; pane.userData.txBevel = false; R.scene.add(pane);
+  [BX0 - 0.06, BX1 + 0.06].forEach((x) => { const t = TXT.roundedBox(0.12, BH + 0.1, 0.1, 0.012, steel); t.position.set(x, (BH + 0.1) / 2, backZ + 0.07); TXT.add(R, t); });
+  const hood2 = TXT.roundedBox(BX1 - BX0 + 0.5, 0.42, 0.36, 0.04, steel); hood2.position.set((BX0 + BX1) / 2, BH + 0.26, backZ + 0.2); TXT.add(R, hood2);
 
   /* ---- THE MATERIALS ---- */
-  const alu = new THREE.MeshPhysicalMaterial({ name: 'brushed-alu-blank', color: 0xe8eef6, metalness: 0.9, roughness: 0.24, clearcoat: 0.3, envMapIntensity: 1.5 });
-  const kraft = new THREE.MeshStandardMaterial({ name: 'kraft-slip-paper', color: 0xe8a254, roughness: 0.85 });
+  const alu = new THREE.MeshPhysicalMaterial({ name: 'brushed-alu-blank', color: 0xd2d5da, metalness: 0.95, roughness: 0.28, anisotropy: 0.8, clearcoat: 0.25, envMapIntensity: 1.6 });
+  alu.userData.txSurface = 'brushed';
+  const kraft = new THREE.MeshStandardMaterial({ name: 'kraft-slip-paper', color: 0xd9894a, roughness: 0.85 });
   const woodTex = CH.canvasTex(THREE, 256, 1024, (g, w, h) => { const r = CH.rng(71); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 90; i++) { g.strokeStyle = 'rgba(150,90,40,' + (0.06 + r() * 0.16).toFixed(2) + ')'; g.lineWidth = 1 + r() * 3; g.beginPath(); let x = r() * w; g.moveTo(x, 0); for (let y = 0; y < h; y += 16) { x += (r() - 0.5) * 3; g.lineTo(x, y); } g.stroke(); }
     for (let k = 0; k < 5; k++) { g.fillStyle = 'rgba(110,60,30,.35)'; g.beginPath(); g.ellipse(r() * w, r() * h, 6 + r() * 8, 12 + r() * 14, 0, 0, 7); g.fill(); } }, [1, 1]);
@@ -107,85 +131,93 @@ window.renderReady = (async () => {
   };
 
   /* ---- A STACK: n blanks at PITCH, each on its own slip sheet, a hair out of square ---- */
-  const blankGeo = TXT.roundedBox(BW, BT, BD, 0.0022, alu).geometry, slipGeo = TXT.roundedBox(BW - 0.016, ST, BD - 0.014, 0.0006, kraft).geometry;
+  const blankGeo = TXT.roundedBox(BW, BT, BD, 0.0026, alu).geometry, slipGeo = TXT.roundedBox(BW - 0.02, ST, BD - 0.018, 0.0007, kraft).geometry;
   const stack = (n, seed) => {
     const g = new THREE.Group(), r = CH.rng(seed), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(1, 1, 1), c = new THREE.Color();
     const bl = new THREE.InstancedMesh(blankGeo, alu, n), sl = new THREE.InstancedMesh(slipGeo, kraft, n);
     for (let i = 0; i < n; i++) {
-      const y0 = PAL_H + i * PITCH, out = r() < 0.07 ? 2.6 : 1, dx = (r() - 0.5) * 0.016 * out, dz = (r() - 0.5) * 0.014 * out, ry = (r() - 0.5) * 0.014 * out;   /* a few blanks set down less square than the rest */
+      const y0 = PAL_H + i * PITCH, out = r() < 0.08 ? 2.8 : 1, dx = (r() - 0.5) * 0.014 * out, dz = (r() - 0.5) * 0.012 * out, ry = (r() - 0.5) * 0.012 * out;
       E.set(0, ry * 0.7, 0); Q.setFromEuler(E); M4.compose(new THREE.Vector3(dx * 1.4, y0 + ST / 2, dz * 1.4), Q, S); sl.setMatrixAt(i, M4); c.set(0xffffff).offsetHSL((r() - 0.5) * 0.02, 0, (r() - 0.5) * 0.08); sl.setColorAt(i, c);
-      E.set(0, ry, 0); Q.setFromEuler(E); M4.compose(new THREE.Vector3(dx, y0 + ST + 0.0005 + BT / 2, dz), Q, S); bl.setMatrixAt(i, M4); c.set(0xffffff).offsetHSL(0, 0, (r() - 0.5) * 0.05); bl.setColorAt(i, c);
+      E.set(0, ry, 0); Q.setFromEuler(E); M4.compose(new THREE.Vector3(dx, y0 + ST + 0.0012 + BT / 2, dz), Q, S); bl.setMatrixAt(i, M4); c.set(0xffffff).offsetHSL(0, 0, (r() - 0.5) * 0.06); bl.setColorAt(i, c);
     }
     [bl, sl].forEach((m) => { m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; g.add(m); });
     g.add(pallet(seed + 3));
-    g.userData.count = bl.count; g.userData.top = PAL_H + n * PITCH;
+    g.userData.count = bl.count; g.userData.top = PAL_H + (n - 1) * PITCH + ST + 0.0012 + BT;
     return g;
   };
 
+  /* ---- THE PAIR, placed for an honest comparison: both centres on the line square to the lens through the aim point,
+   * one each side, so their distances from the lens are equal by construction; each turned the same angle off its own
+   * line of sight so both show a lit side and a near corner. ---- */
+  const fwd = new THREE.Vector2(LOOK[0] - CAM[0], LOOK[2] - CAM[2]).normalize(), right = new THREE.Vector2(-fwd.y, fwd.x);
+  const HALF = 0.8, TURN = 0.36;
   const A = stack(FIG.sign_ramps, 11), B = stack(FIG.detector_ramps, 29);
-  A.position.set(-0.36, 0, 0.32); A.rotation.y = -0.45;
-  B.position.set(0.5, 0, -0.98); B.rotation.y = -0.35;
-  R.scene.add(A); R.scene.add(B);
+  [[A, -1], [B, 1]].forEach(([s, k]) => { const x = LOOK[0] + right.x * HALF * k, z = LOOK[2] + right.y * HALF * k; s.position.set(x, 0, z); s.rotation.y = Math.atan2(CAM[0] - x, CAM[2] - z) + TURN; });
+  TXT.add(R, A); TXT.add(R, B);
+  const dA = A.position.distanceTo(new THREE.Vector3(CAM[0], A.position.y, CAM[2])), dB = B.position.distanceTo(new THREE.Vector3(CAM[0], B.position.y, CAM[2]));
+  if (Math.abs(dA - dB) > 0.005) throw new Error('the stacks stand at different distances from the lens: ' + dA.toFixed(3) + ' and ' + dB.toFixed(3));
   if (A.userData.count !== FIG.sign_ramps) throw new Error('the sign stack drew ' + A.userData.count + ' blanks, FIG says ' + FIG.sign_ramps);
   if (B.userData.count !== FIG.detector_ramps) throw new Error('the detector stack drew ' + B.userData.count + ' blanks, FIG says ' + FIG.detector_ramps);
   if (A.userData.count + B.userData.count !== FIG.ramps) throw new Error('the two stacks hold ' + (A.userData.count + B.userData.count) + ' blanks, FIG.ramps says ' + FIG.ramps);
   A.updateMatrixWorld(true); B.updateMatrixWorld(true);
   const hA = new THREE.Box3().setFromObject(A.children[0]).max.y, hB = new THREE.Box3().setFromObject(B.children[0]).max.y;
   if (Math.abs((hA - PAL_H) / (hB - PAL_H) - FIG.sign_ramps / FIG.detector_ramps) > 0.01) throw new Error('stack heights ' + hA.toFixed(3) + ' and ' + hB.toFixed(3) + ' do not compare as ' + FIG.sign_ramps + ' to ' + FIG.detector_ramps);
+  if (!(hB > hA)) throw new Error('the detector stack must stand taller than the sign stack');
 
   /* the blue protective film on the top blank of the detector stack, one corner peeled back */
   const film = (() => { const geo = new THREE.PlaneGeometry(BW - 0.004, BD - 0.004, 40, 30); geo.rotateX(-Math.PI / 2); const P = geo.attributes.position;
-    for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), d = (x - BW / 2 + 0.26) * 0.7 + (z - BD / 2 + 0.2) * 0.7; if (d > 0) { const a = Math.min(2.2, d * 9); P.setY(i, Math.sin(a) * 0.05 + d * 0.06); P.setX(i, x - (1 - Math.cos(a)) * 0.02); } }
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ name: 'pvc-protective-film', color: 0x4f9cff, roughness: 0.25, transmission: 0, transparent: true, opacity: 0.78, clearcoat: 0.8, side: THREE.DoubleSide }));
-    m.userData.txBevel = false; m.castShadow = true; return m; })();
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), d = (-x - BW / 2 + 0.26) * 0.7 + (z - BD / 2 + 0.2) * 0.7; if (d > 0) { const a = Math.min(2.2, d * 9); P.setY(i, Math.sin(a) * 0.05 + d * 0.06); P.setX(i, x + (1 - Math.cos(a)) * 0.02); } }
+    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ name: 'pvc-protective-film', color: 0x3f8cff, roughness: 0.25, transparent: true, opacity: 0.8, clearcoat: 0.8, side: THREE.DoubleSide }));
+    m.userData.txBevel = false; m.userData.txSurface = false; m.castShadow = true; return m; })();
   film.position.y = B.userData.top + 0.0012; B.add(film);
 
-  /* ---- THE SIGN: the deck's WRONG WAY face with its lit LED border, off its posts, propped on a block on the sign stack ---- */
+  /* ---- THE SIGN: the deck's WRONG WAY face, lit LED border, off its posts, laid on the sign stack: its lower edge rests on
+   * the top blank and its upper edge on three stacked pine timbers, so it leans back toward the lens, wholly in contact ---- */
   const sign = K.make('wrong_way_sign', { lit: 1, bottom: 0, solar: false, leds: 44 });
   sign.children.slice().forEach((m) => { if (m.material === CH.M.galv || m.material === CH.M.navy) sign.remove(m); });
   const led = sign.userData.led;
-  const signG = new THREE.Group(); sign.position.set(0, -0.381, 0); signG.add(sign);
-  const tilt = new THREE.Group(); tilt.add(signG); signG.rotation.x = -Math.PI / 2 + 0.36;   /* face up, leaned toward the lens */
-  const crown = new THREE.Group(); crown.rotation.y = 0.78; A.add(crown);   /* the sign squared to the lens, a few degrees off the blank under it */
-  tilt.position.set(0.1, A.userData.top + 0.17, 0.06); crown.add(tilt);
-  const dun = TXT.roundedBox(0.7, 0.24, 0.1, 0.012, pine2); dun.position.set(0.1, A.userData.top + 0.12, -0.25); dun.castShadow = dun.receiveShadow = true; crown.add(dun);
+  const LEAN = 1.0, SH = 0.762, drop = (SH / 2) * Math.cos(LEAN), back = (SH / 2) * Math.sin(LEAN);
+  const signG = new THREE.Group(); sign.position.set(0, -SH / 2, 0); signG.add(sign);
+  signG.rotation.x = -LEAN;   /* face toward the lens, top edge laid back */
+  /* the face sits 0.009 in front of the blank's back plane; lift so the lower edge meets the top blank */
+  signG.position.set(0, A.userData.top + drop + 0.012, 0.02);
+  const crown = new THREE.Group(); crown.rotation.y = -TURN * 0.5; A.add(crown); crown.add(signG);
+  const timberH = (drop * 2) / 3;
+  for (let i = 0; i < 3; i++) { const tb = TXT.roundedBox(0.66 - i * 0.04, timberH - 0.004, 0.1, 0.01, i % 2 ? pine : pine2); tb.position.set((i - 1) * 0.01, A.userData.top + timberH * (i + 0.5), 0.02 - back - 0.03); tb.castShadow = tb.receiveShadow = true; crown.add(tb); }
 
-  /* ---- THE DETECTOR: the deck's camera and radar head on a stub mount, standing on the detector stack ---- */
-  const det = K.make('ramp_detector', { height: 0.4, cabinet: false, tilt: 0.12 });
+  /* ---- THE DETECTOR: the deck's camera and radar head on a stub mount, standing at the back of the detector stack ---- */
+  const det = K.make('ramp_detector', { height: 0.42, cabinet: false, tilt: 0.12 });
   det.children.slice().forEach((m) => { if (m.material && m.material.name === 'rw-conc') det.remove(m); });
-  B.updateMatrixWorld(true); det.position.copy(B.worldToLocal(new THREE.Vector3(B.position.x + 0.6, 0, B.position.z + 0.12))); det.position.y = B.userData.top - 0.03; det.rotation.y = -0.3; B.add(det);
+  det.position.set(0.18, B.userData.top - 0.03, -0.22); det.rotation.y = -TURN - 0.25; B.add(det);
   const camHead = det.children.find((c) => c.isGroup);
   if (!camHead) throw new Error('the detector camera head was not found');
-
-  /* ---- shop dressing: a roll of red sheeting on the floor and a hand roller, a squeegee on the stack ---- */
-  const redSheet = new THREE.MeshPhysicalMaterial({ name: 'red-reflective-sheeting', color: 0xd3202f, roughness: 0.35, clearcoat: 0.6 });
-  const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 1.25, 48), redSheet); roll.rotation.z = Math.PI / 2; roll.rotation.y = 0.9; roll.position.set(-1.6, 0.11, 1.55); roll.castShadow = roll.receiveShadow = true; R.scene.add(roll);
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.27, 24), kraft); core.rotation.copy(roll.rotation); core.position.copy(roll.position); R.scene.add(core);
-  const sq = TXT.roundedBox(0.3, 0.012, 0.09, 0.005, K.mat('blue-felt-squeegee', { color: 0x2f5fd0, roughness: 0.6 })); sq.position.set(0.25, B.userData.top + 0.008, 0.25); sq.rotation.y = 0.6; sq.castShadow = true; B.add(sq);
+  const sq = TXT.roundedBox(0.3, 0.014, 0.09, 0.005, new THREE.MeshStandardMaterial({ name: 'blue-felt-squeegee', color: 0x2f5fd0, roughness: 0.7 })); sq.position.set(-0.22, B.userData.top + 0.01, 0.2); sq.rotation.y = 0.6; sq.castShadow = true; B.add(sq);
 
   [A, B].forEach((s) => TXT.contact(R, s.children[2] || s));
 
-  /* ---- THE LIGHT: the deck's clean key from the front left, the open door behind ---- */
-  TXT.deckRig(R, CH.rigSpec(W, 9, 4096), Object.assign(CH.rigOpts([0.1, 0.6, -0.2], { distance: 22, shadowFar: 60, normalBias: 0.01 }), { light: { az: 55, el: 38 } }));
+  /* ---- THE LIGHT: late morning sun through the side door from the front left, warm; the room fill is the teal paint ---- */
+  const keyLights = TXT.deckRig(R, CH.rigSpec(W, 13, 4096), Object.assign(CH.rigOpts([0.0, 1.2, 0.6], { distance: 24, shadowFar: 60, normalBias: 0.01 }), { light: { az: -58, el: 37 } }));
+  if (keyLights && keyLights[0]) { keyLights[0].color.set(0xffdfae); keyLights[0].intensity *= 1.35; }
   CH.unacne(R, 0.01);
-  const doorLight = new THREE.SpotLight(0xdff2ff, 30, 12, 0.7, 0.8, 1.6); doorLight.position.set((DX0 + DX1) / 2, 2.2, backZ + 0.4); doorLight.target.position.set(0.3, 0.6, 0); R.scene.add(doorLight); R.scene.add(doorLight.target);
+  /* the bounce: sky blue from the open doors above, warm epoxy below, no shadow of its own */
+  R.scene.add(new THREE.HemisphereLight(0xe2fff8, 0xffc27a, 1.5));
+  /* a shop pendant above and out of frame washes the upper wall: a soft gradient, no edge in the type */
+  const pend = new THREE.PointLight(0xfff1d8, 9, 9, 2); pend.position.set(-0.6, 4.4, -2.6); pend.castShadow = false; R.scene.add(pend);
 
-  /* ---- THE CHECKS: both stacks in frame, clear of the type, and the near stack large ---- */
-  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
-  const typeBottom = Math.max(hk.bottom, dk.bottom);
-  const rA = CH.rectOf(THREE, R, A.children[0], 0), rB = CH.rectOf(THREE, R, B.children[0], 0);
-  window.__dbg02 = { rA: rA.map(Math.round), rB: rB.map(Math.round), typeBottom, hA, hB };
-  const dTop = CH.project(THREE, R, (() => { det.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(det); return [(b.min.x + b.max.x) / 2, b.max.y, (b.min.z + b.max.z) / 2]; })());
-  const dRect = CH.rectOf(THREE, R, det, 0), sRect = CH.rectOf(THREE, R, tilt, 0);
+  /* ---- THE CHECKS: the detector clear of the type ---- */
+  const dk = document.getElementById('dek').getBoundingClientRect();
+  A.updateMatrixWorld(true); B.updateMatrixWorld(true);
+  const dRect = CH.rectOf(THREE, R, det, 0);
   const hit = (r, e) => r[0] < e.right + 8 && r[0] + r[2] > e.left - 8 && r[1] < e.bottom + 8 && r[1] + r[3] > e.top - 8;
   const hkText = (() => { const rg = document.createRange(); rg.selectNodeContents(document.getElementById('hook')); return rg.getBoundingClientRect(); })();
-  if (hit(dRect, hkText) || hit(dRect, dk)) throw new Error('the detector rises into the type: ' + JSON.stringify(dRect.map(Math.round)) + ' hook ' + Math.round(hkText.right) + ',' + Math.round(hkText.bottom) + ' dek ' + Math.round(dk.right) + ',' + Math.round(dk.bottom));
+  window.__dbg02 = { rA: CH.rectOf(THREE, R, A, 0).map(Math.round), rB: CH.rectOf(THREE, R, B, 0).map(Math.round), det: dRect.map(Math.round), wain: CH.rectOf(THREE, R, wain, 0).map(Math.round), hk: [hkText.left, hkText.top, hkText.right, hkText.bottom].map(Math.round), dk: [dk.left, dk.top, dk.right, dk.bottom].map(Math.round), hA, hB };
+  if (hit(dRect, hkText) || hit(dRect, dk)) throw new Error('the detector rises into the type: ' + JSON.stringify(window.__dbg02));
 
-  /* ---- THE FILM: the LED border flashes, the detector camera pans its ramp ---- */
-  const halo = sign.children.find((m) => m.material && m.material.opacity && m.material.transparent && m.material.color && m.material.color.getHex() === 0xff2a3c);
+  /* ---- THE FILM: the LED border chases, the detector camera pans its ramp ---- */
+  const halo = sign.children.find((m) => m.material && m.material.transparent && m.material.color && m.material.color.getHex() === 0xff2a3c);
   const haloMat = halo ? halo.material : null, ledOn = led.color.clone(), ledOff = new THREE.Color(0x7a1f28);
   TXT.act(R, sign, 'fn', { name: 'led-border-flash', fn: (t) => { const on = ((t % 1.0) / 1.0) < 0.55; led.color.copy(on ? ledOn : ledOff); if (haloMat) haloMat.opacity = on ? 0.85 : 0.08; } });
-  TXT.act(R, camHead, 'swing', { name: 'detector-pan', axis: 'y', amp: 0.28, period: 4.6 });
+  TXT.act(R, camHead, 'swing', { name: 'detector-pan', axis: 'y', amp: 0.5, period: 4.4 });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
@@ -194,9 +226,9 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.kick' ? 0.5 : 0.72, fade: 80 }); });
-    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 180, a: 0.45 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 150 });
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.kick' ? 0.45 : 0.6, fade: 80 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 170, a: 0.4 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.55, fade: 160 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

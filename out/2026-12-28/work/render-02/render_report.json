@@ -74,8 +74,8 @@
           "text": "About 110 ramps have flashing LED signs. Another 117 have detectors that light the signs and alert TxDOT and police. Each blank here is one ramp.",
           "x": 82,
           "y": 367,
-          "w": 600,
-          "h": 171,
+          "w": 540,
+          "h": 214,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -86,25 +86,31 @@
             [
               82,
               367,
-              600,
+              506,
               42
             ],
             [
               82,
               410,
-              597,
+              492,
               42
             ],
             [
               82,
               453,
-              562,
+              517,
               42
             ],
             [
               82,
               495,
-              337,
+              492,
+              42
+            ],
+            [
+              82,
+              538,
+              84,
               42
             ]
           ],
@@ -195,9 +201,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19987,
+      "render_ms": 22985,
       "ok": true,
-      "load_ms": 109,
+      "load_ms": 176,
       "canvases": [
         {
           "x": 0,
@@ -209,8 +215,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 114.5,
-          "variance": 2876.7
+          "mean": 123.6,
+          "variance": 2604
         }
       ],
       "breather": false,

@@ -4,7 +4,7 @@ Item: tx-2026-0447. Claims: out/2026-12-28/claims.json. Figures: out/2026-12-28/
 Chassis (spine): assets/js/deck/2026-12-28-rampwatch-bespoke.js
 
 ## Synthesis
-Base treatment: surprise (mistaken identity), with its lineup wall, its sweeper and its accent. Grafted from evidence: the cover's shadow whose owner is held until frame 4, the 227 sign blanks, the full and the empty card drawer. Grafted from human: the operator's face at two in the morning and the quiet patrol car. New in the room: the balance with 15 signs against one detector, and ten roadside posts for the ten test ramps.
+Base treatment: surprise (mistaken identity), with its lineup wall, its sweeper and its accent. Grafted from evidence: the cover's shadow whose owner is held until frame 4, the 227 sign blanks, the full and the empty card drawer. Grafted from human: the operator's hand on the alert at two in the morning and the quiet patrol car. New in the room: the balance with 15 signs against one detector, and ten roadside posts for the ten test ramps.
 Declined: cards sorted face down by the AI (it would print the older test as the AI's result), a phone alert frame (tested, not live), the 117 apprehensions (the count matches the 117 ramps by chance and would confuse), an empty lineup room as the close (too near frame 5).
 
 ## Tone
@@ -16,7 +16,7 @@ detector lime #C8F22B. Meaning (copy word for word into every brief): a thing th
 ## Continuity devices
 CONTINUITY: CAMERA_MOVE, MOTIF_EVOLUTION
 (MOTIF_EVOLUTION is the sweeper: a shadow, a reveal, a suspect in a lineup, then only a sweeper again. CAMERA_MOVE starts below the sign, comes face to face with the sweeper and climbs to the detector's own eye.)
-1. Detector lime recurs only as the ring round a flagged thing, on frames 4 and 5, on the printed alert on 8 and the card tabs on 9, and is missing on 7 on purpose.
+1. Detector lime recurs only as the ring round a flagged thing, on frames 4 and 5, on the printed alert on 8, and is missing on 7 on purpose.
 2. The same white and blue sweeper on 1 (shadow), 4, 5 and 7.
 3. One palette of cerulean, navy asphalt, sign red, caliche, mesquite green and broom gold.
 
@@ -42,7 +42,7 @@ CONTINUITY: CAMERA_MOVE, MOTIF_EVOLUTION
 | 05 | WIDE and straight on at 1.5 m, a longer lens, the whole wall across the frame | the lineup_wall, painted block with raked joints and a gloss sheen under a hard top key, four glossy painted columns, contact shadows on a scuffed concrete floor |
 | 06 | WIDE and calm, eye 1.6 m, the car and officer large at one side, the empty ramp rising to the light | the patrol_car, white enamel with dew beads and road dust on the sills, a rose rim from the dawn, tyres in contact on the shoulder |
 | 07 | AERIAL, eye about 5 m, just behind and above the camera head looking down the ramp | the camera housing of the ramp_detector huge in the near corner, white enamel, sunshield, glass eye, cable, with the sweeper below it |
-| 08 | CLOSE and frontal three quarter at seated eye height, over the tops of the monitors | the operator, waist up, a real face and hands, lit by the glow of two monitors seen from behind, a mug and papers on the desk |
+| 08 | CLOSE, from the operator's own seat looking down and across the desk to the wall, eye about 1.35 m | the hand and lamp lit cuff on the glossy print, the lime ring round the sweeper large under the fingers, with a mug, a pen and a radio on warm wood |
 | 09 | CLOSE, raked from above and in front, about 40 degrees down, both drawers running out of the bottom of the frame | the pair of index_drawer drawers, blue enamel worn bright at the edges, chrome pulls, manila card edges, a bare scratched steel floor in the empty one, window light and cast shadow |
 
 Showstopper frame: 04, the street sweeper coming up the ramp in its lime ring, its depth made by the detector soft in the foreground, contact and cast shadow under it, and the ramp running back to a hazy horizon
@@ -166,10 +166,10 @@ layout: DIAGRAM
 primary_image:
   subject: "a big brass and enamel beam balance standing level, one pan piled with exactly 15 small WRONG WAY signs, the other pan holding one ramp detector on its pole"
   rect:
-  - 60
-  - 130
-  - 1020
-  - 740
+  - 20
+  - 180
+  - 1060
+  - 650
   bleeds:
   - right
 accent: none
@@ -222,9 +222,9 @@ primary_image:
   subject: "a white municipal street sweeper coming straight up an exit ramp toward the lens, brooms spinning, dust lifting, a driver in a hard hat at the wheel, a lime detection ring lit on the asphalt round it"
   rect:
   - 0
-  - 660
+  - 520
   - 1080
-  - 690
+  - 830
   bleeds:
   - left
   - right
@@ -435,12 +435,12 @@ depth:
 slide: 8
 layout: CLOSE_CROP
 primary_image:
-  subject: "a traffic center operator at a console seen from the front, face lit by the screens, one hand on the mouse, a big wall clock behind reading two o'clock"
+  subject: "a traffic center operator's forearm and hand coming in from the lower right, resting on a printed camera still of the sweeper with a solid lime ring round it, a warm desk lamp over the desk, dim cool screens and a big wall clock behind reading two o'clock"
   rect:
-  - 540
-  - 240
-  - 540
-  - 1110
+  - 80
+  - 580
+  - 1000
+  - 770
   bleeds:
   - right
   - bottom
@@ -457,17 +457,17 @@ numerals:
   value_from: figures.study_year
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: "Top third, the setting with real tone and light, and the type where the seat falls (the coloured wall beside the clock). Middle third, a traffic center operator at a console seen from the front, face lit by the screens, one hand on the mouse, a big wall clock behind reading two o'cloc. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
-  focal: "a traffic center operator at a console seen from the front, face lit by the screens, one hand on the mouse, a big wall clock behind reading two o'cloc"
+  bands: "Top third, the setting with real tone and light, and the type where the seat falls (the coloured wall beside the clock). Middle third, a traffic center operator's forearm and hand coming in from the lower right, resting on a printed camera still of the sweeper with a solid lime ring r. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
+  focal: "a traffic center operator's forearm and hand coming in from the lower right, resting on a printed camera still of the sweeper with a solid lime ring r"
 art:
   technique: txthree
-  why_this_technique: "The clock and the tired, careful face say who is awake for this."
+  why_this_technique: "A hand on the picture is a person deciding, and the clock says when."
   palette: explainer tone, San Antonio in clear morning, lime only on a thing the sensor flagged
   value_structure: LOOK V2 explainer, shadows lean navy, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
 - "the headline reads 'The study said a person must check'"
-- "the largest object is present and modelled with material and contact at 432 px: the operator, waist up, a real face and hands, lit by the glow of two monitors seen from behind, a mug and papers on the desk"
+- "the largest object is present and modelled with material and contact at 432 px: the hand and lamp lit cuff on the glossy print, the lime ring round the sweeper large under the fingers, with a mug, a pen and a radio on warm wood"
 - the operator owns at least a third of the frame height
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art, except the standard sign's own two words
@@ -500,7 +500,7 @@ primary_image:
   - left
   - right
   - bottom
-accent: '#C8F22B'
+accent: none
 claims: [c10, c19, c25]
 type:
   hook: "No count since the AI went in"

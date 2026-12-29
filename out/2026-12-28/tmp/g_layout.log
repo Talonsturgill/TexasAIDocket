@@ -1,21 +1,12 @@
-layout_check: BESPOKE run (knowledge/carousel/BESPOKE.md), the archetype rotation is reported and not blocking; every other finding still blocks
-  01  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.39 of 4795 cells (833 under type)  silhouette 0.833 one 1.00  accent 0.0000
-  02  FIGURE_SCALE        area 1.000  bleeds TLRB  detail 0.63 of 4458 cells (1170 under type)  silhouette 0.617 one 0.99  accent 0.0000
-  03  DIAGRAM             area 1.000  bleeds TLRB  detail 0.19 of 4529 cells (1099 under type)  silhouette 0.391 one 0.50  accent 0.0000
-  04  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.24 of 4531 cells (1097 under type)  silhouette 0.728 one 0.74  accent 0.0013
-  05  GRID                area 1.000  bleeds TLRB  detail 0.56 of 4364 cells (1264 under type)  silhouette 0.621 one 0.89  accent 0.0012
-  06  SPLIT_HORIZON       area 1.000  bleeds TLRB  detail 0.39 of 4469 cells (1159 under type)  silhouette 0.694 one 1.00  accent 0.0000
-  07  OBJECT_AND_CAPTION  area 1.000  bleeds TLRB  detail 0.51 of 4709 cells (919 under type)  silhouette 0.837 one 1.00  accent 0.0000
-  08  CLOSE_CROP          area 1.000  bleeds TLRB  detail 0.24 of 4702 cells (926 under type)  silhouette 0.627 one 1.00  accent 0.0000
-  09  DOCUMENT            area 1.000  bleeds TLRB  detail 0.39 of 5628 cells (1122 under type)  silhouette 0.958 one 1.00  accent 0.0000
-  warning: slide 4: the dossier says this frame uses the accent and 0.0013 of it is that colour
-  warning: slide 5: the dossier says this frame uses the accent and 0.0012 of it is that colour
+  01  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.41 of 4746 cells (882 under type)  silhouette 0.718 one 1.00  accent 0.0000
+  02  FIGURE_SCALE        area 1.000  bleeds TLRB  detail 0.54 of 4456 cells (1172 under type)  silhouette 0.706 one 1.00  accent 0.0000
+  03  DIAGRAM             area 0.518  bleeds ..R.  detail 0.39 of 2843 cells (55 under type)  silhouette 0.930 one 1.00  accent 0.0000
+  04  FULL_BLEED          area 0.511  bleeds .LRB  detail 0.54 of 2821 cells (60 under type)  silhouette 0.946 one 1.00  accent 0.0114
+  05  FIGURE_SCALE        area 1.000  bleeds TLRB  detail 0.62 of 4377 cells (1251 under type)  silhouette 0.618 one 0.82  accent 0.0046
+  06  SPLIT_HORIZON       area 1.000  bleeds TLRB  detail 0.27 of 4469 cells (1159 under type)  silhouette 0.789 one 1.00  accent 0.0000
+  07  OBJECT_AND_CAPTION  area 1.000  bleeds TLRB  detail 0.51 of 4840 cells (788 under type)  silhouette 0.825 one 1.00  accent 0.0000
+  08  CLOSE_CROP          area 0.411  bleeds ..RB  detail 0.51 of 2223 cells (54 under type)  silhouette 0.922 one 1.00  accent 0.0003
+  09  DOCUMENT            area 1.000  bleeds TLRB  detail 0.38 of 5628 cells (1122 under type)  silhouette 0.922 one 1.00  accent 0.0178
+  warning: slide 8: the dossier says this frame uses the accent and 0.0003 of it is that colour
 
-layout_check: 6 problem(s)
-
-  slide 3: 0.19 of the 4529 cells inside the primary image rect carry any detail (luminance std over 6), under the 0.25 line. The plan says 'a big brass and enamel beam balance standing level, one pan piled with exactly 15 small WRONG WAY signs, the other pan holding one ramp detector on its pole' is drawn there and the pixels say a flat plate is. At this rect's median level of 139 that floor is a step of 2.3 L*, no more than it asks of a mid grey, so a darker plate earns no discount. NEVER ANSWER IT WITH A RULED GRID OR ROWS OF TICKS, which the judges charged as graph paper on three decks. Model the subject's own features inside the rect (joints, cuts, fixtures, wear in the albedo, a pool falling off across them), or draw the rect around the subject rather than the plate it stands on
-  slide 4: 0.24 of the 4531 cells inside the primary image rect carry any detail (luminance std over 6), under the 0.25 line. The plan says 'a white municipal street sweeper coming straight up an exit ramp toward the lens, brooms spinning, dust lifting, a driver in a hard hat at the wheel, a lime detection ring lit on the asphalt round it' is drawn there and the pixels say a flat plate is. At this rect's median level of 92 that floor is a step of 2.5 L*, no more than it asks of a mid grey, so a darker plate earns no discount. NEVER ANSWER IT WITH A RULED GRID OR ROWS OF TICKS, which the judges charged as graph paper on three decks. Model the subject's own features inside the rect (joints, cuts, fixtures, wear in the albedo, a pool falling off across them), or draw the rect around the subject rather than the plate it stands on
-  slide 5: at thumb scale the subject comes apart into 2 piece(s) of 2% or more, under 4. A GRID is a count, and units a reader can't separate in the feed are not countable
-  slide 8: 0.24 of the 4702 cells inside the primary image rect carry any detail (luminance std over 6), under the 0.25 line. The plan says "a traffic center operator at a console seen from the front, face lit by the screens, one hand on the mouse, a big wall clock behind reading two o'clock" is drawn there and the pixels say a flat plate is. At this rect's median level of 36 that floor is a step of 2.9 L*, no more than it asks of a mid grey, so a darker plate earns no discount. NEVER ANSWER IT WITH A RULED GRID OR ROWS OF TICKS, which the judges charged as graph paper on three decks. Model the subject's own features inside the rect (joints, cuts, fixtures, wear in the albedo, a pool falling off across them), or draw the rect around the subject rather than the plate it stands on
-  the accent #C8F22B is present on 0 frame(s) (none), under 3. One accent, used, is what makes a deck read as one deck
-  the accent #C8F22B rendered nearest, on the frames where it is under 0.002, as: slide 1 #D4CC5F (Lab 51.5); slide 2 #EBCE88 (Lab 58.1); slide 3 #A58527 (Lab 61.7); slide 4 #C6EE23 (Lab 29.8); slide 5 #D3F126 (Lab 29.1); slide 6 #E39A50 (Lab 70.3); slide 7 #E7D470 (Lab 53.2); slide 8 #FAC995 (Lab 76.0); slide 9 #F9E0A9 (Lab 64.3). Within 12 Lab is the accent. A drift shared by the frames that should carry it is the light or the material moving the hue: give the accent material emissive or an unlit finish, or redeclare the hex it renders
+layout_check: 9 frame(s) measured, the rotation holds, every rect carries an image and the accent is used with restraint

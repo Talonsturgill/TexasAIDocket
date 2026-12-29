@@ -45,8 +45,8 @@
         {
           "text": "One detector ramp costs 15 sign ramps",
           "x": 80,
-          "y": 890,
-          "w": 900,
+          "y": 868,
+          "w": 920,
           "h": 172,
           "font_px": 87.5,
           "weight": "700",
@@ -57,13 +57,13 @@
           "lines": [
             [
               80,
-              878,
+              856,
               873,
               108
             ],
             [
               80,
-              964,
+              942,
               493,
               108
             ]
@@ -71,9 +71,9 @@
           "anc": []
         },
         {
-          "text": "A flashing sign system costs about $3,000 a ramp. A detection system costs about $45,000. Both sides of the scale hold the same money.",
+          "text": "A flashing sign system costs about $3,000 a ramp. A detection system that also sends alerts costs about $45,000. Both sides of the scale hold the same money.",
           "x": 82,
-          "y": 1080,
+          "y": 1058,
           "w": 900,
           "h": 128,
           "font_px": 31,
@@ -85,20 +85,20 @@
           "lines": [
             [
               82,
-              1080,
+              1058,
               763,
               42
             ],
             [
               82,
-              1122,
-              835,
+              1100,
+              765,
               42
             ],
             [
               82,
-              1165,
-              405,
+              1143,
+              800,
               42
             ]
           ],
@@ -149,10 +149,10 @@
           "anc": []
         },
         {
-          "text": "c3 c6",
+          "text": "c3 c6 c7",
           "x": 80,
           "y": 1234,
-          "w": 80,
+          "w": 129,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -164,7 +164,7 @@
             [
               80,
               1236,
-              80,
+              129,
               31
             ]
           ],
@@ -189,9 +189,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19156,
+      "render_ms": 9715,
       "ok": true,
-      "load_ms": 512,
+      "load_ms": 103,
       "canvases": [
         {
           "x": 0,
@@ -203,8 +203,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 140.6,
-          "variance": 845.2
+          "mean": 153.4,
+          "variance": 1577.5
         }
       ],
       "breather": false,

@@ -45,10 +45,10 @@
         {
           "text": "The study said a person must check",
           "x": 80,
-          "y": 232,
-          "w": 470,
-          "h": 228,
-          "font_px": 77.5,
+          "y": 170,
+          "w": 500,
+          "h": 204,
+          "font_px": 69.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,21 +57,21 @@
           "lines": [
             [
               80,
-              221,
-              457,
-              96
+              161,
+              454,
+              86
+            ],
+            [
+              80,
+              229,
+              356,
+              86
             ],
             [
               80,
               297,
-              445,
-              96
-            ],
-            [
-              80,
-              373,
-              187,
-              96
+              167,
+              86
             ]
           ],
           "anc": []
@@ -79,10 +79,10 @@
         {
           "text": "Texas A&M researchers wrote in January 2024 that staff must review each event before any response. Wrong-way events usually come at night, especially after bars close at 2:00 a.m.",
           "x": 82,
-          "y": 486,
-          "w": 440,
-          "h": 232,
-          "font_px": 28,
+          "y": 398,
+          "w": 470,
+          "h": 215,
+          "font_px": 26,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -91,39 +91,39 @@
           "lines": [
             [
               82,
-              486,
-              422,
-              38
+              397,
+              392,
+              36
             ],
             [
               82,
-              524,
-              383,
-              38
-            ],
-            [
-              82,
-              563,
-              387,
-              38
-            ],
-            [
-              82,
-              602,
-              387,
-              38
-            ],
-            [
-              82,
-              640,
               433,
-              38
+              442,
+              36
             ],
             [
               82,
-              679,
-              369,
-              38
+              469,
+              402,
+              36
+            ],
+            [
+              82,
+              505,
+              430,
+              36
+            ],
+            [
+              82,
+              541,
+              431,
+              36
+            ],
+            [
+              82,
+              577,
+              115,
+              36
             ]
           ],
           "anc": []
@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 41067,
+      "render_ms": 24997,
       "ok": true,
-      "load_ms": 572,
+      "load_ms": 194,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 97,
-          "variance": 2183.9
+          "mean": 105.6,
+          "variance": 2510.7
         }
       ],
       "breather": false,

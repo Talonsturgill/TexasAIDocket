@@ -27,3 +27,17 @@ Still weak (self 7.0): the sweeper's white enamel reads lilac and soft (dust haz
 a boxy kit form at the eye's landing point; left upper third is plain sky; posts and detector are small at 432 px; the
 San Antonio skyline is not visible (fogged out). Next: a harder warmer key on the cab corner with a navy shaded flank,
 less dust over the hopper, skyline nearer or drop it, detector a little closer.
+
+## Repair round (fresh artist, 2026-12-29)
+Findings fixed: r1 critique (boxy sweeper, small in the lower half, brooms crowding the footer), flow (dek repeated slide 5, so the dek is the brief's new wording, word for word).
+Camera: FOV 60, eye 0.85 m, CAM = [2.15, at+0.85, SZ+7.4] (CAMX 2.15 puts the whole truck left of the vanishing point, which keeps all ten posts clear of it). Truck SX -1.2 SZ -8.6 YAW 0.9. CH.aim puts truck centre (1.55 m) at (290, 790), then a literal TXT.frame. Truck spans y 480 to 1110 (about 47 percent), cab breaks the horizon.
+Light: key az = yaw deg + 42 (about 94), el 30, KEY_SCALE 2.6, key colour 0xfff6ea; fill x0.45, ambient x0.5, environmentIntensity 0.38. Cab face lit white, left flank in navy shade.
+Asphalt: rw-asphalt retextured in-file (neutral aggregate, tyre polish, oil drips), colour 0x77737f, so the road reads navy grey, not ultramarine.
+Road dirt: cloned white and blue sweeper materials with an onBeforeCompile caliche dust by height plus streaks (keeps the material's own hook; TXT.weather chains after). Subtle at 1080.
+Ring: CH.flag rx 2.55 rz 4.35 w 0.42, unlit, toneMapped false, fog false; ping ring w 0.12 breathes. Above the footer.
+Dust: six caliche sprites per broom, ahead and outside the brooms.
+Posts: ten from z -11 step 2.8 on the right shoulder; the in-frame and ray occlusion check throws again (was briefly a console.error in a debug render).
+Type: hook top left, 2 lines (left 80 top 140 width 720); dek right column (left 540 width 460, data-follow 20), right aligned. Seat a 0.48.
+Renders this round: 10 (3 failed on the post check, 1 debug). Sequence: too close (cropped), too far, dek on the asphalt (refused: ring crossed the dek, seat turned the lime olive), final.
+Gates: qa WARN 0 fail 1 warn (SKY IN FRAME verdict); value_register ok. Motion probe ok, changed_share 0.058.
+Still weak: the truck is about 47 percent of the height, not two thirds, because the type needs the top 600 px. The cab roof corner touches the last dek line. Skirt dirt barely reads. Milky dust veil behind the left front wheel. Next: hook one size smaller or the dek a line shorter, then CAMD about 6.8 with aim y about 820.

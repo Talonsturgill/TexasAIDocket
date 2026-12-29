@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 1 of 9, THE QUESTION (c1 c26). LOOK V2 explainer. Repair round 1.
+     THE SHADOW AT THE SIGN. A camera 1 m up at the right edge of a San Antonio exit ramp looks up the lane at an oversize WRONG WAY
+     sign on the right verge, its LED border blazing, true sign red under a low sun from behind the camera. Across the asphalt toward
+     the sign's foot lies the long shadow of a street sweeper standing behind the camera: two round gutter brooms (raised on their
+     arms) nearest, then the cab and the hopper stretching up the ramp. The sweeper never enters the frame (the page throws if any
+     mesh meets the camera frustum, at rest or at the end of its creep). No lime: nothing here was flagged yet. Type in the sky, top left.
+     No figures: window.FIG is empty and the page checks that it is. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:470px; text-align:left">The WRONG WAY sign lit up. For what?</h1>
+<p class="dek" id="dek" data-follow="24" style="left:82px; width:430px; font-size:25px; line-height:1.38">TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SHOT: a 38 degree lens 1 m up at the lane's right edge; the sign's face centre is aimed to a fixed point right of centre */
+const FOV = 38, CAM = [1.8, 1.0, 0.0];
+const SIGN_AT = [4.3, -6.6], SIGN_SCALE = 1.25, SIGN_YAW = -0.42, SIGN_PX = [800, 318];
+/* THE LIGHT: a low sun from behind the camera and a little left, so every shadow runs away up the ramp */
+const KEY = { az: -14, el: 9 };
+/* THE SWEEPER, behind the camera: its heading, how high its gutter brooms ride, and where their shadows must land */
+const SW_YAW = 100 * Math.PI / 180, BROOM_X = 1.3, BROOM_Y = 1.9, BROOM_Z = 3.7, SHADOW_AT = [3.4, -8.0];
+const CREEP = { speed: 0.05, span: 0.5 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 1 draws no figure, but FIG carries ' + Object.keys(window.FIG).join(','));
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "San Antonio ramps", counter: "01 / 09", src: "c1 c26", fit: { min: 60, max: 78, maxLines: 4 } });
+  CH.follow();
+
+  /* the deck's morning, the camera looking away from the sun into the deep side of the sky */
+  const W2 = Object.assign({}, W, { sunDisc: 0, clouds: 0.16, zenith: 0x1d5fd0, horizon: 0x9fd6ff, haze: 0xcbe9ff, span: 0.55,
+    rig: Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xffeed6, i: 5.6, radius: 0.6 }),
+    fill: Object.assign({}, W.rig.fill, { color: 0x8088e0, i: 0.42 }), ambient: Object.assign({}, W.rig.ambient, { color: 0x8a96e6, i: 0.26 }),
+    rim: Object.assign({}, W.rig.rim, { i: 1.1 }) }) });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 3000, fog: W.fogDensity * 0.7 });
+
+  const ramp = K.make('exit_ramp', { flow: 1, length: 140, arrows: false }); TXT.add(R, ramp);
+  const at = ramp.userData.at, pitch = ramp.userData.pitch;
+
+  /* THE ASPHALT, repainted here: navy tinted grey aggregate, polished wheel paths, an oil drip line, crack seal, patch */
+  const asphPaint = (kind) => (c, w, h) => {
+    const r = CH.rng(kind === 'map' ? 7 : 7);
+    c.fillStyle = kind === 'map' ? 'rgb(124,112,106)' : kind === 'bump' ? '#808080' : '#d8d8d8'; c.fillRect(0, 0, w, h);
+    /* the wheel paths: darker, smoother, polished by tyres */
+    [0.3, 0.72].forEach((x) => { const g = c.createLinearGradient((x - 0.1) * w, 0, (x + 0.1) * w, 0);
+      const col = kind === 'map' ? '40,44,74' : kind === 'bump' ? '128,128,128' : '70,70,70';
+      g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(0.5, 'rgba(' + col + ',' + (kind === 'bump' ? 0.7 : 0.38) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+    /* aggregate: warm pale chips, cool dark chips, fines */
+    for (let i = 0; i < 90000; i++) { const v = r(), q = 0.7 + r() * (v < 0.04 ? 3 : 1.6), x = r() * w, y = r() * h;
+      if (kind === 'map') c.fillStyle = v < 0.16 ? 'rgba(200,192,188,' + (0.2 + 0.3 * r()) + ')' : v < 0.6 ? 'rgba(34,36,62,' + (0.3 + 0.3 * r()) + ')' : 'rgba(150,150,176,.22)';
+      else if (kind === 'bump') c.fillStyle = v < 0.5 ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.45)';
+      else c.fillStyle = v < 0.3 ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.2)';
+      c.fillRect(x, y, q, q); }
+    /* the oil drip line down the lane's middle */
+    for (let i = 0; i < 70; i++) { const x = (0.5 + (r() - 0.5) * 0.1) * w, y = r() * h, rx = 6 + r() * 26, ry = 10 + r() * 50;
+      const g = c.createRadialGradient(x, y, 0, x, y, ry); const col = kind === 'map' ? '22,24,44' : kind === 'bump' ? '128,128,128' : '40,40,40';
+      g.addColorStop(0, 'rgba(' + col + ',' + (kind === 'map' ? 0.42 : 0.5) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)'); c.fillStyle = g; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill(); }
+    /* crack seal: wandering black tar bands */
+    c.lineCap = 'round';
+    for (let i = 0; i < 4; i++) { c.strokeStyle = kind === 'map' ? 'rgba(18,18,34,.85)' : kind === 'bump' ? 'rgba(255,255,255,.7)' : 'rgba(30,30,30,.9)'; c.lineWidth = 7 + r() * 6; c.beginPath();
+      let x = r() * w, y = r() * h * 0.5, dr = (r() - 0.5); c.moveTo(x, y); for (let k = 0; k < 70; k++) { dr += (r() - 0.5) * 0.3; dr *= 0.92; x += dr * 7; y += h * 0.007; c.lineTo(x, y); } c.stroke(); }
+    /* a square patch, a shade newer */
+    if (kind === 'map') { c.fillStyle = 'rgba(60,62,92,.35)'; c.fillRect(w * 0.12, h * 0.55, w * 0.22, h * 0.08); c.strokeStyle = 'rgba(20,20,36,.7)'; c.lineWidth = 5; c.strokeRect(w * 0.12, h * 0.55, w * 0.22, h * 0.08); }
+  };
+  const rep = [1, 140 / 9];
+  let nAsph = 0;
+  ramp.traverse((m) => { if (!m.isMesh || !m.material || !/asphalt/.test(m.material.name || '')) return; nAsph++;
+    const am = new THREE.MeshPhysicalMaterial({ name: 'rw-asphalt-aggregate', color: 0xffffff, roughness: 1,
+      map: CH.canvasTex(THREE, 1024, 2048, asphPaint('map'), rep), bumpMap: CH.canvasTex(THREE, 1024, 2048, asphPaint('bump'), rep), bumpScale: 2.4,
+      roughnessMap: CH.canvasTex(THREE, 512, 1024, asphPaint('rough'), rep) });
+    am.bumpMap.colorSpace = THREE.NoColorSpace; am.roughnessMap.colorSpace = THREE.NoColorSpace; am.envMapIntensity = 0.25; am.userData.txSurface = 'concrete'; m.material = am; m.receiveShadow = true; });
+  if (nAsph < 1) throw new Error('the ramp asphalt material was not found to repaint');
+  /* the shoulders are asphalt too on this ramp, a shade older and greyer, with their own chip and stain */
+  const shRep = [0.37, 140 / 9];
+  const shMat = new THREE.MeshPhysicalMaterial({ name: 'rw-asphalt-shoulder', color: 0xf2ece8, roughness: 1,
+    map: CH.canvasTex(THREE, 1024, 2048, asphPaint('map'), shRep), bumpMap: CH.canvasTex(THREE, 1024, 2048, asphPaint('bump'), shRep), bumpScale: 2.4 });
+  shMat.bumpMap.colorSpace = THREE.NoColorSpace; shMat.envMapIntensity = 0.25; shMat.userData.txSurface = 'concrete';
+  let nSh = 0; ramp.traverse((m) => { if (m.isMesh && m.material && m.material.name === 'rw-shoulder-concrete') { m.material = shMat; m.receiveShadow = true; nSh++; } });
+  if (nSh !== 2) throw new Error('expected 2 shoulders to repaint, found ' + nSh);
+
+  /* THE SIGN, an oversize ramp sign close on the right verge, face turned a little toward the camera so its edge shows */
+  const sign = K.make('wrong_way_sign', { lit: 1, leds: 44 });
+  sign.scale.setScalar(SIGN_SCALE);
+  sign.position.set(SIGN_AT[0], at(SIGN_AT[0], SIGN_AT[1]) - 0.05, SIGN_AT[1]); sign.rotation.y = SIGN_YAW; TXT.add(R, sign);
+  { const fm = sign.userData.face.material; fm.emissiveIntensity = 0.03; fm.color.setHex(0xdccac4); fm.clearcoat = 0; fm.roughness = 0.62; fm.specularIntensity = 0.12; fm.envMapIntensity = 0.35; }
+  sign.updateMatrixWorld(true);
+  const fc = sign.userData.faceCentre, faceW = sign.localToWorld(new THREE.Vector3(fc[0], fc[1], fc[2]));
+  const look = CH.aim(THREE, R, TXT, CAM, [faceW.x, faceW.y, faceW.z], SIGN_PX[0], SIGN_PX[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+  /* each oak stands where a ray through the lens meets the verge, so its trunk is always rooted in the grass it is seen against */
+  { R.scene.updateMatrixWorld(true); R.camera.updateMatrixWorld(true); const rc = new THREE.Raycaster();
+    [[1000, 712, 3], [860, 686, 5]].forEach(([px, py, seed]) => { rc.setFromCamera(new THREE.Vector2(px / CH.W * 2 - 1, 1 - py / CH.H * 2), R.camera);
+      const h = rc.intersectObject(ramp, true).filter((q) => !q.object.isInstancedMesh)[0] || rc.intersectObjects(R.scene.children, true).filter((q) => !q.object.isInstancedMesh && q.distance < 400 && q.point.y < 12)[0];
+      if (!h) throw new Error('no ground under the oak at ' + px);
+      const t = K.make('live_oak', { height: h.distance * 0.13, seed }); t.position.copy(h.point); t.position.y -= 0.15; TXT.add(R, t); }); }
+  TXT.sky(R, W2);
+
+  /* concrete footings at each post, cracked at the rim, and a ring of caliche spoil round them */
+  const concM = new THREE.MeshStandardMaterial({ name: 'conc-pad-footing', color: 0xe7d2ae, roughness: 0.93 });
+  [-0.34, 0.34].forEach((x) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.1, 32), concM); f.position.set(x, -0.03, -0.045); f.castShadow = f.receiveShadow = true; sign.add(f); });
+
+  /* THE LED BORDER, split in two banks that wig-wag, each lamp with a red glow so the border reads at feed size */
+  const bankA = { led: null, halo: null, glow: [] }, bankB = { led: null, halo: null, glow: [] };
+  const domes = [], bezels = [];
+  sign.traverse((m) => { if (!m.isMesh) return; if (m.material === sign.userData.led) domes.push(m); else if (m.material && m.material.transparent && m.material.color && m.material.color.getHex() === 0xff2a3c) bezels.push(m); });
+  if (domes.length !== 44 || bezels.length !== 44) throw new Error('expected 44 LED domes and bezels, found ' + domes.length + ' and ' + bezels.length);
+  bankA.led = sign.userData.led; bankB.led = bankA.led.clone(); bankA.halo = bezels[0].material; bankB.halo = bankA.halo.clone();
+  domes.forEach((d, i) => { if (i % 2) d.material = bankB.led; });
+  bezels.forEach((b, i) => { if (i % 2) b.material = bankB.halo; });
+  const glowTex = CH.glowTex(THREE);
+  domes.forEach((d, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff3426, transparent: true, opacity: 0.8, depthWrite: false, fog: false, toneMapped: false }));
+    s.scale.set(0.075, 0.075, 1); s.position.copy(d.position); s.position.z += 0.012; sign.add(s); (i % 2 ? bankB : bankA).glow.push(s); });
+
+  /* THE SWEEPER, behind the camera. No driver: nobody is drawn. Its gutter brooms ride raised on their arms, each disc turned square
+   * to the sun, so their shadows land on the lane as two round brushes. It is placed by where those shadows must fall. */
+  const sw = K.make('street_sweeper', { driver: false, beacon: true });
+  sw.rotation.set(pitch, SW_YAW, 0); sw.position.set(0, 0, 0); sw.updateMatrixWorld(true);
+  const sunV = new THREE.Vector3(Math.sin(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180), Math.sin(KEY.el * Math.PI / 180), Math.cos(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180));
+  const sunLocal = sunV.clone().applyQuaternion(sw.quaternion.clone().invert()).normalize();
+  const brooms = []; sw.traverse((m) => { if (m.name === 'gutter-broom') brooms.push(m); });
+  if (brooms.length !== 2) throw new Error('expected 2 gutter brooms, found ' + brooms.length);
+  brooms.forEach((b) => { const side = Math.sign(b.position.x); const piv = new THREE.Group(); piv.position.set(side * BROOM_X, BROOM_Y, BROOM_Z);
+    /* the bristle mass is dense in life: a solid core inside the splayed bristles so the broom throws a solid round shadow */
+    const core = new THREE.Mesh(new THREE.LatheGeometry([[0.001, 0.02], [0.5, 0.03], [0.52, 0.06], [0.36, 0.25], [0.27, 0.34], [0.001, 0.34]].map((q) => new THREE.Vector2(q[0], q[1])), 48), CH.M.bristle2);
+    core.castShadow = true; core.receiveShadow = true; b.add(core);
+    piv.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), sunLocal); sw.add(piv); b.position.set(0, -0.2, 0); b.rotation.set(0, 0, 0); piv.add(b);
+    sw.add(K.bar([side * 0.6, 0.95, 2.55], [side * BROOM_X, BROOM_Y, BROOM_Z - 0.1], 0.06, CH.M.blue, 20)); });
+  sw.updateMatrixWorld(true);
+  const shadowOf = (p) => new THREE.Vector3(p.x - p.y / sunV.y * sunV.x, 0, p.z - p.y / sunV.y * sunV.z);
+  const bc = brooms.map((b) => b.parent.localToWorld(new THREE.Vector3(0, 0, 0)));
+  const mid0 = shadowOf(bc[0]).add(shadowOf(bc[1])).multiplyScalar(0.5);
+  const SX = SHADOW_AT[0] - mid0.x, SZ = SHADOW_AT[1] - mid0.z;
+  sw.position.set(SX, at(SX, SZ), SZ); TXT.add(R, sw); sw.updateMatrixWorld(true);
+  /* the sweeper must stay outside the frame, at rest and at the end of its creep */
+  R.camera.updateMatrixWorld(true); R.camera.updateProjectionMatrix();
+  const frustum = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(R.camera.projectionMatrix, R.camera.matrixWorldInverse));
+  const heading = new THREE.Vector3(Math.sin(SW_YAW), -Math.sin(pitch) * Math.cos(SW_YAW), Math.cos(SW_YAW)).normalize();
+  const camP = new THREE.Vector3(CAM[0], CAM[1], CAM[2]);
+  const meetsFrame = () => { sw.updateMatrixWorld(true); let hit = null;
+    sw.traverse((m) => { if (hit || !m.isMesh) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld);
+      if (b.containsPoint(camP)) hit = 'camera inside ' + (m.name || m.material.name); else if (frustum.intersectsBox(b)) hit = m.name || (m.material && m.material.name) || 'mesh'; }); return hit; };
+  /* it creeps toward the sign through the film and ends where the brooms' shadows reach SHADOW_AT, so it starts a creep back */
+  sw.position.addScaledVector(heading, -CREEP.span); sw.updateMatrixWorld(true);
+  const rest = sw.position.clone();
+  { let h = meetsFrame(); if (h) throw new Error('the sweeper enters the frame at rest: ' + h);
+    sw.position.addScaledVector(heading, CREEP.span); h = meetsFrame(); if (h) throw new Error('the sweeper enters the frame at the end of its creep: ' + h); sw.position.copy(rest); sw.updateMatrixWorld(true); }
+  window.__dbg01 = { sw: [SX.toFixed(2), SZ.toFixed(2)], shadowPx: CH.project(THREE, R, [SHADOW_AT[0], at(SHADOW_AT[0], SHADOW_AT[1]), SHADOW_AT[1]]).map(Math.round),
+    footPx: CH.project(THREE, R, [SIGN_AT[0], at(SIGN_AT[0], SIGN_AT[1]), SIGN_AT[1]]).map(Math.round) };
+  console.log('DBG01 ' + JSON.stringify(window.__dbg01));
+
+  /* the beacon's amber: a light the sweeper carries, a flash that reaches the lane from behind the camera */
+  const beacon = new THREE.PointLight(0xff9a1a, 0, 16, 2); beacon.position.set(0.82, 3.1, 1.7); sw.add(beacon);
+
+  /* far live oaks on both verges, small enough to stay under the type */
+
+
+  /* THE SUN: low from behind the camera, its shadow camera wide enough for the sweeper and the whole cast up the ramp */
+  /* a low sun lays its shadow map's texels long across the ground (1 / sin el), so the shadow camera is cut tight: the cast
+   * runs twenty metres up the ramp but only a few across the light, and a 16 m square at 4096 keeps the broom edges hard */
+  TXT.deckRig(R, CH.rigSpec(W2, 16, 4096), Object.assign(CH.rigOpts([0.2, 1.0, -3], { distance: 70, shadowFar: 180, normalBias: 0.012 }), { light: KEY }));
+  TXT.contact(R, sign, { opacity: 0.5 });
+
+  /* ---- THE FILM: the border wig-wags, the brooms turn, the beacon flashes, the sweeper creeps on and its shadow slides toward the sign ---- */
+  const ON = new THREE.Color(0xffe2d6), DIM = new THREE.Color(0x6a1a20);
+  const setBank = (b, k) => { b.led.color.copy(DIM).lerp(ON, k); b.halo.opacity = 0.85 * k; b.glow.forEach((s) => { s.material.opacity = 0.8 * k; }); };
+  TXT.act(R, sign, 'fn', { name: 'led-wigwag', fn: (t) => {
+    const w = 2 * Math.PI * t / 0.9, r0 = Math.min(1, t / 0.45);
+    setBank(bankA, 0.5 + 0.5 * Math.cos(w * r0)); setBank(bankB, 0.5 + 0.5 * Math.cos(w * r0 + Math.PI * r0));
+  } });
+  brooms.forEach((b, i) => TXT.act(R, b, 'spin', { name: 'gutter-broom-' + i, axis: 'y', speed: i ? -4.5 : 4.5 }));
+  TXT.act(R, sw, 'drive', { name: 'sweeper-creep', dir: [heading.x, heading.y, heading.z], speed: CREEP.speed, span: CREEP.span });
+  TXT.act(R, beacon, 'fn', { name: 'beacon-flash', fn: (t, obj) => { const p = Math.max(0, Math.sin(2 * Math.PI * t / 0.75)); obj.intensity = 14 * Math.pow(p, 3); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.count' ? 0.7 : 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 170, a: 0.32 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.58, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

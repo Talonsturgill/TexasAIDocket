@@ -1,9 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-28, frame 8 of 9, THE PEOPLE (c13 c37). LOOK V2 explainer.
-     THE NIGHT DESK. A traffic center at night, seen frontally across a dark, empty console in the foreground: one lit
-     station, its two monitors turned toward a seated operator (kept small, under a fifth of the frame, face lit cool by
-     the screens and warm by a desk lamp), a coral alert lamp on the console, and a big station clock on the violet wall
-     whose hands are posed from window.FIG (the hour the bars close). The machine points (the alert), a person decides. -->
+<!-- BESPOKE, 2026-12-28, frame 8 of 9, THE PEOPLE (c13 c37). LOOK V2 explainer. Repair round 1.
+     THE PERSON WHO CHECKS. Over the operator's left shoulder at a traffic console at night: the operator, turned three
+     quarters away, owns the right of the frame; her left hand rests on the desk beside one printed camera still of a
+     street sweeper on a ramp, and on that print a solid lime ring marks the thing the ramp sensor flagged. The screens
+     glow beyond; a warm desk lamp pools on the wood; a station clock on the painted block wall reads the hour from
+     window.FIG (when the bars close). The machine points (the ring), a person decides (the hand). -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -12,8 +13,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:232px; width:470px; text-align:left">The study said a person must check</h1>
-<p class="dek" id="dek" data-follow="26" style="left:82px; width:440px; font-size:28px">Texas A&amp;M researchers wrote in January 2024 that staff must review each event before any response. Wrong-way events usually come at night, especially after bars close at 2:00 a.m.</p>
+<h1 class="hook" id="hook" style="left:80px; top:170px; width:500px; text-align:left">The study said a person must check</h1>
+<p class="dek" id="dek" data-follow="24" style="left:82px; width:470px; font-size:26px">Texas A&amp;M researchers wrote in January 2024 that staff must review each event before any response. Wrong-way events usually come at night, especially after bars close at 2:00 a.m.</p>
 <script>window.FIG = {"closing_hour": 2, "closing_minute": 0};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -37,159 +38,248 @@ window.renderReady = (async () => {
   if (!Number.isInteger(FIG.closing_hour) || FIG.closing_hour < 0 || FIG.closing_hour > 23) throw new Error('closing_hour is not an hour: ' + FIG.closing_hour);
   if (!Number.isInteger(FIG.closing_minute) || FIG.closing_minute < 0 || FIG.closing_minute > 59) throw new Error('closing_minute is not a minute: ' + FIG.closing_minute);
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The people", counter: "08 / 09", src: "c13 c37", fit: { min: 64, max: 78, maxLines: 4 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The people", counter: "08 / 09", src: "c13 c37", fit: { min: 60, max: 70, maxLines: 4 } });
   const PI = Math.PI;
+  const dbg = window.__dbg08 = {};
   const rb = (w, h, d, r, m, x, y, z, p) => { const b = TXT.roundedBox(w, h, d, Math.min(r, w / 2.05, h / 2.05, d / 2.05), m); b.position.set(x, y, z); if (p) p.add(b); b.castShadow = true; b.receiveShadow = true; return b; };
   const shadeAll = (g) => { g.traverse((m) => { if (m.isMesh && !m.userData.noCast) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
 
-  /* ---- THE ROOM: the night shift's operations room, a violet back wall, a cerulean side wall ---- */
-  const RW = 12, RD = 9, RH = 7.5, BACKZ = -RD / 2;
-  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 200, fog: 0.0001 });
-  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a4cc8, window: null, ceiling: false, light: 0.6 });
-  const wallBack = new THREE.MeshStandardMaterial({ name: 'wall-paint-violet', color: 0x7049c8, roughness: 0.9 });
-  const wallSide = new THREE.MeshStandardMaterial({ name: 'wall-paint-cerulean', color: 0x2f74d0, roughness: 0.9 });
-  wallBack.userData.txSurface = 'paint'; wallSide.userData.txSurface = 'paint';
-  room.children[0].material = wallBack; room.children[1].material = wallSide; room.children[2].material = wallSide;
-  /* a teal chair rail and a navy wainscot below it, the wall's one line */
-  const wains = new THREE.MeshStandardMaterial({ name: 'painted-wainscot-navy', color: 0x2b3a8e, roughness: 0.8 });
-  wains.userData.txSurface = 'paint';
+  /* ---- THE ROOM: a traffic center at night. Painted concrete block, violet on the back wall, cerulean on the side ---- */
+  const RW = 7, RD = 3.6, RH = 3.4, BACKZ = -RD / 2;
+  const R = CH.stage(TXT, gl, W, { fov: 40, near: 0.03, far: 80, fog: 0.0001 });
+  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a4cc8, window: null, ceiling: false, light: 0.55 });
+  /* the block: 400 x 200 mm units in running bond, struck mortar joints, a paint skin with roller stipple */
+  const blockPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 81 : 82); g.fillStyle = bump ? '#c8c8c8' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26000; i++) { const v = r(); g.fillStyle = bump ? (v < 0.5 ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.3)') : (v < 0.5 ? 'rgba(60,40,120,.06)' : 'rgba(255,255,255,.12)'); g.fillRect(r() * w, r() * h, 2 + r() * 2, 2 + r() * 2); }
+    const cw = w / 4, ch = h / 8; g.fillStyle = bump ? 'rgba(20,20,20,.95)' : 'rgba(40,30,110,.10)';
+    for (let k = 0; k < 8; k++) { g.fillRect(0, k * ch, w, bump ? 7 : 5); const off = (k % 2) * cw / 2; for (let c = 0; c < 5; c++) g.fillRect(off + c * cw - 3, k * ch, bump ? 7 : 5, ch); } };
+  const blockMat = (name, color, rep) => { const m = new THREE.MeshStandardMaterial({ name, color, roughness: 0.86, map: CH.canvasTex(THREE, 1024, 1024, blockPaint(false), rep), bumpMap: CH.canvasTex(THREE, 1024, 1024, blockPaint(true), rep), bumpScale: 1.3 }); m.userData.txSurface = 'paint'; return m; };
+  const backBlock = new THREE.Mesh(new THREE.PlaneGeometry(RW, RH), blockMat('wall-cmu-paint-violet', 0x7a52d6, [RW / 1.6, RH / 1.6]));
+  backBlock.position.set(0, RH / 2, BACKZ + 0.105); backBlock.receiveShadow = true; backBlock.userData.txBevel = false; R.scene.add(backBlock);
+  const sideBlock = new THREE.Mesh(new THREE.PlaneGeometry(RD, RH), blockMat('wall-cmu-paint-cerulean', 0x2f7ad8, [RD / 1.6, RH / 1.6]));
+  sideBlock.rotation.y = PI / 2; sideBlock.position.set(-RW / 2 + 0.105, RH / 2, 0); sideBlock.receiveShadow = true; sideBlock.userData.txBevel = false; R.scene.add(sideBlock);
+  /* a teal bullnose rail at desk height on the block */
   const railM = new THREE.MeshPhysicalMaterial({ name: 'painted-rail-teal', color: CH.TEAL, roughness: 0.4, clearcoat: 0.5 });
-  rb(RW, 1.0, 0.03, 0.01, wains, 0, 0.5, BACKZ + 0.115, R.scene);
-  rb(RW, 0.07, 0.05, 0.015, railM, 0, 1.02, BACKZ + 0.125, R.scene);
-  /* carpet tile over the slab: navy blue with a woven tooth and tile seams */
-  const carpetTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(808); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 30000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(30,40,110,.18)' : 'rgba(255,255,255,.35)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
-    for (let y = 0; y < h; y += 4) { g.fillStyle = 'rgba(40,50,120,.06)'; g.fillRect(0, y, w, 1); }
-    g.fillStyle = 'rgba(20,24,70,.35)'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h); }, [RW / 0.6, RD / 0.6]);
-  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD + 4), new THREE.MeshStandardMaterial({ name: 'carpet-tile-fabric', color: 0x23788f, map: carpetTex, roughness: 0.97 }));
-  carpet.rotation.x = -PI / 2; carpet.position.set(0, 0.004, 2); carpet.receiveShadow = true; carpet.userData.txBevel = false; R.scene.add(carpet);
 
-  /* ---- THE CLOCK: the deck's wall clock, made 4.4 times life so it reads across the room, its hands from FIG ---- */
-  const CLK = 6.0;
+  /* the video wall's edge at the right: a navy powder coat bezel round tiled panels glowing teal with a blurred road map */
+  const vwTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#0f6f86'); gr.addColorStop(1, '#1b3f9a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.filter = 'blur(6px)'; g.strokeStyle = 'rgba(150,240,255,.75)'; g.lineWidth = 10; g.beginPath(); g.moveTo(-20, h * 0.7); g.bezierCurveTo(w * 0.3, h * 0.55, w * 0.55, h * 0.9, w + 20, h * 0.4); g.stroke();
+    g.lineWidth = 6; g.strokeStyle = 'rgba(255,200,120,.6)'; g.beginPath(); g.moveTo(w * 0.2, -10); g.bezierCurveTo(w * 0.3, h * 0.4, w * 0.15, h * 0.7, w * 0.35, h + 10); g.stroke();
+    g.filter = 'none'; g.fillStyle = 'rgba(10,20,60,.9)'; for (let x = w / 3; x < w; x += w / 3) g.fillRect(x - 3, 0, 6, h); g.fillRect(0, h / 2 - 3, w, 6); });
+  const vwM = new THREE.MeshStandardMaterial({ name: 'video-wall-screen', color: 0x000000, emissive: 0xffffff, emissiveMap: vwTex, emissiveIntensity: 1.25, roughness: 0.3 }); vwM.userData.txSurface = false;
+  const bezelM = new THREE.MeshPhysicalMaterial({ name: 'video-wall-bezel-powdercoat', color: 0x26306e, roughness: 0.45, metalness: 0.3, clearcoat: 0.3 });
+  const vw = new THREE.Group(); vw.position.set(2.35, 1.95, BACKZ + 0.16);
+  rb(2.3, 1.36, 0.08, 0.02, bezelM, 0, 0, 0, vw);
+  const vws = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.26), vwM); vws.position.z = 0.042; vws.userData.txBevel = false; vw.add(vws);
+  R.scene.add(vw);
+  const vwGlow = new THREE.PointLight(0x5fe6ff, 1.6, 3.0, 2); vwGlow.position.set(2.0, 1.9, BACKZ + 0.7); R.scene.add(vwGlow);
+
+  /* ---- THE CLOCK: the deck's station clock, a little over life, its hands from FIG, turned slightly on its bracket ---- */
+  const CLK = 1.5;
   const clock = K.make('wall_clock', { hour: FIG.closing_hour, minute: FIG.closing_minute });
-  clock.scale.setScalar(CLK); clock.position.set(0.35 + 1.05, 3.05, BACKZ + 0.1 + 0.05 * CLK); R.scene.add(clock);
-  /* the hands are the three groups the kit stacks at z 0.008 (hour), 0.013 (minute), 0.017 (second): check the drawn angles against FIG */
+  clock.scale.setScalar(CLK); clock.position.set(0.8, 1.55, BACKZ + 0.16 + 0.05 * CLK); clock.rotation.y = -0.12; shadeAll(clock); R.scene.add(clock);
   const handG = clock.children.filter((c) => c.isGroup).sort((a, b) => a.position.z - b.position.z);
   if (handG.length !== 3) throw new Error('the clock should carry three hands, found ' + handG.length);
   const wantH = -((FIG.closing_hour % 12) + FIG.closing_minute / 60) / 12 * 2 * PI, wantM = -FIG.closing_minute / 60 * 2 * PI;
   if (Math.abs(handG[0].rotation.z - wantH) > 1e-6) throw new Error('hour hand at ' + handG[0].rotation.z + ' rad, FIG says ' + wantH);
   if (Math.abs(handG[1].rotation.z - wantM) > 1e-6) throw new Error('minute hand at ' + handG[1].rotation.z + ' rad, FIG says ' + wantM);
   const secondHand = handG[2];
-  /* a mounting plate behind it so the clock stands off the wall and casts */
-  const clockPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * CLK, 0.2 * CLK, 0.03, 72), new THREE.MeshStandardMaterial({ name: 'clock-backplate-steel', color: 0x8fa3cf, roughness: 0.5, metalness: 0.4 }));
-  clockPlate.rotation.x = PI / 2; clockPlate.position.set(clock.position.x, clock.position.y, BACKZ + 0.115); R.scene.add(clockPlate);
+  const clockPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.19 * CLK, 0.19 * CLK, 0.06, 72), new THREE.MeshStandardMaterial({ name: 'clock-backplate-cast-metal', color: 0x8fa3cf, roughness: 0.5, metalness: 0.4 }));
+  clockPlate.rotation.x = PI / 2; clockPlate.position.set(clock.position.x, clock.position.y, BACKZ + 0.14); clockPlate.castShadow = true; R.scene.add(clockPlate);
 
-  /* ---- THE STATION: a long console desk turned so its drawers face the operator (who sits at -z and faces +z) ---- */
-  const OPX = 0.35, OPZ = -1.2;            /* the operator's hips */
-  const DESKZ = OPZ + 0.36 + 0.38;
-  const deskW = 2.2;
-  const desk = K.make('desk', { w: deskW, d: 0.76, h: 0.76, pedestal: 'both', wood: 0x7a4f2e, pulls: 'brushed' });
-  desk.rotation.y = PI; desk.position.set(OPX, 0, DESKZ); TXT.add(R, desk); TXT.contact(R, desk);
-  const TOP = 0.76;
-  /* two monitors angled in toward the face, backs to the camera; a gap between them where the face shows */
+  /* ---- THE CONSOLE: the operator sits at the origin facing -z; the desk in front of her ---- */
+  const TOP = 0.76, DESKZ = -0.74;
+  const desk = K.make('desk', { w: 2.4, d: 0.8, h: TOP, pedestal: 'both', wood: 0x8a5630, pulls: 'brushed' });
+  desk.position.set(-0.15, 0, DESKZ); TXT.add(R, desk); TXT.contact(R, desk);
   const mons = [];
-  [[1, 0.42], [-1, -0.42]].forEach(([s, yaw], i) => {
-    const m = K.make('monitor', { inches: 24, screen: i ? 'dash' : 'chart', dark: true, finish: 'silver' });
-    m.rotation.y = PI + yaw; m.position.set(OPX + s * 0.5, TOP, DESKZ - 0.08); TXT.add(R, m); mons.push(m);
+  [[-0.02, 0.0, 'doc'], [0.62, -0.42, 'sheet']].forEach(([x, yaw, scr]) => {
+    const m = K.make('monitor', { inches: 24, screen: scr, dark: true, finish: 'silver' });
+    m.rotation.y = yaw; m.position.set(x, TOP, DESKZ - 0.18); TXT.add(R, m); mons.push(m);
   });
-  /* the keyboard: a slab with a field of keys, and a mouse under the right hand */
+  /* the keyboard and the mouse under the right hand (out of sight, behind her) */
   const kbM = new THREE.MeshStandardMaterial({ name: 'keyboard-plastic', color: 0x2e3566, roughness: 0.55 });
   const keyM = new THREE.MeshStandardMaterial({ name: 'keycap-plastic', color: 0xd9dff0, roughness: 0.45 });
   const kb = new THREE.Group(); rb(0.44, 0.02, 0.15, 0.006, kbM, 0, 0.01, 0, kb);
   { const kg = TXT.roundedBox(0.022, 0.01, 0.022, 0.003, keyM).geometry, im = new THREE.InstancedMesh(kg, keyM, 17 * 5), mm = new THREE.Matrix4(); let n = 0;
     for (let rr = 0; rr < 5; rr++) for (let c = 0; c < 17; c++) { mm.makeTranslation(-0.2 + c * 0.025, 0.024, -0.055 + rr * 0.027); im.setMatrixAt(n++, mm); } im.castShadow = true; kb.add(im); }
-  kb.position.set(OPX + 0.02, TOP, OPZ + 0.42); kb.rotation.y = PI; R.scene.add(kb);
+  kb.position.set(0.08, TOP, DESKZ + 0.16); R.scene.add(kb);
   const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.035, 32, 18), new THREE.MeshPhysicalMaterial({ name: 'mouse-plastic', color: 0x3a3f74, roughness: 0.35, clearcoat: 0.6 }));
-  mouse.scale.set(0.9, 0.55, 1.5); mouse.position.set(OPX - 0.3, TOP + 0.012, OPZ + 0.44); mouse.castShadow = true; R.scene.add(mouse);
-  /* the mug and the papers */
+  mouse.scale.set(0.9, 0.55, 1.5); mouse.position.set(0.42, TOP + 0.012, DESKZ + 0.2); mouse.castShadow = true; R.scene.add(mouse);
+  /* a mug and a stack of paperwork on the far left */
   const mug = TXT.lathe([[0.0, 0], [0.038, 0], [0.041, 0.004], [0.041, 0.1], [0.037, 0.1], [0.036, 0.012], [0.0, 0.012]], new THREE.MeshPhysicalMaterial({ name: 'mug-glazed-ceramic', color: CH.CORAL, roughness: 0.25, clearcoat: 0.8 }), { segments: 48 });
-  mug.position.set(OPX + 0.62, TOP, DESKZ + 0.12); R.scene.add(mug);
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.007, 12, 30, PI), mug.material); handle.rotation.z = -PI / 2; handle.position.set(OPX + 0.661, TOP + 0.05, DESKZ + 0.12); R.scene.add(handle);
-  const papers = K.make('document_stack', { count: 1, seed: 3 }); papers.scale.setScalar(0.7); papers.position.set(OPX - 0.78, TOP, DESKZ + 0.05); papers.rotation.y = 0.3; TXT.add(R, papers);
+  mug.position.set(-0.98, TOP, DESKZ + 0.02); mug.castShadow = true; R.scene.add(mug);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.007, 12, 30, PI), mug.material); handle.rotation.z = PI / 2; handle.position.set(-1.021, TOP + 0.05, DESKZ + 0.02); handle.castShadow = true; R.scene.add(handle);
+  const papers = K.make('document_stack', { count: 1, seed: 3 }); papers.scale.setScalar(0.62); papers.position.set(-1.0, TOP, DESKZ - 0.24); papers.rotation.y = -0.25; TXT.add(R, papers);
 
-  /* the desk lamp: a weighted base, two arms, a cone shade with a warm bulb, aimed down at the operator's papers */
+  /* ---- THE PRINTED STILL: one camera frame of the ramp at night, a sweeper in it; no text, no timestamp ---- */
+  const PW = 0.25, PH = 0.19;                         /* a 10 x 7.5 in print */
+  const SWU = 0.56, SWV = 0.5;                        /* where the sweeper sits on the print, 0..1 across and down */
+  const stillTex = CH.canvasTex(THREE, 1000, 760, (g, w, h) => {
+    const r = CH.rng(2228);
+    /* night asphalt under sodium and LED light, seen from a pole camera */
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1d2650'); gr.addColorStop(0.35, '#3a4372'); gr.addColorStop(1, '#565e86'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    /* the verge and the sky's edge */
+    g.fillStyle = '#26404a'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.28, 0); g.lineTo(0, h * 0.55); g.closePath(); g.fill();
+    g.fillStyle = '#2b3b55'; g.beginPath(); g.moveTo(w, 0); g.lineTo(w * 0.8, 0); g.lineTo(w, h * 0.4); g.closePath(); g.fill();
+    /* lane lines converging up the ramp */
+    const vx = w * 0.52, vy = -h * 0.35;
+    const line = (x0, dash, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); g.moveTo(x0, h + 10); g.lineTo(vx + (x0 - vx) * 0.25, vy + (h + 10 - vy) * 0.25); g.stroke(); g.setLineDash([]); };
+    line(w * 0.06, [], 'rgba(240,200,90,.8)', 9); line(w * 1.0, [], 'rgba(235,235,240,.8)', 9); line(w * 0.52, [60, 70], 'rgba(235,235,240,.7)', 7);
+    /* a pool of light where the pole lamp falls */
+    const pool = g.createRadialGradient(w * SWU, h * SWV, 10, w * SWU, h * SWV, w * 0.45); pool.addColorStop(0, 'rgba(255,214,150,.42)'); pool.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = pool; g.fillRect(0, 0, w, h);
+    /* THE SWEEPER, three quarter from above: a white cab and hopper body, a dark windscreen, a round broom, an amber beacon */
+    const sx = w * SWU, sy = h * SWV;
+    g.save(); g.translate(sx, sy); g.rotate(-0.08);
+    g.fillStyle = 'rgba(10,14,40,.55)'; g.beginPath(); g.ellipse(14, 70, 150, 34, 0, 0, 2 * PI); g.fill();
+    g.fillStyle = '#e9ecef'; g.fillRect(-95, -60, 120, 120);                      /* hopper box */
+    g.fillStyle = '#c4c9d6'; g.fillRect(-95, 30, 120, 30);                        /* its shaded side */
+    g.fillStyle = '#f4f6f8'; g.fillRect(25, -45, 80, 95);                         /* cab */
+    g.fillStyle = '#2a3560'; g.fillRect(35, -38, 62, 38);                         /* windscreen */
+    g.fillStyle = '#b9c0d0'; g.fillRect(25, 30, 80, 20);
+    g.fillStyle = '#ffb02a'; g.beginPath(); g.arc(60, -52, 9, 0, 2 * PI); g.fill();
+    g.fillStyle = '#3a3a52'; g.beginPath(); g.ellipse(100, 62, 36, 12, 0, 0, 2 * PI); g.fill();   /* gutter broom */
+    g.fillStyle = '#7a6a4a'; g.beginPath(); g.ellipse(100, 62, 28, 8, 0, 0, 2 * PI); g.fill();
+    g.fillStyle = '#1d2030'; g.fillRect(-80, 56, 26, 12); g.fillRect(40, 56, 26, 12);        /* tyres */
+    g.restore();
+    /* headlight bloom */
+    const hl = g.createRadialGradient(sx + 110, sy + 20, 2, sx + 110, sy + 20, 90); hl.addColorStop(0, 'rgba(255,255,240,.95)'); hl.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = hl; g.fillRect(0, 0, w, h);
+    /* sensor grain and the print's own tooth */
+    for (let i = 0; i < 70000; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(0,0,20,.10)' : 'rgba(255,255,255,.07)'; g.fillRect(r() * w, r() * h, 2, 2); }
+    for (let y = 0; y < h; y += 3) { g.fillStyle = 'rgba(0,0,30,.05)'; g.fillRect(0, y, w, 1); }
+    /* the white border of the print */
+    g.strokeStyle = '#f3f1ea'; g.lineWidth = 34; g.strokeRect(0, 0, w, h);
+  });
+  const paperM = new THREE.MeshStandardMaterial({ name: 'photo-paper-satin', color: 0xf3f1ea, roughness: 0.55 });
+  const printG = new THREE.Group();
+  rb(PW, 0.002, PH, 0.0008, paperM, 0, 0.001, 0, printG);
+  const faceM = new THREE.MeshStandardMaterial({ name: 'photo-print-face', map: stillTex, roughness: 0.42 }); faceM.userData.txSurface = false;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), faceM); face.rotation.x = -PI / 2; face.position.y = 0.0022; face.receiveShadow = true; face.userData.txBevel = false; printG.add(face);
+  /* THE ACCENT: a solid lime ring round the sweeper on the print. The thing the ramp sensor flagged. Unlit, so the grade keeps its hue */
+  const ringR = 0.052, ringW = 0.011;
+  const ring = CH.flag(THREE, { rx: ringR * 1.1, rz: ringR, w: ringW, y: 0.0035 });
+  ring.material = new THREE.MeshBasicMaterial({ name: 'rw-accent', color: CH.ACCENT, toneMapped: false, fog: false });
+  ring.position.x = (SWU - 0.5) * PW + 0.006; ring.position.z = (SWV - 0.5) * PH + 0.002; ring.renderOrder = 3;
+  printG.add(ring);
+  const PRX = -0.46, PRZ = DESKZ + 0.24;
+  printG.position.set(PRX, TOP, PRZ); printG.rotation.y = 0.16; R.scene.add(printG);
+  /* a second print half under it, the alert before, and a pen */
+  const print2 = new THREE.Group(); rb(PW, 0.002, PH, 0.0008, paperM, 0, 0.001, 0, print2); print2.position.set(PRX - 0.07, TOP - 0.0015, PRZ - 0.07); print2.rotation.y = -0.12; R.scene.add(print2);
+  const penM = new THREE.MeshPhysicalMaterial({ name: 'pen-barrel-plastic', color: CH.ENAMEL, roughness: 0.3, clearcoat: 0.7 });
+  const pen = new THREE.Mesh(new THREE.CapsuleGeometry(0.0055, 0.13, 8, 20), penM); pen.rotation.z = PI / 2; pen.rotation.y = 0.5; pen.position.set(PRX - 0.02, TOP + 0.009, PRZ + 0.13); pen.castShadow = true; R.scene.add(pen);
+
+  /* the desk lamp: weighted base, two arms, a cone shade with a warm bulb, aimed at the print */
   const lampM = new THREE.MeshPhysicalMaterial({ name: 'lamp-enamel-teal', color: CH.TEAL, roughness: 0.3, clearcoat: 0.8 });
   const lamp = new THREE.Group();
   const lb = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.03, 40), lampM); lb.position.y = 0.015; lamp.add(lb);
-  lamp.add(K.bar([0, 0.03, 0], [0.06, 0.36, -0.06], 0.009, lampM, 12));
-  lamp.add(K.bar([0.06, 0.36, -0.06], [-0.12, 0.5, -0.2], 0.009, lampM, 12));
-  const shadeG = new THREE.Group(); shadeG.position.set(-0.12, 0.5, -0.2);
+  lamp.add(K.bar([0, 0.03, 0], [0.05, 0.38, -0.04], 0.009, lampM, 12));
+  lamp.add(K.bar([0.05, 0.38, -0.04], [0.22, 0.48, 0.12], 0.009, lampM, 12));
+  const shadeG = new THREE.Group(); shadeG.position.set(0.22, 0.48, 0.12);
   const shadeMesh = TXT.lathe([[0.012, 0.0], [0.03, -0.02], [0.08, -0.12], [0.084, -0.125], [0.03, -0.022]], lampM, { segments: 40 }); shadeMesh.material.side = THREE.DoubleSide; shadeG.add(shadeMesh);
-  const bulbM = new THREE.MeshPhysicalMaterial({ name: 'lamp-bulb-glass', color: 0xfff1d0, emissive: 0xffc068, emissiveIntensity: 2.2 }); bulbM.userData.txSurface = false;
+  const bulbM = new THREE.MeshPhysicalMaterial({ name: 'lamp-bulb-glass', color: 0xfff1d0, emissive: 0xffc068, emissiveIntensity: 2.4 }); bulbM.userData.txSurface = false;
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 20, 14), bulbM); bulb.position.y = -0.08; bulb.userData.noCast = true; shadeG.add(bulb);
-  shadeG.rotation.x = -0.45; shadeG.rotation.z = -0.35; lamp.add(shadeG);
-  lamp.position.set(OPX + 0.98, TOP, DESKZ - 0.02); shadeAll(lamp); bulb.castShadow = false; R.scene.add(lamp);
+  shadeG.rotation.x = 0.35; shadeG.rotation.z = -0.5; lamp.add(shadeG);
+  lamp.position.set(-1.2, TOP, DESKZ - 0.22); shadeAll(lamp); bulb.castShadow = false; R.scene.add(lamp);
+  const lampP = [lamp.position.x + 0.22, TOP + 0.42, lamp.position.z + 0.12];
+  const lampSpot = new THREE.SpotLight(0xffbf72, 7, 2.6, 0.75, 0.55, 2); lampSpot.position.set(lampP[0], lampP[1], lampP[2]); lampSpot.target.position.set(PRX + 0.05, TOP, PRZ + 0.02);
+  lampSpot.castShadow = true; lampSpot.shadow.mapSize.set(2048, 2048); lampSpot.shadow.bias = -0.0004; lampSpot.shadow.normalBias = 0.01; R.scene.add(lampSpot); R.scene.add(lampSpot.target);
+  const lampWarm = new THREE.PointLight(0xffb060, 0.6, 1.8, 2); lampWarm.position.set(lampP[0], lampP[1] - 0.05, lampP[2]); R.scene.add(lampWarm);
 
-  /* the alert lamp: a short stack beacon in coral on the console's corner. The machine's flag reaching a person, never the deck's lime */
-  const alertM = new THREE.MeshPhysicalMaterial({ name: 'alert-lamp-lens', color: CH.CORAL, emissive: 0xff4a32, emissiveIntensity: 2.0, roughness: 0.15, clearcoat: 1, transparent: true, opacity: 0.95 }); alertM.userData.txSurface = false;
+  /* the alert beacon on the console: coral, the machine's flag reaching a person (never the deck's lime) */
+  const alertM = new THREE.MeshPhysicalMaterial({ name: 'alert-lamp-lens', color: CH.CORAL, emissive: 0xff4a32, emissiveIntensity: 2.0, roughness: 0.15, clearcoat: 1 }); alertM.userData.txSurface = false;
   const alert = new THREE.Group();
   const abase = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.04, 32), new THREE.MeshStandardMaterial({ name: 'beacon-base-cast-metal', color: 0x2c3570, roughness: 0.4, metalness: 0.5 })); abase.position.y = 0.02; alert.add(abase);
   const alens = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.05, 10, 28), alertM); alens.position.y = 0.09; alens.userData.noCast = true; alert.add(alens);
-  alert.position.set(OPX - 1.0, TOP, DESKZ + 0.1); shadeAll(alert); R.scene.add(alert);
-  const alertLight = new THREE.PointLight(0xff5a3c, 0.7, 1.6, 2); alertLight.position.set(alert.position.x, TOP + 0.12, alert.position.z - 0.05); R.scene.add(alertLight);
+  alert.position.set(0.95, TOP, DESKZ - 0.15); shadeAll(alert); R.scene.add(alert);
+  const alertLight = new THREE.PointLight(0xff5a3c, 0.8, 1.6, 2); alertLight.position.set(alert.position.x, TOP + 0.14, alert.position.z + 0.08); R.scene.add(alertLight);
 
-  /* the chair */
-  const chair = K.make('office_chair', { style: 'mesh', color: 0x2c3a86, arms: true, seed: 2 });
-  chair.position.set(OPX, 0, OPZ - 0.06); TXT.add(R, chair); TXT.contact(R, chair);
+  /* the chair, turned to the desk, its back toward the camera */
+  const chair = K.make('office_chair', { style: 'mesh', color: 0x2c3a86, arms: false, seed: 2 });
+  chair.rotation.y = PI; chair.position.set(0.02, 0, 0.08); TXT.add(R, chair); TXT.contact(R, chair);
 
-  /* ---- THE OPERATOR: seated, frontal, kept under a fifth of the frame; left hand resting, right on the mouse ---- */
-  const lh = [OPX + 0.2 - OPX, TOP + 0.01, DESKZ - 0.32 - OPZ], rhp = [mouse.position.x - OPX, mouse.position.y + 0.02, mouse.position.z - OPZ];
-  const op = K.make('person', { role: 'resident', pose: 'sit_read', seed: 11, build: 'female', hat: 'none', headPitch: 0.12, shirt: 0x1ba7a4, trousers: 0x2b3466, hands: [lh, rhp], handShape: ['rest', 'grip'] });
-  op.position.set(OPX, 0, OPZ); TXT.add(R, op);
+  /* ---- THE OPERATOR: seated facing the console, three quarters away from the camera. Left hand resting flat by the print ---- */
+  /* the person faces +z in her own frame; turned PI she faces -z, so a world point (x, y, z) is (-x, y, -z) in her frame */
+  const lhW = [PRX + 0.2, TOP + 0.004, PRZ + 0.03], rhW = [mouse.position.x, mouse.position.y + 0.02, mouse.position.z];
+  const op = K.make('person', { role: 'resident', pose: 'sit_read', seed: 11, build: 'male', hat: 'cap', hatColor: 0x26357e, headPitch: 0.42,
+    shirt: 0xe9862a, trousers: 0x2b3466, hands: [[-lhW[0], lhW[1], -lhW[2]], [-rhW[0], rhW[1], -rhW[2]]], handShape: ['rest', 'grip'], handDetail: 'near' });
+    /* the sit_read shirt opens a few small tears across the shoulder blades when the arms reach forward (seen through to the desk): render the cloth
+     two sided so the inside of the shirt fills them in its own orange */
+  let shirtMat = null; op.traverse((m) => { if (!shirtMat && m.isMesh && m.material && !Array.isArray(m.material) && m.material.name === 'p-cloth' && m.material.color.getHex() === 0xe9862a) shirtMat = m.material; });
+  if (!shirtMat) throw new Error('the shirt cloth was not found to close its tears');
+  op.rotation.y = PI; op.position.set(0, 0, 0); TXT.add(R, op);
   const A = op.userData.attach || {};
-  window.__dbg08 = { attach: A && { seat: A.seat, eye: A.eye, hands: A.hands && A.hands.map((h) => h && { short: h.short }) } };
-  const eye = A.eye ? [OPX + A.eye[0], A.eye[1], OPZ + A.eye[2]] : [OPX, 1.18, OPZ + 0.08];
+  dbg.hands = A.hands && A.hands.map((h) => h && { short: h.short, settle: h.settle });
+  const eye = A.eye ? [-A.eye[0], A.eye[1], -A.eye[2]] : [0, 1.2, -0.08];
+  dbg.eye = eye;
 
-  /* screen light on the face: two cool panels' glow from the monitors, and the lamp's warm pool */
-  mons.forEach((m, i) => { const pl = new THREE.PointLight(i ? 0x7fd4ff : 0x9fc0ff, 1.1, 1.6, 2); pl.position.set(m.position.x * 0.7 + OPX * 0.3, eye[1] - 0.02, DESKZ - 0.25); R.scene.add(pl); m.userData.glow = pl; });
-  const lampSpot = new THREE.SpotLight(0xffc27a, 9, 3.2, 0.9, 0.6, 2); lampSpot.position.set(lamp.position.x - 0.12, TOP + 0.45, lamp.position.z - 0.2); lampSpot.target.position.set(OPX + 0.35, TOP, OPZ + 0.5); lampSpot.castShadow = true; lampSpot.shadow.mapSize.set(1024, 1024); lampSpot.shadow.bias = -0.0006; R.scene.add(lampSpot); R.scene.add(lampSpot.target);
-  /* the lamp's warm wash on the back wall behind the station */
-  const wash = new THREE.SpotLight(0xffb26a, 40, 9, 0.42, 0.85, 1.2); wash.position.set(OPX + 0.6, 1.4, DESKZ); wash.target.position.set(OPX + 0.8, 1.9, BACKZ); R.scene.add(wash); R.scene.add(wash.target);
+  /* screen light: the monitors glow cool on her cheek edge, hair and shoulder */
+  mons.forEach((m, i) => { const pl = new THREE.PointLight(i ? 0x7fd4ff : 0x9fc0ff, 1.3, 1.8, 2); pl.position.set(m.position.x * 0.8, eye[1] + 0.02, DESKZ - 0.02); R.scene.add(pl); m.userData.glow = pl; });
 
-  /* ---- THE EMPTY STATION in the foreground: a second console, its monitors off, its chair pushed in ---- */
-  /* the station beside it, dark: monitors off, the chair pushed in. One station is awake */
-  const st2 = new THREE.Group(); st2.position.set(2.95, 0, DESKZ + 0.35); st2.rotation.y = -0.3; R.scene.add(st2);
-  const desk2 = K.make('desk', { w: 2.0, d: 0.76, h: 0.76, pedestal: 'both', wood: 0x7a4f2e }); desk2.rotation.y = PI; st2.add(desk2);
-  [[-0.5, 0.42], [0.5, -0.42]].forEach(([x, yaw]) => { const m = K.make('monitor', { inches: 24, screen: 'off', finish: 'silver' }); m.rotation.y = PI + yaw; m.position.set(x, TOP, -0.08); st2.add(m); });
-  const chair2 = K.make('office_chair', { style: 'mesh', color: 0x2c3a86, arms: true, seed: 5 }); chair2.position.set(0.1, 0, -0.62); chair2.rotation.y = 0.2; st2.add(chair2);
-  shadeAll(st2); st2.updateMatrixWorld(true); TXT.contact(R, desk2);
+  /* ---- THE CAMERA: over her left shoulder, a little above, looking down past her to the print ---- */
+  const FROM = [-0.95, 1.52, 1.55];
+  const AIMP = [-0.2, 1.0, -0.32];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, AIMP, 600, 880, 38);
+  TXT.frame(R, { fov: 38, from: FROM, look: LOOK });
 
-  /* ---- THE CAMERA: seated eye height and a touch above, frontal three quarter across the empty desk ---- */
-  const FROM = [0.9, 3.15, 9.9];
-  CH.aim(THREE, R, TXT, FROM, eye, 560, 960, 30);
+  /* the shirt's torso opens a few small tears under the collar when the arms reach: lay a patch of the same cloth over that strip, its depth read off
+     the shirt itself by rays through the lens and relaxed across each tear, a hair proud in the middle and tucked under at its edges */
+  { R.scene.updateMatrixWorld(true); R.camera.updateMatrixWorld(true);
+    let torso = null; op.traverse((m) => { if (m.isMesh && m.material === shirtMat && (!torso || m.geometry.attributes.position.count > torso.geometry.attributes.position.count)) torso = m; });
+    const NX = 72, NY = 36, X0 = 850, X1 = 1000, Y0 = 868, Y1 = 938, rc = new THREE.Raycaster(), D = [], dirs = [], ok = [];
+    const side0 = shirtMat.side; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) {
+      const px = X0 + (X1 - X0) * i / NX, py = Y0 + (Y1 - Y0) * j / NY; rc.setFromCamera(new THREE.Vector2(px / CH.W * 2 - 1, 1 - py / CH.H * 2), R.camera);
+      const h = rc.intersectObject(torso, false)[0]; D.push(h ? h.distance : NaN); dirs.push(rc.ray.direction.clone()); ok.push(!!h); }
+    const id = (i, j) => j * (NX + 1) + i, med = D.filter((v) => v === v).sort((x, y) => x - y)[0 | D.filter((v) => v === v).length / 2];
+    /* a robust quadratic through the strip, so anything off the cloth's own curve counts as torn */
+    const bas = (k) => { const u = (k % (NX + 1)) / NX * 2 - 1, v = Math.floor(k / (NX + 1)) / NY * 2 - 1; return [1, u, v, u * u, u * v, v * v, u * u * u, u * u * v]; };
+    const fit = (use) => { const m = 8, A2 = Array.from({ length: m }, () => new Array(m + 1).fill(0)); D.forEach((d, k) => { if (!use[k]) return; const b = bas(k); for (let r = 0; r < m; r++) { for (let c = 0; c < m; c++) A2[r][c] += b[r] * b[c]; A2[r][m] += b[r] * d; } });
+      for (let r = 0; r < m; r++) { let pv = r; for (let q = r + 1; q < m; q++) if (Math.abs(A2[q][r]) > Math.abs(A2[pv][r])) pv = q; [A2[r], A2[pv]] = [A2[pv], A2[r]]; for (let q = 0; q < m; q++) if (q !== r) { const f = A2[q][r] / A2[r][r]; for (let c = r; c <= m; c++) A2[q][c] -= f * A2[r][c]; } } const w = A2.map((r, i) => r[m] / r[i]); return (k) => bas(k).reduce((t, b, i) => t + b * w[i], 0); };
+    let use = ok.map((v, k) => v && Math.abs(D[k] - med) < 0.09), F = null; [0.03, 0.015, 0.008, 0.008].forEach((tol) => { F = fit(use); use = ok.map((v, k) => v && Math.abs(D[k] - F(k)) < tol); });
+    for (let k = 0; k < D.length; k++) ok[k] = use[k];
+    const near = ok.slice(); for (let q = 0; q < 1; q++) for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) for (let v = -4; v <= 4; v++) for (let u = -4; u <= 4; u++) { const a = i + u, c = j + v; if (a >= 0 && c >= 0 && a <= NX && c <= NY && !ok[id(a, c)]) near[id(i, j)] = false; }
+    dbg.patch = { med, torn: ok.filter((v) => !v).length, of: ok.length };
+    for (let k = 0; k < D.length; k++) D[k] = near[k] ? 0.25 * D[k] + 0.75 * F(k) : F(k);
+    for (let q = 0; q < 60; q++) for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { let t = 0, c = 0; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([u, v]) => { const a = i + u, e = j + v; if (a >= 0 && e >= 0 && a <= NX && e <= NY) { t += D[id(a, e)]; c++; } }); D[id(i, j)] = t / c; }
+    const o = R.camera.getWorldPosition(new THREE.Vector3()), pg = new THREE.PlaneGeometry(1, 1, NX, NY), PP = pg.attributes.position;
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const e = Math.min(i, NX - i, j, NY - j) / 9, k = Math.min(1, e), v = o.clone().addScaledVector(dirs[id(i, j)], D[id(i, j)] + 0.006 - 0.0095 * k * (2 - k)); PP.setXYZ(id(i, j), v.x, v.y, v.z); }
+    pg.computeVertexNormals(); const pm = new THREE.MeshPhysicalMaterial({ color: shirtMat.color.getHex(), roughness: 0.86, sheen: 0.3, sheenColor: shirtMat.sheenColor, sheenRoughness: 0.8, side: THREE.DoubleSide }); pm.name = "p-cloth-patch"; pm.userData.txRelief = 0.5; pm.userData.txWeathered = true; pm.userData.txMottle = true; const patch = new THREE.Mesh(pg, pm); patch.userData.txBevel = false; patch.castShadow = false; patch.receiveShadow = true; TXT.add(R, patch); }
 
-  /* ---- THE LIGHT: the ceiling's soft key from high left, the deck's bearing turned for the room ---- */
-  TXT.deckRig(R, CH.rigSpec(W, 12, 4096), Object.assign(CH.rigOpts([0.5, 1, -1], { distance: 18, shadowFar: 50, normalBias: 0.02 }), { light: { az: -40, el: 52 } }));
+  /* ---- THE LIGHT: the ceiling's soft key from high left, low, so the lamp and the screens carry the desk ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts([0, 0.8, -0.6], { distance: 12, shadowFar: 30, normalBias: 0.02 }), { light: { az: -48, el: 34 } }));
   CH.unacne(R, 0.02);
-  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.intensity *= 0.6; });
-  const hemi = new THREE.HemisphereLight(0x8fa8ff, 0x3a2f8a, 0.55); R.scene.add(hemi);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.intensity *= 0.55; });
+  const hemi = new THREE.HemisphereLight(0x8fa8ff, 0x3a2f8a, 0.5); R.scene.add(hemi);
 
-  /* ---- THE FILM: the second hand sweeps, the alert lamp flashes, the screens' light on the face breathes ---- */
+  /* ---- THE FILM: the second hand sweeps, the alert beacon flashes, the ring on the print pulses, the screens breathe ---- */
   TXT.act(R, secondHand, 'fn', { name: 'clock-second-hand', fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z - t * 2 * PI / 60; } });
-  TXT.act(R, alens, 'blink', { name: 'alert-lens', period: 1.2, duty: 0.55, low: 0.12 });
-  TXT.act(R, alertLight, 'blink', { name: 'alert-light', period: 1.2, duty: 0.55, low: 0.08 });
-  mons.forEach((m, i) => TXT.act(R, m.userData.glow, 'fn', { name: 'screen-glow-' + i, fn: (t, obj, rest) => { obj.intensity = 1.1 * (1 + 0.3 * Math.sin(2 * PI * t / (2.3 + i)) ); } }));
+  TXT.act(R, alens, 'blink', { name: 'alert-lens', period: 1.1, duty: 0.5, low: 0.1 });
+  TXT.act(R, alertLight, 'blink', { name: 'alert-light', period: 1.1, duty: 0.5, low: 0.05 });
+  TXT.act(R, ring, 'fn', { name: 'flag-ring-pulse', fn: (t, obj, rest) => { const k = 1 + 0.07 * Math.sin(2 * PI * t / 1.1); obj.scale.set(rest.scale.x * k, rest.scale.y * k, rest.scale.z); } });
+  mons.forEach((m, i) => TXT.act(R, m.userData.glow, 'fn', { name: 'screen-glow-' + i, fn: (t, obj, rest) => { obj.intensity = 1.3 * (1 + 0.35 * Math.sin(2 * PI * t / (2.1 + i))); } }));
+  TXT.act(R, vws, 'fn', { name: 'video-wall-cycle', fn: (t) => { vwM.emissiveIntensity = 1.25 * (1 + 0.25 * Math.sin(2 * PI * t / 3.0)); } });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 
-  /* the clock must read big: at least a quarter of the frame height */
-  const ct = CH.project(THREE, R, [clock.position.x, clock.position.y + 0.17 * CLK, clock.position.z]), cb = CH.project(THREE, R, [clock.position.x, clock.position.y - 0.17 * CLK, clock.position.z]);
-  window.__dbg08.clock = [ct, cb];
-  if (cb[1] - ct[1] < CH.H * 0.22) throw new Error('the clock is only ' + Math.round(cb[1] - ct[1]) + ' px tall');
+  /* the clock must read as a clear second read: at least 15 percent of the frame height */
+  const cpos = new THREE.Vector3(); clock.getWorldPosition(cpos);
+  const ct = CH.project(THREE, R, [cpos.x, cpos.y + 0.17 * CLK, cpos.z]), cb = CH.project(THREE, R, [cpos.x, cpos.y - 0.17 * CLK, cpos.z]);
+  dbg.clock = [ct, cb]; dbg.head = CH.project(THREE, R, [eye[0], eye[1] + 0.1, eye[2]]); dbg.ring = CH.project(THREE, R, [PRX, TOP, PRZ]);
+  if (cb[1] - ct[1] < CH.H * 0.15) throw new Error('the clock is only ' + Math.round(cb[1] - ct[1]) + ' px tall');
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
-    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 180, a: 0.45 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.45, fade: 120 });
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.75 : 0.5, fade: 150 }); });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 300, a: 0.72 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 120 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);
   TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
   TXDECK.finish(cx);
+  /* measure the accent as it rendered: share of pixels within 12 Lab-ish units of the lime */
+  { const d = cx.getImageData(0, 0, 2160, 2700).data; let n = 0; for (let i = 0; i < d.length; i += 4) { if (Math.abs(d[i] - 200) < 22 && Math.abs(d[i + 1] - 242) < 16 && Math.abs(d[i + 2] - 43) < 40) n++; } dbg.limeShare = n / (2160 * 2700); }
   return true;
 })();
 </script>

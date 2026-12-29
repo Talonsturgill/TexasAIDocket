@@ -5,17 +5,18 @@
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.2 on 'c3 c6 c7' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.2017,
-        0.4454,
-        0.375
+        0.2626,
+        0.7038,
+        0.3971
       ],
-      "band_ratio": 1.0957
+      "band_ratio": 0.8787
     }
   ],
   "fails": 0,
-  "warns": 2,
+  "warns": 3,
   "verdict": "WARN"
 }

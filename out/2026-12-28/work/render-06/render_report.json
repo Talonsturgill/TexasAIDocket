@@ -182,12 +182,12 @@
         {
           "text": "WRONG",
           "fn": "fillText",
-          "font": "800 400px Manrope, sans-serif"
+          "font": "800 330px Archivo, \"Arial Black\", sans-serif"
         },
         {
           "text": "WAY",
           "fn": "fillText",
-          "font": "800 400px Manrope, sans-serif"
+          "font": "800 330px Archivo, \"Arial Black\", sans-serif"
         }
       ],
       "svg_plates": [],
@@ -195,9 +195,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 26347,
+      "render_ms": 24676,
       "ok": true,
-      "load_ms": 110,
+      "load_ms": 124,
       "canvases": [
         {
           "x": 0,
@@ -209,8 +209,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 134.3,
-          "variance": 2212.5
+          "mean": 97.4,
+          "variance": 3077.9
         }
       ],
       "breather": false,

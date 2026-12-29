@@ -44,6 +44,29 @@ window.renderReady = (async () => {
   if (full.userData.cards !== FIG.test_alerts || nCards(full) !== FIG.test_alerts) throw new Error('the full drawer holds ' + nCards(full) + ' cards, the test had ' + FIG.test_alerts + ' alerts');
   if (empty.userData.cards !== 0 || nCards(empty) !== 0) throw new Error('the empty drawer is not empty');
 
+  /* handled paper: every card gets its own slight bow, a ragged stagger at the top edge and its own age of manila, so the 97
+   * read as cards thumbed through, not a ribbed block */
+  const hr = CH.rng(97);
+  const cardTones = [0xf0c878, 0xf3d08a, 0xe6bc66, 0xf5d898, 0xe0b260, 0xeec67a].map((c, i) => { const m = new THREE.MeshStandardMaterial({ name: 'manila-card-paper-' + i, color: c, roughness: 0.82 }); m.userData.txSurface = 'paper'; return m; });
+  /* THE ACCENT: every card is an alert the ramp sensor flagged, so every card carries the same solid lime tab at the same place;
+   * drawn unlit, its base set so that after the deck grade it lands on #C8F22B (measured on the render) */
+  const lime = new THREE.MeshBasicMaterial({ name: 'flagged-tab', color: 0xB6E83E, toneMapped: false, fog: false });
+  lime.userData.txSurface = false;
+  const tabGeo = new THREE.BoxGeometry(0.026, 0.012, 0.0013);
+  let nTabs = 0;
+  full.traverse((m) => {
+    if (!(m.isMesh && m.name === 'card')) return;
+    const geo = m.geometry.clone(), pos = geo.attributes.position, bow = (hr() - 0.35) * 0.0026, lift = hr() * 0.0012;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i); const ux = x / 0.0635, uy = (y + 0.0381) / 0.0762;
+      pos.setZ(i, pos.getZ(i) + bow * ux * ux + lift * uy * uy * (0.5 + 0.5 * Math.sin(ux * 3 + bow * 900))); }
+    geo.computeVertexNormals(); m.geometry = geo;
+    m.material = cardTones[Math.floor(hr() * cardTones.length)];
+    m.position.y += hr() * 0.0022; m.rotation.z = (hr() - 0.5) * 0.022; m.rotation.x += (hr() - 0.5) * 0.03;
+    const tab = new THREE.Mesh(tabGeo, lime); tab.position.set(-0.036, 0.0381 + 0.0055, 0); tab.name = 'flagged-tab'; tab.castShadow = false; tab.userData.txBevel = false; m.add(tab); nTabs++;
+  });
+  if (nTabs !== FIG.test_alerts) throw new Error('lime tabs ' + nTabs + ' do not match the ' + FIG.test_alerts + ' flagged alerts');
+  empty.traverse((m) => { if (m.name === 'flagged-tab') throw new Error('the empty drawer carries a lime tab'); });
+
   /* the two drawers, lifted out of their catalog and set side by side on the counter, fronts to the lens: the empty one
    * set nearer, so it is the nearer and the larger of the two in the picture */
   const FRONT = 0.192;                     /* the drawer front's face, from its own origin */
@@ -53,14 +76,20 @@ window.renderReady = (async () => {
   full.name = 'drawer-full'; empty.name = 'drawer-empty';
   /* the empty drawer's floor: bare cold rolled steel, scratched where cards once slid */
   const scratch = (bump) => (g, w, h) => {
-    const r = CH.rng(bump ? 91 : 92); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    const r = CH.rng(bump ? 91 : 92); g.fillStyle = bump ? '#808080' : '#d9d6dc'; g.fillRect(0, 0, w, h);
     g.lineCap = 'round';
-    for (let i = 0; i < 140; i++) { const x = r() * w, y = r() * h, L = 20 + r() * 220, a = PI / 2 + (r() - 0.5) * 0.25;   /* scratches along the slide */
-      g.strokeStyle = bump ? 'rgba(0,0,0,' + (0.4 + r() * 0.5) + ')' : 'rgba(' + (r() < 0.6 ? '70,72,120' : '255,255,255') + ',' + (0.35 + r() * 0.45) + ')'; g.lineWidth = 0.6 + r() * 1.4;
+    /* the brushed grain, fine and dense along the drawer's length */
+    for (let i = 0; i < 2600; i++) { const x = r() * w, y = r() * h, L = 30 + r() * 300; const c = r() < 0.5;
+      g.strokeStyle = bump ? (c ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.25)') : (c ? 'rgba(120,118,140,' + (0.12 + r() * 0.2) + ')' : 'rgba(255,255,255,' + (0.15 + r() * 0.25) + ')');
+      g.lineWidth = 0.4 + r() * 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 2, y + L); g.stroke(); }
+    for (let i = 0; i < 260; i++) { const along = r() < 0.7, x = r() * w, y = r() * h, L = 16 + r() * (along ? 160 : 70), a = along ? PI / 2 + (r() - 0.5) * 0.2 : r() * PI;   /* scratches along the slide, and a few across */
+      g.strokeStyle = bump ? 'rgba(0,0,0,' + (0.4 + r() * 0.5) + ')' : 'rgba(' + (r() < 0.35 ? '86,78,110' : '255,252,246') + ',' + (0.55 + r() * 0.4) + ')'; g.lineWidth = 1.2 + r() * 2.2;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }
     for (let i = 0; i < 18; i++) { g.fillStyle = bump ? 'rgba(0,0,0,.2)' : 'rgba(150,120,170,.18)'; g.beginPath(); g.ellipse(r() * w, r() * h, 4 + r() * 16, 3 + r() * 9, r() * 3, 0, 7); g.fill(); }   /* old tape marks */
   };
-  const steelFloor = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-floor', color: 0xece8ee, metalness: 0.4, roughness: 0.5, map: CH.canvasTex(THREE, 512, 1024, scratch(false)), bumpMap: CH.canvasTex(THREE, 512, 1024, scratch(true)), bumpScale: 1.4, clearcoat: 0.2 });
+  const steelFloor = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-floor', color: 0xf6ebe0, metalness: 0.2, roughness: 0.5, envMapIntensity: 0.4, map: CH.canvasTex(THREE, 1024, 2048, scratch(false)), bumpMap: CH.canvasTex(THREE, 1024, 2048, scratch(true)), bumpScale: 1.6, clearcoat: 0.15 });
+  steelFloor.userData.txSurface = false;
+  [steelFloor.map, steelFloor.bumpMap].forEach((tx) => { tx.anisotropy = 16; tx.needsUpdate = true; });   /* the scratches and grain are drawn here, by hand */
   const plate = TXT.roundedBox(0.137, 0.0016, 0.35, 0.0006, steelFloor); plate.position.set(0, 0.0031, 0); plate.receiveShadow = true; plate.name = 'empty-floor'; empty.add(plate);
 
   /* ---- THE ROOM: a butcher block counter against a cerulean studio wall ---- */
@@ -69,7 +98,12 @@ window.renderReady = (async () => {
   TXT.frame(R, { fov: 30, from: [0, 0.5, 0.8], look: [0, 0.05, 0] });
   TXT.studio(R, Object.assign(CH.studioOpts(), { w: 5, d: 2 * (-WALLZ - 0.05), h: 2.6, radius: 0.05, y: -0.045, wall: 0x0a3a9e, env: 0.85, hemi: 1.0, accentStrip: 0.6 }));
   /* the wall: painted plaster in the tone's cerulean, a hand's breadth behind the drawers */
-  const wallMat = new THREE.MeshStandardMaterial({ name: 'wall-plaster-paint', color: 0x2f7fe0, roughness: 0.85 });
+  const wallTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => {
+    const gr = g.createRadialGradient(w * 0.38, h * 0.15, 20, w * 0.45, h * 0.4, w * 0.75);
+    gr.addColorStop(0, '#357fe0'); gr.addColorStop(0.55, '#2468d0'); gr.addColorStop(1, '#1a52b8'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
+  const wallMat = new THREE.MeshStandardMaterial({ name: 'wall-plaster-paint', color: 0xffffff, map: wallTex, roughness: 0.92 });
+  wallMat.userData.txSurface = false;   /* clean, freshly painted plaster: no mottle behind the type */
   const wall = TXT.roundedBox(3.0, 1.4, 0.02, 0.004, wallMat); wall.position.set(0, 0.68, WALLZ - 0.005); wall.receiveShadow = true; wall.name = 'wall'; R.scene.add(wall);
   const wood = (bump) => (g, w, h) => {
     const r = CH.rng(bump ? 33 : 34); const strips = 24, sw = w / strips;
@@ -89,7 +123,7 @@ window.renderReady = (async () => {
   const counter = TXT.roundedBox(3.2, 0.045, 1.6, 0.008, counterMat); counter.position.set(0, -0.0225, -0.05); counter.receiveShadow = true; counter.name = 'counter'; R.scene.add(counter);
 
   R.scene.add(full); R.scene.add(empty);
-  TXT.contact(R, full); TXT.contact(R, empty);
+  /* contact comes from the key's own shadow map on the lit counter; no dark falloff blobs */
 
   /* ---- THE CAMERA, solved: the drawers' rear rims at y 700, the empty drawer's front running off the foot at y 1420,
    * and the counter's seam with the wall at y 590, so the wall above it is the quiet the type sits in ---- */
@@ -124,7 +158,7 @@ window.renderReady = (async () => {
   const leafGeo = new THREE.ShapeGeometry(leafShape, 6);
   /* clusters of leaves, each placed on the key's ray through the spot its shadow should dapple: the left of the lid, the full
    * drawer's cards, the counter at the left and the wall behind; the empty drawer is left in clean light */
-  const spots = [[-0.12, 0.08, -0.06, 0.05], [-0.06, 0.08, 0.07, 0.035], [0.46, 0.14, WALLZ, 0.06], [0.22, 0.0, -0.24, 0.05], [0.36, 0.0, 0.08, 0.06]];
+  const spots = [[-0.12, 0.08, -0.06, 0.05], [-0.06, 0.08, 0.07, 0.035], [0.36, 0.0, 0.08, 0.06]];
   spots.forEach((sp) => {
     const n = Math.round(sp[3] * 520);
     for (let i = 0; i < n; i++) {
@@ -135,6 +169,9 @@ window.renderReady = (async () => {
     }
   });
   R.scene.add(branch);
+  /* the window's mullion: an unseen bar on the key's ray, laying one soft band of shade across the empty drawer's bare floor */
+  const mull = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.6, 0.02), leafMat); mull.castShadow = true; mull.userData.txBevel = false; mull.name = 'mullion';
+  const mp = new THREE.Vector3(XE + 0.01, 0.006, ZE + 0.02).addScaledVector(ax, 0.7); mull.position.copy(mp); mull.lookAt(mp.clone().add(ax)); mull.rotateZ(0.25); R.scene.add(mull);
   /* the leaves must stay out of the lens's view in any case */
   branch.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(branch), bc = bb.getCenter(new THREE.Vector3());
@@ -157,8 +194,7 @@ window.renderReady = (async () => {
     ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 90 }); });
     TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 180, a: 0.5 });
     ['.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.55, fade: 80 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 130 });
-    CH.seat(cx, { sel: '.dek', a: 0.35, fade: 90 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 160 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

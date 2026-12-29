@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 1 of 9, THE QUESTION (c1 c26). LOOK V2 explainer.
+     THE SHADOW ON THE WALL. A worm's eye, 1 m up in the lane, looks up a San Antonio exit ramp. A WRONG WAY sign stands close on
+     the right shoulder, its LED border blazing, in front of the ramp's tall panelled retaining wall. A low morning sun from the left
+     throws the long side profile of a street sweeper (cab, hopper, beacons, a round gutter broom) up onto that wall, so the thing
+     that set the sign off is in the picture only as a shadow. The sweeper itself stands outside the frame, and the page throws if
+     any part of it enters the camera's frustum, at rest or at the end of its drive. Type low on the navy lane, bottom left.
+     No figures: window.FIG is empty and the page checks that it is. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:820px; width:600px; text-align:left">The WRONG WAY sign lit up. For what?</h1>
+<p class="dek" id="dek" data-follow="22" style="left:74px; width:610px; font-size:26.5px; line-height:1.36">TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>

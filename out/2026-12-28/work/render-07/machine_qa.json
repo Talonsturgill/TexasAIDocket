@@ -5,15 +5,15 @@
       "fails": [],
       "warns": [
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "busy art under text (bg edge density 0.08) beneath 'The change' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "worst-point contrast 3.4 on '07 / 09' (box mean 3.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "worst-point contrast 3.4 on 'The change' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.2 on '07 / 09' (box mean 5.6) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.8235,
-        0.8424,
-        0.6011
+        0.7038,
+        0.771,
+        0.7022
       ],
-      "band_ratio": 0.8029
+      "band_ratio": 0.9691
     }
   ],
   "fails": 0,

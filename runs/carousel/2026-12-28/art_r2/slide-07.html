@@ -1,0 +1,287 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 7 of 9, THE CHANGE (c10). LOOK V2 explainer. REPAIR ROUND (rework of concept 1).
+     THE MACHINE'S OWN VIEW. The eye is about five metres up the detector pole, just above and behind its camera head, looking
+     steeply down. The head fills the near third of the frame in profile: a sunshield with a rolled lip over a glass eye that
+     catches the sky, a seam band, a finned rear cap, cable glands and a drip loop, a knuckle mount on a galvanized mast arm.
+     Below it the same street sweeper passes on a curving asphalt ramp, seen from above, hopper roof and broom discs turning,
+     its long morning shadow thrown across the lane. There is no lime ring anywhere: nothing here was flagged, and that
+     absence is the point. Type at the top right over the mown verge outside the curve. FIG is empty: the frame draws no count. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:584px; top:150px; width:408px; text-align:left">Now AI takes a second look</h1>
+<p class="dek" id="dek" data-follow="20" style="left:586px; width:404px; font-size:27px; text-align:left">Within the past two years the program began using AI in video processing. The aim is to set aside anything that isn't a wrong-way driver before an alert goes out.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const PI = Math.PI;
+const FOV = 66;
+const KEY = { az: 124, el: 15 };            /* a low morning key from the right, so the sweeper's shadow runs across the lane */
+const AIM = { tilt: 0.2, toward: 0.74 };   /* the head looks left, a little toward us, and down onto the ramp */
+const EYE = [7.4, 7.6, 9.6];   /* the eye, from the sweeper: up the detector pole on the near verge, a little behind it, looking steeply down */
+const HEAD_PX = [700, 1000], HEAD_D = 1.12; /* where the head sits in the frame, and how far the eye stands from it */
+const SW_S = 33.5, SW_OFF = -0.7, SW_PX = [300, 650];   /* the sweeper: arc length along the ramp, offset to the gutter side, frame spot */
+const LANE = 2.3, SHL = 3.3, CONC = 4.0, RAIL = 4.7, POLE_OFF = 5.7;
+
+window.renderReady = (async () => {
+  /* ---- THE FIGURES: this frame draws no count, so FIG must be empty ---- */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('slide 07 draws no figure, FIG must be empty');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The change", counter: "07 / 09", src: "c10", fit: { min: 62, max: 80, maxLines: 3 } });
+  const hookEl = document.getElementById('hook'), dekEl = document.getElementById('dek');
+  const M = CH.M;
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 2000 });
+  const rng = CH.rng(70707);
+
+  /* ---- THE WORLD: the deck's bright morning ---- */
+  const W2 = Object.assign({}, W, { clouds: 0.25 });
+  TXT.sky(R, W2);
+
+  /* ---- THE RAMP: a curving centre line, everything swept along it ---- */
+  const curve = new THREE.CatmullRomCurve3([[34, 0, -9.4], [14, 0, -8.2], [5, 0, -7.4], [-2, 0, -7.3], [-7.5, 0, -8.8], [-11.5, 0, -12.4], [-14, 0, -18.5], [-15.2, 0, -28], [-15.8, 0, -46]].map((q) => new THREE.Vector3(q[0], q[1], q[2])), false, 'centripetal');
+  const LEN = curve.getLength(), NS = 420;
+  const RAMP = []; for (let i = 0; i <= NS; i++) { const u = i / NS, p = curve.getPointAt(u), t = curve.getTangentAt(u); RAMP.push({ p, t, n: new THREE.Vector3(t.z, 0, -t.x).normalize(), s: u * LEN }); }
+  /* a point on the ramp at arc length s and offset off (positive to the driver's left) */
+  const onRamp = (s, off) => { const u = Math.min(1, Math.max(0, s / LEN)), p = curve.getPointAt(u), t = curve.getTangentAt(u), n = new THREE.Vector3(t.z, 0, -t.x).normalize(); return { p: p.clone().addScaledVector(n, off), t, n }; };
+  function sweep(prof, mat, o) {
+    o = o || {}; const nj = prof.length, pos = [], uv = [], idx = [], o0 = prof[0][0], o1 = prof[nj - 1][0], s0 = o.s0 || 0, s1 = o.s1 == null ? LEN : o.s1;
+    const pts = RAMP.filter((q) => q.s >= s0 - 1e-6 && q.s <= s1 + 1e-6);
+    pts.forEach((q) => prof.forEach((pr, j) => { pos.push(q.p.x + q.n.x * pr[0], pr[1] + (o.dy || 0), q.p.z + q.n.z * pr[0]); uv.push(o.uAcross ? j / (nj - 1) : (pr[0] - o0) / ((o1 - o0) || 1), q.s / (o.tile || 8)); }));
+    for (let i = 0; i < pts.length - 1; i++) for (let j = 0; j < nj - 1; j++) { const a = i * nj + j, b = (i + 1) * nj + j, c = i * nj + j + 1, d = (i + 1) * nj + j + 1; idx.push(a, b, c, c, b, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+    if (o.color) g.setAttribute('color', new THREE.Float32BufferAttribute(o.color(pos), 3));
+    g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.userData.txBevel = false; m.receiveShadow = true; m.castShadow = !!o.cast; return m;
+  }
+
+  /* the asphalt: navy tinted grey with real aggregate, polished wheel paths, crack seal, oil drips, a patch */
+  const asphMaps = (() => {
+    const Wd = 1024, Ht = 1536, r = CH.rng(4401);
+    const col = document.createElement('canvas'), rgh = document.createElement('canvas'), bmp = document.createElement('canvas');
+    [col, rgh, bmp].forEach((c) => { c.width = Wd; c.height = Ht; });
+    const c = col.getContext('2d'), g = rgh.getContext('2d'), b = bmp.getContext('2d');
+    c.fillStyle = 'rgb(100,103,122)'; c.fillRect(0, 0, Wd, Ht); g.fillStyle = 'rgb(222,222,222)'; g.fillRect(0, 0, Wd, Ht); b.fillStyle = '#808080'; b.fillRect(0, 0, Wd, Ht);
+    const U = (off) => (off + LANE) / (SHL + LANE) * Wd;
+    /* broad mottle */
+    for (let i = 0; i < 260; i++) { const x = r() * Wd, y = r() * Ht, rr = 30 + r() * 120, gr = c.createRadialGradient(x, y, 0, x, y, rr), v = r() < 0.5; gr.addColorStop(0, v ? 'rgba(130,136,170,0.16)' : 'rgba(60,64,96,0.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    /* the shoulder left of the joint is older, paler, rougher */
+    c.fillStyle = 'rgba(150,152,176,0.18)'; c.fillRect(U(LANE), 0, Wd - U(LANE), Ht); g.fillStyle = 'rgba(245,245,245,0.6)'; g.fillRect(U(LANE), 0, Wd - U(LANE), Ht);
+    /* polished wheel paths: darker and smoother */
+    [-0.95, 0.85].forEach((off) => { const x = U(off), w = 0.62 / (SHL + LANE) * Wd, gr = c.createLinearGradient(x - w, 0, x + w, 0); gr.addColorStop(0, 'rgba(40,44,78,0)'); gr.addColorStop(0.5, 'rgba(40,44,78,0.30)'); gr.addColorStop(1, 'rgba(40,44,78,0)'); c.fillStyle = gr; c.fillRect(x - w, 0, w * 2, Ht);
+      const gg = g.createLinearGradient(x - w, 0, x + w, 0); gg.addColorStop(0, 'rgba(120,120,120,0)'); gg.addColorStop(0.5, 'rgba(120,120,120,0.75)'); gg.addColorStop(1, 'rgba(120,120,120,0)'); g.fillStyle = gg; g.fillRect(x - w, 0, w * 2, Ht); });
+    /* oil drips down the middle of the lane */
+    for (let i = 0; i < 70; i++) { const x = U(-0.05) + (r() - 0.5) * 70, y = r() * Ht, rr = 5 + r() * 22; c.fillStyle = 'rgba(34,36,64,' + (0.12 + r() * 0.2) + ')'; c.beginPath(); c.ellipse(x, y, rr, rr * (1.3 + r()), 0, 0, PI * 2); c.fill(); g.fillStyle = 'rgba(90,90,90,0.5)'; g.beginPath(); g.ellipse(x, y, rr, rr * 1.4, 0, 0, PI * 2); g.fill(); }
+    /* aggregate, light stones and dark voids */
+    for (let i = 0; i < 90000; i++) { const x = r() * Wd, y = r() * Ht, q = 0.8 + r() * 2.4, v = r();
+      c.fillStyle = v < 0.45 ? 'rgba(52,55,82,0.55)' : v < 0.9 ? 'rgba(176,182,206,0.55)' : 'rgba(214,206,196,0.7)'; c.fillRect(x, y, q, q);
+      b.fillStyle = v < 0.45 ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.5)'; b.fillRect(x, y, q, q); }
+    /* crack seal: glossy dark tar bands along the joint and in a few wandering cracks */
+    const tar = (pts, w) => { [c, g, b].forEach((k, ki) => { k.strokeStyle = ki === 0 ? 'rgba(30,32,58,0.9)' : ki === 1 ? 'rgb(70,70,70)' : 'rgb(170,170,170)'; k.lineWidth = w; k.lineCap = 'round'; k.lineJoin = 'round'; k.beginPath(); pts.forEach((p, i) => i ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1])); k.stroke(); }); };
+    { const pts = []; for (let y = -10; y <= Ht + 10; y += 24) pts.push([U(LANE) + Math.sin(y * 0.013) * 5 + (r() - 0.5) * 4, y]); tar(pts, 11); }
+    for (let k = 0; k < 5; k++) { let x = (0.08 + 0.7 * r()) * Wd, y = r() * Ht, dx = (r() - 0.5) * 0.8, dy = r() < 0.5 ? 1 : 0.3; const pts = [[x, y]]; for (let i = 0; i < 40; i++) { dx += (r() - 0.5) * 0.5; dx *= 0.9; x += dx * 9; y += 9 * dy + (r() - 0.5) * 3; pts.push([x, y]); } tar(pts, 5 + r() * 3); }
+    /* a cut-in patch, darker and fresher */
+    { const x = U(-1.4), y = Ht * 0.62, w = 170, h = 260; c.fillStyle = 'rgba(56,60,92,0.55)'; c.fillRect(x, y, w, h); g.fillStyle = 'rgba(200,200,200,0.5)'; g.fillRect(x, y, w, h); tar([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], 6); }
+    return [col, rgh, bmp].map((cv, i) => { const t = new THREE.CanvasTexture(cv); if (i === 0) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; });
+  })();
+  const asph = new THREE.MeshPhysicalMaterial({ name: 'rw-asphalt-curve', color: 0xffffff, map: asphMaps[0], roughnessMap: asphMaps[1], roughness: 1, bumpMap: asphMaps[2], bumpScale: 1.2, clearcoat: 0.05 });
+  TXT.add(R, sweep([[-LANE, 0], [SHL, 0]], asph, { tile: 9 }));
+
+  /* concrete shoulder on the right, panels jointed every 4.5 m, a little proud of the asphalt */
+  const concTex = CH.canvasTex(THREE, 256, 1024, (c, w, h) => { const r = CH.rng(81); c.fillStyle = 'rgb(240,224,190)'; c.fillRect(0, 0, w, h); for (let i = 0; i < 16000; i++) { c.fillStyle = r() < 0.5 ? 'rgba(170,120,80,.16)' : 'rgba(255,255,255,.45)'; c.fillRect(r() * w, r() * h, 2, 2); }
+    for (let i = 0; i < 40; i++) { const x = r() * w, y = r() * h, rr = 10 + r() * 40; c.fillStyle = 'rgba(120,96,110,0.07)'; c.beginPath(); c.arc(x, y, rr, 0, PI * 2); c.fill(); }
+    c.fillStyle = 'rgba(96,72,96,0.7)'; c.fillRect(0, 0, w, 6); c.fillRect(0, h / 2, w, 6); c.fillStyle = 'rgba(110,90,110,0.5)'; c.fillRect(0, 0, 5, h); });
+  concTex.wrapS = THREE.ClampToEdgeWrapping;
+  const conc = new THREE.MeshStandardMaterial({ name: 'rw-conc-shoulder', map: concTex, roughness: 0.9 });
+  TXT.add(R, sweep([[-CONC, -0.05], [-CONC + 0.03, 0.012], [-LANE - 0.02, 0.012], [-LANE, 0.0]], conc, { tile: 9 }));
+
+  /* raised thermoplastic edge lines: white on the right, yellow on the left, with slumped rounded shoulders */
+  const line = (c, colr, nm) => TXT.add(R, sweep([[c - 0.08, 0.0], [c - 0.065, 0.006], [c - 0.04, 0.008], [c + 0.04, 0.008], [c + 0.065, 0.006], [c + 0.08, 0.0]], K.mat(nm, { color: colr, roughness: 0.42, clearcoat: 0.3 }), { dy: 0.002 }));
+  line(-LANE + 0.24, 0xf7f4ea, 'rw-thermo-paint-white'); line(LANE - 0.24, 0xffc42e, 'rw-thermo-paint-yellow');
+
+  /* the embankments and the verge: the road stands on a low fill that falls away into mown grass */
+  const grassCol = (x, z) => { const c = new THREE.Color(N_VERGE()); const n = Math.sin(x * 0.31 + z * 0.17) * 0.5 + Math.sin(x * 0.07 - z * 0.13) * 0.5 + Math.sin(x * 1.7 + z * 1.3) * 0.25;
+    const stripe = Math.sin((x * 0.6 + z * 0.8) * 1.1) > 0 ? 0.02 : -0.02; c.offsetHSL(0.01 * n, 0.04 + 0.03 * n, 0.03 * n + stripe); return c; };
+  function N_VERGE() { return 0x5ea546; }
+  const colorize = (pos) => { const C = []; for (let i = 0; i < pos.length; i += 3) { const c = grassCol(pos[i], pos[i + 2]); C.push(c.r, c.g, c.b); } return C; };
+  const grassMat = new THREE.MeshStandardMaterial({ name: 'rw-verge-turf-grass', vertexColors: true, roughness: 0.95 });
+  TXT.add(R, sweep([[-30, -0.75], [-12, -0.72], [-8.5, -0.6], [-6.2, -0.3], [-5.0, -0.1], [-CONC, -0.05]], grassMat, { color: colorize, tile: 9 }));
+  TXT.add(R, sweep([[SHL, 0], [SHL + 0.8, -0.06], [SHL + 3, -0.4], [SHL + 6, -0.68], [30, -0.75]], grassMat, { color: colorize, tile: 9 }));
+  const groundY = (off) => { const P = off < 0 ? [[-30, -0.75], [-12, -0.72], [-8.5, -0.6], [-6.2, -0.3], [-5.0, -0.1], [-CONC, -0.05]] : [[SHL, 0], [SHL + 0.8, -0.06], [SHL + 3, -0.4], [SHL + 6, -0.68], [30, -0.75]];
+    for (let i = 0; i < P.length - 1; i++) if (off >= P[i][0] && off <= P[i + 1][0]) { const k = (off - P[i][0]) / (P[i + 1][0] - P[i][0]); return P[i][1] + k * (P[i + 1][1] - P[i][1]); } return -0.75; };
+  { const geo = new THREE.PlaneGeometry(700, 700, 140, 140); geo.rotateX(-PI / 2); const P = geo.attributes.position, C = []; for (let i = 0; i < P.count; i++) { const c = grassCol(P.getX(i), P.getZ(i)); C.push(c.r, c.g, c.b); } geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+    const fl = new THREE.Mesh(geo, grassMat); fl.position.y = -0.78; fl.userData.txBevel = false; fl.receiveShadow = true; TXT.add(R, fl, { cast: false }); }
+  /* blades on the near embankments, where the eye meets them */
+  { const n = 16000, im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.013, 0.17, 3), K.mat('rw-grass-blade', { color: 0xffffff, roughness: 0.9 }), n), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), c = new THREE.Color();
+    for (let i = 0; i < n; i++) { const side = rng() < 0.55 ? -1 : 1, off = side < 0 ? -CONC - 0.1 - Math.pow(rng(), 1.4) * 9 : SHL + 0.15 + Math.pow(rng(), 1.4) * 9, s = rng() * 46; const q = onRamp(s, off), y = groundY(off), k = 0.6 + rng() * 0.9;
+      E.set((rng() - 0.5) * 0.7, rng() * 6, (rng() - 0.5) * 0.7); Q.setFromEuler(E); M4.compose(new THREE.Vector3(q.p.x, y + 0.06 * k, q.p.z), Q, new THREE.Vector3(k, k, k)); im.setMatrixAt(i, M4); c.copy(grassCol(q.p.x, q.p.z)).offsetHSL((rng() - 0.5) * 0.04, 0.06, (rng() - 0.3) * 0.14); im.setColorAt(i, c); }
+    im.userData.txBevel = false; im.castShadow = false; im.receiveShadow = true; R.scene.add(im); }
+  /* prairie with bluebonnets inside the curve, yaupon and a mesquite or two, all clear of the type */
+  { const pa = K.make('pasture', { width: 22, depth: 18, height: 0.55, density: 0.9, flowers: 'bluebonnet', season: 'spring', seed: 3 }); pa.position.set(-27, -0.76, -16); TXT.add(R, pa); }
+  [[18, 7, 1.4], [24, 8.5, 1.8], [44, 7.5, 1.5]].forEach((d, i) => { const q = onRamp(d[0], d[1]), sh = K.make('shrub', { kind: 'yaupon', form: 'mound', length: d[2], height: d[2] * 0.7, seed: i + 2 }); sh.position.set(q.p.x, groundY(d[1]), q.p.z); TXT.add(R, sh); });
+  [[-27, -31, 6.5], [-22, -42, 7.5]].forEach((d, i) => { const t = K.make('mesquite', { height: d[2], seed: i + 5 }); t.position.set(d[0], -0.76, d[1]); TXT.add(R, t); });
+
+  /* THE GUARDRAIL on the near side, between the pole and the lane: steel posts, blockouts, a galvanized W-beam swept along the ramp */
+  const galv = M.galv;
+  { const g0 = groundY(RAIL), wy = g0 + 0.55, h = 0.155, f = RAIL - 0.26;
+    const wprof = [[f - 0.03, wy + h], [f - 0.03, wy + h * 0.72], [f + 0.02, wy + h * 0.35], [f - 0.03, wy], [f + 0.02, wy - h * 0.35], [f - 0.03, wy - h * 0.72], [f - 0.03, wy - h]].reverse();
+    const wm = K.mat('rw-galv-wbeam', { color: 0xc9d3de, metalness: 0.7, roughness: 0.4, side: THREE.DoubleSide });
+    TXT.add(R, sweep(wprof, wm, { cast: true, s0: 12, s1: 52, uAcross: true }));
+    for (let s = 12.4; s < 52; s += 1.905) { const q = onRamp(s, RAIL), yaw = Math.atan2(q.t.x, q.t.z);
+      const po = TXT.roundedBox(0.1, 0.95, 0.15, 0.012, galv); po.position.set(q.p.x, g0 + 0.47 - 0.2, q.p.z); po.rotation.y = yaw; TXT.add(R, po);
+      const bq = onRamp(s, RAIL - 0.14), bo = TXT.roundedBox(0.2, 0.34, 0.15, 0.015, galv); bo.position.set(bq.p.x, wy, bq.p.z); bo.rotation.y = yaw; TXT.add(R, bo);
+      const nq = onRamp(s, RAIL - 0.27), nut = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.03, 8), M.chrome); nut.rotation.z = PI / 2; nut.rotation.y = yaw; nut.position.set(nq.p.x, wy, nq.p.z); R.scene.add(nut); } }
+
+  /* ---- THE SWEEPER: the same machine as frame 1, passing below and moving on, no ring round it ---- */
+  const sw = K.make('street_sweeper', { driver: true });
+  const placeSweeper = (s) => { const q = onRamp(s, SW_OFF); sw.position.set(q.p.x, 0, q.p.z); sw.rotation.set(0, Math.atan2(q.t.x, q.t.z), 0); };
+  placeSweeper(SW_S); TXT.add(R, sw);
+
+  /* ---- THE EYE: about five metres up over the right shoulder, a few metres short of the sweeper, looking steeply down on it ---- */
+  const eyeQ = onRamp(SW_S, SW_OFF), cam = [eyeQ.p.x + EYE[0], EYE[1], eyeQ.p.z + EYE[2]];
+  const swAim = () => { const q = onRamp(SW_S, SW_OFF); return [q.p.x, 1.2, q.p.z]; };
+  const look = CH.aim(THREE, R, TXT, cam, swAim(), SW_PX[0], SW_PX[1], FOV);
+  TXT.frame(R, { fov: FOV, from: cam, look });
+  R.camera.updateMatrixWorld(true);
+  const UP = new THREE.Vector3(0, 1, 0), fwd = R.camera.getWorldDirection(new THREE.Vector3());
+  if (Math.asin(-fwd.y) < 0.38) throw new Error('the eye should look steeply down, its pitch is ' + (Math.asin(-fwd.y) * 180 / PI).toFixed(1) + ' degrees');
+  const hBack = new THREE.Vector3(-fwd.x, 0, -fwd.z).normalize(), hRight = new THREE.Vector3().setFromMatrixColumn(R.camera.matrixWorld, 0).setY(0).normalize();
+  /* the head's spot: on the ray through HEAD_PX, HEAD_D from the eye */
+  const hc = new THREE.Vector3(HEAD_PX[0] / CH.W * 2 - 1, 1 - HEAD_PX[1] / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize().multiplyScalar(HEAD_D).add(R.camera.position);
+
+  const M2 = M;
+
+  /* the close-up head, built along +z (its eye), y up */
+  const head = new THREE.Group();
+  const white = K.mat('rw-camera-housing-enamel', { color: 0xf4f3ee, roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.25 }, true);
+  const shieldMat = K.mat('rw-sunshield-enamel', { color: 0xf2f1ea, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.2 }, true);
+  head.add(TXT.roundedBox(0.17, 0.155, 0.40, 0.05, white));
+  /* sunshield: a 6 mm arc extruded along the housing, overhanging the front, with a rolled lip at the front edge */
+  { const Ro = 0.122, Ri = 0.116, a0 = PI * 0.12, a1 = PI * 0.88, s = new THREE.Shape(); s.absarc(0, 0, Ro, a0, a1, false); s.absarc(0, 0, Ri, a1, a0, true); s.closePath();
+    const sh = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.46, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.002, bevelSegments: 2, curveSegments: 48 }), shieldMat);
+    sh.position.set(0, -0.016, -0.205); head.add(sh);
+    const lipPts = []; for (let i = 0; i <= 40; i++) { const a = a0 + (a1 - a0) * i / 40; lipPts.push([Math.cos(a) * (Ro - 0.003), -0.016 + Math.sin(a) * (Ro - 0.003), 0.257]); }
+    head.add(TXT.tube(lipPts, 0.0055, shieldMat, { segments: 60, radial: 10 }));
+    [-1, 1].forEach((sd) => { const a = sd < 0 ? a1 : a0; const lx = Math.cos(a) * (Ro - 0.003), ly = -0.016 + Math.sin(a) * (Ro - 0.003); head.add(TXT.tube([[lx, ly, -0.205], [lx, ly, 0.257]], 0.005, shieldMat, { segments: 8, radial: 10 })); });
+    [-0.055, 0.055].forEach((x) => { const rl = TXT.roundedBox(0.014, 0.028, 0.30, 0.005, M.galv); rl.position.set(x, 0.083, 0.0); head.add(rl);
+      [-0.11, 0.11].forEach((z) => { const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.006, 12), M.chrome); sc.position.set(x, 0.106, z); head.add(sc); }); }); }
+  /* the face: a gasketed bezel, a lens barrel standing proud, the glass eye, an inner ring and a dark iris behind it */
+  const glassEye = new THREE.MeshPhysicalMaterial({ name: 'rw-camera-window-glass', color: 0x8fb8e6, roughness: 0.04, metalness: 0.85, clearcoat: 1, clearcoatRoughness: 0.0, envMapIntensity: 2.2, ior: 1.52, specularIntensity: 1 });
+  glassEye.userData.txSurface = false;
+  { const fr = TXT.roundedBox(0.166, 0.15, 0.022, 0.035, M.navy); fr.position.z = 0.205; head.add(fr);
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.062, 0.05, 48), M.navy); bar.rotation.x = PI / 2; bar.position.z = 0.236; head.add(bar);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.008, 16, 48), M.chrome); rim.position.z = 0.262; head.add(rim);
+    const iris = new THREE.Mesh(new THREE.CircleGeometry(0.05, 40), K.mat('rw-iris', { color: 0x0e1838, roughness: 0.3 })); iris.position.z = 0.255; head.add(iris);
+    const ir2 = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.005, 12, 40), M.chrome); ir2.position.z = 0.257; head.add(ir2);
+    const le = new THREE.Mesh(new THREE.SphereGeometry(0.056, 48, 24, 0, PI * 2, 0, PI / 2), glassEye); le.rotation.x = PI / 2; le.scale.set(1, 0.42, 1); le.position.z = 0.262; head.add(le); }
+  /* seam band, rear cap with fins, two cable glands under the rear */
+  { const band = TXT.roundedBox(0.176, 0.161, 0.014, 0.05, M.alu); band.position.z = 0.1; head.add(band);
+    const cap = TXT.roundedBox(0.174, 0.16, 0.05, 0.045, M.alu); cap.position.z = -0.19; head.add(cap);
+    for (let i = 0; i < 4; i++) { const f = TXT.roundedBox(0.18, 0.009, 0.026, 0.003, M.navy); f.position.set(0, -0.045 + i * 0.03, -0.206); head.add(f); }
+    [-0.035, 0.035].forEach((x) => { const gl0 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.032, 16), M.chrome); gl0.position.set(x, -0.088, -0.15); head.add(gl0);
+      const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.01, 6), M.chrome); nut.position.set(x, -0.078, -0.15); head.add(nut); }); }
+  /* a cool white status lamp on the rear cap, never the accent */
+  const lampMat = new THREE.MeshPhysicalMaterial({ name: 'rw-status-lamp', color: 0xdff2ff, emissive: 0x9fd8ff, emissiveIntensity: 1.4, roughness: 0.1, clearcoat: 1 }); lampMat.userData.txSurface = false;
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 16, 10), lampMat); lamp.position.set(-0.05, 0.04, -0.218); head.add(lamp);
+  /* a strip of stainless bird spikes along the shield's crown, as every roadside camera in grackle country carries */
+  { const sm = K.mat('rw-stainless-spike', { color: 0xdfe6ee, metalness: 0.9, roughness: 0.25 }), base = TXT.roundedBox(0.026, 0.005, 0.36, 0.002, shieldMat); base.position.set(0, 0.109, 0.02); head.add(base);
+    for (let i = 0; i < 24; i++) [-1, 1].forEach((sd) => { const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.0008, 0.0011, 0.052, 5), sm); sp.position.set(sd * 0.01 * (1 + (i % 2)), 0.133, -0.155 + i * 0.0152); sp.rotation.z = -sd * (0.35 + 0.15 * (i % 3)); sp.rotation.x = ((i % 4) - 1.5) * 0.12; sp.userData.txBevel = false; head.add(sp); }); }
+  /* the saddle plate the knuckle bolts to, on top of the shield */
+  { const sp = TXT.roundedBox(0.08, 0.012, 0.12, 0.004, M.galv); sp.position.set(0, -0.083, -0.03); head.add(sp); }
+  /* its aim: nose to the left of the frame, turned a little toward us and tilted down, so the glass eye shows under the lip */
+  const hq = new THREE.Quaternion();
+  { const h = hRight.clone().multiplyScalar(-Math.cos(AIM.toward)).addScaledVector(hBack, Math.sin(AIM.toward)).normalize();
+    const z = h.multiplyScalar(Math.cos(AIM.tilt)).addScaledVector(UP, -Math.sin(AIM.tilt)).normalize(), x = new THREE.Vector3().crossVectors(UP, z).normalize(), y = new THREE.Vector3().crossVectors(z, x);
+    hq.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+    const camBack = fwd.clone().negate(); if (z.dot(camBack) < 0.04) throw new Error('the glass eye faces away from the eye (' + z.dot(camBack).toFixed(2) + ')'); }
+  const BALL = new THREE.Vector3(0, -0.115, -0.03).applyQuaternion(hq).add(hc);
+  const pan = new THREE.Group(); pan.position.copy(BALL); TXT.add(R, pan);
+  const holder = new THREE.Group(); holder.quaternion.copy(hq); holder.position.copy(hc).sub(BALL); holder.add(head); pan.add(holder);
+  head.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* the knuckle: the head sits on a ball, a stem down to a clamp on top of the mast arm */
+  { const ball = new THREE.Mesh(new THREE.SphereGeometry(0.03, 24, 16), M.galv); pan.add(ball);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.019, 0.17, 20), M.galv); st.position.y = -0.1; pan.add(st); }
+  /* the mast arm runs off the lower right of the frame to the pole we stand on */
+  const armY = BALL.y - 0.22, armDir = hRight.clone().addScaledVector(hBack, 1.1).normalize();
+  const at = (d, dy) => new THREE.Vector3(BALL.x, armY + (dy || 0), BALL.z).addScaledVector(armDir, d);
+  { const a0 = at(-0.12), a1 = at(3.0);
+    TXT.add(R, K.bar([a0.x, a0.y, a0.z], [a1.x, a1.y, a1.z], 0.038, M.galv, 28));
+    const capE = new THREE.Mesh(new THREE.SphereGeometry(0.038, 20, 10), M.galv); capE.position.copy(a0); TXT.add(R, capE);
+    const cl = TXT.roundedBox(0.1, 0.1, 0.1, 0.014, M.galv); cl.position.copy(at(0)); cl.rotation.y = Math.atan2(armDir.x, armDir.z); TXT.add(R, cl);
+    [-1, 1].forEach((s) => { const b = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.007, 8, 24, PI), M.chrome); b.position.copy(at(s * 0.035)); b.rotation.y = Math.atan2(armDir.x, armDir.z); TXT.add(R, b); });
+    /* the pole, the shared detector's, its own heads and arm hidden */
+    const base = -0.45, H = armY + 0.3 - base, det = K.make('ramp_detector', { height: H }); det.position.set(a1.x, base, a1.z); det.rotation.y = Math.atan2(armDir.x, armDir.z); TXT.add(R, det);
+    det.children.forEach((c) => { if (c.position.y > H - 0.45 && c.position.y < H - 0.02) c.visible = false; });
+    const pc = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.18, 28), M.galv); pc.position.set(a1.x, armY, a1.z); TXT.add(R, pc); }
+  pan.updateMatrixWorld(true);
+  /* the cable: out of a gland, a loose drip loop, up to the arm and along it to the pole, tied every half metre */
+  { const gw = new THREE.Vector3(-0.035, -0.105, -0.15); head.localToWorld(gw); const p = (v) => [v.x, v.y, v.z];
+    TXT.add(R, TXT.tube([p(gw), [gw.x, gw.y - 0.07, gw.z], p(at(0.05, -0.2)), p(at(0.22, -0.16)), p(at(0.36, -0.06)), p(at(0.6, -0.045)), p(at(1.6, -0.045)), p(at(3.0, -0.045))], 0.009, M.rubber, { segments: 120, radial: 10 }));
+    for (let d = 0.6; d < 3.0; d += 0.5) { const tie = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.004, 6, 20), M.rubber); const q = at(d, -0.005); tie.position.copy(q); tie.lookAt(q.clone().add(armDir)); TXT.add(R, tie); } }
+
+
+  /* ---- THE LIGHT ---- */
+  const swq = onRamp(SW_S, 0);
+  TXT.deckRig(R, CH.rigSpec(W2, 26, 4096), Object.assign(CH.rigOpts([swq.p.x + 1, 0, swq.p.z + 4], { distance: 60, shadowFar: 160, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  /* a soft cool flood from above our shoulder so the head reads round and keeps a shaded underside */
+  CH.flood(THREE, R, [cam[0] + 0.6, cam[1] + 1.6, cam[2] + 1.2], [hc.x, hc.y, hc.z], { i: 3, reach: 6, angle: 0.3, color: 0xf2f6ff });
+  TXT.weather(R, { grime: 0.28, height: 0.6 });
+
+  /* ---- THE ACT: the sweeper moves on along the curve, its gutter brooms and main broom turning, beacons flashing; the camera
+   * pans after it and its status lamp ticks. Nothing turns lime: no alert goes out. ---- */
+  const brooms = []; sw.traverse((o) => { if (o.name === 'gutter-broom') brooms.push(o); });
+  if (brooms.length !== 2) throw new Error('expected two gutter brooms, found ' + brooms.length);
+  brooms.forEach((b, i) => TXT.act(R, b, 'spin', { name: 'gutter-broom-' + i, axis: 'y', speed: (b.position.x > 0 ? -1 : 1) * 5.5 }));
+  const beacons = []; sw.traverse((o) => { if (o.isMesh && o.material === M.amber && o.geometry.type === 'CapsuleGeometry') beacons.push(o); });
+  beacons.forEach((b, i) => TXT.act(R, b, 'fn', { name: 'beacon-' + i, fn: (t, obj) => { obj.material.emissiveIntensity = 1.5 * (0.35 + 0.65 * (0.5 + 0.5 * Math.cos(2 * PI * t / 0.9 + i * PI))); } }));
+  TXT.act(R, sw, 'fn', { name: 'sweeper-along-the-curve', fn: (t) => placeSweeper(SW_S + 0.85 * t) });
+  TXT.act(R, pan, 'fn', { name: 'camera-head-pan', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.06 * (1 - Math.cos(PI * Math.min(1, t / 9.5))); } });
+  TXT.act(R, lamp, 'blink', { name: 'status-lamp', period: 1.2, duty: 0.5, low: 0.1 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* ---- the checks: the head owns a third of the frame height, the sweeper sits clear of the type ---- */
+  const hb = CH.rectOf(THREE, R, head, 0), sb = CH.rectOf(THREE, R, sw, 0);
+  const hk = hookEl.getBoundingClientRect(), dk = dekEl.getBoundingClientRect();
+  if (hb[3] < CH.H / 3) console.warn('camera head under a third of the frame height', hb);
+  if (sb[0] + sb[2] > hk.left - 10 && sb[1] < dk.bottom) console.warn('sweeper reaches the type', sb);
+  window.__dbg07 = { cam: cam.map((v) => +v.toFixed(2)), head: hb.map(Math.round), sweeper: sb.map(Math.round), hook: [hk.left, hk.top, hk.right, hk.bottom].map(Math.round), dek: [dk.left, dk.top, dk.right, dk.bottom].map(Math.round) };
+  console.log('DBG07 ' + JSON.stringify(window.__dbg07));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 190, a: 0.45 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.55, fade: 150 });
+    CH.seat(cx, { sel: '.dek', a: 0.35, fade: 90 });
+    CH.seat(cx, { sel: '.tx-site', a: 0.55, fade: 90 });
+    CH.seat(cx, { sel: '.src', a: 0.5, fade: 80 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

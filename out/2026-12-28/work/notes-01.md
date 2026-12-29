@@ -47,3 +47,49 @@ qa WARN, fails 0, warns 2 (canvas text 'WRONG' from the chassis sign texture; SK
 - The lower 40 percent is a plain navy lane carrying the type. It has texture but little incident, and a critic may call it an
   empty field.
 - The counter's seat makes a soft blue smudge on the pale wall, top right.
+
+# Repair round 1 (fresh artist, 2026-12-29)
+Findings fixed: r1-slide-01.json (ultramarine carpet road, type on the road, shadow on a wall, pink sign, lavender posts, woodgrain wall)
+and the ruling (sign and posts own the right side from a camera about 1 m up, true red, the sweeper's long shadow across the asphalt
+toward the sign's foot with two round brooms, sweeper out of frame, no lime, headline in the sky).
+
+## What the frame is now
+- Camera [1.8, 1.0, 0], fov 38, CH.aim puts the sign face centre at (800, 318). Yaw about 13 deg right, pitch about -1 deg.
+- Sign: kit wrong_way_sign scaled 1.25 (oversize ramp sign) at [4.3, -6.6] on the right verge, yaw -0.42. Face colour multiplier
+  0xdccac4, emissive 0.03, clearcoat 0, specularIntensity 0.12, roughness 0.62. THE PINK WAS SPECULAR: a sun behind the camera
+  mirrors straight off a glossy face into the lens. Killing the specular gives true sign red (sampled 249,6,20) and a white legend.
+- Asphalt: lane and both shoulders repainted in this file (canvas map, bump, roughness map): navy tinted grey aggregate, polished
+  wheel paths, oil drip line, crack seal, a patch. The kit's caliche shoulders became asphalt (throws unless 2 found).
+- Rig: W2 copy of the deck world. Key az -14 el 9, radius 0.6, i 5.6. Fill cut to 0.42 (0x8088e0), ambient 0.26, rim 1.1: the
+  stock indigo fill and ambient turned every shadowed surface pure ultramarine (3,46,157). Shadow camera 16 m square at 4096 and
+  target [0.2,1,-3]: a 9 deg sun stretches texels 6x along the ground, a 40 m camera smeared every edge into blur.
+- Sweeper: kit street_sweeper, driver false, yaw 100 deg, placed behind the camera by solving where the brooms' shadows land
+  (SHADOW_AT [3.4,-8.0] at the end of its creep). Its gutter brooms ride raised on arms (x 1.3, y 1.9, z 3.7), each turned square to
+  the sun, with a solid lathe core inside the bristles (the instanced bristles alone cast an almost empty lace shadow).
+  Frustum check throws if any mesh meets the frame or holds the camera, at rest and at the end of the creep.
+- Type: hook left 80 top 150 width 470 (fitted 3 lines), dek under it, both over the open sky, CH.seat 0.58. Oaks moved far right.
+- Motion: led-wigwag (two banks), gutter-broom spin x2 (the bristly shadow edges flicker), sweeper-creep 0.05 m/s over 0.5 m (the
+  shadow slides toward the sign), beacon-flash amber point light. Probe ok, changed_share 0.037.
+
+## Renders (this round)
+1. Camera on the shoulder, sun behind: sign face washed pale pink (specular), shadow invisible, asphalt still kit blue.
+2. Specular off: sign true red. Asphalt still ultramarine, shadow lost in the blue.
+3. Moved camera, warmed asphalt base: road now navy grey. No sweeper shadow visible in frame.
+   Diagnostic (not a still, out/2026-12-28/work/diag01): overhead camera showed the brooms' shadows were lace (sparse bristles) and the
+   body shadow fell left of the frame. Wrote out/2026-12-28/work/tmp/shadowsim.py, a box and disc shadow projector into this camera,
+   to choose sun, heading and broom height without renders.
+4. Failed render (creep drove a broom into the camera); start the creep back by its span.
+5. Shadow in frame: body band from the left, two round broom shadows, but soft edged.
+6. Tight shadow camera: hard, bristly broom edges. qa WARN 0 fails, value_register pass.
+
+## Gates (render 6)
+qa WARN, fails 0, warns 3: canvas text 'WRONG' (the chassis sign texture), SKY IN FRAME verdict, worst point contrast 4.4 on the
+dek's first line (box mean 5.4). value_register pass (mid 0.626, grey mid 0.016, vivid 0.690, near black 0.009).
+
+## Still weak (next artist start here)
+- The shadow reads as two round brushes and a dark mass, but the cab and hopper profile is not readable: the body's shadow is a
+  band at the far left edge and its top contour lands off frame. The physics fights it: at a 1 m eye a ground shadow is squashed
+  by height/distance, and a 3 m truck behind the camera floods the foreground. The sim shows a stepped cab and hopper top only
+  if the shadow tip sits 8 to 10 m out, which puts the tip behind the sign.
+- The near broom shadow is large and partly under the footer wash, so at 432 px it can read as a blob.
+- Near asphalt chips still read a little blotchy. The counter sits over the sign's battery box.
