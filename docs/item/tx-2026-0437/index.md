@@ -9,7 +9,7 @@ The Texas Health and Human Services Commission is making $37.5 million in federa
 - Public access: Write to the decider
 - Take part: https://www.hhs.texas.gov/news/2026/12/hhsc-announces-37-5-million-federal-grants-help-rural-providers-adopt-ai-expand-telehealth
 
-- Last checked: 2026-12-25
+- Last checked: 2026-12-28
 
 ## Dates
 
@@ -21,6 +21,7 @@ The Texas Health and Human Services Commission is making $37.5 million in federa
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-25 · HHSC's release and program sheet read as described. The request for application page itself did not open.
+- 2026-12-28 · HHSC's program sheet still lists the application window as open, with the same close date and the same membership rule for networks.
 
 ## Evidence
 

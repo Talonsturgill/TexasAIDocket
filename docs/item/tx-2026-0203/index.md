@@ -41,6 +41,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-15 · Taylor's posted annexation agreement and its water and setback terms still read as cited.
 - 2026-11-21 · Taylor's annexation agreement for the data center campus, with its water, setback and noise terms, still reads as approved on the city's own campus page.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided. Some published accounts of the decision are closed to rereading, so what they reported stands on its earlier reading.
+- 2026-12-28 · Taylor's own project page still lists the setbacks, noise limits and cooling rules as quoted, and a news account still reports the council's approval. The city's earlier notice is no longer posted.
 
 ## Evidence
 

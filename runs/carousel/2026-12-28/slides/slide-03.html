@@ -1,0 +1,328 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 3 of 9, THE PRICE (c3 c6 c7). LOOK V2 explainer.
+     THE BEAM BALANCE, repair round. A big brass and navy enamel beam balance stands dead level on a cerulean studio sweep,
+     seen from a little above the pans. Its left pan, a spun brass bowl with a flared lip, holds a loose heap of little
+     aluminium WRONG WAY panels, as many as window.FIG.signs_per_detector: a back row leaning out against the lip, a middle
+     row leaning on the back row, a front row leaning on the middle row, each panel with its edge, rails and bolts. Its right
+     pan holds one ramp detector on its footing. The beam is level because both sides hold the same money. The key from the
+     front right throws the balance's shadow back and left onto the sweep. Type low and left over the floor. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:868px; width:920px; text-align:left">One detector ramp costs 15 sign ramps</h1>
+<p class="dek" id="dek" data-follow="18" style="left:82px; width:900px; text-align:left">A flashing sign system costs about $3,000 a ramp. A detection system that also sends alerts costs about $45,000. Both sides of the scale hold the same money.</p>
+<script>window.FIG = {"signs_per_detector": 15};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE BALANCE, metres */
+const PIV = 3.45;         /* pivot height above the floor */
+const ARM = 2.0;          /* pivot to each hanger */
+const CHAIN = 2.2;       /* hanger to pan, vertical */
+const PR = 1.25;          /* pan rim radius */
+const PH = 0.31;          /* panel height; a panel keeps the R5-1a's 42 by 30 proportion */
+const PW = PH * 1.067 / 0.762;
+const PT = 0.011;         /* panel blank thickness */
+const SD = 1.0;           /* scale of the detector */
+const DH = 1.95;          /* detector height in its own metres */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'signs_per_detector') throw new Error('FIG must carry exactly signs_per_detector');
+  const NS = FIG.signs_per_detector;
+  if (!Number.isInteger(NS) || NS < 8 || NS > 18) throw new Error('signs_per_detector is not a count this heap can hold: ' + NS);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The price", counter: "03 / 09", src: "c3 c6 c7", fit: { min: 72, max: 88, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: 31, near: 0.2, far: 300, fog: 0 });
+  const CAM = [0, 8.7, 14.3], LOOK = [0, 0.75, 0];
+  TXT.frame(R, { fov: 31, from: CAM, look: LOOK });
+
+  /* the sweep: a light cerulean floor under the lens curving up through a wide radius into a deeper wall */
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 40, d: 24, h: 18, radius: 3.4, floor: 0x5592e6, wall: 0x2c66cc, accentStrip: 0, softbox: 5.0, env: 0.9, hemi: 0.62 }));
+  sweep.position.z = 8.0;   /* floor from z 20 back to z -4, then the curve, so the balance's shadow lands on floor and curve */
+
+  /* ---- MATERIALS ---- */
+  const brassMap = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(303); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h, rr = 20 + r() * 90, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(120,90,60,' + (0.08 + r() * 0.12).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(120,90,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+    for (let i = 0; i < 6000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(90,70,40,.10)' : 'rgba(255,250,230,.12)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); } }, [2, 2]);
+  const brass = new THREE.MeshPhysicalMaterial({ name: 'brass-cast-polished', color: 0xec9e3c, map: brassMap, metalness: 0.9, roughness: 0.26, clearcoat: 0.3, clearcoatRoughness: 0.15, envMapIntensity: 0.65 });
+  const brassDark = new THREE.MeshPhysicalMaterial({ name: 'brass-cast-aged', color: 0xc07a2a, map: brassMap, metalness: 0.85, roughness: 0.4, envMapIntensity: 0.8 });
+  const enamel = new THREE.MeshPhysicalMaterial({ name: 'enamel-paint-beam', color: 0x1b2560, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const cream = new THREE.MeshPhysicalMaterial({ name: 'enamel-paint-dial', color: 0xf3ead6, roughness: 0.4, clearcoat: 0.6 });
+  const steel = new THREE.MeshPhysicalMaterial({ name: 'steel-machined-knife', color: 0xd2dae6, metalness: 1, roughness: 0.2 });
+  const brassPan = new THREE.MeshPhysicalMaterial({ name: 'brass-spun-pan', color: 0xe0a24c, map: brassMap, metalness: 0.62, roughness: 0.42, envMapIntensity: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.3 });
+  const navy = new THREE.MeshStandardMaterial({ name: 'enamel-paint-navy', color: 0x24306a, roughness: 0.45 });
+  const woodMap = CH.canvasTex(THREE, 1024, 256, (g, w, h) => { const r = CH.rng(71); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 160; i++) { let y = r() * h; g.strokeStyle = 'rgba(70,30,20,' + (0.08 + r() * 0.22).toFixed(3) + ')'; g.lineWidth = 0.6 + r() * 2.4; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 16) { y += (r() - 0.5) * 2.2; g.lineTo(x, y + Math.sin(x * 0.01 + i) * 3); } g.stroke(); } });
+  const walnut = new THREE.MeshPhysicalMaterial({ name: 'walnut-wood-plinth', color: 0x8a4a2a, map: woodMap, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.35, envMapIntensity: 0.6 });
+  const aluMap = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const r = CH.rng(17); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { g.strokeStyle = 'rgba(80,90,110,' + (0.04 + r() * 0.08).toFixed(3) + ')'; g.lineWidth = 0.6; const y = r() * h; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + (r() - 0.5) * 3); g.stroke(); } });
+  const alu = new THREE.MeshPhysicalMaterial({ name: 'alu-brushed-blank', color: 0xd9e0ea, map: aluMap, metalness: 0.85, roughness: 0.32, envMapIntensity: 1.1 });
+  const chrome = new THREE.MeshPhysicalMaterial({ name: 'steel-zinc-bolt', color: 0xe6ecf2, metalness: 1, roughness: 0.18 });
+
+  const rb = (w, h, d, r, mat, x, y, z, p) => { const b = TXT.roundedBox(w, h, d, Math.min(r, w / 2.05, h / 2.05, d / 2.05), mat); b.position.set(x, y, z); if (p) p.add(b); return b; };
+  const lathe = (pts, mat, y, p, seg) => { const l = TXT.lathe(pts, mat, { segments: seg || 72 }); l.position.y = y || 0; if (p) p.add(l); return l; };
+
+  const bal = new THREE.Group(); bal.name = 'beam-balance';
+
+  /* ---- PLINTH: a two step walnut base with a brass skirt ---- */
+  const plinth = new THREE.Group(); plinth.name = 'plinth'; bal.add(plinth);
+  rb(2.1, 0.2, 1.15, 0.05, walnut, 0, 0.1, 0, plinth);
+  rb(1.5, 0.16, 0.86, 0.04, walnut, 0, 0.28, 0, plinth);
+  rb(1.52, 0.03, 0.88, 0.012, walnut, 0, 0.36, 0, plinth); rb(1.54, 0.012, 0.9, 0.005, brassDark, 0, 0.352, 0, plinth);
+  [[-0.88, 0.42], [0.88, 0.42], [-0.88, -0.42], [0.88, -0.42]].forEach((q) => { const f = lathe([[0.001, 0], [0.09, 0], [0.1, 0.02], [0.08, 0.05], [0.001, 0.055]], brassDark, -0.03, null, 40); f.position.set(q[0], 0, q[1]); f.scale.y = 0.6; plinth.add(f); });
+
+  /* ---- COLUMN: a turned brass pillar, bell foot, collars, fluted shaft, a capital ---- */
+  const c0 = 0.375;
+  lathe([[0.001, 0], [0.5, 0], [0.5, 0.03], [0.46, 0.05], [0.36, 0.1], [0.24, 0.17], [0.17, 0.24], [0.13, 0.3], [0.145, 0.33], [0.145, 0.37], [0.11, 0.4], [0.001, 0.4]], brass, c0, bal);
+  const shaftTop = PIV - 0.42;
+  lathe([[0.001, 0.4], [0.092, 0.4], [0.086, 0.5], [0.082, shaftTop - c0 - 0.3], [0.092, shaftTop - c0 - 0.2], [0.001, shaftTop - c0 - 0.2]], brass, c0, bal);
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, fl = rb(0.012, shaftTop - c0 - 0.75, 0.01, 0.004, brassDark, Math.cos(a) * 0.082, c0 + 0.45 + (shaftTop - c0 - 0.75) / 2, Math.sin(a) * 0.082, bal); fl.rotation.y = -a; }
+  [c0 + 0.43, shaftTop - 0.2].forEach((y) => { const t = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.022, 16, 56), brass); t.rotation.x = Math.PI / 2; t.position.y = y; bal.add(t); });
+  lathe([[0.001, 0], [0.1, 0], [0.13, 0.06], [0.2, 0.14], [0.22, 0.18], [0.22, 0.2], [0.001, 0.2]], brassDark, shaftTop - 0.2, bal);
+  rb(0.5, 0.08, 0.34, 0.02, brassDark, 0, PIV - 0.2, 0, bal);
+  [0.13, -0.13].forEach((z) => rb(0.18, 0.2, 0.05, 0.02, brass, 0, PIV - 0.08, z, bal));
+  { const s = new THREE.Shape(); s.moveTo(-0.045, 0.035); s.lineTo(0.045, 0.035); s.lineTo(0, -0.03); s.closePath();
+    const k = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.36, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2 }), steel); k.position.set(0, PIV - 0.02, -0.18); k.name = 'knife-edge'; bal.add(k); }
+
+  /* ---- THE BEAM ---- */
+  const beam = new THREE.Group(); beam.position.set(0, PIV, 0); beam.name = 'beam'; bal.add(beam);
+  { const s = new THREE.Shape(), L = ARM + 0.06, hc = 0.12, he = 0.05;
+    s.moveTo(-L, -he); s.bezierCurveTo(-L * 0.5, -he, -0.4, -hc, 0, -hc); s.bezierCurveTo(0.4, -hc, L * 0.5, -he, L, -he);
+    s.quadraticCurveTo(L + he, 0, L, he); s.bezierCurveTo(L * 0.5, he, 0.4, hc * 0.8, 0, hc * 0.8); s.bezierCurveTo(-0.4, hc * 0.8, -L * 0.5, he, -L, he); s.quadraticCurveTo(-L - he, 0, -L, -he);
+    const bm = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.018, bevelSegments: 5, curveSegments: 40 }), enamel); bm.position.z = -0.04; bm.name = 'beam-enamel'; beam.add(bm);
+    const s2 = new THREE.Shape(); s2.moveTo(-L + 0.12, -0.007); s2.lineTo(L - 0.12, -0.007); s2.lineTo(L - 0.12, 0.007); s2.lineTo(-L + 0.12, 0.007); s2.closePath();
+    const inl = new THREE.Mesh(new THREE.ExtrudeGeometry(s2, { depth: 0.004, bevelEnabled: false }), brass); inl.position.z = 0.061; beam.add(inl); }
+  { const bo = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.17, 48), brass); bo.rotation.x = Math.PI / 2; beam.add(bo);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.08, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), brass); cap.rotation.x = Math.PI / 2; cap.position.z = 0.085; beam.add(cap); }
+  [-ARM, ARM].forEach((x) => {
+    const ec = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.15, 36), brass); ec.rotation.x = Math.PI / 2; ec.position.set(x, 0, 0); beam.add(ec);
+    const fin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), brass); fin.position.set(x + Math.sign(x) * 0.1, 0, 0); beam.add(fin);
+  });
+  const needle = (() => { const s = new THREE.Shape(); s.moveTo(-0.026, 0); s.lineTo(0.026, 0); s.lineTo(0.004, 0.62); s.lineTo(-0.004, 0.62); s.closePath();
+    const n = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 1 }), brass); n.position.set(0, 0.06, 0.1); n.name = 'pointer'; return n; })();
+  beam.add(needle);
+  const ARC_R = 0.6, ARC_A = 0.5;
+  { const arc = new THREE.Mesh(new THREE.TorusGeometry(ARC_R + 0.05, 0.045, 6, 64, ARC_A * 2), cream); arc.scale.z = 0.25; arc.rotation.z = Math.PI / 2 - ARC_A; arc.position.set(0, PIV, 0.06); arc.name = 'index-arc'; bal.add(arc);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(ARC_R + 0.1, 0.012, 10, 64, ARC_A * 2), brass); rim.rotation.z = Math.PI / 2 - ARC_A; rim.position.set(0, PIV, 0.07); bal.add(rim);
+    for (let i = -6; i <= 6; i++) { const a = i / 6 * (ARC_A - 0.05), big = i === 0, t = rb(big ? 0.016 : 0.008, big ? 0.06 : 0.035, 0.008, 0.002, navy, Math.sin(a) * (ARC_R + 0.05), PIV + Math.cos(a) * (ARC_R + 0.05), 0.075, bal); t.rotation.z = -a; }
+    [1, -1].forEach((s) => bal.add(K.bar([s * 0.2, PIV - 0.12, 0.06], [s * Math.sin(ARC_A) * (ARC_R + 0.05), PIV + Math.cos(ARC_A) * (ARC_R + 0.05), 0.06], 0.012, brass, 16))); }
+
+  /* ---- THE PANS: spun brass bowls with a flared lip, each on three chains ---- */
+  /* the inside of the bowl, (r, y): a near flat floor, a soft wall, a flared lip the back row leans on */
+  const INNER = [[0, 0], [0.6, 0.005], [0.9, 0.022], [1.1, 0.055], [1.17, 0.085], [1.2, 0.12], [1.215, 0.2], [PR - 0.01, 0.245]];
+  const floorY = (r) => { for (let i = 1; i < INNER.length; i++) if (r <= INNER[i][0]) { const a = INNER[i - 1], b = INNER[i], k = (r - a[0]) / (b[0] - a[0]); return a[1] + k * (b[1] - a[1]); } return INNER[INNER.length - 1][1]; };
+  const linkGeo = new THREE.TorusGeometry(0.021, 0.0068, 8, 18); linkGeo.scale(1, 1.55, 1);
+  const panFloor = PIV - 0.12 - CHAIN;
+  const RIMY = 0.25;
+  function makePan(side) {
+    const g = new THREE.Group(); g.name = 'pan-' + side;
+    const outer = [[0.001, -0.05], [0.3, -0.047], [0.7, -0.03], [1.0, 0.0], [1.16, 0.05], [1.21, 0.11], [1.235, 0.2], [PR + 0.025, 0.25]];
+    const inner = INNER.slice().reverse().map((q) => [Math.max(0.001, q[0]), q[1] + 0.001]);
+    lathe(outer.concat(inner), brassPan, 0, g, 112);
+    const roll = new THREE.Mesh(new THREE.TorusGeometry(PR + 0.012, 0.02, 14, 140), brass); roll.rotation.x = Math.PI / 2; roll.position.y = RIMY; g.add(roll);
+    const bead = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.008, 8, 120), brassDark); bead.rotation.x = Math.PI / 2; bead.position.y = 0.025; g.add(bead);
+    const fr = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.016, 10, 64), brassDark); fr.rotation.x = Math.PI / 2; fr.position.y = -0.055; g.add(fr);
+    const top = CHAIN + 0.12 - 0.1, ring = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.013, 12, 40), brass); ring.position.y = top + 0.065; g.add(ring);
+    const boss = new THREE.Mesh(new THREE.SphereGeometry(0.04, 24, 16), brass); boss.position.y = top; g.add(boss);
+    /* chains at the outboard side, the inboard side and the back; nothing hangs in front of the load */
+    const anchors = [[PR, 0], [-PR, 0], [0, -PR]], list = [];
+    anchors.forEach((q) => {
+      const a = new THREE.Vector3(q[0], RIMY, q[1]), b = new THREE.Vector3(0, top, 0), d = b.clone().sub(a), L = d.length(), n = Math.round(L / 0.054);
+      const dir = d.clone().normalize(), Q0 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      for (let i = 0; i < n; i++) { const p = a.clone().add(d.clone().multiplyScalar((i + 0.5) / n)), Qt = new THREE.Quaternion().setFromAxisAngle(dir, (i % 2) * Math.PI / 2 + 0.3).multiply(Q0); list.push([p, Qt]); }
+      const eye = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.008, 10, 24), brass); eye.position.copy(a); eye.position.y += 0.012; eye.lookAt(new THREE.Vector3(0, 0.1, 0)); g.add(eye);
+    });
+    const im = new THREE.InstancedMesh(linkGeo, brass, list.length), M4 = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1);
+    list.forEach((e, i) => { M4.compose(e[0], e[1], one); im.setMatrixAt(i, M4); }); im.name = 'chain-links'; im.castShadow = true; g.add(im);
+    return g;
+  }
+  const panL = makePan('signs'), panR = makePan('detector');
+  panL.position.set(-ARM, panFloor, 0); panR.position.set(ARM, panFloor, 0); bal.add(panL); bal.add(panR);
+  /* each pan turns its back toward the wall as seen from the lens, so the heap faces the camera */
+  const yawTo = (x) => Math.atan2(CAM[0] - x, CAM[2]);
+  panL.rotation.y = yawTo(-ARM); panR.rotation.y = yawTo(ARM);
+
+  /* ---- A LITTLE WRONG WAY PANEL: an aluminium blank with a rounded edge, the sheeting face, an LED border, rails and bolts ----
+   * origin at the middle of its bottom edge, face toward +z, standing up along +y */
+  const ww = CH.wrongWayTex(THREE);
+  const sh = (() => { const s = new THREE.Shape(), a = PW / 2, b = PH, r = PW * 0.05; s.moveTo(-a + r, 0); s.lineTo(a - r, 0); s.quadraticCurveTo(a, 0, a, r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, r); s.quadraticCurveTo(-a, 0, -a + r, 0); return s; })();
+  const blankGeo = new THREE.ExtrudeGeometry(sh, { depth: PT - 0.003, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0015, bevelSegments: 2, curveSegments: 6 });
+  const faceGeo = (() => { const fg = new THREE.ShapeGeometry(sh, 8), p = fg.attributes.position, uv = fg.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / PW + 0.5, p.getY(i) / PH); return fg; })();
+  const ledGeo = new THREE.SphereGeometry(0.0058, 10, 6);
+  const NL = 22, ledPos = [];
+  { const iw = PW - 0.024, ih = PH - 0.024, per = 2 * (iw + ih);
+    for (let i = 0; i < NL; i++) { const s = (i + 0.5) / NL * per; let x, y;
+      if (s < iw) { x = -iw / 2 + s; y = PH - 0.012; } else if (s < iw + ih) { x = iw / 2; y = PH - 0.012 - (s - iw); } else if (s < 2 * iw + ih) { x = iw / 2 - (s - iw - ih); y = 0.012; } else { x = -iw / 2; y = 0.012 + (s - 2 * iw - ih); }
+      ledPos.push([x, y]); } }
+  function makePanel(k) {
+    const g = new THREE.Group(); g.name = 'ww-panel';
+    const bl = new THREE.Mesh(blankGeo, alu); bl.position.z = -PT + 0.0015; g.add(bl);
+    const fm = new THREE.MeshPhysicalMaterial({ name: 'rw-sheeting-' + k, map: ww, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.2, emissive: 0xffffff, emissiveMap: ww, emissiveIntensity: 0.1 });
+    fm.userData.txSurface = false;
+    const face = new THREE.Mesh(faceGeo, fm); face.position.z = 0.0018; face.userData.txBevel = false; face.name = 'ww-face'; g.add(face);
+    const lm = new THREE.MeshBasicMaterial({ color: 0xffd9d2, toneMapped: false }); lm.userData.txSurface = false;
+    const leds = new THREE.InstancedMesh(ledGeo, lm, NL), M4 = new THREE.Matrix4();
+    ledPos.forEach((q, i) => { M4.makeTranslation(q[0], q[1], 0.003); leds.setMatrixAt(i, M4); }); leds.userData.txBevel = false; leds.castShadow = false; g.add(leds);
+    [PH * 0.28, PH * 0.72].forEach((y) => rb(PW * 0.88, 0.014, 0.008, 0.003, alu, 0, y, -PT - 0.004, g));
+    [[-0.3, 0.24], [0.3, 0.24], [-0.3, 0.76], [0.3, 0.76]].forEach((q) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0052, 0.004, 6), chrome); b.rotation.x = Math.PI / 2; b.position.set(q[0] * PW, q[1] * PH, 0.003); g.add(b); });
+    g.userData.face = face; g.userData.led = lm; g.userData.ledMesh = leds;
+    return g;
+  }
+
+  /* ---- THE LOAD: each little panel stands on its own short galvanized stub in a rubber sign base, the way a portable sign
+   * stands, set by hand across the pan in staggered rows, back row fewest, so every face shows over the row in front ---- */
+  const rubber = new THREE.MeshPhysicalMaterial({ name: 'rubber-sign-base', color: 0x262c52, roughness: 0.82 });
+  const galv = new THREE.MeshPhysicalMaterial({ name: 'galv-steel-stub', color: 0xc3cedb, metalness: 0.75, roughness: 0.38 });
+  const BASE_H = 0.04, LIFT = 0.085;
+  function standSign(k, lift) {
+    const g = new THREE.Group(); g.name = 'ww-sign';
+    rb(0.15, BASE_H, 0.12, 0.014, rubber, 0, BASE_H / 2, -0.01, g);
+    rb(0.05, 0.012, 0.05, 0.004, rubber, 0, BASE_H + 0.006, -0.02, g);
+    const stubH = lift + PH * 0.82 - BASE_H; rb(0.022, stubH, 0.016, 0.004, galv, 0, BASE_H + stubH / 2, -PT - 0.012, g);
+    const p = makePanel(k); p.position.y = lift; p.rotation.x = -0.05; g.add(p);
+    g.userData.panel = p; return g;
+  }
+  const NROWS = 4, KB = Math.floor(NS / NROWS);   /* back row KB, the rest share what is left */
+  const ROWS = [KB]; { let left = NS - KB; for (let r = 1; r < NROWS; r++) { const n = Math.ceil(left / (NROWS - r)); ROWS.push(n); left -= n; } }
+  if (ROWS.reduce((a, b) => a + b, 0) !== NS) throw new Error('rows ' + ROWS + ' do not sum to ' + NS);
+  const ZROW = [-0.74, -0.31, 0.1, 0.5], GAPX = 0.045;
+  const rng = CH.rng(915);
+  const panels = [];
+  const load = new THREE.Group(); load.name = 'sign-load'; panL.add(load);
+  ROWS.forEach((n, row) => {
+    const z0 = ZROW[row], step = PW + GAPX, off = row % 2 ? 0.07 : -0.07;
+    const half = Math.sqrt(Math.max(0, 1.13 * 1.13 - z0 * z0));
+    if ((n - 1) * step + PW + 2 * Math.abs(off) > 2 * half) throw new Error('row ' + row + ' of ' + n + ' does not fit the pan');
+    for (let i = 0; i < n; i++) {
+      const x = (i - (n - 1) / 2) * step + (rng() - 0.5) * 0.07 + off, z = z0 + (rng() - 0.5) * 0.12;
+      const s = standSign(panels.length, LIFT + 0.05 * (NROWS - 1 - row));
+      s.position.set(x, floorY(Math.hypot(x, z)) + 0.001, z);
+      s.rotation.y = ((row + i) % 2 ? 1 : -1) * (0.16 + rng() * 0.3) - x * 0.08;
+      s.userData.panel.rotation.x = -0.03 - rng() * 0.1; s.userData.panel.rotation.z = (rng() - 0.5) * 0.13;
+      s.userData.row = row; s.userData.i = i;
+      load.add(s); panels.push({ hold: s, p: s.userData.panel, row, i });
+    }
+  });
+  if (panels.length !== NS) throw new Error('drew ' + panels.length + ' panels for ' + NS);
+
+  /* ---- THE RIGHT PAN: one detector on its footing, turned to the lens ---- */
+  const det = K.make('ramp_detector', { height: DH, tilt: 0.16, cabinet: true });
+  det.scale.setScalar(SD); det.position.set(0.05, floorY(0.05) + 0.03, 0.06); det.rotation.y = -0.18; det.name = 'detector'; panR.add(det);
+  { /* the roadside cabinet as street furniture: a rain hood, hinges, a hasp with a brass padlock, a reflective striped plate, a gland and a weathered footing */
+    const hood = new THREE.MeshPhysicalMaterial({ name: 'cabinet-hood-enamel', color: 0x3f5fd0, roughness: 0.32, clearcoat: 0.7 }), brass = new THREE.MeshPhysicalMaterial({ name: 'padlock-brass', color: 0xe0a53a, metalness: 0.9, roughness: 0.25 }), steel = new THREE.MeshPhysicalMaterial({ name: 'hinge-steel', color: 0xe6ecf2, metalness: 0.9, roughness: 0.2 }), navy = new THREE.MeshPhysicalMaterial({ name: 'seal-navy', color: 0x26305c, roughness: 0.6 }), stripe = new THREE.MeshPhysicalMaterial({ name: 'reflective-coral', color: 0xff6f59, roughness: 0.35, clearcoat: 0.6 });
+    const hd = rb(0.54, 0.05, 0.4, 0.02, hood, 0, 1.6, 0.22, det); hd.rotation.x = 0.1; rb(0.43, 0.63, 0.008, 0.012, navy, 0, 1.25, 0.351, det);
+    [1.04, 1.25, 1.46].forEach((y) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.08, 16), steel); h.position.set(-0.222, y, 0.36); det.add(h); });
+    rb(0.1, 0.035, 0.02, 0.006, steel, 0.17, 1.12, 0.37, det); rb(0.06, 0.055, 0.03, 0.01, brass, 0.17, 1.065, 0.385, det); const sh = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.006, 10, 24, Math.PI), steel); sh.position.set(0.17, 1.092, 0.385); det.add(sh);
+    for (let i = 0; i < 4; i++) { const st = rb(0.035, 0.12, 0.006, 0.002, stripe, -0.13 + i * 0.065, 0.99, 0.364, det); st.rotation.z = -0.5; }
+    const gl = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 20), navy); gl.position.set(0.08, 0.9, 0.2); det.add(gl); }
+  /* a status lamp on the cabinet door, the detector's own small light */
+  const lampMat = new THREE.MeshBasicMaterial({ color: 0x8fd4ff, toneMapped: false }); lampMat.userData.txSurface = false;
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.018, 16, 10), lampMat); lamp.position.set(-0.12, 1.5, 0.37); lamp.name = 'detector-lamp'; det.add(lamp);
+
+  TXT.add(R, bal);
+  bal.traverse((o) => { if (o.isMesh && o.castShadow !== false) { o.castShadow = true; o.receiveShadow = true; } });
+  panels.forEach((e) => { e.p.userData.ledMesh.castShadow = false; });
+  TXT.contact(R, plinth, { dirt: false });
+
+  /* ---- CHECKS ---- */
+  bal.updateMatrixWorld(true);
+  if (Math.abs(beam.rotation.z) > 1e-9) throw new Error('the beam is not level');
+  const pl = new THREE.Vector3(), pr = new THREE.Vector3(); panL.getWorldPosition(pl); panR.getWorldPosition(pr);
+  if (Math.abs(pl.y - pr.y) > 1e-6) throw new Error('the pans hang at different heights');
+  let counted = 0; panL.traverse((o) => { if (o.name === 'ww-sign') counted++; }); if (counted !== NS) throw new Error('left pan holds ' + counted + ' panels, FIG says ' + NS);
+  let dets = 0; panR.traverse((o) => { if (o.userData && o.userData.kit === 'ramp_detector') dets++; }); if (dets !== 1) throw new Error('right pan holds ' + dets + ' detectors');
+  /* the detector must clear the chain cone */
+  { const db = new THREE.Box3().setFromObject(det), hi = db.max.y - pr.y; if (hi > CHAIN - 0.12) throw new Error('the detector runs into the hanger: ' + hi.toFixed(2)); }
+  /* every panel must be countable from the lens: rays from the camera to a grid on its face must find that face first */
+  R.camera.updateMatrixWorld(true);
+  const occluders = []; bal.traverse((o) => { if (o.isMesh) occluders.push(o); });
+  const rc = new THREE.Raycaster(), camP = R.camera.position.clone();
+  const owner = (o) => { while (o && o.name !== 'ww-sign') o = o.parent; return o; };
+  const vis = panels.map((e) => {
+    let seen = 0, tot = 0; const f = e.p.userData.face;
+    for (let a = 0; a < 5; a++) for (let b = 0; b < 4; b++) {
+      const q = new THREE.Vector3((a / 4 - 0.5) * PW * 0.8, (0.12 + b / 3 * 0.76) * PH, 0.003); f.localToWorld(q);
+      const d = q.clone().sub(camP), L = d.length(); rc.set(camP, d.normalize()); rc.far = L + 0.01;
+      const hit = rc.intersectObjects(occluders, false)[0]; tot++;
+      if (hit && owner(hit.object) === e.hold) seen++;;
+    }
+    return seen / tot;
+  });
+  if (vis.some((v) => v < 0.45)) throw new Error('panels under 45 percent visible, by row: ' + panels.map((e, k) => e.row + '/' + e.i + ':' + Math.round(vis[k] * 100)).join(' '));
+  const faceW = panels.map((e) => { const f = e.p.userData.face, a = new THREE.Vector3(-PW / 2, PH / 2, 0), b = new THREE.Vector3(PW / 2, PH / 2, 0); f.localToWorld(a); f.localToWorld(b);
+    const pa = CH.project(THREE, R, [a.x, a.y, a.z]), pb = CH.project(THREE, R, [b.x, b.y, b.z]); return Math.hypot(pa[0] - pb[0], pa[1] - pb[1]); });
+  faceW.forEach((w, k) => { if (w < 24) throw new Error('panel ' + k + ' is only ' + w.toFixed(1) + ' px wide'); });
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const typeTop = Math.min(hk.top, dk.top);
+  const bb = new THREE.Box3().setFromObject(bal); const pbx = new THREE.Box3().setFromObject(plinth), baseY = CH.project(THREE, R, [0, 0, pbx.max.z])[1], topY = CH.project(THREE, R, [0, PIV + ARC_R + 0.12, 0.07])[1];
+  const lx = CH.project(THREE, R, [bb.min.x, panFloor + RIMY, 0])[0], rx = CH.project(THREE, R, [bb.max.x, panFloor + RIMY, 0])[0];
+  window.__dbg03 = { baseY, topY, lx, rx, typeTop, dek: dk.bottom, vis: vis.map((v) => +v.toFixed(2)), faceW: faceW.map(Math.round), rows: ROWS };
+  if (baseY > typeTop - 6) throw new Error('the plinth runs into the type: base at ' + baseY.toFixed(0) + ', type at ' + typeTop.toFixed(0));
+  if (topY < 150) throw new Error('the index arc runs into the kicker: ' + topY.toFixed(0));
+  if (lx < 6 || rx > CH.W - 6) throw new Error('the balance leaves the safe frame: ' + lx.toFixed(0) + ' to ' + rx.toFixed(0));
+  if (dk.bottom > 1222) throw new Error('the dek runs into the footer: ' + dk.bottom.toFixed(0));
+
+  /* ---- LIGHT: the key from the front right, so the balance's shadow falls back and left onto the floor and the curve,
+   * and a warm rim from behind on the left that lifts the brass off the blue ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 9, 4096), Object.assign(CH.rigOpts([0, 1.4, 0], { distance: 30, shadowFar: 80, normalBias: 0.01 }), { light: { az: 36, el: 46 } }));
+  CH.unacne(R, 0.012);
+  const warm = new THREE.DirectionalLight(0xffc27a, 1.5); warm.position.set(-9, 6, -7); warm.castShadow = false; R.scene.add(warm);
+
+  /* ---- THE FILM: the beam rocks and settles to level with the pans riding their chains; the panels' borders chase ---- */
+  const restL = panL.position.clone();
+  TXT.act(R, beam, 'fn', { name: 'beam-settles', fn: (t, obj, rest) => {
+    const th = 0.07 * Math.sin(2 * Math.PI * t / 2.9) * Math.exp(-t / 4.5);
+    obj.rotation.z = rest.rotation.z + th;
+    const sw = -0.55 * th, rr = PIV - restL.y;
+    [[panL, -ARM], [panR, ARM]].forEach(([p, x]) => { const hx = x * Math.cos(th), hy = PIV + x * Math.sin(th);
+      p.position.set(hx + rr * Math.sin(sw), hy - rr * Math.cos(sw), 0); p.rotation.z = sw; });
+  } });
+  panels.forEach((e, k) => {
+    const fm = e.p.userData.face.material, lm = e.p.userData.led, base = fm.emissiveIntensity;
+    TXT.act(R, e.p.userData.face, 'fn', { name: 'panel-flash-' + k, fn: (t) => {
+      const on = t === 0 ? true : Math.floor(t / 0.5 + (e.row + e.i) % 2) % 2 === 0;
+      fm.emissiveIntensity = t === 0 ? base : (on ? base * 2.4 : base * 0.4);
+      lm.color.setHex(on ? 0xffd9d2 : 0x8a2630);
+    } });
+  });
+  TXT.act(R, lamp, 'fn', { name: 'detector-lamp', fn: (t) => { lampMat.color.setHex(t === 0 || (t % 1.2) < 0.7 ? 0x8fd4ff : 0x2a4f8a); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.58, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 200, a: 0.66 });
+    ['.tx-site', '.src'].forEach((q) => { if (document.querySelector(q)) CH.seat(cx, { sel: q, a: 0.35, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.54, fade: 190 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

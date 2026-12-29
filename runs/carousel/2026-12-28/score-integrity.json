@@ -1,0 +1,74 @@
+{
+  "lens": "integrity",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Bespoke reading: nine different pictures, each made for its own sentence. Strong: slide 4 (sweeper filling the lower two thirds, low wide lens, Tower of the Americas and ten roadside posts behind, lime ring on the asphalt), slide 3 (brass balance, I counted exactly 15 signs in the left pan against one detector), slide 8 (wall clock hands at exactly 2:00, hand on the ringed print, warm lamp pool), slide 9 (full card drawer next to a bare scratched drawer with one paperclip), slide 1 (lit LED sign and a sweeper shadow on the caliche wall with no sweeper in frame). What holds it down: slide 6's patrol car is a boxy primitive cropped at the right edge, and the whole lower-left 40 percent is empty asphalt. Slide 5 is a 3D bar chart with toys in front. Its 8 and 3 percent columns are drawn short of the scale the 50 and 39 columns set: the 50 column is about 667 px tall and the 39 about 520, so the 8 should be about 107 and the 3 about 40, but I measured about 92 and about 22. Slide 2's two stacks read as reams of paper, and the dek's 'each blank here is one ramp' (110 against 117) can't be counted or seen at feed size because the stacks look equal. Slide 7 shows a camera looking at a sweeper but nothing shows the AI setting it aside. Type sits on blurred navy wash blobs on 1, 3 and 9. That is allowed by the LOOK V2 typeWash rule but reads close to a plate."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across all nine frames: Fraunces headlines, Manrope deks, JetBrains Mono kicker, counter, cite line and site line in the same positions (render_report text nodes at 80,80 / 884,80 / 80,1234 / 727,1234 on every slide). The cerulean and navy palette is the same throughout. The lime accent keeps one meaning (a thing the sensor flagged) on 4, 5 and 8 and is left off 7 on purpose. The sweeper motif runs from shadow (1) to reveal (4) to lineup (5) to camera view (7) to printed alert (8). The story runs in order. Docked for slide 8's violet and orange night office, which sits furthest from the deck's daylight blue (it is declared), and for slide 6's sign being drawn in Archivo while every other canvas sign uses Manrope."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.0,
+      "why": "Every numeral traces to a claim or a computation. 227/110/117 from c1/c2/c5. 110+117 is 227. $3,000/$45,000 from c3/c6. 15 is computed from 45000/3000. 10/97/50/39/8/3 from c25 to c29, and they sum to 100 (figures.share_total). 2:00 from c13, 2024 from c37. 2011, 911, 2019, 2021 and 2022 are in the c12/c21/c25 quotes. The sources are primary: TxDOT's newsletter PDF, the TTI report and the TxDOT catalog. The deck says plainly that the test came before the AI (slides 4, 5, 9 and the caption), and that guard is good. Four places where the phrasing is looser than the source: (1) The caption's 'Researchers tracked 10 of those ramps' and slide 5's '8 percent were false calls' leave out that TTI had data for 16 ramps (c22) and dropped every ramp with more than 25 percent unexplained false calls (c23, c24) before reaching 10. So the 8 percent is the filtered rate of the better-behaved ramps. The article discloses this, but the deck and caption don't. (2) Slide 8 sets c13's 2:00 a.m. finding (newsletter, 'establishments that serve alcohol') under the headline 'The study said' and after 'Texas A&M researchers wrote in January 2024', so a reader credits the TTI report with it, and 'bars' narrows the source's wording. (3) Slide 1's 'TxDOT watches San Antonio's freeway exit ramps' and slide 6's 'Why San Antonio watches its ramps' keep the overstatement copy.json's own concern removed from slide 2: about 110 of the 227 ramps have only signs and watch nothing. (4) Slide 7 cites only c10, but the 'within the past two years' phrase is in c11's quote, not c10's, and the window is the Q2 2026 newsletter's, given without attribution in a late-December post. The caption also compresses c7 (detectors alert TransGuide, which alerts TxDOT operators and SAPD), as the run's own concerns say. None of these changes the deck's thesis, so this is the 7 descriptor and not the 4."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns what happened (AI added to screen wrong-way alerts), who (TxDOT's San Antonio program, TransGuide, SAPD), where (San Antonio exit ramps, Interstate 35 for the test), why it exists (Officer Stephanie Brown, March 2011, slide 6), what it costs (slide 3) and what isn't public (slide 9). The caption's closing question about whether a person still checks each alert the AI passes is a concrete stake. No deadline or action exists to name, and the deck doesn't invent one. The caption's opening 'Interstate 35 exit ramps, San Antonio' scopes the whole program to I-35, but only the test was there."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover question ('lit up. For what?') is held and paid on slide 4 ('The sensor saw a street sweeper'), the shares on 5, the turn on 7 ('Now AI takes a second look'), and the close on 9's empty drawer. Slides 2 and 3 delay the payoff with program size and price. Slide 6 (why the program exists) sits between the evidence and the AI turn and could move to 2 without loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Specific and local: TransGuide, SAPD, Officer Brown handled with dignity, Interstate 35, Tower of the Americas in the art. Playful without mocking anyone ('Meet the ramp sensor's usual suspects'). Flat lines: slide 3's 'One detector ramp costs 15 sign ramps' is clumsy, slide 2's 'Each blank here is one ramp' uses sign-shop jargon a reader won't parse, and the caption's dated ladder ('Fall 2019.' '2024.') reads like a timeline template. House rules hold as far as I checked: no dashes, colons only in 2:00 and URLs, 'aren't' and 'isn't', none of the banned words, no sentence opening with And or But."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The subjects diverge from the last four decks named in story.md (microscope, clinic, Gulf shore, pool and quilt): a freeway ramp, sign shop, balance, lineup wall, patrol car, desk and card drawers. The explainer tone was last used 12-23, which was also violet and blue, so the palette is the familiar move. The question-headline cover over a single lit object is a known opening."
+    }
+  ],
+  "weighted_score": 7.46,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Say on slide 5 and in the caption that the 10 ramps were what remained after TTI dropped the ramps with more than a quarter of calls false for no known reason (c22, c23, with the removed count computed from c24), so the 8 percent reads as the filtered rate it is, and redraw slide 5's 8 and 3 percent columns at the same per-percent height as the 50 and 39.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 6,
+      "problem": "The patrol car is a boxy primitive (flat slab doors, plain lightbar, no markings) cropped at the right edge, and the lower-left 40 percent of the frame is empty asphalt with no subject or detail.",
+      "fix": "Move the camera lower and nearer so the car's rear three quarter fills the lower two thirds. Model rounded body panels, a police light bar and door markings, and let the ramp and WRONG WAY sign rise behind it through the empty left half."
+    },
+    {
+      "slide": 5,
+      "problem": "It reads as a 3D bar chart, and the 8 and 3 percent columns are drawn short (about 92 px and 22 px against the about 107 and 40 that the 50 column's 667 px sets), so the measured scale breaks on the two small shares.",
+      "fix": "Set all four column heights from one px-per-percent constant measured off the same floor line, and bring the camera lower and closer so the sweeper and car fill the frame as suspects, with the columns behind them as height marks."
+    },
+    {
+      "slide": 2,
+      "problem": "The two stacks look the same height and read as reams of copier paper. At feed size the 110 against 117 blanks can't be counted or told apart, so 'each blank here is one ramp' isn't visible.",
+      "fix": "Give the blanks a visible sheet thickness and reflective sheeting edge so they read as aluminium sign blanks, and frame lower and tighter so the seven-sheet difference shows as a height step between the stack tops."
+    },
+    {
+      "slide": 7,
+      "problem": "The camera looks at a sweeper, but nothing in the picture shows the AI setting it aside, so the turn depends entirely on the type.",
+      "fix": "Put the sweeper's printed lime ring on the asphalt as a fading, broken outline behind the sweeper, so the reader sees the flag being withdrawn."
+    }
+  ]
+}

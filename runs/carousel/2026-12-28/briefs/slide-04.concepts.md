@@ -1,0 +1,7 @@
+# Slide 04 concepts, "The sensor saw a street sweeper"
+
+1. **The culprit comes up the ramp.** A white municipal sweeper climbs straight toward a low wide lens on the navy exit ramp, gutter brooms turning and caliche dust lifting, a lime detection ring painted in light round it, the detector pole on the shoulder staring at it and ten white delineator posts marching up the ramp edge. Only this beat has the reveal: the menace from the cover's shadow turns out to be the crew cleaning the road.
+2. **The broom at bristle height.** A macro at 30 cm on the asphalt: one gutter broom fills the frame sweeping a little drift of grit, bottle cap and pecan leaves, with a lime arc of the ring crossing the pavement behind it. The joke compressed into one harmless object, the thing that tripped the alarm is a brush.
+3. **The radar's view.** From the detector head itself, looking down its tilted housing at the sweeper far below on the ramp, the radar puck and camera hood in the near foreground, the lime ring round a small white truck. The sensor's own point of view, only possible on the beat where we learn what it actually saw.
+
+**Pick: 1.** It is the reveal the whole deck has been building toward (cover shadow, then the face of the culprit), it says the beat in one look at 432 px, and it differs from frame 3's studio balance and frame 5's flat wall lineup in world (outdoors), camera (low wide three quarter) and scale (a whole truck).

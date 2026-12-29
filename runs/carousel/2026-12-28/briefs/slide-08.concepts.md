@@ -1,0 +1,9 @@
+# Slide 08 concepts (The people, "The study said a person must check")
+
+1. THE NIGHT DESK. A traffic center at night seen frontally across a dark empty console in the foreground: one lit station, two monitors turned toward a seated operator (small, under a fifth of the frame, face lit cool from the screens and warm from a desk lamp), a coral alert lamp blinking on the console, and a big station clock on the violet wall reading the bar closing hour. Only this beat has a person awake at that exact hour checking what the machine raised, and the empty desks say how few there are.
+2. THE HAND AND THE ALERT. A macro at desk height of one hand on a mouse beside a mug, the edge of a monitor throwing a coral alert glow over the knuckles, the clock out of focus behind. Only this beat makes the decision a human gesture, but it puts a kit hand at face scale, which the panel's charge 2 forbids.
+3. THE ONE LIT WINDOW. Outside a low TxDOT style operations building at 2 a.m., a cobalt night sky, one lit window with a silhouette at a desk, a ramp sweeping past with no traffic. Only this beat says someone is awake, but the person reads as a silhouette (charge 2) and it shares the ramp world with frames 1 and 7.
+
+Pick: 1. The clock gives the hour, the single lit station among dark ones gives "somebody is awake", the screens turned to the person say the machine points and the person decides. It keeps the kit person small and frontal (charge 2), and it is an interior, unlike frame 7's pole view down at the ramp and frame 9's drawer close up.
+
+Repair round 1 (2026-12-29), per the showrunner's ruling: concept 2 reworked as THE PERSON WHO CHECKS. Over the operator's shoulder at the console, the hand resting beside one printed camera still of the sweeper with a solid lime ring round it, the 2:00 clock behind. Only this beat puts the machine's flag (the ring) under a person's hand at bar closing hour; the person is turned away so no kit face is at face scale.

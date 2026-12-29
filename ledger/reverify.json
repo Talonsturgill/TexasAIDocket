@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 1,
-    "generated": "2026-12-27",
+    "generated": "2026-12-28",
     "note": "One row per source url. ETag and Last-Modified drive the next conditional request, hash short circuits the text comparison, and proven records which claim quotes have been located here, which is what tells a real change apart from a page this check cannot read."
   },
   "sources": {
@@ -447,7 +447,7 @@
     "https://cbsaustin.com/news/local/taylor-city-council-greenlights-data-center-after-months-of-debate": {
       "etag": null,
       "last_modified": null,
-      "hash": "57f5989deb80ce5f996c754163a777ac9d155fd1f989b022e7e6012f55b332f5",
+      "hash": "92d652fc954222d8bf7bb8ed683eb1274e1bdc0836830fa2878974ff1d31c6af",
       "proven": [
         "tx-2026-0203-c19"
       ]
@@ -487,8 +487,8 @@
     },
     "https://communityimpact.com/austin/san-marcos-buda-kyle/government/2026/06/23/hays-county-passes-resolution-pausing-consideration-of-high-water-use-developments-data-centers/": {
       "etag": null,
-      "last_modified": "Mon, 28 Dec 2026 05:10:58 GMT",
-      "hash": "75391b2034fe4e4c473eab7a21fcb34c63a8764a38e6c1ff2e8eaaeae83f1499",
+      "last_modified": "Tue, 29 Dec 2026 05:06:42 GMT",
+      "hash": "c2df7a6a2df2a0f85c886faddb5fab578e469978aed9ed14b012930b166bab92",
       "proven": [
         "tx-2026-0028-c1"
       ]
@@ -553,8 +553,8 @@
     },
     "https://communityimpact.com/san-marcos-buda-kyle/government/hays-county-commissioners-reallocate-funds-away-from-potential-axon-ai-contract/": {
       "etag": null,
-      "last_modified": "Tue, 01 Dec 2026 05:12:53 GMT",
-      "hash": "bde6f4cc58e9d1e5c413b53595d5ce2d292b5db8ddfe5285123a15b7c0913a0a",
+      "last_modified": "Tue, 29 Dec 2026 05:06:43 GMT",
+      "hash": "c68b7de507f28f30fdc0387a8f874670d0b43875d15006da37c15064912a913f",
       "proven": [
         "tx-2026-0168-c8",
         "tx-2026-0168-c9"
@@ -586,7 +586,7 @@
     "https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0040": {
       "etag": null,
       "last_modified": null,
-      "hash": "1c24a9f482e6650a4d29dbd5d23226dd07bbea997316ca5cad1eb9579a8ca057",
+      "hash": "27d023f5341f8b345c6bb0a5ed27dd706d9a5f4ffe0775578562281100484141",
       "proven": [
         "tx-2026-0071-c8"
       ]
@@ -1739,6 +1739,12 @@
         "tx-2026-0141-c9"
       ]
     },
+    "https://pfd.hhs.texas.gov/sites/default/files/documents/rural-hlth-prgm/initiative-3.pdf": {
+      "etag": null,
+      "last_modified": "Fri, 18 Dec 2026 14:26:33 GMT",
+      "hash": "62537131f166972662b74ec0d0e2526ffee5883a5c2f681365667451ac1f6b14",
+      "proven": []
+    },
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13412611/": {
       "etag": null,
       "last_modified": null,
@@ -2252,8 +2258,8 @@
     },
     "https://texasscorecard.com/local/killeen-planning-zoning-votes-data-center-down/": {
       "etag": null,
-      "last_modified": "Sun, 27 Dec 2026 17:21:10 GMT",
-      "hash": "a132f662547f6e4d9e442e9620d8c1dbbdd2fef98d05de103f844a1cfade584f",
+      "last_modified": "Mon, 28 Dec 2026 19:56:35 GMT",
+      "hash": "e8f1cbe3564d4cf897b1d0e7f1b81460e5b22e48151d52b22f84d66674029954",
       "proven": [
         "tx-2026-0032-c2",
         "tx-2026-0032-c3",
@@ -2662,9 +2668,9 @@
       ]
     },
     "https://www.aect.net/southwest-power-pool-spp": {
-      "etag": "W/\"8735dc84ed18381473ff87469b404073--gzip\"",
+      "etag": "W/\"6316cbb2d018090b5af263d9f09b729f--gzip\"",
       "last_modified": null,
-      "hash": "1c06a69b75242f1208598f23dd3900fcd1baa4cdfc25801b00714f2a703a6db7",
+      "hash": "39a1c099fae5093289c831ef665d5d8eb8eabecfe142748073d92d4be6ffb1d7",
       "proven": [
         "tx-2026-0046-c6",
         "tx-2026-0047-c7"
@@ -3402,6 +3408,18 @@
       "hash": "ad027b5b7d4fbc54d1dc3a32f3b67a2b4117a92320e66a808505039e72b672dc",
       "proven": []
     },
+    "https://www.hhs.texas.gov/news/2026/12/hhsc-announces-37-5-million-federal-grants-help-rural-providers-adopt-ai-expand-telehealth": {
+      "etag": "\"1798494586-gzip\"",
+      "last_modified": "Mon, 28 Dec 2026 21:49:46 GMT",
+      "hash": "9248f71003364047c79a66472ef215dc1e4b0c5d7109af430507f902546b1587",
+      "proven": [
+        "tx-2026-0437-c1",
+        "tx-2026-0437-c2",
+        "tx-2026-0437-c3",
+        "tx-2026-0437-c4",
+        "tx-2026-0437-c5"
+      ]
+    },
     "https://www.house.texas.gov/pdfs/speaker/F-Interim-Charges-3.25.pdf": {
       "etag": "\"441e2aa3abddc1:0\"",
       "last_modified": "Thu, 26 Mar 2026 16:03:09 GMT",
@@ -3513,7 +3531,7 @@
     "https://www.kristv.com/news/local-news/in-your-neighborhood/corpus-christi/corpus-christi-city-council-moves-to-develop-data-center-regulations-for-the-city": {
       "etag": null,
       "last_modified": null,
-      "hash": "c3320556442294a86cee173db77e67dff2f456b6d5a3f88d489a1e475271446b",
+      "hash": "460792a9fc31a9feab13ced76b184ea3f4345f99382ccefbef5b9a6a4e8ba24a",
       "proven": [
         "tx-2026-0050-c3"
       ]
@@ -3772,6 +3790,20 @@
         "tx-2026-0204-c9"
       ]
     },
+    "https://www.prnewswire.com/news-releases/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas-302972632.html": {
+      "etag": null,
+      "last_modified": "Tue, 22 Dec 2026 09:03:50 GMT",
+      "hash": "8e66dbd904eb92a742776c8465709bc51a7fa555f630590eb3b668ae8731c259",
+      "proven": [
+        "tx-2026-0438-c1",
+        "tx-2026-0438-c2",
+        "tx-2026-0438-c3",
+        "tx-2026-0438-c4",
+        "tx-2026-0438-c5",
+        "tx-2026-0438-c6",
+        "tx-2026-0438-c7"
+      ]
+    },
     "https://www.puc.texas.gov/industry/electric/system-resiliency-plans/": {
       "etag": null,
       "last_modified": null,
@@ -3893,7 +3925,7 @@
     "https://www.sanmarcostx.gov/2859/Code-Updates": {
       "etag": null,
       "last_modified": null,
-      "hash": "79707e471379c055fb36452a2a3c2e02f43bd5f6fcf7d04e26925e8b645c9acb",
+      "hash": "84fc0e996eec3280f56105b0eadb6028abee81599d06365d014196738662d0bc",
       "proven": [
         "tx-2026-0061-c3"
       ]
@@ -4422,8 +4454,8 @@
     },
     "https://www.texastribune.org/2026/08/28/transmission-lines-texas-energy/": {
       "etag": null,
-      "last_modified": "Tue, 01 Dec 2026 05:15:06 GMT",
-      "hash": "5d1d1e13bb508fd93a75c6b94eb4d90ebdb2b682d60cfb8f442fb41127e3f0f1",
+      "last_modified": "Fri, 25 Dec 2026 04:08:44 GMT",
+      "hash": "397a52bef28e4c47b3b4ed64805e740bde56cbf6c8fd92eba770d5d4f99d352a",
       "proven": [
         "tx-2026-0112-c5"
       ]
@@ -4523,8 +4555,8 @@
     },
     "https://www.texastribune.org/2026/10/14/texas-data-centers-water-use-penalties-enforcement/": {
       "etag": null,
-      "last_modified": "Tue, 01 Dec 2026 05:08:46 GMT",
-      "hash": "be8ae79bb79b628df9a976c24b495682091fd6ecc3dc5d28d7a3f622e9ffe3f5",
+      "last_modified": "Tue, 29 Dec 2026 04:34:24 GMT",
+      "hash": "70d3a10bc2da222d6c27dad42da791cab74909b19ce592c57bbe112e003186e4",
       "proven": [
         "tx-2026-0171-c8",
         "tx-2026-0171-c9"
@@ -4532,8 +4564,8 @@
     },
     "https://www.texastribune.org/2026/11/10/texas-spacex-data-center-power-plant/": {
       "etag": null,
-      "last_modified": "Sat, 26 Dec 2026 06:10:43 GMT",
-      "hash": "d17214cd21c3753c3fa5a433ed04e121c6a5e812eca65f87ec84bad3b8382c68",
+      "last_modified": "Sun, 27 Dec 2026 02:19:29 GMT",
+      "hash": "b7ada4acafeed1148b59ff8cc0a7359cfa5a3300955df72e9706fd4d40d834e9",
       "proven": [
         "tx-2026-0128-c5",
         "tx-2026-0246-c10",

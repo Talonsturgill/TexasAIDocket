@@ -31236,5 +31236,739 @@
   "notes_for_editor": "No award amounts are given.",
   "id": "tx-2026-0446",
   "last_verified": "2026-12-27"
+ },
+ {
+  "title": "San Antonio puts AI on its wrong-way driver cameras so alerts go out only for real ones",
+  "summary": "TxDOT's San Antonio District has wrong-way driver equipment on 227 freeway exit ramps. Of those 117 carry sensors that call the traffic center and the police. The sensors also trip on street sweepers and pedestrians and even birds. Within the past two years the district added AI video processing meant to screen those out before an alert goes to anyone. A state funded test looked at ten San Antonio ramps from March 2021 to June 2022. It found that 50 percent of alerts were vehicles that were not wrong-way drivers. TxDOT's pages give no measured result for the AI.",
+  "topic": "surveillance-and-policing",
+  "decider": {
+   "name": "Texas Department of Transportation, San Antonio District",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Bexar"
+   ],
+   "on_ercot": true,
+   "metro": "San Antonio-New Braunfels, TX"
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-08-25",
+    "kind": "filed",
+    "note": "The date on the file of the TxDOT newsletter that describes the AI in use. The newsletter itself prints only a quarter"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The program is run by the district and carries no comment window. TxDOT's innovation catalog page for it has a contact link, and the San Antonio District takes questions.",
+   "url": "https://www.txdot.gov/about/programs/innovative-transportation/innovative-transportation-in-texas/txdots-innovation-catalog/next-generation-wrong-way-driving-countermeasures.html",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "TxDOT has wrong-way driver countermeasures on 227 freeway exit ramps around San Antonio.",
+    "verbatim_quote": "TxDOT has deployed countermeasures at 227 freeway exit ramps around the city.",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c1"
+   },
+   {
+    "text": "About 110 ramps carry flashing LED wrong way signs at about $3,000 a ramp.",
+    "verbatim_quote": "covering about 110 ramps – are LED border-illuminated WRONG WAY signs that flash continuously during nighttime and other low light conditions (system cost - approximately $3,000 per ramp).",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c2"
+   },
+   {
+    "text": "The signs alone reduce wrong-way activity by about 30 percent, by published research.",
+    "verbatim_quote": "Research has shown this measure alone reduces WWD activity by about 30 percent",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c3"
+   },
+   {
+    "text": "Another 117 ramps carry detection systems with radar, thermal or optical cameras.",
+    "verbatim_quote": "117 ramps are covered by more advanced systems that use a variety of technologies – radar, thermal or optical cameras – to identify a WWD",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c4"
+   },
+   {
+    "text": "The detection systems cost about $45,000 a ramp.",
+    "verbatim_quote": "(system cost – approximately $45,000 per ramp)",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c5"
+   },
+   {
+    "text": "The systems alert the TransGuide traffic center and San Antonio police.",
+    "verbatim_quote": "send alerts to the TransGuide traffic management center, alerting TxDOT operators and SAPD about the WWD event, initiating a joint field response to find and stop the WWD.",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c6"
+   },
+   {
+    "text": "Within the past two years the district began using AI in video processing so alerts go only for genuine events.",
+    "verbatim_quote": "using artificial intelligence (AI) in video processing to isolate non-WWD events from WWD detection equipment (and send alerts only when genuine WWD events are occurring)",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c7"
+   },
+   {
+    "text": "Alerts sent directly to phones have been tested on IH 35 South.",
+    "verbatim_quote": "testing of cloud communications to send WWD alerts directly to motorists via their mobile phones (applied on IH 35 South)",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c8"
+   },
+   {
+    "text": "TxDOT and San Antonio police have apprehended 117 wrong-way drivers, by the newsletter.",
+    "verbatim_quote": "joint efforts by TxDOT and SAPD have directly led to apprehending 117 wrong-way drivers, likely saving over 100 lives.",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c9"
+   },
+   {
+    "text": "The program followed the death of a San Antonio police officer in March 2011.",
+    "verbatim_quote": "death of San Antonio Police Department (SAPD) Officer Stephanie Brown, who was killed in the line of duty by an intoxicated wrong-way driver while responding to a 911 call in March 2011.",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c10"
+   },
+   {
+    "text": "Wrong-way events cluster at night after bars close at 2 a.m.",
+    "verbatim_quote": "these events typically occur during nighttime hours, especially after establishments that serve alcohol close at 2:00 a.m.",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+    "source_title": "TxDOT Texas TIM newsletter, second quarter 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c11"
+   },
+   {
+    "text": "The older sensors read any vehicle or object approaching as a wrong-way driver.",
+    "verbatim_quote": "these systems detect any vehicle or object approaching the sensor as a WWD, even if there is a legitimate reason for the vehicle to be there (e.g., law enforcement, maintenance).",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/str/district-innovation-summaries/sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf",
+    "source_title": "TxDOT San Antonio District innovation summary, 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c12"
+   },
+   {
+    "text": "The sensors can be set off by bicyclists, pedestrians and animals.",
+    "verbatim_quote": "these sensors can detect bicyclists, pedestrians, and even animals and set off a WWD warning.",
+    "source_url": "https://www.txdot.gov/content/dam/docs/division/str/district-innovation-summaries/sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf",
+    "source_title": "TxDOT San Antonio District innovation summary, 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c13"
+   },
+   {
+    "text": "TxDOT says the system uses AI enhanced video and thermal imaging to filter out false detections.",
+    "verbatim_quote": "The system leverages AI-enhanced video processing and thermal imaging to more accurately identify true wrong-way events and filter out false detections.",
+    "source_url": "https://www.txdot.gov/about/programs/innovative-transportation/innovative-transportation-in-texas/txdots-innovation-catalog/next-generation-wrong-way-driving-countermeasures.html",
+    "source_title": "TxDOT Innovation Catalog, next-generation wrong-way driving countermeasures",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c14"
+   },
+   {
+    "text": "Radar on ten Interstate 35 ramps logged 97 events between March 2021 and June 2022.",
+    "verbatim_quote": "at the 10 I35 ramps represented in the final dataset detected 97 WW events between March 2021 and June 2022.",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c15"
+   },
+   {
+    "text": "Half of those detections were vehicles that were not wrong-way drivers.",
+    "verbatim_quote": "50 percent of all WW detections were vehicles moving toward the detection system (opposite the regular flow direction of traffic) that were not actually WW drivers.",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c16"
+   },
+   {
+    "text": "Those vehicles were maintenance vehicles, mainly street sweepers, vehicles reversing and emergency vehicles.",
+    "verbatim_quote": "This group included maintenance vehicles (mainly street sweepers), vehicles reversing on the ramp or on the mainlanes near the ramp, and emergency vehicles.",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c17"
+   },
+   {
+    "text": "True wrong-way drivers were 39 percent of the detections.",
+    "verbatim_quote": "True WWD events constituted 39 percent of all detections",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c18"
+   },
+   {
+    "text": "False calls were 8 percent of the detections.",
+    "verbatim_quote": "The false call rate for the radar warning WWD detection and warning system was 8 percent",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c19"
+   },
+   {
+    "text": "Non-vehicles, including pedestrians, bicyclists and birds, were three percent.",
+    "verbatim_quote": "Three percent of the WW detections were non-vehicular, a category that includes pedestrians, bicyclists, and even animals (mainly birds).",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c20"
+   },
+   {
+    "text": "Ramps with more than 25 percent unexplained false calls were left out of that analysis.",
+    "verbatim_quote": "sites with greater than 25 percent false calls due to unknown causes were removed from the analysis.",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c21"
+   },
+   {
+    "text": "The researchers wrote that each alert must still be reviewed by staff before a response.",
+    "verbatim_quote": "each event must ultimately be reviewed by TMC/responsible agency staff before a response can be initiated.",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c22"
+   },
+   {
+    "text": "Texas averaged about 170 wrong-way crashes a year on controlled access highways from 2010 to 2019, and 10 percent were fatal.",
+    "verbatim_quote": "average, about 170 WWD crashes occurred each year and 10 percent resulted in a fatality.",
+    "source_url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+    "source_title": "Texas A&M Transportation Institute report 0-7119-R1, January 2024",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0447-c23"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-28",
+    "note": "Admitted on TxDOT's own newsletter, its innovation pages and the Texas A&M Transportation Institute's field test."
+   }
+  ],
+  "notes_for_editor": "No measured false alert rate after the AI is published. The newsletter prints a quarter and no day. The number of ramps carrying the AI is not stated. The 117 ramps and the 117 drivers are two different counts that happen to match.",
+  "id": "tx-2026-0447",
+  "last_verified": "2026-12-28"
+ },
+ {
+  "title": "ERCOT publishes what 429 proposed data centers say they will draw, burn, drink and build in Texas",
+  "summary": "ERCOT sent the governor a report built from a mandatory questionnaire to data center developers. It covers 429 facilities asking for 177.4 gigawatts of grid demand. Two thirds have no customer under contract. Developers expect about 598,000 peak construction jobs and about 74,000 permanent ones, and 22 percent have finished a noise study. A quarter did not report their water use. ERCOT says the answers are the developers' own and that it verified none of them.",
+  "topic": "data-centers",
+  "decider": {
+   "name": "Electric Reliability Council of Texas",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-10",
+    "kind": "decided",
+    "note": "ERCOT publishes the impact report"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The report is public and carries no comment window. Filings on data center interconnection are public at the Public Utility Commission of Texas under Project No. 59142.",
+   "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "The report analyzes 429 facilities asking for 177.4 gigawatts of grid demand.",
+    "verbatim_quote": "429 of the 433 total responses received are analyzed here, representing 177.4 GW of requested grid demand.",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+    "source_title": "ERCOT Data Center State and Community Impact Report, December 10th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0448-c1"
+   },
+   {
+    "text": "ERCOT did not verify the developers' own answers.",
+    "verbatim_quote": "the conclusions in this report are based entirely on responses provided by developers and have not been independently verified by ERCOT",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+    "source_title": "ERCOT Data Center State and Community Impact Report, December 10th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0448-c2"
+   },
+   {
+    "text": "Two thirds of the facilities have no end-use customer under contract.",
+    "verbatim_quote": "Two-thirds of facilities have no end-use customer under contract.",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+    "source_title": "ERCOT Data Center State and Community Impact Report, December 10th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0448-c3"
+   },
+   {
+    "text": "Developers expect about 598,000 peak construction jobs and about 74,000 permanent jobs.",
+    "verbatim_quote": "respondents expect about 598,000 peak construction jobs but only about 74,000 permanent jobs once sites are built",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+    "source_title": "ERCOT Data Center State and Community Impact Report, December 10th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0448-c4"
+   },
+   {
+    "text": "Developers plan to withdraw about 4.4 billion gallons of water a year, of those that reported.",
+    "verbatim_quote": "respondents plan to withdraw about 4.4 billion gallons a year",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+    "source_title": "ERCOT Data Center State and Community Impact Report, December 10th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0448-c5"
+   },
+   {
+    "text": "A quarter of the facilities did not report on water use.",
+    "verbatim_quote": "A quarter of facilities (104) did not report on their water use",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+    "source_title": "ERCOT Data Center State and Community Impact Report, December 10th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0448-c6"
+   },
+   {
+    "text": "Only 22 percent have completed a noise study.",
+    "verbatim_quote": "only 22% have completed a noise study",
+    "source_url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+    "source_title": "ERCOT Data Center State and Community Impact Report, December 10th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0448-c7"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-28",
+    "note": "Admitted on ERCOT's own report."
+   }
+  ],
+  "notes_for_editor": "Every figure is self reported by developers. ERCOT verified none.",
+  "id": "tx-2026-0448",
+  "last_verified": "2026-12-28"
+ },
+ {
+  "title": "ERCOT and MIT will test whether machine learning can speed up the studies that keep the Texas grid running",
+  "summary": "ERCOT signed a research agreement with the Laboratory for Information and Decision Systems at MIT. The first phase runs through August 2027. Researchers will build machine learning models at the scale of the ERCOT system and compare them with the mathematical methods engineers use now. ERCOT says the work is not meant to replace engineering judgment or existing validated tools. No result exists yet and the release gives no price.",
+  "topic": "research-and-science",
+  "decider": {
+   "name": "Electric Reliability Council of Texas",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-11-30",
+    "kind": "decided",
+    "note": "ERCOT announces the research agreement"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "A research agreement carries no comment window. ERCOT names its project leads and the MIT investigator in the release.",
+   "url": "https://www.ercot.com/news/release/11302026-ercot-and-mit",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "ERCOT announced a research agreement with MIT to explore machine learning for grid studies.",
+    "verbatim_quote": "to explore whether machine learning can help engineers perform complex grid studies faster and evaluate more operating scenarios.",
+    "source_url": "https://www.ercot.com/news/release/11302026-ercot-and-mit",
+    "source_title": "ERCOT news release, November 30th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0449-c1"
+   },
+   {
+    "text": "The first phase runs through August 2027.",
+    "verbatim_quote": "During the first phase of the project, now through August 2027, ERCOT and MIT LIDS researchers will develop and test machine-learning models at the scale of the ERCOT system and compare their performance with established mathematical optimization methods.",
+    "source_url": "https://www.ercot.com/news/release/11302026-ercot-and-mit",
+    "source_title": "ERCOT news release, November 30th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0449-c2"
+   },
+   {
+    "text": "ERCOT says the research is not to replace engineering judgment or validated tools.",
+    "verbatim_quote": "not to replace engineering judgment or existing validated tools.",
+    "source_url": "https://www.ercot.com/news/release/11302026-ercot-and-mit",
+    "source_title": "ERCOT news release, November 30th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0449-c3"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-28",
+    "note": "Admitted on ERCOT's own release."
+   }
+  ],
+  "notes_for_editor": "No cost and no result are given.",
+  "id": "tx-2026-0449",
+  "last_verified": "2026-12-28"
+ },
+ {
+  "title": "ERCOT starts approving verified large data centers to power up again and sets a January 29th deadline to withdraw or shrink",
+  "summary": "ERCOT said on December 18th that it will resume processing requests to energize data centers that count as large loads. The approvals had been paused since the governor's August letter. A site must be classed as base load in the Batch Zero study and must have passed its eligibility check. Developers have until 5 p.m. Central on January 29th, 2027 to withdraw, reduce or delay a project in the study. ERCOT says it will not extend that deadline.",
+  "topic": "power-and-the-grid",
+  "decider": {
+   "name": "Electric Reliability Council of Texas",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": true
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-18",
+    "kind": "decided",
+    "note": "ERCOT issues the market notice"
+   },
+   {
+    "date": "2027-01-29",
+    "kind": "administrative_deadline",
+    "note": "Last day for withdrawals, reductions and delays in Batch Zero"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The deadline applies to developers and utilities rather than the public. The notice is public and names the commission project where the process is discussed.",
+   "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "ERCOT had paused approvals to energize data centers that are large loads after the August 3rd letter.",
+    "verbatim_quote": "ERCOT paused approvals to energize for data centers that are Large Loads following Governor Greg Abbott's August 3, 2026 letter.",
+    "source_url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+    "source_title": "ERCOT Market Notice M-E121826-01, December 18th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0450-c1"
+   },
+   {
+    "text": "ERCOT will now resume processing requests for a large load that has passed verification.",
+    "verbatim_quote": "ERCOT will now resume processing requests for approval to energize a Large Load",
+    "source_url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+    "source_title": "ERCOT Market Notice M-E121826-01, December 18th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0450-c2"
+   },
+   {
+    "text": "Adjustments are due by 5 p.m. Central on January 29th, 2027.",
+    "verbatim_quote": "by 5:00 p.m. Central Prevailing Time (CPT) on January 29, 2027.",
+    "source_url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+    "source_title": "ERCOT Market Notice M-E121826-01, December 18th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0450-c3"
+   },
+   {
+    "text": "ERCOT will not extend the deadline.",
+    "verbatim_quote": "ERCOT will not accept adjustments after the deadline and will not extend it.",
+    "source_url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+    "source_title": "ERCOT Market Notice M-E121826-01, December 18th, 2026",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0450-c4"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-28",
+    "note": "Admitted on ERCOT's own market notice."
+   }
+  ],
+  "notes_for_editor": "Follows tx-2026-0202, the pause this notice lifts for verified sites.",
+  "id": "tx-2026-0450",
+  "last_verified": "2026-12-28"
+ },
+ {
+  "title": "ERCOT's board backs a limit on how much demand one grid failure may knock offline, and the utility commission decides next",
+  "summary": "ERCOT's board recommended a planning rule on December 8th that sets a maximum of 3,200 megawatts of demand lost in a single grid event. The count includes load that customer equipment disconnects on its own when voltage swings, which is how large computing sites can drop off together. The rule was first posted in November 2024 and was granted urgent status this October. It now goes to the Public Utility Commission of Texas.",
+  "topic": "power-and-the-grid",
+  "decider": {
+   "name": "Public Utility Commission of Texas",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": true,
+   "counties": [],
+   "on_ercot": true
+  },
+  "status": "pending",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2024-11-11",
+    "kind": "filed",
+    "note": "ERCOT posts the revision request"
+   },
+   {
+    "date": "2026-12-08",
+    "kind": "passed",
+    "note": "ERCOT board recommends approval"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The rule goes to the Public Utility Commission of Texas at an open meeting whose date the ERCOT page does not give. Comments filed with ERCOT are posted on the same page.",
+   "url": "https://www.ercot.com/mktrules/issues/PGRR122",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "The rule sets a maximum load loss threshold of 3,200 megawatts.",
+    "verbatim_quote": "establishes a new reliability performance criterion for a maximum Load loss threshold of 3,200 MW.",
+    "source_url": "https://www.ercot.com/mktrules/issues/PGRR122",
+    "source_title": "ERCOT, PGRR122",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0451-c1"
+   },
+   {
+    "text": "The count includes load that end-user equipment disconnects.",
+    "verbatim_quote": "Load that is disconnected from the ERCOT System by end-user equipment.",
+    "source_url": "https://www.ercot.com/mktrules/issues/PGRR122",
+    "source_title": "ERCOT, PGRR122",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0451-c2"
+   },
+   {
+    "text": "The board passed a motion to recommend approval.",
+    "verbatim_quote": "To recommend approval of PGRR122 as recommended by TAC in the 11/18/26 TAC Report as amended by the 11/24/26 ERCOT comments Passed",
+    "source_url": "https://www.ercot.com/mktrules/issues/PGRR122",
+    "source_title": "ERCOT, PGRR122",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0451-c3"
+   },
+   {
+    "text": "The next step is the utility commission.",
+    "verbatim_quote": "PUCT for consideration",
+    "source_url": "https://www.ercot.com/mktrules/issues/PGRR122",
+    "source_title": "ERCOT, PGRR122",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0451-c4"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-28",
+    "note": "Admitted on ERCOT's own rule page."
+   }
+  ],
+  "notes_for_editor": "The page names no data centers. The commission date is not given.",
+  "id": "tx-2026-0451",
+  "last_verified": "2026-12-28"
+ },
+ {
+  "title": "Austin will not let a large data center operate without a license the city council approves after a public hearing",
+  "summary": "The Austin City Council passed an ordinance on December 3rd that covers data centers with 100,000 or more square feet of data halls. It applies to a development application filed on or after that day. A site needs a license. The council decides after notice and a public hearing, with mail going to owners and utility customers within 500 feet. The rules cap noise at the property line and require water efficient cooling. They require reclaimed or reused water for uses that do not need drinking water and bar routine generator testing at night and on weekends. A violation is a Class C misdemeanor. The city may not accept a license application until June 1st, 2027.",
+  "topic": "data-centers",
+  "decider": {
+   "name": "Austin City Council",
+   "type": "city"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Travis"
+   ],
+   "on_ercot": true,
+   "metro": "Austin-Round Rock-San Marcos, TX"
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-03",
+    "kind": "decided",
+    "note": "Council passes and approves the ordinance"
+   },
+   {
+    "date": "2026-12-14",
+    "kind": "effective",
+    "note": "The ordinance takes effect"
+   },
+   {
+    "date": "2027-06-01",
+    "kind": "administrative_deadline",
+    "note": "First day the city may accept a license application"
+   }
+  ],
+  "public_access": {
+   "room": "open_meeting",
+   "how": "Every license goes to a council public hearing with mailed notice at least 45 days ahead and a sign posted at the site at least 30 days ahead. Anyone may sign up to speak.",
+   "url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "The ordinance covers data centers with 100,000 or more square feet of data halls.",
+    "verbatim_quote": "This article applies to a data center with one or more data halls that total 100,000 or more square feet",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c1"
+   },
+   {
+    "text": "A data center needs a license to operate.",
+    "verbatim_quote": "A person may not operate a data center without a license.",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c2"
+   },
+   {
+    "text": "The council decides after notice and a public hearing.",
+    "verbatim_quote": "if, after notice and public hearing, the council determines that the data center can be operated to achieve the standards in this article.",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c3"
+   },
+   {
+    "text": "Mailed notice goes out at least 45 days before the hearing.",
+    "verbatim_quote": "by mail not fewer than 45 days before the date of the council's public hearing",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c4"
+   },
+   {
+    "text": "A sign must be posted at least 30 days before the hearing.",
+    "verbatim_quote": "The applicant must post one sign at the proposed location for the data center at least 30 days before the council public hearing.",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c5"
+   },
+   {
+    "text": "Owners within 500 feet get notice.",
+    "verbatim_quote": "the record owner of real property located within 500 feet of the proposed place of business;",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c6"
+   },
+   {
+    "text": "Noise at the property line is capped at 55 dBA by day and 45 dBA by night.",
+    "verbatim_quote": "55 dBA between 7:00 a.m. to 10:00 p.m.; or (2) 45 dBA between 10:00 p.m. to 7:00 a.m.",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c7"
+   },
+   {
+    "text": "Cooling must use the best available technology for water efficiency.",
+    "verbatim_quote": "best available technology for water efficient cooling; and (2) reclaimed water or onsite water reuse to serve non-potable needs.",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c8"
+   },
+   {
+    "text": "A violation is a Class C misdemeanor.",
+    "verbatim_quote": "An offense under this article is a Class C misdemeanor offense",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c9"
+   },
+   {
+    "text": "No license application is accepted before June 1st, 2027.",
+    "verbatim_quote": "The issuing official may not accept an application for a license until June 1 , 2027",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c10"
+   },
+   {
+    "text": "The ordinance took effect on December 14th, 2026.",
+    "verbatim_quote": "This ordinance takes effect on December 14 , 2026",
+    "source_url": "https://services.austintexas.gov/edims/document.cfm?id=487502",
+    "source_title": "City of Austin Ordinance No. 20261203-032",
+    "source_type": "primary_official",
+    "fetched": "2026-12-28",
+    "id": "tx-2026-0452-c11"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-28",
+    "note": "Admitted on the city's signed ordinance."
+   }
+  ],
+  "notes_for_editor": "Separate from the land code resolution in tx-2026-0106 and tx-2026-0115, which is still pending. The quote spacing around the dates follows the scanned text layer.",
+  "id": "tx-2026-0452",
+  "last_verified": "2026-12-28"
  }
 ]

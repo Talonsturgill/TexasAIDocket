@@ -2888,3 +2888,12 @@ and was read through `fetch_doc.py`.
 - **federalregister.gov article pages answer with a CAPTCHA.** Its API JSON answers cleanly and was used instead. The CAPTCHA was left alone.
 - **myrgv.com answers 403, and statnews.com and semiconductor.samsung.com are refused by `fetch_doc.py`.** Nothing was read from them.
 - **The PUCT calendar RSS lists comment deadlines on January 11th, January 22nd (Project 54233) and January 28th, 2027 (Project 60205, water, out of scope).**
+
+## 2026-12-28
+
+- **The Texas Register reads again through sos.texas.gov.** `texreg.sos.state.tx.us` answered 502, but `https://www.sos.texas.gov/texas-register/pdf/current-issues` links the current issue's whole sections as PDFs (`1225prop.pdf`, `1225adop.pdf`, `1225ia.pdf` for December 25th) and robots allows it. `pdftotext` over the three and one regular expression polls the week in seconds. December 25th carried nothing in scope.
+- **TxDOT documents under `txdot.gov/content/dam/docs` read whole with `fetch_doc.py`,** and a newsletter that prints only a quarter still carries a file date in its PDF properties.
+- **`rosap.ntl.bts.gov` serves Texas A&M Transportation Institute reports as full text PDFs.** Field tests of equipment TxDOT is buying live there, with real false alarm rates in them.
+- **`services.austintexas.gov/edims/document.cfm` ordinances carry a scanned text layer** whose dates have stray spaces. Quote the layer as it reads.
+- **KUT closes its article paths to this project in robots.txt and `crawl_boundary.forbidden()` does not list it.** `reverify.py` refuses it. Nothing in the record rests on it tonight.
+- **CourtListener's search API answers 401 without an account,** and the Texas Tribune feed at `feeds.texastribune.org/feeds/main/` answers whole.

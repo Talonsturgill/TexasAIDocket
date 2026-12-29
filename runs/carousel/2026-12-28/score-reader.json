@@ -1,0 +1,74 @@
+{
+  "lens": "reader",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Bespoke slide bar read frame by frame. Strong: slide 4's sweeper fills two thirds of the frame, low wide lens, brooms on a lime ring, Tower of the Americas and ten delineator posts receding, a real showstopper. Slide 9's full versus empty drawer is a picture made only for its sentence. Slide 3's balance carries exactly 15 signs (counted) against one detector cabinet, with brass, chain and walnut reading as distinct materials and cast shadows on the sweep. Slide 1's sweeper shadow on the caliche wall is a clever held reveal. Held down by: slide 2, where the 'blanks' read at feed size as reams of copier paper on pallets, the 110 and 117 sheets can't be told apart or counted, and the detector head perches on a paper stack. Slide 8, where the operator's hand is a smooth plastic kit hand and the lamp is a primitive cone, the standing 'kit person' charge. Slide 6, where the patrol car is a boxy low-detail model cropped off the right edge and the ramp beyond is an empty dark-violet field. Slide 5 is still a bar chart with toys at its feet, though heights are true to scale (39 bar about 0.78 of the 50 bar)."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.5,
+      "why": "Spine holds on the contact sheet: one cerulean and navy explainer palette, Fraunces headlines, Manrope deks, mono kicker and counter top left and right, site line and claim ids in the same footer seat on all nine. The lime accent means one thing (a thing the sensor flagged) on 4, 5 and 8 and is withheld on 7 as declared. The same white and blue sweeper runs 1 (shadow), 4, 5, 7 and 8 (in the printed still), a real motif changing state. Slide 8's orange desk and violet wall sits slightly outside the palette, and slide 6's placement breaks the story's order a little."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every slide numeral traces to figures.json and a quoted claim: 227/110/117 (c1, c2, c5), $3,000 and $45,000 with 15 computed as their ratio (c3, c6), 10 and 97 (c25), 50/39/8/3 (c26 to c29, summing to 100), 2:00 (c13), 2024 (c37 title). The pre-AI scoping is said plainly on 4, 5 and 9 and in the caption, and slide 4 scopes 'mainly street sweepers' to maintenance vehicles as c26 does. Looser in two places without changing what a reader believes: slide 2 'alert TxDOT and police' and the caption's 'Detector alerts go to the TransGuide traffic center and San Antonio police' compress c7, where TransGuide alerts operators and SAPD. Slide 9 'TxDOT's pages' covers a TTI researcher's newsletter piece plus the catalog page. All three sources listed in first_comment.txt are claim URLs."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A San Antonio reader learns what happened (sensors flagged sweepers, AI now filters), where (Interstate 35 and city exit ramps), why it exists (Officer Stephanie Brown, March 2011, slide 6), and what isn't public (slide 9, no rate, no ramp count). Who decided is named only as 'TxDOT' and 'TxDOT's program'. The deck never names the San Antonio District or TransGuide on a slide. When is 'within the past two years'. Nothing tells a Texan what they can do or whom to ask: the caption's closing question about TransGuide is the only pointer. Under the 10 descriptor, the body and the next step are missing."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "Cover 'The WRONG WAY sign lit up. For what?' with the sweeper's shadow earns the swipe. Frame 2 pays scale but not the hook, which waits to 4, and slide 3's cost ratio is a side road for an AI story and could be cut. Slide 6's 'Why it exists' arrives after the punchline and stalls the run into the turn at 7 ('Now AI takes a second look'). The close lands: an empty drawer beside the 97 cards is a clear final image."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Plain, specific and local: 'Meet the ramp sensor's usual suspects', the grackle on the bicycle, 'after bars close at 2:00 a.m.', the dignified handling of Officer Brown. House rules hold (no colons, dashes or banned words in deks I read). Flat spots: the cover's 'The ramp is drawn to illustrate.' is a stiff disclaimer in the most valuable line, and the caption's date-stamped ladder reads a little like a timeline template."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "Freeway ramp, sweeper, sign shop, balance and card drawers diverge from the last four (microscope and slide boxes, rural clinic, Gulf shore, pool and quilt). The question opening and the held-reveal shadow are fresh. One familiar move: the palette leans heavily on blue and violet, close to 12-23's violet and blue."
+    }
+  ],
+  "weighted_score": 7.64,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Cut slide 3's cost balance and move Officer Brown's frame up to slide 2 so the stake lands before the data, then name TxDOT's San Antonio District and TransGuide on the close as the holders of the missing post-AI count, so a Texan knows whom the question is for.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 2,
+      "problem": "The stacks read as copier paper reams on pallets, the 110 and 117 sheets can't be counted or told apart at feed size, and the detector head sits on top of a paper stack, so 'each blank is one ramp' doesn't land.",
+      "fix": "Model the blanks as thick rounded aluminium sign blanks with a red reflective face edge and set them in rows of ten at a camera low and close enough that the tens are countable, with the detector standing on its own pole beside the second stack rather than on it."
+    },
+    {
+      "slide": 8,
+      "problem": "The operator's hand and forearm are a smooth plastic kit hand and the desk lamp is a primitive cone, which reads as a mannequin.",
+      "fix": "Replace the hand with a sleeved forearm and a hand with knuckle and nail detail and skin subsurface, crop it larger at the lower right, and give the lamp a real shade with a rim, hinge and bulb glow casting the pool onto the print."
+    },
+    {
+      "slide": 6,
+      "problem": "The patrol car is a boxy low-detail model cropped off the right edge, and the left half of the frame is an empty dark-violet ramp with nothing to hold the eye.",
+      "fix": "Pull the camera back and lower so the whole rear three-quarter of a rounded, detailed patrol car (light bar, reflections, dew) sits in the lower right third, and bring the WRONG WAY sign and ramp curve forward into the empty left half in dawn rim light."
+    },
+    {
+      "slide": 5,
+      "problem": "Reads as a bar chart with toys at its feet, the standing 'flat chart' charge, and the 8 percent slot is an empty plinth that a reader can't decode.",
+      "fix": "Turn the columns into height marks painted on a true lineup wall behind each suspect at their scaled heights, and put a lone gust of blown leaves or a radar glitch symbol in the 8 percent slot so false calls have a subject."
+    }
+  ]
+}

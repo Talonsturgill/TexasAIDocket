@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-14 · Young County's handling of the Project Saltworks application has no fresh confirmation. The county weekly still refuses this project.
 - 2026-12-25 · Young County's next step on the Project Saltworks application is not confirmed. The county weekly stays closed to this project.
 - 2026-12-26 · Young County's next step on the Project Saltworks application is still unconfirmed.
+- 2026-12-28 · Young County's action on the Project Saltworks application is still unconfirmed.
 
 ## Evidence
 

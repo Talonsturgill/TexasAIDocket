@@ -11,7 +11,7 @@ SEG Solar announced Tomball #3, its fourth U.S. module factory. The company says
 - Public access: Write to the decider
 - Take part: https://www.prnewswire.com/news-releases/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas-302972632.html
 
-- Last checked: 2026-12-25
+- Last checked: 2026-12-28
 
 ## Dates
 
@@ -22,6 +22,7 @@ SEG Solar announced Tomball #3, its fourth U.S. module factory. The company says
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-25 · The company release is the only account read. Delivery of the plant is still ahead.
+- 2026-12-28 · SEG Solar's announcement of the Tomball factory reads the same. The plant is still a plan rather than a building.
 
 ## Evidence
 
