@@ -17,7 +17,7 @@
   {
    "id": "c2",
    "text": "The most common equipment, on about 110 of those ramps, is LED border-illuminated WRONG WAY signs that flash continuously at night and in other low light.",
-   "quote": "The most common equipment – covering about 110 ramps – are LED border-illuminated WRONG WAY signs that flash continuously during nighttime and other low light conditions",
+   "quote": "The most common equipment \u2013 covering about 110 ramps \u2013 are LED border-illuminated WRONG WAY signs that flash continuously during nighttime and other low light conditions",
    "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
    "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
    "source_type": "primary_official",
@@ -50,7 +50,7 @@
   {
    "id": "c5",
    "text": "Another 117 ramps carry detection systems using radar, thermal or optical cameras that spot a wrong-way driver and light the WRONG WAY signs in its path.",
-   "quote": "Another 117 ramps are covered by more advanced systems that use a variety of technologies – radar, thermal or optical cameras – to identify a WWD",
+   "quote": "Another 117 ramps are covered by more advanced systems that use a variety of technologies \u2013 radar, thermal or optical cameras \u2013 to identify a WWD",
    "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
    "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
    "source_type": "primary_official",
@@ -62,7 +62,7 @@
   {
    "id": "c6",
    "text": "Each detection system costs approximately $45,000 per ramp.",
-   "quote": "(system cost – approximately $45,000 per ramp)",
+   "quote": "(system cost \u2013 approximately $45,000 per ramp)",
    "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
    "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
    "source_type": "primary_official",
@@ -156,7 +156,7 @@
   {
    "id": "c14",
    "text": "TxDOT also has wrong-way systems in Austin, Dallas, El Paso, Fort Worth and Houston, and the newsletter calls San Antonio's the most widespread and evolving in Texas.",
-   "quote": "There are currently systems in Austin, Dallas, El Paso, Fort Worth, and Houston – but San Antonio was among the first to use these devices and has the most widespread and evolving system in Texas.",
+   "quote": "There are currently systems in Austin, Dallas, El Paso, Fort Worth, and Houston \u2013 but San Antonio was among the first to use these devices and has the most widespread and evolving system in Texas.",
    "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
    "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
    "source_type": "primary_official",
@@ -223,7 +223,7 @@
   },
   {
    "id": "c20",
-   "text": "Statewide, Texas averaged about 170 wrong-way crashes a year on controlled-access highways from 2010 to 2019, and 10 percent were fatal, according to TTI. These are Texas figures, not San Antonio figures.",
+   "text": "Texas averaged about 170 wrong-way crashes a year on its controlled-access highways in TTI's study period, and 10 percent resulted in a fatality. These are statewide figures, not San Antonio figures.",
    "quote": "On average, about 170 WWD crashes occurred each year and 10 percent resulted in a fatality.",
    "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
    "source_title": "Texas A&M Transportation Institute, Evaluation of Wrong-Way Driving Detection Technologies, Report 0-7119-R1, published January 2024, page 1",
@@ -235,8 +235,8 @@
   },
   {
    "id": "c21",
-   "text": "TTI's radar field test studied TraffiCalm radar detectors on Interstate 35 in northeast San Antonio that were installed in the fall of 2019. That equipment predates the AI video processing, so the radar results describe the older system and are never results of the AI.",
-   "quote": "These devices were manufactured by TraffiCalm® and installed in the fall of 2019.",
+   "text": "TTI's radar field test studied TraffiCalm radar detectors on Interstate 35 in northeast San Antonio that were installed in the fall of 2019. That equipment predates the AI video processing, so its results describe the older system and not the AI.",
+   "quote": "These devices were manufactured by TraffiCalm\u00ae and installed in the fall of 2019.",
    "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
    "source_title": "TTI Report 0-7119-R1, January 2024, page 75",
    "source_type": "primary_official",
@@ -328,7 +328,7 @@
   },
   {
    "id": "c29",
-   "text": "Three percent of radar detections were not vehicles at all but pedestrians, bicyclists and animals, mainly birds.",
+   "text": "Three percent of radar detections were pedestrians, bicyclists and animals, mainly birds, rather than vehicles.",
    "quote": "Three percent of the WW detections were non-vehicular, a category that includes pedestrians, bicyclists, and even animals (mainly birds).",
    "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
    "source_title": "TTI Report 0-7119-R1, January 2024, page 87",
@@ -422,7 +422,7 @@
   },
   {
    "id": "c37",
-   "text": "TTI concluded that however accurate the detector, every event still has to be reviewed by traffic center or agency staff before a response can begin.",
+   "text": "TTI concluded that however accurate the detector, each event must still be reviewed by traffic center or agency staff before a response can begin.",
    "quote": "each event must ultimately be reviewed by TMC/responsible agency staff before a response can be initiated",
    "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
    "source_title": "TTI Report 0-7119-R1, January 2024, page 95",
@@ -433,19 +433,61 @@
   }
  ],
  "rejected": [
-  {"finding": "Any false alert rate for San Antonio's detectors after the AI was added", "reason": "No fetched source gives one. The newsletter, the 2024 district summary and the catalog page say the AI reduces or filters false alerts but print no measured rate. May not be claimed."},
-  {"finding": "How many ramps or which corridors carry the AI video processing", "reason": "No fetched source states a count or a list. The 117 figure is the count of all detection ramps of any technology, not AI ramps. May not be claimed."},
-  {"finding": "Radar test results (97 events, 50, 39, 8, three percent, 36.34 seconds) as results of the AI", "reason": "TTI tested TraffiCalm radar installed in fall 2019, with data from March 2021 to June 2022, before the AI improvements the newsletter dates to the past two years. These figures describe the older equipment only."},
-  {"finding": "The optical FM 78 test (97 percent real, third-party review) as an AI result", "reason": "TTI describes a third-party verification process in a 2021 to 2022 vendor field test and never says it used AI."},
-  {"finding": "A 36 second average radar alert email", "reason": "The report gives an average of 36.34 seconds and a median of 36 seconds. 36 is the median."},
-  {"finding": "A publication day for the Texas TIM newsletter", "reason": "The PDF prints only '2nd Quarter, 2026'. No day or month appears. Dates in the PDF's embedded metadata are file timestamps, not a publication date. Cite it as the 2nd Quarter, 2026 issue."},
-  {"finding": "117 drivers apprehended as the same thing as, or caused by, the 117 detection ramps or the AI", "reason": "The newsletter gives 117 ramps and 117 drivers as separate counts, and credits the drivers to joint TxDOT and SAPD efforts across the program to date."},
-  {"finding": "Over 100 lives saved as a fact", "reason": "The newsletter says 'likely saving over 100 lives', the author's estimate. Usable only as his estimate (c9)."},
-  {"finding": "About 30 percent reduction in wrong-way activity credited to the detectors or AI", "reason": "The newsletter says 'this measure alone', meaning the flashing LED signs, citing 2018 research."},
-  {"finding": "About 170 crashes a year and 10 percent fatal as San Antonio figures", "reason": "TTI's figures are for all Texas controlled-access highways, 2010 to 2019."},
-  {"finding": "51 percent of San Antonio wrong-way drivers did not correct", "reason": "TTI's 51 percent pools 10 San Antonio radar sites with one Houston thermal camera site."},
-  {"finding": "Phone alerts are live for drivers on IH 35 South", "reason": "The newsletter says 'testing of cloud communications ... (applied on IH 35 South)'. The undated catalog page describes alerts as sent, but the dated source says testing."},
-  {"finding": "'thermal sensors utilizing AI to reduce false alarms' and 'very effective, but the best deterrent is to remain a vigilant defensive driver' (TxDOT story, June 6th, 2024)", "reason": "The page is live but concerns TxDOT's Fort Worth District, not San Antonio. The first string also appears with a capital T as a bullet item. Not evidence for this story."},
-  {"finding": "Scout note that sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf returned 404", "reason": "Not a rejection of content. The PDF returned 718.6 KB on 2026-12-29 and its extracted text is used in c15 to c18."}
+  {
+   "finding": "Any false alert rate for San Antonio's detectors after the AI was added",
+   "reason": "No fetched source gives one. The newsletter, the 2024 district summary and the catalog page say the AI reduces or filters false alerts but print no measured rate. May not be claimed."
+  },
+  {
+   "finding": "How many ramps or which corridors carry the AI video processing",
+   "reason": "No fetched source states a count or a list. The 117 figure is the count of all detection ramps of any technology, not AI ramps. May not be claimed."
+  },
+  {
+   "finding": "Radar test results (97 events, 50, 39, 8, three percent, 36.34 seconds) as results of the AI",
+   "reason": "TTI tested TraffiCalm radar installed in fall 2019, with data from March 2021 to June 2022, before the AI improvements the newsletter dates to the past two years. These figures describe the older equipment only."
+  },
+  {
+   "finding": "The optical FM 78 test (97 percent real, third-party review) as an AI result",
+   "reason": "TTI describes a third-party verification process in a 2021 to 2022 vendor field test and never says it used AI."
+  },
+  {
+   "finding": "A 36 second average radar alert email",
+   "reason": "The report gives an average of 36.34 seconds and a median of 36 seconds. 36 is the median."
+  },
+  {
+   "finding": "A publication day for the Texas TIM newsletter",
+   "reason": "The PDF prints only '2nd Quarter, 2026'. No day or month appears. Dates in the PDF's embedded metadata are file timestamps, not a publication date. Cite it as the 2nd Quarter, 2026 issue."
+  },
+  {
+   "finding": "117 drivers apprehended as the same thing as, or caused by, the 117 detection ramps or the AI",
+   "reason": "The newsletter gives 117 ramps and 117 drivers as separate counts, and credits the drivers to joint TxDOT and SAPD efforts across the program to date."
+  },
+  {
+   "finding": "Over 100 lives saved as a fact",
+   "reason": "The newsletter says 'likely saving over 100 lives', the author's estimate. Usable only as his estimate (c9)."
+  },
+  {
+   "finding": "About 30 percent reduction in wrong-way activity credited to the detectors or AI",
+   "reason": "The newsletter says 'this measure alone', meaning the flashing LED signs, citing 2018 research."
+  },
+  {
+   "finding": "About 170 crashes a year and 10 percent fatal as San Antonio figures",
+   "reason": "TTI's figures are for all Texas controlled-access highways, 2010 to 2019."
+  },
+  {
+   "finding": "51 percent of San Antonio wrong-way drivers did not correct",
+   "reason": "TTI's 51 percent pools 10 San Antonio radar sites with one Houston thermal camera site."
+  },
+  {
+   "finding": "Phone alerts are live for drivers on IH 35 South",
+   "reason": "The newsletter says 'testing of cloud communications ... (applied on IH 35 South)'. The undated catalog page describes alerts as sent, but the dated source says testing."
+  },
+  {
+   "finding": "'thermal sensors utilizing AI to reduce false alarms' and 'very effective, but the best deterrent is to remain a vigilant defensive driver' (TxDOT story, June 6th, 2024)",
+   "reason": "The page is live but concerns TxDOT's Fort Worth District, not San Antonio. The first string also appears with a capital T as a bullet item. Not evidence for this story."
+  },
+  {
+   "finding": "Scout note that sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf returned 404",
+   "reason": "Not a rejection of content. The PDF returned 718.6 KB on 2026-12-29 and its extracted text is used in c15 to c18."
+  }
  ]
 }

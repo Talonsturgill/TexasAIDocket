@@ -1,0 +1,493 @@
+{
+ "item_id": "tx-2026-0447",
+ "story": "TxDOT's San Antonio District added AI video processing to its wrong-way driver detectors so alerts go out only for real wrong-way drivers.",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "TxDOT has put wrong-way driving countermeasures on 227 freeway exit ramps around San Antonio, according to a Texas A&M Transportation Institute researcher writing in TxDOT's Texas TIM newsletter.",
+   "quote": "To reduce the occurrence and severity of WWD activity TxDOT has deployed countermeasures at 227 freeway exit ramps around the city.",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, San Antonio is Heading the Right Way In Wrong-Way Driver Technology, by Steve Venglar, Senior Research Engineer, Texas A&M Transportation Institute, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "speaker": "Steve Venglar, TTI, in TxDOT's newsletter",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c2",
+   "text": "The most common equipment, on about 110 of those ramps, is LED border-illuminated WRONG WAY signs that flash continuously at night and in other low light.",
+   "quote": "The most common equipment \u2013 covering about 110 ramps \u2013 are LED border-illuminated WRONG WAY signs that flash continuously during nighttime and other low light conditions",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c3",
+   "text": "Each flashing sign system costs approximately $3,000 per ramp.",
+   "quote": "(system cost - approximately $3,000 per ramp)",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c4",
+   "text": "The newsletter cites research finding the flashing signs alone reduce wrong-way activity by about 30 percent. That figure is for the signs and is not a result of the detectors or the AI.",
+   "quote": "Research has shown this measure alone reduces WWD activity by about 30 percent",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2, citing NCHRP Research Report 881 (2018)",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c5",
+   "text": "Another 117 ramps carry detection systems using radar, thermal or optical cameras that spot a wrong-way driver and light the WRONG WAY signs in its path.",
+   "quote": "Another 117 ramps are covered by more advanced systems that use a variety of technologies \u2013 radar, thermal or optical cameras \u2013 to identify a WWD",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "117 here is a count of ramps. It is not the 117 drivers apprehended in c8.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c6",
+   "text": "Each detection system costs approximately $45,000 per ramp.",
+   "quote": "(system cost \u2013 approximately $45,000 per ramp)",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c7",
+   "text": "The detection systems send alerts to the TransGuide traffic management center, which alerts TxDOT operators and San Antonio police and starts a joint field response to find and stop the driver.",
+   "quote": "These systems also send alerts to the TransGuide traffic management center, alerting TxDOT operators and SAPD about the WWD event, initiating a joint field response to find and stop the WWD.",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c8",
+   "text": "The newsletter credits joint work by TxDOT and San Antonio police with directly leading to the apprehension of 117 wrong-way drivers to date, across the whole program and not the AI alone.",
+   "quote": "joint efforts by TxDOT and SAPD have directly led to apprehending 117 wrong-way drivers",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "speaker": "Steve Venglar, TTI, in TxDOT's newsletter",
+   "note": "117 here is a count of drivers. It is not the 117 detection ramps in c5.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c9",
+   "text": "The article's author estimates those apprehensions likely saved over 100 lives. That is his estimate and not a measured count.",
+   "quote": "117 wrong-way drivers, likely saving over 100 lives.",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "speaker": "Steve Venglar, TTI, author's own estimate",
+   "note": "Must be attributed as the author's estimate. Never state lives saved as fact.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c10",
+   "text": "Within the past two years, the newsletter says, the San Antonio program began using AI in video processing to separate non wrong-way events picked up by its detectors, so alerts go out only for genuine wrong-way drivers.",
+   "quote": "using artificial intelligence (AI) in video processing to isolate non-WWD events from WWD detection equipment (and send alerts only when genuine WWD events are occurring)",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The newsletter gives no ramp count for the AI and no false alert rate before or after it.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c11",
+   "text": "In the same two years the program tested cloud communications that send wrong-way alerts straight to drivers' mobile phones, applied on IH 35 South.",
+   "quote": "Within the past two years, improvements have included testing of cloud communications to send WWD alerts directly to motorists via their mobile phones (applied on IH 35 South)",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The newsletter calls this testing. The undated innovation catalog page describes geofenced alerts as sent. Use the newsletter's word.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c12",
+   "text": "The program began as a multi-agency effort after San Antonio Police Officer Stephanie Brown was killed by an intoxicated wrong-way driver while answering a 911 call in March 2011.",
+   "quote": "Officer Stephanie Brown, who was killed in the line of duty by an intoxicated wrong-way driver while responding to a 911 call in March 2011.",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c13",
+   "text": "San Antonio's wrong-way event records show these events usually happen at night, especially after places that serve alcohol close at 2:00 a.m.",
+   "quote": "these events typically occur during nighttime hours, especially after establishments that serve alcohol close at 2:00 a.m.",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c14",
+   "text": "TxDOT also has wrong-way systems in Austin, Dallas, El Paso, Fort Worth and Houston, and the newsletter calls San Antonio's the most widespread and evolving in Texas.",
+   "quote": "There are currently systems in Austin, Dallas, El Paso, Fort Worth, and Houston \u2013 but San Antonio was among the first to use these devices and has the most widespread and evolving system in Texas.",
+   "url": "https://www.txdot.gov/content/dam/docs/division/trf/tim/tim-newsletter-2nd-qtr-2026.pdf",
+   "source_title": "TxDOT Texas TIM newsletter, 2nd Quarter, 2026, Venglar article, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c15",
+   "text": "A 2024 San Antonio District summary says wrong-way alerts were posted to dynamic message signs set about every two miles along most of the district's freeways.",
+   "quote": "messages posted to dynamic message signs (DMS) located approximately every two miles along most freeways",
+   "url": "https://www.txdot.gov/content/dam/docs/division/str/district-innovation-summaries/sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf",
+   "source_title": "TxDOT San Antonio District, Next-Generation Wrong-Way Driving Countermeasures, Innovation and Technology Deployment Summary, 2024, page 1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c16",
+   "text": "The district said there was a lag both in operators posting those alerts and in how far a wrong-way driver travels before right-way drivers see the message.",
+   "quote": "There is a lag in both the time it takes operators to post WWD alerts on the DMS and the amount of WWD travel time before right-way drivers see the alert message.",
+   "url": "https://www.txdot.gov/content/dam/docs/division/str/district-innovation-summaries/sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf",
+   "source_title": "TxDOT San Antonio District, Next-Generation Wrong-Way Driving Countermeasures, 2024, page 1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c17",
+   "text": "The district said its ramp detectors treat any vehicle or object coming at the sensor as a wrong-way driver, including police and maintenance vehicles, and can be set off by bicyclists, pedestrians and even animals.",
+   "quote": "even if there is a legitimate reason for the vehicle to be there (e.g., law enforcement, maintenance). In addition, these sensors can detect bicyclists, pedestrians, and even animals and set off a WWD warning.",
+   "url": "https://www.txdot.gov/content/dam/docs/division/str/district-innovation-summaries/sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf",
+   "source_title": "TxDOT San Antonio District, Next-Generation Wrong-Way Driving Countermeasures, 2024, page 1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Quote spans PDF line breaks. The extraction carries a double space after 'vehicle'. Whitespace normalised to single spaces, characters otherwise exact.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c18",
+   "text": "In 2024 the district described AI-enhanced video processing as an improvement being made to its detectors, filtering out detections that are not wrong-way driving so alerts are sent only for genuine threats.",
+   "quote": "to filter out detections that are not WWD related, resulting in alerts only being sent when genuine WWD threats exist",
+   "url": "https://www.txdot.gov/content/dam/docs/division/str/district-innovation-summaries/sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf",
+   "source_title": "TxDOT San Antonio District, Next-Generation Wrong-Way Driving Countermeasures, 2024, page 2",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The full sentence opens 'Additional improvements are being made', so in 2024 this was work in progress.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c19",
+   "text": "TxDOT's innovation catalog says the San Antonio District's next-generation system uses AI to improve reliability and reduce false alerts. The page carries no date, no ramp count and no measured false alert rate.",
+   "quote": "The system also uses AI to improve reliability and reduce false alerts.",
+   "url": "https://www.txdot.gov/about/programs/innovative-transportation/innovative-transportation-in-texas/txdots-innovation-catalog/next-generation-wrong-way-driving-countermeasures.html",
+   "source_title": "TxDOT Innovation Catalog, Next-generation wrong-way driving countermeasures (web page, undated)",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c20",
+   "text": "Texas averaged about 170 wrong-way crashes a year on its controlled-access highways in TTI's study period, and 10 percent resulted in a fatality. These are statewide figures, not San Antonio figures.",
+   "quote": "On average, about 170 WWD crashes occurred each year and 10 percent resulted in a fatality.",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "Texas A&M Transportation Institute, Evaluation of Wrong-Way Driving Detection Technologies, Report 0-7119-R1, published January 2024, page 1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Period is in the preceding sentence on the same page, 'From 2010 to 2019, approximately 1700 WWD crashes occurred in Texas on controlled-access highways'.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c21",
+   "text": "TTI's radar field test studied TraffiCalm radar detectors on Interstate 35 in northeast San Antonio that were installed in the fall of 2019. That equipment predates the AI video processing, so its results describe the older system and not the AI.",
+   "quote": "These devices were manufactured by TraffiCalm\u00ae and installed in the fall of 2019.",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 75",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c22",
+   "text": "TTI had radar event data from March 2021 through June 2022 for 16 Interstate 35 exit ramps.",
+   "quote": "WW event data from March 2021 through June 2022 were available for 16 I35 exit ramps with radar detection equipment",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 85",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c23",
+   "text": "TTI dropped from its analysis any ramp where more than 25 percent of calls were false calls of unknown cause, saying recalibration could fix those sites.",
+   "quote": "sites with greater than 25 percent false calls due to unknown causes were removed from the analysis",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 85",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c24",
+   "text": "The removed ramps listed in Table 7 are the northbound I35 exits to Splashtown Dr. and Rittiman Rd., the southbound I410 exit to Binz-Engleman Rd., and the southbound I35 exits to Walters St., Rittiman Rd. and Eisenhauer Rd.",
+   "quote": "NB-160; I35 Exit to Splashtown Dr. NB-164A; I35 Exit to Rittiman Rd. SB-30; I410 Exit to Binz-Engleman Rd. SB-159B; I35 Exit to Walters St. SB-164A; I35 Exit to Rittiman Rd. SB-164B; I35 Exit to Eisenhauer Rd.",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 86, Table 7, I35 Radar Sites Removed from Analysis Due to High False Call Rate",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Quote is the table's rows joined in reading order. Table prints no total. Any count of removed ramps must be computed, never typed.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c25",
+   "text": "The radar detectors at the 10 Interstate 35 ramps left in the dataset detected 97 wrong-way events between March 2021 and June 2022.",
+   "quote": "the WWD radar sensing technology at the 10 I35 ramps represented in the final dataset detected 97 WW events between March 2021 and June 2022",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 86",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Pre-AI radar equipment. See c21.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c26",
+   "text": "In that radar test 50 percent of detections were vehicles coming toward the detector that were not wrong-way drivers, mainly street sweepers among the maintenance vehicles.",
+   "quote": "50 percent of all WW detections were vehicles moving toward the detection system (opposite the regular flow direction of traffic) that were not actually WW drivers. This group included maintenance vehicles (mainly street sweepers)",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 86",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Pre-AI radar equipment. The group also included reversing and emergency vehicles.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c27",
+   "text": "True wrong-way drivers made up 39 percent of the radar detections.",
+   "quote": "True WWD events constituted 39 percent of all detections",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 86",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Pre-AI radar equipment.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c28",
+   "text": "The radar system's false call rate in the filtered dataset was 8 percent.",
+   "quote": "The false call rate for the radar warning WWD detection and warning system was 8 percent",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 87",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Pre-AI radar equipment, after high false call ramps were removed. Never a before or after figure for the AI.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c29",
+   "text": "Three percent of radar detections were pedestrians, bicyclists and animals, mainly birds, rather than vehicles.",
+   "quote": "Three percent of the WW detections were non-vehicular, a category that includes pedestrians, bicyclists, and even animals (mainly birds).",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 87",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Pre-AI radar equipment.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c30",
+   "text": "Radar alert emails reached TxDOT's traffic management center an average of 36.34 seconds after detection, with a median of 36 seconds.",
+   "quote": "The average latency was 36.34 seconds with a median of 36 seconds",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 87",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "36.34 is the mean and 36 the median. Never write a 36 second average.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c31",
+   "text": "A separate TTI field test of an ISS optical camera system on the I35 northbound exit ramp to FM 78 produced 183 alerts between April 2021 and January 2022.",
+   "quote": "The field test of ISS optical sensing WWD detection technology at the I35 northbound exit ramp to FM 78 resulted in 183 WW alerts between April 2021 and January 2022.",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 88",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "A vendor field test in 2021 to 2022, before the newsletter's two year window. Not the AI described in c10.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c32",
+   "text": "At that FM 78 ramp, 97 percent of the events the optical system detected were real wrong-way drivers.",
+   "quote": "97 percent of the detected WW events were WW drivers",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 88",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c33",
+   "text": "In the optical test a third-party verification process reviewed each event's photos and video and decided whether it was a true wrong-way driver before an email alert went to TransGuide.",
+   "quote": "A third-party verification process reviews the photo and videos and determines if the event is a true WW driver.",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 78",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The report does not say whether this review used AI. Never describe it as AI.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c34",
+   "text": "Optical system alerts took an average of 82.89 seconds to reach the traffic management center, and TTI judged it probable that the third-party review added to the delay.",
+   "quote": "It is probable that the third-party review of ISS WWD alert events to filter out non-WWD events contributes to the observed latencies",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 89",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The 82.89 figure is on the same page, 'from the ISS optical sensing system was 82.89 seconds'.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c35",
+   "text": "Across 10 radar sites on I35 in San Antonio and one thermal camera site in Houston, slightly more than half of wrong-way drivers, 51 percent, did not correct course on the ramp or frontage road.",
+   "quote": "Slightly more than half of WW drivers (51 percent) did not correct their WWD activity along the ramp or frontage road.",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 94",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Includes a Houston site. Never report it as a San Antonio only figure.",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c36",
+   "text": "TTI found the system that used a third-party filtering service still produced false calls.",
+   "quote": "the system that used a third-party filtering service still produced false calls",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 95",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  },
+  {
+   "id": "c37",
+   "text": "TTI concluded that however accurate the detector, each event must still be reviewed by traffic center or agency staff before a response can begin.",
+   "quote": "each event must ultimately be reviewed by TMC/responsible agency staff before a response can be initiated",
+   "url": "https://rosap.ntl.bts.gov/view/dot/73232/dot_73232_DS1.pdf",
+   "source_title": "TTI Report 0-7119-R1, January 2024, page 95",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0447"
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "Any false alert rate for San Antonio's detectors after the AI was added",
+   "reason": "No fetched source gives one. The newsletter, the 2024 district summary and the catalog page say the AI reduces or filters false alerts but print no measured rate. May not be claimed."
+  },
+  {
+   "finding": "How many ramps or which corridors carry the AI video processing",
+   "reason": "No fetched source states a count or a list. The 117 figure is the count of all detection ramps of any technology, not AI ramps. May not be claimed."
+  },
+  {
+   "finding": "Radar test results (97 events, 50, 39, 8, three percent, 36.34 seconds) as results of the AI",
+   "reason": "TTI tested TraffiCalm radar installed in fall 2019, with data from March 2021 to June 2022, before the AI improvements the newsletter dates to the past two years. These figures describe the older equipment only."
+  },
+  {
+   "finding": "The optical FM 78 test (97 percent real, third-party review) as an AI result",
+   "reason": "TTI describes a third-party verification process in a 2021 to 2022 vendor field test and never says it used AI."
+  },
+  {
+   "finding": "A 36 second average radar alert email",
+   "reason": "The report gives an average of 36.34 seconds and a median of 36 seconds. 36 is the median."
+  },
+  {
+   "finding": "A publication day for the Texas TIM newsletter",
+   "reason": "The PDF prints only '2nd Quarter, 2026'. No day or month appears. Dates in the PDF's embedded metadata are file timestamps, not a publication date. Cite it as the 2nd Quarter, 2026 issue."
+  },
+  {
+   "finding": "117 drivers apprehended as the same thing as, or caused by, the 117 detection ramps or the AI",
+   "reason": "The newsletter gives 117 ramps and 117 drivers as separate counts, and credits the drivers to joint TxDOT and SAPD efforts across the program to date."
+  },
+  {
+   "finding": "Over 100 lives saved as a fact",
+   "reason": "The newsletter says 'likely saving over 100 lives', the author's estimate. Usable only as his estimate (c9)."
+  },
+  {
+   "finding": "About 30 percent reduction in wrong-way activity credited to the detectors or AI",
+   "reason": "The newsletter says 'this measure alone', meaning the flashing LED signs, citing 2018 research."
+  },
+  {
+   "finding": "About 170 crashes a year and 10 percent fatal as San Antonio figures",
+   "reason": "TTI's figures are for all Texas controlled-access highways, 2010 to 2019."
+  },
+  {
+   "finding": "51 percent of San Antonio wrong-way drivers did not correct",
+   "reason": "TTI's 51 percent pools 10 San Antonio radar sites with one Houston thermal camera site."
+  },
+  {
+   "finding": "Phone alerts are live for drivers on IH 35 South",
+   "reason": "The newsletter says 'testing of cloud communications ... (applied on IH 35 South)'. The undated catalog page describes alerts as sent, but the dated source says testing."
+  },
+  {
+   "finding": "'thermal sensors utilizing AI to reduce false alarms' and 'very effective, but the best deterrent is to remain a vigilant defensive driver' (TxDOT story, June 6th, 2024)",
+   "reason": "The page is live but concerns TxDOT's Fort Worth District, not San Antonio. The first string also appears with a capital T as a bullet item. Not evidence for this story."
+  },
+  {
+   "finding": "Scout note that sat-next-generation-wrong-way-driving-countermeasures-fnl.pdf returned 404",
+   "reason": "Not a rejection of content. The PDF returned 718.6 KB on 2026-12-29 and its extracted text is used in c15 to c18."
+  }
+ ]
+}

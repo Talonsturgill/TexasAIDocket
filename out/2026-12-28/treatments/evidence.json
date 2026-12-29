@@ -1,0 +1,238 @@
+{
+  "lens": "THE EVIDENCE DRAWN DIRECTLY",
+  "tone": "explainer",
+  "concept": "Every picture is the measured thing itself at true scale: the sign that flashed, the 227 ramps as two stacks of sign blanks, 15 sign kits weighed against one sensor, the 97 test alerts filed in steel card drawers, and a second drawer, since the AI, that nobody has filled yet.",
+  "why_this_story_this_way": "This is a story about a count that was wrong. The radar counted street sweepers as wrong-way drivers, and a field test sorted 97 events into what really tripped them. A reader trusts that sort if they can see it as physical things with weight and edges they could count, filed and set aside by hand. That keeps every share honest at feed size, and the close can show the evidence that doesn't exist yet as an empty drawer.",
+  "spine": [
+    "1 COVER. A flashing WRONG WAY sign and its radar head at a San Antonio exit ramp, seen from the pavement. A long shadow of something unseen crosses the lane from the bottom edge. It withholds who tripped it.",
+    "2 THE EQUIPMENT. Two stacks of aluminium sign blanks on a sign shop floor, one blank per ramp. About 110 carry signs only and 117 add sensors, so the 227 can be counted on the edges.",
+    "3 THE COST. A plan relief of two equal yard bays. Fifteen LED sign kits fill one, and one sensor kit sits in the other. Each bay holds the same $45,000.",
+    "4 THE FAULT. The reveal of the cover's shadow. A street sweeper fills the ramp as it comes past the sensor post, the sign flashing at it and an operator in the cab.",
+    "5 THE MEASUREMENT. The 97 field test events filed as index cards in four steel drawers, one drawer per cause, each drawer's length set by its share. The true wrong-way drawer carries the accent.",
+    "6 THE HOUR. TransGuide at 2 a.m., where the alerts land. An operator at the console, a bar-index wall clock at 2:00, and on the monitor one genuine wrong-way car boxed in the accent.",
+    "7 THE REASON. A dignified first-light frame. A San Antonio police patrol car parks on the shoulder under the ramp's sign while an officer on duty today looks up at it. It stands for why the program began in 2011.",
+    "8 THE AI'S JOB. The same 97 cards laid flat in plan on a steel bench. The test's non wrong-way share lies face down and the true share lies face up with an accent edge, which shows what the AI is built to set aside. It is labelled as the test from before the AI.",
+    "9 THE CLOSE. Two drawers side by side in the studio. On the left the full 97-card test drawer from 2021 to 2022. On the right a new drawer labelled since the AI, holding only blank guide cards, because no source publishes a rate or a ramp count for it."
+  ],
+  "frames": [
+    {
+      "slide": 1,
+      "layout": "FULL_BLEED",
+      "render": "txthree",
+      "bleeds": ["left", "right", "bottom"],
+      "feel_and_know": "Feel the alarm of a sign lit for someone. Know that sensors light these signs. The reader can't tell yet who set it off.",
+      "headline": "The sign flashed. Who tripped it?",
+      "dek": "San Antonio's wrong-way driver sensors kept calling out street sweepers. TxDOT added AI to decide which alerts are real.",
+      "subject": "An MUTCD WRONG WAY sign (0.91 x 0.61 m) on two posts at the top of an exit ramp, its LED border lit, and beside it the radar head on its pole aimed down the lane. The sign and post fill two thirds of the frame height. The ramp's asphalt and white edge line run toward the camera. A long, hard shadow of an unseen vehicle body enters from the bottom edge.",
+      "hero_state": "the sign lit at flash peak, the radar head angled toward the camera, the lane empty except for the shadow",
+      "camera": "worm's eye at 0.35 m above the asphalt, 4 m from the sign, 24 mm equivalent, tilted up so the sign stands against the sky",
+      "world": "TXT.V2_WORLD.explainer (v2explainer), a clear early morning with the key low at az 70 and el 12 so the shadow runs long across the ramp",
+      "kit": "K.make('highway', { lanes: 2, embank: true, seed: 4 }) for the mainlanes below the crest, a NEW wrong_way_sign, a NEW wwd_sensor_head on its pole and cabinet, K.make('pavement_marker', { color: 'red' }) studs along the edge line, K.make('mesquite', { seed: 2 }) on the verge, TXT.ground({ surface: 'asphalt' }), TXT.contact on posts and pole, TXT.weather({ grime: 0.4, height: 0.6 })",
+      "figure_in_art": "none. The cover withholds the answer.",
+      "type_seat": "headline top left in the open sky above the sign, seated with TXLOOK.typeSeat",
+      "acceptance": [
+        "At 432 px the sign's red sheeting, its white WRONG WAY legend band and its lit LED border read as one real sign occupying at least 0.45 of the frame height. A frame with no sign, or a flat red rectangle without posts, post shadows and sheeting falloff, fails.",
+        "A cast shadow with a vehicle silhouette enters from the bottom edge and lies on the asphalt. A frame with no shadow, or with the vehicle itself visible, fails.",
+        "The radar head is a modelled housing with a hood and bracket on a galvanized pole that throws its own shadow. A grey box fails."
+      ]
+    },
+    {
+      "slide": 2,
+      "layout": "FIGURE_SCALE",
+      "render": "txthree",
+      "bleeds": ["bottom", "right"],
+      "feel_and_know": "Feel the size of the program as something a crew handles. Know there are 227 ramps, split almost evenly between signs only and signs plus sensors.",
+      "headline": "227 exit ramps, two ways to watch",
+      "dek": "TxDOT's San Antonio District has equipment on 227 exit ramps. About 110 carry flashing LED wrong way signs. Another 117 add radar, thermal or optical sensors. Each blank is one ramp.",
+      "subject": "Two stacks of 3 mm aluminium sign blanks (0.91 x 0.61 m) lie flat on a sign shop floor, with exactly 110 blanks in the left stack and 117 in the right. The stacked edges are ridged so the blanks read as layers. A finished LED wrong way sign face rests on top of the left stack, and a radar head with its bracket rests on top of the right. Both stacks fill two thirds of the frame width. A person (K.make('person', { role: 'worker', pose: 'kneel', vest: true })) kneels at the right stack for scale, hand on the top blank.",
+      "hero_state": "both stacks squared and side by side, edges lit by a window key from the left",
+      "camera": "orthographic front elevation at 0.4 m height, the stacks' edges parallel to the frame so the layer count holds, cropped so the stacks fill the lower 0.6 of the frame",
+      "world": "TXT.interior({ w: 14, d: 10, h: 5, floor: 'concrete', wall: 0x9fc3e0, window: 'left', light: 0.7 }), a TxDOT sign shop with a cerulean painted block wall and morning light through a high window",
+      "kit": "NEW sign_blank_stack (n blanks, 0.91 x 0.61 x 0.003 m each, seeded 1 to 3 mm lateral jitter, a mill-finish aluminium edge), a NEW wrong_way_sign in the laid flat state, a NEW wwd_sensor_head in the head-only part, K.make('person', ...), TXT.interior, TXT.contact",
+      "figure_in_art": "227 ramps as 110 plus 117 blanks. The counts are read from figures.json in the slide's code, and the stack heights come from n times 3 mm.",
+      "type_seat": "headline and dek in the upper wall above the stacks, set as a left column",
+      "acceptance": [
+        "The slide code builds the stacks from figures.json counts that sum to the 227 figure. A frame whose stacks are drawn from a typed number, or that shows one stack, fails.",
+        "At 1080 px the individual blank edges are distinguishable as layers on both stacks. A smooth extruded block fails.",
+        "The kneeling worker touches the stack and has a contact shadow. A floating figure, or one seen small from behind, fails."
+      ]
+    },
+    {
+      "slide": 3,
+      "layout": "DIAGRAM",
+      "render": "txbench",
+      "bleeds": ["left", "right"],
+      "feel_and_know": "Feel the weight of the price difference. Know that a sensor ramp costs as much as many sign ramps.",
+      "headline": "One sensor ramp costs 15 sign ramps",
+      "dek": "Signs run about $3,000 a ramp and cut wrong-way activity about 30 percent in published research. Sensors run about $45,000 a ramp. Both bays hold the same money.",
+      "subject": "A plan view material relief of two equal yard bays (each 4.8 x 3.4 m) on caliche, separated by a painted thermoplastic line. The left bay holds 15 LED sign kits laid face up in a 5 by 3 grid, each a 0.91 x 0.61 m red sign with its U-channel posts bundled beside it. The right bay holds one sensor kit at its centre: the radar head, a 3.5 m galvanized pole lying down, its control cabinet and a coil of conduit. Together the two bays fill 0.8 of the frame.",
+      "hero_state": "everything lying flat as delivered, read in plan",
+      "camera": "plan view, TXBENCH.relief under the chassis key",
+      "world": "a measured relief on TXLOOK.sky2d ground with TXLOOK.reliefLight()",
+      "kit": "TXBENCH.relief with a height function giving caliche 0, the bay line 0.004 m, sign blanks 0.02 m, LED border beads 0.012 m above the sheeting, posts 0.05 m, the pole 0.11 m and the cabinet 0.38 m. The albedo function gives caliche cream, sheeting red (a retroreflective material red, never flag red), legend white, galvanized blue grey and cabinet putty. The specular function gives sheeting 0.25, aluminium and galvanized 0.7 and caliche 0.05.",
+      "figure_in_art": "the ratio 15, computed in code as 45000 divided by 3000 from figures.json. The grid is built from that value.",
+      "type_seat": "headline in a right column over the sensor bay's empty caliche",
+      "acceptance": [
+        "The left bay contains exactly as many sign kits as the computed ratio, built in a loop from figures.json. A frame where the count is typed, or where the signs are flat colour without cast shadows, fails.",
+        "The cabinet and pole cast shadows longer than the signs do, which shows the measured height difference. A relief with uniform height fails.",
+        "The red of the sheeting measures more than 12 deltaE from #BF0A30."
+      ]
+    },
+    {
+      "slide": 4,
+      "layout": "FULL_BLEED",
+      "render": "txthree",
+      "bleeds": ["left", "right", "bottom", "top"],
+      "feel_and_know": "The reveal, with the absurdity of it and some sympathy for the operator. Know that the older sensors read anything approaching as a wrong-way driver.",
+      "headline": "To the radar, a sweeper looked wrong",
+      "dek": "Older sensors read any vehicle or object approaching as a wrong-way driver. Maintenance crews, police, bicyclists, pedestrians and animals all set them off.",
+      "subject": "A municipal street sweeper (NEW, 2.5 x 3.1 x 6.6 m) fills two thirds of the frame as it comes along the ramp gutter toward the camera. Its gutter brooms are spinning and dust is lifting, its amber beacon is on, and an operator sits in the cab (K.make('person', { role: 'worker', pose: 'sit_drive' })). The radar head on its pole stands in the near left foreground, soft and aimed at the sweeper. The WRONG WAY sign flashes behind it. A live oak and the concrete overpass sit in the far distance.",
+      "hero_state": "the sweeper mid-pass, brooms down, the sign at flash peak",
+      "camera": "low three quarter at 1.1 m height, 7 m from the sweeper's front corner, 35 mm, the sensor pole cropped at the left edge",
+      "world": "v2explainer at mid morning, the key at az -40 and el 28, a clean cerulean sky",
+      "kit": "NEW street_sweeper, built the kit vehicle way (side profile extrude, cab forward, hopper, a water tank, two 1.0 m gutter brooms and a main pickup broom, beacon), K.make('person', { pose: 'sit_drive' }) in the cab, NEW wwd_sensor_head, NEW wrong_way_sign, K.make('highway', { overpass: true }), K.make('live_oak', { seed: 5 }), TXT.ground asphalt, TXT.scatter({ kind: 'grass' }) on the verge, TXT.weather",
+      "figure_in_art": "none. The dek carries the claim.",
+      "type_seat": "headline across the top sky, dek stacked under it on TXLOOK.typeWash",
+      "acceptance": [
+        "The sweeper is a modelled vehicle with readable brooms, a hopper, a cab glass and a person inside, occupying at least 0.5 of the frame area. A box truck, a generic van or a capsule driver fails.",
+        "The radar head and the sweeper are both in frame, with the head aimed at the sweeper. A frame missing either fails.",
+        "The sweeper and the pole have contact shadows that agree with the key direction."
+      ]
+    },
+    {
+      "slide": 5,
+      "layout": "OBJECT_AND_CAPTION",
+      "render": "txthree",
+      "bleeds": ["bottom", "left"],
+      "feel_and_know": "The satisfaction of an honest audit. Know the field test's split. Half the events were vehicles that were not wrong-way drivers, 39 percent were true wrong-way drivers, 8 percent were false calls with nothing there, and 3 percent were people and animals.",
+      "headline": "97 alerts, sorted by what tripped them",
+      "dek": "Texas A&M Transportation Institute tested the radar on ten I-35 ramps from March 2021 to June 2022, before the AI. Each card is one event, filed by its published share.",
+      "subject": "Four steel 3 by 5 index card drawers stand side by side, pulled out toward the camera. Each holds one block of upright cards behind a pressboard guide card. The drawers' lengths come from their card counts at one fixed pitch, so the vehicles-not-wrong-way drawer runs longest and out of frame toward the lens, the true wrong-way drawer is next, and the false-call and people-and-animals drawers are short. The true wrong-way guide tab is in the accent. Labels sit on TXLOOK.css accent pills (true drawer) and white pills (the other three), printing the percent only. Together the drawers fill two thirds of the frame.",
+      "hero_state": "the drawers pulled out to their lengths, cards upright, guide tabs proud",
+      "camera": "raked three quarter macro, 0.6 m from the front of the nearest drawer at 0.25 m above the bench, 50 mm, shallow depth so the long drawer's tail softens",
+      "world": "TXT.studio(R, { tone: 'explainer' }), a seamless ice blue sweep with a cerulean wall and a soft key from upper right",
+      "kit": "K.make('index_card_drawer', { blocks: 1, per: n_i, length: n_i * pitch, flagged: i === true_idx, flag: accent, divider: 0xd9cfa8 }) four times, TXT.studio, TXT.contact",
+      "figure_in_art": "the 97 events and the four shares. figures.json carries the four apportioned card counts, computed from the published percents by largest remainder to total 97 and labelled modeled. The slide asserts that they sum to 97, and the copy prints only the published percents.",
+      "type_seat": "headline lower left on the sweep floor in front of the short drawers",
+      "acceptance": [
+        "Four drawers are present and their lengths differ in the order 50, 39, 8 and 3 percent. Card counts are read from figures.json and asserted in code to sum to the 97 figure. A frame that shows one undivided drawer, or equal drawers, fails.",
+        "Only the true wrong-way drawer carries the accent, and no other element on the frame uses it.",
+        "Cards read as separate upright leaves at 1080 px, with contact shadows under every drawer."
+      ]
+    },
+    {
+      "slide": 6,
+      "layout": "SPLIT_HORIZON",
+      "render": "txthree",
+      "bleeds": ["left", "right", "bottom"],
+      "feel_and_know": "Feel the vigil of a night shift. Know when events cluster and who gets the alert.",
+      "headline": "After the bars close at 2 a.m.",
+      "dek": "Events cluster after bars close at 2:00 a.m. Sensors light the signs and alert the TransGuide traffic center and San Antonio police.",
+      "subject": "A TransGuide operator at a console seen from over the shoulder at three quarter, face in profile and lit by the screens (K.make('person', { role: 'official', pose: 'sit_read' }) in K.make('office_chair', { style: 'mesh' }) at K.make('desk')). Three K.make('monitor', { screen: 'dash' }) sit on the desk, and the centre one shows a ramp camera feed with one car boxed by an accent rectangle. A wall clock with bar indices and no numerals reads 2:00. Operator, desk and monitors fill two thirds of the frame.",
+      "hero_state": "the operator leaning in toward the boxed car",
+      "camera": "eye height 1.25 m, 2.2 m behind and right of the operator, 40 mm, the clock high on the wall at upper right",
+      "world": "TXT.interior({ w: 10, d: 8, h: 3.6, floor: 'concrete', wall: 0x3b4f9a, window: 'none', light: 0.5 }), a control room in cobalt and periwinkle with monitor glow as a warm key and a cool fill from the ceiling. It is lifted, never black.",
+      "kit": "person, office_chair, desk, monitor (three), TXT.interior, a NEW wall_clock (0.36 m diameter, bar indices, hands posed from figures.json 2:00)",
+      "figure_in_art": "the 2:00 a.m. clustering, as the clock's hands posed in code from figures.json",
+      "type_seat": "headline in the right column on the wall beside the clock",
+      "acceptance": [
+        "The clock's hand angles are computed from the figures.json time and the dial carries no printed numerals. A clock with numerals, or no clock, fails.",
+        "A person is visible at the console in profile or three quarter with a lit face. A figure seen only from behind fails.",
+        "value_register puts near black at 0.25 of the frame or less. The cure for a dark frame is to raise the fill light, never to grade it."
+      ]
+    },
+    {
+      "slide": 7,
+      "layout": "CLOSE_CROP",
+      "render": "txthree",
+      "bleeds": ["right", "bottom"],
+      "feel_and_know": "Quiet respect. Know why the program exists, with no crash shown.",
+      "headline": "It began with an officer in 2011",
+      "dek": "The program began after SAPD Officer Stephanie Brown was killed by an intoxicated wrong-way driver in March 2011.",
+      "subject": "A San Antonio patrol sedan (K.make('sedan', { color: 0xf2f2ee })) with a NEW light bar on its roof, parked on the freeway shoulder at the foot of an exit ramp at first light, its engine off. An officer on duty today, not a portrait of Officer Brown, stands at the front fender in profile and looks up the ramp toward the WRONG WAY sign (K.make('person', { role: 'official', pose: 'look_up', hat: false })). The car and the officer fill two thirds of the frame. The sign is soft and small at upper left.",
+      "hero_state": "the car still and the officer standing, with no wreck, flowers or memorial",
+      "camera": "eye height 1.6 m, 85 mm long lens from 9 m, cropped tight to the car's front half and the officer",
+      "world": "v2wonder at first light (golden hour that pops): a honey key low at az 95 and el 6, a cobalt zenith and a peach horizon behind the overpass",
+      "kit": "sedan, person, NEW police_lightbar (1.2 x 0.1 x 0.3 m, unlit), NEW wrong_way_sign, highway, TXT.ground asphalt, TXT.contact, TXT.weather",
+      "figure_in_art": "none",
+      "type_seat": "headline top right in the peach sky",
+      "acceptance": [
+        "No crash, wreck, damage, flowers, badge drape or memorial object appears anywhere in the frame. Any of them fails.",
+        "The officer stands with a contact shadow, in profile or three quarter, at a scale where the face plane reads. A figure from behind, or a small one, fails.",
+        "The car and the officer occupy at least 0.45 of the frame area."
+      ]
+    },
+    {
+      "slide": 8,
+      "layout": "GRID",
+      "render": "txbench",
+      "bleeds": ["left", "right", "top"],
+      "feel_and_know": "Feel the relief of the noise lifting. Know what the AI is for, and that these cards are the test from before it.",
+      "headline": "Now AI sets the sweepers aside",
+      "dek": "Within the past two years the district began using AI in video processing \"to isolate non-WWD events.\" Face down cards are the test's share it targets, measured before the AI.",
+      "subject": "The 97 cards from frame 5 laid flat in plan on a brushed steel bench, 3 by 5 in each, in ten columns that fill the frame edge to edge. The test's non wrong-way cards lie face down, showing navy backs. The true wrong-way cards lie face up, cream with ruled lines and an accent top edge, and they are gathered into a block in the lower right.",
+      "hero_state": "the face up block raised one card thickness higher on a pressboard guide so it casts its own shadow",
+      "camera": "plan view, TXBENCH.relief under the chassis key",
+      "world": "a measured relief on TXLOOK.sky2d with TXLOOK.reliefLight()",
+      "kit": "TXBENCH.relief with a height function giving steel 0, cards 0.0003 m with a 0.0015 m curl at the corners and the guide 0.002 m. The albedo function gives the steel as pale cerulean, face down card backs navy, face up cards cream with grey ruled lines and the accent edge. The specular function gives steel 0.6 and card 0.08.",
+      "figure_in_art": "the 97 total and the 39 percent true share, drawn with the same apportioned counts as frame 5 from figures.json",
+      "type_seat": "headline in the upper left over the face down field, dek beneath it",
+      "acceptance": [
+        "The face up and face down card counts are read from the same figures.json entries as frame 5 and sum to 97 in code. A typed count, or a grid that doesn't sum, fails.",
+        "The dek says the shares were measured before the AI. A frame whose copy implies the AI produced these shares fails.",
+        "The cards show raised edges and cast shadows under the key. A flat printed grid fails."
+      ]
+    },
+    {
+      "slide": 9,
+      "layout": "OBJECT_AND_CAPTION",
+      "render": "txthree",
+      "bleeds": ["bottom", "right"],
+      "feel_and_know": "Honest unease. Know what is not public yet. No false alert rate has been published since the AI, nor how many ramps carry it, and staff still review each event.",
+      "headline": "Since the AI, the drawer is empty",
+      "dek": "No source gives a false alert rate since the AI went in, or how many ramps carry it. Researchers wrote that staff must still review each event.",
+      "subject": "Two steel index card drawers sit side by side on the studio sweep at near life size. On the left is the field test drawer, its 97 cards in four blocks with the true block's guide tab in the accent and a white pill reading 2021 to 2022. On the right is an identical drawer, pulled fully open, holding only a blank pressboard guide card and an empty white pill reading since the AI. The empty drawer is nearer the lens and larger. Together the drawers fill two thirds of the frame.",
+      "hero_state": "the right drawer open and empty, with its inside floor and follower block lit",
+      "camera": "three quarter at 0.35 m above the bench, 0.8 m back, 50 mm, looking into the empty drawer",
+      "world": "TXT.studio(R, { tone: 'explainer' }) with the key lower and from the left this time, so the empty drawer's interior catches light",
+      "kit": "K.make('index_card_drawer', { blocks: 4, ... }) or the four-drawer build from frame 5 compressed into one long drawer, K.make('index_card_drawer', { fill: 0, flag: null }) for the empty one, TXT.studio, TXT.contact",
+      "figure_in_art": "the full drawer's 97 against an empty drawer, which carries no number because none is published",
+      "type_seat": "headline top right above the empty drawer, the site line and the mark at the foot",
+      "acceptance": [
+        "The right drawer contains zero cards, built with fill 0, and the left drawer's count is read from figures.json. A frame where both drawers are full, or only one drawer appears, fails.",
+        "The empty drawer's open interior is visible and lit. A closed drawer fails.",
+        "Of the two drawers, only the old drawer's true block carries the accent."
+      ]
+    }
+  ],
+  "hero_object": "THE EVIDENCE ITSELF, CHANGING FORM: the WRONG WAY sign and radar head in the field (frames 1, 4 and 7), then the measured counts as objects you could pick up: blanks per ramp (2), kits per dollar (3) and index cards per event (5, 8 and 9). The card is the motif that evolves, from filed to sorted to an empty drawer.",
+  "material_and_rig": "Spatial frames use PBR materials. The sign's retroreflective sheeting is a material red (roughness 0.45, a slight sheen, falling off across the face), never flag red, with a white legend and emissive LED beads. Galvanized steel for poles (K.finish.galvanized), TxDOT concrete in warm limestone cream, asphalt with cool indigo bump, a municipal white sweeper with an amber beacon, mill-finish aluminium blanks, baked enamel drawer steel in pale blue grey, and kraft pressboard guides. The reliefs (3 and 8) use TXBENCH.relief under the chassis key with TXLOOK.reliefLight(), with heights stated per frame: caliche 0, signs 0.02 m, cabinet 0.38 m, cards 0.0003 m.",
+  "accent": "#E0956A (dusk_gold). Its one meaning is \"a genuine wrong-way driver\". It is carried by frames 5 (the true drawer's tab and pill), 6 (the box around the one genuine car on the monitor), 8 (the face up cards' edge) and 9 (the old drawer's true block). It appears nowhere else.",
+  "visual_system": {
+    "structure": "Field frames alternate with evidence frames: the road (1), a count (2), a weight (3), the road (4), a sort (5), the room (6), the road (7), a sort in plan (8), the drawer (9). The story alternates between what the sensor saw and what the count says, and the deck moves the same way so neither half goes stale.",
+    "techniques": ["worm's eye hero with a cast shadow edge tease (1)", "orthographic counted stack, figure at scale (2)", "plan material relief as a balance of equal bays (3)", "low three quarter vehicle full bleed reveal (4)", "macro product shot of measured lengths (5)", "over-the-shoulder interior lit by screens (6)", "long lens close crop portrait of duty (7)", "plan relief grid with a raised block (8)", "macro product pair, one full and one empty (9)"],
+    "palette": "San Antonio's freeway ground: Hill Country limestone cream in the TxDOT concrete, cool indigo asphalt, cerulean and ice blue explainer skies and sweeps, galvanized blue grey, mesquite and live oak greens on the verge, the material red of sign sheeting, and dusk gold as the one accent. There is no turquoise tile, magenta or violet, which the last four decks used.",
+    "world": "Bespoke: each frame owns its world. Exteriors 1 and 4 are v2explainer mornings, 7 is v2wonder first light, interiors 2 and 6 are TXT.interior in cerulean and cobalt, 5 and 9 are the TXT.studio explainer sweep, and 3 and 8 are reliefs on TXLOOK.sky2d. The explainer tone's clear clean light suits a story that is an audit.",
+    "camera": "Moves from worm's eye (1) to orthographic elevation (2), plan (3), low three quarter (4), macro raked (5), over the shoulder (6), long lens eye height (7), plan (8) and macro into the drawer (9). No two adjacent frames share a camera, scale or world. CAMERA_MOVE: the sign is seen at 4 m from the pavement (1), at 10 m behind the sweeper (4) and at 30 m as the officer looks up (7), so the deck walks back from the sign as the story widens. MOTIF_EVOLUTION: the index card goes from filed (5) to sorted in plan (8) to the empty drawer (9). EDGE_TEASE: the cover's shadow at the bottom edge pays off as the sweeper in frame 4. VALUE_ARC: bright morning (1 to 5), the lifted cobalt night of 2 a.m. (6), first light (7), and a clean bright close (8 and 9)."
+  },
+  "continuity_devices": ["MOTIF_EVOLUTION", "CAMERA_MOVE", "EDGE_TEASE", "VALUE_ARC"],
+  "new_kit_models": [
+    "wrong_way_sign: MUTCD R5-1a, a 0.91 x 0.61 x 0.003 m aluminium blank with red retroreflective sheeting and a white WRONG WAY legend band, LED beads around the border (count drawn to illustrate), on two galvanized U-channel posts with the bottom at 1.5 m, built like city_limit_sign. Options: lit, phase, laid (flat for frame 2).",
+    "wwd_sensor_head: a radar or optical housing 0.28 x 0.22 x 0.14 m with a sun hood and a tilt bracket, on a 3.5 m galvanized pole with a breakaway base, a 0.6 x 0.9 x 0.35 m control cabinet and conduit. part: station or head.",
+    "street_sweeper: 2.5 w x 3.1 h x 6.6 l m. A cab forward chassis made the kit vehicle way, with a hopper body, a water tank, two 1.0 m gutter brooms and a main pickup broom, an amber beacon, and a seat for a sit_drive person.",
+    "sign_blank_stack: n blanks at 0.91 x 0.61 x 0.003 m with seeded lateral jitter and mill-finish edges, so the layers read.",
+    "wall_clock: 0.36 m diameter, bar indices with no numerals, and hands posed from a time.",
+    "police_lightbar: 1.2 x 0.1 x 0.3 m on roof clips, unlit option."
+  ],
+  "the_one_image": "Frame 4. A white municipal street sweeper fills two thirds of the frame as it comes toward the lens along a San Antonio exit ramp, brooms spinning and dust lifting in cerulean morning light, an operator in the cab. A WRONG WAY sign flashes red at it while a radar head on a galvanized pole in the near left foreground points straight at it. This is the shadow from the cover, revealed.",
+  "risks": [
+    "The apportioned card counts in frames 5 and 8 are derived from rounded published percents, so they are modeled, not measured. If figures.json can't carry them with a stated rounding rule, the drawers have to be drawn as lengths with no countable cards, and the frames lose some of their force.",
+    "Frame 8 could be read as the AI's result. The dek says the shares were measured before the AI, but a skimming reader may still take the face down cards as what the AI threw out. The flow critic should test this cold.",
+    "Six new kit models, with the sweeper the heaviest. A sweeper that comes out as a generic box truck sinks the one image. The fallback is to keep the sweeper at three quarter with brooms and hopper as the readable parts, never to swap in delivery_van.",
+    "The sign's red sits next to the reserved flag red. If the sheeting measures too close to #BF0A30 it reads as urgency, so it is held as a material red, checked by deltaE.",
+    "index_card_drawer may not support unequal blocks. That is why frame 5 uses four single-block drawers. If length can't be set per count, the drawers will look equal and the figure dies, so verify on a kit proof page first.",
+    "Frame 7 could read as a portrait of Officer Brown. The dek and the brief say this is an officer on duty today, and nothing in the frame may suggest a memorial.",
+    "Frame 6's night interior risks the near-black cap. The fix is fill light and cobalt walls, never a grade.",
+    "Frames 5 and 9 are the same studio and the same drawer model by design. The flow critic may call it repetition rather than a callback, so the camera, key side and empty drawer have to carry the difference."
+  ]
+}

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head><body>
+<canvas id="art" width="2160" height="2700"></canvas><div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook">Kit test 4</h1>
+<script>window.FIG={};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady=(async()=>{
+ const {TXT,K,gl,W}=await CH.boot(THREE,init(THREE),initKit,{kicker:"Kit",counter:"04 / 09",src:"c1",fit:{min:80,max:90,maxLines:2}});
+ const R=CH.stage(TXT,gl,W,{fov:32,near:0.01,far:600}); TXT.frame(R,{fov:32,from:[4.4,1.3,6],look:[0,0.7,0]});
+ TXT.studio(R,Object.assign(CH.studioOpts(),{w:42.0,d:35.0,h:18.2,radius:3.5}));
+ TXT.deckRig(R,CH.rigSpec(W,8.0,4096),Object.assign(CH.rigOpts([0,0.75,0],{distance:25,shadowFar:70,normalBias:0.004}),{light:{az:-48,el:34}}));
+ const o=K.make('patrol_car'); TXT.add(R,o); 
+ const shot=await TXT.snapshot(R,{stage:false}); const dbg=document.title=JSON.stringify(CH._dbg||0),cx=CH.develop(shot,gl); CH.seat(cx,{sel:'.hook'}); TXDECK.finish(cx);
+})();
+</script></body></html>
