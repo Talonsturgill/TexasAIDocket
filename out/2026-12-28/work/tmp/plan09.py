@@ -7,7 +7,7 @@ def proj(frm,look,fov,p):
     return (W/2+x/z/t/(W/H)*W/2, H/2-y/z/t*H/2)
 frm=eval(sys.argv[1]);look=eval(sys.argv[2]);fov=float(sys.argv[3])
 pts={'full front top L':(-0.164,0.113,0.26),'full front bot R':(-0.006,-0.004,0.26),
-'empty front top L':(0.006,0.113,0.362),'empty front bot R':(0.164,-0.004,0.362),'empty bot L':(0.006,-0.004,0.362),
+'empty front top L':(0.006,0.113,0.357),'empty front bot R':(0.164,-0.004,0.357),'empty bot L':(0.006,-0.004,0.357),
 'empty rear rim':(0.085,0.078,0.0),'full rear rim':(-0.085,0.078,-0.1),
 'cab face top':(0,0.145,0),'cab top back':(0,0.145,-0.45),'wall 0.6':(0,0.6,-0.47),'row2 bottom':(0,-0.145,0.012),'row3 bottom':(0,-0.28,0.012),
 'col edge 0.34':(0.34,0.0,0.0),'col -0.34':(-0.34,0,0)}

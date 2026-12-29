@@ -4,18 +4,20 @@
       "file": "slide-05.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 87% / mid 81% / bottom 58% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: NO ROOM IN FRAME [r1]. This frame builds a room with TXT.interior and its kept camera shows too little of it: the room fills 1 percent of the frame, where a room shot fills 50, and what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void. Point the camera into the room or stand it inside, and keep the room drawn",
+        "worst-point contrast 4.3 on 'texasaidocket.com' (box mean 5.4) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "outside safe zone: 'Meet the ramp sensor's usual suspects' at 84,168 930x172 (margin 80px)",
+        "worst-point contrast 3.4 on 'c21 c25 c26 c27 c28 c29' (box mean 4.3) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.8697,
-        0.813,
-        0.5846
+        0.5399,
+        0.7983,
+        0.8952
       ],
-      "band_ratio": 0.7815
+      "band_ratio": 1.1915
     }
   ],
   "fails": 0,
-  "warns": 2,
+  "warns": 4,
   "verdict": "WARN"
 }

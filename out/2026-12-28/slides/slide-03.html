@@ -313,8 +313,9 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.58, fade: 90 }); });
-    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 220, a: 0.68 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 170 });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 200, a: 0.66 });
+    ['.tx-site', '.src'].forEach((q) => { if (document.querySelector(q)) CH.seat(cx, { sel: q, a: 0.35, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.54, fade: 190 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

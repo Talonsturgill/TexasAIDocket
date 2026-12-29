@@ -15,8 +15,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:140px; width:720px; text-align:left">The sensor saw a street sweeper</h1>
-<p class="dek" id="dek" data-follow="20" style="left:540px; width:460px; text-align:right">In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.</p>
+<h1 class="hook" id="hook" style="left:80px; top:140px; width:440px; text-align:left">The sensor saw a street sweeper</h1>
+<p class="dek" id="dek" style="left:524px; top:168px; width:476px; text-align:right">In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.</p>
 <script>window.FIG = {"test_ramps": 10};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -148,9 +148,9 @@ window.renderReady = (async () => {
   const dusts = []; const dr = CH.rng(41);
   sw.updateMatrixWorld(true);
   brooms.forEach((b) => { const side = b.position.x > 0 ? 1 : -1; for (let k = 0; k < 6; k++) {
-    const m = new THREE.SpriteMaterial({ map: dustTex, color: 0xefd3a4, transparent: true, opacity: 0.62 - k * 0.07, depthWrite: false, fog: false });
-    const s = new THREE.Sprite(m); const p = new THREE.Vector3(b.position.x + side * (0.3 + k * 0.2 + dr() * 0.15), 0.1 + k * 0.08, b.position.z + 0.35 - k * 0.28);
-    sw.localToWorld(p); s.position.copy(p); const sc = 0.55 + k * 0.22 + dr() * 0.15; s.scale.set(sc * 1.7, sc, 1); s.renderOrder = 5; TXT.add(R, s); dusts.push(s); } });
+    const m = new THREE.SpriteMaterial({ map: dustTex, color: 0xefd3a4, transparent: true, opacity: 0.3 - k * 0.035, depthWrite: false, fog: false });
+    const s = new THREE.Sprite(m); const p = new THREE.Vector3(b.position.x + side * (0.3 + k * 0.2 + dr() * 0.15), 0.06 + k * 0.03, b.position.z + 0.35 - k * 0.16);
+    sw.localToWorld(p); s.position.copy(p); const sc = 0.3 + k * 0.08 + dr() * 0.1; s.scale.set(sc * 1.9, sc * 0.8, 1); s.renderOrder = 5; TXT.add(R, s); dusts.push(s); } });
 
   /* every post must be in frame, clear of the dek and not hidden behind the truck: project its reflector band and ray-test it */
   { R.scene.updateMatrixWorld(true); const rc = new THREE.Raycaster(), occ = [], bad = []; sw.traverse((o) => { if (o.isMesh) occ.push(o); });
@@ -187,7 +187,7 @@ window.renderReady = (async () => {
     ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
     ['.src', '.tx-site'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.66, fade: 110 }); });
     TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 200, a: 0.45 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.48, fade: 120 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 140 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

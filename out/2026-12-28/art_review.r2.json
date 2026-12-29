@@ -1,0 +1,102 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "8d883785832a8c5a5fae44fbc7cc89e131bf2beffd3e20b6e02347aa26d9951d",
+    "render/slide-01.png": "0461f63e342e99557ebbfac43fb258d1e0b6732fd8d8cefeec7e26f60fd13331",
+    "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-05.html": "6a6d119eeb815ceff7e39ca3304af320986581b54f32a71db01a4c1ec01fbe28",
+    "render/slide-05.png": "3ca64d6ea4d291fd044a110f6c728929fd6479f8a198f48f2ede3b245d8bbc8c",
+    "slides/slide-09.html": "a3d2b3965255fb4f774c98948377853ea7df48aa90e7ef083eb6a2385209c6b9",
+    "render/slide-09.png": "8da45ae08f626d185308610283a94507c90b6c5bbbba7d4976cc2f2520b5f465"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A glowing red WRONG WAY sign with an LED lamp border on two posts at a freeway exit ramp, with a street sweeper's shadow thrown across the caliche retaining wall to its left. Headline 'The WRONG WAY sign lit up. For what?'",
+      "visual_consequence": "Without the headline a reader sees the sign blazing while the only vehicle present is a sweeper's shadow on the wall, with its splayed front broom and rounded hopper. Something that isn't a wrong-way car set the sign off. That poses the question and sets up frame 4.",
+      "weakness": "One of the two r1 repairs landed. The shadow is now a sweeper: a ribbed rounded hopper, a cab with a beacon, and a front broom with a bristled edge (r2c1). Frame 4 can pay it off. The post repair didn't land. Above the guardrail both shafts are still flat pink along their whole visible height and on both edges (r2c2). They read soft and glassy, not galvanized, while their own feet in r3c2 render as opaque grey zinc with bolt holes. The sign's support therefore reads as two different materials, and the eye drops onto it straight from the sign. Lesser issues remain unrepaired: the type still sits on a large, near-rectangular navy wash over the sky (r1c1); the concrete beside the curb carries stretched, streaky noise (r3c1 upper right, r3c2); and the grass beyond the wall is a flat, unshaded green band (r2c2).",
+      "repair": "In slide-01.html, give the post shafts the same opaque galvanized material their feet already show (transparent false, opacity 1, depthWrite true, cool zinc albedo) and limit the sign's red light to a rim on the top of each post facing the sign.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "8d883785832a8c5a5fae44fbc7cc89e131bf2beffd3e20b6e02347aa26d9951d",
+        "render/slide-01.png": "0461f63e342e99557ebbfac43fb258d1e0b6732fd8d8cefeec7e26f60fd13331",
+        "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 5,
+      "role": "evidence",
+      "subject": "A blue painted-block lineup wall with white height rules and four glossy columns (coral 50, cyan 39, yellow 8, violet 3). A detailed white street sweeper stands in front of the tallest, a red sedan at the second, an empty lime ring at the third and a bicycle with a grackle at the shortest, all on a reflective floor. Headline 'Meet the ramp sensor's usual suspects'",
+      "visual_consequence": "The column heights hold to the shares, and the sweeper's column towers over the real wrong-way car's. Before the AI, other vehicles outnumbered real wrong-way drivers among the alerts, and that reads without the dek.",
+      "weakness": "The r1 repair landed on the hardest frame. At native size (r3c1) the sweeper now reads as a sweeper and not a stack of boxes: a rounded ribbed hopper with louvred top slats and a dump ram, a glazed cab with a seat, twin amber beacons and a mirror, a bristled cylindrical main broom under the chassis, two splayed gutter brooms with bristle tips, hubbed wheels, and a contact shadow inside its lime ring. The floating red hatch lines and the stray grey pole are gone. What remains is lesser. The water tank is still a plain blue drum, and the engine housing is a simple vented white block, the boxiest parts of the model. The white height rules running across the whole wall, together with the pills, still lean toward an infographic bar chart more than a lineup room. The lime rings read as UI markers on the floor. The grackle is large against the bicycle. The bottom eighth is a soft violet fade, not floor grain.",
+      "repair": "none required",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-05.html": "6a6d119eeb815ceff7e39ca3304af320986581b54f32a71db01a4c1ec01fbe28",
+        "render/slide-05.png": "3ca64d6ea4d291fd044a110f6c728929fd6479f8a198f48f2ede3b245d8bbc8c"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "Two drawers pulled from a blue enamel card cabinet, seen raked from above. The left drawer is packed with manila cards and coloured guide tabs. The right drawer is bare: a scratched steel floor, one paperclip and a patch of window light. The type sits on the cabinet's scratched enamel top. Headline 'No count since the AI went in'",
+      "visual_consequence": "A full drawer beside an empty one reads as 'there was a count, and now there is none' without the headline.",
+      "weakness": "The main r1 repair landed. The upright blue guide card is gone, and the right drawer now runs bare to its back wall (r2c2), so the turn of the story reads cleanly. The type now sits on the cabinet's own top, with scratched enamel and a diagonal window-light band (r1c1, r1c2), not a flat plate. The floor below is now violet wood planks. What remains: the top's front edge carries a ragged, pixel-stepped band of light noise across the full width just above the drawers (r2c1, r2c2 near the top), plus a fainter one where the top meets the sky (r1c1, r1c2). It reads as a texture seam. The planks are soft and blurred, and the cabinet base meets them on a straight line with no contact shadow (r3c1, r3c2). The recess behind the drawers is still a saturated flat violet, although a cast shadow wedge now gives the right one some falloff. The critic brief also flags this slide as missing its craft row and lower-third plan, which is a dossier gap for the showrunner and not a render defect. The drawers, pulls, label frames and card edges are well modelled.",
+      "repair": "none required",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "a3d2b3965255fb4f774c98948377853ea7df48aa90e7ef083eb6a2385209c6b9",
+        "render/slide-09.png": "8da45ae08f626d185308610283a94507c90b6c5bbbba7d4976cc2f2520b5f465"
+      }
+    }
+  ]
+}

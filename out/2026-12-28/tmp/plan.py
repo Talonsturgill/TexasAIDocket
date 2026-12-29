@@ -4,7 +4,7 @@ A='#C8F22B'
 MEAN="a thing the ramp sensor flagged as a wrong-way driver"
 S=[
 dict(n=1,layout='FULL_BLEED',kick='San Antonio ramps',hook="The WRONG WAY sign lit up. For what?",dek="TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.",claims='c1 c26',nums=[],
- subj="a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and across the ramp in front of it the long hard shadow of something big with two round brushes, its owner out of frame",
+ subj="a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and thrown across the pale retaining wall beside it the sharp shadow of a big truck with round brushes, its owner out of frame",
  big="the wrong_way_sign close and low, glossy red sheeting, a glowing ring of LED lamps, galvanized posts, lit against a blue sky",
  shot="CLOSE and low, eye about 1 m, near the sign, looking slightly up, the ramp curving away behind it",
  world="exterior, v2explainer morning turned to a low early sun so the shadow runs long",seat="the open sky, top left or top right beside the sign",
@@ -55,7 +55,7 @@ dict(n=5,layout='FIGURE_SCALE',kick='Before the AI',hook="Meet the ramp sensor's
  labels=['50%','39%','8%','3%'],
  depth=dict(camera='interior',eye=1.5,horizon=0.6),neigh="a lineup wall ruled for height with four columns, a sweeper, a sedan, an empty spot and a bicycle with a bird"),
 dict(n=6,layout='SPLIT_HORIZON',kick='Why it exists',hook="Why San Antonio watches its ramps",dek="An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown in March 2011. Officer Brown was answering a 911 call.",claims='c12',nums=[],
- subj="first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, an officer on duty today standing beside it and looking up the empty ramp",
+ subj="first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, seen from behind its right quarter, the empty ramp climbing away to a red WRONG WAY sign, nobody in the frame",
  big="the patrol_car, white enamel with dew beads and road dust on the sills, a rose rim from the dawn, tyres in contact on the shoulder",
  shot="WIDE and calm, eye 1.6 m, the car and officer large at one side, the empty ramp rising to the light",
  world="exterior, dawn, a peach and rose band under deep blue, lamps still lit, every colour clean and full",seat="the deep blue upper sky",
@@ -101,7 +101,7 @@ if os.path.exists('out/2026-12-28/copy.json'):
     _C=json.load(open('out/2026-12-28/copy.json'))['slides']
     for _s in S:
         _c=_C['S%d'%_s['n']]; _s['hook'],_s['dek'],_s['kick'],_s['claims']=_c['headline'],_c['body'],_c['kicker'],_c['cite']
-RECT={3:[20,180,1060,650],4:[0,520,1080,830],8:[80,580,1000,770]}
+RECT={9:[0,540,900,660],6:[400,520,680,660],3:[20,180,1060,650],4:[0,520,1080,830],8:[80,580,1000,770]}
 for _s in S: _s['acc']=_s['n'] in (4,5,8)
 
 if __name__=='__main__':

@@ -1,0 +1,344 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 6 of 9, WHY IT EXISTS (c12). LOOK V2 explainer, the deck's one quiet frame.
+     THE WATCH AT THE MOUTH (repair round). Dawn at the mouth of an empty exit ramp. A white patrol car is parked across
+     the right shoulder at the foot of the ramp, nose out toward the street, its cabin dome light on and warm behind real
+     glass, its light bar barely breathing. On the left shoulder a WRONG WAY sign takes the first sun on its face. The
+     ramp runs away from the camera and curves up to the right onto its bridge, under a deep blue sky over a peach and
+     rose band; the last highway lamps on the bridge are still lit. No person, no bird, no crash, no memorial, no lime.
+     Eye 1.35 m on the street at the ramp's mouth, a 50 degree lens, the key the low dawn behind the camera's left
+     shoulder (az -48, el 9). Type in the deep blue upper sky, top left. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:168px; width:820px; text-align:left">Why San Antonio watches its ramps</h1>
+<p class="dek" id="dek" data-follow="22" style="left:78px; width:700px; text-align:left">An intoxicated wrong-way driver killed San Antonio Police Officer Stephanie Brown in March 2011. Officer Brown was answering a 911 call. The program began after.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* World frame: the camera stands on the street at the ramp's mouth and looks along -z. The ramp leaves the street at
+ * z = Z0, runs straight S1 metres, then curves RIGHT (toward +x) on radius RAD through ARC and climbs to HMAX onto its
+ * bridge. The low sun sits behind the camera's left shoulder on the deck's own bearing (az -48), so it lights the
+ * sign's face and the car's nose, and the sky in view is the side away from the sun: deep blue over a peach band. */
+const SUN_AZ = -104, SUN_EL = 8, FOV = 50;
+const CAM = [-0.1, 1.12, -5.0], LOOK = [5.6, 3.4, -60];
+const XC = 0.1, Z0 = -4, W = 7.4, S1 = 30, RAD = 90, ARC = 70 * Math.PI / 180, HMAX = 8.2, SB = 58;
+const S2 = S1 + RAD * ARC, S3 = S2 + 60;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* THE FIGURES: this frame draws no count, length or share, and the brief gives none. */
+  if (Object.keys(FIG).length !== 0) throw new Error('slide 06 draws no figure, but FIG carries ' + Object.keys(FIG).join(','));
+
+  const { K, gl, W: DW } = await CH.boot(THREE, TXT, initKit, { kicker: "Why it exists", counter: "06 / 09", src: "c12", fit: { min: 76, max: 92, maxLines: 2 } });
+
+  /* ---- THE SIGN FACE, drawn here once the face is loaded, so the two federal words print clean at feed size: white
+   * on sign red, a white inset border, a heavy gothic set wide. Set before K.make so the shared model takes it. ---- */
+  await document.fonts.load('800 300px Archivo').catch(() => null);
+  CH._ww = CH.canvasTex(THREE, 1680, 1200, (g, w, h) => {
+    g.fillStyle = '#d01f2e'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#fbfaf4'; g.lineWidth = 40; g.lineJoin = 'round'; g.beginPath(); g.roundRect(52, 52, w - 104, h - 104, 64); g.stroke();
+    g.fillStyle = '#fbfaf4'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.font = '800 330px Archivo, "Arial Black", sans-serif';
+    [['WRONG', 545], ['WAY', 975]].forEach((t) => { const m = g.measureText(t[0]).width, k = Math.min(1.25, 1340 / m); g.save(); g.translate(w / 2, t[1]); g.scale(k, 1.18); g.fillText(t[0], 0, 0); g.restore(); });
+    g.globalAlpha = 0.04; g.fillStyle = '#fff'; for (let y = 0; y < h; y += 12) for (let x = (y / 12 % 2) * 6; x < w; x += 12) g.fillRect(x, y, 5, 5); g.globalAlpha = 1;
+  });
+  CH._ww.anisotropy = 16; CH._ww.generateMipmaps = true;
+
+  /* ---- THE DAWN: a world copied from the deck's explainer sky. The dome's gradient is rewritten below so a peach line
+   * on the horizon turns rose and then a clean deep blue within a few degrees, never a lavender wash. ---- */
+  const W2 = Object.assign({}, DW, {
+    zenith: 0x14389a, horizon: 0xf6908f, haze: 0xffc496, ground: 0xc89a86, sun: 0xffb27a, skyEl: SUN_EL,
+    sunDisc: 0, glow: 0.4, horizonGlow: 0.0, span: 0.5, clouds: 0.0, fogDensity: 0.0026, exposure: 1.0, envIntensity: 0.8,
+    rig: { key: { color: 0xffcf9e, i: 6.2, radius: 10 }, rim: { color: 0xffbf8a, i: 2.6, pos: [-7, 4.5, -16] },
+           fill: { color: 0x5a8ee8, i: 0.75, pos: [6, 4, 10] }, ambient: { color: 0x6a92e2, i: 0.36 } }
+  });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 7000 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  const dome = TXT.sky(R, W2);
+  {
+    const v3 = (hex) => { const c = new THREE.Color(hex); return 'vec3(' + [c.r, c.g, c.b].map((x) => x.toFixed(5)).join(',') + ')'; };
+    const fs = dome.material.fragmentShader, line = 'vec3 col = mix(uHorizon, uZenith, pow(clamp(h / uSpan, 0.0, 1.0), 0.6));';
+    if (fs.indexOf(line) < 0) throw new Error('slide 06: the sky shader changed, the dawn gradient has no line to replace');
+    dome.material.fragmentShader = fs.replace(line, `float ed = degrees(asin(clamp(h, -1.0, 1.0)));
+      vec3 col = mix(${v3(0xffb27e)}, ${v3(0xf7908e)}, smoothstep(0.4, 3.6, ed));
+      col = mix(col, ${v3(0x86a2ea)}, smoothstep(2.6, 6.5, ed));
+      col = mix(col, ${v3(0x2c54d6)}, smoothstep(5.5, 12.0, ed));
+      col = mix(col, ${v3(0x122f86)}, smoothstep(12.0, 30.0, ed));`);
+    dome.material.needsUpdate = true;
+  }
+
+  /* the land: winter grass on the verges, the street the camera stands on */
+  TXT.ground(R, { surface: 'grass', size: 1800, color: 0x8aa04e, seed: 28 });
+  R.scene.traverse((o) => { if (o.isMesh && o.userData && o.userData.txGround) o.position.y = -0.05; });
+
+  /* ---- THE ASPHALT: a navy grey with aggregate, tyre polish in the wheel paths, sealed cracks and stains, the ramp's
+   * yellow left edge line and white right edge line painted into the same sheet so they wear with it ---- */
+  const asphaltSheet = (lines, seed) => {
+    const r = CH.rng(seed), N = 1024;
+    const paint = (c, w, h, rough) => {
+      c.fillStyle = rough ? '#c8c8c8' : '#526479'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 90; i++) { const x = r() * w, y = r() * h, rr = 40 + r() * 140, gr = c.createRadialGradient(x, y, 0, x, y, rr);
+        const tone = rough ? (r() < 0.5 ? 'rgba(150,150,150,0.25)' : 'rgba(225,225,225,0.25)') : (r() < 0.5 ? 'rgba(66,74,104,0.28)' : 'rgba(132,138,160,0.22)');
+        gr.addColorStop(0, tone); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+      if (lines) [0.255, 0.555].forEach((u) => { const gr = c.createLinearGradient((u - 0.06) * w, 0, (u + 0.06) * w, 0);
+        gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, rough ? 'rgba(60,60,60,0.55)' : 'rgba(52,58,92,0.38)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+      for (let i = 0; i < 26000; i++) { const x = r() * w, y = r() * h, s = 1 + r() * 2.6;
+        c.fillStyle = rough ? (r() < 0.5 ? '#9a9a9a' : '#efefef') : (r() < 0.55 ? 'rgba(150,156,180,0.45)' : 'rgba(44,50,78,0.45)'); c.fillRect(x, y, s, s); }
+      c.strokeStyle = rough ? '#8c8c8c' : 'rgba(40,46,80,0.85)'; c.lineCap = 'round';
+      for (let k = 0; k < 7; k++) { let x = r() * w, y = r() * h; c.lineWidth = 3 + r() * 5; c.beginPath(); c.moveTo(x, y);
+        for (let j = 0; j < 9; j++) { x += (r() - 0.5) * 70; y += 20 + r() * 50; c.lineTo(x, y); } c.stroke(); }
+      if (!rough) for (let k = 0; k < 4; k++) { const x = w * (0.33 + r() * 0.12), y = r() * h, gr = c.createRadialGradient(x, y, 0, x, y, 60 + r() * 50);
+        gr.addColorStop(0, 'rgba(36,40,70,0.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - 120, y - 120, 240, 240); }
+      if (lines) [[0.108, '#f2b52a', '#6a6a6a'], [0.649, '#f6f3ea', '#707070']].forEach((q) => {
+        const x0 = q[0] * w, lw = 0.15 / W * w; c.fillStyle = rough ? q[2] : q[1]; c.fillRect(x0 - lw / 2, 0, lw, h);
+        if (!rough) { c.fillStyle = 'rgba(94,102,137,0.5)'; for (let i = 0; i < 400; i++) c.fillRect(x0 - lw / 2 + r() * lw, r() * h, 2 + r() * 3, 2 + r() * 4); } });
+    };
+    const map = CH.canvasTex(THREE, N, N, (c, w, h) => paint(c, w, h, false));
+    const rough = CH.canvasTex(THREE, N, N, (c, w, h) => paint(c, w, h, true)); rough.colorSpace = THREE.NoColorSpace;
+    [map, rough].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; });
+    return { map, rough };
+  };
+  const RS = asphaltSheet(true, 701), FS = asphaltSheet(false, 702);
+  const rampAsphalt = new THREE.MeshStandardMaterial({ name: 'ramp-asphalt', map: RS.map, roughnessMap: RS.rough, roughness: 1, bumpMap: RS.rough, bumpScale: 0.6, side: THREE.DoubleSide });
+  const streetAsphalt = new THREE.MeshStandardMaterial({ name: 'street-asphalt', map: FS.map, roughnessMap: FS.rough, roughness: 1, bumpMap: FS.rough, bumpScale: 0.6 });
+  FS.map.repeat.set(160 / W, 26 / W); FS.rough.repeat.copy(FS.map.repeat);
+  /* the barrier's face: slip-formed concrete with a contraction joint every 9.6 m, run-off stains under the top and tyre scuffs low */
+  const concTex = CH.canvasTex(THREE, 256, 1024, (c, w, h) => { const r = CH.rng(915);
+    c.fillStyle = '#ece0cf'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) { const x = r() * w, y = r() * h, rr = 20 + r() * 70, g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, r() < 0.5 ? 'rgba(150,132,120,0.16)' : 'rgba(255,248,236,0.18)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let i = 0; i < 40; i++) { const y = r() * h, l = 30 + r() * 120, g = c.createLinearGradient(0.55 * w, 0, w, 0); g.addColorStop(0, 'rgba(110,96,96,0)'); g.addColorStop(1, 'rgba(110,96,96,0.22)'); c.fillStyle = g; c.fillRect(0.55 * w, y, 0.45 * w, 3 + r() * 5); }
+    for (let i = 0; i < 18; i++) { c.fillStyle = 'rgba(60,62,90,' + (0.08 + r() * 0.12) + ')'; c.fillRect(0, r() * h, 0.12 * w, 20 + r() * 90); }
+    c.fillStyle = 'rgba(92,86,104,0.65)'; c.fillRect(0, h * 0.5, w, 5);
+    for (let i = 0; i < 9000; i++) { c.fillStyle = r() < 0.5 ? 'rgba(120,110,110,0.25)' : 'rgba(255,255,250,0.25)'; c.fillRect(r() * w, r() * h, 1.5, 1.5); } });
+  concTex.wrapS = concTex.wrapT = THREE.RepeatWrapping; concTex.repeat.set(1, 0.25);
+  const conc = new THREE.MeshStandardMaterial({ name: 'conc-barrier', color: 0xffffff, map: concTex, roughness: 0.9, side: THREE.DoubleSide });
+  const concDeep = new THREE.MeshStandardMaterial({ name: 'conc-bridge', color: 0xcdb9a6, roughness: 0.92, side: THREE.DoubleSide });
+
+  /* the street at the ramp's mouth, the ground the camera stands on */
+  { const g = new THREE.PlaneGeometry(160, 26); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, streetAsphalt); m.position.set(0, 0, Z0 + 13); m.receiveShadow = true; m.userData.txBevel = false; TXT.add(R, m); }
+
+  /* ---- THE RAMP: one lane on a centreline that runs straight, bends right and climbs onto its bridge ---- */
+  const sm = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const yOf = (s) => HMAX * sm((s - 4) / 120);
+  const C0 = [XC + RAD, Z0 - S1];
+  function at(s) {
+    let x, z, phi;
+    if (s <= S1) { phi = 0; x = XC; z = Z0 - s; }
+    else if (s <= S2) { phi = (s - S1) / RAD; x = C0[0] - RAD * Math.cos(phi); z = C0[1] - RAD * Math.sin(phi); }
+    else { phi = ARC; const d = s - S2; x = C0[0] - RAD * Math.cos(ARC) + d * Math.sin(ARC); z = C0[1] - RAD * Math.sin(ARC) - d * Math.cos(ARC); }
+    return { p: new THREE.Vector3(x, yOf(s), z), r: new THREE.Vector3(Math.cos(phi), 0, Math.sin(phi)), phi };
+  }
+  function sweep(name, s0, s1, ds, prof, mat, vs) {
+    const rows = []; for (let s = s0; s < s1 - 1e-6; s += ds) rows.push(s); rows.push(s1);
+    const pos = [], uv = [], idx = []; let n = 0;
+    rows.forEach((s) => { const f = at(s), pr = prof(s); n = pr.length; let acc = 0;
+      pr.forEach((q, j) => { if (j) acc += Math.hypot(q[0] - pr[j - 1][0], q[1] - pr[j - 1][1]);
+        pos.push(f.p.x + f.r.x * q[0], f.p.y + q[1], f.p.z + f.r.z * q[0]); uv.push(q[2] != null ? q[2] : acc / vs, s / vs); }); });
+    for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < n - 1; j++) { const a = i * n + j, b = a + 1, c = a + n, d = c + 1; idx.push(a, b, c, b, d, c); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); m.name = name; m.castShadow = true; m.receiveShadow = true; m.userData.txBevel = false; return m;
+  }
+  const ramp = new THREE.Group(); ramp.name = 'exit-ramp';
+  /* the edge lines begin MOUTH metres up the ramp: the first stretch is the street's own worn pavement, as at a real mouth */
+  const MOUTH = 7.2, deckProf = () => [[-W / 2, 0, 0], [-W / 4, 0, 0.25], [0, 0, 0.5], [W / 4, 0, 0.75], [W / 2, 0, 1]];
+  const mouthMat = streetAsphalt.clone(); mouthMat.name = 'ramp-mouth-asphalt'; mouthMat.side = THREE.DoubleSide; mouthMat.map = FS.map.clone(); mouthMat.map.repeat.set(1, 1); mouthMat.roughnessMap = FS.rough.clone(); mouthMat.roughnessMap.repeat.set(1, 1); mouthMat.bumpMap = mouthMat.roughnessMap;
+  [mouthMat.map, mouthMat.roughnessMap].forEach((t) => { t.needsUpdate = true; });
+  ramp.add(sweep('ramp-mouth', 0, MOUTH, 0.5, deckProf, mouthMat, W));
+  ramp.add(sweep('ramp-deck', MOUTH, S3, 0.5, deckProf, rampAsphalt, W));
+  const bottom = (s) => (s < SB ? -(yOf(s) + 0.3) : -1.6);
+  [1, -1].forEach((sd) => {
+    ramp.add(sweep('ramp-barrier-' + sd, 0, S3, 0.5, (s) => { const k = sm((s - 5) / 11), u = W / 2;
+      return [[u, 0], [u, 0.075 * k], [u + 0.15, 0.33 * k], [u + 0.235, 0.80 * k], [u + 0.262, 0.83 * k], [u + 0.375, 0.83 * k], [u + 0.40, 0.80 * k], [u + 0.42, 0.7 * k], [u + 0.42, bottom(s)]].map((q) => [sd * q[0], q[1]]); }, conc, 2.4));
+  });
+  ramp.add(sweep('ramp-soffit', SB, S3, 1, () => [[W / 2 + 0.42, -1.6], [0, -1.6], [-W / 2 - 0.42, -1.6]], concDeep, 4));
+  /* the abutment where the fill ends and the bridge begins, then piers with bent caps under the deck */
+  { const f = at(SB), h = yOf(SB) - 1.6 + 0.4, ab = TXT.roundedBox(W + 1.4, h, 1.2, 0.05, concDeep); ab.position.set(f.p.x, h / 2 - 0.4, f.p.z); ab.rotation.y = -f.phi; ramp.add(ab); }
+  for (let s = 74; s < S3 - 6; s += 22) {
+    const f = at(s), top = yOf(s) - 1.6, cap = TXT.roundedBox(W + 0.6, 0.9, 1.3, 0.08, concDeep);
+    cap.position.set(f.p.x, top - 0.45, f.p.z); cap.rotation.y = -f.phi; ramp.add(cap);
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, top - 0.9 + 0.4, 40), concDeep); col.position.set(f.p.x, (top - 0.9 - 0.4) / 2, f.p.z); ramp.add(col);
+  }
+  /* red raised markers on both edge lines, the kind that show red only to a car driving the wrong way, facing the camera */
+  const rpm = new THREE.MeshPhysicalMaterial({ name: 'marker-red-reflector', color: 0xe0283a, emissive: 0xb0101e, emissiveIntensity: 0.9, roughness: 0.2, clearcoat: 1 });
+  for (let s = 3; s < 52; s += 7) [-2.9, 1.1].forEach((u) => { const f = at(s), m = TXT.roundedBox(0.11, 0.022, 0.11, 0.008, rpm);
+    m.position.set(f.p.x + f.r.x * (u + 0.2), f.p.y + 0.011, f.p.z + f.r.z * (u + 0.2)); m.rotation.y = -f.phi; ramp.add(m); });
+  TXT.add(R, ramp);
+
+  /* ---- THE FREEWAY the ramp climbs to, on its piers along the horizon ---- */
+  const fw = new THREE.Group(); fw.name = 'freeway-bridge';
+  { const deck = TXT.roundedBox(900, 1.7, 26, 0.1, concDeep); deck.position.set(120, HMAX - 0.85, -152); fw.add(deck);
+    const par = TXT.roundedBox(900, 0.85, 0.45, 0.06, conc); par.position.set(120, HMAX + 0.42, -139.3); fw.add(par);
+    for (let x = -300; x < 560; x += 34) { [-146, -158].forEach((z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.85, HMAX - 1.7 - 0.9 + 0.3, 28), concDeep); c.position.set(x, (HMAX - 2.6 - 0.3) / 2, z); fw.add(c); });
+      const cap = TXT.roundedBox(1.4, 1.0, 24, 0.08, concDeep); cap.position.set(x, HMAX - 1.7 - 0.5, -152); fw.add(cap); } }
+  TXT.add(R, fw);
+
+  /* ---- THE LAST LAMPS OF THE NIGHT on the ramp's bridge and the freeway, still lit ---- */
+  const lamps = [];
+  const lampAt = (pos, yaw, h) => { const sl = K.make('streetlight', { height: h || 10.5, reach: 2.6 }); sl.position.copy(pos); sl.rotation.y = yaw; TXT.add(R, sl); sl.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(sl), inv = new THREE.Matrix4().copy(sl.matrixWorld).invert(), lb = b.clone().applyMatrix4(inv);
+    const head = sl.localToWorld(new THREE.Vector3(0, lb.max.y - 0.25, lb.max.z - 0.35)); lamps.push(CH.lampGlow(THREE, R, head.toArray(), 0xffd6a2, 3.2)); };
+  [100, 134, 168].forEach((s) => { const f = at(s); lampAt(f.p.clone().add(f.r.clone().multiplyScalar(W / 2 + 0.3)).setY(f.p.y + 0.83), Math.atan2(-f.r.x, -f.r.z)); });
+  [150, 200, 250].forEach((x) => lampAt(new THREE.Vector3(x, HMAX + 0.85, -139.3), Math.PI));
+
+  /* ---- THE PATROL CAR, parked and dark: seen from behind and to its left at the rear quarter, the camera close along
+   * its flank, so the eye runs past the roofline and the unlit light bar up the empty ramp. Body closed, glass opaque
+   * and dark with the dawn in it, a fuel door, corner tail lamp units and a plain unlettered plate. ---- */
+  const car = new THREE.Group(); car.name = 'patrol-car';
+  const carGlass = new THREE.MeshPhysicalMaterial({ name: 'patrol-car-glass', color: 0x161c3c, roughness: 0.02, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.01, envMapIntensity: 3.2, reflectivity: 1 });
+  carGlass.userData.txSurface = 'glass';
+  const sed = K.make('crossover', { color: 0xf5f4ee, metallic: false, sensors: false, seed: 3 }); car.add(sed); sed.updateMatrixWorld(true);
+  let swapped = 0, plateText = 0, paint = null;
+  sed.traverse((o) => { if (!o.isMesh) return; const nm = (o.material && o.material.name) || '';
+    if (/platetext/i.test(nm)) { o.visible = false; plateText++; return; }
+    if (/drl/i.test(nm)) { o.material = o.material.clone(); o.material.emissiveIntensity = 0; }
+    if (/glass|v-coat/i.test(nm)) { const sz = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()); if (sz.y < 0.2) return; o.material = carGlass; swapped++; } });
+  if (!swapped) throw new Error('slide 06: found no glass on the car to darken');
+  const ray = new THREE.Raycaster(), solid = []; sed.traverse((o) => { if (o.isMesh && o.visible && o.material !== carGlass) solid.push(o); });
+  const hitL = (from, dir) => { ray.set(new THREE.Vector3(...from), new THREE.Vector3(...dir).normalize()); return ray.intersectObjects(solid, false)[0]; };
+  const roofHit = hitL([0, 4, -0.3], [0, -1, 0]); const top = roofHit ? roofHit.point.y : new THREE.Box3().setFromObject(sed).max.y;
+  /* the light bar: an extruded aluminium base on four feet, smoked lenses over reflector rows, end caps, all unlit */
+  const bar = new THREE.Group(); bar.name = 'lightbar';
+  { const alu = new THREE.MeshPhysicalMaterial({ name: 'lightbar-alu-extrusion', color: 0x8e95ad, metalness: 0.85, roughness: 0.32 });
+    const base = TXT.roundedBox(1.22, 0.06, 0.32, 0.025, CH.M.navy); base.position.y = 0.07; bar.add(base);
+    [-0.5, 0.5].forEach((x) => [-0.1, 0.1].forEach((z) => { const f = TXT.roundedBox(0.06, 0.06, 0.05, 0.015, alu); f.position.set(x, 0.03, z); bar.add(f); }));
+    [[-0.375, 0x172050], [0.375, 0x4e1422]].forEach((q) => {
+      const lm = new THREE.MeshPhysicalMaterial({ name: 'lightbar-lens-smoked-polycarbonate', color: q[1], roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02, transmission: 0.0, envMapIntensity: 2.4 });
+      const l = TXT.roundedBox(0.5, 0.11, 0.3, 0.045, lm); l.position.set(q[0], 0.155, 0); bar.add(l);
+      for (let k = 0; k < 4; k++) { const rf = TXT.roundedBox(0.09, 0.05, 0.02, 0.01, alu); rf.position.set(q[0] - 0.18 + k * 0.12, 0.155, 0.16); bar.add(rf); } });
+    const mid = TXT.roundedBox(0.2, 0.1, 0.3, 0.04, alu); mid.position.set(0, 0.15, 0); bar.add(mid);
+    [-0.62, 0.62].forEach((x) => { const c = TXT.roundedBox(0.05, 0.13, 0.31, 0.02, CH.M.navy); c.position.set(x, 0.13, 0); bar.add(c); }); }
+  bar.position.set(0, top - 0.02, -0.3); car.add(bar);
+  /* a fuel door on the left rear quarter, and the corner tail lamp units, each seated by a ray onto the body */
+  const seat = (hit, w, h, d, mat, out) => { const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+    const m = TXT.roundedBox(w, h, d, Math.min(w, h) * 0.2, mat); m.position.copy(hit.point).addScaledVector(n, out); m.lookAt(m.position.clone().add(n)); car.add(m); return m; };
+  { const h = hitL([2.5, 0.98, -1.55], [-1, 0, 0]); if (!h) throw new Error('slide 06: no rear quarter for the fuel door');
+    paint = h.object.material;
+    seat(h, 0.2, 0.2, 0.006, new THREE.MeshStandardMaterial({ name: 'fuel-door-seam-rubber', color: 0x2a2f4a, roughness: 0.8 }), 0.001);
+    seat(h, 0.186, 0.186, 0.012, paint, 0.004); }
+  { const lens = new THREE.MeshPhysicalMaterial({ name: 'tail-lamp-lens', color: 0x8a0f1c, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.8 });
+    const bez = new THREE.MeshStandardMaterial({ name: 'tail-lamp-bezel-plastic', color: 0x23284a, roughness: 0.4 });
+    const rev = new THREE.MeshPhysicalMaterial({ name: 'reverse-lamp-lens', color: 0xe8e8f2, roughness: 0.05, clearcoat: 1 });
+    [1, -1].forEach((sd) => { const h = hitL([sd * 0.7, 0.9, -4], [0, 0, 1]); if (!h) throw new Error('slide 06: no tail for the lamp');
+      seat(h, 0.4, 0.17, 0.03, bez, 0.006); seat(h, 0.36, 0.13, 0.04, lens, 0.014); seat(h, 0.09, 0.06, 0.02, rev, 0.035).position.x += sd * 0.11; }); }
+  /* the rear: a bumper cover with its black lower valance, a plate frame round the plain plate, a hatch shut line,
+   * a high stop lamp under the spoiler lip */
+  { const blk = new THREE.MeshStandardMaterial({ name: 'bumper-valance-plastic', color: 0x22263f, roughness: 0.62 });
+    const gap = new THREE.MeshStandardMaterial({ name: 'panel-gap-shadow', color: 0x1a1d33, roughness: 0.9 });
+    const hb = hitL([0, 0.42, -4], [0, 0, 1]); if (!hb) throw new Error('slide 06: no rear bumper face');
+    seat(hb, 1.5, 0.09, 0.04, blk, 0.012).position.y -= 0.14;
+    const hs = hitL([0, 0.78, -4], [0, 0, 1]); if (hs) seat(hs, 1.2, 0.012, 0.01, gap, 0.002);
+    const ht = hitL([0, top - 0.12, -4], [0, 0, 1]); if (ht) seat(ht, 0.42, 0.04, 0.03, new THREE.MeshPhysicalMaterial({ name: 'stop-lamp-lens', color: 0x7a0e1a, roughness: 0.06, clearcoat: 1 }), 0.01); }
+  /* the glass reflects this dawn: an environment drawn as the frame's own sky, deep blue over a rose and gold band */
+  { const eq = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#0e2470'); gr.addColorStop(0.3, '#1f45c0'); gr.addColorStop(0.43, '#8aa6ee'); gr.addColorStop(0.47, '#f6909a'); gr.addColorStop(0.495, '#ffc27e');
+      gr.addColorStop(0.505, '#2a2c52'); gr.addColorStop(1, '#141634'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    eq.mapping = THREE.EquirectangularReflectionMapping;
+    const pm = new THREE.PMREMGenerator(R.renderer), env = pm.fromEquirectangular(eq).texture; pm.dispose();
+    carGlass.envMap = env; carGlass.metalness = 0.55; carGlass.envMapIntensity = 1.6; carGlass.needsUpdate = true;
+    bar.traverse((o) => { if (o.isMesh && /lens/.test(o.material.name)) { o.material.envMap = env; o.material.envMapIntensity = 1.4; } }); }
+  car.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  car.position.set(1.9, 0, -11.2); car.rotation.y = Math.PI; TXT.add(R, car); TXT.contact(R, car);
+  /* dew on the roof, bonnet and boot lid */
+  {
+    car.updateMatrixWorld(true);
+    const cbox = new THREE.Box3().setFromObject(car), r = CH.rng(611);
+    const dewMat = new THREE.MeshPhysicalMaterial({ name: 'dew-water-glass', color: 0xffffff, roughness: 0.02, transmission: 0.9, thickness: 0.004, ior: 1.33, clearcoat: 1 });
+    dewMat.userData.txSurface = false;
+    const dew = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 6), dewMat, 1400), m4 = new THREE.Matrix4(), rc = new THREE.Raycaster();
+    const meshes = []; sed.traverse((o) => { if (o.isMesh && o.visible) meshes.push(o); });
+    let n = 0;
+    for (let i = 0; i < 8000 && n < 1400; i++) {
+      const lx = cbox.min.x + r() * (cbox.max.x - cbox.min.x), lz = cbox.min.z + r() * (cbox.max.z - cbox.min.z);
+      rc.set(new THREE.Vector3(lx, cbox.max.y + 1, lz), new THREE.Vector3(0, -1, 0));
+      const h = rc.intersectObjects(meshes, false)[0];
+      if (!h || h.point.y < 0.75 || /lens|lamp|glass/i.test(h.object.material.name || '')) continue;
+      const rr = 0.0025 + r() * r() * 0.006; m4.makeScale(rr, rr * 0.55, rr); m4.setPosition(h.point.x, h.point.y + rr * 0.3, h.point.z); dew.setMatrixAt(n++, m4);
+    }
+    dew.count = n; dew.userData.txBevel = false; dew.castShadow = false; R.scene.add(dew);
+  }
+
+  /* ---- A BAND OF THIN CLOUD low over the city, lit rose and gold from beneath, that drifts in the Reel ---- */
+  const clouds = [];
+  { const r = CH.rng(77);
+    const ctex = CH.canvasTex(THREE, 1024, 128, (g, w, h) => { for (let i = 0; i < 70; i++) { const x = w * (0.08 + r() * 0.84), y = h * (0.35 + r() * 0.35), rx = 60 + r() * 160, ry = 10 + r() * 22;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rx); gr.addColorStop(0, 'rgba(255,214,190,0.34)'); gr.addColorStop(0.6, 'rgba(250,170,170,0.14)'); gr.addColorStop(1, 'rgba(250,170,170,0)');
+      g.save(); g.translate(x, y); g.scale(1, ry / rx); g.translate(-x, -y); g.fillStyle = gr; g.fillRect(x - rx, y - rx, rx * 2, rx * 2); g.restore(); } });
+    [[-260, 150, 900, 0], [520, 215, 1100, 1], [-900, 120, 800, 2], [1200, 175, 1000, 3]].forEach((q) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(q[2], q[2] * 0.11), new THREE.MeshBasicMaterial({ name: 'cloud-band', map: ctex, transparent: true, depthWrite: false, fog: false, toneMapped: false, opacity: 0.85 }));
+      m.material.userData.txSurface = false; m.userData.txBevel = false; m.position.set(q[0], q[1], -2600); m.renderOrder = -1; R.scene.add(m); clouds.push({ m, x0: q[0], k: q[3] }); }); }
+
+  /* ---- THE SIGN the program put up, on the ramp's left shoulder at the mouth, its face to the street and the sun ---- */
+  const sign = K.make('wrong_way_sign', { lit: 1, solar: true });
+  sign.scale.setScalar(1.85);
+  { const f = at(40), sp = f.p.clone().add(f.r.clone().multiplyScalar(W / 2 + 0.9)); sign.position.set(sp.x, f.p.y, sp.z); sign.rotation.y = Math.atan2(CAM[0] - sp.x, CAM[2] - sp.z) - 0.55; }
+  TXT.add(R, sign); TXT.contact(R, sign);
+
+  /* ---- THE CITY, far beyond the bridge under the band ---- */
+  const city = K.make('city_skyline', { city: 'san_antonio', dusk: true, lit: 0.3, seed: 5 });
+  city.position.set(-700, -2, -3300); R.scene.add(city);
+  /* two live oaks on the right verge past the car, given light */
+  [[-30, -70, 10]].forEach((q, i) => { const t = K.make('live_oak', { height: q[2], seed: 40 + i }); t.position.set(q[0], -0.05, q[1]); t.rotation.y = i * 1.7; R.scene.add(t); });
+
+  TXT.deckRig(R, CH.rigSpec(W2, 22, 4096), Object.assign(CH.rigOpts([0, 0, -12], { distance: 60, shadowFar: 170, normalBias: 0.02 }), { light: { az: SUN_AZ, el: SUN_EL } }));
+  CH.unacne(R, 0.02);
+  TXT.weather(R, { grime: 0.18, height: 0.45, mottle: 0.3 });
+
+  /* ---- THE FILM: the sign's red LED border chases round its face, the car's light bar breathes low, red then blue,
+   * and the bridge lamps click off one by one as the day comes. The car, the ramp and the sky stay still. ---- */
+  {
+    const led = sign.userData.led, doms = []; sign.traverse((o) => { if (o.isMesh && o.material === led) doms.push(o); });
+    if (!doms.length) throw new Error('slide 06: the sign has no LED border to rig');
+    const lit = led.color.clone(), dim = new THREE.Color(0x6a1a26);
+    doms.forEach((d) => { d.material = led.clone(); });
+    TXT.act(R, doms[0].parent, 'fn', { name: 'sign-led-chase', fn: (t) => {
+      doms.forEach((d, i) => { const ph = ((i / doms.length) - t * 0.42) % 1, on = t === 0 || ((ph + 1) % 1) < 0.55; d.material.color.copy(on ? lit : dim); }); } });
+  }
+  /* the first sun climbs: the key rises from 9 to 16 degrees through the shot, so the car's long shadow draws in up the
+   * ramp and the warm light crawls up the barrier wall */
+  { let key = null; R.scene.traverse((o) => { if (o.isDirectionalLight && o.castShadow && !key) key = o; });
+    if (!key) throw new Error('slide 06: no key light to raise');
+    const off = key.position.clone().sub(key.target.position), len = off.length(), hz = Math.hypot(off.x, off.z), az = Math.atan2(off.z, off.x);
+    TXT.act(R, key, 'fn', { name: 'sun-climb', fn: (t) => { const el = (SUN_EL + 7 * Math.min(1, t / 9.5)) * Math.PI / 180;
+      key.position.set(key.target.position.x + Math.cos(az) * Math.cos(el) * len, key.target.position.y + Math.sin(el) * len, key.target.position.z + Math.sin(az) * Math.cos(el) * len); } }); }
+  clouds.forEach((c) => TXT.act(R, c.m, 'fn', { name: 'cloud-drift-' + c.k, fn: (t) => { c.m.position.x = c.x0 + t * (14 + 6 * c.k); } }));
+  lamps.forEach((g, i) => { const o0 = g.material.opacity, off = 2.6 + i * 0.9;
+    TXT.act(R, g, 'fn', { name: 'bridge-lamp-' + i, fn: (t) => { g.material.opacity = t < off ? o0 : o0 * Math.max(0, 1 - (t - off) / 0.35); } }); });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 200, a: 0.55 });
+    [".kick", ".count", ".tx-site", ".src"].forEach((q) => { if (document.querySelector(q)) CH.seat(cx, { sel: q, a: 0.5, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 210 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c2, t) => { await develop(c2, t); TXDECK.finish(c2); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

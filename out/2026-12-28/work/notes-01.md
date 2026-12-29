@@ -93,3 +93,54 @@ dek's first line (box mean 5.4). value_register pass (mid 0.626, grey mid 0.016,
   if the shadow tip sits 8 to 10 m out, which puts the tip behind the sign.
 - The near broom shadow is large and partly under the footer wash, so at 432 px it can read as a blob.
 - Near asphalt chips still read a little blotchy. The counter sits over the sign's battery box.
+
+# Round 3 rebuild (final art round, 2026-12-29)
+Ruling: keep the big true red sign and type in the sky; the shadow must read as a strange machine at 432 px; the place must read
+as an exit ramp; the LED border must look lit; counter clear; oaks rooted; large motion. r2 critique (6.8) fixed in one rebuild.
+
+## What the frame is now (slide rewritten; r2 version kept at out/2026-12-28/work/slide-01.r2.html)
+- THE SHADOW IS ON A WALL THAT FACES THE CAMERA. Camera [1.2, 1.3, 4.5], fov 44, at the top (street end) of the ramp, where a wrong
+  way driver enters. The lane falls away at 14 percent, straight to z -6, then curves left (radius 6) under a precast panel MSE
+  retaining wall across the view (face z -16.4, top y 0.9) with its return along the right (x 6.5). All ramp geometry is built in the
+  slide: centre line P(s), nearest(x,z) and H(x,z) give every height; a height field apron (pale caliche concrete, saw joints), the
+  lane ribbon (navy aggregate asphalt), bevelled raised edge lines (white right, yellow far left), raised markers, a W-beam guardrail
+  on posts and blockouts along the right shoulder, rounded coping, galvanized pipe railing on the right only (kept out of the dek).
+- THE SHADOW'S OWNER is a flat outline (ShapeGeometry, DoubleSide, castShadow) of the sweeper's side profile, sized from the kit
+  street_sweeper's userData.size (throws if the kit size drifts): ribbed hopper with hinge, chassis with wheel arches and a raised belly,
+  raked cab with door and quarter window holes, mirror, exhaust stack, steps, two beacons, tyres, the gutter broom on its arm out front
+  and the main broom under the belly, each broom a separate bristly star disc that spins about its hub. It stands parallel to the wall
+  at z -3, off frame left, placed back along the sun from where the rear wheel's shadow must land (SH_REAR_X 0.6, lifted SH_LIFT 0.28 so
+  the wheels sit on the wall foot, rolled to the foot's slope). Parallel planes, so the shadow is its exact copy. Frustum check throws
+  at rest and at the end of the slide.
+- Light: KEY az -50 el 13 (low sun behind the camera's left), key radius 0.25, shadow camera 30 m at 4096 aimed at [-2,0,-8].
+  The shade side was lavender: every non-sun light is scaled by SKY_SHARE 0.32 and scene.environmentIntensity by ENV_SHARE 0.22,
+  wall envMapIntensity 0.12. Now the shadow is deep navy on warm caliche.
+- Sign: wrong_way_sign bottom 2.12, solar false (nothing under the counter), scale 1.25 at [3.6,-2.0], yaw -0.14, aimed to (800,330).
+  Face specular killed as in round 2 (true red). LED lamps get additive glow sprites, an additive blurred bloom ring over the border,
+  a red PointLight below the face (spill on the posts and footings) and an additive red pool on the concrete at the foot.
+- Oaks: two, far right on the high ground behind the wall (x 30 and 41), kept out of the type.
+- Type: hook left 80 top 122 width 500 (3 lines), dek 24 px under it, both over sky, CH.seat 0.6.
+
+## Motion (probe ok, changed_share 0.142)
+sweeper-shadow-slide (fn, outline moves +x at 0.3 m/s, the shadow travels along the wall toward the sign, about 2.8 m over 9.5 s),
+broom-0 and broom-1 spin about their hubs (the bristly shadow discs turn), led-wigwag (two LED banks alternate, spill, pool and bloom
+follow).
+
+## Renders this round (6)
+1. New concept works: truck profile on the wall. Oaks filled the sky behind the type, sign orange (spill light in front of the face,
+   bloom too strong), pink ground, shadow pale lavender, qa refused (railing and canopy edges through the dek).
+2. Sign true red, oaks moved, railing off the left. Shadow still lavender. qa refused (canopy edge in the dek band).
+3. Sky light cut (SKY_SHARE): shadow darker, qa pass. Brooms small.
+4. Brooms bigger and spikier, belly raised so the main broom shows, beacons larger, env cut: shadow deep navy.
+5. Gutter broom moved forward off the front tyre.
+6. Shadow shifted 0.3 m left so the gutter broom sits fully on the front wall. Final.
+
+## Gates (render 6)
+qa WARN, fails 0, warns 3: canvas text 'WRONG' (chassis sign texture), SKY IN FRAME verdict, worst point contrast 4.3 on the dek's first
+line (box mean 5.4). value_register pass (mid 0.524, grey mid 0.136, vivid 0.424, near black 0.128).
+
+## Still weak
+- At 432 px the brooms can be read as two extra hairy wheels; the shadow says "a truck with something round and bristly", not yet
+  "street sweeper" by itself (fine for the question beat, frame 4 answers).
+- The lower right concrete apron is plain and carries a broad pink spill; the near lane is a dark navy field under the footer.
+- The bevelled white edge line reads as a low curb near the camera.

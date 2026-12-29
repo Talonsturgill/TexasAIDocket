@@ -1,0 +1,310 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 1 of 9, THE QUESTION (c1 c26). LOOK V2 explainer. Round 3 rebuild.
+     THE SHADOW ON THE WALL. A camera 1.3 m up at the top of a San Antonio exit ramp, standing where a wrong-way driver would, looks
+     down the lane as it falls away and curves left under a pale caliche retaining wall. An oversize WRONG WAY sign blazes on the right
+     shoulder, its LED border lit, a red spill on its posts and the concrete at its feet. Across the wall that faces the camera lies the
+     hard navy side profile of a street sweeper: hopper, step, cab with its windows, beacons, a round bristly gutter broom out front
+     and the round main broom under its belly. The sweeper never enters the frame: the shadow is cast by a flat outline of the chassis
+     sweeper's side (its size read from the kit model), standing off frame to the left, parallel to the wall, so the shadow is its exact
+     copy. The page throws if any part of that outline meets the camera frustum, at rest or at the end of its slide.
+     No lime: nothing here was flagged yet. Type in the sky, top left. No figures: window.FIG is empty and the page checks that it is. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:122px; width:500px; text-align:left">The WRONG WAY sign lit up. For what?</h1>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:450px; font-size:24px; line-height:1.36">TxDOT watches San Antonio's freeway exit ramps for wrong-way drivers. In one test, half of what its radar caught was something else. The ramp is drawn to illustrate.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SHOT: a 44 degree lens 1.3 m up at the top of the ramp; the sign's face centre is aimed to a fixed point right of centre */
+const FOV = 44, CAM = [1.2, 1.3, 4.5];
+const SIGN_AT = [3.6, -2.0], SIGN_SCALE = 1.25, SIGN_BOTTOM = 2.12, SIGN_YAW = -0.14, SIGN_PX = [800, 330];
+/* THE RAMP: one lane falling away from the camera at GRADE, straight to z -6, then a left curve of radius RC, then off to the left */
+const GRADE = 0.14, RC = 6, LANE = 4.6;
+/* THE WALLS: the retaining wall across the view at WZ, its return along the right side at XR, both topped at YTOP */
+const WZ = -6 - RC - 4.4, XR = 6.5, YTOP = 0.9;
+/* THE LIGHT: a low late sun from behind the camera and to its left */
+const KEY = { az: -50, el: 13 };
+/* THE SHADOW: the outline stands at z ZC off frame left; its rear wheel's shadow lands at wall x SH_REAR_X; it slides SLIDE m along x */
+const SKY_SHARE = 0.32, ENV_SHARE = 0.22, beaconDummy = null;
+const ZC = -3, SH_REAR_X = 0.6, SH_LIFT = 0.28, CUT_SCALE = 0.95, SLIDE = { speed: 0.3 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 1 draws no figure, but FIG carries ' + Object.keys(window.FIG).join(','));
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "San Antonio ramps", counter: "01 / 09", src: "c1 c26", fit: { min: 60, max: 78, maxLines: 4 } });
+  CH.follow();
+
+  const W2 = Object.assign({}, W, { sunDisc: 0, clouds: 0.14, zenith: 0x1d5fd0, horizon: 0x9fd6ff, haze: 0xcbe9ff, span: 0.55,
+    rig: Object.assign({}, W.rig, { key: Object.assign({}, W.rig.key, { color: 0xfff0dc, i: 5.4, radius: 0.25 }),
+    fill: Object.assign({}, W.rig.fill, { color: 0x5f6cd8, i: 0.32 }), ambient: Object.assign({}, W.rig.ambient, { color: 0x6877e0, i: 0.18 }),
+    rim: Object.assign({}, W.rig.rim, { i: 0.9 }) }) });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 3000, fog: W.fogDensity * 0.6 });
+
+  /* ---- THE RAMP'S CENTRE LINE, its arc length s, and the height of any ground point (that of its nearest centre line point) ---- */
+  const S1 = 18, S2 = S1 + RC * Math.PI / 2;
+  const P = (s) => s <= S1 ? [0, 12 - s] : s <= S2 ? [-RC + RC * Math.cos((s - S1) / RC), -6 - RC * Math.sin((s - S1) / RC)] : [-RC - (s - S2), -6 - RC];
+  const T = (s) => { if (s <= S1) return [0, -1]; if (s <= S2) { const f = (s - S1) / RC; return [-Math.sin(f), -Math.cos(f)]; } return [-1, 0]; };
+  const hS = (s) => -GRADE * (s - 8);
+  const nearest = (x, z) => {
+    const c = [];
+    { const s = Math.min(S1, 12 - z); c.push([Math.hypot(x, z - (12 - s)), s]); }
+    { const f = Math.max(0, Math.min(Math.PI / 2, Math.atan2(-(z + 6), x + RC))); const q = [-RC + RC * Math.cos(f), -6 - RC * Math.sin(f)]; c.push([Math.hypot(x - q[0], z - q[1]), S1 + RC * f]); }
+    { const s = S2 + Math.max(0, -RC - x); const q = P(s); c.push([Math.hypot(x - q[0], z - q[1]), s]); }
+    c.sort((a, b) => a[0] - b[0]); return { d: c[0][0], s: c[0][1] };
+  };
+  const H = (x, z) => hS(nearest(x, z).s);
+
+  /* painters ---------------------------------------------------------------------------------------------------------- */
+  const asphPaint = (kind) => (c, w, h) => {
+    const r = CH.rng(11);
+    c.fillStyle = kind === 'map' ? 'rgb(72,74,94)' : kind === 'bump' ? '#808080' : '#d0d0d0'; c.fillRect(0, 0, w, h);
+    [0.28, 0.72].forEach((x) => { const g = c.createLinearGradient((x - 0.1) * w, 0, (x + 0.1) * w, 0);
+      const col = kind === 'map' ? '34,38,76' : kind === 'bump' ? '128,128,128' : '60,60,60';
+      g.addColorStop(0, 'rgba(' + col + ',0)'); g.addColorStop(0.5, 'rgba(' + col + ',' + (kind === 'bump' ? 0.7 : 0.4) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+    for (let i = 0; i < 80000; i++) { const v = r(), q = 0.7 + r() * (v < 0.04 ? 2.6 : 1.4), x = r() * w, y = r() * h;
+      if (kind === 'map') c.fillStyle = v < 0.14 ? 'rgba(206,200,196,' + (0.18 + 0.25 * r()) + ')' : v < 0.6 ? 'rgba(26,30,62,' + (0.3 + 0.3 * r()) + ')' : 'rgba(130,138,186,.2)';
+      else if (kind === 'bump') c.fillStyle = v < 0.5 ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.45)';
+      else c.fillStyle = v < 0.3 ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.2)';
+      c.fillRect(x, y, q, q); }
+    for (let i = 0; i < 50; i++) { const x = (0.5 + (r() - 0.5) * 0.1) * w, y = r() * h, rx = 6 + r() * 22, ry = 10 + r() * 44;
+      const g = c.createRadialGradient(x, y, 0, x, y, ry); const col = kind === 'map' ? '20,22,48' : kind === 'bump' ? '128,128,128' : '40,40,40';
+      g.addColorStop(0, 'rgba(' + col + ',0.4)'); g.addColorStop(1, 'rgba(' + col + ',0)'); c.fillStyle = g; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill(); }
+    c.lineCap = 'round';
+    for (let i = 0; i < 3; i++) { c.strokeStyle = kind === 'map' ? 'rgba(16,16,36,.8)' : kind === 'bump' ? 'rgba(255,255,255,.7)' : 'rgba(30,30,30,.9)'; c.lineWidth = 6 + r() * 5; c.beginPath();
+      let x = r() * w, y = r() * h * 0.5, dr = (r() - 0.5); c.moveTo(x, y); for (let k = 0; k < 70; k++) { dr += (r() - 0.5) * 0.3; dr *= 0.92; x += dr * 7; y += h * 0.007; c.lineTo(x, y); } c.stroke(); }
+  };
+  /* the wall: precast MSE panels in running bond, warm caliche, each panel its own faint tone, thin recessed joints */
+  const wallPaint = (kind) => (c, w, h) => {
+    const r = CH.rng(23), pw = w / 4, ph = h / 4;
+    c.fillStyle = kind === 'map' ? 'rgb(236,216,184)' : '#808080'; c.fillRect(0, 0, w, h);
+    for (let row = 0; row < 4; row++) for (let col = -1; col < 5; col++) { const x = col * pw + (row % 2) * pw / 2, y = row * ph;
+      if (kind === 'map') { const k = (r() - 0.5) * 14; c.fillStyle = 'rgba(' + (k > 0 ? '255,248,236,' : '150,118,92,') + Math.abs(k) / 60 + ')'; c.fillRect(x, y, pw, ph);
+        const g = c.createLinearGradient(0, y, 0, y + ph); g.addColorStop(0, 'rgba(150,120,96,.07)'); g.addColorStop(1, 'rgba(150,120,96,0)'); c.fillStyle = g; c.fillRect(x, y, pw, ph); } }
+    for (let i = 0; i < 60000; i++) { const v = r(); c.fillStyle = kind === 'map' ? (v < 0.5 ? 'rgba(140,110,84,.18)' : 'rgba(255,250,240,.25)') : (v < 0.5 ? 'rgba(0,0,0,.3)' : 'rgba(255,255,255,.25)'); const q = 0.8 + r() * 1.6; c.fillRect(r() * w, r() * h, q, q); }
+    c.fillStyle = kind === 'map' ? 'rgba(112,86,70,.6)' : 'rgba(0,0,0,.9)';
+    for (let row = 0; row <= 4; row++) c.fillRect(0, row * ph - 2, w, 4);
+    for (let row = 0; row < 4; row++) for (let col = -1; col < 6; col++) c.fillRect(col * pw + (row % 2) * pw / 2 - 2, row * ph, 4, ph);
+  };
+  const apronPaint = (kind) => (c, w, h) => {
+    const r = CH.rng(31);
+    c.fillStyle = kind === 'map' ? 'rgb(238,210,172)' : '#808080'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 50000; i++) { const v = r(); c.fillStyle = kind === 'map' ? (v < 0.5 ? 'rgba(130,100,80,.2)' : 'rgba(255,250,240,.3)') : (v < 0.5 ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.3)'); const q = 0.8 + r() * 1.5; c.fillRect(r() * w, r() * h, q, q); }
+    for (let i = 0; i < 6; i++) { const x = r() * w, y = r() * h, g = c.createRadialGradient(x, y, 0, x, y, 40 + r() * 80); g.addColorStop(0, kind === 'map' ? 'rgba(120,96,84,.16)' : 'rgba(128,128,128,0)'); g.addColorStop(1, 'rgba(120,96,84,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }
+    c.fillStyle = kind === 'map' ? 'rgba(110,84,70,.55)' : 'rgba(0,0,0,.9)'; c.fillRect(0, 0, w, 3); c.fillRect(0, 0, 3, h);
+  };
+  const grassPaint = (c, w, h) => { const r = CH.rng(5); c.fillStyle = 'rgb(92,168,58)'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 40000; i++) { const v = r(); c.fillStyle = v < 0.4 ? 'rgba(40,110,40,.35)' : v < 0.8 ? 'rgba(170,214,90,.3)' : 'rgba(200,180,110,.25)'; c.fillRect(r() * w, r() * h, 1 + r() * 2, 2 + r() * 4); } };
+  const tex = (w, h, fn, rep, data) => { const t = CH.canvasTex(THREE, w, h, fn, rep); if (data) t.colorSpace = THREE.NoColorSpace; return t; };
+
+  /* ---- THE GROUND: one height field under the whole cut, pale caliche apron concrete, then the lane laid on it ---- */
+  const apronM = new THREE.MeshStandardMaterial({ name: 'conc-pad-apron', color: 0xffffff, roughness: 0.94, map: tex(512, 512, apronPaint('map'), [1, 1]), bumpMap: tex(512, 512, apronPaint('bump'), [1, 1], true), bumpScale: 1.6 });
+  apronM.userData.txSurface = 'concrete'; apronM.envMapIntensity = 0.3;
+  { const gx0 = -44, gx1 = XR + 0.4, gz0 = WZ - 0.4, gz1 = 34, nx = 220, nz = 200;
+    const geo = new THREE.PlaneGeometry(gx1 - gx0, gz1 - gz0, nx, nz); geo.rotateX(-Math.PI / 2); geo.translate((gx0 + gx1) / 2, 0, (gz0 + gz1) / 2);
+    const p = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), n = nearest(x, z); p.setY(i, hS(n.s) - (n.d < LANE / 2 + 0.3 ? 0.08 : 0)); uv.setXY(i, x / 4.5, z / 4.5); }
+    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, apronM); m.receiveShadow = true; m.userData.txBevel = false; TXT.add(R, m); }
+  /* a ribbon that follows the centre line: cross section offsets (right of travel toward -z is +x) and lifts */
+  const ribbon = (offs, lifts, mat, s0, s1, ds, uAcross) => {
+    const pos = [], uvs = [], idx = []; const n = offs.length; let rows = 0;
+    for (let s = s0; s <= s1 + 1e-6; s += ds) { const p = P(s), t = T(s), rt = [-t[1], t[0]];
+      offs.forEach((o, j) => { pos.push(p[0] + rt[0] * o, hS(s) + lifts[j], p[1] + rt[1] * o); uvs.push(uAcross ? (o - offs[0]) / (offs[n - 1] - offs[0]) : j / (n - 1), s / 9); }); rows++; }
+    for (let r = 0; r < rows - 1; r++) for (let j = 0; j < n - 1; j++) { const a = r * n + j, b = a + n; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.castShadow = false; m.userData.txBevel = false; return m;
+  };
+  const asphM = new THREE.MeshPhysicalMaterial({ name: 'rw-asphalt-aggregate', color: 0xffffff, roughness: 1, map: tex(1024, 2048, asphPaint('map'), [1, 1]),
+    bumpMap: tex(1024, 2048, asphPaint('bump'), [1, 1], true), bumpScale: 2.2, roughnessMap: tex(512, 1024, asphPaint('rough'), [1, 1], true) });
+  asphM.envMapIntensity = 0.25; asphM.userData.txSurface = 'concrete';
+  const lane = ribbon([-LANE / 2, LANE / 2], [0.015, 0.015], asphM, -30, 95, 0.2, true); TXT.add(R, lane);
+  /* the raised edge lines: white thermoplastic on the right as seen from here, yellow on the far left, each a bevelled strip */
+  const whiteM = new THREE.MeshStandardMaterial({ name: 'paint-thermo-white', color: 0xf6f3ea, roughness: 0.55 });
+  const yellowM = new THREE.MeshStandardMaterial({ name: 'paint-thermo-yellow', color: 0xf2b928, roughness: 0.55 });
+  TXT.add(R, ribbon([1.93, 1.95, 2.11, 2.13], [0.018, 0.04, 0.04, 0.018], whiteM, -30, 95, 0.2));
+  TXT.add(R, ribbon([-2.13, -2.11, -1.95, -1.93], [0.018, 0.04, 0.04, 0.018], yellowM, -30, 95, 0.2));
+  /* raised pavement markers along the white line */
+  const rpmM = new THREE.MeshStandardMaterial({ name: 'plastic-marker', color: 0xf4f0e6, roughness: 0.35 });
+  for (let s = 2; s < 60; s += 6) { const p = P(s), t = T(s), rt = [-t[1], t[0]]; const mk = TXT.roundedBox(0.1, 0.03, 0.1, 0.012, rpmM);
+    mk.position.set(p[0] + rt[0] * 1.82, hS(s) + 0.03, p[1] + rt[1] * 1.82); mk.rotation.y = Math.atan2(t[0], t[1]); mk.castShadow = mk.receiveShadow = true; TXT.add(R, mk); }
+
+  /* ---- THE WALLS: precast panel retaining walls, the face across the view and its return along the right, a rounded coping ---- */
+  const wallMat = (len) => { const m = new THREE.MeshStandardMaterial({ name: 'conc-wall-panel', color: 0xffffff, roughness: 0.9,
+    map: tex(1024, 1024, wallPaint('map'), [len / 6, 8 / 6]), bumpMap: tex(1024, 1024, wallPaint('bump'), [len / 6, 8 / 6], true), bumpScale: 1.4 }); m.envMapIntensity = 0.12; m.userData.txSurface = 'concrete'; return m; };
+  const frontWall = new THREE.Mesh(new THREE.BoxGeometry(70, 8, 0.6), wallMat(70)); frontWall.position.set(XR + 0.6 - 35, YTOP - 4, WZ - 0.3);
+  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8, 32), wallMat(32)); rightWall.position.set(XR + 0.3, YTOP - 4, WZ - 0.6 + 16);
+  [frontWall, rightWall].forEach((m) => { m.castShadow = m.receiveShadow = true; TXT.add(R, m); });
+  const copeM = new THREE.MeshStandardMaterial({ name: 'conc-coping', color: 0xf1e2c8, roughness: 0.85 }); copeM.userData.txSurface = 'concrete';
+  { const c1 = TXT.roundedBox(70, 0.24, 0.72, 0.07, copeM); c1.position.set(XR + 0.6 - 35, YTOP + 0.1, WZ - 0.28); const c2 = TXT.roundedBox(0.72, 0.24, 32, 0.07, copeM); c2.position.set(XR + 0.28, YTOP + 0.1, WZ - 0.6 + 16);
+    [c1, c2].forEach((m) => { m.castShadow = m.receiveShadow = true; TXT.add(R, m); }); }
+  /* a galvanized pipe railing on the coping, only on the right where the sky above the wall carries no type */
+  { const rail = new THREE.Group(), yb = YTOP + 0.22;
+    const run = (a, b, n) => { for (let i = 0; i <= n; i++) { const k = i / n, x = a[0] + (b[0] - a[0]) * k, z = a[1] + (b[1] - a[1]) * k; rail.add(K.bar([x, yb, z], [x, yb + 1.05, z], 0.03, CH.M.galv, 14)); }
+      [0.5, 1.05].forEach((hh) => rail.add(K.bar([a[0], yb + hh, a[1]], [b[0], yb + hh, b[1]], 0.026, CH.M.galv, 14))); };
+    run([XR + 0.3, WZ - 0.3], [XR + 0.3, 10], 11);
+    rail.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); TXT.add(R, rail); }
+  /* the high ground behind the walls: mown turf */
+  const grassM = new THREE.MeshStandardMaterial({ name: 'grass-turf', color: 0xffffff, roughness: 0.95, map: tex(512, 512, grassPaint, [60, 60]) });
+  { const g1 = new THREE.Mesh(new THREE.PlaneGeometry(500, 300), grassM); g1.rotation.x = -Math.PI / 2; g1.position.set(0, YTOP + 0.05, WZ - 0.6 - 150);
+    const g2 = new THREE.Mesh(new THREE.PlaneGeometry(200, 120), grassM); g2.rotation.x = -Math.PI / 2; g2.position.set(XR + 0.6 + 100, YTOP + 0.05, WZ - 0.6 + 60);
+    [g1, g2].forEach((m) => { m.receiveShadow = true; m.userData.txBevel = false; TXT.add(R, m); }); }
+
+  /* ---- THE GUARDRAIL: a galvanized W-beam on posts along the right shoulder, rising with the ramp toward the camera ---- */
+  { const gr = new THREE.Group(), XG = 5.3, z0 = -7.5, z1 = 10, slope = Math.atan(GRADE);
+    const prof = [[0, -0.155], [0.02, -0.15], [0.07, -0.1], [0.083, -0.078], [0.07, -0.05], [0.03, -0.012], [0.03, 0.012], [0.07, 0.05], [0.083, 0.078], [0.07, 0.1], [0.02, 0.15], [0, 0.155]];
+    const sh = new THREE.Shape(); prof.forEach((q, i) => (i ? sh.lineTo(-q[0], q[1]) : sh.moveTo(-q[0], q[1]))); prof.slice().reverse().forEach((q) => sh.lineTo(-q[0] + 0.006, q[1]));
+    const len = (z1 - z0) / Math.cos(slope), beam = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false, steps: 1 }), CH.M.galv);
+    beam.rotation.x = -slope; beam.position.set(XG, -GRADE * (4 - z0) + 0.62, z0); beam.rotation.order = 'XYZ';
+    /* ExtrudeGeometry runs along +z from z0; the tilt makes it climb toward the camera as the ground does */
+    gr.add(beam);
+    for (let z = z0 + 0.3; z < z1; z += 1.9) { const y0 = H(XG + 0.2, z); const po = TXT.roundedBox(0.15, 0.9, 0.15, 0.02, CH.M.galv); po.position.set(XG + 0.2, y0 + 0.42, z); gr.add(po);
+      const bl = TXT.roundedBox(0.14, 0.32, 0.12, 0.02, CH.M.galv); bl.position.set(XG + 0.08, y0 + 0.62, z); gr.add(bl); }
+    const end = TXT.roundedBox(0.12, 0.34, 0.5, 0.06, CH.M.galv); end.position.set(XG - 0.02, H(XG, z0) + 0.6, z0 - 0.1); gr.add(end);
+    gr.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); TXT.add(R, gr); }
+
+  /* ---- THE SIGN: an oversize WRONG WAY sign high on the right shoulder, no solar box over the counter ---- */
+  const sign = K.make('wrong_way_sign', { lit: 1, leds: 44, bottom: SIGN_BOTTOM, solar: false });
+  sign.scale.setScalar(SIGN_SCALE); const signY = H(SIGN_AT[0], SIGN_AT[1]);
+  sign.position.set(SIGN_AT[0], signY - 0.05, SIGN_AT[1]); sign.rotation.y = SIGN_YAW; TXT.add(R, sign);
+  { const fm = sign.userData.face.material; fm.emissiveIntensity = 0.05; fm.color.setHex(0xdccac4); fm.clearcoat = 0; fm.roughness = 0.62; fm.specularIntensity = 0.12; fm.envMapIntensity = 0.35; }
+  sign.updateMatrixWorld(true);
+  const fc = sign.userData.faceCentre, faceW = sign.localToWorld(new THREE.Vector3(fc[0], fc[1], fc[2]));
+  const look = CH.aim(THREE, R, TXT, CAM, [faceW.x, faceW.y, faceW.z], SIGN_PX[0], SIGN_PX[1], FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look });
+  const concM = new THREE.MeshStandardMaterial({ name: 'conc-pad-footing', color: 0xe7d2ae, roughness: 0.93 });
+  [-0.34, 0.34].forEach((x) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.12, 32), concM); f.position.set(x, 0.0, -0.045); f.castShadow = f.receiveShadow = true; sign.add(f); });
+
+  /* the LED border in two wig-wag banks, each lamp a glow sprite; a soft red bloom ring over the border; red spill on posts and ground */
+  const bankA = { led: null, halo: null, glow: [] }, bankB = { led: null, halo: null, glow: [] };
+  const domes = [], bezels = [];
+  sign.traverse((m) => { if (!m.isMesh) return; if (m.material === sign.userData.led) domes.push(m); else if (m.material && m.material.transparent && m.material.color && m.material.color.getHex() === 0xff2a3c) bezels.push(m); });
+  if (domes.length !== 44 || bezels.length !== 44) throw new Error('expected 44 LED domes and bezels, found ' + domes.length + ' and ' + bezels.length);
+  bankA.led = sign.userData.led; bankB.led = bankA.led.clone(); bankA.halo = bezels[0].material; bankB.halo = bankA.halo.clone();
+  domes.forEach((d, i) => { if (i % 2) d.material = bankB.led; });
+  bezels.forEach((b, i) => { if (i % 2) b.material = bankB.halo; });
+  const glowTex = CH.glowTex(THREE);
+  domes.forEach((d, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff3a2a, transparent: true, opacity: 0.9, depthWrite: false, fog: false, toneMapped: false, blending: THREE.AdditiveBlending }));
+    s.scale.set(0.1, 0.1, 1); s.position.copy(d.position); s.position.z += 0.014; sign.add(s); (i % 2 ? bankB : bankA).glow.push(s); });
+  const bloomTex = CH.canvasTex(THREE, 640, 480, (c, w, h) => { c.filter = 'blur(22px)'; c.strokeStyle = 'rgba(255,60,40,1)'; c.lineWidth = 26; c.beginPath(); c.roundRect(w * 0.13, h * 0.15, w * 0.74, h * 0.7, 30); c.stroke();
+    c.filter = 'blur(60px)'; c.lineWidth = 40; c.strokeStyle = 'rgba(255,40,30,.6)'; c.stroke(); }, [1, 1]);
+  const bloom = new THREE.Mesh(new THREE.PlaneGeometry(1.067 / 0.74, 0.762 / 0.7), new THREE.MeshBasicMaterial({ map: bloomTex, transparent: true, opacity: 0.45, depthWrite: false, fog: false, toneMapped: false, blending: THREE.AdditiveBlending }));
+  bloom.position.set(fc[0], fc[1], 0.03); bloom.userData.txSurface = false; bloom.material.userData.txSurface = false; bloom.userData.txBevel = false; sign.add(bloom);
+  const spill = new THREE.PointLight(0xff2a24, 8, 3.0, 1.8); spill.position.set(0, SIGN_BOTTOM - 1.0, 0.3); sign.add(spill);
+  const spillTex = CH.canvasTex(THREE, 256, 256, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(255,50,40,.9)'); g.addColorStop(0.5, 'rgba(255,40,30,.3)'); g.addColorStop(1, 'rgba(255,40,30,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }, [1, 1]);
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.3), new THREE.MeshBasicMaterial({ map: spillTex, transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending }));
+  pool.rotation.x = -Math.PI / 2; pool.position.set(SIGN_AT[0] - 0.2, signY + 0.05, SIGN_AT[1] + 0.6); pool.userData.txBevel = false; pool.material.userData.txSurface = false; TXT.add(R, pool);
+
+  /* ---- live oaks on the high ground behind the wall, right of the type; each rooted on the turf ---- */
+  [[30.0, -40.0, 7.0, 3], [41.0, -34.0, 7.5, 5]].forEach(([x, z, hh, seed]) => { const t = K.make('live_oak', { height: hh, seed }); t.position.set(x, YTOP - 0.1, z); TXT.add(R, t); });
+  TXT.sky(R, W2);
+
+  /* ---- THE SHADOW'S OWNER: a flat outline of the chassis sweeper's side, standing off frame, parallel to the wall ----
+   * Its length and height are read from the kit model's userData.size, so the outline is the real machine's size. */
+  const swSize = K.make('street_sweeper', { driver: false }).userData.size;
+  if (!swSize || Math.abs(swSize[2] - 6.7) > 0.4 || Math.abs(swSize[1] - 3.0) > 0.3) throw new Error('the sweeper outline expects the kit sweeper near 6.7 x 3.0 m, got ' + swSize);
+  const LX = swSize[2] / 6.7, LY = swSize[1] / 3.0;   /* outline drawn on a 6.7 x 3.0 m grid, scaled to the kit's size */
+  const poly = (pts, holes) => { const s = new THREE.Shape(); pts.forEach((q, i) => (i ? s.lineTo(q[0] * LX, q[1] * LY) : s.moveTo(q[0] * LX, q[1] * LY)));
+    (holes || []).forEach((hp) => { const p = new THREE.Path(); hp.forEach((q, i) => (i ? p.lineTo(q[0] * LX, q[1] * LY) : p.moveTo(q[0] * LX, q[1] * LY))); s.holes.push(p); }); return s; };
+  const circ = (cx0, cy0, r0) => { const s = new THREE.Shape(); s.absarc(cx0 * LX, cy0 * LY, r0 * LX, 0, Math.PI * 2, false); return s; };
+  const shapes = [];
+  /* hopper with a ribbed lid and a dump hinge */
+  shapes.push(poly([[0.12, 1.05], [0.12, 2.45], [0.24, 2.62], [4.62, 2.62], [4.62, 1.0], [0.5, 0.95]]));
+  for (let i = 0; i < 9; i++) shapes.push(poly([[0.45 + i * 0.47, 2.6], [0.45 + i * 0.47, 2.69], [0.53 + i * 0.47, 2.69], [0.53 + i * 0.47, 2.6]]));
+  shapes.push(circ(0.24, 2.56, 0.11));
+  /* chassis rail with two wheel arches */
+  { const s = new THREE.Shape(), a = Math.asin(0.12 / 0.6); s.moveTo(0.2 * LX, 0.62 * LY); s.lineTo((1.35 - 0.6 * Math.cos(a)) * LX, 0.62 * LY); /* the belly between the axles rides high so the main broom shows */
+    s.absarc(1.35 * LX, 0.5 * LY, 0.6 * LX, Math.PI - a, a, true); s.lineTo(2.3 * LX, 0.62 * LY); s.lineTo(2.5 * LX, 0.9 * LY); s.lineTo(4.35 * LX, 0.9 * LY); s.lineTo(4.55 * LX, 0.62 * LY); s.lineTo((5.5 - 0.6 * Math.cos(a)) * LX, 0.62 * LY); s.absarc(5.5 * LX, 0.5 * LY, 0.6 * LX, Math.PI - a, a, true);
+    s.lineTo(6.36 * LX, 0.62 * LY); s.lineTo(6.36 * LX, 1.2 * LY); s.lineTo(0.2 * LX, 1.2 * LY); shapes.push(s); }
+  /* cab: raked front, two windows (door and front quarter) with a pillar between */
+  shapes.push(poly([[4.7, 1.0], [4.7, 2.82], [4.82, 2.92], [6.0, 2.92], [6.18, 2.86], [6.3, 2.6], [6.42, 1.6], [6.45, 1.0]],
+    [[[4.93, 1.86], [5.7, 1.86], [5.7, 2.72], [4.93, 2.72]], [[5.84, 1.86], [6.25, 1.86], [6.14, 2.72], [5.84, 2.72]]]));
+  /* mirror on its arm, exhaust stack, steps under the door, two beacons on the roof */
+  shapes.push(poly([[6.25, 2.53], [6.62, 2.53], [6.62, 2.57], [6.25, 2.57]]), poly([[6.55, 2.08], [6.67, 2.08], [6.67, 2.6], [6.55, 2.6]]));
+  shapes.push(poly([[4.63, 2.5], [4.69, 2.5], [4.69, 3.08], [4.63, 3.08]]), poly([[4.61, 3.06], [4.72, 3.06], [4.72, 3.11], [4.61, 3.11]]));
+  shapes.push(poly([[4.58, 0.4], [4.9, 0.4], [4.9, 0.45], [4.58, 0.45]]), poly([[4.58, 0.7], [4.9, 0.7], [4.9, 0.75], [4.58, 0.75]]), poly([[4.58, 0.4], [4.62, 0.4], [4.62, 1.0], [4.58, 1.0]]));
+  [5.02, 5.95].forEach((x) => { shapes.push(poly([[x - 0.12, 2.9], [x + 0.12, 2.9], [x + 0.12, 2.97], [x - 0.12, 2.97]])); const d = new THREE.Shape(); d.moveTo((x - 0.13) * LX, 2.97 * LY); d.absarc(x * LX, 2.97 * LY, 0.13 * LX, Math.PI, 0, true); d.lineTo((x - 0.13) * LX, 2.97 * LY); shapes.push(d); });
+  /* tyres, and the gutter broom's arm */
+  shapes.push(circ(1.35, 0.48, 0.48), circ(5.5, 0.48, 0.48));
+  shapes.push(poly([[6.0, 1.0], [6.06, 1.08], [7.24, 0.66], [7.18, 0.56]]));
+  const cutM = new THREE.MeshBasicMaterial({ name: 'shadow-outline', color: 0x1a2250, side: THREE.DoubleSide }); cutM.userData.txSurface = false;
+  const cut = new THREE.Group(); cut.name = 'sweeper-outline';
+  const body = new THREE.Mesh(new THREE.ShapeGeometry(shapes, 8), cutM); body.castShadow = true; body.receiveShadow = false; body.userData.txBevel = false; cut.add(body);
+  /* the two brooms, each a bristly disc that turns about its own hub: the gutter broom out front, the main broom under the belly */
+  const bristly = (rIn, rOut, n, seed) => { const r = CH.rng(seed), s = new THREE.Shape();
+    for (let i = 0; i <= 2 * n; i++) { const a = i / (2 * n) * Math.PI * 2, rr = i % 2 ? rIn + (rOut - rIn) * 0.55 : rOut * (0.78 + 0.3 * r()); const x = Math.cos(a) * rr * LX, y = Math.sin(a) * rr * LX; i ? s.lineTo(x, y) : s.moveTo(x, y); }
+    return s; };
+  const brooms = [[7.2, 0.6, 0.3, 0.72, 9], [3.42, 0.47, 0.24, 0.5, 13]].map(([x, y, ri, ro, seed]) => {
+    const g = new THREE.ShapeGeometry([bristly(ri, ro, 58, seed), circ(0, 0, ri)], 6), m = new THREE.Mesh(g, cutM); m.position.set(x * LX, y * LY, 0.004); m.castShadow = true; m.userData.txBevel = false; cut.add(m); return m; });
+  cut.scale.setScalar(CUT_SCALE);
+
+  /* place it: the sun's vector, the wall points where the wheels' shadows must sit, and the outline back along the light to z ZC */
+  const sunV = new THREE.Vector3(Math.sin(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180), Math.sin(KEY.el * Math.PI / 180), Math.cos(KEY.az * Math.PI / 180) * Math.cos(KEY.el * Math.PI / 180));
+  const xr = SH_REAR_X, xf = xr + (5.5 - 1.35) * LX * CUT_SCALE;
+  const base = (x) => H(x, WZ + 0.05);
+  const roll = Math.atan2(base(xf) - base(xr), xf - xr);
+  cut.rotation.z = roll;
+  const Pw = new THREE.Vector3(xr, base(xr) + SH_LIFT, WZ), t0 = (ZC - WZ) / sunV.z, Pc = Pw.clone().addScaledVector(sunV, t0);
+  const refLocal = new THREE.Vector3(1.35 * LX * CUT_SCALE, 0, 0).applyAxisAngle(new THREE.Vector3(0, 0, 1), roll);
+  cut.position.copy(Pc).sub(refLocal); TXT.add(R, cut); cut.updateMatrixWorld(true);
+  /* the outline must stay outside the frame, at rest and at the end of its slide */
+  R.camera.updateMatrixWorld(true); R.camera.updateProjectionMatrix();
+  const frustum = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(R.camera.projectionMatrix, R.camera.matrixWorldInverse));
+  const rest = cut.position.clone();
+  const meetsFrame = () => { cut.updateMatrixWorld(true); let hit = null; cut.traverse((m) => { if (hit || !m.isMesh) return; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); b.min.z -= 0.01; b.max.z += 0.01; if (frustum.intersectsBox(b)) hit = m === body ? 'body' : 'broom'; }); return hit; };
+  { let h = meetsFrame(); if (h) throw new Error('the sweeper outline enters the frame at rest: ' + h);
+    cut.position.x += SLIDE.speed * 9.5; h = meetsFrame(); if (h) throw new Error('the sweeper outline enters the frame at the end of its slide: ' + h); cut.position.copy(rest); cut.updateMatrixWorld(true); }
+  console.log('DBG01 ' + JSON.stringify({ cut: [rest.x.toFixed(2), rest.y.toFixed(2), rest.z.toFixed(2)], roll: roll.toFixed(3), rearPx: CH.project(THREE, R, [Pw.x, Pw.y, Pw.z]).map(Math.round), frontPx: CH.project(THREE, R, [xf, base(xf), WZ]).map(Math.round), wallTopPx: CH.project(THREE, R, [0, YTOP, WZ]).map(Math.round) }));
+
+  /* THE SUN: low from behind the camera's left; the shadow camera holds the outline, the wall, the sign and the near rail */
+  TXT.deckRig(R, CH.rigSpec(W2, 30, 4096), Object.assign(CH.rigOpts([-2, 0, -8], { distance: 80, shadowFar: 200, normalBias: 0.01 }), { light: KEY }));
+  /* the shade side of everything is sky light alone: cut the sky's share so a shadow on pale concrete reads deep navy, not lavender */
+  { let nk = 0; R.scene.traverse((l) => { if (!l.isLight || l === spill || l === beaconDummy) return; if (l.isDirectionalLight && l.castShadow) { nk++; return; } l.intensity *= SKY_SHARE; });
+    if (nk !== 1) throw new Error('expected one shadow casting sun, found ' + nk); R.scene.environmentIntensity = (R.scene.environmentIntensity == null ? 1 : R.scene.environmentIntensity) * ENV_SHARE; }
+  TXT.contact(R, sign, { opacity: 0.45 });
+
+  /* ---- THE FILM: the shadow slides along the wall toward the sign, both brooms turn, the border wig-wags with its red spill ---- */
+  const ON = new THREE.Color(0xffe2d6), DIM = new THREE.Color(0x6a1a20);
+  const setBank = (b, k) => { b.led.color.copy(DIM).lerp(ON, k); b.halo.opacity = 0.85 * k; b.glow.forEach((s) => { s.material.opacity = 0.9 * k; }); };
+  TXT.act(R, sign, 'fn', { name: 'led-wigwag', fn: (t) => {
+    const w = 2 * Math.PI * t / 0.9, r0 = Math.min(1, t / 0.45), a = 0.5 + 0.5 * Math.cos(w * r0), b = 0.5 + 0.5 * Math.cos(w * r0 + Math.PI * r0);
+    setBank(bankA, a); setBank(bankB, b); const k = (a + b) / 2; spill.intensity = 8 * k; pool.material.opacity = 0.2 * k; bloom.material.opacity = 0.45 * (0.4 + 0.6 * k);
+  } });
+  TXT.act(R, cut, 'fn', { name: 'sweeper-shadow-slide', fn: (t, obj, r) => { obj.position.x = r.position.x + SLIDE.speed * t; } });
+  brooms.forEach((b, i) => TXT.act(R, b, 'spin', { name: 'broom-' + i, axis: 'z', speed: i ? 4.2 : -5.0 }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.count' ? 0.6 : 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 170, a: 0.3 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.6, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

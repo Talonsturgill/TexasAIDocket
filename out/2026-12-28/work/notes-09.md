@@ -51,3 +51,33 @@ Findings fixed in one pass (r1-slide-09.json, flow.json, owner ruling):
 - Motion probe ok, changed_share 0.0517.
 Gates: qa WARN 0 fails (ROOM IN FRAME verdict; dek worst point 4.5 box mean 4.9), value_register ok.
 Still weak: the lime tabs, unlit, merge into one flat strip at 432 px; drawer fronts have no enamel edge wear; bottom third softened by footWash.
+
+## Round 3 (final) rebuild, 2026-12-29, 7 renders (one over budget, to confirm gates on the last scratch tweak)
+Ruling applied: NO lime anywhere (flagged-tab material and every lime tab removed; studio accentStrip 0 so no accent-coloured light).
+Concept now: a blue enamel card catalog, 6 columns x 5 rows, built in the slide (body, rounded face frame rails and stiles,
+enamel top 0.52 deep, navy-violet cavities 0x26206a round the two open cells). Neighbours are kit index_drawer count 0 pushed
+home (pull, label). Every front gets: dull card label recessed behind a clear film (MeshPhysical opacity .22) in a chrome rim,
+4 to 7 worn bright steel slivers on its edges. Zinc plated slide rails (+ lip) on both sides of each open drawer, running back
+into the cabinet. Cabinet stands on the studio floor (its base and the floor show under the footer, so both corners are clean).
+- Full drawer: front face z 0.335, all FIG.test_alerts cards outside the cabinet. Each card: own bow and curl geometry, height
+  scale .95 to 1.03, lift, x jitter, lean +-0.035 rad, one of six manila tones, a worn top edge strip (3 tones) and a dark
+  'card-gap-shade' strip behind its top (the shadow line). Guide tabs teal, coral, amber on cards 9 28 47 66 85 (of the 97,
+  check throws if not 5). Checks: cards == FIG, empty holds no paper.
+- Empty drawer: front z 0.365 (pulled further, rear still inside), camera offset x +0.03, so nearer (dE < dF) and wider
+  (wE > wF), both throw. Floor: brushed canvas grain (short strokes, low contrast) + 46 geometric scratches (85% along,
+  light zinc / lavender groove), paperclip TXT.tube mid floor, two dust lines at the back and left wall.
+- Camera [0.03, 0.72, 0.89] look [0.015, 0.1, 0.12] fov 40, about 45 deg down (python pinhole search: cabinet face top below
+  y 950, empty front's corner (<=2080, <=2420), full front >= 70 px from left). Key: deck rig az -48 el 34, colour lerped
+  .45 to 0xffe6c4 (warm window); warm bounce 0xffc089 .65 from front right. Window sash cross (invisible gobo bars) on the
+  key ray over the empty floor: four soft panes of light.
+- Type: hook left 80 top 118 width 920 centred 2 lines, dek left 100 width 880 centred, 3 lines, all over the cabinet's enamel
+  top and the wall strip; seat hook+dek a .46, footer seats .6, footWash .4.
+- Motion: drawer-empty-slide fn (slides 0.16 m home and back out over 6 s), cards-riffle fn (a lean wave runs front to back
+  through the 97 cards every 3.2 s, at rest at t 0). Probe ok, changed_share 0.0811.
+Renders: 1 first cabinet (too many small closed drawers, src struck by a label rim: qa FAIL); 2 flat camera (interiors hidden);
+3 steeper, interiors still small, cavity electric blue; 4 45 deg, full pulls, both drawers whole (big win); 5 sash gobo, warm
+key, floor tint, wear slivers; 6 geometric scratches (too dark, read as ink); 7 scratches toned down.
+Gates (render 7): qa WARN 0 fails (ROOM IN FRAME verdict only), value_register ok (grey mid .047, vivid .757, near black 0).
+Still weak: frame is mostly one blue (warmth only in the cards, floor, tabs); a thin dark line along the left of the empty
+floor and a short one at its front (likely a gobo bar or rim shadow) not traced; window light patch soft rather than hard;
+the teal pressboard guide in the empty drawer is a flat-ish slab.

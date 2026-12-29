@@ -16,7 +16,7 @@
 The question. A freeway alarm went off and the thing that set it off isn't in the picture yet.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and across the ramp in front of it the long hard shadow of something big with two round brushes, its owner out of frame
+- subject: a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and thrown across the pale retaining wall beside it the sharp shadow of a big truck with round brushes, its owner out of frame
 - shot: CLOSE and low, eye about 1 m, near the sign, looking slightly up, the ramp curving away behind it
 - world: exterior, v2explainer morning turned to a low early sun so the shadow runs long
 - largest object and how it is modelled: the wrong_way_sign close and low, glossy red sheeting, a glowing ring of LED lamps, galvanized posts, lit against a blue sky

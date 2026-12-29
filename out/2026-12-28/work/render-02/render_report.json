@@ -14,7 +14,7 @@
       "file": "slide-02.html",
       "png": "slide-02.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -47,8 +47,8 @@
           "x": 80,
           "y": 150,
           "w": 900,
-          "h": 195,
-          "font_px": 99.5,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,15 +57,15 @@
           "lines": [
             [
               80,
-              137,
-              635,
-              122
+              138,
+              584,
+              112
             ],
             [
               80,
-              235,
-              730,
-              122
+              228,
+              671,
+              112
             ]
           ],
           "anc": []
@@ -73,8 +73,8 @@
         {
           "text": "About 110 ramps have flashing LED signs. Another 117 have detectors that light the signs and alert TxDOT and police. Each blank here is one ramp.",
           "x": 82,
-          "y": 367,
-          "w": 540,
+          "y": 351,
+          "w": 505,
           "h": 214,
           "font_px": 31,
           "weight": "600",
@@ -85,32 +85,32 @@
           "lines": [
             [
               82,
-              367,
-              506,
+              351,
+              444,
               42
             ],
             [
               82,
-              410,
+              394,
+              403,
+              42
+            ],
+            [
+              82,
+              437,
               492,
               42
             ],
             [
               82,
-              453,
-              517,
+              480,
+              501,
               42
             ],
             [
               82,
-              495,
-              492,
-              42
-            ],
-            [
-              82,
-              538,
-              84,
+              522,
+              251,
               42
             ]
           ],
@@ -201,9 +201,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 22985,
+      "render_ms": 16986,
       "ok": true,
-      "load_ms": 176,
+      "load_ms": 211,
       "canvases": [
         {
           "x": 0,
@@ -215,8 +215,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 123.6,
-          "variance": 2604
+          "mean": 109.8,
+          "variance": 2918.7
         }
       ],
       "breather": false,

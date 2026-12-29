@@ -46,9 +46,9 @@
           "text": "The sensor saw a street sweeper",
           "x": 80,
           "y": 140,
-          "w": 720,
-          "h": 179,
-          "font_px": 91.5,
+          "w": 440,
+          "h": 223,
+          "font_px": 76,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -57,24 +57,30 @@
           "lines": [
             [
               80,
-              128,
-              632,
-              112
+              130,
+              345,
+              93
             ],
             [
               80,
-              218,
-              546,
-              112
+              204,
+              361,
+              93
+            ],
+            [
+              80,
+              279,
+              260,
+              93
             ]
           ],
           "anc": []
         },
         {
           "text": "In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers, mainly street sweepers. One roadside post stands for each ramp.",
-          "x": 540,
-          "y": 339,
-          "w": 460,
+          "x": 524,
+          "y": 168,
+          "w": 476,
           "h": 257,
           "font_px": 31,
           "weight": "600",
@@ -85,37 +91,37 @@
           "lines": [
             [
               550,
-              339,
+              168,
               450,
               42
             ],
             [
               601,
-              382,
+              211,
               399,
               42
             ],
             [
               563,
-              425,
+              254,
               437,
               42
             ],
             [
               616,
-              468,
+              296,
               384,
               42
             ],
             [
               550,
-              510,
+              339,
               450,
               42
             ],
             [
               608,
-              553,
+              382,
               392,
               42
             ]
@@ -196,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 17092,
+      "render_ms": 19301,
       "ok": true,
-      "load_ms": 135,
+      "load_ms": 167,
       "canvases": [
         {
           "x": 0,
@@ -210,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 129.4,
-          "variance": 2673.4
+          "mean": 133.2,
+          "variance": 2844.5
         }
       ],
       "breather": false,

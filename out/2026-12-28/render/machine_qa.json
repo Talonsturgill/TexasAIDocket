@@ -5,44 +5,42 @@
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 4.4 on 'TxDOT watches San Antonio's freeway exit' (box mean 5.4) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.5399,
-        0.8866,
-        0.6801
+        0.5525,
+        0.6155,
+        0.9357
       ],
-      "band_ratio": 0.97
+      "band_ratio": 1.3143
     },
     {
       "file": "slide-02.html",
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built"
       ],
       "bands": [
-        0.4307,
-        0.6282,
-        0.9467
+        0.7248,
+        0.8172,
+        0.9559
       ],
-      "band_ratio": 1.3898
+      "band_ratio": 1.1404
     },
     {
       "file": "slide-03.html",
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.2 on 'c3 c6 c7' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.2626,
-        0.7038,
+        0.2731,
+        0.6975,
         0.3971
       ],
-      "band_ratio": 0.8787
+      "band_ratio": 0.8761
     },
     {
       "file": "slide-04.html",
@@ -51,25 +49,26 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.2395,
-        0.5357,
-        0.8088
+        0.3319,
+        0.5483,
+        0.7794
       ],
-      "band_ratio": 1.4957
+      "band_ratio": 1.3832
     },
     {
       "file": "slide-05.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 78% of this slide's own average craft density (top 87% / mid 81% / bottom 58% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "a drawn rule crosses the glyph band of 'Those 97 radar alerts came before the AI' (canvas edge .pixels at 86,441.5 726x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "outside safe zone: 'Meet the ramp sensor's usual suspects' at 84,168 930x172 (margin 80px)"
       ],
       "bands": [
-        0.8697,
-        0.813,
-        0.5846
+        0.6912,
+        0.7983,
+        0.8824
       ],
-      "band_ratio": 0.7815
+      "band_ratio": 1.1102
     },
     {
       "file": "slide-06.html",
@@ -79,26 +78,24 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.2038,
-        0.7899,
-        0.7537
+        0.2101,
+        0.7668,
+        0.8548
       ],
-      "band_ratio": 1.2769
+      "band_ratio": 1.375
     },
     {
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 3.4 on 'The change' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.2 on '07 / 09' (box mean 5.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.7038,
-        0.771,
-        0.7022
+        0.6555,
+        0.7248,
+        0.8585
       ],
-      "band_ratio": 0.9691
+      "band_ratio": 1.1426
     },
     {
       "file": "slide-08.html",
@@ -107,28 +104,27 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.7605,
-        0.7332,
-        0.9118
+        0.5252,
+        0.8067,
+        0.9007
       ],
-      "band_ratio": 1.1301
+      "band_ratio": 1.1988
     },
     {
       "file": "slide-09.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.5 on 'TxDOT's pages say the AI reduces false a' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.4328,
-        0.7101,
-        0.5717
+        0.5714,
+        0.5987,
+        0.6654
       ],
-      "band_ratio": 1.0003
+      "band_ratio": 1.0832
     }
   ],
   "fails": 0,
-  "warns": 19,
+  "warns": 15,
   "verdict": "WARN"
 }

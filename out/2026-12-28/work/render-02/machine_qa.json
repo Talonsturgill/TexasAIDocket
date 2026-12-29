@@ -5,14 +5,14 @@
       "fails": [],
       "warns": [
         "canvas raster text 'WRONG' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built"
       ],
       "bands": [
-        0.4307,
-        0.6282,
-        0.9467
+        0.7248,
+        0.8109,
+        0.9559
       ],
-      "band_ratio": 1.3898
+      "band_ratio": 1.1431
     }
   ],
   "fails": 0,

@@ -16,7 +16,7 @@
 The stakes, said once and plainly. The deck stops smiling here.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, an officer on duty today standing beside it and looking up the empty ramp
+- subject: first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, seen from behind its right quarter, the empty ramp climbing away to a red WRONG WAY sign, nobody in the frame
 - shot: WIDE and calm, eye 1.6 m, the car and officer large at one side, the empty ramp rising to the light
 - world: exterior, dawn, a peach and rose band under deep blue, lamps still lit, every colour clean and full
 - largest object and how it is modelled: the patrol_car, white enamel with dew beads and road dust on the sills, a rose rim from the dawn, tyres in contact on the shoulder

@@ -1,0 +1,46 @@
+{
+  "decision": "accept",
+  "inputs": {
+    "slides/slide-01.html": "1fcef84c777053c0cc1e7096a0ab1afe2d4e4c9a5686afd03b33b1253c129c42",
+    "render/slide-01.png": "8219589632f428bdd7e314a70d7f11f29f655287608d007cbd6be25c6bd39104",
+    "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A glowing red WRONG WAY sign with a ring of LED lamps and four bolt heads, on two galvanized perforated posts with round footings, at the curb of a curving freeway exit ramp. A street sweeper's shadow is thrown across the caliche block retaining wall to its left, with a steel guardrail and a pipe railing behind. Headline 'The WRONG WAY sign lit up. For what?'",
+      "visual_consequence": "Without the headline a reader sees the sign blazing on an empty ramp. The only vehicle present is a sweeper's shadow on the wall, with its rounded hopper, cab and beacon, and splayed bristled front broom. Something other than a wrong-way car set the sign off. That poses the question and sets up the reveal later in the deck.",
+      "weakness": "The r2 post repair has landed. Both shafts now read as opaque cool grey zinc along their full height, with a row of punched holes, specular edges and a darker shaded face (r2c2, r3c2). They now match their own footings, and the sign's red light sits only at the post tops and as a warm pool at the bases. The sweeper shadow still reads clearly at native size (r2c1). The sign's sheeting, white legend, LED ring and halo are finished (r1c2). Lesser issues remain, and none of them sits on the dominant subject. The sign's pink halo is bounded by a faint lighter rectangle of sky with hard top and right edges (r1c2, from about x 200 to 960 at y 310). The concrete beside the curb, especially the sloped apron, carries stretched streaky noise (r3c1 upper right, r3c2 left and centre). The grass beyond the wall is a flat unshaded green band (r2c2). The type still sits on a large near-rectangular navy wash (r1c1). There is a faint horizontal seam across the left post where it passes the guardrail (r2c2, about y 840).",
+      "repair": "none required",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "1fcef84c777053c0cc1e7096a0ab1afe2d4e4c9a5686afd03b33b1253c129c42",
+        "render/slide-01.png": "8219589632f428bdd7e314a70d7f11f29f655287608d007cbd6be25c6bd39104",
+        "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    }
+  ]
+}

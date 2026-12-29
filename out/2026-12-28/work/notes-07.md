@@ -73,3 +73,19 @@ SKY IN FRAME verdict, kicker worst-point contrast 3.4, counter 4.2), value_regis
 - Sweeper's long shadow is soft and short in frame (falls toward the near lane under it); could lower the key further.
 - Horizon sliver at the top behind the kicker drags its contrast (warn only). A stronger .kick seat would fix it.
 - Eye is about 7.6 m, not 5 m.
+
+## Round 3 (final artist, 2026-12-29), rework in place, 6 renders
+Ruling: housing turned to LOOK AT the sweeper, over its back shoulder; sweeper larger, hard low sun, long navy shadow; no patch decals; horizon off the kicker/counter; large motion.
+- Head aim: `aimQ(target)` builds the head basis with its lens axis (+z) from the head centre to the sweeper's middle (y 1.1). Throws if cos(lens, to sweeper) < 0.98 or if we are not behind it (cos(lens, camera fwd) < 0.5). The old "glass faces the eye" check is gone.
+- Lens barrel lengthened (white enamel, 0.17 m, navy band, chrome rim, fuller glass dome at z 0.382) and the sunshield shortened to end at z 0.197, so the lens stands proud of the lip and reads from above. Rear cap now white enamel with three thin galv ribs (navy fins read as toaster slots). Glands, cable, knuckle, arm nearest us.
+- Composition: head and sweeper at the same frame height so the head is seen in flank: HEAD_PX [880,960] D 1.42, SW_PX [355,935], EYE offset [5.0, 9.5, 5.7] (pitch ~40 deg, horizon off the top; only a sliver at the very top edge, kicker and counter sit over grass). qa warns NO SKY IN FRAME (warn only, accepted per the ruling to tilt the ground behind the kicker).
+- Light: KEY az 203 el 16 (low sun from beyond the sweeper), long navy shadows of sweeper and mesquite run toward us across the lane.
+- Asphalt: cut-in patch removed (it tiled into rectangular decals); wheel paths darker, smoother (roughness ~0.38) with longitudinal polish streaks; clearcoat off (it made a hot spot).
+- Yaupon shrubs and the mesquite behind the kicker removed (notch and busy-kicker warn).
+- Act: SW_V 1.3 m/s, sweeper drives on round the bend over 9.5 s; camera head `pan` yaws each frame to track the sweeper (atan2 from the ball to the sweeper, minus the rest yaw); brooms spin, beacons pulse, status lamp blinks. Probe ok, changed_share 0.19.
+- Final gates: qa WARN 0 fails 1 warn (NO SKY IN FRAME), value_register ok (grey mid 0.048, vivid 0.579, near black 0.035).
+
+## Still weak
+- Only the near gutter broom shows; the far one is hidden by the cab from this side (lawful +s travel puts the front away from us).
+- Head is under a third of frame height now (side view of it was the priority); a small dark notch remains in the grass at about (530,575) left of the dek.
+- Sweeper's shaded flank still reads fairly bright under the sky fill; the cast shadow is long but soft-edged at 432.

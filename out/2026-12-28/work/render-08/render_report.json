@@ -46,7 +46,7 @@
           "text": "The study said a person must check",
           "x": 80,
           "y": 170,
-          "w": 500,
+          "w": 480,
           "h": 204,
           "font_px": 69.5,
           "weight": "700",
@@ -80,7 +80,7 @@
           "text": "Texas A&M researchers wrote in January 2024 that staff must review each event before any response. Wrong-way events usually come at night, especially after bars close at 2:00 a.m.",
           "x": 82,
           "y": 398,
-          "w": 470,
+          "w": 450,
           "h": 215,
           "font_px": 26,
           "weight": "600",
@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 24997,
+      "render_ms": 18802,
       "ok": true,
-      "load_ms": 194,
+      "load_ms": 127,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 105.6,
-          "variance": 2510.7
+          "mean": 128,
+          "variance": 2566.7
         }
       ],
       "breather": false,

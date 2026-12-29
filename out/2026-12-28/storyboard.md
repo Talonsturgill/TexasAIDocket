@@ -56,7 +56,7 @@ VALUE CUT: frame 6, the deck leaves the bright lineup for a quiet dawn.
 slide: 1
 layout: FULL_BLEED
 primary_image:
-  subject: "a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and across the ramp in front of it the long hard shadow of something big with two round brushes, its owner out of frame"
+  subject: "a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and thrown across the pale retaining wall beside it the sharp shadow of a big truck with round brushes, its owner out of frame"
   rect:
   - 0
   - 0
@@ -76,8 +76,8 @@ job: "Asks what tripped the sign and holds the answer."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: "Top third, the setting with real tone and light, and the type where the seat falls (the open sky, top left or top right beside the sign). Middle third, a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and across the ramp in front of it the long hard shadow of something . Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
-  focal: "a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and across the ramp in front of it the long hard shadow of something "
+  bands: "Top third, the setting with real tone and light, and the type where the seat falls (the open sky, top left or top right beside the sign). Middle third, a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and thrown across the pale retaining wall beside it the sharp shadow . Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
+  focal: "a WRONG WAY sign blazing at the edge of a freeway exit ramp, its LED border lit, and thrown across the pale retaining wall beside it the sharp shadow "
 art:
   technique: txthree
   why_this_technique: "A lit WRONG WAY sign stops any Texas driver's thumb, and the shadow asks the question."
@@ -335,17 +335,14 @@ data_in_art:
 slide: 6
 layout: SPLIT_HORIZON
 primary_image:
-  subject: "first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, an officer on duty today standing beside it and looking up the empty ramp"
+  subject: "first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, seen from behind its right quarter, the empty ramp climbing away to a red WRONG WAY sign, nobody in the frame"
   rect:
-  - 0
-  - 0
-  - 1080
-  - 1350
+  - 400
+  - 520
+  - 680
+  - 660
   bleeds:
-  - top
-  - left
   - right
-  - bottom
 accent: none
 claims: [c12]
 type:
@@ -355,8 +352,8 @@ job: "Says why anybody watches the ramps at all."
 numerals: []
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: "Top third, the setting with real tone and light, and the type where the seat falls (the deep blue upper sky). Middle third, first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, an officer on duty today standing beside it. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
-  focal: "first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, an officer on duty today standing beside it"
+  bands: "Top third, the setting with real tone and light, and the type where the seat falls (the deep blue upper sky). Middle third, first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, seen from behind its right quarter, the emp. Bottom third, modelled ground or surface with contact shadow, relief and grain to the frame edge."
+  focal: "first light over a freeway, a white patrol car parked quietly on the shoulder at the foot of an exit ramp, seen from behind its right quarter, the emp"
 art:
   technique: txthree
   why_this_technique: "A quiet car and a clear ramp give the officer dignity without a crash, a wreath or a tear."
@@ -492,14 +489,11 @@ primary_image:
   subject: "two steel card drawers pulled out side by side toward the lens, one packed with exactly 97 upright cards, the other open and completely empty"
   rect:
   - 0
-  - 0
-  - 1080
-  - 1350
+  - 540
+  - 900
+  - 660
   bleeds:
-  - top
   - left
-  - right
-  - bottom
 accent: none
 claims: [c10, c19, c25]
 type:

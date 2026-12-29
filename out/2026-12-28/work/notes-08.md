@@ -59,3 +59,37 @@ solid lime ring round the sweeper, 2:00 clock behind, real room, warm lamp, scre
   missing there, seen through to the desk; DoubleSide and a lining did not close them). Next: shift the camera a touch
   lower or further left so the chair back or the collar covers that line, or lay a flat navy lanyard ribbon over it.
   The hand at 1080 reads as a simple palm, adequate at 432. The video wall at the right edge reads as a blue column.
+
+## Round 3 rebuild (final artist, 2026-12-29): THE HAND ON THE ALERT
+Ruling followed: the seated kit figure is gone (with its torn shirt and the cloth patch code). One right forearm and hand
+enters from the lower right and its index fingertip lands on the rim of the lime ring on a glossy printed camera still.
+- Camera: from the operator's seat, FROM [0.02, 1.33, 0.1], fov 62, CH.aim puts the print centre at (520, 1000).
+- Print: 0.36 x 0.27 m (throws if under a third of frame width), PRX 0 PRZ -0.68, yaw 0.1. Its face is rendered by a second
+  small WebGLRenderer (ACES, sRGB) from a pole camera over a night ramp: navy asphalt with aggregate/tyre polish/stains,
+  yellow and white edge lines, dashed centre, dark verge, the chassis `street_sweeper` lit by a warm pole spot, moon,
+  beacon, headlights. Grain, light vignette, white border, no text. The ring (CH.flag geometry, own MeshBasicMaterial,
+  toneMapped false, fog false, w 0.016) is sized and placed from the sweeper's projected bbox; throws if it leaves the print.
+- Hand: built in the slide (K.loft): forearm with dome root inside the palm, arched palm, thenar mound, four fingers with
+  knuckle swellings and a low knuckle ridge each, index extended and the rest curled, thumb along them, five nails, a wrist
+  bone, skin 0xa86a48 (txSurface skin). Rolled chambray sleeve (txSurface fabric) with soft folds, a rolled band, a stitched
+  seam tube and a four-hole horn button on top. Placed so the index tip meets the rim point exactly (throws over 2 mm).
+  The kit person with handDetail near was tried first (render 1): its hand read as a paddle with a detached thumb and a
+  blonde hair spike entered the frame edge, so it was replaced.
+- Room: TXT.interior, violet CMU back wall (canvas map + bump), deep warm wood K desk (TOP 0.76, d 1.0), clock
+  K wall_clock x1.65 at [0.4, 1.2] hands from FIG with both FIG checks (throws) and a height check (>= 18 percent of H).
+  Teal enamel desk lamp at the left edge (lathe base, sprung twin arms with helix springs, knuckles, cone shade with rolled
+  rim, warm inner, bulb); lamp SpotLight amber onto the print with shadows, a wall-wash spot gives the warm gradient across
+  the left of the wall. One dim monitor (own navy screen, rough, no hot spot) at the right edge with a teal point spill.
+  Coral mug back left, two-way radio (antenna, knobs, grille, PTT, clip, LED), red grease pencil, second print under.
+  deckRig az -48 el 34 at 0.4x, hemi violet/navy.
+- Type: hook left 80 top 170 width 480 (fit 60 to 70), dek 26 px width 450, upper left wall. No rail (it struck the dek
+  in render 1: qa REFUSED for a rule across the dek glyph band).
+- Motion: forearm taps (lift 3 cm and tilt every 1.3 s), ring pulses on each tap, clock second hand sweeps at real speed,
+  lamp and wall wash warm up over 6 s, screen glow breathes. Probe: ok, changed_share 0.0826.
+- Renders: 6 counted (r1 kit person, qa refused for the rail; r2 composition, lamp over dek; r3 custom hand, lamp blob;
+  r4 accidental re-render of r3 (an edit script failed); r5 lamp reads, sleeve and cuff in; r6 wrist fixed, button up,
+  wall gradient, monitor in). Final gates: qa pass WARN 0 fails 1 warn (ROOM IN FRAME verdict), value_register ok
+  (mid 0.615, near black 0.029, grey 0.008, vivid 0.777).
+- STILL WEAK: the hand is smooth and a little cartoon (Pixar like) at 1080, readable at 432; the monitor at the right edge
+  reads as a dark slab more than a screen (raise scrM emissiveIntensity to about 1.6 next); the print's still is lit
+  closer to dusk than deep night.

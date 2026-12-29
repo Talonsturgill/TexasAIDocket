@@ -74,3 +74,24 @@ Gates: qa pass, 0 fails, 2 warns (WRONG raster text from the sign texture; SKY I
 (mid 0.278, near black 0.057, grey 0.011, vivid 0.742).
 Still weak: the crossover's nose is a smooth white mass with a black intake and blank plate, a critic may call it toy;
 the warm dome glow is small at 432 px; top sky is a very saturated ultramarine; motion share is small (0.0023).
+
+## Round 3 (final, fresh artist, 2026-12-29): new concept, the car from behind
+Ruling: dignity first, no figure, no car face. The patrol car is parked on the ramp's right lane facing up it (kit
+`crossover`, rotation PI, at [1.9,0,-11.2]); camera at its rear-left quarter, CAM [-0.1,1.12,-5.0], LOOK [5.6,3.4,-60],
+fov 50, so we look along the flank past the roofline and the UNLIT light bar up the empty curving ramp into the dawn band.
+Key az -104 el 8 (from the left, a touch ahead), warm rim moved to [-7,4.5,-16] i 2.6.
+Built in the slide: light bar rebuilt (navy base on four alu feet, smoked lenses 0x172050/0x4e1422 with zero emission,
+reflector rows, end caps, alu centre); glass opaque navy, metalness 0.55, with a PMREM env drawn as this dawn (deep blue
+over rose and gold) so side glass carries the band; plate text meshes hidden (plain plate); fuel door (seam + paint panel
+seated by raycast on the left rear quarter); corner tail lamp units (bezel, lens, reverse lamp); black valance, hatch shut
+line, high stop lamp; dew beads (not on glass). Cabin interior, dome lamp, cabin glow and DRLs removed.
+WRONG WAY sign moved to the right shoulder at s 40 (scale 1.85, yawed toward the sun). Right live oak removed.
+Ramp edge lines start at MOUTH 7.2 m (at 2.6 the white line struck the site line, qa FAIL).
+Motion: `sun-climb` raises the key 8 to 15 deg over 9.5 s (shadows draw in), four rose cloud bands drift low over the
+city, sign LED chase and bridge lamps clicking off kept. Light bar breathing removed (bar stays dark).
+Renders: 1 too close, car a sliver, strike FAIL; 2 car small, tree blob; 3 closer, flat white rear slab; 4 dawn env glass,
+sun from left, boxy bumper (removed); 5 car flank right, ramp centre, strike FAIL; 6 MOUTH 7.2, sign 1.85, seat a 0.42.
+Gates final: qa WARN 0 fails 2 warns (WRONG raster text from the sign texture; SKY IN FRAME verdict). value_register ok
+(mid 0.315, near black 0.101, grey 0.002, vivid 0.732). Probe ok, changed_share 0.0082, nothing unrigged or weak.
+Still weak: the crossover's rear face is a large flat lavender panel cropped by the right edge; the lower left asphalt
+is a wide quiet field; the car's long shadow falls right, off frame, so the "long soft shadow" barely reads.

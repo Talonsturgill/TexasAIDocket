@@ -44,9 +44,9 @@
         },
         {
           "text": "Meet the ramp sensor's usual suspects",
-          "x": 72,
-          "y": 887,
-          "w": 936,
+          "x": 84,
+          "y": 168,
+          "w": 930,
           "h": 172,
           "font_px": 87.5,
           "weight": "700",
@@ -56,14 +56,14 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              875,
+              84,
+              156,
               823,
               108
             ],
             [
-              72,
-              961,
+              84,
+              242,
               516,
               108
             ]
@@ -72,9 +72,9 @@
         },
         {
           "text": "Those 97 radar alerts came before the AI. 50 percent were other vehicles and 39 percent real wrong-way drivers. 8 percent were false calls. 3 percent were pedestrians, bicyclists and animals.",
-          "x": 74,
-          "y": 1077,
-          "w": 920,
+          "x": 86,
+          "y": 358,
+          "w": 900,
           "h": 112,
           "font_px": 27,
           "weight": "600",
@@ -84,20 +84,20 @@
           "overlap_ok": false,
           "lines": [
             [
-              74,
-              1077,
+              86,
+              358,
               813,
               37
             ],
             [
-              74,
-              1114,
+              86,
+              395,
               873,
               37
             ],
             [
-              74,
-              1151,
+              86,
+              432,
               726,
               37
             ]
@@ -106,8 +106,8 @@
         },
         {
           "text": "50%",
-          "x": 86,
-          "y": 144,
+          "x": 159,
+          "y": 566,
           "w": 109,
           "h": 58,
           "font_px": 34,
@@ -118,8 +118,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              108,
-              149,
+              181,
+              571,
               65,
               45
             ]
@@ -128,8 +128,8 @@
         },
         {
           "text": "39%",
-          "x": 463,
-          "y": 257,
+          "x": 567,
+          "y": 669,
           "w": 109,
           "h": 58,
           "font_px": 34,
@@ -140,8 +140,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              485,
-              262,
+              589,
+              674,
               65,
               45
             ]
@@ -150,8 +150,8 @@
         },
         {
           "text": "8%",
-          "x": 684,
-          "y": 577,
+          "x": 737,
+          "y": 960,
           "w": 88,
           "h": 58,
           "font_px": 34,
@@ -162,8 +162,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              706,
-              582,
+              759,
+              965,
               44,
               45
             ]
@@ -172,8 +172,8 @@
         },
         {
           "text": "3%",
-          "x": 823,
-          "y": 628,
+          "x": 839,
+          "y": 1007,
           "w": 88,
           "h": 58,
           "font_px": 34,
@@ -184,8 +184,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              845,
-              633,
+              861,
+              1012,
               44,
               45
             ]
@@ -266,9 +266,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 18350,
+      "render_ms": 25499,
       "ok": true,
-      "load_ms": 191,
+      "load_ms": 200,
       "canvases": [
         {
           "x": 0,
@@ -280,8 +280,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 140.8,
-          "variance": 1523.8
+          "mean": 125.3,
+          "variance": 2289.3
         }
       ],
       "breather": false,

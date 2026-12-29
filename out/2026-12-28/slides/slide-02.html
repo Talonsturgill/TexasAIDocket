@@ -14,7 +14,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:80px; top:150px; width:900px; text-align:left">227 exit ramps, guarded two ways</h1>
-<p class="dek" id="dek" data-follow="22" style="left:82px; width:540px">About 110 ramps have flashing LED signs. Another 117 have detectors that light the signs and alert TxDOT and police. Each blank here is one ramp.</p>
+<p class="dek" id="dek" data-follow="22" style="left:82px; width:505px">About 110 ramps have flashing LED signs. Another 117 have detectors that light the signs and alert TxDOT and police. Each blank here is one ramp.</p>
 <script>window.FIG = {"ramps": 227, "sign_ramps": 110, "detector_ramps": 117};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -44,73 +44,119 @@ window.renderReady = (async () => {
   [FIG.ramps, FIG.sign_ramps, FIG.detector_ramps].forEach((v) => { if (!Number.isInteger(v) || v <= 0) throw new Error('a figure is not a positive whole number: ' + v); });
   if (FIG.sign_ramps + FIG.detector_ramps !== FIG.ramps) throw new Error('sign_ramps + detector_ramps = ' + (FIG.sign_ramps + FIG.detector_ramps) + ', ramps says ' + FIG.ramps);
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The program", counter: "02 / 09", src: "c1 c2 c5 c7", fit: { min: 80, max: 100, maxLines: 2 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The program", counter: "02 / 09", src: "c1 c2 c5 c7", fit: { min: 80, max: 92, maxLines: 2 } });
 
-  /* THE CAMERA: a long lens a little above the stack tops, square to the pair, so both stacks stand at ONE distance from the
-   * lens and the 117 stack honestly reads a few blanks taller than the 110 stack. */
-  const FOV = 30, CAM = [1.55, 2.85, 8.3], LOOK = [0.05, 1.56, 0];
-  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 200, fog: 0.003 });
+  /* THE CAMERA: a 50 mm equivalent (fov 40 on the tall frame), level at eye height so every stack side stands vertical.
+   * Aimed into the shop's back right corner: the right wall holds the roll up door, the back wall holds the type. */
+  const FOV = 40, CAM = [-1.05, 1.45, 6.0], LOOK = [0.5, 1.45, -0.3];
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 300, fog: 0.002 });
   TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
 
-  /* ---- THE SHOP: painted block, teal above a butter wainscot and a navy kick, a warm epoxy floor ---- */
-  const ROOM = { w: 3.64, d: 7.6, h: 4.7 };
-  const TEAL = 0x22c2b8;
-  const room = TXT.interior(R, { w: ROOM.w, d: ROOM.d, h: ROOM.h, floor: 'concrete', wall: TEAL, window: null, ceiling: false, light: 1.5, trim: 0x23306a });
-  let floors = 0; R.scene.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.parameters && m.geometry.parameters.width >= 13 && m.material && m.material.map) { m.material.color.set(0xf3b768); m.material.name = 'conc-epoxy-floor'; floors++; } });
+  /* ---- THE SHOP: TXT.interior gives the floor with tooth and the room light; its walls cast nothing, so they go, and the
+   * shop's own walls (which cast) replace them, so the sun enters ONLY through the roll up door ---- */
+  const XR = 1.95, ZB = -2.6, HH = 4.7;                         /* right wall plane, back wall plane, ceiling */
+  const DZ0 = -1.25, DZ1 = 3.5, DH = 3.4, OPEN = 2 / 3;           /* the door: z span, opening height, rolled two thirds up */
+  const room = TXT.interior(R, { w: 8, d: 2 * -ZB, h: HH, floor: 'concrete', wall: 0x22c2b8, window: null, ceiling: false, light: 1.5, trim: 0x23306a });
+  room.clear();
+  let floors = 0; R.scene.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.parameters && m.geometry.parameters.width >= 13 && m.material && m.material.map) { m.material.color.set(0xf0cfa6); m.material.name = 'conc-epoxy-floor'; floors++; } });
   if (!floors) throw new Error('the shop floor was not found to paint');
-  /* the room's own left wall casts no shadow; the shop's door wall below replaces it */
-  const oldLeft = room.children.find((m) => m.isMesh && Math.abs(m.position.x + ROOM.w / 2) < 0.01);
-  if (!oldLeft) throw new Error('the room left wall was not found'); room.remove(oldLeft);
-  const backZ = -ROOM.d / 2 + 0.1;
-  const blockPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 21 : 22); g.fillStyle = bump ? '#909090' : '#ffffff'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.16)' : 'rgba(10,40,70,.035)') : 'rgba(255,255,255,.09)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
-    const rows = 8; for (let y = 0; y < rows; y++) { const yy = y * h / rows; g.fillStyle = bump ? 'rgba(0,0,0,.6)' : 'rgba(8,40,70,.12)'; g.fillRect(0, yy, w, 3);
-      for (let x = 0; x < 4; x++) g.fillRect(((x + (y % 2) * 0.5) * w / 4) % w, yy, 3, h / rows); } };
-  const wallMap = CH.canvasTex(THREE, 512, 512, blockPaint(false), [ROOM.w / 1.6, ROOM.h / 1.6]);
-  const wallBump = CH.canvasTex(THREE, 512, 512, blockPaint(true), [ROOM.w / 1.6, ROOM.h / 1.6]); wallBump.colorSpace = THREE.NoColorSpace;
-  room.traverse((m) => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === TEAL) { m.material.map = wallMap; m.material.bumpMap = wallBump; m.material.bumpScale = 1.0; m.material.roughness = 0.82; m.material.name = 'painted-block-wall'; m.material.needsUpdate = true; } });
-  const butter = new THREE.MeshStandardMaterial({ name: 'butter-wall-paint', color: 0xffd26a, roughness: 0.62, map: wallMap, bumpMap: wallBump, bumpScale: 1.0 });
-  const navyTrim = new THREE.MeshStandardMaterial({ name: 'navy-wall-paint', color: 0x26357a, roughness: 0.5 });
-  const WAIN = 1.45;
-  const wain = TXT.roundedBox(ROOM.w, WAIN - 0.3, 0.03, 0.008, butter); wain.position.set(0, 0.3 + (WAIN - 0.3) / 2, backZ + 0.02); TXT.add(R, wain, { cast: false });
-  const cap = TXT.roundedBox(ROOM.w, 0.05, 0.05, 0.012, navyTrim); cap.position.set(0, WAIN, backZ + 0.035); TXT.add(R, cap, { cast: false });
-  const kick = TXT.roundedBox(ROOM.w, 0.3, 0.035, 0.008, navyTrim); kick.position.set(0, 0.15, backZ + 0.025); TXT.add(R, kick, { cast: false });
 
-  /* ---- THE DOOR WALL: the shop's left wall with a big open roll up door. The sun comes through it, so its frame, header
-   * and jambs draw a door shaped patch of light over the floor and the stacks. ---- */
-  const LX = -1.82, DZ0 = 0.3, DZ1 = 5.4, DH = 3.6, WZ0 = backZ - 0.1, WZ1 = 5.4;
-  const doorWallMat = new THREE.MeshStandardMaterial({ name: 'painted-block-wall-door', color: TEAL, roughness: 0.85 });
-  const wpart = (z0, z1, y0, y1) => { const m = TXT.roundedBox(0.24, y1 - y0, z1 - z0, 0.01, doorWallMat); m.position.set(LX - 0.12, (y0 + y1) / 2, (z0 + z1) / 2); TXT.add(R, m); return m; };
-  /* the shop roof, above the frame: it casts, so no sun falls over the top of the walls onto the back wall */
-  const roof = TXT.roundedBox(ROOM.w + 2, 0.2, ROOM.d + 4, 0.02, doorWallMat); roof.position.set(0, ROOM.h + 0.5, 0); roof.castShadow = true; roof.receiveShadow = false; R.scene.add(roof);
-  wpart(WZ0, DZ0, 0, ROOM.h + 0.45); wpart(DZ0, DZ1, DH, ROOM.h + 0.45);
-  const steel = new THREE.MeshStandardMaterial({ name: 'door-frame-steel-paint', color: 0x2c3a78, roughness: 0.42, metalness: 0.3 });
-  [DZ0 + 0.06, DZ1 - 0.06].forEach((z) => { const t = TXT.roundedBox(0.14, DH, 0.12, 0.014, steel); t.position.set(LX + 0.07, DH / 2, z); TXT.add(R, t); });
-  const hood = TXT.roundedBox(0.5, 0.5, DZ1 - DZ0 + 0.3, 0.05, steel); hood.position.set(LX - 0.4, DH + 0.25, (DZ0 + DZ1) / 2); TXT.add(R, hood);   /* the coil hood sits outside, over the opening */
-  const wainL = TXT.roundedBox(0.03, WAIN - 0.3, DZ0 - WZ0, 0.008, butter); wainL.position.set(LX + 0.015, 0.3 + (WAIN - 0.3) / 2, (WZ0 + DZ0) / 2); TXT.add(R, wainL, { cast: false });
-  const kickL = TXT.roundedBox(0.035, 0.3, DZ0 - WZ0, 0.008, navyTrim); kickL.position.set(LX + 0.018, 0.15, (WZ0 + DZ0) / 2); TXT.add(R, kickL, { cast: false });
-  const capL = TXT.roundedBox(0.05, 0.05, DZ0 - WZ0, 0.012, navyTrim); capL.position.set(LX + 0.025, WAIN, (WZ0 + DZ0) / 2); TXT.add(R, capL, { cast: false });
-  /* the curtain's bottom bar hangs a hand below the hood, and its rope: a hard line along the top of the sun patch */
-  const bar = TXT.roundedBox(0.08, 0.1, DZ1 - DZ0 - 0.2, 0.02, new THREE.MeshStandardMaterial({ name: 'galv-door-bar', color: 0xbfd0e2, metalness: 0.7, roughness: 0.38 })); bar.position.set(LX - 0.25, DH - 0.06, (DZ0 + DZ1) / 2); R.scene.add(bar);
-  const yardTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const sky = g.createLinearGradient(0, 0, 0, h * 0.6); sky.addColorStop(0, '#79c3ff'); sky.addColorStop(1, '#e6f6ff'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.6); g.fillStyle = '#f5e2bd'; g.fillRect(0, h * 0.6, w, h * 0.4); });
-  const yard = new THREE.Mesh(new THREE.PlaneGeometry(36, 12), new THREE.MeshBasicMaterial({ map: yardTex })); yard.material.color.setScalar(1.3); yard.rotation.y = Math.PI / 2; yard.position.set(LX - 7, 4.2, -8); yard.userData.txSurface = false; R.scene.add(yard);
-
-  /* the yard right outside the opening, bright caliche under sky: the slice of daylight the lens sees past the jamb */
-  const outside = new THREE.Mesh(new THREE.PlaneGeometry(12, 7), new THREE.MeshBasicMaterial({ map: yardTex, fog: false })); outside.material.color.setScalar(1.35); outside.rotation.y = Math.PI / 2; outside.position.set(LX - 1.1, 2.0, -3); outside.userData.txSurface = false; outside.userData.txBevel = false; R.scene.add(outside);
-  /* the back wall's own roll up door, open on the bright yard, a second daylight behind the detector stack */
-  const BX0 = 0.62, BX1 = 1.5, BH = 2.3;
-  const yard2 = CH.canvasTex(THREE, 1024, 1200, (g, w, h) => {
-    const sky = g.createLinearGradient(0, 0, 0, h * 0.62); sky.addColorStop(0, '#6fbcff'); sky.addColorStop(1, '#e4f5ff'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.62);
-    const r = CH.rng(5); g.fillStyle = '#6fa98a'; for (let i = 0; i < 22; i++) { const x = r() * w, s = 40 + r() * 90; g.beginPath(); g.ellipse(x, h * 0.6, s, s * 0.55, 0, Math.PI, 0); g.fill(); }
-    const gr = g.createLinearGradient(0, h * 0.6, 0, h); gr.addColorStop(0, '#f6e4c0'); gr.addColorStop(1, '#fff1d8'); g.fillStyle = gr; g.fillRect(0, h * 0.6, w, h * 0.4);
+  const TEAL = '#1fb8b0', BUTTER = '#ffd36e', WAIN = 1.25, PX = 190;
+  /* one painted block elevation, anchored to world metres so the coursing runs true across every piece */
+  const wallTex = (u0, u1, y0, y1, seed, bump) => CH.canvasTex(THREE, Math.max(8, Math.round((u1 - u0) * PX)), Math.max(8, Math.round((y1 - y0) * PX)), (g, w, h) => {
+    const r = CH.rng(seed + (bump ? 100 : 0)), Y = (y) => h - (y - y0) * PX, U = (u) => (u - u0) * PX;
+    if (bump) { g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, w, h); }
+    else { g.fillStyle = TEAL; g.fillRect(0, 0, w, h); g.fillStyle = BUTTER; g.fillRect(0, Y(WAIN), w, h - Y(WAIN) + 2);
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0.06)'); gr.addColorStop(1, 'rgba(0,30,80,0.05)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+    for (let i = 0; i < w * h / 30; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.18)' : 'rgba(10,40,80,.05)') : 'rgba(255,255,255,.08)'; g.fillRect(r() * w, r() * h, 1.6, 1.6); }
+    /* block courses 0.2 m, blocks 0.4 m, running bond: tooled mortar joints */
+    for (let k = Math.floor(y0 / 0.2); k * 0.2 < y1; k++) { const yy = Y(k * 0.2); g.fillStyle = bump ? 'rgba(0,0,0,.7)' : 'rgba(6,30,70,.16)'; g.fillRect(0, yy - 2, w, 3);
+      for (let j = Math.floor(u0 / 0.4) - 1; j * 0.4 < u1 + 0.4; j++) g.fillRect(U(j * 0.4 + (k % 2) * 0.2), yy - 0.2 * PX, 3, 0.2 * PX); }
+    if (!bump) { /* scuffs and cart rubs on the lower wall */
+      for (let i = 0; i < (u1 - u0) * 22; i++) { const x = r() * w, y = Y(0.12 + r() * 0.75); g.strokeStyle = r() < 0.6 ? 'rgba(40,30,60,' + (0.08 + r() * 0.18).toFixed(2) + ')' : 'rgba(255,255,255,.18)'; g.lineWidth = 1 + r() * 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.3) * 60, y + (r() - 0.5) * 8); g.stroke(); } }
   });
-  const pane = new THREE.Mesh(new THREE.PlaneGeometry(BX1 - BX0, BH), new THREE.MeshBasicMaterial({ map: yard2 }));
-  pane.material.color.setScalar(1.25); pane.position.set((BX0 + BX1) / 2, BH / 2, backZ + 0.04); pane.userData.txSurface = false; pane.userData.txBevel = false; R.scene.add(pane);
-  [BX0 - 0.06, BX1 + 0.06].forEach((x) => { const t = TXT.roundedBox(0.12, BH + 0.1, 0.1, 0.012, steel); t.position.set(x, (BH + 0.1) / 2, backZ + 0.07); TXT.add(R, t); });
-  const hood2 = TXT.roundedBox(BX1 - BX0 + 0.5, 0.42, 0.36, 0.04, steel); hood2.position.set((BX0 + BX1) / 2, BH + 0.26, backZ + 0.2); TXT.add(R, hood2);
+  const wallMats = [];
+  /* a wall piece: a thick box that casts, and its painted inner face as a plane that receives */
+  const shell = new THREE.MeshStandardMaterial({ name: 'painted-block-wall-shell', color: 0x1fb8b0, roughness: 0.9 });
+  const wallPiece = (axis, u0, u1, y0, y1, seed) => {
+    const len = u1 - u0, hgt = y1 - y0;
+    const m = new THREE.MeshStandardMaterial({ name: 'painted-block-wall', color: 0xffffff, roughness: 0.86, map: wallTex(u0, u1, y0, y1, seed, false), bumpMap: wallTex(u0, u1, y0, y1, seed, true), bumpScale: 1.2 });
+    m.bumpMap.colorSpace = THREE.NoColorSpace; wallMats.push(m);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(len, hgt), m); face.receiveShadow = true; face.userData.txBevel = false;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(axis === 'x' ? len : 0.24, hgt, axis === 'x' ? 0.24 : len), shell); box.castShadow = true; box.receiveShadow = false; box.userData.txBevel = false;
+    if (axis === 'x') { face.position.set((u0 + u1) / 2, (y0 + y1) / 2, ZB + 0.002); box.position.set((u0 + u1) / 2, (y0 + y1) / 2, ZB - 0.12); }
+    else { face.rotation.y = -Math.PI / 2; face.position.set(XR - 0.002, (y0 + y1) / 2, -(u0 + u1) / 2); box.position.set(XR + 0.12, (y0 + y1) / 2, -(u0 + u1) / 2); }
+    TXT.add(R, face, { cast: false }); R.scene.add(box); return face;
+  };
+  /* the right wall runs along -z as u: u = -z */
+  const backWall = wallPiece('x', -4.5, XR + 0.24, 0, HH, 31);
+  wallPiece('z', -ZB - 0.0, -DZ0, 0, HH, 32);            /* behind the door, to the corner */
+  wallPiece('z', -8, -DZ1, 0, HH, 33);                    /* in front of the door, to behind the lens */
+  wallPiece('z', -DZ1, -DZ0, DH, HH, 34);                 /* the header */
+  /* the shell around the room so the sun comes in by the door alone: a left wall, a front wall behind the lens, the roof */
+  const blk = (sx, sy, sz, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), shell); b.position.set(x, y, z); b.castShadow = true; b.userData.txBevel = false; R.scene.add(b); return b; };
+  blk(0.24, HH, 12, -4.6, HH / 2, 2); blk(7, HH, 0.24, -1.3, HH / 2, 8.2); blk(7.2, 0.24, 11.2, -1.3, HH + 0.12, 2.8);
+
+  /* the scuffed kick rail and the navy cove base, on both walls */
+  const scuffTex = CH.canvasTex(THREE, 1024, 64, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { g.strokeStyle = r() < 0.7 ? 'rgba(150,170,220,' + (0.2 + r() * 0.5).toFixed(2) + ')' : 'rgba(20,20,40,.35)'; g.lineWidth = 0.6 + r() * 2.4; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6 + r() * 50, y + (r() - 0.5) * 6); g.stroke(); } }, [3, 1]);
+  const railMat = new THREE.MeshStandardMaterial({ name: 'navy-painted-steel-rail', color: 0x2a3a8c, roughness: 0.42, metalness: 0.35, map: scuffTex });
+  const coveMat = new THREE.MeshStandardMaterial({ name: 'navy-rubber-cove-base', color: 0x222c6e, roughness: 0.7 });
+  const railX = (x0, x1) => { const r1 = TXT.roundedBox(x1 - x0, 0.11, 0.06, 0.02, railMat); r1.position.set((x0 + x1) / 2, 0.42, ZB + 0.03); TXT.add(R, r1); const c = TXT.roundedBox(x1 - x0, 0.1, 0.02, 0.006, coveMat); c.position.set((x0 + x1) / 2, 0.05, ZB + 0.01); TXT.add(R, c, { cast: false }); };
+  const railZ = (z0, z1) => { const r1 = TXT.roundedBox(0.06, 0.11, z1 - z0, 0.02, railMat); r1.position.set(XR - 0.03, 0.42, (z0 + z1) / 2); TXT.add(R, r1); const c = TXT.roundedBox(0.02, 0.1, z1 - z0, 0.006, coveMat); c.position.set(XR - 0.01, 0.05, (z0 + z1) / 2); TXT.add(R, c, { cast: false }); };
+  railX(-4.5, XR); railZ(ZB, DZ0 - 0.1); railZ(DZ1 + 0.1, 7.5);
+
+  /* ---- THE ROLL UP DOOR: a ribbed steel curtain rolled two thirds up into its drum hood, guides at both jambs, a bottom bar
+   * with its rubber astragal. The curtain runs on, hidden, inside the hood, so it can travel down for the film. ---- */
+  const doorPaint = new THREE.MeshStandardMaterial({ name: 'painted-steel-door-slat', color: 0x2f6fd8, roughness: 0.38, metalness: 0.45 });
+  const doorRib = new THREE.MeshStandardMaterial({ name: 'painted-steel-door-rib', color: 0x4d8cf0, roughness: 0.32, metalness: 0.5 });
+  const curtain = new THREE.Group(), SL = 0.076, DW = DZ1 - DZ0, yBot = DH * OPEN;   /* rolled two thirds up: the bar hangs at two thirds of the opening */
+  const nSl = Math.ceil((DH + 0.6 - yBot) / SL);
+  const slGeo = TXT.roundedBox(0.03, SL - 0.012, DW - 0.04, 0.008, doorPaint).geometry, ribGeo = TXT.roundedBox(0.022, 0.022, DW - 0.06, 0.009, doorRib).geometry;
+  const slI = new THREE.InstancedMesh(slGeo, doorPaint, nSl), rbI = new THREE.InstancedMesh(ribGeo, doorRib, nSl), M4 = new THREE.Matrix4();
+  for (let i = 0; i < nSl; i++) { const y = yBot + 0.07 + SL * (i + 0.5); M4.makeTranslation(XR - 0.16, y, (DZ0 + DZ1) / 2); slI.setMatrixAt(i, M4); M4.makeTranslation(XR - 0.18, y + SL * 0.18, (DZ0 + DZ1) / 2); rbI.setMatrixAt(i, M4); }
+  [slI, rbI].forEach((m) => { m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; curtain.add(m); });
+  const botBar = TXT.roundedBox(0.07, 0.07, DW - 0.02, 0.02, new THREE.MeshStandardMaterial({ name: 'galv-steel-bottom-bar', color: 0xc8d6ea, metalness: 0.8, roughness: 0.3 })); botBar.position.set(XR - 0.16, yBot + 0.035, (DZ0 + DZ1) / 2); botBar.castShadow = true; curtain.add(botBar);
+  const astr = TXT.roundedBox(0.05, 0.03, DW - 0.04, 0.012, new THREE.MeshStandardMaterial({ name: 'black-rubber-astragal', color: 0x2a2440, roughness: 0.8 })); astr.position.set(XR - 0.16, yBot - 0.005, (DZ0 + DZ1) / 2); curtain.add(astr);
+  TXT.add(R, curtain);
+  const hoodMat = new THREE.MeshStandardMaterial({ name: 'painted-steel-hood', color: 0x3a62c4, roughness: 0.4, metalness: 0.35 });
+  const guideMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-guide', color: 0xb9c8de, metalness: 0.85, roughness: 0.34 });
+  const hood = TXT.roundedBox(0.62, 0.66, DW + 0.42, 0.05, hoodMat); hood.position.set(XR - 0.31, DH + 0.33, (DZ0 + DZ1) / 2); TXT.add(R, hood);
+  /* the hood's pressed stiffener ribs and its end plates with the drum axle boss */
+  [0.16, 0.33, 0.5].forEach((y) => { const rb = TXT.roundedBox(0.03, 0.035, DW + 0.38, 0.012, doorRib); rb.position.set(XR - 0.62, DH + y, (DZ0 + DZ1) / 2); TXT.add(R, rb); });
+  [DZ0 - 0.2, DZ1 + 0.2].forEach((z) => { const ep = TXT.roundedBox(0.66, 0.7, 0.04, 0.015, guideMat); ep.position.set(XR - 0.31, DH + 0.33, z); TXT.add(R, ep);
+    const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 24), guideMat); boss.rotation.x = Math.PI / 2; boss.position.set(XR - 0.3, DH + 0.36, z + (z < 0 ? 0.04 : -0.04)); TXT.add(R, boss); });
+  [DZ0 - 0.04, DZ1 + 0.04].forEach((z) => { const gd = TXT.roundedBox(0.2, DH, 0.1, 0.02, guideMat); gd.position.set(XR - 0.1, DH / 2, z); TXT.add(R, gd); });
+  /* the pull rope hanging from the bottom bar */
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1.1, 8), new THREE.MeshStandardMaterial({ name: 'nylon-rope', color: 0xffe9b0, roughness: 0.8 })); rope.position.set(XR - 0.2, yBot - 0.55, DZ0 + 0.35); curtain.add(rope);
+
+  /* ---- THE YARD: a pale concrete apron in full sun, a strip of grass and live oaks, the sky ---- */
+  const apronTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(41); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(120,110,100,.10)' : 'rgba(255,255,255,.2)'; g.fillRect(r() * w, r() * h, 2, 2); }
+    g.fillStyle = 'rgba(90,80,80,.35)'; for (let k = 0; k <= 4; k++) { g.fillRect(k * w / 4, 0, 3, h); g.fillRect(0, k * h / 4, w, 3); } }, [4, 4]);
+  const apron = new THREE.Mesh(new THREE.PlaneGeometry(24, 40), new THREE.MeshStandardMaterial({ name: 'conc-apron', color: 0xc9c4bc, roughness: 0.92, map: apronTex }));
+  apron.rotation.x = -Math.PI / 2; apron.position.set(XR + 12.1, 0.006, -10); apron.receiveShadow = true; apron.userData.txBevel = false; R.scene.add(apron);
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(30, 60), new THREE.MeshStandardMaterial({ name: 'turf-grass', color: 0x7cc25a, roughness: 0.95 }));
+  grass.rotation.x = -Math.PI / 2; grass.position.set(XR + 39, 0.004, -10); R.scene.add(grass);
+  const yardTex = CH.canvasTex(THREE, 2048, 1024, (g, w, h) => { const hz = h * 0.72;
+    const sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, '#3f9cf5'); sky.addColorStop(0.7, '#9fd3ff'); sky.addColorStop(1, '#e9f7ff'); g.fillStyle = sky; g.fillRect(0, 0, w, hz);
+    const r = CH.rng(5); for (let i = 0; i < 70; i++) { const x = r() * w, s = 30 + r() * 80; g.fillStyle = r() < 0.5 ? '#4f9a5c' : '#66b064'; g.beginPath(); g.ellipse(x, hz - s * 0.2, s * 1.2, s * 0.7, 0, Math.PI, 0); g.fill(); }
+    g.fillStyle = '#6fbb5a'; g.fillRect(0, hz - 4, w, h - hz + 4); });
+  const yard = new THREE.Mesh(new THREE.PlaneGeometry(140, 40), new THREE.MeshBasicMaterial({ map: yardTex, fog: false }));
+  yard.material.color.setScalar(1.12); yard.rotation.y = -0.55; yard.position.set(22.4, 10.25, -33); yard.userData.txSurface = false; yard.userData.txBevel = false; R.scene.add(yard);
+
+  /* ---- A RACK OF FINISHED COLOURED BLANKS against the back wall, behind and between the stacks: no lettering ---- */
+  const rack = new THREE.Group();
+  const rackSteel = new THREE.MeshStandardMaterial({ name: 'galv-steel-rack', color: 0x9fb2d6, metalness: 0.75, roughness: 0.4 });
+  const cols = [0xffc21a, 0x1f9d55, 0x2266d8, 0xff7a1a, 0xffffff, 0xd7263d, 0x1f9d55, 0xffc21a, 0x2266d8, 0xff7a1a];
+  for (let i = 0; i < 3; i++) { const p = TXT.roundedBox(0.04, 1.5, 0.04, 0.01, rackSteel); p.position.set(-0.75 + i * 0.75, 0.75, 0.3); rack.add(p); const q = p.clone(); q.position.z = 0; rack.add(q); }
+  [0.1, 1.48].forEach((y) => { const b = TXT.roundedBox(1.54, 0.04, 0.34, 0.01, rackSteel); b.position.set(0, y, 0.15); rack.add(b); });
+  cols.forEach((c, i) => { const ss = 0.9 + (i % 3) * 0.14; const bl = TXT.roundedBox(0.012, ss, 0.6 + (i % 2) * 0.18, 0.004, new THREE.MeshStandardMaterial({ name: 'reflective-sheeting-blank', color: c, roughness: 0.35, metalness: 0.1 }));
+    bl.position.set(-0.66 + i * 0.145, 0.12 + ss / 2, 0.14); bl.rotation.z = 0.12 - i * 0.004; rack.add(bl); });
+  /* the rack read as a stray board between the stacks, so it stays out of the picture */
 
   /* ---- THE MATERIALS ---- */
-  const alu = new THREE.MeshPhysicalMaterial({ name: 'brushed-alu-blank', color: 0xd2d5da, metalness: 0.95, roughness: 0.28, anisotropy: 0.8, clearcoat: 0.25, envMapIntensity: 1.6 });
+  const alu = new THREE.MeshPhysicalMaterial({ name: 'brushed-alu-blank', color: 0xe6ebf4, metalness: 0.4, roughness: 0.32, anisotropy: 0.9, anisotropyRotation: 0, clearcoat: 0.35, clearcoatRoughness: 0.2, specularColor: 0xffe2b8, envMapIntensity: 0.8 });
   alu.userData.txSurface = 'brushed';
   const kraft = new THREE.MeshStandardMaterial({ name: 'kraft-slip-paper', color: 0xd9894a, roughness: 0.85 });
   const woodTex = CH.canvasTex(THREE, 256, 1024, (g, w, h) => { const r = CH.rng(71); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
@@ -134,13 +180,14 @@ window.renderReady = (async () => {
   const blankGeo = TXT.roundedBox(BW, BT, BD, 0.0026, alu).geometry, slipGeo = TXT.roundedBox(BW - 0.02, ST, BD - 0.018, 0.0007, kraft).geometry;
   const stack = (n, seed) => {
     const g = new THREE.Group(), r = CH.rng(seed), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(1, 1, 1), c = new THREE.Color();
-    const bl = new THREE.InstancedMesh(blankGeo, alu, n), sl = new THREE.InstancedMesh(slipGeo, kraft, n);
+    const bl = new THREE.InstancedMesh(blankGeo, alu, n);
     for (let i = 0; i < n; i++) {
-      const y0 = PAL_H + i * PITCH, out = r() < 0.08 ? 2.8 : 1, dx = (r() - 0.5) * 0.014 * out, dz = (r() - 0.5) * 0.012 * out, ry = (r() - 0.5) * 0.012 * out;
-      E.set(0, ry * 0.7, 0); Q.setFromEuler(E); M4.compose(new THREE.Vector3(dx * 1.4, y0 + ST / 2, dz * 1.4), Q, S); sl.setMatrixAt(i, M4); c.set(0xffffff).offsetHSL((r() - 0.5) * 0.02, 0, (r() - 0.5) * 0.08); sl.setColorAt(i, c);
-      E.set(0, ry, 0); Q.setFromEuler(E); M4.compose(new THREE.Vector3(dx, y0 + ST + 0.0012 + BT / 2, dz), Q, S); bl.setMatrixAt(i, M4); c.set(0xffffff).offsetHSL(0, 0, (r() - 0.5) * 0.06); bl.setColorAt(i, c);
+      const y0 = PAL_H + i * PITCH, out = r() < 0.08 ? 2.8 : 1, dx = (r() - 0.5) * 0.02 * out, dz = (r() - 0.5) * 0.016 * out, ry = (r() - 0.5) * 0.016 * out;
+      E.set(0, ry, 0); Q.setFromEuler(E); M4.compose(new THREE.Vector3(dx, y0 + ST + 0.0012 + BT / 2, dz), Q, S); bl.setMatrixAt(i, M4);
+      /* some blanks still wear their blue protective film; the rest are bare mill finish, a shade apart */
+      if (r() < 0.16) c.set(0x5d9bff); else c.set(0xffffff).offsetHSL(0, 0, -r() * 0.08); bl.setColorAt(i, c);
     }
-    [bl, sl].forEach((m) => { m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; g.add(m); });
+    [bl].forEach((m) => { m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; g.add(m); });
     g.add(pallet(seed + 3));
     g.userData.count = bl.count; g.userData.top = PAL_H + (n - 1) * PITCH + ST + 0.0012 + BT;
     return g;
@@ -150,7 +197,7 @@ window.renderReady = (async () => {
    * one each side, so their distances from the lens are equal by construction; each turned the same angle off its own
    * line of sight so both show a lit side and a near corner. ---- */
   const fwd = new THREE.Vector2(LOOK[0] - CAM[0], LOOK[2] - CAM[2]).normalize(), right = new THREE.Vector2(-fwd.y, fwd.x);
-  const HALF = 0.8, TURN = 0.36;
+  const HALF = 0.76, TURN = 0.7;
   const A = stack(FIG.sign_ramps, 11), B = stack(FIG.detector_ramps, 29);
   [[A, -1], [B, 1]].forEach(([s, k]) => { const x = LOOK[0] + right.x * HALF * k, z = LOOK[2] + right.y * HALF * k; s.position.set(x, 0, z); s.rotation.y = Math.atan2(CAM[0] - x, CAM[2] - z) + TURN; });
   TXT.add(R, A); TXT.add(R, B);
@@ -188,21 +235,29 @@ window.renderReady = (async () => {
   /* ---- THE DETECTOR: the deck's camera and radar head on a stub mount, standing at the back of the detector stack ---- */
   const det = K.make('ramp_detector', { height: 0.42, cabinet: false, tilt: 0.12 });
   det.children.slice().forEach((m) => { if (m.material && m.material.name === 'rw-conc') det.remove(m); });
-  det.position.set(0.18, B.userData.top - 0.03, -0.22); det.rotation.y = -TURN - 0.25; B.add(det);
+  det.position.set(0.26, B.userData.top - 0.03, -0.2); det.rotation.y = -0.63 - (TURN - 0.38); B.add(det);
   const camHead = det.children.find((c) => c.isGroup);
   if (!camHead) throw new Error('the detector camera head was not found');
   const sq = TXT.roundedBox(0.3, 0.014, 0.09, 0.005, new THREE.MeshStandardMaterial({ name: 'blue-felt-squeegee', color: 0x2f5fd0, roughness: 0.7 })); sq.position.set(-0.22, B.userData.top + 0.01, 0.2); sq.rotation.y = 0.6; sq.castShadow = true; B.add(sq);
 
   [A, B].forEach((s) => TXT.contact(R, s.children[2] || s));
 
-  /* ---- THE LIGHT: late morning sun through the side door from the front left, warm; the room fill is the teal paint ---- */
-  const keyLights = TXT.deckRig(R, CH.rigSpec(W, 13, 4096), Object.assign(CH.rigOpts([0.0, 1.2, 0.6], { distance: 24, shadowFar: 60, normalBias: 0.01 }), { light: { az: -58, el: 37 } }));
-  if (keyLights && keyLights[0]) { keyLights[0].color.set(0xffdfae); keyLights[0].intensity *= 1.35; }
+  /* ---- THE LIGHT: low warm sun from the front right, outside the shop. The walls, roof and the door's own curtain and
+   * hood cast, so the only sun in the room is the door shaped slab through the opening: a crisp parallelogram across the
+   * floor and up the front faces of both stacks, the stacks' left sides in navy shade. ---- */
+  const keyLights = TXT.deckRig(R, CH.rigSpec(W, 12, 4096), CH.rigOpts([0.2, 0.7, -0.4], { distance: 24, shadowFar: 60, normalBias: 0.01 }));
+  const sun = keyLights && keyLights[0]; if (!sun || !sun.isDirectionalLight) throw new Error('the key light was not made');
+  const SUN_EL = 14 * Math.PI / 180, SUN_H = new THREE.Vector2(0.62, 0.78).normalize();
+  sun.position.set(0.2 + SUN_H.x * Math.cos(SUN_EL) * 24, 0.7 + Math.sin(SUN_EL) * 24, -0.4 + SUN_H.y * Math.cos(SUN_EL) * 24);
+  sun.color.set(0xffc57c); sun.intensity *= 1.9;
+  keyLights.slice(1).forEach((l) => { if (l.intensity != null) l.intensity *= 0.35; });
   CH.unacne(R, 0.01);
-  /* the bounce: sky blue from the open doors above, warm epoxy below, no shadow of its own */
-  R.scene.add(new THREE.HemisphereLight(0xe2fff8, 0xffc27a, 1.5));
-  /* a shop pendant above and out of frame washes the upper wall: a soft gradient, no edge in the type */
-  const pend = new THREE.PointLight(0xfff1d8, 9, 9, 2); pend.position.set(-0.6, 4.4, -2.6); pend.castShadow = false; R.scene.add(pend);
+  /* the bounce: cool sky from the yard above, navy below, so a shaded face goes navy and never grey */
+  R.scene.add(new THREE.HemisphereLight(0xa9c6ff, 0x2c2f96, 0.5));
+  /* the sun patch on the floor throws warm light back up the stacks and the back wall */
+  const bounce = new THREE.PointLight(0xffb978, 2.2, 7, 1.5); bounce.position.set(0.4, 1.2, 1.4); R.scene.add(bounce);
+  /* a shop light high on the back wall, out of frame: a soft gradient down the painted block, no edge in the type */
+  const pend = new THREE.PointLight(0xf4fbff, 10, 8, 2); pend.position.set(-0.4, 4.4, ZB + 1.3); pend.castShadow = false; R.scene.add(pend);
 
   /* ---- THE CHECKS: the detector clear of the type ---- */
   const dk = document.getElementById('dek').getBoundingClientRect();
@@ -210,15 +265,22 @@ window.renderReady = (async () => {
   const dRect = CH.rectOf(THREE, R, det, 0);
   const hit = (r, e) => r[0] < e.right + 8 && r[0] + r[2] > e.left - 8 && r[1] < e.bottom + 8 && r[1] + r[3] > e.top - 8;
   const hkText = (() => { const rg = document.createRange(); rg.selectNodeContents(document.getElementById('hook')); return rg.getBoundingClientRect(); })();
-  window.__dbg02 = { rA: CH.rectOf(THREE, R, A, 0).map(Math.round), rB: CH.rectOf(THREE, R, B, 0).map(Math.round), det: dRect.map(Math.round), wain: CH.rectOf(THREE, R, wain, 0).map(Math.round), hk: [hkText.left, hkText.top, hkText.right, hkText.bottom].map(Math.round), dk: [dk.left, dk.top, dk.right, dk.bottom].map(Math.round), hA, hB };
+  window.__dbg02 = { rA: CH.rectOf(THREE, R, A, 0).map(Math.round), rB: CH.rectOf(THREE, R, B, 0).map(Math.round), det: dRect.map(Math.round), hk: [hkText.left, hkText.top, hkText.right, hkText.bottom].map(Math.round), dk: [dk.left, dk.top, dk.right, dk.bottom].map(Math.round), hA, hB };
   if (hit(dRect, hkText) || hit(dRect, dk)) throw new Error('the detector rises into the type: ' + JSON.stringify(window.__dbg02));
 
   /* ---- THE FILM: the LED border chases, the detector camera pans its ramp ---- */
   const halo = sign.children.find((m) => m.material && m.material.transparent && m.material.color && m.material.color.getHex() === 0xff2a3c);
   const haloMat = halo ? halo.material : null, ledOn = led.color.clone(), ledOff = new THREE.Color(0x7a1f28);
   TXT.act(R, sign, 'fn', { name: 'led-border-flash', fn: (t) => { const on = ((t % 1.0) / 1.0) < 0.55; led.color.copy(on ? ledOn : ledOff); if (haloMat) haloMat.opacity = on ? 0.85 : 0.08; } });
-  TXT.act(R, camHead, 'swing', { name: 'detector-pan', axis: 'y', amp: 0.5, period: 4.4 });
+  TXT.act(R, camHead, 'swing', { name: 'detector-pan', axis: 'y', amp: 0.85, period: 4.4 });
+  /* the roll up door travels: it runs down a long way from its rest and back up, and the sun slab on the floor and the stacks
+   * shortens and grows with it (the shadows are drawn every frame) */
+  const TRAVEL = 0.55, cy0 = curtain.position.y;
+  TXT.act(R, curtain, 'fn', { name: 'rollup-door-travel', fn: (t) => { const k = Math.sin(Math.PI * ((t % 4.4) / 4.4)); curtain.position.y = cy0 - TRAVEL * k * k; } });
 
+  /* the room's own fill turned well down, so the sun slab reads as sun and the shade goes navy */
+  R.scene.traverse((o) => { if (o.isAmbientLight) o.intensity *= 0.3; });
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.4;
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 

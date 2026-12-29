@@ -44,9 +44,9 @@
         },
         {
           "text": "No count since the AI went in",
-          "x": 90,
+          "x": 80,
           "y": 132,
-          "w": 900,
+          "w": 920,
           "h": 191,
           "font_px": 97.5,
           "weight": "700",
@@ -72,9 +72,9 @@
         },
         {
           "text": "TxDOT's pages say the AI reduces false alerts. They give no rate and no number of ramps using it. The full drawer holds the test's 97 alerts. The other is empty.",
-          "x": 140,
+          "x": 100,
           "y": 337,
-          "w": 800,
+          "w": 880,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -84,21 +84,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              166,
+              110,
               337,
-              748,
+              859,
               42
             ],
             [
-              154,
+              112,
               380,
-              773,
+              857,
               42
             ],
             [
-              157,
+              255,
               423,
-              765,
+              569,
               42
             ]
           ],
@@ -178,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 7643,
+      "render_ms": 11319,
       "ok": true,
-      "load_ms": 107,
+      "load_ms": 135,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 149.7,
-          "variance": 1298.4
+          "mean": 136.8,
+          "variance": 1725.2
         }
       ],
       "breather": false,

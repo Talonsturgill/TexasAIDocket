@@ -4,18 +4,17 @@
       "file": "slide-09.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.5 on 'TxDOT's pages say the AI reduces false a' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.4328,
-        0.7101,
-        0.5717
+        0.2836,
+        0.6408,
+        0.6544
       ],
-      "band_ratio": 1.0003
+      "band_ratio": 1.2299
     }
   ],
   "fails": 0,
-  "warns": 2,
+  "warns": 1,
   "verdict": "WARN"
 }

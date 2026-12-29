@@ -82,12 +82,42 @@
     "runs/carousel/2026-12-28/briefs"
    ]
   },
-  "art": "pending",
-  "pixel": "pending",
-  "gates12b": "pending",
-  "aggregate": "pending",
-  "assembly": "pending",
-  "panel_ready": "pending",
+  "art": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/art_preflight.json"
+   ]
+  },
+  "pixel": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/art_preflight.json"
+   ]
+  },
+  "gates12b": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/art_preflight.json"
+   ]
+  },
+  "aggregate": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/art_preflight.json"
+   ]
+  },
+  "assembly": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/art_preflight.json"
+   ]
+  },
+  "panel_ready": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-28/art_preflight.json"
+   ]
+  },
   "scoring": "pending",
   "ship": "pending",
   "retro": "pending",

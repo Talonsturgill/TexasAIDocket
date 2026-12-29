@@ -1,10 +1,11 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-28, frame 8 of 9, THE PEOPLE (c13 c37). LOOK V2 explainer. Repair round 1.
-     THE PERSON WHO CHECKS. Over the operator's left shoulder at a traffic console at night: the operator, turned three
-     quarters away, owns the right of the frame; her left hand rests on the desk beside one printed camera still of a
-     street sweeper on a ramp, and on that print a solid lime ring marks the thing the ramp sensor flagged. The screens
-     glow beyond; a warm desk lamp pools on the wood; a station clock on the painted block wall reads the hour from
-     window.FIG (when the bars close). The machine points (the ring), a person decides (the hand). -->
+<!-- BESPOKE, 2026-12-28, frame 8 of 9, THE PEOPLE (c13 c37). LOOK V2 explainer. Round 3 rebuild.
+     THE HAND ON THE ALERT. From the operator's own seat, looking down and across a warm wood desk to the wall: one forearm
+     in a work-shirt cuff comes in from the lower right and its index finger lands on a glossy printed camera still, the
+     sweeper on a night ramp seen from the pole, with a solid lime ring round it (the thing the ramp sensor flagged). A real
+     desk lamp at the left edge pools amber across the wood and the print; dim monitors at the right spill teal; a mug and a
+     two-way radio; a big station clock on the violet block wall reads the hour from window.FIG (when the bars close).
+     The machine points (the ring), a person decides (the hand). No head, no face. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -13,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:170px; width:500px; text-align:left">The study said a person must check</h1>
-<p class="dek" id="dek" data-follow="24" style="left:82px; width:470px; font-size:26px">Texas A&amp;M researchers wrote in January 2024 that staff must review each event before any response. Wrong-way events usually come at night, especially after bars close at 2:00 a.m.</p>
+<h1 class="hook" id="hook" style="left:80px; top:170px; width:480px; text-align:left">The study said a person must check</h1>
+<p class="dek" id="dek" data-follow="24" style="left:82px; width:450px; font-size:26px">Texas A&amp;M researchers wrote in January 2024 that staff must review each event before any response. Wrong-way events usually come at night, especially after bars close at 2:00 a.m.</p>
 <script>window.FIG = {"closing_hour": 2, "closing_minute": 0};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -44,242 +45,295 @@ window.renderReady = (async () => {
   const rb = (w, h, d, r, m, x, y, z, p) => { const b = TXT.roundedBox(w, h, d, Math.min(r, w / 2.05, h / 2.05, d / 2.05), m); b.position.set(x, y, z); if (p) p.add(b); b.castShadow = true; b.receiveShadow = true; return b; };
   const shadeAll = (g) => { g.traverse((m) => { if (m.isMesh && !m.userData.noCast) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
 
-  /* ---- THE ROOM: a traffic center at night. Painted concrete block, violet on the back wall, cerulean on the side ---- */
-  const RW = 7, RD = 3.6, RH = 3.4, BACKZ = -RD / 2;
-  const R = CH.stage(TXT, gl, W, { fov: 40, near: 0.03, far: 80, fog: 0.0001 });
-  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a4cc8, window: null, ceiling: false, light: 0.55 });
-  /* the block: 400 x 200 mm units in running bond, struck mortar joints, a paint skin with roller stipple */
+  /* ---- THE ROOM: a traffic center at night, painted concrete block in violet ---- */
+  const RW = 5, RD = 3.6, RH = 3.2, BACKZ = -RD / 2;
+  const R = CH.stage(TXT, gl, W, { fov: 62, near: 0.02, far: 60, fog: 0.0001 });
+  const room = TXT.interior(R, { w: RW, d: RD, h: RH, floor: 'concrete', wall: 0x5a4cc8, window: null, ceiling: false, light: 0.45 });
+  /* the block: 400 x 200 mm units in running bond, soft struck joints, a paint skin with roller stipple */
   const blockPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 81 : 82); g.fillStyle = bump ? '#c8c8c8' : '#ffffff'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 26000; i++) { const v = r(); g.fillStyle = bump ? (v < 0.5 ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.3)') : (v < 0.5 ? 'rgba(60,40,120,.06)' : 'rgba(255,255,255,.12)'); g.fillRect(r() * w, r() * h, 2 + r() * 2, 2 + r() * 2); }
-    const cw = w / 4, ch = h / 8; g.fillStyle = bump ? 'rgba(20,20,20,.95)' : 'rgba(40,30,110,.10)';
+    for (let i = 0; i < 26000; i++) { const v = r(); g.fillStyle = bump ? (v < 0.5 ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.25)') : (v < 0.5 ? 'rgba(60,40,120,.05)' : 'rgba(255,255,255,.10)'); g.fillRect(r() * w, r() * h, 2 + r() * 2, 2 + r() * 2); }
+    const cw = w / 4, ch = h / 8; g.fillStyle = bump ? 'rgba(20,20,20,.9)' : 'rgba(40,30,110,.08)';
     for (let k = 0; k < 8; k++) { g.fillRect(0, k * ch, w, bump ? 7 : 5); const off = (k % 2) * cw / 2; for (let c = 0; c < 5; c++) g.fillRect(off + c * cw - 3, k * ch, bump ? 7 : 5, ch); } };
-  const blockMat = (name, color, rep) => { const m = new THREE.MeshStandardMaterial({ name, color, roughness: 0.86, map: CH.canvasTex(THREE, 1024, 1024, blockPaint(false), rep), bumpMap: CH.canvasTex(THREE, 1024, 1024, blockPaint(true), rep), bumpScale: 1.3 }); m.userData.txSurface = 'paint'; return m; };
-  const backBlock = new THREE.Mesh(new THREE.PlaneGeometry(RW, RH), blockMat('wall-cmu-paint-violet', 0x7a52d6, [RW / 1.6, RH / 1.6]));
-  backBlock.position.set(0, RH / 2, BACKZ + 0.105); backBlock.receiveShadow = true; backBlock.userData.txBevel = false; R.scene.add(backBlock);
-  const sideBlock = new THREE.Mesh(new THREE.PlaneGeometry(RD, RH), blockMat('wall-cmu-paint-cerulean', 0x2f7ad8, [RD / 1.6, RH / 1.6]));
-  sideBlock.rotation.y = PI / 2; sideBlock.position.set(-RW / 2 + 0.105, RH / 2, 0); sideBlock.receiveShadow = true; sideBlock.userData.txBevel = false; R.scene.add(sideBlock);
-  /* a teal bullnose rail at desk height on the block */
+  const blockMat = (name, color, rep) => { const m = new THREE.MeshStandardMaterial({ name, color, roughness: 0.86, map: CH.canvasTex(THREE, 1024, 1024, blockPaint(false), rep), bumpMap: CH.canvasTex(THREE, 1024, 1024, blockPaint(true), rep), bumpScale: 0.9 }); m.userData.txSurface = 'paint'; return m; };
+  const backBlock = new THREE.Mesh(new THREE.PlaneGeometry(RW, RH), blockMat('wall-cmu-paint-violet', 0x7a56d8, [RW / 1.6, RH / 1.6]));
+  backBlock.position.set(0, RH / 2, BACKZ + 0.105); backBlock.receiveShadow = true; backBlock.userData.txBevel = false; TXT.add(R, backBlock);
+  /* a teal bullnose chair rail on the block, just above the monitors */
   const railM = new THREE.MeshPhysicalMaterial({ name: 'painted-rail-teal', color: CH.TEAL, roughness: 0.4, clearcoat: 0.5 });
+  const rail = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, RW, 8, 24), railM); rail.rotation.z = PI / 2; rail.position.set(0, 1.02, BACKZ + 0.13); rail.castShadow = true; rail.receiveShadow = true; /* (no rail: it struck the dek) */
 
-  /* the video wall's edge at the right: a navy powder coat bezel round tiled panels glowing teal with a blurred road map */
-  const vwTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#0f6f86'); gr.addColorStop(1, '#1b3f9a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.filter = 'blur(6px)'; g.strokeStyle = 'rgba(150,240,255,.75)'; g.lineWidth = 10; g.beginPath(); g.moveTo(-20, h * 0.7); g.bezierCurveTo(w * 0.3, h * 0.55, w * 0.55, h * 0.9, w + 20, h * 0.4); g.stroke();
-    g.lineWidth = 6; g.strokeStyle = 'rgba(255,200,120,.6)'; g.beginPath(); g.moveTo(w * 0.2, -10); g.bezierCurveTo(w * 0.3, h * 0.4, w * 0.15, h * 0.7, w * 0.35, h + 10); g.stroke();
-    g.filter = 'none'; g.fillStyle = 'rgba(10,20,60,.9)'; for (let x = w / 3; x < w; x += w / 3) g.fillRect(x - 3, 0, 6, h); g.fillRect(0, h / 2 - 3, w, 6); });
-  const vwM = new THREE.MeshStandardMaterial({ name: 'video-wall-screen', color: 0x000000, emissive: 0xffffff, emissiveMap: vwTex, emissiveIntensity: 1.25, roughness: 0.3 }); vwM.userData.txSurface = false;
-  const bezelM = new THREE.MeshPhysicalMaterial({ name: 'video-wall-bezel-powdercoat', color: 0x26306e, roughness: 0.45, metalness: 0.3, clearcoat: 0.3 });
-  const vw = new THREE.Group(); vw.position.set(2.35, 1.95, BACKZ + 0.16);
-  rb(2.3, 1.36, 0.08, 0.02, bezelM, 0, 0, 0, vw);
-  const vws = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.26), vwM); vws.position.z = 0.042; vws.userData.txBevel = false; vw.add(vws);
-  R.scene.add(vw);
-  const vwGlow = new THREE.PointLight(0x5fe6ff, 1.6, 3.0, 2); vwGlow.position.set(2.0, 1.9, BACKZ + 0.7); R.scene.add(vwGlow);
-
-  /* ---- THE CLOCK: the deck's station clock, a little over life, its hands from FIG, turned slightly on its bracket ---- */
-  const CLK = 1.5;
+  /* ---- THE CLOCK: the deck's station clock, large, its hands from FIG ---- */
+  const CLK = 1.65;
   const clock = K.make('wall_clock', { hour: FIG.closing_hour, minute: FIG.closing_minute });
-  clock.scale.setScalar(CLK); clock.position.set(0.8, 1.55, BACKZ + 0.16 + 0.05 * CLK); clock.rotation.y = -0.12; shadeAll(clock); R.scene.add(clock);
+  clock.scale.setScalar(CLK); clock.position.set(0.4, 1.2, BACKZ + 0.16 + 0.05 * CLK); clock.rotation.y = -0.1; shadeAll(clock); TXT.add(R, clock);
   const handG = clock.children.filter((c) => c.isGroup).sort((a, b) => a.position.z - b.position.z);
   if (handG.length !== 3) throw new Error('the clock should carry three hands, found ' + handG.length);
   const wantH = -((FIG.closing_hour % 12) + FIG.closing_minute / 60) / 12 * 2 * PI, wantM = -FIG.closing_minute / 60 * 2 * PI;
   if (Math.abs(handG[0].rotation.z - wantH) > 1e-6) throw new Error('hour hand at ' + handG[0].rotation.z + ' rad, FIG says ' + wantH);
   if (Math.abs(handG[1].rotation.z - wantM) > 1e-6) throw new Error('minute hand at ' + handG[1].rotation.z + ' rad, FIG says ' + wantM);
   const secondHand = handG[2];
-  const clockPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.19 * CLK, 0.19 * CLK, 0.06, 72), new THREE.MeshStandardMaterial({ name: 'clock-backplate-cast-metal', color: 0x8fa3cf, roughness: 0.5, metalness: 0.4 }));
-  clockPlate.rotation.x = PI / 2; clockPlate.position.set(clock.position.x, clock.position.y, BACKZ + 0.14); clockPlate.castShadow = true; R.scene.add(clockPlate);
+  const clockPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.19 * CLK, 0.19 * CLK, 0.05, 72), new THREE.MeshStandardMaterial({ name: 'clock-backplate-cast-metal', color: 0x8fa3cf, roughness: 0.5, metalness: 0.4 }));
+  clockPlate.rotation.x = PI / 2; clockPlate.position.set(clock.position.x, clock.position.y, BACKZ + 0.14); clockPlate.castShadow = true; TXT.add(R, clockPlate);
 
-  /* ---- THE CONSOLE: the operator sits at the origin facing -z; the desk in front of her ---- */
-  const TOP = 0.76, DESKZ = -0.74;
-  const desk = K.make('desk', { w: 2.4, d: 0.8, h: TOP, pedestal: 'both', wood: 0x8a5630, pulls: 'brushed' });
-  desk.position.set(-0.15, 0, DESKZ); TXT.add(R, desk); TXT.contact(R, desk);
-  const mons = [];
-  [[-0.02, 0.0, 'doc'], [0.62, -0.42, 'sheet']].forEach(([x, yaw, scr]) => {
-    const m = K.make('monitor', { inches: 24, screen: scr, dark: true, finish: 'silver' });
-    m.rotation.y = yaw; m.position.set(x, TOP, DESKZ - 0.18); TXT.add(R, m); mons.push(m);
-  });
-  /* the keyboard and the mouse under the right hand (out of sight, behind her) */
-  const kbM = new THREE.MeshStandardMaterial({ name: 'keyboard-plastic', color: 0x2e3566, roughness: 0.55 });
-  const keyM = new THREE.MeshStandardMaterial({ name: 'keycap-plastic', color: 0xd9dff0, roughness: 0.45 });
-  const kb = new THREE.Group(); rb(0.44, 0.02, 0.15, 0.006, kbM, 0, 0.01, 0, kb);
-  { const kg = TXT.roundedBox(0.022, 0.01, 0.022, 0.003, keyM).geometry, im = new THREE.InstancedMesh(kg, keyM, 17 * 5), mm = new THREE.Matrix4(); let n = 0;
-    for (let rr = 0; rr < 5; rr++) for (let c = 0; c < 17; c++) { mm.makeTranslation(-0.2 + c * 0.025, 0.024, -0.055 + rr * 0.027); im.setMatrixAt(n++, mm); } im.castShadow = true; kb.add(im); }
-  kb.position.set(0.08, TOP, DESKZ + 0.16); R.scene.add(kb);
-  const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.035, 32, 18), new THREE.MeshPhysicalMaterial({ name: 'mouse-plastic', color: 0x3a3f74, roughness: 0.35, clearcoat: 0.6 }));
-  mouse.scale.set(0.9, 0.55, 1.5); mouse.position.set(0.42, TOP + 0.012, DESKZ + 0.2); mouse.castShadow = true; R.scene.add(mouse);
-  /* a mug and a stack of paperwork on the far left */
-  const mug = TXT.lathe([[0.0, 0], [0.038, 0], [0.041, 0.004], [0.041, 0.1], [0.037, 0.1], [0.036, 0.012], [0.0, 0.012]], new THREE.MeshPhysicalMaterial({ name: 'mug-glazed-ceramic', color: CH.CORAL, roughness: 0.25, clearcoat: 0.8 }), { segments: 48 });
-  mug.position.set(-0.98, TOP, DESKZ + 0.02); mug.castShadow = true; R.scene.add(mug);
-  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.007, 12, 30, PI), mug.material); handle.rotation.z = PI / 2; handle.position.set(-1.021, TOP + 0.05, DESKZ + 0.02); handle.castShadow = true; R.scene.add(handle);
-  const papers = K.make('document_stack', { count: 1, seed: 3 }); papers.scale.setScalar(0.62); papers.position.set(-1.0, TOP, DESKZ - 0.24); papers.rotation.y = -0.25; TXT.add(R, papers);
+  /* ---- THE DESK: warm wood, deep, its near edge just under the lens ---- */
+  const TOP = 0.76, DESKZ = -0.86, DESKD = 1.0;
+  const desk = K.make('desk', { w: 2.2, d: DESKD, h: TOP, pedestal: 'both', wood: 0x9a5c30, pulls: 'brushed' });
+  desk.position.set(0.1, 0, DESKZ); TXT.add(R, desk); TXT.contact(R, desk);
 
-  /* ---- THE PRINTED STILL: one camera frame of the ramp at night, a sweeper in it; no text, no timestamp ---- */
-  const PW = 0.25, PH = 0.19;                         /* a 10 x 7.5 in print */
-  const SWU = 0.56, SWV = 0.5;                        /* where the sweeper sits on the print, 0..1 across and down */
-  const stillTex = CH.canvasTex(THREE, 1000, 760, (g, w, h) => {
-    const r = CH.rng(2228);
-    /* night asphalt under sodium and LED light, seen from a pole camera */
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1d2650'); gr.addColorStop(0.35, '#3a4372'); gr.addColorStop(1, '#565e86'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    /* the verge and the sky's edge */
-    g.fillStyle = '#26404a'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.28, 0); g.lineTo(0, h * 0.55); g.closePath(); g.fill();
-    g.fillStyle = '#2b3b55'; g.beginPath(); g.moveTo(w, 0); g.lineTo(w * 0.8, 0); g.lineTo(w, h * 0.4); g.closePath(); g.fill();
-    /* lane lines converging up the ramp */
-    const vx = w * 0.52, vy = -h * 0.35;
-    const line = (x0, dash, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); g.moveTo(x0, h + 10); g.lineTo(vx + (x0 - vx) * 0.25, vy + (h + 10 - vy) * 0.25); g.stroke(); g.setLineDash([]); };
-    line(w * 0.06, [], 'rgba(240,200,90,.8)', 9); line(w * 1.0, [], 'rgba(235,235,240,.8)', 9); line(w * 0.52, [60, 70], 'rgba(235,235,240,.7)', 7);
-    /* a pool of light where the pole lamp falls */
-    const pool = g.createRadialGradient(w * SWU, h * SWV, 10, w * SWU, h * SWV, w * 0.45); pool.addColorStop(0, 'rgba(255,214,150,.42)'); pool.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = pool; g.fillRect(0, 0, w, h);
-    /* THE SWEEPER, three quarter from above: a white cab and hopper body, a dark windscreen, a round broom, an amber beacon */
-    const sx = w * SWU, sy = h * SWV;
-    g.save(); g.translate(sx, sy); g.rotate(-0.08);
-    g.fillStyle = 'rgba(10,14,40,.55)'; g.beginPath(); g.ellipse(14, 70, 150, 34, 0, 0, 2 * PI); g.fill();
-    g.fillStyle = '#e9ecef'; g.fillRect(-95, -60, 120, 120);                      /* hopper box */
-    g.fillStyle = '#c4c9d6'; g.fillRect(-95, 30, 120, 30);                        /* its shaded side */
-    g.fillStyle = '#f4f6f8'; g.fillRect(25, -45, 80, 95);                         /* cab */
-    g.fillStyle = '#2a3560'; g.fillRect(35, -38, 62, 38);                         /* windscreen */
-    g.fillStyle = '#b9c0d0'; g.fillRect(25, 30, 80, 20);
-    g.fillStyle = '#ffb02a'; g.beginPath(); g.arc(60, -52, 9, 0, 2 * PI); g.fill();
-    g.fillStyle = '#3a3a52'; g.beginPath(); g.ellipse(100, 62, 36, 12, 0, 0, 2 * PI); g.fill();   /* gutter broom */
-    g.fillStyle = '#7a6a4a'; g.beginPath(); g.ellipse(100, 62, 28, 8, 0, 0, 2 * PI); g.fill();
-    g.fillStyle = '#1d2030'; g.fillRect(-80, 56, 26, 12); g.fillRect(40, 56, 26, 12);        /* tyres */
-    g.restore();
-    /* headlight bloom */
-    const hl = g.createRadialGradient(sx + 110, sy + 20, 2, sx + 110, sy + 20, 90); hl.addColorStop(0, 'rgba(255,255,240,.95)'); hl.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = hl; g.fillRect(0, 0, w, h);
-    /* sensor grain and the print's own tooth */
-    for (let i = 0; i < 70000; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(0,0,20,.10)' : 'rgba(255,255,255,.07)'; g.fillRect(r() * w, r() * h, 2, 2); }
-    for (let y = 0; y < h; y += 3) { g.fillStyle = 'rgba(0,0,30,.05)'; g.fillRect(0, y, w, 1); }
-    /* the white border of the print */
-    g.strokeStyle = '#f3f1ea'; g.lineWidth = 34; g.strokeRect(0, 0, w, h);
+  /* two monitors at the right, dim: a dark navy screen with a faint teal map, rough enough that no lamp makes a hot spot on it */
+  const scrTex = CH.canvasTex(THREE, 512, 320, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#0b3a4e'); gr.addColorStop(1, '#13245a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.filter = 'blur(5px)'; g.strokeStyle = 'rgba(90,230,220,.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(-10, h * 0.7); g.bezierCurveTo(w * 0.3, h * 0.5, w * 0.6, h * 0.85, w + 10, h * 0.35); g.stroke();
+    g.strokeStyle = 'rgba(255,190,110,.35)'; g.lineWidth = 5; g.beginPath(); g.moveTo(w * 0.25, -10); g.bezierCurveTo(w * 0.35, h * 0.4, w * 0.2, h * 0.7, w * 0.4, h + 10); g.stroke(); g.filter = 'none'; });
+  const scrM = new THREE.MeshStandardMaterial({ name: 'monitor-screen-dim', color: 0x05070f, emissive: 0xffffff, emissiveMap: scrTex, emissiveIntensity: 1.0, roughness: 0.75 }); scrM.userData.txSurface = false;
+  const bezM = new THREE.MeshPhysicalMaterial({ name: 'monitor-bezel-plastic', color: 0x1d2350, roughness: 0.5, clearcoat: 0.3 });
+  const standM = new THREE.MeshStandardMaterial({ name: 'monitor-stand-cast-metal', color: 0x9aa6c8, roughness: 0.35, metalness: 0.7 });
+  const mons = [], screens = [];
+  [[0.84, -1.24, -0.55]].forEach(([x, z, yaw]) => {
+    const m = new THREE.Group();
+    rb(0.46, 0.28, 0.03, 0.01, bezM, 0, 0.27, 0, m);
+    const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.26), scrM); sc.position.set(0, 0.27, 0.0158); sc.userData.txBevel = false; m.add(sc); screens.push(sc);
+    rb(0.08, 0.1, 0.05, 0.01, bezM, 0, 0.27, -0.035, m);
+    rb(0.04, 0.14, 0.025, 0.01, standM, 0, 0.08, -0.06, m);
+    rb(0.22, 0.014, 0.16, 0.006, standM, 0, 0.007, -0.03, m);
+    m.position.set(x, TOP, z); m.rotation.y = yaw; shadeAll(m); TXT.add(R, m); mons.push(m);
+    const pl = new THREE.PointLight(0x48e0d8, 0.9, 1.5, 2); pl.position.set(x - 0.1, TOP + 0.1, z + 0.25); R.scene.add(pl); m.userData.glow = pl;
   });
+
+  /* a coral glazed mug, near left, with a lip and handle */
+  const mugM = new THREE.MeshPhysicalMaterial({ name: 'mug-glazed-ceramic', color: CH.CORAL, roughness: 0.22, clearcoat: 0.9 });
+  const mug = TXT.lathe([[0.0, 0], [0.039, 0], [0.043, 0.005], [0.043, 0.105], [0.04, 0.108], [0.037, 0.104], [0.036, 0.014], [0.0, 0.014]], mugM, { segments: 56 });
+  mug.position.set(-0.08, TOP, -1.12); mug.castShadow = true; TXT.add(R, mug);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.008, 14, 32, PI), mugM); handle.rotation.z = -PI / 2; handle.position.set(-0.08 + 0.043, TOP + 0.055, -1.12); handle.castShadow = true; TXT.add(R, handle);
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.036, 40), new THREE.MeshStandardMaterial({ name: 'coffee-liquid', color: 0x3a1d10, roughness: 0.08 })); coffee.rotation.x = -PI / 2; coffee.position.set(-0.3, TOP + 0.09, -1.12); coffee.userData.txSurface = false; TXT.add(R, coffee);
+
+  /* a two-way radio standing on the desk: rubber duck antenna, two knobs, a speaker grille, a push to talk bar, a belt clip. No lettering */
+  const radM = new THREE.MeshPhysicalMaterial({ name: 'radio-housing-plastic', color: 0x2a3168, roughness: 0.55, clearcoat: 0.2 });
+  const rubM = new THREE.MeshStandardMaterial({ name: 'radio-antenna-rubber', color: 0x1b1d33, roughness: 0.85 });
+  const knobM = new THREE.MeshStandardMaterial({ name: 'radio-knob-rubber', color: 0x23263f, roughness: 0.7 });
+  const radio = new THREE.Group();
+  rb(0.062, 0.125, 0.036, 0.012, radM, 0, 0.0625, 0, radio);
+  rb(0.05, 0.05, 0.006, 0.003, new THREE.MeshStandardMaterial({ name: 'radio-grille-plastic', color: 0x161a3a, roughness: 0.7 }), 0, 0.075, 0.018, radio);
+  for (let gy = 0; gy < 5; gy++) for (let gx = 0; gx < 5; gx++) { const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.002, 10), knobM); hole.rotation.x = PI / 2; hole.position.set(-0.016 + gx * 0.008, 0.059 + gy * 0.008, 0.0215); radio.add(hole); }
+  const ant = TXT.lathe([[0, 0], [0.007, 0], [0.007, 0.02], [0.0055, 0.03], [0.0045, 0.1], [0.005, 0.104], [0.0, 0.108]], rubM, { segments: 20 }); ant.position.set(0.016, 0.125, -0.004); radio.add(ant);
+  [[-0.014, 0.0075], [0.0, 0.0]].forEach(([x], i) => { const kn = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.014, 20), knobM); kn.position.set(-0.012 - i * 0.0 + (i ? -0.004 : 0), 0.132, 0.004); if (i) kn.position.x = -0.018; else kn.position.x = -0.004; radio.add(kn); });
+  rb(0.006, 0.04, 0.014, 0.003, knobM, -0.034, 0.08, 0, radio);
+  rb(0.034, 0.07, 0.006, 0.003, knobM, 0, 0.07, -0.021, radio);
+  const led = new THREE.Mesh(new THREE.SphereGeometry(0.003, 10, 8), new THREE.MeshStandardMaterial({ name: 'radio-led', color: 0xff6f59, emissive: 0xff5a3c, emissiveIntensity: 1.6 })); led.material.userData.txSurface = false; led.position.set(0.012, 0.133, 0.006); radio.add(led);
+  radio.position.set(0.34, TOP, -0.98); radio.rotation.y = -0.45; shadeAll(radio); TXT.add(R, radio);
+
+  /* ---- THE PRINTED STILL: the pole camera's frame of the ramp at night, the sweeper seen from above. Drawn by its own small renderer ---- */
+  const PW = 0.36, PH = 0.27;                         /* a 14 x 10.5 in glossy print */
+  const still = (() => {
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 900;
+    const sr = new THREE.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true });
+    sr.setSize(1200, 900, false); sr.shadowMap.enabled = true; sr.shadowMap.type = THREE.PCFSoftShadowMap;
+    sr.toneMapping = THREE.ACESFilmicToneMapping; sr.toneMappingExposure = 1.15; sr.outputColorSpace = THREE.SRGBColorSpace;
+    const S = new THREE.Scene(); S.background = new THREE.Color(0x141a38);
+    /* the ramp: navy tinted asphalt with aggregate, tyre polish and stains, edge lines, a yellow left edge, a shoulder */
+    const asTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(5150); g.fillStyle = '#5a5f78'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 60000; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(20,22,40,.35)' : 'rgba(200,205,225,.22)'; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); }
+      [0.33, 0.67].forEach((u) => { const gr = g.createLinearGradient(w * (u - 0.08), 0, w * (u + 0.08), 0); gr.addColorStop(0, 'rgba(25,25,45,0)'); gr.addColorStop(0.5, 'rgba(25,25,45,.35)'); gr.addColorStop(1, 'rgba(25,25,45,0)'); g.fillStyle = gr; g.fillRect(w * (u - 0.08), 0, w * 0.16, h); });
+      for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(20,20,35,.18)'; g.beginPath(); g.ellipse(r() * w, r() * h, 30 + r() * 80, 15 + r() * 40, r() * 3, 0, 2 * PI); g.fill(); } }, [3, 3]);
+    const asM = new THREE.MeshStandardMaterial({ color: 0xffffff, map: asTex, roughness: 0.85 });
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(9, 30), asM); road.rotation.x = -PI / 2; road.receiveShadow = true; S.add(road);
+    const verge = new THREE.Mesh(new THREE.PlaneGeometry(14, 30), new THREE.MeshStandardMaterial({ color: 0x2c4a3c, roughness: 0.95 })); verge.rotation.x = -PI / 2; verge.position.set(-11.4, -0.01, 0); verge.receiveShadow = true; S.add(verge);
+    const verge2 = verge.clone(); verge2.position.x = 11.4; S.add(verge2);
+    const paint = (x, col, dash) => { const pm = new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 }); if (!dash) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 30), pm); m.rotation.x = -PI / 2; m.position.set(x, 0.005, 0); m.receiveShadow = true; S.add(m); return; }
+      for (let z = -15; z < 15; z += 12) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 3), pm); m.rotation.x = -PI / 2; m.position.set(x, 0.005, z); m.receiveShadow = true; S.add(m); } };
+    paint(-4.2, 0xf2c23a); paint(4.2, 0xf0f0f4); paint(0.4, 0xf0f0f4, true);
+    const sw = K.make('street_sweeper', {}); sw.rotation.y = PI + 0.12; sw.position.set(-1.7, 0, 0.4); sw.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); S.add(sw);
+    /* the light: a pole lamp's warm pool, the night's navy fill, a cool moon, the sweeper's own amber beacon */
+    S.add(new THREE.HemisphereLight(0x7a8ccf, 0x2a2850, 0.9));
+    const pole = new THREE.SpotLight(0xffd59a, 900, 40, 0.75, 0.7, 2); pole.position.set(4.5, 14, 4); pole.target.position.set(-1.6, 0, 0.4); pole.castShadow = true; pole.shadow.mapSize.set(2048, 2048); pole.shadow.bias = -0.0003; S.add(pole); S.add(pole.target);
+    const moon = new THREE.DirectionalLight(0x9fb4ff, 0.6); moon.position.set(-6, 10, -4); S.add(moon);
+    const bea = new THREE.PointLight(0xffa21f, 6, 6, 2); bea.position.set(-1.7, 3.3, 1.6); S.add(bea);
+    [-0.7, 0.7].forEach((dx) => { const hl = new THREE.SpotLight(0xfff4dc, 60, 14, 0.5, 0.6, 2); hl.position.set(-1.7 + dx * 0.9, 1.0, 0.4 - 3.1); hl.target.position.set(-1.7 + dx * 1.4, 0, 0.4 - 9); S.add(hl); S.add(hl.target); });
+    const cam = new THREE.PerspectiveCamera(32, 4 / 3, 0.5, 100); cam.position.set(-1.5 + 5.2 * 1.4, 0.6 + 14.9 * 1.4, 0.3 + 7.5 * 1.4); cam.lookAt(-1.5, 0.6, 0.3);
+    sr.render(S, cam);
+    /* where the sweeper fell on the frame, so the ring is drawn round it */
+    const bb = new THREE.Box3().setFromObject(sw), xs = [], ys = [];
+    [bb.min.x, bb.max.x].forEach((x) => [bb.min.y, bb.max.y].forEach((y) => [bb.min.z, bb.max.z].forEach((z) => { const v = new THREE.Vector3(x, y, z).project(cam); xs.push((v.x + 1) / 2); ys.push((1 - v.y) / 2); })));
+    const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    /* the print: the frame, sensor grain, a hair of vignette, its white border. No text, no timestamp */
+    const pc = document.createElement('canvas'); pc.width = 1200; pc.height = 900; const g = pc.getContext('2d');
+    g.drawImage(c, 0, 0);
+    const r = CH.rng(2228); for (let i = 0; i < 90000; i++) { const v = r(); g.fillStyle = v < 0.5 ? 'rgba(0,0,20,.10)' : 'rgba(255,255,255,.06)'; g.fillRect(r() * 1200, r() * 900, 2, 2); }
+    const vg = g.createRadialGradient(600, 450, 300, 600, 450, 780); vg.addColorStop(0, 'rgba(10,12,40,0)'); vg.addColorStop(1, 'rgba(10,12,40,.35)'); g.fillStyle = vg; g.fillRect(0, 0, 1200, 900);
+    g.strokeStyle = '#f4f2ec'; g.lineWidth = 44; g.strokeRect(0, 0, 1200, 900);
+    sr.dispose(); sr.forceContextLoss && sr.forceContextLoss();
+    const t = new THREE.CanvasTexture(pc); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    return { tex: t, box };
+  })();
+  dbg.sweeperBox = still.box;
   const paperM = new THREE.MeshStandardMaterial({ name: 'photo-paper-satin', color: 0xf3f1ea, roughness: 0.55 });
   const printG = new THREE.Group();
-  rb(PW, 0.002, PH, 0.0008, paperM, 0, 0.001, 0, printG);
-  const faceM = new THREE.MeshStandardMaterial({ name: 'photo-print-face', map: stillTex, roughness: 0.42 }); faceM.userData.txSurface = false;
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), faceM); face.rotation.x = -PI / 2; face.position.y = 0.0022; face.receiveShadow = true; face.userData.txBevel = false; printG.add(face);
-  /* THE ACCENT: a solid lime ring round the sweeper on the print. The thing the ramp sensor flagged. Unlit, so the grade keeps its hue */
-  const ringR = 0.052, ringW = 0.011;
-  const ring = CH.flag(THREE, { rx: ringR * 1.1, rz: ringR, w: ringW, y: 0.0035 });
+  rb(PW, 0.0016, PH, 0.0007, paperM, 0, 0.0008, 0, printG);
+  const faceM = new THREE.MeshPhysicalMaterial({ name: 'photo-print-face-gloss', map: still.tex, roughness: 0.32, clearcoat: 0.85, clearcoatRoughness: 0.22 }); faceM.userData.txSurface = false;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), faceM); face.rotation.x = -PI / 2; face.position.y = 0.0018; face.receiveShadow = true; face.userData.txBevel = false; printG.add(face);
+  /* THE ACCENT: a solid lime ring round the sweeper on the print, sized from where the sweeper fell. Unlit, so the grade keeps its hue */
+  const [bx0, by0, bx1, by1] = still.box;
+  const ringCx = ((bx0 + bx1) / 2 - 0.5) * PW, ringCz = ((by0 + by1) / 2 - 0.5) * PH;
+  const ringW = 0.016, ringRx = (bx1 - bx0) / 2 * PW * 1.12 + ringW, ringRz = (by1 - by0) / 2 * PH * 1.12 + ringW;
+  if (Math.abs(ringCx) + ringRx > PW / 2 - 0.008 || Math.abs(ringCz) + ringRz > PH / 2 - 0.008) throw new Error('the ring round the sweeper runs off the print: ' + JSON.stringify(still.box));
+  const ring = CH.flag(THREE, { rx: ringRx, rz: ringRz, w: ringW, y: 0.0032 });
   ring.material = new THREE.MeshBasicMaterial({ name: 'rw-accent', color: CH.ACCENT, toneMapped: false, fog: false });
-  ring.position.x = (SWU - 0.5) * PW + 0.006; ring.position.z = (SWV - 0.5) * PH + 0.002; ring.renderOrder = 3;
+  ring.position.x = ringCx; ring.position.z = ringCz; ring.renderOrder = 3;
   printG.add(ring);
-  const PRX = -0.46, PRZ = DESKZ + 0.24;
-  printG.position.set(PRX, TOP, PRZ); printG.rotation.y = 0.16; R.scene.add(printG);
-  /* a second print half under it, the alert before, and a pen */
-  const print2 = new THREE.Group(); rb(PW, 0.002, PH, 0.0008, paperM, 0, 0.001, 0, print2); print2.position.set(PRX - 0.07, TOP - 0.0015, PRZ - 0.07); print2.rotation.y = -0.12; R.scene.add(print2);
-  const penM = new THREE.MeshPhysicalMaterial({ name: 'pen-barrel-plastic', color: CH.ENAMEL, roughness: 0.3, clearcoat: 0.7 });
-  const pen = new THREE.Mesh(new THREE.CapsuleGeometry(0.0055, 0.13, 8, 20), penM); pen.rotation.z = PI / 2; pen.rotation.y = 0.5; pen.position.set(PRX - 0.02, TOP + 0.009, PRZ + 0.13); pen.castShadow = true; R.scene.add(pen);
+  const PRX = 0.0, PRZ = -0.68, PRY = 0.1;
+  printG.position.set(PRX, TOP, PRZ); printG.rotation.y = PRY; TXT.add(R, printG);
+  /* the alert before it, half under, and a grease pencil laid by */
+  const print2 = new THREE.Group(); rb(PW * 0.9, 0.0016, PH * 0.9, 0.0007, paperM, 0, 0.0008, 0, print2); print2.position.set(PRX - 0.1, TOP - 0.0012, PRZ - 0.08); print2.rotation.y = -0.14; TXT.add(R, print2);
+  const pencil = new THREE.Group();
+  const pencilM = new THREE.MeshPhysicalMaterial({ name: 'grease-pencil-paper-wrap', color: 0xd8432f, roughness: 0.6, clearcoat: 0.3 });
+  const pb = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.15, 18), pencilM); pb.rotation.z = PI / 2; pencil.add(pb);
+  const pt = new THREE.Mesh(new THREE.ConeGeometry(0.0055, 0.02, 18), new THREE.MeshStandardMaterial({ name: 'grease-pencil-wax-core', color: 0xb8301f, roughness: 0.5 })); pt.rotation.z = -PI / 2; pt.position.x = 0.085; pencil.add(pt);
+  const str = new THREE.Mesh(new THREE.TorusGeometry(0.0057, 0.0007, 6, 20), new THREE.MeshStandardMaterial({ name: 'grease-pencil-pull-string', color: 0xf2efe6, roughness: 0.8 })); str.rotation.y = PI / 2; str.position.x = 0.02; pencil.add(str);
+  pencil.position.set(-0.24, TOP + 0.0058, -0.5); pencil.rotation.y = 0.5; shadeAll(pencil); TXT.add(R, pencil);
 
-  /* the desk lamp: weighted base, two arms, a cone shade with a warm bulb, aimed at the print */
-  const lampM = new THREE.MeshPhysicalMaterial({ name: 'lamp-enamel-teal', color: CH.TEAL, roughness: 0.3, clearcoat: 0.8 });
+  /* ---- THE DESK LAMP at the left edge: weighted base, sprung twin arms, a cone shade with a rolled rim, a warm bulb ---- */
+  const lampM = new THREE.MeshPhysicalMaterial({ name: 'lamp-enamel-teal', color: CH.TEAL, roughness: 0.28, clearcoat: 0.85 });
+  const steelM = new THREE.MeshStandardMaterial({ name: 'lamp-spring-steel', color: 0xc9d0e6, roughness: 0.3, metalness: 0.85 });
   const lamp = new THREE.Group();
-  const lb = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.03, 40), lampM); lb.position.y = 0.015; lamp.add(lb);
-  lamp.add(K.bar([0, 0.03, 0], [0.05, 0.38, -0.04], 0.009, lampM, 12));
-  lamp.add(K.bar([0.05, 0.38, -0.04], [0.22, 0.48, 0.12], 0.009, lampM, 12));
-  const shadeG = new THREE.Group(); shadeG.position.set(0.22, 0.48, 0.12);
-  const shadeMesh = TXT.lathe([[0.012, 0.0], [0.03, -0.02], [0.08, -0.12], [0.084, -0.125], [0.03, -0.022]], lampM, { segments: 40 }); shadeMesh.material.side = THREE.DoubleSide; shadeG.add(shadeMesh);
-  const bulbM = new THREE.MeshPhysicalMaterial({ name: 'lamp-bulb-glass', color: 0xfff1d0, emissive: 0xffc068, emissiveIntensity: 2.4 }); bulbM.userData.txSurface = false;
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 20, 14), bulbM); bulb.position.y = -0.08; bulb.userData.noCast = true; shadeG.add(bulb);
-  shadeG.rotation.x = 0.35; shadeG.rotation.z = -0.5; lamp.add(shadeG);
-  lamp.position.set(-1.2, TOP, DESKZ - 0.22); shadeAll(lamp); bulb.castShadow = false; R.scene.add(lamp);
-  const lampP = [lamp.position.x + 0.22, TOP + 0.42, lamp.position.z + 0.12];
-  const lampSpot = new THREE.SpotLight(0xffbf72, 7, 2.6, 0.75, 0.55, 2); lampSpot.position.set(lampP[0], lampP[1], lampP[2]); lampSpot.target.position.set(PRX + 0.05, TOP, PRZ + 0.02);
+  const lbase = TXT.lathe([[0, 0], [0.085, 0], [0.09, 0.006], [0.088, 0.022], [0.07, 0.034], [0.02, 0.04], [0, 0.04]], lampM, { segments: 56 }); lamp.add(lbase);
+  const J0 = [0, 0.045, 0], J1 = [0.03, 0.23, -0.07], J2 = [0.17, 0.26, -0.1];
+  lamp.add(K.bar(J0, J1, 0.008, lampM, 14)); lamp.add(K.bar([J0[0] + 0.02, J0[1], J0[2]], [J1[0] + 0.02, J1[1], J1[2]], 0.005, lampM, 12));
+  lamp.add(K.bar(J1, J2, 0.008, lampM, 14)); lamp.add(K.bar([J1[0], J1[1] - 0.025, J1[2]], [J2[0], J2[1] - 0.025, J2[2]], 0.005, lampM, 12));
+  [J0, J1].forEach((j) => { const kn = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.04, 24), steelM); kn.rotation.z = PI / 2; kn.position.set(j[0] + 0.01, j[1], j[2]); lamp.add(kn); });
+  /* the springs: two helices along the arms */
+  const helix = (a, b, rad, turns) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), L = d.length(); d.normalize();
+    const u = new THREE.Vector3(0, 0, 1).cross(d).normalize(), v = d.clone().cross(u); const pts = [];
+    for (let i = 0; i <= turns * 16; i++) { const t = i / (turns * 16), an = t * turns * 2 * PI; pts.push(A.clone().addScaledVector(d, t * L).addScaledVector(u, Math.cos(an) * rad).addScaledVector(v, Math.sin(an) * rad)); }
+    return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), turns * 24, 0.0016, 6), steelM); };
+  lamp.add(helix([0.014, 0.09, -0.012], [0.027, 0.2, -0.055], 0.008, 12)); lamp.add(helix([0.06, 0.24, -0.077], [0.14, 0.255, -0.093], 0.008, 10));
+  const shadeG = new THREE.Group(); shadeG.position.set(...J2);
+  const shadeMesh = TXT.lathe([[0.014, 0.0], [0.026, -0.016], [0.068, -0.108], [0.074, -0.113], [0.076, -0.118], [0.069, -0.115], [0.024, -0.021]], lampM, { segments: 56 }); shadeMesh.material.side = THREE.DoubleSide; shadeG.add(shadeMesh);
+  const inM = new THREE.MeshStandardMaterial({ name: 'lamp-shade-inner-white', color: 0xfff3dc, emissive: 0xffc070, emissiveIntensity: 0.9, roughness: 0.6, side: THREE.BackSide }); inM.userData.txSurface = false;
+  const inner = TXT.lathe([[0.011, -0.004], [0.024, -0.021], [0.067, -0.112]], inM, { segments: 56 }); inner.userData.noCast = true; shadeG.add(inner);
+  const bulbM = new THREE.MeshPhysicalMaterial({ name: 'lamp-bulb-glass', color: 0xfff1d0, emissive: 0xffc068, emissiveIntensity: 3.0 }); bulbM.userData.txSurface = false;
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.03, 20, 14), bulbM); bulb.position.y = -0.06; bulb.userData.noCast = true; shadeG.add(bulb);
+  shadeG.rotation.x = -0.15; shadeG.rotation.z = -0.7; lamp.add(shadeG);
+  const LX = -0.36, LZ = -0.6;
+  lamp.position.set(LX, TOP, LZ); lamp.rotation.y = 0.0; shadeAll(lamp); bulb.castShadow = false; inner.castShadow = false; TXT.add(R, lamp);
+  lamp.updateMatrixWorld(true);
+  const bulbW = bulb.getWorldPosition(new THREE.Vector3());
+  const lampSpot = new THREE.SpotLight(0xffb468, 3.2, 3.2, 0.85, 0.7, 2); lampSpot.position.copy(bulbW); lampSpot.target.position.set(PRX - 0.02, TOP, PRZ + 0.02);
   lampSpot.castShadow = true; lampSpot.shadow.mapSize.set(2048, 2048); lampSpot.shadow.bias = -0.0004; lampSpot.shadow.normalBias = 0.01; R.scene.add(lampSpot); R.scene.add(lampSpot.target);
-  const lampWarm = new THREE.PointLight(0xffb060, 0.6, 1.8, 2); lampWarm.position.set(lampP[0], lampP[1] - 0.05, lampP[2]); R.scene.add(lampWarm);
+  /* the shade's spill up and back onto the block: a warm gradient across the wall from the left */
+  const wallWash = new THREE.SpotLight(0xffa860, 9, 4.5, 0.9, 1.0, 2); wallWash.position.set(bulbW.x - 0.05, bulbW.y + 0.12, bulbW.z + 0.1); wallWash.target.position.set(-0.6, 0.9, BACKZ); R.scene.add(wallWash); R.scene.add(wallWash.target);
+  const lampWarm = new THREE.PointLight(0xffb060, 0.5, 1.4, 2); lampWarm.position.copy(bulbW); R.scene.add(lampWarm);
 
-  /* the alert beacon on the console: coral, the machine's flag reaching a person (never the deck's lime) */
-  const alertM = new THREE.MeshPhysicalMaterial({ name: 'alert-lamp-lens', color: CH.CORAL, emissive: 0xff4a32, emissiveIntensity: 2.0, roughness: 0.15, clearcoat: 1 }); alertM.userData.txSurface = false;
-  const alert = new THREE.Group();
-  const abase = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.04, 32), new THREE.MeshStandardMaterial({ name: 'beacon-base-cast-metal', color: 0x2c3570, roughness: 0.4, metalness: 0.5 })); abase.position.y = 0.02; alert.add(abase);
-  const alens = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.05, 10, 28), alertM); alens.position.y = 0.09; alens.userData.noCast = true; alert.add(alens);
-  alert.position.set(0.95, TOP, DESKZ - 0.15); shadeAll(alert); R.scene.add(alert);
-  const alertLight = new THREE.PointLight(0xff5a3c, 0.8, 1.6, 2); alertLight.position.set(alert.position.x, TOP + 0.14, alert.position.z + 0.08); R.scene.add(alertLight);
+  /* ---- THE CAMERA: from the operator's own seat, eye about 1.33 m, looking down and across the desk to the wall ---- */
+  const FROM = [0.02, 1.33, 0.1];
+  const LOOK = CH.aim(THREE, R, TXT, FROM, [PRX, TOP, PRZ], 520, 1000, 62);
+  TXT.frame(R, { fov: 62, from: FROM, look: LOOK });
 
-  /* the chair, turned to the desk, its back toward the camera */
-  const chair = K.make('office_chair', { style: 'mesh', color: 0x2c3a86, arms: false, seed: 2 });
-  chair.rotation.y = PI; chair.position.set(0.02, 0, 0.08); TXT.add(R, chair); TXT.contact(R, chair);
+  /* ---- THE HAND: one right forearm in a rolled chambray work-shirt sleeve, coming in from the lower right; the index finger
+     extended, its tip landing on the lime ring's rim, the other three curled under, the thumb along them. Built here at near
+     detail (lofted bones with knuckle swellings, nails, a wrist bone, a rolled cuff with its stitched seam and button), because
+     the kit's seated person read as a paddle at this distance. Local frame: wrist at the origin, fingers toward -z, back up +y. */
+  printG.updateMatrixWorld(true);
+  const TAPA = 0.62;                                   /* where on the ring the fingertip lands: the rim toward the lower right */
+  const tipW = printG.localToWorld(new THREE.Vector3(ringCx + Math.cos(TAPA) * (ringRx - ringW * 0.5), 0.0035, ringCz + Math.sin(TAPA) * (ringRz - ringW * 0.5)));
+  const skinM = new THREE.MeshPhysicalMaterial({ name: 'skin-hand', color: 0xa86a48, roughness: 0.55, sheen: 0.45, sheenColor: 0xffb894, sheenRoughness: 0.6, clearcoat: 0.06, clearcoatRoughness: 0.5 }); skinM.userData.txSurface = 'skin';
+  const nailM = new THREE.MeshPhysicalMaterial({ name: 'skin-nail', color: 0xd9a48e, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.25 }); nailM.userData.txSurface = 'skin';
+  const shirtM = new THREE.MeshPhysicalMaterial({ name: 'shirt-chambray-cloth', color: 0x3a64b4, roughness: 0.86, sheen: 0.35, sheenColor: 0x9ab8ff, sheenRoughness: 0.8 }); shirtM.userData.txSurface = 'fabric';
+  const seamM = new THREE.MeshStandardMaterial({ name: 'shirt-seam-thread', color: 0x9fb6e6, roughness: 0.8 });
+  const btnM = new THREE.MeshPhysicalMaterial({ name: 'shirt-button-horn', color: 0xe8dcc4, roughness: 0.3, clearcoat: 0.7 });
+  const lf = (ctrl, o) => K.loft(ctrl, Object.assign({ seg: 28, per: 5, ref: [0, 1, 0] }, o || {}));
+  const arm = new THREE.Group();
+  const mesh = (geo, m) => { const x = new THREE.Mesh(geo, m); x.castShadow = true; x.receiveShadow = true; x.userData.txBevel = false; arm.add(x); return x; };
+  /* the forearm, wrist to elbow, rising toward the lens: thick at the muscle, flatter at the wrist */
+  const FA = [[0, 0.066, -0.03], [0, 0.068, 0.01], [0, 0.074, 0.06], [0, 0.092, 0.15], [0, 0.118, 0.25], [0, 0.15, 0.36]];
+  mesh(lf([{ p: FA[0], rx: 0.017, ry: 0.03 }, { p: FA[1], rx: 0.019, ry: 0.03 }, { p: FA[2], rx: 0.026, ry: 0.034 }, { p: FA[3], rx: 0.034, ry: 0.041 }, { p: FA[4], rx: 0.039, ry: 0.046 }, { p: FA[5], rx: 0.041, ry: 0.048 }], { capStart: 'dome', domeK: 0.5, domeN: 6 }), skinM);
+  /* the wrist bone on the little finger side */
+  { const wb = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), skinM); wb.scale.set(0.006, 0.005, 0.008); wb.position.set(0.022, 0.078, 0.014); arm.add(wb); }
+  /* the palm and back of the hand: from inside the wrist to the knuckles, arched across */
+  mesh(lf([{ p: [0, 0.067, 0.012], rx: 0.019, ry: 0.028 }, { p: [0.0, 0.066, -0.012], rx: 0.019, ry: 0.034 }, { p: [0.002, 0.064, -0.042], rx: 0.018, ry: 0.041 }, { p: [0.003, 0.06, -0.07], rx: 0.016, ry: 0.043 }, { p: [0.003, 0.057, -0.086], rx: 0.014, ry: 0.041 }], { capStart: 'dome', capEnd: 'dome', domeK: 0.6, domeN: 10 }), skinM);
+  /* the thumb's mound at the heel of the hand */
+  { const tm = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), skinM); tm.scale.set(0.016, 0.014, 0.028); tm.position.set(-0.03, 0.058, -0.03); tm.rotation.y = 0.3; tm.castShadow = true; arm.add(tm); }
+  const nail = (a, b, rad) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A).normalize();
+    const up = new THREE.Vector3(0, 1, 0).sub(d.clone().multiplyScalar(d.y)).normalize(), sd = up.clone().cross(d).normalize();
+    const n = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), nailM); n.position.copy(A.clone().lerp(B, 0.6)).addScaledVector(up, rad * 0.78);
+    n.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sd, up, d)); n.scale.set(rad * 0.66, 0.0016, A.distanceTo(B) * 0.42); n.castShadow = true; arm.add(n); };
+  /* the fingers: [knuckle, middle joint, last joint, tip], radius at the knuckle. The index points down to the print; the rest curl under */
+  const FING = [
+    { k: [-0.026, 0.06, -0.083], m: [-0.027, 0.045, -0.125], d: [-0.027, 0.026, -0.151], t: [-0.027, 0.011, -0.168], r: 0.0099 },
+    { k: [-0.008, 0.062, -0.088], m: [-0.007, 0.036, -0.118], d: [-0.006, 0.016, -0.112], t: [-0.005, 0.012, -0.094], r: 0.0103 },
+    { k: [0.01, 0.06, -0.085], m: [0.011, 0.035, -0.112], d: [0.012, 0.016, -0.106], t: [0.012, 0.012, -0.09], r: 0.0097 },
+    { k: [0.026, 0.057, -0.077], m: [0.028, 0.036, -0.099], d: [0.029, 0.021, -0.094], t: [0.029, 0.017, -0.081], r: 0.0086 }];
+  FING.forEach((f, i) => {
+    const r = f.r, root = [f.k[0], f.k[1] + 0.001, f.k[2] + 0.018];
+    mesh(lf([{ p: root, rx: r * 0.9, ry: r * 1.0 }, { p: f.k, rx: r * 1.08, ry: r * 1.1 }, { p: f.k.map((v, j) => (v + f.m[j]) / 2), rx: r * 0.92, ry: r * 0.95 }, { p: f.m, rx: r * 0.98, ry: r * 0.99 },
+      { p: f.m.map((v, j) => (v + f.d[j]) / 2), rx: r * 0.84, ry: r * 0.88 }, { p: f.d, rx: r * 0.86, ry: r * 0.9 }, { p: f.t, rx: r * 0.72, ry: r * 0.8 }], { seg: 20, per: 4, capStart: 'dome', capEnd: 'dome', domeK: 0.8, domeN: 8 }), skinM);
+    nail(f.d, f.t, r * 0.8);
+    /* the knuckle: a low ridge of skin over the joint, never a bead */
+    const kb = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), skinM); kb.scale.set(r * 0.85, r * 0.55, r * 0.95); kb.position.set(f.k[0], f.k[1] + r * 0.62, f.k[2] + 0.002); kb.castShadow = true; arm.add(kb);
+  });
+  /* the thumb, from its mound forward along the curled fingers */
+  const TH = [[-0.03, 0.054, -0.02], [-0.041, 0.044, -0.05], [-0.04, 0.034, -0.077], [-0.034, 0.03, -0.097]];
+  mesh(lf([{ p: TH[0], rx: 0.013, ry: 0.014 }, { p: TH[1], rx: 0.0118, ry: 0.0122 }, { p: TH[2], rx: 0.0108, ry: 0.0112 }, { p: TH[3], rx: 0.0092, ry: 0.0098 }], { seg: 20, per: 4, capStart: 'dome', capEnd: 'dome', domeK: 0.8, domeN: 8 }), skinM);
+  nail(TH[2], TH[3], 0.0095);
+  /* the rolled sleeve: the cloth up the arm with a few soft folds, then the roll, its stitched edge and the cuff button */
+  const ax = (z) => { for (let i = 0; i < FA.length - 1; i++) if (z <= FA[i + 1][2]) { const t = (z - FA[i][2]) / (FA[i + 1][2] - FA[i][2]); return [0, FA[i][1] + t * (FA[i + 1][1] - FA[i][1]), z]; } const t = (z - FA[4][2]) / (FA[5][2] - FA[4][2]); return [0, FA[4][1] + t * (FA[5][1] - FA[4][1]), z]; };
+  const SL = [[0.2, 0.013], [0.235, 0.017], [0.27, 0.014], [0.31, 0.02], [0.35, 0.016], [0.42, 0.021], [0.52, 0.018], [0.62, 0.02]];
+  mesh(lf(SL.map(([z, e]) => ({ p: ax(z), rx: 0.037 + e + z * 0.02, ry: 0.044 + e + z * 0.02 })), { per: 3, capStart: 'flat' }), shirtM);
+  const roll = [[0.16, 0.006], [0.166, 0.017], [0.18, 0.022], [0.196, 0.021], [0.21, 0.014]];
+  mesh(lf(roll.map(([z, e]) => ({ p: ax(z), rx: 0.036 + e, ry: 0.043 + e })), { per: 3, capStart: 'dome', capEnd: 'dome', domeK: 0.12, domeN: 4 }), shirtM);
+  { const zc = 0.17, c = ax(zc), pts = []; for (let i = 0; i <= 64; i++) { const th = i / 64 * 2 * PI; pts.push(new THREE.Vector3(c[0] + Math.sin(th) * (0.043 + 0.02), c[1] + Math.cos(th) * (0.036 + 0.019), zc)); }
+    const sm = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, 0.0011, 6, true), seamM); arm.add(sm);
+    const cb = ax(0.186), bt = new THREE.Group();
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.0022, 24), btnM); bt.add(disc);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([u, v]) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.0008, 0.0008, 0.003, 8), seamM); h.position.set(u * 0.0016, 0, v * 0.0016); bt.add(h); });
+    bt.position.set(cb[0] - 0.012, cb[1] + 0.036 + 0.0225, 0.186); bt.rotation.x = 0.25; arm.add(bt); }
+  /* aim it: the index tip (the dome past the last ring) lands on the rim; the forearm comes from the lower right */
+  const TIP = new THREE.Vector3(-0.027, 0.011 - 0.0072 * 0.8 * 0.5, -0.168 - 0.0072 * 0.8);
+  const ENTRY = [0.5, TOP + 0.1, 0.05];
+  const dir = new THREE.Vector3(tipW.x - ENTRY[0], 0, tipW.z - ENTRY[2]).normalize();
+  arm.rotation.y = Math.atan2(-dir.x, -dir.z);
+  arm.updateMatrix(); const tipR = TIP.clone().applyMatrix4(new THREE.Matrix4().makeRotationY(arm.rotation.y));
+  arm.position.set(tipW.x - tipR.x, tipW.y - tipR.y, tipW.z - tipR.z);
+  TXT.add(R, arm);
+  arm.updateMatrixWorld(true);
+  { const got = TIP.clone().applyMatrix4(arm.matrixWorld); dbg.tipErr = got.distanceTo(tipW); if (dbg.tipErr > 0.002) throw new Error('the fingertip misses the ring by ' + dbg.tipErr); }
 
-  /* ---- THE OPERATOR: seated facing the console, three quarters away from the camera. Left hand resting flat by the print ---- */
-  /* the person faces +z in her own frame; turned PI she faces -z, so a world point (x, y, z) is (-x, y, -z) in her frame */
-  const lhW = [PRX + 0.2, TOP + 0.004, PRZ + 0.03], rhW = [mouse.position.x, mouse.position.y + 0.02, mouse.position.z];
-  const op = K.make('person', { role: 'resident', pose: 'sit_read', seed: 11, build: 'male', hat: 'cap', hatColor: 0x26357e, headPitch: 0.42,
-    shirt: 0xe9862a, trousers: 0x2b3466, hands: [[-lhW[0], lhW[1], -lhW[2]], [-rhW[0], rhW[1], -rhW[2]]], handShape: ['rest', 'grip'], handDetail: 'near' });
-    /* the sit_read shirt opens a few small tears across the shoulder blades when the arms reach forward (seen through to the desk): render the cloth
-     two sided so the inside of the shirt fills them in its own orange */
-  let shirtMat = null; op.traverse((m) => { if (!shirtMat && m.isMesh && m.material && !Array.isArray(m.material) && m.material.name === 'p-cloth' && m.material.color.getHex() === 0xe9862a) shirtMat = m.material; });
-  if (!shirtMat) throw new Error('the shirt cloth was not found to close its tears');
-  op.rotation.y = PI; op.position.set(0, 0, 0); TXT.add(R, op);
-  const A = op.userData.attach || {};
-  dbg.hands = A.hands && A.hands.map((h) => h && { short: h.short, settle: h.settle });
-  const eye = A.eye ? [-A.eye[0], A.eye[1], -A.eye[2]] : [0, 1.2, -0.08];
-  dbg.eye = eye;
-
-  /* screen light: the monitors glow cool on her cheek edge, hair and shoulder */
-  mons.forEach((m, i) => { const pl = new THREE.PointLight(i ? 0x7fd4ff : 0x9fc0ff, 1.3, 1.8, 2); pl.position.set(m.position.x * 0.8, eye[1] + 0.02, DESKZ - 0.02); R.scene.add(pl); m.userData.glow = pl; });
-
-  /* ---- THE CAMERA: over her left shoulder, a little above, looking down past her to the print ---- */
-  const FROM = [-0.95, 1.52, 1.55];
-  const AIMP = [-0.2, 1.0, -0.32];
-  const LOOK = CH.aim(THREE, R, TXT, FROM, AIMP, 600, 880, 38);
-  TXT.frame(R, { fov: 38, from: FROM, look: LOOK });
-
-  /* the shirt's torso opens a few small tears under the collar when the arms reach: lay a patch of the same cloth over that strip, its depth read off
-     the shirt itself by rays through the lens and relaxed across each tear, a hair proud in the middle and tucked under at its edges */
-  { R.scene.updateMatrixWorld(true); R.camera.updateMatrixWorld(true);
-    let torso = null; op.traverse((m) => { if (m.isMesh && m.material === shirtMat && (!torso || m.geometry.attributes.position.count > torso.geometry.attributes.position.count)) torso = m; });
-    const NX = 72, NY = 36, X0 = 850, X1 = 1000, Y0 = 868, Y1 = 938, rc = new THREE.Raycaster(), D = [], dirs = [], ok = [];
-    const side0 = shirtMat.side; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) {
-      const px = X0 + (X1 - X0) * i / NX, py = Y0 + (Y1 - Y0) * j / NY; rc.setFromCamera(new THREE.Vector2(px / CH.W * 2 - 1, 1 - py / CH.H * 2), R.camera);
-      const h = rc.intersectObject(torso, false)[0]; D.push(h ? h.distance : NaN); dirs.push(rc.ray.direction.clone()); ok.push(!!h); }
-    const id = (i, j) => j * (NX + 1) + i, med = D.filter((v) => v === v).sort((x, y) => x - y)[0 | D.filter((v) => v === v).length / 2];
-    /* a robust quadratic through the strip, so anything off the cloth's own curve counts as torn */
-    const bas = (k) => { const u = (k % (NX + 1)) / NX * 2 - 1, v = Math.floor(k / (NX + 1)) / NY * 2 - 1; return [1, u, v, u * u, u * v, v * v, u * u * u, u * u * v]; };
-    const fit = (use) => { const m = 8, A2 = Array.from({ length: m }, () => new Array(m + 1).fill(0)); D.forEach((d, k) => { if (!use[k]) return; const b = bas(k); for (let r = 0; r < m; r++) { for (let c = 0; c < m; c++) A2[r][c] += b[r] * b[c]; A2[r][m] += b[r] * d; } });
-      for (let r = 0; r < m; r++) { let pv = r; for (let q = r + 1; q < m; q++) if (Math.abs(A2[q][r]) > Math.abs(A2[pv][r])) pv = q; [A2[r], A2[pv]] = [A2[pv], A2[r]]; for (let q = 0; q < m; q++) if (q !== r) { const f = A2[q][r] / A2[r][r]; for (let c = r; c <= m; c++) A2[q][c] -= f * A2[r][c]; } } const w = A2.map((r, i) => r[m] / r[i]); return (k) => bas(k).reduce((t, b, i) => t + b * w[i], 0); };
-    let use = ok.map((v, k) => v && Math.abs(D[k] - med) < 0.09), F = null; [0.03, 0.015, 0.008, 0.008].forEach((tol) => { F = fit(use); use = ok.map((v, k) => v && Math.abs(D[k] - F(k)) < tol); });
-    for (let k = 0; k < D.length; k++) ok[k] = use[k];
-    const near = ok.slice(); for (let q = 0; q < 1; q++) for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) for (let v = -4; v <= 4; v++) for (let u = -4; u <= 4; u++) { const a = i + u, c = j + v; if (a >= 0 && c >= 0 && a <= NX && c <= NY && !ok[id(a, c)]) near[id(i, j)] = false; }
-    dbg.patch = { med, torn: ok.filter((v) => !v).length, of: ok.length };
-    for (let k = 0; k < D.length; k++) D[k] = near[k] ? 0.25 * D[k] + 0.75 * F(k) : F(k);
-    for (let q = 0; q < 60; q++) for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { let t = 0, c = 0; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([u, v]) => { const a = i + u, e = j + v; if (a >= 0 && e >= 0 && a <= NX && e <= NY) { t += D[id(a, e)]; c++; } }); D[id(i, j)] = t / c; }
-    const o = R.camera.getWorldPosition(new THREE.Vector3()), pg = new THREE.PlaneGeometry(1, 1, NX, NY), PP = pg.attributes.position;
-    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const e = Math.min(i, NX - i, j, NY - j) / 9, k = Math.min(1, e), v = o.clone().addScaledVector(dirs[id(i, j)], D[id(i, j)] + 0.006 - 0.0095 * k * (2 - k)); PP.setXYZ(id(i, j), v.x, v.y, v.z); }
-    pg.computeVertexNormals(); const pm = new THREE.MeshPhysicalMaterial({ color: shirtMat.color.getHex(), roughness: 0.86, sheen: 0.3, sheenColor: shirtMat.sheenColor, sheenRoughness: 0.8, side: THREE.DoubleSide }); pm.name = "p-cloth-patch"; pm.userData.txRelief = 0.5; pm.userData.txWeathered = true; pm.userData.txMottle = true; const patch = new THREE.Mesh(pg, pm); patch.userData.txBevel = false; patch.castShadow = false; patch.receiveShadow = true; TXT.add(R, patch); }
-
-  /* ---- THE LIGHT: the ceiling's soft key from high left, low, so the lamp and the screens carry the desk ---- */
+  /* ---- THE LIGHT: a low cool ceiling key, the lamp and the screens carry the desk ---- */
   TXT.deckRig(R, CH.rigSpec(W, 6, 4096), Object.assign(CH.rigOpts([0, 0.8, -0.6], { distance: 12, shadowFar: 30, normalBias: 0.02 }), { light: { az: -48, el: 34 } }));
   CH.unacne(R, 0.02);
-  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.intensity *= 0.55; });
-  const hemi = new THREE.HemisphereLight(0x8fa8ff, 0x3a2f8a, 0.5); R.scene.add(hemi);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.intensity *= 0.4; });
+  const hemi = new THREE.HemisphereLight(0x7f9cff, 0x35287e, 0.55); R.scene.add(hemi);
 
-  /* ---- THE FILM: the second hand sweeps, the alert beacon flashes, the ring on the print pulses, the screens breathe ---- */
+  /* ---- THE FILM: the hand taps the ring, the second hand sweeps, the lamp warms up, the ring answers each tap, the screens breathe ---- */
+  const tap = (t) => { const u = (t % 1.3) / 1.3; return u < 0.55 ? Math.sin(PI * u / 0.55) : 0; };
+  TXT.act(R, arm, 'fn', { name: 'operator-forearm-tap', fn: (t, obj, rest) => { const k = tap(t); obj.position.y = rest.position.y + 0.03 * k; obj.rotation.x = rest.rotation.x + 0.1 * k; } });
   TXT.act(R, secondHand, 'fn', { name: 'clock-second-hand', fn: (t, obj, rest) => { obj.rotation.z = rest.rotation.z - t * 2 * PI / 60; } });
-  TXT.act(R, alens, 'blink', { name: 'alert-lens', period: 1.1, duty: 0.5, low: 0.1 });
-  TXT.act(R, alertLight, 'blink', { name: 'alert-light', period: 1.1, duty: 0.5, low: 0.05 });
-  TXT.act(R, ring, 'fn', { name: 'flag-ring-pulse', fn: (t, obj, rest) => { const k = 1 + 0.07 * Math.sin(2 * PI * t / 1.1); obj.scale.set(rest.scale.x * k, rest.scale.y * k, rest.scale.z); } });
-  mons.forEach((m, i) => TXT.act(R, m.userData.glow, 'fn', { name: 'screen-glow-' + i, fn: (t, obj, rest) => { obj.intensity = 1.3 * (1 + 0.35 * Math.sin(2 * PI * t / (2.1 + i))); } }));
-  TXT.act(R, vws, 'fn', { name: 'video-wall-cycle', fn: (t) => { vwM.emissiveIntensity = 1.25 * (1 + 0.25 * Math.sin(2 * PI * t / 3.0)); } });
+  TXT.act(R, lampSpot, 'fn', { name: 'desk-lamp-warms', fn: (t, obj) => { const k = Math.min(1, t / 6); obj.intensity = 3.2 * (0.55 + 0.45 * k); obj.color.setHex(0xffb468).lerp(new THREE.Color(0xff9a40), k * 0.6); } });
+  TXT.act(R, wallWash, 'fn', { name: 'wall-wash-warms', fn: (t, obj) => { obj.intensity = 9 * (0.5 + 0.5 * Math.min(1, t / 6)); } });
+  TXT.act(R, ring, 'fn', { name: 'flag-ring-answers-tap', fn: (t, obj, rest) => { const k = 1 + 0.06 * tap(t + 0.2); obj.scale.set(rest.scale.x * k, rest.scale.y * k, rest.scale.z); } });
+  mons.forEach((m, i) => TXT.act(R, m.userData.glow, 'fn', { name: 'screen-glow-' + i, fn: (t, obj) => { obj.intensity = 0.9 * (1 + 0.35 * Math.sin(2 * PI * t / (2.1 + i))); } }));
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 
-  /* the clock must read as a clear second read: at least 15 percent of the frame height */
+  /* the clock must read at feed size: at least 18 percent of the frame height; the print at least a third of the frame width */
   const cpos = new THREE.Vector3(); clock.getWorldPosition(cpos);
   const ct = CH.project(THREE, R, [cpos.x, cpos.y + 0.17 * CLK, cpos.z]), cb = CH.project(THREE, R, [cpos.x, cpos.y - 0.17 * CLK, cpos.z]);
-  dbg.clock = [ct, cb]; dbg.head = CH.project(THREE, R, [eye[0], eye[1] + 0.1, eye[2]]); dbg.ring = CH.project(THREE, R, [PRX, TOP, PRZ]);
-  if (cb[1] - ct[1] < CH.H * 0.15) throw new Error('the clock is only ' + Math.round(cb[1] - ct[1]) + ' px tall');
+  dbg.clock = [ct, cb];
+  if (cb[1] - ct[1] < CH.H * 0.18) throw new Error('the clock is only ' + Math.round(cb[1] - ct[1]) + ' px tall');
+  const pl = printG.localToWorld(new THREE.Vector3(-PW / 2, 0, PH / 2)), pr = printG.localToWorld(new THREE.Vector3(PW / 2, 0, PH / 2));
+  const pwPx = CH.project(THREE, R, pr.toArray())[0] - CH.project(THREE, R, pl.toArray())[0]; dbg.printPx = pwPx;
+  if (pwPx < CH.W / 3) throw new Error('the print is only ' + Math.round(pwPx) + ' px wide');
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.75 : 0.5, fade: 150 }); });
-    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 300, a: 0.72 });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 260, a: 0.6 });
     CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 120 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);
   TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
   TXDECK.finish(cx);
-  /* measure the accent as it rendered: share of pixels within 12 Lab-ish units of the lime */
-  { const d = cx.getImageData(0, 0, 2160, 2700).data; let n = 0; for (let i = 0; i < d.length; i += 4) { if (Math.abs(d[i] - 200) < 22 && Math.abs(d[i + 1] - 242) < 16 && Math.abs(d[i + 2] - 43) < 40) n++; } dbg.limeShare = n / (2160 * 2700); }
   return true;
 })();
 </script>
