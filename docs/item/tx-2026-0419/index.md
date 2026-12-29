@@ -9,7 +9,7 @@ On December 4th, 2026 the Supreme Court of Texas gave final approval to a rewrit
 - Public access: Closed
 - Take part: https://www.txcourts.gov/supreme/administrative-orders/rules-advisories/
 
-- Last checked: 2026-12-27
+- Last checked: 2026-12-28
 
 ## Dates
 
@@ -24,6 +24,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-09 · The court's final order is dated December 4th, 2026, and the amended rules take effect January 1st, 2027.
 - 2026-12-26 · The court's rule still stands as adopted.
 - 2026-12-27 · The order still stands and its rules still take effect as written.
+- 2026-12-28 · The final order is unchanged, and the certification duty for court filings is still set to begin with the new year.
 
 ## Evidence
 

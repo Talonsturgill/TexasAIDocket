@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-28, frame 4 of 9, THE ANSWER (c21 c25 c26). LOOK V2 explainer. THE SHOWSTOPPER.
+     THE CULPRIT COMES UP THE RAMP. A white municipal street sweeper drives straight at a low wide lens up the navy exit
+     ramp (flow -1: lawful traffic runs away from the camera, so the sweeper coming toward us is exactly what the sensor
+     reads as a wrong-way driver). Gutter brooms turning, caliche dust lifting, amber beacons, a driver in a hard hat seen
+     small through the windshield, a lime detection ring painted in light round it (the accent: a thing the ramp sensor
+     flagged as a wrong-way driver). The detector pole stands on the left shoulder with its radar on the truck; ten white
+     delineator posts, one per test ramp (FIG.test_ramps), march up the right shoulder. San Antonio far off.
+     Type: top right, right aligned, in the open sky over the hopper. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:140px; width:440px; text-align:left">The sensor saw a street sweeper</h1>
+<p class="dek" id="dek" style="left:524px; top:168px; width:476px; text-align:right">In a test before the AI, radar on 10 Interstate 35 ramps kept flagging vehicles that weren't wrong-way drivers. They included maintenance vehicles, mainly street sweepers.</p>
+<script>window.FIG = {"test_ramps": 10};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-28-rampwatch-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE FIGURE: one delineator post per test ramp, read from FIG, counted back from the scene */
+const FIG = window.FIG;
+if (Object.keys(FIG).join(',') !== 'test_ramps') throw new Error('FIG must carry exactly test_ramps');
+const NPOST = FIG.test_ramps;
+if (!Number.isInteger(NPOST) || NPOST < 1) throw new Error('test_ramps is not a positive whole number: ' + NPOST);
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The answer", counter: "04 / 09", src: "c21 c25 c26", fit: { min: 76, max: 92, maxLines: 2 } });
+
+  /* ---- THE CAMERA: low (0.8 m), close, wide, raking three quarter front, standing in the lane the sweeper drives down ---- */
+  const FOV = 60, YAW = 0.9, SX = -1.2, SZ = -8.6, CAMX = 2.15, CAMD = 7.4, EYE = 0.85;
+  const KEY = { az: Math.round(YAW * 180 / Math.PI + 42), el: 30 };
+  const W2 = Object.assign({}, W, { clouds: 0.3, horizonGlow: 0.6, span: 0.5, zenith: 0x1d5ccc, horizon: 0xa6dcff, haze: 0xcfe9ff });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 9000, fog: W.fogDensity * 0.45 });
+
+  /* the ramp: flow -1, so lawful traffic runs AWAY from the camera and a vehicle facing +z is the wrong-way reading */
+  const ramp = K.make('exit_ramp', { flow: -1, length: 140 }); TXT.add(R, ramp); const at = ramp.userData.at, pitch = ramp.userData.pitch;
+  /* the asphalt as it is: a navy tinted grey with warm and cool aggregate, tyre polish in the wheel paths, oil drips */
+  { const rr = CH.rng(2812), paint = (bump) => (c, w, h) => {
+      c.fillStyle = bump ? '#808080' : '#ffffff'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 52000; i++) { const v = rr(), q = 0.6 + rr() * 2.2; c.fillStyle = bump ? (v < 0.5 ? 'rgba(0,0,0,.4)' : 'rgba(255,255,255,.4)') : (v < 0.4 ? 'rgba(52,48,66,.34)' : v < 0.75 ? 'rgba(236,230,222,.5)' : 'rgba(150,132,118,.38)'); c.fillRect(rr() * w, rr() * h, q, q); }
+      if (!bump) { [0.27, 0.73].forEach((x) => { const g = c.createLinearGradient((x - 0.1) * w, 0, (x + 0.1) * w, 0); g.addColorStop(0, 'rgba(40,38,60,0)'); g.addColorStop(0.5, 'rgba(40,38,60,.3)'); g.addColorStop(1, 'rgba(40,38,60,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+        for (let i = 0; i < 26; i++) { const x = (0.4 + (rr() - 0.5) * 0.25) * w, y = rr() * h, r0 = 6 + rr() * 22, g = c.createRadialGradient(x, y, 0, x, y, r0); g.addColorStop(0, 'rgba(30,28,44,.42)'); g.addColorStop(1, 'rgba(30,28,44,0)'); c.fillStyle = g; c.fillRect(x - r0, y - r0, r0 * 2, r0 * 2); }
+        c.lineCap = 'round'; for (let i = 0; i < 4; i++) { c.strokeStyle = 'rgba(36,34,52,.6)'; c.lineWidth = 2 + rr() * 2.5; c.beginPath(); let x = (0.15 + 0.7 * rr()) * w, y = rr() * h * 0.6, d = (rr() - 0.5) * 0.5; c.moveTo(x, y); for (let k = 0; k < 60; k++) { d += (rr() - 0.5) * 0.22; d *= 0.94; x += d * 5; y += h * 0.006; c.lineTo(x, y); } c.stroke(); } } };
+    let n = 0; ramp.traverse((o) => { if (o.isMesh && o.material && o.material.name === 'rw-asphalt') { const m = o.material, rep = m.map.repeat.clone();
+      m.map = CH.canvasTex(THREE, 512, 1024, paint(false), [rep.x, rep.y]); m.bumpMap = CH.canvasTex(THREE, 512, 1024, paint(true), [rep.x, rep.y]); m.bumpMap.colorSpace = THREE.NoColorSpace;
+      m.color.set(0x77737f); m.roughness = 0.86; m.needsUpdate = true; n++; } });
+    if (!n) throw new Error('the ramp has no rw-asphalt material to retexture'); }
+
+  /* ---- THE SWEEPER, the hero, turned toward the lens so its cab and its left flank both show ---- */
+  const sw = K.make('street_sweeper', { driver: true, beacon: true });
+  sw.position.set(SX, at(SX, SZ), SZ); sw.rotation.set(pitch, YAW, 0, 'YXZ'); TXT.add(R, sw);
+  const beaconMat = CH.M.amber.clone(); beaconMat.emissiveIntensity = 2.4; beaconMat.name = 'sweeper-beacon-lens';
+  const beacons = [], brooms = [];
+  sw.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === 'CapsuleGeometry' && o.material === CH.M.amber) { o.material = beaconMat; beacons.push(o); } if (o.name === 'gutter-broom') brooms.push(o); });
+  if (beacons.length !== 2) throw new Error('expected 2 beacons, found ' + beacons.length);
+  if (brooms.length !== 2) throw new Error('expected 2 gutter brooms, found ' + brooms.length);
+  /* ROAD DIRT: caliche dust thrown up the skirts, heaviest at the wheels and the broom arms, streaked by the rain */
+  { const baseY = at(SX, SZ), dirty = new Map(), dirt = new THREE.Color(0xc9ab80);
+    const soil = (mat) => { if (dirty.has(mat)) return dirty.get(mat); const m = mat.clone(); m.name = (mat.name || 'paint') + '-road-dirt'; const own = mat.onBeforeCompile;
+      m.onBeforeCompile = (sh, r) => { if (typeof own === 'function' && own !== THREE.Material.prototype.onBeforeCompile) own.call(m, sh, r);
+        sh.uniforms.uDirtB = { value: baseY }; sh.uniforms.uDirtC = { value: dirt };
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vDirtW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvDirtW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+          varying vec3 vDirtW; uniform float uDirtB; uniform vec3 uDirtC;
+          float dH(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
+          float dN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(mix(dH(i), dH(i + vec3(1,0,0)), f.x), mix(dH(i + vec3(0,1,0)), dH(i + vec3(1,1,0)), f.x), f.y),
+                       mix(mix(dH(i + vec3(0,0,1)), dH(i + vec3(1,0,1)), f.x), mix(dH(i + vec3(0,1,1)), dH(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+          .replace('#include <color_fragment>', `#include <color_fragment>
+            float dh = vDirtW.y - uDirtB;
+            float streak = dN(vDirtW * vec3(9.0, 0.7, 9.0));
+            float spat = dN(vDirtW * 22.0) * 0.35 + dN(vDirtW * 5.0) * 0.65;
+            float dd = (1.0 - smoothstep(0.45, 1.55 + 0.45 * streak, dh)) * smoothstep(0.25, 0.7, spat + 0.3 * streak);
+            diffuseColor.rgb = mix(diffuseColor.rgb, uDirtC * (0.85 + 0.25 * spat), clamp(dd * 0.72, 0.0, 0.72));`);
+      };
+      m.customProgramCacheKey = () => 'rw-road-dirt'; dirty.set(mat, m); return m; };
+    let n = 0; sw.traverse((o) => { if (!o.isMesh || !o.material || !o.material.isMeshStandardMaterial || o.material.transparent || o.material === beaconMat) return;
+      if (o.material === CH.M.white || o.material === CH.M.blue) { o.material = soil(o.material); n++; } });
+    if (n < 20) throw new Error('road dirt reached only ' + n + ' sweeper parts'); }
+
+  /* ---- THE FLAG: a bold lime ring the sensor painted round the thing it flagged, wide enough to read small ---- */
+  const ring = new THREE.Group(); const fl = CH.flag(THREE, { rx: 2.35, rz: 4.3, w: 0.4 }); ring.add(fl);
+  ring.position.set(SX, at(SX, SZ) + 0.03, SZ); ring.rotation.set(pitch, YAW, 0, 'YXZ');
+  ring.position.add(new THREE.Vector3(Math.sin(YAW), 0, Math.cos(YAW)).multiplyScalar(0.15)); TXT.add(R, ring);
+  /* an echo ring that breathes outward, the alarm's ping */
+  const ping = new THREE.Group(); const fl2 = CH.flag(THREE, { rx: 2.68, rz: 4.68, w: 0.1 }); ping.add(fl2);
+  ping.position.copy(ring.position); ping.rotation.copy(ring.rotation); TXT.add(R, ping);
+  /* drape both rings on the pavement: every vertex is read off the ramp by a ray straight down, so the ring never sinks under a crowned lane or a kerb */
+  { R.scene.updateMatrixWorld(true); const rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0), v = new THREE.Vector3();
+    [[fl, 0.045], [fl2, 0.04]].forEach(([m, lift]) => { const P = m.geometry.attributes.position, inv = m.matrixWorld.clone().invert(); let miss = 0;
+      for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); rc.set(new THREE.Vector3(v.x, v.y + 4, v.z), dn); const h = rc.intersectObject(ramp, true).filter((q) => !q.object.isInstancedMesh)[0]; if (h) v.y = h.point.y + lift; else miss++; v.applyMatrix4(inv); P.setXYZ(i, v.x, v.y, v.z); }
+      if (miss) throw new Error('the ring left the pavement at ' + miss + ' points'); P.needsUpdate = true; m.geometry.computeBoundingSphere(); }); }
+  [fl, fl2].forEach((m) => { m.material.toneMapped = false; m.material.fog = false; });
+
+  /* ---- THE DETECTOR on the right shoulder, its radar turned down the ramp at the truck ---- */
+  const det = K.make('ramp_detector', { height: 4.6, tilt: 0.12 });
+  det.position.set(5.4, at(0, -21), -21); det.rotation.y = -0.25; TXT.add(R, det);
+
+  /* ---- TEN DELINEATOR POSTS, one per test ramp, on the right shoulder edge, receding up the ramp ---- */
+  const postMat = K.mat('flexible-post-polyurethane-white', { color: 0xf4f2ea, roughness: 0.42, clearcoat: 0.4 }, true);
+  const sheet = new THREE.MeshPhysicalMaterial({ name: 'retroreflective-sheeting-silver', color: 0xe9f1ff, roughness: 0.22, metalness: 0.35, clearcoat: 1, emissive: 0xdfeaff, emissiveIntensity: 0.25 });
+  const sheetA = new THREE.MeshPhysicalMaterial({ name: 'retroreflective-sheeting-amber', color: 0xffb21f, roughness: 0.25, clearcoat: 1, emissive: 0xff9a00, emissiveIntensity: 0.35 });
+  const baseMat = K.mat('rubber-post-base', { color: 0x2b3157, roughness: 0.8 });
+  const posts = [];
+  for (let i = 0; i < NPOST; i++) {
+    const g = new THREE.Group(), H = 1.05;
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, H - 0.04, 28), postMat); sh.position.y = (H - 0.04) / 2 + 0.05; g.add(sh);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.042, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), postMat); cap.position.y = H + 0.01; g.add(cap);
+    [0.86, 0.72].forEach((y, k) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.0445, 0.0445, 0.075, 28), k ? sheetA : sheet); b.position.y = y; b.userData.txSurface = false; g.add(b); });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.07, 28), baseMat); base.position.y = 0.035; g.add(base);
+    for (let b = 0; b < 4; b++) { const bo = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.02, 6), CH.M.chrome); const a = b / 4 * Math.PI * 2 + 0.4; bo.position.set(Math.cos(a) * 0.08, 0.075, Math.sin(a) * 0.08); g.add(bo); }
+    const z = -11.0 - i * 2.8, x = 3.85;
+    g.position.set(x, at(x, z) - 0.06, z); g.rotation.x = pitch; g.rotation.z = (i % 3 - 1) * 0.02; g.name = 'test-ramp-post';
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    TXT.add(R, g); posts.push(g);
+  }
+  let counted = 0; R.scene.traverse((o) => { if (o.name === 'test-ramp-post') counted++; });
+  if (counted !== FIG.test_ramps) throw new Error('drew ' + counted + ' posts, FIG.test_ramps is ' + FIG.test_ramps);
+
+  /* ---- AIM: the camera stands in the lane ahead of the truck, a little to its left, at a child's eye height ---- */
+  const CAM = [CAMX, at(CAMX, SZ + CAMD) + EYE, SZ + CAMD];
+  const look = CH.aim(THREE, R, TXT, CAM, [SX, at(SX, SZ) + 1.55, SZ], 262, 826, FOV);
+  TXT.frame(R, { fov: FOV, from: CAM, look: look });
+
+  /* ---- SAN ANTONIO far off, set on the horizon in the clear between the posts and the dek ---- */
+  { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(870 / CH.W * 2 - 1, 0, 0.5).unproject(R.camera).sub(R.camera.position); v.y = 0; v.normalize().multiplyScalar(2400).add(R.camera.position);
+    const city = K.make('city_skyline', { city: 'san_antonio', seed: 3 }); city.position.set(v.x, -6, v.z); city.rotation.y = YAW * 0.3; TXT.add(R, city); }
+
+  /* ---- DUST: the brooms lift caliche at their feet, low and warm, drifting out and back ---- */
+  const dustTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = CH.rng(7);
+    for (let k = 0; k < 16; k++) { const x = 28 + r() * 72, y = 40 + r() * 56, rr = 14 + r() * 28, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(255,255,255,0.36)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const dusts = []; const dr = CH.rng(41);
+  sw.updateMatrixWorld(true);
+  brooms.forEach((b) => { const side = b.position.x > 0 ? 1 : -1; for (let k = 0; k < 6; k++) {
+    const m = new THREE.SpriteMaterial({ map: dustTex, color: 0xefd3a4, transparent: true, opacity: 0.3 - k * 0.035, depthWrite: false, fog: false });
+    const s = new THREE.Sprite(m); const p = new THREE.Vector3(b.position.x + side * (0.3 + k * 0.2 + dr() * 0.15), 0.06 + k * 0.03, b.position.z + 0.35 - k * 0.16);
+    sw.localToWorld(p); s.position.copy(p); const sc = 0.3 + k * 0.08 + dr() * 0.1; s.scale.set(sc * 1.9, sc * 0.8, 1); s.renderOrder = 5; TXT.add(R, s); dusts.push(s); } });
+
+  /* every post must be in frame, clear of the dek and not hidden behind the truck: project its reflector band and ray-test it */
+  { R.scene.updateMatrixWorld(true); const rc = new THREE.Raycaster(), occ = [], bad = []; sw.traverse((o) => { if (o.isMesh) occ.push(o); });
+    posts.forEach((g, i) => { const p = new THREE.Vector3(0, 0.86, 0); g.localToWorld(p); const q = CH.project(THREE, R, [p.x, p.y, p.z]);
+      if (q[0] < 8 || q[0] > CH.W - 8 || q[1] < 8 || q[1] > CH.H - 120) bad.push('post ' + (i + 1) + ' out of frame at ' + q.map(Math.round));
+      const d = p.clone().sub(R.camera.position), L = d.length(); rc.set(R.camera.position, d.normalize()); rc.far = L - 0.1;
+      if (rc.intersectObjects(occ, false).length) bad.push('post ' + (i + 1) + ' hidden at ' + q.map(Math.round)); });
+    if (bad.length) throw new Error('of ' + NPOST + ' posts: ' + bad.join('; ')); }
+
+  /* ---- LIGHT: a hard low morning key from the truck's right front, so the cab face is lit and the left flank sits in navy shade ---- */
+  TXT.sky(R, W2);
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.38;
+  CH.KEY_SCALE = 2.6; const SPEC = CH.rigSpec(W2, 16, 4096);
+  SPEC.key = Object.assign({}, SPEC.key, { color: 0xfff6ea }); if (SPEC.fill) SPEC.fill = Object.assign({}, SPEC.fill, { i: (SPEC.fill.i || 0.8) * 0.45 }); if (SPEC.ambient) SPEC.ambient = Object.assign({}, SPEC.ambient, { i: (SPEC.ambient.i || 0.5) * 0.5 });
+  TXT.deckRig(R, SPEC, Object.assign(CH.rigOpts([SX, 1, SZ], { distance: 40, shadowFar: 120, normalBias: 0.02 }), { light: KEY }));
+  TXT.contact(R, sw);
+  TXT.weather(R, { grime: 0.3, height: 0.8, mottle: 0.3 });
+
+  /* ---- THE SLIDE ACTS: brooms turn, beacons flash, the ping breathes, dust drifts ---- */
+  TXT.act(R, brooms[0], 'spin', { name: 'gutter-broom-a', axis: 'y', speed: 6 });
+  TXT.act(R, brooms[1], 'spin', { name: 'gutter-broom-b', axis: 'y', speed: -6 });
+  TXT.act(R, beacons[0], 'blink', { name: 'beacon-a', period: 0.9, duty: 0.5, low: 0.15 });
+  TXT.act(R, beacons[1], 'fn', { name: 'beacon-b', fn: (t, obj) => { const on = ((t + 0.45) % 0.9) / 0.9 < 0.5; obj.material.emissiveIntensity = on ? 2.4 : 0.36; } });
+  TXT.act(R, ping, 'fn', { name: 'flag-ping', fn: (t, obj, rest) => { const ph = (t % 1.6) / 1.6, k = 1 + 0.14 * Math.sin(Math.PI * ph); obj.scale.set(rest.scale.x * k, rest.scale.y, rest.scale.z * k); fl2.visible = ph < 0.8; } });
+  dusts.forEach((d, i) => TXT.act(R, d, 'fn', { name: 'dust-' + i, fn: (t, obj, rest) => { const w = Math.sin(t * 1.3 + i), g = 1 + 0.25 * ((t * 0.6 + i * 0.13) % 1); obj.position.set(rest.position.x + 0.15 * w, rest.position.y + 0.08 * ((t * 0.5 + i * 0.1) % 1), rest.position.z - 0.25 * Math.sin(t * 0.7 + i * 0.5)); obj.scale.set(rest.scale.x * g, rest.scale.y * g, 1); obj.material.rotation = 0.2 * Math.sin(t * 0.8 + i); } }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    ['.src', '.tx-site'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.66, fade: 110 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 200, a: 0.45 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 140 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

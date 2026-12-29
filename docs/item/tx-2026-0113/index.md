@@ -9,7 +9,7 @@ The Texas Department of Information Resources published an account on August 14t
 - Public access: Write to the decider
 - Take part: https://dir.texas.gov/news/ai-texas-dir-implementation-laws-89th-legislature
 
-- Last checked: 2026-09-29
+- Last checked: 2026-12-28
 
 ## Dates
 
@@ -54,6 +54,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-08 · How the state technology agency is carrying out the four AI laws can't be read again. Its site still refuses this project.
 - 2026-11-14 · How the state technology agency carries out the four AI laws can't be confirmed again. Its site still refuses this project.
 - 2026-12-25 · The technology agency's implementation page could not be reread on this pass.
+- 2026-12-28 · The state technology agency's account of how it is carrying out the new laws was reread and still says what the record quotes.
 
 ## Evidence
 

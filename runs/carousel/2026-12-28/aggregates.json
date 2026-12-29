@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-28",
+ "aggregates": [
+  {
+   "phrase": "227 exit ramps",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 227,
+   "claim_ids": [
+    "c1"
+   ],
+   "quoted_from": "c1",
+   "quote": "227 freeway exit ramps"
+  },
+  {
+   "phrase": "110 ramps",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 110,
+   "claim_ids": [
+    "c2"
+   ],
+   "quoted_from": "c2",
+   "quote": "about 110 ramps"
+  },
+  {
+   "phrase": "117 have detectors",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 117,
+   "claim_ids": [
+    "c5"
+   ],
+   "quoted_from": "c5",
+   "quote": "117 ramps"
+  },
+  {
+   "phrase": "35 ramps kept flagging vehicles",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 35,
+   "claim_ids": [
+    "c11"
+   ],
+   "quoted_from": "c11",
+   "quote": "IH 35 South",
+   "basis": "35 is the highway's own number, not a count"
+  },
+  {
+   "phrase": "97 radar detections",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 97,
+   "claim_ids": [
+    "c25"
+   ],
+   "quoted_from": "c25",
+   "quote": "97 WW events"
+  },
+  {
+   "phrase": "50 percent were other vehicles",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 50,
+   "claim_ids": [
+    "c26"
+   ],
+   "quoted_from": "c26",
+   "quote": "50 percent"
+  },
+  {
+   "phrase": "39 percent real wrong-way drivers",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 39,
+   "claim_ids": [
+    "c27"
+   ],
+   "quoted_from": "c27",
+   "quote": "39 percent"
+  },
+  {
+   "phrase": "8 percent were false calls",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 8,
+   "claim_ids": [
+    "c28"
+   ],
+   "quoted_from": "c28",
+   "quote": "8 percent"
+  },
+  {
+   "phrase": "3 percent were pedestrians",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 3,
+   "claim_ids": [
+    "c29"
+   ],
+   "quoted_from": "c29",
+   "quote": "Three percent"
+  },
+  {
+   "phrase": "97 detections",
+   "slide": "slide-09.html",
+   "kind": "count",
+   "value": 97,
+   "claim_ids": [
+    "c25"
+   ],
+   "quoted_from": "c25",
+   "quote": "97 WW events"
+  },
+  {
+   "phrase": "two years",
+   "slide": "slide-07.html",
+   "kind": "duration",
+   "value": 2,
+   "claim_ids": [
+    "c10"
+   ],
+   "quoted_from": "c11",
+   "quote": "Within the past two years"
+  },
+  {
+   "phrase": "35 exit ramps",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 35,
+   "claim_ids": [
+    "c11"
+   ],
+   "quoted_from": "c11",
+   "quote": "IH 35 South",
+   "basis": "35 is the highway's own number, not a count"
+  },
+  {
+   "phrase": "97 detections",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 97,
+   "claim_ids": [
+    "c25"
+   ],
+   "quoted_from": "c25",
+   "quote": "97 WW events"
+  },
+  {
+   "phrase": "two years",
+   "slide": "caption.txt",
+   "kind": "duration",
+   "value": 2,
+   "claim_ids": [
+    "c10",
+    "c11"
+   ],
+   "quoted_from": "c11",
+   "quote": "Within the past two years"
+  },
+  {
+   "phrase": "15 sign ramps",
+   "slide": "slide-03.html",
+   "kind": "count",
+   "value": 15,
+   "claim_ids": [
+    "c3",
+    "c6"
+   ],
+   "from_claims": [
+    "c3",
+    "c6"
+   ],
+   "basis": "45,000 divided by 3,000, computed in compute.py as signs_per_detector",
+   "computed_by": "compute.py signs_per_detector, 45000 / 3000, from c3 and c6"
+  },
+  {
+   "phrase": "two ways",
+   "slide": "slide-02.html",
+   "kind": "count",
+   "value": 2,
+   "claim_ids": [
+    "c2",
+    "c5"
+   ],
+   "members": [
+    "flashing LED WRONG WAY signs (c2)",
+    "detectors that light the signs and send alerts (c5)"
+   ],
+   "from_claims": [
+    "c2",
+    "c5"
+   ]
+  },
+  {
+   "phrase": "227 ramps",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 227,
+   "claim_ids": [
+    "c1"
+   ],
+   "quoted_from": "c1",
+   "quote": "227 freeway exit ramps"
+  }
+ ]
+}

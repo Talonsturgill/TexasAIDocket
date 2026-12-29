@@ -46,6 +46,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-08 · ERCOT's board update still describes the pause on energizing new large data centers and crypto mines while the audit reports are pending at the utility commission.
 - 2026-12-09 · ERCOT's board update still describes the pause on energizing new large data centers and crypto mines until the audit is done. The verification report it names is still due.
 - 2026-12-10 · ERCOT's pause on energizing new large data centers and crypto mines still stands as decided, waiting on the verification and audit it names.
+- 2026-12-28 · ERCOT said on December 18th that it will resume approvals for verified base load sites..
 
 ## Evidence
 

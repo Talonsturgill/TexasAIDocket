@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    5,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+    "render/slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
+    "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+    "render/slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8",
+    "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+    "render/slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 52.4,
+      "mid": 0.541,
+      "dark": 0.13,
+      "grey_mid": 0.206,
+      "vivid": 0.369,
+      "median_C": 22.6
+    },
+    {
+      "frame": "slide-05.png",
+      "median_L": 50.5,
+      "mid": 0.665,
+      "dark": 0.005,
+      "grey_mid": 0.02,
+      "vivid": 0.803,
+      "median_C": 65.8
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 52.9,
+      "mid": 0.742,
+      "dark": 0.001,
+      "grey_mid": 0.003,
+      "vivid": 0.822,
+      "median_C": 51.3
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+      "render/slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
+      "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+      "render/slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8",
+      "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+      "render/slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A glowing red WRONG WAY sign with a ring of LED lamps and four bolt heads, on two opaque galvanized perforated posts with round footings, at the curb of a curving exit ramp. A street sweeper's hard-edged shadow falls across the caliche block retaining wall to the left, with a guardrail and a pipe railing behind. Headline 'The WRONG WAY sign lit up. For what?'",
+        "visual_consequence": "Without the headline a reader sees the sign blazing on an empty ramp, and the only vehicle present is a sweeper's shadow (rounded hopper, cab with beacon, bristled gutter broom, spiked main broom). Something other than a wrong-way car set the sign off. That poses the question and sets up the reveal later in the deck.",
+        "weakness": "The dominant subject holds at native size. The sheeting, legend, LED ring and halo are finished (r1c2). Both posts read as opaque grey zinc with punched holes and shaded faces, matching their footings (r2c2, r3c2). The sharper shadow edge reads crisply as a sweeper (r2c1). Lesser issues, none of them on the sign: the red light pool at the post bases is a hard-edged polygon with a straight diagonal cut on the apron, so it reads as a lit shape and not falloff (r3c2, about x 0 to 900, y 300 to 520). The 'toned' turf beyond the wall is still a flat green band with horizontal streaks (r2c1 top, r2c2 y 230 to 270). The concrete apron still carries stretched streaky noise (r3c1 upper right, r3c2). The faint lighter rectangle behind the sign's halo persists (r1c2, hard edge near y 310). There is a faint seam on the left post at the guardrail (r2c2, about y 840). The type sits on a large navy wash (r1c1).",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+          "render/slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
+          "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 5,
+        "role": "evidence",
+        "subject": "A blue painted-block lineup wall under spot cones with four glossy capped columns (coral 50, cyan 39, yellow 8, violet 3), each with short white painted ticks beside it. A detailed white street sweeper stands in front of the tallest, a red sedan at the second, an empty lime ring at the third and a bicycle with a grackle at the shortest, on a reflective floor. Headline 'Meet the ramp sensor's usual suspects'",
+        "visual_consequence": "The column heights hold to the shares (the coral column is about 665 px tall, the cyan one about 510), and the sweeper's column towers over the real wrong-way car's. Before the AI, other vehicles outnumbered real wrong-way drivers among the alerts. That reads without the dek.",
+        "weakness": "The sweeper, the dominant subject on the hardest frame, holds at native size (r3c1). It has a ribbed rounded hopper with louvred slats and a dump ram, a glazed cab with seat and mirror, twin amber beacons, a bristled orange main broom, two splayed gutter brooms, hubbed wheels and a contact shadow inside its ring. The change landed: the full-width rules are now short ticks beside each column (r2c1, r2c2). The wall now reads as a lineup wall with height marks, not a ruled chart grid. Lesser issues: the water tank is a plain blue drum and the engine housing a simple vented block, still the boxiest parts. Each column's cast shadow ends in a pointed, arrow-like peak from the cap (r2c1 x 520 to 660, r2c2 x 250 to 390). The lime rings, including one ring overlapping the car's, read as UI markers (r3c2). The violet 3 percent slab is a thin plank, although it is small and the eye doesn't land there. The grackle is large against the bicycle. The bottom eighth is a soft violet fade over reflections, not floor grain.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+          "render/slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "Two drawers pulled from a blue enamel card cabinet, raked from above. The left drawer is packed with manila cards and coloured guide tabs. The right drawer is bare, with a scratched steel floor, one paperclip and a patch of window light. The type sits on the cabinet's scratched enamel top. Headline 'No count since the AI went in'",
+        "visual_consequence": "A full drawer beside an empty one reads as 'there was a count, and now there is none' without the headline.",
+        "weakness": "The drawers are finished at native size. They have chrome pulls with cast shadows, label frames, stacked card edges with tabs, a scratched steel floor, a paperclip and a window-light patch (r2c1, r2c2, r3c1, r3c2). Only the dek wording changed, and it fits on the cabinet top. The unrepaired lesser issues stand. A ragged, pixel-stepped band of light noise runs across the full width of the top's front edge just above the drawers (r2c1, r2c2 near y 60), and a fainter one where the top meets the sky (r1c1, r1c2 near y 255). Both read as texture seams. The recess behind the drawers is flat saturated violet. The cabinet base meets soft, blurred violet planks on a straight line with no contact shadow (r3c1, r3c2 near y 690).",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+          "render/slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 5,
+    "visual_argument": "A sensor that can't tell a street sweeper from a wrong-way driver is a case of mistaken identity, so the deck hides the culprit in a shadow, unmasks it, runs a lineup, shows the AI looking again and ends on an empty drawer where the new count should be.",
+    "build_risk": "The sweeper must read as a sweeper and never a box truck, the lineup's columns must be bold and true to the shares, and the operator needs a real face at 432 px.",
+    "distinct_from_recent": "December 23rd was a microscope and slides, December 25th a rural clinic, December 26th a Gulf shore of concrete, December 27th a pool, a quilt and street lamps at dusk. This deck is a freeway ramp in morning light, a sign shop, a balance, a lineup wall, a patrol car at dawn, a night console and two card drawers."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+      "render/slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
+      "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "5": {
+      "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+      "render/slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8"
+    },
+    "9": {
+      "assets/js/deck/2026-12-28-rampwatch-bespoke.js": "4061fbef6568afdab10bd6b2b9f4926aae9f683fffa77cb2522087a18d5e5511",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+      "render/slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "ca5e455a485519b6c26ab9520ec31bdf27d3d3af191902532ee36386e7093a3b",
+    "slide-01.png": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
+    "slides/slide-05.html": "521dba564a4454b6831d2c76e47fd996420565250991ca79792eb0150e86943e",
+    "slide-05.png": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8",
+    "slides/slide-09.html": "e147548c5e090337c74d26656e1d5bcabff51a625d05120c36b62e858d81f9b4",
+    "slide-09.png": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
+      "from_sha256": "65fe95394154997883699068d131478a5ea1aa06d6445e3f5aa3a588ecb4252a",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-05.png",
+      "to_sha256": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8",
+      "from_sha256": "d4f46ea73109f7c21713cbdd12ae04de62004a3d22803d2aa4305577b4e738b8",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8",
+      "from_sha256": "396f98b9d18b5c3c80da04acb14350a0ff02982dfabaad037d85e3b3ccc7dbd8",
+      "psnr_db": 999.0
+    }
+  ]
+}

@@ -6672,6 +6672,54 @@
     "hex": "#6B2FA0",
     "note": "Dallas at dusk, violet sky over coral and turquoise."
    }
+  },
+  {
+   "date": "2026-12-28",
+   "carousel_no": 109,
+   "written_from": "the slide critics' bound scores, the panel's cards and the shipped renders.",
+   "register": "BESPOKE, LOOK V2 explainer tone, San Antonio by day. A lit red WRONG WAY sign beside a pale retaining wall that carries the sharp shadow of a street sweeper (1), two stacks of 110 and 117 sign blanks on pallets in a teal sign shop (2), a level brass balance with 15 small signs against one ramp detector (3), a street sweeper coming at the lens inside a lime ring with ten delineator posts (4), a block lineup wall with four columns, a sweeper, a red car, an empty ring and a bicycle with a grackle (5), a parked patrol car seen from behind at first light with an empty ramp climbing to a WRONG WAY sign (6), a pole camera seen from behind as the same sweeper passes down a freeway interchange ramp between a pale retaining wall and a concrete barrier, an unlit WRONG WAY sign up the curve and the freeway behind (7), a hand on a printed camera still with a lime ring round the sweeper, under a clock at 2:00 (8), a file drawer packed with 97 cards beside an empty one in a wall of blue drawers (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a sweeper standing out of frame whose shadow lands whole on a wall, brushes included",
+    "227 sheets in two stacks at one pitch, counts read from FIG",
+    "15 signs on rubber feet in staggered rows on a brass pan",
+    "gutter brooms with instanced bristles, dust and a detection ring draped on the road by raycast",
+    "four columns on one scale with painted ticks beside each through a shifted lens, with a mirrored floor",
+    "a car whose glass reflects the frame's own dawn",
+    "a retaining wall, a coping and a safety shape barrier swept along one ramp curve, with a sunshielded camera head on a pole above",
+    "a printed still that is itself a render of the deck's sweeper",
+    "97 cards in one drawer and a bare drawer lit to its floor"
+   ],
+   "value": {
+    "note": "Measured by measure_shipped.py into measurements.json off the shipped renders.",
+    "per_frame_median_L": [
+     52.4,
+     43.8,
+     61.5,
+     50.2,
+     50.5,
+     26.4,
+     43.9,
+     42.9,
+     52.9
+    ],
+    "deck_median_L": 50.2,
+    "max_adjacent_delta": 24.1
+   },
+   "accent": {
+    "hex": "#C8F22B",
+    "name": "flag_lime",
+    "frames": [
+     4,
+     5,
+     8
+    ],
+    "note": "a thing the ramp sensor flagged as a wrong-way driver"
+   },
+   "ground": {
+    "hex": "#1E5FD8",
+    "note": "San Antonio ramps in clear morning blue, with a violet night desk and a dawn."
+   }
   }
  ]
 }

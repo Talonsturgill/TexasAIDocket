@@ -9,7 +9,7 @@ Governor Greg Abbott announced on August 6th, 2026 that SpaceX will construct a 
 - Public access: Write to the decider
 - Take part: https://gov.texas.gov/news/post/governor-abbott-announces-spacex-expansion-in-grimes-county
 
-- Last checked: 2026-11-27
+- Last checked: 2026-12-28
 
 ## Dates
 
@@ -52,6 +52,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-15 · The governor's announcement of the Terafab plant in Grimes County still stands. The comptroller's agreement pages could not be read this time.
 - 2026-11-21 · The comptroller's file on the Terafab application still reads as cited. The governor's announcement of the plant stays closed to this project.
 - 2026-11-27 · The comptroller's own record of the Terafab school tax limitation in Grimes County is unchanged. The governor's announcement is closed to rereading, so what it said stands on its earlier reading.
+- 2026-12-28 · The comptroller's file on the Terafab school tax limitation is unchanged. The governor's announcement is closed to rereading, so the grant rests on its earlier reading.
 
 ## Evidence
 

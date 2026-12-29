@@ -63,6 +63,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-08 · The RELLIS abatement's assignment to ThisWay rests on the earlier reading, since Brazos County's notice still turns every reader away.
 - 2026-11-14 · The RELLIS abatement's assignment can't be confirmed this time. Brazos County's notice still turns every reader away.
 - 2026-12-25 · The Brazos County assignment of the RELLIS data center agreement could not be reread. The county site still refuses this project.
+- 2026-12-28 · The Brazos County assignment of the RELLIS data center agreement rests on its earlier reading, because the county site stays closed to rereading.
 
 ## Evidence
 

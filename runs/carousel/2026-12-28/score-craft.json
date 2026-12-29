@@ -1,0 +1,74 @@
+{
+  "lens": "craft",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Bespoke slide bar is met on most frames. Each picture was made for its own sentence and differs from its neighbours in world, camera and scale: low ramp (1), sign shop three quarter (2), studio balance (3), low wide sweeper (4), lineup wall (5), dawn shoulder (6), aerial over the camera housing (7), operator's desk (8), raked card drawers (9). The strongest frames are magazine-grade. On 4 the sweeper fills about two thirds of the frame with chrome lamp rings, bristle brooms, a hard-hat driver and the Tower of the Americas on the horizon. On 7 the camera housing has bird spikes and a sunshield, huge in the near corner, with the sweeper below and no ring. On 9 the full manila drawer sits beside an empty scratched floor holding one paperclip. On 3 there are exactly 15 signs in the left pan (I counted 3+4+4+4), with real chain links, a turned column and cast shadows on the sweep. Type is composed with the art on most frames: 7 puts it on the paved apron and 4 runs a right-ragged dek over the sky. Four frames hold the score down. Slide 5 reads as a 3D bar chart with mono percent pills: flat capped columns, tick marks on only two of the four, a thin violet plank for 3%. The panel's standing charge applies. Slide 2's blanks read as reams of printer paper rather than aluminium sign blanks, with blue-edged sheets and no metal sheen. Slide 6 has a large dead zone of flat asphalt across the lower left, about 35% of the frame. The patrol car is boxy, with a flat navy rear window slab, and it faces the WRONG WAY sign's face, so it reads as parked the wrong way. On slide 1 the sweeper shadow on the wall is a flat faceted decal (polygonal wheels, sawtooth broom) with no caster anywhere in the lit foreground. The red pool at the sign base is a hard-edged polygon, which preflight also noted. Slide 3's dek sits on a heavy navy wash over the bottom 40%. LOOK V2 measures pass on the probes (grey_mid 0.206/0.02/0.003, vivid 0.369/0.803/0.822). Strong overall, but more than one frame leans on a primitive model or a dead zone, so it lands between the 7 and the 10."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across the contact sheet. Fraunces headlines, Manrope deks and mono kicker, counter and site line sit in the same positions on all nine, on navy tone washes. Detector lime keeps one meaning: rings on the flagged sweeper and car (4, 5), on the printed alert (8), and deliberately absent on 7. The sweeper motif changes state as declared in the storyboard: shadow (1), reveal (4), suspect (5), passing unflagged below the camera (7), the printed still (8). The story runs in order. Slide 8's violet wall and orange wood is the one frame that sits outside the cerulean and caliche palette, and slide 2's teal tile wall drifts a little. Both are justified by night and shop, but they read as the edge of the spine."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every slide numeral traces to figures.json and a claim: 227/110/117 (c1, c2, c5), $3,000/$45,000/15 computed (c3, c6), 10 and 97 (c25), 50/39/8/3 (c26 to c29), 2:00 (c13), 2024 (c37 title). 2011 and 911 are in the c12 quote, and Interstate 35 is in c21 and c25. The pre-AI scoping is explicit on 4, 5 and 9. 'Mainly street sweepers' is now scoped to maintenance vehicles, which matches c26. Slide 2's 'alert TxDOT and police' and the caption's 'Detector alerts go to the TransGuide traffic center and San Antonio police' compress c7, where TransGuide does the alerting. That phrasing is looser than its source but doesn't change what a reader believes. All three sources are primary."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "The deck names who (TxDOT, TransGuide, SAPD, Texas A&M researchers), where (San Antonio, Interstate 35 ramps), what (AI added to filter alerts) and why (Officer Stephanie Brown, March 2011). Slide 9 states plainly what is not public. The reader's stake stays general. No body, deadline or way to ask is named, and the caption's closing question has no addressee or route."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover's shadow earns the swipe and slide 4 pays it off, a real turn. Slides 2 and 3 (program size, price) delay the payoff, so frame 2 doesn't pay at once. Slide 6, the 'why it exists' frame, interrupts between the evidence on 5 and the change on 7, and could move to frame 2 without loss. The close lands with the empty drawer."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Plain and on register, with a light touch that never jokes about a person ('Meet the ramp sensor's usual suspects', 'The sensor saw a street sweeper'). Officer Brown is handled with dignity. 'The ramp is drawn to illustrate' on slide 1 is a stiff disclaimer line. The caption's dated ladder is clean but a little report-like."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Worlds diverge from the last four decks (microscope, clinic, Gulf shore, pool and quilt): ramp, sign shop, balance, lineup, card drawers. The explainer tone's cerulean and navy palette sits close to December 23rd's violet and blue, and a question headline on the cover is a familiar opening move."
+    }
+  ],
+  "weighted_score": 7.66,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Rebuild slide 5 so the lineup is a real police height wall, with full-width height lines painted across the block and the four suspects standing against it at heights true to their shares. Take out the capped bar columns and mono percent pills, which turn the hardest frame into a 3D bar chart.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 5,
+      "problem": "The hardest frame reads as a 3D bar chart. Four flat capped columns carry mono percent pills, tick marks appear beside only two of them, the 3% share is a thin violet plank, and the kit sedan and sweeper stand small at the foot of the bars.",
+      "fix": "Delete the columns. Paint lineup height lines across the whole block wall and stand the four suspects in a row against it, scaled so the stack of sweepers, the car, an empty ringed spot and the bicycle reach heights true to 50, 39, 8 and 3. Seat each pill on the wall at its mark."
+    },
+    {
+      "slide": 2,
+      "problem": "The 110 and 117 blanks read as reams of copy paper: white sheets with blue edges, no metal sheen, no rounded corners at feed size. The count reads as a tray rather than sign stock.",
+      "fix": "Give the blanks a brushed aluminium material with an anisotropic highlight, a rounded corner radius and a darker cut edge. Lower the camera to stack height so the sheet edges catch the window key as metal."
+    },
+    {
+      "slide": 6,
+      "problem": "About a third of the frame is a flat, empty asphalt dead zone at lower left. The patrol car is a boxy primitive with a flat navy rear window, and it faces the WRONG WAY sign's face, so it reads as parked the wrong way.",
+      "fix": "Turn the car to face down the ramp, away from the sign face, with its rear toward the sign. Move the camera lower and closer so the car fills the lower half, and lay the dawn rim light along the shoulder and the asphalt to fill the dead zone with dew and lane texture."
+    },
+    {
+      "slide": 1,
+      "problem": "The sweeper shadow is a flat faceted decal on the wall: polygonal wheels, a sawtooth broom, and no caster anywhere in the lit foreground. The red light pool at the sign base is a hard-edged polygon.",
+      "fix": "Cast the shadow from the actual slide 4 sweeper model placed behind the camera, under a soft penumbra light so the wheel outlines are round. Replace the red pool with a radial falloff from the LED ring."
+    }
+  ]
+}

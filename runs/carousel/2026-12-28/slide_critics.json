@@ -1,0 +1,166 @@
+{
+ "frames": [
+  {
+   "slide": 1,
+   "score": 7.6,
+   "points": {
+    "only_this_sentence": 8,
+    "one_idea": 8,
+    "composed": 7,
+    "crafted": 7,
+    "unlike_neighbours": 8,
+    "honest": 8
+   },
+   "fixes": [
+    "Both r2 fixes landed in the main. The shadow is now a crisp hard-edged profile across the retaining wall with a fuzzy broom disc at the front corner, the ramp curves with a raised white edge, the asphalt is deep navy, and the LED ring glows with a red spill on the posts and the concrete. What still holds it down is that the shadow reads as a generic box truck, a flat-sided cargo body, so the 'what was it' question points at any truck. Give the silhouette the sweeper's own features: a sloped hopper rear with a rounded top, a high dump hinge, a beacon on the cab roof, and a second gutter broom disc slung under the cab between the wheels, so frame 4 pays it off exactly.",
+    "Craft errors where the eye lands. Both sign posts turn translucent where they pass in front of the guardrail (the rail shows through them), and they read pink plastic rather than galvanized steel. Fix the depth order and give the posts a cool zinc spangle with a pink rim only on the sign-facing side. Then lighten the type wash: it is a heavy, near-rectangular blue block over the sky that reads close to a plate. Fade it to the sky's own blue so the headline sits in open sky, as the brief seats it."
+   ],
+   "verdict": "rework",
+   "render_sha256": "db8a5c5f101a8b23d8c5f66e000ec7a5b5369aa75aef5678208b2b943e8372a7"
+  },
+  {
+   "slide": 2,
+   "score": 7.2,
+   "points": {
+    "only_this_sentence": 8,
+    "one_idea": 8,
+    "composed": 7,
+    "crafted": 6,
+    "unlike_neighbours": 8,
+    "honest": 7
+   },
+   "fixes": [
+    "The r2 room fix landed. There is a ribbed roll-up door rolled into its drum, a sunlit yard beyond, warm daylight patches across the tile and the wall, the cyan edge slab is gone, the stacks stand vertical, and a finished sign and a detector head crown the two stacks. The aluminium did not arrive. The blanks still read as reams of white copy paper with blue ruled edges, a matte lavender-white with no specular, and that is where the eye lands. Give every sheet a brushed anisotropic aluminium with a warm hot streak running down the sun-side edges and cool navy reflections on the shaded faces. Add a few sheets slightly proud or skewed with the rounded corner catching the light, so each one reads as a metal blank and the count stays countable.",
+    "Clean up the clutter between the stacks. A yellow and blue board leans in the gap and a green sliver flickers at its edge, which reads as a render leftover and muddies the two-stack idea. Remove it, or make it a clearly modelled sign-shop rack set further back. Then make the 117 stack's extra height legible: seat both pallets on one floor line in the same light, so the seven-sheet difference shows at the tops against the door frame."
+   ],
+   "verdict": "rework",
+   "render_sha256": "6c93ed9c0af055a368a1cad8e17679c3bf8c0adb0c613719ca25e85168808175"
+  },
+  {
+   "slide": 3,
+   "score": 7.7,
+   "points": {
+    "only_this_sentence": 9,
+    "one_idea": 9,
+    "composed": 7,
+    "crafted": 7,
+    "unlike_neighbours": 8,
+    "honest": 9
+   },
+   "fixes": [
+    "Both r2 fixes partly landed. The detector is now a louvred cabinet with a padlock hasp, a radar head and a camera on a cross arm, and the 15 signs (counted 3, 4, 4, 4) have some yaw and overlap. The composition still fails the type seat. The lower 40 percent is a solid navy-blue band carrying the headline and dek, which reads as a plate under the studio rather than the sweep the balance stands on, and it cuts the base off from its own floor. Lower the camera a little so the sweep's floor-to-wall curve and the balance's cast shadow run down behind the headline. Fade the wash to a soft local darkening behind the words only, so the type sits on lit studio floor, as the brief's 'under the beam or the clear studio' asks.",
+    "The signs still read as flat pink stickers on blue tabs: one tone of red, no aluminium edge, no gloss, the lettering clipped where they overlap so several read 'WR NG'. Give each sign a glossy retroreflective red with a bright specular on its top edge, the white border as a raised rim, and a visible metal thickness. Pile them rather than plant them: two leaned on the pan rim, one lying flat on top, so the pile reads as handled objects with weight, while all 15 stay separable."
+   ],
+   "verdict": "rework",
+   "render_sha256": "b4da771e32dd8bb70dc792a1099edb5ef6570d14bfbd221deef1d0f8d98ce940"
+  },
+  {
+   "slide": 4,
+   "score": 7.8,
+   "points": {
+    "only_this_sentence": 9,
+    "one_idea": 9,
+    "composed": 7,
+    "crafted": 7,
+    "unlike_neighbours": 8,
+    "honest": 9
+   },
+   "fixes": [
+    "Both r2 fixes mostly landed. The windscreen is now glazed with a sky reflection and the hard-hatted driver reads behind it, the roof has a drip rail, and the lime ring now sweeps round both brooms and the front tyre inside the frame. All ten delineators count (verified at full size). The lower left is still a soft orange-white smear over the rear wheel and hopper, which reads as a render fault rather than dust, and there is still no lifted dust off the brooms. Replace the smear with a real dust plume: fine, lit particles kicked up and back off each broom tip, warm where the key light catches them, thinning to clear air so the rear wheel stays readable. That is the brief's 'brooms spinning, dust lifting'.",
+    "Where the eye lands the machine is still soft-modelled. The front bumper is one smooth navy capsule, the grille is four flat strokes, and the white body has no enamel gloss or road grime, so the sweeper reads as a toy. Give the bumper a steel channel with bolt heads and a scuffed rubber strip, cut the grille into real louvres with shadow between them, and add a clearcoat specular on the cab corners with a light road-dust gradient along the skirts and the broom arms. Then let the type wash thin out above the cab so the open sky, not a deep blue band, carries the headline."
+   ],
+   "verdict": "rework",
+   "render_sha256": "b9ae88ae544625873b1e21d97454a14fbdc035e17f2ef430f7f6a3a31d03d00d"
+  },
+  {
+   "slide": 5,
+   "score": 7.1,
+   "points": {
+    "only_this_sentence": 8,
+    "one_idea": 8,
+    "composed": 6,
+    "crafted": 6,
+    "unlike_neighbours": 8,
+    "honest": 9
+   },
+   "fixes": [
+    "The r2 fixes partly landed. The lineup now sits low on a glossy floor with real reflections, the type moved to the top, the sweeper is turned side-on, and the four heights stay honest against the rules (39 measures about 0.77 of 50). The top 37 percent is now a flat, mottled blue field ending in a hard ledge line, so the headline sits on a band, not on the lineup wall, and the wall below reads as a bar chart with pill labels. Raise the block wall to the top of the frame with its coursing and a hard top key raking down it, light the type's area with a soft spill so the headline sits on lit painted block. Add a lineup board detail (a stencilled number plate holder, no legible text) so it reads as a police lineup room rather than an infographic.",
+    "Standing charge, still: the sweeper is box-built. The hopper is a white slab with drawn panel lines, the water tank is a bare drum, and the cab is an open box frame, all beside a far better car and bicycle. Swap in the detailed sweeper from frame 4 in true side profile: rounded hopper with ribbing and a dump hinge, a glazed cab with door seam and grab rails, both brooms with bristle splay, and a contact shadow inside its lime ring."
+   ],
+   "verdict": "rework",
+   "render_sha256": "5b7cc25df72ea4a0cc4b3cffa92106efd7fd3a507149317764547fedccd3758c"
+  },
+  {
+   "slide": 6,
+   "score": 7.6,
+   "points": {
+    "only_this_sentence": 8,
+    "one_idea": 8,
+    "composed": 8,
+    "crafted": 7,
+    "unlike_neighbours": 9,
+    "honest": 8
+   },
+   "fixes": [
+    "Most r2 fixes landed. The car now has a closed roof and glazed side glass picking up the rose band, the light bar is dark, the body carries dew specks and a rose rim along its flank, and the empty ramp climbs to a lit WRONG WAY sign under a peach and rose dawn. What did not land is the car sitting in this light. The sun is up the ramp ahead, but the car throws no long shadow back toward the lens, so it floats on the asphalt. The rear window is one flat navy slab and the trunk lid is a plain white plane with a single slit tail lamp. Lay a long, soft-edged violet shadow from the car back across the shoulder toward the lower right. Glaze the rear window with the dawn sky graded peach to navy and a light-bar reflection, and give the tail lamps real lens facets with a dim red glow.",
+    "The lower third is a large, even navy asphalt field with nothing to hold the eye. Pull the camera a little lower and closer to the rear wheel so the road texture, a cat's-eye reflector and the shoulder's rumble strip carry detail into the bottom of the frame. Let a faint peach sheen from the dawn run along the wheel-path polish toward the sign, which ties the foreground to the light."
+   ],
+   "verdict": "rework",
+   "render_sha256": "dbfe9fedba4ee4a4e49f51198c8c5693dd3ea953dc8479b958021413a112d6f3"
+  },
+  {
+   "slide": 7,
+   "score": 6.6,
+   "points": {
+    "only_this_sentence": 7,
+    "one_idea": 7,
+    "composed": 6,
+    "crafted": 6,
+    "unlike_neighbours": 8,
+    "honest": 9
+   },
+   "fixes": [
+    "The r2 aim fix landed: the housing now looks toward the sweeper from over its back, with the sunshield, bird spikes, cable and mount nearest the lens. The camera height and scale broke in the rework. The sweeper now sits right beside the pole at almost the housing's own height and fills the lower half, so the housing looks small next to it and the 'from high on the pole, looking down' reading is gone. Raise the eye to the brief's 5 m and push the sweeper about two lane widths down the ramp, so it reads clearly below and beyond. Let the housing grow to own the near right third, and drop the sweeper's long morning shadow across the empty lane beside it.",
+    "Standing charge, still: the sweeper is box-built. The cab is a plain box with a flat window, the tank is a bare blue drum, and the hopper is a box with stuck-on ribs, seen at a size where every flat face shows. Use the frame 4 sweeper from above with a rounded cab cap and glass, a curved hopper with a dump hinge, and both broom discs readable. Rebuild the setting as a freeway ramp, not a country lane: a concrete barrier or guardrail along the ramp edge, a gore stripe, and the main lanes visible below. Replace the dark navy type blob over the field with a lighter wash over open asphalt, where the brief seats the type."
+   ],
+   "verdict": "rework",
+   "render_sha256": "c0f6be2d494a7f40ec9c97e40eda99baa715f2f420ff79115b09c43e1525f933"
+  },
+  {
+   "slide": 8,
+   "score": 7.2,
+   "points": {
+    "only_this_sentence": 8,
+    "one_idea": 8,
+    "composed": 7,
+    "crafted": 6,
+    "unlike_neighbours": 8,
+    "honest": 9
+   },
+   "fixes": [
+    "The r2 recomposition landed. The mannequin head is gone and the frame is now a forearm in a blue sleeve, a finger on a print of the sweeper inside its lime ring, an amber desk lamp pooling over warm wood, and the clock reading two o'clock. Where the eye lands, though, the hand is a smooth peach rubber glove: sausage fingers with no knuckles, nails, tendons or skin shading, so it still reads as a kit figure at close scale. Re-pose it as a real hand: fingertips pressed flat with the knuckles raised and creased, nails catching the lamp, a warm subsurface glow at the edges, and a crisp contact shadow under each fingertip on the gloss print. Or crop it further so only two fingers and the cuff enter the frame.",
+    "The lamp and props are primitives. The lamp shade is a plain teal cone that pierces the mug behind it, the base is a flat disc, and a teal slab is cut by the right frame edge where the screens used to be. Separate the mug from the shade and give it a glaze and a coffee surface. Model the lamp with a rolled shade lip, a visible bulb glow inside, and hinge knuckles. Replace the stray slab with a dim monitor bezel whose teal spill falls on the radio and the wall, so the warm-lamp and cool-screen contrast the brief asks for actually reads."
+   ],
+   "verdict": "rework",
+   "render_sha256": "ba3af7133251c2288b8a8fc4c84bb305a4fc51c6f8dc43639ca220e2dc01834f"
+  },
+  {
+   "slide": 9,
+   "score": 7.0,
+   "points": {
+    "only_this_sentence": 9,
+    "one_idea": 9,
+    "composed": 6,
+    "crafted": 7,
+    "unlike_neighbours": 8,
+    "honest": 7
+   },
+   "fixes": [
+    "The r2 fixes landed. The lime plank is gone, the cards are manila with coloured guide tabs and soft lines between them, the two drawers now sit in a full blue enamel cabinet with worn edges, and the empty drawer has a brushed steel floor with scratches and a paperclip in window light. Two things now undercut the idea. A large teal guide card stands at the back of the 'completely empty' drawer, so the empty drawer is not empty, which blurs the one turn of the story and the dek's 'The other is empty'. Remove it, or lay it flat as a blank divider at the very back, so the steel floor reads bare to its back wall.",
+    "The type sits on a hard-edged, flat, full-width blue rectangle across the top 27 percent. It has no material and no light, so it reads as a plate, not the cabinet top or the counter the brief seats it on. Make that area the cabinet's real top: a worn blue enamel lid seen at the 40 degree rake, with a bevelled front edge, window light falling across it from the left and the shadow of the window mullion, and fade the wash to a soft local darkening behind the words only."
+   ],
+   "verdict": "rework",
+   "render_sha256": "856bb9254e217d10bac4d25b2f1b953971d08cc86bba4212002dd1db947b06da"
+  }
+ ]
+}

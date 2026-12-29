@@ -1,0 +1,197 @@
+{
+ "weighted_score": 7.66,
+ "judges": [
+  7.46,
+  7.66,
+  7.64
+ ],
+ "spread": 0.2,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    8.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    7.0,
+    8.0,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.0
+   ]
+  },
+  "voice": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    8.0
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 3 refused on the threshold, not on a fault, and scored 7.64 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 3,
+   "score": 7.64,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.64 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The two stacks look the same height and read as reams of copier paper. At feed size the 110 against 117 blanks can't be counted or told apart, so 'each blank here is one ramp' isn't visible.",
+     "fix": "Give the blanks a visible sheet thickness and reflective sheeting edge so they read as aluminium sign blanks, and frame lower and tighter so the seven-sheet difference shows as a height step between the stack tops."
+    },
+    {
+     "judge": 2,
+     "problem": "The 110 and 117 blanks read as reams of copy paper: white sheets with blue edges, no metal sheen, no rounded corners at feed size. The count reads as a tray rather than sign stock.",
+     "fix": "Give the blanks a brushed aluminium material with an anisotropic highlight, a rounded corner radius and a darker cut edge. Lower the camera to stack height so the sheet edges catch the window key as metal."
+    },
+    {
+     "judge": 3,
+     "problem": "The stacks read as copier paper reams on pallets, the 110 and 117 sheets can't be counted or told apart at feed size, and the detector head sits on top of a paper stack, so 'each blank is one ramp' doesn't land.",
+     "fix": "Model the blanks as thick rounded aluminium sign blanks with a red reflective face edge and set them in rows of ten at a camera low and close enough that the tens are countable, with the detector standing on its own pole beside the second stack rather than on it."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "It reads as a 3D bar chart, and the 8 and 3 percent columns are drawn short (about 92 px and 22 px against the about 107 and 40 that the 50 column's 667 px sets), so the measured scale breaks on the two small shares.",
+     "fix": "Set all four column heights from one px-per-percent constant measured off the same floor line, and bring the camera lower and closer so the sweeper and car fill the frame as suspects, with the columns behind them as height marks."
+    },
+    {
+     "judge": 2,
+     "problem": "The hardest frame reads as a 3D bar chart. Four flat capped columns carry mono percent pills, tick marks appear beside only two of them, the 3% share is a thin violet plank, and the kit sedan and sweeper stand small at the foot of the bars.",
+     "fix": "Delete the columns. Paint lineup height lines across the whole block wall and stand the four suspects in a row against it, scaled so the stack of sweepers, the car, an empty ringed spot and the bicycle reach heights true to 50, 39, 8 and 3. Seat each pill on the wall at its mark."
+    },
+    {
+     "judge": 3,
+     "problem": "Reads as a bar chart with toys at its feet, the standing 'flat chart' charge, and the 8 percent slot is an empty plinth that a reader can't decode.",
+     "fix": "Turn the columns into height marks painted on a true lineup wall behind each suspect at their scaled heights, and put a lone gust of blown leaves or a radar glitch symbol in the 8 percent slot so false calls have a subject."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The patrol car is a boxy primitive (flat slab doors, plain lightbar, no markings) cropped at the right edge, and the lower-left 40 percent of the frame is empty asphalt with no subject or detail.",
+     "fix": "Move the camera lower and nearer so the car's rear three quarter fills the lower two thirds. Model rounded body panels, a police light bar and door markings, and let the ramp and WRONG WAY sign rise behind it through the empty left half."
+    },
+    {
+     "judge": 2,
+     "problem": "About a third of the frame is a flat, empty asphalt dead zone at lower left. The patrol car is a boxy primitive with a flat navy rear window, and it faces the WRONG WAY sign's face, so it reads as parked the wrong way.",
+     "fix": "Turn the car to face down the ramp, away from the sign face, with its rear toward the sign. Move the camera lower and closer so the car fills the lower half, and lay the dawn rim light along the shoulder and the asphalt to fill the dead zone with dew and lane texture."
+    },
+    {
+     "judge": 3,
+     "problem": "The patrol car is a boxy low-detail model cropped off the right edge, and the left half of the frame is an empty dark-violet ramp with nothing to hold the eye.",
+     "fix": "Pull the camera back and lower so the whole rear three-quarter of a rounded, detailed patrol car (light bar, reflections, dew) sits in the lower right third, and bring the WRONG WAY sign and ramp curve forward into the empty left half in dawn rim light."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The operator's hand and forearm are a smooth plastic kit hand and the desk lamp is a primitive cone, which reads as a mannequin.",
+     "fix": "Replace the hand with a sleeved forearm and a hand with knuckle and nail detail and skin subsurface, crop it larger at the lower right, and give the lamp a real shade with a rim, hinge and bulb glow casting the pool onto the print."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The sweeper shadow is a flat faceted decal on the wall: polygonal wheels, a sawtooth broom, and no caster anywhere in the lit foreground. The red light pool at the sign base is a hard-edged polygon.",
+     "fix": "Cast the shadow from the actual slide 4 sweeper model placed behind the camera, under a soft penumbra light so the wheel outlines are round. Replace the red pool with a radial falloff from the LED ring."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The camera looks at a sweeper, but nothing in the picture shows the AI setting it aside, so the turn depends entirely on the type.",
+     "fix": "Put the sweeper's printed lime ring on the asphalt as a fading, broken outline behind the sweeper, so the reader sees the flag being withdrawn."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.66, 0.34 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.5 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

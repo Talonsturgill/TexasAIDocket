@@ -11,7 +11,7 @@ Angelina County Commissioners Court voted unanimously on July 14th, 2026 to adop
 - Public access: Public meeting
 - Take part: https://www.angelinacounty.net/comcourt/
 
-- Last checked: 2026-11-27
+- Last checked: 2026-12-28
 
 ## Dates
 
@@ -58,6 +58,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-15 · The county's own copy of its resolution asking the Legislature for authority over data centers still reads as adopted.
 - 2026-11-21 · Angelina County's resolution asking the Legislature for authority over data centers still stands in the court's own minutes.
 - 2026-11-27 · Angelina County's own minutes still record the resolution asking the Legislature for authority over data centers. The two news accounts of the vote are closed to rereading.
+- 2026-12-28 · Angelina County's minutes still carry the resolution asking lawmakers for authority over data centers. The two news accounts of the vote are closed to rereading.
 
 ## Evidence
 

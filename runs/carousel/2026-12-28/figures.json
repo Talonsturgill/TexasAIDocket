@@ -1,0 +1,119 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "ramps": {
+  "value": 227,
+  "from": [
+   "c1"
+  ],
+  "basis": "exit ramps with countermeasures, as printed"
+ },
+ "sign_ramps": {
+  "value": 110,
+  "from": [
+   "c2"
+  ],
+  "basis": "ramps with flashing LED signs, about, as printed"
+ },
+ "detector_ramps": {
+  "value": 117,
+  "from": [
+   "c5"
+  ],
+  "basis": "ramps with detection systems, as printed"
+ },
+ "sign_cost": {
+  "value": 3000,
+  "from": [
+   "c3"
+  ],
+  "basis": "dollars per ramp, approximate, as printed"
+ },
+ "detector_cost": {
+  "value": 45000,
+  "from": [
+   "c6"
+  ],
+  "basis": "dollars per ramp, approximate, as printed"
+ },
+ "signs_per_detector": {
+  "value": 15,
+  "from": [
+   "c3",
+   "c6"
+  ],
+  "basis": "detector_cost divided by sign_cost, exact"
+ },
+ "test_ramps": {
+  "value": 10,
+  "from": [
+   "c25"
+  ],
+  "basis": "ramps in the radar test's final dataset, as printed"
+ },
+ "test_alerts": {
+  "value": 97,
+  "from": [
+   "c25"
+  ],
+  "basis": "radar detections in the test, as printed"
+ },
+ "share_other_vehicles": {
+  "value": 50,
+  "from": [
+   "c26"
+  ],
+  "basis": "percent of detections, as printed"
+ },
+ "share_real": {
+  "value": 39,
+  "from": [
+   "c27"
+  ],
+  "basis": "percent of detections, as printed"
+ },
+ "share_false": {
+  "value": 8,
+  "from": [
+   "c28"
+  ],
+  "basis": "percent, the false call rate, as printed"
+ },
+ "share_animals_people": {
+  "value": 3,
+  "from": [
+   "c29"
+  ],
+  "basis": "percent of detections, printed as a word"
+ },
+ "closing_hour": {
+  "value": 2,
+  "from": [
+   "c13"
+  ],
+  "basis": "hour of the printed closing time"
+ },
+ "closing_minute": {
+  "value": 0,
+  "from": [
+   "c13"
+  ],
+  "basis": "minutes of the printed closing time"
+ },
+ "study_year": {
+  "value": 2024,
+  "from": [
+   "c37"
+  ],
+  "basis": "year the TTI report was published, from its source title"
+ },
+ "share_total": {
+  "value": 100,
+  "from": [
+   "c26",
+   "c27",
+   "c28",
+   "c29"
+  ],
+  "basis": "the four printed shares added"
+ }
+}

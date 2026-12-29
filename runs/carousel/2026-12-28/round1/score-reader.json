@@ -1,0 +1,74 @@
+{
+  "lens": "reader",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Read as a bespoke LOOK V2 deck, and the frames are clearly distinct from each other. Four are strong at feed size. Slide 1 puts a glowing LED WRONG WAY sign on galvanized posts beside a sweeper's shadow on the caliche wall, and the question reads without the type. Slide 3 is a level brass balance with 15 signs in one pan (I counted 15) against one detector, so the ratio lands before the words. Slide 4 is a low wide sweeper in its lime ring that fills the lower two thirds of the frame. Slide 9 sets a packed card drawer beside an empty one. Slide 6, the patrol car at dusk, is dignified and well lit. Three frames hold the score down. Slide 7 is supposed to be the deck's turn, but the 'ramp' is a two-lane country road through rolling green hills with one lone tree. It isn't a San Antonio freeway exit. Nothing in the picture shows the AI doing anything, and the type sits on a dark smudged wash over the grass. Slide 5 is a 3D bar chart with toys in front (the preflight critic says the rules and pills 'lean toward an infographic bar chart'). The bar heights do track the shares: the 50 bar is about 675 px and the 39 bar about 523 px, a ratio of 0.78. Slide 4's 'one roadside post stands for each ramp' encoding is a row of tiny far bollards that can't be counted at feed size, so the caption promises something the picture doesn't deliver. Slide 8's hand is a smooth kit hand. The render report shows ok:true on all nine, with no overflow and no missing fonts."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across all nine. Every frame uses Fraunces headlines, Manrope deks, mono kickers, the 0N / 09 counter, the claim ids at bottom left, the site line at bottom right and a navy type wash. The lime accent keeps one meaning, a thing the sensor flagged: the ring round the sweeper on slide 4, the rings on slide 5, the circled still on slide 8, and it's left off slide 7 on purpose. The sweeper motif works as a filmstrip: shadow on 1, reveal on 4, suspect on 5, passing below the camera on 7, printed still on 8. Two frames sit slightly outside the cerulean and caliche palette. Slide 8 is a hot violet and orange office, and slide 7 is dominated by meadow green with no freeway context, so it reads as a different place from slides 1, 4 and 6."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "I traced every slide numeral. 227, 110, 117, $3,000, $45,000, 15 (computed 45000/3000), 10, 97, 50/39/8/3 and 2:00 are all in figures.json with claim ids. 2011 and 911 trace to the c12 quote, 'Interstate 35' to c21, and 'January 2024' to c37's source title. The deck says plainly, on slides 4 and 5, that the radar test came before the AI, and the 117 drivers never appear, so both traps are handled. Two phrasings are looser than their sources. Slide 2 says the detectors 'alert TxDOT and police', but per c7 the detectors alert TransGuide, and TransGuide alerts TxDOT operators and SAPD (the run flags this in its concerns). Slide 5 presents '8 percent were false calls' with no mention that c23 removed ramps with over 25 percent unexplained false calls first, so a reader comes away believing the radar was more accurate than the raw data showed. Neither rises to a stretch of the source."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 6.5,
+      "why": "A feed reader learns what and where: San Antonio's I-35 exit ramps, sensors that flagged street sweepers, and AI added to filter alerts. The human stake is concrete and handled with dignity on slide 6 (Officer Stephanie Brown, March 2011). Who decided the AI is left as 'the program' (slide 7), with no named body such as the TxDOT San Antonio District, and no month or year beyond 'within the past two years'. Slide 9 closes honestly on what isn't public. The reader still gets no next step: no office holds the count, there's no request route, and nothing tells a driver what the signs mean for them. The caption's closing question is the only prompt to act."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover earns the swipe: a shadow and 'For what?'. The answer is held until slide 4 and paid off well. The turn on slide 7 ('Now AI takes a second look') and the close on slide 9 both land. Slide 6, the origin of the program, interrupts the run from the pre-AI data on slide 5 to the AI change on slide 7. It would carry more weight at slide 2 or 3, before the counts. Slide 3's cost ratio is interesting, but it does nothing for the AI story and could be cut without loss. Two frames could move or go."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Plain, specific and local: Interstate 35, TransGuide, 'after bars close at 2:00 a.m.', and 'Meet the ramp sensor's usual suspects' is a good line that keeps the joke on the sensor. Officer Brown is treated straight. A few lines read like a machine filling a slot. On slide 5 three sentences open on bare numerals ('50 percent were...', '8 percent were...', '3 percent were...'). The cover's 'The ramp is drawn to illustrate.' is a compliance line on the most valuable frame. Slide 9's 'The full drawer holds the test's 97 alerts. The other is empty.' explains the picture rather than speaking to the reader."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The subject world is new against the last four decks named in story.md (microscope, rural clinic, Gulf shore, pool and quilt). This deck has a freeway ramp, a balance, a lineup wall and card drawers. One familiar move remains. The palette is again dominated by cerulean, navy and violet, close to the December 23rd violet and blue explainer deck, and the explainer tone repeats from that day."
+    }
+  ],
+  "weighted_score": 7.5,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild slide 7, the deck's turn, as the same detector camera looking down a real San Antonio freeway exit ramp (overpass, frontage road, WRONG WAY sign in frame), with the sweeper's lime ring visibly cleared and an incoming wrong-way car still ringed, so a reader sees the AI make the second look instead of reading about it beside a country road.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 7,
+      "problem": "The turn frame is set on a two-lane country road through rolling hills with a lone tree, not a freeway exit ramp. Nothing shows the AI deciding, and the headline and dek sit on a dark smudged wash over the grass.",
+      "fix": "Re-stage it on the slide 1 and slide 6 freeway ramp (retaining wall, overpass, WRONG WAY sign), keep the camera housing large in the near corner, and give the type the open sky above the ramp instead of the wash."
+    },
+    {
+      "slide": 5,
+      "problem": "It reads as a 3D bar chart: white rules across the wall, pill labels and glossy bars, with the vehicles parked at their feet. The lineup idea is lost.",
+      "fix": "Drop the full-width white rules. Make the wall a real lineup height board with painted height bands behind each suspect, so the shares are measured against the suspects themselves, and move the camera lower so the sweeper and car fill the frame."
+    },
+    {
+      "slide": 4,
+      "problem": "The 'one roadside post stands for each ramp' encoding is a row of tiny bollards on the far right. It can't be counted at feed size, so the dek makes a promise the picture doesn't keep.",
+      "fix": "Bring the 10 delineator posts forward along the near shoulder, spaced and large enough to count at 432 px, or cut the sentence from the dek."
+    },
+    {
+      "slide": 8,
+      "problem": "The operator's hand is a smooth kit hand with no knuckles, nails or skin texture, and it sits at the focal point of the frame.",
+      "fix": "Crop tighter on the circled print and give the hand modelled knuckles, a cuff with fabric weave and lamp-side rim light, or replace the hand with a pen tip on the ring."
+    }
+  ]
+}

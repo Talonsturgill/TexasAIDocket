@@ -34,6 +34,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-12-26 · Two published accounts of the machining cell still read as they did. The company's own page could not be confirmed.
+- 2026-12-28 · The company release on the Grand Prairie machining cell could not be reread. The state construction filing and Hadrian's own page still read as quoted.
 
 ## Evidence
 
