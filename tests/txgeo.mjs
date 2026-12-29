@@ -143,5 +143,82 @@ check("a zoom target is not recorded as a drawn place", TXGeo.drawn.marks.length
 check("every projection is registered with the extent it was fitted to",
       TXGeo.drawn.projections.length >= 2 && TXGeo.drawn.projections.every(p => p.extent && p.proj));
 
+
+// THE PARTS (2026-12-29): counties, regions, fits, the locator, pins and world space.
+const all = [].concat(...Object.values(TXGeo.REGIONS));
+const names = counties.features.map(f => f.properties.name);
+check("every one of the 254 counties is in exactly one land region",
+      all.length === 254 && new Set(all).size === 254 && names.every(n => all.includes(n)),
+      `listed ${all.length}, distinct ${new Set(all).size}, missing ${names.filter(n => !all.includes(n)).join(", ")}`);
+const cbsa = require("../assets/geo/tx-cbsa-2023.json");
+const metroBad = Object.entries(TXGeo.METROS).filter(([k, m]) => {
+  const a = cbsa.areas.find(x => x.kind === "cbsa" && x.code === m.cbsa);
+  return !a || a.counties.slice().sort().join("|") !== m.counties.slice().sort().join("|");
+}).map(([k]) => k);
+check("every metro is its OMB 2023 statistical area, county for county", metroBad.length === 0, metroBad.join(", "));
+const expect = { Abilene: "rolling_plains", Georgetown: "blackland", Barry: "blackland", "Corpus Christi": "gulf_coast",
+  Amarillo: "panhandle", "El Paso": "west_texas", Lufkin: "piney_woods", Kerrville: "hill_country", Laredo: "south_texas",
+  Stephenville: "cross_timbers", Bryan: "post_oak", Midland: "west_texas", Lubbock: "panhandle", Tyler: "piney_woods" };
+const wrongRegion = Object.entries(expect).filter(([n, r]) => TXGeo.region(n).land !== r)
+  .map(([n, r]) => `${n} ${TXGeo.region(n).land} (want ${r})`);
+check("known towns fall in the region they are in", wrongRegion.length === 0, wrongRegion.join("; "));
+check("a metro edge comes with its county", TXGeo.region("Houston").metro === "houston" &&
+      TXGeo.region("Georgetown").metro === "austin" && TXGeo.region("Fort Worth").metro === "dfw" &&
+      TXGeo.region("Barry").metro === null, JSON.stringify(TXGeo.region("Houston")));
+check("Barry is in Navarro County, by the gazetteer", TXGeo.countyOf("Barry") === "Navarro");
+check("a bare county name that is also a hamlet elsewhere means the county",
+      TXGeo.region("Travis").county === "Travis" && TXGeo.region("Travis County").county === "Travis");
+check("...and an incorporated town with a county's name means the town", TXGeo.region("Houston").county === "Harris");
+const nav = TXGeo.county(counties, "Navarro County");
+check("a county comes by name, with or without the word County",
+      TXGeo.county(topo, "Navarro").properties.name === "Navarro" && d3.geoContains(nav, TXGeo.place("Barry")));
+let badCounty = "";
+try { TXGeo.county(counties, "Navaro"); } catch (e) { badCounty = e.message; }
+check("a county that does not exist throws", /not one of the 254/.test(badCounty), badCounty);
+const PANEL = [[80, 300], [1000, 1100]];
+const fit = TXGeo.fitTo(state, [nav], PANEL, { pad: 0.08 });
+const fb = d3.geoPath(fit).bounds(nav);
+const cx = (fb[0][0] + fb[1][0]) / 2, cy = (fb[0][1] + fb[1][1]) / 2;
+check("fitTo centres the focus on the panel and fills it to the pad on one axis",
+      Math.abs(cx - 540) < 0.5 && Math.abs(cy - 700) < 0.5 &&
+      (Math.abs((fb[1][0] - fb[0][0]) - 920 * 0.84) < 0.5 || Math.abs((fb[1][1] - fb[0][1]) - 800 * 0.84) < 0.5),
+      JSON.stringify(fb.map(p => p.map(v => +v.toFixed(1)))));
+const barry = fit(TXGeo.place("Barry"));
+check("...and a town in the focus county lands inside the panel", barry[0] > 80 && barry[0] < 1000 && barry[1] > 300 && barry[1] < 1100,
+      JSON.stringify(barry));
+check("...through the whole state's fit, so the conic trap cannot bite", fit.txZoom > 10 && fit.txZoom < 40, String(fit.txZoom));
+const inset = TXGeo.locator(topo, { extent: [[760, 90], [1020, 330]], focus: ["Barry", "Travis County"] });
+check("a locator fits the whole state in its box and holds the focus counties and pinned towns",
+      inset.focus.length === 2 && inset.focus[0].properties.name === "Navarro" && inset.places.length === 1 &&
+      inset.places[0].xy[0] > 760 && inset.places[0].xy[0] < 1020, JSON.stringify(inset.places));
+const npin0 = TXGeo.drawn.pins.length;
+const P2 = TXGeo.texasProjection(state, EXT);
+const at = TXGeo.pin(P2, "Abilene");
+TXGeo.pin(P2, "Georgetown", P2(TXGeo.place("Georgetown")));
+check("a pin drawn at its own point passes", TXGeo.pinProblems().length === 0 && TXGeo.drawn.pins.length === npin0 + 2,
+      TXGeo.pinProblems().join("; "));
+TXGeo.pin(P2, "Amarillo", at);                                   // Amarillo drawn where Abilene is
+const pp = TXGeo.pinProblems();
+check("a town drawn at another town's point is refused, with the distance in miles",
+      pp.length === 1 && /MISPLACED PIN: Amarillo/.test(pp[0]) && /miles/.test(pp[0]), pp.join("; "));
+let threwPins = false;
+try { TXGeo.assertPins(); } catch { threwPins = true; }
+check("...and assertPins throws on it", threwPins);
+TXGeo.drawn.pins.pop();
+const PW = TXGeo.texasProjection(state, [[-500, -500], [500, 500]]);
+const Wd = TXGeo.world(PW, { origin: nav, unit: 1 / 100 });
+const [bx, bz] = Wd.at("Barry"), [ax, az] = Wd.at("Amarillo"), [cx2, cz2] = Wd.at("Corpus Christi");
+check("world space runs x east and z south", ax < bx && az < bz && cz2 > bz && cx2 < bx + 3,
+      JSON.stringify({ bx, bz, ax, az }));
+const rings = Wd.rings(nav);
+check("a county's rings come back in world units around the origin", rings.length >= 1 && rings[0][0].length > 10 &&
+      rings[0][0].every(([x, z]) => Math.abs(x) < 1 && Math.abs(z) < 1), String(rings[0] && rings[0][0].length));
+Wd.pin("Barry", bx, bz);
+check("an object standing on its town passes the world pin check", TXGeo.pinProblems().length === 0, TXGeo.pinProblems().join("; "));
+Wd.pin("Corpus Christi", bx + 0.3, bz);
+check("an object 30 plan px off its town is refused in world space too",
+      TXGeo.pinProblems().some(x => /Corpus Christi/.test(x)), TXGeo.pinProblems().join("; "));
+TXGeo.drawn.pins.length = npin0;
+
 console.log(failures ? `\ntxgeo: ${failures} FAILED` : "\ntxgeo: all passed");
 process.exit(failures ? 1 : 0);

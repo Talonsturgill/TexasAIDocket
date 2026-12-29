@@ -23,6 +23,12 @@ and on every Reel `scripts/deck_reel.py` assembles from those scenes:
      place projects on the page's own TXGeo projection. A label more than REACH_PX from its place
      (a river: from its line) is refused, with both positions and the distance in miles. This is
      the misplaced town, caught.
+  5. THE PIN IS WHERE THE PLACE IS (2026-12-29). A town drawn as a dot, a column or an object standing
+     on a plan is recorded by TXGeo.pin (screen) or TXGeo.world(...).pin (three.js world space) at the
+     position the slide actually gave it. Each is reprojected here from the gazetteer's own point
+     through the page's own projection, and one more than PIN_PX (screen) or PIN_MILES (world) from
+     it is refused. This is the check a world-space map was missing: its labels can only be held by
+     provenance, its pins are measured.
   4. NO PAINTED MAP. An image model cannot put a town where it is, so AI image art that depicts a map
      is refused: a raster picture named as a map, a raster that fills a map scene from outside the
      committed assets, and any image-generation prompt in a plan or art file that asks for a map.
@@ -62,6 +68,10 @@ REACH_PX = 56.0
 # within this many miles of the point when the map is zoomed in far enough for that to be wider.
 LAKE_MILES = 3.0
 LAKE_REACH_CAP_PX = 220.0
+# A pin is the town itself, so it sits ON its point: this many CSS px on a screen map, this many miles on
+# a world-space plan. assets/js/txgeo.js holds the same two numbers for its in-page check.
+PIN_PX = 6.0
+PIN_MILES = 2.0
 # Coordinates from the page must match the gazetteer to this many degrees (about ten metres).
 LONLAT_EPS = 1e-4
 # A projection is screen space when its fitted extent sits inside the frame, give or take this much.
@@ -309,8 +319,10 @@ COLLECT_JS = """
 (furniture) => {
   const W = window.innerWidth, H = window.innerHeight;
   const T = window.TXGeo;
-  const out = { W: W, H: H, txgeo: !!T, projections: [], marks: [], texts: [], rasters: [] };
+  const out = { W: W, H: H, txgeo: !!T, projections: [], marks: [], pins: [], texts: [], rasters: [] };
   if (T && T.drawn) {
+    out.pins = (T.drawn.pins || []).slice(0, 4000).map(p => ({ proj: p.proj, name: p.name, kind: p.kind,
+      lonlat: p.lonlat, xy: p.xy || null, world: p.world || null, frame: p.frame || null }));
     out.projections = (T.drawn.projections || []).map(p => ({ id: p.id, extent: p.extent }));
     out.marks = (T.drawn.marks || []).slice(0, 4000).map(m => ({ proj: m.proj, name: m.name,
       kind: m.kind, lonlat: m.lonlat, xy: m.xy }));
@@ -431,6 +443,9 @@ def candidates_for(collected: dict, rec: dict) -> tuple[list[dict], list[tuple[d
             labels.append((t, hits))
             for key, kind in hits:
                 keys[key] = kind
+    for pn in collected.get("pins", []):
+        if pn.get("name") in rec["lakes" if pn.get("kind") == "lake" else "places"]:
+            keys.setdefault(pn["name"], "lake" if pn.get("kind") == "lake" else "place")
     cands = []
     for key, kind in sorted(keys.items()):
         if kind == "river":
@@ -461,6 +476,37 @@ def judge(collected: dict, projected: list[dict], rec: dict, map_scene: bool = T
         elif abs(row[0] - ll[0]) > LONLAT_EPS or abs(row[1] - ll[1]) > LONLAT_EPS:
             problems.append(f"{name} was drawn at {ll[0]}, {ll[1]}; USGS puts it at {row[0]}, {row[1]} "
                             f"({_gaz.km(ll[0], ll[1], row[0], row[1]):.1f} km away)")
+    # Rule 5: every pin where its place is, on screen or in world space.
+    by_key5 = {h["key"]: h["hits"] for h in projected}
+    pins_checked = 0
+    for pn in collected.get("pins", []):
+        name, kind = pn.get("name"), pn.get("kind") or "place"
+        if name not in rec["lakes" if kind == "lake" else "places"]:
+            problems.append(f"{name} was pinned as a {kind} but is not one in the gazetteer")
+            continue
+        hit = next((h for h in by_key5.get(name, []) if h.get("proj") == pn.get("proj")), None)
+        if not hit or not hit.get("xy"):
+            problems.append(f"the pin for {name} names a projection the page did not register with TXGeo")
+            continue
+        a, ppm = hit["xy"], hit.get("ppm") or 0.0
+        if pn.get("world") and pn.get("frame"):
+            fr = pn["frame"]
+            u = float(fr.get("unit") or 0) or 1.0
+            ex, ez = (a[0] - fr["origin"][0]) * u, (a[1] - fr["origin"][1]) * u
+            d = math.hypot(pn["world"][0] - ex, pn["world"][1] - ez) / u
+            allowed, where = PIN_MILES * ppm, f"world ({pn['world'][0]:.2f}, {pn['world'][1]:.2f})"
+            want = f"({ex:.2f}, {ez:.2f})"
+        elif pn.get("xy"):
+            d = math.hypot(pn["xy"][0] - a[0], pn["xy"][1] - a[1])
+            allowed, where, want = PIN_PX, f"({pn['xy'][0]:.0f}, {pn['xy'][1]:.0f})", f"({a[0]:.0f}, {a[1]:.0f})"
+        else:
+            continue
+        pins_checked += 1
+        if d > allowed:
+            miles = f", about {d / ppm:.1f} miles" if ppm else ""
+            problems.append(f"MISPLACED PIN: {name} is drawn at {where} but projects to {want}: {d:.1f} px off "
+                            f"where {allowed:.1f} is the most allowed{miles}. Place it with TXGeo.mark or "
+                            f"TXGeo.world(proj).at({name!r}).")
     # Rule 4: a painted map.
     if map_scene:
         for r in collected.get("rasters", []):
@@ -484,7 +530,8 @@ def judge(collected: dict, projected: list[dict], rec: dict, map_scene: bool = T
                                 f"TXGeo.texasProjection, so where it sits cannot be true by construction")
             continue
         if not screen:
-            notes.append(f"{t['text']!r}: world-space map, held by gazetteer provenance only")
+            notes.append(f"{t['text']!r}: world-space map, held by gazetteer provenance"
+                         + (f" and {pins_checked} measured pin(s)" if pins_checked else " only"))
             continue
         if t.get("box") is None:
             notes.append(f"{t['text']!r} is drawn on an offscreen canvas, so its position was not measured")
@@ -527,7 +574,7 @@ def judge(collected: dict, projected: list[dict], rec: dict, map_scene: bool = T
                                 f"which {where}: {d:.0f} px from its label where {allowed:.0f} is the most "
                                 f"allowed{miles}. Place it with TXGeo.mark(proj, {bare(key)!r}).")
     return {"map": bool(map_scene or projs), "ok": not problems, "problems": problems, "notes": notes[:20],
-            "labels_checked": checked, "marks": len(collected.get("marks", []))}
+            "labels_checked": checked, "marks": len(collected.get("marks", [])), "pins_checked": pins_checked}
 
 
 def audit_page(page, html: str | None = None, rec: dict | None = None) -> dict:
@@ -629,9 +676,9 @@ def _albers_page(fit_extent=(80, 250, 1000, 1160)):
     return proj
 
 
-def _fake_page(rec, texts, marks, proj, extent=((80, 250), (1000, 1160))):
+def _fake_page(rec, texts, marks, proj, extent=((80, 250), (1000, 1160)), pins=None):
     collected = {"W": 1080, "H": 1350, "txgeo": True, "projections": [{"id": 0, "extent": extent}],
-                 "marks": marks, "texts": texts, "rasters": []}
+                 "marks": marks, "pins": pins or [], "texts": texts, "rasters": []}
     cands, _ = candidates_for(collected, rec)
     projected = []
     for c in cands:
@@ -718,6 +765,32 @@ def self_test() -> int:
     v = judge(c, [], rec, True)
     check("a raster filling a map scene from outside the committed assets is refused, a texture is not",
           len(v["problems"]) == 1 and "texas.png" in v["problems"][0], v)
+
+    # Rule 5, the pins: a town drawn as an object, on screen and in world space.
+    def pin(name, xy=None, world=None, frame=None):
+        r = row(name)
+        return {"proj": 0, "name": name, "kind": "place", "lonlat": [r[0], r[1]],
+                "xy": xy, "world": world, "frame": frame}
+    bar, cc = proj(row("Barry")[:2]), proj(row("Corpus Christi")[:2])
+    c, p = _fake_page(rec, [], [], proj, pins=[pin("Barry", bar), pin("Corpus Christi", cc)])
+    v = judge(c, p, rec)
+    check("pins drawn on their own towns pass and are counted", v["ok"] and v["pins_checked"] == 2, v)
+    c, p = _fake_page(rec, [], [], proj, pins=[pin("Barry", [bar[0] + 40, bar[1]])])
+    v = judge(c, p, rec)
+    check("REPLAY: a town's dot set 40 px off its point is refused, with miles",
+          not v["ok"] and any("MISPLACED PIN: Barry" in x and "miles" in x for x in v["problems"]), v)
+    fr = {"origin": list(bar), "unit": 0.01}
+    wx, wz = (cc[0] - bar[0]) * 0.01, (cc[1] - bar[1]) * 0.01
+    c, p = _fake_page(rec, [label_at("Corpus Christi", [300, 300])], [], proj, extent=((-500, -500), (500, 500)),
+                      pins=[pin("Corpus Christi", world=[wx, wz], frame=fr)])
+    v = judge(c, p, rec)
+    check("a world-space pin standing on its town passes, and the note says it was measured",
+          v["ok"] and v["pins_checked"] == 1 and any("measured pin" in n for n in v["notes"]), v)
+    c, p = _fake_page(rec, [], [], proj, extent=((-500, -500), (500, 500)),
+                      pins=[pin("Corpus Christi", world=[0.0, 0.0], frame=fr)])
+    v = judge(c, p, rec)
+    check("a world-space object standing at Barry but pinned as Corpus Christi is refused",
+          not v["ok"] and any("MISPLACED PIN: Corpus Christi" in x for x in v["problems"]), v)
 
     # The static rules.
     ok_src = ('<script src="@@ASSETS@@/js/txgazetteer.js"></script><script src="@@ASSETS@@/js/txgeo.js"></script>'
