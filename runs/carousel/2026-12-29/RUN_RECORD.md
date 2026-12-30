@@ -104,7 +104,7 @@
 
 ## After the merge
 
-- **Merge.** PR 745 merged to main with every check on its head commit reading success. The Gmail draft was made twice, because the connector removed the nine linked images from the first. The second carries them as attachments and the first was deleted. No email was sent.
+- **Merge.** PR 745 merged to main with every check on its head commit reading success apart from the release job, which was skipped. The Gmail draft was made twice, because the connector removed the nine linked images from the first. The second carries them as attachments and the first was deleted. No email was sent.
 - **The deck Reel.** Slides 2, 4, 5 and 6 moved too little on the first strict measure and were rigged again on working copies, so the released slides kept their pixels. Slide 7 was rendered again with three small labels hidden. The planning room scored 52 in both rounds and released round two at its cap. Two finished cuts scored 52 each and build 3 was released at the cut cap, with one caption page at 21 characters a second. It is narrated and plays the library track Wholesome with its credit.
 - **Deck delivery.** Telegram, Instagram, Facebook, LinkedIn, TikTok, YouTube, X (three posts), Bluesky and Pinterest all accepted and scheduled for December 30th.
 - **Velocity posts.** Post 1 (Hays County's pause) reviewed at 88, post 2 (the GM settlement) at 87, and post 3 (Houston City College) approved earlier. All were accepted and scheduled for December 30th and 31st. Post 2 has no Pinterest pin, because no page on the site covers the story.
