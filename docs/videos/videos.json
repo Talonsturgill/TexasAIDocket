@@ -2,6 +2,27 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-30-the-mix-told-the-truth",
+      "date": "2026-12-30",
+      "title": "The mix told the truth",
+      "caption": "A Texas A&M team trained an AI to help spot lymphoma in dogs from photos taken through a microscope with two smartphones. It misread some cells and still called every test sample right because the diagnosis comes from the mix, and it still needs testing at other institutions.",
+      "video": "/runs/2026-12-30/dispatch.mp4",
+      "poster": "/runs/2026-12-30/poster.png",
+      "video_mobile": "/runs/2026-12-30/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-30/poster-540.jpg",
+      "county": "Brazos",
+      "beat": "animal-medicine",
+      "entities": [
+        "Texas A&M College of Veterinary Medicine",
+        "Candice Chu",
+        "canine lymphoma",
+        "College Station",
+        "Brazos County",
+        "smartphone microscope",
+        "brass balance"
+      ]
+    },
+    {
       "id": "2026-12-29-what-his-hands-know",
       "date": "2026-12-29",
       "title": "What his hands know",
