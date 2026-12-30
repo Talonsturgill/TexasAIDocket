@@ -1923,6 +1923,16 @@ def page_cps(p: Page) -> float:
     return len(" ".join(w.text for w in p.words)) / max(1e-6, p.t1 - p.t0)
 
 
+def past_breath(level: np.ndarray, thr: float, t: float, reach: float = 0.25) -> float:
+    """Where the word starts when the rise at `t` is only a breath: the gate's own onset
+    (video_gate.onset_after, which wants speech that lasts, not one loud 5 ms step) when it falls
+    within `reach`, else `t`. On December 30th, 2026 a soft breath at 50.07 s put a page up 4.2 frames
+    before "UT News" at 50.21 s, because the rise was read by speech_runs and the gate reads it by level."""
+    import video_gate
+    got = video_gate.onset_after(level, thr, t, t + reach)
+    return got if got is not None else t
+
+
 def snap_to_voice(words: list, voice: np.ndarray | None, rate: int) -> None:
     """T1, on the sound (December 10th, 2026). whisper.cpp's word starts run early: the first velocity
     post of that day had 8 of its 19 captions up 4 to 5 frames before their word. So each word starts
@@ -1940,7 +1950,7 @@ def snap_to_voice(words: list, voice: np.ndarray | None, rate: int) -> None:
         # about" crossed the next pause and came up 0.9 s late (December 27th, 2026).
         on = [a for a in rises if w.t0 - 1 / FPS <= a <= w.t0 + 0.1]
         if on:
-            w.t0 = max(last, on[0])
+            w.t0 = max(last, past_breath(level, thr, on[0]))
             w.t1 = max(w.t1, w.t0)
             last, opens = w.t0, ends_sentence(w.text)
             continue
@@ -3214,6 +3224,13 @@ def selftest() -> int:
         snap_to_voice(page, gap_v, rt)
         check("a sentence's first word already on the start of speech is not sent past the next pause",
               abs(page[1].t0 - 2.0) <= 1 / FPS)
+        hop = video_gate.ONSET_HOP_S
+        lv = np.full(int(2.0 / hop), -60.0)
+        lv[int(1.0 / hop):int(1.07 / hop)] = -41.0      # a breath just under the gate's level
+        lv[int(1.03 / hop)] = -39.0                     # and one step of it just over
+        lv[int(1.14 / hop):] = -15.0
+        check("a breath before a sentence is not taken for its first word",
+              abs(past_breath(lv, -40.0, 1.03) - 1.14) <= 0.011 and abs(past_breath(lv, -40.0, 1.2) - 1.2) < 1e-9)
         cue = lambda a, b, txt: {"start": a, "end": b, "text": txt}
         bad_t1, offs = video_gate.caption_timing([cue(0.35, 1.9, "One line."), cue(1.9, 4.0, "Two more words.")],
                                                  vox, rt)
