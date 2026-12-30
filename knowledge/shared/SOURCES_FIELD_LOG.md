@@ -2897,3 +2897,11 @@ and was read through `fetch_doc.py`.
 - **`services.austintexas.gov/edims/document.cfm` ordinances carry a scanned text layer** whose dates have stray spaces. Quote the layer as it reads.
 - **KUT closes its article paths to this project in robots.txt and `crawl_boundary.forbidden()` does not list it.** `reverify.py` refuses it. Nothing in the record rests on it tonight.
 - **CourtListener's search API answers 401 without an account,** and the Texas Tribune feed at `feeds.texastribune.org/feeds/main/` answers whole.
+
+## 2026-12-29
+
+- **`tech.utexas.edu` answers 403 to this project's agent through `curl` and `fetch_doc.py` and reads whole through WebFetch.** The ClearDay page was read there twice with the same text both times. Its robots.txt does not close it.
+- **`news.utexas.edu` feature stories read whole and carry the byline, the date and long direct quotations.** The page date is the citation date.
+- **`texreg.sos.state.tx.us` answered 502 again.** The issue is read through `sos.texas.gov/texas-register/pdf/current-issues`.
+- **arXiv serves an HTML build of a paper (`arxiv.org/html/<id>`) with its tables and captions as text.** The accessibility study prints two different counts for one figure (384 in a caption and 364 in the text), so read both before quoting either.
+- **CourtListener was not polled.** Its search answers 401 without an account.

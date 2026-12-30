@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    5,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "1fbf982248e394a7eee1815f4a06ada2d391846cb2164bcbc28d6c98b685ebc8",
+    "render/slide-01.png": "bb51c6112c9ab0a0652402c11bfc34b994ac413094a8dfdcb315b3482ca25d6c",
+    "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-05.html": "0a08308463dbdf05e601959b92378f605fe87a5badfeda75ed8ab34eb3b20ab4",
+    "render/slide-05.png": "d22121192675fdd7984868b3a222f282074ba2acb5dbbc15489e686e8d3f10f8",
+    "slides/slide-09.html": "e82d26729ced571584883b629b0f3839d1b25b70f0a0f7ba7c4de6934f3d1f24",
+    "render/slide-09.png": "8f1dab95871779f80835d14997b514559d01fe06375d12b3a33d90d5c4c5c2a9"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 29.2,
+      "mid": 0.371,
+      "dark": 0.217,
+      "grey_mid": 0.003,
+      "vivid": 0.675,
+      "median_C": 39.6
+    },
+    {
+      "frame": "slide-05.png",
+      "median_L": 38.9,
+      "mid": 0.602,
+      "dark": 0.027,
+      "grey_mid": 0.007,
+      "vivid": 0.711,
+      "median_C": 35.7
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 45.5,
+      "mid": 0.721,
+      "dark": 0.007,
+      "grey_mid": 0.012,
+      "vivid": 0.815,
+      "median_C": 41.0
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "1fbf982248e394a7eee1815f4a06ada2d391846cb2164bcbc28d6c98b685ebc8",
+      "render/slide-01.png": "bb51c6112c9ab0a0652402c11bfc34b994ac413094a8dfdcb315b3482ca25d6c",
+      "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "0a08308463dbdf05e601959b92378f605fe87a5badfeda75ed8ab34eb3b20ab4",
+      "render/slide-05.png": "d22121192675fdd7984868b3a222f282074ba2acb5dbbc15489e686e8d3f10f8",
+      "slides/slide-09.html": "e82d26729ced571584883b629b0f3839d1b25b70f0a0f7ba7c4de6934f3d1f24",
+      "render/slide-09.png": "8f1dab95871779f80835d14997b514559d01fe06375d12b3a33d90d5c4c5c2a9"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "An oversized steel-legged classroom desk with one giant printed sheet draped over its front edge and curling onto a plank floor, an ordinary student desk cropped at right, late sun on a red wall and green chalkboard",
+        "visual_consequence": "The sheet pours off a desk that towers over the ordinary desk beside it, so one reader's page is visibly too big for normal furniture and the headline's question reads from the picture",
+        "weakness": "Image unchanged since r2 to r4 (same digest bb51c611...). Re-read the full frame and tiles r2c1, r2c2, r3c1 and r3c2 at native size, and the pass holds. The sled feet sit on pads with floor contact and shadow (r3c2). The plank floor carries grain and sun patches to the frame edge. The sheet has curl, thickness and a shadowed underside with print showing through the rolled end (r3c1). Residual, not blocking: pink speckle along the print-dash edges (r2c1, r2c2), and the top's front edge still reads as two stacked rounded bars (r2c1, r2c2)",
+        "repair": "none required (optional polish: clean the dash-edge speckle and merge the doubled top edge into one rounded lip)",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "1fbf982248e394a7eee1815f4a06ada2d391846cb2164bcbc28d6c98b685ebc8",
+          "render/slide-01.png": "bb51c6112c9ab0a0652402c11bfc34b994ac413094a8dfdcb315b3482ca25d6c",
+          "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 5,
+        "role": "evidence",
+        "subject": "A hall of research pages pegged on red lines under arched windows, most scrawled over in red and violet, one huge near off-white page curling out of the frame on two aqua pegs, two smaller pages on aqua pegs deeper in the hall",
+        "visual_consequence": "Out of a hall of struck-through papers only a few hang clean on aqua pegs, so near-total failure against a handful of full passes reads from the peg colour and the struck versus clean paper",
+        "weakness": "Image unchanged since r3 (same digest d2212119...). The r3 and r4 pass holds on the unchanged pixels, confirmed again in the three-frame proof. Residual, not blocking, carried forward: the aqua pegs are uniformly lit flat capsules with no jaw or shading gradient, and the third passing page is only a few pixels of aqua at 432 px",
+        "repair": "none required (optional polish: give the aqua pegs the shaded two-jaw peg model of the wooden ones, and move the third passing page one line nearer)",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-05.html": "0a08308463dbdf05e601959b92378f605fe87a5badfeda75ed8ab34eb3b20ab4",
+          "render/slide-05.png": "d22121192675fdd7984868b3a222f282074ba2acb5dbbc15489e686e8d3f10f8"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "A near green banker's lamp with a brass stem, pull chain and spun brass foot beside a page, pencil and two aqua flags on a long oak reading table, more lamps receding on two tables, an empty spindle chair with headphones on its seat",
+        "visual_consequence": "The lamps are lit and the chair is empty, so the page sits under the light with nobody checking it",
+        "weakness": "The r4 flag repair landed in the new image (8f1dab95..., tile r3c2). Each flag now has a translucent glued half with the page's print dashes showing through, a soft fold where it leaves the page edge, saturated aqua through the middle, and a pale warm lit end that curls up with a thin light cut edge. The offset contact shadow sits on the table. The flags now read as paper under the lamp and no longer as flat stickers. The oak boards still hold from r4 (seams, staggered joints, straight grain, reflected warm pool). Residual, not blocking: the two flags are identical copies in shape and curl, and the chair legs still carry the dark scribbled vein texture (r2c2, r3c2). The near table still shows no apron edge against the purple floor at left (r2c1)",
+        "repair": "none required (optional polish: vary the second flag's length and curl, and give the chair legs a straight turned-wood grain)",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "e82d26729ced571584883b629b0f3839d1b25b70f0a0f7ba7c4de6934f3d1f24",
+          "render/slide-09.png": "8f1dab95871779f80835d14997b514559d01fe06375d12b3a33d90d5c4c5c2a9"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 5,
+    "visual_argument": "A desk the wrong size asks whose trouble this is. The deck shows his tools, then a scrambled page, then a hall of a hundred papers where three are lit, so the trouble moves from one reader to the papers. The fix arrives as three clean pages and ends on an empty chair and a page nobody has checked.",
+    "build_risk": "Frame 5 must keep its near pages huge and its three lit pages countable at 432 px, and frame 9 needs 28 separable lamps.",
+    "distinct_from_recent": "December 25th was a clinic, the 26th a Gulf shore, the 27th a pool and street lamps, the 28th a freeway ramp with a sweeper. This deck is a classroom, a kitchen table, a screen at nose distance, a carved page, a hung hall, a rubber stamp, a whiteboard, a stone ramp and a library at dusk."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "1fbf982248e394a7eee1815f4a06ada2d391846cb2164bcbc28d6c98b685ebc8",
+      "render/slide-01.png": "bb51c6112c9ab0a0652402c11bfc34b994ac413094a8dfdcb315b3482ca25d6c",
+      "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "5": {
+      "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-05.html": "0a08308463dbdf05e601959b92378f605fe87a5badfeda75ed8ab34eb3b20ab4",
+      "render/slide-05.png": "d22121192675fdd7984868b3a222f282074ba2acb5dbbc15489e686e8d3f10f8"
+    },
+    "9": {
+      "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "e82d26729ced571584883b629b0f3839d1b25b70f0a0f7ba7c4de6934f3d1f24",
+      "render/slide-09.png": "8f1dab95871779f80835d14997b514559d01fe06375d12b3a33d90d5c4c5c2a9"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "1fbf982248e394a7eee1815f4a06ada2d391846cb2164bcbc28d6c98b685ebc8",
+    "slide-01.png": "bb51c6112c9ab0a0652402c11bfc34b994ac413094a8dfdcb315b3482ca25d6c",
+    "slides/slide-05.html": "0a08308463dbdf05e601959b92378f605fe87a5badfeda75ed8ab34eb3b20ab4",
+    "slide-05.png": "d22121192675fdd7984868b3a222f282074ba2acb5dbbc15489e686e8d3f10f8",
+    "slides/slide-09.html": "e82d26729ced571584883b629b0f3839d1b25b70f0a0f7ba7c4de6934f3d1f24",
+    "slide-09.png": "8f1dab95871779f80835d14997b514559d01fe06375d12b3a33d90d5c4c5c2a9"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "bb51c6112c9ab0a0652402c11bfc34b994ac413094a8dfdcb315b3482ca25d6c",
+      "from_sha256": "bb51c6112c9ab0a0652402c11bfc34b994ac413094a8dfdcb315b3482ca25d6c",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-05.png",
+      "to_sha256": "d22121192675fdd7984868b3a222f282074ba2acb5dbbc15489e686e8d3f10f8",
+      "from_sha256": "d22121192675fdd7984868b3a222f282074ba2acb5dbbc15489e686e8d3f10f8",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "8f1dab95871779f80835d14997b514559d01fe06375d12b3a33d90d5c4c5c2a9",
+      "from_sha256": "8f1dab95871779f80835d14997b514559d01fe06375d12b3a33d90d5c4c5c2a9",
+      "psnr_db": 999.0
+    }
+  ]
+}

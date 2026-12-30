@@ -10,7 +10,7 @@ The Nuclear Regulatory Commission has proposed a wholesale revision of its react
 - Comment closes: 2026-08-31
 - Take part: https://www.federalregister.gov/documents/2026/07/16/2026-14341/modernizing-reactor-licensing-safety-oversight-and-siting-practices
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -64,6 +64,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The Federal Register record for the reactor licensing and siting proposal still gives August 31st, 2026 as the close of comments. No final rule appears in the record cited here.
 - 2026-12-23 · The reactor licensing proposal still carries its August 31st comment close in the Federal Register, and no final rule has replaced it.
 - 2026-12-26 · The reactor licensing comment window is still closed and no final rule has been published that could be found.
+- 2026-12-29 · No final reactor licensing rule could be found. The comment window is closed.
 
 ## Evidence
 

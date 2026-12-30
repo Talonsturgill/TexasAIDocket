@@ -22,7 +22,7 @@ The Federal Aviation Administration has published a draft environmental assessme
 - Comment closes: 2026-10-11
 - Take part: https://www.faa.gov/uas/advanced_operations/nepa_and_drones
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -70,6 +70,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The federal comment window on round the clock Zipline drone deliveries has closed, and no decision has been posted. Some accounts of it are closed to rereading.
 - 2026-12-23 · The Zipline round the clock flight review has not moved since comments closed on October 11th. Some published accounts of it are closed to rereading.
 - 2026-12-26 · The comment window closed on October 11th. The aviation agency's final decision is not confirmed.
+- 2026-12-29 · The aviation agency's decision on Zipline is still not confirmed. The comment window closed on October 11th, and some published accounts could not be reread.
 
 ## Evidence
 

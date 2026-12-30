@@ -11,7 +11,7 @@ Item 61 on the Austin City Council's regular meeting agenda for August 27th, 202
 - Public access: Public meeting
 - Take part: https://www.austintexas.gov/council/2026/20260827-reg
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -62,6 +62,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · Austin's resolution on writing data centers into the land development code still reads as quoted, and no code amendment has been posted on the sources cited here.
 - 2026-12-23 · Austin's data center land code resolution is still pending with no new council action.
 - 2026-12-26 · The Austin resolution on data center standards reads as it did.
+- 2026-12-29 · Austin's resolution on data center standards still reads as quoted, with no later vote confirmed.
 
 ## Evidence
 

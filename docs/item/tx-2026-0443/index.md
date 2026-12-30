@@ -10,7 +10,7 @@ The National Highway Traffic Safety Administration is replacing its guidance on 
 - Comment closes: 2027-07-31
 - Take part: https://www.federalregister.gov/documents/2026/07/31/2026-15484/updating-and-expanding-guidance-on-safe-development-and-deployment-of-automated-driving-systems
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -22,6 +22,7 @@ The National Highway Traffic Safety Administration is replacing its guidance on 
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-26 · Admitted with the comment window still open.
+- 2026-12-29 · Comments on the driverless guidance are still being taken, closing July 31st.
 
 ## Evidence
 

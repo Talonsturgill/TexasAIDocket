@@ -11,7 +11,7 @@ A resolution on the Austin City Council's August 27th, 2026 agenda directs staff
 - Public access: Public meeting
 - Take part: https://www.austintexas.gov/council/2026/20260827-reg
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -59,6 +59,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-17 · The resolution to write data center rules into the land code still shows no recorded vote. The one news account of it stays as it was first read.
 - 2026-12-23 · Austin's land code resolution for data centers awaits further action. One published account of it is closed to rereading.
 - 2026-12-26 · The Austin land code resolution reads as it did. One published account could not be reread.
+- 2026-12-29 · Austin's land code resolution still reads as quoted. One published account could not be reread.
 
 ## Evidence
 

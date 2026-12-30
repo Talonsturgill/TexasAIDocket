@@ -10,7 +10,7 @@ The National Telecommunications and Information Administration submitted its Int
 - Comment closes: 2026-11-09
 - Take part: https://www.federalregister.gov/documents/2026/09/09/2026-18303/agency-information-collection-activities-submission-to-the-office-of-management-and-budget-omb-for
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -59,6 +59,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The comment window closed on November 9th.
 - 2026-12-23 · The household internet survey proposal has not moved since its comment window closed on November 9th.
 - 2026-12-26 · The comment window closed on November 9th. The survey office has not published its decision.
+- 2026-12-29 · No decision on the household internet survey could be found. The comment window closed on November 9th.
 
 ## Evidence
 

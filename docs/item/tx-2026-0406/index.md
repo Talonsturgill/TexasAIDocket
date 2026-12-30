@@ -10,7 +10,7 @@ Staff of the Public Utility Commission of Texas asked for comments on November 5
 - Comment closes: 2026-12-14
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59999&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -29,6 +29,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The December 14th, 2026 deadline for comments and hearing requests has passed. The filing list in Project No. 59999 now carries comments from developers, power companies and members of the public, and the commission has not yet acted on the staff proposal.
 - 2026-12-23 · The staff's standard large load contract still awaits a commission decision in Project No. 59999. The comment and hearing request deadline of December 14th has passed.
 - 2026-12-26 · The standard interconnection contract is still a staff proposal. The commission has not adopted it.
+- 2026-12-29 · The commission has not adopted the standard contract, which is still a staff proposal.
 
 ## Evidence
 

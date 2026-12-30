@@ -1,0 +1,191 @@
+{
+ "weighted_score": 7.332,
+ "judges": [
+  6.97,
+  7.876,
+  7.38
+ ],
+ "spread": 0.906,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.6,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.6,
+    7.8
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    8.2,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 6.5,
+   "weight": 0.2,
+   "judges": [
+    5.5,
+    8.3,
+    6.5
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    8.0,
+    7.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.8,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.4,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.6,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "note": "the judges disagree by 0.91, which is wider than 0.75. The deck is not understood yet and the disagreement is worth more than the median. Read the outlier's reasoning before acting on the number",
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The coral result slab and the magnifier fill the frame, but the 'wrong paper first' reads as abstract terrain. Nothing marks the top result as foreign or wrong.",
+     "fix": "Crop tighter on the top slab so it owns half the frame. Give its glyph blocks a visibly different rhythm and shape from every slab below it, and set the magnifier directly over that slab."
+    },
+    {
+     "judge": 2,
+     "problem": "The left quarter is an unmodelled magenta wall and blurred floor (dead zone), and the heavy depth blur over the lower slabs turns the search results into abstract stripes at 432 px.",
+     "fix": "Swing the camera so the monitor bezel and glass fill the left edge, and cut the blur so the lower result slabs stay readable as rows behind the type."
+    },
+    {
+     "judge": 3,
+     "problem": "The 'wrong paper' isn't visible: the slabs read as a server rack, the coral top slab isn't clearly the odd one out, and the left third is an unmotivated blur.",
+     "fix": "Make the top result slab the one coral card under the lens with a visibly different glyph rhythm (Hangul-like block shapes, never legible text) and the slabs below it cream, and replace the left blur with the monitor bezel edge in focus."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The one unstamped coloured chart reads as a properly described figure, which the source refutes. The tabletop is a flat orange field with speckle and no grain or light falloff.",
+     "fix": "Lower the stamp until it contacts the twentieth window mid-thump, so all twenty carry the label. Give the blotter a raking lamp pool with falloff to plum at the edges."
+    },
+    {
+     "judge": 2,
+     "problem": "The type sits on a flat plum back wall cut off by a hard horizontal at the table line, which reads as a plate. The one non-generic chart, the 'one in twenty', is hidden under the stamp die, so the count doesn't read at feed size.",
+     "fix": "Drop the camera so the desk runs to a lit blotter or a soft-focus wall behind the type, and lift the stamp so the single bright chart sits fully visible in the stamp's shadow, beside the 19 identical icons."
+    },
+    {
+     "judge": 3,
+     "problem": "The headline and body sit on a flat plum wall band that works like a plate across the top 40 percent, and the one unstamped colourful tile implies real descriptions the source says almost never exist.",
+     "fix": "Raise the camera so the blotter and sheet run to the top edge with the type in the sheet's blank head margin, and stamp the last tile too, the stamp caught mid-thump, so every figure gets the same label."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The top 45 percent is an empty textured purple field and the carved tablet only starts below mid-frame, so the subject is under half the frame and the wire runs off the bottom.",
+     "fix": "Push the camera in and raise the tablet so the carved columns and the gutter-crossing wire fill from about y 40 percent down, with the headline set in the tablet's own uncarved head margin."
+    },
+    {
+     "judge": 3,
+     "problem": "At feed size the carved two-column page reads as bricks and orange plumbing, and the top half is a flat purple field the type was laid onto, so the image owns only the lower half.",
+     "fix": "Pull the camera down to a low raking angle so the limestone tablet fills the frame edge to edge with the headline seated in its uncarved head margin, and make the copper wire one continuous bright line weaving left column to right column, so the scramble path reads as a single gesture."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The 'ramp' reads as a flat bare sand terrace between railings with a paved apron in front. Nothing climbs, and the storyboard's 'paved almost to the top' is not visible, so the metaphor and the four-row count lose their scale.",
+     "fix": "Drop the camera to about 0.4 m at the ramp foot and tilt the slab to a visible 1:12 rise toward the colonnade. Pave the lower two thirds in limestone and leave the four bare rows at the top, so the count sits at the end of a visible climb."
+    },
+    {
+     "judge": 2,
+     "problem": "The 'unpaved' four courses render as glossy orange wood-grain planks, so the unfinished ramp reads as a finished deck. The surface is flat with no visible slope, the arcade backdrop is a flat tiled texture, and the ground is an empty peach plane.",
+     "fix": "Tilt the ramp up and away from a low camera beside the steps. Make the last four courses matte raked sand with string lines and the laid courses chamfered limestone with joint shadows, and replace the arcade texture with a modelled limestone wall."
+    }
+   ]
+  },
+  {
+   "slide": 1,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The hook asks about a desk 'this big' but nothing gives the scale. The small student desk is cropped to a sliver at the right edge, so the big desk reads as an ordinary table.",
+     "fix": "Bring the ordinary student desk fully into frame beside the big desk at the same depth, about half its height, so the size difference reads in one glance."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The third aqua-pegged page is a few pixels at 432 px. A clean cream page on wooden pegs at top right reads as a fourth passing page.",
+     "fix": "Move the third aqua-pegged page one line nearer at about twice its size, and scrawl or dim the top-right wooden-pegged page so that only aqua pegs hold clean sheets."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.332, 0.668 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.6 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

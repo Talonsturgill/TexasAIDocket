@@ -1,0 +1,7 @@
+# Slide 06 concepts, "What's in the figure? A figure."
+
+1. **The proof board and the stamp.** A cream proof board of twenty mounted little charts lies on an oxblood leather blotter, nineteen already thumped with the same plum block that shows only a blank sun and hill, and a fat pecan rubber stamp hangs over the last bright chart, its shadow already on it. Only this beat has twenty different pictures given one identical mark, which is exactly what a label like Image does.
+2. **The stamp press on a line.** Twenty framed figures ride a short conveyor under a bench press whose die prints the same blank picture block on each, one coming up to the die. It says "automatic and identical", but it is a machine from boxes and a factory reading the story does not have.
+3. **The gallery of placards.** A small gallery wall of twenty framed charts, each with the same blank museum placard screwed beneath, one placard still in a hand on its way to the last frame. It carries the "every one gets the same label" joke, but it needs a hand at close scale and the label reads as a word card.
+
+**Pick: 1.** It is the only one where the mark is literally laid on top of the picture and erases it, which is the sentence (a figure described as "a figure"), and it keeps to one object a stranger reads in a second, the stamp. It is an aerial raking desk shot, unlike frame 5's wide eye-level hall and frame 7's desk-height medium.

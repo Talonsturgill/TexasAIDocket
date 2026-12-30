@@ -9,7 +9,7 @@ ERCOT issued a market notice on September 2nd, 2026 setting a workshop for Octob
 - Public access: Public meeting
 - Take part: https://www.ercot.com/services/comm/mkt_notices/M-A090226-01
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -59,6 +59,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The grid operator's material on curtailing a large load under Senate Bill 6 still reads as quoted, and no final curtailment procedure has been posted.
 - 2026-12-23 · ERCOT's large load curtailment work stands as last read after its October workshop.
 - 2026-12-26 · The October workshop's date has passed and no final rule has been published that could be found.
+- 2026-12-29 · No final curtailment rule could be found after the grid operator's workshop.
 
 ## Evidence
 

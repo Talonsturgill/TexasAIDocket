@@ -1,0 +1,74 @@
+{
+  "verdict": "revise",
+  "momentum": "Builds well from 1 to 5. Slide 1 asks whose desk it is and holds the answer, 2 answers with the man and his brick laptop, 3 shows the search that failed and 4 shows the reading order breaking. That puts the reader in Day's hands and earns 5. From 5 to 7 it keeps moving: the papers, then the figures, then the tool. It stalls at 8, the one frame that leaves the page motif (sheet, carved page, hanging pages, stamped proof, three standing pages) for a stock outdoor ramp, and it says less than its own copy. Its data in the art (four bare rows) can't be counted at feed size, because the bare section is one orange band at the foot of the ramp and not the top four courses. Slide 9 recovers: the headphones from 2 waiting beside an unchecked aqua page under the lamps is a real ending, and the open question lands. One small leak: the last sentence on 3 ('His own AI workflow finds the paper and hands him a link') spends 7's payoff early.",
+  "the_turn": "Slide 5. The trouble moves from one reader to the papers, and the hall of a hundred pages makes the scale physical. It is set up by 3 and 4 and paid off by 6.",
+  "rhythm": "Weight varies well. Type is seated top on 1, 2, 8 and 9, bottom on 3 and 7, and left or side on 4, 5 and 6, and scale moves from wide (1, 5, 8, 9) to close (2, 3, 4) to aerial (6) to medium (7). Density does not vary. Every body runs about 33 to 40 words over three to five lines, so no frame breathes. A shorter dek on 2 or 8 would give the swipe a rest before 9's question.",
+  "rotation": "Read off the sheet: 1 FULL_BLEED, 2 OBJECT_AND_CAPTION, 3 CLOSE_CROP, 4 DOCUMENT, 5 FIGURE_SCALE, 6 OBJECT_AND_CAPTION, 7 SPLIT_HORIZON, 8 FULL_BLEED, 9 FIGURE_SCALE. Under BESPOKE that is allowed, and the spine holds the nine together as one post: the same plum type wash, serif headline, mono kicker and counter, site line in one place, people tone palette, and aqua only on 5, 7 and 9 as a page built for a screen reader. The motif of the page evolves across 1, 3, 4, 5, 6, 7 and 9, and the headphones on 2 come back at 9. Slide 8 is the one frame where the spine is carried by the type alone. Its green grass and blue sky sit outside the declared palette of pecan, limestone, chalkboard, terracotta, plum and brass.",
+  "must_fix": [
+    {
+      "slides": [8],
+      "problem": "Weakest frame and a motif break. Default kit trees, flat green grass with a horizon band, steps drawn as black stripes, and a bare pale paving foreground across the bottom fifth. The 'four bare rows that are the months left' read as one orange board area at the near end, so the number in the copy isn't visible in the art.",
+      "fix": "Re-shoot low at the foot of a limestone ramp that fills the lower two thirds, paved toward the lens. Put four clearly separated bare sand courses at the TOP between string lines, with the mallet and paver stack beside them. Crop out the lawn and park trees, warm the sky toward the people palette and model the steps as real chamfered limestone treads."
+    },
+    {
+      "slides": [6],
+      "problem": "The stamp idea doesn't read. The 19 'stamped' windows still show their own distinct charts under a pink tint, so they look like 19 different figures rather than the same mark on every picture. Three dark windows near the stamp also blur the 19 of 20 count. The die shows coloured bars, not wet plum ink.",
+      "fix": "Make each stamped window an identical opaque plum block with one embossed mark, the chart hidden underneath. Leave exactly one bright, full colour chart under the hovering stamp, and give the die a solid wet plum face."
+    },
+    {
+      "slides": [3, 7],
+      "problem": "The last sentence on 3 gives away 7's payoff (the workflow that finds the paper), which dulls the tool reveal.",
+      "fix": "End 3 on the wrong result. Let 7 introduce the workflow, keeping every claim id the same."
+    }
+  ],
+  "cuttable": [],
+  "craft": {
+    "predicted_artwork_score": 7.0,
+    "weakest_frames": [
+      {
+        "slide": 8,
+        "score": 6.0,
+        "cause": "b",
+        "problem": "Leans on defaults: kit trees and grass, a horizon band, flat striped stairs, an eventless pale foreground, and the counted bare rows not legible. Its largest object, the ramp, is less modelled than the park around it.",
+        "fix": "Re-shoot low so a chamfered limestone ramp fills the lower two thirds, with four distinct bare sand courses at the top between strings and no lawn or park trees in frame."
+      },
+      {
+        "slide": 1,
+        "score": 7.0,
+        "cause": "b",
+        "problem": "The largest object, the enlarged sheet, reads as a flat pink banner with icon bars. Its fold to the floor changes colour abruptly with no thickness, curl shading or contact shadow, and the desk top is a thin slab. The top half is a bare red wall behind the type.",
+        "fix": "Model the sheet as heavy paper: a real curl over the desk edge, soft form shading, a cast shadow on the floor and the same cream albedo on both faces."
+      },
+      {
+        "slide": 6,
+        "score": 7.0,
+        "cause": "d",
+        "problem": "The stamped windows read as 20 different tinted charts, so the image's argument (one identical label on every figure) is unreadable. The ink pad sits loosely, with weak contact.",
+        "fix": "Replace the 19 stamped windows with identical opaque plum stamp blocks and leave one full colour chart under the stamp."
+      },
+      {
+        "slide": 5,
+        "score": 7.5,
+        "cause": "c",
+        "problem": "The lower right quarter is an empty grey lavender floor holding a lone flowerpot. The near lit page is a flat card with a thick sticker-like aqua outline, not translucent paper, and the 75, 22 and 3 split is hard to tell apart in the back rows.",
+        "fix": "Bring the near page's cast shadow and backlit translucency onto the floor in the lower right, drop the pot, and make the 75 visibly darker or scrambled against the 22."
+      }
+    ],
+    "cross_frame": [
+      {
+        "cause": "e",
+        "slides": [6, 7, 8],
+        "problem": "Three bright frames in a row (yellow noon, white board, blue sky) after the plum and lavender middle. Slide 8's saturated blue and green is the one undeclared cut in the people palette, so the tonal arc jumps there instead of settling toward 9's dusk.",
+        "fix": "Warm 8 toward late gold limestone with a peach and violet sky so 7 to 9 reads as day turning to dusk."
+      },
+      {
+        "cause": "a",
+        "slides": [5, 7, 9],
+        "problem": "Not repeated shots, but all three carry the same flat icon page (bars plus a five bar chart) with a thick aqua outline. Fine as the accent device, but the page itself is a 2D graphic, not modelled card, on all three.",
+        "fix": "Give the aqua pages real thickness, a soft edge glow and contact shadow, keeping the same page design so the device still carries."
+      }
+    ],
+    "showstopper_frame": 4,
+    "note": "Crop files under out/2026-12-29/render/crops couldn't be located by name (no listing tool available to this worker), so texture calls are made from the full 2160 px renders and not from 100 percent tiles. Frame 8's defects are composition level and visible at full size."
+  }
+}

@@ -11,7 +11,7 @@ A Soluna company registered Project Kati II with the Texas Department of Licensi
 - Public access: Write to the decider
 - Take part: https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027003019
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -27,6 +27,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The state licensing record for the Kati 2 project still reads as quoted. The developers' January press release did not answer this time, so its wording is unconfirmed today.
 - 2026-12-23 · Soluna's Kati II registration with the state still reads as quoted. The company's earlier press release is closed to rereading and stands as first read.
 - 2026-12-26 · The state registration for Project Kati II is unchanged.
+- 2026-12-29 · The Project Kati II registration still reads as filed. One published account could not be reread.
 
 ## Evidence
 

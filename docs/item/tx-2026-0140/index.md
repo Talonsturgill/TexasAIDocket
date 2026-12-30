@@ -11,7 +11,7 @@ The National Highway Traffic Safety Administration opened Audit Query AQ26002 on
 - Public access: Write to the decider
 - Take part: https://static.nhtsa.gov/odi/inv/2026/INOA-AQ26002-17078.pdf
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -55,6 +55,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The federal audit of how Tesla certified the Cybercab is still open, with no finding posted.
 - 2026-12-23 · The federal audit of how Tesla certified the Cybercab remains open as last read.
 - 2026-12-26 · The federal audit of the Tesla certification is still open.
+- 2026-12-29 · The federal audit of the Cybercab certification has no posted outcome.
 
 ## Evidence
 

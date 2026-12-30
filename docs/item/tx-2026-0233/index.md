@@ -9,7 +9,7 @@ Soluna Holdings and Applied Digital agreed on October 21st to form a jointly own
 - Public access: Write to the decider
 - Take part: https://www.solunacomputing.com/news/q3-2026-results/
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -38,6 +38,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · Briscoe County's approval of the Soluna and Applied Digital data center beside the wind farm still reads as quoted, with no construction milestone posted.
 - 2026-12-23 · The Briscoe County data center plan beside the wind farm stands as last read.
 - 2026-12-26 · The planned data center beside the wind farm has no new filing.
+- 2026-12-29 · No new filing on the data center beside the Briscoe wind farm could be found.
 
 ## Evidence
 

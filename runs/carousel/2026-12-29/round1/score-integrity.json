@@ -1,0 +1,76 @@
+{
+  "lens": "integrity",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Six frames are strong, rounded, vivid and specific to their sentences. 01: the oversized desk and the poured sheet with its curl and floor contact. 04: carved bars with copper wire crossing the gutter on every line, raking shadow. 05: the near page on aqua pegs bleeds off the bottom edge. 06: the stamp with its turned grain over the one unstamped chart. 09: the emerald lamp, flagged page and empty chair. The three counted pictures hold up when counted in pixels. 06: 20 windows on the sheet, 19 carrying the same plum image-icon stamp and 1 coloured chart under the die, which matches figures.windows 20 and windows_stamped 19. 05: exactly 3 aqua-pegged pages (the near one, one at mid-hall about x345 y440, one deep at about x775 y715). The third is a few pixels at 432 px, which art_preflight concedes, so the count of 3 can't really be read at feed size. The 100 total can't be counted because the type block covers part of the hall. 08: four pink string lines over the bare sand, which reads as four bare courses, but only at full size. Charges: 03 is a blurred monitor and magnifier whose lower third is a dead wash, and machine QA flags it top-loaded at 36% bottom density. 07's bottom third is also dead (39%), and its type sits on a dark wash plate. 08's ramp, stairs and bare courses read as a pink plaza, and the type runs across the colonnade. Several frames (06, 07, 08) seat body text on blurred dark blobs that act as plates."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.5,
+      "why": "The spine holds across the contact sheet: one serif headline face, a mono kicker and counter, cite line and site line in the same seats, the people tone's coral, plum and terracotta palette on all nine, and the page motif runs sheet, laptop screen, search slabs, carved page, hung pages, stamped proof, three outputs and the flagged page. The accent's one meaning is diluted. Signal aqua is declared only for a page built for a screen reader (frames 5, 7, 9), yet 07's whole top band and the wall behind the whiteboard are a saturated teal, 02 has a teal box at the right edge, and 09's lamp glass is a near-aqua emerald, so at feed size the accent hue shows up on objects that aren't pages. The story runs in order."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 5.5,
+      "why": "Every slide numeral traces to figures.json and back to a claim: 19,997 (c30), 75 and 3 per hundred (c32 and c33 rounded by a stated rule), 8.5 (c35), 95 (c36), 33 (c2), 28 (c11), 2027 (c14), four months_left (Dec to Apr) and 20 and 19 windows. The caption's 74.9 and 634 are printed values. The fault is what the closing argument rests on. Slides 7, 8 and 9 and the caption publish c19, c20, c22, c23 and c24 from S2 (tech.utexas.edu ClearDay page). claims.json marks all five quote_basis webfetch_only, confidence medium, with no saved text. Its verification_note says code should re-fetch S2 before it publishes them, and the 12-30 re-fetch covered S1, S3, S5 and S6 only. Slide 9's 'The ClearDay page gives no accuracy figure' is an absence asserted from a summarizer's reading of a page c25's basis says 'wasn't read in full by code'. It is printed flat, with no hedge. Smaller looseness: slide 4's 'Texas State' comes from c27's claim text, not its quote ('The disability office'), and 'learned the software himself' adds 'himself' to 'He had to learn OCR software'. Slide 3's 'library database' adds 'library' to the quote's 'a database'. Slide 3 draws a magnifier on an arm, a tool no claim gives him. Slide 8's headline 'The digital ramp is due in April' drops both the attribution to UT News and the year. Under the house rule a yearless date reads as the post's own year, and April 2026 has passed. The caption uses c5 ('his AI workflow finds it and hands him a link'), but first_comment.txt never cites c5, although copy.json's concerns say it does. first_comment.txt also lacks the record URL line that copy.json's first_comment carries, so the two files that could ship disagree."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.5,
+      "why": "A Texan learns who (Jaxsen Day, UT Austin, UT's team), what (ClearDay, three outputs, works best with academic articles), who can use it now (faculty and staff with a UT EID, slide 8) and the deadline (April 2027, attributed to UT News). The close asks a concrete question about who checks the output. Students, the people the closing headline is about, have no step to take, no county or campus place is named beyond UT Austin, and the deadline's reach to UT is only UT News's general statement, a gap the claims file rightly drops."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover's desk question earns the swipe, and 02 pays at once with Day, his age and the brick laptop. The turn at 05 ('The trouble was in the papers') moves the story from one reader to the papers, 06 lands the figure gag, 07 brings the tool, 08 the deadline and 09 closes on an open question. 03 and 04 are two old-way frames in a row, and either could go without loss. 04 also rests on OpenAI's vendor account."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "Clean and on register, with no banned words, dashes or colons in the copy I read. 'He reads by listening' and 'What's in the figure? A figure.' are good lines. Several bodies end by narrating the art like museum labels ('The copper wire here jumps across the two columns on every line', 'The four bare rows are the months left', 'The desk is drawn to illustrate', 'That's every window on this sheet but one'). Four such lines read as machine scaffolding. Nothing in the copy sounds regionally Texan beyond 'UT'."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Docket item tx-2026-0455 isn't in topics.json's 30 day window. The nearest UT Austin entries are Horizon (11-29) and RoboTTT (12-08), both different stories. The subject (accessibility, a person's workaround) and the people tone break from the run of health and infrastructure decks from 12-22 to 12-28. Familiar moves: all nine frames are txthree studio renders like recent decks, and 05 is another counted hall of a hundred, close kin to 12-04's hall of a hundred windows with 31 lit."
+    }
+  ],
+  "weighted_score": 7.05,
+  "hard_fails": [
+    "An unverified fact presented as verified. Slides 7, 8 and 9 and the caption publish c19, c20, c22, c23 and c24 from S2 (tech.utexas.edu ClearDay page). claims.json marks these quote_basis webfetch_only with no saved text, and its verification_note requires a code re-fetch before publication. The 12-30 re-fetch covered S1, S3, S5 and S6, not S2. Slide 9's 'The ClearDay page gives no accuracy figure' is an absence claim from a page c25 says was never read in full by code, and it is printed flat."
+  ],
+  "ship": false,
+  "one_sentence_fix": "Fetch the ClearDay page (S2) with scripts/shared/fetch_doc.py, save its text beside the others, verify c19 to c24 character by character and the 'no accuracy figure' absence by code search, then either keep slides 7 to 9 and the caption as written or re-scope them to what the saved text says.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 3,
+      "problem": "The subject is a blurred wall of slabs with a magnifier no claim supports. The lower 40 percent is a dead purple wash under the type (machine QA: bottom third at 36% craft density), and the coral odd-one-out slab doesn't read as the wrong top result at 432 px.",
+      "fix": "Drop the camera so the monitor's bezel and the desk edge with its contact shadow fill the bottom third. Make the single coral top slab the largest object, and replace the magnifier with nothing or with the glass's own reflection."
+    },
+    {
+      "slide": 8,
+      "problem": "The ramp, stairs and pavers read as a flat pink plaza. The four bare courses are only countable at full size because thin string lines are all that separates them, and the body type runs across the colonnade and hedge line.",
+      "fix": "Lower the eye toward 0.5 m on the ramp's centreline so the four bare sand courses stack as four distinct dark bands. Give each bare course a raked texture and a hard lip of shadow against the last laid paver, and lift the colonnade below the type block."
+    },
+    {
+      "slide": 7,
+      "problem": "The bottom third is dead table wash (QA 39% density), and the headline and body sit on a dark blur that acts as a plate. The teal wall band also puts the accent hue on something that isn't a page.",
+      "fix": "Pull the three standing pages and the phone forward and down so their cast shadows and the marker run to the bottom edge. Seat the type over the whiteboard's wiped area, and repaint the top wall band in limestone so aqua stays only on the page edges."
+    },
+    {
+      "slide": 5,
+      "problem": "The count of 3 depends on a third aqua-pegged page that is a few pixels at 432 px. Several cream pages on wooden pegs (top right, back rows) look as clean as the passing pages, so the 75, 22 and 3 encoding reads as mostly clean paper in the upper hall.",
+      "fix": "Move the third aqua-pegged page one line nearer and enlarge it. Give the 22 'some' pages a visible partial scramble so only the three aqua-pegged pages read clean."
+    }
+  ]
+}

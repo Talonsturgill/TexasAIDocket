@@ -9,7 +9,7 @@ The Senate Committee on Water, Agriculture and Rural Affairs posted notice that 
 - Public access: Write to the decider
 - Take part: https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=S&CmteCode=C700
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -50,6 +50,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The Senate committee's hearing on data center cooling water still stands as recorded, with no report posted. One account of it is closed to rereading.
 - 2026-12-23 · The Senate hearing on data center cooling water has no report on the record yet. One published account of it is closed to rereading.
 - 2026-12-26 · The date of the Senate hearing on data center water use has passed and no recommendation has been published that could be found.
+- 2026-12-29 · No recommendation from the Senate cooling water hearing could be found. One published account could not be reread.
 
 ## Evidence
 
