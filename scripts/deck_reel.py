@@ -745,9 +745,16 @@ def loud_lead(level: np.ndarray, lead: float, loud: float | None, grid: dict | N
     fps, win = 100, 100
     i = int(lead * fps)
     limit = min(length * 0.4, lead + 24.0)
+    best = (-np.inf, i)         # the loudest opening heard so far, for a track that builds slowly
     while True:
         if i / fps >= limit or i + win > len(level):
-            return lead
+            # December 30th, 2026: a track that builds for a minute never reached the mark inside the
+            # window, and the bed fell back to its silent intro. The loudest opening in reach plays instead.
+            i = best[1]
+            break
+        half_db = float(np.median(level[i:i + win // 2]))
+        if half_db > best[0] + 0.5:
+            best = (half_db, i)
         # The gate listens to the first half second, where the voice already ducks the bed (December 27th,
         # 2026: a near silent half second before a hit passed on the whole second's average).
         if (10 * np.log10(np.mean(10 ** (level[i:i + win] / 10)) + 1e-12) >= loud - LOUD_LEAD_DB
@@ -2937,6 +2944,9 @@ def selftest() -> int:
         quiet = np.concatenate([np.full(50, -46.0), np.full(1000, -25.0)])
         check("a near silent half second before the groove is cut, though its whole second averages loud",
               0.2 <= loud_lead(quiet, 0.0, -25.0, None, 60.0) <= 0.5)
+        slow = np.concatenate([np.full(1000, -46.0), np.linspace(-34.0, -26.0, 5000)])
+        check("a track that builds for a minute starts on the loudest opening in reach, never its silent intro",
+              loud_lead(slow, 0.0, -15.0, None, 60.0) > 20.0)
         import video_gate
         x = np.full(int(76 * 16000), 0.1, dtype=np.float32)
         for pause in (12.0, 24.5, 38.0, 51.0, 63.0):
