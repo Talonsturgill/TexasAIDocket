@@ -1,0 +1,24 @@
+{
+  "winner": "neither",
+  "caption": "The desk had to be oversized.\n\nIn middle school Jaxsen Day's readings came as enlarged print on sheets so big he needed that desk. Day has low vision and relies largely on screen readers. When he asks for a paper his AI workflow finds it and hands him a link.\n\nUT's team is scaling that work into a tool named ClearDay. It is available now to UT Austin faculty and staff with a UT EID. UT says it works best with academic articles today.\n\nUniversity of Washington researchers tested 19,997 scholarly PDFs against six accessibility criteria. 74.9 percent met none. Only 634 met all six. The sample is not UT's library.\n\nUT's ClearDay page gives no accuracy figure and tells users to review what comes back before sharing it. Will UT publish a tested figure before the federal deadline UT News puts in April 2027?\n\n#UTAustin #ClearDay #DigitalAccessibility",
+  "opening_move": "the object",
+  "structure": "Zoom out",
+  "closing_move": "name what happens next and when",
+  "first_line": "The desk had to be oversized.",
+  "claim_ids_used": ["c1", "c5", "c10", "c13", "c14", "c19", "c20", "c23", "c29", "c30", "c31", "c32", "c33"],
+  "why": "Neither candidate ships as written. A's opening 'The desk had to be oversized.' is the best line either room produced: an object, five words, gives nothing of the cover's answer away, and shares no skeleton with the last eight first lines ('A Round Rock plate reader, gone dark.', '532 more vehicles across 18 companies.', 'The paper is dated July 9th.', 'Perfect on one kind of lymphoma.', 'Where does a rural AI grant land?', 'Starbase's mayor and one commissioner said yes.', 'Built for adults. Used on a child.', 'Interstate 35 exit ramps, San Antonio.'). A is out on the ledger because it declares and spends the excluded close, 'Who does that checking before a student hears it?', which also puts students in as users when c19 names only faculty and staff. B is out because its opener 'How many came out readable?' is the excluded plain question filed as the before and after, and '19,997 research papers went in' invents a pipeline the study never ran. The one rewrite keeps A's opening and Zoom out, takes B's honest scope line, and moves the close to the next dated event.",
+  "violations": [
+    {"candidate": "a", "rule": "closing move on the exclusion list (ask the one question the decision leaves open)", "line": "Who does that checking before a student hears it?"},
+    {"candidate": "a", "rule": "scope: c19 names faculty and staff, students are not named as users", "line": "before a student hears it?"},
+    {"candidate": "a", "rule": "tense overreach against c13 ('is scaling up')", "line": "UT scaled that work into ClearDay."},
+    {"candidate": "a", "rule": "garbled claim, c10 says he needed an oversized desk", "line": "on sheets so big he needed it."},
+    {"candidate": "a", "rule": "scope: c20 is one page giving no figure, not all of UT", "line": "UT publishes no accuracy figure"},
+    {"candidate": "a", "rule": "unsourced interpretive line", "line": "That desk served one reader."},
+    {"candidate": "b", "rule": "excluded opening move relabelled (the plain question filed as the before and after)", "line": "19,997 research papers went in. How many came out readable?"},
+    {"candidate": "b", "rule": "invented relation, the study tested PDFs, nothing went in or came out", "line": "19,997 research papers went in."},
+    {"candidate": "b", "rule": "tense overreach against c13", "line": "UT's team scaled his AI workflow into ClearDay."},
+    {"candidate": "b", "rule": "scope word dropped from c19 (UT Austin)", "line": "It's open now to UT faculty and staff with a UT EID."},
+    {"candidate": "b", "rule": "c36 narrowed, its list is 'such as Image, Figure or Logo'", "line": "95 percent described a figure as just Image or Figure."}
+  ],
+  "critic_note": "Rewrite of A, one pass, about 870 characters, about 150 words, zero prose commas, no dashes, colons, semicolons, first person or banned words. Every numeral traces: 19,997 c30, six c31, 74.9 c32, 634 c33, April 2027 c14 (other year, so it keeps its year). 'is scaling' restores c13's tense, 'UT Austin faculty and staff' restores c19's scope, 'UT's ClearDay page gives no accuracy figure' scopes c20 to the page, and 'The sample is not UT's library' keeps the study off UT's own papers. The close names the April 2027 deadline inside the question, which is 'name what happens next and when', last spent December 25th and not the last run's close. Run it through caption_check before it ships, since neither candidate's file shows it was."
+}

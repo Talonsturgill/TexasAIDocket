@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head><body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="top:130px">Kit test 1</h1>
+<p class="dek" id="dek" data-follow="16">A test of the shared model.</p>
+<script src="@@ASSETS@@/js/noise.js"></script><script src="@@ASSETS@@/js/txtype.js"></script><script src="@@ASSETS@@/js/txcolor.js"></script><script src="@@ASSETS@@/js/txpost.js"></script><script src="@@ASSETS@@/js/txdeck.js"></script><script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-29-readingroom-bespoke.js"></script><script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady = (async () => {
+  const { TXT, K, gl, W } = await CH.boot(THREE, init, initKit, { kicker: 'Kit', counter: '01 / 09', src: 'c1' });
+  const R = CH.stage(TXT, gl, W, { fov: 32 });
+  TXT.studio(R, CH.studioOpts({w:6,d:6})); CH.put(K.make('oversized_desk'), true); CH.put(K.make('enlarged_sheet')); const s=K.make('student_desk',{seed:4}); s.position.set(1.5,0,0.1); CH.put(s,true); CH.rig(TXT,R,W,5,[0,0.4,0]); TXT.frame(R,{fov:38,from:[-1.7,1.25,3.6],look:[0.25,0.55,0]});
+  const cx = CH.develop(await TXT.snapshot(R, { stage: false }), gl);
+  CH.dress(cx); CH.seat(cx, { sel: '.hook, .dek' });
+  TXDECK.finish(cx);
+})();
+</script></body></html>

@@ -91,6 +91,20 @@
   ],
   "basis": "Vanessa Ayala's years in document accessibility"
  },
+ "columns": {
+  "value": 2,
+  "from": [
+   "c27"
+  ],
+  "basis": "columns that merged, printed as a word"
+ },
+ "months_left": {
+  "value": 4,
+  "from": [
+   "c14"
+  ],
+  "basis": "calendar months after the run's own month, through the deadline's month"
+ },
  "met_some": {
   "value": 4393,
   "from": [
@@ -99,6 +113,20 @@
    "c33"
   ],
   "basis": "pdfs minus met_none minus met_all, meaning one to five criteria"
+ },
+ "windows": {
+  "value": 20,
+  "from": [
+   "c36"
+  ],
+  "basis": "figure windows on the drawn sheet, the drawing's scale, each one twentieth"
+ },
+ "windows_stamped": {
+  "value": 19,
+  "from": [
+   "c36"
+  ],
+  "basis": "alt_nondescript_pct of twenty windows, rounded to a whole window"
  },
  "per100": {
   "value": 100,

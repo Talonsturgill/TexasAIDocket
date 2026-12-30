@@ -30,8 +30,16 @@ W = {"three": 3}
 put("outputs", W[find("c24", r"offers (three) output").group(1)], ["c24"], "output options, printed as a word")
 put("deadline_year", int(find("c28", r"to April \d+, (\d{4})").group(1)), ["c28"], "year of the moved compliance date")
 put("doc_years", int(find("c15", r"spent (\d+) years").group(1)), ["c15"], "Vanessa Ayala's years in document accessibility")
+put("columns", {"two": 2}[find("c27", r"(two) columns merged").group(1)], ["c27"], "columns that merged, printed as a word")
+from datetime import date
+RUN = date(2026, 12, 29)
+MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+dm = find("c14", r"in (\w+) (\d{4})")
+put("months_left", (int(dm.group(2)) - RUN.year) * 12 + MONTHS.index(dm.group(1)) + 1 - RUN.month, ["c14"], "calendar months after the run's own month, through the deadline's month")
 F["met_some"] = {"value": F["pdfs"]["value"] - F["met_none"]["value"] - F["met_all"]["value"], "from": ["c30","c32","c33"], "basis": "pdfs minus met_none minus met_all, meaning one to five criteria"}
 a, b = round(F["met_none_pct"]["value"]), round(F["met_all_pct"]["value"])
+put("windows", 20, ["c36"], "figure windows on the drawn sheet, the drawing's scale, each one twentieth")
+put("windows_stamped", round(F["alt_nondescript_pct"]["value"] * 20 / 100), ["c36"], "alt_nondescript_pct of twenty windows, rounded to a whole window")
 put("per100", 100, ["c30"], "one hundred papers, the scale of the drawing")
 put("per100_none", a, ["c32"], "met_none_pct rounded to the nearest whole paper in one hundred")
 put("per100_all", b, ["c33"], "met_all_pct rounded to the nearest whole paper in one hundred")

@@ -1,0 +1,143 @@
+{
+ "slides": {
+  "S1": {
+   "n": 1,
+   "counter": "01 / 09",
+   "kicker": "A reading desk",
+   "headline": "Whose reading needed a desk this big?",
+   "body": "A UT Austin doctoral student has engineered his own ways to read his whole life. The latest one is now a university tool. The classroom is drawn to illustrate.",
+   "claims": [
+    "c2",
+    "c10",
+    "c13"
+   ],
+   "labels": [],
+   "file": "slides/slide-01.html",
+   "cite": "c2 c10 c13"
+  },
+  "S2": {
+   "n": 2,
+   "counter": "02 / 09",
+   "kicker": "Jaxsen Day",
+   "headline": "He reads by listening",
+   "body": "Jaxsen Day, 33, has low vision and cerebral palsy. In middle school his readings came as enlarged print. Growing up he leaned on a laptop he called a brick. Now he relies largely on screen readers.",
+   "claims": [
+    "c1",
+    "c2",
+    "c9",
+    "c10"
+   ],
+   "labels": [],
+   "file": "slides/slide-02.html",
+   "cite": "c1 c2 c9 c10"
+  },
+  "S3": {
+   "n": 3,
+   "counter": "03 / 09",
+   "kicker": "The old way",
+   "headline": "The wrong paper came up first",
+   "body": "To show the old way, Day searched a library database with his nose nearly on the screen. The top result was someone else's paper, in Korean. His own AI workflow finds the paper and hands him a link.",
+   "claims": [
+    "c5",
+    "c6",
+    "c7"
+   ],
+   "labels": [],
+   "file": "slides/slide-03.html",
+   "cite": "c5 c6 c7"
+  },
+  "S4": {
+   "n": 4,
+   "counter": "04 / 09",
+   "kicker": "What goes wrong",
+   "headline": "Two columns, read as one",
+   "body": "At Texas State his readings came as scans without text recognition. He learned to run it himself and the reading order scrambled. The copper wire here jumps across the two columns on every line.",
+   "claims": [
+    "c27"
+   ],
+   "labels": [],
+   "file": "slides/slide-04.html",
+   "cite": "c27"
+  },
+  "S5": {
+   "n": 5,
+   "counter": "05 / 09",
+   "kicker": "The study",
+   "headline": "The trouble was in the papers",
+   "body": "University of Washington researchers checked 19,997 research PDFs on six accessibility tests. In every hundred, about 75 passed none and 3, the lit ones, passed all six. It's a sample of published papers, not UT's library.",
+   "claims": [
+    "c29",
+    "c30",
+    "c31",
+    "c32",
+    "c33"
+   ],
+   "labels": [],
+   "file": "slides/slide-05.html",
+   "cite": "c29 c30 c31 c32 c33"
+  },
+  "S6": {
+   "n": 6,
+   "counter": "06 / 09",
+   "kicker": "The figures",
+   "headline": "What's in the figure? A figure.",
+   "body": "Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's 19 stamped windows of the 20 here.",
+   "claims": [
+    "c35",
+    "c36"
+   ],
+   "labels": [],
+   "file": "slides/slide-06.html",
+   "cite": "c35 c36"
+  },
+  "S7": {
+   "n": 7,
+   "counter": "07 / 09",
+   "kicker": "The tool",
+   "headline": "One upload comes back three ways",
+   "body": "UT is scaling Day's workflow into ClearDay. Give it an academic PDF or a photo of a whiteboard and it returns HTML, an Easy-Read PDF or a PDF that keeps its layout. UT says it works best with academic articles today.",
+   "claims": [
+    "c13",
+    "c22",
+    "c23",
+    "c24"
+   ],
+   "labels": [
+    "HTML",
+    "Easy-Read",
+    "Layout kept"
+   ],
+   "file": "slides/slide-07.html",
+   "cite": "c13 c22 c23 c24"
+  },
+  "S8": {
+   "n": 8,
+   "counter": "08 / 09",
+   "kicker": "The deadline",
+   "headline": "The digital ramp is due in April",
+   "body": "UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is open now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left.",
+   "claims": [
+    "c14",
+    "c19"
+   ],
+   "labels": [],
+   "file": "slides/slide-08.html",
+   "cite": "c14 c19"
+  },
+  "S9": {
+   "n": 9,
+   "counter": "09 / 09",
+   "kicker": "Still open",
+   "headline": "Who checks it before a student hears it?",
+   "body": "The ClearDay page gives no accuracy figure and tells users to check what comes back. It doesn't name students as users. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.",
+   "claims": [
+    "c11",
+    "c19",
+    "c20"
+   ],
+   "labels": [],
+   "file": "slides/slide-09.html",
+   "cite": "c11 c19 c20"
+  }
+ }
+}
