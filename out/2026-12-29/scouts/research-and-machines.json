@@ -1,0 +1,122 @@
+{
+  "beat": "research-and-machines",
+  "findings": [
+    {
+      "headline": "SEG Solar plans a fourth Tomball module plant with AI inspection at every key station.",
+      "what_happened": "SEG Solar announced Tomball #3, a planned heterojunction solar module plant on its Tomball Industrial Campus outside Houston, its first fully automated factory. The release says AI inspection and electroluminescence testing checkpoints sit at sorting, stringing, lamination, framing, final inspection and packaging, rejecting defective modules in real time. The release prices the 700,000-square-foot plant at an estimated $350 million, with delivery scheduled for the end of 2027.",
+      "who_decided": "SEG Solar",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "The 700,000-square-foot plant represents an estimated $350 million investment, with delivery scheduled for the end of 2027.",
+      "url": "https://www.prnewswire.com/news-releases/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas-302972632.html",
+      "source_type": "primary_corporate",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A Houston-area plant is being built so that a camera and a model, rather than a line worker, decide which solar panels get shipped. The release says 'The lines run continuously with minimal manual handling' and names no jobs figure.",
+      "unverified": [
+        "This is a company announcement of a planned plant, not an operating one and not a government action.",
+        "The release gives no defect detection accuracy, no inspection rate and no headcount, so there is no number for whether the AI inspection works.",
+        "Other quotes from the same release, as returned by the fetch tool: 'Quality control is AI-driven from the start.' and 'AI inspection and electroluminescence (EL) testing checkpoints are deployed across key stations' and 'Once operational, SEG's annual U.S. module capacity will reach 14.6 GW,' and 'The lines run continuously with minimal manual handling, delivering higher throughput and greater process precision.'",
+        "Counter evidence, journalism, fetched at https://pv-magazine-usa.com/2026/12/22/seg-solar-plans-4-gw-automated-hjt-module-factory-in-texas/ (December 22nd): 'upstream cell supply remains a bottleneck for domestic module makers.' and 'assembly has expanded faster than upstream cell supply.' The same article says the 14.6 GW total depends on timely commissioning of Tomball #2 and Tomball #3, that SEG's own $950 million cell plant on the campus is not slated to ramp until 2028 and 2029, and cites cancellations and reductions outpacing new announcements by $8.2 billion since the start of 2025.",
+        "pv magazine says the headline 4 GW figure matches the separate cell plant and that the article does not state Tomball #3's own module capacity; the release headline says 4 GW module factory. Reconcile before drawing a capacity number.",
+        "Tomball sits in Harris County and the ERCOT region; the county is from general knowledge, not from the release.",
+        "The release was distributed by PR Newswire; also seen on en.prnasia.com/story/561414-0.shtml datelined HOUSTON, Dec. 21, 2026, credited 'Source: SEG Solar'."
+      ]
+    },
+    {
+      "headline": "Texas A&M veterinary researchers trained an AI to diagnose canine lymphoma from smartphone photos of slides.",
+      "what_happened": "A team led by Dr. Candice Chu at the Texas A&M College of Veterinary Medicine and Biomedical Sciences photographed needle-aspirate slides through a microscope with two smartphones, labeled individual cells, and trained a system that counts small and intermediate-to-large lymphocytes to call lymphoma or not. On a held-out test set it got every sample's diagnosis right, though not every individual cell. The work is published in Veterinary Pathology (DOI 10.1177/03009858261477051).",
+      "who_decided": "Texas A&M University College of Veterinary Medicine and Biomedical Sciences",
+      "when": "2026-12-23",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "the system correctly distinguished lymphoma from non-lymphoma in all samples in its independent test set",
+      "url": "https://stories.tamu.edu/news/2026/12/23/ai-shows-promise-in-diagnosing-lymphoma-in-dogs/",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A vet clinic with a microscope and a phone could get a lymphoma read on a dog without waiting on a pathologist to hand-count cells, if the tool holds up outside one lab.",
+      "unverified": [
+        "The release gives no total sample count, no test set size and no accuracy percentage, so 'all samples' has no denominator in the source. Pull the paper record for numbers before drawing a figure.",
+        "Paper title per the release: 'Artificial intelligence-based detection of small and intermediate-to-large lymphocytes for cytologic diagnosis of canine lymphoma.' The study is listed with an August 30, 2026 date; the university release is December 23rd. The journal page was not fetched.",
+        "Other quotes returned by the fetch tool: 'Chu said an AI system could potentially analyze images containing thousands of cells' and 'The system was tested on separate samples it had not encountered during training.' The release says a pathologist may manually count 'a few hundred' cells.",
+        "Counter evidence from the release itself: inflammation and metastatic cancer were not in the comparison, the cell classifications have not been compared with multiple clinical pathologists, multi-institution testing is still needed, and Chu frames it as support for pathologists, not a replacement.",
+        "Brazos County is from the College Station campus location, not stated in the release. No grid relevance."
+      ]
+    },
+    {
+      "headline": "Rice and Houston Methodist mapped where heart ultrasound AI goes wrong and found it tends to overestimate.",
+      "what_happened": "Researchers at the Rice and Houston Methodist Digital Health Institute worked backward from the errors of leading AI models that estimate left ventricular ejection fraction from echocardiogram videos, grouping videos by deep feature similarity. Cropped or zoomed views and contrast-enhanced videos drew high error, and the models' mistakes leaned toward overestimating ejection fraction, which can hide a weak heart. The paper in JACC: Advances (DOI 10.1016/j.jacadv.2026.103333) proposes selective estimation, where a model withholds a reading it is likely to get wrong.",
+      "who_decided": "Rice University and Houston Methodist (Digital Health Institute)",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "An ejection fraction that looks reassuring can change what we do next for a patient,",
+      "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Houston hospital team is testing the AI that reads heart scans for the specific case where it says a heart looks fine when it is not.",
+      "unverified": [
+        "The release carries no error rates, sample sizes, dataset names or count of models, so there are no drawable numbers from the source fetched. The journal page (sciencedirect) returned 403 and linkinghub returned only 'Redirecting'; the paper itself was not read.",
+        "The quote is from Dr. Sadeer Al-Kindi of Houston Methodist as returned by the fetch tool; the trailing comma is as the tool returned it, before 'said Dr. Al-Kindi'.",
+        "Other release phrases returned by the fetch tool: the model 'will generate a response even when the left ventricle is only partially visible or not visible at all.' and the models 'tended to overestimate ejection fraction.'",
+        "Whether this error analysis applies across hospitals with different patients and equipment is stated as future work, not done.",
+        "This overlaps the clinic-and-classroom beat; it is here because it is a research study of a model's failure modes."
+      ]
+    },
+    {
+      "headline": "Texas A&M pharmacy researchers are building an AI-guided 3D printer for children's tablets.",
+      "what_happened": "A team at the Texas A&M Irma Lerma Rangel College of Pharmacy led by Dean Mansoor Khan uses a robotic arm carrying near-infrared sensors that read each tablet as it prints, while AI tools compare readings with predictive models and adjust printing variables. The goal is printers in compounding pharmacies making tailored pediatric doses. The release cites a $6 million NIH grant and a $1.3 million NIST grant.",
+      "who_decided": "Texas A&M University Irma Lerma Rangel College of Pharmacy",
+      "when": "2026-12-15",
+      "where": {"counties": [], "statewide": false, "ercot": false},
+      "quote": "As the printer builds a tablet, the arm captures NIR signals every three to six seconds and transmits them to a computer.",
+      "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A child who needs a dose no factory makes could one day get it printed and checked at a Texas compounding pharmacy rather than a pharmacist splitting adult pills.",
+      "unverified": [
+        "No peer-reviewed paper is cited; there is no accuracy, dose-uniformity or clinical data in the release.",
+        "The FDA has not reviewed process analytical technology applied to 3D printing; the near-term path runs through state pharmacy boards for compounding. Texas being first is stated as a hope, not a timeline.",
+        "Which campus hosts the printer (College Station or Kingsville) is not confirmed, so no county is given.",
+        "Other quotes returned by the fetch tool: '\"If a drug peak is missing, we immediately know and adjust the process, so the drug flows correctly,\" Khan said.'",
+        "Overlaps clinic-and-classroom; it is here for the robot arm and sensor bench."
+      ]
+    },
+    {
+      "headline": "Rice roboticists argue robot motion plans that took seconds can now be computed in milliseconds on cheap CPUs.",
+      "what_happened": "Lydia Kavraki and Thai Duong of Rice's Ken Kennedy Institute wrote a Viewpoint in Science Robotics' 10th anniversary issue on kinodynamic planning that uses differential flatness and CPU parallelism. The release says such planners chart physically feasible robot motions in milliseconds on inexpensive CPU-only computers, against planners that typically took several seconds, with collision checks in the nanosecond range. It lays out seven research frontiers.",
+      "who_decided": "Rice University (Ken Kennedy Institute)",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "Motion planners built on this approach can chart smooth, dynamically feasible and safe robot motions in milliseconds",
+      "url": "https://news.rice.edu/news/2026/rice-research-ultrafast-kinodynamic-planning-unfolds-exciting-opportunities-robotics",
+      "source_type": "primary_official",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Faster planning on cheap hardware is what lets an arm or a drone react in time without a GPU, though this piece is an argument, not a field test.",
+      "unverified": [
+        "This is a Viewpoint article, not a new experimental result; the release reports no physical robot in Texas running the method and no measured deployment.",
+        "The quote was returned by the fetch tool capped at 125 characters and may be the first part of a longer sentence; re-copy the full sentence from the page before use.",
+        "It applies only to differentially flat systems (arms, ground robots, quadrotors, soft arms per the release), not all robots; the frontiers are described as opportunities.",
+        "Funding per release: U.S. Army ERDC No. W912HZ-23-2-0003; NSF Nos. 2336612 and 2411219.",
+        "Weak for nine slides; kept as a low lead only."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas university AI research December 2026",
+    "UT Austin news machine learning study December 2026",
+    "Texas A&M engineering AI robot research news December 2026",
+    "Apptronik OR Samsung Taylor OR Texas Instruments Sherman December 2026",
+    "Texas factory robots AI announcement December 2026 Austin Houston Dallas",
+    "SEG Solar Tomball 4 GW fully automated AI module factory press release",
+    "Texas Instruments humanoid robots semiconductor production lines",
+    "Kabra Balakrishnan echocardiography ejection fraction deep features error JACC Advances 2026",
+    "Texas researchers AI study published December 2026 site:eurekalert.org",
+    "Intuitive Machines OR Firefly Aerospace OR Starbase autonomous December 2026 news",
+    "Apptronik Apollo humanoid news December 2026",
+    "Samsung Taylor fab news December 2026 production",
+    "Texas plant manufacturer deploys AI vision inspection robots December 2026 press release",
+    "Salem Robotics Austin autonomous inspection nuclear plant Texas",
+    "Texas university researchers robot drone machine learning study news December 2026",
+    "fetched index pages: news.utsa.edu/feed, news.rice.edu/news, stories.tamu.edu/tag/artificial-intelligence, news.utexas.edu, news.utdallas.edu, uh.edu/news-events, news.engineering.tamu.edu, ttu.edu/now/posts, uta.edu/news, agrilifetoday.tamu.edu, smu.edu/news, cockrell.utexas.edu/news, robotics.utexas.edu/news (news.baylor.edu 503, intuitivemachines.com redirect loop, therobotreport feed 403)",
+    "rejected after fetch: UTSA TinyML flood sensor (a September 8th story reposted December 23rd), UT Austin hurricane decay study (no AI used), UT Dallas indoor air ML (South Korea buildings), UTA Air Force sensor fusion grant (money, no result), UH embedded fault recovery grant (not AI), Salem Robotics nuclear pilot (November 30th, journalism only, plant unnamed, pilot unconfirmed), TI humanoids (2025 to early 2026, secondhand)"
+  ]
+}

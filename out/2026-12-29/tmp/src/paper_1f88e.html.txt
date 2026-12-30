@@ -1,0 +1,1195 @@
+
+            Real-time monitoring of selective laser sintering 3D printing process for lamivudine content quantification in the printlets: a modern solution to a modern problem - PMC
+      Skip to main content
+                        An official website of the United States government
+Here's how you know
+Here's how you know
+Official websites use .gov
+                            A
+.gov
+ website belongs to an official
+                            government organization in the United States.
+Secure .gov websites use HTTPS
+                            A 
+lock
+ (
+Lock
+                                    Locked padlock icon
+) or 
+https://
+ means you've safely
+                                connected to the .gov website. Share sensitive
+                                information only on official, secure websites.
+                            Search
+Log in
+            Dashboard
+            Publications
+            Account settings
+        Log out
+                        Search…
+                            Search NCBI
+            Primary site navigation
+                    Search
+                    Logged in as:
+            Dashboard
+            Publications
+            Account settings
+        Log in
+Search PMC Full-Text Archive
+Search in PMC
+                                Journal List
+                                User Guide
+PERMALINK
+Copy
+    As a library, NLM provides access to scientific literature. Inclusion in an NLM database does not imply endorsement of, or agreement with,
+    the contents by NLM or the National Institutes of Health.
+    Learn more:
+PMC Disclaimer
+    |
+        PMC Copyright Notice
+Int J Pharm
+. Author manuscript; available in PMC: 2026 Mar 27.
+Published in final edited form as: 
+Int J Pharm. 2025 Sep 4;684:126118. doi: 
+10.1016/j.ijpharm.2025.126118
+Search in PMC
+Search in PubMed
+View in NLM Catalog
+Add to search
+Real-time monitoring of selective laser sintering 3D printing process for lamivudine content quantification in the printlets: a modern solution to a modern problem
+Canberk Kayalar
+Canberk Kayalar
+a
+Irma Lerma Rangel College of Pharmacy, Texas A&M Health Science Center, Texas A&M University, College Station, TX 77843, USA
+Find articles by 
+Canberk Kayalar
+a
+, 
+Swaroop Pansare
+Swaroop Pansare
+a
+Irma Lerma Rangel College of Pharmacy, Texas A&M Health Science Center, Texas A&M University, College Station, TX 77843, USA
+Find articles by 
+Swaroop Pansare
+a
+, 
+Jacob Lee Gonzales
+Jacob Lee Gonzales
+b
+Department of Engineering Technology and Industrial Distribution, Texas A&M University, College Station, TX 77843, USA
+Find articles by 
+Jacob Lee Gonzales
+b
+, 
+Mathew Kuttolamadom
+Mathew Kuttolamadom
+a
+Irma Lerma Rangel College of Pharmacy, Texas A&M Health Science Center, Texas A&M University, College Station, TX 77843, USA
+Find articles by 
+Mathew Kuttolamadom
+a
+, 
+Ziyaur Rahman
+Ziyaur Rahman
+a
+Irma Lerma Rangel College of Pharmacy, Texas A&M Health Science Center, Texas A&M University, College Station, TX 77843, USA
+Find articles by 
+Ziyaur Rahman
+a
+, 
+Mansoor A Khan
+Mansoor A Khan
+a
+Irma Lerma Rangel College of Pharmacy, Texas A&M Health Science Center, Texas A&M University, College Station, TX 77843, USA
+Find articles by 
+Mansoor A Khan
+a,
+*
+Author information
+Article notes
+Copyright and License information
+a
+Irma Lerma Rangel College of Pharmacy, Texas A&M Health Science Center, Texas A&M University, College Station, TX 77843, USA
+b
+Department of Engineering Technology and Industrial Distribution, Texas A&M University, College Station, TX 77843, USA
+*
+Corresponding author at: Irma Lerma Rangel College of Pharmacy, Texas A&M University, Reynolds Medical Sciences Building, Suite 308, College Station, TX 77843-1114, USA. 
+mkhan@tamu.edu
+ (M.A. Khan).
+Issue date 2025 Nov 10.
+PMC Copyright notice
+PMCID: PMC13020463  NIHMSID: NIHMS2157801  PMID: 
+40914557
+The publisher's version of this article is available at 
+Int J Pharm
+Abstract
+Quality control of drug products is an essential step in pharmaceutical manufacturing. It is often time-consuming and requires expensive equipment. Process analytical technology tools are typically integrated into the manufacturing process to monitor quality, thereby reducing time and costs. This study described the incorporation of a NIR probe into the selective laser sintering process to monitor the content uniformity in real-time. Selective laser sintering technology enables the easy manufacturing of personalized medication, making it a suitable candidate for deployment at point-of-care settings, such as pharmacies and hospitals. Printlets containing lamivudine were printed using selective laser sintering. During printing, the installed NIR probe was used to collect the NIR spectra of each printed layer without interfering during the printing process. Real-time NIR data was used to predict the lamivudine content in each layer using a chemometric model. Predicted real-time results were compared with dissolution, assay, and an off-line chemometric model to confirm the accuracy of the real-time prediction. The real-time model predicted 101.5% lamivudine in the printlets, while the off-line method’s prediction was 98%. Both methods’ predictions were proven to be accurate when compared with the assay of the printlets, which yielded a 99.8% accuracy. In conclusion, by incorporating a NIR probe during printing as a quality control tool is possible at the point-of-care.
+Keywords:
+ Lamivudine, Selective laser sintering, Printlets, Dissolution, NIR Spectroscopy, PAT, Real time monitoring
+1. Introduction
+The conventional manufacturing process of a solid dosage form, such as a tablet, involves the following steps: sieving, blending, granulation, drying, milling, lubrication, compression, coating, and packaging. Quality is monitored during each manufacturing step whenever possible through in-process testing or monitoring. Final dosage forms are also subjected to various quality control tests as specified in the pharmacopeia and regulatory guidelines. However, the risk of discarding a manufactured lot is present if final dosage forms fail in one of the critical quality control tests, such as assay, dissolution, or impurity. The ideal solution to this issue is to have tools to monitor the quality while it is being manufactured. This method will provide robustness, agility, and flexibility in correcting the quality. Process analytical technology (PAT) tools can be used for those purposes. The FDA’s PAT guidance provides a regulatory framework to enhance pharmaceutical manufacturing processes using innovative technologies (
+Wu et al., 2015
+). Introduced in 2004, the PAT initiative encourages the industry to adopt a science-based approach in designing, analyzing, and controlling manufacturing processes. This approach aims to ensure consistent quality and performance of pharmaceutical products while improving efficiency and reducing production costs (
+Food and Administration, 2004a
+). PAT involves using real-time monitoring and control technologies to gain a better understanding of the processes and ensure that they remain within predefined quality parameters (
+FDA, 2006
+). By implementing PAT, manufacturers can achieve a more robust and efficient production process, leading to fewer product recalls and higher compliance with regulatory standards (
+Simon et al., 2015
+; 
+Wu et al., 2008
+). Most PAT tools used in pharmaceutical manufacturing are near-infrared (NIR) and Raman spectroscopies (
+De Beer et al., 2008
+; 
+De Beer et al., 2011
+; 
+De Bleye et al., 2012
+; 
+Luypaert et al., 2007
+). Both techniques are non-destructive analytical techniques that measure a sample’s absorbance or scattering of light. This technique provides rapid and accurate data on the chemical and physical properties of the materials being processed (
+Roggo et al., 2007
+). Both univariate and multivariate data can be used to quantify drug content, impurities, or specific phases of the drug during manufacturing. Unlike univariate analysis, multivariate analysis is more powerful as it eliminates or reduces interfering peaks from the excipients and can amplify the signal through mathematical manipulation of the data (
+Ferreira et al., 2018
+).
+3D printing is a relatively new manufacturing method that is capable of producing pharmaceutical products. Various techniques have been reported, including binder jetting, fused deposition modeling, stereo-lithography, and selective laser sintering (
+Kayalar et al., 2023
+). FDA also approved the first product manufactured by binder jetting 3D printing in 2015 (
+Hsiao et al., 2018
+). In a traditional manufacturing process involving multiple process units, quality can be monitored through in-process testing or monitoring at each step; however, this is not possible due to the nature of the 3D printing process. In that case, the PAT tool can be very useful as it captures the chemical data of each layer while dosage forms are being printed (
+Trenfield et al., 2018
+). By continuously analyzing the materials, any deviations from the desired quality attributes can be detected immediately by using chemometric models and necessary adjustments to the process can be made promptly (
+Challa and Potumarthi, 2013
+; 
+Rajalahti and Kvalheim, 2011
+; 
+Tomba et al., 2013
+). This real-time feedback loop enhances process control and product consistency, ultimately leading to higher-quality 3D-printed medications (
+Bakeev, 2010
+).
+Furthermore, PAT tools can reduce the need for time-consuming and labor-intensive off-line testing, as they allow for in-line and on-line measurements (
+Kim et al., 2021
+). PAT contributes to more efficient manufacturing processes and faster production cycles (
+Food and Administration, 2004b
+). This is especially valuable in the point-of-care utilization of 3D printing, where conventional off-line testing may not be available. The ability to monitor and control 3D printing processes in real-time aligns with the FDA’s PAT framework, which emphasizes the importance of process understanding and control in ensuring product quality (
+Food and Administration, 2004a
+). The objective of the present work was to develop an in-line monitoring system for the selective laser sintering process while printing lamivudine (3TC) printlets and quantifying the drug content. The accuracy of the predicted drug content in the printlets was compared with off-line spectroscopic and HPLC methods, which are orthogonal methods. To our knowledge, this is the first time a NIR probe has been integrated into SLS to collect real-time data without interrupting the SLS printing process.
+2. Materials and methods
+2.1. Materials
+3TC (AK scientific, Union City, CA), Candurin
+®
+ NXT Ruby Red (Merck, Darmstadt, Germany), hydroxypropyl methylcellulose E3 (HPMC) (JRS Pharma, Rosenberg, Germany), sucrose (Acros Organics, Geel, Belgium), Kollicoat
+®
+ IR (BASF Chemicals company, Ludwig-shafen, Germany). Ammonium acetate, acetonitrile, and hydrochloric acid (Fisher Chemical, Hampton, NH). Glacial acetic acid was purchased from VWR Analytical (West Chester, PA, USA). In-house 18.2 MΩ.cm water (deionized water) obtained from the Milli-Q Gradient A-10 water purification system (Millipore Corporation, Bedford, MA) was used in all studies. All reagents were of analytical grade and used as received.
+2.2. Methods
+2.2.1. Printing of printlets
+Surface and chamber temperatures, laser scanning speed, and layer thickness were 130 and 120 °C, 350 mm/s, and 0.15 mm, respectively. These parameters were selected based on our previous publication (
+Kayalar et al., 2025
+). The powder mixture of 150 g of the formulation was prepared and contained 20 % (w/w) 3TC, 42 % (w/w) HMPC, 35 % (w/w) Kollicoat
+®
+ IR, and 3 % (w/w) Candurin
+®
+. The ingredients were sieved through a #100 ASTM sieve and mixed for 5 min in a plastic bag. The powder was loaded into the reservoir chamber of the SLS printer (Sintratec Kit, AG, Brugg, Switzerland) equipped with a 2.3 W blue diode laser (445 nm). 3D model printlets with a height of 3 mm and a diameter of 6 mm (Printlet A) and a central printlet with a height of 2 mm and a diameter of 20 mm (Printlet C) were created using Solidworks (Solidworks Inc., Waltham, MA). The NIR spectra of each layer was collected for the Printlet C. This printlet was solely used for the collection of real-time NIR spectra. Its diameter matched with the NIR probe’s diameter, thus allowed the probe to be aligned with the printlet. A grid of the Printlet As surrounded the Printlet C (
+Fig. 1
+).
+Fig. 1.
+Open in a new tab
+3D model of the non-contact NIR probe and in-house automation system incorporated to the SLS. Front door and Hat assembly of the printer is not illustrated.
+2.2.2. Dissolution
+Dissolution of Printlet A and Printlet C was performed using a USP-II apparatus (Model 708-DS with 850-DS autosampler, Agilent Technologies, Santa Clara, CA) equipped with a mini dissolution vessel (200 mL) and mini paddle. The printlets were placed in 200 mL of 0.1 N HCl solution. The paddle speed was fixed at 50 rpm, and dissolution tests were conducted at 37 ± 0.5 °C. A 1 mL sample was collected at 3, 6, 10, 15, 20, and 30 min. The percentage of 3TC dissolved from the printlets was determined by the validated HPLC method.
+2.2.3. Assay
+The 3TC content of the printlets was measured by dissolving one printlet in 100 mL of water, followed by sonication for 15 min. The assay solution was diluted 1:1 for Printlet A and 1:20 in water for Printlet C to bring the solution concentration within the calibration range.
+2.2.4. HPLC method
+The HPLC system consisted of an Agilent 1260 Infinity II (Agilent Technologies, Wilmington, DE) equipped with a quaternary pump, online degasser, column heater, autosampler, and diode array detector. The elution was isocratic with a mobile-phase composition of methanol:5 mM ammonium acetate buffer solution (pH 6; 1:99 v/v). The column temperature was maintained to 30 °C. Separation was achieved on a Luna CN 100 Å (100 × 4.6 mm
+2
+), 3 μm particle size column (Phenomenex, Torrance, CA). The injection volume was 20 μL with UV detection set at 270 nm. Data collection and analysis were performed using ChemStation software (Agilent Technologies, Santa Clara, CA).
+2.2.5. Real-time NIR spectroscopy
+In-line, real-time spectra of every layer were taken using a custom-made non-contact NIR probe (Precision Measurements, Inc., MA). The NIR probe shaft has one inch outer diameter and a total length of 12 in., featuring a 90° bend that directs the fiber bundle downwards for data collection. The NIR probe was equipped with a detachable non-contact lens that extends the focus point 2 mm out of the probe. The focal point spot size for the NIR probe is 6 mm. This allowed the collection of NIR spectra without disturbing the printing surface and causing defects to the printlets. An in-house automation system with a linear stage was designed built to enable precise and programmable movement, allowing the non-contact NIR probe to be driven inside the printing chamber to collect NIR spectra of each layer during printing without interrupting the process or interfering with the laser (
+Fig. 1
+). The in-house automation system consisted of Arduino
+®
+ Mega 2560 REV3 (Arduino, Monza, Italy), FSL40 Version 2.0 Linear Guide Table Ball Screw Motion CNC Linear Guide Stage Actuator Motorized Nema 23 Stepper Motor (FUYU, Chengdu, China), CNC Digital Stepper Driver DM556 Stepper Motor Controller 2-phase Stepper Motor Driver 20–50 V DC Max 5.6A (HOCENWAY, Shenzhen, China), 100 Watts 24 V DC Low Voltage Transformer (Shenzhen, China), FREENOVE I2C IIC LCD 1602 Module (NIYIPXL, Shenzhen, China) and 16 Keys Matrix Keypad 4×4 Membrane Keyboard (Nextion, Shenzhen, China). The probe was supported and attached to the linear actuator using T Slot 2020 Aluminum Extrusions (Penglong, Zhejiang, China) and SK20 Aluminum Linear Motion Rail Clamping Guide Support (Uxcell, Hong Kong, China). The linear stage precisely controlled the custom-made non-contact NIR probe in the X-axis of the printing reservoir and can be programmed to stay at a set location for a designated amount of time. This was necessary to allow the probe sufficient time to move to the desired location, collect the NIR data, and return to its initial position before the roller applies a fresh layer of powder after the laser completes sintering. The NIR probe was attached to the SLS printer via a hole in the printer’s left wall. A hole was drilled to allow the probe to be fed through. A custom-made PTFE gasket was used to prevent heat from escaping the printer and provide support to the probe. No heat loss was observed during printing.
+NIR spectral data was collected using Antaris
+™
+ MX FT-NIR Process Analyzer (Thermo Fisher Scientific, Houston, TX) fitted with a Michelson interferometer coupled with a diffuse reflectance rapid content analyzer. The spectral data were collected after conducting the diagnostic tests and reflectance standardization. The measurement parameters were as follows: spectral range, 4000 to 10,000 cm
+−1
+, in 2 cm
+−1
+ increments, with a data resolution of 8 cm
+−1
+ for 32 scans. Prior to the data collection, background spectra were collected using a NIR probe at a 2 mm distance using a stainless-steel sheet with a rough surface. All spectral data for real-time and calibration samples were collected at a 2 mm distance from the surface of the sintered layer.
+2.2.6. Calibration samples preparation and NIR spectroscopy
+An extreme vertices design was used to compute the formulation compositions for calibration samples by building the multivariate model with the following constraints applied to the weight fractions of corresponding formulation components: 3TC: 15 % ≤ wt. fraction ≤ 25 %; HPMC: 44.68 % ≤ wt. fraction ≤ 39.14 %; Kollicoat
+®
+ IR: 37.32 % ≤wt. fraction ≤ 32.86 %, while the Candurin
+®
+ proportion kept constant (3 %) throughout all the calibration samples. The 21 formulation and their compositions are listed in 
+Table 1
+. Such an experimental design encompassed a wide range of concentrations for both the drug (3TC) and a major excipient (HPMC), incorporating sufficient variability, thus making it robust for actual applications. To simulate the printing process and have accurate results, caps of the scintillation vials were filled with the calibration sample powder blend and placed inside the printer one at a time. After setting the surface and chamber temperatures to 130 °C and 105 °C, respectively, and the laser speed to 350 mm/s, the top surface of the powder was brought to the same operational height and preheated for 10 min. It was then sintered to form a single layer of 20 mm diameter. This allowed for the sintering of calibration samples without using a full batch of powder, and it perfectly simulates a normal printing batch. After sintering the surface of the calibration samples, NIR measurements were taken in triplicates by the probe with parameters as described in 
+Section 2.2.5
+. Moreover, NIR measurements of layers of the Printlet C was performed in singlet during the printing process.
+Table 1.
+Composition of calibration samples used in building the PLS model for real-time determination of 3TC in sintered layers by NIR probe.
+Sample ID
+3TC (% w/w)
+HPMC (% w/w)
+Kollicoat
+®
+ (% w/w)
+Candurin
+®
+ (% w/w)
+1
+15.0
+44.68
+37.32
+3.0
+2
+15.5
+44.40
+37.10
+3.0
+3
+16.0
+44.13
+36.87
+3.0
+4
+16.5
+43.85
+36.65
+3.0
+5
+17.0
+43.57
+36.43
+3.0
+6
+17.5
+43.29
+36.21
+3.0
+7
+18.0
+43.02
+35.98
+3.0
+8
+18.5
+42.74
+35.76
+3.0
+9
+19.0
+42.46
+35.54
+3.0
+10
+19.5
+42.19
+35.31
+3.0
+11
+20.0
+42.0
+35.00
+3.0
+12
+20.5
+41.63
+34.87
+3.0
+13
+21.0
+41.36
+34.64
+3.0
+14
+21.5
+41.08
+34.42
+3.0
+15
+22.0
+40.80
+34.20
+3.0
+16
+22.5
+40.53
+33.97
+3.0
+17
+23.0
+40.25
+33.75
+3.0
+18
+23.5
+39.97
+33.53
+3.0
+19
+24.0
+39.70
+33.30
+3.0
+20
+24.5
+39.42
+33.08
+3.0
+21
+25.0
+39.14
+32.86
+3.0
+Open in a new tab
+2.2.7. Near infrared hyperspectral imaging
+The spectral camera is capable of capturing images with a resolution of 384 × 288 pixels with a pixel size of 24 × 24 μm. The camera is a cryogenically cooled mercury-cadmium-telluride sensor and is controlled via a camera link interface and the Via-Spec SWIR control systems. The same sintered calibration samples were used to build a real-time NIR model, which was loaded onto a metal sample holder and placed on the movable stage of Via-Spec II, illuminated with a halogen line light source. Push-broom configuration was used during the instrument to construct a chemical image in which the sample moves underneath an imaging spectrograph to acquire simultaneous spectral measurements from a series of adjacent spatial positions. The distance between the lens and the object was adjusted accordingly to focus on the sample and obtain a better image in reflectance mode. The data were collected at an integration time of 2.865 ms, the frame rate of 150 MHz, and the scan-axis speed of 0.2 in. s
+−1
+. The reference images containing pure white and dark images were also obtained prior to sample measurement. The data acquisition software used was Middleton Spectral Vision (Middleton Spectral Vision, Middleton, WI).
+2.2.8. Data analysis
+Multivariate statistical data analysis techniques, such as principal component analysis (PCA) and partial least squares (PLS) regression, were employed to analyze multidimensional process data and establish multivariate correlations. Two approaches were used for NIR quantification: (1) establishing multivariate calibration models (PCA and PLS) to correlate the drug amount in the printlet formulation by treating the data with Savitzky-Golay (SG) 2nd derivative NIR spectral data at characteristic peak wavelengths range and then using the models to predict independent samples using Unscrambler 10.5 software (Camo Technologies, Woodbridge, NJ) and (2) NIR hyperspectral imaging data were used to build PCA and PLS models to cross-check and compare with real-time NIR data. Prediktera Evince
+™
+ (Prediktera AB, Umea, Sweden) software was used to build the PCA and PLS models of hyperspectral imaging samples. Non-destructive real-time methods were compared with destructive methods such as dissolution and assay data.
+3. Results and discussion
+3.1. Dissolution and assay
+According to the USP monograph of the 3TC tablet, dissolution should be conducted in water or 0.1 N HCl, depending on the tablet’s strength (
+USP43-NF38, 2024
+). Dissolution vs time profiles of the Printlet A (6 mm × 3 mm) and the Printlet C (20 mm × 2 mm) were compared in 
+Fig. 2
+. Dissolution profiles of the printlets A and C were superimposable to each other, and almost 100 % of the drug was released from the printlets in 30 min. Thus, meeting the USP dissolution of 3TC of 85 % in 30 min. The total dissolved drug after 30 min was 95.7 ± 6.2 % and 99.3 % for the Printlets A and C, respectively. This indicated a similarity in dissolution between two printlets differing in dimension. Thus, the dimension nor the printing location of the printlets did not affect the dissolution profiles of 3TC.
+Fig. 2.
+Open in a new tab
+Dissolution profiles of printlet formulations.
+3.2. NIR spectroscopy
+Fig. 3
+ shows NIR spectra for 3TC, Kollicoat
+®
+ IR, HPMC, physical mixture (PM), and printlet. 3TC exhibited major absorbance bands at 6032 cm
+−1
+. Additionally, 3TC exhibited absorbance bands at 4273, 4416, 5847, and 5949 cm
+−1
+ but partially interfered with the excipients. Major absorbance bands of HPMC were observed at 4400, 4860, and 5345 cm
+−1
+, which were interfered with the formulation ingredients. Similar to HPMC, Kollicoat
+®
+ IR showed characteristic absorption bands at 4342, 4832, 5245, and 5850 cm
+−1
+, but these bands interfered with both 3TC and HPMC. Due to the interference from the excipient peaks of the 3TC band at 6032 cm
+−1
+, a truncated data range from 6510 to 5850 cm
+−1
+ was selected for multivariate model development. Due to spectral overlapping, NIR absorbance peaks of 3TC would be reduced by dilution and process-related issues (
+Wu and Khan, 2009
+). Significant differences between the sintered and unsintered powders’ spectra were observed. 
+Fig. 3
+ shows the differences in spectral region for 3TC in pure 3TC, unsintered physical mixture (PM) and printlets. Pure 3TC resulted in sharper, higher intensity peaks than PM, while PM exhibited sharper and higher intensity peaks when compared to printlets especially in the region 6510 to 5850 cm
+−1
+. Printlets resulted in smoother and less intense peaks. Possible reason for this behavior could be the physical transformation of the crystalline drug into an amorphous form due to heating and sintering during the 3D printing process (
+Clavaud et al., 2020
+; 
+Dharani et al., 2018
+; 
+Rahman et al., 2014
+). Meanwhile the reason behind the intensity reduction between pure 3TC samples and the PM can be explained due to dilution, PM contains 20 % (w/w) 3TC. Due to the reasons stated above, the calibration model was built using sintered layers with differing 3TC concentrations ranging from 15–25 % w/w of the formulation. This range equates to 75–125 % of the nominal value of the target concentration (20 %). Thus, eliminating phase transformation effects on the spectra. The characteristic wavelengths for this formulation system are listed in 
+Table 2
+. The raw, untreated spectral data of the calibration samples are shown in 
+Fig. 4
+.
+Fig. 3.
+Open in a new tab
+NIR spectra of the 3TC, Kollicoat
+®
+ IR, PM, HPMC and printlet.
+Table 2.
+Characteristic peaks of formulation components in the printlet.
+Formulation components
+Characteristic NIR wavelength (cm
+−1
+)
+3TC
+4273, 4416, 6032, 5847, 5949
+Kollicoat
+®
+ IR
+4342, 4832, 5245, 5850
+HPMC
+4400, 4860, 5345
+Open in a new tab
+Fig. 4.
+Open in a new tab
+Raw and untreated spectra of calibration samples.
+3.3. Quantification of drug content in the printlets by NIR-chemometric models
+3.3.1. Data pretreatment
+To alleviate process-related disturbances in the spectra, data pretreatment methods were employed to extract qualitative and quantitative information from the raw NIR spectral data (
+Hennigan and Ryder, 2013
+; 
+Siddiqui et al., 2013
+; 
+Zidan et al., 2012
+). While accurate data collection is crucial for developing quantitative models, NIR spectra are naturally influenced by systemic variations caused by light scattering from particles similar in size to the NIR wavelength, as well as surface roughness, particle shape, crystalline defects, and density fluctuations (
+Barnes et al., 1989
+; 
+Rinnan et al., 2009
+). Variations in effective path length also contribute to differences in the spectra, potentially causing baseline shifts (multiplicative scatter effects) and nonlinearities in the data. These variations were corrected through mathematical processing of the spectral data (
+Korang-Yeboah et al., 2016
+). To reduce unwanted variations, scatter correction methods such as multiplicative signal correction (MSC) and standard normal variate (SNV) were applied. The performance of these methods was evaluated by comparing the root mean square error of calibration (RMSECal) and the standard error (SE) of prediction (SEP) from their respective models. Both MSC and SNV address physical light scattering effects and adjust for baseline shifts (
+Barnes et al., 1989
+; 
+Geladi et al., 1985
+; 
+Martens et al., 2003
+). MSC eliminates artifacts and imperfections by calculating correction coefficients through the least squares method, using the average spectrum from the calibration set as the reference (
+Rahman et al., 2015
+). The recorded spectrum is then adjusted based on the slope and intercept of the linear regression model. In contrast, SNV follows a similar offset correction approach but processes each spectrum individually, without relying on a reference spectrum or linear regression (
+Barnes et al., 1989
+; 
+Rinnan et al., 2009
+). The S–G derivative method improved the peak separation, which paved the way for the chemometric quantification method, which was based on the S–G 2nd derivative value for each single characteristic peak. S–G smooths data and reduces noise while maintaining important spectral characteristics such as peak shapes and baseline trends (
+Zhang and Mouazen, 2023
+). They work by fitting a polynomial equation to a moving window of adjacent data points, which is then used to estimate each point’s value. This method effectively minimizes noise that may mask or alter spectral features, facilitating the computation of spectral derivatives to improve feature clarity (
+Khadem et al., 2024
+). The S–G filter works by reducing high-frequency noise in spectra through zero-order smoothing features and reducing low-frequency signals using non-zero integer order, thereby improving the contrast of relevant spectral features (
+Zhang and Mouazen, 2023
+). Applications of SNV and MSC alone did not improve the determination coefficient (R
+2
+) or RMSECal of the model. For SNV alone, R
+2
+ and RMSECal were 0.347 and 3.61, and for MSC alone, R
+2
+ and RMSECal values were 0.414 and 3.159. Due to this reason, additional data pre-treatment methods were applied.
+Multivariate calibration models (PCA and PLS) were established to correlate each printed layer’s composition (% weight fractions) with the S–G 2nd derivative with 18 points smoothing values of the NIR absorbance at the characteristic wavelength of lamivudine at each layer (
+Fig. 5
+). The correlation coefficient (R), R
+2
+, and RMSECal were assessed to evaluate the improvement over raw data. The first-order derivative did not improve the NIR data quality when compared with the second-order derivative. Raw data was pretreated with SVN + S–G and MSC + S–G, and their effectiveness was compared. R, R
+2,
+ and RMSECal for the SNV + S–G treated data were 0.910, 0.834, and 1.247, respectively. MSC + S–G yielded better results and was selected as the preferred pre-treatment for the model.
+Fig. 5.
+Open in a new tab
+Truncated and Savitzky-Golay treated NIR spectra of calibration samples.
+3.3.2. Partial least squares regression models
+The Kernel algorithm was employed to develop the PLS regression model (
+Andersson, 2009
+). The PLS regression model was utilized to develop the multivariate model for the NIR-chemometric method (
+Dharani et al., 2018
+). PLS is a dimension reduction regression technique commonly applied when independent variables exhibit high correlation (
+Maitra and Yan, 2008
+). This method constructs predictor variables known as latent variables (LVs), which are linear combinations of the original predictor variables and are orthogonal to the original dataset (
+Abdi, 2010
+). The PLS score plot of the calibration dataset indicated that factor 1 accounts for 83 % of the variability within the sample set, while factor 2 explains 5 % (
+Fig. 6A
+). The remaining 10 % of the variation was attributed to factor 3 (
+Fig. 6B
+). The first three factors explained 97 % of the variation in the model, while the last four explained only 3 % of the total variation. R
+2
+ values for factors 1, 2, and 3 are 0.92, 0.93, and 0.94, respectively. The root mean square error of prediction (RMSEP) for factors 1, 2, and 3 was 1.108, 1.09, and 0.97, respectively. Meanwhile, the standard error of calibration (SECal) and SEP of these factors 1, 2, and 3 were 1.19, 1.09, and 1.09, and 0.97 and 0.98 and 0.97, respectively. Clustering, trends, or discrimination could not be elucidated. Different methods of spectral data pretreatment were tested, such as normalization, derivatization, or multiple scatter correction score plots, but none of them yielded better results. In order to prevent overfitting, the first three factors were selected to build the model (
+Messick et al., 1997
+). Overfitting a chemometric model can be detrimental to the model’s ability to analyze unknown data, as it makes the model too specific to the calibration samples.
+Fig. 6.
+Open in a new tab
+(A) PLS score plot of calibration samples and (B) Variance explained by each factor.
+When the x-loading weights of the factors were plotted against Wavelength (
+Fig. 7
+), it was possible to identify the factors. This was achieved by matching the highest weight of the factor with the wavelength and correlating the wavelength with the characteristic wavelengths of the formulation components. 
+Fig. 7A
+ demonstrates the x-loading of factor 1 with respect to wavelength. The highest weight was at wavelength value 5218 cm
+−1
+. This wavelength matches the characteristic wavelength of Kollicoat
+®
+ IR. Similarly, 
+Fig. 7B
+ shows the x-loading weight of factor 2, and the highest loading was at wavelength 4418 cm
+−1
+, which is the characteristic wavelength of HPMC. Lastly, 
+Fig. 7C
+ shows the x-loading of factor 3, which has multiple positive loading values that match with 3TC, specifically at 5842 cm
+−1
+. Although Factor 3, 3TC%, does not explain the highest amount of variability in the model, it has the highest R
+2
+ value and the lowest SECal and SEP values among the three factors.
+Fig. 7.
+Open in a new tab
+Loading curve of (A) factor 1, (B) factor 2 (B) and (C) factor 3.
+The calibration model was evaluated using statistical parameters such as slope, offset, R, R
+2
+, RMSECal, and the standard error of calibration (SECal). The slope and offset represent the systematic and constant errors in the PLS calibration model, with values of 0.910 and 1.799, respectively. The R and R
+2
+ were 0.9465 and 0.910, respectively, indicating a strong linear relationship within the selected range of 3TC in the calibration dataset (
+Fig. 8
+). The RMSECal and SECal were 0.908 and 0.977, respectively (
+Table 3
+).
+Fig. 8.
+Open in a new tab
+Calibration and validation model curves NIR data based PLS model.
+Table 3.
+Statistical parameters of the NIR based PLS model.
+Model
+Slope
+Offset
+Correlation
+R
+2
+RMSE
+SECV
+Bias
+Calibration
+0.91
+1.799
+0.954
+0.910
+0.908
+0.984
+0.00
+Validation
+0.90
+1.842
+0.947
+0.899
+0.977
+0.985
+0.011
+Open in a new tab
+3.3.3. Model validation
+Additionally, internal validation was performed to assess the calibration model’s performance by comparing its statistical parameters to those of the validation (prediction) model. Leave-one-out (LOO) cross-validation was conducted as the primary validation source. LOO was performed by keeping one sample out of the calibration and running the model without that sample to see the error. This was conducted at all points in the calibration. Although it is a resource-intensive method, it is considered more robust (
+Wu et al., 2009
+) compared to other validation methods. For a sample set of this size, the downsides are negligible. The similarity between these values suggests a well-fitted model (
+Table 3
+). Furthermore, the validation model closely aligns with the calibration model (
+Fig. 8
+). The SE and RMSE of the prediction model (SEP and RMSEP, respectively) evaluate the precision and accuracy of the predictions (
+De la Roza-Delgado et al., 2015
+). The differences between SECal and SEP, as well as between RMSECal and RMSEP, were 0.0072 and 0.0077, respectively. Moreover, the residual values between the calibration (actual) and validated (predicted) 3TC values were minimal, ranging from − 1.6 to + 1.56 % w/w, indicating a low error in the PLS model. Actual vs predicted values of 3TC concentration (w/w) in calibration samples were shown in 
+Table 4
+.
+Table 4.
+NIR data based PLS model predicted 3TC values in the calibration samples.
+3TC (%)
+Actual 3TC% (w/w)
+Predicted
+Nominal
+15.0
+15.49 ± 0.7
+103.27 ± 4.7
+15.5
+15.67 ± 0.6
+101.10 ± 3.9
+16.0
+15.73 ± 0.3
+98.31 ± 1.9
+16.5
+16.99 ± 0.4
+102.97 ± 2.4
+17.0
+16.40 ± 0.6
+96.47 ± 3.5
+17.5
+17.53 ± 0.8
+100.17 ± 4.6
+18.0
+19.60 ± 0.5
+108.89 ± 2.8
+18.5
+18.50 ± 0.5
+100.00 ± 2.7
+19.0
+18.47 ± 0.7
+97.21 ± 3.7
+19.5
+20.39 ± 0.8
+104.56 ± 4.1
+20.0
+19.53 ± 0.5
+97.65 ± 2.5
+20.5
+19.35 ± 0.4
+94.39 ± 2.0
+21.0
+20.43 ± 0.6
+97.29 ± 2.9
+21.5
+21.61 ± 0.4
+100.51 ± 1.9
+22.0
+22.52 ± 0.6
+102.36 ± 2.7
+22.5
+22.36 ± 0.5
+99.38 ± 2.2
+23.0
+23.10 ± 0.5
+100.43 ± 2.2
+23.5
+24.83 ± 0.7
+105.66 ± 3.0
+24.0
+23.24 ± 0.8
+96.83 ± 3.3
+24.5
+23.68 ± 0.7
+96.65 ± 2.9
+25.0
+23.44 ± 1.0
+93.76 ± 4.0
+Open in a new tab
+3.3.4. Real-time quantification of 3TC content in printlets
+After building and validating the model, 3TC content in every layer of the printlet C was quantified which served as an external validation of the model. Fresh printing powder that had not been previously used in building the calibration model was loaded into the printer and printed according to the parameters described in 
+Section 2.2.6
+. NIR spectra of each layer for the Printlet C were collected right after it was sintered and predicted. Predicted 3TC amounts in each printed layer ranged from 114.9 to 95.8 %, with an average 3TC concentration of all layers being 101.5 % (
+Table 5
+). The standard deviation of the predicted 3TC amounts in printed layers was ± 4.8 %. The Residuals for the predicted vs actual (w/w) drug value ranged from − 1.06 to + 2.99 %. This further proves the model’s accuracy and precision in predicting drug content in an unknown formulation. Furthermore, RMSEP, SEP, and Bias were 0.978, 0.953, and 0.311, respectively. The accuracy of the prediction (RMSEP) is < 10 % of the target, which is good, and SEP is close to RMSEP, which indicates that model error is mostly random (
+Sadergaski et al., 2022
+).
+Table 5.
+Realtime prediction 3TC in sintered layers of the Printlet C. Layer 1 to 19 was denoted as L1–19.
+Printed layer
+3TC% (w/w)
+Actual
+Predicted
+Nominal
+L1
+20
+22.99
+114.95
+L2
+20
+21.41
+107.05
+L3
+20
+21.54
+107.70
+L4
+20
+20.05
+100.25
+L5
+20
+20.05
+100.25
+L6
+20
+20.93
+104.65
+L7
+20
+20.10
+100.50
+L8
+20
+20.29
+101.45
+L9
+20
+20.57
+102.85
+L10
+20
+20.75
+103.75
+L11
+20
+20.15
+100.75
+L12
+20
+20.61
+103.05
+L13
+20
+19.97
+99.85
+L14
+20
+19.98
+99.90
+L15
+20
+19.39
+96.95
+L16
+20
+18.94
+94.70
+L17
+20
+19.55
+97.75
+L18
+20
+19.49
+97.40
+L19
+20
+19.16
+95.80
+Average
+20
+20.31 ± 1.0
+101.55 ± 4.8
+Open in a new tab
+3.4. Near infrared hyperspectral imaging
+Fig. 9
+ shows the PCA model built using hyperspectral images of 3TC, HPMC E3, Kollicoat
+®
+ IR and calibration samples. Sample 1, 5, 9, 11, 15, 17 and 21 consists of 15 %, 17 %, 19 %, 20 %, 22 %, 23 % and 25 % 3TC (w/w), respectively. 3TC is demonstrated as blue color and distribution of the 3TC in the calibration samples seems to be uniform. This PCA model was later used to build the PLS model to quantify 3TC concentration in the printlets. PLS concentration images showed 3TC distribution in Printlet C and Printlet A (
+Fig. 10
+). Blue and red pixels indicate low and high concentrations of 3TC content, respectively. The number of blue pixels decreased with an increase in the concentration of 3TC in the sample set, in accordance with the actual concentration of 3TC in the same sample (
+Fig. 10
+). The PLS regression model was constructed using the same sintered calibration set that was used to build real time NIR model. The model exhibited good linearity with an increase in 3TC content in the sample, as indicated by an R
+2
+ value of 0.981 (
+Fig. 11
+), with low error, as measured by RMSE, RMSEP, and values of 0.4407, 0.4387, and 0.4492, respectively. This model is applied to samples that were not used in the calibration to predict the 3TC content in the printlets samples. The 3TC content in the Printlet C and the Printlet A was 98 and 105 %, respectively. (
+Table 6
+). Therefore, the 3TC amount in the central printlets was similar to that in the printlets. This suggests that there was an equal distribution of 3TC within the printing chamber and printlets. Additionally, the 3TC content of Printlet C was similar to the values predicted from the real-time samples collected during printing. Assay value determined using by HPLC method for printlet C resulted in 99.3 % 3TC in the printlet, while Real-time prediction and hyperspectral imaging prediction of 3TC were 101 % and 98 % of the nominal values, respectively. Thus, 3TC content predictions from both chemical imaging and real-time measurements agreed with the assay method of the printlets, and both methods resulted in accurate predictions.
+Fig. 9.
+Open in a new tab
+Hyperspectral data based PCA concentration images of excipients and calibration samples.
+Fig. 10.
+Open in a new tab
+Hyperspectral data based PCA concentration images of (A) Printlet A and (B) Printlet C.
+Fig. 11.
+Open in a new tab
+Calibration curve of Hyperspectral data.
+Table 6.
+Hyperspectral imaging PLS model predicted values of 3TC, HPMC and Kollicoat
+®
+ IR in the printlets.
+Formulation
+LMV (%w/w)
+HPMC (%w/w)
+Kollicoat
+®
+ IR (%w/w)
+Model predicted
+Nominal
+Model predicted
+Nominal
+Model predicted
+Nominal
+Printlet C
+19.6 ± 0.1
+98 ± 0.7
+42.1 ± 0.1
+100.2 ± 0.2
+35.3 ± 0.1
+100.9 ± 0.2
+Printlet A
+21.0 ± 0.3
+105 ± 1.6
+41.4 ± 0.3
+98.6 ± 0.7
+34.7 ± 0.2
+99.1 ± 0.5
+Open in a new tab
+4. Conclusion
+A custom-made NIR probe was successfully installed into the selective laser sintering printer in order to collect real-time in-line NIR spectra of the printlets without interfering with the printing process. A chemometric model was developed to predict the drug loading from real-time NIR spectra. Predicted drug loading values were later compared with dissolution, assay, and another chemometric model built off-line. The real-time model proved to be accurate in predicting the drug concentrations at each printed layer. This study demonstrates the feasibility of adding a PAT element to the selective laser sintering process. This addition will aid the point-of-care performance and capability of selective laser sintering. The NIR probe is easy to operate and provides data equivalent to the gold standard quality control methods, such as HPLC, which is cumbersome, expensive, and time-consuming. With the addition of the NIR probe, the determination of content uniformity occurs as the printlets are being printed, which saves time and helps prevent costly mistakes.
+Acknowledgments
+This work was supported by R01 (1R01HD110552-01A1 and 1R01HD112077-01) grants awarded by National Institutes of Health.
+Footnotes
+CRediT authorship contribution statement
+Canberk Kayalar:
+ Writing – original draft, Methodology, Formal analysis, Data curation. 
+Swaroop Pansare:
+ Methodology, Investigation, Formal analysis, Data curation, Conceptualization. 
+Jacob Lee Gonzales:
+ Conceptualization. 
+Mathew Kuttolamadom:
+ Writing – review & editing, Supervision. 
+Ziyaur Rahman:
+ Writing – review & editing, Resources, Project administration, Funding acquisition, Formal analysis, Conceptualization. 
+Mansoor A. Khan:
+ Writing – review & editing, Supervision, Resources, Project administration, Formal analysis, Conceptualization.
+Declaration of competing interest
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+Data availability
+Data will be made available on request.
+REFERENCES
+Abdi H, 2010. Partial least squares regression and projection on latent structure regression (PLS Regression). Wiley Interdiscip. Rev. Comput. Stat
+2, 97–106.
+ [
+Google Scholar
+]
+Andersson M, 2009. A comparison of nine PLS1 algorithms. J. Chemometr. J. Chemometr. Soc
+23, 518–529.
+ [
+Google Scholar
+]
+Bakeev KA, 2010. Process analytical technology: spectroscopic tools and implementation strategies for the chemical and pharmaceutical industries. John Wiley & Sons.
+ [
+Google Scholar
+]
+Barnes R, Dhanoa MS, Lister SJ, 1989. Standard normal variate transformation and de-trending of near-infrared diffuse reflectance spectra. Appl. Spectrosc
+43, 772–777.
+ [
+Google Scholar
+]
+Challa S, Potumarthi R, 2013. Chemometrics-based process analytical technology (PAT) tools: applications and adaptation in pharmaceutical and biopharmaceutical industries. Appl. Biochem. Biotechnol
+169, 66–76.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Clavaud M, Lema-Martinez C, Roggo Y, Bigalke M, Guillemain A, Hubert P, Ziemons E, Allmendinger A, 2020. Near-infrared spectroscopy to determine residual moisture in freeze-dried products: model generation by statistical design of experiments. J. Pharm. Sci
+109, 719–729.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+De Beer T, Bodson C, Dejaegher B, Walczak B, Vercruysse P, Burggraeve A, Lemos A, Delattre L, Vander Heyden Y, Remon JP, 2008. Raman spectroscopy as a process analytical technology (PAT) tool for the in-line monitoring and understanding of a powder blending process. J. Pharm. Biomed. Anal
+48, 772–779.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+De Beer T, Burggraeve A, Fonteyne M, Saerens L, Remon JP, Vervaet C, 2011. Near infrared and Raman spectroscopy for the in-process monitoring of pharmaceutical production processes. Int. J. Pharm
+417, 32–47.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+De Bleye C, Chavez P-F, Mantanus J, Marini R, Hubert P, Rozet E, Ziemons E, 2012. Critical review of near-infrared spectroscopic methods validations in pharmaceutical applications. J. Pharm. Biomed. Anal
+69, 125–132.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+De la Roza-Delgado B, Modroño S, Vicente F, Martínez-Fernández A, Soldado A, 2015. Suitability of faecal near-infrared reflectance spectroscopy (NIRS) predictions for estimating gross calorific value. Span. J. Agric. Res
+13, e0203–e.
+ [
+Google Scholar
+]
+Dharani S, Rahman Z, Ali SFB, Afrooz H, Khan MA, 2018. Quantitative estimation of phenytoin sodium disproportionation in the formulations using vibration spectroscopies and multivariate methodologies. Int. J. Pharm
+539, 65–74.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+FDA, U., 2006. Guidance for industry: Q8 pharmaceutical development, us department of health and human service. FDA, Rockville, MD.
+ [
+Google Scholar
+]
+Ferreira AP, Menezes JC, Tobyn M, 2018. Multivariate analysis in the pharmaceutical industry. Academic Press.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Food, Administration, D., 2004a. Guidance for industry, PAT-A framework for innovative pharmaceutical development, manufacturing and quality assurance. 
+http://www.fda.gov/cder/guidance/published.html
+.
+Food, U., Administration, D., 2004b. Pharmaceutical cGMPs for the 21st century—a risk-based approach, final report. Services DoHaH, editor 9, 27.
+ [
+Google Scholar
+]
+Geladi P, MacDougall D, Martens H, 1985. Linearization and scatter-correction for near-infrared reflectance spectra of meat. Appl. Spectrosc
+39, 491–500.
+ [
+Google Scholar
+]
+Hennigan MC, Ryder AG, 2013. Quantitative polymorph contaminant analysis in tablets using Raman and near infra-red spectroscopies. J. Pharm. Biomed. Anal
+72, 163–171.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Hsiao W-K, Lorber B, Reitsamer H, Khinast J, 2018. 3D printing of oral drugs: a new reality or hype?
+Expert Opin. Drug Deliv
+15, 1–4.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Kayalar C, Charoo NA, Nutan MT, Kuttolamadom M, Khan MA, Rahman Z, 2023. Quality control and regulatory landscape of 3D-printed drug products, 3D printing: emerging technologies and functionality of polymeric excipients in drug product development. Springer; 
+57–75.
+ [
+Google Scholar
+]
+Kayalar C, Pansare SJ, Sibhat G, Kuttolamadom M, Rahman Z, Khan MA, 2025. Development and characterization of printlets of lamivudine for pediatric patients using selective laser sintering. Pharmaceuticals
+18, 356.
+ [
+DOI
+] [
+PMC free article
+] [
+PubMed
+] [
+Google Scholar
+]
+Khadem H, Nemat H, Elliott J, Benaissa M, 2024. In vitro glucose measurement from NIR and MIR spectroscopy: Comprehensive benchmark of machine learning and filtering chemometrics. Heliyon
+10.
+ [
+DOI
+] [
+PMC free article
+] [
+PubMed
+] [
+Google Scholar
+]
+Kim EJ, Kim JH, Kim M-S, Jeong SH, Choi DH, 2021. Process analytical technology tools for monitoring pharmaceutical unit operations: a control strategy for continuous process verification. Pharmaceutics
+13, 919.
+ [
+DOI
+] [
+PMC free article
+] [
+PubMed
+] [
+Google Scholar
+]
+Korang-Yeboah M, Rahman Z, Shah DA, Khan MA, 2016. Spectroscopic-based chemometric models for quantifying low levels of solid-state transitions in extended release theophylline formulations. J. Pharm. Sci
+105, 97–105.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Luypaert J, Massart D, Vander Heyden Y, 2007. Near-infrared spectroscopy applications in pharmaceutical analysis. Talanta
+72, 865–883.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Maitra S, Yan J, 2008. Principle component analysis and partial least squares: two dimension reduction techniques for regression. Applying Multivariate Statistical Models
+79, 79–90.
+ [
+Google Scholar
+]
+Martens H, Nielsen JP, Engelsen SB, 2003. Light scattering and light absorbance separated by extended multiplicative signal correction. Application to near-infrared transmission analysis of powder mixtures. Anal. Chem
+75, 394–404.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Messick NJ, Kalivas JH, Lang PM, 1997. Selecting factors for partial least squares. Microchem. J
+55, 200–207.
+ [
+Google Scholar
+]
+Rahman Z, Mohammad A, Akhtar S, Siddiqui A, Korang-Yeboah M, Khan MA, 2015. Chemometric model development and comparison of Raman and 13C solid-state nuclear magnetic resonance–chemometric methods for quantification of crystalline/amorphous warfarin sodium fraction in the formulations. J. Pharm. Sci
+104, 2550–2558.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Rahman Z, Siddiqui A, Bykadi S, Khan MA, 2014. Near-infrared and fourier transform infrared chemometric methods for the quantification of crystalline tacrolimus from sustained-release amorphous solid dispersion. J. Pharm. Sci
+103, 2376–2385.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Rajalahti T, Kvalheim OM, 2011. Multivariate data analysis in pharmaceutics: a tutorial review. Int. J. Pharm
+417, 280–290.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Rinnan Å, Van Den Berg F, Engelsen SB, 2009. Review of the most common preprocessing techniques for near-infrared spectra. TrAC Trends Anal. Chem
+28, 1201–1222.
+ [
+Google Scholar
+]
+Roggo Y, Chalus P, Maurer L, Lema-Martinez C, Edmond A, Jent N, 2007. A review of near infrared spectroscopy and chemometrics in pharmaceutical technologies. J. Pharm. Biomed. Anal
+44, 683–700.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Sadergaski LR, Hager TJ, Andrews HB, 2022. Design of experiments, chemometrics, and Raman spectroscopy for the quantification of hydroxylammonium, nitrate, and nitric acid. ACS Omega
+7, 7287–7296.
+ [
+DOI
+] [
+PMC free article
+] [
+PubMed
+] [
+Google Scholar
+]
+Siddiqui A, Rahman Z, Sayeed VA, Khan MA, 2013. Chemometric evaluation of near infrared, fourier transform infrared, and Raman spectroscopic models for the prediction of nimodipine polymorphs. J. Pharm. Sci
+102, 4024–4035.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Simon LL, Pataki H, Marosi GR, Meemken F, Hungerbühler K, Baiker A, Tummala S, Glennon B, Kuentz M, Steele G, 2015. Assessment of recent process analytical technology (PAT) trends: a multiauthor review. Org. Process Res. Dev
+19, 3–62.
+ [
+Google Scholar
+]
+Tomba E, Facco P, Bezzo F, Barolo M, 2013. Latent variable modeling to assist the implementation of quality-by-design paradigms in pharmaceutical development and manufacturing: a review. Int. J. Pharm
+457, 283–297.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Trenfield SJ, Goyanes A, Telford R, Wilsdon D, Rowland M, Gaisford S, Basit AW, 2018. 3D printed drug products: Non-destructive dose verification using a rapid point-and-shoot approach. Int. J. Pharm
+549, 283–292.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+USP43-NF38, 2024. Lamivudine tablets.
+Wu H, Dong Z, Li H, Khan M, 2015. An integrated process analytical technology (PAT) approach for pharmaceutical crystallization process understanding to ensure product quality and safety: FDA scientist’s perspective. Org. Process Res. Dev
+19, 89–101.
+ [
+Google Scholar
+]
+Wu H, Heilweil EJ, Hussain AS, Khan MA, 2008. Process analytical technology (PAT): quantification approaches in terahertz spectroscopy for pharmaceutical application. J. Pharm. Sci
+97, 970–984.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Wu H, Khan MA, 2009. Quality-by-design (QbD): an integrated approach for evaluation of powder blending process kinetics and determination of powder blending end-point. J. Pharm. Sci
+98, 2784–2798.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Wu H, Tawakkul M, White M, Khan MA, 2009. Quality-by-Design (QbD): an integrated multivariate approach for the component quantification in powder blends. Int. J. Pharm
+372, 39–48.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Zhang J, Mouazen AM, 2023. Fractional-order Savitzky–Golay filter for pre-treatment of on-line vis–NIR spectra to predict phosphorus in soil. Infrared Phys. Technol
+131, 104720.
+ [
+Google Scholar
+]
+Zidan AS, Rahman Z, Khan MA, 2012. Chemometric evaluation of brompheniramine–tannate complexes. J. Pharm. Sci
+101, 1450–1461.
+ [
+DOI
+] [
+PubMed
+] [
+Google Scholar
+]
+Associated Data
+This section collects any data citations, data availability statements, or supplementary materials included in this article.
+Data Availability Statement
+Data will be made available on request.
+ACTIONS
+View on publisher site
+PDF (3.2 MB)
+Cite
+Collections
+Permalink
+PERMALINK
+Copy
+RESOURCES
+                            Similar articles
+                             Cited by other articles
+                                 Links to NCBI Databases
+Cite
+Copy
+Download .nbib
+.nbib
+Format:
+        AMA
+        APA
+        MLA
+        NLM
+Add to Collections
+Create a new collection
+Add to an existing collection
+                Name your collection
+*
+                Choose a collection
+                Unable to load your collection due to an error
+Please try again
+          Add
+          Cancel
+                Follow NCBI
+NCBI on X (formerly known as Twitter)
+NCBI on Facebook
+NCBI on LinkedIn
+NCBI on GitHub
+NCBI RSS feed
+                            Connect with NLM
+NLM on X (formerly known as Twitter)
+NLM on Facebook
+NLM on YouTube
+National Library of Medicine
+ 8600 Rockville Pike
+ Bethesda, MD 20894
+            Web Policies
+            FOIA
+            HHS Vulnerability Disclosure
+            Help
+            Accessibility
+            Careers
+            NLM
+            NIH
+            HHS
+            USA.gov
+Back to Top

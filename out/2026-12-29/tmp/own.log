@@ -1,0 +1,51 @@
+  ok    in-lane write passes
+  ok    cross-lane write FAILS
+  ok    default rule protects the constitution
+  ok    maintainer may edit the constitution
+  ok    rebuild_by may regenerate output
+  ok    an actor absent from rebuild_by FAILS
+  ok    a maintainer may regenerate output
+  ok    last match wins, carve-out overrides
+  ok    carve-out revokes the broader grant
+  ok    owner may append
+  ok    non-owner may not touch the series
+  ok    a maintainer may write an automation's lane
+  ok    ...but one automation still may not
+  ok    glob 'scripts/*' vs 'scripts/a.py' -> True
+  ok    glob 'scripts/*' vs 'scripts/carousel/a.py' -> False
+  ok    glob 'scripts/**' vs 'scripts/carousel/a.py' -> True
+  ok    glob '**' vs 'anything/at/all.txt' -> True
+  ok    glob '.claude/agents/carousel-*.md' vs '.claude/agents/carousel-scorer.md' -> True
+  ok    glob '.claude/agents/carousel-*.md' vs '.claude/agents/dispatch-scorer.md' -> False
+  ok    a rule repealed by a later duplicate is REPORTED
+  ok    ...and the repeal was real, not cosmetic
+  ok    a narrower carve-out is NOT reported as shadowing
+  ok    the shipped ownership.yaml has no dead rules
+  ok    branch 'claude/carousel-2026-08-11' -> carousel
+  ok    branch 'gridwatch/2026-08-11' -> gridwatch
+  ok    branch 'main' -> None
+  ok    a branch carries its own actor plus what it declares
+  ok    ...and 'human' where the map grants it
+  ok    ...but never on a prefix the map does not grant it to
+  ok    a refusal on a granted lane names the stamp to use
+  ok    ...and says nothing where the map grants nothing
+  ok    ...and nothing at all when the branch is unknown
+  ok    a granted non-human lane is named the same way
+  ok    a branch matching no prefix is a maintainer session
+  ok    an unstamped commit is judged as the branch's own actor
+  ok    ...and says the actor was inherited
+  ok    a stamped commit changing lane mid-branch PASSES
+  ok    a stamp the branch may not carry FAILS
+  ok    ...and names what the branch is allowed
+  ok    a routine stamping 'human' PASSES where the map grants it
+  ok    a correctly stamped commit writing out of lane still FAILS
+  ok    merging the base branch in does not read as writing its files
+  ok    ...and three dots means the same set as two
+  ok    a merge in progress leaves MERGE_HEAD where the check can find it
+  ok    ...and the other side's files are not read as this actor's writes
+  ok    ...but what the merging session itself writes is still checked
+  ok    append to a series is allowed
+  ok    rewriting a past reading is REFUSED
+
+ownership self-test: all passed (the gate can go red)
+own=0

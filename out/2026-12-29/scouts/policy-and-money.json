@@ -1,0 +1,126 @@
+{
+  "beat": "policy-and-money",
+  "findings": [
+    {
+      "headline": "ERCOT told the PUCT that 18 large loads were disqualified from Batch Zero after verification.",
+      "what_happened": "At the PUC open meeting on December 17th ERCOT presented the results of its Batch Zero eligibility verification and audit, filed December 10th. It qualified 344 large loads and disqualified 18, restarted energization for qualified Base Loads, and set a January 29th, 2027 deadline for utilities to report withdrawals, reductions or end use changes.",
+      "who_decided": "Electric Reliability Council of Texas (presented to the Public Utility Commission of Texas open meeting)",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "Disqualified following verification: 18 Large Loads, 11,237 Peak MW (12 Base, 6 Studied)",
+      "url": "https://www.ercot.com/files/docs/2026/12/17/ERCOT_Batch_Zero_Verification_PUC_OM_2026-12-17.pdf",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "This sorts which proposed data centers and other big loads get studied for wires first, and which ones wait for a later batch.",
+      "unverified": [
+        "Whether ledger/docket.json already carries a Batch Zero item; the record is over 60,000 lines and could not be searched without grep. The related PUCT Project 58000 transmission cost order of December 17th IS already in the record as tx-2026-0001",
+        "No county names; the deck does not identify which loads were disqualified",
+        "Other deadlines on the same deck, verbatim: 'TSP/DSP Deadline: Jan. 29, 2027' and 'Mar. 31, 2027 Anticipated PUC decisions on contested cases'. These are filing deadlines, not a public comment window"
+      ]
+    },
+    {
+      "headline": "Attorney General opinion KP-0545 says Hood County cannot impose a data center moratorium.",
+      "what_happened": "Attorney General Ken Paxton answered a February request from Hood County Attorney Matt Mills with a nine page opinion. It concludes the Legislature gave cities that kind of authority but did not give it to counties. Hood County commissioners had twice voted 3 to 2 against a moratorium earlier in 2026.",
+      "who_decided": "Office of the Attorney General of Texas",
+      "when": "2026-12-16",
+      "where": {"counties": ["Hood"], "statewide": false, "ercot": true},
+      "quote": "Texas Attorney General Ken Paxton ruled county officials lack the authority to halt data center construction.",
+      "url": "https://www.fox4news.com/news/hood-county-data-centers-cannot-be-halted-texas-ag-rules",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Counties across Texas now have a written AG reading that they can't pause data centers the way cities like Denton and Fort Worth have.",
+      "unverified": [
+        "The opinion PDF (texasattorneygeneral.gov/sites/default/files/opinion-files/opinion/2026/kp-0545.pdf) returned HTTP 402 to WebFetch and was NOT read; the opinion number KP-0545, the December 16th date and request number RQ-0633-KP come from a search snippet only",
+        "The Fox 4 article (December 17th) does not state the opinion number or date",
+        "The 3 to 2 votes and the February request come from search snippets (KERA, Texas Scorecard), not a fetched page",
+        "Quote passed through the fetch tool's summarizer; recheck against the page before publishing",
+        "Attorney General opinions are advisory, not binding court rulings"
+      ]
+    },
+    {
+      "headline": "Eastland County commissioners approved a tax abatement tied to OpenAI's Project Primrose campus.",
+      "what_happened": "Trade press reports the Eastland County Commissioners Court unanimously approved a 10-year property tax abatement on December 14th with East Prairie Ridge Holdings I, LLC for a proposed OpenAI data center campus on ranch land leased from a Wilks family company. OpenAI's own project page, updated December 22nd, says the county has voted, and says the proposed agreement remains subject to final approval.",
+      "who_decided": "Eastland County Commissioners Court",
+      "when": "2026-12-14",
+      "where": {"counties": ["Eastland"], "statewide": false, "ercot": true},
+      "quote": "Now that the county has voted, our responsibility to listen and follow through continues.",
+      "url": "https://openai.com/compute-campus/project-primrose/",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A rural county traded its property tax on a multibillion dollar AI campus for negotiated payments, and OpenAI's own page lists private wells and school bus routes among residents' worries.",
+      "unverified": [
+        "No county agenda or minutes found; the county site (newtools.cira.state.tx.us/page/eastland) December calendar was empty",
+        "The December 14th date and unanimous vote come from CRE Daily (https://www.credaily.com/briefs/openai-data-center-wins-tax-break-in-eastland-county/, fetched), which cites 'local reporting'",
+        "The Cool Down, dated December 20th, says 'Commissioners have not decided on the abatement', which conflicts; OpenAI's page also says 'The proposed agreement remains subject to final approval.'",
+        "OpenAI is not a signatory per CRE Daily",
+        "Quote passed through the fetch tool's summarizer; recheck against the page"
+      ]
+    },
+    {
+      "headline": "Laredo City Council approved a 10-year Axon police technology contract that includes AI report writing.",
+      "what_happened": "On December 15th the Laredo City Council approved, by voice vote, a 10-year Axon contract that bundles body cameras, Tasers, drones, in-car video and a new records system for the police department. Reporting says Axon's AI report drafting tools are part of the package and the department plans human review of AI-assisted reports. Residents raised license plate reader concerns.",
+      "who_decided": "Laredo City Council",
+      "when": "2026-12-15",
+      "where": {"counties": ["Webb"], "statewide": false, "ercot": true},
+      "quote": "The agreement, approved Dec. 15, is valued at $38,971,632.90",
+      "url": "https://news4sanantonio.com/news/local/laredo-city-council-approves-nearly-39m-axon-deal-for-police-tech-upgrades",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Police reports in Laredo will start being drafted with AI help from body camera audio, under a contract that runs through January 2037.",
+      "unverified": [
+        "City agenda or minutes not found or fetched; vote by voice vote with no tally per GovTech (https://www.govtech.com/public-safety/laredo-texas-approves-39m-pact-to-modernize-police-tech, fetched, dated December 21st)",
+        "The AI report tools (Draft One, Form One) and 'human review of reports assisted by artificial intelligence' come from the GovTech/Laredo Morning Times page, not the news4sanantonio page",
+        "Whether the contract includes license plate readers is not stated",
+        "Quote passed through the fetch tool's summarizer"
+      ]
+    },
+    {
+      "headline": "Guadalupe County put a data center developer's request to end its tax abatement on the December 15th agenda.",
+      "what_happened": "Palomino Alpha LLC, developer of a proposed data center campus near Zorn between Seguin and San Marcos, asked the Guadalupe County Commissioners Court to terminate its abatement agreement by mutual consent before any taxes were abated. The court listed the request as item 8A at its December 15th regular meeting.",
+      "who_decided": "Guadalupe County Commissioners Court",
+      "when": "2026-12-15",
+      "where": {"counties": ["Guadalupe"], "statewide": false, "ercot": true},
+      "quote": "The request from Palomino Alpha, LLC, to terminate the Tax Abatement Agreement between Guadalupe County,",
+      "url": "https://granicus_production_attachments.s3.amazonaws.com/guadalupe/5e686ae52b8d42eaa906d50f5fe908b60.html",
+      "source_type": "primary_official",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "A developer walking away from a county tax break is the counter-image to the abatement rush, though the land could still host a data center.",
+      "unverified": [
+        "THE OUTCOME IS NOT CONFIRMED. The agenda is the only primary source fetched; a search summary said the court voted unanimously to terminate, but the Statesman page returned 402 and no fetched page reports the result",
+        "The agenda item does not mention a data center; that link comes from The Texas Dispatch (https://thetexasdispatch.com/guadalupe-county-palomino-alpha-data-center-abatement-termination/, fetched, dated December 12th)",
+        "Quote is partial and passed through the fetch tool's summarizer"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas data center city council vote December 2026",
+    "Texas Attorney General Paxton artificial intelligence December 2026",
+    "PUCT large load rule SB 6 December 2026 order adopted",
+    "Sherman City Council data centers zoning vote result",
+    "commissioners court data center abatement approved December 2026 Texas county",
+    "Texas prefiled bill artificial intelligence 90th Legislature filed December 2026",
+    "Eastland County commissioners OpenAI Project Primrose abatement reinvestment zone",
+    "Eastland County Texas commissioners court agenda December 14 2026 \"Reinvestment Zone A\"",
+    "Guadalupe County commissioners terminate Palomino Alpha abatement December 15 vote",
+    "Texas police Flock AI cameras city council vote December 2026",
+    "Sherman Texas ordinance data centers removed zoning districts council approved December 2026",
+    "ERCOT board December 2026 large load batch study approved",
+    "TCEQ data center air permit gas turbines December 2026 Texas",
+    "Shackelford County Bolt North Holdco abatement approved",
+    "Sherman City Council December 22 2026 agenda ordinance 6990 data center",
+    "Eastland County OpenAI abatement approved KTXS December 14",
+    "Texas county data center vote December 21 OR December 22 OR December 18 2026 commissioners",
+    "Paxton opinion Hood County moratorium data centers KP- opinion December 2026",
+    "Sherman council tables data center ordinance Herald Democrat OR KTEN December 2026",
+    "Lubbock data center moratorium December 10 council vote result",
+    "\"Palomino Alpha\" abatement terminated commissioners unanimously Seguin",
+    "Texas city council approves artificial intelligence contract police December 2026",
+    "Laredo city council Axon $38,971,632.90 agenda December 2026",
+    "Dropped: Sherman council tabled Ordinance 6990 (data center ban) on December 22nd, only source is kxii.com (off limits) and a digest; city agenda pages showed nothing",
+    "Dropped: Shackelford County Bolt North abatement hearing December 28th, outcome unknown and county notice PDF is a scan with no text layer",
+    "Dropped: prefiled AI bills HB 605, HB 474, HB 416 (GovTech, November 13th, outside window)",
+    "Dropped: TCEQ standard permit approvals for three data center gas plants (Public Citizen, November 16th, outside window)",
+    "No open public comment window found in this window"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "beat": "clinic-and-classroom",
+  "findings": [
+    {
+      "headline": "Texas A&M and Henry Ford Health researchers argue AI time savings in clinics may be absorbed by more patient visits.",
+      "what_happened": "Leonard Berry and Shrihari Sridhar of Texas A&M's Mays Business School and Rana Awdish of Henry Ford Health published \"The Restored Physician: When Artificial Intelligence Serves Healing Instead of Throughput\" in Mayo Clinic Proceedings. The paper argues that whether AI tools such as ambient scribes free doctors or just push more patients through depends on what health systems choose to measure, and proposes guardrails including human oversight and monitoring for unintended consequences.",
+      "who_decided": "Texas A&M University (Mays Business School), with Henry Ford Health; published in Mayo Clinic Proceedings",
+      "when": "2026-12-21",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "Artificial intelligence doesn’t make value judgments, organizations do,",
+      "url": "https://www.eurekalert.org/news-releases/1156883",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Texas systems from Houston Methodist to the UT System have bought ambient AI scribes, and this paper asks whether a patient gets more of the doctor's time or the doctor just gets more patients.",
+      "unverified": [
+        "The release page carries NO numbers. The figures seen in search snippets (21.8 percent more reading time in a 2024 study of 122 physicians, 5.8 percent more relative value units for scribe adopters) come from Medical Economics coverage that was NOT fetched, and from earlier studies, not this paper.",
+        "The full Mayo Clinic Proceedings paper (DOI 10.1016/j.mayocp.2026.10.019) was not opened. Journal publication date is December 1st, 2026; the EurekAlert release is dated December 21st.",
+        "Quote apostrophe is curly as returned by the fetch; recheck against the page.",
+        "Conceptual paper with no new data. It is counter-evidence and context, not a measured deployment."
+      ]
+    },
+    {
+      "headline": "Texas A&M researcher builds AI tool that sets personal heart-risk treatment targets from similar patients.",
+      "what_happened": "Esmaeil Keyvanshokooh of Texas A&M's Mays Business School and co-authors built DreAMS, which combines machine learning and optimization to pick 'clinical role models', patients with similar profiles but lower predicted risk, and suggests treatment targets for high-risk cardiovascular patients. In a proof-of-concept using clinical trial and national survey data, meeting the targets would bring predicted 10-year risk under 20 percent for more than 60 percent of high-risk patients. It is not in clinical use.",
+      "who_decided": "Texas A&M University (Mays Business School), with Georgia Tech, Emory and University of Washington co-authors; published in Production and Operations Management",
+      "when": "2026-12-22",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "could reduce the predicted 10-year risk of a cardiovascular event to less than 20% for more than 60% of high-risk patients.",
+      "url": "https://stories.tamu.edu/news/2026/12/22/researchers-develop-ai-tool-to-help-doctors-personalize-treatment-plans/",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It is a lab result, not a clinic tool yet: the team still has to wire it into patient records and test it with doctors before any Texas patient sees a target from it.",
+      "unverified": [
+        "The study itself was published July 9th, 2026; only the university story is dated December 22nd, 2026.",
+        "The release gives no count of patients in the proof-of-concept data.",
+        "Second number in the release: 'represents an improvement of at least 20% over alternative approaches' (as returned by fetch, not rechecked).",
+        "Limits named by the source: patients poorly represented in the data get fewer matches; privacy concerns led the team to build a language model for synthetic role models."
+      ]
+    },
+    {
+      "headline": "Texas A&M System students built 220 AI agents in a capped October learnathon, per the vendor that ran the platform.",
+      "what_happened": "The Texas A&M University System ran a Buildathon inside its Fall 2026 Student AI Learnathon from October 1st to 31st, with Superhuman providing the platform and support. Registration hit its 1,000-student cap with all 12 system universities represented; students built 220 agents and submitted 70 for competition.",
+      "who_decided": "The Texas A&M University System (event); Superhuman (platform vendor and author of the account)",
+      "when": "2026-12-16",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "Students built 220, and 70 were submitted for the competition.",
+      "url": "https://blog.superhuman.com/texas-am-buildathon-student-ai-agents/",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "It shows how a public university system is teaching students to build AI tools, but the account comes from the company selling the platform and reports no outcomes beyond counts.",
+      "unverified": [
+        "Source is the vendor's own blog; no Texas A&M System release was found or fetched.",
+        "Second verbatim line: 'Registration reached its limit of 1,000 students, with all 12 universities represented.'",
+        "No judging criteria, usage after the event, or measured learning outcome is reported.",
+        "The page also says the system enrolls more than 180,000 students; the cap covers a small share of them (ratio not computed here)."
+      ]
+    },
+    {
+      "headline": "Study co-authored at Texas Tech finds patients prefer human providers to chatbots except under long waits or past stigma.",
+      "what_happened": "Researchers from Texas Tech's Rawls College of Business, Carnegie Mellon, Stony Brook and Indiana University ran two online scenario experiments, with 300 and 450 participants, comparing trust in a chatbot and a human provider for a minor health problem. People generally preferred humans, but that preference eroded with longer waits for human care, high comfort with medical AI, or a history of stigmatizing clinical encounters.",
+      "who_decided": "Carnegie Mellon University Tepper School of Business (release), with Texas Tech University co-authors; published in Health Care Management Review",
+      "when": "2026-12-14",
+      "where": {"counties": ["Lubbock"], "statewide": false, "ercot": false},
+      "quote": "In general, participants preferred human providers to chatbots.",
+      "url": "https://www.eurekalert.org/news-releases/1155946",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "In a state with long specialist waits in rural counties, the finding that wait time pushes people toward a chatbot is the condition Texas patients actually face.",
+      "unverified": [
+        "The release is issued by Carnegie Mellon, not Texas Tech; the Texas link is the co-authorship.",
+        "Hypothetical vignettes with online participants, not real patients or a deployed tool; the source names this limit itself.",
+        "The 300 and 450 participant counts were returned by the fetch summary and should be rechecked against the page text."
+      ]
+    },
+    {
+      "headline": "A UT Austin doctoral student with low vision built AI workflows that UT is turning into an accessibility tool called ClearDay.",
+      "what_happened": "UT News profiled Jaxsen Day, a doctoral candidate in UT's School of Computing who has low vision and cerebral palsy and uses a ChatGPT-based voice assistant to search library databases and manage files. His approach is being developed into ClearDay through UT's AI Studio and Digital Accessibility Center, to convert inaccessible documents, including phone photos of whiteboards, into screen-reader content ahead of a federal accessibility deadline in April 2027.",
+      "who_decided": "The University of Texas at Austin (UT News; AI Studio and Digital Accessibility Center)",
+      "when": "2026-12-02",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": false},
+      "quote": "an always-there, infinitely patient assistant",
+      "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Every public university in Texas faces the same April 2027 federal accessibility deadline, and this is one student showing what the tool does for a person who can't read a standard page.",
+      "unverified": [
+        "Dated December 2nd, 2026, which is about four weeks before the run date, slightly outside the three-week window.",
+        "Numbers are thin: Day interviewed 28 academic librarians; no accuracy figure for ClearDay is given, only a staff quote ('I don't see this level of accuracy in other tools').",
+        "ClearDay's deployment status and date were not stated as live."
+      ]
+    },
+    {
+      "headline": "HHSC opened $37.5 million in federal grants for rural Texas providers to adopt AI and telehealth.",
+      "what_happened": "The Texas Health and Human Services Commission announced on December 18th that $37.5 million in federal funding is available to health care networks and cooperatives through Lone Star Advanced AI and Telehealth, part of the Rural Texas Strong plan. The money funds AI for clinical documentation, billing, coding, prior authorization and care coordination, plus telehealth.",
+      "who_decided": "Texas Health and Human Services Commission",
+      "when": "2026-12-18",
+      "where": {"counties": [], "statewide": true, "ercot": false},
+      "quote": "to help rural health care providers reduce administrative work with artificial intelligence",
+      "url": "https://thetexasdispatch.com/hhsc-rural-ai-telehealth-grants/",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "Rural clinics short on staff could get state-run federal money for AI paperwork tools, but nothing is deployed yet and the awards are competitive.",
+      "unverified": [
+        "The primary HHSC release (https://www.hhs.texas.gov/news/2026/12/hhsc-announces-37-5-million-federal-grants-help-rural-providers-adopt-ai-expand-telehealth) returned only a 'Challenge Validation' page on two attempts; its text was NOT read. Quote is from The Texas Dispatch.",
+        "This is a funding decision, which belongs to the policy-and-money context beat, not an AI in use story.",
+        "Already published by the Texas AI Docket newsletter ('375-million-for-rural-ai-and-telehealth-in-texas' archive slug seen in search), so it may be stale for the deck.",
+        "Application deadline conflicts between listings (January 12th or February 2nd, 2027); not confirmed."
+      ]
+    },
+    {
+      "headline": "UT Austin nutrition professors held grades for 18 days to review assignments for AI use.",
+      "what_happened": "In NTR 306, Fundamentals of Nutrition, professors held grades on a dietary analysis assignment for 18 days while reviewing work for possible AI use. Confirmed violations get a zero and a referral to the Office of Student Conduct and Academic Integrity, and students criticized the review online.",
+      "who_decided": "UT Austin Department of Nutritional Sciences course instructors",
+      "when": "2026-12-04",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": false},
+      "quote": "Grades were kept hidden for 18 days while assignments were reviewed for potential AI use.",
+      "url": "https://wisevoter.com/world/us/tx/austin/2026/12/04/ut-austin-probes-suspected-ai-use-nutrition-course",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "It is the classroom counter-image: the cost of student AI use at a flagship is landing as delayed grades and misconduct reviews.",
+      "unverified": [
+        "Source is an aggregator crediting The Daily Texan; the original Daily Texan story was searched for and NOT found or fetched.",
+        "How the AI use was detected (tool or manual) is not stated.",
+        "Number of students flagged is not given.",
+        "Dated December 4th, 2026, outside the three-week window."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "MD Anderson artificial intelligence December 2026",
+    "UT Southwestern AI study December 2026",
+    "Texas school district artificial intelligence classroom December 2026",
+    "MD Anderson SPACER AI immune cells tumors",
+    "Houston Methodist OR Baylor College of Medicine OR Texas Children's AI December 2026",
+    "Texas university AI announcement students December 2026 UT Austin Texas A&M",
+    "Daily Texan NTR 306 nutrition AI grades withheld",
+    "Houston ISD AI Future 2 campuses expansion Mike Miles December",
+    "Texas hospital deploys AI scribe OR sepsis OR radiology 2026 December",
+    "MD Anderson research newsroom (fetched listing: no AI item December 2026)",
+    "UT Southwestern newsroom (fetched listing: no AI item December 2026)",
+    "Baylor Scott & White OR Memorial Hermann OR Parkland AI patients rollout December 2026",
+    "Texas Education Agency AI scoring STAAR December 2026",
+    "Texas researchers AI study published December 2026 patients Houston Dallas San Antonio",
+    "Texas A&M Henry Ford Mayo Clinic Proceedings AI time savings more patient visits physicians",
+    "UT Health San Antonio OR UTMB OR UTHealth Houston artificial intelligence December 2026",
+    "UT REAL Health AI pilot program phase I page (fetched; undated, not used)",
+    "Texas ISD board AI tutor pilot results students December 2026",
+    "Texas public health AI DSHS OR county health artificial intelligence tool December 2026",
+    "texastribune.org wp-json search: artificial intelligence; AI school; AI hospital",
+    "Texas Tech patients trust medical AI study Health Care Management Review",
+    "Houston Methodist AI news December 2026",
+    "Texas community college AI program launch December 2026",
+    "Dallas ISD AI Champions program",
+    "Texas universities deploy AI tools to review rewrite courses race gender (December 2025, out of window)",
+    "STAAR automated scoring engine change TEA announcement late 2026 rescore",
+    "Baylor College of Medicine AI study December 2026",
+    "beckershospitalreview Texas health system AI December 2026",
+    "Texas teachers AI grading tool district survey results December 2026",
+    "Parkland Health large language model radiology follow-up (2024 to 2025, out of window)",
+    "HHSC Lone Star Advanced AI and Telehealth rural",
+    "Alpha School TimeBack Texas public school pilot results December 2026",
+    "NBER The Effects of Teacher-Facing Generative AI Campos (national, UT Austin co-author, no Texas data; not used)",
+    "Texas hospital ambient AI documentation rollout December 2026",
+    "Houston Methodist research wrapped 2026 (fetched; AI items CAMPER and iS2C2 carry no numbers, not used)"
+  ]
+}

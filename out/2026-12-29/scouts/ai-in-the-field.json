@@ -1,0 +1,100 @@
+{
+  "beat": "ai-in-the-field",
+  "findings": [
+    {
+      "headline": "SLB and Nabors are widening use of their joined drilling automation systems on US land rigs, citing a Permian well drilled to 33,000 feet.",
+      "what_happened": "SLB said it and Nabors are expanding deployment of SLB's DrillOps platform integrated with the Nabors SmartROS rig operating system across U.S. land operations. DrillOps handles rate of penetration and dysfunction mitigation while the bit is on bottom, and SmartROS runs off-bottom procedures during transitions. SLB reports on-bottom rate of penetration gains of 15% to more than 30%, and a recent Permian deployment where an operator drilled a 33,000-foot well including a four-mile lateral in a single run.",
+      "who_decided": "SLB and Nabors Industries",
+      "when": "2026-12-01",
+      "where": {"counties": [], "statewide": false, "ercot": false},
+      "quote": "on-bottom rate of penetration (ROP) improvements ranging from 15% to more than 30% for operators",
+      "url": "https://www.slb.com/newsroom/features/2026/2026-1201-slb-nabors-drilling",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The software now steering bits in the Permian decides how fast a well gets drilled and how long a bit lasts, which is what sets the rig count and crew time behind West Texas oil output.",
+      "unverified": [
+        "The release names the Permian Basin but not the state, so the 33,000-foot well may be in New Mexico rather than Texas; no county is given",
+        "The operator is unnamed and the rig count is not stated",
+        "The 15% to more than 30% figure is SLB's own claim with no baseline or sample size published",
+        "The release does not use the term artificial intelligence; it describes automation and 'intelligent well delivery'",
+        "Other quotes from the page (Maged Eltom of SLB, Austin Groover of Nabors) were returned by a summarising fetcher and should be re-read against the page before use",
+        "Dated December 1st, so it sits at the edge of the three week window",
+        "No counter evidence found from a crew or independent source; a May 2026 Texas Tribune report said the Railroad Commission is not aware of AI use by oil and gas companies, which was not fetched here"
+      ]
+    },
+    {
+      "headline": "Amazon is testing sidewalk robots that carry packages from delivery vans to doorsteps in Austin.",
+      "what_happened": "Amazon said it is running small-scale real-world tests in Austin of collaborative robots that take packages the last steps from a delivery vehicle to the door while the driver handles another drop or sorts the next stop. The work comes from Amazon's acquisition of RIVR, a robotics company, and the tests run under close supervision of Amazon Safety Ambassadors. Amazon calls stairs, sidewalks and weather a significant technical undertaking and says the robots remain early stage.",
+      "who_decided": "Amazon",
+      "when": "2026-12-07",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "We're currently testing this technology in real world environments via small-scale experiments in Austin, Texas.",
+      "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Austin front porches are where Amazon is deciding whether a robot takes part of a delivery driver's walk, and residents can opt out only by calling customer service.",
+      "unverified": [
+        "Amazon gives no robot count, delivery count, neighborhoods or success rate; the release is thin on drawable numbers",
+        "The only performance figure, about 95% of deliveries completed in a 2025 Austin trial run by Rivr with Veho, comes from Supply Chain Dive (https://www.supplychaindive.com/news/amazon-tests-robots-in-texas-that-can-assist-delivery-drivers/876815/, fetched, dated 2026-12-10) citing Veho co-founder Fred Cook, not from Amazon",
+        "The opt-out by customer service detail is from Supply Chain Dive, not confirmed on the Amazon page",
+        "The quote's apostrophe was returned by a summarising fetcher; check the glyph against the page before publishing",
+        "Amazon ended field tests of its earlier Scout delivery robot in 2022 (Supply Chain Dive), which is the honest counter-image but was not re-checked against an Amazon source",
+        "Travis County is inferred from Austin; the release names only the city"
+      ]
+    },
+    {
+      "headline": "Autonomous earthmoving companies are clustering around Buda and a 1,000-acre test site in Caldwell County as contractors cite a labor shortage.",
+      "what_happened": "Propmodo reports that Crewline moved into a 15,000-square-foot headquarters near Buda, TerraFirma occupies about 62,000 square feet in Buda, and Bedrock Robotics uses 70 acres of Proto-Town, a 1,000-acre site in Caldwell County near Lockhart, for testing and customer demonstrations. It cites an Associated General Contractors Austin chapter survey of 70 local firms in which nearly 60% had cut headcount or grown minimally, and a Crewline test on an airport project in Salado. The same piece says the machines work best on big sites like data centers and factories and are not ready for infill jobs.",
+      "who_decided": "Crewline, TerraFirma and Bedrock Robotics (companies); reported by Propmodo",
+      "when": "2026-12-06",
+      "where": {"counties": ["Hays", "Caldwell", "Bell"], "statewide": false, "ercot": true},
+      "quote": "The technology works best on large sites such as data centers and factories.",
+      "url": "https://propmodo.com/?p=182343",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "The dirt work under Central Texas data centers and fabs is where driverless excavators and graders are being tried first, on the argument that there are not enough operators to hire.",
+      "unverified": [
+        "Journalism only; no company release, AGC survey document or Proto-Town page was fetched",
+        "Propmodo says TerraFirma raised $100 million this year, while a Robot Report search result says $115 million in a July 2026 Series A; not reconciled and the Robot Report page was not opened",
+        "The page shows both a December 6th and a bolded December 29th date; the publication date is uncertain",
+        "Bedrock's August 2026 fully autonomous Texas deployments with Champion Site Prep come from search snippets only; The Robot Report returned 403",
+        "The skeptic line attributed to Filz-Reiterdank, that a system working 95% of the time is not good enough against a human operator, was returned by a summarising fetcher and needs a verbatim re-read",
+        "Bell County for Salado and Hays County for Buda are inferred from the place names",
+        "The article is a short 'Fast Take' and may be rewriting another outlet's reporting, which was not identified"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas AI driverless trucks December 2026",
+    "Texas A&M AgriLife AI irrigation December 2026",
+    "Permian Basin AI drilling announcement December 2026",
+    "Kodiak AI IKEA driverless press release Dallas Houston",
+    "\"Kodiak AI Launches Daily Commercial, Driverless Highway Service\" globenewswire",
+    "Aurora driverless trucks Texas December 2026 announcement",
+    "Texas AI water utility leak detection OR flood warning December 2026",
+    "Waymo Texas launch Houston San Antonio Dallas December 2026",
+    "Texas ranchers AI cattle screwworm detection December 2026",
+    "Bot Auto Houston driverless December 2026",
+    "Texas AI \"December 2026\" drone delivery OR port OR rail OR farm deployment Texas",
+    "Texas A&M OR Texas Tech OR UT Austin AI farm OR oilfield OR water study December 2026 news release",
+    "Aurora Innovation news December 2026 Texas driverless trucks milestone",
+    "TxDOT artificial intelligence pilot December 2026",
+    "Halliburton OR Chevron OR Occidental AI autonomous Permian Texas December 2026 press release",
+    "SLB Nabors DrillOps SmartROS press release 2026 slb.com newsroom",
+    "Texas drones AI wildfire OR ranch OR pipeline inspection December 2026",
+    "Port Houston OR Port of Corpus Christi AI technology December 2026",
+    "Texas cotton OR sorghum OR Panhandle farmers AI tool study December 2026",
+    "DFW Airport OR Houston airports AI technology rollout December 2026",
+    "\"Texas\" city water utility artificial intelligence leaks council December 2026",
+    "Zipline OR Wing drone delivery Texas expansion December 2026",
+    "Texas Tech University news AI December 2026",
+    "Permian methane satellite AI detection report December 2026",
+    "Texas construction site robots AI autonomous equipment December 2026",
+    "Bedrock Robotics OR TerraFirma OR Crewline autonomous Texas news December 2026",
+    "Texas feral hog OR cattle OR feedlot AI camera system news December 2026",
+    "Texas oilfield AI startup Midland Houston launches December 2026",
+    "fetched feeds: agrilifetoday.tamu.edu/feed/, texasstandard.org/feed/ (first third only), kodiak.ai/news, aurora.tech/newsroom, buttondown.com/TexasAIDocket/archive/ (to check what decks already told)",
+    "dropped as already told by a deck in the last 30 days, though off_table.md was empty: Kodiak IKEA driverless run (deck December 16th), Texas A&M autonomous wildfire test at RELLIS (deck December 11th), TxDMV automated vehicle list (December 18th), Firefly vision navigation (December 5th)"
+  ]
+}
