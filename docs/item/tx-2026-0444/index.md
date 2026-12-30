@@ -10,7 +10,7 @@ The National Highway Traffic Safety Administration wants to run a research study
 - Comment closes: 2027-01-25
 - Take part: https://www.federalregister.gov/documents/2026/11/25/2026-23966/agency-information-collection-activities-notice-and-request-for-comment-driver-body-position-and
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -22,6 +22,7 @@ The National Highway Traffic Safety Administration wants to run a research study
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-26 · Admitted with the comment window still open.
+- 2026-12-29 · Comments on the driver readiness study are still being taken, closing January 25th.
 
 ## Evidence
 

@@ -9,7 +9,7 @@ ERCOT issued Market Notice M-B091426-01 on September 14th, 2026, opening a Reque
 - Public access: Write to the decider
 - Take part: https://www.ercot.com/services/comm/mkt_notices/M-B091426-01
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -61,6 +61,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The grid operator's water questions to data centers still read as quoted, and no published answers have appeared on the sources cited here.
 - 2026-12-23 · ERCOT's water board questions for data centers stand as sent.
 - 2026-12-26 · The grid operator's answers to the water board stand as filed.
+- 2026-12-29 · The grid operator's answers to the water board still read as filed.
 
 ## Evidence
 

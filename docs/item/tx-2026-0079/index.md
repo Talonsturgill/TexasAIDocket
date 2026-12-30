@@ -9,7 +9,7 @@ The Texas House Committee on Public Health met on August 20th, 2026 on a charge 
 - Public access: Write to the decider
 - Take part: https://capitol.texas.gov/Committees/MeetingsByCmte.aspx?Leg=89&Chamber=H&CmteCode=C410
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The House Public Health hearing on AI in health care still stands as held, and no interim report has been posted. One account of it is closed to rereading.
 - 2026-12-23 · The House Public Health hearing on AI in health care has no report yet. One published account of it is closed to rereading.
 - 2026-12-26 · The interim hearing on artificial intelligence in health has been held and no recommendation has been published that could be found.
+- 2026-12-29 · No recommendation from the House health hearing could be found. One published account could not be reread.
 
 ## Evidence
 

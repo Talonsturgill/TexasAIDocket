@@ -9,7 +9,7 @@ The Speaker's interim charges give a charge to the House Committee on Delivery o
 - Public access: Public meeting
 - Take part: https://house.texas.gov/committees/committee/233
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The House government efficiency charge on state use of AI still reads as quoted, and no interim report has been posted.
 - 2026-12-23 · The House efficiency committee's study charge stands as written. No report is out.
 - 2026-12-26 · The House efficiency committee's charge is unchanged and no report has been published that could be found.
+- 2026-12-29 · The House efficiency committee has published no report that could be found.
 
 ## Evidence
 

@@ -11,7 +11,7 @@ The City of Round Rock tells residents that drone delivery hubs are not specific
 - Public access: Write to the decider
 - Take part: https://www.roundrocktexas.gov/city-departments/administration/drone-delivery-in-round-rock/
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -40,6 +40,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · Round Rock's statement that its zoning does not cover drone delivery hubs still reads as quoted, and no code change has been posted.
 - 2026-12-23 · Round Rock's zoning still names no rule for drone delivery hubs.
 - 2026-12-26 · Round Rock's position on drone delivery hubs is unchanged.
+- 2026-12-29 · Round Rock's zoning position on drone hubs still reads as quoted.
 
 ## Evidence
 

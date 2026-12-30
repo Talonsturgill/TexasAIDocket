@@ -11,7 +11,7 @@ The Texas Commission on Environmental Quality had set a notice and comment heari
 - Public access: Public meeting
 - Take part: https://www.tceq.texas.gov/agency/decisions/hearings/notice-and-comment-hearing-vantage-data-centers-tx11-llc-o4791
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -69,6 +69,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The San Antonio hearing on the Vantage permit still stands canceled, and no replacement hearing has been noticed.
 - 2026-12-23 · The canceled San Antonio hearing on the Vantage TX11 permit has not been reset.
 - 2026-12-26 · No new date has been set for the San Antonio hearing that the state canceled.
+- 2026-12-29 · The canceled San Antonio hearing has not been given a new date.
 
 ## Evidence
 

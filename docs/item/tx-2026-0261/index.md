@@ -11,7 +11,7 @@ TSMC Arizona Corporation has applied for a tax limit under the Jobs, Energy, Tec
 - Public access: Write to the decider
 - Take part: https://comptroller.texas.gov/economy/development/prop-tax/jeti/application-details.php?id=J0055
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -35,6 +35,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The Comptroller's JETI application page and the TSMC application documents still read as quoted, and the school tax limitation is still awaiting a decision. The trade report on the plan did not answer, so its wording is unconfirmed today.
 - 2026-12-23 · The Comptroller's JETI file for TSMC's Brazos County plant still reads as quoted. One trade press account is closed to rereading and stands as first read.
 - 2026-12-26 · TSMC has now said publicly that it plans to build the fab in Brazos County. The school board's action on the tax limit is not confirmed.
+- 2026-12-29 · The school board's action on the TSMC tax limit is still not confirmed. One published account could not be reread.
 
 ## Evidence
 

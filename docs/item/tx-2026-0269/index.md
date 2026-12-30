@@ -9,7 +9,7 @@ CyrusOne has asked the Jack County Commissioners Court for a 10-year county tax 
 - Public access: Public meeting
 - Take part: https://www.cyrusone.com/data-centers/north-america/jack-county-tx
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -26,6 +26,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · CyrusOne's Jack County campus page still reads as quoted. The local newspaper story on the rescheduled hearing has been taken down, so the July hearing date rests on the record as last read.
 - 2026-12-23 · CyrusOne's Jack County page still says the abatement is moving through the commissioners court's review. No published account of the July hearing's outcome could be found, so the request stands as pending.
 - 2026-12-26 · The company's Jack County page still describes the request as under review. The county's decision is not confirmed.
+- 2026-12-29 · The company's page still says Jack County is reviewing the request. No county decision is confirmed.
 
 ## Evidence
 

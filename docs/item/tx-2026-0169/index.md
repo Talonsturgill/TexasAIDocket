@@ -11,7 +11,7 @@ The Hays County Commissioners Court agenda for September 15th, 2026 carried an i
 - Public access: Write to the decider
 - Take part: https://public.destinyhosted.com/agenda_publish.cfm?id=42972&mt=ALL&get_month=9&get_year=2026&dsp=ag&seq=136
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -60,6 +60,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The Hays County Clerk's request to buy AI that drafts the official minutes still reads as quoted. Some accounts of it are closed to rereading.
 - 2026-12-23 · The Hays County Clerk's request for AI minute writing is still pending. Some published accounts of it are closed to rereading.
 - 2026-12-26 · The Hays County request is unchanged on the pages that could be reread, and no purchase is confirmed.
+- 2026-12-29 · No purchase of the Hays County minutes software is confirmed. Some published accounts could not be reread.
 
 ## Evidence
 

@@ -11,7 +11,7 @@ The Texas Commission on Environmental Quality had scheduled a public meeting for
 - Public access: Public meeting
 - Take part: https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -70,6 +70,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The state environmental agency still lists the Carson County meeting on Fermi's air permits as canceled, and no new date has been posted.
 - 2026-12-23 · The Carson County meeting on the Fermi permits remains canceled. TCEQ has posted no new date.
 - 2026-12-26 · No new date has been set for the Carson County public meeting on the Fermi permit.
+- 2026-12-29 · The canceled Carson County meeting on the Fermi permit has not been given a new date.
 
 ## Evidence
 

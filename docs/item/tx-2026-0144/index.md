@@ -1,22 +1,24 @@
-# Federal energy department opens comment on securing the grid and names AI as why demand grew, closing October 9th
+# Federal energy department proposes a rule on foreign equipment in the power grid, with comments open to March 1st, 2027
 
-The Department of Energy published a request for information on September 9th, 2026. It implements an August 26th executive order on securing the United States bulk power system. The notice asks about covered equipment and transactions and about foreign produced bulk power system electric equipment. It also asks about remote access practices and federal procurement. The notice names advanced manufacturing and data centers and artificial intelligence and defense production as what increased the nation's dependence on reliable electricity. Written responses were accepted through October 9th, 2026 and a public webinar is set for September 16th.
+The Department of Energy has proposed a rule for reviewing certain purchases of foreign made equipment used in the bulk power system. It follows an August 26th executive order. The department could prohibit a transaction or license it with conditions. Comments on the proposal are due March 1st, 2027. The rule grew out of a request for information published on September 9th, 2026. That earlier notice named advanced manufacturing and data centers and artificial intelligence and defense production as what increased the nation's dependence on reliable electricity.
 
 - Topic: defense-and-federal
 - Decided by: United States Department of Energy (federal)
 - Where: Statewide
-- Status: pending
+- Status: open
 - Public access: Comment window open
-- Comment closes: 2026-10-09
-- Take part: https://www.federalregister.gov/documents/2026/09/09/2026-18370/securing-the-united-states-bulk-power-system
+- Comment closes: 2027-03-01
+- Take part: https://www.federalregister.gov/documents/2026/12/29/2026-26453/securing-the-united-states-bulk-power-system
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
 - 2026-09-09 · comment opens: Request for information published
 - 2026-09-16 · hearing: Public meeting by webinar, which falls before the comment deadline
 - 2026-10-09 · comment closes: Written responses due
+- 2026-12-29 · comment opens: Proposed rule published
+- 2027-03-01 · comment closes: Written comments on the proposed rule due
 
 ## How this decision moved
 
@@ -64,6 +66,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The comment window closed on October 9th.
 - 2026-12-23 · The grid security notice has not moved since its comment window closed on October 9th.
 - 2026-12-26 · The comment window closed on October 9th. The energy department has not published a next step.
+- 2026-12-29 · The department published a proposed rule on December 29th and opened comments until March 1st, 2027.
 
 ## Evidence
 
@@ -80,4 +83,22 @@ Source (primary_official): https://www.govinfo.gov/content/pkg/FR-2026-09-09/htm
 > the rapid growth of advanced manufacturing, data centers, artificial intelligence, and defense production has increased the Nation's dependence on abundant, reliable electricity
 
 Source (primary_official): https://www.govinfo.gov/content/pkg/FR-2026-09-09/html/2026-18370.htm
+
+### The proposed rule's comment deadline.
+
+> Written comments must be received on or before March 1, 2027.
+
+Source (primary_official): https://www.federalregister.gov/api/v1/documents/2026-26453.json
+
+### What the proposed rule would do.
+
+> where warranted, prohibit a transaction or authorize it by license subject to mitigation
+
+Source (primary_official): https://www.federalregister.gov/api/v1/documents/2026-26453.json
+
+### It follows the August executive order.
+
+> Pursuant to the Executive order of August 26, 2026, Declaring a National Emergency to Secure the United States Bulk-Power System
+
+Source (primary_official): https://www.federalregister.gov/api/v1/documents/2026-26453.json
 

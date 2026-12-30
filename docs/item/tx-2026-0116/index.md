@@ -11,7 +11,7 @@ The Dallas Police Department and Flock Safety agreed to keep 320 license plate r
 - Public access: Write to the decider
 - Take part: https://webapi.legistar.com/v1/cityofdallas/matters/25839
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -62,6 +62,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-16 · The committee's own legislative record of the briefing is unconfirmed on this reading, so the item rests on its last confirmed entry.
 - 2026-12-25 · Nothing new could be confirmed about the Dallas committee's police technology briefing because the city's legislative record turns this project away.
 - 2026-12-26 · Dallas police and Flock agreed to keep the 320 grant-funded cameras running for another 90 days. The money for them after that is still being sought.
+- 2026-12-29 · The Dallas camera extension still reads as quoted, and no longer term funding is confirmed. One published account could not be reread.
 
 ## Evidence
 

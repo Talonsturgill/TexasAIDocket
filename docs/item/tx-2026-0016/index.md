@@ -10,7 +10,7 @@ The Bureau of Labor Statistics proposed adding questions about artificial intell
 - Comment closes: 2026-09-08
 - Take part: https://www.federalregister.gov/documents/2026/07/10/2026-13928/proposed-information-collection-atus-artificial-intelligence-ai-questions
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -61,6 +61,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The Federal Register record for the American Time Use Survey AI questions still gives September 8th, 2026 as the close of comments. No approval of the questions appears in it.
 - 2026-12-23 · The Federal Register notice on the time use survey's AI questions reads as before, with comments closed since September 8th.
 - 2026-12-26 · The survey notice reads as it did and its comment window is still closed.
+- 2026-12-29 · The time use survey notice still reads as quoted, and its comment window is closed.
 
 ## Evidence
 

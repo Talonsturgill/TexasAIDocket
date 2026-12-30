@@ -11,7 +11,7 @@ The Public Utility Commission of Texas filed an original petition in Travis Coun
 - Public access: Write to the decider
 - Take part: https://www.texaspolicyresearch.com/wp-content/uploads/2026/10/D-1-GN-26-010018.pdf
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -42,6 +42,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The utility commission's suit against the Attorney General over the location of surveyed data centers is still pending, with no ruling posted.
 - 2026-12-23 · The utility commission's suit against the Attorney General is still pending.
 - 2026-12-26 · The commission's suit against the attorney general is still pending.
+- 2026-12-29 · No ruling in the utility commission's suit could be found.
 
 ## Evidence
 

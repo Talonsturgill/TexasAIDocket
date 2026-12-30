@@ -11,7 +11,7 @@ The Public Utility Commission of Texas approved an amendment to Oncor's certific
 - Public access: Closed
 - Take part: https://www.oncor.com/content/oncorwww/us/en/home/about-us/transmission-systems/current-transmission-line-projects/dinosaur-to-longshore-765-kv-transmission-line-project.html
 
-- Last checked: 2026-11-27
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -53,6 +53,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-15 · The utility's own page on the approved 765 kV line still reads as cited. The commission's filing could not be read this time.
 - 2026-11-21 · The commission's approval of the line from Somervell County to Howard County still stands in its own filings.
 - 2026-11-27 · The commission's approval of the Somervell County line still stands in its own filings and in the Tribune's account. The utility's page is closed to rereading.
+- 2026-12-29 · The approval of the Somervell County line still stands in the commission's filings. The utility's page was not reread.
 
 ## Evidence
 

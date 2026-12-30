@@ -9,7 +9,7 @@ Two Project Hyper data center buildings were registered with the Texas Departmen
 - Public access: Write to the decider
 - Take part: https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027002494
 
-- Last checked: 2026-12-26
+- Last checked: 2026-12-29
 
 ## Dates
 
@@ -26,6 +26,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The state registrations of the two Project Hyper buildings in Kent County still read as filed.
 - 2026-12-23 · The two Project Hyper buildings in Kent County stand as registered.
 - 2026-12-26 · The Project Hyper registrations are unchanged.
+- 2026-12-29 · Both Project Hyper registrations still read as filed.
 
 ## Evidence
 
