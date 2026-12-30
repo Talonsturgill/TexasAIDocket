@@ -33,7 +33,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `The deadline`
 - counter: `08 / 09`
 - headline (verbatim): `The digital ramp is due in April`
-- dek (verbatim): `UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left.`
+- dek (verbatim): `UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. Four months are left to lay.`
 - labels: []
 - claim ids (the `src` furniture): `c14 c19`
 - site line `.tx-site`: `texasaidocket.com`

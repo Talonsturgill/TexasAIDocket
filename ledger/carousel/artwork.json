@@ -6720,6 +6720,54 @@
     "hex": "#1E5FD8",
     "note": "San Antonio ramps in clear morning blue, with a violet night desk and a dawn."
    }
+  },
+  {
+   "date": "2026-12-29",
+   "carousel_no": 110,
+   "written_from": "the slide critics' bound scores, the panel's cards and the shipped renders.",
+   "register": "BESPOKE, LOOK V2 people tone, one student's reading life in violet, rose and orange. An oversized reading desk in a classroom with a giant page spilling to the floor (1), a rugged old laptop with headphones hung on its lid and a coral coiled cord (2), search results as lit slabs under a brass magnifier on an arm (3), a two column page carved in limestone with a copper wire strung straight across both columns (4), a hundred small pages pegged on lines through a tall room, three on teal pegs (5), a rubber stamp over a sheet of twenty picture windows all but one alike (6), a scribbled whiteboard and three printed pages standing on an oak desk (7), a campus ramp with its last rows bare, a stack of slabs on a pallet and a mallet (8), a long library table of green glass lamps over one flagged page and an empty chair with headphones (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a page as one bent sheet over a desk edge with printed bars that follow the curl",
+    "headphones and a coiled cord draped by hand set curve points",
+    "a magnifier that refracts the slab behind it",
+    "a wire that crosses a gutter on brass pins, line by line",
+    "100 instanced pages on catenary lines, the pegs' colour read from FIG",
+    "twenty raised windows from one stamp block, one left with its chart",
+    "three pages in wooden feet with an aqua edge glow",
+    "a ramp on the camera's centreline with raked beds between laid courses",
+    "two lines of lamps receding on one table, each with its own pool"
+   ],
+   "value": {
+    "note": "Measured by measure_shipped.py into measurements.json off the shipped renders.",
+    "per_frame_median_L": [
+     29.2,
+     45.4,
+     35.4,
+     34.2,
+     38.9,
+     49.6,
+     43.6,
+     49.6,
+     45.5
+    ],
+    "deck_median_L": 43.6,
+    "max_adjacent_delta": 16.2
+   },
+   "accent": {
+    "hex": "#19E3C2",
+    "name": "aqua",
+    "frames": [
+     5,
+     7,
+     9
+    ],
+    "note": "a page built for a screen reader"
+   },
+   "ground": {
+    "hex": "#7A2E6E",
+    "note": "Violet and rose rooms with orange sun, one blue sky."
+   }
   }
  ]
 }

@@ -1,0 +1,74 @@
+{
+  "lens": "craft",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.2,
+      "why": "This is a real bespoke deck: nine different worlds and cameras (classroom, kitchen table, screen macro, carved tablet, hung hall, stamp aerial, whiteboard, outdoor ramp, library), and the type sits in four or more places. Four frames reach magazine grade. 01: the sheet pours off a steel-legged desk that dwarfs the student desk at right, with sun patches on the plank floor and a curled underside. 02: a chunky laptop with worn corners, a coiled cord running off the table toward the lens and a glass jar. 05: real depth from the near page on aqua pegs back to the arched windows, with the type composed into the dim left wall. 09: an emerald lamp with brass stem and pull chain, a lit oak pool, the empty chair with headphones. Three frames are clearly weaker. 03: the magnifier is strong but the lower 45 percent (y 1150 to 2000 of 2000) is a blurred violet wash acting as the type plate. machine_qa flags it top-loaded (bottom 36 percent craft cells against 69 and 72). The 'wrong paper first' beat doesn't read, because the odd top slab is a small pale bar and not the coral slab the plan named. 06: the stamp's turned wood is excellent, but the proof sheet hovers (its cast shadow drops well below the sheet edge at x 800 to 1130, y 1600 to 1750), the desk is coarse orange noise, and the dek sits on a dark blurred halo that reads as a plate. 08: the camera is high, not the planned 0.7 m, so the ramp reads as a flat walkway with flagged strings rather than a climb. The middle is a big pale plaza dead zone, the highest-mean frame (146.2). The dek's last line crosses the arcade roofline (qa warn at 80,460). 04 is strong but the carved channels are purple and not limestone, so it leans toward a lattice tray. 07's lower 40 percent is again a blurred floor carrying the type. Strong overall with three soft frames, so it sits between the 7 and 10 descriptors on its weaker side."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.5,
+      "why": "The spine holds: Fraunces, Manrope and Mono furniture at fixed sizes, a counter and site line on every frame, violet-leaning shadows and a warm people palette throughout. The story runs in order (desk, tools, failed search, scramble, study turn at 05, stamp, tool, deadline, close). The accent's one meaning ('a page built for a screen reader') is diluted by near-aqua colour off-meaning. 07's whole top wall (y 0 to 220) is teal. 02 has a teal block at the right edge (x 1520, y 1150 to 1450). 09's lamp glass reads aqua-green at 432 px beside the true aqua flags."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every slide numeral traces to a claim or a figures.json computation: 33 to c2, 19,997 to c30, about 75 to c32 at 74.9, 3 to c33 at 3.2, 8.5 to c35, 95 to c36, 28 to c11, 2027 to c14. The Texas State account on 04 is attributed to OpenAI's page per c27's vendor_interest. 'Four bare rows are the months left' and '19 of 20 windows' are labelled as drawings. S7, S8 and S9 lean on c19 to c24, which carry quote_basis webfetch_only at medium confidence, and the caption's 'Only 634' adds a scope word that isn't in c33's 'very few'. Neither changes what a reader believes."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 8.0,
+      "why": "It names the person, the institution (UT Austin), the tool (ClearDay), who can use it now (faculty and staff with a UT EID, 08), the federal deadline (April 2027, 08) and the open question of who checks the output (09). The student reader's next step is general. Students aren't users, and the close is a question to UT rather than an action."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "The cover question earns the swipe and 02 pays it at once (the enlarged print, the brick). The deck turns at 05, where the trouble moves from one reader to the papers, and 09 lands on the empty chair and the unchecked page. 03 and 04 both carry 'the old way'. 04 could merge into 03 with little loss."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The hooks are good and human ('Whose reading needed a desk this big?', 'What's in the figure? A figure.'). Five deks end on a sentence explaining the drawing, and that reads as a machine covering itself: 01 'The desk is drawn to illustrate', 04 'The copper wire here jumps', 05 'on the teal pegs', 06 'That's every window on this sheet but one', 08 'The four bare rows are the months left'. Little regional Texas texture beyond the institution names."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 8.0,
+      "why": "art_preflight's plan lists the last four decks as a clinic, a Gulf shore, a pool with street lamps and a freeway ramp with a sweeper. This deck's interiors, macro, stamp and library all diverge. The one familiar move is 08's paved ramp, a day after the December 28th freeway ramp."
+    }
+  ],
+  "weighted_score": 7.664,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild 08 from a low eye (about 0.7 m at the ramp's foot, as the CRAFT PLAN specified) so the limestone ramp visibly climbs away and fills the lower two thirds, with its four bare sand courses at the top against the sky and the dek seated in clean sky above the arcade roofline.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 8,
+      "problem": "The high camera flattens the ramp into a walkway with flagged strings, a pale empty plaza fills the middle (frame mean 146.2, the deck's most washed), and the dek's last line crosses the arcade roof",
+      "fix": "Drop the camera to about 0.7 m at the foot of the ramp looking up its length so the paved courses rise toward the sky with the four bare sand courses at the top, and crop the arcade below the dek so the type sits on open sky"
+    },
+    {
+      "slide": 3,
+      "problem": "The lower 45 percent is a blurred violet wash standing in as the type plate (qa top-loaded, bottom 36 percent craft), and the 'wrong paper first' beat doesn't read because the odd top result isn't distinct",
+      "fix": "Raise the camera so the slab stack runs down to the frame bottom under the type, and make the TOP slab the single coral one with a different dash rhythm, the magnifier swelling it, with the rest in one cool colour"
+    },
+    {
+      "slide": 6,
+      "problem": "The proof sheet hovers above the desk (its cast shadow falls well below the sheet edge), the desk is flat orange noise, and the dek sits on a dark blurred halo that reads as a plate",
+      "fix": "Lay the sheet flat on the desk with a tight contact shadow under the stamp's die only, give the desk a real blotter or wood material, and seat the dek on the maroon wall band beside the headline instead of on a halo over the desk"
+    },
+    {
+      "slide": 7,
+      "problem": "The lower 40 percent is a blurred floor carrying the headline and dek, and the teal upper wall competes with the accent's one meaning",
+      "fix": "Pull the camera back and down so the desk surface with the pages' contact shadows and the phone runs to the bottom edge under the type, and repaint the upper wall terracotta or limestone so aqua stays only on the three pages"
+    }
+  ]
+}

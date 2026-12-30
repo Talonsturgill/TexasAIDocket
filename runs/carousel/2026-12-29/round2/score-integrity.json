@@ -1,0 +1,75 @@
+{
+  "lens": "integrity",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.5,
+      "why": "Nine rendered, vivid LOOK V2 frames, each commissioned for its own beat: the oversized desk with its sheet pouring to the floor (1), the brick laptop with its coiled cord off the bottom edge (2), the copper wire crossing the carved gutter on every line (4), the near aqua-pegged page bleeding off the bottom right of the hall (5), the three standing outputs in front of the scrawled whiteboard (7), the banker's lamp and empty chair (9). Counts I checked: slide 6 has 20 windows, 19 with the same plum image icon and one coloured chart under the stamp, which matches figures.windows and windows_stamped. Slide 8 has four bare sand strips between five string lines, which matches months_left. Slide 5 shows exactly three pages on aqua pegs (near right, upper left near the window, one small one deep in the hall), but the third is a few pixels at 432 px, and a clean cream page on WOODEN pegs at top right reads as a fourth passing page. Slide 9's lamps number about 23 that I can separate, not the 28 the storyboard says they encode, though no copy asks the reader to count them. What holds it under 9: slide 8's ramp reads as a flat terrace of bare sand with railings rather than a climbing ramp that is 'paved almost to the top'. Slide 3 is abstract slabs with an unreadable 'odd one out'. Slide 6 sits on a flat orange tabletop."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 7.5,
+      "why": "The spine holds: one serif and grotesk pair, the same kicker, counter, claim-id foot and site line on all nine, one warm palette of terracotta, plum and pecan, and the page motif changes state across 1, 4, 5, 6, 7 and 9. The story runs in order. Accent leak: accent.json limits aqua to 'a page built for a screen reader' on 5, 7 and 9, but slide 9's lamp shades are a saturated teal-green that is the same hue family at feed size, so on the close the accent reads as lamps as well as flags."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 5.5,
+      "why": "Every slide numeral traces to a claim or a figures.json rule: 33 (c2); 19,997, six, 75 and 3 (c30, c31, c32, c33 rounded by stated rule); 8.5 and 95 (c35, c36); 2027 (c14); Four (months_left); 28 (c11). The caption's 74.9 and 634 are as printed. quantifier_report and aggregate_report are clean. Where it stretches: slide 6 ends 'About one in twenty didn't', and the art leaves one bright, real chart unstamped among 19 labelled windows. A reader takes that to mean one in twenty passing papers had a real description. The run's own c36 note says the opposite: 'Only 5 PDFs (less than 0.4%) that passed the Alt-text criterion ... actually contained useful and meaningful alt-text.' The words are true against c36's base. The impression goes past the source, and the claims file refutes it. It is not a hard fail because every word printed is sourced, but it changes what a reader believes. Smaller points: (a) slide 2's headline 'He reads by listening' drops c1's 'largely'. (b) The S2 quotes (c19, c20, c22, c23, c24) and the absence 'gives no accuracy figure' on slide 9 and in the caption rest on two WebFetch readings. In those readings a summarizing model reports 'FOUND' and lists the page's numbers, and code never compared bytes. I accept this as fetched, but it is the weakest verification in the file. (c) The first comment's UT News line omits c5, which the caption uses ('his AI workflow finds it and hands him a link'). copy.json's concerns wrongly claim it is covered. (d) Slide 7's 'One upload comes back three ways' reads as all three at once, while c24 says 'offers three output options' and the body says 'or'."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A Texan learns who (Jaxsen Day, UT Austin), what (ClearDay, available now to faculty and staff with a UT EID, slide 8), the scale of the problem (slide 5), and the date (April 2027, attributed to UT News). The close's question 'Who checks it before a student hears it?' is concrete. Its last line, 'Day interviewed 28 academic librarians for his dissertation', does not answer it or connect to it. No body is named as the decider beyond 'UT', and slide 9 gives a student or parent nothing to do next."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover question earns the swipe and slide 2 pays at once. The turn at 5 ('The trouble was in the papers') moves the story from one reader to the corpus, and it is declared in the storyboard. Slide 4, the Texas State OCR account from OpenAI's page, could move or cut without loss. The close's final sentence deflates the question it asks."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "Plain and on register, and Day is written as an engineer, not a patient. No dashes, colons or banned words. Flat or awkward lines: 'Four months are left to lay' (slide 8) strains the metaphor, 'The desk is drawn to illustrate' (slide 1) is a disclaimer set as copy, and the caption's 'The sample is not UT's library' is stiff."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "topics.json shows no repeat of tx-2026-0455 in the 30 day window, and an accessibility subject and the people tone are new against 12-25 to 12-28. The art is a fresh set of worlds (classroom, kitchen, hall of pegged pages, stamp, ramp, library). Familiar moves: UT Austin is the institution again after 11-29 (Horizon) and 12-08 (RoboTTT), and the deck closes on an absence ('gives no accuracy figure') as many recent decks do."
+    }
+  ],
+  "weighted_score": 6.97,
+  "hard_fails": [],
+  "ship": true,
+  "ship_note": "Round 2 is the cap. No hard fail found, so the deck ships at its median with the shortfall named. My own weighted score is under the 7.7 rung.",
+  "one_sentence_fix": "Rewrite slide 6's last line and its art to say what c36's note says, that only 5 passing PDFs (under 0.4 percent) carried a useful description, and stamp all twenty windows. Today 'About one in twenty didn't' and the one bright unstamped chart lead readers to believe one in twenty described figures had real descriptions.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 8,
+      "problem": "The 'ramp' reads as a flat bare sand terrace between railings with a paved apron in front. Nothing climbs, and the storyboard's 'paved almost to the top' is not visible, so the metaphor and the four-row count lose their scale.",
+      "fix": "Drop the camera to about 0.4 m at the ramp foot and tilt the slab to a visible 1:12 rise toward the colonnade. Pave the lower two thirds in limestone and leave the four bare rows at the top, so the count sits at the end of a visible climb."
+    },
+    {
+      "slide": 6,
+      "problem": "The one unstamped coloured chart reads as a properly described figure, which the source refutes. The tabletop is a flat orange field with speckle and no grain or light falloff.",
+      "fix": "Lower the stamp until it contacts the twentieth window mid-thump, so all twenty carry the label. Give the blotter a raking lamp pool with falloff to plum at the edges."
+    },
+    {
+      "slide": 5,
+      "problem": "The third aqua-pegged page is a few pixels at 432 px. A clean cream page on wooden pegs at top right reads as a fourth passing page.",
+      "fix": "Move the third aqua-pegged page one line nearer at about twice its size, and scrawl or dim the top-right wooden-pegged page so that only aqua pegs hold clean sheets."
+    },
+    {
+      "slide": 3,
+      "problem": "The coral result slab and the magnifier fill the frame, but the 'wrong paper first' reads as abstract terrain. Nothing marks the top result as foreign or wrong.",
+      "fix": "Crop tighter on the top slab so it owns half the frame. Give its glyph blocks a visibly different rhythm and shape from every slab below it, and set the magnifier directly over that slab."
+    }
+  ]
+}

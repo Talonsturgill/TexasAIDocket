@@ -33,7 +33,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `What goes wrong`
 - counter: `04 / 09`
 - headline (verbatim): `Two columns, read as one`
-- dek (verbatim): `OpenAI's page says Texas State sent him scanned pages without text recognition. He learned the software himself and saw the reading order scramble. The copper wire here jumps across the two columns on every line.`
+- dek (verbatim): `OpenAI's page says Texas State sent him scanned pages without text recognition. He had to learn the software and saw the reading order scramble.`
 - labels: []
 - claim ids (the `src` furniture): `c27`
 - site line `.tx-site`: `texasaidocket.com`

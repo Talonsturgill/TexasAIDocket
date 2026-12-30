@@ -33,9 +33,9 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `The figures`
 - counter: `06 / 09`
 - headline (verbatim): `What's in the figure? A figure.`
-- dek (verbatim): `Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's every window on this sheet but one.`
+- dek (verbatim): `Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. Only 5 PDFs had useful ones.`
 - labels: []
-- claim ids (the `src` furniture): `c35 c36`
+- claim ids (the `src` furniture): `c35 c36 c39`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.

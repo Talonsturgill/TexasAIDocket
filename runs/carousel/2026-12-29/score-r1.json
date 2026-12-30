@@ -1,0 +1,204 @@
+{
+ "weighted_score": 7.65,
+ "judges": [
+  7.05,
+  7.664,
+  7.62
+ ],
+ "spread": 0.614,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.5,
+    7.2,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.5,
+   "weight": 0.12,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "claim_integrity": {
+   "score": 8.0,
+   "weight": 0.2,
+   "judges": [
+    5.5,
+    8.0,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.5,
+   "weight": 0.16,
+   "judges": [
+    7.5,
+    8.0,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 8.0,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    8.0,
+    8.0
+   ]
+  },
+  "voice": {
+   "score": 7.0,
+   "weight": 0.1,
+   "judges": [
+    7.0,
+    7.0,
+    7.5
+   ]
+  },
+  "variety": {
+   "score": 8.0,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    8.0,
+    8.0
+   ]
+  }
+ },
+ "hard_fails": [
+  "An unverified fact presented as verified. Slides 7, 8 and 9 and the caption publish c19, c20, c22, c23 and c24 from S2 (tech.utexas.edu ClearDay page). claims.json marks these quote_basis webfetch_only with no saved text, and its verification_note requires a code re-fetch before publication. The 12-30 re-fetch covered S1, S3, S5 and S6, not S2. Slide 9's 'The ClearDay page gives no accuracy figure' is an absence claim from a page c25 says was never read in full by code, and it is printed flat."
+ ],
+ "hard_fails_by_judge": [
+  {
+   "judge": 1,
+   "fail": "An unverified fact presented as verified. Slides 7, 8 and 9 and the caption publish c19, c20, c22, c23 and c24 from S2 (tech.utexas.edu ClearDay page). claims.json marks these quote_basis webfetch_only with no saved text, and its verification_note requires a code re-fetch before publication. The 12-30 re-fetch covered S1, S3, S5 and S6, not S2. Slide 9's 'The ClearDay page gives no accuracy figure' is an absence claim from a page c25 says was never read in full by code, and it is printed flat."
+  }
+ ],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 2 refused on the threshold, not on a fault, and scored 7.664 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.62 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 2,
+   "score": 7.664,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.664 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.62,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.62 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The subject is a blurred wall of slabs with a magnifier no claim supports. The lower 40 percent is a dead purple wash under the type (machine QA: bottom third at 36% craft density), and the coral odd-one-out slab doesn't read as the wrong top result at 432 px.",
+     "fix": "Drop the camera so the monitor's bezel and the desk edge with its contact shadow fill the bottom third. Make the single coral top slab the largest object, and replace the magnifier with nothing or with the glass's own reflection."
+    },
+    {
+     "judge": 2,
+     "problem": "The lower 45 percent is a blurred violet wash standing in as the type plate (qa top-loaded, bottom 36 percent craft), and the 'wrong paper first' beat doesn't read because the odd top result isn't distinct",
+     "fix": "Raise the camera so the slab stack runs down to the frame bottom under the type, and make the TOP slab the single coral one with a different dash rhythm, the magnifier swelling it, with the rest in one cool colour"
+    },
+    {
+     "judge": 3,
+     "problem": "Below the magnifier the frame dissolves into purple blur behind the type, and the coral top slab does not read as the one odd result.",
+     "fix": "Run the stack of result slabs down to the bottom edge in focus, with the type seated on the lowest slab's plain face, and make only the top slab coral while every other slab is cream."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The bottom third is dead table wash (QA 39% density), and the headline and body sit on a dark blur that acts as a plate. The teal wall band also puts the accent hue on something that isn't a page.",
+     "fix": "Pull the three standing pages and the phone forward and down so their cast shadows and the marker run to the bottom edge. Seat the type over the whiteboard's wiped area, and repaint the top wall band in limestone so aqua stays only on the page edges."
+    },
+    {
+     "judge": 2,
+     "problem": "The lower 40 percent is a blurred floor carrying the headline and dek, and the teal upper wall competes with the accent's one meaning",
+     "fix": "Pull the camera back and down so the desk surface with the pages' contact shadows and the phone runs to the bottom edge under the type, and repaint the upper wall terracotta or limestone so aqua stays only on the three pages"
+    },
+    {
+     "judge": 3,
+     "problem": "The bottom 40 percent is a motion-smeared tabletop with no detail. The three output pages sit in a narrow middle band well under half the frame, so the frame's subject is small.",
+     "fix": "Drop the camera to desk height and push in so the three standing pages fill the frame from the label pills to the top third, with the tabletop's wood grain sharp and in contact shadow under the page stands to the bottom edge."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The ramp, stairs and pavers read as a flat pink plaza. The four bare courses are only countable at full size because thin string lines are all that separates them, and the body type runs across the colonnade and hedge line.",
+     "fix": "Lower the eye toward 0.5 m on the ramp's centreline so the four bare sand courses stack as four distinct dark bands. Give each bare course a raked texture and a hard lip of shadow against the last laid paver, and lift the colonnade below the type block."
+    },
+    {
+     "judge": 2,
+     "problem": "The high camera flattens the ramp into a walkway with flagged strings, a pale empty plaza fills the middle (frame mean 146.2, the deck's most washed), and the dek's last line crosses the arcade roof",
+     "fix": "Drop the camera to about 0.7 m at the foot of the ramp looking up its length so the paved courses rise toward the sky with the four bare sand courses at the top, and crop the arcade below the dek so the type sits on open sky"
+    },
+    {
+     "judge": 3,
+     "problem": "A pale pastel field with no strong dark. The last body line sits on the arcade roofline, and the four bare rows can't be counted against the string lines and the steps.",
+     "fix": "Lower the arcade below the type block and drop the sun angle for long navy shadows across the pavers, so the four raked sand rows read as four distinct darker bands at the top of a clearly finished ramp."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The proof sheet hovers above the desk (its cast shadow falls well below the sheet edge), the desk is flat orange noise, and the dek sits on a dark blurred halo that reads as a plate",
+     "fix": "Lay the sheet flat on the desk with a tight contact shadow under the stamp's die only, give the desk a real blotter or wood material, and seat the dek on the maroon wall band beside the headline instead of on a halo over the desk"
+    },
+    {
+     "judge": 3,
+     "problem": "Blurred dark halo plates sit behind the body copy and both footer items on the gold blotter, and the pencil floats on the wall plane.",
+     "fix": "Set the body on the plum wall band by extending the wall down behind it, remove the footer halos, and lay the pencil on the blotter with a contact shadow."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The count of 3 depends on a third aqua-pegged page that is a few pixels at 432 px. Several cream pages on wooden pegs (top right, back rows) look as clean as the passing pages, so the 75, 22 and 3 encoding reads as mostly clean paper in the upper hall.",
+     "fix": "Move the third aqua-pegged page one line nearer and enlarge it. Give the 22 'some' pages a visible partial scramble so only the three aqua-pegged pages read clean."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rung": 8.0,
+ "craft_floor": "waiting, because a hard fail is repaired first"
+}

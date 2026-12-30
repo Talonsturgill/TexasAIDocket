@@ -1,0 +1,161 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "pdfs": {
+  "value": 19997,
+  "from": [
+   "c30"
+  ],
+  "basis": "scholarly PDFs in the study, as printed"
+ },
+ "met_none": {
+  "value": 14970,
+  "from": [
+   "c32"
+  ],
+  "basis": "PDFs meeting zero criteria, as printed"
+ },
+ "met_none_pct": {
+  "value": 74.9,
+  "from": [
+   "c32"
+  ],
+  "basis": "percent, as printed"
+ },
+ "criteria": {
+  "value": 6,
+  "from": [
+   "c32"
+  ],
+  "basis": "accessibility criteria tested, as printed"
+ },
+ "met_all": {
+  "value": 634,
+  "from": [
+   "c33"
+  ],
+  "basis": "papers meeting all six, as printed"
+ },
+ "met_all_pct": {
+  "value": 3.2,
+  "from": [
+   "c33"
+  ],
+  "basis": "percent, as printed"
+ },
+ "alt_pass": {
+  "value": 1691,
+  "from": [
+   "c35"
+  ],
+  "basis": "PDFs passing the alt text check, as printed"
+ },
+ "alt_pass_pct": {
+  "value": 8.5,
+  "from": [
+   "c35"
+  ],
+  "basis": "percent, as printed"
+ },
+ "alt_nondescript_pct": {
+  "value": 95,
+  "from": [
+   "c36"
+  ],
+  "basis": "percent of passing papers with extracted alt text that only said a word like Image, as printed"
+ },
+ "librarians": {
+  "value": 28,
+  "from": [
+   "c11"
+  ],
+  "basis": "librarians interviewed, as printed"
+ },
+ "outputs": {
+  "value": 3,
+  "from": [
+   "c24"
+  ],
+  "basis": "output options, printed as a word"
+ },
+ "deadline_year": {
+  "value": 2027,
+  "from": [
+   "c28"
+  ],
+  "basis": "year of the moved compliance date"
+ },
+ "doc_years": {
+  "value": 12,
+  "from": [
+   "c15"
+  ],
+  "basis": "Vanessa Ayala's years in document accessibility"
+ },
+ "columns": {
+  "value": 2,
+  "from": [
+   "c27"
+  ],
+  "basis": "columns that merged, printed as a word"
+ },
+ "months_left": {
+  "value": 4,
+  "from": [
+   "c14"
+  ],
+  "basis": "calendar months after the run's own month, through the deadline's month"
+ },
+ "met_some": {
+  "value": 4393,
+  "from": [
+   "c30",
+   "c32",
+   "c33"
+  ],
+  "basis": "pdfs minus met_none minus met_all, meaning one to five criteria"
+ },
+ "windows": {
+  "value": 20,
+  "from": [
+   "c36"
+  ],
+  "basis": "figure windows on the drawn sheet, the drawing's scale, each one twentieth"
+ },
+ "windows_stamped": {
+  "value": 19,
+  "from": [
+   "c36"
+  ],
+  "basis": "alt_nondescript_pct of twenty windows, rounded to a whole window"
+ },
+ "per100": {
+  "value": 100,
+  "from": [
+   "c30"
+  ],
+  "basis": "one hundred papers, the scale of the drawing"
+ },
+ "per100_none": {
+  "value": 75,
+  "from": [
+   "c32"
+  ],
+  "basis": "met_none_pct rounded to the nearest whole paper in one hundred"
+ },
+ "per100_all": {
+  "value": 3,
+  "from": [
+   "c33"
+  ],
+  "basis": "met_all_pct rounded to the nearest whole paper in one hundred"
+ },
+ "per100_some": {
+  "value": 22,
+  "from": [
+   "c30",
+   "c32",
+   "c33"
+  ],
+  "basis": "one hundred minus the other two"
+ }
+}
