@@ -1,0 +1,156 @@
+{
+ "caption": "The desk had to be oversized.\n\nIn middle school Jaxsen Day's readings came as enlarged print on sheets so big he needed that desk. Day has low vision and relies largely on screen readers. When he asks for a paper his AI workflow finds it and hands him a link.\n\nUT's team is scaling that work into a tool named ClearDay. It is available now to UT Austin faculty and staff with a UT EID. UT says it works best with academic articles today.\n\nUniversity of Washington researchers tested 19,997 scholarly PDFs against six accessibility criteria. 74.9 percent met none. Only 634 met all six. The sample is not UT's library.\n\nUT's ClearDay page gives no accuracy figure and tells users to review what comes back before sharing it. Will UT publish a tested figure before the federal deadline UT News puts in April 2027?\n\n#UTAustin #ClearDay #DigitalAccessibility",
+ "first_comment": "Sources, three official records and one first party account, all fetched December 29th.\nUT News, Access Granted, by Michael Wolman, December 2nd. c1 c2 c6 c7 c9 c10 c11 c13 c14\nhttps://news.utexas.edu/2026/12/02/access-granted/\nUT Enterprise Technology, ClearDay: Making Course Materials More Accessible with AI Agents, ET Newsroom, December 2nd. c19 c20 c22 c23 c24\nhttps://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/\nOpenAI Academy blog, April 1st. c27\nhttps://academy.openai.com/public/blogs/from-broken-pdfs-to-instant-access-how-chatgpt-rebuilds-the-research-workflow-at-ut-austin-2026-04-01\nKumar and Wang, Uncovering the New Accessibility Crisis in Scholarly PDFs, ASSETS '24, arXiv:2410.03022v1, 3 Oct 2024. c29 c30 c31 c32 c33 c35 c36\nhttps://arxiv.org/html/2410.03022\nThe full record is at https://texasaidocket.com/item/tx-2026-0455/",
+ "document_title": "Who checks ClearDay before a student hears it?",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "counter": "01 / 09",
+   "kicker": "A reading desk",
+   "headline": "Whose reading needed a desk this big?",
+   "body": "A UT Austin doctoral student has engineered his own workarounds his whole life. UT is scaling his workflow into a tool. The desk is drawn to illustrate.",
+   "claims": [
+    "c2",
+    "c10",
+    "c13"
+   ],
+   "labels": [],
+   "file": "slides/slide-01.html",
+   "cite": "c2 c10 c13"
+  },
+  "S2": {
+   "n": 2,
+   "counter": "02 / 09",
+   "kicker": "Jaxsen Day",
+   "headline": "He reads by listening",
+   "body": "Jaxsen Day, 33, has low vision and cerebral palsy. In middle school his readings came as enlarged print. Growing up he leaned on a laptop he called a brick. Now he relies largely on screen readers.",
+   "claims": [
+    "c1",
+    "c2",
+    "c9",
+    "c10"
+   ],
+   "labels": [],
+   "file": "slides/slide-02.html",
+   "cite": "c1 c2 c9 c10"
+  },
+  "S3": {
+   "n": 3,
+   "counter": "03 / 09",
+   "kicker": "The old way",
+   "headline": "The wrong paper came up first",
+   "body": "To show the old way, Day searched a library database with his nose nearly on the screen. The top result for a paper he knows by heart was someone else's, in Korean.",
+   "claims": [
+    "c6",
+    "c7"
+   ],
+   "labels": [],
+   "file": "slides/slide-03.html",
+   "cite": "c6 c7"
+  },
+  "S4": {
+   "n": 4,
+   "counter": "04 / 09",
+   "kicker": "What goes wrong",
+   "headline": "Two columns, read as one",
+   "body": "OpenAI's page says Texas State sent him scanned pages without text recognition. He learned the software himself and saw the reading order scramble. The copper wire here jumps across the two columns on every line.",
+   "claims": [
+    "c27"
+   ],
+   "labels": [],
+   "file": "slides/slide-04.html",
+   "cite": "c27"
+  },
+  "S5": {
+   "n": 5,
+   "counter": "05 / 09",
+   "kicker": "The study",
+   "headline": "The trouble was in the papers",
+   "body": "University of Washington researchers checked 19,997 research PDFs on six accessibility tests. In every hundred, about 75 passed none and 3, on the teal pegs, passed all six. It's a sample of published papers, not UT's library.",
+   "claims": [
+    "c29",
+    "c30",
+    "c31",
+    "c32",
+    "c33"
+   ],
+   "labels": [],
+   "file": "slides/slide-05.html",
+   "cite": "c29 c30 c31 c32 c33"
+  },
+  "S6": {
+   "n": 6,
+   "counter": "06 / 09",
+   "kicker": "The figures",
+   "headline": "What's in the figure? A figure.",
+   "body": "Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's every window on this sheet but one.",
+   "claims": [
+    "c35",
+    "c36"
+   ],
+   "labels": [],
+   "file": "slides/slide-06.html",
+   "cite": "c35 c36"
+  },
+  "S7": {
+   "n": 7,
+   "counter": "07 / 09",
+   "kicker": "The tool",
+   "headline": "One upload comes back three ways",
+   "body": "UT is scaling Day's workflow into ClearDay. Give it an academic PDF or a whiteboard photo and it returns HTML, an Easy-Read PDF or a PDF that keeps its layout. UT says it works best with academic articles today.",
+   "claims": [
+    "c13",
+    "c22",
+    "c23",
+    "c24"
+   ],
+   "labels": [
+    "HTML",
+    "Easy-Read",
+    "Layout kept"
+   ],
+   "file": "slides/slide-07.html",
+   "cite": "c13 c22 c23 c24"
+  },
+  "S8": {
+   "n": 8,
+   "counter": "08 / 09",
+   "kicker": "The deadline",
+   "headline": "The digital ramp is due in April",
+   "body": "UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left.",
+   "claims": [
+    "c14",
+    "c19"
+   ],
+   "labels": [],
+   "file": "slides/slide-08.html",
+   "cite": "c14 c19"
+  },
+  "S9": {
+   "n": 9,
+   "counter": "09 / 09",
+   "kicker": "Still open",
+   "headline": "Who checks it before a student hears it?",
+   "body": "The ClearDay page gives no accuracy figure. It tells UT Austin faculty and staff to review what comes back before they share it. Day interviewed 28 academic librarians for his dissertation.",
+   "claims": [
+    "c11",
+    "c19",
+    "c20"
+   ],
+   "labels": [],
+   "file": "slides/slide-09.html",
+   "cite": "c11 c19 c20"
+  }
+ },
+ "concerns": [
+  "Caption carried verbatim. Its 'Only 634 met all six' adds a scope word. c33's quote reads 'very few (634 papers, 3.2%)', so 'very few' is close in sense but 'only' is not in the quote.",
+  "Caption cites no claim ids inline. The first comment covers c1, c5, c10, c13, c14, c19, c20, c23, c30, c31, c32 and c33 for it.",
+  "c19, c20, c22, c23 and c24 carry quote_basis webfetch_only. The verification note asks code to re-fetch S2 before publishing them.",
+  "S1 body: 'The latest one is now a university tool' became 'UT is scaling his workflow into a tool', because c13 says 'is scaling' and 'latest' has no source. 'ways to read' became 'workarounds' per c2. 'The classroom is drawn to illustrate' became 'The desk is drawn to illustrate' per the brief. If the S1 art shows a whole classroom, change that word back.",
+  "S4 body now attributes the Texas State account to OpenAI's page, since c27's vendor_interest requires attribution.",
+  "S7 body was 41 words. 'a photo of a whiteboard' became 'a whiteboard photo', which brings it to 39.",
+  "S8 body: 'open now' became 'available now' to match c19's quote. 'four' comes from figures.months_left, and 75, 3, 19 and 20 on S5 and S6 come from figures.json, not from a claim quote.",
+  "S9 body: 'check what comes back' became 'review what comes back' to match c20's quote.",
+  "S8 headline 'The digital ramp is due in April' is kept from the draft. The ramp metaphor has no source and could read as a physical ramp."
+ ]
+}

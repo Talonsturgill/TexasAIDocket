@@ -31970,5 +31970,303 @@
   "notes_for_editor": "Separate from the land code resolution in tx-2026-0106 and tx-2026-0115, which is still pending. The quote spacing around the dates follows the scanned text layer.",
   "id": "tx-2026-0452",
   "last_verified": "2026-12-28"
+ },
+ {
+  "id": "tx-2026-0453",
+  "title": "Texas A&M builds an AI guided 3D printer that checks a child's tablet while it is being printed",
+  "summary": "Texas A&M pharmacy researchers are pairing 3D printing with artificial intelligence to make tablets in doses sized for children. Sensors on a robotic arm read each tablet with near infrared light as it forms. The university says an AI guided control system then adjusts the print when a reading looks wrong. The team's published test covers the reading half. A probe read every layer of one printed tablet of lamivudine and the readings agreed with a laboratory assay. The university says the federal drug regulator has not seen this kind of monitoring applied to 3D printing. The team is aiming first at pharmacy compounding, which state pharmacy boards regulate.",
+  "topic": "research-and-science",
+  "decider": {
+   "name": "Texas A&M University Irma Lerma Rangel College of Pharmacy",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Brazos"
+   ],
+   "on_ercot": true,
+   "metro": "College Station-Bryan, TX"
+  },
+  "status": "pending",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-15",
+    "kind": "decided",
+    "note": "Texas A&M describes the AI guided printing work"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The work is described on the university's news page and the published test is free to read on PubMed Central.",
+   "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "The arm captures readings every few seconds while the printer builds the tablet.",
+    "verbatim_quote": "As the printer builds a tablet, the arm captures NIR signals every three to six seconds and transmits them to a computer.",
+    "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+    "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0453-c1"
+   },
+   {
+    "text": "The university says AI guides the control system that adjusts the print.",
+    "verbatim_quote": "Guided by AI, the control system automatically tweaks printing variables",
+    "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+    "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0453-c2"
+   },
+   {
+    "text": "Khan says the FDA has not seen this monitoring applied to a 3D printing process.",
+    "verbatim_quote": "Although the FDA understands PAT, they haven’t seen it applied to a 3D printing process, so there would be a lot of back-and-forth",
+    "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+    "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0453-c3"
+   },
+   {
+    "text": "Khan says the team hopes Texas will be first to use it.",
+    "verbatim_quote": "we are hoping Texas will be the first state in the nation to implement this in practice",
+    "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+    "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0453-c4"
+   },
+   {
+    "text": "The published test read the drug content of every layer of one tablet.",
+    "verbatim_quote": "3TC content in every layer of the printlet C was quantified which served as an external validation of the model.",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13020463/",
+    "source_title": "International Journal of Pharmaceutics, real-time monitoring of selective laser sintering for lamivudine content, on PubMed Central",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0453-c5"
+   },
+   {
+    "text": "The paper says its model was accurate at each printed layer.",
+    "verbatim_quote": "The real-time model proved to be accurate in predicting the drug concentrations at each printed layer.",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13020463/",
+    "source_title": "International Journal of Pharmaceutics, real-time monitoring of selective laser sintering for lamivudine content, on PubMed Central",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0453-c6"
+   },
+   {
+    "text": "The paper gives the pharmacy college's College Station address.",
+    "verbatim_quote": "Irma Lerma Rangel College of Pharmacy, Texas A&M Health Science Center, Texas A&M University, College Station, TX 77843, USA",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13020463/",
+    "source_title": "International Journal of Pharmaceutics, real-time monitoring of selective laser sintering for lamivudine content, on PubMed Central",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0453-c7"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-29",
+    "note": "Admitted on the university's own account and the team's published test of the reading step."
+   }
+  ],
+  "notes_for_editor": "The paper measured in-line reading with a chemometric model. It did not test automatic correction, which only the university's account describes.",
+  "last_verified": "2026-12-29"
+ },
+ {
+  "id": "tx-2026-0454",
+  "title": "Caldwell County approves a development agreement for the Prime Data Centers campus near Lockhart",
+  "summary": "Caldwell County commissioners approved a development agreement with Lockhart Property, LLC for a data center campus to be known as Prime Data Centers AUS01. The minutes record four votes in favor and one against. The agreement says the cooling will recirculate water through a closed loop and is designed to use no water in operation. It also bars the county from applying later rules to the project without the developer's written consent, with listed exceptions. The text posted by the county sets no gallon limit.",
+  "topic": "data-centers",
+  "decider": {
+   "name": "Caldwell County Commissioners Court",
+   "type": "county"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Caldwell"
+   ],
+   "on_ercot": true,
+   "metro": "Austin-Round Rock-San Marcos, TX"
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-04-23",
+    "kind": "passed",
+    "note": "Commissioners court approves the agreement"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "The county posts the agreement and the minutes of the vote. The court meets in Lockhart.",
+   "url": "https://caldwellcounty.texas.gov/news/commissioners-court-recap-april-23-2026-2026-04-24",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "The county says the court approved the agreement.",
+    "verbatim_quote": "Approved a development agreement for Lockhart Property, LLC regarding the future Prime Data Centers to be located on approximately 205 acres off FM 2720",
+    "source_url": "https://caldwellcounty.texas.gov/news/commissioners-court-recap-april-23-2026-2026-04-24",
+    "source_title": "Caldwell County, Commissioners Court Recap",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0454-c1"
+   },
+   {
+    "text": "The minutes record one commissioner opposed.",
+    "verbatim_quote": "Commissioner Westmoreland \"Aye\", Commissioner Horne \"Nay\", Judge Haden \"Aye\"",
+    "source_url": "https://www.co.caldwell.tx.us/upload/page/0252/docs/Minutes/4.23.26%20Sealed%20Minutes.pdf",
+    "source_title": "Caldwell County Commissioners Court minutes",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0454-c2"
+   },
+   {
+    "text": "The agreement describes the cooling as closed loop.",
+    "verbatim_quote": "The Project will utilize cooling systems designed to consume zero water during operation by recirculating non-potable water through a closed loop system.",
+    "source_url": "https://www.co.caldwell.tx.us/upload/page/0234/Prime%20Data%20Centers%20Dev%20Agreement.pdf",
+    "source_title": "Caldwell County, Prime Data Centers development agreement",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0454-c3"
+   },
+   {
+    "text": "Later county rules do not bind the project without consent.",
+    "verbatim_quote": "No subsequent regulations, ordinances or other requirements may be imposed upon Developer, the Project, the Property or the Additional Property without the express written consent of Developer.",
+    "source_url": "https://www.co.caldwell.tx.us/upload/page/0234/Prime%20Data%20Centers%20Dev%20Agreement.pdf",
+    "source_title": "Caldwell County, Prime Data Centers development agreement",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0454-c4"
+   },
+   {
+    "text": "The agreement names the campus.",
+    "verbatim_quote": "Developer desires to subdivide and develop the Property to be known as Prime Data Centers AUS01.",
+    "source_url": "https://www.co.caldwell.tx.us/upload/page/0234/Prime%20Data%20Centers%20Dev%20Agreement.pdf",
+    "source_title": "Caldwell County, Prime Data Centers development agreement",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0454-c5"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-29",
+    "note": "Admitted on the county's recap, its sealed minutes and the agreement text."
+   }
+  ],
+  "last_verified": "2026-12-29"
+ },
+ {
+  "id": "tx-2026-0455",
+  "title": "UT Austin launches ClearDay, an AI tool that makes course materials readable by a screen reader",
+  "summary": "ClearDay is available now to University of Texas at Austin faculty and staff with a UT EID. It turns PDF articles, handwritten notes and photos of whiteboards into versions a screen reader can use. It grows out of the AI workflow doctoral student Jaxsen Day made for himself. Day has low vision and cerebral palsy. The university tells users to review what comes back before they share it and says the tool works best with academic articles today. It links the timing to a federal deadline in April 2027. Neither UT page gives an accuracy figure or a launch date.",
+  "topic": "health-and-education",
+  "decider": {
+   "name": "The University of Texas at Austin",
+   "type": "state-agency"
+  },
+  "geography": {
+   "statewide": false,
+   "counties": [
+    "Travis"
+   ],
+   "on_ercot": true,
+   "metro": "Austin-Round Rock-San Marcos, TX"
+  },
+  "status": "decided",
+  "confidence": "high",
+  "key_dates": [
+   {
+    "date": "2026-12-02",
+    "kind": "decided",
+    "note": "UT Austin describes ClearDay as available now"
+   }
+  ],
+  "public_access": {
+   "room": "contact_only",
+   "how": "UT Austin's launch page says who can use the tool and how.",
+   "url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+   "closes": null
+  },
+  "claims": [
+   {
+    "text": "The team is scaling Day's workflow into ClearDay.",
+    "verbatim_quote": "The team is scaling up Day’s workflow into a tool they’ve named ClearDay.",
+    "source_url": "https://news.utexas.edu/2026/12/02/access-granted/",
+    "source_title": "UT News, Access Granted",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0455-c1"
+   },
+   {
+    "text": "What the tool is meant to do.",
+    "verbatim_quote": "a faculty member feeds ClearDay an inaccessible PDF — or even a smartphone photo of a whiteboard crowded with equations — and gets back something a screen reader, or any student, can use.",
+    "source_url": "https://news.utexas.edu/2026/12/02/access-granted/",
+    "source_title": "UT News, Access Granted",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0455-c2"
+   },
+   {
+    "text": "The university cites a federal date.",
+    "verbatim_quote": "in April 2027 requires universities to make digital content accessible",
+    "source_url": "https://news.utexas.edu/2026/12/02/access-granted/",
+    "source_title": "UT News, Access Granted",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0455-c3"
+   },
+   {
+    "text": "Who can use it.",
+    "verbatim_quote": "It is available now to UT Austin faculty and staff with a UT EID.",
+    "source_url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+    "source_title": "UT Austin Office of Academic Technology, ClearDay",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0455-c4"
+   },
+   {
+    "text": "What the university tells users.",
+    "verbatim_quote": "AI-generated content is not always perfect, so review what comes back for accuracy and accessibility before you share it.",
+    "source_url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+    "source_title": "UT Austin Office of Academic Technology, ClearDay",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0455-c5"
+   },
+   {
+    "text": "The built-in report.",
+    "verbatim_quote": "ClearDay includes a built-in accessibility report that flags content which may exceed a tool",
+    "source_url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+    "source_title": "UT Austin Office of Academic Technology, ClearDay",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0455-c6"
+   },
+   {
+    "text": "What it handles best today.",
+    "verbatim_quote": "This tool works best with academic articles today; support for more complex PDFs and additional document types is planned.",
+    "source_url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+    "source_title": "UT Austin Office of Academic Technology, ClearDay",
+    "source_type": "primary_official",
+    "fetched": "2026-12-29",
+    "id": "tx-2026-0455-c7"
+   }
+  ],
+  "history": [
+   {
+    "date": "2026-12-29",
+    "note": "Admitted on the university's own accounts, its news story and its launch page. Neither gives a launch date or a test result."
+   }
+  ],
+  "last_verified": "2026-12-29"
  }
 ]
