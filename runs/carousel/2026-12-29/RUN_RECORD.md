@@ -52,7 +52,7 @@
 
 - Share card: tx-2026-0455 opened. It wraps cleanly and is cut with an ellipsis after a whole word ("readable by...").
 - /questions/: read. 420 answered and 7 where a comment window is open.
-- llms.txt: the open right now list was read against the seven open windows, tx-2026-0144 (March 1st, 2027) among them.
+- llms.txt: the open right now list holds ten entries, the comment windows plus dated meetings a person can still attend. tx-2026-0144 (March 1st, 2027) is among them.
 - /sources/: 2828 of 3140 claims rest on a primary document (758 documents, 278 publishers). The top publisher is pol.tasb.org with 404 claims.
 - /topic/: the open counts add up to the seven on the front page.
 - /place/: Travis County reads 40 on the hub. Its own page was not compared.
