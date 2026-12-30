@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-29",
+ "aggregates": [
+  {
+   "phrase": "Two columns",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 2,
+   "claim_ids": [
+    "c27"
+   ],
+   "quoted_from": "c27",
+   "quote": "two columns merged"
+  },
+  {
+   "phrase": "two columns",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 2,
+   "claim_ids": [
+    "c27"
+   ],
+   "quoted_from": "c27",
+   "quote": "two columns merged"
+  },
+  {
+   "phrase": "19,997 research PDFs",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 19997,
+   "claim_ids": [
+    "c30"
+   ],
+   "from_claims": [
+    "c30"
+   ],
+   "basis": "the study's own sample size, printed 19997 in the quote",
+   "computed_by": "compute.py pdfs, read from c30"
+  },
+  {
+   "phrase": "six accessibility tests",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 6,
+   "claim_ids": [
+    "c31"
+   ],
+   "quoted_from": "c31",
+   "quote": "six criteria"
+  },
+  {
+   "phrase": "95 percent used labels",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 95,
+   "claim_ids": [
+    "c36"
+   ],
+   "quoted_from": "c36",
+   "quote": "95% of these papers"
+  },
+  {
+   "phrase": "three ways",
+   "slide": "slide-07.html",
+   "kind": "count",
+   "value": 3,
+   "claim_ids": [
+    "c24"
+   ],
+   "quoted_from": "c24",
+   "quote": "three output options"
+  },
+  {
+   "phrase": "four bare rows",
+   "slide": "slide-08.html",
+   "kind": "count",
+   "value": 4,
+   "claim_ids": [
+    "c14"
+   ],
+   "from_claims": [
+    "c14"
+   ],
+   "basis": "whole calendar months from December 29th, 2026 to April 2027",
+   "computed_by": "compute.py months_left, from c14"
+  },
+  {
+   "phrase": "28 academic librarians",
+   "slide": "slide-09.html",
+   "kind": "count",
+   "value": 28,
+   "claim_ids": [
+    "c11"
+   ],
+   "quoted_from": "c11",
+   "quote": "28 academic librarians"
+  },
+  {
+   "phrase": "19,997 scholarly PDFs",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 19997,
+   "claim_ids": [
+    "c30"
+   ],
+   "from_claims": [
+    "c30"
+   ],
+   "basis": "the study's own sample size, printed 19997 in the quote",
+   "computed_by": "compute.py pdfs, read from c30"
+  },
+  {
+   "phrase": "six accessibility criteria",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 6,
+   "claim_ids": [
+    "c31"
+   ],
+   "quoted_from": "c31",
+   "quote": "six criteria"
+  },
+  {
+   "phrase": "three official records",
+   "slide": "first_comment.txt",
+   "kind": "count",
+   "value": 3,
+   "claim_ids": [
+    "c1",
+    "c19",
+    "c29"
+   ],
+   "from_claims": [
+    "c1",
+    "c19",
+    "c29"
+   ],
+   "members": [
+    "UT News (c1)",
+    "UT Enterprise Technology (c19)",
+    "Kumar and Wang on arXiv (c29)"
+   ]
+  }
+ ]
+}

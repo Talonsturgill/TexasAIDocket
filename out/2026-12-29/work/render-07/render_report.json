@@ -106,8 +106,8 @@
         },
         {
           "text": "HTML",
-          "x": 284,
-          "y": 384,
+          "x": 430,
+          "y": 767,
           "w": 108,
           "h": 47,
           "font_px": 25,
@@ -118,8 +118,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              306,
-              390,
+              452,
+              773,
               64,
               34
             ]
@@ -128,8 +128,8 @@
         },
         {
           "text": "Easy-Read",
-          "x": 519,
-          "y": 385,
+          "x": 573,
+          "y": 788,
           "w": 188,
           "h": 47,
           "font_px": 25,
@@ -140,8 +140,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              541,
-              391,
+              595,
+              794,
               144,
               34
             ]
@@ -151,7 +151,7 @@
         {
           "text": "Layout kept",
           "x": 775,
-          "y": 387,
+          "y": 811,
           "w": 220,
           "h": 47,
           "font_px": 25,
@@ -163,7 +163,7 @@
           "lines": [
             [
               797,
-              393,
+              817,
               176,
               34
             ]
@@ -244,9 +244,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 22242,
+      "render_ms": 15398,
       "ok": true,
-      "load_ms": 459,
+      "load_ms": 158,
       "canvases": [
         {
           "x": 0,
@@ -258,8 +258,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 146.9,
-          "variance": 5064.8
+          "mean": 124.6,
+          "variance": 4272
         }
       ],
       "breather": false,

@@ -178,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 25401,
+      "render_ms": 48202,
       "ok": true,
-      "load_ms": 356,
+      "load_ms": 514,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 86.5,
-          "variance": 2726.8
+          "mean": 85.3,
+          "variance": 2827.2
         }
       ],
       "breather": false,
@@ -380,9 +380,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 27770,
+      "render_ms": 26773,
       "ok": true,
-      "load_ms": 297,
+      "load_ms": 277,
       "canvases": [
         {
           "x": 0,
@@ -394,8 +394,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 101.1,
-          "variance": 1503.7
+          "mean": 104.4,
+          "variance": 1483.3
         }
       ],
       "breather": false,
@@ -475,11 +475,11 @@
           "anc": []
         },
         {
-          "text": "To show the old way, Day searched a library database with his nose nearly on the screen. The top result was someone else's paper, in Korean. His own AI workflow finds the paper and hands him a link.",
+          "text": "To show the old way, Day searched a library database with his nose nearly on the screen. The top result for a paper he knows by heart was someone else's, in Korean.",
           "x": 98,
           "y": 1005,
           "w": 880,
-          "h": 171,
+          "h": 128,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -502,13 +502,7 @@
             [
               98,
               1091,
-              860,
-              42
-            ],
-            [
-              98,
-              1133,
-              304,
+              680,
               42
             ]
           ],
@@ -559,10 +553,10 @@
           "anc": []
         },
         {
-          "text": "c5 c6 c7",
+          "text": "c6 c7",
           "x": 80,
           "y": 1234,
-          "w": 129,
+          "w": 80,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -574,7 +568,7 @@
             [
               80,
               1236,
-              129,
+              80,
               31
             ]
           ],
@@ -588,9 +582,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19102,
+      "render_ms": 22247,
       "ok": true,
-      "load_ms": 359,
+      "load_ms": 295,
       "canvases": [
         {
           "x": 0,
@@ -602,8 +596,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 117.5,
-          "variance": 3790.8
+          "mean": 95,
+          "variance": 1772.7
         }
       ],
       "breather": false,
@@ -626,8 +620,7 @@
       "file": "slide-04.html",
       "png": "slide-04.png",
       "console_errors": [
-        "TXBENCH: RELIEF {\"height_range\":53.246775671839714,\"materials\":8,\"cast_fraction\":0.5769360425240054,\"area\":1,\"render_ms\":9776}",
-        "FRAME04 lines 19 visible 16 crossings 16 panelW 221.0 pins 57"
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -657,11 +650,11 @@
         },
         {
           "text": "Two columns, read as one",
-          "x": 716,
-          "y": 300,
-          "w": 284,
-          "h": 294,
-          "font_px": 75,
+          "x": 128,
+          "y": 150,
+          "w": 880,
+          "h": 203,
+          "font_px": 103.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 246, 236)",
@@ -669,39 +662,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              716,
-              290,
-              134,
-              92
+              128,
+              137,
+              800,
+              127
             ],
             [
-              716,
-              364,
-              281,
-              92
-            ],
-            [
-              716,
-              437,
-              219,
-              92
-            ],
-            [
-              716,
-              511,
-              113,
-              92
+              128,
+              238,
+              264,
+              127
             ]
           ],
           "anc": []
         },
         {
           "text": "OpenAI's page says Texas State sent him scanned pages without text recognition. He learned the software himself and saw the reading order scramble. The copper wire here jumps across the two columns on every line.",
-          "x": 718,
-          "y": 622,
-          "w": 282,
-          "h": 350,
-          "font_px": 25,
+          "x": 130,
+          "y": 373,
+          "w": 780,
+          "h": 158,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(242, 232, 255)",
@@ -709,64 +690,28 @@
           "overlap_ok": false,
           "lines": [
             [
-              718,
-              622,
-              228,
-              35
+              130,
+              372,
+              771,
+              40
             ],
             [
-              718,
-              657,
-              247,
-              35
+              130,
+              411,
+              682,
+              40
             ],
             [
-              718,
-              692,
-              279,
-              35
+              130,
+              451,
+              768,
+              40
             ],
             [
-              718,
-              727,
-              237,
-              35
-            ],
-            [
-              718,
-              762,
-              247,
-              35
-            ],
-            [
-              718,
-              797,
-              236,
-              35
-            ],
-            [
-              718,
-              832,
-              282,
-              35
-            ],
-            [
-              718,
-              867,
-              250,
-              35
-            ],
-            [
-              718,
-              902,
-              253,
-              35
-            ],
-            [
-              718,
-              937,
-              263,
-              35
+              130,
+              490,
+              738,
+              40
             ]
           ],
           "anc": []
@@ -845,9 +790,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16095,
+      "render_ms": 24960,
       "ok": true,
-      "load_ms": 251,
+      "load_ms": 759,
       "canvases": [
         {
           "x": 0,
@@ -859,8 +804,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 83.6,
-          "variance": 1538.7
+          "mean": 108.1,
+          "variance": 2161.3
         }
       ],
       "breather": false,
@@ -1077,9 +1022,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 20355,
+      "render_ms": 27211,
       "ok": true,
-      "load_ms": 300,
+      "load_ms": 267,
       "canvases": [
         {
           "x": 0,
@@ -1091,8 +1036,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 128.4,
-          "variance": 2573.5
+          "mean": 112.1,
+          "variance": 1583.2
         }
       ],
       "breather": false,
@@ -1178,9 +1123,9 @@
           "anc": []
         },
         {
-          "text": "Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's 19 stamped windows of the 20 here.",
+          "text": "Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's every window on this sheet but one.",
           "x": 78,
-          "y": 439,
+          "y": 463,
           "w": 500,
           "h": 240,
           "font_px": 29,
@@ -1192,37 +1137,37 @@
           "lines": [
             [
               78,
-              439,
+              463,
               491,
               40
             ],
             [
               78,
-              479,
+              503,
               465,
               40
             ],
             [
               78,
-              519,
+              543,
               447,
               40
             ],
             [
               78,
-              559,
+              583,
               450,
               40
             ],
             [
               78,
-              599,
-              475,
+              623,
+              478,
               40
             ],
             [
               78,
-              639,
+              663,
               200,
               40
             ]
@@ -1303,9 +1248,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19105,
+      "render_ms": 44682,
       "ok": true,
-      "load_ms": 290,
+      "load_ms": 468,
       "canvases": [
         {
           "x": 0,
@@ -1317,8 +1262,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 153.3,
-          "variance": 2133.4
+          "mean": 119.7,
+          "variance": 2167.8
         }
       ],
       "breather": false,
@@ -1433,8 +1378,8 @@
         },
         {
           "text": "HTML",
-          "x": 284,
-          "y": 384,
+          "x": 430,
+          "y": 767,
           "w": 108,
           "h": 47,
           "font_px": 25,
@@ -1445,8 +1390,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              306,
-              390,
+              452,
+              773,
               64,
               34
             ]
@@ -1455,8 +1400,8 @@
         },
         {
           "text": "Easy-Read",
-          "x": 519,
-          "y": 385,
+          "x": 573,
+          "y": 788,
           "w": 188,
           "h": 47,
           "font_px": 25,
@@ -1467,8 +1412,8 @@
           "overlap_ok": false,
           "lines": [
             [
-              541,
-              391,
+              595,
+              794,
               144,
               34
             ]
@@ -1478,7 +1423,7 @@
         {
           "text": "Layout kept",
           "x": 775,
-          "y": 387,
+          "y": 811,
           "w": 220,
           "h": 47,
           "font_px": 25,
@@ -1490,7 +1435,7 @@
           "lines": [
             [
               797,
-              393,
+              817,
               176,
               34
             ]
@@ -1571,9 +1516,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21233,
+      "render_ms": 29949,
       "ok": true,
-      "load_ms": 271,
+      "load_ms": 377,
       "canvases": [
         {
           "x": 0,
@@ -1585,8 +1530,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 146.9,
-          "variance": 5064.8
+          "mean": 124.6,
+          "variance": 4272
         }
       ],
       "breather": false,
@@ -1639,11 +1584,11 @@
         },
         {
           "text": "The digital ramp is due in April",
-          "x": 352,
-          "y": 124,
-          "w": 648,
-          "h": 175,
-          "font_px": 89.5,
+          "x": 80,
+          "y": 132,
+          "w": 660,
+          "h": 178,
+          "font_px": 91,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 246, 236)",
@@ -1651,26 +1596,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              389,
-              112,
-              611,
-              111
+              80,
+              120,
+              622,
+              112
             ],
             [
-              501,
-              200,
-              499,
-              111
+              80,
+              209,
+              508,
+              112
             ]
           ],
           "anc": []
         },
         {
           "text": "UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left.",
-          "x": 352,
-          "y": 315,
-          "w": 648,
-          "h": 214,
+          "x": 80,
+          "y": 326,
+          "w": 880,
+          "h": 171,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -1679,33 +1624,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              425,
-              315,
-              575,
+              80,
+              326,
+              783,
               42
             ],
             [
-              396,
-              358,
-              604,
-              42
-            ],
-            [
-              403,
-              401,
-              597,
-              42
-            ],
-            [
-              364,
-              444,
-              636,
-              42
-            ],
-            [
+              80,
               369,
-              486,
-              631,
+              863,
+              42
+            ],
+            [
+              80,
+              412,
+              832,
+              42
+            ],
+            [
+              80,
+              455,
+              570,
               42
             ]
           ],
@@ -1785,9 +1724,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 22993,
+      "render_ms": 22871,
       "ok": true,
-      "load_ms": 341,
+      "load_ms": 440,
       "canvases": [
         {
           "x": 0,
@@ -1799,8 +1738,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133.3,
-          "variance": 2883.4
+          "mean": 142.1,
+          "variance": 2283.5
         }
       ],
       "breather": false,
@@ -1880,7 +1819,7 @@
           "anc": []
         },
         {
-          "text": "The ClearDay page gives no accuracy figure and tells users to review what comes back. It doesn't name students as users. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.",
+          "text": "The ClearDay page gives no accuracy figure. It tells UT Austin faculty and staff to review what comes back before they share it. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.",
           "x": 74,
           "y": 325,
           "w": 900,
@@ -1895,25 +1834,25 @@
             [
               74,
               325,
-              811,
+              808,
               38
             ],
             [
               74,
               363,
-              850,
+              854,
               38
             ],
             [
               74,
               401,
-              896,
+              853,
               38
             ],
             [
               74,
               440,
-              168,
+              266,
               38
             ]
           ],
@@ -1993,9 +1932,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 26418,
+      "render_ms": 24136,
       "ok": true,
-      "load_ms": 464,
+      "load_ms": 283,
       "canvases": [
         {
           "x": 0,
@@ -2007,8 +1946,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 129.5,
-          "variance": 2025.9
+          "mean": 118.3,
+          "variance": 1506
         }
       ],
       "breather": false,

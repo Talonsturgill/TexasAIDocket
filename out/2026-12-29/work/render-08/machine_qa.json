@@ -4,20 +4,17 @@
       "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 3.9 on 'texasaidocket.com' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.7 on 'UT News says a federal deadline in April' (box mean 5.5) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.6 on 'c14 c19' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.4517,
-        0.8571,
-        0.7408
+        0.4286,
+        0.7815,
+        0.761
       ],
-      "band_ratio": 1.0802
+      "band_ratio": 1.15
     }
   ],
   "fails": 0,
-  "warns": 4,
+  "warns": 1,
   "verdict": "WARN"
 }

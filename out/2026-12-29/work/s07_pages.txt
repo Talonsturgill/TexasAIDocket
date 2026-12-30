@@ -1,0 +1,95 @@
+  /* ---- THE PAGES: FIG.outputs sheets of foam core card, bowed, fanned three quarters to the window,
+   * each standing in a walnut holder. The aqua is the card's own core showing at its cut edges, and the light
+   * it spills on the desk in front: the deck's one meaning, a page built for a screen reader. ---- */
+  const pw = 0.216 * PAGE_S, ph = 0.279 * PAGE_S, CT = 0.006, BOW = 0.009;
+  const accent = CH.accentMat(); accent.userData.txSurface = false;
+  const cardBack = new THREE.MeshStandardMaterial({ name: 'card-stock-back', color: 0xf1e2c6, roughness: 0.85 });
+  const blockMat = CH.woodMat(THREE, 0x6a3420, [0.4, 0.2], 61, { roughness: 0.38, clearcoat: 0.6 }); blockMat.name = 'walnut-card-holder';
+  const brass = new THREE.MeshPhysicalMaterial({ name: 'brass-slot-strip', color: 0xd8a24a, metalness: 0.9, roughness: 0.3 });
+  const spill = CH.canvasTex(THREE, 256, 64, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.22, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'destination-in'; const gx = g.createLinearGradient(0, 0, w, 0); gx.addColorStop(0, 'rgba(0,0,0,0)'); gx.addColorStop(0.12, 'rgba(0,0,0,1)'); gx.addColorStop(0.88, 'rgba(0,0,0,1)'); gx.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gx; g.fillRect(0, 0, w, h); });
+  spill.colorSpace = THREE.NoColorSpace;
+  const spillMat = new THREE.MeshBasicMaterial({ name: 'accent-spill', color: CH.ACCENT || 0x19e3c2, alphaMap: spill, transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false });
+  spillMat.userData.txSurface = false;
+  function card(layout, seed) {
+    const face = new THREE.MeshPhysicalMaterial({ name: 'card-stock-face', map: CH.pageTex(THREE, { layout, seed }), roughness: 0.8, sheen: 0.2, sheenColor: new THREE.Color(0xfff2dc) });
+    face.userData.txSurface = false;
+    const geo = new THREE.BoxGeometry(pw, ph, CT, 28, 2, 1); geo.translate(0, ph / 2, 0);
+    const P = geo.attributes.position; for (let k = 0; k < P.count; k++) { const u = P.getX(k) / (pw / 2); P.setZ(k, P.getZ(k) + BOW * (1 - u * u)); }
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, [accent, accent, accent, accent, face, cardBack]); m.name = 'card-' + layout; m.userData.accentCore = true;
+    m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; return m;
+  }
+  const pages = [];
+  for (let i = 0; i < FIG.outputs; i++) {
+    const g = new THREE.Group();
+    const c = card(LAYOUTS[i], 11 + i * 4); c.position.set(0, 0.016, 0); c.rotation.x = -0.07; g.add(c);
+    const blk = CH.rb(pw * 0.72, 0.03, 0.07, 0.011, blockMat, 0, 0.015, 0, g); blk.castShadow = blk.receiveShadow = true;
+    CH.rb(pw * 0.66, 0.003, 0.016, 0.0012, brass, 0, 0.0305, 0, g);
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(pw * 1.1, 0.085), spillMat); sp.rotation.x = -Math.PI / 2; sp.position.set(0, 0.0012, 0.035 + 0.0425); sp.userData.txBevel = false; sp.userData.noCast = true; g.add(sp);
+    const [x, z, yaw] = PAGES[i];
+    g.position.set(x, DESK + 0.0005, z); g.rotation.y = yaw; g.name = 'page-' + LAYOUTS[i];
+    R.scene.add(g); pages.push(g);
+    TXT.contact(R, blk, { opacity: 0.5 });
+  }
+  if (pages.length !== FIG.outputs) throw new Error('drew ' + pages.length + ' pages for ' + FIG.outputs + ' outputs');
+  let cores = 0; pages.forEach((g) => g.traverse((m) => { if (m.userData && m.userData.accentCore) cores++; }));
+  if (cores !== FIG.outputs) throw new Error(cores + ' aqua cored cards for ' + FIG.outputs + ' pages');
+
+  /* ---- THE PHONE: big, on a folding stand at the front left, the photo of the board on its screen ---- */
+  const shot = CH.canvasTex(THREE, 512, 1108, (g, w, h) => {
+    /* painted landscape (1108 x 512) then turned a quarter so it reads level on the phone turned on its side */
+    g.save(); g.translate(w, 0); g.rotate(Math.PI / 2);
+    const LW = h, LH = w;
+    g.fillStyle = '#1f7f88'; g.fillRect(0, 0, LW, LH);                         /* the teal wall round the board */
+    g.save(); g.translate(LW * 0.06, LH * 0.1); g.transform(1, -0.03, 0.02, 1, 0, 0);   /* a hand held keystone */
+    const bw = LW * 0.9, bh = LH * 0.78;
+    g.fillStyle = '#c9c6d6'; g.fillRect(-8, -8, bw + 16, bh + 16);
+    g.fillStyle = '#f2ece6'; g.fillRect(0, 0, bw, bh);
+    g.save(); g.beginPath(); g.rect(0, 0, bw, bh); g.clip(); scrawl(g, bw, bh, { lw: 2.6, flat: true }); g.restore();
+    const gl2 = g.createLinearGradient(0, 0, bw, bh); gl2.addColorStop(0.3, 'rgba(255,255,255,0)'); gl2.addColorStop(0.45, 'rgba(255,250,235,0.55)'); gl2.addColorStop(0.6, 'rgba(255,255,255,0)'); g.fillStyle = gl2; g.fillRect(0, 0, bw, bh);   /* the glare a photo of a gloss board always has */
+    g.restore();
+    const vg = g.createRadialGradient(LW / 2, LH / 2, LH * 0.3, LW / 2, LH / 2, LW * 0.62); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(30,10,40,0.45)'); g.fillStyle = vg; g.fillRect(0, 0, LW, LH);
+    g.restore();
+  });
+  const phone = K.make('smartphone', { screen: shot, glow: 1.0, color: 0xff6b57 });
+  { /* the glass: a soft diagonal sheen of the window across the cover glass */
+    const gt = CH.canvasTex(THREE, 256, 512, (g, w, h) => { const gr = g.createLinearGradient(0, h, w, 0); gr.addColorStop(0.35, 'rgba(255,255,255,0)'); gr.addColorStop(0.47, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.52, 'rgba(255,255,255,0.35)'); gr.addColorStop(0.62, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    gt.colorSpace = THREE.NoColorSpace;
+    const glare = new THREE.Mesh(new THREE.PlaneGeometry(0.0715, 0.1515), new THREE.MeshBasicMaterial({ name: 'glass-glare', color: 0xfff4e6, alphaMap: gt, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending }));
+    glare.material.userData.txSurface = false; glare.userData.txBevel = false; glare.position.set(0, 0.0775, 0.0058); phone.add(glare); }
+  const pg = new THREE.Group(); phone.rotation.z = Math.PI / 2; phone.position.set(0.0775, 0, 0); pg.add(phone);   /* on its side: 0.155 wide, foot at y -0.0375 */
+  const tilt = new THREE.Group(); pg.position.set(0, 0.0375, 0); tilt.add(pg); tilt.rotation.x = -0.3;
+  const stand = new THREE.Group(); stand.add(tilt); tilt.position.set(0, 0.014, 0.012);
+  const standMat = new THREE.MeshPhysicalMaterial({ name: 'anodised-aluminium-stand', color: 0x8a7fb0, metalness: 0.8, roughness: 0.35 });
+  CH.rb(0.13, 0.006, 0.1, 0.003, standMat, 0, 0.003, -0.01, stand);
+  CH.rb(0.13, 0.016, 0.01, 0.003, standMat, 0, 0.012, 0.03, stand);
+  const arm = CH.rb(0.1, 0.09, 0.006, 0.003, standMat, 0, 0.05, -0.024, stand); arm.rotation.x = -0.3;
+  stand.scale.setScalar(PHONE.s); stand.position.set(PHONE.x, DESK + 0.0005, PHONE.z); stand.rotation.y = PHONE.yaw; stand.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  R.scene.add(stand); TXT.contact(R, stand, { opacity: 0.55 });
+
+  /* a capped marker left on the desk between the phone and the pages */
+  const loose = marker(0x14915a, 0.128); loose.rotation.set(0, 0, Math.PI / 2); loose.rotation.y = 0.7; loose.position.set(-0.06, DESK + 0.0105, -0.08); R.scene.add(loose);
+
+  /* ---- THE LIGHT: window sun from the right and a little in front ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 4.6, 2048), Object.assign(CH.rigOpts([0.2, 0.9, -0.3], { distance: 10, shadowFar: 24, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+
+  /* ---- THE LABELS, pinned on the desk at each page's foot, never on each other, never on the type ---- */
+  const hookTop = document.getElementById('hook').getBoundingClientRect().top;
+  const boxes = pages.map((g, i) => { g.updateMatrixWorld(true); const v = new THREE.Vector3(0, 0, 0.05).applyMatrix4(g.matrixWorld);
+    const el = document.getElementById('lab' + i); const q = CH.project(THREE, R, [v.x, v.y, v.z]); q[0] = Math.max(84 + el.offsetWidth / 2, Math.min(CH.W - 84 - el.offsetWidth / 2, q[0]));
+    const L = q[0] - el.offsetWidth / 2, T = q[1] + 12;
+    el.style.left = Math.round(L) + 'px'; el.style.top = Math.round(T) + 'px';
+    return [L, T, el.offsetWidth, el.offsetHeight]; });
+  for (let i = 0; i < boxes.length; i++) { if (boxes[i][1] + boxes[i][3] > hookTop - 12) throw new Error('label ' + i + ' runs into the headline');
+    for (let j = i + 1; j < boxes.length; j++) { const a = boxes[i], b = boxes[j];
+      if (a[0] < b[0] + b[2] + 8 && b[0] < a[0] + a[2] + 8 && a[1] < b[1] + b[3] + 8 && b[1] < a[1] + a[3] + 8) throw new Error('labels ' + i + ' and ' + j + ' overlap'); } }
+  const tops = pages.map((g) => { const v = new THREE.Vector3(0, ph + 0.02, 0).applyMatrix4(g.matrixWorld); return CH.project(THREE, R, [v.x, v.y, v.z]).map(Math.round); });
+  const phoneBox = (() => { const bb = new THREE.Box3().setFromObject(stand); return [CH.project(THREE, R, [bb.min.x, bb.min.y, bb.max.z]).map(Math.round), CH.project(THREE, R, [bb.max.x, bb.max.y, bb.min.z]).map(Math.round)]; })();
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  console.log('DBG07 ' + JSON.stringify({ labels: boxes.map((b) => b.map(Math.round)), tops, phoneBox, hook: [hk.top, hk.bottom].map(Math.round), dek: [dk.top, dk.bottom].map(Math.round) }));
+

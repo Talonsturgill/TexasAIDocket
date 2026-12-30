@@ -14,8 +14,7 @@
       "file": "slide-04.html",
       "png": "slide-04.png",
       "console_errors": [
-        "TXBENCH: RELIEF {\"height_range\":53.246775671839714,\"materials\":8,\"cast_fraction\":0.5769360425240054,\"area\":1,\"render_ms\":28599.399999999907}",
-        "FRAME04 lines 19 visible 16 crossings 16 panelW 221.0 pins 57"
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -45,11 +44,11 @@
         },
         {
           "text": "Two columns, read as one",
-          "x": 716,
-          "y": 300,
-          "w": 284,
-          "h": 294,
-          "font_px": 75,
+          "x": 128,
+          "y": 150,
+          "w": 880,
+          "h": 203,
+          "font_px": 103.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 246, 236)",
@@ -57,39 +56,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              716,
-              290,
-              134,
-              92
+              128,
+              137,
+              800,
+              127
             ],
             [
-              716,
-              364,
-              281,
-              92
-            ],
-            [
-              716,
-              437,
-              219,
-              92
-            ],
-            [
-              716,
-              511,
-              113,
-              92
+              128,
+              238,
+              264,
+              127
             ]
           ],
           "anc": []
         },
         {
           "text": "OpenAI's page says Texas State sent him scanned pages without text recognition. He learned the software himself and saw the reading order scramble. The copper wire here jumps across the two columns on every line.",
-          "x": 718,
-          "y": 622,
-          "w": 282,
-          "h": 350,
-          "font_px": 25,
+          "x": 130,
+          "y": 373,
+          "w": 780,
+          "h": 158,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(242, 232, 255)",
@@ -97,64 +84,28 @@
           "overlap_ok": false,
           "lines": [
             [
-              718,
-              622,
-              228,
-              35
+              130,
+              372,
+              771,
+              40
             ],
             [
-              718,
-              657,
-              247,
-              35
+              130,
+              411,
+              682,
+              40
             ],
             [
-              718,
-              692,
-              279,
-              35
+              130,
+              451,
+              768,
+              40
             ],
             [
-              718,
-              727,
-              237,
-              35
-            ],
-            [
-              718,
-              762,
-              247,
-              35
-            ],
-            [
-              718,
-              797,
-              236,
-              35
-            ],
-            [
-              718,
-              832,
-              282,
-              35
-            ],
-            [
-              718,
-              867,
-              250,
-              35
-            ],
-            [
-              718,
-              902,
-              253,
-              35
-            ],
-            [
-              718,
-              937,
-              263,
-              35
+              130,
+              490,
+              738,
+              40
             ]
           ],
           "anc": []
@@ -233,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 45093,
+      "render_ms": 21495,
       "ok": true,
-      "load_ms": 383,
+      "load_ms": 688,
       "canvases": [
         {
           "x": 0,
@@ -247,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 83.6,
-          "variance": 1538.7
+          "mean": 108.1,
+          "variance": 2161.3
         }
       ],
       "breather": false,

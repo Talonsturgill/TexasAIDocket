@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-29, frame 3 of 9, THE OLD WAY (c5 c6 c7). LOOK V2 people.
+<!-- BESPOKE, 2026-12-29, frame 3 of 9, THE OLD WAY (c6 c7). LOOK V2 people.
      TERRAIN OF RESULTS. A warm lit monitor seen from a hand's width, raked along its glass from the upper right: the
      library search results stand off the screen as thick rounded acrylic slabs, the near ends huge, the far ends falling
      into blur. The top slab is coral and packed with a dense square block rhythm unlike the long word bars of the cream
@@ -14,7 +14,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:96px; top:800px; width:900px; text-align:left">The wrong paper came up first</h1>
-<p class="dek" id="dek" data-follow="18" style="left:98px; width:880px; text-align:left">To show the old way, Day searched a library database with his nose nearly on the screen. The top result was someone else's paper, in Korean. His own AI workflow finds the paper and hands him a link.</p>
+<p class="dek" id="dek" data-follow="18" style="left:98px; width:880px; text-align:left">To show the old way, Day searched a library database with his nose nearly on the screen. The top result for a paper he knows by heart was someone else's, in Korean.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -33,26 +33,30 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 const SX0 = -0.46, SX1 = 0.296, SY0 = 0.022, SY1 = 0.455, SW = SX1 - SX0, SH = SY1 - SY0;
 const TW = 4096, TH = Math.round(TW * SH / SW);
 /* THE RESULTS: one search field in the header, the top result (the wrong paper) and three below it. Illustrative, no count is data. */
-const FIELD = { x0: -0.235, x1: 0.130, y0: 0.4345, y1: 0.4525, t: 0.006 };
+const FIELD = { x0: -0.235, x1: 0.02, y0: 0.4345, y1: 0.4525, t: 0.006 };
 const ROWS = [
-  { x0: -0.300, x1: 0.226, y0: 0.361, y1: 0.423, t: 0.020, wrong: true },
-  { x0: -0.300, x1: 0.226, y0: 0.299, y1: 0.347, t: 0.012 },
-  { x0: -0.300, x1: 0.226, y0: 0.238, y1: 0.286, t: 0.012 }
+  { x0: -0.300, x1: 0.226, y0: 0.361, y1: 0.423, t: 0.030, wrong: true },
+  { x0: -0.300, x1: 0.226, y0: 0.299, y1: 0.347, t: 0.016 },
+  { x0: -0.300, x1: 0.226, y0: 0.238, y1: 0.286, t: 0.016 },
+  { x0: -0.300, x1: 0.226, y0: 0.177, y1: 0.225, t: 0.016 },
+  { x0: -0.300, x1: 0.226, y0: 0.116, y1: 0.164, t: 0.016 },
+  { x0: -0.300, x1: 0.226, y0: 0.055, y1: 0.103, t: 0.016 }
 ];
-const CAM = [0.42, 0.242, 0.42], FOV = 46;
+/* macro: the eye a hand's width off the glass, just above the wrong row, raking along the screen to the far left */
+const CAM = [0.30, 0.47, 0.19], LOOK = [-0.10, 0.27, 0.0], FOV = 48;
 /* the lens is placed on the camera's ray to the spot it magnifies, the middle of the wrong result's block lines */
-const LENS = { aim: [0.0, 0.389], z: 0.078, r: 0.056, mag: 1.85 };
-{ const k = (CAM[2] - LENS.z) / (CAM[2] - 0.020); LENS.x = CAM[0] + (LENS.aim[0] - CAM[0]) * k; LENS.y = CAM[1] + (LENS.aim[1] - CAM[1]) * k; }
+const LENS = { aim: [0.03, 0.372], z: 0.064, r: 0.027, mag: 1.5 };
+{ const k = (CAM[2] - LENS.z) / (CAM[2] - ROWS[0].t); LENS.x = CAM[0] + (LENS.aim[0] - CAM[0]) * k; LENS.y = CAM[1] + (LENS.aim[1] - CAM[1]) * k; }
 
 window.renderReady = (async () => {
   const FIG = window.FIG;
   if (Object.keys(FIG).length) throw new Error('this frame carries no figures, FIG has ' + Object.keys(FIG).join(','));
   const TXT = init(THREE);
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The old way", counter: "03 / 09", src: "c5 c6 c7", fit: { min: 78, max: 96, maxLines: 2 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The old way", counter: "03 / 09", src: "c6 c7", fit: { min: 78, max: 96, maxLines: 2 } });
   if (ROWS.filter((r) => r.wrong).length !== 1 || !ROWS[0].wrong) throw new Error('exactly one wrong result, and it is first');
 
-  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.008, far: 60, fog: 0, exposure: 0.62 });
-  TXT.frame(R, { fov: FOV, from: CAM, look: [-0.10, 0.265, -0.01] });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.008, far: 60, fog: 0, exposure: 0.57 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
   TXT.studio(R, Object.assign(CH.studioOpts({ w: 6, d: 3 }), { y: -0.78, wall: 0x7a3f9e, top: 0x4a2a7a, floor: 0xff9f62 }));
 
   /* ---- THE RESULTS PAGE, painted once: the screen behind the slabs, the slab fronts and the lens all read it ---- */
@@ -101,6 +105,8 @@ window.renderReady = (async () => {
       }
       void i;
     });
+    /* a panel seen this close and this flat dims and cools toward its far, low corner */
+    { const fo = g.createLinearGradient(px(0.10), py(0.30), px(-0.40), py(0.02)); fo.addColorStop(0, 'rgba(40,14,72,0)'); fo.addColorStop(0.45, 'rgba(40,14,72,0.5)'); fo.addColorStop(1, 'rgba(40,14,72,0.85)'); g.fillStyle = fo; g.fillRect(0, py(0.35), TW, TH - py(0.35)); }
     /* screen grain */
     for (let n = 0; n < 9000; n++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.10)' : 'rgba(120,60,60,0.05)'; g.fillRect(r() * TW, r() * TH, 2, 2); }
   }
@@ -134,10 +140,10 @@ window.renderReady = (async () => {
 
   /* ---- THE SLABS: thick rounded acrylic standing off the glass, each front the page itself ---- */
   const slabs = [];
-  const slab = (s, color, glow, name) => {
+  const slab = (s, color, glow, name, coat = 1) => {
     const g = new THREE.Group(); g.name = name;
     const w = s.x1 - s.x0, h = s.y1 - s.y0, cxp = (s.x0 + s.x1) / 2, cyp = (s.y0 + s.y1) / 2;
-    const bodyM = new THREE.MeshPhysicalMaterial({ name: 'acrylic-slab-' + name, color, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12, emissive: color, emissiveIntensity: glow, sheen: 0.3 });
+    const bodyM = new THREE.MeshPhysicalMaterial({ name: 'acrylic-slab-' + name, color, roughness: 0.28 + 0.3 * (1 - coat), clearcoat: coat, clearcoatRoughness: 0.12, emissive: color, emissiveIntensity: glow, sheen: 0.3 });
     const body = TXT.roundedBox(w, h, s.t, Math.min(0.006, s.t * 0.45), bodyM); body.position.set(cxp, cyp, s.t / 2 + 0.0006); g.add(body);
     const ins = 0.0035, fm = new THREE.MeshStandardMaterial({ name: 'slab-face-' + name, map: subTex(s.x0 + ins, s.y0 + ins, s.x1 - ins, s.y1 - ins), emissive: 0xffffff, roughness: 0.3, emissiveIntensity: glow + 0.12 });
     fm.emissiveMap = fm.map; fm.userData.txSurface = false;
@@ -146,41 +152,93 @@ window.renderReady = (async () => {
     g.userData.face = face; R.scene.add(g); slabs.push(g); return g;
   };
   const wrong = slab(ROWS[0], 0xff6b57, 0.12, 'wrong-result');
-  ROWS.slice(1).forEach((s, i) => slab(s, 0xf6e2c6, 0.06, 'result-' + (i + 2)));
+  /* further down the list the panel falls off at this grazing angle: the slabs cool toward lavender and stop glowing */
+  ROWS.slice(1).forEach((s, i) => { const f = Math.min(1, i / 3); const c = new THREE.Color(0xf6e2c6).lerp(new THREE.Color(0x6a4a90), f); slab(s, c.getHex(), 0.05 * (1 - f), 'result-' + (i + 2), 1 - 0.75 * f); });
   const field = slab(FIELD, 0xf6e2c6, 0.06, 'search-field');
   if (slabs.length !== ROWS.length + 1) throw new Error('built ' + slabs.length + ' slabs for ' + ROWS.length + ' results and one field');
   /* the caret in the search field, a lit plum bar that blinks */
   const caretM = new THREE.MeshStandardMaterial({ name: 'caret-lit', color: 0x5b2a86, emissive: 0xff6b57, emissiveIntensity: 1.2 }); caretM.userData.txSurface = false;
   const caret = new THREE.Mesh(new THREE.BoxGeometry(0.0012, 0.016, 0.001), caretM); caret.position.set(FIELD.caretX, (FIELD.y0 + FIELD.y1) / 2, FIELD.t + 0.0015); caret.userData.txBevel = false; caret.name = 'caret'; R.scene.add(caret);
 
-  /* ---- THE MAGNIFIER: a brass ring on an arm from the upper right, a domed glass cap, and behind it a swollen copy of the page ---- */
+  /* ---- THE MAGNIFIER: a machined brass bezel on a clevis and arm, a domed glass, behind it a swollen copy of the page ---- */
   const brass = CH.M.brass, lens = new THREE.Group(); lens.name = 'magnifier';
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(LENS.r, 0.0055, 20, 96), brass); lens.add(ring);
-  const band = CH.lathe([[LENS.r - 0.002, -0.006], [LENS.r + 0.003, -0.006], [LENS.r + 0.003, 0.004], [LENS.r - 0.002, 0.004]], brass, 96); band.rotation.x = Math.PI / 2; lens.add(band);
-  const capM = new THREE.MeshPhysicalMaterial({ name: 'lens-glass', color: 0xfff1e0, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.16, depthWrite: false });
+  const LR = LENS.r;
+  /* the bezel, turned: a stepped, chamfered collar deeper than it is wide, a knurl ring at its back */
+  const bez = CH.lathe([[LR - 0.0012, -0.008], [LR + 0.0052, -0.008], [LR + 0.0068, -0.0062], [LR + 0.0068, 0.0018], [LR + 0.0056, 0.0034], [LR + 0.0030, 0.0046], [LR + 0.0008, 0.0046], [LR - 0.0012, 0.0030]], brass, 128);
+  bez.rotation.x = Math.PI / 2; lens.add(bez);
+  const knurl = new THREE.Mesh(new THREE.TorusGeometry(LR + 0.0062, 0.0016, 10, 160), brass); knurl.position.z = -0.0058; lens.add(knurl);
+  const capM = new THREE.MeshPhysicalMaterial({ name: 'lens-glass', color: 0xfff6ea, roughness: 0.02, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.12, depthWrite: false });
   capM.userData.txSurface = false;
-  const capPts = []; for (let k = 0; k <= 16; k++) { const a = k / 16; capPts.push([LENS.r * Math.sin(a * Math.PI / 2) * 0.99, 0.012 * Math.cos(a * Math.PI / 2)]); }
+  const capPts = []; for (let k = 0; k <= 16; k++) { const a = k / 16; capPts.push([LR * Math.sin(a * Math.PI / 2) * 0.995, 0.0026 + 0.006 * Math.cos(a * Math.PI / 2)]); }
   const cap = CH.lathe(capPts, capM, 96); cap.rotation.x = Math.PI / 2; cap.renderOrder = 5; cap.userData.txBevel = false; lens.add(cap);
-  /* the swollen view: a disc mapped onto the page, magnified more at its centre so the row bulges */
-  const discGeo = new THREE.CircleGeometry(LENS.r * 0.985, 96, 0, Math.PI * 2);
-  { const p = new THREE.RingGeometry(0.0001, LENS.r * 0.985, 96, 28); discGeo.copy(p); }
-  const discM = new THREE.MeshBasicMaterial({ name: 'lens-view', map: pageTex }); discM.userData.txSurface = false;
-  const disc = new THREE.Mesh(discGeo, discM); disc.position.z = -0.004; disc.userData.txBevel = false; disc.castShadow = false; lens.add(disc);
-  /* a dark rim inside the ring, where the lens edge bends the light away */
-  const vign = new THREE.Mesh(new THREE.RingGeometry(LENS.r * 0.86, LENS.r * 0.99, 96, 1), new THREE.MeshBasicMaterial({ color: 0x3b1442, transparent: true, opacity: 0.35, depthWrite: false }));
-  vign.material.userData.txSurface = false; vign.position.z = -0.0035; vign.userData.txBevel = false; vign.renderOrder = 4; lens.add(vign);
-  lens.position.set(LENS.x, LENS.y, LENS.z); lens.rotation.set(0.06, 0.32, 0);
+  /* the swollen view: a disc mapped onto the page, magnified at its centre and squeezed at the rim so straight edges bend */
+  const discGeo = new THREE.RingGeometry(0.0001, LR * 0.995, 128, 36);
+  const discM = new THREE.MeshBasicMaterial({ name: 'lens-view', map: pageTex, color: 0xfff0ea }); discM.userData.txSurface = false;
+  const disc = new THREE.Mesh(discGeo, discM); disc.position.z = -0.0035; disc.userData.txBevel = false; disc.castShadow = false; lens.add(disc);
+  /* the glass's own light: a darkened refracting rim, a thin fresnel edge, and the room's window reflected across the dome */
+  const glassTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    const rim = g.createRadialGradient(w / 2, h / 2, w * 0.36, w / 2, h / 2, w * 0.5); rim.addColorStop(0, 'rgba(40,10,50,0)'); rim.addColorStop(0.75, 'rgba(40,10,50,0.42)'); rim.addColorStop(0.97, 'rgba(40,10,50,0.6)'); rim.addColorStop(1, 'rgba(40,10,50,0)');
+    g.fillStyle = rim; g.fillRect(0, 0, w, h);
+  });
+  const vign = new THREE.Mesh(new THREE.CircleGeometry(LR * 0.995, 128), new THREE.MeshBasicMaterial({ map: glassTex, transparent: true, depthWrite: false }));
+  vign.material.userData.txSurface = false; vign.position.z = -0.003; vign.userData.txBevel = false; vign.renderOrder = 4; lens.add(vign);
+  const hiTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    /* the window: two soft panes bent along the dome, upper left */
+    g.save(); g.filter = 'blur(9px)'; g.lineCap = 'round';
+    g.strokeStyle = 'rgba(255,248,236,0.85)'; g.lineWidth = w * 0.07; g.beginPath(); g.arc(w / 2, h / 2, w * 0.36, 1.08 * Math.PI, 1.38 * Math.PI); g.stroke();
+    g.strokeStyle = 'rgba(255,230,215,0.4)'; g.lineWidth = w * 0.025; g.beginPath(); g.arc(w / 2, h / 2, w * 0.25, 1.12 * Math.PI, 1.3 * Math.PI); g.stroke();
+    g.restore();
+    /* a thin crescent of fresnel light on the far rim */
+    g.filter = 'blur(4px)'; g.strokeStyle = 'rgba(255,214,190,0.75)'; g.lineWidth = w * 0.014; g.beginPath(); g.arc(w / 2, h / 2, w * 0.47, 0.15 * Math.PI, 0.62 * Math.PI); g.stroke();
+    g.strokeStyle = 'rgba(255,240,230,0.35)'; g.lineWidth = w * 0.008; g.beginPath(); g.arc(w / 2, h / 2, w * 0.475, 1.05 * Math.PI, 1.45 * Math.PI); g.stroke();
+    g.filter = 'none';
+  });
+  const hiM = new THREE.MeshBasicMaterial({ name: 'lens-reflection', map: hiTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); hiM.userData.txSurface = false;
+  const hi = new THREE.Mesh(new THREE.CircleGeometry(LR * 0.995, 128), hiM); hi.position.z = 0.0088; hi.renderOrder = 6; hi.userData.txBevel = false; lens.add(hi);
+  /* the clevis: a boss on the bezel at its upper right, two cheeks, an axle and a knurled thumb screw */
+  const piv = new THREE.Group(); piv.name = 'magnifier-pivot';
+  const pa = Math.PI * 0.25, pr = LR + 0.0068;
+  piv.position.set(Math.cos(pa) * pr, Math.sin(pa) * pr, -0.002); piv.rotation.z = pa - Math.PI / 2; lens.add(piv);
+  CH.rb(0.010, 0.008, 0.012, 0.002, brass, 0, 0.003, 0, piv);
+  [-0.0072, 0.0072].forEach((x) => CH.rb(0.0028, 0.022, 0.012, 0.0012, brass, x, 0.013, 0, piv));
+  const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, 0.0205, 32), brass); axle.rotation.z = Math.PI / 2; axle.position.set(0, 0.018, 0); piv.add(axle);
+  const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.0062, 0.0062, 0.005, 24), brass); thumb.rotation.z = Math.PI / 2; thumb.position.set(0.0118, 0.018, 0); piv.add(thumb);
+  [-1, 1].forEach((sg) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.0046, 0.0046, 0.0016, 24), brass); c.rotation.z = Math.PI / 2; c.position.set(sg * 0.0094, 0.018, 0); piv.add(c); });
+  lens.position.set(LENS.x, LENS.y, LENS.z);
+  lens.lookAt(CAM[0] + 0.05, CAM[1] + 0.03, CAM[2]);
   R.scene.add(lens);
-  /* the arm: a brass rod from the ring's upper right to a knuckle and out of frame */
+  /* the arm: a brass rod out of the clevis to an elbow knuckle and up out of frame */
   const arm = new THREE.Group(); arm.name = 'magnifier-arm';
-  const a0 = new THREE.Vector3(LENS.r * 0.72, LENS.r * 0.72, 0).applyEuler(lens.rotation).add(lens.position);
-  const knuck = [a0.x + 0.075, a0.y + 0.05, a0.z + 0.03];
-  arm.add(CH.tubeOf([[a0.x, a0.y, a0.z], [a0.x + 0.035, a0.y + 0.03, a0.z + 0.012], knuck], 0.0042, brass));
-  arm.add(CH.tubeOf([knuck, [knuck[0] + 0.03, knuck[1] + 0.09, knuck[2] + 0.04], [knuck[0] + 0.1, knuck[1] + 0.32, knuck[2] + 0.12]], 0.0055, brass));
-  const kn = new THREE.Mesh(new THREE.SphereGeometry(0.009, 24, 18), brass); kn.position.set(knuck[0], knuck[1], knuck[2]); arm.add(kn);
+  lens.updateMatrixWorld(true);
+  const a0 = new THREE.Vector3(0, 0.018, 0); piv.updateMatrixWorld(true); a0.applyMatrix4(piv.matrixWorld);
+  const knuck = [a0.x + 0.013, a0.y + 0.0125, a0.z + 0.005];
+  arm.add(CH.tubeOf([[a0.x, a0.y, a0.z], [a0.x + 0.006, a0.y + 0.006, a0.z + 0.002], knuck], 0.0038, brass));
+  /* the balanced arm: two parallel brass struts out of the knuckle, a steel tension spring between them, flanged ends */
+  const steel = new THREE.MeshPhysicalMaterial({ name: 'spring-steel', color: 0xcfc6e6, metalness: 0.9, roughness: 0.24 });
+  const kv = new THREE.Vector3(...knuck), up = new THREE.Vector3(0.11, 0.13, 0.045).normalize(), side = new THREE.Vector3().crossVectors(up, new THREE.Vector3(CAM[0] - knuck[0], CAM[1] - knuck[1], CAM[2] - knuck[2])).normalize();
+  const at = (k, o) => kv.clone().addScaledVector(up, k).addScaledVector(side, o).toArray();
+  [-0.0052, 0.0052].forEach((o) => { arm.add(CH.tubeOf([at(0.004, o), at(0.12, o), at(0.27, o)], 0.0016, brass));
+    [0.012, 0.03].forEach((k) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.0026, 0.0026, 0.0022, 28), brass); f.position.set(...at(k, o)); f.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up); arm.add(f); }); });
+  { const fr = new THREE.Vector3().crossVectors(up, side), pts = [], N = 1300, turns = 52;
+    for (let i = 0; i <= N; i++) { const k = 0.016 + 0.2 * i / N, a = i / N * turns * Math.PI * 2, rs = 0.0025; pts.push(kv.clone().addScaledVector(up, k).addScaledVector(side, Math.cos(a) * rs).addScaledVector(fr, Math.sin(a) * rs)); }
+    arm.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 2600, 0.0007, 8), steel)); }
+  { const kn = new THREE.Group(), body = new THREE.Mesh(new THREE.CylinderGeometry(0.0066, 0.0066, 0.007, 64), brass); kn.add(body);
+    for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, rb = new THREE.Mesh(new THREE.BoxGeometry(0.0006, 0.0066, 0.0009), brass); rb.position.set(Math.cos(a) * 0.0067, 0, Math.sin(a) * 0.0067); rb.rotation.y = -a; rb.userData.txBevel = false; kn.add(rb); }
+    const cap2 = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.0048, 0.003, 48), steel); cap2.position.y = 0.0046; kn.add(cap2);
+    kn.position.set(...knuck); kn.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(CAM[0] - knuck[0] - 0.02, CAM[1] - knuck[1], CAM[2] - knuck[2]).normalize()); arm.add(kn); }
+  const knc = new THREE.Mesh(new THREE.CylinderGeometry(0.0026, 0.0026, 0.0135, 32), brass); knc.position.set(knuck[0], knuck[1], knuck[2]); knc.rotation.x = Math.PI / 2; arm.add(knc);
   arm.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-  lens.add(new THREE.Object3D()); R.scene.add(arm);
-  lens.traverse((m) => { if (m.isMesh && m !== disc && m !== cap && m !== vign) { m.castShadow = true; m.receiveShadow = true; } });
+  R.scene.add(arm);
+  lens.traverse((m) => { if (m.isMesh && m !== disc && m !== cap && m !== vign && m !== hi) { m.castShadow = true; m.receiveShadow = true; } });
+  /* the caustic: the lens gathers the lamp into a hot coral spot on the wrong slab, just under its own shadow */
+  const cauTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,246,200,0.95)'); gr.addColorStop(0.25, 'rgba(255,196,120,0.55)'); gr.addColorStop(1, 'rgba(255,140,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const cauM = new THREE.MeshBasicMaterial({ name: 'lens-caustic', map: cauTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); cauM.userData.txSurface = false;
+  const caustic = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 0.014), cauM); caustic.userData.txBevel = false; caustic.renderOrder = 3; R.scene.add(caustic);
+  const CAU = { dx: 0.020, y: ROWS[0].y0 + 0.010 };
+  const placeCaustic = () => caustic.position.set(lens.position.x + CAU.dx, CAU.y, ROWS[0].t + 0.0016);
+  placeCaustic();
 
   /* map the disc: the camera's ray through the lens centre meets the wrong slab's face; the disc shows that spot magnified */
   const camV = new THREE.Vector3(CAM[0], CAM[1], CAM[2]);
@@ -191,7 +249,7 @@ window.renderReady = (async () => {
     const dL = c.distanceTo(camV), dP = P.distanceTo(camV), real = LENS.r * (dP / dL) / LENS.mag;
     const u0 = (P.x - SX0) / SW, v0 = (P.y - SY0) / SH, U = discGeo.attributes.uv, Q = discGeo.attributes.position;
     for (let i = 0; i < Q.count; i++) {
-      const x = Q.getX(i) / LENS.r, y = Q.getY(i) / LENS.r, rho2 = x * x + y * y, k = 0.72 + 0.34 * rho2;   /* barrel: the centre swells */
+      const x = Q.getX(i) / LENS.r, y = Q.getY(i) / LENS.r, rho2 = x * x + y * y, k = 0.85 + 0.3 * rho2;   /* barrel: the centre swells */
       U.setXY(i, u0 + x * k * real / SW, v0 + y * k * real / SH);
     }
     U.needsUpdate = true; return P;
@@ -204,14 +262,14 @@ window.renderReady = (async () => {
   CH.unacne(R, 0.0012);
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00015; l.shadow.radius = 3; } });
   /* the screen's own light on the slabs and the bezel */
-  const scr = new THREE.PointLight(0xffd6b0, 0.35, 1.2, 2); scr.position.set(0.0, 0.30, 0.16); R.scene.add(scr);
+  const scr = new THREE.PointLight(0xffd6b0, 0.18, 1.2, 2); scr.position.set(0.12, 0.52, 0.34); R.scene.add(scr);
 
   /* ---- THE ACTS: the lens drifts along the wrong row and its swollen view follows, the caret blinks, the wrong slab breathes ---- */
   TXT.act(R, lens, 'fn', { name: 'magnifier-drift', fn: (t, obj, rest) => {
     const s = Math.sin(2 * Math.PI * t / 6.4);
     obj.position.set(rest.position.x - 0.03 * s, rest.position.y + 0.004 * Math.sin(2 * Math.PI * t / 3.2), rest.position.z);
     arm.position.set(-0.03 * s, 0.004 * Math.sin(2 * Math.PI * t / 3.2), 0);
-    uvAt();
+    uvAt(); placeCaustic();
   } });
   TXT.act(R, caret, 'blink', { name: 'search-caret', period: 1.1, duty: 0.55, low: 0.0 });
   const wf = wrong.userData.face;
@@ -226,14 +284,27 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     const b = blur.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, blur.width, blur.height);
-    b.filter = 'blur(14px)'; b.drawImage(gl, 0, 0, blur.width, blur.height); b.filter = 'none';
-    const m = b.createLinearGradient(0, 0, CH.W * 2 * 0.55, CH.H * 2 * 0.2); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.45, 'rgba(0,0,0,0.75)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    b.filter = 'blur(20px)'; b.drawImage(gl, 0, 0, blur.width, blur.height); b.filter = 'none';
+    const m = b.createLinearGradient(0, CH.H * 2 * 0.75, CH.W * 2 * 0.62, CH.H * 2 * 0.3); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.45, 'rgba(0,0,0,0.75)'); m.addColorStop(1, 'rgba(0,0,0,0)');
     b.globalCompositeOperation = 'destination-in'; b.fillStyle = m; b.fillRect(0, 0, blur.width, blur.height); b.globalCompositeOperation = 'source-over';
     cx.drawImage(blur, 0, 0);
+    /* a macro's depth of field is a sliver: below the wrong row and its lens the lower results melt into soft light */
+    b.globalCompositeOperation = 'copy'; b.filter = 'blur(38px)'; b.drawImage(gl, 0, 0, blur.width, blur.height); b.filter = 'none';
+    { const vm = b.createLinearGradient(0, CH.H * 2 * 0.47, 0, CH.H * 2 * 0.60); vm.addColorStop(0, 'rgba(0,0,0,0)'); vm.addColorStop(1, 'rgba(0,0,0,1)'); b.globalCompositeOperation = 'destination-in'; b.fillStyle = vm; b.fillRect(0, 0, blur.width, blur.height); }
+    b.globalCompositeOperation = 'source-over'; cx.drawImage(blur, 0, 0);
+    /* knock the screen's edges out behind the counter: a soft local defocus, never a plate */
+    ['.count', '.kick'].forEach((sel) => { const el = document.querySelector(sel); if (el) { const q = el.getBoundingClientRect(), cxp = (q.left + q.width / 2) * 2, cyp = (q.top + q.height / 2) * 2, rx = q.width * 2 * 0.9 + 60, ry = q.height * 2 * 2.4 + 40;
+      b.globalCompositeOperation = 'copy'; b.filter = 'blur(26px)'; b.drawImage(gl, 0, 0, blur.width, blur.height); b.filter = 'none';
+      b.globalCompositeOperation = 'destination-in'; b.save(); b.translate(cxp, cyp); b.scale(rx / ry, 1); const km = b.createRadialGradient(0, 0, ry * 0.3, 0, 0, ry); km.addColorStop(0, 'rgba(0,0,0,1)'); km.addColorStop(1, 'rgba(0,0,0,0)'); b.fillStyle = km; b.fillRect(-ry, -ry, 2 * ry, 2 * ry); b.restore();
+      b.globalCompositeOperation = 'source-over'; cx.drawImage(blur, 0, 0); } });
     cx.scale(2, 2);
     [[".kick", 0.5], [".count", 0.68], [".tx-site", 0.55], [".src", 0.5]].forEach((q) => { if (document.querySelector(q[0])) CH.seat(cx, { sel: q[0], a: q[1], fade: 90 }); });
-    TXLOOK.footWash(cx, { tone: 'people', w: CH.W, h: CH.H, height: 200, a: 0.42 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.58, fade: 140 });
+    TXLOOK.footWash(cx, { tone: 'people', w: CH.W, h: CH.H, height: 240, a: 0.45 });
+    /* the seat: a light tint over the whole block, and a deeper one over its right half where the near results glow,
+       so every line of type stands on one even plum (measured: the bright half ran 40 levels above the dark one) */
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.76, fade: 170 });
+    { const h = document.getElementById('hook').getBoundingClientRect(), d = document.getElementById('dek').getBoundingClientRect();
+      CH.seat(cx, { box: { x: 450, y: h.top, w: CH.W + 140 - 450, h: d.bottom - h.top }, a: 0.36, fade: 160 }); }
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

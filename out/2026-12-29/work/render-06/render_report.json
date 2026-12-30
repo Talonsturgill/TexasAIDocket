@@ -77,9 +77,9 @@
           "anc": []
         },
         {
-          "text": "Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's 19 stamped windows of the 20 here.",
+          "text": "Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's every window on this sheet but one.",
           "x": 78,
-          "y": 439,
+          "y": 463,
           "w": 500,
           "h": 240,
           "font_px": 29,
@@ -91,37 +91,37 @@
           "lines": [
             [
               78,
-              439,
+              463,
               491,
               40
             ],
             [
               78,
-              479,
+              503,
               465,
               40
             ],
             [
               78,
-              519,
+              543,
               447,
               40
             ],
             [
               78,
-              559,
+              583,
               450,
               40
             ],
             [
               78,
-              599,
-              475,
+              623,
+              478,
               40
             ],
             [
               78,
-              639,
+              663,
               200,
               40
             ]
@@ -202,9 +202,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 53736,
+      "render_ms": 64552,
       "ok": true,
-      "load_ms": 1282,
+      "load_ms": 757,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +216,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 153.3,
-          "variance": 2133.4
+          "mean": 120.4,
+          "variance": 2135.4
         }
       ],
       "breather": false,

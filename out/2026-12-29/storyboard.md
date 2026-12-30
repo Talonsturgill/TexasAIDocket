@@ -68,13 +68,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c2
-- c10
-- c13
+claims: [c2, c10, c13]
 type:
-  hook: Whose reading needed a desk this big?
-  dek: A UT Austin doctoral student has engineered his own workarounds his whole life. UT is scaling his workflow into a tool. The desk is drawn to illustrate.
+  hook: "Whose reading needed a desk this big?"
+  dek: "A UT Austin doctoral student has engineered his own workarounds his whole life. UT is scaling his workflow into a tool. The desk is drawn to illustrate."
 job: Asks whose desk it is and holds the answer.
 numerals: []
 composition:
@@ -120,14 +117,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c1
-- c2
-- c9
-- c10
+claims: [c1, c2, c9, c10]
 type:
-  hook: He reads by listening
-  dek: Jaxsen Day, 33, has low vision and cerebral palsy. In middle school his readings came as enlarged print. Growing up he leaned on a laptop he called a brick. Now he relies largely on screen readers.
+  hook: "He reads by listening"
+  dek: "Jaxsen Day, 33, has low vision and cerebral palsy. In middle school his readings came as enlarged print. Growing up he leaned on a laptop he called a brick. Now he relies largely on screen readers."
 job: Introduces Day by what he built with.
 numerals:
 - value: '33'
@@ -175,12 +168,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c6
-- c7
+claims: [c6, c7]
 type:
-  hook: The wrong paper came up first
-  dek: To show the old way, Day searched a library database with his nose nearly on the screen. The top result for a paper he knows by heart was someone else's, in Korean.
+  hook: "The wrong paper came up first"
+  dek: "To show the old way, Day searched a library database with his nose nearly on the screen. The top result for a paper he knows by heart was someone else's, in Korean."
 job: Shows the search that failed and the workflow that replaced it.
 numerals: []
 composition:
@@ -226,11 +217,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c27
+claims: [c27]
 type:
-  hook: Two columns, read as one
-  dek: OpenAI's page says Texas State sent him scanned pages without text recognition. He learned the software himself and saw the reading order scramble. The copper wire here jumps across the two columns on every line.
+  hook: "Two columns, read as one"
+  dek: "OpenAI's page says Texas State sent him scanned pages without text recognition. He learned the software himself and saw the reading order scramble. The copper wire here jumps across the two columns on every line."
 job: Shows how reading order breaks.
 numerals:
 - value: Two
@@ -240,7 +230,7 @@ composition:
   bands: Top third, the setting with real tone and light and the type where the seat falls (the uncarved head margin of the tablet or the coloured ground beside it). Middle third, a two column page carved in cream limestone, a bright copper wire strung on brass pins running line by line straight across both columns and back, crossing the . Bottom third, modelled ground or surface with contact shadow and grain to the frame edge.
   focal: a page carved as a cream limestone tablet with two columns of raised chiselled bars and a bright copper wire on brass pins zigzagging straight across both, tarnish and warm specular on the metal, long raking shadows
 art:
-  technique: txbench
+  technique: txthree
   why_this_technique: The wrong path is a thing you can trace, so nobody needs the word OCR.
   palette: people tone, Austin limestone, pecan and brass, aqua only on a page built for a screen reader to read
   value_structure: LOOK V2 people, shadows lean plum, no near black field, the subject at least half the frame.
@@ -252,7 +242,7 @@ acceptance:
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
 depth:
-  camera: material relief
+  camera: TXT.studio
   eye: 0.6
   horizon: 0.9
   cues:
@@ -281,15 +271,10 @@ primary_image:
   - right
   - bottom
 accent: '#19E3C2'
-claims:
-- c29
-- c30
-- c31
-- c32
-- c33
+claims: [c29, c30, c31, c32, c33]
 type:
-  hook: The trouble was in the papers
-  dek: University of Washington researchers checked 19,997 research PDFs on six accessibility tests. In every hundred, about 75 passed none and 3, the lit ones, passed all six. It's a sample of published papers, not UT's library.
+  hook: "The trouble was in the papers"
+  dek: "University of Washington researchers checked 19,997 research PDFs on six accessibility tests. In every hundred, about 75 passed none and 3, the lit ones, passed all six. It's a sample of published papers, not UT's library."
 job: Turns the story from one reader to the papers.
 numerals:
 - value: 19,997
@@ -346,22 +331,16 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c35
-- c36
+claims: [c35, c36]
 type:
-  hook: What's in the figure? A figure.
-  dek: Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's 19 stamped windows of the 20 here.
+  hook: "What's in the figure? A figure."
+  dek: "Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's every window on this sheet but one."
 job: Shows what a screen reader gets for a chart.
 numerals:
 - value: '8.5'
   value_from: figures.alt_pass_pct
 - value: '95'
   value_from: figures.alt_nondescript_pct
-- value: '19'
-  value_from: figures.windows_stamped
-- value: '20'
-  value_from: figures.windows
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
   bands: Top third, the setting with real tone and light and the type where the seat falls (the blotter above the sheet or the sheet's blank head margin). Middle third, a big rubber stamp hovering over a proof sheet of twenty small colourful charts, nineteen already thumped with the same plum block, one bright chart still showi. Bottom third, modelled ground or surface with contact shadow and grain to the frame edge.
@@ -408,14 +387,10 @@ primary_image:
   - right
   - bottom
 accent: '#19E3C2'
-claims:
-- c13
-- c22
-- c23
-- c24
+claims: [c13, c22, c23, c24]
 type:
-  hook: One upload comes back three ways
-  dek: UT is scaling Day's workflow into ClearDay. Give it an academic PDF or a whiteboard photo and it returns HTML, an Easy-Read PDF or a PDF that keeps its layout. UT says it works best with academic articles today.
+  hook: "One upload comes back three ways"
+  dek: "UT is scaling Day's workflow into ClearDay. Give it an academic PDF or a whiteboard photo and it returns HTML, an Easy-Read PDF or a PDF that keeps its layout. UT says it works best with academic articles today."
 job: Shows what ClearDay takes and returns.
 numerals:
 - value: three
@@ -466,12 +441,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c14
-- c19
+claims: [c14, c19]
 type:
-  hook: The digital ramp is due in April
-  dek: UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left.
+  hook: "The digital ramp is due in April"
+  dek: "UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left."
 job: Gives the deadline and who can use the tool now.
 numerals:
 - value: '2027'
@@ -524,13 +497,10 @@ primary_image:
   - right
   - bottom
 accent: '#19E3C2'
-claims:
-- c11
-- c19
-- c20
+claims: [c11, c19, c20]
 type:
-  hook: Who checks it before a student hears it?
-  dek: The ClearDay page gives no accuracy figure and tells users to review what comes back. It doesn't name students as users. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.
+  hook: "Who checks it before a student hears it?"
+  dek: "The ClearDay page gives no accuracy figure. It tells UT Austin faculty and staff to review what comes back before they share it. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them."
 job: Closes on who checks the output.
 numerals:
 - value: '28'

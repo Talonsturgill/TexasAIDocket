@@ -15,7 +15,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:72px; top:132px; width:936px; text-align:left">Who checks it before a student hears it?</h1>
-<p class="dek" id="dek" data-follow="14" style="left:74px; width:900px; font-size:28px; line-height:1.36">The ClearDay page gives no accuracy figure and tells users to review what comes back. It doesn't name students as users. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.</p>
+<p class="dek" id="dek" data-follow="14" style="left:74px; width:900px; font-size:28px; line-height:1.36">The ClearDay page gives no accuracy figure. It tells UT Austin faculty and staff to review what comes back before they share it. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.</p>
 <script>window.FIG = {"librarians": 28};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -32,11 +32,12 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 /* THE PLAN, in metres. The hall runs down -z. Table A's lamps stand on x = 0, table B's on x = BX. */
 const S = 1.2;              /* lamp scale: a large reading room bankers lamp, 0.43 m tall */
-const PITCH = 2.0;          /* metres between lamps along a table */
-const BX = -2.8, B0 = -4.5; /* table B's lamp line and its first lamp */
+const PITCH = 1.2;          /* metres between lamps along a table, one lamp to a reader's place */
+const BX = -2.8, B0 = -4.6; /* table B's lamp line and its first lamp */
+const SHARE_A = 0.25;       /* the near table holds the smaller share: its line runs almost at the lens, so it stays short to stay countable */
 const TOP = 0.76;           /* table top height */
 const HALL = { x0: -5.9, x1: 2.7, z0: 3.2, z1: -31, h: 9.2 };
-const FOV = 58, VP = [706, 478];
+const FOV = 58, VP = [646, 478];
 const CAM = [0.3, 1.41, 1.06];
 
 window.renderReady = (async () => {
@@ -45,8 +46,9 @@ window.renderReady = (async () => {
   /* ---- THE FIGURE ---- */
   if (Object.keys(FIG).join(',') !== 'librarians') throw new Error('FIG must carry exactly librarians');
   const NL = FIG.librarians;
-  if (!Number.isInteger(NL) || NL < 2 || NL % 2) throw new Error('librarians must be an even whole number to stand in two lines: ' + NL);
-  const PER = NL / 2;
+  if (!Number.isInteger(NL) || NL < 4) throw new Error('librarians must be a whole number of at least four to stand in two lines: ' + NL);
+  const NA = Math.round(NL * SHARE_A), NB = NL - NA;
+  if (NA + NB !== NL || NA < 2 || NB < 2) throw new Error('lamp split ' + NA + ' + ' + NB + ' does not make ' + NL);
 
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still open", counter: "09 / 09", src: "c11 c19 c20", fit: { min: 76, max: 92, maxLines: 2 } });
 
@@ -63,14 +65,14 @@ window.renderReady = (async () => {
   const oak = (rep, seed, o) => { const m = CH.woodMat(THREE, CH.OAK, rep, seed, Object.assign({ roughness: 0.3, clearcoat: 0.85, clearcoatRoughness: 0.12 }, o || {})); m.name = 'oak-varnish'; return m; };
   /* the table top's own oak: straight quartersawn grain along the length, honey, low contrast, a few ray flecks */
   const oakPaint = (bump) => (g, w, h) => { const r = CH.rng(313);
-    g.fillStyle = bump ? '#909090' : '#d9954e'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 520; i++) { const y = r() * h, a = 0.6 + r() * 2.2, ph = r() * 6.28, lw = 0.6 + r() * (i % 11 === 0 ? 4 : 1.6), dk = r() < 0.55;
-      g.strokeStyle = bump ? (dk ? 'rgba(50,50,50,0.28)' : 'rgba(220,220,220,0.2)') : (dk ? 'rgba(150,72,34,' + (0.08 + 0.14 * r()) + ')' : 'rgba(255,212,150,' + (0.06 + 0.12 * r()) + ')');
+    g.fillStyle = bump ? '#909090' : '#d68f2a'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 620; i++) { const y = r() * h, a = 0.6 + r() * 2.6, ph = r() * 6.28, lw = 0.8 + r() * (i % 9 === 0 ? 3.5 : 1.8), dk = r() < 0.6;
+      g.strokeStyle = bump ? (dk ? 'rgba(40,40,40,0.4)' : 'rgba(220,220,220,0.25)') : (dk ? 'rgba(92,34,10,' + (0.18 + 0.28 * r()) + ')' : 'rgba(255,206,120,' + (0.12 + 0.2 * r()) + ')');
       g.lineWidth = lw; g.beginPath(); for (let x = 0; x <= w; x += 32) { const yy = y + Math.sin(x / w * 6.283 * 2 + ph) * a; if (x) g.lineTo(x, yy); else g.moveTo(x, yy); } g.stroke(); }
     for (let i = 0; i < 260; i++) { g.fillStyle = bump ? 'rgba(230,230,230,0.3)' : 'rgba(255,226,180,0.22)'; g.fillRect(r() * w, r() * h, 6 + r() * 26, 1.2 + r() * 1.5); } };
-  const oakMap = CH.canvasTex(THREE, 2048, 512, oakPaint(false), [10, 1]), oakBump = CH.canvasTex(THREE, 2048, 512, oakPaint(true), [10, 1]); oakBump.colorSpace = THREE.NoColorSpace;
+  const oakMap = CH.canvasTex(THREE, 2048, 512, oakPaint(false), [10, 1]), oakBump = CH.canvasTex(THREE, 2048, 512, oakPaint(true), [10, 1]); oakBump.colorSpace = THREE.NoColorSpace; oakMap.anisotropy = oakBump.anisotropy = 16;
   const panelOak = new THREE.MeshPhysicalMaterial({ name: 'oak-panel', map: oakMap.clone(), bumpMap: oakBump, bumpScale: 0.4, color: 0xd07a48, roughness: 0.45, clearcoat: 0.4 }); panelOak.map.repeat.set(0.6, 0.5); panelOak.map.needsUpdate = true;
-  const tableOak = new THREE.MeshPhysicalMaterial({ name: 'oak-varnish-top', map: oakMap, bumpMap: oakBump, bumpScale: 0.5, roughness: 0.34, clearcoat: 0.75, clearcoatRoughness: 0.14, envMapIntensity: 0.6 });
+  const tableOak = new THREE.MeshPhysicalMaterial({ name: 'oak-varnish-top', map: oakMap, bumpMap: oakBump, bumpScale: 0.1, color: 0xffe2a0, roughness: 0.72, clearcoat: 0.75, clearcoatRoughness: 0.035, envMapIntensity: 0.12 });
   const legOak = oak([1, 1], 33, { color: 0xe2b07a });
 
   const plank = (bump) => (g, w, h) => { const r = CH.rng(bump ? 91 : 91); const n = 10, bw = w / n;
@@ -145,31 +147,102 @@ window.renderReady = (async () => {
     for (let z = z0 - 0.2; z >= z1 + 0.1; z -= 2.6) [-0.55, 0.55].forEach((dx) => { const l = new THREE.Mesh(legGeo, legOak); l.position.set(x + dx, 0, z); l.name = 'table-leg'; g.add(l); });
     return put(g);
   };
-  table(0, 0.62, -27.6); table(BX, 0.62 - 2, -29.0);
+  table(0, 0.62, -(NA - 1) * PITCH - 0.75); table(BX, B0 + 1.6, B0 - (NB - 1) * PITCH - 0.9);
 
   /* ---- THE LAMPS: exactly FIG.librarians, half on each table, every one lit ---- */
   const lamps = [], glowCol = 0xffc77a;
-  const poolTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,196,120,0.9)'); gr.addColorStop(0.45, 'rgba(255,170,90,0.35)'); gr.addColorStop(1, 'rgba(255,150,80,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-  const poolMat = new THREE.MeshBasicMaterial({ name: 'lamp-pool', map: poolTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55, polygonOffset: true, polygonOffsetFactor: -3 }); poolMat.userData.txSurface = false; const heroPool = poolMat.clone(); heroPool.opacity = 0.18; heroPool.userData.txSurface = false;
-  for (let line = 0; line < 2; line++) for (let k = 0; k < PER; k++) {
-    const x = line ? BX : 0, z = line ? B0 - k * PITCH : -k * PITCH;
-    const lamp = K.make('bankers_lamp', { lod: (line === 0 && k < 3) ? 'full' : 'low', lit: 1 });
-    lamp.scale.setScalar(S); lamp.position.set(x, TOP, z); lamp.rotation.y = (((k * 7 + line * 3) % 5) - 2) * 0.03;
-    lamp.name = 'lamp-' + (line ? 'B' : 'A') + k; put(lamp, line === 0 && k === 0 ? false : true); lamps.push(lamp);
-    const gp = [x, TOP + 0.285 * S, z + 0.05 * S];
-    const dcam = Math.hypot(x - CAM[0], z - CAM[2]); lamp.userData.glow = CH.lampGlow(THREE, R, gp, glowCol, 0.16 + 0.014 * dcam, 0);
-    const pool = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.0), line === 0 && k < 2 ? heroPool : poolMat); pool.rotation.x = -Math.PI / 2; pool.position.set(x, TOP + 0.0015, z + 0.22); pool.userData.txBevel = false; pool.name = 'pool'; R.scene.add(pool);
+  const poolTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,150,54,0.8)'); gr.addColorStop(0.45, 'rgba(240,120,40,0.3)'); gr.addColorStop(1, 'rgba(220,100,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const poolMat = new THREE.MeshBasicMaterial({ name: 'lamp-pool', map: poolTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9, polygonOffset: true, polygonOffsetFactor: -3 }); poolMat.userData.txSurface = false; 
+  /* the shade, rebuilt as real cased glass: an emerald outer layer that the bulb lights through toward its lower rims
+     (dark bottle green at the crown, warm yellow green at the cut edge), a window caught along the crown, and the
+     cream inner layer showing at the cut edge as a lit band. The section is the kit's barrel arch, the UVs are ours. */
+  const SEC = (a) => [Math.cos(a - 0.03), Math.sin(a - 0.03) * 0.86];
+  const shadeGeo = (n, Rr, len) => { const pos = [], uv = [], idx = [];
+    for (let k = 0; k <= n; k++) { const a = Math.PI * 0.06 + Math.PI * 0.98 * k / n, q = SEC(a);
+      for (let j = 0; j <= 1; j++) { pos.push((j - 0.5) * len, q[1] * Rr, -q[0] * Rr); uv.push(k / n, j); } }
+    for (let k = 0; k < n; k++) { const i = k * 2; idx.push(i, i + 2, i + 1, i + 1, i + 2, i + 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+  const glassMap = (spec) => CH.canvasTex(THREE, 256, 64, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, 0);   /* u runs rim (front, low) .. crown .. rim (back) */
+    gr.addColorStop(0, '#e8ff9a'); gr.addColorStop(0.07, '#7ee08a'); gr.addColorStop(0.22, '#1f9a5e'); gr.addColorStop(0.5, '#0b4a34'); gr.addColorStop(0.78, '#1f9a5e'); gr.addColorStop(0.93, '#7ee08a'); gr.addColorStop(1, '#e8ff9a');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    if (spec) { /* the arched window, caught along the crown: two panes split by a mullion, soft edged */
+      g.filter = 'blur(2px)'; g.fillStyle = 'rgba(236,240,255,0.85)';
+      [[0.56, 0.6], [0.615, 0.655]].forEach((u) => { g.beginPath(); g.moveTo(u[0] * w, h * 0.92); g.lineTo(u[0] * w, h * 0.3); g.quadraticCurveTo((u[0] + u[1]) / 2 * w, h * 0.08, u[1] * w, h * 0.3); g.lineTo(u[1] * w, h * 0.92); g.closePath(); g.fill(); });
+      g.filter = 'none'; } });
+  const glassMats = [false, true].map((spec) => { const m = new THREE.MeshPhysicalMaterial({ name: 'emerald-cased-glass', color: 0x0c5c3e, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, emissive: 0xffffff, emissiveMap: glassMap(spec), emissiveIntensity: 0.62, side: THREE.FrontSide }); m.emissiveMap.colorSpace = THREE.SRGBColorSpace; m.userData.txSurface = false; return m; });
+  const innerMat = new THREE.MeshBasicMaterial({ name: 'cream-inner-glass-lit', color: 0xffe2a6, side: THREE.BackSide }); innerMat.userData.txSurface = false;
+  const creamLit = new THREE.MeshBasicMaterial({ name: 'cream-inner-glass-lit', color: 0xffe9b8 }); creamLit.userData.txSurface = false;
+  const geoHi = shadeGeo(48, 0.082, 0.244), geoLo = shadeGeo(18, 0.082, 0.244), inHi = shadeGeo(48, 0.076, 0.24), inLo = shadeGeo(18, 0.076, 0.24);
+  const lipGeo = new THREE.CylinderGeometry(0.0042, 0.0042, 0.244, 12); lipGeo.rotateZ(Math.PI / 2);
+  const lipEnds = [SEC(Math.PI * 0.06), SEC(Math.PI * 1.04)].map((q) => [-q[0] * 0.079, 0.27 + q[1] * 0.079]);   /* (z, y): the kit's section turned, back rim high, front rim low */
+  const line = (L, k) => L ? { x: BX, z: B0 - k * PITCH } : { x: 0, z: -k * PITCH };
+  for (let L = 0; L < 2; L++) for (let k = 0; k < (L ? NB : NA); k++) {
+    const { x, z } = line(L, k), near = L === 0 && k < 3;
+    const lamp = K.make('bankers_lamp', { lod: near ? 'full' : 'low', lit: 1 });
+    lamp.scale.setScalar(S); lamp.position.set(x, TOP, z); lamp.rotation.y = (((k * 7 + L * 3) % 5) - 2) * 0.03;
+    { const old = lamp.getObjectByName('shade'); lamp.remove(old);
+      const sh = new THREE.Mesh(near ? geoHi : geoLo, glassMats[near ? 1 : 0]); sh.position.y = 0.27; sh.name = 'shade'; sh.userData.txBevel = false; lamp.add(sh);
+      const inn = new THREE.Mesh(near ? inHi : inLo, innerMat); inn.position.y = 0.27; inn.userData.noCast = true; inn.castShadow = null; inn.userData.txBevel = false; lamp.add(inn);
+      lipEnds.forEach((q) => { const lip = new THREE.Mesh(lipGeo, creamLit); lip.position.set(0, q[1], q[0]); lip.name = 'lit-lip'; lip.userData.noCast = true; lip.castShadow = null; lip.userData.txBevel = false; lamp.add(lip); }); }
+    lamp.name = 'lamp-' + (L ? 'B' : 'A') + k; put(lamp, L === 0 && k === 0 ? false : true); lamps.push(lamp);
+    const gp = [x, TOP + 0.255 * S, z + 0.1 * S]; lamp.userData.gp = gp;
+    const dcam = Math.hypot(x - CAM[0], z - CAM[2]);
+    /* a tight bright core per lamp, so each far lamp is its own point of light, never a smear with its neighbours */
+    lamp.userData.glow = CH.lampGlow(THREE, R, gp, glowCol, near ? 0.2 + 0.022 * dcam : 0.12 + 0.009 * dcam, 0);
+    const fall = Math.max(0.5, 1 - k * 0.03);
+    if (!(L === 0 && k === 0)) { const pm = poolMat.clone(); pm.opacity = 0.6 * fall; pm.userData.txSurface = false;
+      const pool = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.7), pm); pool.rotation.x = -Math.PI / 2; pool.position.set(x, TOP + 0.0015, z + 0.16); pool.userData.txBevel = false; pool.name = 'pool'; R.scene.add(pool); }
   }
   if (lamps.length !== NL) throw new Error('drew ' + lamps.length + ' lamps for ' + NL + ' librarians');
-  const hero = lamps[0]; { const hs = hero.getObjectByName('shade'); hs.material = hs.material.clone(); hs.material.emissiveIntensity = 0.2; }
+  const hero = lamps[0]; { const hs = hero.getObjectByName('shade'); hs.material = glassMats[1].clone(); hs.material.emissiveIntensity = 0.72; hs.material.userData.txSurface = false; }
+  /* the near shade, made a real bankers lamp shade: brass end caps closing the arch with a domed bolt, a rolled glass lip */
+  { const brassM = new THREE.MeshPhysicalMaterial({ name: 'cast-brass-cap', color: CH.BRASS, metalness: 0.95, roughness: 0.26, clearcoat: 0.4 });
+    const Rr = 0.082, n = 40, cap = new THREE.Shape();
+    for (let k = 0; k <= n; k++) { const a = Math.PI * 0.06 + Math.PI * 0.98 * k / n; const X = Math.cos(a - 0.03) * (Rr + 0.003), Y = Math.sin(a - 0.03) * (Rr + 0.003) * 0.86; if (k) cap.lineTo(X, Y); else cap.moveTo(X, Y); }
+    const cg = new THREE.ExtrudeGeometry(cap, { depth: 0.004, bevelEnabled: true, bevelSize: 0.0012, bevelThickness: 0.0012, bevelSegments: 2, curveSegments: 40 }); cg.rotateY(Math.PI / 2);
+    [-1, 1].forEach((q) => { const c = new THREE.Mesh(cg, brassM); c.position.set(q * 0.126 - (q > 0 ? 0 : 0.004), 0.27, 0); c.name = 'shade-cap'; hero.add(c);
+      const bolt = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 20, 14), brassM); bolt.scale.set(0.6, 1, 1); bolt.position.set(q * 0.1315, 0.302, 0); hero.add(bolt); });
+    const roll = new THREE.MeshPhysicalMaterial({ name: 'emerald-rolled-lip', color: 0x14905c, roughness: 0.05, clearcoat: 1, emissive: 0x2fd27e, emissiveIntensity: 0.4 });
+    lipEnds.forEach((q) => { const r2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0062, 0.0062, 0.25, 20), roll); r2.rotation.z = Math.PI / 2; r2.position.set(0, q[1] - 0.002, q[0] + Math.sign(q[0]) * 0.0035); r2.userData.txBevel = false; hero.add(r2); }); }
   /* the near lamp really lights its page */
-  { const sp = new THREE.SpotLight(0xffc27a, 4.5, 3.2, 1.05, 0.85, 2); sp.position.set(0, TOP + 0.3 * S, 0.06); sp.target.position.set(0.2, TOP, 0.12); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.01; R.scene.add(sp, sp.target);
-    const pl = new THREE.PointLight(0xffb070, 0.8, 5, 2); pl.position.set(0, TOP + 0.24 * S, 0.12); R.scene.add(pl);
-    [1, 2].forEach((k) => { const p2 = new THREE.PointLight(0xffb070, 1.4, 4, 2); p2.position.set(0, TOP + 0.24 * S, -k * PITCH + 0.12); R.scene.add(p2); }); }
+  { const sp = new THREE.SpotLight(0xffb468, 2.7, 3.4, 1.05, 0.9, 2); sp.position.set(0, TOP + 0.3 * S, 0.06); sp.target.position.set(0.2, TOP, 0.12); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.01; R.scene.add(sp, sp.target);
+    const pl = new THREE.PointLight(0xffb070, 0.4, 5, 2); pl.position.set(0, TOP + 0.24 * S, 0.12); R.scene.add(pl);
+    [1, 2].forEach((k) => { const p2 = new THREE.PointLight(0xffa060, 0.9, 4, 2); p2.position.set(0, TOP + 0.24 * S, -k * PITCH + 0.12); R.scene.add(p2); }); }
+
+  /* ---- THE GLOSS: the varnish mirrors the near lamps, each shade and its lit rim laid on the oak between it and the lens ---- */
+  { const rt = CH.canvasTex(THREE, 128, 256, (g, w, h) => { const id = g.createImageData(w, h), D = id.data;
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const u = (i + 0.5) / w * 2 - 1, v = (j + 0.5) / h, q = (j * w + i) * 4;
+        const across = Math.pow(Math.max(0, 1 - u * u), 1.6), rim = Math.exp(-Math.pow((v - 0.22) / 0.06, 2)), body = Math.exp(-Math.pow((v - 0.5) / 0.26, 2));
+        D[q] = Math.round(14 + 220 * rim); D[q + 1] = Math.round(122 + 100 * rim); D[q + 2] = Math.round(84 + 40 * rim); D[q + 3] = Math.round(255 * across * Math.min(1, 0.95 * body + 0.5 * rim)); }
+      g.putImageData(id, 0, 0); });
+    const c = new THREE.Vector3(...CAM);
+    lamps.filter((lp) => /^lamp-A[1-4]$/.test(lp.name)).forEach((lp, i) => { const gp = lp.userData.gp, my = 2 * TOP - gp[1], t = (c.y - TOP) / (c.y - my);
+      const px = c.x + (gp[0] - c.x) * t, pz = c.z + (gp[2] - c.z) * t;
+      const m = new THREE.MeshBasicMaterial({ name: 'varnish-reflection', map: rt, transparent: true, depthWrite: false, opacity: 0.85 - i * 0.12, polygonOffset: true, polygonOffsetFactor: -5 }); m.userData.txSurface = false;
+      const d = new THREE.Mesh(new THREE.PlaneGeometry(0.3 * S, 0.5 + 0.12 * i), m); d.rotation.x = -Math.PI / 2; d.position.set(px, TOP + 0.0018, pz + 0.08); d.userData.txBevel = false; d.name = 'reflection'; R.scene.add(d); }); }
 
   /* ---- THE PAGE nobody has checked: one page built for a screen reader, its edge in the accent, lying in the lamp's light ---- */
-  const page = K.make('research_page', { layout: 'html', seed: 11, edge: true, glow: 0.22 });
-  page.rotation.set(-Math.PI / 2, 0, -0.22); page.position.set(0.27, TOP + 0.0012, 0.04); page.name = 'the-page'; put(page);
+  const PS = 1.3, PW = 0.216 * PS, PH = 0.279 * PS, PLIFT = 0.009;
+  const page = K.make('research_page', { layout: 'html', seed: 11, scale: PS, edge: false, glow: 0 });
+  /* the two headings the page announces to a screen reader, printed in the accent ink over the kit's heading bars
+     (the html layout's own head rects, in page fractions): unlit, so the hue holds under the lamp */
+  { const hm = new THREE.MeshBasicMaterial({ name: 'accent-heading-ink', color: CH.ACCENT, toneMapped: false }); hm.userData.txSurface = false;
+    [[0.12, 0.082, 0.7, 0.06], [0.12, 0.395, 0.5, 0.042]].forEach((b) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(b[2] * PW, b[3] * PH), hm);
+      m.position.set(-PW / 2 + (b[0] + b[2] / 2) * PW, PH * (1 - b[1] - b[3] / 2), 0.0009 * Math.sqrt(PS) + 0.0004); m.userData.txBevel = false; m.userData.noCast = true; m.castShadow = null; m.name = 'accent-heading'; page.add(m); }); }
+  page.rotation.set(-Math.PI / 2, 0, -0.2); page.position.set(0.3, TOP + PLIFT + 0.0004, 0.03); page.name = 'the-page'; put(page);
+  /* the accent, a page built for a screen reader: one sheet of heavy matte stock whose cut edge is unlit aqua, a thin
+     rim and the edge's own depth, never a glow. Under it a soft violet contact, pushed away from the lamp. */
+  const softTex = (rx, ry, rgba) => CH.canvasTex(THREE, 256, 256, (g, w, h) => { const id = g.createImageData(w, h), D = id.data;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const dx = Math.max(0, Math.abs(i + 0.5 - w / 2) - rx * w / 2) / (w / 2 * (1 - rx)), dy = Math.max(0, Math.abs(j + 0.5 - h / 2) - ry * h / 2) / (h / 2 * (1 - ry)), d = Math.min(1, Math.hypot(dx, dy)), q = (j * w + i) * 4;
+      D[q] = rgba[0]; D[q + 1] = rgba[1]; D[q + 2] = rgba[2]; D[q + 3] = Math.round(255 * rgba[3] * Math.pow(1 - d, 1.8)); }
+    g.putImageData(id, 0, 0); });
+  { const acc = new THREE.MeshBasicMaterial({ name: 'accent-paper-edge', color: CH.ACCENT, toneMapped: false }); acc.userData.txSurface = false;
+    const RIM = 0.014;
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(PW + 2 * RIM, PLIFT, PH + 2 * RIM), acc); slab.position.set(0, PLIFT / 2, -PH / 2); slab.userData.txBevel = false; slab.castShadow = true;
+    const hold = new THREE.Group(); hold.add(slab); hold.rotation.y = -0.2; hold.position.set(0.3, TOP, 0.03); hold.name = 'page-edge'; R.scene.add(hold);
+    const cm = new THREE.MeshBasicMaterial({ name: 'page-contact', map: softTex(0.78, 0.82, [52, 22, 84, 0.62]), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }); cm.userData.txSurface = false;
+    const con = new THREE.Mesh(new THREE.PlaneGeometry(PW + 0.07, PH + 0.07), cm); con.rotation.x = -Math.PI / 2; con.position.set(0.012, 0.0006, -PH / 2 - 0.01); con.userData.txBevel = false; con.name = 'page-contact'; hold.add(con); }
   /* ---- THE PENCIL lying across it: a hex barrel, a sharpened cone, a ferrule and an eraser ---- */
   const pencil = new THREE.Group(); pencil.name = 'pencil';
   { const PR = 0.0037, Lb = 0.145;
@@ -184,14 +257,19 @@ window.renderReady = (async () => {
     const fe = new THREE.Mesh(new THREE.CylinderGeometry(PR * 1.06, PR * 1.06, 0.013, 20), ferr); fe.position.y = -Lb / 2 - 0.0065; pencil.add(fe);
     [-0.003, 0.003].forEach((d) => { const rg = new THREE.Mesh(new THREE.TorusGeometry(PR * 1.07, 0.0004, 6, 20), ferr); rg.rotation.x = Math.PI / 2; rg.position.y = -Lb / 2 - 0.0065 + d; pencil.add(rg); });
     const er = new THREE.Mesh(new THREE.CylinderGeometry(PR * 0.98, PR * 0.98, 0.011, 20), rub); er.position.y = -Lb / 2 - 0.0185; pencil.add(er);
-    pencil.rotation.set(0, 0, Math.PI / 2); const holder = new THREE.Group(); holder.add(pencil); holder.rotation.y = -0.5; holder.position.set(0.3, TOP + 0.0012 + PR * 0.87, -0.06); holder.name = 'pencil-holder'; put(holder); }
+    pencil.rotation.set(0, 0, Math.PI / 2);
+    /* the pencil's own shadow on the sheet, a soft violet strip thrown a few millimetres away from the lamp; it rocks with the pencil */
+    const LIFT = 0.0012 + PR * 0.87, sm = new THREE.MeshBasicMaterial({ name: 'pencil-shadow', map: softTex(0.86, 0.1, [60, 26, 92, 0.7]), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 }); sm.userData.txSurface = false;
+    const ps = new THREE.Mesh(new THREE.PlaneGeometry(Lb + 0.05, 0.016), sm); ps.rotation.x = -Math.PI / 2; ps.position.set(0.0, -LIFT + 0.0003, -0.006); ps.userData.txBevel = false; ps.userData.noCast = true; ps.castShadow = null;
+    const rock = new THREE.Group(); rock.name = 'pencil-rock'; rock.add(pencil, ps); window.__rock = rock;
+    const holder = new THREE.Group(); holder.add(rock); holder.rotation.y = -0.5; holder.position.set(0.32, TOP + PLIFT + LIFT, -0.17); holder.name = 'pencil-holder'; put(holder); }
 
   /* ---- THE HEADPHONES, waiting on the table beyond the page ---- */
-  const hp = K.make('headphones', { cord: null }); hp.rotation.y = -0.95; hp.position.set(0.5, TOP, -0.62); hp.name = 'headphones'; put(hp);
+  const hp = K.make('headphones', { cord: null }); hp.name = 'headphones';
   /* a soft violet contact under the two cups, turned with the headphones */
   { const st = CH.canvasTex(THREE, 256, 128, (g, w, h) => { [0.28, 0.72].forEach((u) => { const gr = g.createRadialGradient(u * w, h / 2, 0, u * w, h / 2, h * 0.5); gr.addColorStop(0, 'rgba(58,24,92,0.85)'); gr.addColorStop(0.5, 'rgba(58,24,92,0.35)'); gr.addColorStop(1, 'rgba(58,24,92,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); });
     const sm = new THREE.MeshBasicMaterial({ name: 'cup-contact', map: st, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }); sm.userData.txSurface = false;
-    const sd = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.15), sm); sd.rotation.set(-Math.PI / 2, 0, hp.rotation.y); sd.position.set(hp.position.x, TOP + 0.001, hp.position.z); sd.userData.txBevel = false; R.scene.add(sd); }
+    const sd = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.15), sm); sd.rotation.set(-Math.PI / 2, 0, hp.rotation.y); sd.position.set(0, 0.4765, 0.02); sd.rotation.set(-Math.PI / 2, 0, -0.3); sd.userData.txBevel = false; sd.userData.noCast = true; hp.userData.contact = sd; }
 
   /* ---- THE CHAIR, pulled out into the aisle, empty: a turned oak library chair with a bowed crest and spindles ---- */
   const chair = new THREE.Group(); chair.name = 'empty-chair';
@@ -206,12 +284,14 @@ window.renderReady = (async () => {
     const crest = []; for (let i = 0; i <= 16; i++) { const u = i / 16 * 2 - 1; crest.push([u * 0.215, 0.965 + 0.012 * (1 - u * u), -0.245 - 0.05 * (1 - u * u)]); }
     const cr = TXT.tube(crest, 0.02, wood, { segments: 40, radial: 14 }); cr.scale.set(1, 1.6, 1); cr.position.y = -0.965 * 0.6; chair.add(cr);
     for (let i = 0; i < 5; i++) { const u = (i + 1) / 6 * 2 - 1; chair.add(K.bar([u * 0.17, 0.47, -0.17], [u * 0.2, 0.95, -0.245 - 0.05 * (1 - u * u)], 0.0075, wood, 8)); }
-    chair.position.set(-1.25, 0, -2.25); chair.rotation.y = 1.05; put(chair, true); }
+    hp.rotation.y = -0.3; hp.position.set(0, 0.4745, 0.02); chair.add(hp, hp.userData.contact);
+    /* pulled out from this table's near end into the right aisle and turned toward the lens: nobody in it */
+    chair.position.set(0.95, 0, -1.75); chair.rotation.y = -0.55; put(chair, true); }
 
   /* ---- THE LIGHT: the last of the day low through the left windows, the deck's warm people rig ---- */
-  TXT.deckRig(R, CH.rigSpec(W2, 34, 2048), Object.assign(CH.rigOpts([-1.5, 0, -12], { distance: 40, shadowFar: 90, normalBias: 0.02 }), { light: { az: -72, el: 17 } }));
+  CH.KEY_SCALE = 0.62; TXT.deckRig(R, CH.rigSpec(W2, 34, 2048), Object.assign(CH.rigOpts([-1.5, 0, -12], { distance: 40, shadowFar: 90, normalBias: 0.02 }), { light: { az: -72, el: 17 } }));
   CH.unacne(R, 0.02);
-  { const hemi = new THREE.HemisphereLight(0xffc6a0, 0x6a3fa8, 0.55); R.scene.add(hemi); }
+  { const hemi = new THREE.HemisphereLight(0xffc6a0, 0x5a3aa8, 0.42); R.scene.add(hemi); }
 
   /* ---- THE CHECKS: every lamp in the frame, below the type, and none hidden behind a nearer one ---- */
   R.scene.updateMatrixWorld(true);
@@ -231,9 +311,14 @@ window.renderReady = (async () => {
     if (seen < 2) throw new Error(lp.name + ' is hidden: ' + seen + ' of ' + tot + ' samples seen');
     return seen;
   });
+  /* every lamp its own point of light: consecutive glow cores along each line at least 5 px apart on the 1080 frame */
+  const sep = [];
+  for (let i = 1; i < lamps.length; i++) { const a = lamps[i - 1], b = lamps[i]; if (a.name[5] !== b.name[5]) continue;
+    const pa = CH.project(THREE, R, a.userData.gp), pb = CH.project(THREE, R, b.userData.gp), d = Math.hypot(pa[0] - pb[0], pa[1] - pb[1]); sep.push(Math.round(d * 10) / 10);
+    if (d < 5) throw new Error(b.name + ' sits ' + d.toFixed(1) + ' px from ' + a.name + ', too close to count'); }
   const hb = CH.rectOf(THREE, R, hero, 0);
   if (hb[3] < CH.H / 3 - 20) throw new Error('the near lamp stands ' + Math.round(hb[3]) + ' px, under a third of the frame');
-  window.__dbg09 = { vis, hero: hb.map(Math.round), look, dek: Math.round(dk.bottom) };
+  window.__dbg09 = { vis, sep, NA, NB, hero: hb.map(Math.round), look, dek: Math.round(dk.bottom) };
 
   /* ---- THE FILM: the pull chain sways, the near lamp's light breathes, the far lamps flicker like old filaments, the pencil rocks ---- */
   { const beads = []; hero.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry') beads.push(m); });
@@ -243,7 +328,7 @@ window.renderReady = (async () => {
     TXT.act(R, piv, 'swing', { axis: 'x', amp: 0.28, period: 2.3, name: 'pull-chain' }); }
   TXT.act(R, hero.userData.glow, 'pulse', { amp: 0.08, period: 3.1, name: 'near-glow' });
   lamps.forEach((lp, i) => { if (i % 3 === 1) TXT.act(R, lp.userData.glow, 'fn', { name: 'glow-' + lp.name, fn: (t, obj, rest) => { const k = 1 - 0.18 * Math.pow(Math.max(0, Math.sin(t * (1.7 + i * 0.13) + i)), 6) + 0.18 * Math.pow(Math.max(0, Math.sin(i)), 6); obj.scale.set(rest.scale.x * k, rest.scale.y * k, 1); } }); });
-  TXT.act(R, pencil, 'fn', { name: 'pencil-rock', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.35 * Math.sin(2 * Math.PI * t / 3.4); } });
+  TXT.act(R, window.__rock, 'fn', { name: 'pencil-rock', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.3 * Math.sin(2 * Math.PI * t / 3.4); } });
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));

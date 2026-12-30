@@ -38,7 +38,7 @@ dict(k="What goes wrong",h="Two columns, read as one",d="At Texas State his read
  world="material, a stone tablet on a deep oxblood or teal ground under one hard low key",
  kit="TXBENCH.relief with measured heights, or txthree with CH.page geometry. The wire's points come from the same bar layout, FIG.columns columns.",
  seat="the uncarved head margin of the tablet or the coloured ground beside it",why="The wrong path is a thing you can trace, so nobody needs the word OCR.",
- notes="Exactly FIG.columns columns. The wire crosses the gutter on every line it reaches. No letters.",fig=("columns","number of text columns carved in the tablet, from FIG.columns"),acc=False,w="material relief",tech="txbench",lay="DOCUMENT",eye=.6,hz=.9,job="Shows how reading order breaks."),
+ notes="Exactly FIG.columns columns. The wire crosses the gutter on every line it reaches. No letters.",fig=("columns","number of text columns carved in the tablet, from FIG.columns"),acc=False,w="TXT.studio",tech="txthree",lay="DOCUMENT",eye=.6,hz=.9,job="Shows how reading order breaks."),
 dict(k="The study",h="The trouble was in the papers",d="University of Washington researchers checked 19,997 research PDFs on six accessibility tests. In every hundred, about 75 passed none and 3, the lit ones, passed all six. It's a sample of published papers, not UT's library.",c="c29 c30 c31 c32 c33",lab=[],
  beat="THE TURN. The trouble was never one man's eyes. Walk into a room of a hundred papers where three are lit.",
  obj="the nearest hanging page, matte paper with real translucency and a soft curl on a worn wooden peg, lit from behind by low sun with a cast shadow on the stone floor, ninety nine more running back on their lines",
@@ -147,7 +147,11 @@ for i,s in enumerate(S,1):
      "depth":{"camera":s["w"],"eye":s["eye"],"horizon":s["hz"],"cues":["CAST_SHADOW","OCCLUSION","RELATIVE_SIZE","FORM_SHADING"]}}
     if s["fig"]: y["data_in_art"]={"figure":s["fig"][0],"drives":s["fig"][1]}
     L.append("```yaml\n"+yaml.safe_dump(y,sort_keys=False,allow_unicode=True,width=10000)+"```\n")
-open(O+"storyboard.md","w").write("\n".join(L))
+sb="\n".join(L)
+sb=re.sub(r"^claims:\n((?:- c\d+\n)+)",lambda m:"claims: ["+", ".join(m.group(1).replace("- ","").split())+"]\n",sb,flags=re.M)
+sb=re.sub(r"^  (hook|dek): (?!['\"])(.*)$",lambda m:f"  {m.group(1)}: "+json.dumps(m.group(2)),sb,flags=re.M)
+sb=re.sub(r"^  (hook|dek): '(.*)'$",lambda m:f"  {m.group(1)}: "+json.dumps(m.group(2).replace("''","'")),sb,flags=re.M)
+open(O+"storyboard.md","w").write(sb)
 FIGS={i:[] for i in range(1,10)}
 FIGS.update({4:["columns"],5:["per100","per100_none","per100_some","per100_all"],6:["windows","windows_stamped"],7:["outputs"],8:["months_left"],9:["librarians"]})
 json.dump({"S":S,"FIGS":{str(k):v for k,v in FIGS.items()},"FIG":FIG,"ACC":ACC,"MEAN":MEAN},open(O+"work/plan.json","w"))

@@ -28,3 +28,28 @@ Probe: motion_plates --probe ok, changed_share 0.0386, nothing unrigged or weak.
 Self score 7.0. Next fix if reworked: the plum pad below the pages is a big plain field (qa's dead lower zone): bring the camera lower and closer so the page blocks and phone sit lower and larger, or give the felt real light (window bars of sun across it, kept off the type), and make the phone bigger (it is the story's 'in'). The scrawl still reads a bit cartoon thick at the top left; the HTML page takes a violet shadow block from the middle page.
 
 Weak: the plum pad under the type is a large plain field; the phone is small for the "in" side of the story.
+
+## Rework, round 1 (2026-12-30)
+Findings fixed: r1 critique (flat UI-card pages with drawn aqua outline on orange blocks; tiny phone; flat purple desk),
+gates-r1 (opaque `.lab.plain` 0.86 plate; dead lower zone; aqua page needs thickness, unlit edge, contact shadow).
+Flow's 3/7 leak is a copy matter on frame 3; frame 7 copy unchanged.
+
+Changes, in the existing slide (same concept 1):
+- Pages are now my own bowed foam-core cards (BoxGeometry pw x ph x 0.011, 28 segments, BOW 0.009) built with
+  CH.pageTex face, cream back, and the four cut edges in CH.accentMat (unlit aqua core). No research_page edge tube.
+  Fanned three quarters to the window, yaw 0.95/0.82/0.68 at x 0.1/0.27/0.44, z -0.6/-0.5/-0.4, so each casts on the next.
+  Dark walnut holders with a brass slot strip, TXT.contact under each.
+- Aqua light pool on the desk under each card (oval alphaMap, MeshBasic toneMapped false). Accent share measured
+  0.0072 (dE<12 to #19E3C2 on slide-07.png).
+- Plum felt pad removed; stained oak desk (0xb05a26). An off-frame soffit (y 1.65, rot -0.12) shades the near half,
+  so the sun is a slanting streak where the phone and pages stand and the type sits in violet-leaning shade.
+- Phone 1.5x on its stand at x -0.07 z -0.26, glow 0.72, cover-glass sheen; painted photo glare halved.
+- Camera from [0.15,1.06,1.1] to [0.15,0.835,-0.5], fov 42. Key az 40 el 30.
+- Labels: `.lab.plain` 0.42 alpha, no shadow (deck_chassis ok). Pinned on the desk at each foot; a pill that would
+  touch its neighbour slides right, the row slides left if the edge stops it; throws if a pill reaches the headline.
+- Board scrawl lw 0.8.
+Renders (rework): 5 with images (plus 3 that threw on label layout). qa WARN fails 0 warns 1 (ROOM IN FRAME verdict;
+dead lower zone warn gone), value_register ok (mid 0.276, grey 0.016, vivid 0.453, near black 0.020).
+Probe ok, changed_share 0.0746.
+Still weak: the right card's aqua pool is cut by the frame's right edge with a hardish rim; the pages' cast shadow on
+the board's left is a large flat violet wedge; the top scrawl is still loud behind kicker and counter. Self 7.6.

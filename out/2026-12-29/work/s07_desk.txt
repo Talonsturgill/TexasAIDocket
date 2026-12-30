@@ -1,0 +1,8 @@
+  /* ---- THE DESK: a long stained oak top with a rounded edge, the type's floor ---- */
+  const oak = CH.woodMat(THREE, 0xb05a26, [2.6, 1.3], 29, { roughness: 0.46, clearcoat: 0.35 }); oak.name = 'oak-desk-veneer';
+  const desk = CH.rb(3.2, 0.045, 3.0, 0.012, oak, 0.3, DESK - 0.0225, WALLZ + 1.5); desk.receiveShadow = true; desk.castShadow = true; room.add(desk);
+  /* the window bay's soffit, off frame above the lens: it shades the desk's near half, so the sun lands as one
+   * slanting streak across the desk where the phone and the pages stand, and the type sits in the cool shade */
+  const sofMat = new THREE.MeshStandardMaterial({ name: 'soffit-plaster', color: 0xe8d8e8, roughness: 0.9 });
+  const sof = CH.rb(6, 0.1, 2.4, 0.01, sofMat, 0.3, 1.65, 0.92 + 1.2); sof.rotation.y = 0.22; sof.castShadow = true; sof.receiveShadow = false; R.scene.add(sof);
+

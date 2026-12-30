@@ -4,18 +4,17 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "console error: TXBENCH: RELIEF {\"height_range\":53.246775671839714,\"materials\":8,\"cast_fraction\":0.5769360425240054,\"area\":1,\"render_ms\":28599.399999999907}",
-        "console error: FRAME04 lines 19 visible 16 crossings 16 panelW 221.0 pins 57"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.7647,
-        0.7647,
-        0.8309
+        0.5252,
+        0.6513,
+        0.8125
       ],
-      "band_ratio": 1.0534
+      "band_ratio": 1.2131
     }
   ],
   "fails": 0,
-  "warns": 2,
+  "warns": 1,
   "verdict": "WARN"
 }

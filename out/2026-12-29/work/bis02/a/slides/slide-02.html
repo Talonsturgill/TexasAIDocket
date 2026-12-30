@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-29, frame 2 of 9, MEET JAXSEN DAY (c1 c2 c9 c10). LOOK V2 people.
+     THE BRICK ON THE KITCHEN TABLE. A long lens 0.35 m above an oiled pecan kitchen table looks across the wood at the
+     thick old laptop he called a brick, turned so its fat charcoal flank and worn pale corners face the lens, its screen
+     warm with abstract bars and one reading bar stepping down the lines. Big stitched leatherette headphones hang over the
+     lid's corner, their coiled cord draped over the palm rest and running off across the table toward the lens. Late sun
+     comes low from the left through a window and a tree outside, dappling the table and lighting a jar of iced tea amber.
+     No person, no logo, no letters. Type high, over the quiet terracotta and plum wall above the lid. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:920px; text-align:left">He reads by listening</h1>
+<p class="dek" id="dek" data-follow="18" style="left:82px; width:880px; text-align:left">Jaxsen Day, 33, has low vision and cerebral palsy. In middle school his readings came as enlarged print. Growing up he leaned on a laptop he called a brick. Now he relies largely on screen readers.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-29-readingroom-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SHOT: eye 0.35 m above the wood, a long lens, the brick's front foot centre pinned to a planned pixel. */
+const EYE = 0.35, FOV = 24, FOOT_PX = [600, 1205];
+const SUN = { az: -64, el: 17 };      /* late sun low from the left, a little toward the lens, so the flank facing us is lit */
+const YAW = 0.42, LIFT = 0.022;       /* the brick turned to show its left flank; LIFT is the fat bottom shell under the kit's base */
+
+window.renderReady = (async () => {
+  /* ---- THE FIGURES: this frame draws no count ---- */
+  if (Object.keys(window.FIG).length) throw new Error('frame 2 draws no figure, FIG must be empty: ' + Object.keys(window.FIG));
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'Jaxsen Day', counter: '02 / 09', src: 'c1 c2 c9 c10', fit: { min: 74, max: 92, maxLines: 1 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.03, far: 60, fog: 0.0 });
+  const PI = Math.PI;
+
+  /* ---- THE ROOM: a sweep whose floor hides under the table; the wall is soft terracotta plaster going to plum up high ---- */
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 7, d: 2.6, h: 3.4, radius: 0.5, y: -0.76, wall: 0xc8804e, top: 0x3a2868, floor: 0x6a3440, env: 0.7, hemi: 0.45, softbox: 3.0, accentStrip: 0 }));
+  R.scene.background = new THREE.Color(0x2e1f58);
+
+  /* ---- THE TABLE: one oiled pecan slab, long grain running across, a rounded edge, deep enough to run past the lens ---- */
+  const pecan = CH.woodMat(THREE, 0xa5602f, [1.2, 1], 29, { roughness: 0.52, clearcoat: 0.18, clearcoatRoughness: 0.4, bumpScale: 1.6 });
+  pecan.name = 'oiled-pecan-wood';
+  const table = CH.rb(2.6, 0.045, 3.0, 0.012, pecan, 0, -0.0225, 0.35);
+  table.name = 'kitchen-table'; table.receiveShadow = true; table.castShadow = false; R.scene.add(table);
+  const seam = CH.rb(2.6, 0.0012, 0.004, 0.0005, new THREE.MeshStandardMaterial({ name: 'pecan-seam', color: 0x4a1f1a, roughness: 0.9 }), 0, 0.0001, -0.42);
+  seam.userData.txBevel = false; R.scene.add(seam);
+
+  /* ---- THE BRICK: the kit laptop on a fat bottom shell of its own, recoloured a deep graphite with pale worn corners ---- */
+  const brick = new THREE.Group(); brick.name = 'brick';
+  const lap = K.make('brick_laptop', { open: 103, screen: 0.48 });
+  lap.position.y = LIFT; brick.add(lap);
+  const recol = { 'rr-abs': [0x2c2636, 0.6], 'rr-abs-worn': [0x6e5f6c, 0.42], 'rr-key': [0x221d2b, 0.7] }, made = {};
+  lap.traverse((m) => { if (!m.isMesh || !m.material || !recol[m.material.name]) return; const k = m.material.name; if (!made[k]) { made[k] = m.material.clone(); made[k].color.setHex(recol[k][0]); made[k].roughness = recol[k][1]; made[k].clearcoat = 0.12; } m.material = made[k]; });
+  const absM = made['rr-abs'], wornM = made['rr-abs-worn'];
+  const shell = CH.rb(0.338, LIFT + 0.006, 0.278, 0.009, absM, 0, (LIFT + 0.006) / 2, 0, brick);
+  CH.rb(0.342, 0.0025, 0.282, 0.001, new THREE.MeshStandardMaterial({ name: 'parting-line-rubber', color: 0x15111c, roughness: 0.9 }), 0, LIFT + 0.001, 0, brick);   /* the parting line between shells */
+  [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach((q) => CH.rb(0.031, LIFT + 0.004, 0.031, 0.012, wornM, q[0] * (0.338 / 2 - 0.0145), (LIFT + 0.004) / 2 + 0.001, q[1] * (0.278 / 2 - 0.0145), brick));   /* worn corners run down the shell */
+  const portM = new THREE.MeshStandardMaterial({ name: 'port-recess-rubber', color: 0x0f0c14, roughness: 0.8 });
+  for (let i = 0; i < 4; i++) CH.rb(0.003, 0.009, i === 3 ? 0.03 : 0.014, 0.001, portM, -0.169, LIFT * 0.5, -0.07 + i * 0.026, brick);   /* ports on the left flank */
+  CH.rb(0.06, 0.008, 0.003, 0.002, wornM, 0, LIFT * 0.55, 0.1395, brick);   /* the battery latch on the front */
+  for (let i = 0; i < 14; i++) CH.rb(0.0025, 0.012, 0.002, 0.0008, portM, 0.08 + i * 0.0055, LIFT * 0.5, 0.139, brick);   /* the speaker grille slots */
+  const tape = CH.rb(0.054, 0.0012, 0.019, 0.0005, new THREE.MeshStandardMaterial({ name: 'masking-tape-paper', color: 0xf3d79a, roughness: 0.85 }), -0.115, LIFT + 0.0475, 0.111, brick); tape.rotation.y = 0.1;   /* a workaround, blank */
+  brick.rotation.y = YAW;
+  CH.put(brick, true);
+  brick.updateMatrixWorld(true);
+
+  /* the reading bar on the screen: steps down the bars of the 'easy' page, the line being read aloud */
+  const screen = lap.getObjectByName('screen');
+  if (!screen) throw new Error('brick_laptop has no screen');
+  const lid = screen.parent;
+  const sw = screen.geometry.parameters.width, sh = screen.geometry.parameters.height;
+  const lines = CH.pageBars('easy', 9).filter((b) => b[4] === 'text');
+  const hiMat = new THREE.MeshBasicMaterial({ name: 'reading-bar', color: 0xffa630, transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false });
+  hiMat.userData.txSurface = false;
+  const hi = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), hiMat); hi.userData.txBevel = false; hi.castShadow = false;
+  const lineAt = (i) => { const b = lines[i % lines.length]; return { x: (b[0] + b[2] / 2 - 0.5) * sw, y: (0.5 - (b[1] + b[3] / 2)) * sh, w: b[2] * sw + 0.008, h: b[3] * sh + 0.006 }; };
+  /* the old LCD's glass: a soft diagonal sheen of the window, so the screen reads as glass in a room and not as a flat card */
+  const glareTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, 'rgba(255,235,210,0.0)'); gr.addColorStop(0.32, 'rgba(255,235,210,0.0)'); gr.addColorStop(0.4, 'rgba(255,235,210,0.22)'); gr.addColorStop(0.55, 'rgba(255,235,210,0.06)'); gr.addColorStop(0.62, 'rgba(255,235,210,0.14)'); gr.addColorStop(0.7, 'rgba(255,235,210,0.0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); const vg = g.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w * 0.75); vg.addColorStop(0, 'rgba(40,10,30,0)'); vg.addColorStop(1, 'rgba(40,10,30,0.45)'); g.fillStyle = vg; g.fillRect(0, 0, w, h); });
+  const glare = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ name: 'lcd-glass-sheen', map: glareTex, transparent: true, depthWrite: false, toneMapped: false }));
+  glare.material.userData.txSurface = false; glare.userData.txBevel = false; glare.castShadow = false; glare.position.z = 0.0012; glare.renderOrder = 4; screen.add(glare);
+  const l0 = lineAt(1); hi.position.set(l0.x, l0.y, 0.0006); hi.scale.set(l0.w, l0.h, 1); screen.add(hi);
+
+  /* ---- THE HEADPHONES, hung over the lid's right corner: band on the top edge, one cup in front of the screen, one behind ---- */
+  const hp = K.make('headphones', { cord: null });
+  const leath = CH.M.leather.clone(); leath.name = 'stitched-leatherette'; leath.color.setHex(0x6a2234); leath.clearcoat = 0.25; leath.roughness = 0.55;
+  const twoSide = {};
+  hp.traverse((m) => { if (!m.isMesh) return; if (m.material === CH.M.leather) m.material = leath;
+    /* the kit's lathed cup shells face inward, so from outside the cup read as a ring with a hole: draw both sides */
+    if (m.geometry && m.geometry.type === 'LatheGeometry') { const k = m.material.name; if (!twoSide[k]) { twoSide[k] = m.material.clone(); twoSide[k].side = THREE.DoubleSide; if (k === 'rr-abs') { twoSide[k].color.setHex(0x2c2636); twoSide[k].roughness = 0.45; } } m.material = twoSide[k]; } });
+  const topW = new THREE.Vector3(0.105, 0.259, -0.008); lid.localToWorld(topW);
+  const pivot = new THREE.Group(); pivot.name = 'headphone-pivot'; pivot.position.copy(topW);
+  pivot.rotation.set(-(103 - 90) * PI / 180, YAW, 0, 'YXZ');      /* the lid's own frame: yawed with the brick, leaned back with the lid */
+  hp.rotation.set(0, -PI / 2, -0.05); hp.position.set(0, -0.19, 0);  /* band plane across the lid, cups either side of it */
+  pivot.add(hp); R.scene.add(pivot);
+  pivot.updateMatrixWorld(true);
+  /* THE CORD from inside the near cup's shell, down onto the keyboard, over the palm rest's front edge, across the table toward the lens */
+  const cups = []; hp.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'LatheGeometry' && m.material && m.material.name === 'rr-abs') cups.push(m); });
+  const cw = cups.map((c) => c.getWorldPosition(new THREE.Vector3())).sort((a, b) => b.z - a.z)[0];
+  if (!cw) throw new Error('no headphone cup found for the cord');
+  const B = (x, y, z) => { const v = new THREE.Vector3(x, y, z).applyAxisAngle(new THREE.Vector3(0, 1, 0), YAW); return [v.x, v.y, v.z]; };   /* a point in the brick's own frame */
+  const top = LIFT + 0.046 + 0.009;
+  const cordPts = [[cw.x, cw.y - 0.02, cw.z], [cw.x, cw.y - 0.05, cw.z + 0.004], B(0.118, top + 0.004, -0.03), B(0.128, top - 0.002, 0.06), B(0.12, top - 0.002, 0.13), B(0.115, LIFT * 0.6, 0.155), B(0.11, 0.0058, 0.19), [cw.x + 0.02, 0.0058, 0.36], [cw.x - 0.08, 0.0058, 0.52], [cw.x - 0.03, 0.0058, 0.72], [cw.x + 0.05, 0.0058, 0.95]];
+  const cord = CH.coil(cordPts, 0.0042, 170, 0.0014, CH.M.cord); cord.name = 'coiled-cord'; cord.castShadow = true; cord.receiveShadow = true; R.scene.add(cord);
+
+  /* ---- THE JAR OF ICED TEA, back left, catching the sun ---- */
+  const jar = new THREE.Group(); jar.name = 'tea-jar';
+  const glassM = new THREE.MeshPhysicalMaterial({ name: 'jar-glass', color: 0xfff4e6, roughness: 0.05, transmission: 0.92, thickness: 0.004, ior: 1.5, clearcoat: 1, clearcoatRoughness: 0.04, transparent: true, side: THREE.DoubleSide });
+  glassM.userData.txSurface = 'glass';
+  CH.lathe([[0.0001, 0.0], [0.036, 0.0], [0.04, 0.004], [0.041, 0.012], [0.041, 0.098], [0.039, 0.108], [0.033, 0.116], [0.032, 0.124]], glassM, 64, jar);
+  CH.lathe([[0.0325, 0.116], [0.0345, 0.117], [0.0345, 0.128], [0.0325, 0.129]], glassM, 64, jar);
+  const teaM = new THREE.MeshPhysicalMaterial({ name: 'iced-tea', color: 0xd9731f, roughness: 0.12, transmission: 0.55, thickness: 0.07, attenuationColor: 0xa8380f, attenuationDistance: 0.05, emissive: 0x9a3a0c, emissiveIntensity: 0.45, clearcoat: 0.6 });
+  teaM.userData.txSurface = false;
+  CH.lathe([[0.0001, 0.003], [0.0375, 0.003], [0.0385, 0.01], [0.0385, 0.082], [0.0001, 0.082]], teaM, 64, jar);
+  const iceM = new THREE.MeshPhysicalMaterial({ name: 'ice-cube', color: 0xfff0dc, roughness: 0.2, transmission: 0.7, thickness: 0.02, clearcoat: 1 });
+  const ice = [];
+  [[-0.012, 0.081, 0.008, 0.4], [0.013, 0.083, -0.006, 1.1], [0.002, 0.079, 0.017, 2.0]].forEach((q) => { const c = CH.rb(0.022, 0.02, 0.022, 0.005, iceM, q[0], q[1], q[2], jar); c.rotation.set(0.3, q[3], 0.2); ice.push(c); });
+  const lemon = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.004, 40), new THREE.MeshStandardMaterial({ name: 'lemon-slice', color: 0xf5c63c, roughness: 0.5, emissive: 0x7a5200, emissiveIntensity: 0.25 }));
+  lemon.position.set(-0.005, 0.07, 0.02); lemon.rotation.set(1.2, 0, 0.3); jar.add(lemon);
+  jar.position.set(-0.25, 0, -0.2);
+  jar.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  CH.put(jar, true);
+  /* the amber light the tea throws on the wood, down the sun's line from the jar */
+  const sd = TXT.sunDir(), sh2 = Math.hypot(sd.x, sd.z);
+  const glowTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,170,60,0.9)'); gr.addColorStop(0.45, 'rgba(255,120,30,0.45)'); gr.addColorStop(1, 'rgba(255,90,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const amber = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.07), new THREE.MeshBasicMaterial({ name: 'tea-caustic', map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -3 }));
+  amber.material.userData.txSurface = false; amber.userData.txBevel = false;
+  const along = 0.17;
+  amber.rotation.set(-PI / 2, 0, Math.atan2(sd.z, -sd.x));
+  amber.position.set(jar.position.x - sd.x / sh2 * along, 0.0008, jar.position.z - sd.z / sh2 * along);
+  amber.renderOrder = 3; R.scene.add(amber);
+
+  /* ---- THE WINDOW AND THE TREE OUTSIDE IT, off frame left: they shape the sun into panes and leaf dapple on the table ---- */
+  const hidden = new THREE.MeshBasicMaterial({ name: 'shadow-caster', colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
+  hidden.userData.txSurface = false;
+  const wall = new THREE.Shape(); wall.moveTo(-3, -1); wall.lineTo(3, -1); wall.lineTo(3, 3); wall.lineTo(-3, 3); wall.closePath();
+  const hole = (z0, z1, y0, y1) => { const p = new THREE.Path(); p.moveTo(z0, y0); p.lineTo(z1, y0); p.lineTo(z1, y1); p.lineTo(z0, y1); p.closePath(); wall.holes.push(p); };
+  hole(-1.2, -0.05, 0.1, 0.95); hole(0.0, 0.9, 0.1, 0.95);          /* two sashes either side of a mullion */
+  const win = new THREE.Mesh(new THREE.ShapeGeometry(wall), hidden); win.rotation.y = PI / 2; win.position.set(-0.95, 0, 0.0);
+  /* the window frame casts no pane on this frame: the brick stands full in the sun */
+  const branch = new THREE.Group(); branch.name = 'tree-outside'; branch.position.set(-1.7, 0.66, 0.22);
+  const lr = CH.rng(77);
+  for (let i = 0; i < 60; i++) { const s = new THREE.Shape(); const L = 0.05 + lr() * 0.05; s.ellipse(0, 0, L, L * 0.45, 0, PI * 2); const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 8), hidden); m.position.set((lr() - 0.5) * 0.3, (lr() - 0.3) * 0.5, (lr() - 0.5) * 0.4); m.rotation.set(lr() * 3, lr() * 3, lr() * 3); m.castShadow = true; m.userData.txBevel = false; branch.add(m); }
+  /*nobranch*/
+
+  /* ---- THE CAMERA ---- */
+  const footW = new THREE.Vector3(0, 0, 0.14).applyAxisAngle(new THREE.Vector3(0, 1, 0), YAW);
+  const from = [0.1, EYE, 1.6];
+  CH.aim(THREE, R, TXT, from, [footW.x, 0, footW.z], FOOT_PX[0], FOOT_PX[1], FOV);
+
+  /* ---- THE LIGHT ---- */
+  const spec = CH.rigSpec(W, 1.3, 2048); spec.key = Object.assign({}, spec.key, { radius: 2.5 });   /* a tabletop shadow: the preset's soft radius is sized for a yard and would wash out a cast at centimetre scale */
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0.1, 0], { distance: 10, shadowFar: 24, normalBias: 0.014 }), { light: SUN }));
+  CH.unacne(R, 0.014);   /* at a 17 degree key a smaller bias self shadows the whole table top */
+
+  /* ---- CHECKS: the brick owns the frame, the type is clear of it ---- */
+  const br = CH.rectOf(THREE, R, brick, 0);
+  if (br[3] < CH.H / 3) throw new Error('the brick is only ' + Math.round(br[3]) + ' px tall, under a third of the frame');
+  const dk = document.getElementById('dek').getBoundingClientRect();
+  const hpr = CH.rectOf(THREE, R, hp, 0);
+  if (Math.min(br[1], hpr[1]) < dk.bottom) throw new Error('the art rises into the dek: brick top ' + Math.round(br[1]) + ', headphones top ' + Math.round(hpr[1]) + ', dek ends ' + Math.round(dk.bottom));
+  window.__dbg02 = { brick: br.map(Math.round), hp: hpr.map(Math.round), dek: Math.round(dk.bottom), cup: [cw.x, cw.y, cw.z] };
+
+  /* ---- THE FILM: the reading bar steps down the page, the hung headphones sway on the lid, the leaves stir, the ice settles ---- */
+  TXT.act(R, hi, 'fn', { name: 'reading-bar', fn: (t, obj) => { const per = 1.1, i = 1 + Math.floor(t / per), f = (t % per) / per, L = lineAt(i), k = t > 0 ? Math.min(1, 0.02 + f * 1.6) : 1; obj.scale.set(L.w * k, L.h, 1); obj.position.set(L.x - L.w * (1 - k) / 2, L.y, 0.0006); } });
+  TXT.act(R, pivot, 'swing', { name: 'headphones-sway', axis: 'x', amp: 0.035, period: 2.8 });
+  TXT.act(R, branch, 'fn', { name: 'leaves', fn: (t, obj, rest) => { obj.rotation.x = rest.rotation.x + 0.09 * Math.sin(2 * PI * t / 3.1); obj.rotation.z = rest.rotation.z + 0.06 * (Math.sin(2 * PI * t / 2.3 + 0.7) - Math.sin(0.7)); obj.position.z = rest.position.z + 0.04 * Math.sin(2 * PI * t / 4.2); } });
+  ice.forEach((c, n) => TXT.act(R, c, 'bob', { name: 'ice-' + n, axis: 'y', amp: 0.0015, period: 2.4 + n * 0.5 }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.4, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'people', w: CH.W, h: CH.H, height: 200, a: 0.5 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.44, fade: 180 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

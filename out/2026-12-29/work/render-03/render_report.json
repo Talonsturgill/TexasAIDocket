@@ -71,11 +71,11 @@
           "anc": []
         },
         {
-          "text": "To show the old way, Day searched a library database with his nose nearly on the screen. The top result was someone else's paper, in Korean. His own AI workflow finds the paper and hands him a link.",
+          "text": "To show the old way, Day searched a library database with his nose nearly on the screen. The top result for a paper he knows by heart was someone else's, in Korean.",
           "x": 98,
           "y": 1005,
           "w": 880,
-          "h": 171,
+          "h": 128,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -98,13 +98,7 @@
             [
               98,
               1091,
-              860,
-              42
-            ],
-            [
-              98,
-              1133,
-              304,
+              680,
               42
             ]
           ],
@@ -155,10 +149,10 @@
           "anc": []
         },
         {
-          "text": "c5 c6 c7",
+          "text": "c6 c7",
           "x": 80,
           "y": 1234,
-          "w": 129,
+          "w": 80,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -170,7 +164,7 @@
             [
               80,
               1236,
-              129,
+              80,
               31
             ]
           ],
@@ -184,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 31390,
+      "render_ms": 24094,
       "ok": true,
-      "load_ms": 765,
+      "load_ms": 378,
       "canvases": [
         {
           "x": 0,
@@ -198,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 117.5,
-          "variance": 3790.8
+          "mean": 94.9,
+          "variance": 1767.9
         }
       ],
       "breather": false,

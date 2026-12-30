@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-29, frame 8 of 9, THE DEADLINE (c14 c19). LOOK V2 people. REWORK round 1.
+     THE UNFINISHED RAMP, from its foot. A low lens on the lower plaza beside the ramp's foot looks up a cream limestone
+     ramp that climbs away at a raking three quarter, long stone steps beside it. The lower courses are laid; the top
+     FIG.months_left courses are still raked sand, each its own bed with a string line on flagged stakes, and a stack of
+     pavers with a rubber mallet waits on the landing. A live oak behind the lens throws dapple on the near paving, a
+     limestone arcade closes the terrace above. Type top left in the open sky. No person, no sign, no symbol, no real
+     building. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:352px; top:124px; width:648px; text-align:right">The digital ramp is due in April</h1>
+<p class="dek" id="dek" data-follow="16" style="left:352px; width:648px; text-align:right">UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left.</p>
+<script>window.FIG = {"months_left": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-29-readingroom-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE RAMP, stated: NC courses of CD metres each, RISE over RUN (1 in 12), climbing along -z from its foot at z 0, y 0.
+ * The last FIG.months_left courses (at the top) are bare sand; the rest are laid. */
+const CD = 0.9, NC = 9, RUN = NC * CD, RISE = RUN / 12, RW = 2.4;
+const PAVER_T = 0.06, SAND_T = 0.03;
+const SLOPE = Math.atan(RISE / RUN);
+const rampY = (d) => d * RISE / RUN;
+const STEP_N = 4, STEP_R = RISE / STEP_N;
+
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'months_left') throw new Error('FIG must carry exactly months_left');
+  const BARE = FIG.months_left;
+  if (!Number.isInteger(BARE) || BARE < 1 || BARE >= NC) throw new Error('months_left ' + BARE + ' does not fit a ' + NC + ' course ramp');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The deadline", counter: "08 / 09", src: "c14 c19", fit: { min: 80, max: 92, maxLines: 2 } });
+
+  /* ---- THE WORLD: the deck's people sky pulled to a clear deep blue noon ---- */
+  const W2 = Object.assign({}, TXT.worlds.v2people, { zenith: 0x1a3fbe, horizon: 0x86acff, haze: 0xffd2b4, clouds: 0.12, sunDisc: 0, span: 0.5, horizonGlow: 0.55, exposure: 1.02 });
+  const R = CH.stage(TXT, gl, W2, { fov: 50, near: 0.05, far: 3000, fog: 0.0016 });
+  const CAM = [-3.2, 1.1, 0.8];
+  TXT.frame(R, { fov: 50, from: CAM, look: [0.3, 0.42, -6.0] });
+  TXT.sky(R, W2);
+  const rng = CH.rng(20261208);
+
+  /* ---- MATERIALS ---- */
+  const tex = (w, h, paint, rep, data) => { const t = CH.canvasTex(THREE, w, h, paint, rep); if (data) t.colorSpace = THREE.NoColorSpace; return t; };
+  /* sawn limestone paver: a cream face with fine sawn grain, fossil flecks and a few worn corners */
+  const paverPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 71 : 71);
+    g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 160; i++) { const y = r() * h; g.fillStyle = bump ? 'rgba(0,0,0,' + (0.05 + 0.1 * r()) + ')' : 'rgba(170,120,70,' + (0.02 + 0.05 * r()) + ')'; g.fillRect(0, y, w, 1 + r() * 2); }
+    for (let i = 0; i < 700; i++) { const s = 0.6 + Math.pow(r(), 3) * 3; g.fillStyle = bump ? 'rgba(0,0,0,.5)' : (r() < 0.5 ? 'rgba(150,104,62,.28)' : 'rgba(255,250,236,.5)'); g.beginPath(); g.ellipse(r() * w, r() * h, s, s * 0.7, r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 6000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.18)' : 'rgba(160,120,80,.10)') : 'rgba(255,255,255,.16)'; g.fillRect(r() * w, r() * h, 1.2, 1.2); } };
+  const pMap = tex(512, 512, paverPaint(false)), pBump = tex(512, 512, paverPaint(true), null, true);
+  const paverMats = [0xf4e2bd, 0xf0d9ae, 0xf7e8c8, 0xeed4a2, 0xf2ddb5].map((c, i) => { const m = new THREE.MeshStandardMaterial({ name: 'limestone-paver-' + i, color: c, map: pMap, bumpMap: pBump, bumpScale: 1.4, roughness: 0.84 }); m.userData.txSurface = 'concrete'; return m; });
+  /* the old steps and walls: an older, warmer, more worn limestone with ashlar coursing */
+  const ashlarPaint = (bump) => (g, w, h) => { const r = CH.rng(83);
+    g.fillStyle = bump ? '#8a8a8a' : '#ffffff'; g.fillRect(0, 0, w, h);
+    const rows = 4, rh = h / rows;
+    for (let k = 0; k < rows; k++) { let x = -r() * 120; while (x < w) { const bw = 150 + r() * 160, tint = r();
+      if (!bump) { g.fillStyle = 'rgba(' + (200 + tint * 40 | 0) + ',' + (150 + tint * 40 | 0) + ',' + (100 + tint * 30 | 0) + ',' + (0.12 + 0.12 * r()) + ')'; g.fillRect(x, k * rh, bw, rh); }
+      g.fillStyle = bump ? 'rgba(0,0,0,.75)' : 'rgba(120,82,60,.55)'; g.fillRect(x, k * rh, 5, rh); x += bw; }
+      g.fillStyle = bump ? 'rgba(0,0,0,.75)' : 'rgba(120,82,60,.55)'; g.fillRect(0, k * rh, w, 5); }
+    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.25)' : 'rgba(140,96,62,.14)') : 'rgba(255,255,255,.18)'; const s = 1 + Math.pow(r(), 4) * 4; g.fillRect(r() * w, r() * h, s, s); } };
+  const aMap = tex(1024, 512, ashlarPaint(false), [1 / 2.4, 1 / 1.2]), aBump = tex(1024, 512, ashlarPaint(true), [1 / 2.4, 1 / 1.2], true);
+  const wallMat = new THREE.MeshStandardMaterial({ name: 'limestone-ashlar-wall', color: 0xe9cfa2, map: aMap, bumpMap: aBump, bumpScale: 2.2, roughness: 0.9 });
+  const stepMat = new THREE.MeshStandardMaterial({ name: 'limestone-step-worn', color: 0xe3c38f, map: pMap, bumpMap: pBump, bumpScale: 1.8, roughness: 0.8 }); stepMat.userData.txSurface = 'concrete';
+  const copeMat = new THREE.MeshStandardMaterial({ name: 'limestone-coping', color: 0xeadbc4, map: aMap, bumpMap: aBump, bumpScale: 1.6, roughness: 0.86 }); copeMat.userData.txSurface = 'concrete';
+  const nosMat = new THREE.MeshStandardMaterial({ name: 'cast-bronze-nosing', color: 0x6a4a3a, metalness: 0.6, roughness: 0.45 });
+  const subMat = new THREE.MeshStandardMaterial({ name: 'conc-sub-base', color: 0xc9a98a, roughness: 0.95 });
+  const jointMat = new THREE.MeshStandardMaterial({ name: 'sand-joint-dirt', color: 0xb98a5c, roughness: 1 });
+  const railMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-rail', color: 0xd8dde8, metalness: 0.85, roughness: 0.3 });
+  const lineMat = new THREE.MeshStandardMaterial({ name: 'mason-line-nylon', color: 0xff4f7a, emissive: 0xff2a60, emissiveIntensity: 0.35, roughness: 0.5 }); lineMat.userData.txSurface = false;
+  const pinMat = new THREE.MeshStandardMaterial({ name: 'steel-pin-rusted', color: 0x9a5a3a, metalness: 0.6, roughness: 0.55 });
+  const pineMat = CH.woodMat(THREE, 0xd8a868, [1, 1], 31, { name: 'pallet-pine-wood', clearcoat: 0, roughness: 0.85 });
+  const handleMat = CH.woodMat(THREE, 0xc98a4a, [0.3, 0.3], 37, { name: 'ash-handle-wood', clearcoat: 0.4 });
+  const headMat = new THREE.MeshStandardMaterial({ name: 'mallet-rubber', color: 0x4a3a66, roughness: 0.82 });
+  /* raked sand, a different rake per row so each bare row reads as one row */
+  const sandMats = [];
+  for (let k = 0; k < BARE; k++) {
+    const ang = (k % 2 ? 1 : -1) * (0.35 + 0.1 * k);
+    const sp = (bump) => (g, w, h) => { const r = CH.rng(400 + k); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+      g.save(); g.translate(w / 2, h / 2); g.rotate(ang);
+      for (let y = -w; y < w; y += 9) { g.fillStyle = bump ? 'rgba(0,0,0,.55)' : 'rgba(150,96,52,.22)'; g.fillRect(-w, y + Math.sin(y * 0.3) * 1.2, 2 * w, 3); g.fillStyle = bump ? 'rgba(255,255,255,.45)' : 'rgba(255,240,210,.25)'; g.fillRect(-w, y + 3.5, 2 * w, 2); }
+      g.restore();
+      for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.3)' : 'rgba(130,80,40,.16)') : 'rgba(255,255,255,.22)'; g.fillRect(r() * w, r() * h, 1.4, 1.4); } };
+    const m = new THREE.MeshStandardMaterial({ name: 'raked-sand-bed-' + k, color: [0xe6a86c, 0xdda066, 0xe8ad72, 0xdc9c62][k % 4], map: tex(512, 256, sp(false), [1, 1]), bumpMap: tex(512, 256, sp(true), [1, 1], true), bumpScale: 3.5, roughness: 1 });
+    m.userData.txSurface = 'dirt'; sandMats.push(m);
+  }
+

@@ -1,0 +1,179 @@
+  /* ---- THE LOWER PLAZA: big sawn limestone flags the lens stands on ---- */
+  const flagPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 91 : 91);
+    g.fillStyle = bump ? '#909090' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const t = r();
+      if (!bump) { g.fillStyle = 'rgba(' + (205 + t * 40 | 0) + ',' + (160 + t * 40 | 0) + ',' + (110 + t * 30 | 0) + ',' + (0.10 + 0.12 * r()) + ')'; g.fillRect(i * w / 4, j * h / 4, w / 4, h / 4); } }
+    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.22)' : 'rgba(150,104,62,.12)') : 'rgba(255,255,255,.18)'; const s = 1 + Math.pow(r(), 4) * 3; g.fillRect(r() * w, r() * h, s, s); }
+    g.fillStyle = bump ? 'rgba(0,0,0,.9)' : 'rgba(120,80,58,.75)';
+    for (let i = 0; i <= 4; i++) { g.fillRect(i * w / 4 - 3, 0, 6, h); g.fillRect(0, i * h / 4 - 3, w, 6); } };
+  const flagMap = tex(1024, 1024, flagPaint(false), [1 / 4.8, 1 / 4.8]), flagBump = tex(1024, 1024, flagPaint(true), [1 / 4.8, 1 / 4.8], true);
+  const plazaMat = new THREE.MeshStandardMaterial({ name: 'limestone-flag-plaza', color: 0xf0d6aa, map: flagMap, bumpMap: flagBump, bumpScale: 2.0, roughness: 0.86 }); plazaMat.userData.txSurface = 'concrete';
+  { const pg = new THREE.PlaneGeometry(80, 60); pg.rotateX(-Math.PI / 2); pg.attributes.uv.array.forEach((v, i, a) => { a[i] = v * (i % 2 ? 60 : 80); });
+    const pl = new THREE.Mesh(pg, plazaMat); pl.position.set(0, 0, 20.0 - 0.001); pl.receiveShadow = true; pl.userData.txBevel = false; R.scene.add(pl); }
+  /* the left planting bed along the ramp's wall: mulch and a clipped yaupon hedge */
+  const mulchMat = new THREE.MeshStandardMaterial({ name: 'mulch-dirt-bed', color: 0x8a4a3a, roughness: 1 }); mulchMat.userData.txSurface = 'dirt';
+  { const bed = TXT.roundedBox(1.3, 0.16, RUN - 1.2, 0.04, mulchMat); bed.position.set(-RW / 2 - 0.25 - 0.7, 0.08, -RUN / 2 - 0.6); bed.castShadow = bed.receiveShadow = true; R.scene.add(bed);
+    const kerb = TXT.roundedBox(0.14, 0.2, RUN - 1.2, 0.02, stepMat); kerb.position.set(-RW / 2 - 0.25 - 1.42, 0.1, -RUN / 2 - 0.6); kerb.castShadow = kerb.receiveShadow = true; R.scene.add(kerb);
+    const hg = K.make('shrub', { kind: 'yaupon', form: 'hedge', length: RUN - 1.8, height: 0.55, depth: 0.8, seed: 5 }); hg.rotation.y = Math.PI / 2; hg.position.set(-RW / 2 - 0.25 - 0.7, 0.16, -RUN / 2 - 0.6); R.scene.add(hg); }
+
+  /* ---- THE UPPER TERRACE the ramp and steps climb to, with its ashlar retaining face ---- */
+  const TER_Z = -RUN;
+  { const ter = new THREE.Mesh(new THREE.BoxGeometry(90, RISE, 60), plazaMat); ter.position.set(0, RISE / 2, TER_Z - 30); ter.receiveShadow = ter.castShadow = true; ter.userData.txBevel = false; R.scene.add(ter);
+    const face = new THREE.Mesh(new THREE.BoxGeometry(40, RISE + 0.02, 0.32), wallMat); face.position.set(-RW / 2 - 0.25 - 20, RISE / 2, TER_Z + 0.16); face.castShadow = face.receiveShadow = true; R.scene.add(face);
+    /* a parapet with coping along the terrace edge, left of the ramp top */
+    const par = TXT.roundedBox(14, 0.62, 0.36, 0.03, wallMat); par.position.set(-RW / 2 - 0.25 - 7.3, RISE + 0.31, TER_Z - 0.2); par.castShadow = par.receiveShadow = true; R.scene.add(par);
+    const pc = TXT.roundedBox(14.1, 0.08, 0.46, 0.02, copeMat); pc.position.set(-RW / 2 - 0.25 - 7.3, RISE + 0.66, TER_Z - 0.2); pc.castShadow = pc.receiveShadow = true; R.scene.add(pc); }
+
+  /* ---- A SLOPED PRISM: side profile in (d, y), extruded across x from x0 to x1 ---- */
+  const prism = (prof, x0, x1, mat, bevel) => { const S = new THREE.Shape(); prof.forEach((p, i) => i ? S.lineTo(p[0], p[1]) : S.moveTo(p[0], p[1])); S.closePath();
+    const ge = new THREE.ExtrudeGeometry(S, { depth: x1 - x0 - (bevel ? 2 * bevel : 0), bevelEnabled: !!bevel, bevelSize: bevel || 0, bevelThickness: bevel || 0, bevelSegments: 2, steps: 1 });
+    ge.rotateY(Math.PI / 2); ge.translate(x0 + (bevel || 0), 0, 0); ge.scale(1, 1, 1);
+    /* the profile's d runs up the ramp, along -z */
+    const P = ge.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, -P.getZ(i)); ge.computeVertexNormals();
+    const idx = ge.index; if (idx) { for (let i = 0; i < idx.count; i += 3) { const t = idx.getX(i + 1); idx.setX(i + 1, idx.getX(i + 2)); idx.setX(i + 2, t); } } else { /* flip winding of a non indexed buffer */
+      const A = ge.attributes; const sw = (att) => { for (let i = 0; i < att.count; i += 3) { for (let c = 0; c < att.itemSize; c++) { const t = att.array[(i + 1) * att.itemSize + c]; att.array[(i + 1) * att.itemSize + c] = att.array[(i + 2) * att.itemSize + c]; att.array[(i + 2) * att.itemSize + c] = t; } } }; Object.keys(A).forEach((k) => sw(A[k])); ge.computeVertexNormals(); }
+    const m = new THREE.Mesh(ge, mat); m.castShadow = m.receiveShadow = true; R.scene.add(m); return m; };
+
+  /* ---- THE RAMP BODY and its two cheek walls with segmented coping ---- */
+  const CURB = 0.16, WT = 0.25;
+  prism([[0, -0.05], [0, -PAVER_T - SAND_T], [RUN, rampY(RUN) - PAVER_T - SAND_T], [RUN, -0.05]], -RW / 2, RW / 2, subMat);
+  const wallTop = (d) => rampY(d) + CURB;
+  const cheek = [[-0.1, -0.05], [-0.1, wallTop(0) - 0.06], [RUN, wallTop(RUN) - 0.06], [RUN, -0.05]];
+  prism(cheek, -RW / 2 - WT, -RW / 2, wallMat);
+  prism(cheek, RW / 2, RW / 2 + WT, wallMat);
+  [[-RW / 2 - WT - 0.03, -RW / 2 + 0.03], [RW / 2 - 0.03, RW / 2 + WT + 0.03]].forEach((x) => { for (let a = -0.13; a < RUN; a += 0.9) { const b = Math.min(RUN, a + 0.9) - 0.012; prism([[a, wallTop(a) - 0.07], [a, wallTop(a)], [b, wallTop(b)], [b, wallTop(b) - 0.07]], x[0], x[1], copeMat, 0.012); } });
+
+  /* ---- THE COURSES: laid from the foot, the top FIG.months_left still bare ---- */
+  const ramp = new THREE.Group(); ramp.name = 'ramp-courses'; ramp.rotation.x = SLOPE; R.scene.add(ramp);
+  const cd = CD / Math.cos(SLOPE);
+  const laid = [], bare = [];
+  const NL = NC - BARE;
+  for (let k = 0; k < NC; k++) {
+    const zc = -(k + 0.5) * cd;
+    if (k >= NL) {
+      /* a bare course: its own screeded and raked sand bed, a screed pipe still lying at its lower edge */
+      const b = k - NL, g = new THREE.Group(); g.name = 'bare-row-' + b;
+      const sb = TXT.roundedBox(RW - 0.02, 0.03, cd - 0.07, 0.012, sandMats[b]); sb.position.set(0, -PAVER_T - 0.015, zc); sb.castShadow = sb.receiveShadow = true; g.add(sb);
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, RW - 0.06, 18), railMat); pipe.rotation.z = Math.PI / 2; pipe.position.set(0, -PAVER_T + 0.012, -k * cd - 0.03); pipe.castShadow = pipe.receiveShadow = true; pipe.name = 'screed-pipe'; g.add(pipe);
+      ramp.add(g); bare.push(g);
+    } else {
+      const g = new THREE.Group(); g.name = 'laid-row-' + k;
+      const jb = new THREE.Mesh(new THREE.BoxGeometry(RW, 0.02, cd), jointMat); jb.position.set(0, -PAVER_T + 0.005, zc); jb.userData.txBevel = false; jb.receiveShadow = true; g.add(jb);
+      const off = (k % 2) * 0.3, PWX = 0.6, gap = 0.009;
+      const ends = []; { let e = -RW / 2 + (off ? off : PWX); ends.push([-RW / 2, e]); while (e < RW / 2 - 1e-6) { const n = Math.min(RW / 2, e + PWX); ends.push([e, n]); e = n; } }
+      ends.forEach((s, i) => { const w = s[1] - s[0] - gap; const p = TXT.roundedBox(w, PAVER_T, cd - gap, 0.012, paverMats[(k * 3 + i * 7) % 5]);
+        p.position.set((s[0] + s[1]) / 2, -PAVER_T / 2 + (rng() - 0.5) * 0.003, zc); p.rotation.y = (rng() - 0.5) * 0.006; p.castShadow = p.receiveShadow = true; p.name = 'paver'; g.add(p); });
+      ramp.add(g); laid.push(g);
+    }
+  }
+  if (bare.length !== BARE) throw new Error('drew ' + bare.length + ' bare rows, FIG.months_left says ' + BARE);
+  if (laid.length + bare.length !== NC) throw new Error('courses do not add up');
+
+  /* ---- STRING LINES: one per bare row, across its lower edge at finished height, on flagged survey stakes in the walls' joints ---- */
+  const lines = [], stakes = [];
+  for (let b = 0; b < BARE; b++) {
+    const z = -(NL + b) * cd - 0.08;
+    [-1, 1].forEach((s) => { const st = K.make('lath_stake', { flag: s < 0 ? 0xff4f6e : 0xff7a3d, tails: 2, mud: 0.05, driven: 0.0, scale: 0.5, seed: 60 + b * 2 + (s > 0) }); st.position.set(s * (RW / 2 - 0.07), -PAVER_T, z); st.rotation.y = s * 0.3 + b * 0.4; st.name = 'row-stake'; ramp.add(st); stakes.push(st); });
+    const ln = TXT.tube([[-(RW / 2 - 0.07), 0.012, z], [0, 0.006, z], [RW / 2 - 0.07, 0.012, z]], 0.0045, lineMat, { segments: 24, radial: 6 });
+    ln.name = 'string-line-' + b; ln.castShadow = true; ramp.add(ln); lines.push(ln);
+  }
+  if (lines.length !== BARE) throw new Error('string lines ' + lines.length + ' != ' + BARE);
+
+  /* ---- THE STEPS beside the ramp: long campus treads with bronze nosings, an outer cheek wall ---- */
+  const SX0 = RW / 2 + WT, SX1 = SX0 + 2.4, TREAD = RUN / STEP_N;
+  for (let i = 1; i <= STEP_N; i++) {
+    const top = i * STEP_R, d0 = (i - 1) * TREAD + 0.4, d1 = RUN + 0.2;
+    const s = TXT.roundedBox(SX1 - SX0, top + 0.02, d1 - d0, 0.02, stepMat);
+    s.position.set((SX0 + SX1) / 2, (top + 0.02) / 2 - 0.02, -(d0 + d1) / 2); s.castShadow = s.receiveShadow = true; s.name = 'stone-step'; R.scene.add(s);
+    const ns = TXT.roundedBox(SX1 - SX0 - 0.06, 0.012, 0.07, 0.004, nosMat); ns.position.set((SX0 + SX1) / 2, top + 0.002, -d0 - 0.06); ns.name = 'stair-nosing-strip'; R.scene.add(ns);
+  }
+  prism([[-0.1, -0.05], [-0.1, CURB + 0.05], [RUN, RISE + CURB + 0.05], [RUN, -0.05]], SX1, SX1 + WT, wallMat);
+
+  /* ---- HANDRAILS: brushed steel on posts along both ramp walls ---- */
+  const rails = new THREE.Group(); R.scene.add(rails);
+  [-RW / 2 - WT / 2, RW / 2 + WT / 2].forEach((x) => {
+    const pts = [[x, wallTop(0) + 0.5, 0.42], [x, wallTop(0) + 0.86, 0.3]], posts = [];
+    for (let d = 0; d <= RUN + 0.01; d += RUN / 4) { pts.push([x, wallTop(d) + 0.86, -d]); posts.push(d); }
+    pts.push([x, wallTop(RUN) + 0.86, -RUN - 0.3]);
+    rails.add(TXT.tube(pts, 0.022, railMat, { segments: 160, radial: 16 }));
+    posts.forEach((d) => { rails.add(K.bar([x, wallTop(d), -d], [x, wallTop(d) + 0.86, -d], 0.02, railMat, 14));
+      const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.012, 24), railMat); fl.position.set(x, wallTop(d) + 0.006, -d); rails.add(fl); });
+  });
+  rails.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- THE STACK OF PAVERS on its pallet, waiting on the landing at the ramp's top, and the mallet ---- */
+  const pallet = new THREE.Group(); pallet.name = 'paver-pallet';
+  for (let i = 0; i < 3; i++) { const sl = TXT.roundedBox(1.0, 0.022, 0.1, 0.006, pineMat); sl.position.set(0, 0.011, -0.4 + i * 0.4); pallet.add(sl); }
+  for (let i = 0; i < 3; i++) { const bl = TXT.roundedBox(0.1, 0.08, 0.95, 0.008, pineMat); bl.position.set(-0.42 + i * 0.42, 0.062, 0); pallet.add(bl); }
+  for (let i = 0; i < 6; i++) { const dk = TXT.roundedBox(1.0, 0.02, 0.12, 0.005, pineMat); dk.position.set(0, 0.112, -0.45 + i * 0.18); pallet.add(dk); }
+  for (let l = 0; l < 6; l++) for (let c = 0; c < 2; c++) { const p = TXT.roundedBox(0.594, PAVER_T - 0.004, 0.444, 0.01, paverMats[(l * 2 + c) % 5]); p.position.set(-0.22 + c * 0.45 + (rng() - 0.5) * 0.02, 0.122 + PAVER_T / 2 + l * PAVER_T, (rng() - 0.5) * 0.03); p.rotation.y = Math.PI / 2 + (rng() - 0.5) * 0.05; pallet.add(p); }
+  pallet.position.set(-0.55, RISE + 0.001, TER_Z - 0.85); pallet.rotation.y = 0.25; pallet.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); R.scene.add(pallet);
+  const mallet = new THREE.Group(); mallet.name = 'rubber-mallet';
+  { const hd = TXT.lathe([[0.0001, -0.085], [0.04, -0.085], [0.05, -0.078], [0.053, -0.066], [0.053, 0.066], [0.05, 0.078], [0.04, 0.085], [0.0001, 0.085]], headMat, { segments: 40 });
+    hd.rotation.z = Math.PI / 2; hd.position.y = 0.053; mallet.add(hd);
+    const fr = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 20), railMat); fr.rotation.x = Math.PI / 2; fr.position.set(0, 0.053, 0.052); mallet.add(fr);
+    const hn = TXT.lathe([[0.0001, 0], [0.013, 0], [0.014, 0.05], [0.012, 0.22], [0.015, 0.32], [0.016, 0.35], [0.0001, 0.356]], handleMat, { segments: 24 }); hn.rotation.x = Math.PI / 2 - 0.1; hn.position.set(0, 0.045, 0.055); mallet.add(hn); }
+  mallet.position.set(-0.35, -PAVER_T - 0.002, -(NL + 0.55) * cd); mallet.rotation.y = 2.5; mallet.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); ramp.add(mallet);
+  /* one paver already set down on the first bare bed, waiting to be tapped in */
+  { const p = TXT.roundedBox(0.594, PAVER_T, 0.444, 0.012, paverMats[2]); p.rotation.y = 0.18; p.position.set(0.55, -PAVER_T - 0.0 + PAVER_T / 2 + 0.0, -(NL + 0.45) * cd); p.castShadow = p.receiveShadow = true; ramp.add(p); }
+
+  /* ---- THE ARCADE that closes the terrace: limestone piers and round arches, a shaded gallery, a terracotta roof ---- */
+  const arcade = new THREE.Group(); arcade.name = 'limestone-arcade';
+  { const AW = 44, AH = 4.3, BAY = 3.6, NB = Math.floor(AW / BAY), OW = 2.4, SPR = 2.6;
+    const S = new THREE.Shape(); S.moveTo(-AW / 2, 0); S.lineTo(AW / 2, 0); S.lineTo(AW / 2, AH); S.lineTo(-AW / 2, AH); S.closePath();
+    for (let i = 0; i < NB; i++) { const cx0 = -AW / 2 + BAY / 2 + i * BAY + (AW - NB * BAY) / 2, Hh = new THREE.Path();
+      Hh.moveTo(cx0 - OW / 2, 0); Hh.lineTo(cx0 + OW / 2, 0); Hh.lineTo(cx0 + OW / 2, SPR); Hh.absarc(cx0, SPR, OW / 2, 0, Math.PI, false); Hh.lineTo(cx0 - OW / 2, 0); S.holes.push(Hh); }
+    const ge = new THREE.ExtrudeGeometry(S, { depth: 0.55, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2, curveSegments: 24 });
+    const fm = new THREE.Mesh(ge, wallMat); fm.castShadow = fm.receiveShadow = true; arcade.add(fm);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(AW, AH, 0.3), new THREE.MeshStandardMaterial({ name: 'plaster-gallery-wall', color: 0xd99a86, roughness: 0.92 })); back.position.set(0, AH / 2, -3.2); back.receiveShadow = true; arcade.add(back);
+    const ceil = new THREE.Mesh(new THREE.BoxGeometry(AW, 0.2, 3.6), copeMat); ceil.position.set(0, AH + 0.1, -1.4); ceil.castShadow = ceil.receiveShadow = true; arcade.add(ceil);
+    const corn = TXT.roundedBox(AW + 0.4, 0.28, 0.9, 0.04, copeMat); corn.position.set(0, AH + 0.32, 0.15); corn.castShadow = corn.receiveShadow = true; arcade.add(corn);
+    const roofMat = new THREE.MeshStandardMaterial({ name: 'terracotta-roof-tile', color: 0xc8553a, roughness: 0.7 }); roofMat.userData.txSurface = 'concrete';
+    const rs = new THREE.Shape(); rs.moveTo(0.7, 0); rs.lineTo(-4.2, 0); rs.lineTo(-1.6, 1.25); rs.closePath();
+    const rg = new THREE.ExtrudeGeometry(rs, { depth: AW + 0.8, bevelEnabled: false }); rg.rotateY(-Math.PI / 2); rg.translate(AW / 2 + 0.4, AH + 0.46, 0);
+    const rf = new THREE.Mesh(rg, roofMat); rf.castShadow = rf.receiveShadow = true; arcade.add(rf);
+    for (let i = 0; i < 160; i++) { const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.9, 8, 1, false, 0, Math.PI), roofMat); tr.rotation.set(Math.atan2(1.25, 2.6) + Math.PI / 2, 0, 0); tr.rotation.order = 'YXZ'; tr.position.set(-AW / 2 + 0.2 + i * (AW / 160), AH + 0.46 + 0.62, -0.6 + 0.0); tr.userData.txBevel = false; arcade.add(tr); }
+  }
+  arcade.position.set(4, RISE, TER_Z - 24); arcade.rotation.y = -0.35; R.scene.add(arcade);
+  /* terrace planting between the landing and the arcade: hedges and crape myrtles */
+  [[-6, -6, 9], [7.5, -8, 8]].forEach((q, n) => { const hg = K.make('shrub', { kind: n ? 'boxwood' : 'yaupon', form: 'hedge', length: q[2], height: 0.95, depth: 1.0, seed: 11 + n }); hg.position.set(q[0], RISE, TER_Z + q[1]); hg.rotation.y = -0.3; R.scene.add(hg); });
+  [[-3.5, -11], [6.5, -13], [12, -12]].forEach((q, n) => { const cm = K.make('crape_myrtle', { height: 4.5, spread: 3.8, bloom: n === 1 ? 'pink' : 'lavender', seed: 20 + n }); cm.position.set(q[0], RISE, TER_Z + q[1]); R.scene.add(cm); });
+  { const m1 = K.make('shrub', { kind: 'boxwood', form: 'mound', length: 1.4, height: 0.9, seed: 31 }); m1.position.set(SX1 + 1.2, RISE, TER_Z - 1.3); R.scene.add(m1);
+    const m2 = K.make('shrub', { kind: 'yaupon', form: 'mound', length: 1.8, height: 1.1, seed: 32 }); m2.position.set(-RW / 2 - 2.6, RISE, TER_Z - 1.4); R.scene.add(m2); }
+  /* the live oak behind the lens on the left: its crown overhead, its dapple on the near paving */
+  const oak = K.make('live_oak', { seed: 12, height: 8.5, spread: 13 }); oak.position.set(-9.5, 0, 5.5); oak.rotation.y = 0.6; R.scene.add(oak);
+  [[-26, -40, 4, 9, 16], [22, -48, 7, 9, 15], [-8, -52, 9, 8, 14]].forEach((q) => { const t = K.make('live_oak', { seed: q[2], height: q[3], spread: q[4] }); t.position.set(q[0], RISE, q[1]); R.scene.add(t); });
+  R.scene.traverse((m) => { if (m.isMesh && !m.userData.txSky && !m.userData.noCast && m.castShadow === false && m.material && !m.material.transparent) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- A SPRINKLER in the left bed, turning its spray ---- */
+  const spr = new THREE.Group(); spr.name = 'sprinkler';
+  { const bm = new THREE.MeshStandardMaterial({ name: 'brass-sprinkler', color: 0xd9a03a, metalness: 0.9, roughness: 0.3 });
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.16, 16), bm); st.position.y = 0.08; spr.add(st);
+    const arm = new THREE.Group(); arm.position.y = 0.17; spr.add(arm);
+    const nz = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.011, 0.09, 12), bm); nz.rotation.z = Math.PI / 2 - 0.5; nz.position.set(0.035, 0.02, 0); arm.add(nz);
+    const wm = new THREE.MeshStandardMaterial({ name: 'water-spray', color: 0xeaf4ff, emissive: 0xbcd8ff, emissiveIntensity: 0.5, transparent: true, opacity: 0.7, roughness: 0.1 }); wm.userData.txSurface = false;
+    const dg = new THREE.SphereGeometry(0.018, 8, 6);
+    for (let i = 0; i < 60; i++) { const s = i / 60, v = 3.0, a = 0.6, tt = s * 0.8, x = v * Math.cos(a) * tt, y = v * Math.sin(a) * tt - 4.9 * tt * tt;
+      if (y < -0.12) break; const dp = new THREE.Mesh(dg, wm); dp.position.set(0.06 + x, 0.03 + y, (rng() - 0.5) * 0.05 * (1 + s * 3)); dp.scale.setScalar(0.6 + s * 1.3); dp.userData.txBevel = false; dp.castShadow = false; arm.add(dp); }
+    spr.userData.arm = arm; }
+  spr.position.set(-RW / 2 - 0.25 - 1.1, 0.16, -1.2); R.scene.add(spr);
+
+  /* ---- THE LIGHT: a high clear sun from behind the lens on the left, raking across the courses ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 26, 4096), Object.assign(CH.rigOpts([0, 0.4, -4.0], { distance: 60, shadowFar: 140, normalBias: 0.02 }), { light: { az: -58, el: 33 } }));
+  CH.unacne(R, 0.02);
+
+  /* ---- THE CAMERA CHECKS (throw): every bare row is in frame and big enough to be read as one row ---- */
+  ramp.updateMatrixWorld(true);
+  const at = (x, d) => { const v = new THREE.Vector3(x, -PAVER_T, -d * cd).applyMatrix4(ramp.matrixWorld); return CH.project(THREE, R, [v.x, v.y, v.z]); };
+  const rowPx = bare.map((g, b) => { const k = NL + b; const a0 = at(0, k), a1 = at(0, k + 1); return Math.hypot(a0[0] - a1[0], a0[1] - a1[1]); });
+  rowPx.forEach((p, b) => { if (p < 40) throw new Error('bare row ' + b + ' is only ' + p.toFixed(1) + ' px deep'); });
+  [NL, NC].forEach((k) => [-RW / 2, RW / 2].forEach((x) => { const p = at(x, k); if (p[0] < 0 || p[0] > CH.W || p[1] < 0 || p[1] > CH.H) throw new Error('bare section corner out of frame ' + p.map(Math.round)); }));
+  window.__dbg08 = { rowPx: rowPx.map(Math.round), top: at(0, NC).map(Math.round), foot: at(0, 0).map(Math.round) };
+  console.log('dbg08 ' + JSON.stringify(window.__dbg08));
+
+  /* ---- THE FILM: the oak breathes so its dapple moves, the sprinkler turns, the lines hum, the flagging stirs ---- */
+  TXT.act(R, oak, 'swing', { name: 'live-oak-sway', axis: 'z', amp: 0.02, period: 4.2 });
+  TXT.act(R, spr.userData.arm, 'spin', { name: 'sprinkler-turn', axis: 'y', speed: 3.2 });
+  lines.forEach((ln, n) => TXT.act(R, ln, 'fn', { name: 'string-line-' + n, fn: (t, obj, rest) => { obj.position.y = rest.position.y + 0.005 * Math.sin(2 * Math.PI * t / 0.9 + n); } }));
+  stakes.forEach((st, n) => TXT.act(R, st, 'swing', { name: 'stake-flag-' + n, axis: 'y', amp: 0.12, period: 1.6 + 0.2 * (n % 3) }));
+

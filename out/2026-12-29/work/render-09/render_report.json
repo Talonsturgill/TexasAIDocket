@@ -71,7 +71,7 @@
           "anc": []
         },
         {
-          "text": "The ClearDay page gives no accuracy figure and tells users to review what comes back. It doesn't name students as users. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.",
+          "text": "The ClearDay page gives no accuracy figure. It tells UT Austin faculty and staff to review what comes back before they share it. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.",
           "x": 74,
           "y": 325,
           "w": 900,
@@ -86,25 +86,25 @@
             [
               74,
               325,
-              811,
+              808,
               38
             ],
             [
               74,
               363,
-              850,
+              854,
               38
             ],
             [
               74,
               401,
-              896,
+              853,
               38
             ],
             [
               74,
               440,
-              168,
+              266,
               38
             ]
           ],
@@ -184,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 25890,
+      "render_ms": 50429,
       "ok": true,
-      "load_ms": 270,
+      "load_ms": 629,
       "canvases": [
         {
           "x": 0,
@@ -198,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 129.5,
-          "variance": 2025.9
+          "mean": 118.3,
+          "variance": 1513.7
         }
       ],
       "breather": false,

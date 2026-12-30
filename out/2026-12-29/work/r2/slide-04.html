@@ -1,0 +1,265 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-29, frame 4 of 9, WHAT GOES WRONG (c27). LOOK V2 people. REWORK, round 1: rebuilt in txthree.
+     THE LACED TABLET, close and raked. A two column page carved in honey limestone lies on oxblood baize in the studio.
+     A long lens looks down the page at a three quarter rake (about 34 degrees up, turned 20 degrees round), so every
+     chiselled word bar shows a lit top, a shaded front and its own cast. FIG.columns sunken panels are split by a raised
+     stone rib, and one bright copper wire per line stands on brass pins and runs straight across every panel, leaping the
+     rib in a small copper arch every time, because the software read each line straight across the page.
+     Six lines show, the tablet bleeds off the left, right and bottom edges; its uncarved head and the baize beyond it hold
+     the type, high. No coil this round: the type owns the baize.
+     The Reel's motion: a coral bead rides every line's wire left to right, spinning on the wire, across the gutter arch;
+     each wraps off frame at the margin. At t = 0 they stand at rest where the still shows them. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:900px; text-align:left">Two columns, read as one</h1>
+<p class="dek" id="dek" data-follow="20" style="left:82px; width:780px; font-size:29px; line-height:1.36">OpenAI's page says Texas State sent him scanned pages without text recognition. He learned the software himself and saw the reading order scramble. The copper wire here jumps across the two columns on every line.</p>
+<script>window.FIG = {"columns": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-29-readingroom-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE TABLET, in metres. x along the lines, z down the page (toward the lens), y up. */
+const PW = 0.34;          /* one column panel's width */
+const G = 0.085;          /* the stone rib between columns */
+const MO = 0.11;          /* outer margin */
+const Y0 = 0.055;         /* the slab top: the floor of the sunken panels */
+const RAISE = 0.03;       /* margins and rib stand this proud of the panel floor */
+const BAR_H = 0.022;      /* word bars stand this proud */
+const BAR_D = 0.064;      /* a bar's depth down the page */
+const PITCH = 0.142;      /* line pitch */
+const ZH = -0.45;         /* the far (head) edge of the tablet */
+const ZC = ZH + 0.19;     /* where the columns start, under the head margin, title, byline and cross rule */
+const ZB = 1.6;           /* the near edge, far past the frame */
+const PIN_H = 0.05;       /* a pin stands this tall above the stone it is driven into */
+/* THE CAMERA: a long lens, so both columns keep their width */
+const EL = 34, YAW = 12, DIST = 7.2, HALF_W = 0.37;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'columns') throw new Error('FIG must carry exactly columns: ' + Object.keys(FIG));
+  const NC = FIG.columns;
+  if (!Number.isInteger(NC) || NC < 2) throw new Error('FIG.columns is not a column count: ' + NC);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What goes wrong", counter: "04 / 09", src: "c27", fit: { min: 84, max: 104, maxLines: 2 } });
+  const rnd = CH.rng(CH.SEED + 404);
+  const R = CH.stage(TXT, gl, W, { fov: 8, near: 1, far: 60, fog: 0 });
+  /* ---- THE CAMERA: down the page from the foot, raked and turned, a long lens ---- */
+  const e = EL * Math.PI / 180, yw = YAW * Math.PI / 180, aimPt = [0.0, Y0, ZH + 0.47];
+  const FROM = [aimPt[0] + DIST * Math.sin(yw) * Math.cos(e), aimPt[1] + DIST * Math.sin(e), aimPt[2] + DIST * Math.cos(yw) * Math.cos(e)];
+  const FOV = 2 * Math.atan(HALF_W * 1350 / 1080 / DIST) * 180 / Math.PI;
+  const SYP = 1024;
+  CH.aim(THREE, R, TXT, FROM, aimPt, 548, SYP, FOV);
+  const hk0 = document.getElementById('hook').getBoundingClientRect(), dk0 = document.getElementById('dek').getBoundingClientRect(), typeEnd = Math.max(hk0.bottom, dk0.bottom);
+
+  /* ---- THE LAYOUT, the one source of bars, ribs, pins and wire ---- */
+  const CW = NC * PW + (NC - 1) * G, TW = CW + 2 * MO;
+  const PANELS = []; for (let i = 0; i < NC; i++) { const a = -CW / 2 + i * (PW + G); PANELS.push([a, a + PW]); }
+  const RIBS = []; for (let i = 0; i < NC - 1; i++) RIBS.push([PANELS[i][1], PANELS[i + 1][0]]);
+  const NL = Math.ceil((ZB - ZC) / PITCH);
+  const SY = Y0 + RAISE;                               /* the top of margins and rib */
+  /* the columns were set separately, so each later column's lines sit OFF lower. OFF is chosen, not guessed: the first
+   * share of a line that keeps every wire out of the site line's and the claim ids' glyph band */
+  const bands = [document.getElementById('site').getBoundingClientRect()].concat([...document.querySelectorAll('.src')].map((el) => el.getBoundingClientRect()));
+  const WYP = SY + PIN_H - 0.012;
+  const wireHits = (off) => { for (let k = 0; k < 14; k++) for (let p = 0; p < NC; p++) { const z = ZC + 0.075 + k * PITCH + p * off;
+      for (let q = 0; q <= 60; q++) { const x = PANELS[p][0] - 0.05 + (PW + 0.1) * q / 60, s = CH.project(THREE, R, [x, WYP, z]);
+        if (bands.some((b) => s[0] > b.left - 4 && s[0] < b.right + 4 && s[1] > b.top - 4 && s[1] < b.bottom + 4)) return true; } } return false; };
+  const OFF = [0.42, 0.36, 0.48, 0.3, 0.54, 0.6, 0.25, 0.66].map((f) => f * PITCH).find((o) => !wireHits(o));
+  if (OFF === undefined) throw new Error('no column offset keeps the wire out of the site line');
+  const lineZ = (k, p) => ZC + 0.075 + k * PITCH + p * OFF;
+
+  /* ---- THE STONE: honed honey limestone, pits, fossil flecks and chisel tooling; the sunken floor stained like an inked forme ---- */
+  const stonePaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 71 : 71);
+    g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h, s = 30 + r() * 120;   /* slow mottle in the bed */
+      const gr = g.createRadialGradient(x, y, 0, x, y, s); gr.addColorStop(0, bump ? 'rgba(0,0,0,.05)' : (r() < 0.5 ? 'rgba(214,150,96,.16)' : 'rgba(255,246,226,.22)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - s, y - s, 2 * s, 2 * s); }
+    for (let i = 0; i < 1400; i++) { const x = r() * w, y = r() * h, l = 6 + r() * 16, a = -0.35 + r() * 0.2;   /* claw chisel tooling, short parallel strokes */
+      g.strokeStyle = bump ? 'rgba(0,0,0,' + (0.12 + 0.18 * r()) + ')' : 'rgba(150,92,60,' + (0.08 + 0.1 * r()) + ')'; g.lineWidth = 1 + r() * 1.4;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (let i = 0; i < 520; i++) { const s = 0.7 + Math.pow(r(), 4) * 4.5; g.fillStyle = bump ? 'rgba(0,0,0,.9)' : 'rgba(120,70,48,.45)'; g.beginPath(); g.ellipse(r() * w, r() * h, s, s * (0.6 + 0.4 * r()), r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 40; i++) { const x = r() * w, y = r() * h, s = 3 + r() * 6; g.strokeStyle = bump ? 'rgba(255,255,255,.35)' : 'rgba(255,240,214,.4)'; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, s, r() * 3, 3 + r() * 3); g.stroke(); }   /* shell fragments */
+    for (let n = 0; n < 16000; n++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.2)' : 'rgba(160,104,70,.10)') : 'rgba(255,255,255,.18)'; g.fillRect(r() * w, r() * h, 1.2, 1.2); }
+  };
+  const stoneMap = CH.canvasTex(THREE, 1024, 1024, stonePaint(false));
+  const stoneBump = CH.canvasTex(THREE, 1024, 1024, stonePaint(true)); stoneBump.colorSpace = THREE.NoColorSpace;
+  [stoneMap, stoneBump].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
+  const stoneMat = new THREE.MeshStandardMaterial({ name: 'honed-limestone', color: 0xf3c483, map: stoneMap, bumpMap: stoneBump, bumpScale: 1.6, roughness: 0.78 });
+  const barMat = new THREE.MeshStandardMaterial({ name: 'honed-limestone-bar', color: 0xf5c47c, map: stoneMap, bumpMap: stoneBump, bumpScale: 3.0, roughness: 0.7 });
+  const floorMat = new THREE.MeshStandardMaterial({ name: 'stained-limestone-recess', color: 0x7a2c5c, map: stoneMap, bumpMap: stoneBump, bumpScale: 3.5, roughness: 0.86 });
+  /* world planar UVs, so the tooling keeps one scale on every block */
+  const planarUV = (mesh, s) => { const g = mesh.geometry, P = g.attributes.position, uv = new Float32Array(P.count * 2), p = mesh.position;
+    for (let i = 0; i < P.count; i++) { uv[i * 2] = (P.getX(i) + p.x) * s + (P.getY(i) + p.y) * s * 0.3; uv[i * 2 + 1] = (P.getZ(i) + p.z) * s + (P.getY(i) + p.y) * s; }
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return mesh; };
+  const tablet = new THREE.Group(); tablet.name = 'carved-page-tablet';
+  const block = (w, h, d, r, m, x, y0, z, uvs) => { const b = TXT.roundedBox(w, h, d, r, m, { segments: 3 }); b.position.set(x, y0 + h / 2, z); planarUV(b, uvs || 1.6); b.castShadow = b.receiveShadow = true; tablet.add(b); return b; };
+  /* the slab, its top the stained panel floor */
+  const slab = block(TW, Y0, ZB - ZH, 0.012, floorMat, 0, 0, (ZB + ZH) / 2, 1.2); slab.name = 'tablet-slab';
+  /* the raised stone: head margin, the cross rule under the title, both outer margins, the rib(s) */
+  const Hd = 0.035;
+  block(TW, RAISE, Hd, 0.008, stoneMat, 0, Y0 - 0.002, ZH + Hd / 2).name = 'head-margin';
+  block(TW, RAISE, 0.03, 0.008, stoneMat, 0, Y0 - 0.002, ZC - 0.015).name = 'cross-rule';
+  block(MO, RAISE, ZB - ZH, 0.008, stoneMat, -TW / 2 + MO / 2, Y0 - 0.002, (ZB + ZH) / 2).name = 'margin-left';
+  block(MO, RAISE, ZB - ZH, 0.008, stoneMat, TW / 2 - MO / 2, Y0 - 0.002, (ZB + ZH) / 2).name = 'margin-right';
+  const ribMeshes = RIBS.map(([a, b], i) => { const m = block(b - a, RAISE, ZB - ZC, 0.008, stoneMat, (a + b) / 2, Y0 - 0.002, (ZB + ZC) / 2); m.name = 'gutter-rib-' + i; return m; });
+  /* the title spans the whole page: two heavy bars and a byline in the head recess */
+  const tz = ZH + 0.08;
+  [[-CW / 2 + 0.03, -0.02, tz, 0.058], [0.0, CW / 2 - 0.09, tz, 0.058], [-0.14, 0.02, tz + 0.056, 0.026], [0.04, 0.17, tz + 0.056, 0.026]]
+    .forEach(([a, b, z, d], i) => { block(b - a, BAR_H * 1.2, d, 0.0065, barMat, (a + b) / 2, Y0 - 0.002, z, 1.8).name = 'title-bar-' + i; });
+  if (tz + 0.056 + 0.013 > ZC - 0.03) throw new Error('the title runs into the cross rule');
+  /* the words, line by line, column by column */
+  let nBars = 0, cut = 0;
+  PANELS.forEach(([a, b], p) => {
+    let indent = 0;
+    for (let k = 0; k < NL; k++) {
+      const z = lineZ(k, p); if (z + BAR_D / 2 > ZB - 0.02) break;
+      const short = (k + p * 3) % 6 === 4, end = short ? a + (b - a) * (0.4 + 0.25 * rnd()) : b - 0.014 - rnd() * 0.012;
+      let x = a + 0.016 + indent;
+      while (x < end - 0.03) {
+        const L = Math.min(end - x, rnd() < 0.25 ? 0.035 + rnd() * 0.02 : 0.06 + rnd() * 0.09);
+        /* a word under the site line or the claim ids would strike them: the line ends there, as a paragraph's last line does */
+        if (L > 0.03) { const zz = z, cs = [[x, zz - BAR_D / 2], [x + L, zz - BAR_D / 2], [x, zz + BAR_D / 2], [x + L, zz + BAR_D / 2]].map((c) => CH.project(THREE, R, [c[0], Y0 + BAR_H, c[1]]));
+          const bx0 = Math.min(...cs.map((c) => c[0])), bx1 = Math.max(...cs.map((c) => c[0])), by0 = Math.min(...cs.map((c) => c[1])) - 6, by1 = Math.max(...cs.map((c) => c[1])) + 14;
+          if (bands.some((bd) => bx1 > bd.left - 8 && bx0 < bd.right + 8 && by1 > bd.top - 6 && by0 < bd.bottom + 6)) { cut++; break; } }
+        if (L > 0.03) { const bar = block(L, BAR_H, BAR_D * (0.94 + 0.08 * rnd()), 0.0055, barMat, x + L / 2, Y0 - 0.002, z + (rnd() - 0.5) * 0.003, 1.8); bar.rotation.y = (rnd() - 0.5) * 0.012; bar.name = 'word-bar'; nBars++; }
+        x += L + 0.022 + rnd() * 0.008;
+      }
+      indent = short ? 0.03 : 0;
+    }
+  });
+  tablet.rotation.y = 0;
+  R.scene.add(tablet);
+
+  /* ---- THE BAIZE the tablet lies on, inside the studio sweep ---- */
+  const feltPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 33 : 33); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let n = 0; n < 60000; n++) { const x = r() * w, y = r() * h, a = r() * 6.28, l = 2 + r() * 5; g.strokeStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.25)' : 'rgba(90,20,50,.2)') : (bump ? 'rgba(255,255,255,.2)' : 'rgba(255,170,170,.14)'); g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } };
+  const feltMap = CH.canvasTex(THREE, 1024, 1024, feltPaint(false), [6, 6]), feltBump = CH.canvasTex(THREE, 1024, 1024, feltPaint(true), [6, 6]); feltBump.colorSpace = THREE.NoColorSpace;
+  const felt = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 4.4), new THREE.MeshStandardMaterial({ name: 'oxblood-baize-felt', color: 0x9a2c4c, map: feltMap, bumpMap: feltBump, bumpScale: 2.6, roughness: 0.97 }));
+  felt.material.userData.txSurface = 'fabric';
+  felt.rotation.x = -Math.PI / 2; felt.position.set(0, 0.001, 0); felt.receiveShadow = true; felt.userData.txBevel = false; felt.name = 'baize';
+  R.scene.add(felt);
+
+  /* ---- THE PINS AND THE WIRE, from the same layout: one wire per line, straight across every column ---- */
+  const brass = new THREE.MeshStandardMaterial({ name: 'polished-brass-pin', color: 0xe0a64a, metalness: 0.95, roughness: 0.26 });
+  const holeMat = new THREE.MeshStandardMaterial({ name: 'drilled-hole', color: 0x4a1c34, roughness: 0.95 }); holeMat.userData.txSurface = false;
+  const pinGeo = new THREE.LatheGeometry([[0, 0], [0.0042, 0], [0.0042, PIN_H - 0.008], [0.006, PIN_H - 0.006], [0.0085, PIN_H - 0.002], [0.007, PIN_H + 0.004], [0.0035, PIN_H + 0.0075], [0, PIN_H + 0.008]].map((q) => new THREE.Vector2(q[0], q[1])), 28);
+  const pins = new THREE.Group(); pins.name = 'brass-pins'; R.scene.add(pins);
+  const pinAt = (x, z) => { const p = new THREE.Mesh(pinGeo, brass); p.position.set(x, SY - 0.002, z); p.castShadow = true; p.userData.txBevel = false; pins.add(p);
+    const h = new THREE.Mesh(new THREE.CircleGeometry(0.0075, 20), holeMat); h.rotation.x = -Math.PI / 2; h.position.set(x, SY + 0.0006, z); h.userData.txBevel = false; pins.add(h); return [x, SY + PIN_H - 0.012, z]; };
+  const WR = 0.0066;
+  const copper = (k) => { const t = Math.min(1, k / 7), c = new THREE.Color(0xffa264).lerp(new THREE.Color(0xc8703e), t);   /* fresh at the head, tarnished down the page */
+    const m = new THREE.MeshPhysicalMaterial({ name: 'copper-wire-' + k, color: c, metalness: 1, roughness: 0.2 + 0.18 * t, clearcoat: 0.3, clearcoatRoughness: 0.3, envMapIntensity: 0.55 }); return m; };
+  const wires = [], beadPaths = [], crossings = [];
+  for (let k = 0; k < NL; k++) {
+    if (lineZ(k, NC - 1) > ZB - 0.06) break;
+    const mat = copper(k), pts = [];
+    pts.push(pinAt(PANELS[0][0] - 0.05, lineZ(k, 0)));
+    for (let i = 0; i < NC - 1; i++) {
+      const a = pinAt(RIBS[i][0] + 0.02, lineZ(k, i)), b = pinAt(RIBS[i][1] - 0.02, lineZ(k, i + 1));
+      pts.push(a);
+      /* the leap: a small bent arch over the rib, with a kink at each pin */
+      const n = 7; for (let j = 1; j < n; j++) { const f = j / n; pts.push([a[0] + (b[0] - a[0]) * f, a[1] + 0.034 * Math.sin(Math.PI * f) * (1 - 0.15 * Math.sin(2 * Math.PI * f)), a[2] + (b[2] - a[2]) * (f * f * (3 - 2 * f))]); }
+      pts.push(b);
+    }
+    pts.push(pinAt(PANELS[NC - 1][1] + 0.05, lineZ(k, NC - 1)));
+    /* split at every pin so each run is taut and the wire bends hard at the pin */
+    const runs = []; let cur = [pts[0]];
+    for (let j = 1; j < pts.length; j++) { cur.push(pts[j]); const atPin = pts[j][1] < SY + PIN_H - 0.011; if (atPin) { runs.push(cur); cur = [pts[j]]; } }
+    runs.forEach((run) => { const t = TXT.tube(run.length === 2 ? [run[0], [(run[0][0] + run[1][0]) / 2, run[0][1] - 0.0015, (run[0][2] + run[1][2]) / 2], run[1]] : run, WR, mat, { segments: run.length * 14, radial: 12, tension: 0.2 });
+      t.castShadow = true; t.receiveShadow = true; t.name = 'copper-wire'; R.scene.add(t); wires.push(t); });
+    /* a turn of wire round every pin */
+    pts.filter((q) => q[1] < SY + PIN_H - 0.011).forEach((q) => { const tor = new THREE.Mesh(new THREE.TorusGeometry(0.0072, WR * 0.9, 8, 20), mat); tor.rotation.x = Math.PI / 2; tor.position.set(q[0], q[1], q[2]); tor.castShadow = true; R.scene.add(tor); });
+    beadPaths.push(pts);
+    /* HONEST: the wire must cross every rib exactly once on this line */
+    RIBS.forEach(([a, b], i) => { const c = (a + b) / 2; let n = 0; for (let j = 1; j < pts.length; j++) if ((pts[j - 1][0] - c) * (pts[j][0] - c) < 0) n++; if (n !== 1) throw new Error('line ' + k + ' wire crosses rib ' + i + ' ' + n + ' times'); crossings.push(n); });
+  }
+  if (beadPaths.length < 6) throw new Error('only ' + beadPaths.length + ' wired lines');
+  /* HONEST: the panels drawn are FIG.columns, counted back from the meshes: the ribs split the page into rib count plus one */
+  if (ribMeshes.length + 1 !== NC || PANELS.length !== NC) throw new Error('drew ' + (ribMeshes.length + 1) + ' columns for FIG.columns ' + NC);
+
+
+  /* ---- THE BEADS: one coral glass bead on every line's wire ---- */
+  const beadMat = new THREE.MeshPhysicalMaterial({ name: 'coral-glass-bead', color: 0xff5a46, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const beadGeo = new THREE.LatheGeometry([[0.004, -0.013], [0.011, -0.012], [0.0155, -0.006], [0.0165, 0], [0.0155, 0.006], [0.011, 0.012], [0.004, 0.013]].map((q) => new THREE.Vector2(q[0], q[1])), 32);
+  beadGeo.rotateZ(Math.PI / 2);   /* the hole along x, the way the wire runs */
+  const pathOf = (pts) => { const s = [0]; for (let j = 1; j < pts.length; j++) s.push(s[j - 1] + Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1], pts[j][2] - pts[j - 1][2])); return s; };
+  const at = (pts, S, d) => { d = ((d % S[S.length - 1]) + S[S.length - 1]) % S[S.length - 1]; let j = 1; while (j < S.length - 1 && S[j] < d) j++; const f = (d - S[j - 1]) / Math.max(1e-6, S[j] - S[j - 1]);
+    return [pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * f, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * f, pts[j - 1][2] + (pts[j][2] - pts[j - 1][2]) * f, Math.atan2(-(pts[j][2] - pts[j - 1][2]), pts[j][0] - pts[j - 1][0])]; };
+  const SPEED = 0.16, beads = [];
+  beadPaths.forEach((pts, k) => {
+    const S = pathOf(pts), L = S[S.length - 1], d0 = L * ((0.22 + 0.29 * k) % 0.9 + 0.05);
+    const b = new THREE.Mesh(beadGeo, beadMat); b.name = 'bead-' + k; b.castShadow = true; b.userData.txBevel = false;
+    const p = at(pts, S, d0); b.position.set(p[0], p[1], p[2]); b.rotation.set(0, p[3], 0); R.scene.add(b);
+    beads.push({ b, pts, S, L, d0 });
+  });
+
+  /* ---- THE STUDIO around it all ---- */
+  TXT.studio(R, Object.assign(CH.studioOpts(), { floor: 0x8e2a48, wall: 0xa8445c }));
+
+
+  /* ---- THE CHECKS ON THE PICTURE (throw) ---- */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const typeBottom = Math.max(hk.bottom, dk.bottom);
+  const head = [[-TW / 2, SY, ZH], [TW / 2, SY, ZH], [0, SY, ZH]].map((q) => CH.project(THREE, R, q));
+  const headTop = Math.min(...head.map((q) => q[1]));
+  window.__dbg04 = { typeBottom, head, SYP, OFF: +(OFF / PITCH).toFixed(2) }; console.log('FRAME04 dbg ' + JSON.stringify(window.__dbg04));
+  if (headTop < typeBottom + 12) throw new Error('the tablet head reaches the type: head y ' + headTop.toFixed(0) + ', type ends ' + typeBottom.toFixed(0));
+  /* both columns read: on every visible line, the rib projects in the middle third and both column centres inside the frame */
+  let visLines = 0;
+  beadPaths.forEach((pts, k) => { const z = lineZ(k, 0), rib = CH.project(THREE, R, [(RIBS[0][0] + RIBS[0][1]) / 2, SY, z]);
+    if (rib[1] < 0 || rib[1] > 1350) return; visLines++;
+    if (rib[0] < 1080 * 0.3 || rib[0] > 1080 * 0.7) throw new Error('line ' + k + ' gutter at x ' + rib[0].toFixed(0));
+    PANELS.forEach(([a, b], p) => { const c = CH.project(THREE, R, [(a + b) / 2, SY, lineZ(k, p)]); if (c[0] < 40 || c[0] > 1040) throw new Error('column ' + p + ' centre leaves the frame on line ' + k); }); });
+  if (visLines < 5 || visLines > 7) throw new Error(visLines + ' lines in frame, the plan is five or six');
+  console.log('FRAME04 columns ' + NC + ' ribs ' + ribMeshes.length + ' wired lines ' + beadPaths.length + ' in frame ' + visLines + ' bars ' + nBars + ' lines ended at the furniture ' + cut);
+
+  /* ---- THE LIGHT: one hard low key from behind left, so every bar shows a lit top, a violet front and a cast toward the lens ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 2.6, 4096), Object.assign(CH.rigOpts([0, 0, 0.3], { distance: 30, shadowFar: 80, normalBias: 0.004 }), { light: { az: -122, el: 30 } }));
+  CH.unacne(R, 0.004);
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.85;
+
+  /* ---- THE FILM: each bead rides its line left to right and spins on the wire ---- */
+  beads.forEach((B, k) => {
+    TXT.act(R, B.b, 'fn', { name: 'bead-' + k, fn: (t, obj, rest) => {
+      if (t === 0) { obj.position.copy(rest.position); obj.rotation.copy(rest.rotation); return; }
+      const p = at(B.pts, B.S, B.d0 + SPEED * t);
+      obj.position.set(p[0], p[1], p[2]); obj.rotation.set((SPEED * t) / 0.016, p[3], 0, 'YXZ');
+    } });
+  });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => CH.seat(cx, { sel: s, a: 0.4, fade: 90 }));
+    [".src", ".tx-site"].forEach((s) => CH.seat(cx, { sel: s, a: 0.62, fade: 80 }));
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.34, fade: 120 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

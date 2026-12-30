@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-29, frame 8 of 9, THE DEADLINE (c14 c19). LOOK V2 people. REWORK round 1.
+     THE UNFINISHED RAMP, from its foot. A low lens on the lower plaza beside the ramp's foot looks up a cream limestone
+     ramp that climbs away at a raking three quarter, long stone steps beside it. The lower courses are laid; the top
+     FIG.months_left courses are still raked sand, each its own bed with a string line on flagged stakes, and a stack of
+     pavers with a rubber mallet waits on the landing. A live oak behind the lens throws dapple on the near paving, a
+     limestone arcade closes the terrace above. Type top left in the open sky. No person, no sign, no symbol, no real
+     building. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:132px; width:660px; text-align:left">The digital ramp is due in April</h1>
+<p class="dek" id="dek" data-follow="16" style="left:80px; width:880px; text-align:left">UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left.</p>
+<script>window.FIG = {"months_left": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-29-readingroom-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE RAMP, stated: NC courses of CD metres each, RISE over RUN (1 in 12), climbing along -z from its foot at z 0, y 0.
+ * The last FIG.months_left courses (at the top) are bare sand; the rest are laid. */
+const CD = 0.8, NC = 9, RUN = NC * CD, RISE = RUN / 12, RW = 2.4;
+const PAVER_T = 0.06, SAND_T = 0.03;
+const SLOPE = Math.atan(RISE / RUN);
+const rampY = (d) => d * RISE / RUN;
+const STEP_N = 4, STEP_R = RISE / STEP_N;
+
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'months_left') throw new Error('FIG must carry exactly months_left');
+  const BARE = FIG.months_left;
+  if (!Number.isInteger(BARE) || BARE < 1 || BARE >= NC) throw new Error('months_left ' + BARE + ' does not fit a ' + NC + ' course ramp');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The deadline", counter: "08 / 09", src: "c14 c19", fit: { min: 80, max: 92, maxLines: 2 } });
+
+  /* ---- THE WORLD: the deck's people sky pulled to a clear deep blue noon ---- */
+  const W2 = Object.assign({}, TXT.worlds.v2people, { zenith: 0x1a3fbe, horizon: 0x86acff, haze: 0xffd2b4, clouds: 0.12, sunDisc: 0, span: 0.5, horizonGlow: 0.55, exposure: 1.02 });
+  const R = CH.stage(TXT, gl, W2, { fov: 45, near: 0.05, far: 3000, fog: 0.0016 });
+  const CAM = [-0.3, 1.4, 1.3];
+  TXT.frame(R, { fov: 45, from: CAM, look: [0.45, 1.0, -5.6] });
+  TXT.sky(R, W2);
+  const rng = CH.rng(20261208);
+
+  /* ---- MATERIALS ---- */
+  const tex = (w, h, paint, rep, data) => { const t = CH.canvasTex(THREE, w, h, paint, rep); if (data) t.colorSpace = THREE.NoColorSpace; return t; };
+  /* sawn limestone paver: a cream face with fine sawn grain, fossil flecks and a few worn corners */
+  const paverPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 71 : 71);
+    g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 160; i++) { const y = r() * h; g.fillStyle = bump ? 'rgba(0,0,0,' + (0.03 + 0.05 * r()) + ')' : 'rgba(170,120,70,' + (0.01 + 0.025 * r()) + ')'; g.fillRect(0, y, w, 1 + r() * 2); }
+    for (let i = 0; i < 700; i++) { const s = 0.6 + Math.pow(r(), 3) * 3; g.fillStyle = bump ? 'rgba(0,0,0,.5)' : (r() < 0.5 ? 'rgba(150,104,62,.28)' : 'rgba(255,250,236,.5)'); g.beginPath(); g.ellipse(r() * w, r() * h, s, s * 0.7, r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 6000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.18)' : 'rgba(160,120,80,.10)') : 'rgba(255,255,255,.16)'; g.fillRect(r() * w, r() * h, 1.2, 1.2); } };
+  const pMap = tex(512, 512, paverPaint(false)), pBump = tex(512, 512, paverPaint(true), null, true);
+  const paverMats = [0xeccf9f, 0xe6c58f, 0xf0d8ae, 0xe2bd85, 0xeacb98].map((c, i) => { const m = new THREE.MeshStandardMaterial({ name: 'limestone-paver-' + i, color: c, map: pMap, bumpMap: pBump, bumpScale: 1.4, roughness: 0.84 }); m.userData.txSurface = 'concrete'; return m; });
+  /* the old steps and walls: an older, warmer, more worn limestone with ashlar coursing */
+  const ashlarPaint = (bump) => (g, w, h) => { const r = CH.rng(83);
+    g.fillStyle = bump ? '#8a8a8a' : '#ffffff'; g.fillRect(0, 0, w, h);
+    const rows = 4, rh = h / rows;
+    for (let k = 0; k < rows; k++) { let x = -r() * 120; while (x < w) { const bw = 150 + r() * 160, tint = r();
+      if (!bump) { g.fillStyle = 'rgba(' + (200 + tint * 40 | 0) + ',' + (150 + tint * 40 | 0) + ',' + (100 + tint * 30 | 0) + ',' + (0.12 + 0.12 * r()) + ')'; g.fillRect(x, k * rh, bw, rh); }
+      g.fillStyle = bump ? 'rgba(0,0,0,.75)' : 'rgba(120,82,60,.55)'; g.fillRect(x, k * rh, 5, rh); x += bw; }
+      g.fillStyle = bump ? 'rgba(0,0,0,.75)' : 'rgba(120,82,60,.55)'; g.fillRect(0, k * rh, w, 5); }
+    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.25)' : 'rgba(140,96,62,.14)') : 'rgba(255,255,255,.18)'; const s = 1 + Math.pow(r(), 4) * 4; g.fillRect(r() * w, r() * h, s, s); } };
+  const aMap = tex(1024, 512, ashlarPaint(false), [1 / 2.4, 1 / 1.2]), aBump = tex(1024, 512, ashlarPaint(true), [1 / 2.4, 1 / 1.2], true);
+  const wallMat = new THREE.MeshStandardMaterial({ name: 'limestone-ashlar-wall', color: 0xe9cfa2, map: aMap, bumpMap: aBump, bumpScale: 2.2, roughness: 0.9 });
+  const stepMat = new THREE.MeshStandardMaterial({ name: 'limestone-step-worn', color: 0xe3c38f, map: pMap, bumpMap: pBump, bumpScale: 1.8, roughness: 0.8 }); stepMat.userData.txSurface = 'concrete';
+  const copeMat = new THREE.MeshStandardMaterial({ name: 'limestone-coping', color: 0xeadbc4, map: aMap, bumpMap: aBump, bumpScale: 1.6, roughness: 0.86 }); copeMat.userData.txSurface = 'concrete';
+  const nosMat = new THREE.MeshStandardMaterial({ name: 'cast-bronze-nosing', color: 0x6a4a3a, metalness: 0.6, roughness: 0.45 });
+  const subMat = new THREE.MeshStandardMaterial({ name: 'conc-sub-base', color: 0xc9a98a, roughness: 0.95 });
+  const jointMat = new THREE.MeshStandardMaterial({ name: 'sand-joint-dirt', color: 0xb98a5c, roughness: 1 });
+  const railMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-rail', color: 0xd8dde8, metalness: 0.85, roughness: 0.3 });
+  const lineMat = new THREE.MeshStandardMaterial({ name: 'mason-line-nylon', color: 0xff4f7a, emissive: 0xff2a60, emissiveIntensity: 0.35, roughness: 0.5 }); lineMat.userData.txSurface = false;
+  const pinMat = new THREE.MeshStandardMaterial({ name: 'steel-pin-rusted', color: 0x9a5a3a, metalness: 0.6, roughness: 0.55 });
+  const pineMat = CH.woodMat(THREE, 0xd8a868, [1, 1], 31, { name: 'pallet-pine-wood', clearcoat: 0, roughness: 0.85 });
+  const handleMat = CH.woodMat(THREE, 0xc98a4a, [0.3, 0.3], 37, { name: 'ash-handle-wood', clearcoat: 0.4 });
+  const headMat = new THREE.MeshStandardMaterial({ name: 'mallet-rubber', color: 0x4a3a66, roughness: 0.82 });
+  /* raked sand, a different rake per row so each bare row reads as one row */
+  const sandMats = [];
+  for (let k = 0; k < BARE; k++) {
+    const ang = (k % 2 ? 1 : -1) * (0.35 + 0.1 * k);
+    const sp = (bump) => (g, w, h) => { const r = CH.rng(400 + k); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+      g.save(); g.translate(w / 2, h / 2); g.rotate(ang);
+      for (let y = -w; y < w; y += 9) { g.fillStyle = bump ? 'rgba(0,0,0,.55)' : 'rgba(150,96,52,.22)'; g.fillRect(-w, y + Math.sin(y * 0.3) * 1.2, 2 * w, 3); g.fillStyle = bump ? 'rgba(255,255,255,.45)' : 'rgba(255,240,210,.25)'; g.fillRect(-w, y + 3.5, 2 * w, 2); }
+      g.restore();
+      for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.3)' : 'rgba(130,80,40,.16)') : 'rgba(255,255,255,.22)'; g.fillRect(r() * w, r() * h, 1.4, 1.4); } };
+    const m = new THREE.MeshStandardMaterial({ name: 'raked-sand-bed-' + k, color: [0xeeb27a, 0xc9814e, 0xeeb27a, 0xc9814e][k % 4], map: tex(512, 256, sp(false), [1, 1]), bumpMap: tex(512, 256, sp(true), [1, 1], true), bumpScale: 3.5, roughness: 1 });
+    m.userData.txSurface = 'dirt'; sandMats.push(m);
+  }
+
+  const WT0 = 0.25;
+  /* ---- THE LOWER PLAZA: big sawn limestone flags the lens stands on ---- */
+  const flagPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 91 : 91);
+    g.fillStyle = bump ? '#909090' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const t = r();
+      if (!bump) { g.fillStyle = 'rgba(' + (205 + t * 40 | 0) + ',' + (160 + t * 40 | 0) + ',' + (110 + t * 30 | 0) + ',' + (0.10 + 0.12 * r()) + ')'; g.fillRect(i * w / 4, j * h / 4, w / 4, h / 4); } }
+    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.22)' : 'rgba(150,104,62,.12)') : 'rgba(255,255,255,.18)'; const s = 1 + Math.pow(r(), 4) * 3; g.fillRect(r() * w, r() * h, s, s); }
+    g.fillStyle = bump ? 'rgba(0,0,0,.9)' : 'rgba(120,80,58,.75)';
+    for (let i = 0; i <= 4; i++) { g.fillRect(i * w / 4 - 3, 0, 6, h); g.fillRect(0, i * h / 4 - 3, w, 6); } };
+  const flagMap = tex(1024, 1024, flagPaint(false), [1 / 4.8, 1 / 4.8]), flagBump = tex(1024, 1024, flagPaint(true), [1 / 4.8, 1 / 4.8], true);
+  const plazaMat = new THREE.MeshStandardMaterial({ name: 'limestone-flag-plaza', color: 0xf0d6aa, map: flagMap, bumpMap: flagBump, bumpScale: 2.0, roughness: 0.86 }); plazaMat.userData.txSurface = 'concrete';
+  { const pg = new THREE.PlaneGeometry(80, 60); pg.rotateX(-Math.PI / 2); pg.attributes.uv.array.forEach((v, i, a) => { a[i] = v * (i % 2 ? 60 : 80); });
+    const pl = new THREE.Mesh(pg, plazaMat); pl.position.set(0, 0, 20.0 - 0.001); pl.receiveShadow = true; pl.userData.txBevel = false; R.scene.add(pl); }
+  /* a clipped yaupon hedge at the plaza's far left edge, beyond the ramp's wall */
+  { const hg = K.make('shrub', { kind: 'yaupon', form: 'hedge', length: 5, height: 0.7, depth: 0.9, seed: 5 }); hg.rotation.y = Math.PI / 2; hg.position.set(-RW / 2 - WT0 - 3.2, 0, -RUN + 2.6); R.scene.add(hg); }
+  /* ---- THE UPPER TERRACE the ramp and steps climb to, with its ashlar retaining face ---- */
+  const TER_Z = -RUN;
+  { const ter = new THREE.Mesh(new THREE.BoxGeometry(90, RISE, 60), plazaMat); ter.position.set(0, RISE / 2, TER_Z - 30); ter.receiveShadow = ter.castShadow = true; ter.userData.txBevel = false; R.scene.add(ter);
+    const face = new THREE.Mesh(new THREE.BoxGeometry(40, RISE + 0.02, 0.32), wallMat); face.position.set(-RW / 2 - 0.25 - 20, RISE / 2, TER_Z + 0.16); face.castShadow = face.receiveShadow = true; R.scene.add(face);
+    /* a parapet with coping along the terrace edge, left of the ramp top */
+    const par = TXT.roundedBox(14, 0.62, 0.36, 0.03, wallMat); par.position.set(-RW / 2 - 0.25 - 7.3, RISE + 0.31, TER_Z - 0.2); par.castShadow = par.receiveShadow = true; R.scene.add(par);
+    const pc = TXT.roundedBox(14.1, 0.08, 0.46, 0.02, copeMat); pc.position.set(-RW / 2 - 0.25 - 7.3, RISE + 0.66, TER_Z - 0.2); pc.castShadow = pc.receiveShadow = true; R.scene.add(pc); }
+
+  /* ---- A SLOPED PRISM: side profile in (d, y), extruded across x from x0 to x1 ---- */
+  const prism = (prof, x0, x1, mat, bevel) => { const S = new THREE.Shape(); prof.forEach((p, i) => i ? S.lineTo(p[0], p[1]) : S.moveTo(p[0], p[1])); S.closePath();
+    const ge = new THREE.ExtrudeGeometry(S, { depth: x1 - x0 - (bevel ? 2 * bevel : 0), bevelEnabled: !!bevel, bevelSize: bevel || 0, bevelThickness: bevel || 0, bevelSegments: 2, steps: 1 });
+    ge.rotateY(Math.PI / 2); ge.translate(x0 + (bevel || 0), 0, 0); ge.scale(1, 1, 1);
+    /* the profile's d runs up the ramp, along -z */
+    const P = ge.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, -P.getZ(i)); ge.computeVertexNormals();
+    const idx = ge.index; if (idx) { for (let i = 0; i < idx.count; i += 3) { const t = idx.getX(i + 1); idx.setX(i + 1, idx.getX(i + 2)); idx.setX(i + 2, t); } } else { /* flip winding of a non indexed buffer */
+      const A = ge.attributes; const sw = (att) => { for (let i = 0; i < att.count; i += 3) { for (let c = 0; c < att.itemSize; c++) { const t = att.array[(i + 1) * att.itemSize + c]; att.array[(i + 1) * att.itemSize + c] = att.array[(i + 2) * att.itemSize + c]; att.array[(i + 2) * att.itemSize + c] = t; } } }; Object.keys(A).forEach((k) => sw(A[k])); ge.computeVertexNormals(); }
+    const m = new THREE.Mesh(ge, mat); m.castShadow = m.receiveShadow = true; R.scene.add(m); return m; };
+
+  /* ---- THE RAMP BODY and its two cheek walls with segmented coping ---- */
+  const CURB = 0.3, WT = 0.25;
+  prism([[0, -0.05], [0, -PAVER_T - SAND_T], [RUN, rampY(RUN) - PAVER_T - SAND_T], [RUN, -0.05]], -RW / 2, RW / 2, subMat);
+  const wallTop = (d) => rampY(d) + CURB;
+  const cheek = [[-0.1, -0.05], [-0.1, wallTop(0) - 0.06], [RUN, wallTop(RUN) - 0.06], [RUN, -0.05]];
+  prism(cheek, -RW / 2 - WT, -RW / 2, wallMat);
+  prism(cheek, RW / 2, RW / 2 + WT, wallMat);
+  [[-RW / 2 - WT - 0.03, -RW / 2 + 0.03], [RW / 2 - 0.03, RW / 2 + WT + 0.03]].forEach((x) => { for (let a = -0.13; a < RUN; a += 0.9) { const b = Math.min(RUN, a + 0.9) - 0.012; prism([[a, wallTop(a) - 0.07], [a, wallTop(a)], [b, wallTop(b)], [b, wallTop(b) - 0.07]], x[0], x[1], copeMat, 0.012); } });
+
+  /* ---- THE COURSES: laid from the foot, the top FIG.months_left still bare ---- */
+  const ramp = new THREE.Group(); ramp.name = 'ramp-courses'; ramp.rotation.x = SLOPE; R.scene.add(ramp);
+  const cd = CD / Math.cos(SLOPE);
+  const laid = [], bare = [];
+  const NL = NC - BARE;
+  for (let k = 0; k < NC; k++) {
+    const zc = -(k + 0.5) * cd;
+    if (k >= NL) {
+      /* a bare course: its own screeded and raked sand bed, a screed pipe still lying at its lower edge */
+      const b = k - NL, g = new THREE.Group(); g.name = 'bare-row-' + b;
+      const sb = TXT.roundedBox(RW - 0.02, 0.03, cd - 0.07, 0.012, sandMats[b]); sb.position.set(0, -PAVER_T - 0.015, zc); sb.castShadow = sb.receiveShadow = true; g.add(sb);
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, RW - 0.06, 18), railMat); pipe.rotation.z = Math.PI / 2; pipe.position.set(0, -PAVER_T + 0.012, -k * cd - 0.03); pipe.castShadow = pipe.receiveShadow = true; pipe.name = 'screed-pipe'; g.add(pipe);
+      ramp.add(g); bare.push(g);
+    } else {
+      const g = new THREE.Group(); g.name = 'laid-row-' + k;
+      const jb = new THREE.Mesh(new THREE.BoxGeometry(RW, 0.02, cd), jointMat); jb.position.set(0, -PAVER_T + 0.005, zc); jb.userData.txBevel = false; jb.receiveShadow = true; g.add(jb);
+      const off = (k % 2) * 0.2, PWX = 0.4, gap = 0.01;
+      const ends = []; { let e = -RW / 2 + (off ? off : PWX); ends.push([-RW / 2, e]); while (e < RW / 2 - 1e-6) { const n = Math.min(RW / 2, e + PWX); ends.push([e, n]); e = n; } }
+      ends.forEach((s, i) => { const w = s[1] - s[0] - gap; const p = TXT.roundedBox(w, PAVER_T, cd - gap, 0.012, paverMats[(k * 3 + i * 7) % 5]);
+        p.position.set((s[0] + s[1]) / 2, -PAVER_T / 2 + (rng() - 0.5) * 0.003, zc); p.rotation.y = (rng() - 0.5) * 0.006; p.castShadow = p.receiveShadow = true; p.name = 'paver'; g.add(p); });
+      ramp.add(g); laid.push(g);
+    }
+  }
+  if (bare.length !== BARE) throw new Error('drew ' + bare.length + ' bare rows, FIG.months_left says ' + BARE);
+  if (laid.length + bare.length !== NC) throw new Error('courses do not add up');
+
+  /* ---- STRING LINES: one per bare row, across its lower edge at finished height, on flagged survey stakes in the walls' joints ---- */
+  const lines = [], stakes = [];
+  for (let b = 0; b < BARE; b++) {
+    const z = -(NL + b) * cd - 0.08;
+    [-1, 1].forEach((s) => { const st = K.make('lath_stake', { flag: s < 0 ? 0xff4f6e : 0xff7a3d, tails: 2, mud: 0.05, driven: 0.0, scale: 0.5, seed: 60 + b * 2 + (s > 0) }); st.position.set(s * (RW / 2 - 0.07), -PAVER_T, z); st.rotation.y = s * 0.3 + b * 0.4; st.name = 'row-stake'; ramp.add(st); stakes.push(st); });
+    const ln = TXT.tube([[-(RW / 2 - 0.07), 0.012, z], [0, 0.006, z], [RW / 2 - 0.07, 0.012, z]], 0.0045, lineMat, { segments: 24, radial: 6 });
+    ln.name = 'string-line-' + b; ln.castShadow = true; ramp.add(ln); lines.push(ln);
+  }
+  if (lines.length !== BARE) throw new Error('string lines ' + lines.length + ' != ' + BARE);
+
+  /* ---- THE STEPS beside the ramp: long campus treads with bronze nosings, an outer cheek wall ---- */
+  const SX0 = RW / 2 + WT, SX1 = SX0 + 2.2, TREAD = 0.36, ST_D0 = RUN - STEP_N * TREAD;
+  for (let i = 1; i <= STEP_N; i++) {
+    const top = i * STEP_R, d0 = ST_D0 + (i - 1) * TREAD, d1 = RUN + 0.2;
+    const s = TXT.roundedBox(SX1 - SX0, top + 0.02, d1 - d0, 0.018, stepMat);
+    s.position.set((SX0 + SX1) / 2, (top + 0.02) / 2 - 0.02, -(d0 + d1) / 2); s.castShadow = s.receiveShadow = true; s.name = 'stone-step'; R.scene.add(s);
+    const ns = TXT.roundedBox(SX1 - SX0 - 0.06, 0.012, 0.06, 0.004, nosMat); ns.position.set((SX0 + SX1) / 2, top + 0.002, -d0 - 0.05); ns.name = 'stair-nosing-strip'; R.scene.add(ns);
+  }
+  /* the walk beside the ramp runs on at plaza level to the foot of the flight */
+  prism([[ST_D0 - 0.3, -0.05], [ST_D0 - 0.3, CURB], [RUN, RISE + CURB], [RUN, -0.05]], SX1, SX1 + WT, wallMat);
+
+  /* ---- HANDRAILS: brushed steel on posts along both ramp walls, climbing with the ramp ---- */
+  const rails = new THREE.Group(); R.scene.add(rails);
+  const RH = 0.8;
+  [-RW / 2 - WT / 2, RW / 2 + WT / 2].forEach((x) => {
+    const pts = [[x, wallTop(0) + RH - 0.3, 0.42], [x, wallTop(0) + RH, 0.3]], posts = [];
+    for (let d = 0; d <= RUN + 0.01; d += RUN / 4) { pts.push([x, wallTop(d) + RH, -d]); posts.push(d); }
+    pts.push([x, wallTop(RUN) + RH, -RUN - 0.3], [x, wallTop(RUN) + RH - 0.3, -RUN - 0.42]);
+    rails.add(TXT.tube(pts, 0.021, railMat, { segments: 160, radial: 16 }));
+    posts.forEach((d) => { rails.add(K.bar([x, wallTop(d), -d], [x, wallTop(d) + RH, -d], 0.019, railMat, 14));
+      const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.012, 24), railMat); fl.position.set(x, wallTop(d) + 0.006, -d); rails.add(fl); });
+  });
+  rails.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- THE STACK OF PAVERS on its pallet, waiting on the landing at the ramp's top, and the mallet ---- */
+  const pallet = new THREE.Group(); pallet.name = 'paver-pallet';
+  for (let i = 0; i < 3; i++) { const sl = TXT.roundedBox(1.0, 0.022, 0.1, 0.006, pineMat); sl.position.set(0, 0.011, -0.4 + i * 0.4); pallet.add(sl); }
+  for (let i = 0; i < 3; i++) { const bl = TXT.roundedBox(0.1, 0.08, 0.95, 0.008, pineMat); bl.position.set(-0.42 + i * 0.42, 0.062, 0); pallet.add(bl); }
+  for (let i = 0; i < 6; i++) { const dk = TXT.roundedBox(1.0, 0.02, 0.12, 0.005, pineMat); dk.position.set(0, 0.112, -0.45 + i * 0.18); pallet.add(dk); }
+  for (let l = 0; l < 6; l++) for (let c = 0; c < 2; c++) { const p = TXT.roundedBox(0.594, PAVER_T - 0.004, 0.444, 0.01, paverMats[(l * 2 + c) % 5]); p.position.set(-0.22 + c * 0.45 + (rng() - 0.5) * 0.02, 0.122 + PAVER_T / 2 + l * PAVER_T, (rng() - 0.5) * 0.03); p.rotation.y = Math.PI / 2 + (rng() - 0.5) * 0.05; pallet.add(p); }
+  pallet.position.set(-0.25, RISE + 0.001, TER_Z - 0.9); pallet.rotation.y = 0.12; pallet.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); R.scene.add(pallet);
+  const mallet = new THREE.Group(); mallet.name = 'rubber-mallet';
+  { const hd = TXT.lathe([[0.0001, -0.085], [0.04, -0.085], [0.05, -0.078], [0.053, -0.066], [0.053, 0.066], [0.05, 0.078], [0.04, 0.085], [0.0001, 0.085]], headMat, { segments: 40 });
+    hd.rotation.z = Math.PI / 2; hd.position.y = 0.053; mallet.add(hd);
+    const fr = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 20), railMat); fr.rotation.x = Math.PI / 2; fr.position.set(0, 0.053, 0.052); mallet.add(fr);
+    const hn = TXT.lathe([[0.0001, 0], [0.013, 0], [0.014, 0.05], [0.012, 0.22], [0.015, 0.32], [0.016, 0.35], [0.0001, 0.356]], handleMat, { segments: 24 }); hn.rotation.x = Math.PI / 2 - 0.1; hn.position.set(0, 0.045, 0.055); mallet.add(hn); }
+  mallet.position.set(-0.35, -PAVER_T - 0.002, -(NL + 0.55) * cd); mallet.rotation.y = 2.5; mallet.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); ramp.add(mallet);
+  /* one paver already set down on the first bare bed, waiting to be tapped in */
+  { const p = TXT.roundedBox(0.594, PAVER_T, 0.444, 0.012, paverMats[2]); p.rotation.y = 0.18; p.position.set(0.55, -PAVER_T - 0.0 + PAVER_T / 2 + 0.0, -(NL + 0.45) * cd); p.castShadow = p.receiveShadow = true; ramp.add(p); }
+
+  /* ---- THE ARCADE that closes the terrace: limestone piers and round arches, a shaded gallery, a terracotta roof ---- */
+  const arcade = new THREE.Group(); arcade.name = 'limestone-arcade';
+  { const AW = 120, AH = 3.4, BAY = 3.4, NB = Math.floor(AW / BAY), OW = 2.4, SPR = 2.6;
+    const S = new THREE.Shape(); S.moveTo(-AW / 2, 0); S.lineTo(AW / 2, 0); S.lineTo(AW / 2, AH); S.lineTo(-AW / 2, AH); S.closePath();
+    for (let i = 0; i < NB; i++) { const cx0 = -AW / 2 + BAY / 2 + i * BAY + (AW - NB * BAY) / 2, Hh = new THREE.Path();
+      Hh.moveTo(cx0 - OW / 2, 0); Hh.lineTo(cx0 + OW / 2, 0); Hh.lineTo(cx0 + OW / 2, SPR); Hh.absarc(cx0, SPR, OW / 2, 0, Math.PI, false); Hh.lineTo(cx0 - OW / 2, 0); S.holes.push(Hh); }
+    const ge = new THREE.ExtrudeGeometry(S, { depth: 0.55, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2, curveSegments: 24 });
+    const fm = new THREE.Mesh(ge, wallMat); fm.castShadow = fm.receiveShadow = true; arcade.add(fm);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(AW, AH, 0.3), new THREE.MeshStandardMaterial({ name: 'plaster-gallery-wall', color: 0xd99a86, roughness: 0.92 })); back.position.set(0, AH / 2, -3.2); back.receiveShadow = true; arcade.add(back);
+    const ceil = new THREE.Mesh(new THREE.BoxGeometry(AW, 0.2, 3.6), copeMat); ceil.position.set(0, AH + 0.1, -1.4); ceil.castShadow = ceil.receiveShadow = true; arcade.add(ceil);
+    const corn = TXT.roundedBox(AW + 0.4, 0.28, 0.9, 0.04, copeMat); corn.position.set(0, AH + 0.32, 0.15); corn.castShadow = corn.receiveShadow = true; arcade.add(corn);
+    const roofMat = new THREE.MeshStandardMaterial({ name: 'terracotta-roof-tile', color: 0xc8553a, roughness: 0.7 }); roofMat.userData.txSurface = 'concrete';
+    const rs = new THREE.Shape(); rs.moveTo(0.7, 0); rs.lineTo(-4.2, 0); rs.lineTo(-1.6, 0.9); rs.closePath();
+    const rg = new THREE.ExtrudeGeometry(rs, { depth: AW + 0.8, bevelEnabled: false }); rg.rotateY(-Math.PI / 2); rg.translate(AW / 2 + 0.4, AH + 0.46, 0);
+    const rf = new THREE.Mesh(rg, roofMat); rf.castShadow = rf.receiveShadow = true; arcade.add(rf);
+    for (let i = 0; i < 400; i++) { const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.9, 8, 1, false, 0, Math.PI), roofMat); tr.rotation.set(Math.atan2(0.9, 2.6) + Math.PI / 2, 0, 0); tr.rotation.order = 'YXZ'; tr.position.set(-AW / 2 + 0.2 + i * (AW / 400), AH + 0.46 + 0.45, -0.6 + 0.0); tr.userData.txBevel = false; arcade.add(tr); }
+  }
+  arcade.position.set(6, RISE, TER_Z - 70); arcade.rotation.y = -0.12; R.scene.add(arcade);
+  /* terrace planting between the landing and the arcade: hedges and crape myrtles */
+  [[-6, -6, 9], [7.5, -8, 8]].forEach((q, n) => { const hg = K.make('shrub', { kind: n ? 'boxwood' : 'yaupon', form: 'hedge', length: q[2], height: 0.95, depth: 1.0, seed: 11 + n }); hg.position.set(q[0], RISE, TER_Z + q[1]); hg.rotation.y = -0.3; R.scene.add(hg); });
+  [[-9, -18, 10], [4, -22, 12], [16, -19, 9], [-14, -34, 14], [9, -40, 16], [24, -36, 12]].forEach((q, n) => { const hg = K.make('shrub', { kind: n % 2 ? 'boxwood' : 'yaupon', form: 'hedge', length: q[2], height: 0.8, depth: 0.9, seed: 40 + n }); hg.position.set(q[0], RISE, TER_Z + q[1]); hg.rotation.y = -0.12; R.scene.add(hg); });
+  { const m1 = K.make('shrub', { kind: 'boxwood', form: 'mound', length: 1.4, height: 0.9, seed: 31 }); m1.position.set(SX1 + 1.2, RISE, TER_Z - 1.3); R.scene.add(m1);
+    const m2 = K.make('shrub', { kind: 'yaupon', form: 'mound', length: 1.8, height: 1.1, seed: 32 }); m2.position.set(-RW / 2 - 2.6, RISE, TER_Z - 1.4); R.scene.add(m2); }
+  /* the live oak behind the lens on the left: its crown overhead, its dapple on the near paving */
+  /* the live oak's crown is overhead and behind the lens, out of frame: its dapple is cast by a leaf canopy of clumps and holes */
+  const leafPaint = (g, w, h) => { const r = CH.rng(1229); g.clearRect(0, 0, w, h);
+    for (let i = 0; i < 420; i++) { const x = r() * w, y = r() * h, s0 = 18 + Math.pow(r(), 2) * 60; g.fillStyle = '#2c5a2a'; g.beginPath(); g.ellipse(x, y, s0, s0 * (0.5 + 0.5 * r()), r() * 3, 0, 7); g.fill(); }
+    g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 140; i++) { const s0 = 12 + r() * 34; g.beginPath(); g.arc(r() * w, r() * h, s0, 0, 7); g.fill(); } g.globalCompositeOperation = 'source-over';
+    /* the crown thins toward its +z/+x edge so the dapple fades out before the bare rows */
+    const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.62, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = gr; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; };
+  const leafTex = CH.canvasTex(THREE, 1024, 1024, leafPaint);
+  const canopyMat = new THREE.MeshStandardMaterial({ name: 'live-oak-canopy-leaf', map: leafTex, alphaTest: 0.5, transparent: false, side: THREE.DoubleSide, roughness: 0.9 }); canopyMat.userData.txSurface = false;
+  const oak = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), canopyMat); oak.name = 'live-oak-crown'; oak.rotation.x = -Math.PI / 2; oak.position.set(-6.5, 6.5, 6.2); oak.castShadow = true; oak.receiveShadow = false; oak.userData.txBevel = false; oak.userData.noCast = false; R.scene.add(oak);
+  R.scene.traverse((m) => { if (m.isMesh && !m.userData.txSky && !m.userData.noCast && m.castShadow === false && m.material && !m.material.transparent) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* ---- THE LIGHT: a high clear sun from behind the lens on the left, raking across the courses ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 26, 4096), Object.assign(CH.rigOpts([0, 0.4, -4.0], { distance: 60, shadowFar: 140, normalBias: 0.02 }), { light: { az: -58, el: 27 } }));
+  CH.unacne(R, 0.02);
+
+  /* ---- THE CAMERA CHECKS (throw): every bare row is in frame and big enough to be read as one row ---- */
+  ramp.updateMatrixWorld(true);
+  const at = (x, d) => { const v = new THREE.Vector3(x, -PAVER_T, -d * cd).applyMatrix4(ramp.matrixWorld); return CH.project(THREE, R, [v.x, v.y, v.z]); };
+  const rowPx = bare.map((g, b) => { const k = NL + b; const a0 = at(0, k), a1 = at(0, k + 1); return Math.hypot(a0[0] - a1[0], a0[1] - a1[1]); });
+  rowPx.forEach((p, b) => { if (p < 30) throw new Error('bare row ' + b + ' is only ' + p.toFixed(1) + ' px deep'); });
+  [NL, NC].forEach((k) => [-RW / 2, RW / 2].forEach((x) => { const p = at(x, k); if (p[0] < 0 || p[0] > CH.W || p[1] < 0 || p[1] > CH.H) throw new Error('bare section corner out of frame ' + p.map(Math.round)); }));
+  window.__dbg08 = { rowPx: rowPx.map(Math.round), top: at(0, NC).map(Math.round), foot: at(0, 0).map(Math.round) };
+  console.log('dbg08 ' + JSON.stringify(window.__dbg08));
+
+  /* ---- THE FILM: the oak breathes so its dapple moves, the lines hum, the flagging stirs ---- */
+  TXT.act(R, oak, 'fn', { name: 'live-oak-sway', fn: (t, obj, rest) => { obj.position.x = rest.position.x + 0.12 * Math.sin(2 * Math.PI * t / 4.2); obj.position.z = rest.position.z + 0.06 * Math.sin(2 * Math.PI * t / 3.1); } });
+  lines.forEach((ln, n) => TXT.act(R, ln, 'fn', { name: 'string-line-' + n, fn: (t, obj, rest) => { obj.position.y = rest.position.y + 0.005 * Math.sin(2 * Math.PI * t / 0.9 + n); } }));
+  stakes.forEach((st, n) => TXT.act(R, st, 'swing', { name: 'stake-flag-' + n, axis: 'y', amp: 0.28, period: 1.6 + 0.2 * (n % 3) }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count", ".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.62, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.55, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

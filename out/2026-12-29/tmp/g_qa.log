@@ -1,0 +1,25 @@
+[warn] slide-01.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-02.html  fails=0 warns=5
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+    warn: a drawn rule crosses the glyph band of 'Jaxsen Day, 33, has low vision and cereb' (canvas edge .pixels at 82,315 852x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass
+    warn: a drawn rule crosses the glyph band of 'Jaxsen Day, 33, has low vision and cereb' (canvas edge .pixels at 82,321.5 852x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass
+    warn: a drawn rule crosses the glyph band of 'Jaxsen Day, 33, has low vision and cereb' (canvas edge .pixels at 82,326 852x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass
+    warn: a drawn rule crosses the glyph band of 'Jaxsen Day, 33, has low vision and cereb' (canvas edge .pixels at 82,331.5 852x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass
+[warn] slide-03.html  fails=0 warns=2
+    warn: top-loaded composition: the bottom third carries 62% of this slide's own average craft density (top 69% / mid 72% / bottom 36% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-04.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-05.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-06.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-07.html  fails=0 warns=2
+    warn: top-loaded composition: the bottom third carries 71% of this slide's own average craft density (top 55% / mid 72% / bottom 39% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-08.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-09.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+verdict: WARN  (report -> out/2026-12-29/render/machine_qa.json)

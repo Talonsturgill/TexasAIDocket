@@ -33,7 +33,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `Still open`
 - counter: `09 / 09`
 - headline (verbatim): `Who checks it before a student hears it?`
-- dek (verbatim): `The ClearDay page gives no accuracy figure and tells users to review what comes back. It doesn't name students as users. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.`
+- dek (verbatim): `The ClearDay page gives no accuracy figure. It tells UT Austin faculty and staff to review what comes back before they share it. Day interviewed 28 academic librarians for his dissertation. Each lamp is one of them.`
 - labels: []
 - claim ids (the `src` furniture): `c11 c19 c20`
 - site line `.tx-site`: `texasaidocket.com`

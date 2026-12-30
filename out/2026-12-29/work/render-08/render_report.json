@@ -44,11 +44,11 @@
         },
         {
           "text": "The digital ramp is due in April",
-          "x": 352,
-          "y": 124,
-          "w": 648,
-          "h": 175,
-          "font_px": 89.5,
+          "x": 80,
+          "y": 132,
+          "w": 660,
+          "h": 178,
+          "font_px": 91,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(255, 246, 236)",
@@ -56,26 +56,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              389,
-              112,
-              611,
-              111
+              80,
+              120,
+              622,
+              112
             ],
             [
-              501,
-              200,
-              499,
-              111
+              80,
+              209,
+              508,
+              112
             ]
           ],
           "anc": []
         },
         {
           "text": "UT News says a federal deadline in April 2027 requires universities to make digital content accessible. ClearDay is available now to UT Austin faculty and staff with a UT EID. The four bare rows are the months left.",
-          "x": 352,
-          "y": 315,
-          "w": 648,
-          "h": 214,
+          "x": 80,
+          "y": 326,
+          "w": 880,
+          "h": 171,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -84,33 +84,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              425,
-              315,
-              575,
+              80,
+              326,
+              783,
               42
             ],
             [
-              396,
-              358,
-              604,
-              42
-            ],
-            [
-              403,
-              401,
-              597,
-              42
-            ],
-            [
-              364,
-              444,
-              636,
-              42
-            ],
-            [
+              80,
               369,
-              486,
-              631,
+              863,
+              42
+            ],
+            [
+              80,
+              412,
+              832,
+              42
+            ],
+            [
+              80,
+              455,
+              570,
               42
             ]
           ],
@@ -190,9 +184,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 23498,
+      "render_ms": 43912,
       "ok": true,
-      "load_ms": 359,
+      "load_ms": 681,
       "canvases": [
         {
           "x": 0,
@@ -204,8 +198,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133.3,
-          "variance": 2883.4
+          "mean": 142.1,
+          "variance": 2283.5
         }
       ],
       "breather": false,
