@@ -101,3 +101,15 @@
 | numerals       | PASS   | 9 numeral(s) over 9 frame(s), every one reachable |
 | completion     | PASS   | the deck shipped |
 <!-- gate-status:end -->
+
+## After the merge
+
+- **Merge.** PR 745 merged to main with every check on its head commit reading success. The Gmail draft was made twice, because the connector removed the nine linked images from the first. The second carries them as attachments and the first was deleted. No email was sent.
+- **The deck Reel.** Slides 2, 4, 5 and 6 moved too little on the first strict measure and were rigged again on working copies, so the released slides kept their pixels. Slide 7 was rendered again with three small labels hidden. The planning room scored 52 in both rounds and released round two at its cap. Two finished cuts scored 52 each and build 3 was released at the cut cap, with one caption page at 21 characters a second. It is narrated and plays the library track Wholesome with its credit.
+- **Deck delivery.** Telegram, Instagram, Facebook, LinkedIn, TikTok, YouTube, X (three posts), Bluesky and Pinterest all accepted and scheduled for December 30th.
+- **Velocity posts.** Post 1 (Hays County's pause) reviewed at 88, post 2 (the GM settlement) at 87, and post 3 (Houston City College) approved earlier. All were accepted and scheduled for December 30th and 31st. Post 2 has no Pinterest pin, because no page on the site covers the story.
+- **The stopped caption check.** The publish command of the main session runs the same check itself and it passed for all three posts, so nothing went out unchecked.
+- **One-off voice queue.** `oneoff/voice-2026-12-07` and `oneoff/voice-2026-12-08` had nothing left to voice.
+- **Platforms short.** Three stories told only on Telegram, or on Telegram and a few others, are still short: two ERCOT items and Austin's large data center item.
+- **Shared code.** `scripts/deck_reel.py` took a breath for the first word of a sentence and put a caption up early. Fixed with a self-test.
+- **Claims file notes, not changed.** The quote on c27 leaves out the sentence that names Texas State, which the page does carry, and the note on c14 points to c27 for a rule that traces to UT News alone.
