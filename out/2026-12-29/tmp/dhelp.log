@@ -1,0 +1,11 @@
+usage: distinct_check.py [-h] [--render-dir RENDER_DIR] [--run RUN] [--json]
+                         [--self-test]
+
+distinct_check.py, the bespoke deck's difference gate (owner, 2026-11-14).
+
+options:
+  -h, --help            show this help message and exit
+  --render-dir RENDER_DIR
+  --run RUN
+  --json
+  --self-test

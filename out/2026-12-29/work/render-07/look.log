@@ -1,0 +1,17 @@
+render attempt 9 of this frame in out/2026-12-29/work/render-07: exit 0
+    [OK ] slide-07.html -> slide-07.png  22242ms  warnings=0  errors=0
+    report -> /home/user/TexasAIDocket/out/2026-12-29/work/render-07/.artist-07-7uwvk7bh/render_report.json
+    render_one: merged slide-07.html into /home/user/TexasAIDocket/out/2026-12-29/work/render-07/render_report.json under the deck lock
+    /home/user/TexasAIDocket/.claude/skills/carousel-engine/render.py:151: SyntaxWarning: invalid escape sequence '\s'
+      // The cost is not cosmetic. `aggregate_check` finds a computed number with `\b(NUM)\s+`,
+qa: pass
+    [warn] slide-07.html  fails=0 warns=2
+        warn: top-loaded composition: the bottom third carries 69% of this slide's own average craft density (top 49% / mid 49% / bottom 29% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+        warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+    verdict: WARN  (report -> out/2026-12-29/work/render-07/machine_qa.json)
+    qa: standing furniture NOT compared: a deck of one frame has no frames to compare
+value_register: pass
+    slide-07.png     median L*  57.8  mid 0.217  near black 0.008  grey mid 0.021  vivid 0.516
+      probe mean mid tone share 0.217
+      ok    within the register
+READ THIS ONE IMAGE: out/2026-12-29/work/render-07/look-07.png (the frame at 1080 px, and beside it the 432 px copy)

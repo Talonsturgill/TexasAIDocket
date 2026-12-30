@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-29, frame 4 of 9, WHAT GOES WRONG (c27). LOOK V2 people. The deck's relief.
+     A two column research page carved as a honey limestone letterpress block lying on oxblood baize, seen in plan under the
+     chassis key (az -52, el 24): FIG.columns sunken panels of raised text bars split by a stone rib, and one bright copper
+     wire laced line by line straight across every panel and back on brass pins, crossing the rib on every line. The wire is
+     the scrambled reading order, built from the same bar layout, so a reader can follow the wrong path with one finger.
+     A spare coil of the same wire and a few loose pins lie on the baize under the type.
+     Type: a right hand column on the baize beside the tablet, in the tablet's own cast shade.
+     The Reel's motion: a glint runs along the wire in reading order, line by line across the gutter, and each brass pin
+     flashes as it passes. Both are zero at t = 0. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:716px; top:300px; width:284px; text-align:left">Two columns, read as one</h1>
+<p class="dek" id="dek" data-follow="28" style="left:718px; width:282px; font-size:25px; line-height:1.4">OpenAI's page says Texas State sent him scanned pages without text recognition. He learned the software himself and saw the reading order scramble. The copper wire here jumps across the two columns on every line.</p>
+<script>window.FIG = {"columns": 2};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txbench.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-29-readingroom-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script>
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* HONEST. The number of sunken column panels is FIG.columns. The wire's path is built from the same bar layout, one
+   * pass per line across every panel. After the relief is built the panels are counted back from the material buffer and
+   * every rib crossing is checked for copper; the frame throws if either disagrees. */
+  const NC = FIG.columns;
+  if (!Number.isInteger(NC) || NC < 2) throw new Error("FIG.columns is not a column count: " + NC);
+
+  const cx = await CH.bootFlat({ kicker: "What goes wrong", counter: "04 / 09", src: "c27", fit: { min: 58, max: 80, maxLines: 4 } });
+  TX.reseed(CH.SEED + 4);
+  const dl = TXDECK.deck().light; if (dl.az !== -52 || dl.el !== 24) throw new Error("the chassis key moved: " + JSON.stringify(dl));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sm = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const hash = (a, b) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x632be5ab, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
+  const F = (x, y, n) => TX.fbm2(x, y, { octaves: n || 2 });
+  const rnd = CH.rng(CH.SEED + 404);
+
+  /* ---- THE TABLET, in its own local units (CSS px): u along the lines, v down the page ---------------------------- */
+  const ROT = 1.6 * Math.PI / 180, RC = Math.cos(ROT), RS = Math.sin(ROT);
+  const OX = -40, OY = 194, TW = 676;            /* the top left corner sits off the frame's left edge; it bleeds left and bottom */
+  const toL = (X, Y) => { const dx = X - OX, dy = Y - OY; return [dx * RC + dy * RS, -dx * RS + dy * RC]; };
+  const toS = (u, v) => [OX + u * RC - v * RS, OY + u * RS + v * RC];
+  const T = 40, FLOOR = T - 15, BARTOP = T - 4, EW = 13;
+  const UL = 104, UR = TW - 26, P0 = 128, P1 = TW - 48, G = 58;
+  const PW = (P1 - P0 - G * (NC - 1)) / NC;
+  const PANELS = []; for (let i = 0; i < NC; i++) { const a = P0 + i * (PW + G); PANELS.push([a, a + PW]); }
+  const RIBS = []; for (let i = 0; i < NC - 1; i++) RIBS.push((PANELS[i][1] + PANELS[i + 1][0]) / 2);
+  const VP0 = 150, LINE0 = 36, PITCH = 58, BR = 14;
+  const NL = Math.ceil((toL(0, 1400)[1] - VP0 - LINE0) / PITCH) + 1;
+  const lineV = k => VP0 + LINE0 + k * PITCH;
+  /* the columns were set separately, so their lines do not align: each later panel sits a fraction of a line lower */
+  const OFF = PITCH / NC, lineP = (k, p) => lineV(k) + p * OFF;
+  /* the words of every line of every panel, as [u0, u1] capsules; paragraphs end on a short line and open indented */
+  const WORDS = PANELS.map(([a, b], pi) => { const out = []; let indent = 0;
+    for (let k = 0; k < NL; k++) { const short = (k + pi * 3) % 7 === 6, end = short ? a + (b - a) * (0.35 + 0.3 * rnd()) : b - 4 - rnd() * 10, w = []; let p = a + 6 + indent;
+      while (p < end - 16) { const q = Math.min(end, p + (rnd() < 0.25 ? 34 + rnd() * 10 : 44 + rnd() * 66)); if (q - p > 2 * BR + 4) w.push([p, q]); p = q + 9; }
+      out.push(w); indent = short ? 22 : 0; } return out; });
+  /* the head: an incised title in two long bars across both panels, a short byline under it */
+  const HEAD = [[P0 + 40, P0 + 290, 62, 15], [P0 + 304, P1 - 40, 62, 15], [P0 + 150, P0 + 260, 104, 7], [P0 + 272, P1 - 160, 104, 7]];
+
+  /* ---- THE WIRE, in reading order as the software read it: every line straight across all panels, then the next ----- */
+  const PATH = [];                                /* local [u, v, z] */
+  const WZ = T + 3.6, WR = 3.6;
+  PATH.push([UL - 34, VP0 - 22, T + 1], [UL - 12, VP0 - 8, T + 3]);   /* the cut end, lying on the margin */
+  for (let k = 0; k < NL; k++) {
+    const ltr = k % 2 === 0, o = ltr ? 1 : -1, run = [[UL, lineP(k, 0), WZ]];
+    for (let i = 0; i < NC - 1; i++) run.push([PANELS[i][1] + 4, lineP(k, i), WZ], [PANELS[i + 1][0] - 4, lineP(k, i + 1), WZ]);
+    run.push([UR, lineP(k, NC - 1), WZ]);
+    if (!ltr) run.reverse();
+    run.forEach(q => PATH.push(q));
+    const b = run[run.length - 1][0], v = run[run.length - 1][1];
+    /* round the margin pin to the next line, on its outer side */
+    const c = b + o * 7; PATH.push([c + o * 3, v + 8, WZ], [c + o * 3, v + PITCH - 8, WZ]); if (k + 1 >= NL) break;
+  }
+  const PINS = []; for (let k = 0; k < NL; k++) { PINS.push([UL, lineP(k, 0), "m"], [UR, lineP(k, NC - 1), "m"]); RIBS.forEach((r, i) => PINS.push([r, (lineP(k, i) + lineP(k, i + 1)) / 2, "g"])); }
+
+  /* ---- THE BUFFERS, per device pixel: height in CSS px and a material id ------------------------------------------- */
+  const GROUND = 0, STONE = 1, FLOORM = 2, BAR = 3, COPPER = 4, BRASS = 5, ARRIS = 6, INCISE = 7;
+  const DW = 2160, DH = 2700, HB = new Float32Array(DW * DH), MB = new Uint8Array(DW * DH);
+  const capS = (u, v, a, b, vc, r) => { const du = Math.max(0, a + r - u, u - (b - r)), dv = v - vc; return r - Math.hypot(du, dv); };
+  for (let j = 0; j < DH; j++) {
+    const Y = (j + 0.5) / 2;
+    for (let i = 0; i < DW; i++) {
+      const X = (i + 0.5) / 2, k0 = j * DW + i, L = toL(X, Y), u = L[0], v = L[1];
+      let e = Math.min(u, TW - u, v);
+      if (e < 24) e += 4 * TX.simplex2((u + v) / 64, 7.1) + 1.3 * TX.simplex2((u + v) / 15, 3.3);
+      if (e <= 0) { HB[k0] = 0.35 * hash(i >> 1, j >> 1) + 0.25 * TX.simplex2(X / 3, Y / 9); MB[k0] = GROUND; continue; }
+      let h, m;
+      if (e < EW) { const q = e / EW; h = T * (0.52 + 0.48 * Math.sqrt(sm(0, 1, q))) + 2.2 * (1 - q) * TX.simplex2(u / 6 + 9, v / 6); m = ARRIS; }
+      else { h = T; m = STONE; }
+      /* pits and the odd shell in the stone */
+      { const ci = Math.floor(u / 15), cj = Math.floor(v / 15), hp = hash(ci + 911, cj + 77);
+        if (hp < 0.09) { const pu = (ci + hash(ci, cj)) * 15, pv = (cj + hash(cj, ci)) * 15, pr = 0.9 + 3 * Math.pow(hash(ci + 3, cj), 2), d = Math.hypot(u - pu, v - pv); if (d < pr) h -= 1.6 * (1 - d / pr); } }
+      if (m === STONE) {
+        /* incised head */
+        for (let n = 0; n < HEAD.length; n++) { const H = HEAD[n], s = capS(u, v, H[0], H[1], H[2], H[3]); if (s > 0) { h = T - 6 * sm(0, 2.6, s); m = INCISE; break; } }
+        /* the sunken panels and their bars */
+        if (v > VP0) for (let p = 0; p < NC; p++) { const a = PANELS[p][0], b = PANELS[p][1]; if (u < a || u > b) continue;
+          const di = Math.min(u - a, b - u, v - VP0);
+          if (di < 5) { h = T - 15 * sm(0, 5, di); m = STONE; }
+          else { h = FLOOR + 0.45 * TX.simplex2(u / 16, v / 16) + 0.15 * TX.simplex2(u / 5, v / 5); m = FLOORM;
+            const kk = Math.round((v - VP0 - LINE0 - p * OFF) / PITCH);
+            if (kk >= 0 && kk < NL) { const vc = lineP(kk, p), ws = WORDS[p][kk];
+              for (let n = 0; n < ws.length; n++) { if (u < ws[n][0] - 1 || u > ws[n][1] + 1) continue; const s = capS(u, v, ws[n][0], ws[n][1], vc, BR);
+                if (s > 0) { h = FLOOR + 11 * Math.sqrt(sm(0, 4.2, s)); m = BAR; } break; } } }
+          break; }
+      }
+      HB[k0] = h; MB[k0] = m;
+    }
+  }
+  /* stamp a tube along a segment, local or screen coordinates, z linear along it */
+  function tubeSeg(A, B, r, mat, screen) {
+    const a = screen ? A : toS(A[0], A[1]).concat(A[2]), b = screen ? B : toS(B[0], B[1]).concat(B[2]);
+    const x0 = Math.max(0, Math.floor((Math.min(a[0], b[0]) - r - 1) * 2)), x1 = Math.min(DW - 1, Math.ceil((Math.max(a[0], b[0]) + r + 1) * 2));
+    const y0 = Math.max(0, Math.floor((Math.min(a[1], b[1]) - r - 1) * 2)), y1 = Math.min(DH - 1, Math.ceil((Math.max(a[1], b[1]) + r + 1) * 2));
+    const ex = b[0] - a[0], ey = b[1] - a[1], ll = ex * ex + ey * ey || 1;
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
+      const X = (i + 0.5) / 2, Y = (j + 0.5) / 2, t = clamp(((X - a[0]) * ex + (Y - a[1]) * ey) / ll, 0, 1), d = Math.hypot(X - a[0] - ex * t, Y - a[1] - ey * t);
+      if (d >= r) continue; const z = a[2] + (b[2] - a[2]) * t + Math.sqrt(r * r - d * d), k = j * DW + i;
+      if (z > HB[k]) { HB[k] = z; MB[k] = mat; }
+    }
+  }
+  function dome(X0, Y0, r, base, top, mat) {
+    for (let j = Math.max(0, Math.floor((Y0 - r) * 2)); j <= Math.min(DH - 1, Math.ceil((Y0 + r) * 2)); j++) for (let i = Math.max(0, Math.floor((X0 - r) * 2)); i <= Math.min(DW - 1, Math.ceil((X0 + r) * 2)); i++) {
+      const d = Math.hypot((i + 0.5) / 2 - X0, (j + 0.5) / 2 - Y0); if (d >= r) continue;
+      const q = d / r, z = base + (top - base) * Math.sqrt(1 - q * q) * (q > 0.86 ? 0.8 + 0.2 * (1 - q) / 0.14 : 1), k = j * DW + i;
+      if (z > HB[k]) { HB[k] = z; MB[k] = mat; }
+    }
+  }
+  for (let n = 0; n + 1 < PATH.length; n++) tubeSeg(PATH[n], PATH[n + 1], WR, COPPER, false);
+  PINS.forEach(p => { const s = toS(p[0], p[1]); dome(s[0], s[1], 5, T, T + 8, BRASS); dome(s[0], s[1], p[2] === "g" ? 9.5 : 8.5, T + 6, T + 13, BRASS); });
+
+  /* ---- ON THE BAIZE: a spare coil of the same wire and three loose pins, under the type ---------------------------- */
+  const COIL = { x: 868, y: 1098 };
+  for (let n = 0; n < 7; n++) { const R0 = 50 + n * 4.6, ox = 3.5 * Math.cos(n * 1.9), oy = 3.5 * Math.sin(n * 1.9), z = 2.2 + (n % 2) * 3.2, seg = 72, pts = [];
+    for (let q = 0; q <= seg; q++) { const an = q / seg * Math.PI * 2, rr = R0 * (1 + 0.03 * Math.sin(an * 3 + n)); pts.push([COIL.x + ox + Math.cos(an) * rr, COIL.y + oy + Math.sin(an) * rr * 0.96, z]); }
+    for (let q = 0; q < seg; q++) tubeSeg(pts[q], pts[q + 1], 4.4, COPPER, true); }
+  { const end = [[COIL.x - 70, COIL.y + 26, 3], [COIL.x - 112, COIL.y + 62, 4.2], [COIL.x - 128, COIL.y + 108, 4.2], [COIL.x - 118, COIL.y + 128, 4.2]]; for (let q = 0; q + 1 < end.length; q++) tubeSeg(end[q], end[q + 1], 4.4, COPPER, true); }
+  const LOOSE = [[766, 1192, 0.5], [976, 1186, 2.4], [990, 1000, 1.2]];
+  LOOSE.forEach(([x, y, an]) => { const dx = Math.cos(an), dy = Math.sin(an); tubeSeg([x, y, 0.2], [x + dx * 30, y + dy * 30, 0.2], 2.6, BRASS, true); dome(x + dx * 33, y + dy * 33, 7.5, 0, 6.5, BRASS); });
+
+  /* ---- COUNT BACK WHAT IS DRAWN ---------------------------------------------------------------------------------- */
+  const matAt = (X, Y) => MB[Math.floor(Y * 2) * DW + Math.floor(X * 2)];
+  { const vRow = lineV(1) + OFF / 2; let runs = 0, on = false;
+    for (let u = 2; u < TW - 2; u += 0.5) { const s = toS(u, vRow); if (s[0] < 0 || s[0] >= 1080) continue; const m = matAt(s[0], s[1]), inP = m === FLOORM || m === BAR; if (inP && !on) runs++; on = inP; }
+    if (runs !== FIG.columns) throw new Error("column panels drawn " + runs + " vs FIG.columns " + FIG.columns); }
+  let crossings = 0, visibleLines = 0;
+  for (let k = 0; k < NL; k++) { const s0 = toS(UR, lineP(k, NC - 1)); if (s0[1] > 1340) continue; visibleLines++;
+    RIBS.forEach((r, i) => { const ua = PANELS[i][1] + 4, ub = PANELS[i + 1][0] - 4, va = lineP(k, i), vb = lineP(k, i + 1), at = uu => va + (vb - va) * (uu - ua) / (ub - ua);
+      const sa = toS(r - 15, at(r - 15)), sb = toS(r + 15, at(r + 15)); if (matAt(sa[0], sa[1]) === COPPER && matAt(sb[0], sb[1]) === COPPER) crossings++; }); }
+  if (crossings !== visibleLines * (NC - 1)) throw new Error("the wire crosses the gutter " + crossings + " times on " + visibleLines + " lines");
+
+  /* ---- THE RELIEF ------------------------------------------------------------------------------------------------ */
+  const C = { baize: TXLOOK.lin("#8e2446"), baize2: TXLOOK.lin("#6a1a46"), stone: TXLOOK.lin("#f6d896"), stone2: TXLOOK.lin("#e9bf78"), shell: TXLOOK.lin("#c4925a"),
+    arris: TXLOOK.lin("#e6b676"), floor: TXLOOK.lin("#a2423c"), floor2: TXLOOK.lin("#7c2f44"), bar: TXLOOK.lin("#ffd690"), incise: TXLOOK.lin("#a5492f"),
+    copper: TXLOOK.lin("#ee7f4a"), tarnish: TXLOOK.lin("#9c4630"), brass: TXLOOK.lin("#e7ac45") };
+  const mixL = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const scl = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  const albedo = (X, Y, m) => {
+    switch (m) {
+      case GROUND: { const f = F(X / 90, Y / 90, 2), fib = hash(Math.floor(X * 2), Math.floor(Y * 0.7)); return scl(mixL(C.baize, C.baize2, 0.35 + 0.35 * f), 0.92 + 0.14 * fib); }
+      case STONE: case ARRIS: { const L = toL(X, Y), f = F(L[0] / 70, L[1] / 70, 3), g = F(L[0] / 9, L[1] / 9, 1); let a = mixL(m === ARRIS ? C.arris : C.stone, C.stone2, clamp(0.4 + 0.5 * f, 0, 1));
+        if (g > 0.55) a = mixL(a, C.shell, Math.min(0.5, (g - 0.55) * 2)); return scl(a, 0.95 + 0.07 * g); }
+      case FLOORM: { const L = toL(X, Y), f = F(L[0] / 40, L[1] / 40, 2); return scl(mixL(C.floor, C.floor2, clamp(0.4 + 0.6 * f, 0, 1)), 0.94 + 0.08 * hash(Math.floor(L[0] / 3), Math.floor(L[1] / 2))); }
+      case BAR: { const L = toL(X, Y), f = F(L[0] / 80, L[1] / 80, 2); return scl(C.bar, 0.96 + 0.06 * f); }
+      case INCISE: return C.incise;
+      case COPPER: { const f = F(X / 26, Y / 26, 2); return mixL(C.copper, C.tarnish, clamp((f - 0.15) * 1.6, 0, 0.75)); }
+      case BRASS: return scl(C.brass, 0.95 + 0.1 * F(X / 6, Y / 6, 1));
+    }
+    return C.stone;
+  };
+  const RL = TXLOOK.reliefLight(CH.TONE);
+  const pool = (X, Y) => { const d = Math.hypot((X - 330) / 1.0, (Y - 520) / 1.15); return 0.6 + 0.4 * Math.exp(-d * d / (2 * 560 * 560)); };
+  TXBENCH.relief(cx, { x: 0, y: 0, w: 1080, h: 1350, scale: 2,
+    height: (X, Y) => HB[Math.floor(Y * 2) * DW + Math.floor(X * 2)], material: (X, Y) => MB[Math.floor(Y * 2) * DW + Math.floor(X * 2)], albedo,
+    spec: { [GROUND]: [0.03, 4], [STONE]: [0.07, 8], [ARRIS]: [0.07, 8], [FLOORM]: [0.05, 6], [BAR]: [0.1, 10], [INCISE]: [0.05, 6], [COPPER]: [1.5, 46], [BRASS]: [1.7, 60] },
+    keyColor: RL.keyColor, ambColor: TXLOOK.lin("#a382ee", 1.0), keyMask: pool,
+    ambient: 0.48, diffuse: 1.5, ao: 0.85, aoRadius: 9, shadow: 0.84, softness: 6, castLength: 150, dither: true });
+
+  /* the key's warmth on its side, the baize cooling toward the lower right */
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  { cx.save(); cx.globalCompositeOperation = "soft-light"; const g = cx.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, "rgba(255,200,140,0.32)"); g.addColorStop(0.55, "rgba(255,180,140,0.06)"); g.addColorStop(1, "rgba(110,80,220,0.22)");
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350); cx.restore(); }
+  const base = document.createElement("canvas"); base.width = DW; base.height = DH; base.getContext("2d").drawImage(cx.canvas, 0, 0);
+
+  /* ---- THE SEATS, once, on their own layer ------------------------------------------------------------------------ */
+  const seats = document.createElement("canvas"); seats.width = DW; seats.height = DH;
+  { const sx = seats.getContext("2d"); sx.scale(2, 2);
+    CH.seat(sx, { sel: ".hook, .dek", a: 0.3, fade: 110 });
+    [".kick", ".count"].forEach(s => CH.seat(sx, { sel: s, a: 0.3, fade: 90 }));
+    [".src", ".tx-site"].forEach(s => CH.seat(sx, { sel: s, a: 0.36, fade: 80 }));
+    TXLOOK.footWash(sx, { tone: CH.TONE, a: 0.3, height: 180 }); }
+  const hk = document.getElementById("hook").getBoundingClientRect(), dk = document.getElementById("dek").getBoundingClientRect();
+  if (hk.left < 64 || dk.right > 1000 || dk.bottom > 1200) throw new Error("the type leaves its column: " + JSON.stringify([hk.left, dk.right, dk.bottom]));
+  { const tr = toS(TW, 0), br = toS(TW, toL(0, dk.bottom)[1]); if (Math.max(tr[0], br[0]) + 40 > hk.left) throw new Error("the type meets the tablet edge"); }
+
+  /* ---- THE MOTION: a glint runs the wire in the order the software read it, and each pin flashes as it passes ------ */
+  const SP = []; let acc = 0; for (let n = 0; n < PATH.length; n++) { const s = toS(PATH[n][0], PATH[n][1]); if (n) acc += Math.hypot(s[0] - SP[n - 1][0], s[1] - SP[n - 1][1]); SP.push([s[0], s[1], acc]); }
+  const along = d => { for (let n = 1; n < SP.length; n++) if (SP[n][2] >= d) { const a = SP[n - 1], b = SP[n], t = (d - a[2]) / Math.max(1e-6, b[2] - a[2]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; } return null; };
+  const pinD = PINS.map(p => { const s = toS(p[0], p[1]); let best = 1e9, bd = 0; for (let n = 1; n < SP.length; n++) { const a = SP[n - 1], b = SP[n], ex = b[0] - a[0], ey = b[1] - a[1], ll = ex * ex + ey * ey || 1, t = clamp(((s[0] - a[0]) * ex + (s[1] - a[1]) * ey) / ll, 0, 1), d = Math.hypot(s[0] - a[0] - ex * t, s[1] - a[1] - ey * t); if (d < best) { best = d; bd = a[2] + t * (b[2] - a[2]); } } return [s[0], s[1], bd]; });
+  const SPEED = 520, START = SP[1][2];
+  async function develop(c, t) {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(base, 0, 0); c.setTransform(2, 0, 0, 2, 0, 0);
+    if (t > 0) {
+      const ramp = sm(0, 0.4, t), head = START + t * SPEED;
+      c.save(); c.globalCompositeOperation = "screen";
+      for (let q = 0; q < 26; q++) { const p = along(head - q * 5); if (!p || p[1] > 1360) continue; const a = ramp * 0.9 * Math.pow(1 - q / 26, 2), r = q ? 7 : 11;
+        const g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 2); g.addColorStop(0, "rgba(255,240,205," + a + ")"); g.addColorStop(1, "rgba(255,190,120,0)"); c.fillStyle = g; c.fillRect(p[0] - r * 2, p[1] - r * 2, r * 4, r * 4); }
+      pinD.forEach(p => { const dd = head - p[2]; if (dd < 0 || dd > 700) return; const a = ramp * 0.85 * Math.exp(-dd / 160);
+        const g = c.createRadialGradient(p[0] - 2, p[1] - 2, 0, p[0], p[1], 26); g.addColorStop(0, "rgba(255,236,190," + a + ")"); g.addColorStop(0.4, "rgba(255,200,110," + (a * 0.5) + ")"); g.addColorStop(1, "rgba(255,180,90,0)"); c.fillStyle = g; c.fillRect(p[0] - 26, p[1] - 26, 52, 52); });
+      c.restore();
+    }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(seats, 0, 0); c.setTransform(2, 0, 0, 2, 0, 0);
+    TXDECK.finish(c);
+  }
+  console.error("FRAME04 lines " + NL + " visible " + visibleLines + " crossings " + crossings + " panelW " + PW.toFixed(1) + " pins " + PINS.length);
+  await develop(cx, 0);
+  window.txMotion = { seconds: 9.5, actors: ["wire-glint:drive", "brass-pins:blink"], frame: async (t) => { await develop(cx, t); } };
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -176,12 +176,11 @@ primary_image:
   - bottom
 accent: none
 claims:
-- c5
 - c6
 - c7
 type:
   hook: The wrong paper came up first
-  dek: To show the old way, Day searched a library database with his nose nearly on the screen. The top result was someone else's paper, in Korean. His own AI workflow finds the paper and hands him a link.
+  dek: To show the old way, Day searched a library database with his nose nearly on the screen. The top result for a paper he knows by heart was someone else's, in Korean.
 job: Shows the search that failed and the workflow that replaced it.
 numerals: []
 composition:
@@ -333,7 +332,7 @@ data_in_art:
 
 ```yaml
 slide: 6
-layout: GRID
+layout: OBJECT_AND_CAPTION
 primary_image:
   subject: a big rubber stamp hovering over a proof sheet of twenty small colourful charts, nineteen already thumped with the same plum block, one bright chart still showing under the stamp's shadow
   rect:

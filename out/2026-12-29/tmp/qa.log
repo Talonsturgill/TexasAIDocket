@@ -1,0 +1,27 @@
+[warn] slide-01.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-02.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-03.html  fails=0 warns=2
+    warn: top-loaded composition: the bottom third carries 61% of this slide's own average craft density (top 56% / mid 66% / bottom 30% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-04.html  fails=0 warns=2
+    warn: console error: TXBENCH: RELIEF {"height_range":53.246775671839714,"materials":8,"cast_fraction":0.5769360425240054,"area":1,"render_ms":9776}
+    warn: console error: FRAME04 lines 19 visible 16 crossings 16 panelW 221.0 pins 57
+[warn] slide-05.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-06.html  fails=0 warns=3
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+    warn: worst-point contrast 4.0 on 'Just 8.5 percent of the PDFs passed a ch' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 4.5 on 'c35 c36' (box mean 5.4) -- below the rubric's 4.5 line somewhere along the run of the text
+[warn] slide-07.html  fails=0 warns=2
+    warn: top-loaded composition: the bottom third carries 69% of this slide's own average craft density (top 49% / mid 49% / bottom 29% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-08.html  fails=0 warns=4
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: worst-point contrast 3.9 on 'texasaidocket.com' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 3.7 on 'UT News says a federal deadline in April' (box mean 5.5) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 3.6 on 'c14 c19' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text
+[warn] slide-09.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+verdict: WARN  (report -> out/2026-12-29/render/machine_qa.json)

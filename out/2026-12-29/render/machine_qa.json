@@ -1,0 +1,132 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3403,
+        0.4958,
+        0.6728
+      ],
+      "band_ratio": 1.3174
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.3845,
+        0.3382,
+        0.7004
+      ],
+      "band_ratio": 1.4452
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 61% of this slide's own average craft density (top 56% / mid 66% / bottom 30% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.5567,
+        0.6618,
+        0.3033
+      ],
+      "band_ratio": 0.6091
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXBENCH: RELIEF {\"height_range\":53.246775671839714,\"materials\":8,\"cast_fraction\":0.5769360425240054,\"area\":1,\"render_ms\":9776}",
+        "console error: FRAME04 lines 19 visible 16 crossings 16 panelW 221.0 pins 57"
+      ],
+      "bands": [
+        0.7647,
+        0.7647,
+        0.8309
+      ],
+      "band_ratio": 1.0534
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.8697,
+        0.5063,
+        0.5
+      ],
+      "band_ratio": 0.8069
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.0 on 'Just 8.5 percent of the PDFs passed a ch' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.5 on 'c35 c36' (box mean 5.4) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.3971,
+        0.6155,
+        0.5018
+      ],
+      "band_ratio": 0.9944
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 69% of this slide's own average craft density (top 49% / mid 49% / bottom 29% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4916,
+        0.4937,
+        0.2886
+      ],
+      "band_ratio": 0.6897
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "worst-point contrast 3.9 on 'texasaidocket.com' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.7 on 'UT News says a federal deadline in April' (box mean 5.5) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.6 on 'c14 c19' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4517,
+        0.8571,
+        0.7408
+      ],
+      "band_ratio": 1.0802
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.7521,
+        0.8655,
+        0.8143
+      ],
+      "band_ratio": 1.0043
+    }
+  ],
+  "fails": 0,
+  "warns": 17,
+  "verdict": "WARN"
+}

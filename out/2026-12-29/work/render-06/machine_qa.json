@@ -1,0 +1,22 @@
+{
+  "slides": [
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.0 on 'Just 8.5 percent of the PDFs passed a ch' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.5 on 'c35 c36' (box mean 5.4) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.3971,
+        0.6155,
+        0.5018
+      ],
+      "band_ratio": 0.9944
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
+}

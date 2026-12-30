@@ -1,0 +1,4 @@
+print_ban: FAIL, 2 problem(s)
+
+  - 4 of 9 frames stand in a world (a rendered frame that calls TXT.sky, a built interior or a measured material relief), and the floor is 5. A render in a flat background colour is an object in a void, the finding under thirty two decks. Five calls build the world: TXT.sky, TXT.deckRig, TXT.ground with a surface, TXT.contact, TXT.weather. See examples/world-proof/
+  - slide-01.html, slide-02.html, slide-03.html, slide-07.html, slide-08.html render a subject that stands in neither the world (TXT.sky) nor a room (TXT.interior), before the kept snapshot. An interior is a room built as geometry, never a flat background colour behind an object, which is the void every rendered frame of no. 32 shipped in

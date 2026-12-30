@@ -33,9 +33,9 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `The old way`
 - counter: `03 / 09`
 - headline (verbatim): `The wrong paper came up first`
-- dek (verbatim): `To show the old way, Day searched a library database with his nose nearly on the screen. The top result was someone else's paper, in Korean. His own AI workflow finds the paper and hands him a link.`
+- dek (verbatim): `To show the old way, Day searched a library database with his nose nearly on the screen. The top result for a paper he knows by heart was someone else's, in Korean.`
 - labels: []
-- claim ids (the `src` furniture): `c5 c6 c7`
+- claim ids (the `src` furniture): `c6 c7`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.

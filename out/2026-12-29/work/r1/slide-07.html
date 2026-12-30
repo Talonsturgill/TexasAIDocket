@@ -1,0 +1,246 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-29, frame 7 of 9, THE TOOL (c13 c22 c23 c24). LOOK V2 people.
+     THE DESK UNDER THE WHITEBOARD. A faculty office by day: a whiteboard on a teal wall crowded with coral, mustard,
+     green and plum marker loops, arrows and boxes (no letter, no digit), a phone propped on a stand at the left whose
+     screen holds a photo of that same scrawl, and FIG.outputs thick card pages standing in oak slot blocks across the
+     desk, an HTML page, an Easy-Read page and a layout kept page, each rimmed in signal aqua (the deck's one meaning:
+     a page built for a screen reader to read). Seated eye height, a normal lens, window sun from the right.
+     Type low, across the plum felt desk pad in the foreground. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:900px; width:900px; text-align:left">One upload comes back three ways</h1>
+<p class="dek" id="dek" data-follow="14" style="left:82px; width:920px; font-size:27px; line-height:1.36">UT is scaling Day's workflow into ClearDay. Give it an academic PDF or a whiteboard photo and it returns HTML, an Easy-Read PDF or a PDF that keeps its layout. UT says it works best with academic articles today.</p>
+<style>.lab{font-size:25px !important}.lab.plain{background:rgba(52,22,78,0.86) !important;box-shadow:0 6px 18px rgba(40,12,60,0.35) !important}</style>
+<div class="lab plain" id="lab0">HTML</div>
+<div class="lab plain" id="lab1">Easy-Read</div>
+<div class="lab plain" id="lab2">Layout kept</div>
+<script>window.FIG = {"outputs": 3};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-29-readingroom-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SET, metres, y up, the camera on +z. The desk top stands at DESK, the wall at WALLZ. */
+const DESK = 0.76, WALLZ = -0.95;
+const PAGE_S = 1.3;                       /* card stock pages half again letter size, so three own the middle of the frame */
+const LAYOUTS = ['html', 'easy', 'keep']; /* the three ways, in the copy's order: HTML, Easy-Read, a PDF that keeps its layout */
+const PAGES = [                            /* x, z, yaw: dealt across the desk, the last nearest */
+  [-0.04, -0.68, 0.13],
+  [0.27, -0.6, 0.02],
+  [0.58, -0.52, -0.1]
+];
+const CAM = { from: [0.19, 1.2, 1.45], look: [0.19, 0.91, -0.55], fov: 40 };
+const KEY = { az: 22, el: 32 };            /* window sun from the right, a little in front */
+
+/* THE SCRAWL: loops, arrows, boxes, underlines and wiggles in marker. Never a letter or a digit. Drawn in board units
+ * 0..1 on any canvas, so the board and the photo of it on the phone are the same drawing. */
+function scrawl(g, w, h, o) {
+  o = o || {};
+  const r = CH.rng(7707), INKS = ['#ff5a3c', '#f0a417', '#14915a', '#5b2a86', '#1d6fd6', '#e0386b'];
+  const lw = (o.lw || 1) * w / 1150;
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const stroke = (col, wd, path) => {
+    g.strokeStyle = col; g.lineWidth = wd; g.globalAlpha = 0.9; g.beginPath(); path(); g.stroke();
+    if (!o.flat) { g.globalAlpha = 0.18; g.strokeStyle = '#ffffff'; g.lineWidth = wd * 0.28; g.beginPath(); path(); g.stroke(); }  /* the dry streak down a marker line */
+    g.globalAlpha = 1;
+  };
+  const wob = (x, y, k) => [x + (r() - 0.5) * k, y + (r() - 0.5) * k];
+  /* ghosting first: last week's erased work, faint */
+  if (!o.flat) for (let i = 0; i < 26; i++) { g.globalAlpha = 0.05 + 0.05 * r(); g.strokeStyle = '#7d6f9a'; g.lineWidth = lw * (2 + 4 * r());
+    g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * w * 0.12; y += (r() - 0.5) * h * 0.08; g.lineTo(x, y); } g.stroke(); }
+  g.globalAlpha = 1;
+  const items = [];
+  /* boxes, hand drawn, some with a wiggle line inside */
+  for (let i = 0; i < 16; i++) items.push(['box', r() * 0.9 + 0.02, r() * 0.84 + 0.04, 0.05 + r() * 0.08, 0.05 + r() * 0.07]);
+  for (let i = 0; i < 12; i++) items.push(['loop', r() * 0.9 + 0.05, r() * 0.86 + 0.07, 0.015 + r() * 0.03]);
+  for (let i = 0; i < 22; i++) items.push(['arrow', r() * 0.9 + 0.05, r() * 0.9 + 0.05, (r() - 0.5) * 0.24, (r() - 0.5) * 0.24]);
+  for (let i = 0; i < 60; i++) items.push(['wig', r() * 0.88 + 0.03, r() * 0.92 + 0.04, 0.04 + r() * 0.1]);
+  for (let i = 0; i < 8; i++) items.push(['ring', r() * 0.9 + 0.05, r() * 0.86 + 0.07, 0.025 + r() * 0.04]);
+  items.forEach((it, n) => {
+    const col = INKS[(n * 5 + Math.floor(r() * 3)) % INKS.length], wd = lw * (3.2 + r() * 2.4);
+    const X = (u) => u * w, Y = (v) => v * h;
+    if (it[0] === 'box') { const x = X(it[1]), y = Y(it[2]), bw = X(it[3]), bh = Y(it[4]);
+      stroke(col, wd, () => { const p = [wob(x, y, wd), wob(x + bw, y, wd), wob(x + bw, y + bh, wd), wob(x, y + bh, wd), wob(x + wd, y - wd * 0.5, wd)]; g.moveTo(p[0][0], p[0][1]); p.slice(1).forEach((q) => g.lineTo(q[0], q[1])); });
+      if (r() > 0.4) stroke(INKS[(n + 2) % INKS.length], wd * 0.7, () => { let xx = x + bw * 0.15; g.moveTo(xx, y + bh * 0.5); while (xx < x + bw * 0.85) { xx += bw * 0.07; g.quadraticCurveTo(xx - bw * 0.035, y + bh * (0.5 + (r() > 0.5 ? 0.18 : -0.18)), xx, y + bh * 0.5); } });
+    } else if (it[0] === 'loop') { const cx = X(it[1]), cy = Y(it[2]), rr = X(it[3]);
+      stroke(col, wd, () => { for (let a = 0; a < 6.283 * 2.6; a += 0.2) { const q = rr * (0.35 + a / 18), x = cx + Math.cos(a) * q * 1.3, y = cy + Math.sin(a) * q; if (a) g.lineTo(x, y); else g.moveTo(x, y); } });
+    } else if (it[0] === 'ring') { const cx = X(it[1]), cy = Y(it[2]), rr = X(it[3]);
+      stroke(col, wd * 1.1, () => { g.ellipse(cx, cy, rr * 1.4, rr * 0.8, (r() - 0.5) * 0.6, 0.2, 6.6); });
+    } else if (it[0] === 'arrow') { const x0 = X(it[1]), y0 = Y(it[2]), x1 = x0 + X(it[3]), y1 = y0 + Y(it[4]);
+      const mx = (x0 + x1) / 2 + (r() - 0.5) * w * 0.12, my = (y0 + y1) / 2 + (r() - 0.5) * h * 0.12;
+      stroke(col, wd, () => { g.moveTo(x0, y0); g.quadraticCurveTo(mx, my, x1, y1); });
+      const a = Math.atan2(y1 - my, x1 - mx), L = w * 0.022;
+      stroke(col, wd, () => { g.moveTo(x1 - Math.cos(a - 0.5) * L, y1 - Math.sin(a - 0.5) * L); g.lineTo(x1, y1); g.lineTo(x1 - Math.cos(a + 0.5) * L, y1 - Math.sin(a + 0.5) * L); });
+    } else { const x0 = X(it[1]), y0 = Y(it[2]), len = X(it[3]);   /* a wiggle: a sine run, never a letter shape */
+      stroke(col, wd * 0.8, () => { for (let k = 0; k <= 40; k++) { const t = k / 40, x = x0 + len * t, y = y0 + Math.sin(t * len / w * 160 + n) * h * 0.006; if (k) g.lineTo(x, y); else g.moveTo(x, y); } });
+    }
+  });
+}
+
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'outputs') throw new Error('FIG must carry exactly outputs: ' + Object.keys(FIG).join(','));
+  if (!Number.isInteger(FIG.outputs) || FIG.outputs < 1) throw new Error('FIG.outputs is not a positive whole number');
+  if (FIG.outputs !== LAYOUTS.length || FIG.outputs !== PAGES.length) throw new Error('FIG.outputs is ' + FIG.outputs + ', the frame lays out ' + LAYOUTS.length + ' pages');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The tool', counter: '07 / 09', src: 'c13 c22 c23 c24', fit: { min: 78, max: 92, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: CAM.fov, near: 0.03, far: 40, fog: 0 });
+  TXT.frame(R, { fov: CAM.fov, from: CAM.from, look: CAM.look });
+
+  /* ---- THE ROOM: a faculty office, teal walls, the window on the right ---- */
+  const room = TXT.interior(R, { w: 4.6, d: -WALLZ * 2, h: 3.0, floor: 'concrete', wall: 0x138a94, trim: 0x3c2a52, window: 'right', light: 0.55 });
+
+  /* ---- THE DESK: a long oak top with a rounded edge ---- */
+  const oak = CH.woodMat(THREE, 0xc98340, [2.4, 1.2], 29, { roughness: 0.5, clearcoat: 0.3 }); oak.name = 'oak-desk-veneer';
+  const desk = CH.rb(3.2, 0.045, 3.0, 0.012, oak, 0.3, DESK - 0.0225, WALLZ + 1.5); desk.receiveShadow = true; desk.castShadow = true; room.add(desk);
+
+  /* ---- THE DESK PAD: plum wool felt with a stitched rim, the type's floor ---- */
+  const feltTex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const r = CH.rng(41); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26000; i++) { g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.35)' : 'rgba(60,20,70,.12)'; const a = r() * 6.28, l = 2 + r() * 6; g.save(); g.translate(r() * w, r() * h); g.rotate(a); g.fillRect(0, 0, l, 1); g.restore(); } }, [3, 2]);
+  const felt = new THREE.MeshPhysicalMaterial({ name: 'wool-felt-pad', color: 0x4a1f66, map: feltTex, roughness: 0.95, sheen: 0.35, sheenColor: new THREE.Color(0x9a62b8), sheenRoughness: 0.7 });
+  felt.userData.txSurface = 'fabric';
+  const PADZ0 = -0.76, PADZ1 = 1.4, PADX0 = -0.8, PADX1 = 1.2;
+  const pad = CH.rb(PADX1 - PADX0, 0.005, PADZ1 - PADZ0, 0.0024, felt, (PADX0 + PADX1) / 2, DESK + 0.0025, (PADZ0 + PADZ1) / 2); pad.receiveShadow = true; room.add(pad);
+  const thread = new THREE.MeshStandardMaterial({ name: 'stitch-thread', color: 0xe9a3c8, roughness: 0.7 });
+  { const m = 0.018, pts = [[PADX0 + m, PADZ0 + m], [PADX1 - m, PADZ0 + m]];
+    const st = TXT.tube(pts.map((q) => [q[0], DESK + 0.0052, q[1]]), 0.0009, thread, { segments: 40, radial: 6 }); st.userData.txBevel = false; room.add(st); }
+
+  /* ---- THE WHITEBOARD: porcelain steel in an anodised frame, a tray of markers and an eraser ---- */
+  const BW = 1.75, BH = 1.12, BX = -0.07, BY0 = DESK + 0.12, BZ = WALLZ + 0.105;   /* the back wall is 0.2 thick, its face at WALLZ + 0.1 */
+  const boardTex = CH.canvasTex(THREE, 3072, Math.round(3072 * BH / BW), (g, w, h) => {
+    g.fillStyle = '#fbf7f2'; g.fillRect(0, 0, w, h);
+    const sh = g.createLinearGradient(0, 0, w, h); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(220,206,236,0.18)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(0, 0, w, h);
+    scrawl(g, w, h, {});
+  });
+  const porcelain = new THREE.MeshPhysicalMaterial({ name: 'porcelain-board', map: boardTex, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.12 });
+  porcelain.userData.txSurface = false;
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), porcelain); board.position.set(BX, BY0 + BH / 2, BZ + 0.012); board.receiveShadow = true; board.userData.txBevel = false; room.add(board);
+  const backer = CH.rb(BW, BH, 0.012, 0.004, new THREE.MeshStandardMaterial({ name: 'board-backer', color: 0xdedbe6, roughness: 0.6 }), BX, BY0 + BH / 2, BZ + 0.005); room.add(backer);
+  const alu = new THREE.MeshPhysicalMaterial({ name: 'brushed-aluminium-frame', color: 0xd9d6e4, metalness: 0.85, roughness: 0.32, clearcoat: 0.2 });
+  [[BW + 0.05, 0.028, BX, BY0 + BH + 0.012], [BW + 0.05, 0.028, BX, BY0 - 0.012]].forEach((q) => { const b = CH.rb(q[0], q[1], 0.028, 0.008, alu, q[2], q[3], BZ + 0.014); b.castShadow = true; room.add(b); });
+  [[BX - BW / 2 - 0.012], [BX + BW / 2 + 0.012]].forEach((q) => { const b = CH.rb(0.028, BH + 0.05, 0.028, 0.008, alu, q[0], BY0 + BH / 2, BZ + 0.014); b.castShadow = true; room.add(b); });
+  /* the tray: an extruded L lip under the board */
+  { const S = new THREE.Shape(); [[0, 0], [0.075, 0], [0.078, 0.004], [0.078, 0.026], [0.072, 0.026], [0.07, 0.008], [0.006, 0.008], [0.004, 0.03], [0, 0.03]].forEach((p, i) => i ? S.lineTo(p[0], p[1]) : S.moveTo(p[0], p[1]));
+    const tg = new THREE.ExtrudeGeometry(S, { depth: BW * 0.7, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 2 });
+    tg.rotateY(Math.PI / 2); const tray = new THREE.Mesh(tg, alu); tray.position.set(BX - BW * 0.35, BY0 - 0.055, BZ + 0.03); tray.rotation.y = 0; tray.castShadow = tray.receiveShadow = true;
+    /* ExtrudeGeometry runs along +z; turned to run along +x, the profile's x points toward -z, so flip it to stand out from the wall */
+    tray.scale.z = -1; tray.position.z = BZ + 0.03; room.add(tray); }
+  const marker = (col, len) => { const g = new THREE.Group(), body = new THREE.MeshPhysicalMaterial({ name: 'marker-barrel-plastic', color: 0xf3efe8, roughness: 0.35, clearcoat: 0.4 }), cap = new THREE.MeshPhysicalMaterial({ name: 'marker-cap-plastic', color: col, roughness: 0.4, clearcoat: 0.3 });
+    const b = CH.lathe([[0.0001, 0], [0.0085, 0], [0.0092, 0.004], [0.0092, len * 0.7], [0.0086, len * 0.72], [0.0001, len * 0.72]], body, 32, g);
+    const c = CH.lathe([[0.0001, len * 0.66], [0.0098, len * 0.66], [0.0101, len * 0.68], [0.0098, len * 0.98], [0.007, len], [0.0001, len]], cap, 32, g);
+    const band = CH.lathe([[0.0093, len * 0.3], [0.0094, len * 0.3], [0.0094, len * 0.5], [0.0093, len * 0.5]], cap, 32, g);
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const trayMarkers = [];
+  [[0xff5a3c, -0.62], [0xf0a417, -0.48], [0x14915a, -0.37], [0x5b2a86, 0.1]].forEach((q, i) => { const m = marker(q[0], 0.128); m.rotation.z = Math.PI / 2 * (i % 2 ? 1 : -1); m.position.set(BX + q[1], BY0 - 0.035, BZ + 0.058); room.add(m); trayMarkers.push(m); });
+  { const er = new THREE.Group(); CH.rb(0.15, 0.03, 0.055, 0.01, new THREE.MeshPhysicalMaterial({ name: 'eraser-plastic', color: 0x1d6fd6, roughness: 0.4, clearcoat: 0.4 }), 0, 0.022, 0, er);
+    CH.rb(0.146, 0.012, 0.052, 0.004, new THREE.MeshStandardMaterial({ name: 'eraser-felt', color: 0x4b4660, roughness: 1 }), 0, 0.006, 0, er);
+    er.position.set(BX - 0.2, BY0 - 0.052, BZ + 0.06); er.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); room.add(er); }
+
+  /* ---- THE PAGES: FIG.outputs card pages standing in oak slot blocks, rimmed in the accent ---- */
+  const pw = 0.216 * PAGE_S, ph = 0.279 * PAGE_S;
+  const cardBack = new THREE.MeshStandardMaterial({ name: 'card-stock-edge', color: 0xf3e6cc, roughness: 0.85 });
+  const blockMat = CH.woodMat(THREE, 0xa5602f, [0.4, 0.2], 61, { roughness: 0.45, clearcoat: 0.5 }); blockMat.name = 'walnut-slot-block';
+  const pages = [];
+  for (let i = 0; i < FIG.outputs; i++) {
+    const g = new THREE.Group();
+    const p = K.make('research_page', { layout: LAYOUTS[i], seed: 11 + i * 4, scale: PAGE_S, edge: true, glow: 0.04, curl: 0 });
+    p.position.y = 0.021; g.add(p);
+    const back = CH.rb(pw * 0.998, ph * 0.998, 0.0024, 0.0008, cardBack, 0, 0.021 + ph / 2, -0.0013); back.castShadow = true; g.add(back);
+    const blk = CH.rb(pw * 0.62, 0.032, 0.06, 0.008, blockMat, 0, 0.021, 0); blk.castShadow = blk.receiveShadow = true; g.add(blk);
+    const [x, z, yaw] = PAGES[i];
+    g.position.set(x, DESK + 0.005, z); g.rotation.y = yaw; g.name = 'page-' + LAYOUTS[i];
+    R.scene.add(g); pages.push(g);
+    TXT.contact(R, blk, { opacity: 0.5 });
+  }
+  if (pages.length !== FIG.outputs) throw new Error('drew ' + pages.length + ' pages for ' + FIG.outputs + ' outputs');
+  let rims = 0; pages.forEach((g) => g.traverse((m) => { if (m.name === 'accent-edge') rims++; }));
+  if (rims !== FIG.outputs) throw new Error(rims + ' accent rims for ' + FIG.outputs + ' pages');
+
+  /* ---- THE PHONE: on a folding stand at the left, landscape, the photo of the board on its screen ---- */
+  const shot = CH.canvasTex(THREE, 512, 1108, (g, w, h) => {
+    /* painted landscape (1108 x 512) then turned a quarter so it reads level on the phone turned on its side */
+    g.save(); g.translate(w, 0); g.rotate(Math.PI / 2);
+    const LW = h, LH = w;
+    g.fillStyle = '#1f7f88'; g.fillRect(0, 0, LW, LH);                         /* the teal wall round the board */
+    g.save(); g.translate(LW * 0.06, LH * 0.1); g.transform(1, -0.03, 0.02, 1, 0, 0);   /* a hand held keystone */
+    const bw = LW * 0.9, bh = LH * 0.78;
+    g.fillStyle = '#c9c6d6'; g.fillRect(-8, -8, bw + 16, bh + 16);
+    g.fillStyle = '#f2ece6'; g.fillRect(0, 0, bw, bh);
+    g.save(); g.beginPath(); g.rect(0, 0, bw, bh); g.clip(); scrawl(g, bw, bh, { lw: 2.6, flat: true }); g.restore();
+    const gl2 = g.createLinearGradient(0, 0, bw, bh); gl2.addColorStop(0.3, 'rgba(255,255,255,0)'); gl2.addColorStop(0.45, 'rgba(255,250,235,0.55)'); gl2.addColorStop(0.6, 'rgba(255,255,255,0)'); g.fillStyle = gl2; g.fillRect(0, 0, bw, bh);   /* the glare a photo of a gloss board always has */
+    g.restore();
+    const vg = g.createRadialGradient(LW / 2, LH / 2, LH * 0.3, LW / 2, LH / 2, LW * 0.62); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(30,10,40,0.45)'); g.fillStyle = vg; g.fillRect(0, 0, LW, LH);
+    g.restore();
+  });
+  const phone = K.make('smartphone', { screen: shot, glow: 1.0, color: 0xff6b57 });
+  const pg = new THREE.Group(); phone.rotation.z = Math.PI / 2; phone.position.set(0.0775, 0, 0); pg.add(phone);   /* on its side: 0.155 wide, foot at y -0.0375 */
+  const tilt = new THREE.Group(); pg.position.set(0, 0.0375, 0); tilt.add(pg); tilt.rotation.x = -0.3;
+  const stand = new THREE.Group(); stand.add(tilt); tilt.position.set(0, 0.014, 0.012);
+  const standMat = new THREE.MeshPhysicalMaterial({ name: 'anodised-aluminium-stand', color: 0x8a7fb0, metalness: 0.8, roughness: 0.35 });
+  CH.rb(0.13, 0.006, 0.1, 0.003, standMat, 0, 0.003, -0.01, stand);
+  const lip = CH.rb(0.13, 0.016, 0.01, 0.003, standMat, 0, 0.012, 0.03, stand);
+  const arm = CH.rb(0.1, 0.09, 0.006, 0.003, standMat, 0, 0.05, -0.024, stand); arm.rotation.x = -0.3;
+  stand.position.set(-0.2, DESK + 0.005, -0.3); stand.rotation.y = 0.32; stand.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  R.scene.add(stand); TXT.contact(R, stand, { opacity: 0.55 });
+
+  /* a capped marker left on the desk, behind the pad */
+  const loose = marker(0x14915a, 0.128); loose.rotation.set(0, 0, Math.PI / 2); loose.rotation.y = 0.5; loose.position.set(0.78, DESK + 0.0145, -0.4); R.scene.add(loose);
+
+  /* ---- THE LIGHT: window sun from the right ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 3.4, 2048), Object.assign(CH.rigOpts([0.3, 0.9, -0.5], { distance: 10, shadowFar: 24, normalBias: 0.01 }), { light: KEY }));
+  CH.unacne(R, 0.01);
+
+  /* ---- THE LABELS, pinned above each page's top, never on each other ---- */
+  const tops = pages.map((g) => { g.updateMatrixWorld(true); const v = new THREE.Vector3(0, 0.021 + ph + 0.012, 0).applyMatrix4(g.matrixWorld); return [v.x, v.y, v.z]; });
+  const boxes = tops.map((p, i) => { const el = document.getElementById('lab' + i); const q = CH.project(THREE, R, p); q[0] = Math.max(84 + el.offsetWidth / 2, Math.min(CH.W - 84 - el.offsetWidth / 2, q[0]));
+    el.style.left = Math.round(q[0] - el.offsetWidth / 2) + 'px'; el.style.top = Math.round(q[1] - el.offsetHeight - 10) + 'px';
+    return [q[0] - el.offsetWidth / 2, q[1] - el.offsetHeight - 10, el.offsetWidth, el.offsetHeight]; });
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const a = boxes[i], b = boxes[j];
+    if (a[0] < b[0] + b[2] + 8 && b[0] < a[0] + a[2] + 8 && a[1] < b[1] + b[3] + 8 && b[1] < a[1] + a[3] + 8) throw new Error('labels ' + i + ' and ' + j + ' overlap'); }
+  const foot = pages.map((g) => { const v = new THREE.Vector3(0, 0, 0.03).applyMatrix4(g.matrixWorld); return CH.project(THREE, R, [v.x, v.y, v.z]).map(Math.round); });
+  const padBack = CH.project(THREE, R, [0.3, DESK, PADZ0]).map(Math.round);
+  const phoneAt = CH.project(THREE, R, [-0.2, DESK + 0.1, -0.3]).map(Math.round);
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  console.log('DBG07 ' + JSON.stringify({ labels: boxes.map((b) => b.map(Math.round)), foot, padBack, phoneAt, hook: [hk.top, hk.bottom].map(Math.round), dek: [dk.top, dk.bottom].map(Math.round) }));
+
+  /* ---- THE FILM: the pages turn a little in their blocks as if just set down, the phone's screen pulses as it sends ---- */
+  pages.forEach((g, i) => TXT.act(R, g, 'swing', { name: 'page-' + i, axis: 'y', amp: 0.07, period: 3.4 + i * 0.5 }));
+  const scr = phone.getObjectByName('screen');
+  if (scr) TXT.act(R, scr, 'blink', { name: 'phone-screen', period: 1.6, duty: 0.6, low: 0.55 });
+  trayMarkers.slice(0, 1).forEach((m) => TXT.act(R, m, 'fn', { name: 'tray-marker', fn: (t, obj, rest) => { obj.position.x = rest.position.x + 0.006 * Math.sin(t * 2.2); obj.rotation.x = rest.rotation.x + Math.sin(t * 2.2) * 0.6; } }));
+
+  const snap = await TXT.snapshot(R, { stage: false });
+  if (!snap || !snap.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(snap));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.kick' || s === '.count' ? 0.82 : 0.5, fade: 80 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 140 });
+    ['#lab0', '#lab1', '#lab2'].forEach((s) => CH.seat(cx, { sel: s, a: 0.55, fade: 50 }));
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

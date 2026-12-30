@@ -1,0 +1,10 @@
+usage: fig_inject.py [-h] [--run RUN] [--check] [--self-test]
+
+fig_inject.py — each slide carries the computed figures IT reads, and nothing
+else.
+
+options:
+  -h, --help   show this help message and exit
+  --run RUN    the run directory holding figures.json and slides/
+  --check      report stale slides, write nothing
+  --self-test

@@ -1,0 +1,9 @@
+# Slide 01 concepts (cover, "Whose reading needed a desk this big?")
+
+1. THE GIANT DESK IN THE OLD CLASSROOM. A low three quarter shot inside a high ceilinged Texas classroom at late sun: a school reading desk at twice its true size towers over the lens, one enormous sheet of heavy print bars pouring off its front edge and curling across the oak floor, an ordinary student desk beside it reading like a toy, window mullion shadows raking across everything. Only this beat has it because the question is literally about a desk too big, and everyone has sat at the small one, so the wrong scale reads before the words do.
+
+2. THE WORM'S EYE FROM THE SMALL SEAT. The camera sits at the height of a normal student desk top and looks straight up the giant desk's steel leg and under its laminate, the sheet's edge hanging overhead like an awning against the tall window light. It belongs to this beat because the viewer is put in the ordinary seat and made small by someone else's reading, but the giant reads as architecture and the desk itself is hard to name at 432 px.
+
+3. THE PAGE AS A FLOOR. An aerial axonometric of a classroom where one sheet of print covers the whole floor wall to wall, rows of normal desks standing on its bars like islands. It answers the "this big" with the page rather than the desk, but it gives away the reveal (the print is the problem) that the cover must hold back, and a raking aerial of rows is close to the judges' "row of small things".
+
+PICK: 1. It is the only one where a stranger names the object (a school desk) and its wrongness (twice the size) in half a second, which is the exact question the headline asks; 2 loses the object and 3 answers the question the cover must leave open. Neighbour frame 2 is close and low on a kitchen table with a long lens; this is a wide room interior with a normal lens and no table top shot.
