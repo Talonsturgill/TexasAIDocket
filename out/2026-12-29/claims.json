@@ -1,0 +1,538 @@
+{
+ "item_id": "tx-2026-0455",
+ "story": "UT Austin doctoral student Jaxsen Day, who has low vision, built AI workflows to reach academic papers he couldn't read. The university turned that work into ClearDay, a tool that makes course files readable by a screen reader.",
+ "verification_note": "Re-fetched on 2026-12-30. S1, S3, S5 and S6 were live and matched the saved text in out/2026-12-29/tmp/src/. Their quotes are character exact against those files, with whitespace collapsed where inline links split a line (match: whitespace_collapsed). S2 has no saved text. Its quotes are the exact strings WebFetch returned and were not checked byte for byte, so they carry quote_basis webfetch_only and code should re-fetch S2 before it publishes them. The S4 HTML page redirects to unblock.federalregister.gov, a bot wall, so S4 is cited at the Federal Register API endpoint, which fetched and matched the saved ada.json.",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Jaxsen Day, a UT Austin doctoral student, was born with cerebral palsy and has low vision. UT News says he relies largely on screen readers to listen to academic articles and other long texts.",
+   "quote": "Day, who was born with cerebral palsy, has low vision. He relies largely on screen readers to listen to academic articles and other longer texts.",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, by Michael Wolman, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "State only these two conditions as written. Do not infer anything further about them. The article calls him a doctoral candidate at the School of Computing in one place and a doctoral student in the Department of Information in another.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c2",
+   "text": "Day is 33.",
+   "quote": "Day, 33, has been engineering his own workarounds throughout his life.",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "This is his age as of the December 2nd, 2026 article.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c3",
+   "text": "Day's own site says he is a doctoral student in Information Studies at UT Austin's School of Information.",
+   "quote": "I am a doctoral student in Information Studies at the School of Information at The University of Texas at Austin.",
+   "url": "https://jaxsenday.github.io/",
+   "source_title": "Jaxsen R. Day, personal academic site, home page",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "This is his own page, a self-description. UT News says the School of Information is now the Department of Information within the new School of Computing.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c4",
+   "text": "Joan is the voice Day uses for ChatGPT. His mother gave it the nickname.",
+   "quote": "She’s the voice Day uses for ChatGPT, nicknamed by his mother",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c5",
+   "text": "When Day asks for a research article, his AI workflow finds the paper, routes it through the library's proxy and hands him a link to sign in and get it.",
+   "quote": "his artificial intelligence workflow locates the paper, routes it through the library’s proxy, and hands him a link to sign in and retrieve it.",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c6",
+   "text": "To show the old way, Day leans in until his nose is nearly on the screen and searches a library database.",
+   "quote": "He leans in until his nose is nearly on the glass and wades into a database that seems to rearrange itself every visit.",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c7",
+   "text": "In that search, the top result for a paper he knows by heart turned out to be by someone else, in Korean.",
+   "quote": "The top result for a paper he knows by heart turns out to be written by someone else, in Korean.",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c8",
+   "text": "A pop-up told him to please select at least one item.",
+   "quote": "A pop-up ordering him to “please select at least one item.”",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c9",
+   "text": "Growing up, Day used an old Dell Latitude laptop that he called a brick.",
+   "quote": "he leaned on an old Dell Latitude laptop — a “brick,” as he called it",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The quote holds an em dash. Paraphrase it in copy.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c10",
+   "text": "In middle school his readings came as enlarged print on sheets so big he needed an oversized desk to use them.",
+   "quote": "readings arrived as enlarged print on sheets so big he needed an oversized desk to use them.",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The sentence opens: In middle school, before digital materials were common, his “accessible” readings arrived as enlarged print.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c11",
+   "text": "For his dissertation Day interviewed 28 academic librarians, and he is now interviewing visually impaired students.",
+   "quote": "For his dissertation, Day interviewed 28 academic librarians, and is now interviewing visually impaired students",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c12",
+   "text": "Running one of his assigned papers through his tool, Day learned what a figure showed. His screen reader would just say image.",
+   "quote": "I missed this information because the screen reader would just say ‘image,’",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "speaker": "Jaxsen Day",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c13",
+   "text": "UT's team is scaling Day's workflow into a tool named ClearDay. The vision is that a faculty member gives it an inaccessible PDF, or even a phone photo of a whiteboard full of equations, and gets back something a screen reader can use.",
+   "quote": "The vision: a faculty member feeds ClearDay an inaccessible PDF — or even a smartphone photo of a whiteboard crowded with equations — and gets back something a screen reader, or any student, can use.",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "UT News calls this the vision. What exists today is in c19 to c24. The previous sentence reads: The team is scaling up Day’s workflow into a tool they’ve named ClearDay. The quote holds em dashes.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c14",
+   "text": "UT News says a federal deadline in April 2027 requires universities to make digital content accessible.",
+   "quote": "in April 2027 requires universities to make digital content accessible",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "The words before this are A federal deadline, which are linked on the page. The exact day and the scope of the rule are in c27.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c15",
+   "text": "Vanessa Ayala manages UT's Digital Accessibility Center and has worked in document accessibility for 12 years.",
+   "quote": "Vanessa Ayala, who manages the Digital Accessibility Center, has spent 12 years in document accessibility.",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c16",
+   "text": "Ayala says she doesn't see this level of accuracy in other tools. This is her opinion, and no measurement comes with it.",
+   "quote": "I don’t see this level of accuracy in other tools",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "speaker": "Vanessa Ayala, manager, Digital Accessibility Center, UT Austin",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c17",
+   "text": "Day says he wants people to use the technology not to think for them, but to think with them.",
+   "quote": "“I want people using this technology not to think for them,” he said, “but to think with them.”",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "speaker": "Jaxsen Day",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c18",
+   "text": "UT News published the story, by Michael Wolman, on December 2nd, 2026.",
+   "quote": "Michael Wolman 8 minutes December 2, 2026",
+   "url": "https://news.utexas.edu/2026/12/02/access-granted/",
+   "source_title": "UT News, Access Granted, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c19",
+   "text": "ClearDay is available now to UT Austin faculty and staff who have a UT EID.",
+   "quote": "It is available now to UT Austin faculty and staff with a UT EID.",
+   "url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+   "source_title": "UT Enterprise Technology, ClearDay: Making Course Materials More Accessible with AI Agents, ET Newsroom, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "quote_basis": "webfetch_only",
+   "note": "The page gives no launch date. Its date is December 2nd, 2026. Students are not named as users.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c20",
+   "text": "UT tells users that AI output isn't always perfect and to check it for accuracy and accessibility before sharing it. The page gives no accuracy figure and no test result.",
+   "quote": "AI-generated content is not always perfect, so review what comes back for accuracy and accessibility before you share it.",
+   "url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+   "source_title": "UT Enterprise Technology, ClearDay, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "quote_basis": "webfetch_only",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c21",
+   "text": "ClearDay includes a built-in accessibility report that flags content that may be beyond what the tool can handle.",
+   "quote": "ClearDay includes a built-in accessibility report that flags content which may exceed a tool",
+   "url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+   "source_title": "UT Enterprise Technology, ClearDay, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "quote_basis": "webfetch_only",
+   "note": "The quote stops before the apostrophe in the tool's current capabilities, because the page's apostrophe character wasn't verified.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c22",
+   "text": "ClearDay takes PDF academic articles, and handwritten or mixed material such as lecture notes, worksheets, whiteboard photos and annotated documents.",
+   "quote": "Handwritten lecture notes and worksheets, photos of whiteboards, annotated documents, and materials that combine handwritten",
+   "url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+   "source_title": "UT Enterprise Technology, ClearDay, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "quote_basis": "webfetch_only",
+   "note": "WebFetch reported that the workflow supports PDF and common image formats.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c23",
+   "text": "UT says ClearDay works best with academic articles today, and that support for more complex PDFs and other document types is planned.",
+   "quote": "This tool works best with academic articles today; support for more complex PDFs and additional document types is planned.",
+   "url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+   "source_title": "UT Enterprise Technology, ClearDay, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "quote_basis": "webfetch_only",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c24",
+   "text": "ClearDay gives back three outputs. HTML is recommended when accessibility comes first, the Easy-Read PDF is simpler on screen, and the Layout-Preserving PDF keeps the original look. It is built to help users meet WCAG 2.1 Level AA, UT's digital accessibility standard.",
+   "quote": "Different materials and different people need different things, so ClearDay offers three output options.",
+   "url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+   "source_title": "UT Enterprise Technology, ClearDay, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "quote_basis": "webfetch_only",
+   "note": "The format names are as WebFetch reported them. WebFetch also returned the WCAG sentence: ClearDay is built to help you produce materials that meet the University's digital accessibility standard, WCAG 2.1 Level AA. Built to help meet is a design goal and is not a certification.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c25",
+   "text": "One tester told UT the Easy-Read PDF was significantly simpler for them to read on screen.",
+   "quote": "One tester reported that the easy-read PDF was significantly simpler for them to read on screen",
+   "url": "https://tech.utexas.edu/news/clearday-making-course-materials-more-accessible-ai-agents/",
+   "source_title": "UT Enterprise Technology, ClearDay, December 2nd, 2026",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "quote_basis": "webfetch_only",
+   "basis": "I read the full S1 text, and it has no figure or test. S2 was read twice through WebFetch, which said no other accuracy metrics or test results are given. S2 wasn't read in full by code, hence medium.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c26",
+   "text": "OpenAI's own page says Day built two custom GPTs. One takes a citation and returns the UT-specific access link. The other summarizes a paper by section, answers follow-up questions and reads the summary aloud.",
+   "quote": "He built one custom GPT to take a citation and return the UT-specific access link, without forcing him through database interfaces that often hide the right result.",
+   "url": "https://academy.openai.com/public/blogs/from-broken-pdfs-to-instant-access-how-chatgpt-rebuilds-the-research-workflow-at-ut-austin-2026-04-01",
+   "source_title": "OpenAI Academy blog, From broken PDFs to instant access: How ChatGPT rebuilds the research workflow at UT Austin, April 1st, 2026",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "vendor_interest": "This is OpenAI's own marketing page about its product. Attribute it to OpenAI.",
+   "note": "The next sentence, verbatim, reads: He built another to help him explore the paper itself: summarize it by section, answer follow-up questions, and read the summary aloud.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c27",
+   "text": "OpenAI's page says that when Day was an undergraduate at Texas State, the disability office sent scanned pages with no optical character recognition (OCR).",
+   "quote": "When he matriculated as an undergrad at Texas State, that work fell to him. The disability office would send scanned pages, but with no optical character recognition (OCR).",
+   "url": "https://academy.openai.com/public/blogs/from-broken-pdfs-to-instant-access-how-chatgpt-rebuilds-the-research-workflow-at-ut-austin-2026-04-01",
+   "source_title": "OpenAI Academy blog, April 1st, 2026",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "vendor_interest": "This is OpenAI's own page. Only OpenAI's page reports this, so attribute it.",
+   "note": "Same paragraph, verbatim: the text’s reading order scrambled, two columns merged into nonsense.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c28",
+   "text": "A Justice Department interim final rule moved the ADA Title II web and app accessibility deadline for state and local governments with 50,000 or more people from April 24th, 2026 to April 26th, 2027.",
+   "quote": "The compliance date for State and local government entities with a total population of 50,000 or more is extended from April 24, 2026, to April 26, 2027.",
+   "url": "https://www.federalregister.gov/api/v1/documents/2026-07663.json",
+   "source_title": "Federal Register 2026-07663, Department of Justice, Extension of Compliance Dates for Nondiscrimination on the Basis of Disability; Accessibility of Web Information and Services of State and Local Government Entities, published 2026-04-20 (abstract)",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The document's HTML page redirects to a bot wall, so the API record is cited. The IFR took effect April 20th, 2026. For entities under 50,000 people and special districts, the date moved from April 26th, 2027 to April 26th, 2028. The rule doesn't name UT or universities. That UT falls in the 50,000 tier is not proven here (see dropped).",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c29",
+   "text": "Anukriti Kumar and Lucy Lu Wang of the University of Washington presented the PDF study at ASSETS '24, the ACM SIGACCESS accessibility conference, October 27th to 30th, 2024, in St. John's, Canada.",
+   "quote": "The 26th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS ’24), October 27–30, 2024, St. John’s, NL, Canada",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, Uncovering the New Accessibility Crisis in Scholarly PDFs, ASSETS '24, arXiv:2410.03022v1, 3 Oct 2024",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "DOI 10.1145/3663548.3675634. The quote holds the page's ’ in ASSETS ’24 as written there and an en dash. Check the exact apostrophe character against kw.html.txt line 69.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c30",
+   "text": "The study looked at 19,997 PDFs sampled from across different fields of study in the last decade.",
+   "quote": "Our study expands on this prior work to investigate accessibility trends over 19997 PDFs sampled from across different fields of study in the last decade.",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, section 2.2 and 3.1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Table 1 reads: 19,997 | Venues across 19 fields and 766 sub-fields of study | 2014–2023. Section 3.1 reads: a dataset sourced from 872 unique publication venues. The paper never says worldwide (see dropped).",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c31",
+   "text": "The study tested six criteria: default language, appropriate nesting, tagged PDF, table headers, tab order and alt text.",
+   "quote": "six criteria: Default Language, Appropriate Nesting, Tagged PDF, Table Headers, Tab Order, and Alt-Text",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, Abstract",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c32",
+   "text": "Of the 19,997 PDFs, 14,970 (74.9 percent) met 0 out of 6 criteria. 1802 met exactly one, 168 met exactly two and 581 met five.",
+   "quote": "A large majority (14970, 74.9%) meet 0 out of 6 accessibility criteria. Of those meeting 1 criterion (Total Compliance = 1), the most commonly met criterion is Default Language (1750 of 1802, 97.1%). Of those meeting 5 criteria (Total Compliance = 5), the most common missing criterion is Alt-text (384 of 581, 66.1%). A small number of PDFs (168) meet only 2 criteria (Total Compliance = 2).",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, Figure 2 caption",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The page writes 14,970 and 19,997 with commas in the figure description but 1802, 168 and 581 without. The body text gives the share meeting none as 74.86%. For the five-criteria group see c34.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c33",
+   "text": "634 papers, 3.2 percent, met all six criteria.",
+   "quote": "very few (634 papers, 3.2%) meet all six",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, section 4.1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The abstract says less than 3.2% while the body gives 634 papers, 3.2%. Use 634 and 3.2 percent and avoid less than.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c34",
+   "text": "Among papers that met five criteria, alt text was most often the one missing. The paper gives two different counts for this, 384 of 581 in the figure caption and 364 of 581 in the text.",
+   "quote": "the most common missing criterion is Alt-text (364 of 581, 62.6%)",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, section 4.1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "medium",
+   "match": "whitespace_collapsed",
+   "flag": "INTERNAL DISAGREEMENT. The Figure 2 caption says 384 of 581 (66.1%) and section 4.1 says 364 of 581 (62.6%). Publish neither count as settled. The text before the quote reads the most common \\nmissing\\n criterion, because missing is italicized.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c35",
+   "text": "Only 1691 PDFs, 8.5 percent of the sample, passed the alt text check for figures. The authors say alt text is the only criterion that typically needs the author's input, while the other five can come from the document or the software.",
+   "quote": "In fact, only 1691 PDFs (8.5%) in the whole dataset passed the alt-text check for figures. This is intuitive as Alt-text is the only criterion that typically requires author input to achieve",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, section 4.1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c36",
+   "text": "Passing the alt text check rarely meant usable alt text. Of the passing papers whose alt text the authors could extract, 95 percent had nondescript labels such as Image, Figure or Logo.",
+   "quote": "95% of these papers (1461) contained nondescript alt-text such as ‘Image,’ ‘Figure,’ or ‘Logo.’",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, section 5.1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "The base is the 1536 of 1691 passing PDFs whose alt text was extracted. The section also says: Only 5 PDFs (less than 0.4%) that passed the Alt-text criterion ... actually contained useful and meaningful alt-text. This echoes Day's image anecdote (c12), but the study isn't about his papers.",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c37",
+   "text": "The authors observed a concerning drop in PDF accessibility since 2019, largely among open access papers.",
+   "quote": "we observe a concerning drop in PDF accessibility since 2019, largely among open access papers",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, Abstract",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "item_id": "tx-2026-0455"
+  },
+  {
+   "id": "c38",
+   "text": "The authors say their figures likely overstate accessibility. Their sampling steps tended to remove less accessible papers, and they believe real screen reader accessibility is even lower than they report.",
+   "quote": "we believe the actual screen reader accessibility of scholarly documents to be even lower than what our analysis reports",
+   "url": "https://arxiv.org/html/2410.03022",
+   "source_title": "Kumar and Wang, ASSETS '24, sections 5.3 and 3.1",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-29",
+   "confidence": "high",
+   "note": "Section 3.1, verbatim: any bias introduced is likely to lead to over-estimation rather than under-estimation of accessibility compliance.",
+   "item_id": "tx-2026-0455"
+  }
+ ],
+ "dropped": [
+  {
+   "finding": "the date ClearDay launched",
+   "reason": "S2 says it is available now but gives no launch date. Its page date is December 2nd, 2026. S1 gives none either. Don't state a launch date."
+  },
+  {
+   "finding": "ClearDay accuracy or test results",
+   "reason": "Neither S1 nor S2 publishes a figure. There is only Ayala's opinion (c16) and one unnamed tester's comment (c25)."
+  },
+  {
+   "finding": "Kumar and Wang's sample is worldwide",
+   "reason": "The paper says its PDFs were sampled through OpenAlex from 872 venues across 19 fields, and never uses the word worldwide or global. The claim text says it is a broad sample of published research and not UT's library."
+  },
+  {
+   "finding": "UT Austin falls under the 50,000-population tier, so its deadline is April 26th, 2027",
+   "reason": "S4 names no university and doesn't say how a state university is classed. S1 says only that a federal deadline in April 2027 applies to universities. The two are consistent, but the tie isn't stated in either source."
+  },
+  {
+   "finding": "OpenAI's line that compliance deadlines begin this April",
+   "reason": "S5 was published April 1st, 2026, before the April 20th, 2026 rule moved the date to April 26th, 2027. It is out of date, so don't use it."
+  },
+  {
+   "finding": "the 28 librarian interviews are the Journal of Academic Librarianship paper on Day's site",
+   "reason": "S6 lists that 2026 paper and S5 mentions it, but no source says it reports the 28 interviews. Don't link them."
+  },
+  {
+   "finding": "less than 3.2 percent met all six criteria",
+   "reason": "The abstract says less than 3.2%, but the body says 634 papers, 3.2%. Use c33's form."
+  },
+  {
+   "finding": "a single count of five-criteria papers missing alt text",
+   "reason": "The paper gives 384 (66.1%) in Figure 2 and 364 (62.6%) in section 4.1 (c34)."
+  },
+  {
+   "finding": "any medical detail beyond cerebral palsy and low vision",
+   "reason": "Per the brief, no medical fact is inferred. Only what S1 states is kept (c1)."
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "the date ClearDay launched",
+   "reason": "S2 says it is available now but gives no launch date. Its page date is December 2nd, 2026. S1 gives none either. Don't state a launch date."
+  },
+  {
+   "finding": "ClearDay accuracy or test results",
+   "reason": "Neither S1 nor S2 publishes a figure. There is only Ayala's opinion (c16) and one unnamed tester's comment (c25)."
+  },
+  {
+   "finding": "Kumar and Wang's sample is worldwide",
+   "reason": "The paper says its PDFs were sampled through OpenAlex from 872 venues across 19 fields, and never uses the word worldwide or global. The claim text says it is a broad sample of published research and not UT's library."
+  },
+  {
+   "finding": "UT Austin falls under the 50,000-population tier, so its deadline is April 26th, 2027",
+   "reason": "S4 names no university and doesn't say how a state university is classed. S1 says only that a federal deadline in April 2027 applies to universities. The two are consistent, but the tie isn't stated in either source."
+  },
+  {
+   "finding": "OpenAI's line that compliance deadlines begin this April",
+   "reason": "S5 was published April 1st, 2026, before the April 20th, 2026 rule moved the date to April 26th, 2027. It is out of date, so don't use it."
+  },
+  {
+   "finding": "the 28 librarian interviews are the Journal of Academic Librarianship paper on Day's site",
+   "reason": "S6 lists that 2026 paper and S5 mentions it, but no source says it reports the 28 interviews. Don't link them."
+  },
+  {
+   "finding": "less than 3.2 percent met all six criteria",
+   "reason": "The abstract says less than 3.2%, but the body says 634 papers, 3.2%. Use c33's form."
+  },
+  {
+   "finding": "a single count of five-criteria papers missing alt text",
+   "reason": "The paper gives 384 (66.1%) in Figure 2 and 364 (62.6%) in section 4.1 (c34)."
+  },
+  {
+   "finding": "any medical detail beyond cerebral palsy and low vision",
+   "reason": "Per the brief, no medical fact is inferred. Only what S1 states is kept (c1)."
+  }
+ ]
+}
