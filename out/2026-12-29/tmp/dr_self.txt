@@ -1,0 +1,80 @@
+  ok   a ten-word headline holds at least 4.5 s
+  ok   a long figure counts as more than one word
+  ok   a twenty-slide deck of long headlines stays under the cap
+  ok   every licensed track is on disk and CC BY 4.0
+  ok   two deck Reels in a row never share a track
+  ok   the deck walks all seven tracks before any repeats
+  ok   the roundup never matches a deck Reel from Thursday to Monday
+  ok   a Saturday or Sunday catch up roundup keeps the Friday track
+  ok   the film always has at least one allowed track
+  ok   the film never repeats the film before it
+  ok   the film never matches a deck Reel the day before, same day or day after
+  ok   the film never matches a roundup posted Friday to Sunday next to it
+  ok   the film uses a spread of tracks over 60 days (7)
+  ok   a one-off gets a track that no scheduled post near it owns
+  ok   after the one-offs of 2026-12-05 the film still has two tracks and skips the newest
+  ok   a one-off after those of 2026-12-05 never repeats the newest
+  ok   after the one-offs of 2026-12-06 the film still has two tracks and skips the newest
+  ok   a one-off after those of 2026-12-06 never repeats the newest
+  ok   after the one-offs of 2026-12-07 the film still has two tracks and skips the newest
+  ok   a one-off after those of 2026-12-07 never repeats the newest
+  ok   from LYRIA_END no lane takes a Lyria turn, every post plays a real track
+  ok   the schedule before LYRIA_END is unchanged, so earlier posts' records still read right
+  ok   Lyria never takes every post: a third of deck Reels and a third of films
+  ok   Lyria never takes two deck Reels or two films in a row
+  ok   the deck and the film never take a Lyria turn on the same date
+  ok   velocity gave Lyria exactly one of its three posts a day until VELOCITY_LYRIA_END
+  ok   from VELOCITY_LYRIA_END velocity plays licensed tracks only, never a generated beat
+  ok   the roundup takes Lyria every other week, and its catch up days agree with its Friday
+  ok   no lane takes a Lyria turn before LYRIA_START
+music_rotation: self-test passed
+  ok   the rotation's own self-test passes
+  ok   every track the rotation names is in the registry
+  ok   the deck Reel and the roundup Reel never share a track on a roundup day
+  ok   two deck Reels in a row never share a track
+  ok   the MacLeod credit reads exactly as it always has
+  ok   credits carry no colon or semicolon outside the link
+  ok   the beat grid hears the groove's tempo and bar (120.0 BPM, 2.0 s bars)
+  ok   the bed joins the outro on a downbeat of the file (26.6 s)
+  ok   the ending is the file's own: the final hit lands in the last 2 s (15.88 s of 17.3) with the file's decay after it
+  ok   the bed's last 2 s are the file's ending at the file's own level (match 1.000)
+  ok   the same file and length give the same bed, sample for sample
+  ok   a near silent half second before the groove is cut, though its whole second averages loud
+  ok   a track that builds for a minute starts on the loudest opening in reach, never its silent intro
+  ok   the transcriber listens to every second once, in short pieces cut inside pauses
+  ok   a kept transcript answers only for the exact same sound
+  ok   a song's quiet ending is raised to the song's own level after the last line (6.6 dB)
+  ok   the aligner hears the read in short pieces cut in pauses, with no silence after the last word
+  ok   a song's near silent bar in a pause between lines is lifted, inside the pause only
+  ok   a deck Reel's short pause is held to an audible floor, and a pause with music in it is untouched
+  ok   the duck opens promptly after the last word
+  ok   an ending as loud as the song is left alone
+  ok   the bed still starts on the music's first sound (0.00 s, cut 0.6 s)
+  ok   a track shorter than the Reel loops its body on bar lines and still ends on its ending (4 loops, hit at 18.58 s of 20)
+  ok   a Lyria beat's own BPM guides its grid
+  ok   the velocity bed finds the track's drop (20.6 s, file 20.6 s)
+  ok   and lands it in the payoff pause (14.641 s, window 14.1 to 14.85)
+  ok   the bed itself comes in harder at that second (8.2 dB)
+  ok   the velocity bed opens on a beat of the track (6.1 s) with a 0.012 s declick, not a fade up
+  ok   the drop bed still ends on the track's own ending (18.66 s of 20, real)
+  ok   a track with no drop keeps its plan, opened on its beat (the track has no drop)
+  ok   the deck's bed is untouched by the velocity edit
+  ok   three typeset slides render 1080x1920 with music at -16.6 LUFS, 12.0 s
+  ok   a Reel with no voice track carries no caption band
+  ok   the Pinterest copy has no audio and a sidecar that matches it
+  ok   a velocity Reel shows its music credit on screen for its last 1.6 s, and the Pinterest copy does not
+  ok   the Facebook copy is the Reel itself, its library track included, and clears the check
+  ok   the main Reel still carries the licensed track and its credit
+  ok   without plates it falls back to whole slides, still with music
+  ok   no slide counter is drawn at the right of the kicker row
+  ok   typeset: the cover's art moves in its first third of a second (77.2 vs 18.5 on a later slide)
+  ok   typeset: the cover settles into the later slides' framing (0.00)
+  ok   whole-slides: the cover's art moves in its first third of a second (75.3 vs 12.8 on a later slide)
+  ok   whole-slides: the cover settles into the later slides' framing (0.00)
+  ok   the cover's headline is fully set on the first frame, so it works as the thumbnail
+  ok   figures are timed as they are said, not by their letters
+  ok   whisper.cpp's one-word segments are read as words in seconds
+  ok   a caption word lands on the frame the voice says it, figures and all
+  ok   a word the aligner wrote another way sits across the words it heard for it
+  ok   a transcript of other words leaves the modelled times alone
+  ok   the aligner runs whisper.cpp at one word a segment and reads its words back

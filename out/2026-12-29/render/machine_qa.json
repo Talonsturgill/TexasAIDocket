@@ -8,10 +8,10 @@
       ],
       "bands": [
         0.416,
-        0.584,
-        0.7629
+        0.5798,
+        0.761
       ],
-      "band_ratio": 1.2809
+      "band_ratio": 1.2821
     },
     {
       "file": "slide-02.html",
@@ -64,11 +64,11 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.7584,
-        0.5294,
+        0.7626,
+        0.479,
         0.5533
       ],
-      "band_ratio": 0.9056
+      "band_ratio": 0.928
     },
     {
       "file": "slide-06.html",
@@ -77,11 +77,11 @@
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.2899,
-        0.75,
-        0.7647
+        0.6197,
+        0.7437,
+        0.7721
       ],
-      "band_ratio": 1.2558
+      "band_ratio": 1.0804
     },
     {
       "file": "slide-07.html",
@@ -101,14 +101,15 @@
       "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "a drawn rule crosses the glyph band of 'UT News says a federal deadline in April' (canvas edge .pixels at 80,460.5 570x3.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
       ],
       "bands": [
-        0.4286,
-        0.7815,
-        0.761
+        0.3824,
+        0.6597,
+        0.829
       ],
-      "band_ratio": 1.15
+      "band_ratio": 1.3097
     },
     {
       "file": "slide-09.html",
@@ -118,13 +119,13 @@
       ],
       "bands": [
         0.7521,
-        0.9412,
-        0.9412
+        0.9454,
+        0.9761
       ],
-      "band_ratio": 1.0683
+      "band_ratio": 1.0906
     }
   ],
   "fails": 0,
-  "warns": 15,
+  "warns": 16,
   "verdict": "WARN"
 }

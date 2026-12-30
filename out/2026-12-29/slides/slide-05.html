@@ -228,7 +228,7 @@ window.renderReady = (async () => {
         { const rc = CH.rng(seed * 31 + 7); for (let i = 0; i < 26; i++) { const x = rc() * w, y = rc() * h, rad = 50 + rc() * 170, gr = g.createRadialGradient(x, y, 2, x, y, rad);
             const c = emis ? (rc() > 0.5 ? '255,255,255,' : '90,110,110,') : (rc() > 0.5 ? '255,255,255,' : '60,120,120,'); gr.addColorStop(0, 'rgba(' + c + (emis ? 0.16 : 0.08) + ')'); gr.addColorStop(1, 'rgba(' + c + '0)'); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
           g.save(); g.translate(w, 0); g.scale(-1, 1); g.filter = 'blur(3px)'; g.fillStyle = emis ? 'rgba(0,0,0,0.16)' : 'rgba(40,90,110,0.10)';
-          for (let y = 0.1; y < 0.92; y += 0.034) { const bw = (0.6 + 0.16 * rc()) * w; g.beginPath(); g.roundRect(0.12 * w, y * h, bw, 0.011 * h, 5); g.fill(); }
+          for (let y = 0.1; y < 0; y += 0.034) { const bw = (0.6 + 0.16 * rc()) * w; g.beginPath(); g.roundRect(0.12 * w, y * h, bw, 0.011 * h, 5); g.fill(); }
           g.restore(); g.filter = 'none'; }
         /* the print itself sits in the paper, a soft-edged ink with the light coming faintly through it */
         g.filter = 'blur(1.4px)'; g.globalAlpha = 1;
@@ -276,11 +276,21 @@ window.renderReady = (async () => {
     /* right at the cut edge the light leaks at full strength, a few millimetres wide, then falls away */
     g.fillRect(w * 0.5 - w / 2.1 / 2 * 1.045, h * 0.5 - h / 1.85 / 2 * 1.035, w / 2.1 * 1.045, h / 1.85 * 1.035); g.filter = 'none'; }))();
   glowCard.colorSpace = THREE.NoColorSpace;
+  /* the near sheet's light is only a tight rim, following the paper and gone within a finger's width: never a glowing box */
+  const rimCard = CH.canvasTex(THREE, 512, 640, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'blur(9px)'; g.fillStyle = '#fff'; g.fillRect(w * (0.5 - 0.51 / 2.1), h * (0.5 - 0.505 / 1.85), w * 1.02 / 2.1, h * 1.01 / 1.85); g.filter = 'none'; });
+  rimCard.colorSpace = THREE.NoColorSpace;
   const fibre = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(61); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 5000; i++) { g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)'; g.save(); g.translate(r() * w, r() * h); g.rotate(r() * 6.28); g.fillRect(0, 0, 3 + r() * 14, 1); g.restore(); } });
   fibre.colorSpace = THREE.NoColorSpace;
+  /* the window stands behind the near sheet: its light comes through the stock as a warm bright field at the upper right,
+   * a mullion's soft shadow crosses it, and the foot falls off into the hall's own violet */
+  const backlight = (m) => { [['map', false], ['emissiveMap', true]].forEach(([slot, em]) => { const src = m[slot].image, c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'), w = c.width, h = c.height; g.drawImage(src, 0, 0);
+      g.globalCompositeOperation = 'multiply'; const a = g.createLinearGradient(w, 0, w * 0.1, h); a.addColorStop(0, '#ffffff'); a.addColorStop(0.42, em ? '#dedede' : '#f6faf6'); a.addColorStop(1, em ? '#8c8c98' : '#dccfe8'); g.fillStyle = a; g.fillRect(0, 0, w, h);
+      g.filter = 'blur(' + Math.round(w * 0.014) + 'px)'; g.fillStyle = em ? 'rgba(70,70,90,0.55)' : 'rgba(150,130,180,0.4)'; g.save(); g.translate(w * 0.62, h * 0.4); g.rotate(0.32); g.fillRect(-w * 0.035, -h, w * 0.07, h * 2); g.fillRect(-w, -h * 0.02, w * 2, h * 0.04); g.restore(); g.filter = 'none';
+      if (!em) { g.globalCompositeOperation = 'soft-light'; const b = g.createRadialGradient(w * 0.75, h * 0.2, 10, w * 0.75, h * 0.2, w * 0.8); b.addColorStop(0, 'rgba(255,226,170,0.9)'); b.addColorStop(1, 'rgba(255,226,170,0)'); g.fillStyle = b; g.fillRect(0, 0, w, h); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = m[slot].colorSpace; t.anisotropy = 8; m[slot] = t; }); };
   const litSheet = (w, h, seed, curl, near) => {
-    const g = new THREE.Group(), th = near ? 0.0036 : 0.0024, nx = 40, ny = 52, PEGU = 0.34;
+    const g = new THREE.Group(), th = near ? 0.0045 : 0.0024, nx = 40, ny = 52, PEGU = 0.34;
     const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     const def = (x, y) => { const u = x / w, v = 1 - y / h, out = Math.max(0, (Math.abs(u) - PEGU) / (0.5 - PEGU)), top = Math.pow(1 - v, 1.3);
       /* the top sags between the two pegs and the free corners beyond them droop, as a wet sheet does */
@@ -294,7 +304,8 @@ window.renderReady = (async () => {
     const mk = (zoff) => { const geo = new THREE.PlaneGeometry(w, h, nx, ny); geo.translate(0, h / 2, 0); const P = geo.attributes.position;
       for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), d = def(x, y); P.setXYZ(i, x + d[0], y + d[1], d[2] + zoff); } geo.computeVertexNormals(); return geo; };
     const faceMat = new THREE.MeshPhysicalMaterial({ name: 'matte-paper-stock', map: inkTex('lit', seed), bumpMap: fibre, bumpScale: 0.35, roughness: 0.92, sheen: 0.4, sheenColor: new THREE.Color(0xdffcf4), sheenRoughness: 0.8,
-      emissive: new THREE.Color(0x19e3c2), emissiveMap: inkTex('lit', seed, true), emissiveIntensity: near ? 0.72 : 1.2 });
+      emissive: new THREE.Color(0x19e3c2), emissiveMap: inkTex('lit', seed, true), emissiveIntensity: near ? 0.64 : 1.2 });
+    if (near) backlight(faceMat);
     faceMat.userData.txSurface = false;
     const face = new THREE.Mesh(mk(th / 2), faceMat); face.name = 'page-face'; face.userData.txBevel = false; g.add(face);
     const backMat = new THREE.MeshPhysicalMaterial({ name: 'matte-paper-stock-back', color: 0xd8fff2, bumpMap: fibre, bumpScale: 0.35, roughness: 0.92, side: THREE.BackSide, emissive: new THREE.Color(0x7fe9d2), emissiveIntensity: 0.4 });
@@ -307,11 +318,14 @@ window.renderReady = (async () => {
     const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); eg.setIndex(I);
     const edgeMat = CH.accentMat().clone(); edgeMat.side = THREE.DoubleSide; edgeMat.name = 'accent-paper-edge'; edgeMat.userData.txSurface = false;
     const edge = new THREE.Mesh(eg, edgeMat); edge.name = 'accent-edge'; edge.userData.txBevel = false; edge.userData.noCast = true; edge.castShadow = false; g.add(edge);
+    /* the near sheet's cut edge catches the light: a hairline of the accent just inside the paper, following every curl of it */
+    if (near) { const V2 = [], I2 = [], IN = 0.0028; per.forEach(([x, y], n) => { const xi = Math.max(-w / 2 + IN, Math.min(w / 2 - IN, x)), yi = Math.max(IN, Math.min(h - IN, y)), a = def(x, y), b = def(xi, yi); V2.push(x + a[0], y + a[1], a[2] + th / 2 + 0.0008, xi + b[0], yi + b[1], b[2] + th / 2 + 0.0008); if (n) { const q = (n - 1) * 2; I2.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } });
+      const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(V2, 3)); rg.setIndex(I2); const rm = new THREE.Mesh(rg, edgeMat); rm.name = 'accent-edge'; rm.userData.txBevel = false; rm.userData.noCast = true; rm.castShadow = false; g.add(rm); }
     /* the light the sheet gives off, spilling round it from behind: brightest at the paper's edge, gone a hand's width out */
-    const gm = new THREE.MeshBasicMaterial({ name: 'accent-page-light', color: CH.ACCENT, alphaMap: glowCard, transparent: true, opacity: near ? 0.85 : 1, toneMapped: false, depthWrite: false, fog: false });
+    const gm = new THREE.MeshBasicMaterial({ name: 'accent-page-light', color: CH.ACCENT, alphaMap: near ? rimCard : glowCard, transparent: true, opacity: near ? 0 : 1, toneMapped: false, depthWrite: false, fog: false });
     gm.userData.txSurface = false;
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.1, h * 1.85), gm); glow.position.set(0, h / 2 - 0.006, -0.012); glow.name = 'page-light'; glow.userData.noCast = true; glow.castShadow = false; glow.userData.txBevel = false; g.add(glow);
-    face.castShadow = back.castShadow = true; face.receiveShadow = back.receiveShadow = true;
+    face.castShadow = back.castShadow = !near; if (near) face.userData.noCast = back.userData.noCast = true; face.receiveShadow = back.receiveShadow = true;
     return { g, face };
   };
 
@@ -337,7 +351,7 @@ window.renderReady = (async () => {
       else { face.material.color.set(0xfff6ea); face.material.emissive = new THREE.Color(0xffb27a); face.material.emissiveIntensity = 0.22 + 0.5 * back; }
       face.material.name = 'paper-page'; face.material.needsUpdate = true;
     }
-    pg.position.set(0, -PH - 0.012, 0);
+    { const big = p.state === 'all' && p !== nearLit ? 1.4 : 1; pg.scale.setScalar(big); pg.position.set(0, -PH * big - 0.012, big > 1 ? 0.03 : 0); }
     const twist = p.state === 'none' ? (r() - 0.5) * 0.5 : (r() - 0.5) * 0.22, roll = p.state === 'none' ? (r() - 0.5) * 0.14 : 0;
     const pv = new THREE.Group(); pv.name = 'page-' + p.state + '-' + n; if (p.k === 0) pv.position.set(np[0], yl, np[2]); else pv.position.set(p.x, yl, LZ[p.k]); pv.rotation.set(0, p.k === 0 ? TH0 : twist, tilt + (p.k === 0 ? 0 : roll)); pv.add(pg); R.scene.add(pv);
     pivots.push({ pv, p });
@@ -349,7 +363,7 @@ window.renderReady = (async () => {
   if (pi !== NPEG) throw new Error('pegs ' + pi + ' for ' + pages.length + ' pages');
   R.scene.add(pegs, springs);
   /* the near page's light reaches the cord, its pegs and the stone floor behind and below it */
-  { const pl = new THREE.PointLight(CH.ACCENT, 12, 6, 2); pl.position.set(nearC[0] + 0.1, 0.45, nearC[2] - 0.5); pl.name = 'page-light-spill'; R.scene.add(pl);
+  { const pl = new THREE.PointLight(CH.ACCENT, 4, 6, 2); pl.position.set(nearC[0] + 0.1, 0.45, nearC[2] - 0.5); pl.name = 'page-light-spill'; R.scene.add(pl);
   }
   /* ...and down on the stone below it in the frame: a soft aqua pool, and inside it the sheet's own soft shadow, the page's
    * shape laid long on the flags where the stone takes the light. Found by casting from the lens through the page's foot. */
@@ -362,14 +376,14 @@ window.renderReady = (async () => {
     const D = R.camera.position.distanceTo(P), wpx = 2 * D * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * (CH.W / CH.H) / CH.W;   /* metres per css px across at that distance */
     const pw = q[2] * 1.5 * wpx, pd = pw * 1.9;
     const poolTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
-    const pm = new THREE.MeshBasicMaterial({ name: 'accent-floor-pool', color: CH.ACCENT, map: poolTex, transparent: true, opacity: 0.64, depthWrite: false, toneMapped: false, fog: false });
+    const pm = new THREE.MeshBasicMaterial({ name: 'accent-floor-pool', color: CH.ACCENT, map: poolTex, transparent: true, opacity: 0.34, depthWrite: false, toneMapped: false, fog: false });
     pm.userData.txSurface = false;
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pm); pool.rotation.x = -Math.PI / 2; pool.position.set(P.x, 0.006, P.z); pool.name = 'page-floor-pool'; pool.userData.noCast = true; pool.userData.txBevel = false; R.scene.add(pool);
-    const shTex = CH.canvasTex(THREE, 256, 512, (g, w, h) => { g.filter = 'blur(14px)'; g.fillStyle = 'rgba(255,255,255,1)'; g.beginPath(); g.moveTo(w * 0.32, h * 0.18); g.lineTo(w * 0.7, h * 0.16); g.lineTo(w * 0.78, h * 0.84); g.lineTo(w * 0.24, h * 0.86); g.closePath(); g.fill(); g.filter = 'none'; });
-    const sm = new THREE.MeshBasicMaterial({ name: 'page-floor-shadow', color: 0x3a1c58, alphaMap: shTex, transparent: true, opacity: 0.38, depthWrite: false, fog: false });
+    const shTex = CH.canvasTex(THREE, 256, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'blur(14px)'; g.fillStyle = 'rgba(255,255,255,1)'; g.beginPath(); g.moveTo(w * 0.32, h * 0.18); g.lineTo(w * 0.7, h * 0.16); g.lineTo(w * 0.78, h * 0.84); g.lineTo(w * 0.24, h * 0.86); g.closePath(); g.fill(); g.filter = 'none'; });
+    const sm = new THREE.MeshBasicMaterial({ name: 'page-floor-shadow', color: 0x3a1c58, alphaMap: shTex, transparent: true, opacity: 0.55, depthWrite: false, fog: false });
     sm.userData.txSurface = false;
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(pw * 0.42, pd * 0.55), sm); sh.rotation.set(-Math.PI / 2, 0, -TH0 * 0.6); sh.position.set(P.x + pw * 0.04, 0.005, P.z + pd * 0.12); sh.name = 'page-floor-shadow'; sh.userData.noCast = true; sh.userData.txBevel = false; R.scene.add(sh);
-    const fl = new THREE.PointLight(CH.ACCENT, 3.5, 2.5, 2); fl.position.set(P.x, 0.7, P.z); fl.name = 'page-pool-light'; R.scene.add(fl);
+    const fl = new THREE.PointLight(CH.ACCENT, 1.5, 2.5, 2); fl.position.set(P.x, 0.7, P.z); fl.name = 'page-pool-light'; R.scene.add(fl);
   }
   /* the drawing holds the figures: count what was built, by state */
   const built = { none: 0, some: 0, all: 0 }; R.scene.children.forEach((c) => { const m = /^page-(none|some|all)-/.exec(c.name || ''); if (m) built[m[1]]++; });

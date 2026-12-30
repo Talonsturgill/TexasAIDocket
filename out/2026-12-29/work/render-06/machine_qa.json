@@ -2,20 +2,41 @@
   "slides": [
     {
       "file": "slide-06.html",
-      "fails": [],
+      "fails": [
+        "text struck by a drawn rule: 'What's in the figure? A figure.' has a canvas edge .pixels at 76,175 365x0.5 running through its glyph band (365px of the line, 1.8:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "text struck by a drawn rule: 'What's in the figure? A figure.' has a canvas edge .pixels at 76,176.5 365x0.5 running through its glyph band (365px of the line, 1.6:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "text struck by a drawn rule: 'What's in the figure? A figure.' has a canvas edge .pixels at 76,177.5 365x1 running through its glyph band (365px of the line, 1.5:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "text struck by a drawn rule: 'What's in the figure? A figure.' has a canvas edge .pixels at 76,179.5 365x1 running through its glyph band (365px of the line, 1.4:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "text struck by a drawn rule: 'What's in the figure? A figure.' has a canvas edge .pixels at 76,181 365x2 running through its glyph band (365px of the line, 1.4:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "text struck by a drawn rule: 'What's in the figure? A figure.' has a canvas edge .pixels at 76,187 365x1 running through its glyph band (365px of the line, 1.4:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line",
+        "text struck by a drawn rule: 'What's in the figure? A figure.' has a canvas edge .pixels at 76,203 365x2.5 running through its glyph band (365px of the line, 1.4:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line"
+      ],
       "warns": [
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.4 on 'Just 8.5 percent of the PDFs passed a ch' (box mean 5.5) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,183.5 365x3) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,190 365x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,191 365x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,192.5 365x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,194 365x1.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,197.5 365x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,199.5 365x3) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,206 365x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,207 365x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,208.5 365x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,210 365x1) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,211.5 365x0.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,212.5 365x3) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass",
+        "a drawn rule crosses the glyph band of 'What's in the figure? A figure.' (canvas edge .pixels at 76,216.5 365x13.5) and COULD NOT BE MEASURED: too little of the strip is clear of type to read its colour against the paper. Judge it by eye rather than reading this as a pass"
       ],
       "bands": [
-        0.2857,
-        0.8025,
-        0.7665
+        0.4391,
+        0.8004,
+        0.8199
       ],
-      "band_ratio": 1.2265
+      "band_ratio": 1.1839
     }
   ],
-  "fails": 0,
-  "warns": 2,
-  "verdict": "WARN"
+  "fails": 7,
+  "warns": 15,
+  "verdict": "FAIL"
 }

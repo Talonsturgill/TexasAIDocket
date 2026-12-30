@@ -1,0 +1,102 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "3d1479400d30347bdeaa4e576e4d1fecc4da2ecae5086c542c8d14f57478a33b",
+    "render/slide-01.png": "bc345e9e83282df6778eb3166dd775af69865b7db83616dc91c855e771b5346b",
+    "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-05.html": "258abed3dc3f99171886c5751f87c3b7f30bff80be082f9ae452f25a8c7baba0",
+    "render/slide-05.png": "bd186ba1775689a7d091fbd8cd611760be7f65591c2d8b417dbd2b4d21d28534",
+    "slides/slide-09.html": "173790eb7669876d6db7d107afee9eac0f0053664477a1022211e10d8f4772ee",
+    "render/slide-09.png": "fd1a4bac74d350b40bf8fe459ceecae90be3a696b3dd9bd69ba98820254f3078"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "An oversized steel-legged classroom desk with one giant printed sheet draped over its front edge and curling onto a plank floor, an ordinary student desk cropped at right, late sun on a red wall and green chalkboard",
+      "visual_consequence": "One reader's page is too big for normal furniture: the sheet pours off a desk that towers over the ordinary desk beside it, so the question 'whose reading needed a desk this big' reads from the picture",
+      "weakness": "The sheet itself is finished (real curl, cast shadow under the roll, warm sun patch), but the desk around it still shows kit construction at native size. In tile r2c2 three thin purple tubes stick out from behind the sheet between the legs and stop in midair, attached to nothing. The desk top edge is a dark slab with stretched horizontal streak banding, not laminate with a worn edge. The sled-foot loop in r3c2 sits on its pads with no contact darkening, so the desk floats. The print dashes on the sheet carry pink speckle noise along every edge (r2c1, r3c1)",
+      "repair": "Fix the desk model: delete the three floating stub rods or join them to the legs as a real stretcher bar, give the top a putty laminate with a rounded dark worn edge instead of the streaked slab, and add a soft contact shadow under each sled foot",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "3d1479400d30347bdeaa4e576e4d1fecc4da2ecae5086c542c8d14f57478a33b",
+        "render/slide-01.png": "bc345e9e83282df6778eb3166dd775af69865b7db83616dc91c855e771b5346b",
+        "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 5,
+      "role": "evidence",
+      "subject": "A hall of research pages pegged on lines running back under arched windows, most scrawled over in red and violet, some pale, two distant pages and the huge near page glowing teal",
+      "visual_consequence": "Out of a hall of about a hundred papers almost all are struck through and only three are lit, so the sample's near-total failure and its three full passes read as marked versus lit pages",
+      "weakness": "This is the hardest frame, and its dominant subject, the near hanging page, is unfinished at native size (r2c2, r3c2). It reads as a flat uniformly cyan card, not backlit matte paper: no translucency, no fibre, no light falling across it. The glow is a screen-space halo whose straight left edge draws a hard vertical teal band over the brick wall and floor (r2c2, x about 80). Under the page a hard-edged dark rectangular wedge stands in for the cast shadow on the stone floor, and the page's lower half runs into the teal floor wash, so it is unclear whether the page hangs or touches the ground. The text dashes smear into blurred ghost strokes past the paper's right edge. The two distant lit pages are a few pixels wide at feed size and only just countable, and the thick near line slashes diagonally through the lit cluster",
+      "repair": "Rebuild the near page as backlit translucent paper lit by the window key (transmission material, no emissive halo), end its curled bottom edge clearly above the floor with a soft attached shadow beneath it, and enlarge the two distant lit pages or bring them forward so all three count at 432 px",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-05.html": "258abed3dc3f99171886c5751f87c3b7f30bff80be082f9ae452f25a8c7baba0",
+        "render/slide-05.png": "bd186ba1775689a7d091fbd8cd611760be7f65591c2d8b417dbd2b4d21d28534"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "A near green banker's lamp with a brass stem and pull chain over a page and pencil on a long reading table, more lamps receding down two rows, an empty spindle chair with headphones on its seat",
+      "visual_consequence": "The lamps are lit and the chair is empty: the page sits under the light with nobody checking it, so the open question 'who checks it' reads from the scene",
+      "weakness": "The near lamp shade is convincing glass, but the base shows posterized blotchy contour rings across its brass (r3c1). The 'honey oak with a deep gloss' table is a smeared orange streak field with no grain or edge. The near lamp's shadow is a detached green blob sitting forward and to the right of its base, so the lamp does not sit on the table. The page under it, where the eye lands, is a thick cyan-bordered slab with five colour swatches: it reads as a UI card or app tile, not paper (r3c2). The '28 librarians, each lamp is one' count does not read. The left row compresses into a solid strip at the far end, and with the centre row added the lamps can't be counted or matched to 28, so that encoding lives only in the caption",
+      "repair": "Replace the bordered swatch card with a thin real sheet of paper (no thick teal frame, no swatch row) lying under the lamp with an attached contact shadow, ground each lamp's shadow directly under its base on an oak-grained table, and stage exactly 28 lamps in one countable row (or groups of 7) separable at feed size",
+      "encoding_reads": false,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-29-readingroom-bespoke.js": "e9c73ae8a22864939708eaf5efa3a9dfaaaf24336cf8b2d9a1fc85db11637065",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "173790eb7669876d6db7d107afee9eac0f0053664477a1022211e10d8f4772ee",
+        "render/slide-09.png": "fd1a4bac74d350b40bf8fe459ceecae90be3a696b3dd9bd69ba98820254f3078"
+      }
+    }
+  ]
+}

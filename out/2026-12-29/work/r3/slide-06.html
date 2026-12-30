@@ -1,0 +1,344 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-29, frame 6 of 9, THE FIGURES (c35 c36). LOOK V2 people. ROUND 1 REWORK.
+     THE PROOF BOARD AND THE STAMP, low and close. A cream proof board of FIG.windows mounted little charts lies askew on a
+     mustard blotter in an oxblood leather holder on an oak desk. FIG.windows_stamped of them carry the same opaque wet plum
+     block (one blank sun and hill knocked out, never a word), each fully hiding its chart. The board is turned so the last
+     bright chart is its rightmost corner, and a fat pecan rubber stamp looms over it from a low raking three quarter camera,
+     its long cast thrown down and right across the blotter by a hard warm lamp from the back left. Type in a column top
+     left, on the far blotter where the lamp falls off. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:136px; width:470px; text-align:left">What's in the figure? A figure.</h1>
+<p class="dek" id="dek" data-follow="46" style="left:78px; width:500px; font-size:29px">Just 8.5 percent of the PDFs passed a check for figure descriptions. Of those the authors could read, 95 percent used labels like Image or Figure. That's every window on this sheet but one.</p>
+<script>window.FIG = {"windows": 20, "windows_stamped": 19};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-29-readingroom-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE BOARD, in metres. Every window is the stamp's die plus a white border, so the die fits the window it lands on. */
+const COLS = 5;
+const CW = 0.082, CD = 0.061, CT = 0.0042;      /* window card width, depth, thickness */
+const PX = 0.097, PZ = 0.078;                   /* pitch between window centres */
+const MX = 0.04, MHEAD = 0.075, MFOOT = 0.045;  /* board margins: sides, the blank head (far), the foot (near) */
+const BT = 0.0065;                              /* board thickness */
+const SS = 2.1;                                 /* the stamp is drawn fat: 1.8 times a desk stamp */
+const HOVER = 0.02;                             /* die bottom above the last window's face */
+const YAW = 0.62;                               /* the board turned so the last window (near row, right end) is its rightmost corner on screen */
+const LIGHT = { az: 172, el: 54 };              /* round 3: the lamp at the back right, so the stamp's cast falls forward left across the last chart and the near row */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURES ---- */
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'windows,windows_stamped') throw new Error('FIG must carry exactly windows, windows_stamped: ' + keys);
+  const NW = FIG.windows, NS = FIG.windows_stamped;
+  if (!Number.isInteger(NW) || !Number.isInteger(NS) || NS < 0 || NS > NW) throw new Error('bad window counts ' + NW + ' ' + NS);
+  if (NW - NS !== 1) throw new Error('the picture is one bright window under the stamp, FIG leaves ' + (NW - NS));
+  if (NW % COLS) throw new Error(NW + ' windows do not fill rows of ' + COLS);
+  const ROWS = NW / COLS;
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The figures", counter: "06 / 09", src: "c35 c36", fit: { min: 78, max: 96, maxLines: 3 } });
+  const R = CH.stage(TXT, gl, W, { fov: 36, near: 0.02, far: 40, fog: 0 });
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 8, d: 14 }), { y: -0.2, env: 0.42, hemi: 0.34 }));   /* the sweep sits under the desk, never in its plane */
+  const rng = CH.rng(20261229 + 6);
+
+  /* ---- THE DESK (round 3): a mustard felt blotter in an oxblood leather holder on an oak desk. The holder is square to the
+   * camera, so its head rail is a level band across the top of the picture and the headline sits on it; the felt runs out
+   * past the other three edges. Felt fibre, dried plum spatters, a tucked edge with its shadow, a stitched and tooled rail. */
+  const felt = (bump) => (g, w, h) => { const r = CH.rng(bump ? 77 : 78); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9; i++) { const x = r() * w, y = r() * h, rr = 80 + r() * 200, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, bump ? 'rgba(0,0,0,.10)' : (r() < 0.5 ? 'rgba(150,60,20,.14)' : 'rgba(255,240,200,.12)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    /* the fibre: short curled hairs every way, light and dark */
+    g.lineCap = 'round';
+    for (let i = 0; i < 52000; i++) { const x = r() * w, y = r() * h, a = r() * 6.283, l = 2 + r() * 6, dk = r() < 0.55;
+      g.strokeStyle = bump ? (dk ? 'rgba(0,0,0,.30)' : 'rgba(255,255,255,.30)') : (dk ? 'rgba(130,50,10,.16)' : 'rgba(255,236,180,.16)'); g.lineWidth = 0.7 + r() * 0.9;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + 1) * l * 0.6, y + Math.sin(a + 1) * l * 0.6, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    /* worn, pressed lanes where elbows and paper have dragged */
+    for (let i = 0; i < 26; i++) { g.strokeStyle = bump ? 'rgba(0,0,0,.18)' : 'rgba(120,45,10,.07)'; g.lineWidth = 2 + r() * 5; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (r() - 0.5) * 160; y += (r() - 0.5) * 60; g.lineTo(x, y); } g.stroke(); } };
+  const feltMap = CH.canvasTex(THREE, 1024, 1024, felt(false), [9, 9]), feltBump = CH.canvasTex(THREE, 1024, 1024, felt(true), [9, 9]); feltBump.colorSpace = THREE.NoColorSpace;
+  const inset = new THREE.MeshPhysicalMaterial({ name: 'mustard-felt-blotter', color: 0xeaa52a, map: feltMap, bumpMap: feltBump, bumpScale: 1.4, roughness: 0.9, sheen: 0.6, sheenColor: 0xffd27a, sheenRoughness: 0.5 });
+  inset.userData.txSurface = 'fabric';
+  const BLT = 0.006, BLOT_TOP = 0;
+  const blotter = new THREE.Group(); blotter.name = 'blotter'; R.scene.add(blotter);
+  const pebble = (g, w, h) => { const r = CH.rng(91); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 30000; i++) { const s = 0.8 + r() * 2.2; g.fillStyle = r() < 0.5 ? 'rgba(60,0,20,.10)' : 'rgba(255,210,190,.08)'; g.beginPath(); g.arc(r() * w, r() * h, s, 0, 7); g.fill(); }
+    for (let i = 0; i < 14; i++) { const x = r() * w, y = r() * h, rr = 60 + r() * 180, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, r() < 0.5 ? 'rgba(40,0,20,.22)' : 'rgba(255,170,150,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    for (let i = 0; i < 60; i++) { g.strokeStyle = r() < 0.6 ? 'rgba(50,0,15,.16)' : 'rgba(255,200,170,.14)'; g.lineWidth = 0.8 + r() * 2; g.beginPath(); let x = r() * w, y = r() * h; g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (r() - 0.5) * 70; y += (r() - 0.5) * 24; g.lineTo(x, y); } g.stroke(); } };
+  const oxMap = CH.canvasTex(THREE, 1024, 1024, pebble, [12, 6]);
+  const oxBump = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(92); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let i = 0; i < 40000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.25)'; g.beginPath(); g.arc(r() * w, r() * h, 0.8 + r() * 2, 0, 7); g.fill(); } }, [12, 6]); oxBump.colorSpace = THREE.NoColorSpace;
+  const ox = new THREE.MeshPhysicalMaterial({ name: 'oxblood-leather-holder', color: 0x9a2a30, map: oxMap, bumpMap: oxBump, bumpScale: 0.8, roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.45 });
+  ox.userData.txSurface = 'leather';
+  const oak = CH.woodMat(THREE, CH.OAK, [10, 10], 41, { name: 'oak-desk-top', roughness: 0.5, clearcoat: 0.35 });
+  /* ---- THE PROOF BOARD ---- */
+  const BW = MX * 2 + PX * (COLS - 1) + CW, BD = MHEAD + MFOOT + PZ * (ROWS - 1) + CD;
+  const cardPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 51 : 52); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 30000; i++) { g.fillStyle = bump ? (r() < 0.5 ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.14)') : (r() < 0.5 ? 'rgba(170,120,70,.05)' : 'rgba(255,255,255,.08)'); g.fillRect(r() * w, r() * h, 1.5, 1.5); } };
+  const boardMap = CH.canvasTex(THREE, 1024, 1024, cardPaint(false), [1, 1]), boardBump = CH.canvasTex(THREE, 1024, 1024, cardPaint(true), [1, 1]); boardBump.colorSpace = THREE.NoColorSpace;
+  const boardMat = new THREE.MeshStandardMaterial({ name: 'proof-board-card-stock', color: 0xf1dcb8, map: boardMap, bumpMap: boardBump, bumpScale: 0.6, roughness: 0.85 });
+  const board = new THREE.Group(); board.name = 'proof-board'; board.rotation.y = YAW; board.position.set(0, BLOT_TOP + 0.0004, 0); R.scene.add(board);
+  CH.rb(BW, BT, BD, 0.0015, boardMat, 0, BT / 2, 0, board);
+  const TOP = BT;   /* board face, in board space */
+
+  /* every window's centre in board space, row 0 the far row, row ROWS-1 the near row */
+  const winAt = (i) => { const r = Math.floor(i / COLS), c = i % COLS; return [-BW / 2 + MX + CW / 2 + c * PX, -BD / 2 + MHEAD + CD / 2 + r * PZ]; };
+  /* THE LAST WINDOW is the near row's right end, the board's rightmost corner on screen: the stamp above it hides no window */
+  const HERO = NW - 1;
+
+  /* ---- THE CHARTS: twenty different little charts, printed ---- */
+  const COLORS = ['#e0503a', '#16808c', '#f0b429', '#5b2a86', '#ff6b57', '#2a5fc9', '#0b6e2c', '#d9583a', '#8a3fb8', '#e88a1a'];
+  const KINDS = ['bars', 'line', 'pie', 'scatter', 'area', 'stack', 'donut', 'hist', 'steps', 'hbars'];
+  function drawChart(g, w, h, kind, seed, hero) {
+    const r = CH.rng(seed * 13 + 3), c = (k) => COLORS[(seed * 3 + k) % COLORS.length];
+    g.fillStyle = '#fff8ea'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2500; i++) { g.fillStyle = r() < 0.5 ? 'rgba(170,120,70,.06)' : 'rgba(255,255,255,.3)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+    const x0 = w * 0.14, x1 = w * 0.9, y0 = h * 0.14, y1 = h * 0.84;
+    g.strokeStyle = '#4a2a5e'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0, y1); g.lineTo(x1, y1); g.stroke();
+    g.lineWidth = 1.5; g.strokeStyle = 'rgba(74,42,94,.25)'; for (let k = 1; k < 4; k++) { const y = y1 - (y1 - y0) * k / 4; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); }
+    const n = 4 + Math.floor(r() * 4);
+    if (kind === 'bars' || kind === 'hist' || kind === 'stack') {
+      const bw = (x1 - x0) / n;
+      for (let k = 0; k < n; k++) { let hh = (y1 - y0) * (0.2 + 0.75 * r()); if (kind === 'hist') hh = (y1 - y0) * (0.15 + 0.8 * Math.sin((k + 0.5) / n * Math.PI) * (0.8 + 0.2 * r()));
+        if (hero) continue;   /* the bright chart's bars stand in relief instead */
+        g.fillStyle = c(kind === 'stack' ? 0 : k); g.fillRect(x0 + k * bw + bw * (kind === 'hist' ? 0.04 : 0.18), y1 - hh, bw * (kind === 'hist' ? 0.92 : 0.64), hh);
+        if (kind === 'stack') { g.fillStyle = c(1); g.fillRect(x0 + k * bw + bw * 0.18, y1 - hh, bw * 0.64, hh * 0.4); } }
+    } else if (kind === 'hbars') {
+      const bh = (y1 - y0) / n; for (let k = 0; k < n; k++) { g.fillStyle = c(k); g.fillRect(x0, y0 + k * bh + bh * 0.2, (x1 - x0) * (0.25 + 0.7 * r()), bh * 0.6); }
+    } else if (kind === 'line' || kind === 'area' || kind === 'steps') {
+      for (let s = 0; s < (kind === 'area' ? 1 : 2); s++) { const pts = []; let v = 0.3 + r() * 0.4; for (let k = 0; k <= 9; k++) { v = Math.max(0.08, Math.min(0.95, v + (r() - 0.45) * 0.3)); pts.push([x0 + (x1 - x0) * k / 9, y1 - (y1 - y0) * v]); }
+        g.beginPath(); pts.forEach((p, k) => { if (!k) g.moveTo(p[0], p[1]); else if (kind === 'steps') { g.lineTo(p[0], pts[k - 1][1]); g.lineTo(p[0], p[1]); } else g.lineTo(p[0], p[1]); });
+        if (kind === 'area') { g.lineTo(x1, y1); g.lineTo(x0, y1); g.closePath(); g.fillStyle = c(s); g.globalAlpha = 0.85; g.fill(); g.globalAlpha = 1; }
+        else { g.strokeStyle = c(s); g.lineWidth = 7; g.lineJoin = 'round'; g.stroke(); pts.forEach((p) => { g.fillStyle = c(s); g.beginPath(); g.arc(p[0], p[1], 7, 0, 7); g.fill(); }); } }
+    } else if (kind === 'scatter') {
+      for (let k = 0; k < 34; k++) { const t = r(); g.fillStyle = c(k % 3); g.beginPath(); g.arc(x0 + 12 + (x1 - x0 - 24) * t, y1 - 12 - (y1 - y0 - 24) * Math.min(1, Math.max(0, t * 0.8 + (r() - 0.5) * 0.4)), 7, 0, 7); g.fill(); }
+    } else {   /* pie or donut: no axes */
+      g.fillStyle = '#fff8ea'; g.fillRect(x0 - 6, y0 - 6, x1 - x0 + 12, y1 - y0 + 12);
+      const cx = w / 2, cy = h / 2, rad = h * 0.34; let a = -Math.PI / 2; const parts = []; let tot = 0; for (let k = 0; k < 4; k++) { const v = 0.4 + r(); parts.push(v); tot += v; }
+      parts.forEach((v, k) => { const b = a + v / tot * Math.PI * 2; g.fillStyle = c(k); g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, rad, a, b); g.closePath(); g.fill(); g.strokeStyle = '#fff8ea'; g.lineWidth = 4; g.stroke(); a = b; });
+      if (kind === 'donut') { g.fillStyle = '#fff8ea'; g.beginPath(); g.arc(cx, cy, rad * 0.5, 0, 7); g.fill(); }
+    }
+  }
+  /* THE MARK: a plain rounded plum block with a blank sun and hill knocked out of it, inked by hand, never a word */
+  /* THE MARK: one die, so one plain rounded plum block with a blank sun and hill, opaque and wet, fully hiding the chart.
+   * Each thump is the same mark, only a hair off register, with its own voids and splatter, never a word. */
+  function drawMark(g, w, h, seed) {
+    const r = CH.rng(seed * 29 + 11);
+    const bw = w * 0.84, bh = h * 0.82, rot = (r() - 0.5) * 0.05, ox = (r() - 0.5) * w * 0.03, oy = (r() - 0.5) * h * 0.03;
+    g.save(); g.translate(w / 2 + ox, h / 2 + oy); g.rotate(rot);
+    /* splatter just past the die's edge */
+    for (let i = 0; i < 26; i++) { const a = r() * 6.283, rr = 0.5 + 0.06 * r(); g.fillStyle = '#4a1c70'; g.beginPath(); g.arc(Math.cos(a) * bw * rr, Math.sin(a) * bh * rr, 1 + r() * 2.5, 0, 7); g.fill(); }
+    g.fillStyle = '#4a1c70'; g.beginPath(); g.roundRect(-bw / 2, -bh / 2, bw, bh, h * 0.1); g.fill();
+    /* wet mottle: the ink pools darker at the die's rim and lies thinner in the middle */
+    const gr = g.createRadialGradient(0, 0, bh * 0.1, 0, 0, bw * 0.6); gr.addColorStop(0, 'rgba(120,70,170,.35)'); gr.addColorStop(1, 'rgba(30,5,50,.25)');
+    g.fillStyle = gr; g.beginPath(); g.roundRect(-bw / 2, -bh / 2, bw, bh, h * 0.1); g.fill();
+    g.strokeStyle = 'rgba(30,5,50,.55)'; g.lineWidth = h * 0.025; g.beginPath(); g.roundRect(-bw / 2 + h * 0.012, -bh / 2 + h * 0.012, bw - h * 0.024, bh - h * 0.024, h * 0.09); g.stroke();
+    /* the blank picture: a sun and a hill knocked out to the bare card */
+    g.fillStyle = '#f6e7cc';
+    g.beginPath(); g.arc(bw * 0.2, -bh * 0.17, bh * 0.12, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(-bw * 0.36, bh * 0.3); g.lineTo(-bw * 0.1, -bh * 0.1); g.lineTo(bw * 0.06, bh * 0.12); g.lineTo(bw * 0.15, bh * 0.02); g.lineTo(bw * 0.36, bh * 0.3); g.closePath(); g.fill();
+    /* voids where the rubber missed the card's tooth, and ink specks inside the knockouts */
+    for (let i = 0; i < 420; i++) { g.fillStyle = r() < 0.85 ? 'rgba(150,100,200,' + (0.25 + 0.4 * r()) + ')' : 'rgba(246,231,204,.7)'; g.fillRect((r() - 0.5) * bw * 0.94, (r() - 0.5) * bh * 0.92, 1 + r() * 2.5, 1 + r() * 2); }
+    /* a rubber edge never prints clean: the rim breaks into a ragged ink line, heavier on the side the hand leaned */
+    for (let i = 0; i < 900; i++) { const t = r(), side = Math.floor(r() * 4), j = (r() - 0.5) * h * 0.035;
+      const x = side < 2 ? (t - 0.5) * bw : (side === 2 ? -bw / 2 : bw / 2) + j, y = side < 2 ? (side === 0 ? -bh / 2 : bh / 2) + j : (t - 0.5) * bh;
+      g.fillStyle = r() < 0.85 ? 'rgba(60,18,95,.85)' : 'rgba(250,238,214,.8)'; g.fillRect(x, y, 1.5 + r() * 3, 1.5 + r() * 3); }
+    /* the wet ink's own grain, a fine dark mottle that kills any flat app tile look */
+    for (let i = 0; i < 40; i++) { const x = (r() - 0.5) * bw, y = (r() - 0.5) * bh, rr = 8 + r() * 26, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, r() < 0.5 ? 'rgba(25,0,45,.22)' : 'rgba(170,120,220,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    g.restore();
+  }
+
+  const cardEdge = new THREE.MeshStandardMaterial({ name: 'mount-card-stock', color: 0xfff3dd, roughness: 0.8 });
+  const windows = [];
+  let stamped = 0;
+  for (let i = 0; i < NW; i++) {
+    const isHero = i === HERO, kind = KINDS[(i * 7 + 3) % KINDS.length], at = winAt(i);
+    const heroKind = 'bars';
+    const tex = CH.canvasTex(THREE, 512, 382, (g, w, h) => { drawChart(g, w, h, isHero ? heroKind : kind, i + 1, isHero); if (!isHero) drawMark(g, w, h, i + 1); });
+    const card = new THREE.Group(); card.name = 'window-' + i; card.position.set(at[0], TOP, at[1]); card.rotation.y = (rng() - 0.5) * 0.025; board.add(card);
+    CH.rb(CW, CT, CD, 0.0009, cardEdge, 0, CT / 2, 0, card);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(CW - 0.002, CD - 0.002), new THREE.MeshPhysicalMaterial({ name: isHero ? 'printed-chart' : 'wet-ink-stamped-chart', map: tex, roughness: isHero ? 0.6 : 0.58, clearcoat: isHero ? 0 : 0.12, clearcoatRoughness: 0.5, specularIntensity: isHero ? 1 : 0.45 }));
+    face.material.userData.txSurface = false; face.userData.txBevel = false; face.rotation.x = -Math.PI / 2; face.position.y = CT + 0.0002; face.receiveShadow = true; card.add(face);
+    if (!isHero) stamped++;
+    windows.push(card);
+  }
+  if (stamped !== NS) throw new Error('drew ' + stamped + ' stamped windows, FIG says ' + NS);
+  if (windows.length !== NW) throw new Error('drew ' + windows.length + ' windows, FIG says ' + NW);
+
+  /* ---- THE BRIGHT CHART: its bars stand proud in relief, the one picture not yet covered ---- */
+  const hero = windows[HERO], hr = CH.rng((HERO + 1) * 13 + 3);
+  { /* replay the hero chart's bar heights from the same seed the texture used */
+    for (let i = 0; i < 2500; i++) { hr(); hr(); hr(); }
+    const n = 4 + Math.floor(hr() * 4), x0 = -CW / 2 + CW * 0.14, x1 = -CW / 2 + CW * 0.9, z1 = -CD / 2 + CD * 0.84, span = CD * 0.7, bw = (x1 - x0) / n;
+    const barMats = COLORS.map((c, k) => new THREE.MeshPhysicalMaterial({ name: 'enamel-paint-bar', color: c, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.25 }));
+    for (let k = 0; k < n; k++) { const hh = span * (0.2 + 0.75 * hr()), col = barMats[((HERO + 1) * 3 + k) % COLORS.length];
+      const bh = 0.007 + 0.0035 * (k % 3); const b = CH.rb(bw * 0.64, bh, hh, 0.0012, col, x0 + k * bw + bw * 0.5, CT + bh / 2, z1 - hh / 2, hero); b.castShadow = true; b.name = 'hero-bar-' + k; }
+  }
+
+  /* ---- THE STAMP: the chassis's rubber stamp, drawn fat, its handle re-turned in a darker pecan with the grain along it ---- */
+  const stamp = K.make('rubber_stamp', { w: (CW - 0.008) / SS, d: (CD - 0.008) / SS, ink: CH.PLUM });
+  const wt = CH.wood(THREE, 0x6e3218, [1, 1.6], 33); [wt.map, wt.bump].forEach((t) => { t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; });
+  const pecan = new THREE.MeshPhysicalMaterial({ name: 'pecan-wood-handle', map: wt.map, bumpMap: wt.bump, bumpScale: 1.0, color: 0xffffff, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+  stamp.traverse((m) => { if (m.isMesh && m.material && /wood|^$/i.test(m.material.name || '') && m.material.map) m.material = pecan; });
+  /* the wet die: a sheen of plum ink */
+  stamp.traverse((m) => { if (m.isMesh && m.position.y < 0.004 && m.material && m.material.color && m.material.clearcoat === 1) { m.material = m.material.clone(); m.material.name = 'wet-plum-ink-die'; m.material.color.set(0x4b1f74); m.material.roughness = 0.08; } });
+  /* round 3: re-turn the knob from a spline through the kit's profile, 160 sides, so no facet shows in the silhouette */
+  stamp.traverse((m) => { if (m.isMesh && m.geometry && m.geometry.type === 'LatheGeometry') { const pa = m.geometry.parameters;
+    const pts = new THREE.SplineCurve(pa.points.map((v) => new THREE.Vector2(Math.max(0.0001, v.x), v.y))).getPoints(Math.max(48, pa.points.length * 10));
+    m.geometry.dispose(); m.geometry = new THREE.LatheGeometry(pts, 160); m.geometry.computeVertexNormals(); } });
+  stamp.scale.setScalar(SS);
+  const stampG = new THREE.Group(); stampG.name = 'stamp'; stampG.add(stamp); R.scene.add(stampG);
+  board.updateMatrixWorld(true);
+  const heroW = new THREE.Vector3(); hero.getWorldPosition(heroW);
+  const STAMP_Y = heroW.y + CT + HOVER;
+  stampG.position.set(heroW.x + 0.002, STAMP_Y, heroW.z - 0.010);
+  stampG.rotation.set(0.05, YAW + 0.04, -0.07);
+
+  /* ---- THE INK PAD: an open tin with a plum felt, at the near left ---- */
+  const tinMat = new THREE.MeshPhysicalMaterial({ name: 'cast-brass-tin', color: 0xc98a34, metalness: 0.85, roughness: 0.34, clearcoat: 0.3 });
+  const rimMat = new THREE.MeshStandardMaterial({ name: 'brushed-brass-lid', color: 0xe0b060, metalness: 0.9, roughness: 0.35 });
+  const padTex = CH.canvasTex(THREE, 512, 340, (g, w, h) => { const r = CH.rng(404); g.fillStyle = '#5a2286'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(20,0,40,.18)' : 'rgba(170,110,220,.10)'; g.fillRect(r() * w, r() * h, 2, 2); }
+    for (let k = 0; k < 4; k++) { g.strokeStyle = 'rgba(25,0,45,' + (0.35 - k * 0.06) + ')'; g.lineWidth = 5; g.beginPath(); g.roundRect(w * 0.16 + k * 7 - 10, h * 0.16 + k * 5 - 8, w * 0.62, h * 0.6, 14); g.stroke(); }
+    const gr = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.4); gr.addColorStop(0, 'rgba(30,0,60,.35)'); gr.addColorStop(1, 'rgba(30,0,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const padMat = new THREE.MeshPhysicalMaterial({ name: 'ink-pad-felt', map: padTex, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.3 });
+  const pad = new THREE.Group(); pad.name = 'ink-pad'; R.scene.add(pad);
+  CH.rb(0.12, 0.016, 0.085, 0.006, tinMat, 0, 0.008, 0, pad);
+  CH.rb(0.106, 0.004, 0.071, 0.003, padMat, 0, 0.0155, 0, pad);
+  const lid = new THREE.Group(); lid.position.set(0, 0.016, -0.0425); pad.add(lid);
+  CH.rb(0.122, 0.006, 0.087, 0.006, tinMat, 0, 0.003, 0.0435, lid);
+  CH.rb(0.112, 0.002, 0.077, 0.004, rimMat, 0, -0.0005, 0.0435, lid);
+  { const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.112, 20), rimMat); pin.rotation.z = Math.PI / 2; pin.position.set(0, 0.016, -0.0425); pad.add(pin);
+    CH.rb(0.112, 0.008, 0.004, 0.0015, rimMat, 0, -0.004, 0.084, lid); CH.rb(0.004, 0.008, 0.077, 0.0015, rimMat, 0.054, -0.004, 0.0435, lid); CH.rb(0.004, 0.008, 0.077, 0.0015, rimMat, -0.054, -0.004, 0.0435, lid); }
+  lid.rotation.x = -1.95;
+
+  /* ---- THE CAMERA: low, raking, about 30 degrees down and close, the last window placed low right so the stamp looms ---- */
+  const FOV = 28, D = 1.86, PITCH = 27 * Math.PI / 180, CYAW = 0.0;
+  const tgt = new THREE.Vector3(0, 0, 0);
+  const CAM = [tgt.x + D * Math.sin(CYAW) * Math.cos(PITCH), tgt.y + D * Math.sin(PITCH), tgt.z + D * Math.cos(CYAW) * Math.cos(PITCH)];
+  CH.aim(THREE, R, TXT, CAM, [tgt.x, tgt.y, tgt.z], 482, 985, FOV);
+  const ray = (sx, sy) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); const t = (BLOT_TOP + 0.003 - R.camera.position.y) / v.y; return R.camera.position.clone().add(v.multiplyScalar(t)); };
+  const rayH = (sx, sy, hy) => { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); const t = (hy - R.camera.position.y) / v.y; return R.camera.position.clone().add(v.multiplyScalar(t)); };
+  /* ---- THE HOLDER'S HEAD RAIL, placed from the type: its front edge sits in the gap between the headline and the dek ---- */
+  const hkR = document.getElementById('hook').getBoundingClientRect(), dkR = document.getElementById('dek').getBoundingClientRect();
+  const RAIL_H = 0.012, RAIL_TOP = -BLT + RAIL_H;
+  const railY = hkR.bottom + (dkR.top - hkR.bottom) * 0.34;
+  const zFront = rayH(540, railY, RAIL_TOP).z;
+  { R.camera.updateMatrixWorld(true); const v = new THREE.Vector3(0, 1, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); if (v.y > -0.03) throw new Error('the desk horizon is inside the frame, top ray y ' + v.y.toFixed(3)); }
+  const zBack = zFront - 3.0;   /* the holder's leather runs on past the top of the picture */
+  const RAIL_D = zFront - zBack, zMid = (zFront + zBack) / 2;
+  /* the felt tucks under the rail by 3 cm and runs 3 m toward the lens */
+  const feltD = 3 + 0.03, feltZ = zFront - 0.03 + feltD / 2;
+  const pad0 = CH.rb(6, BLT, feltD, 0.002, inset, 0, -BLT / 2, feltZ, blotter); pad0.receiveShadow = true;
+  const rail = CH.rb(6, RAIL_H, RAIL_D, 0.005, ox, 0, -BLT + RAIL_H / 2, zMid, blotter); rail.name = 'holder-head-rail';
+  /* a rolled welt along the rail's front, where the leather turns under */
+  { const welt = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 6, 32), ox); welt.rotation.z = Math.PI / 2; welt.position.set(0, RAIL_TOP - 0.0052, zFront - 0.001); welt.name = 'holder-welt'; blotter.add(welt); }
+  /* the oak desk under it all, its grain showing past the rail's far edge */
+  const desk = CH.rb(7, 0.045, 8, 0.016, oak, 0, -BLT - 0.0225, -1.5, blotter); desk.receiveShadow = true;
+  /* the rail's tooling: saddle stitches along the front and a gold-tooled double line, on a clear decal over the leather */
+  { const dw = 6, cw = 2048, chh = 1024, rep = 24;
+    const TD = 0.07; const tool = CH.canvasTex(THREE, cw, chh, (g, w, h) => { g.clearRect(0, 0, w, h); const px = (m) => h - (m / TD) * h;
+      const sy = px(0.011), sx = w / (dw / rep), pitch = 0.0055 * sx, dash = 0.0036 * sx;
+      for (let x = 0; x < w; x += pitch) { g.fillStyle = 'rgba(30,0,10,.65)'; g.beginPath(); g.arc(x - 2, sy, 2.6, 0, 7); g.arc(x + dash + 2, sy, 2.6, 0, 7); g.fill();
+        g.fillStyle = 'rgba(244,206,140,.95)'; g.beginPath(); g.roundRect(x, sy - 3, dash, 6, 3); g.fill(); g.fillStyle = 'rgba(255,240,210,.8)'; g.fillRect(x + 2, sy - 2.4, dash - 4, 1.4); }
+      [0.022, 0.027].forEach((m, k) => { const y = px(m); g.strokeStyle = 'rgba(40,0,12,.5)'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, y + 2); g.lineTo(w, y + 2); g.stroke(); g.strokeStyle = k ? 'rgba(226,170,80,.75)' : 'rgba(240,190,96,.9)'; g.lineWidth = k ? 2.2 : 3.2; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); });
+      { const y = px(0.058); if (y > 0) { g.strokeStyle = 'rgba(240,190,96,.7)'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } } });
+    tool.wrapS = THREE.RepeatWrapping; tool.repeat.set(rep, 1);
+    const tm = new THREE.MeshStandardMaterial({ name: 'gilt-tooling-decal', map: tool, transparent: true, roughness: 0.35, metalness: 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    tm.userData.txSurface = false; const tp = new THREE.Mesh(new THREE.PlaneGeometry(dw, TD), tm); tp.rotation.x = -Math.PI / 2; tp.position.set(0, RAIL_TOP + 0.0004, zFront - TD / 2 - 0.002); tp.userData.txBevel = false; tp.receiveShadow = true; tp.name = 'rail-tooling'; blotter.add(tp); }
+  /* a mustard pencil left lying on the leather, right of the headline: hex cedar body, brass ferrule, coral eraser, sharpened point */
+  { const pg = new THREE.Group(); pg.name = 'pencil'; const L = 0.17, Rr = 0.0042;
+    const paint = new THREE.MeshPhysicalMaterial({ name: 'lacquered-pencil-paint', color: 0xf2a614, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+    const cedar = new THREE.MeshStandardMaterial({ name: 'cedar-wood-shaving', color: 0xe2b07a, roughness: 0.8 });
+    const lead = new THREE.MeshStandardMaterial({ name: 'graphite-lead', color: 0x3a3550, roughness: 0.35, metalness: 0.4 });
+    const ferr = new THREE.MeshStandardMaterial({ name: 'brushed-brass-ferrule', color: 0xd9a03a, roughness: 0.3, metalness: 0.9 });
+    const rub = new THREE.MeshStandardMaterial({ name: 'coral-eraser-rubber', color: 0xff6b57, roughness: 0.85 });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(Rr, Rr, L, 6), paint); body.rotation.z = Math.PI / 2; pg.add(body);
+    const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, Rr * 0.96, 0.02, 6), cedar); cone.rotation.z = -Math.PI / 2; cone.position.x = L / 2 + 0.01; pg.add(cone);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.0012, 0.005, 16), lead); tip.rotation.z = -Math.PI / 2; tip.position.x = L / 2 + 0.0225; pg.add(tip);
+    const fe = new THREE.Mesh(new THREE.CylinderGeometry(Rr * 1.04, Rr * 1.04, 0.012, 32), ferr); fe.rotation.z = Math.PI / 2; fe.position.x = -L / 2 - 0.006; pg.add(fe);
+    const er = new THREE.Mesh(new THREE.CylinderGeometry(Rr * 0.98, Rr * 0.98, 0.009, 32), rub); er.rotation.z = Math.PI / 2; er.position.x = -L / 2 - 0.0165; pg.add(er);
+    const pq = rayH(Math.min(CH.W - 230, hkR.right + 280), railY - 60, RAIL_TOP + Rr); pg.position.set(pq.x, RAIL_TOP + Rr * 0.87, pq.z); pg.rotation.y = 0.32; blotter.add(pg); }
+  /* soft occlusion on the felt where it slides under the rail */
+  { const ao = CH.canvasTex(THREE, 8, 256, (g, w, h) => { const lg = g.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, 'rgba(60,10,40,.7)'); lg.addColorStop(1, 'rgba(60,10,40,0)'); g.fillStyle = lg; g.fillRect(0, 0, w, h); });
+    const am = new THREE.MeshBasicMaterial({ name: 'felt-occlusion', map: ao, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); am.userData.txSurface = false;
+    const ap = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.035), am); ap.rotation.x = -Math.PI / 2; ap.position.set(0, BLOT_TOP + 0.0003, zFront + 0.0175); ap.userData.txBevel = false; ap.name = 'felt-ao'; blotter.add(ap); }
+  /* dried plum ink on the felt: drips, flicks and one smeared thumb of ink, never a mark like the stamp's block */
+  const spat = (seed) => CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(seed); g.clearRect(0, 0, w, h);
+    for (let i = 0; i < 5; i++) { const x = w * (0.25 + 0.5 * r()), y = h * (0.25 + 0.5 * r()), rr = 6 + r() * 22; g.fillStyle = 'rgba(70,24,100,' + (0.55 + 0.3 * r()) + ')'; g.beginPath(); for (let k = 0; k <= 18; k++) { const a = k / 18 * 6.283, q = rr * (0.75 + 0.4 * r()); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill();
+      g.strokeStyle = 'rgba(40,8,60,.55)'; g.lineWidth = 2; g.stroke();
+      for (let k = 0; k < 14; k++) { const a = r() * 6.283, d = rr + r() * 70; g.fillStyle = 'rgba(70,24,100,.7)'; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 + r() * 4, 0, 7); g.fill(); } } });
+  const spatAt = (sx, sy, size, seed, rot) => { const m = new THREE.MeshStandardMaterial({ name: 'dried-plum-ink', map: spat(seed), transparent: true, roughness: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }); m.userData.txSurface = false;
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(size, size), m); const p = ray(sx, sy); q.rotation.set(-Math.PI / 2, 0, rot); q.position.set(p.x, BLOT_TOP + 0.0006, p.z); q.receiveShadow = true; q.userData.txBevel = false; q.name = 'ink-spatter'; blotter.add(q); };
+  const pp = ray(165, Math.min(dkR.bottom + 150, 930)); pad.position.set(pp.x, BLOT_TOP + 0.001, pp.z); pad.rotation.y = 0.35; pad.scale.setScalar(0.72);
+  /* the tin's contact shadow: a soft violet occlusion pressed into the felt under it */
+  { const cs = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, w * 0.18, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(50,10,45,.85)'); gr.addColorStop(0.55, 'rgba(50,10,45,.45)'); gr.addColorStop(1, 'rgba(50,10,45,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const cm = new THREE.MeshBasicMaterial({ name: 'tin-contact-shadow', map: cs, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); cm.userData.txSurface = false;
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.13), cm); c.rotation.x = -Math.PI / 2; c.position.set(0.004, -0.0006, 0.004); c.userData.txBevel = false; c.name = 'tin-shadow'; pad.add(c); }
+  spatAt(990, 1120, 0.09, 7, 0.4); spatAt(610, 1300, 0.11, 8, 1.7); spatAt(330, Math.min(dkR.bottom + 230, 1000), 0.07, 9, 2.6); spatAt(1010, 820, 0.08, 10, 0.9);
+
+  /* ---- THE LIGHT ---- */
+  CH.KEY_SCALE = 0.17;
+  TXT.deckRig(R, CH.rigSpec(W, 1.6, 2048), Object.assign(CH.rigOpts([0, 0.05, 0], { distance: 6, shadowFar: 14, normalBias: 0.004 }), { light: LIGHT }));
+  CH.KEY_SCALE = 1;
+  /* THE LAMP'S POOL: a spot hung on the key's own bearing, far out so its casts run with the key's, so the board and the stamp
+   * stand in the hot middle of the light and the leather falls off to a deeper amber toward every edge */
+  { const a = LIGHT.az * Math.PI / 180, e = LIGHT.el * Math.PI / 180, dir = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)), at = new THREE.Vector3(heroW.x - 0.16, 0.03, heroW.z - 0.04), dd = 6;
+    const sp = new THREE.SpotLight(0xffc98a, (W.rig.key.i || 3) * 1.15, 0, Math.atan(0.46 / dd), 1.0, 0);
+    sp.position.copy(at).addScaledVector(dir, dd); sp.target.position.copy(at); sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0008; sp.shadow.normalBias = 0.02; sp.shadow.camera.near = 4; sp.shadow.camera.far = 8;
+    R.scene.add(sp); R.scene.add(sp.target); }
+  CH.unacne(R, 0.02);
+  [stampG, board, pad, blotter].forEach((o) => o.traverse((m) => { if (m.isMesh && m.castShadow !== null) { m.castShadow = true; m.receiveShadow = true; } }));
+
+  /* ---- CHECKS: every window on screen and clear of the type, the stamp large ---- */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tb = [Math.min(hk.left, dk.left) - 14, hk.top - 14, Math.max(hk.right, dk.right) + 14, Math.max(hk.bottom, dk.bottom) + 14];
+  const dbg = { win: [], tb };
+  windows.forEach((w, i) => { w.updateMatrixWorld(true); const q = CH.rectOf(THREE, R, w, 0); dbg.win.push(q.map(Math.round));
+    if (q[0] < 64 || q[1] < 64 || q[0] + q[2] > CH.W - 64 || q[1] + q[3] > 1200) dbg.bad = (dbg.bad || '') + ' window ' + i + ' leaves the safe frame ' + q.map(Math.round);
+    if (q[0] < tb[2] && q[0] + q[2] > tb[0] && q[1] < tb[3] && q[1] + q[3] > tb[1]) dbg.bad = (dbg.bad || '') + ' window ' + i + ' under the type ' + q.map(Math.round); });
+  const sr = CH.rectOf(THREE, R, stampG, 0); dbg.stamp = sr.map(Math.round);
+  if (dbg.bad) throw new Error(dbg.bad + ' | type ' + tb.map(Math.round) + ' stamp ' + dbg.stamp + ' wins ' + JSON.stringify(dbg.win));
+  window.__dbg06 = dbg;
+
+  /* ---- THE FILM: the stamp comes down toward the last window and lifts, the ink pad's lid rocks on its hinge ---- */
+  TXT.act(R, stampG, 'fn', { name: 'stamp-thump', fn: (t, obj, rest) => {
+    const ph = (1 - Math.cos(2 * Math.PI * t / 3.1)) / 2, dip = Math.pow(ph, 2.2);
+    obj.position.set(rest.position.x, rest.position.y - (HOVER - 0.012) * dip, rest.position.z - 0.010 * dip);
+    obj.rotation.set(rest.rotation.x * (1 - dip), rest.rotation.y + 0.04 * Math.sin(2 * Math.PI * t / 6.2), rest.rotation.z * (1 - dip));
+  } });
+  TXT.act(R, lid, 'swing', { name: 'ink-pad-lid', axis: 'x', amp: 0.16, period: 3.1 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.src', '.tx-site'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.58, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook', a: 0.1, fade: 120 });
+    CH.seat(cx, { sel: '.dek', a: 0.5, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -218,7 +218,7 @@ window.renderReady = (async () => {
   /* the edge: dark walnut, its grain running along the edge, worn pale on the front arris where forearms rest */
   const edgeT = CH.canvasTex(THREE, 2048, 256, (g, w, h) => {
     const r = CH.rng(61); g.fillStyle = '#4c2232'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 260; i++) { g.strokeStyle = 'rgba(' + (r() > 0.5 ? '120,62,58' : '36,14,30') + ',' + (0.15 + 0.25 * r()) + ')'; g.lineWidth = 1 + r() * 3; const y = r() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + (r() - 0.5) * 30, w * 0.7, y + (r() - 0.5) * 30, w, y + (r() - 0.5) * 20); g.stroke(); }
+    for (let i = 0; i < 260; i++) { g.strokeStyle = 'rgba(' + (r() > 0.5 ? '120,62,58' : '36,14,30') + ',' + (0.06 + 0.1 * r()) + ')'; g.lineWidth = 0.8 + r() * 1.6; const y = r() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + (r() - 0.5) * 30, w * 0.7, y + (r() - 0.5) * 30, w, y + (r() - 0.5) * 20); g.stroke(); }
     for (let i = 0; i < 1400; i++) { const x = r() * w, y = r() * h * 0.28; g.fillStyle = 'rgba(206,150,110,' + (0.05 + 0.18 * r() * (1 - y / (h * 0.28))) + ')'; g.fillRect(x, y, 4 + r() * 60, 1 + r() * 2); }
     for (let i = 0; i < 90; i++) { g.strokeStyle = 'rgba(230,180,140,0.22)'; g.lineWidth = 1; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 8 + r() * 40, y + (r() - 0.5) * 6); g.stroke(); }
   }, [1, 1]);
@@ -226,6 +226,13 @@ window.renderReady = (async () => {
   edgeMat.userData.txSurface = 'wood';
   desk.traverse((m) => { if (m.isMesh && m.material && /rr-edge/.test(m.material.name || '')) m.material = edgeMat; });
   { const slab = TXT.roundedBox(DW, 0.056, DD, 0.02, edgeMat); slab.position.set(0, DH - 0.06, 0); slab.castShadow = slab.receiveShadow = true; slab.name = 'walnut-slab'; desk.add(slab); }
+  /* the kit's thin rack bars stop short of the legs from this lens, so the giant desk goes without them */
+  { const box = new THREE.Box3(), gone = []; desk.updateMatrixWorld(true); desk.traverse((m) => { if (!m.isMesh || !m.geometry) return; m.geometry.computeBoundingBox(); box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld); const hy = (box.max.y - box.min.y) / BIG, cy = (box.max.y + box.min.y) / 2 / BIG; if (hy < 0.02 && Math.abs(cy - (DH - 0.17)) < 0.02) gone.push(m); });
+    if (gone.length !== 3) throw new Error('expected three rack bars, found ' + gone.length); gone.forEach((m) => m.parent.remove(m)); }
+  /* a soft dark contact under each sled foot, painted on black so its alpha really fades */
+  { const ct = CH.canvasTex(THREE, 128, 256, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'blur(14px)'; g.fillStyle = '#fff'; g.fillRect(w * 0.36, h * 0.12, w * 0.28, h * 0.76); g.filter = 'none'; }); ct.colorSpace = THREE.NoColorSpace;
+    const cm = new THREE.MeshBasicMaterial({ name: 'sled-contact', color: 0x1c0a26, alphaMap: ct, transparent: true, opacity: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }); cm.userData.txSurface = false;
+    [-1, 1].forEach((s) => { const c = new THREE.Mesh(new THREE.PlaneGeometry(0.17, DD + 0.1), cm); c.rotation.x = -Math.PI / 2; c.position.set(s * (DW / 2 - 0.12) + 0.012, 0.004, 0); c.name = 'sled-contact'; c.userData.noCast = true; c.castShadow = false; c.userData.txBevel = false; desk.add(c); }); }
   deskG.position.set(-0.58, 0, -1.95); deskG.rotation.y = -0.2;   /* the desk turned about thirty degrees off the lens, toward the windows */
 
   /* ---- THE SHEET: one sheet of heavy paper, built here with real thickness. It lies on the top, rolls over the

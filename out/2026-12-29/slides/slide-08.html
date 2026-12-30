@@ -53,8 +53,8 @@ window.renderReady = (async () => {
   /* ROUND 3: the lens stands ON the laid ramp, crouched (0.8 m over the paving), one course short of the bare beds, so the
    * last laid course fills the foot of the frame and the four sand beds own its middle, climbing to the terrace. */
   const CAM_D = 2.3, CAM_E = 0.8;
-  const CAM = [0.3, rampY(CAM_D) + CAM_E, -CAM_D];
-  TXT.frame(R, { fov: 50, from: CAM, look: [1.1, CAM[1] - 1.0, -CAM_D - 10] });
+  const CAM = [-2.7, 2.35, 0.1];
+  TXT.frame(R, { fov: 50, from: CAM, look: [1.9, CAM[1] - 1.15, -9.4] });
   TXT.sky(R, W2);
   const rng = CH.rng(20261208);
 
@@ -96,10 +96,10 @@ window.renderReady = (async () => {
     const ang = (k % 2 ? 1 : -1) * (0.35 + 0.1 * k);
     const sp = (bump) => (g, w, h) => { const r = CH.rng(400 + k); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
       g.save(); g.translate(w / 2, h / 2); g.rotate(ang);
-      for (let y = -w; y < w; y += 7) { g.fillStyle = bump ? 'rgba(0,0,0,.7)' : 'rgba(110,60,30,.34)'; g.fillRect(-w, y + Math.sin(y * 0.3) * 1.2, 2 * w, 3); g.fillStyle = bump ? 'rgba(255,255,255,.45)' : 'rgba(255,240,210,.25)'; g.fillRect(-w, y + 3.5, 2 * w, 2); }
+      for (let y = -w; y < w; y += 9) { g.fillStyle = bump ? 'rgba(0,0,0,.7)' : 'rgba(110,60,30,.2)'; g.fillRect(-w, y + Math.sin(y * 0.3) * 1.2, 2 * w, 3); g.fillStyle = bump ? 'rgba(255,255,255,.45)' : 'rgba(255,240,210,.25)'; g.fillRect(-w, y + 3.5, 2 * w, 2); }
       g.restore();
       for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? (bump ? 'rgba(0,0,0,.3)' : 'rgba(130,80,40,.16)') : 'rgba(255,255,255,.22)'; g.fillRect(r() * w, r() * h, 1.4, 1.4); } };
-    const m = new THREE.MeshStandardMaterial({ name: 'raked-sand-bed-' + k, color: [0xe0bd84, 0xc4965e, 0xe0bd84, 0xc4965e][k % 4], map: tex(512, 256, sp(false), [1, 1]), bumpMap: tex(512, 256, sp(true), [1, 1], true), bumpScale: 5.5, roughness: 1 });
+    const m = new THREE.MeshStandardMaterial({ name: 'raked-sand-bed-' + k, color: [0xe0bd84, 0xe0bd84, 0xe0bd84, 0xe0bd84][k % 4], map: tex(512, 256, sp(false), [1, 1]), bumpMap: tex(512, 256, sp(true), [1, 1], true), bumpScale: 5.5, roughness: 1 });
     m.userData.txSurface = 'dirt'; sandMats.push(m);
   }
 
@@ -131,13 +131,13 @@ window.renderReady = (async () => {
     const ge = new THREE.ExtrudeGeometry(S, { depth: x1 - x0 - (bevel ? 2 * bevel : 0), bevelEnabled: !!bevel, bevelSize: bevel || 0, bevelThickness: bevel || 0, bevelSegments: 2, steps: 1 });
     ge.rotateY(Math.PI / 2); ge.translate(x0 + (bevel || 0), 0, 0); ge.scale(1, 1, 1);
     /* the profile's d runs up the ramp, along -z */
-    const P = ge.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, -P.getZ(i)); ge.computeVertexNormals();
+    const P = ge.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, P.getZ(i)); ge.computeVertexNormals();
     const idx = ge.index; if (idx) { for (let i = 0; i < idx.count; i += 3) { const t = idx.getX(i + 1); idx.setX(i + 1, idx.getX(i + 2)); idx.setX(i + 2, t); } } else { /* flip winding of a non indexed buffer */
       const A = ge.attributes; const sw = (att) => { for (let i = 0; i < att.count; i += 3) { for (let c = 0; c < att.itemSize; c++) { const t = att.array[(i + 1) * att.itemSize + c]; att.array[(i + 1) * att.itemSize + c] = att.array[(i + 2) * att.itemSize + c]; att.array[(i + 2) * att.itemSize + c] = t; } } }; Object.keys(A).forEach((k) => sw(A[k])); ge.computeVertexNormals(); }
-    const m = new THREE.Mesh(ge, mat); m.castShadow = m.receiveShadow = true; R.scene.add(m); return m; };
+    mat.side = THREE.DoubleSide; mat.shadowSide = THREE.DoubleSide; const m = new THREE.Mesh(ge, mat); m.castShadow = m.receiveShadow = true; R.scene.add(m); return m; };
 
   /* ---- THE RAMP BODY and its two cheek walls with segmented coping ---- */
-  const CURB = 0.3, WT = 0.25;
+  const CURB = 0.2, WT = 0.25;
   prism([[0, -0.05], [0, -PAVER_T - SAND_T], [RUN, rampY(RUN) - PAVER_T - SAND_T], [RUN, -0.05]], -RW / 2, RW / 2, subMat);
   const wallTop = (d) => rampY(d) + CURB;
   const cheek = [[-0.1, -0.05], [-0.1, wallTop(0) - 0.06], [RUN, wallTop(RUN) - 0.06], [RUN, -0.05]];
