@@ -30,8 +30,8 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 ## The copy (fixed)
 - kicker: `The first result`
 - counter: `04 / 09`
-- headline (verbatim): `12 minutes before the alarm`
-- dek (verbatim): `TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events, an average of 12 minutes ahead of an alarm. Each lit tie is one minute.`
+- headline (verbatim): `12 minutes before an alarm, on average`
+- dek (verbatim): `TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events. Each lit tie is one minute.`
 - labels: []
 - claim ids (the `src` furniture): `c33 c35 c36`
 - site line `.tx-site`: `texasaidocket.com`

@@ -44,11 +44,11 @@
         },
         {
           "text": "It scored 75 percent. They didn't keep it",
-          "x": 350,
-          "y": 150,
-          "w": 380,
-          "h": 280,
-          "font_px": 71.5,
+          "x": 72,
+          "y": 112,
+          "w": 936,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -56,39 +56,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              368,
-              141,
-              344,
-              88
+              157,
+              100,
+              765,
+              112
             ],
             [
-              419,
-              211,
-              243,
-              88
-            ],
-            [
-              375,
-              281,
-              330,
-              88
-            ],
-            [
-              443,
-              351,
-              195,
-              88
+              197,
+              190,
+              686,
+              112
             ]
           ],
           "anc": []
         },
         {
           "text": "A second model predicted the level inside the coke drums. Switching drums also depends on conditions outside its scope.",
-          "x": 356,
-          "y": 448,
-          "w": 368,
-          "h": 179,
-          "font_px": 26,
+          "x": 378,
+          "y": 313,
+          "w": 324,
+          "h": 207,
+          "font_px": 25,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(226, 246, 255)",
@@ -96,34 +84,40 @@
           "overlap_ok": false,
           "lines": [
             [
-              379,
-              447,
-              321,
-              36
+              386,
+              312,
+              309,
+              35
             ],
             [
-              391,
-              483,
-              298,
-              36
+              397,
+              347,
+              286,
+              35
             ],
             [
-              362,
-              519,
-              356,
-              36
+              396,
+              381,
+              288,
+              35
             ],
             [
-              399,
-              555,
-              282,
-              36
+              443,
+              416,
+              193,
+              35
             ],
             [
-              430,
-              591,
-              220,
-              36
+              410,
+              450,
+              259,
+              35
+            ],
+            [
+              500,
+              485,
+              79,
+              35
             ]
           ],
           "anc": []
@@ -202,9 +196,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 23812,
+      "render_ms": 38842,
       "ok": true,
-      "load_ms": 156,
+      "load_ms": 634,
       "canvases": [
         {
           "x": 0,
@@ -216,8 +210,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 127.7,
-          "variance": 2465.5
+          "mean": 131.9,
+          "variance": 3505.8
         }
       ],
       "breather": false,

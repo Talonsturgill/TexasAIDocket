@@ -1,0 +1,152 @@
+{
+ "caption": "The warning came before the alarm.\n\nAt TotalEnergies' Port Arthur refinery a Honeywell AI pilot tried to get ahead of it. When steam pressure dips, compressors can trip and the plant can flare. On November 11th, 2025 the company said the system forecast five potential events an average of 12 minutes before an alarm. A June trade article labeled Sponsored quoted its engineer Thomas Klein. He said operators acted on at least two alerts.\n\nKlein also described a model that predicted the level inside the coke drums. It scored 75 percent. TotalEnergies dropped it anyway, because switching drums depends on conditions beyond the model's reach.\n\nEvery result here is TotalEnergies' own. In June an alarm guide for the unit's operators was still in an extended evaluation. When the evaluation ends, will anyone outside the company grade it?\n\n#PortArthur #TotalEnergies #Honeywell",
+ "first_comment": "Sources, a trade article Control Global labels Sponsored, TotalEnergies' own release and a federal explainer, all fetched December 30th.\nControl Global labels its June article Sponsored. It is coverage of Honeywell's user conference, and every result in it comes from TotalEnergies' engineer. None of the three sources below reports an outside test.\nControl Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, by Jim Montague, June 11th, labeled Sponsored. c1 c2 c4 c5 c6 c12 c13 c15 c16 c19 c21 c23 c24 c25 c26 c29 c41\nhttps://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery\nTotalEnergies, TotalEnergies and Honeywell Pilot AI-Assisted Control Room to Accelerated Shift to Industrial Autonomy, news release, November 11th, 2025. c33 c35 c36\nhttps://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial\nEIA, Today in Energy, Coking is a refinery process that produces 19% of finished petroleum product exports, January 28th, 2013. c38\nhttps://www.eia.gov/todayinenergy/detail.php?id=9731\nThe full record is at https://texasaidocket.com/item/tx-2026-0458/",
+ "document_title": "What if you knew before it whistled?",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "counter": "01 / 09",
+   "kicker": "Port Arthur, Texas",
+   "headline": "What if you knew before it whistled?",
+   "body": "At TotalEnergies' Port Arthur refinery, a Honeywell AI pilot has warned operators ahead of an alarm. The kettle is drawn to illustrate.",
+   "claims": [
+    "c2",
+    "c36"
+   ],
+   "labels": [],
+   "file": "slides/slide-01.html",
+   "cite": "c2 c36"
+  },
+  "S2": {
+   "n": 2,
+   "counter": "02 / 09",
+   "kicker": "What a dip does",
+   "headline": "When steam dips, this can light up",
+   "body": "Control Global lists what follows a pressure dip at a coker. Compressors can trip. Plants can shut down and flare.",
+   "claims": [
+    "c12",
+    "c15"
+   ],
+   "labels": [],
+   "file": "slides/slide-02.html",
+   "cite": "c12 c15"
+  },
+  "S3": {
+   "n": 3,
+   "counter": "03 / 09",
+   "kicker": "The engineer",
+   "headline": "The engineer says he doesn't do AI",
+   "body": "\"I do process control engineering,\" Thomas Klein told the room. Then he presented the AI pilot TotalEnergies launched with Honeywell in October 2024. One of its jobs is spotting the next steam dip.",
+   "claims": [
+    "c4",
+    "c5",
+    "c6",
+    "c13"
+   ],
+   "labels": [],
+   "file": "slides/slide-03.html",
+   "cite": "c4 c5 c6 c13"
+  },
+  "S4": {
+   "n": 4,
+   "counter": "04 / 09",
+   "kicker": "The first result",
+   "headline": "12 minutes before the alarm",
+   "body": "TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events, an average of 12 minutes ahead of an alarm. Each lit tie is one minute.",
+   "claims": [
+    "c33",
+    "c35",
+    "c36"
+   ],
+   "labels": [],
+   "file": "slides/slide-04.html",
+   "cite": "c33 c35 c36"
+  },
+  "S5": {
+   "n": 5,
+   "counter": "05 / 09",
+   "kicker": "The June article",
+   "headline": "10 to 18 minutes earlier, by another measure",
+   "body": "A June trade article labeled Sponsored says the models predicted pressure dips 10 to 18 minutes earlier than before. It never says what before means. This isn't the same measure as the 12. Each bay of pipe is one minute.",
+   "claims": [
+    "c1",
+    "c16",
+    "c36",
+    "c41"
+   ],
+   "labels": [],
+   "file": "slides/slide-05.html",
+   "cite": "c1 c16 c36 c41"
+  },
+  "S6": {
+   "n": 6,
+   "counter": "06 / 09",
+   "kicker": "What people did",
+   "headline": "At least twice, operators acted on it",
+   "body": "Klein said that's how many AI alerts operators had acted on since the steam model went in. The article doesn't say what happened after.",
+   "claims": [
+    "c19"
+   ],
+   "labels": [],
+   "file": "slides/slide-06.html",
+   "cite": "c19"
+  },
+  "S7": {
+   "n": 7,
+   "counter": "07 / 09",
+   "kicker": "The one they dropped",
+   "headline": "It scored 75 percent. They didn't keep it",
+   "body": "A second model predicted the level inside the coke drums. Switching drums also depends on conditions outside its scope.",
+   "claims": [
+    "c21",
+    "c38"
+   ],
+   "labels": [],
+   "file": "slides/slide-07.html",
+   "cite": "c21 c38"
+  },
+  "S8": {
+   "n": 8,
+   "counter": "08 / 09",
+   "kicker": "The heater tubes",
+   "headline": "About the same score, over a month",
+   "body": "A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.",
+   "claims": [
+    "c23",
+    "c24"
+   ],
+   "labels": [],
+   "file": "slides/slide-08.html",
+   "cite": "c23 c24"
+  },
+  "S9": {
+   "n": 9,
+   "counter": "09 / 09",
+   "kicker": "Still being tested",
+   "headline": "Would you trust it on your shift?",
+   "body": "In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result here is the companies' own account.",
+   "claims": [
+    "c25",
+    "c26",
+    "c29",
+    "c36"
+   ],
+   "labels": [],
+   "file": "slides/slide-09.html",
+   "cite": "c25 c26 c29 c36"
+  }
+ },
+ "concerns": [
+  "Caption carried verbatim. 'TotalEnergies dropped it anyway' adds 'anyway', which reads as a judgment. c21 says only 'this use case wasn't retained'.",
+  "Caption cites no claim ids inline. The first comment covers c4, c12, c19, c21, c25, c26, c33, c35, c36 and c41 for it.",
+  "S5 headline changed from 'Then 10 to 18 minutes sooner' to '10 to 18 minutes earlier, by another measure'. 'Then' after slide 4's 12 minutes invites adding the two figures, which c16 and c36 forbid. The storyboard acceptance line and any built slide-05 still hold the old headline, so the S5 artist and critic must re-read copy.json.",
+  "S5 body: 'It doesn't define before, so don't add this to the 12' became 'It never says what before means. This isn't the same measure as the 12.' Kicker 'The later models' became 'The June article', since no source dates the models as later.",
+  "S4 headline '12 minutes before the alarm' kept because the frame is built around it. The figure is an average ahead of 'an alarm incident' (c36), and only the body says average.",
+  "S1 body: 'a pilot AI warns the people at the controls before an alarm does' became 'a Honeywell AI pilot has warned operators ahead of an alarm'. The present tense claimed more than c36's past results.",
+  "S2 body: 'Compressors trip, plants shut down and gas gets flared' became 'Compressors can trip. Plants can shut down and flare.' c12 is a general list and never says gas.",
+  "S3 body: 'the pilot it launched' became 'the pilot TotalEnergies launched', because 'it' had no clear subject.",
+  "S6 body: 'The report' became 'The article'.",
+  "S8: kicker 'The slow one' became 'The heater tubes'. 'about 75 percent' became 'about 75 percent prediction accuracy' to match c23. Added 'The article doesn't say whether it was kept.' from c23's note so the frame can't be read as a keeper.",
+  "S9 body: now reads 'In June ... was still', because c26 is as of June. 'Klein said it isn't plug-and-play' became 'Klein said AI on the console isn't plug-and-play', since in c29 'it' means AI on the DCU console, not the alarm guide."
+ ]
+}

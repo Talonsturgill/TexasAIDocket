@@ -1,6 +1,10 @@
 {
-  "declared": 10,
-  "found": 11,
+  "declared": 8,
+  "found": 10,
   "distinct_phrases": 7,
-  "problems": []
+  "problems": [
+    "slide-08.html: \"30 day\" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented",
+    "slide-08.html: \"one day\" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented",
+    "aggregates.json declares \"five forecast events\" and no slide says it. Remove it rather than leaving it to be reused"
+  ]
 }

@@ -162,6 +162,9 @@ window.renderReady = (async () => {
     const e1 = S0 + (N1 + 0.5) * BAY - (elbows[1][0] + elbows[1][1]) / 2, e2 = S0 + (N1 + N2 + 0.5) * BAY - (elbows[2][0] + elbows[2][1]) / 2;
     L1 += e1; L2 += e2 - e1;
   }
+  /* the line ends at the last minute: just past bent NBAY it turns down into a second cast block, so nothing runs on past the count */
+  const L3 = 2 * BEND + (S0 + NBAY * BAY + 0.9 - elbows[2][1]), C2e = RUN[3].clone(), EC = C2e.clone().addScaledVector(d3, L3), E0 = EC.clone(); E0.y = 0.9;
+  RUN = [RUN[0], RUN[1], RUN[2], C2e, EC, E0]; pipeProbe = CH.pipeCurve(RUN.map((v) => [v.x, v.y, v.z]), BEND);
   const PLEN = pipeProbe.getLength();
   const SB = []; for (let k = 0; k < NBENT; k++) SB.push(S0 + k * BAY);
   const RUNA = RUN.map((v) => [v.x, v.y, v.z]);
@@ -178,8 +181,9 @@ window.renderReady = (async () => {
   const stitchMat = new THREE.MeshStandardMaterial({ name: 'es-accent-quilt-stitch', color: 0xa8104e, emissive: 0xff2e88, emissiveIntensity: 0.05, roughness: 0.8 });
   for (let s = SB[LO] + BAY / 6; s < SB[HI] - 0.05; s += BAY / 6) { const u = s / PLEN, c = cv.getPointAt(u), d = cv.getTangentAt(u); const tr = new THREE.Mesh(new THREE.TorusGeometry(PR * 1.15, PR * 0.035, 8, 48), stitchMat); tr.position.copy(c); tr.quaternion.setFromUnitVectors(new V3(0, 0, 1), d); tr.name = 'sleeve-stitch'; pipe.add(tr); }
   /* a broad stainless strap on the jacket at every bent, so each minute mark reads on the pipe itself, sleeve or not */
+  const cream = K.mat('es-minute-band', { color: 0xfff3d0, roughness: 0.45, metalness: 0.0 });
   const stainless = K.mat('es-stainless-strap', { color: 0xeef3fa, roughness: 0.22, metalness: 0.95 });
-  for (let k = 0; k < NBENT; k++) { const sl = k >= LO && k <= HI; const b = CH.bandAt(cv, SB[k] / PLEN, PR * (sl ? 1.235 : 1.07), PR * 0.24, stainless, pipe); b.name = 'bent-strap-' + k; }
+  for (let k = 0; k < NBENT; k++) { const sl = k >= LO && k <= HI; const b = CH.bandAt(cv, SB[k] / PLEN, PR * (sl ? 1.235 : 1.07), PR * (sl ? 0.62 : 0.34), sl ? cream : stainless, pipe); b.name = 'bent-strap-' + k; }
   /* sleeve ends match the bents exactly */
   { const pts = sleeve.geometry.parameters.path.points; const e0 = pts[0], e1 = pts[pts.length - 1], b0 = cv.getPointAt(SB[LO] / PLEN), b1 = cv.getPointAt(SB[HI] / PLEN);
     if (e0.distanceTo(b0) > 0.05 || e1.distanceTo(b1) > 0.05) throw new Error('the sleeve does not run from bent ' + LO + ' to bent ' + HI); }
@@ -228,8 +232,8 @@ window.renderReady = (async () => {
     const tie = new THREE.Mesh(tg, oxide); tie.position.copy(ends[0]).add(ends[1]).multiplyScalar(0.5); tie.lookAt(ends[1].x, tie.position.y, ends[1].z); tie.name = 'tie-' + k; bents.add(tie); });
   TXT.add(R, bents);
   /* the anchor: the riser stands out of a cast block with a flange */
-  { const blk = TXT.roundedBox(3.6, 1.3, 3.6, 0.14, conc); blk.position.set(A0.x, Math.max(hAt(A0.x, A0.z), WATER_Y) + 0.42, A0.z); blk.name = 'anchor-block'; TXT.add(R, blk);
-    const fl = new THREE.Mesh(new THREE.CylinderGeometry(PR * 1.28, PR * 1.28, 0.2, 40), galv); fl.position.set(A0.x, Math.max(hAt(A0.x, A0.z), WATER_Y) + 1.17, A0.z); fl.name = 'anchor-flange'; TXT.add(R, fl); }
+  for (const Q of [A0, E0]) { const blk = TXT.roundedBox(3.6, 1.3, 3.6, 0.14, conc); blk.position.set(Q.x, Math.max(hAt(Q.x, Q.z), WATER_Y) + 0.42, Q.z); blk.name = 'anchor-block'; TXT.add(R, blk);
+    const fl = new THREE.Mesh(new THREE.CylinderGeometry(PR * 1.28, PR * 1.28, 0.2, 40), galv); fl.position.set(Q.x, Math.max(hAt(Q.x, Q.z), WATER_Y) + 1.17, Q.z); fl.name = 'anchor-flange'; TXT.add(R, fl); }
   if (bents.children.filter((c) => /^bent-/.test(c.name)).length !== NBENT) throw new Error('drew ' + bents.children.length + ' bents for ' + NBENT);
 
   /* ---- THE CORDGRASS: tufts sown evenly across the frame, thick in the clumps, thin on the flats, never on mud, road or water ---- */
@@ -269,7 +273,7 @@ window.renderReady = (async () => {
   const bentPx = SB.map((s) => scr(cv.getPointAt(s / PLEN)));
   for (let k = 1; k < NBENT; k++) { const d = Math.hypot(bentPx[k][0] - bentPx[k - 1][0], bentPx[k][1] - bentPx[k - 1][1]); if (d < 34) throw new Error('bay ' + k + ' draws only ' + d.toFixed(0) + ' px, too small to count'); }
   bentPx.forEach((q, k) => { if (q[0] < 40 || q[0] > CH.W - 20 || q[1] < YH + 60 || q[1] > 1200) throw new Error('bent ' + k + ' off the frame at ' + q.map(Math.round)); });
-  { const nx = scr(cv.getPointAt(Math.min(1, (SB[HI] + BAY) / PLEN))); if (nx[0] > 12) throw new Error('a bent past ' + HI + ' would show at ' + nx.map(Math.round)); }
+  if (PLEN > SB[NBAY] + BAY + HP + 2 * BEND) throw new Error('the line runs on past minute ' + HI);   /* it turns down just past the last bent */
   const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
   const tb = [Math.min(hk.left, dk.left) - 14, hk.top - 14, Math.max(hk.right, dk.right) + 14, dk.bottom + 14];
   const rackPts = []; for (let i = 0; i <= 900; i++) { const u = i / 900, p = cv.getPointAt(u); rackPts.push(scr(p), scr(new V3(p.x, 0, p.z))); }

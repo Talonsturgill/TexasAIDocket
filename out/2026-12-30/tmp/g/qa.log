@@ -9,8 +9,9 @@
 [warn] slide-05.html  fails=0 warns=2
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
     warn: busy art under text (bg edge density 0.03) beneath 'c1 c16 c36 c41' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
-[warn] slide-06.html  fails=0 warns=1
+[warn] slide-06.html  fails=0 warns=2
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: worst-point contrast 4.1 on 'Klein said that's how many AI alerts ope' (box mean 5.5) -- below the rubric's 4.5 line somewhere along the run of the text
 [warn] slide-07.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
 [warn] slide-08.html  fails=0 warns=1

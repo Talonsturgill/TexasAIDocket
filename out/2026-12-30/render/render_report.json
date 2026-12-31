@@ -392,9 +392,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 16344,
+      "render_ms": 22344,
       "ok": true,
-      "load_ms": 233,
+      "load_ms": 435,
       "canvases": [
         {
           "x": 0,
@@ -406,8 +406,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 125.6,
-          "variance": 1279.3
+          "mean": 127.7,
+          "variance": 1406
         }
       ],
       "breather": false,
@@ -493,7 +493,7 @@
           "anc": []
         },
         {
-          "text": "\"I do process control engineering,\" Thomas Klein told the room. Then he presented the AI pilot TotalEnergies launched with Honeywell in October 2024. One of its jobs is spotting the next steam dip.",
+          "text": "\"I do process control engineering,\" Thomas Klein told the room. Then he presented the AI pilot TotalEnergies launched with Honeywell in October 2024. One of its jobs was spotting the next steam dip.",
           "x": 620,
           "y": 399,
           "w": 374,
@@ -542,9 +542,9 @@
               38
             ],
             [
-              696,
+              666,
               630,
-              298,
+              328,
               38
             ],
             [
@@ -630,9 +630,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 32491,
+      "render_ms": 32381,
       "ok": true,
-      "load_ms": 443,
+      "load_ms": 429,
       "canvases": [
         {
           "x": 0,
@@ -697,12 +697,12 @@
           "anc": []
         },
         {
-          "text": "12 minutes before the alarm",
+          "text": "12 minutes before an alarm, on average",
           "x": 72,
           "y": 136,
-          "w": 660,
-          "h": 182,
-          "font_px": 93,
+          "w": 790,
+          "h": 173,
+          "font_px": 88.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -712,24 +712,24 @@
             [
               72,
               124,
-              415,
-              115
+              749,
+              110
             ],
             [
               72,
-              215,
-              629,
-              115
+              211,
+              644,
+              110
             ]
           ],
           "anc": []
         },
         {
-          "text": "TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events, an average of 12 minutes ahead of an alarm. Each lit tie is one minute.",
+          "text": "TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events. Each lit tie is one minute.",
           "x": 74,
-          "y": 336,
+          "y": 327,
           "w": 640,
-          "h": 171,
+          "h": 128,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -739,26 +739,20 @@
           "lines": [
             [
               74,
-              336,
+              327,
               626,
               42
             ],
             [
               74,
-              379,
+              370,
               587,
               42
             ],
             [
               74,
-              422,
-              613,
-              42
-            ],
-            [
-              74,
-              465,
-              507,
+              413,
+              482,
               42
             ]
           ],
@@ -838,9 +832,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 31174,
+      "render_ms": 32133,
       "ok": true,
-      "load_ms": 333,
+      "load_ms": 342,
       "canvases": [
         {
           "x": 0,
@@ -852,8 +846,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 113.2,
-          "variance": 2334.1
+          "mean": 113.5,
+          "variance": 2227.5
         }
       ],
       "breather": false,
@@ -1082,9 +1076,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 28064,
+      "render_ms": 27807,
       "ok": true,
-      "load_ms": 318,
+      "load_ms": 558,
       "canvases": [
         {
           "x": 0,
@@ -1096,8 +1090,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 107.4,
-          "variance": 820
+          "mean": 107.9,
+          "variance": 880.2
         }
       ],
       "breather": false,
@@ -1284,9 +1278,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 26491,
+      "render_ms": 24963,
       "ok": true,
-      "load_ms": 338,
+      "load_ms": 304,
       "canvases": [
         {
           "x": 0,
@@ -1298,8 +1292,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 108.1,
-          "variance": 2160.2
+          "mean": 112.7,
+          "variance": 1821.5
         }
       ],
       "breather": false,
@@ -1825,10 +1819,10 @@
           "anc": []
         },
         {
-          "text": "In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result here is the companies' own account.",
+          "text": "In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result comes from TotalEnergies or a sponsored article.",
           "x": 82,
           "y": 840,
-          "w": 520,
+          "w": 560,
           "h": 149,
           "font_px": 24,
           "weight": "600",
@@ -1840,31 +1834,31 @@
             [
               82,
               838,
-              479,
+              528,
               33
             ],
             [
               82,
               868,
-              438,
+              521,
               33
             ],
             [
               82,
               898,
-              496,
+              529,
               33
             ],
             [
               82,
               927,
-              454,
+              500,
               33
             ],
             [
               82,
               957,
-              487,
+              416,
               33
             ]
           ],
@@ -1944,9 +1938,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 49864,
+      "render_ms": 51829,
       "ok": true,
-      "load_ms": 442,
+      "load_ms": 329,
       "canvases": [
         {
           "x": 0,
@@ -1958,8 +1952,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 112.2,
-          "variance": 3118.1
+          "mean": 112.1,
+          "variance": 3119.2
         }
       ],
       "breather": false,

@@ -72,15 +72,15 @@ dict(n=7,layout='SPLIT_HORIZON',kick='The one they dropped',hook="It scored 75 p
  why='You can see inside for once, and what is inside is messy enough to explain why a level guess was not enough.',
  seat='the cobalt sweep above or the quiet steel between the drums', accuse=None,
  note='The four lamps show the score, three of every four. They are warm white, never the accent. The drums are generic, not this plant. Do not draw a person in or near a drum.',fig=('score_right','count of lit lamps among FIG.score_of, from FIG.score_right'),nums=[{'value':'75','value_from':'figures.drum_score'}],camera='TXT.studio',eye=2.0,hor=0.7,h='the two cut drums'),
-dict(n=8,layout='FULL_BLEED',kick='The slow one',hook='About the same score, over a month',dek='A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent over a typical cycle of 28 to 30 days. Each tube here is one day.',claims=['c23','c24'],acc=False,
- subj='the inside of a furnace, a wall of 30 heavy horizontal heater tubes stacked like organ pipes on their side and glowing in firelight, the last three crusted with black coke, the same four lamps set in the brick with three lit',
- shot='MEDIUM from inside the firebox, eye about 1.6 m, raked along the tubes so the near ends are as thick as an arm',
- big='the tubes, scaled matte red steel with worn bright returns bent round at the ends, soft contact shadow on the brick, coke crust thick and cracked on tubes 28 to 30, white refractory brick behind, burner flames licking from the floor',
- world='interior, orange, coral and gold firelight against magenta free plum shadow, never a dark room',
- build='Build the coil in the slide with exactly FIG.cycle_hi tubes and U bends, the crust starting at FIG.cycle_lo. TXT.tube for passes, displaced crust geometry, flame lobes from the floor. CH kit score_lamps for the repeat of frame 7.',
- why='A month becomes a wall you can count, and the repeated lamps say the score is the same.',
- seat='a plain run of pale refractory brick at the top or bottom', accuse=None,
- note='Never say or imply this model was kept or that it won. Keep firelight orange and gold, well clear of the hot pink accent. Do not imply the tubes are failing.',fig=('cycle_hi','number of heater tubes, from FIG.cycle_hi, with coke from FIG.cycle_lo on'),nums=[{'value':'75','value_from':'figures.tube_score'},{'value':'28','value_from':'figures.cycle_lo'},{'value':'30','value_from':'figures.cycle_hi'}],camera='interior',eye=1.6,hor=0.5,h='the wall of tubes'),
+dict(n=8,layout='FULL_BLEED',kick='',hook='',dek='',claims=[],acc=False,
+ subj="a school slate hung on the post of a Port Arthur back porch, five ruled rows, all blank, a stub of chalk hanging still on its string, and far across the marsh at sundown one small refinery flare burning",
+ shot='CLOSE, eye 1.5 m, standing on the porch at the slate, a three quarter view with the slate larger than half the frame width and running off one side, the marsh and the far flare small beyond the rail',
+ big='the slate, a real green school slate about 0.6 m across in a thick worn oak frame with round corners, brass corner screws, a groove full of chalk dust, old eraser smears with real depth, hung on a nail by a cotton string that casts a shadow on a painted clapboard post, the chalk stub on its own string',
+ world='exterior, Gulf coast sundown, honey and coral low sun on turquoise porch paint, cobalt and violet sky over green marsh and gold water, clear and warm, never dark',
+ build='CH kit flare_stack for the far flare, small and in focus enough to read at thumb size, with its glow on the water. Build the slate, frame, strings, nail and post in the slide with rounded edges, wood grain, chipped paint and soft contact shadow. A porch rail, one potted plant or a coffee cup on it, for scale. TXT.scatter marsh grass beyond.',
+ why="The slate is ready for a count and nobody has written one on it. The flare is what the neighbor can see from here.",
+ seat='the open sky beside the slate, or the clean slate itself if it seats with no plate', accuse=None,
+ note='The slate stays blank, no tally marks, letters, digits or arrows on it or anywhere. The flare is small, calm and far, no smoke, no fire on the ground. No person. Generic refinery, not this plant. Frame 2 already drew a large flare over water, so the slate owns this one. Frame 1 is a kitchen, so stay outdoors.',fig=('events','count of blank ruled rows on the slate, from FIG.events'),nums=[],camera='exterior',eye=1.5,hor=0.5,h='the slate'),
 dict(n=9,layout='FULL_BLEED',kick='Still being tested',hook='Would you trust it on your shift?',dek="An alarm guide covering more than 300 coker tags is still in an extended evaluation. Klein said it isn't plug-and-play and needs support. Every result here is the companies' own account.",claims=['c25','c26','c29','c36'],acc=False,
  subj="one empty operator's chair turned toward us in front of a curved wall of 300 small glowing cream alarm windows, a mug and a headset left on the desk",
  shot='WIDE but close behind the desk, eye about 1.2 m, the chair large in the near third and the wall of windows wrapping past both sides',
@@ -102,7 +102,7 @@ Item: tx-2026-0458. Claims: out/{DATE}/claims.json. Figures: out/{DATE}/figures.
 Chassis (spine): {CH}
 
 ## Synthesis
-Base treatment: object, with its kettle cover, rail crossing and everyday way in. Grafted from time: one steel bay per minute, the early sleeve on the steam pipe, the 30 tube coil, and the turn where the dropped model and the slow one scored the same. Grafted from place: the flare over the marsh and the empty chair before the alarm wall. New in the room: the strip chart recorder in place of a console and hands, and the four score lamps that repeat from 7 to 8.
+Base treatment: object, with its kettle cover, rail crossing and everyday way in. Grafted from time: one steel bay per minute, the early sleeve on the steam pipe, and the turn where a model with a fair score was dropped. Grafted from place: the flare over the marsh and the empty chair before the alarm wall. New in the room: the strip chart recorder in place of a console and hands, and after the first panel a blank slate on a neighbor's porch in place of the heater tubes.
 Declined: a shower head, a pressure cooker and a washer and dryer (three more kitchen jokes would shrink the plant), an operator's hands at a screen (weak kit hands on the last decks), a row of five pipes in plan (a flat chart).
 
 ## Tone
@@ -113,9 +113,9 @@ signal pink {ACC}. Meaning (copy word for word into every brief): {MEAN}
 
 ## Continuity devices
 CONTINUITY: MOTIF_EVOLUTION, VALUE_ARC
-(MOTIF_EVOLUTION is the early signal. Pink steam, a pink flag, pink ties, a pink sleeve, pink tags, then none once the deck reaches the models that were dropped or are still being judged. VALUE_ARC runs from a morning kitchen through noon outdoors to firelight and a warm lit wall.)
+(MOTIF_EVOLUTION is the early signal. Pink steam, a pink flag, pink ties, a pink sleeve, pink tags, then none once the deck reaches the model that was dropped and the results nobody has counted. VALUE_ARC runs from a morning kitchen through noon outdoors to sundown and a warm lit wall.)
 1. Pink appears only on a warning raised before the alarm, on 1, 3, 4, 5 and 6.
-2. The four score lamps repeat on 7 and 8.
+2. The flare over the marsh comes back small on 8, seen from a neighbor's porch.
 3. One palette of butter, turquoise enamel, red oxide, marsh green, cobalt and cream.
 
 ### Palette
@@ -137,7 +137,7 @@ CONTINUITY: MOTIF_EVOLUTION, VALUE_ARC
     for s in S: o+=f"| {s['n']:02d} | {s['shot']} | {s['big']} |\n"
     o+="""
 Showstopper frame: 04, the straight track with 12 lit ties, its depth made by stones close enough to touch, contact shadow under every tie, and rails running to a point under a huge sky
-Tonal arc: butter kitchen 01, marsh sunrise 02, violet workbench 03, blue noon 04, emerald from above 05, coral alley 06, cobalt studio 07, firelight 08, honey control room 09
+Tonal arc: butter kitchen 01, marsh sunrise 02, violet workbench 03, blue noon 04, emerald from above 05, coral alley 06, cobalt studio 07, honey sundown 08, honey control room 09
 
 VALUE CUT: frame 7, the pink goes out and the deck steps indoors to a clean studio cutaway.
 
@@ -157,10 +157,10 @@ VALUE CUT: frame 7, the pink goes out and the deck steps indoors to a clean stud
         o+='```yaml\n'+fmt(d)+'```\n\n'
     (D/'storyboard.md').write_text(o)
     json.dump({'hex':ACC,'name':'signal_pink','meaning':MEAN,'frames':[s['n'] for s in S if s['acc']]},open(D/'accent.json','w'),indent=1)
-    json.dump({'hardest_frame':4,'visual_argument':"A kettle about to whistle asks what an early warning is worth. The deck shows what a steam dip can cost, then counts the minutes in railroad ties and pipe bays until a gloved hand acts. Then the pink goes out. Two models score the same, one is dropped, and the deck ends on an empty chair.",'build_risk':'Frame 4 must keep 12 lit ties countable at 432 px, frame 5 needs 18 large bays in one fold, and frame 6 needs a glove that grips.','distinct_from_recent':"December 25th was a clinic, the 26th a Gulf beach, the 27th a pool and street lamps, the 28th a freeway ramp, the 29th a reading room. This deck is a kitchen range, a flare over marsh, a chart recorder, a rail crossing, a pipe from the air, a valve wheel, a cutaway, a furnace and an empty control room."},open(D/'art_plan.json','w'),indent=1)
+    json.dump({'hardest_frame':4,'visual_argument':"A kettle about to whistle asks what an early warning is worth. The deck shows what a steam dip can cost, then counts the minutes in railroad ties and pipe bays until a gloved hand acts. Then the pink goes out. One model is dropped, a neighbor's slate waits for a count of flares, and the deck ends on an empty chair.",'build_risk':'Frame 4 must keep 12 lit ties countable at 432 px, frame 5 needs 18 large bays in one fold, and frame 6 needs a glove that grips.','distinct_from_recent':"December 25th was a clinic, the 26th a Gulf beach, the 27th a pool and street lamps, the 28th a freeway ramp, the 29th a reading room. This deck is a kitchen range, a flare over marsh, a chart recorder, a rail crossing, a pipe from the air, a valve wheel, a cutaway, a slate on a porch and an empty control room."},open(D/'art_plan.json','w'),indent=1)
 def rot(s,k): return S[k-1] if 1<=k<=9 else None
 def briefs():
-    FL={1:[],2:[],3:[],4:['lead_minutes'],5:['sooner_lo','sooner_hi'],6:['alerts_acted'],7:['score_right','score_of'],8:['cycle_lo','cycle_hi','score_right','score_of'],9:['alarm_tags']}
+    FL={1:[],2:[],3:[],4:['lead_minutes'],5:['sooner_lo','sooner_hi'],6:['alerts_acted'],7:['score_right','score_of'],8:[],9:['alarm_tags']}
     for s in S:
         n=s['n'];nn=f'{n:02d}'
         nb=''.join(f"- frame {q['n']}: {q['subj']}. Shot: {q['shot']}. Type: {q['seat']}\n" for q in (rot(s,n-1),rot(s,n+1)) if q)

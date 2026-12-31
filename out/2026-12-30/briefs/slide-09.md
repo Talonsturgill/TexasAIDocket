@@ -31,7 +31,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `Still being tested`
 - counter: `09 / 09`
 - headline (verbatim): `Would you trust it on your shift?`
-- dek (verbatim): `In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result here is the companies' own account.`
+- dek (verbatim): `In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result comes from TotalEnergies or a sponsored article.`
 - labels: []
 - claim ids (the `src` furniture): `c25 c26 c29 c36`
 - site line `.tx-site`: `texasaidocket.com`
@@ -44,7 +44,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 - Honesty: no logo, no brand, no real building, no likeness of a real person. No legible words or digits in the art, only bars and marks. Numerals only in DOM type from the copy.
 
 ## The neighbours
-- frame 8: the inside of a furnace, a wall of 30 heavy horizontal heater tubes stacked like organ pipes on their side and glowing in firelight, the last three crusted with black coke, the same four lamps set in the brick with three lit. Shot: MEDIUM from inside the firebox, eye about 1.6 m, raked along the tubes so the near ends are as thick as an arm. Type: a plain run of pale refractory brick at the top or bottom
+- frame 8: a school slate hung on the post of a Port Arthur back porch, five ruled rows, all blank, a stub of chalk hanging still on its string, and far across the marsh at sundown one small refinery flare burning. Shot: CLOSE, eye 1.5 m, standing on the porch at the slate, a three quarter view with the slate larger than half the frame width and running off one side, the marsh and the far flare small beyond the rail. Type: the open sky beside the slate, or the clean slate itself if it seats with no plate
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

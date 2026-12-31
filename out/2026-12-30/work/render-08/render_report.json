@@ -14,7 +14,7 @@
       "file": "slide-08.html",
       "png": "slide-08.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -43,12 +43,12 @@
           "anc": []
         },
         {
-          "text": "About the same score, over a month",
-          "x": 72,
-          "y": 146,
-          "w": 560,
-          "h": 269,
-          "font_px": 91.5,
+          "text": "Fewer flares was the hope. How many fewer?",
+          "x": 580,
+          "y": 136,
+          "w": 420,
+          "h": 280,
+          "font_px": 71.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -56,31 +56,37 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              134,
-              368,
-              112
+              580,
+              127,
+              360,
+              88
             ],
             [
-              72,
-              224,
-              438,
-              112
+              580,
+              197,
+              391,
+              88
             ],
             [
-              72,
-              313,
-              487,
-              112
+              580,
+              267,
+              318,
+              88
+            ],
+            [
+              580,
+              337,
+              205,
+              88
             ]
           ],
           "anc": []
         },
         {
-          "text": "A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.",
-          "x": 74,
-          "y": 433,
-          "w": 560,
+          "text": "TotalEnergies expected fewer flaring events from the pilot. Neither its 2025 release nor the June article says how many were avoided. A neighbor can ask the refinery for that count.",
+          "x": 582,
+          "y": 434,
+          "w": 418,
           "h": 299,
           "font_px": 31,
           "weight": "600",
@@ -90,55 +96,55 @@
           "overlap_ok": false,
           "lines": [
             [
-              74,
-              433,
-              558,
+              582,
+              434,
+              349,
               42
             ],
             [
-              74,
-              476,
-              486,
+              582,
+              477,
+              368,
               42
             ],
             [
-              74,
-              519,
-              538,
+              582,
+              520,
+              375,
               42
             ],
             [
-              74,
-              561,
-              519,
+              582,
+              563,
+              401,
               42
             ],
             [
-              74,
-              604,
-              535,
+              582,
+              605,
+              300,
               42
             ],
             [
-              74,
-              647,
-              491,
+              582,
+              648,
+              408,
               42
             ],
             [
-              74,
-              690,
-              75,
+              582,
+              691,
+              393,
               42
             ]
           ],
           "anc": []
         },
         {
-          "text": "The heater tubes",
+          "text": "For the neighbors",
           "x": 80,
           "y": 80,
-          "w": 265,
+          "w": 282,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -150,7 +156,7 @@
             [
               80,
               82,
-              265,
+              282,
               31
             ]
           ],
@@ -179,7 +185,7 @@
           "anc": []
         },
         {
-          "text": "c23 c24",
+          "text": "c14 c35",
           "x": 80,
           "y": 1234,
           "w": 113,
@@ -208,9 +214,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21377,
+      "render_ms": 29260,
       "ok": true,
-      "load_ms": 168,
+      "load_ms": 608,
       "canvases": [
         {
           "x": 0,
@@ -222,8 +228,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 89.6,
-          "variance": 522.6
+          "mean": 117.5,
+          "variance": 1569.7
         }
       ],
       "breather": false,

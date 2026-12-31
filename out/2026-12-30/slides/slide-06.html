@@ -240,6 +240,7 @@ window.renderReady = (async () => {
 
   /* ---- THE LIGHT: hard sun from the front left and high, raking the top of the rim so the polished grip bands flash,
    * the spokes throwing their casts down and right across the bonnet ---- */
+  { const fill = new THREE.DirectionalLight(0xffb48a, 1.5); fill.position.set(WC[0] + 2.2, WC[1] - 1.4, WC[2] + 2.0); fill.target.position.set(WC[0], WC[1] - 0.2, WC[2]); fill.name = 'rack-bounce'; R.scene.add(fill); R.scene.add(fill.target); }   /* warm bounce off the pipe rack into the lower right */
   TXT.deckRig(R, CH.rigSpec(W2, 3.2, 4096), Object.assign(CH.rigOpts([WC[0] - 0.1, WC[1] - 0.2, WC[2] - 0.2], { distance: 12, shadowFar: 30, normalBias: 0.004 }), { light: { az: -58, el: 36 } }));
   CH.unacne(R, 0.004);
   wheel.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
@@ -277,7 +278,7 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [['.kick', 0.45], ['.count', 0.45], ['.tx-site', 0.78], ['.src', 0.74]].forEach(([s, a]) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.56, fade: 170 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 230 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

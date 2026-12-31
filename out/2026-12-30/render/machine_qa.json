@@ -20,11 +20,11 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.1891,
-        0.4727,
-        0.9504
+        0.2605,
+        0.4874,
+        0.9449
       ],
-      "band_ratio": 1.7088
+      "band_ratio": 1.6247
     },
     {
       "file": "slide-03.html",
@@ -34,10 +34,10 @@
       ],
       "bands": [
         0.4307,
-        0.5861,
+        0.5882,
         0.75
       ],
-      "band_ratio": 1.2578
+      "band_ratio": 1.2564
     },
     {
       "file": "slide-04.html",
@@ -46,11 +46,11 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.4328,
-        0.8403,
+        0.3697,
+        0.9118,
         0.9504
       ],
-      "band_ratio": 1.266
+      "band_ratio": 1.2615
     },
     {
       "file": "slide-05.html",
@@ -70,14 +70,15 @@
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "worst-point contrast 4.1 on 'Klein said that's how many AI alerts ope' (box mean 5.5) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.4958,
-        0.7626,
-        0.7022
+        0.3992,
+        0.7647,
+        0.7316
       ],
-      "band_ratio": 1.0708
+      "band_ratio": 1.1497
     },
     {
       "file": "slide-07.html",
@@ -114,12 +115,12 @@
       "bands": [
         0.4811,
         0.9265,
-        0.7849
+        0.7904
       ],
-      "band_ratio": 1.0704
+      "band_ratio": 1.075
     }
   ],
   "fails": 0,
-  "warns": 10,
+  "warns": 11,
   "verdict": "WARN"
 }

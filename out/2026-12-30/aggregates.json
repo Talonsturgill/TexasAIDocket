@@ -13,17 +13,6 @@
    "quote": "75%"
   },
   {
-   "phrase": "75 percent",
-   "slide": "slide-08.html",
-   "kind": "count",
-   "value": 75,
-   "claim_ids": [
-    "c23"
-   ],
-   "quoted_from": "c23",
-   "quote": "75%"
-  },
-  {
    "phrase": "five potential events",
    "slide": "slide-04.html",
    "kind": "count",
@@ -55,17 +44,6 @@
    ],
    "quoted_from": "c16",
    "quote": "10-18 minutes"
-  },
-  {
-   "phrase": "28 to 30 day",
-   "slide": "slide-08.html",
-   "kind": "count",
-   "value": 28,
-   "claim_ids": [
-    "c23"
-   ],
-   "quoted_from": "c23",
-   "quote": "28- to 30-day"
   },
   {
    "phrase": "300 coker tags",
@@ -134,25 +112,15 @@
    "quote": "10-18 minutes"
   },
   {
-   "phrase": "30 day",
+   "phrase": "five forecast events",
    "slide": "slide-08.html",
-   "kind": "duration",
-   "value": 30,
+   "kind": "count",
+   "value": 5,
    "claim_ids": [
-    "c23"
+    "c35"
    ],
-   "quoted_from": "c23",
-   "quote": "28- to 30-day"
-  },
-  {
-   "phrase": "one day",
-   "slide": "slide-08.html",
-   "kind": "scale",
-   "value": 1,
-   "computed_by": "the drawing key in slide-08.html, which draws cycle_hi tubes from figures.json, one tube for each day of the longest cycle in c23",
-   "claim_ids": [
-    "c23"
-   ]
+   "quoted_from": "c35",
+   "quote": "five potential events"
   }
  ]
 }

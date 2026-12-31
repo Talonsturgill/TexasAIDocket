@@ -45,7 +45,7 @@ Every factual sentence stays word for word. A dek sentence that only describes t
 
 ## The neighbours
 - frame 6: a big red cast iron valve handwheel on a steam line, a thick leather work glove gripping its rim mid turn, two accent tags wired to the wheel and swinging. Shot: CLOSE, eye level with the wheel, three quarter, the wheel larger than the frame so its rim bleeds off two edges. Type: the soft pipes at the top or the side the wheel leaves open
-- frame 8: the inside of a furnace, a wall of 30 heavy horizontal heater tubes stacked like organ pipes on their side and glowing in firelight, the last three crusted with black coke, the same four lamps set in the brick with three lit. Shot: MEDIUM from inside the firebox, eye about 1.6 m, raked along the tubes so the near ends are as thick as an arm. Type: a plain run of pale refractory brick at the top or bottom
+- frame 8: a school slate hung on the post of a Port Arthur back porch, five ruled rows, all blank, a stub of chalk hanging still on its string, and far across the marsh at sundown one small refinery flare burning. Shot: CLOSE, eye 1.5 m, standing on the porch at the slate, a three quarter view with the slate larger than half the frame width and running off one side, the marsh and the far flare small beyond the rail. Type: the open sky beside the slate, or the clean slate itself if it seats with no plate
 Do not pick the same camera or composition as either neighbour.
 
 ## What the last decks drew (do not repeat)

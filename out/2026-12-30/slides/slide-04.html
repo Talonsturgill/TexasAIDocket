@@ -14,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:72px; top:136px; width:660px; text-align:left">12 minutes before the alarm</h1>
-<p class="dek" id="dek" data-follow="18" style="left:74px; width:640px; text-align:left">TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events, an average of 12 minutes ahead of an alarm. Each lit tie is one minute.</p>
+<h1 class="hook" id="hook" style="left:72px; top:136px; width:790px; text-align:left">12 minutes before an alarm, on average</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:640px; text-align:left">TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events. Each lit tie is one minute.</p>
 <script>window.FIG = {"lead_minutes": 12};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -52,7 +52,7 @@ window.renderReady = (async () => {
   const NLIT = FIG.lead_minutes;
   if (!Number.isInteger(NLIT) || NLIT < 1 || NLIT > 30) throw new Error('lead_minutes must be a whole count of minutes: ' + NLIT);
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The first result", counter: "04 / 09", src: "c33 c35 c36", fit: { min: 84, max: 110, maxLines: 2 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The first result", counter: "04 / 09", src: "c33 c35 c36", fit: { min: 74, max: 100, maxLines: 2 } });
   const rad = Math.PI / 180, rng = CH.rng(20261204);
 
   /* ---- THE WORLD: the win tone's broad blue noon, a few more clouds than the preset ---- */
@@ -410,8 +410,8 @@ window.renderReady = (async () => {
     cx.scale(2, 2);
     [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 80 }); });
     TXLOOK.footWash(cx, { tone: "win", w: CH.W, h: CH.H, height: 210, a: 0.64 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.34, fade: 160 });
-    CH.seat(cx, { sel: '.dek', a: 0.48, fade: 110 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 240 });
+    CH.seat(cx, { sel: '.dek', a: 0.36, fade: 200 });
     CH.seat(cx, { sel: '.tx-site', a: 0.45, fade: 70 });
     CH.seat(cx, { sel: '.src', a: 0.4, fade: 70 });
   }

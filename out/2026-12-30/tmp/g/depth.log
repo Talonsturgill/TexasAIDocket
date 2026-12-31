@@ -1,1 +1,5 @@
-depth_floor: ok, 5 of 9 frames staged, cues ['CAST_SHADOW', 'HEIGHT_IN_FIELD', 'LINEAR_PERSPECTIVE', 'OCCLUSION', 'RELATIVE_SIZE']
+depth_floor: FAIL, 1 problem(s) in out/2026-12-30/slides
+
+  - THE DECK DOES NOT STAND IN A PLACE. 4 of 9 frames are staged and this deck needs 5. A staged frame builds the bench, places something through the camera at true scale, and casts a shadow from the deck's one light. 5 frame(s) build the bench and stop short: slide-01.html (draws no ground plane, so its solids float), slide-02.html (draws no ground plane, so its solids float), slide-05.html (draws no ground plane, so its solids float). A camera a frame does not place through is a camera it did not use
+
+  knowledge/carousel/ILLUSTRATION_SYSTEM.md, 'THE FRAME STANDS IN A PLACE', is the standard. assets/js/txscene.js is the bench.

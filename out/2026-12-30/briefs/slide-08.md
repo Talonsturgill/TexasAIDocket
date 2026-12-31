@@ -12,28 +12,28 @@
 - known on this spine: render with `TXT.snapshot(R, { stage: false })`. White clips under a strong key, so keep a shaded side on anything pale. Studio walls can show a hard edge at the frame side, so size the sweep past the frame. Four cores are shared by nine artists, so keep shadow maps and sample counts sensible.
 
 ## The beat
-A month becomes a wall you can count, and the repeated lamps say the score is the same.
+The slate is ready for a count and nobody has written one on it. The flare is what the neighbor can see from here.
 
 ## The planned picture (the directors room's plan, yours to improve, not to abandon without a stronger concept)
-- subject: the inside of a furnace, a wall of 30 heavy horizontal heater tubes stacked like organ pipes on their side and glowing in firelight, the last three crusted with black coke, the same four lamps set in the brick with three lit
-- shot: MEDIUM from inside the firebox, eye about 1.6 m, raked along the tubes so the near ends are as thick as an arm
-- world: interior, orange, coral and gold firelight against magenta free plum shadow, never a dark room
-- largest object and how it is modelled: the tubes, scaled matte red steel with worn bright returns bent round at the ends, soft contact shadow on the brick, coke crust thick and cracked on tubes 28 to 30, white refractory brick behind, burner flames licking from the floor
-- how to build it: Build the coil in the slide with exactly FIG.cycle_hi tubes and U bends, the crust starting at FIG.cycle_lo. TXT.tube for passes, displaced crust geometry, flame lobes from the floor. CH kit score_lamps for the repeat of frame 7.
-- type seat suggested: a plain run of pale refractory brick at the top or bottom
-- hard notes: Never say or imply this model was kept or that it won. Keep firelight orange and gold, well clear of the hot pink accent. Do not imply the tubes are failing.
+- subject: a school slate hung on the post of a Port Arthur back porch, five ruled rows, all blank, a stub of chalk hanging still on its string, and far across the marsh at sundown one small refinery flare burning
+- shot: CLOSE, eye 1.5 m, standing on the porch at the slate, a three quarter view with the slate larger than half the frame width and running off one side, the marsh and the far flare small beyond the rail
+- world: exterior, Gulf coast sundown, honey and coral low sun on turquoise porch paint, cobalt and violet sky over green marsh and gold water, clear and warm, never dark
+- largest object and how it is modelled: the slate, a real green school slate about 0.6 m across in a thick worn oak frame with round corners, brass corner screws, a groove full of chalk dust, old eraser smears with real depth, hung on a nail by a cotton string that casts a shadow on a painted clapboard post, the chalk stub on its own string
+- how to build it: CH kit flare_stack for the far flare, small and in focus enough to read at thumb size, with its glow on the water. Build the slate, frame, strings, nail and post in the slide with rounded edges, wood grain, chipped paint and soft contact shadow. A porch rail, one potted plant or a coffee cup on it, for scale. TXT.scatter marsh grass beyond.
+- type seat suggested: the open sky beside the slate, or the clean slate itself if it seats with no plate
+- hard notes: The slate stays blank, no tally marks, letters, digits or arrows on it or anywhere. The flare is small, calm and far, no smoke, no fire on the ground. No person. Generic refinery, not this plant. Frame 2 already drew a large flare over water, so the slate owns this one. Frame 1 is a kitchen, so stay outdoors.
 
 What the judges have marked down on every recent deck: art that reads as abstract terrain, a row of small things in a thin band, a flat empty field or wall band holding the type, large areas of blur, a kit figure or kit hand, blotchy textured walls, bare primitives, art that reads as a flat chart. So go closer and lower, let the subject own two thirds of the frame, and give every surface a real material with wear, light and contact.
 
 Type place is yours to decide where this picture leaves quiet. The deck needs type in at least four distinct places and no more than two neighbours in the same spot, so stay near the suggested seat.
 
 ## The copy (fixed)
-- kicker: `The heater tubes`
+- kicker: `For the neighbors`
 - counter: `08 / 09`
-- headline (verbatim): `About the same score, over a month`
-- dek (verbatim): `A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.`
+- headline (verbatim): `Fewer flares was the hope. How many fewer?`
+- dek (verbatim): `TotalEnergies expected fewer flaring events from the pilot. Neither its 2025 release nor the June article says how many were avoided. The slate has a blank row for each of the five forecast events. A neighbor can ask the refinery for that count.`
 - labels: []
-- claim ids (the `src` furniture): `c23 c24`
+- claim ids (the `src` furniture): `c14 c35`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.
@@ -52,15 +52,12 @@ Do not pick the same camera or composition as either neighbour.
 - Dec 25: exam room, adding machine tapes, paper piles, clinics on a road, rain gauges, glass door. Dec 26: Gulf beach, cylinders, hook board, pilings, mailbox, gate. Dec 27: city pool, quilt, street lamps, hospital tower, breaker switches, boots, binders, lifeguard stands. Dec 28: freeway ramps, street sweeper, brass balance, lineup wall, index drawer, wall clock. Dec 29: oversized desk, laptop and headphones, search slabs, carved tablet, hanging pages, rubber stamp, stone ramp, library lamps.
 
 ## The figures (window.FIG, exactly)
-- `FIG.cycle_lo` = 28
-- `FIG.cycle_hi` = 30
-- `FIG.score_right` = 3
-- `FIG.score_of` = 4
+None. Draw no count that a viewer could take for data.
 
 ## Acceptance (the critic grades against these)
 - the largest object above is present, modelled and in contact with its ground at 432 px, and owns at least a third of the frame height
 - the picture says its beat without the text
-- a viewer can count it at full size: number of heater tubes, from FIG.cycle_hi, with coke from FIG.cycle_lo on
+- a viewer can count it at full size: count of blank ruled rows on the slate, from FIG.events
 - the type is seated with CH.seat where the picture left quiet, never on a plate, hook and dek clear of every hard edge
 - no legible text, logo or brand mark is drawn in the art
 - `TXDECK.finish(cx)` is the last call on the art canvas
