@@ -1,0 +1,81 @@
+{
+ "caption": "The warning came before the alarm.\n\nAt TotalEnergies' Port Arthur refinery a Honeywell AI pilot tried to get ahead of it. When steam pressure dips, compressors can trip and the plant can flare. On November 11th, 2025 the company said the system forecast five potential events an average of 12 minutes before an alarm. A June trade article labeled Sponsored quoted its engineer Thomas Klein. He said operators acted on at least two alerts.\n\nKlein also described a model that predicted the level inside the coke drums. It scored 75 percent. TotalEnergies dropped it anyway, because switching drums depends on conditions beyond the model's reach.\n\nEvery result here is TotalEnergies' own. In June an alarm guide for the unit's operators was still in an extended evaluation. When the evaluation ends, will anyone outside the company grade it?\n\n#PortArthur #TotalEnergies #Honeywell",
+ "opening_move": "the before and after",
+ "structure": "Pivot",
+ "closing_move": "ask the one question the decision leaves open",
+ "first_line": "The warning came before the alarm.",
+ "claims": [
+  "c2",
+  "c33",
+  "c12",
+  "c35",
+  "c36",
+  "c1",
+  "c41",
+  "c4",
+  "c5",
+  "c19",
+  "c21",
+  "c26"
+ ],
+ "verdict": {
+  "winner": "neither",
+  "why": "Both candidates declared the closing move 'name what happens next and when', which ROOM.md puts off the table ('Close: name what happens next and when') and which shipped on December 29th. B also fails on its own: 'One model scored 75 percent.' followed by 'That sounds like a pass. TotalEnergies didn't keep it.' spends the twist in lines one to three, against the brief's 'doesn't spend the twist', and it is the skeleton of September 13th's 'The model scored 0.615.' and November 26th's '37 percent reads like a failing grade.' with new nouns swapped in. B's 'An alarm guide for operators is still in extended evaluation.' turns c26's June 'presently' into a flat present-tense fact in December. A was the stronger base. 'The alarm used to come first.' opens the story without spending the dropped model, and the 75 percent turn lands in paragraph three. So the one rewrite was built from A.",
+  "violations": [
+   {
+    "candidate": "a",
+    "rule": "ledger exclusion, closing move",
+    "line": "closing_move: name what happens next and when"
+   },
+   {
+    "candidate": "b",
+    "rule": "ledger exclusion, closing move",
+    "line": "closing_move: name what happens next and when"
+   },
+   {
+    "candidate": "b",
+    "rule": "first line spends the twist (ROOM.md)",
+    "line": "One model scored 75 percent. / That sounds like a pass. TotalEnergies didn't keep it."
+   },
+   {
+    "candidate": "b",
+    "rule": "anti-template law, skeleton of 2026-09-13 and 2026-11-26",
+    "line": "One model scored 75 percent."
+   },
+   {
+    "candidate": "b",
+    "rule": "June present tense stated flat in December (c26)",
+    "line": "An alarm guide for operators is still in extended evaluation."
+   },
+   {
+    "candidate": "a",
+    "rule": "scaffold hinge, cut before on 2026-11-25",
+    "line": "It reads like a clean win."
+   },
+   {
+    "candidate": "a",
+    "rule": "ordinal no claim carries",
+    "line": "Then Klein got to a second model"
+   },
+   {
+    "candidate": "a",
+    "rule": "absence no claim carries",
+    "line": "and the record names no end date"
+   },
+   {
+    "candidate": "a",
+    "rule": "whose account, results are TotalEnergies' only",
+    "line": "Every result here is the companies' own account."
+   },
+   {
+    "candidate": "a",
+    "rule": "length, about 159 words and over 900 characters with tags",
+    "line": "whole caption"
+   }
+  ],
+  "rewrite_brief": "Applied here. Keep A's opening and Pivot. Cut the 'clean win' hinge, 'second model' and the unclaimed 'no end date' absence. Credit the results to TotalEnergies alone and keep c26 in June's past tense. Close on the open grading question with no date, so the substance is not the excluded next-and-when. Trim to about 136 words."
+ },
+ "critic_note": "Neither candidate shipped as written. Both declared the excluded close, and B also spent its twist in line two, reused the 2026-09-13 'The model scored 0.615.' skeleton and stated c26's June evaluation as present fact. The rewrite keeps A's opening and Pivot. It cuts the scaffold hinge 'It reads like a clean win.', the unsourced 'second model' and the unclaimed 'the record names no end date'. It credits every result to TotalEnergies rather than 'the companies' and drops the c15 turbine line to fit the band, about 136 words. The 12 minutes stays apart from the 10 to 18 minutes, which the caption no longer carries, and Sponsored is said once. Anti-template check against 12-29 'The desk had to be oversized.' With the nouns swapped it reads 'The desk used to come first.', which says nothing true about yesterday's story, so the line passes. The run should still put the rewrite through caption_check for the exact character count before sending.",
+ "move_note": "Before and after: the alarm used to be the first warning, then the pilot's claim to get ahead of it. Last spent December 11th, outside the six-run window. The Pivot turns on 'TotalEnergies dropped it anyway', from the alerts acted on to the 75 percent model that was not kept. Pivot was last spent December 3rd, outside the three-run window. The close asks who grades the alarm guide when its evaluation ends and names no date. Its substance is the open question, not the next-and-when close excluded after December 29th. captions.json closing_moves_recent still lists 'ask the one question' and is one run stale again. The real last close is next-and-when.",
+ "showrunner_note": "First line changed, no claim says the alarm used to come first. c36 carries the new one."
+}

@@ -73,7 +73,7 @@ claims:
 - c36
 type:
   hook: What if you knew before it whistled?
-  dek: At TotalEnergies' Port Arthur refinery, a pilot AI warns the people at the controls before an alarm does. The kettle is drawn to illustrate.
+  dek: At TotalEnergies' Port Arthur refinery, a Honeywell AI pilot has warned operators ahead of an alarm. The kettle is drawn to illustrate.
 job: Everyone knows the seconds before a kettle goes off, so the idea of an early warning lands with no jargon.
 numerals: []
 composition:
@@ -126,7 +126,7 @@ claims:
 - c15
 type:
   hook: When steam dips, this can light up
-  dek: Control Global lists what follows a pressure dip at a coker. Compressors trip, plants shut down and gas gets flared.
+  dek: Control Global lists what follows a pressure dip at a coker. Compressors can trip. Plants can shut down and flare.
 job: The flare is the part of a refinery that neighbours see, so the cost of a steam dip has a face.
 numerals: []
 composition:
@@ -181,7 +181,7 @@ claims:
 - c13
 type:
   hook: The engineer says he doesn't do AI
-  dek: Thomas Klein does process control engineering at the plant. He presented the pilot it launched with Honeywell in October 2024. One of its jobs is spotting the next steam dip.
+  dek: Thomas Klein does process control engineering at the plant. He presented the pilot TotalEnergies launched with Honeywell in October 2024. One of its jobs is spotting the next steam dip.
 job: A pen on moving paper shows what the model reads, one line over time, without another screen.
 numerals:
 - value: '2024'
@@ -299,8 +299,8 @@ claims:
 - c36
 - c41
 type:
-  hook: Then 10 to 18 minutes sooner
-  dek: A June trade article labeled Sponsored says the models predicted pressure dips 10 to 18 minutes earlier than before. It doesn't define before, so don't add this to the 12. Each bay of pipe is one minute.
+  hook: 10 to 18 minutes earlier, by another measure
+  dek: A June trade article labeled Sponsored says the models predicted pressure dips 10 to 18 minutes earlier than before. It never says what before means. This isn't the same measure as the 12. Each bay of pipe is one minute.
 job: Minutes become steel bays you can count, and the answer is a stretch rather than a point.
 numerals:
 - value: '10'
@@ -323,7 +323,7 @@ art:
   value_structure: LOOK V2 win, shadows lean teal or violet, no near black field, the subject at least half the frame.
 verbatim: []
 acceptance:
-- the headline reads 'Then 10 to 18 minutes sooner'
+- the headline reads '10 to 18 minutes earlier, by another measure'
 - the largest object is present and modelled with material and contact at 432 px, a long insulated steam pipe on a steel rack crossing a green marsh channel, seen from high
 - the folded pipe run owns at least a third of the frame height, 190 px or more tall at 432 px wide
 - the type is seated with CH.seat where the picture left quiet, never on a plate
@@ -362,7 +362,7 @@ claims:
 - c19
 type:
   hook: At least twice, operators acted on it
-  dek: Klein said that's how many AI alerts operators had acted on since the steam model went in. The report doesn't say what happened after.
+  dek: Klein said that's how many AI alerts operators had acted on since the steam model went in. The article doesn't say what happened after.
 job: The model warns, a person turns the wheel. The glove says whose hands they are.
 numerals:
 - value: twice
@@ -480,7 +480,7 @@ claims:
 - c24
 type:
   hook: About the same score, over a month
-  dek: A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent over a typical cycle of 28 to 30 days. Each tube here is one day.
+  dek: A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.
 job: A month becomes a wall you can count, and the repeated lamps say the score is the same.
 numerals:
 - value: '75'
@@ -545,7 +545,7 @@ claims:
 - c36
 type:
   hook: Would you trust it on your shift?
-  dek: An alarm guide covering more than 300 coker tags is still in an extended evaluation. Klein said it isn't plug-and-play and needs support. Every result here is the companies' own account.
+  dek: In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result here is the companies' own account.
 job: The seat is empty because the question is for whoever sits there next.
 numerals:
 - value: '300'

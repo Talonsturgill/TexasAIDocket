@@ -9,12 +9,12 @@
   "reverify": "done",
   "discover": "done",
   "admit": "done",
-  "claims": "pending",
+  "claims": "done",
   "instrument": "done",
   "selection": "done",
-  "directors": "pending",
-  "copy": "pending",
-  "chassis": "pending",
+  "directors": "done",
+  "copy": "done",
+  "chassis": "done",
   "art": "pending",
   "pixel": "pending",
   "gates12b": "pending",
@@ -33,6 +33,11 @@
  "artifacts": {
   "scouts": "out/2026-12-30/scouts",
   "batch": "out/2026-12-30/research/batch.json",
-  "ledger": "ledger/docket.json"
+  "ledger": "ledger/docket.json",
+  "claims": "out/2026-12-30/claims.json",
+  "storyboard": "out/2026-12-30/storyboard.md",
+  "copy": "out/2026-12-30/copy.json",
+  "chassis": "assets/js/deck/2026-12-30-earlysteam-bespoke.js",
+  "briefs": "out/2026-12-30/briefs"
  }
 }
