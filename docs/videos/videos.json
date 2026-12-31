@@ -2,6 +2,26 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2026-12-31-the-falls-that-never-happened",
+      "date": "2026-12-31",
+      "title": "The falls that never happened",
+      "caption": "Researchers at a Zapata County wind farm trained an AI to spot falling bats on heat camera video, partly with simulated falls because real ones are so rare. People judged most of its flags false and it isn't ready yet.",
+      "video": "/runs/2026-12-31/dispatch.mp4",
+      "poster": "/runs/2026-12-31/poster.png",
+      "video_mobile": "/runs/2026-12-31/dispatch-720.mp4",
+      "poster_thumb": "/runs/2026-12-31/poster-540.jpg",
+      "county": "Zapata",
+      "beat": "wildlife",
+      "entities": [
+        "Reloj del Sol Wind Farm",
+        "Zapata County",
+        "San Ygnacio",
+        "bats",
+        "PLOS ONE",
+        "thermal camera"
+      ]
+    },
+    {
       "id": "2026-12-30-the-mix-told-the-truth",
       "date": "2026-12-30",
       "title": "The mix told the truth",
