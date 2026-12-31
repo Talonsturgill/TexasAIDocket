@@ -1,0 +1,32 @@
+{
+ "slide": 3,
+ "round": 7,
+ "score": 7.2,
+ "points": {
+  "only_this_sentence": 7,
+  "one_idea": 8,
+  "composed": 7,
+  "crafted": 6,
+  "unlike_neighbours": 8,
+  "honest": 8
+ },
+ "earlier_fixes": [
+  {
+   "fix": "r6: sharpen the excursion into the beat, steady line then one abrupt deep drop with a steep recovery just before the nib, pennant kept where it is",
+   "landed": "yes",
+   "note": "The trace now runs steady with a fine tremor from the lens end past the pennant, then turns at a hard corner, swings far across several grid columns and snaps back to the nib. At 432 px it reads as one sharp event after a long calm, and the pink pennant sits clearly on the earlier, older paper. Time reads one way."
+  },
+  {
+   "fix": "r6: cast enamel gearbox with seam, screws, knurled knob and paper slot; window sash and sill; crisp oak grain on the desk",
+   "landed": "no",
+   "note": "The drive housing is still the rounded mint box with one round button, the window is still a bare extruded cream rectangle, and the desk is still a horizontal smear texture. The paper loop below the pennant also falls into a dull grey green shade band with a hard edge across the sheet, and the sprocket holes show stray green and orange dots behind them."
+  }
+ ],
+ "fixes": [
+  "Replace the rounded mint box with a cast enamel gearbox (parting seam, four screw heads, knurled feed knob, a paper slot the sheet visibly exits), and give the desk crisp open oak grain with a real contact shadow under the recorder feet in place of the motion smear.",
+  "Light the paper's lower loop as a curl with a warm bounce so it stays cream rather than a grey band, soften that hard shade edge into the curvature, and back the sprocket holes with the desk colour so no stray coloured dots show."
+ ],
+ "better_than_previous": true,
+ "verdict": "rework",
+ "render_sha256": "32ce8d53a4987168e621a4a1227cc7893a4e80a4eb8f9f418f7d0e1d70b925b6"
+}

@@ -1,0 +1,212 @@
+{
+ "weighted_score": 7.366,
+ "judges": [
+  7.336,
+  7.23,
+  7.45
+ ],
+ "spread": 0.22,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.5,
+   "weight": 0.22,
+   "judges": [
+    7.6,
+    7.0,
+    7.5
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.8,
+   "weight": 0.12,
+   "judges": [
+    7.8,
+    7.5,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.5,
+   "weight": 0.2,
+   "judges": [
+    6.8,
+    7.5,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 6.5,
+   "weight": 0.16,
+   "judges": [
+    6.8,
+    6.5,
+    6.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.6,
+    7.5,
+    7.5
+   ]
+  },
+  "voice": {
+   "score": 7.4,
+   "weight": 0.1,
+   "judges": [
+    7.4,
+    7.5,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.8,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.336 against a 8.0 bar. That dissent is carried in the median",
+  "judge 2 refused on the threshold, not on a fault, and scored 7.23 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.45 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.336,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.336 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 2,
+   "score": 7.23,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.23 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.45,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.45 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 7,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The coke is a sparkly purple crystal heap that seems to sit in front of soft, blurred orange shells. The drums don't read as cut open. There is no visible shell wall thickness or bright cut edge, and at feed size the frame reads as two piles of glitter.",
+     "fix": "Model each drum as a sectioned cylinder with a lit cut edge of visible wall thickness. Fill it with a matte, porous black-violet coke mass with no specular sparkle, and keep the shells in focus to the top of the frame."
+    },
+    {
+     "judge": 2,
+     "problem": "The coke reads as glittering purple sequins, the drums as blurred orange silos, and the jet sprays sideways above the coke. The four score lamps that carry the 75 percent are a small panel about 1/10 of the frame width.",
+     "fix": "Lower the coke's specular and normal noise to a matte porous black-violet, point the jet down into the right drum carving a visible bore, and scale the lamp panel to about a third of the frame width at the front of the deck."
+    },
+    {
+     "judge": 3,
+     "problem": "Does not read as two cut-open coke drums at feed size. The drum shells are blurred orange columns behind the type, the coke is purple glitter heaps that read as gravel in hoppers, and the four score lamps are a small plate lost in the centre.",
+     "fix": "Pull the camera back so both drums stand whole and sharp with a visible bright cut edge and wall thickness, and make the coke matte black-violet porous mass inside the cut. Move the type to the cobalt sweep above the drums, and scale the four-lamp bar up to about a third of the frame width on the deck between them."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The flame is a flat 2D painterly sprite that throws no light, on a pencil-thin stack. The subject fills far under half the frame width and the water reflection carries no flame glow.",
+     "fix": "Move the camera closer and lower so the stack is several times thicker and runs off the top edge. Build the flame as layered volumetric shells with a point light that warms the stack, the platforms and the water reflection."
+    },
+    {
+     "judge": 2,
+     "problem": "The subject is a thin stack under a flat, sprite-like flame, well under half the frame. The flame lacks volume and does not light the stack or the water.",
+     "fix": "Push the camera closer and lower so the flare tip and flame fill the upper half, give the flame layered volumetric depth from core to edge, and add its warm bounce onto the stack platform and the water reflection."
+    },
+    {
+     "judge": 3,
+     "problem": "The flare stack is a thin line and the flame looks painted, so the subject owns well under half the frame.",
+     "fix": "Move the camera closer and lower in the cordgrass so the stack, platform and caged ladder fill the right half at real thickness, and model the flame as layered volume with a pale core lighting the stack top."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Seen square-on in a green tiled room, the tube wall reads as a radiator on a bathroom wall. The planned firebox rake and firelight are missing, and the 30 tubes are too thin to count at 432 px.",
+     "fix": "Rebuild the shot from inside the firebox as the CRAFT PLAN says. Rake the camera along the tubes so the near ends are arm-thick, wrap them in arched refractory brick, and let the burner light replace the green tile."
+    },
+    {
+     "judge": 2,
+     "problem": "The mint tiled upper wall reads as a bathroom, the tubes are a flat frontal grill, and the repeated score lamps are a light-switch-sized plaque, so the echo of slide 7 is lost.",
+     "fix": "Replace the tile with cream refractory brick lit orange by the burners, swing the camera about 30 degrees so the tubes rake toward the lens with arm-thick near returns, and set the four lamps large in the brick at the same scale as on slide 7."
+    },
+    {
+     "judge": 3,
+     "problem": "A flat frontal elevation of red bars that reads as a radiator or grill rather than the inside of a furnace. There is no depth along the tubes, and the burner flames are cropped by the footer.",
+     "fix": "Re-shoot raked along the tubes from one end as the CRAFT PLAN asked, near ends as thick as an arm and running to a vanishing point. Light it from the burner floor so the flames sit in frame above the footer and cast warm light up the coil."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The 18-bay encoding can't be counted. A grey pipe stub runs on past the pink sleeve off the left edge, the first bays at top are tiny in perspective, and the pink wraps the corner, so a reader can't verify 18 or 10 to 18.",
+     "fix": "Switch to the orthographic or long-lens aerial the CRAFT PLAN specified so every bay is the same size. End the pipe inside the frame at bay 18 on an anchor block, with nothing beyond it."
+    },
+    {
+     "judge": 2,
+     "problem": "The pipe covers about a third of the frame against a big marsh, and bays are hard to tell from bents, so the 10-to-18 pink sleeve can't be counted at feed size.",
+     "fix": "Drop the camera about 15 m and tighten the lens so the pipe run fills at least half the frame, and mark each bay with a bright strap band at every bent so nine sleeved bays count cleanly."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "Hub and threaded stem point at the lens and make confusing geometry at the bottom of the frame, and the bottom right corner drops toward near black.",
+     "fix": "Rotate the wheel to a three-quarter view so the stem rises out of the bonnet behind the hub, and add a fill bounce from the pipe rack to lift the lower right corner out of near black."
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The typeWash shows as a murky dark teal cloud in the blue sky behind the dek, a soft plate rather than quiet the picture made. The same smudge appears behind type on 6 and 8.",
+     "fix": "Lower the camera horizon so the sky gradient deepens naturally behind the dek, and reduce the wash's opacity to the level where contrast passes on the sky alone."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 1,
+ "rung": 8.0,
+ "work_order": "no judge found a hard fail, and the median 7.366 is under this round's rung of 8.0. KEEP EDITING: fix the judges' named defects, re-render and re-score. At the round cap the finished deck ships whatever it scored. Start with the frames the judges charge the art for, in this order, slides 7, 2, 8, 5, 6, 4 (`artwork_weakest_frames`), one concrete change each",
+ "craft_floor": "pending, because a deck under its rung is sent back by the work order first"
+}

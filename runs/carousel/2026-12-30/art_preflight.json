@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    4,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "eb5c906b5689a43b91a0863db646c2c84b793ecef566100c3990d9b5d09cf49c",
+    "render/slide-01.png": "1cfc5cae2934d5ddf05e816cd37177f6bb5851fbf02d7cb4810c82b9bbd76a79",
+    "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "95049ba08f7b9857019f04b25deb8ac4e9f0b3e25f7cbe20c24849d627947b58",
+    "render/slide-04.png": "1cc6ce84292885f51fc203619b3c81b03760773fe726b379ed03465c5dbfa782",
+    "slides/slide-09.html": "761ecb5c45734b457578ce0f9d022d478b982d22c06ff9f970d2466e331d3dc6",
+    "render/slide-09.png": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 49.4,
+      "mid": 0.542,
+      "dark": 0.006,
+      "grey_mid": 0.014,
+      "vivid": 0.722,
+      "median_C": 37.8
+    },
+    {
+      "frame": "slide-04.png",
+      "median_L": 49.6,
+      "mid": 0.653,
+      "dark": 0.004,
+      "grey_mid": 0.11,
+      "vivid": 0.499,
+      "median_C": 29.9
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 42.2,
+      "mid": 0.532,
+      "dark": 0.014,
+      "grey_mid": 0.071,
+      "vivid": 0.398,
+      "median_C": 25.6
+    }
+  ],
+  "review": {
+    "decision": "accept",
+    "inputs": {
+      "slides/slide-01.html": "eb5c906b5689a43b91a0863db646c2c84b793ecef566100c3990d9b5d09cf49c",
+      "render/slide-01.png": "1cfc5cae2934d5ddf05e816cd37177f6bb5851fbf02d7cb4810c82b9bbd76a79",
+      "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "95049ba08f7b9857019f04b25deb8ac4e9f0b3e25f7cbe20c24849d627947b58",
+      "render/slide-04.png": "1cc6ce84292885f51fc203619b3c81b03760773fe726b379ed03465c5dbfa782",
+      "slides/slide-09.html": "761ecb5c45734b457578ce0f9d022d478b982d22c06ff9f970d2466e331d3dc6",
+      "render/slide-09.png": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62"
+    },
+    "frames": [
+      {
+        "slide": 1,
+        "role": "cover",
+        "subject": "A tall chrome stovetop kettle with a black phenolic bail handle on two chrome posts, a black lid knob and a shut whistle cap with a black lever on the spout. It stands on the right burner of a turquoise range, in front of butter and orange tile under a coral and teal rail. It fills the right half of the frame and runs nearly to the right edge. A ring of short blue flame cones burns beneath the grey base rim. One pink curl of steam leaves the spout and fades to white. On the left are an unlit burner cap and its cast iron grate, with crumbs on the enamel.",
+        "visual_consequence": "Without the headline a reader sees a kettle on a lit flame in the seconds before it whistles. The cap is still shut and only the first wisp has left the spout. At thumb size the pink curl is the one warning mark in the frame, small but clearly magenta against the tile and the blue wall.",
+        "weakness": "The r4 charge is cleared, checked in tile r3c2. The glowing cobalt dome below the rim is gone, and the chrome body now ends at the grey base rim (tile y about 280 to 540). The grate fingers run in under the rim from the left (x about 0 to 240, y 400 to 540), the right and the front (x about 300 to 420 and 620 to 720, y 540 to 800). They stop at rim height, so the kettle reads as resting on the grate and not sunk into the bowl. The flame cones show in the gap under the rim (x about 230 to 880, y 510 to 650). The site line has moved below the flames (y about 680 to 720) and sits on the front fingers, clear of the rim and the flame ring. What remains is minor and does not block acceptance. No distinct dark contact shadow shows where the fingers meet the rim, because flame light fills that area, and at this low eye height the contact points sit behind the rim lip anyway. The blurred blue wall behind the type (tiles r1c1 and r1c2) is soft, as the last review allowed, and still holds faint tile lines as a type seat. The handle, knob, spout and cap (tile r2c2), the left grate with its foot shadows and crumbs (tile r3c1) and the tile wall (tile r2c1) are finished.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "slides/slide-01.html": "eb5c906b5689a43b91a0863db646c2c84b793ecef566100c3990d9b5d09cf49c",
+          "render/slide-01.png": "1cfc5cae2934d5ddf05e816cd37177f6bb5851fbf02d7cb4810c82b9bbd76a79",
+          "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+        }
+      },
+      {
+        "slide": 4,
+        "role": "evidence",
+        "subject": "A low view from between the rails down a straight track through gold-green coastal prairie. Recessed magenta inlays light twelve creosoted ties in a contiguous run from the rubber crossing panels toward the lens. The nearest tie, under the footer, is unlit. A small far headlight sits on the vanishing point. On the right stands a crossbuck mast with dark lamps and a raised gate arm. The track and ties fill the lower half of the frame.",
+        "visual_consequence": "Without the headline a reader sees a measured run of glowing ties between a far train and the spot where they stand. The crossing lamps are dark and the gate is up, so the warning has arrived before the alarm. The pink run is the frame's main mark and it reads at thumb size.",
+        "weakness": "The r8 charge is cleared. The front faces of the crossing panels (full frame at 1600 px, x about 370 to 1100, y about 1150 to 1190, tile r2c1 lower right and r2c2 lower left) now render flat grey with no pink. The first pink mark is the first tie below them. Counting top to bottom at 1600 px, lit ties sit at about y 1205, 1222, 1245, 1268, 1295, 1325, 1360, 1405, 1460, 1525, 1605 and 1715. That makes exactly 12 pink marks, matching FIG.lead_minutes, and the nearest tie stays unlit. Nothing else in the frame carries the accent. The lamp lenses read dark maroon, not pink, and the gate arm is orange and white. Remaining issues are minor and do not block acceptance. The rail web and the near tie faces still flood a hot orange-red under the spill (r3c1, r3c2) instead of a soft pink rim. The timber grain is a streaky, stretched texture with no split checks. The sky still has none of the clouds the brief asked for. The five or so ties nearest the crossing are compressed and sit close together at 432 px, but the run stays countable at full size, which is the acceptance test. The rails have a railhead, web, foot flange and spikes. Each tie shows a contact shadow in the ballast and the stones take a magenta cast.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-04.html": "95049ba08f7b9857019f04b25deb8ac4e9f0b3e25f7cbe20c24849d627947b58",
+          "render/slide-04.png": "1cc6ce84292885f51fc203619b3c81b03760773fe726b379ed03465c5dbfa782"
+        }
+      },
+      {
+        "slide": 9,
+        "role": "close",
+        "subject": "An empty green leather operator chair on a chrome five-star base with casters, in the near right third. It sits at a curved honey-edged console in front of five teal cabinets holding walls of calm cream alarm windows. A headset and an orange mug are left on the desk.",
+        "visual_consequence": "A reader sees an empty seat facing a large wall of lit alarm windows. All of them are calm and none is pink. The shift is unattended, and the frame asks who sits there next.",
+        "weakness": "The r3 acceptance holds against the new image. The type change moves the dek onto the navy console front (r2c1, r3c1). It is clear of the chair, the desk edge and the headset cord, and it reads as seated on a modelled surface, not a plate. Five panels of 6 by 10 windows still carry every window mark, and the left edge (r2c1) and right pilaster show no stray bezels. The leather on the back and seat (r2c2, r3c2) has grain, piping and wear creases. The casters and the star base cast contact shadows and reflect in the glossy tile (r3c2). Minor, not blocking: the bottom-left floor (r3c1) is a soft, blurred reflection field, but grout lines hold it as glossy tile.",
+        "repair": "none required",
+        "encoding_reads": true,
+        "dominant_subject_finished": true,
+        "feed_legible": true,
+        "inputs": {
+          "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+          "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+          "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+          "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+          "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+          "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+          "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+          "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+          "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+          "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+          "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+          "slides/slide-09.html": "761ecb5c45734b457578ce0f9d022d478b982d22c06ff9f970d2466e331d3dc6",
+          "render/slide-09.png": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "hardest_frame": 4,
+    "visual_argument": "A kettle about to whistle asks what an early warning is worth. The deck shows what a steam dip can cost, then counts the minutes in railroad ties and pipe bays until a gloved hand acts. Then the pink goes out. One model is dropped, a neighbor's slate waits for a count of flares, and the deck ends on an empty chair.",
+    "build_risk": "Frame 4 must keep 12 lit ties countable at 432 px, frame 5 needs 18 large bays in one fold, and frame 6 needs a glove that grips.",
+    "distinct_from_recent": "December 25th was a clinic, the 26th a Gulf beach, the 27th a pool and street lamps, the 28th a freeway ramp, the 29th a reading room. This deck is a kitchen range, a flare over marsh, a chart recorder, a rail crossing, a pipe from the air, a valve wheel, a cutaway, a slate on a porch and an empty control room."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "eb5c906b5689a43b91a0863db646c2c84b793ecef566100c3990d9b5d09cf49c",
+      "render/slide-01.png": "1cfc5cae2934d5ddf05e816cd37177f6bb5851fbf02d7cb4810c82b9bbd76a79",
+      "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "4": {
+      "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-04.html": "95049ba08f7b9857019f04b25deb8ac4e9f0b3e25f7cbe20c24849d627947b58",
+      "render/slide-04.png": "1cc6ce84292885f51fc203619b3c81b03760773fe726b379ed03465c5dbfa782"
+    },
+    "9": {
+      "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "761ecb5c45734b457578ce0f9d022d478b982d22c06ff9f970d2466e331d3dc6",
+      "render/slide-09.png": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62"
+    }
+  },
+  "needs_review": [],
+  "shipped_inputs": {
+    "slides/slide-01.html": "eb5c906b5689a43b91a0863db646c2c84b793ecef566100c3990d9b5d09cf49c",
+    "slide-01.png": "1cfc5cae2934d5ddf05e816cd37177f6bb5851fbf02d7cb4810c82b9bbd76a79",
+    "slides/slide-04.html": "95049ba08f7b9857019f04b25deb8ac4e9f0b3e25f7cbe20c24849d627947b58",
+    "slide-04.png": "1cc6ce84292885f51fc203619b3c81b03760773fe726b379ed03465c5dbfa782",
+    "slides/slide-09.html": "761ecb5c45734b457578ce0f9d022d478b982d22c06ff9f970d2466e331d3dc6",
+    "slide-09.png": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62"
+  },
+  "encodings": [
+    {
+      "to": "slide-01.png",
+      "to_sha256": "1cfc5cae2934d5ddf05e816cd37177f6bb5851fbf02d7cb4810c82b9bbd76a79",
+      "from_sha256": "1cfc5cae2934d5ddf05e816cd37177f6bb5851fbf02d7cb4810c82b9bbd76a79",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-04.png",
+      "to_sha256": "1cc6ce84292885f51fc203619b3c81b03760773fe726b379ed03465c5dbfa782",
+      "from_sha256": "1cc6ce84292885f51fc203619b3c81b03760773fe726b379ed03465c5dbfa782",
+      "psnr_db": 999.0
+    },
+    {
+      "to": "slide-09.png",
+      "to_sha256": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62",
+      "from_sha256": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62",
+      "psnr_db": 999.0
+    }
+  ]
+}

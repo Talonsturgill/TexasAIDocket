@@ -1,0 +1,122 @@
+{
+ "_spec": {
+  "version": 1,
+  "purpose": "A standalone web edition of the archived visual story.",
+  "law": "Facts resolve to the original verified claim record. A layout rebuild does not reverify reporting.",
+  "written_by": "daily"
+ },
+ "section": "Energy and industry",
+ "dek": {
+  "text": "[TotalEnergies says an AI pilot at its Port Arthur refinery warned operators ahead of an alarm](c36). [It also dropped a model that scored {{number:c21}} percent](c21).",
+  "claims": [
+   "c36",
+   "c21"
+  ]
+ },
+ "introduction": [
+  {
+   "text": "[A refinery's turbines need steady high pressure steam](c15). [When the pressure dips, compressors can trip and plants can shut down and flare](c12). At TotalEnergies' refinery in Port Arthur, [a pilot with Honeywell](c2) [used AI to warn of those dips](c13) on the delayed coker, the unit that [cracks heated feed inside large drums](c38). [That part of the pilot has since closed, a June trade article says](c7).",
+   "claims": [
+    "c2",
+    "c7",
+    "c12",
+    "c13",
+    "c15",
+    "c38"
+   ]
+  },
+  {
+   "text": "[The company said on {{date:c33}}](c33) that [the system had forecast five potential events](c35) [an average of {{number:c36}} minutes ahead of an alarm incident](c36). The release doesn't say what period those five cover or what counts as an event.",
+   "claims": [
+    "c33",
+    "c35",
+    "c36"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "heading": "An engineer who says he doesn't do AI",
+   "paragraphs": [
+    {
+     "text": "[The pilot launched in October {{number:c6}}](c6). [Thomas Klein, a process control professional at the plant, presented it at a Honeywell user conference](c4). [\"I don't do AI. I do process control engineering,\" he said](c5).",
+     "claims": [
+      "c4",
+      "c5",
+      "c6"
+     ]
+    },
+    {
+     "text": "Control Global, a trade magazine, reported his talk in June. [The magazine labels that article Sponsored](c41) and files it under its Honeywell conference coverage, so it is not independent reporting. Every result below comes from TotalEnergies or its engineer.",
+     "claims": [
+      "c1",
+      "c41"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Earlier than before",
+   "paragraphs": [
+    {
+     "text": "[The article says the models predicted steam pressure dips {{number:c16}} to 18 minutes earlier than before](c16). It never says what before means. That is a different measure from the company's {{number:c36}} minute average and the two can't be added together.",
+     "claims": [
+      "c16",
+      "c36"
+     ]
+    },
+    {
+     "text": "[Klein said operators had acted on at least two of the alerts since the steam model went in](c19). The article doesn't say what they did or what was avoided.",
+     "claims": [
+      "c19"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Two models, about the same score",
+   "paragraphs": [
+    {
+     "text": "[A second model predicted the level inside the coke drums. It reached {{number:c21}} percent accuracy and the refinery didn't keep it, because switching drums also depends on conditions beyond the model's scope](c21).",
+     "claims": [
+      "c21"
+     ]
+    },
+    {
+     "text": "[A third looks for coke building up in heater tubes. It reached about {{number:c23}} percent over a typical cycle of {{number:c23:1}} to {{number:c23:2}} days](c23). [It gives early signs of buildup and advice on timing](c24). The article doesn't say whether that model was kept, or how either score was measured.",
+     "claims": [
+      "c21",
+      "c23",
+      "c24"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Who scores the next one",
+   "paragraphs": [
+    {
+     "text": "[An alarm guide covering more than {{number:c25}} coker tags was checked and approved by TotalEnergies' own experts](c25). [In June it was still in an extended evaluation period](c26). [Klein said AI has a place on the console but isn't plug-and-play and needs support](c29).",
+     "claims": [
+      "c25",
+      "c26",
+      "c29"
+     ]
+    },
+    {
+     "text": "The release and the article report no test by anyone outside the two companies. They give no count of flaring events avoided, no emissions figure and no dollar figure. [Fewer flaring events were an expected result of the project](c14) and neither account reports a measured one.",
+     "claims": [
+      "c14",
+      "c36"
+     ]
+    }
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "tx-2026-0458",
+   "label": "TotalEnergies' AI pilot at the Port Arthur refinery"
+  }
+ ]
+}

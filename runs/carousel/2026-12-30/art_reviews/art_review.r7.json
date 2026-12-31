@@ -1,0 +1,46 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "7ad7eb573fecb9e5741b0c48607936b117c65550fb14eb31c4e244795193c766",
+    "render/slide-04.png": "3902542e2aae1cc5b26bd2104bb2a4e4c8a1ccfa24dcb0c3298a113684f10cd8"
+  },
+  "frames": [
+    {
+      "slide": 4,
+      "role": "evidence",
+      "subject": "A low view from between the rails of a straight track through gold-green coastal prairie. Twelve ties, from the rubber crossing panels toward the lens, carry recessed magenta inlays, and the nearest tie under the footer is unlit. A far headlight sits on the vanishing point. A crossbuck mast with dark lamps and a raised gate stands on the right.",
+      "visual_consequence": "Without the headline a reader sees a measured run of marked ties lying between the far train and the place they stand. It reads as a ruler of warning laid down before the crossing lamps light. The pink run is the frame's only warning mark and reads at thumb size.",
+      "weakness": "The r6 charge is only partly cleared. Cleared: tiles r3c1 and r3c2 now show each accent as a recessed inlay with a thin bevelled lip and a bright specular streak along its length, so it no longer reads as a pasted sticker. Not cleared, part one: there is still no pink spill. The ballast stones between lit ties (r3c1, r3c2) are sun-lit beige, lavender and tan with no magenta cast. The vertical tie faces under each inlay, the tie plates and the rail sides carry no pink, so the glow stays on the inlay surface and lights nothing around it. Not cleared, part two: the rails are still rectangular brown bars with a flat blue stripe on top. At native size (r3c1, r3c2) the rail is a box with a top face and one side face, with no railhead lip, no thin web and no foot flange. The tie plates are flat brown slabs with no spike heads. The few dark dots run along the rail side, not on the plates. These rails run the full height of the frame through the area where the eye lands, so they read as kit boxes. The crossing panels, the asphalt, the grass, the mast and the crossbuck (r1c2, r2c1, r2c2) are finished. The twelve-tie count holds at full size. At 432 px the five ties nearest the crossing pack close together but stay separable as a pink band.",
+      "repair": "In one pass, replace the box rails with an extruded head, web and foot rail profile, put spike heads on the tie plates, and give each of the 12 inlays a short-range magenta point or rect-area light set just above the tie top, so a visible pink spill falls on the ballast between ties, on the tie faces and on the rail web.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-04.html": "7ad7eb573fecb9e5741b0c48607936b117c65550fb14eb31c4e244795193c766",
+        "render/slide-04.png": "3902542e2aae1cc5b26bd2104bb2a4e4c8a1ccfa24dcb0c3298a113684f10cd8"
+      }
+    }
+  ]
+}
