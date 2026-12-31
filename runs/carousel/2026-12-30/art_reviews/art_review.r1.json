@@ -1,0 +1,57 @@
+{
+  "decision": "revise",
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A chrome stovetop kettle on a gas grate against butter and coral tile. Its flip cap is shut and a single pink curl of steam leaves the spout.",
+      "visual_consequence": "Even without the headline, a reader sees a kettle in the moment before it whistles: the cap is still shut and only the first wisp of steam has appeared. At thumb size the pink curl is the one warning mark in the frame.",
+      "weakness": "The kettle body, handle and lid hold up at native size. The tiles at 100 percent show two faults. First, the grates are bare glossy blue cylinders with rounded caps, smooth plastic tubing with no iron texture, wear or matte cast finish, and the left burner cap is a plain disc. They read as a kit primitive, not cast iron. Second, the base of the kettle where it meets the burner is a smeared cyan glow ring. No blue flame teeth, burner cap or grate contact is readable, so the dominant subject's contact with its ground dissolves into blur (tile r3c2). The top 40 percent of the frame is also a soft blurred blue wall band doing nothing but hold the type.",
+      "repair": "Rebuild the grate and burner as matte dark cast iron, with rough noise-driven texture, chamfered fingers and small burn wear. Under the kettle, replace the glow ring with a crisp ring of discrete blue flame tongues coming out of a modelled burner cap, so the kettle visibly sits on the grate fingers with a contact shadow.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "643d3a6b4a5212524cf58d4192d1ab551d79a8bda06f632be50714448f443fb4",
+        "render/slide-01.png": "cdea0c7cfcff6faabf7b37723fb4cbe789dedefca509ab598472e59c3f4295f5",
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "An empty green leather operator chair on a chrome five-star base, sitting at a curved console in front of a wall of calm cream alarm windows, with a headset and mug left on the desk.",
+      "visual_consequence": "A reader sees an empty seat facing a wall of lit alarm windows. The shift is unattended and the question is who sits there next. Every window is calm and there is no pink.",
+      "weakness": "The brief requires the wall to be countable as exactly FIG.alarm_tags, which is 300, at full size. It is not. Five panels show in frame, each about 5 or 6 columns by 6 rows, and the outer two panels are cut off by the frame edges. Roughly 150 windows are visible, and no reader can count or infer 300 from the picture, so the encoding depends on the dek. Secondary faults: the chair fills only about 40 percent of the frame height in the right third, its leather is a crinkled foil-like bump texture, and the ceiling above the wall is a flat violet gradient field holding the type.",
+      "repair": "Recompose the wall so every window is in frame and countable: 10 whole panels of 30 (5 by 6) wrapping the curve, with the camera pulled back or the lens widened so no panel is cut off by the frame edge. Bring the chair forward so it still owns the near third.",
+      "encoding_reads": false,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "0665b3662253bf33888698b823a7b840fde6383ed94d22d7e4ef8edae3c54040",
+        "render/slide-09.png": "3b42779012a6e3fc083f633ef43cdbf1ad130ec5ba4d31383b79666e36b92309"
+      }
+    }
+  ]
+}

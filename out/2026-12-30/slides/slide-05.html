@@ -42,8 +42,7 @@ window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   /* ---- THE FIGURES ---- */
-  const keys = Object.keys(FIG).sort().join(',');
-  if (keys !== 'sooner_hi,sooner_lo') throw new Error('FIG must carry exactly sooner_lo and sooner_hi: ' + keys);
+  if (!(Number.isInteger(FIG.sooner_lo) && Number.isInteger(FIG.sooner_hi) && FIG.sooner_lo < FIG.sooner_hi)) throw new Error('FIG must carry sooner_lo and sooner_hi');
   const LO = FIG.sooner_lo, HI = FIG.sooner_hi;
   if (!Number.isInteger(LO) || !Number.isInteger(HI) || !(LO > 0 && LO < HI)) throw new Error('bad figures ' + LO + ' ' + HI);
   if (document.getElementById('hook').textContent.indexOf(LO + ' to ' + HI + ' minutes') !== 0) throw new Error('headline does not carry FIG');

@@ -1,81 +1,88 @@
 {
   "lens": "craft",
-  "round": 1,
+  "round": 2,
   "criteria": [
     {
       "name": "artwork_craft",
       "weight": 0.22,
-      "score": 7.0,
-      "why": "Four frames clear the LOOK V2 showstopper test. Slide 1: the chrome kettle fills about half the frame, bleeds right, sits on a cast-iron grate over blue flame, and the pink curl leaves the spout. Slide 3: a raked macro of the brass pen arm and sprocketed chart paper pouring off the frame, with the pink flag pinned before the sag. Slide 4: twelve countable pink-lit ties in ballast running to the train headlight, crossbuck unlit. Slide 6: a chipped red handwheel bleeds off three edges with two blank pink tags, real thread on the brass stem. Each picture is made for its own sentence and the type sits in quiet the picture left. Three things hold the score down. (1) Slide 7, the dropped-model frame, is the weakest. The coke reads as purple sequined foam, not porous coke. The drums read as blurred orange silos. The water jet sprays sideways above the coke instead of carving it. The four score lamps, the frame's data, are a small panel about 1/10 of the frame width. A dark band runs under the platform. (2) Slide 8: the upper half is a green tiled wall that reads as a bathroom, not refractory. The tubes form a flat frontal grill. The repeated score lamps are a small wall plaque the size of a light switch, so the 7-to-8 echo does not read at 432 px. The burner flames are cut by the footer. (3) Slide 2's subject is a thin stick under a flat, sprite-like flame, well under half the frame. Slide 5's pipe covers about a third of the frame against a large marsh, and bays are hard to tell from bents, so the 10-to-18 sleeve can't be counted at feed size. The typeWash shows as a dark smudge behind the type on 4 (a murky teal cloud in the sky behind the dek), 6 and 8, and behind the footer on 3 and 7. These read as soft plates rather than quiet the art made. Slide 9 is competent: a curved wall of cream windows and a teal chair with a floor reflection. The chair is about a quarter of the frame, though, and the lower third drops into navy desk front.",
-      "evidence_frames": [7, 8, 2, 5, 9]
+      "score": 7.5,
+      "why": "Scored cold first, then checked against the round 1 charges. Five frames pass LOOK V2 showstopper. Slide 1: the chrome kettle is about half the frame, bleeds right, and sits on a grate over blue flame, with a pink curl at the spout. Slide 3: a raked macro of the pen arm and sprocketed chart paper pouring off the bottom edge, with the pink flag before the sag. Slide 4: lit pink ties in rough ballast run to the train headlight, crossbuck right. Slide 6: a chipped red handwheel bleeds off three edges, with two blank pink tags and real thread on the stem. Slide 5 is now fixed: the pipe rack fills the lower half, cream strap bands separate the magenta sleeved bays, and egrets give scale. Slide 2 is improved: the flame is a big layered volume filling the upper right with an orange reflection in the water. The stack is still a thin stick. Slide 7 is partly fixed. The jet now points down and carves a bore in the right drum. The four score lamps are about a third of the frame width (three lit, one dark), and the coke is matte black-violet instead of sequins. Still holding it down: the centre column behind the dek is a grey-lavender haze, the grey middle the v2 test forbids. The cutaway drum interiors are a flat orange gradient crossed by faint stray squiggle lines that read as a render artifact. Slide 8 is a new frame: a green slate with five blank rows on a teal post, and the refinery with a small flare on the horizon. The slate is cropped by the left edge and its rows are flat untextured green. The post's upper half is a stretched, streaky texture that looks smeared. The flare, the frame's point, is a match-head on the horizon. Type sits on typeWash smudges that still read as soft plates. Worst is slide 6, where a big dark navy cloud sits behind the headline. Others: slide 3 (dark blobs behind the kicker over the window and behind the footer), slide 5 (dark blobs behind kicker and counter) and slide 7 (behind the footer). Slide 9 is unchanged. The chair is about a quarter of the frame, and the lower third is a murky blue-navy floor reflection.",
+      "evidence_frames": [7, 8, 6, 9, 2]
     },
     {
       "name": "deck_coherence",
       "weight": 0.12,
       "score": 7.5,
-      "why": "The spine holds across the contact sheet: one serif headline face, a mono kicker and counter, the site line bottom right, claim ids bottom left, and the win palette of butter, turquoise, red oxide, cobalt and cream. The pink accent appears only on 1 (steam), 3 (flag), 4 (ties), 5 (sleeve) and 6 (tags) and goes out at 7 as the storyboard's VALUE CUT declares. The four-lamp motif repeats from 7 to 8 as designed but is too small on 8 to carry the link. Pink on slide 6's tags is a slight stretch: they mark alerts acted on, not a warning raised before the alarm. Slide 8's mint tile is the one frame that sits a little outside the palette."
+      "why": "The spine holds on all nine. Serif headline, mono kicker and counter, site line bottom right, claim ids bottom left, and one win palette (cobalt, violet, turquoise, red oxide, butter, cream). Pink means the warning on 1, 3, 4, 5 and 6, then goes out at 7 and stays out on 8 and 9, as declared. Slide 8's new slate is green and teal on violet and sits inside the palette, unlike round 1's mint tile. The lamp link from 7 to 8 is gone. In its place, slide 8's five blank rows echo slide 4's five forecast events, which is a weaker visual link than a repeated object. The tag pink on 6 marks alerts acted on rather than a warning, which slightly stretches the accent's one meaning."
     },
     {
       "name": "claim_integrity",
       "weight": 0.2,
       "score": 7.5,
-      "why": "Every slide numeral traces. 12 and five trace to c35 and c36, 10 to 18 to c16, kept apart with 'by another measure', 75 to c21 and c23, 28 to 30 to c23, 300 to c25, 2024 to c6. The Sponsored label appears on slide 5 and in the first comment. Two looser spots. Slide 4's headline '12 minutes before the alarm' drops the word average, which only the body carries. The caption's 'TotalEnergies dropped it anyway' adds a judgement that c21 ('wasn't retained') does not make, which copy.json's own concerns flag. Slide 9's art is driven to 300 windows, but the copy says more than 300, so the picture is exact where the claim is a floor. The main source is a sponsored trade piece, which is disclosed."
+      "why": "Every slide numeral traces. Slide 4's '12' now carries 'on average' in the headline (c36). Five traces to c35 and c36. '10 to 18' traces to c16, kept apart with 'by another measure' and 'This isn't the same measure as the 12'. 75 traces to c21, 300 to c25, 2024 to c6, 2025 to c35. Round 1's caption 'anyway' is gone: it now says 'dropped it, because switching drums depends on conditions beyond the model's reach'. Slide 8 asks for the flaring count and never says none was avoided (c14, c35). One small looseness is left. Slide 9's window grid is drawn to exactly 300 while the copy says more than 300. The main detail source is a sponsored trade article, disclosed on 5 and 9 and in the first comment."
     },
     {
       "name": "story_and_stakes",
       "weight": 0.16,
-      "score": 6.5,
-      "why": "What happened, who (TotalEnergies, Honeywell, Klein) and where (Port Arthur) are clear, and the flare on slide 2 gives the stake a face. There is no public body, decision or deadline, and no county (dropped for lack of a source). The close asks 'Would you trust it on your shift?', but a Texan reader has nothing to do next. The stake stays general (flaring and trips can happen) with no Port Arthur figure."
+      "score": 7.0,
+      "why": "What happened, who (TotalEnergies, Honeywell, Klein) and where (Port Arthur) are clear. Slide 8 now gives the neighbour a concrete act: 'A neighbor can ask the refinery for that count.' Still missing are a public body, a decision, a deadline and a county, and the flaring stake has no Port Arthur figure."
     },
     {
       "name": "sequence_and_momentum",
       "weight": 0.1,
       "score": 7.5,
-      "why": "The kettle cover earns the swipe, slide 2 pays the cost at once, 4 and 5 give the two figures, and the deck turns at 7 where the pink goes out on the dropped model. Slide 9 closes on a question. Slide 3 (the engineer's line) could move without loss, and 7 and 8 make one point twice."
+      "why": "The kettle cover earns the swipe, 2 pays the cost, 4 and 5 give the two figures, and the turn at 7 puts out the pink. The new 8 makes a distinct point (the missing flaring count) where round 1's 8 repeated 7. Slide 3, the engineer's line, could still move without loss."
     },
     {
       "name": "voice",
       "weight": 0.1,
       "score": 7.5,
-      "why": "Plain, honest about whose numbers these are ('Every result here is the companies' own account'), with no boosterism. 'The kettle is drawn to illustrate' on slide 1 is a flat disclaimer line in the cover's own dek. Little regional texture beyond Port Arthur and the marsh egrets."
+      "why": "Plain and honest about whose numbers these are. 'Every result comes from TotalEnergies or a sponsored article' on 9, no boosterism. 'The kettle is drawn to illustrate' is still a flat disclaimer in the cover dek. Regional texture is thin beyond Port Arthur, the marsh and 'For the neighbors'."
     },
     {
       "name": "variety",
       "weight": 0.1,
       "score": 7.5,
-      "why": "The opening move, a domestic kettle as an analogy for an industrial warning, is fresh. So are the worlds: kitchen, marsh, rail crossing, aerial pipe rack, furnace, control room. The familiar move is the LOOK V2 vivid studio grade and counted-object data frames (ties, bays, tubes, lamps), which recent V2 decks share."
+      "why": "The domestic kettle opening is fresh. So is the run of worlds: kitchen, marsh flare, chart recorder, rail crossing, aerial pipe rack, valve, coke drums, fence-line slate, control room. The familiar move is counted objects standing in for data (ties, bays, lamps, rows) in the vivid v2 studio grade that recent decks share."
     }
   ],
-  "weighted_score": 7.23,
+  "weighted_score": 7.42,
   "hard_fails": [],
-  "ship": false,
-  "one_sentence_fix": "Rebuild slide 7 so the score lamps are the hero: bring four big lamps (three lit warm white, one dark) to the front edge of the deck between the drums at about a third of the frame width, model the coke as matte rough black-violet with a foamy crown instead of glittering noise, and aim the water jet down into the right drum so it visibly carves a clean bore, then size slide 8's lamp plaque to match so the 7-to-8 repeat reads at feed size.",
+  "ship": true,
+  "one_sentence_fix": "Retire the dark typeWash clouds deck-wide (worst behind slide 6's headline and on 3, 5 and 7) by composing each frame's type over sky or wall the camera already left in quiet, and on slide 7 replace the grey haze in the centre column with a lit cobalt sky and give the cutaway drum interiors a clean lit steel wall instead of the artifacted orange gradient.",
   "artwork_weakest_frames": [
     {
       "slide": 7,
-      "problem": "The coke reads as glittering purple sequins, the drums as blurred orange silos, and the jet sprays sideways above the coke. The four score lamps that carry the 75 percent are a small panel about 1/10 of the frame width.",
-      "fix": "Lower the coke's specular and normal noise to a matte porous black-violet, point the jet down into the right drum carving a visible bore, and scale the lamp panel to about a third of the frame width at the front of the deck."
+      "problem": "The centre column behind the dek is a grey-lavender haze sitting in the grey middle. The cutaway drum interiors are a flat orange gradient crossed by stray squiggle lines that read as a render artifact.",
+      "fix": "Carry the cobalt sky gradient down to the platform roof so the gap between the drums is saturated, and replace the drum interior with a lit curved steel wall with weld seams and a warm rim instead of the artifacted orange plane."
     },
     {
       "slide": 8,
-      "problem": "The mint tiled upper wall reads as a bathroom, the tubes are a flat frontal grill, and the repeated score lamps are a light-switch-sized plaque, so the echo of slide 7 is lost.",
-      "fix": "Replace the tile with cream refractory brick lit orange by the burners, swing the camera about 30 degrees so the tubes rake toward the lens with arm-thick near returns, and set the four lamps large in the brick at the same scale as on slide 7."
+      "problem": "The post's upper half is a stretched, streaky texture. The slate rows are flat untextured green and the slate is cropped by the left edge. The flare that carries the question is a tiny match-head on the horizon.",
+      "fix": "Re-UV the post with a painted steel texture, add chalk-dust roughness and a raking light to the five rows, pull the camera back so the whole slate frame shows, and lengthen the lens so the flare stack stands about a fifth of the frame height behind the slate."
+    },
+    {
+      "slide": 6,
+      "problem": "A large dark navy typeWash cloud sits in the bright sky behind the headline and dek, a soft plate rather than quiet the picture made.",
+      "fix": "Remove the wash and tilt the camera up so the deeper zenith blue of the sky sits behind the type, so contrast passes on the sky alone."
+    },
+    {
+      "slide": 9,
+      "problem": "The chair, the frame's subject, is about a quarter of the frame. The lower third is a murky navy floor reflection with nothing in it.",
+      "fix": "Dolly in and down so the chair fills about half the frame from the lower right, cropping the floor to a thin band of lit tile under its casters."
     },
     {
       "slide": 2,
-      "problem": "The subject is a thin stack under a flat, sprite-like flame, well under half the frame. The flame lacks volume and does not light the stack or the water.",
-      "fix": "Push the camera closer and lower so the flare tip and flame fill the upper half, give the flame layered volumetric depth from core to edge, and add its warm bounce onto the stack platform and the water reflection."
-    },
-    {
-      "slide": 5,
-      "problem": "The pipe covers about a third of the frame against a big marsh, and bays are hard to tell from bents, so the 10-to-18 pink sleeve can't be counted at feed size.",
-      "fix": "Drop the camera about 15 m and tighten the lens so the pipe run fills at least half the frame, and mark each bay with a bright strap band at every bent so nine sleeved bays count cleanly."
-    },
-    {
-      "slide": 4,
-      "problem": "The typeWash shows as a murky dark teal cloud in the blue sky behind the dek, a soft plate rather than quiet the picture made. The same smudge appears behind type on 6 and 8.",
-      "fix": "Lower the camera horizon so the sky gradient deepens naturally behind the dek, and reduce the wash's opacity to the level where contrast passes on the sky alone."
+      "problem": "The flame now has volume, but the stack carrying it is a thin stick less than a tenth of the frame width, and the flame barely lights it.",
+      "fix": "Move the camera closer so the stack is about twice as thick, and add warm orange bounce from the flame down the stack's left face and onto the top platform railing."
     }
   ],
-  "notes": "machine_qa.json verdict WARN with 0 fails (10 warns, one busy-art-under-text on slide 5's claim ids). out/2026-12-30/render/art_preflight.json does not exist at the path the brief names, so the showrunner should confirm the preflight hashes bound by panel_ready live elsewhere. Not scored as a hard fail because the rubric does not list it."
+  "round1_check": {
+    "slide_7": "Partly fixed. Jet now carves downward, lamps are about a third of the frame width, coke is matte. Grey centre haze and drum interior artifact remain.",
+    "slide_8": "Replaced with a new frame. The tile and lamp-plaque charges no longer apply, but new texture and crop faults appeared.",
+    "slide_2": "Improved. The flame has volume and fills the upper right. The stack is still thin.",
+    "slide_5": "Fixed. The rack fills the lower half and bays are countable by strap bands.",
+    "slide_4_typeWash": "Improved on 4. Still present and worst on 6, and also on 3, 5 and 7."
+  },
+  "notes": "machine_qa.json: verdict WARN, 0 fails, 10 warns (nine scene verdicts, one busy-art-under-text on slide 5's claim ids). No hard fail found. My weighted score is under the round 2 rung of 7.7. Round 2 is max_rounds, so the deck ships at the cap with the shortfall named."
 }

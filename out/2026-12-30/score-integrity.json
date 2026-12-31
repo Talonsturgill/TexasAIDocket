@@ -1,74 +1,69 @@
 {
   "lens": "integrity",
-  "round": 1,
+  "round": 2,
   "criteria": [
     {
       "name": "artwork_craft",
       "weight": 0.22,
-      "score": 7.6,
-      "why": "The best frames are strong. The S1 chrome kettle fills the right half on a lit burner with a single pink curl. S4 has exactly 12 pink tie tops, countable down the track, and the headlight sits on the vanishing point. S6 has a chipped red handwheel with two blank pink tags, crafted to the edges. The S3 chart recorder has the flag on paper that was already drawn. Each picture differs in world and camera, so the bespoke bar is met. Four frames hold the score down. S7's coke reads as sparkly purple crystal heaps sitting in front of blurred orange shells, not as material inside a cut drum. S2's flame is a flat painterly sprite on a pencil-thin stack that fills well under half the frame width. S5's 18 bays can't be checked, because a grey stub runs on past the pink sleeve off the left edge and the first bays shrink in perspective. S8's tube wall reads as a radiator on a green tiled wall, not a firebox, and the raked camera from the CRAFT PLAN was not built."
+      "score": 7.8,
+      "why": "Each frame differs in world and camera, so the bespoke bar is met. S1 has a chrome kettle on a lit burner with a single pink curl. S4 has 12 lit pink ties that can be counted down the track, with the headlight on the vanishing point. S6 has a chipped red handwheel with 2 blank tags. S3 is a chart recorder with a flag on the trace. Changes since round 1: S8 was rebuilt as a wooden slate with exactly 5 blank green rows, set against a dusk marsh with a distant flare, and it no longer reads as a radiator. S5's pipe now ends inside the frame on anchor blocks at both ends. S7 now shows drum walls with a cream cut rim, and the 3-of-4 lamps sit on the deck between the drums. Three frames still hold the score down. S2's flame is unchanged: a flat painted sprite on a thin stack, filling far under half the frame width, and its reflection in the water carries almost no flame light. S7's coke is still glittery violet heaps behind translucent orange shells, so the cut reads as glass silos. On S5 the bays shrink in perspective and the pink sleeve turns the corner, so a reader at 432 px can't count the 'one minute per bay' encoding the body text promises."
     },
     {
       "name": "deck_coherence",
       "weight": 0.12,
-      "score": 7.8,
-      "why": "The spine holds on all nine frames: the same serif headline, mono kicker and counter, the claim-id line bottom left, texasaidocket.com bottom right and a LOOK V2 vivid palette. Pink keeps one meaning, an early warning: the S1 steam curl, S3 flag, S4 ties, S5 sleeve and S6 tags. It goes out at S7 as the storyboard declares. The 3-of-4 score lamps repeat from S7 to S8 and do real work. The story runs in order. One frame sits slightly outside: S8's green tile and orange brick is a palette the rest of the deck never uses. The firelight the arc promised is not there."
+      "score": 7.9,
+      "why": "The spine holds on all nine frames: the same serif headline, mono kicker and counter, the claim-id line bottom left and texasaidocket.com bottom right, in a LOOK V2 vivid palette. Pink keeps one meaning, an early warning: the S1 curl, S3 flag, S4 ties, S5 sleeve and S6 tags. It goes out at S7, as declared. The rebuilt S8 now shares the violet-to-pink sky of S2, and its flare on the horizon calls back to S2. That fixes round 1's charge against S8's green tile palette. Two frames now sit slightly outside: S7's orange shells and S9's teal room, which is unlit apart from the panel windows. The story runs in order."
     },
     {
       "name": "claim_integrity",
       "weight": 0.2,
-      "score": 6.8,
-      "why": "Every numeral traces. 12 and five go to the primary TotalEnergies release (c35, c36). 10 to 18 goes to c16, 75 to c21 and c23, 28 to 30 to c23, more than 300 to c25 and twice to c19. October 2024 goes to c6. The drawn counts match: 12 ties, 2 tags, 3 of 4 lamps and 5 panels of 6 by 10 windows. The Sponsored label is disclosed on S5, in the caption and in the first comment, and the 12 and the 10 to 18 are kept apart as c16 and c36 require. Several phrasings run looser than their sources, so this is not a 7. (1) S3 says 'One of its jobs IS spotting the next steam dip'. c7 says the steam disturbance use case 'started in May 2025, and closed a year later', and its note says don't assume the alerts still run. The present tense claims more than the source. (2) The S4 headline '12 minutes before the alarm' drops c36's 'average' and turns 'an alarm incident' into 'the alarm'. copy.json concerns admit this. (3) The caption puts 'When steam pressure dips...' directly before the five forecast events. c35's note says the release doesn't say which use case made the forecasts. (4) S9 says 'Every result here is the companies' own account'. c16's note says the 10 to 18 sentence is the writer's narration in a Sponsored piece, not Klein's words. The claims file supports the gist but not the plural 'companies'. (5) Web article ledger/articles/2026-12-30.json: 'gas is flared' is still there, although copy.json removed it from S2 because c12 never says gas. The article also cites c2 for 'has been watching for those dips', but c2 says nothing about dips, and the present perfect tense runs against c7. None of these is a numeral without a claim or an unfetched source, so none is a hard fail."
+      "score": 7.6,
+      "why": "I tried to refute every numeral and all of them trace. 12 and five go to the primary TotalEnergies release (c35, c36). November 11th, 2025 goes to c33. 10 to 18 goes to c16. October 2024 goes to c6. 75 goes to c21. 'at least two' goes to c19. 'more than 300' goes to c25. The drawn counts match the copy: 12 ties, 2 tags, 3 of 4 lamps and 5 slate rows. Every item in round 1's list is fixed. S3 is now past tense ('One of its jobs was'), as c7 requires. S4 reads '12 minutes before an alarm, on average', which keeps c36's average. S9 reads 'from TotalEnergies or a sponsored article', which covers c16's narration by the writer. The caption adds 'It didn't say what kind' after the five events, as c35 requires. The article drops 'gas is flared' and re-cites the dips to c13. The new S8 holds up: c14 lists fewer flaring events as an expected result, c35's release gives no flaring figure, and the release itself links the five forecasts to reduced flaring. Small looseness remains, so this is not a 10. (1) The first comment says 'every result in it comes from TotalEnergies' engineer', but c16's 10 to 18 is the writer's narration, not Klein's words. (2) S9 draws five panels of 6 by 10 windows, which is exactly 300, plus edge slivers, for 'more than 300'. (3) S7 says 'A second model', but c13 lists four use cases, so 'second' is an ordering no source gives. (4) In the caption, 'quoted its engineer' leaves it unclear whether 'its' means the company or the article. None of these is a numeral without a claim, an unverified fact or an unfetched source."
     },
     {
       "name": "story_and_stakes",
       "weight": 0.16,
-      "score": 6.8,
-      "why": "A Texan learns what happened (an AI pilot on the coker), who (TotalEnergies with Honeywell, engineer Thomas Klein), where (Port Arthur) and the result with its caveats. S2 makes the neighbour's stake concrete as the flare. No public body decides anything and there is no deadline. The county is honestly left out because no source names it. The close, 'Would you trust it on your shift?', speaks to operators and leaves a Port Arthur resident nothing to do. The stake is stated generally ('Plants can shut down and flare') because c12 is a generic list."
+      "score": 7.2,
+      "why": "A Texan learns what happened (an AI pilot on the coker), who (TotalEnergies with Honeywell, engineer Thomas Klein), where (Port Arthur), the results and who reported them. S8 is new and gives the neighbor a concrete question and an action: 'A neighbor can ask the refinery for that count.' That fixes round 1's charge that the close gave residents nothing to do. Still general: no public body decides anything and there is no deadline. The S2 stake is a generic list (c12) rather than anything measured at Port Arthur. The county is honestly left out because no source names it."
     },
     {
       "name": "sequence_and_momentum",
       "weight": 0.1,
-      "score": 7.6,
-      "why": "The kettle cover earns the swipe. S2 pays at once with the cost of a dip. S4 gives the headline result. The turn at S7 ('They didn't keep it', pink goes out) is real and declared. S5 is necessary but slows the run with a three-sentence caveat. S8 ('About the same score') could be folded into S7 without much loss. The close question lands but is softer than the S7 turn."
+      "score": 7.7,
+      "why": "The kettle cover earns the swipe. S2 pays at once with the cost of a dip. S4 gives the headline result. The turn at S7 ('They didn't keep it', pink goes out) is real. S8 now does its own job, the unanswered flaring count, so it is no longer a near-duplicate of S7. S5 still slows the run with a four-sentence caveat block. The S9 question is softer than the S8 ask that comes before it."
     },
     {
       "name": "voice",
       "weight": 0.1,
       "score": 7.4,
-      "why": "The copy is plain and specific, and honest about costs without doom. 'When steam dips, this can light up' and 'The engineer says he doesn't do AI' are good lines. I found no banned words, dashes, colons in copy, 'cannot' or first person. Some lines read as compliance text rather than a Texan writing: 'The kettle is drawn to illustrate' on the cover, 'This isn't the same measure as the 12' on S5, and 'The article doesn't say...' three times across S6, S8 and the caption. Apart from the marsh and flare, there is little Gulf Coast specificity."
+      "why": "The copy is plain and specific: 'When steam dips, this can light up' and 'Fewer flares was the hope. How many fewer?' are good lines. I found no banned words, dashes, colons, 'cannot' or first person. Compliance text still reads as a machine hedging rather than a Texan writing: 'The kettle is drawn to illustrate' (S1), 'This isn't the same measure as the 12' (S5) and 'The article doesn't say what happened after' (S6). Beyond the marsh, egrets and flare there is little Gulf Coast specificity."
     },
     {
       "name": "variety",
       "weight": 0.1,
       "score": 7.8,
-      "why": "The opening move (a domestic kettle metaphor) and the worlds (range, flare, chart recorder, rail crossing, aerial pipe, valve, cutaway, furnace, control room) differ from December 25th to 29th (clinic, beach, pool, freeway ramp, reading room). Two moves are familiar. The close is an empty seat or chair, as Kodiak's 101 used an empty driver's seat. A strip chart recorder and a hall of lit windows both appeared in deck 94 on December 4th."
+      "why": "The opening move (a domestic kettle) and the worlds (range, flare over the marsh, chart recorder, rail crossing, aerial pipe rack, valve, drum cutaway, slate, control room) differ from the decks of December 25th to 29th. Two moves are familiar. The close is an empty chair, as in deck 101's empty seat. The strip chart recorder and the hall of lit windows also echo deck 94."
     }
   ],
-  "weighted_score": 7.336,
+  "weighted_score": 7.626,
   "hard_fails": [],
   "ship": false,
-  "one_sentence_fix": "Write every line in its source's exact terms: make S3 past tense ('One of its jobs was spotting steam dips') because c7 says that use case closed, put 'average' back into the S4 headline, attribute the S9 closer to 'TotalEnergies and a Sponsored article' rather than 'the companies', and in the web article drop 'gas is flared' and re-cite 'watching for those dips' to c13 with the tense c7 allows.",
+  "one_sentence_fix": "Rebuild S2 so the flare is the subject: bring the camera low and close so the stack runs off the top edge several times thicker, build the flame as volumetric shells with a point light that warms the stack and the marsh water. While there, change the first comment's 'every result in it comes from TotalEnergies' engineer' to 'from TotalEnergies' engineer or the sponsored writer' so it matches c16.",
   "artwork_weakest_frames": [
     {
-      "slide": 7,
-      "problem": "The coke is a sparkly purple crystal heap that seems to sit in front of soft, blurred orange shells. The drums don't read as cut open. There is no visible shell wall thickness or bright cut edge, and at feed size the frame reads as two piles of glitter.",
-      "fix": "Model each drum as a sectioned cylinder with a lit cut edge of visible wall thickness. Fill it with a matte, porous black-violet coke mass with no specular sparkle, and keep the shells in focus to the top of the frame."
+      "slide": 2,
+      "problem": "This frame is unchanged since round 1. The flame is a flat painted sprite that throws no light, on a pencil-thin stack. The subject fills far under half the frame width, and the water reflection carries almost no flame glow.",
+      "fix": "Move the camera closer and lower so the stack is several times thicker and runs off the top edge. Build the flame as layered volumetric shells with a warm point light that lights the stack, the platforms and the reflection in the marsh water."
     },
     {
-      "slide": 2,
-      "problem": "The flame is a flat 2D painterly sprite that throws no light, on a pencil-thin stack. The subject fills far under half the frame width and the water reflection carries no flame glow.",
-      "fix": "Move the camera closer and lower so the stack is several times thicker and runs off the top edge. Build the flame as layered volumetric shells with a point light that warms the stack, the platforms and the water reflection."
+      "slide": 7,
+      "problem": "The coke is glittery violet heaps behind translucent orange shells. The drums read as glass silos rather than steel drums cut open, and the specular sparkle makes the coke look like crystal.",
+      "fix": "Make the shells opaque steel with a lit cut edge of visible wall thickness. Give the coke a matte, porous black-violet material with no sparkle, and light the interior from the cut side."
     },
     {
       "slide": 5,
-      "problem": "The 18-bay encoding can't be counted. A grey pipe stub runs on past the pink sleeve off the left edge, the first bays at top are tiny in perspective, and the pink wraps the corner, so a reader can't verify 18 or 10 to 18.",
-      "fix": "Switch to the orthographic or long-lens aerial the CRAFT PLAN specified so every bay is the same size. End the pipe inside the frame at bay 18 on an anchor block, with nothing beyond it."
-    },
-    {
-      "slide": 8,
-      "problem": "Seen square-on in a green tiled room, the tube wall reads as a radiator on a bathroom wall. The planned firebox rake and firelight are missing, and the 30 tubes are too thin to count at 432 px.",
-      "fix": "Rebuild the shot from inside the firebox as the CRAFT PLAN says. Rake the camera along the tubes so the near ends are arm-thick, wrap them in arched refractory brick, and let the burner light replace the green tile."
+      "problem": "The body text says 'Each bay of pipe is one minute', but the bays shrink in perspective and the pink sleeve turns the corner. A reader can't count the bays or check 10 or 18 at 432 px.",
+      "fix": "Switch to a long-lens or orthographic aerial view so every bay is the same size, and run all 18 bays on one straight run. Mark the 10th bay with a white band, so the grey and pink split can be counted."
     }
   ]
 }

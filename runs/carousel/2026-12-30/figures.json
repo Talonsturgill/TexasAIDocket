@@ -1,0 +1,75 @@
+{
+ "_note": "Every value is extracted from a claim quote by compute.py, or computed from them by a stated rule.",
+ "launch_year": {
+  "value": 2024,
+  "from": [
+   "c6"
+  ],
+  "basis": "year the pilot launched, as printed"
+ },
+ "events": {
+  "value": 5,
+  "from": [
+   "c35"
+  ],
+  "basis": "potential events forecast, printed as a word"
+ },
+ "lead_minutes": {
+  "value": 12,
+  "from": [
+   "c36"
+  ],
+  "basis": "average minutes ahead of an alarm incident, as printed"
+ },
+ "sooner_lo": {
+  "value": 10,
+  "from": [
+   "c16"
+  ],
+  "basis": "low end, minutes earlier than before, as printed"
+ },
+ "sooner_hi": {
+  "value": 18,
+  "from": [
+   "c16"
+  ],
+  "basis": "high end, as printed"
+ },
+ "alerts_acted": {
+  "value": 2,
+  "from": [
+   "c19"
+  ],
+  "basis": "AI alerts operators acted on, at least, printed as a word"
+ },
+ "drum_score": {
+  "value": 75,
+  "from": [
+   "c21"
+  ],
+  "basis": "percent, as printed"
+ },
+ "score_right": {
+  "value": 3,
+  "from": [
+   "c21",
+   "c23"
+  ],
+  "basis": "75 percent in lowest terms, the numerator"
+ },
+ "score_of": {
+  "value": 4,
+  "from": [
+   "c21",
+   "c23"
+  ],
+  "basis": "75 percent in lowest terms, the denominator"
+ },
+ "alarm_tags": {
+  "value": 300,
+  "from": [
+   "c25"
+  ],
+  "basis": "coker tags the alarm guide covers, at least, as printed"
+ }
+}

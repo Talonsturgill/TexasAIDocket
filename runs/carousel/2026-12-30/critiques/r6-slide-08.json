@@ -1,0 +1,32 @@
+{
+ "slide": 8,
+ "round": 6,
+ "score": 7.0,
+ "points": {
+  "only_this_sentence": 7,
+  "one_idea": 7,
+  "composed": 7,
+  "crafted": 6,
+  "unlike_neighbours": 8,
+  "honest": 9
+ },
+ "earlier_fixes": [
+  {
+   "fix": "r5: weathered oak frame with grain and dings, chalk groove with dust and stub, eraser ghosts, ruled area stopping at the fifth row, chipped turquoise clapboard post with nail and string shadow",
+   "landed": "partly",
+   "note": "The ruled area now holds exactly five full rows with no sixth strip, matching the dek, and the frame carries visible grain and a chalk tray with a short stub. The frame is still glossy orange, not weathered oak, the eraser ghosts are faint, and the post is still a smooth glassy turquoise beam with a pale gradient at its top, no clapboard, chipped paint or string shadow."
+  },
+  {
+   "fix": "r5: gold tidal water carrying the flare's reflection, clumped cordgrass with height near the rail, wash behind the dek lowered",
+   "landed": "no",
+   "note": "No water: a pale strip still runs between grass and skyline. The grass is still an even carpet of identical tufts, and a dark violet cloud still sits under the dek."
+  }
+ ],
+ "fixes": [
+  "Make the slate and post real where the eye lands: grey brown weathered oak with dings and worn round corners in place of the glossy orange frame, visible chalk dust in the groove, and the post rebuilt as chipped turquoise clapboard with the nail and the string's shadow on it.",
+  "Lay a band of gold tidal water across the marsh carrying the flare's orange reflection, break the grass carpet into clumped cordgrass with height near the rail, and lower the wash behind the dek until the sky alone holds contrast."
+ ],
+ "better_than_previous": true,
+ "verdict": "rework",
+ "render_sha256": "192e7e9f3bdbbf61295db2dd52cb777729f8b35ea378dd3660e163c3583556ac"
+}

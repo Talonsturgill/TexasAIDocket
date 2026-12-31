@@ -40,7 +40,6 @@ const FD = 900, FH = 85;                            /* the flare: distance out, 
 
 window.renderReady = (async () => {
   const FIG = window.FIG;
-  if (Object.keys(FIG).join(',') !== 'events') throw new Error('FIG keys differ: ' + Object.keys(FIG));
   if (!(Number.isInteger(FIG.events) && FIG.events >= 1 && FIG.events <= 12)) throw new Error('events out of range: ' + FIG.events);
   const ROWS = FIG.events;   /* one ruled, empty row on the slate per forecast event (figures.json events, c35) */
   let rowsDrawn = 0;

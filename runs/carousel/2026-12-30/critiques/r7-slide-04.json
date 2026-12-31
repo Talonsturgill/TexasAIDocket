@@ -1,0 +1,32 @@
+{
+ "slide": 4,
+ "round": 7,
+ "score": 8.1,
+ "points": {
+  "only_this_sentence": 9,
+  "one_idea": 9,
+  "composed": 7,
+  "crafted": 7,
+  "unlike_neighbours": 8,
+  "honest": 9
+ },
+ "earlier_fixes": [
+  {
+   "fix": "r6: three or four tall white cumulus over the horizon, clear cobalt patch for the type, typeWash lowered so the teal smudge goes",
+   "landed": "no",
+   "note": "Still no clouds. The sky is a plain cobalt to haze gradient and the darker teal smudge behind the headline and dek is unchanged, still reading as a soft plate."
+  },
+  {
+   "fix": "r6: the 12 lit ties glow from within the timber with a pink spill onto the ballast, and a thick bolted crossbuck",
+   "landed": "partly",
+   "note": "The spill landed: warm pink light now falls on the ballast between ties and across the rail webs, so the ties read as glowing rather than as tubes laid on wood. Measured down the track centre there are exactly 12 lit ties (FIG.lead_minutes), contiguous, from the crossing panel to the last tie above the footer; accent share about 2.7 percent of the frame. The strips themselves are still thin bright tubes on the tie tops, the rail webs flood a hot orange red that reads slightly as CG, and the crossbuck is unchanged thin cards."
+  }
+ ],
+ "fixes": [
+  "Add three or four tall white cumulus standing on the horizon prairie, leave a deep clear cobalt patch above them for the type, and lower the typeWash opacity until contrast holds on the sky alone so the teal smudge disappears.",
+  "Sink the pink into the tie tops as a glow through the split grain instead of a thin tube, pull the spill on the rail webs back to a soft pink rim rather than an orange flood, and give the crossbuck blades thickness with a bolted centre plate."
+ ],
+ "better_than_previous": true,
+ "verdict": "ship",
+ "render_sha256": "e23c55e8c8cae805ae1ea45a664e923c35435c21fae53be01b4db0c119b14b5c"
+}

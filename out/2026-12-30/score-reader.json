@@ -1,74 +1,69 @@
 {
   "lens": "reader",
-  "round": 1,
+  "round": 2,
   "criteria": [
     {
       "name": "artwork_craft",
       "weight": 0.22,
-      "score": 7.5,
-      "why": "Most frames are bold, saturated LOOK V2 pictures made for their own sentence. 04 (the straight track with 12 pink lit ties running to a train headlight, crossbuck, ballast close enough to touch) is a real showstopper. 05 (aerial pipe rack over marsh with egrets and long cast shadows) and 03 (macro strip chart, brass pen, pink flag on old paper, cast shadow on wood) are strong. 01's chrome kettle reflects the tile and burner well. Three frames hold the score down. 07 does not read as cut-open coke drums at feed size: two blurred orange silos behind the type, purple glitter heaps in front, and the four score lamps are a small plate in the middle. 08 is a flat elevation of red bars that reads as a grill or radiator, not a furnace seen from inside, and the burner flames are cropped by the footer. 06's wheel is bold, but the hub and the threaded stem pointing at the lens make confusing geometry at the bottom, and the bottom right corner falls to near black. On 02 the flare stack is a thin line and the flame looks painted rather than volumetric, so the subject owns well under half the frame."
+      "score": 8.0,
+      "why": "Read cold at feed size, most frames are bold LOOK V2 pictures, each made for its own sentence. 04 (12 pink lit ties running to a train headlight, crossbuck, ballast) and 01 (chrome kettle reflecting the tile, blue burner, pink steam curl) are showstoppers. 05 (aerial pipe rack over marsh, egrets, cast shadows) and 03 (strip chart, brass pen arm, pink flag, cast shadow on wood) are strong. Two round 1 charges are fixed. 07 now reads at once as two cut-open coke drums: a visible cut wall, a porous violet coke mass, a water-cut drill in the right drum and a four-lamp score bar on a deck between them (three lit, one dark). 02's flare now owns the right half, with a striped stack, platforms and a volumetric flame with a pale core that reflects in the water. Still holding the score down: 06 is unchanged. The threaded stem and hub point at the lens, the geometry at the bottom is confusing, and the lower right corner falls toward near black. The new 08 is clear (a wooden-framed slate with five blank green rows, and a distant refinery flare over cordgrass) but it is a weaker picture than its neighbours. The slate is cropped off the left edge, the post above it is a smeared, stretched teal texture, and the flare that gives the frame its meaning is a match-head on the horizon."
     },
     {
       "name": "deck_coherence",
       "weight": 0.12,
       "score": 8.0,
-      "why": "The spine holds on all nine frames: same serif headline and sans body, mono kicker and counter top left and right, cite ids and texasaidocket.com in the footer, bright win palette with no black field. Pink keeps one meaning, a warning raised before the alarm: steam curl 01, flag 03, ties 04, sleeve 05, tags 06. It goes out from 07 as the storyboard declares, and the score lamps repeat from 07 to 08 as a second working device. The story runs in order. 08's teal tile and brick sits slightly outside the deck's sky blues, but it stays in palette."
+      "why": "The spine holds on all nine: serif headlines, sans body, mono kicker and counter at the top, cite ids and texasaidocket.com in the footer, a saturated win palette with violet and navy shadows and no black field. Pink keeps one meaning, the early warning: steam 01, flag 03, ties 04, lit pipe bays 05, tags 06. The new 08 adds a working device. The refinery flare from 02 comes back on the horizon at dusk, so the neighbours' stake opens and closes the middle of the story. 08's purple-to-peach sky sits inside the deck's palette. The lamp repeat from 07 to 08 is gone, but the flare return replaces it. The story runs in order."
     },
     {
       "name": "claim_integrity",
       "weight": 0.2,
       "score": 8.0,
-      "why": "Every slide numeral traces: 2024 (c6), November 11th 2025, five and 12 (c35, c36), 10 to 18 (c16), 75 (c21, c23), 28 to 30 (c23), more than 300 (c25). Slide 5 correctly keeps the 10 to 18 apart from the 12 and says the article never defines before. Slide 6 adds that the article doesn't say what happened after, and slide 9 says every result is the companies' own. Control Global's Sponsored label appears on 05 and in the caption. The deck depends on a sponsored trade piece, but it says so. Two looser lines: the caption's 'TotalEnergies dropped it anyway' adds a judgement c21 doesn't make, which copy.json itself flags. Slide 9 says 'the companies' own account' while the caption says 'TotalEnergies' own', and every figure in the claims is TotalEnergies'. The caption's opener 'The warning came before the alarm' states as a general fact what c36 gives as an average across five forecasts."
+      "why": "Every slide numeral traces: 2024 (c6), November 11th 2025, five and 12 (c35, c36), 10 to 18 (c16), 75 (c21), more than 300 (c25), and the 2025 on 08 (c35). 05 keeps the 10 to 18 apart from the 12. The new 08 copy holds: c14 gives fewer flaring events only as an expected result, and the notes on c14 and c35 confirm that neither source counts any avoided. It asks for the count and never says none were avoided. Round 1's two loose lines are fixed. The caption now says 'TotalEnergies dropped it, because...' with no 'anyway', and 09's 'TotalEnergies or a sponsored article' agrees with the caption. Still loose: the caption opener 'The warning came before the alarm.' states as a general fact what c36 gives as an average over five forecasts. 08's 'a blank row for each of the five forecast events' sets the five beside flares, while c35 never says the five events were flares. It's careful but leans a little. The deck rests on a sponsored trade piece and a company release, and it says so on 05, 09 and in the caption."
     },
     {
       "name": "story_and_stakes",
       "weight": 0.16,
-      "score": 6.5,
-      "why": "A Texan learns what happened (an AI pilot forecasting steam dips on the Port Arthur coker), who ran it (TotalEnergies with Honeywell) and where (Port Arthur), and learns that no outsider checked any of it. The stake is set on 02, where a flare is what neighbours see. It is never brought back: nothing tells a Port Arthur resident whether flaring changed, though c14 shows fewer flaring events were only an expected result with no count. No public body, county or deadline is named, and the reader can't act on anything. The close, 'Would you trust it on your shift?', speaks to a board operator, not to the feed reader. The caption's closing question is better aimed but has no one to put it to."
+      "score": 7.5,
+      "why": "Round 1's main charge is fixed. 08 ('For the neighbors') now brings back the flare from 02 for the people who live beside it. A Texan learns that fewer flares was the hope, that no source counts them, and that 'A neighbor can ask the refinery for that count'. That gives the reader something to do. They also learn what happened (an AI pilot forecasting steam dips on the Port Arthur coker), who ran it (TotalEnergies with Honeywell), where it is (Port Arthur) and that nobody outside checked it. No public body, county or deadline is named. The claims file has none, and the county was dropped as unsourced. The close, 'Would you trust it on your shift?', still speaks to a board operator rather than the feed reader."
     },
     {
       "name": "sequence_and_momentum",
       "weight": 0.1,
-      "score": 7.5,
-      "why": "The kettle cover ('What if you knew before it whistled?') earns the swipe with no jargon. 02 pays at once with what a dip does. 03's 'The engineer says he doesn't do AI' is a good human beat, and 04 lands the number. The turn at 07 ('It scored 75 percent. They didn't keep it') is where understanding changes. 08 adds a third model with 'about the same score' and 'the article doesn't say whether it was kept', so it could be cut or merged into 07 without loss. 09 ends on a question rather than a landing."
+      "score": 8.0,
+      "why": "The kettle cover earns the swipe with no jargon. 02 pays at once with what a dip does. 03's 'The engineer says he doesn't do AI' is a human beat, 04 lands the number, and 05 sets a second number apart from it. The turn at 07 ('It scored 75 percent. They didn't keep it') is where understanding changes. The old 08, a third model with the same score and no new idea, is replaced by a frame nobody would cut, the neighbours' question. 09 still ends on a question aimed at the operator rather than a landing, so the close is the softest frame."
     },
     {
       "name": "voice",
       "weight": 0.1,
       "score": 7.0,
-      "why": "Clean, plain and honest about what isn't known, and on register for the house rules (no colons, can't and doesn't, no banned words). The hedges pile up, though: 'It never says what before means' (05), 'The article doesn't say what happened after' (06), 'The article doesn't say whether it was kept' (08), 'Every result here is the companies' own account' (09). Four disclaimers in five frames read like a fact-checker rather than a Texan who knows refineries. The only regional colour is the Port Arthur kicker and the drawn marsh."
+      "why": "Plain, honest and inside the house rules: no colons, can't and doesn't throughout, no banned words, straight quotes. The hedges still pile up, now on four frames running: 'It never says what before means' (05), 'The article doesn't say what happened after' (06), 'Neither its 2025 release nor the June article says how many were avoided' (08), and 'Every result comes from TotalEnergies or a sponsored article' (09). 08's line at least earns its place by turning into an action. The regional colour is still thin: the Port Arthur kicker, the drawn marsh and cordgrass, and 'For the neighbors'."
     },
     {
       "name": "variety",
       "weight": 0.1,
       "score": 7.5,
-      "why": "The opening move is a fresh everyday metaphor (a kitchen kettle) for an industrial story. The worlds change frame to frame: kitchen, marsh flare, workbench macro, rail crossing, aerial pipe rack, valve, cutaway studio, furnace, control room. The familiar move is the counted-object scale (ties per minute, bays per minute, tubes per day), which is now a house habit. I didn't audit the last four decks in ledger/carousel/artwork.json line by line, so this score rests on the deck itself."
+      "why": "The opening move, an everyday kettle standing in for an industrial story, is fresh. The worlds change frame to frame: kitchen, marsh flare, strip-chart bench, rail crossing, aerial pipe rack, valve, cutaway drums, roadside slate, control room. The familiar move is the counted-object scale (ties per minute, pipe bays per minute), which is a house habit. I didn't audit the last four ledger entries line by line, so this score rests on the deck itself."
     }
   ],
-  "weighted_score": 7.45,
+  "weighted_score": 7.77,
   "hard_fails": [],
-  "ship": false,
-  "one_sentence_fix": "Replace slide 8, the third model with the same score, with a frame that brings the slide 2 flare back for Port Arthur neighbours: fewer flaring events was only an expected result (c14), and no source counts a single flare avoided (c35). The reader then leaves knowing what the pilot has and hasn't shown for the people who live beside it.",
+  "ship": true,
+  "one_sentence_fix": "Rewrite slide 9 for the feed reader rather than the board operator, closing on who outside the company could grade the alarm guide once its extended evaluation ends (c26, c25 internal validation). The deck would then land on the neighbours' question that slide 8 opened, not on 'your shift'.",
   "artwork_weakest_frames": [
     {
-      "slide": 7,
-      "problem": "Does not read as two cut-open coke drums at feed size. The drum shells are blurred orange columns behind the type, the coke is purple glitter heaps that read as gravel in hoppers, and the four score lamps are a small plate lost in the centre.",
-      "fix": "Pull the camera back so both drums stand whole and sharp with a visible bright cut edge and wall thickness, and make the coke matte black-violet porous mass inside the cut. Move the type to the cobalt sweep above the drums, and scale the four-lamp bar up to about a third of the frame width on the deck between them."
+      "slide": 6,
+      "problem": "Unchanged from round 1. The hub and threaded stem point straight at the lens and make confusing geometry across the bottom third, and the lower right corner drops toward near black.",
+      "fix": "Turn the wheel to a three-quarter view so the stem rises out of the bonnet behind the hub, and add a warm fill bounce from the pipe rack to lift the lower right corner."
     },
     {
       "slide": 8,
-      "problem": "A flat frontal elevation of red bars that reads as a radiator or grill rather than the inside of a furnace. There is no depth along the tubes, and the burner flames are cropped by the footer.",
-      "fix": "Re-shoot raked along the tubes from one end as the CRAFT PLAN asked, near ends as thick as an arm and running to a vanishing point. Light it from the burner floor so the flames sit in frame above the footer and cast warm light up the coil."
+      "problem": "The slate is cropped off the left edge, the post above it is a smeared, stretched teal texture, and the refinery flare that carries the frame's meaning is a tiny match-head on the horizon.",
+      "fix": "Pull the camera back and right so the whole slate and its post stand in frame with a properly textured post, and drop the camera lower in the cordgrass on a longer lens so the flare stack stands at least a fifth of the frame's height behind the slate."
     },
     {
-      "slide": 6,
-      "problem": "Hub and threaded stem point at the lens and make confusing geometry at the bottom of the frame, and the bottom right corner drops toward near black.",
-      "fix": "Rotate the wheel to a three-quarter view so the stem rises out of the bonnet behind the hub, and add a fill bounce from the pipe rack to lift the lower right corner out of near black."
-    },
-    {
-      "slide": 2,
-      "problem": "The flare stack is a thin line and the flame looks painted, so the subject owns well under half the frame.",
-      "fix": "Move the camera closer and lower in the cordgrass so the stack, platform and caged ladder fill the right half at real thickness, and model the flame as layered volume with a pale core lighting the stack top."
+      "slide": 5,
+      "problem": "'Each bay of pipe is one minute' can't be counted at feed size. The lit pink bays and the grey bays blur together around the corner, so the 10 to 18 scale is asserted rather than seen.",
+      "fix": "Set the pipe so the 10 lit bays and the 8 unlit bays run on one straight leg nearer the camera, with a thicker pale band at each bay joint so a reader can count them at 432 px."
     }
   ]
 }
