@@ -1,0 +1,9 @@
+# Caption room brief, December 30th, 2026
+Files: claims out/2026-12-30/claims.json, storyboard out/2026-12-30/storyboard.md, craft knowledge/carousel/CAPTION_CRAFT.md, voice config/brand.yaml.
+Story in one line: at its Port Arthur refinery TotalEnergies has piloted a Honeywell AI that warns coker operators of steam trouble before an alarm does. Operators acted on at least two alerts, one model that scored 75 percent was dropped, and the results are the companies' own.
+Reader: a Texan on LinkedIn or Facebook who has never heard of a coker. Say it in plain words (steam, flare, refinery, the people at the controls).
+Off the table, opening moves: the correction, the plain question, the who, the two things, the place, the object. Structures: Ladder, Clock, Zoom out. Close: name what happens next and when.
+Hard rules: 130 to 160 words, last body line is a question, then exactly three niche hashtags alone on the last line. No dashes used as punctuation, colons, semicolons, emojis or links. Straight quotes. Ordinal dates, month first, the year only on dates before 2026. "can't" never "cannot". Never gap, matters, pattern. No sentence starts And or But. No first person. No comma after a conjunction. No "it's not X, it's Y". No follow line.
+Facts that must hold: never merge 12 minutes (average ahead of an alarm, company release of November 11th, 2025) with 10 to 18 minutes (earlier than before, undefined, June article). The June article carries a Sponsored label, so say so once if you use it. Never write that a model was kept. Never say outside tests don't exist. Say whose account it is.
+Instagram and TikTok viewers must meet the question before the answer, so the first line opens the story and doesn't spend the twist.
+Output: JSON to your out_file with keys caption, opening_move, structure, closing_move, first_line, claims (list of ids), why.

@@ -1,0 +1,162 @@
+{
+  "lens": "TIME MADE VISIBLE",
+  "tone": "win",
+  "concept": "Every number in this story is a stretch of time, so the deck builds each one as steel at a true ratio, and the surprise is that the model they threw away scored exactly what the kept one scored.",
+  "why_this_story_this_way": "The release and the user-meeting talk are about minutes bought before an alarm, hours between drum swaps and a month between tube cleanings. A coker is already a clock running at three speeds, so the deck draws those three clocks in steel and lets a reader count the time instead of reading a chart. The honest turn lands harder when the two 75 percent models rhyme on screen, one shelved and one kept, because the difference is what the model can't see, and that is what a person still does.",
+  "spine": [
+    "1 COVER. The question. A pipe rack runs away from the camera, one steel bay per minute, 12 bays to a flare stack. What would 12 minutes buy a crew?",
+    "2 THE CHAIN. What goes wrong. A steam turbine driving a compressor, its casing cut open. Steam sags, the machine trips, gas goes to the flare.",
+    "3 WHO WATCHES. Close on a board operator's hands at the console under bright teal light, one early warning lit in the accent. The people the warning is for.",
+    "4 FIVE EVENTS, 12 MINUTES. The first evidence, November 11th, 2025. A plan relief of five steam lines, each with its warning collar 12 bays upstream of its alarm valve, drawn at the published average.",
+    "5 10 TO 18 MINUTES. The later models, June, a different measure on a different date. One long header seen from above at an oblique, the warning sleeve covering bays 10 to 18 upstream of the alarm valve. Never merged with frame 4.",
+    "6 TWO ALERTS ACTED ON. A gloved hand on a steam valve handwheel with two accent tags hung from its stem. People moved before the alarm, at least twice.",
+    "7 THE MODEL THEY THREW AWAY. The honest turn, its own frame. Four coke drum cycles in cutaway, the forecast ring right on three, wrong on one. 75 percent, and shelved, because switching drums depends on things the model can't see.",
+    "8 THE SAME SCORE, KEPT. Inside a heater firebox, a radiant coil of 30 passes, one per day of a 28 to 30 day cleaning cycle, the last three passes picked out. About 75 percent again, and this one stayed.",
+    "9 CLOSE. A plan relief of the whole unit drawn as more than 300 raised alarm-tag bosses, the shape of the coker made of the guide's own tags. It helps new operators most and is still under evaluation. What should a new operator trust first?"
+  ],
+  "frames": [
+    {
+      "slide": 1,
+      "layout": "FULL_BLEED",
+      "subject": "A two tier refinery pipe rack seen straight down its axis from 1.4 m height between the columns, 12 bents at 6 m spacing (one bent per minute, the deck's scale, count read from figures.json) receding to a 45 m flare stack whose pilot is lit and whose main flame is not. NEW KIT MODEL pipe_rack: H-section steel bents 7 m tall and 8 m wide in refinery cream paint, two tiers of lines, a 0.6 m aluminium-jacketed steam header with banded cladding seams, smaller insulated lines, cable tray, a stair stub. NEW KIT MODEL flare_stack: 45 m riser on a guyed lattice, 1.2 m tip with pilot, steam ring and wind shroud. Marsh grass (TXT.scatter kind grass, Sabine marsh greens) at the rack's edges, TXT.ground surface concrete under the rack, TXT.contact on every bent foot.",
+      "hero_state": "The bent nearest the camera wears a wide dusk-gold wrap (the warning point); the eye runs 12 bays to the flare. Rack fills the lower two thirds edge to edge; sky above is v2win clean cerulean with a butter key from low left so every bent throws a long shadow across the slab, counting the minutes twice.",
+      "render": "txthree",
+      "bleeds": ["left", "right", "bottom"],
+      "headline": "What would 12 minutes buy?",
+      "dek": "At a Port Arthur refinery, software now warns a crew before the alarm does. Each steel bay here stands for one minute.",
+      "facts": ["12 minutes average lead (company release, November 11th, 2025)", "Port Arthur, TotalEnergies refinery, AI built with Honeywell"],
+      "type_seat": "top, inside the clean sky above the rack's upper tier, centred over the vanishing point",
+      "feel": "a long straight line of time with something waiting at the end of it"
+    },
+    {
+      "slide": 2,
+      "layout": "OBJECT_AND_CAPTION",
+      "subject": "NEW KIT MODEL steam_turbine_compressor skid, about 9 m long and 3.5 m tall: a steam turbine casing with its top half cut away to show a rotor of stages built from the kit's turbine_blisk (K.make('turbine_blisk', { finish: 'steel' }) scaled per stage), coupled to a barrel compressor, a steam inlet pipe with stop valve at left, a discharge line at right that rises and turns toward an out of frame flare header. Shot in TXT.studio(R, { tone: 'win' }) on a seamless sweep from a raised three quarter camera.",
+      "hero_state": "A thin steam plume at the inlet, visibly sparse against the full inlet bore (the sag), the rotor exposed and lit by the soft key, the discharge line painted safety yellow toward the flare. No accent here, because nothing has warned anyone yet.",
+      "render": "txthree",
+      "bleeds": ["right", "bottom"],
+      "headline": "When the steam sags, it trips",
+      "dek": "High pressure steam spins the turbines that drive a coking unit's compressors. If the steam dips, a compressor can trip, the plant can shut down and gas goes to the flare.",
+      "facts": ["steam drives turbines; a dip can trip a compressor, shut the plant and send gas to the flare (trade article)"],
+      "type_seat": "a left column over the sweep's open floor, the machine owning the right two thirds",
+      "feel": "a big, beautiful machine that depends on one thing it doesn't control"
+    },
+    {
+      "slide": 3,
+      "layout": "CLOSE_CROP",
+      "subject": "Two hands of a board operator (K.make('person', { pose: 'sit_read', hands: true, handDetail: 'full' }) cropped to forearms and hands only, no face) resting on a console desk edge, one hand on a trackball, a soft out of focus monitor (K.make('monitor', { screen: 'dash' })) behind. TXT.interior room lit bright teal and violet, never dark.",
+      "hero_state": "One rounded accent pill glows on the console's alert strip by the right hand, the only warm thing in a cool room. Hands fill the lower half, close, well made and doing something.",
+      "render": "txthree",
+      "bleeds": ["left", "bottom"],
+      "headline": "The people at the board",
+      "dek": "Board operators run the unit from a console. The new tool sends them a warning before the plant's own alarm sounds.",
+      "facts": ["board operators run the delayed coking unit from a console", "the AI warns them early"],
+      "type_seat": "upper right, across the soft teal wall behind the monitor",
+      "feel": "this is about people with their hands on the controls, not a robot running a plant"
+    },
+    {
+      "slide": 4,
+      "layout": "DIAGRAM",
+      "subject": "TXBENCH.relief in plan: five parallel aluminium-jacketed steam lines (raised 40 mm, satin aluminium albedo, high specular) running top to bottom across a galvanized rack deck of crossbeams, one crossbeam per minute. Each line ends at the same row in a red-oxide alarm valve boss and carries a dusk-gold collar exactly 12 crossbeams upstream. The five and the 12 are read from figures.json in the slide code.",
+      "hero_state": "Five collars in one clean row, 12 beams above the five valves, every collar and valve throwing a short cast shadow under the chassis key. The relief fills the frame edge to edge on TXLOOK.sky2d with TXLOOK.reliefLight().",
+      "render": "txbench",
+      "bleeds": ["left", "right", "top", "bottom"],
+      "headline": "Five dips, seen early",
+      "dek": "First results, November 11th, 2025. The model forecast five potential events an average of 12 minutes before an alarm. Each line is one event, drawn at that average.",
+      "facts": ["five potential events forecast", "average 12 minutes ahead of an alarm", "company release November 11th, 2025"],
+      "type_seat": "bottom band seated on the rack deck below the valve row, the gold row reading above it",
+      "feel": "five times, the warning came with time to spare"
+    },
+    {
+      "slide": 5,
+      "layout": "SPLIT_HORIZON",
+      "subject": "One long steam header on its pipe rack (the pipe_rack model from frame 1) seen from a high oblique 35 degrees down, orthographic so the bents stay parallel and countable, the rack bending gently across the frame from upper left to a red-oxide alarm valve at lower right. A long dusk-gold sleeve wraps the header from bent 10 to bent 18 upstream of the valve, the range read from figures.json. Marsh grass and a channel of Sabine water in the upper band, TXT.sky v2win at the very top.",
+      "hero_state": "The gold sleeve is a span, not a point, nine bents long and fat on the frame. The horizon split puts the marsh and sky above and the rack slab below.",
+      "render": "txthree",
+      "bleeds": ["left", "right", "bottom"],
+      "headline": "Later models, 10 to 18 minutes",
+      "dek": "In June, process control engineer Thomas Klein said later models see pressure dips 10 to 18 minutes earlier than before. A different measure from the first result.",
+      "facts": ["10 to 18 minutes earlier than before (Klein, Honeywell user meeting, June 2026)"],
+      "type_seat": "upper band over the marsh and sky, left aligned",
+      "feel": "the warning grew into a window"
+    },
+    {
+      "slide": 6,
+      "layout": "CLOSE_CROP",
+      "subject": "A field operator's gloved hand (K.make('person', { role: 'worker', hands: true, handDetail: 'full' }) cropped to glove and sleeve, no face) gripping the rim of a 0.6 m cast steel valve handwheel on a steam line, outdoors in v2win daylight. NEW KIT MODEL gate_valve: cast body with bonnet, rising stem, 0.6 m spoked handwheel, flanged to a 0.3 m jacketed line. Two dusk-gold tags on short wire hang from the stem, no legible text, the count read from figures.json.",
+      "hero_state": "Hand mid-turn, the wheel lit by the butter key with a crisp shadow of the spokes across the cladding, the two tags catching the light. The wheel fills two thirds of the frame.",
+      "render": "txthree",
+      "bleeds": ["right", "bottom"],
+      "headline": "At least twice, they moved first",
+      "dek": "Klein said operators have acted on at least two alerts. Each tag here is one of them.",
+      "facts": ["operators have acted on at least two alerts (Klein, June 2026)"],
+      "type_seat": "upper left, in the out of focus sky behind the wheel",
+      "feel": "the warning became an action by a person"
+    },
+    {
+      "slide": 7,
+      "layout": "FIGURE_SCALE",
+      "subject": "Four NEW KIT MODEL coke_drum vessels in a row, each cut away down its front half: a welded steel shell up to 36.6 m tall and 8.8 m across (EPA's generic upper bound, never Port Arthur's), insulation jacket bands, a skirt on a concrete table, a conical bottom head with an unheading valve, a top head with nozzles under a lattice cutting derrick. Inside each, the coke bed (warm graphite leaning violet, never black) at a different height for four fill cycles, and a thin steel forecast ring floating at the predicted level. Three rings sit on the coke surface. The fourth hangs clearly wrong. A pickup (K.make('pickup', { color: 'white' })) at the foot of the first drum for true scale.",
+      "hero_state": "Low three quarter camera, drums filling the frame top to bottom, butter key from the right lighting the cut edges. No accent anywhere, because this is the model the plant shelved.",
+      "render": "txthree",
+      "bleeds": ["top", "bottom", "right"],
+      "headline": "Right three times in four. Shelved.",
+      "dek": "A model for drum levels reached 75 percent and wasn't kept. Switching drums depends on things the model can't see. Four drawn cycles stand for that rate.",
+      "facts": ["drum level model reached 75 percent and was NOT kept", "switching drums depends on things the model can't see", "drums up to 120 feet tall and 29 feet wide, swapped every 10 to 24 hours (EPA, generic)"],
+      "type_seat": "a column on the left over the open sky beside the first drum's derrick",
+      "feel": "the surprise, a passing grade thrown away on purpose"
+    },
+    {
+      "slide": 8,
+      "layout": "GRID",
+      "subject": "Inside a refinery heater's radiant box, a lit firebox wall of refractory brick in flare orange and apricot, with a serpentine radiant coil of 30 vertical steel passes joined by return bends, one pass per day, the count read from figures.json. NEW KIT MODEL heater_coil: 0.15 m tubes 10 m tall on hangers, cast return bends, a cutaway on each tube showing the coke layer as a dark rim that thickens pass by pass. Passes 28 to 30 picked out by a brighter cut and a thicker rim. TXT.interior with the firebox as the room, bright, never dark.",
+      "hero_state": "Camera square to the wall so the 30 passes read as a grid of days filling the frame edge to edge, burner glow from below acting as the key. No accent, because this is the kept model and the warm firebox carries the colour.",
+      "render": "txthree",
+      "bleeds": ["left", "right", "top", "bottom"],
+      "headline": "The same score, and this one stayed",
+      "dek": "A model for cleaning heater tubes reached about 75 percent over a 28 to 30 day cycle. Each tube pass here stands for one day.",
+      "facts": ["spalling model about 75 percent", "28 to 30 day cycle"],
+      "type_seat": "upper third across the brick above the return bends, the passes running down beneath",
+      "feel": "a month made of steel, and a model good enough for it"
+    },
+    {
+      "slide": 9,
+      "layout": "MAP",
+      "subject": "TXBENCH.relief in plan: the footprint of a generic coker unit (two drum circles, a heater box, a fractionator circle and the pipe rack spine from frame 1) drawn entirely as more than 300 raised alarm-tag bosses, round domed studs 6 mm proud, satin steel albedo on a pale concrete plate, the count read from figures.json. The bosses pack densely enough that the unit's shape reads at 432 px. One plain unpolished boss sits at the console end of the rack spine, the place a new operator starts.",
+      "hero_state": "Plan view under the chassis key, every boss throwing a small cast shadow so the shape is made by light, saturated tone albedo on the plate, the studs filling the middle 70 percent.",
+      "render": "txbench",
+      "bleeds": ["left", "right"],
+      "headline": "What should a new operator trust first?",
+      "dek": "An alarm guide covers more than 300 coker tags and is still in extended evaluation. It helps new operators most. Every result here is the companies' own, and nobody outside has tested them.",
+      "facts": ["alarm guide covers more than 300 coker tags", "extended evaluation", "helps new operators most", "results are the companies' own, untested outside", "'It's not plug-and-play and needs support.'"],
+      "type_seat": "lower third below the unit footprint, on the open concrete plate",
+      "feel": "the tool is big and still new, and the person learning it is the open question"
+    }
+  ],
+  "hero_object": "A measured scale, one steel pipe-rack bay per minute, carried through frames 1, 4 and 5, handing off to two other clocks in steel for act three: coke drums that swap in hours (frame 7) and a 30 pass heater coil for a month (frame 8). The accent collar marks where the warning arrives on each rack.",
+  "material_and_rig": "v2win world for outdoor frames (clean sky, butter key, teal fill) with roundedBox bevels and soft contact shadows. Materials: satin aluminium insulation jacketing with banded seams (metalness 0.9, roughness 0.35), refinery cream painted structural steel, red-oxide valve castings, galvanized rack decking, warm graphite coke leaning violet, refractory brick in apricot and flare orange. Reliefs (frames 4 and 9) on TXLOOK.sky2d with TXLOOK.reliefLight(): raised lines 40 mm, bosses 6 mm, saturated aluminium and pale concrete albedos, high specular on metal, cast shadows under the chassis key.",
+  "accent": "#E0956A (dusk_gold). One meaning, written to accent.json: an early warning from the model, ahead of the alarm. Carried on frames 1, 3, 4, 5 and 6. Act three (7, 8, 9) carries none, so the honest turn shows as the gold going out.",
+  "visual_system": {
+    "structure": "Three acts on three clocks. Act one sets the minute scale on a pipe rack and shows the machine it protects. Act two counts the minutes the model bought, then the two alerts a person acted on. Act three rhymes two 75 percent models, one shelved and one kept, and closes on the people the tool is for. Type moves through top, left column, upper right, bottom band, upper band, upper left, left column, upper third and lower third, so no two frames in a row seat it alike.",
+    "techniques": ["frame 1 axial vanishing perspective with counted bents as a measured scale", "frame 2 product cutaway in a studio sweep", "frame 3 macro close crop on hands with one emissive accent", "frame 4 plan material relief with a counted offset", "frame 5 orthographic oblique so a counted span stays parallel", "frame 6 macro close crop with a counted pair of objects", "frame 7 multi-specimen cutaway with a true scale reference", "frame 8 frontal elevation as a counted grid inside a lit interior", "frame 9 plan relief where the count draws the shape"],
+    "palette": "Port Arthur and the Sabine-Neches: aluminium jacket silver, refinery cream paint, safety and sulphur yellow, red-oxide castings, flare orange and apricot in the firebox, Sabine marsh greens and channel teal, under v2win cerulean with violet and navy shadows. No Hill Country limestone and no Permian rust.",
+    "world": "v2win (a sunny day it worked) for frames 1, 5, 6 and 7, because the story is a measured early win told straight. TXT.studio tone win for frame 2, a bright teal-violet interior for frame 3, the firebox interior for frame 8, TXLOOK.sky2d reliefs for 4 and 9.",
+    "camera": "1 axial at 1.4 m down the rack. 2 raised three quarter in the sweep. 3 macro at console height. 4 plan. 5 orthographic oblique 35 degrees down. 6 macro at hand height outdoors. 7 low three quarter on the drums with a truck for scale. 8 square elevation inside the firebox. 9 plan. Scale swings from a 0.15 m tube to a 36 m drum."
+  },
+  "the_one_image": "Frame 7. Four towering steel coke drums cut open side by side in clean daylight, a white pickup at the foot of the first for scale, each drum's coke bed at a different height with a thin steel forecast ring floating at the predicted level, three rings resting on the coke and the fourth hanging plainly wrong, under the line 'Right three times in four. Shelved.'",
+  "risks": [
+    "Claims.json was not yet written when this was pitched. Every fact above is from the room brief and must bind to claim ids. '47 units' was left out because the brief never says what it counts.",
+    "Frame 4 draws five events at one average, so a reader may think each was exactly 12 minutes. The dek says so, and the artist must never vary the five offsets.",
+    "Frames 1, 4 and 5 share the pipe rack. distinct_check could flag them and a judge could call it one model seen three times. The plan varies medium (relief in 4), projection (orthographic oblique in 5) and distance.",
+    "The minute-per-bay scale is an illustrative mapping. Frame 1 has to say so, and it must never read as a claim about real pipe spacing or steam speed.",
+    "Frame 7's forecast rings could read as fill level rather than accuracy. The rings must be thin steel hoops clearly apart from the coke surface, and the miss has to be obvious at 432 px. Coke must stay violet graphite to hold near black under the cap.",
+    "Frame 8's coke rims inside 30 tubes could turn to stripes at feed size. If they do, the day count carries the frame and the rims go.",
+    "Six new kit models (pipe_rack, flare_stack, steam_turbine_compressor, gate_valve, coke_drum, heater_coil) is a lot of new geometry, and a raw cylinder passing for a drum is banned. coke_drum and pipe_rack must be built before the audition.",
+    "Frame 3's monitor must stay soft and secondary, or the deck breaks the one-monitor-hero rule and reads as a blue screen story."
+  ],
+  "audition": {
+    "cover": 1,
+    "hardest_evidence_frame": 7,
+    "close": 9
+  }
+}

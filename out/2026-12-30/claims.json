@@ -1,0 +1,687 @@
+{
+ "item_id": "tx-2026-0458",
+ "story": "TotalEnergies has piloted Honeywell's Experion Operations Assistant on the delayed coker unit at its Port Arthur refinery since October 2024. Its process control engineer told a Honeywell user conference in June 2026 that the models predicted steam pressure dips 10 to 18 minutes earlier than before, that board operators acted on at least two alerts, that one model was dropped, and that the system is not plug-and-play.",
+ "verification_note": "Re-fetched on 2026-12-30. S1 (Control Global) was live. WebFetch would not return the article verbatim, so every S1 quote was checked character for character against the article body in the saved total.html (the __NUXT_DATA__ bodyBlocks text, with HTML entities decoded, so &rsquo; is ’, &ldquo; is “ and &amp; is &). A second live WebFetch confirmed eleven of the S1 strings on the live page, plus the June 11th, 2026 date and the byline Jim Montague. IMPORTANT, the page's own CMS record gives this article the label Sponsored (label field), and the live page shows a Sponsored label. It sits under Show Coverage of the Honeywell Users Group, Honeywell's user group conference. It is recorded as secondary_reported because that is the nearest allowed value, but it should not be presented as independent reporting. Every performance figure in it comes from TotalEnergies' engineer speaking at a Honeywell event. S2 (TotalEnergies release, November 11th, 2025) was live. WebFetch confirmed the five checked strings on the live page, and they are character exact against the saved te.html. S3 (EIA, January 28th, 2013) was live. Four strings were confirmed live and are exact against eia.html. S4 (EPA and OSHA, EPA 550-F-03-001, August 2003) answered live with the same 447.1KB PDF, title, number and date, but WebFetch couldn't read the body text. The S4 quotes were checked against the saved epa.txt and against the rendered pages of the saved epa.pdf (PDF pages 1 to 4 read as images). Multi-line PDF quotes are matched with whitespace collapsed. hw.html (Honeywell's copy of S2) was not re-fetched and is not cited. No source contains an outside test of any result.",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Control Global's account of the pilot, by executive editor Jim Montague, is dated June 11th, 2026, and is filed under its Honeywell Users Group show coverage.",
+   "quote": "Honeywell AI pilot aids coker unit operations at TotalEnergies refinery",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, by Jim Montague, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The quote is the headline. The page data gives publishedDate Jun 11th 2026 and the author Jim Montague, Executive Editor. The article carries the CMS label Sponsored and sits under the Honeywell Users Group section. Describe it as a trade publication's coverage of a Honeywell conference, never as independent reporting.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c2",
+   "text": "TotalEnergies ran a pilot of Honeywell's Experion Operations Assistant on the delayed coker unit and its control room at the Port Arthur refinery in Texas.",
+   "quote": "TotalEnergies recently implemented an Experion Operations Assistant pilot project on the delayed coker unit (DCU) and control room at its refinery in Port Arthur, Texas.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The source names Port Arthur, Texas. It names no county.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c3",
+   "text": "Control Global says the refinery typically processes 238,000 barrels per day of complex crude in its 47 process units.",
+   "quote": "It typically processes 238,000 bpd of complex crude in its 47 process units",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "medium",
+   "note": "The page writes bpd. Barrels per day spells out the abbreviation and changes no number. This is the trade article's figure, not checked against an EIA or company capacity filing. The sentence continues, and DCU and fluid catalytic cracking (FCC) conversion units.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c4",
+   "text": "Thomas Klein, a process control professional at Total's Port Arthur facility, presented the project on the second day of Honeywell User Group Americas 2026 in Phoenix.",
+   "quote": "who presented its AI project on the second day of Honeywell User Group Americas 2026 in Phoenix this week",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Phoenix is where the vendor's user conference was held, not where the refinery is. The article says this week relative to its June 11th, 2026 date and gives no exact day. The words before the quote are said Thomas Klein, process control professional at Total’s Port Arthur facility.",
+   "speaker": "Thomas Klein, process control professional, TotalEnergies Port Arthur",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c5",
+   "text": "Klein opened by saying he doesn't do AI, he does process control engineering, and that working with large language models was new to him.",
+   "quote": "I don’t do AI. I do process control engineering. So, starting to work with AI’s large-language models (LLMs) was new to me",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Curly apostrophes as on the page. The article never says the coker prediction models are large language models. It calls them AI and ML models. Don't link the two.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c6",
+   "text": "TotalEnergies partnered with Honeywell and launched the pilot in October 2024.",
+   "quote": "TotalEnergies partnered with Honeywell, launching its pilot in October 2024.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "No day is given. The November 11th, 2025 release (c33) calls it an ongoing pilot and gives no start date.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c7",
+   "text": "The steam disturbance prediction use case started in May 2025 and, the article says, closed a year later.",
+   "quote": "Steam disturbance prediction, which started in May 2025, and closed a year later",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The article gives no closing month. Don't state one. It doesn't say whether the steam alerts still run after the use case closed.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c8",
+   "text": "The drum cycling and heater spalling use cases both started in July 2025.",
+   "quote": "Drum cycling and spalling, which both started in July 2025",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "This is a list item. On the page it is followed by a semicolon and the word and.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c9",
+   "text": "The alarm guidance use case started in January 2026.",
+   "quote": "Alarm guidance, which started in January 2026.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "This is the use case later described as Enhanced Alarm Decision Support (c25 to c28).",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c10",
+   "text": "Klein said the steam disturbance case was the first time at the site that AI detected a situation it had predicted.",
+   "quote": "The steam disturbance UC was the first time at our site that AI detected a situation it had predicted",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "UC is the article's abbreviation for use case. No date for that first detection is given.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c11",
+   "text": "Klein said the team put AI on the coker first because it is a continuous batch process where operators make decisions at the console in real time.",
+   "quote": "We decided to do AI on the coker unit first because it’s a continuous batch process with console-based operating decisions in real-time",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The quote continues, and it has some constraints like scheduling and other common challenges that AI could help address, such as giving operators more data ahead of time, so they could act sooner in response to changes like pressure drops.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c12",
+   "text": "The article lists the coker's challenges. Disruptions to boilers and other steam systems cause pressure dips, and those lead to compressor trips, plant shutdowns and flaring.",
+   "quote": "Pressure dips caused by the disturbances, which lead to compressor trips, resulting in plant shutdowns, flaring and other disruptions",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The list item before it reads Occasional disruptions to boilers and other steam-generating systems. This is a general list of challenges. It gives no count of shutdowns or flaring events at Port Arthur.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c13",
+   "text": "The pilot's scope covered predictive alerts for steam disturbances, spalling and drum filling, plus alarm decision support for board operators.",
+   "quote": "included predictive alerts for steam disturbances, spalling events and drum filling, as well as alarm decision support for board operators",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Attributed to Klein. The article adds that the system uses the Experion Python Module and integrates with Total’s HALO Lookahead Runway, which it doesn't explain.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c14",
+   "text": "The results TotalEnergies expected were fewer flaring events, better availability and performance of the coker, and faster, more accurate response to alarms.",
+   "quote": "Its expected results included fewer flaring events, increased availability and performance of the coker plant, and the ability to respond faster and more accurately to alarms.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "These are expected results, not measured ones. The article gives no count of flaring events avoided, no tons of emissions and no dollar figure.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c15",
+   "text": "The article explains that steady high pressure steam keeps the turbines running, and that steam shortages raise the chance of flaring.",
+   "quote": "Continuous high-pressure steam is critical for turbine operations, but steam shortages in elevated, overhead pressure lines increase the possibility of flaring.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Under the heading Steam perturbance prediction.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c16",
+   "text": "Control Global reports that the AI and machine learning models predicted steam pressure dips 10 to 18 minutes earlier than before, so operators could respond sooner.",
+   "quote": "Experion Operations Assistant integrated AI and ML models were able to predict pressure dips 10-18 minutes earlier than before",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "medium",
+   "note": "NEVER MERGE WITH c36. This June 2026 figure measures warning time gained compared with before, and the article doesn't say what before means. The 12 minute figure in c36 is a November 2025 average lead before an alarm incident. They are different measures from different dates. This sentence is the writer's narration, not a quote from Klein. The page uses a hyphen in 10-18. The sentence continues, and enable more proactive operator responses to mitigate them. Klein's own words in c18 speak of an approximately 18 minute average gain, and the article doesn't reconcile that with this range.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c17",
+   "text": "Klein said the first model gave reasonable accuracy but little lead time, and adding volatility, rate, threshold distance and acceleration to it improved performance.",
+   "quote": "The initial model implementation delivered reasonable accuracy with limited lead time, while feature engineering added volatility, rate, threshold distance, and acceleration to the model, which also improved performance",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "No accuracy figure is given for the initial model.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c18",
+   "text": "In Klein's words as printed, accuracy also increased by 85%, along with an approximately 18 minute average gain in prediction lead time. The article gives no starting point for either figure.",
+   "quote": "Accuracy also increased by 85% along with that approximately 18-minute average gain in prediction lead time.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "medium",
+   "note": "CARRY ONLY AS THE ENGINEER'S WORDS. No baseline is given, so increased by 85% can't be read as a percent improvement, a points gain or an accuracy level. Never write 85% accurate. The approximately 18 minute average sits at the top of the 10 to 18 minute range in c16, and the article doesn't explain how the two fit. Use the range or this quote, never a figure derived from them.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c19",
+   "text": "Klein said operators had acted on at least two AI alerts since the steam model went in.",
+   "quote": "So far, our operators have acted on at least two AI-based alerts since the model was implemented",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The quote continues, which validated its real-time useability (spelled that way on the page). The article doesn't say what happened after those alerts or what was avoided. No source says whether these two alerts are among the five forecast events in c35 or cover the same period. Don't connect them.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c20",
+   "text": "Klein said operators see the steam tool as a valuable aid, and that an AI product that can say what's coming is a pretty big deal for them.",
+   "quote": "Having a real-world AI product that can say ‘here’s what’s coming’ is a pretty big deal for them.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The sentence before reads Our operators have recognized this solution as a valuable decision-support tool for managing steam disturbances. This is the engineer reporting what operators think. No operator is quoted and no survey is given.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c21",
+   "text": "The drum level prediction model reached 75 percent accuracy, but TotalEnergies didn't keep it, because drum switching depends on conditions beyond the model's reach.",
+   "quote": "The drum-level prediction model achieved 75% prediction accuracy, but drum switching also depends on conditions beyond the model’s scope, so this use case wasn’t retained",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The article doesn't say how the 75% was measured. The section describes the model showing drum status, out-of-sync warnings and delay decoking alerts.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c22",
+   "text": "Coking inside heater tubes can cut heater efficiency, so periodic spalling is essential, and it often takes manual coordination and planning.",
+   "quote": "Because heater-tube coking can reduce heater efficiency, periodic spalling is essential, and this often requires manual coordination and forward-looking planning to minimize production impacts.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The article doesn't define spalling. Don't add a definition from outside the claims file.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c23",
+   "text": "Klein said the heater spalling model reached about 75 percent prediction accuracy, with updates at two hour intervals over a typical 28 to 30 day cycle.",
+   "quote": "it achieved about 75% prediction accuracy with two-hour updates over a typical 28- to 30-day cycle",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Klein adds that its outputs closely matched operator experiences and key process adjustments. The article doesn't say whether this model was kept or dropped, or how accuracy was measured.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c24",
+   "text": "The spalling tool gives early signs of coke buildup and advice on when to spall.",
+   "quote": "Experion Operations Assistant provides early indications of coke buildup and advisory guidance on spalling timing.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Advisory only. The article doesn't say the system acts on the plant by itself.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c25",
+   "text": "The Enhanced Alarm Decision Support tool was deployed on more than 300 coker tags, and TotalEnergies experts validated and approved its alarm guidance.",
+   "quote": "EADS was deployed on more than 300 coker tags, and subsequent alarm guidance was validated and approved by TotalEnergies subject matter experts.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Validation was internal, by TotalEnergies' own experts. The article doesn't define a tag.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c26",
+   "text": "The alarm tool was made available to the coker's operators and is still in an extended evaluation period. Klein reported it created high value for new and line of progression operators.",
+   "quote": "It was subsequently made available for the DCU’s operators and is presently in an extended evaluation period.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The sentence before reads Overall, Klein reported that EADS created high value for new and line-of-progression operators. Presently means as of June 2026. The article gives no count of operators.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c27",
+   "text": "Klein made the case for the alarm tool this way. Experienced operators can see alarms coming from the process conditions, but some are not experienced.",
+   "quote": "Experienced operators can anticipate alarms based on present process conditions, but what if they’re not experienced?",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The article also says high alarm volumes and limited operator experience can hinder timely situation recognition and responses.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c28",
+   "text": "Klein said the alarm tool takes past events, alarms and plant drawings and shows operators what happened before and what the best response was at that time.",
+   "quote": "puts them in a manageable form, and gives real-world examples of what happened before and what was the best response at that time.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The words before are EADS takes past events, alarms, P&IDs and other inputs (the HTML holds P&amp;IDs). The article writes P&IDs and doesn't spell it out, so in copy use P&IDs or drop the term rather than expand it. The article adds that the tool employs offline AI models.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c29",
+   "text": "Klein said he was pessimistic about AI but there is definitely room for it on the coker console, though it isn't plug-and-play and needs support.",
+   "quote": "I was pessimistic about it, but there’s definitely room for it on our DCU console, though it’s not plug-and-play and needs support",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The quote is preceded by So, does AI belong on the plant-floor?",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c30",
+   "text": "Klein said some users may think AI will let them put their feet up, but there are always daily problems and AI will need help with them.",
+   "quote": "Some users may think AI will let them put their feet up, and it might if their units were always operating great",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The sentence continues, but there are always daily problems, and AI is going to need help dealing with them.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c31",
+   "text": "Klein's advice is to involve operators in deploying AI from the beginning, so they succeed with it on their consoles.",
+   "quote": "Our advice is getting operators involved in with deploying AI from the beginning, so they succeed with it on their consoles.",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The page prints involved in with. Paraphrase in copy rather than correct the quote. The sentence before reads That said, AI can give operators more information sooner and give them an earlier heads up.",
+   "speaker": "Thomas Klein",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c32",
+   "text": "Control Global sums up the verdict as a yes, with a few caveats and added tasks.",
+   "quote": "the answer appears to be yes—with a few caveats and added tasks",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The quote holds an em dash (&mdash; in the HTML). Paraphrase in copy. This is the writer's answer to whether AI can be useful in process control, in a piece labelled Sponsored.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  },
+  {
+   "id": "c33",
+   "text": "On November 11th, 2025, TotalEnergies announced its collaboration with Honeywell on the ongoing pilot of the Experion Operations Assistant at Port Arthur.",
+   "quote": "TotalEnergies today announced a collaboration with Honeywell for the ongoing pilot of its AI-assisted Experion Operations Assistant at TotalEnergies’ Port Arthur Refinery in Texas.",
+   "url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+   "source_title": "TotalEnergies, TotalEnergies and Honeywell Pilot AI-Assisted Control Room to Accelerated Shift to Industrial Autonomy, news release, Houston, November 11th, 2025",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Datelined HOUSTON, NOV. 11, 2025 and marked Published on 11/11/2025. This is a company announcement, a claim and not a decision or a test. The JSON-LD shows a later modification date of 2026-08-28.",
+   "vendor_interest": "TotalEnergies' own release about a partnership with its vendor.",
+   "item_id": "tx-2026-0458",
+   "document": "TotalEnergies news release, November 11th"
+  },
+  {
+   "id": "c34",
+   "text": "The release says TotalEnergies had already run an initial pilot on the Port Arthur Delayed Coking Unit.",
+   "quote": "TotalEnergies has already implemented an initial pilot of Experion Operations Assistant at the Port Arthur site’s Delayed Coking Unit (DCU).",
+   "url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+   "source_title": "TotalEnergies news release, November 11th, 2025",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "Matches Control Global's account of the same coker pilot.",
+   "vendor_interest": "Company claim.",
+   "item_id": "tx-2026-0458",
+   "document": "TotalEnergies news release, November 11th"
+  },
+  {
+   "id": "c35",
+   "text": "TotalEnergies said in November 2025 that preliminary results showed the system had forecast five potential events.",
+   "quote": "Preliminary results show the AI-assisted solution has successfully forecasted five potential events",
+   "url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+   "source_title": "TotalEnergies news release, November 11th, 2025",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "This is the company's own result and nobody outside has tested it. The release doesn't say what period the five cover, what an event is, or which use case made the forecasts. It continues, helping to minimize downtime and reduce emissions from flaring, with no figure for downtime, emissions or flaring. It is not the same count as the at least two alerts acted on (c19), and no source ties them.",
+   "vendor_interest": "Company claim about its vendor's product.",
+   "item_id": "tx-2026-0458",
+   "document": "TotalEnergies news release, November 11th"
+  },
+  {
+   "id": "c36",
+   "text": "The release says those predictions came an average of 12 minutes before an alarm incident, giving operators time to correct course.",
+   "quote": "The predictions were made an average of 12 minutes in advance of an alarm incident, enabling operators to quickly implement corrective actions before an event.",
+   "url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+   "source_title": "TotalEnergies news release, November 11th, 2025",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "NEVER MERGE WITH c16 OR c18. This November 2025 figure is warning time before an alarm. The June 2026 figure of 10 to 18 minutes is time gained compared with before. Present them as two separate statements, each with its date and source.",
+   "vendor_interest": "Company claim.",
+   "item_id": "tx-2026-0458",
+   "document": "TotalEnergies news release, November 11th"
+  },
+  {
+   "id": "c37",
+   "text": "Raphael Duflos, who runs TotalEnergies' Port Arthur Platform, said the company believes the system could contribute to safer operations, less downtime and fewer product losses.",
+   "quote": "We believe this solution could contribute to safer operations, reduced downtime, and minimized product losses.",
+   "url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+   "source_title": "TotalEnergies news release, November 11th, 2025",
+   "source_type": "primary_corporate",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "His title in the release is VP and General Manager of TotalEnergies’ Port Arthur Platform. Could is a hope, not a result.",
+   "speaker": "Raphael Duflos, VP and General Manager, TotalEnergies Port Arthur Platform",
+   "vendor_interest": "Company claim.",
+   "item_id": "tx-2026-0458",
+   "document": "TotalEnergies news release, November 11th"
+  },
+  {
+   "id": "c38",
+   "text": "In delayed coking, two or more large drums hold the heated feed while it cracks, and the solid coke left behind is cut out with water.",
+   "quote": "With delayed coking, two or more large reactors, called coke drums, are used to hold, or delay, the heated feedstock while the cracking takes place.",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=9731",
+   "source_title": "EIA, Today in Energy, Coking is a refinery process that produces 19% of finished petroleum product exports, January 28th, 2013",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "GENERIC, not about Port Arthur. The same paragraph says This solid coke builds up in the coke drum and is removed by hydraulically cutting the coke using water, and that the hot feed is diverted from one drum to another, alternating the drums between coke removal and the cracking part of the process.",
+   "item_id": "tx-2026-0458",
+   "document": "EIA, Today in Energy, January 28th, 2013"
+  },
+  {
+   "id": "c39",
+   "text": "Federal safety regulators describe a typical coker unit as a fired heater, two or sometimes three coke drums, and a fractionation tower, with feed reaching the drum at 870 to 910 degrees Fahrenheit.",
+   "quote": "The feed arrives at the coke drum with a temperature ranging from 870 to 910°F.",
+   "url": "https://archive.epa.gov/emergencies/docs/chem/web/pdf/delayed_coker.pdf",
+   "source_title": "EPA and OSHA, Hazards of Delayed Coker Unit (DCU) Operations, EPA 550-F-03-001, SHIB 03-08-29, August 2003",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "GENERIC, from a 2003 federal bulletin, not a fact about Port Arthur's coker. Page 2 also reads Each DCU module contains a fired heater, two (in some cases three) coking drums, and a fractionation tower. In the PDF the quote breaks across lines after coke drum. The live PDF answered but WebFetch couldn't read its body, so the quote was checked on the saved PDF's rendered page 2 and in epa.txt.",
+   "item_id": "tx-2026-0458",
+   "document": "EPA and OSHA, Hazards of Delayed Coker Unit (DCU) Operations, August 2003"
+  },
+  {
+   "id": "c40",
+   "text": "EPA and OSHA say the batch part of coking, switching drums and cutting out coke, causes most of the serious accidents at coker units. Drum switching runs on a 10 to 24 hour frequency, and activating the wrong valve has led to serious incidents.",
+   "quote": "The batch stage of the operation (drum switching and coke cutting) presents unique hazards and is responsible for most of the serious accidents attributed to DCUs.",
+   "url": "https://archive.epa.gov/emergencies/docs/chem/web/pdf/delayed_coker.pdf",
+   "source_title": "EPA and OSHA, Hazards of Delayed Coker Unit (DCU) Operations, EPA 550-F-03-001, August 2003",
+   "source_type": "primary_official",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "GENERIC, from 2003, not about Port Arthur, and the claims file holds no Port Arthur incident. Page 2 reads Drum switching frequency ranges from 10 to 24 hours. Page 4 reads Activating the wrong valve because of mistakes in identifying the operational status of different drums and modules has led to serious incidents. The pilot's drum model (c21) dealt with drum cycles, but no source links it to valve safety. Checked on the saved PDF and in epa.txt, as for c39.",
+   "item_id": "tx-2026-0458",
+   "document": "EPA and OSHA, Hazards of Delayed Coker Unit (DCU) Operations, August 2003"
+  },
+  {
+   "id": "c41",
+   "text": "Control Global labels the June article Sponsored.",
+   "quote": "Sponsored",
+   "url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+   "source_title": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, by Jim Montague, June 11th, 2026",
+   "source_type": "secondary_reported",
+   "retrieved": "2026-12-30",
+   "confidence": "high",
+   "note": "The visible label above the headline of the page, read December 30th, 2026.",
+   "item_id": "tx-2026-0458",
+   "document": "Control Global, Honeywell AI pilot aids coker unit operations at TotalEnergies refinery, June 11th"
+  }
+ ],
+ "dropped": [
+  {
+   "finding": "Port Arthur is in Jefferson County (scout where.counties)",
+   "reason": "No fetched source names a county. Control Global and the TotalEnergies release say Port Arthur, Texas, and Southeast Texas near the Gulf Coast. The county is not in the record."
+  },
+  {
+   "finding": "one lead time figure combining the 12 minute and 10 to 18 minute numbers",
+   "reason": "The release (November 11th, 2025) gives an average of 12 minutes in advance of an alarm incident. Control Global (June 11th, 2026) gives 10-18 minutes earlier than before. These are different measures from different dates, kept apart in c16 and c36."
+  },
+  {
+   "finding": "the steam model is 85% accurate, or accuracy improved 85 percent",
+   "reason": "The only wording is Klein's Accuracy also increased by 85%, with no baseline. Carried only as his words in c18."
+  },
+  {
+   "finding": "an average lead time of about 18 minutes as the headline result",
+   "reason": "Klein's approximately 18-minute average gain conflicts with the article's 10-18 minute range, and the article doesn't reconcile them. Kept only as his quote in c18."
+  },
+  {
+   "finding": "the at least two alerts acted on were among the five forecast events, or covered the same period",
+   "reason": "Neither source says so. The five come from a November 2025 release and the two from a June 2026 talk, and neither gives its period."
+  },
+  {
+   "finding": "an outside test or independent validation of the results",
+   "reason": "No source has one. All results are TotalEnergies' own, given in a company release or by its engineer at Honeywell's user conference, and the alarm guidance was validated by TotalEnergies' own experts (c25)."
+  },
+  {
+   "finding": "operator count, number of flaring events avoided, tons of emissions, dollars saved",
+   "reason": "No source gives any of these. Fewer flaring events appears only as an expected result (c14) and as a claim with no figure in the release (c35)."
+  },
+  {
+   "finding": "scout framing that operators get a warning before a pressure upset instead of after the alarm",
+   "reason": "The June 2026 figure measures earlier than before, not time before an alarm. Only the November 2025 release speaks of time before an alarm incident (c36)."
+  },
+  {
+   "finding": "scout source_type journalism for Control Global",
+   "reason": "Not an allowed value, and the page carries the CMS label Sponsored under Honeywell Users Group show coverage. Recorded as secondary_reported, with the caveat in c1 and the verification note."
+  },
+  {
+   "finding": "the steam use case closed in May 2026",
+   "reason": "The article says closed a year later and gives no month. A computed date isn't in the source."
+  },
+  {
+   "finding": "the coker prediction models are large language models",
+   "reason": "Klein says working with LLMs was new to him, but the article calls the coker models AI and ML models and never says they are LLMs."
+  },
+  {
+   "finding": "Oil and Gas Journal report of five events 12 minutes ahead (scout unverified list)",
+   "reason": "Not re-fetched in this run. The same figures were verified in the primary TotalEnergies release instead (c35, c36)."
+  },
+  {
+   "finding": "Honeywell's copy of the November 2025 release (hw.html)",
+   "reason": "Not re-fetched in this run, so not cited. The TotalEnergies copy was re-fetched and used."
+  },
+  {
+   "finding": "Port Arthur's power grid is not ERCOT",
+   "reason": "The scout says it didn't check, and no fetched source says which grid serves the refinery."
+  },
+  {
+   "finding": "generic EPA and EIA coker facts as facts about the Port Arthur coker",
+   "reason": "Both sources are general (2003 and 2013) and name no refinery. No source gives the drum count, feed temperature or switching interval at Port Arthur."
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "Port Arthur is in Jefferson County (scout where.counties)",
+   "reason": "No fetched source names a county. Control Global and the TotalEnergies release say Port Arthur, Texas, and Southeast Texas near the Gulf Coast. The county is not in the record."
+  },
+  {
+   "finding": "one lead time figure combining the 12 minute and 10 to 18 minute numbers",
+   "reason": "The release (November 11th, 2025) gives an average of 12 minutes in advance of an alarm incident. Control Global (June 11th, 2026) gives 10-18 minutes earlier than before. These are different measures from different dates, kept apart in c16 and c36."
+  },
+  {
+   "finding": "the steam model is 85% accurate, or accuracy improved 85 percent",
+   "reason": "The only wording is Klein's Accuracy also increased by 85%, with no baseline. Carried only as his words in c18."
+  },
+  {
+   "finding": "an average lead time of about 18 minutes as the headline result",
+   "reason": "Klein's approximately 18-minute average gain conflicts with the article's 10-18 minute range, and the article doesn't reconcile them. Kept only as his quote in c18."
+  },
+  {
+   "finding": "the at least two alerts acted on were among the five forecast events, or covered the same period",
+   "reason": "Neither source says so. The five come from a November 2025 release and the two from a June 2026 talk, and neither gives its period."
+  },
+  {
+   "finding": "an outside test or independent validation of the results",
+   "reason": "No source has one. All results are TotalEnergies' own, given in a company release or by its engineer at Honeywell's user conference, and the alarm guidance was validated by TotalEnergies' own experts (c25)."
+  },
+  {
+   "finding": "operator count, number of flaring events avoided, tons of emissions, dollars saved",
+   "reason": "No source gives any of these. Fewer flaring events appears only as an expected result (c14) and as a claim with no figure in the release (c35)."
+  },
+  {
+   "finding": "scout framing that operators get a warning before a pressure upset instead of after the alarm",
+   "reason": "The June 2026 figure measures earlier than before, not time before an alarm. Only the November 2025 release speaks of time before an alarm incident (c36)."
+  },
+  {
+   "finding": "scout source_type journalism for Control Global",
+   "reason": "Not an allowed value, and the page carries the CMS label Sponsored under Honeywell Users Group show coverage. Recorded as secondary_reported, with the caveat in c1 and the verification note."
+  },
+  {
+   "finding": "the steam use case closed in May 2026",
+   "reason": "The article says closed a year later and gives no month. A computed date isn't in the source."
+  },
+  {
+   "finding": "the coker prediction models are large language models",
+   "reason": "Klein says working with LLMs was new to him, but the article calls the coker models AI and ML models and never says they are LLMs."
+  },
+  {
+   "finding": "Oil and Gas Journal report of five events 12 minutes ahead (scout unverified list)",
+   "reason": "Not re-fetched in this run. The same figures were verified in the primary TotalEnergies release instead (c35, c36)."
+  },
+  {
+   "finding": "Honeywell's copy of the November 2025 release (hw.html)",
+   "reason": "Not re-fetched in this run, so not cited. The TotalEnergies copy was re-fetched and used."
+  },
+  {
+   "finding": "Port Arthur's power grid is not ERCOT",
+   "reason": "The scout says it didn't check, and no fetched source says which grid serves the refinery."
+  },
+  {
+   "finding": "generic EPA and EIA coker facts as facts about the Port Arthur coker",
+   "reason": "Both sources are general (2003 and 2013) and name no refinery. No source gives the drum count, feed temperature or switching interval at Port Arthur."
+  }
+ ]
+}

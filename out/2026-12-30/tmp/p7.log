@@ -14,3 +14,36 @@ exit 2
 waterwatch_page self-test: all passed
 exit 0
 == scripts/site/site_build.py --out out/2026-12-30/tmp/site --today 2026-12-30
+site: 1443 pages, 2795 files, 424 items
+exit 0
+== scripts/site/media_check.py
+media: clean, every reference in /home/user/TexasAIDocket/docs resolves
+exit 0
+== scripts/site/schema_check.py
+schema check: clean. 7061 node(s) across 1720 page(s), 12098 generated sentence(s) linted, 1208 @id(s) defined, every reference resolved.
+exit 0
+== scripts/site/og.py --self-test
+  ok    a fresh cover render is byte identical
+
+og self-test: all passed
+exit 0
+== scripts/site/favicon.py --self-test
+  ok    three files ship
+
+favicon self-test: all passed
+exit 0
+== scripts/site/truetype.py --self-test
+  ok    a second face parses too
+
+truetype self-test: all passed
+exit 0
+== scripts/site/indexnow.py --self-test
+  ok    ...and the key file is served beside it
+
+indexnow self-test: all passed
+exit 0
+== scripts/site/seo_check.py
+  note: no google-site-verification tag, so verification is by DNS or not yet done
+  note: no msvalidate.01 tag, so verification is by DNS or not yet done
+seo_check: clean across 1717 page(s)
+exit 0
