@@ -1,0 +1,74 @@
+  /* ---- THE GLOVES: an empty, stuffed pair of tan leather work gloves thrown over the rim's top, the fingers hanging
+   * down the face toward the hub, the canvas cuffs down the back. Each glove is one flat silhouette (four fingers, a
+   * thumb, a palm, a cuff) given a pillowed thickness, then folded over the rim tube: the glove's own length runs down
+   * the front, half way round the tube, and down the back. Creases at the knuckles and across the palm, a stitched
+   * welt round the edge and at the cuff, a dark worn shine on the palm. Nobody is in the frame. ---- */
+  const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+  const cap2 = (x, y, ax, ay, bx, by, r) => { const px = x - ax, py = y - ay, qx = bx - ax, qy = by - ay; let t = (px * qx + py * qy) / (qx * qx + qy * qy); t = t < 0 ? 0 : t > 1 ? 1 : t; return Math.hypot(px - qx * t, py - qy * t) - r; };
+  const rbox2 = (x, y, cx, cy, hx, hy, r) => { const qx = Math.abs(x - cx) - hx + r, qy = Math.abs(y - cy) - hy + r; return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  const FX = [-0.0318, -0.0106, 0.0106, 0.0314], FT = [0.017, 0.0, 0.005, 0.024], FRr = [0.0097, 0.0108, 0.0106, 0.0093], FB = 0.09, CUFF0 = 0.172, CUFF1 = 0.3;
+  const RB = rr + 0.0086;
+  /* the flat glove: x across the hand (thumb toward +x), y from the fingertips (0) to the cuff's end */
+  const flat = (x, y) => {
+    let df = 1e9, fi = 0;
+    for (let i = 0; i < 4; i++) { const d = cap2(x, y, FX[i] * 1.1, FT[i] + FRr[i], FX[i], FB, FRr[i]); if (d < df) { df = d; fi = i; } }
+    const palm = rbox2(x, y, 0.002, 0.13, 0.047, 0.05, 0.015);
+    const thumb = cap2(x, y, 0.043, 0.122, 0.068, 0.074, 0.0122);
+    const hw = 0.051 + 0.014 * Math.max(0, y - CUFF0) / (CUFF1 - CUFF0);
+    const cuff = Math.max(Math.abs(x) - hw, Math.max(CUFF0 - 0.004 - y, y - CUFF1));
+    let d = smin(df, palm, 0.007); d = smin(d, thumb, 0.007); d = smin(d, cuff, 0.004);
+    return [d, fi, df < palm - 0.002 && y < FB + 0.004];
+  };
+  const G_AT = [101, 124];
+  const gloveSpec = [{ at: G_AT[0], m: 1, Lf: 0.138, curl: 0.011, ph: 0.4 }, { at: G_AT[1], m: -1, Lf: 0.152, curl: 0.017, ph: 2.1 }];
+  const gloveField = (g) => (px, py, pz) => {
+    const ang = Math.atan2(py, px), rho = Math.hypot(px, py), x = (ang - g.at * rad) * rho * g.m, pR = rho - RR;
+    let y, n;
+    if (pR > 0) { const phi = Math.atan2(pz, pR); y = g.Lf + (Math.PI / 2 - phi) * RB; n = Math.hypot(pR, pz) - RB; }
+    else if (pz >= 0) { y = g.Lf + pR; n = pz - RB - g.curl * Math.pow(pR / g.Lf, 2) - 0.0025 * Math.sin(x * 70 + g.ph) * (-pR / g.Lf); }
+    else { y = g.Lf + Math.PI * RB - pR; n = -pz - RB - 0.006 * Math.pow(pR / 0.12, 2); }
+    const [d2, fi, onFinger] = flat(x, y);
+    if (d2 > 0.012) return d2;
+    const fill = Math.sqrt(Math.min(1, Math.max(0, -d2 / 0.0078)));
+    let T = (y > CUFF0 ? 0.0062 : onFinger ? 0.0079 : 0.0088) * fill;
+    T += 0.00055 * Math.sin(x * 410 + y * 120 + g.ph) * Math.sin(y * 330 - x * 90) * fill;     /* the leather's lumpy stuffing */
+    let Tp = T;
+    if (onFinger) { const y0 = FT[fi] + 0.03, y1 = FT[fi] + 0.058; Tp -= 0.0016 * (Math.exp(-Math.pow((y - y0) / 0.0024, 2)) + Math.exp(-Math.pow((y - y1) / 0.0024, 2))); }
+    else if (y < CUFF0) { Tp -= 0.0013 * Math.exp(-Math.pow((y - 0.104 - 0.22 * x) / 0.0022, 2)) + 0.0011 * Math.exp(-Math.pow((y - 0.133 + 0.3 * x) / 0.0022, 2)) + 0.0008 * Math.exp(-Math.pow((y - 0.155 - 0.05 * x) / 0.002, 2)); }
+    const welt = 0.0009 * Math.exp(-Math.pow((d2 + 0.0034) / 0.0011, 2));       /* the stitched welt groove round the edge */
+    const cuffSeam = 0.0016 * Math.exp(-Math.pow((y - CUFF0) / 0.0024, 2));     /* the raised seam where leather meets canvas */
+    Tp = Tp - welt + cuffSeam; T = T - welt + cuffSeam;
+    return Math.max(d2, n > 0 ? n - Math.max(Tp, 0.0004) : -n - Math.max(T, 0.0004));
+  };
+  /* where a point of the mesh sits on the flat glove, for its colour */
+  const gloveUV = (g, px, py, pz) => { const ang = Math.atan2(py, px), rho = Math.hypot(px, py), x = (ang - g.at * rad) * rho * g.m, pR = rho - RR; let y;
+    if (pR > 0) y = g.Lf + (Math.PI / 2 - Math.atan2(pz, pR)) * RB; else if (pz >= 0) y = g.Lf + pR; else y = g.Lf + Math.PI * RB - pR; return [x, y]; };
+  const leather = new THREE.MeshPhysicalMaterial({ name: 'cowhide-leather-glove', vertexColors: true, roughness: 0.62, sheen: 0.6, sheenColor: 0xffd7a8, sheenRoughness: 0.5, clearcoat: 0.22, clearcoatRoughness: 0.42 });
+  leather.userData.txSurface = 'skin'; leather.userData.txRelief = 2.4;
+  const gloves = new THREE.Group(); gloves.name = 'work-gloves'; gloves.position.set(WC[0], WC[1], WC[2]);
+  const tan = new THREE.Color(0xd8964e), tanLo = new THREE.Color(0xb06a34), shine = new THREE.Color(0x6e4224), grime = new THREE.Color(0x5a3c28), threadC = new THREE.Color(0xf3dfae), canvasC = new THREE.Color(0x2f62d4), canvasStripe = new THREE.Color(0xf2efe6), cc = new THREE.Color();
+  gloveSpec.forEach((g, gi) => {
+    const a0 = (g.at - 19) * rad, a1 = (g.at + 19) * rad, xs = [], ys = [];
+    [a0, a1, (a0 + a1) / 2].forEach((a) => [RR - 0.2, RR + 0.05].forEach((r) => { xs.push(Math.cos(a) * r); ys.push(Math.sin(a) * r); }));
+    const box = [Math.min(...xs), Math.min(...ys), -0.065, Math.max(...xs), Math.max(...ys), 0.07];
+    const geo = K.sdfMesh(gloveField(g), box, 0.0016);
+    if (!geo.attributes.position || geo.attributes.position.count < 2000) throw new Error('glove ' + gi + ' meshed to almost nothing');
+    const P = geo.attributes.position, C = new Float32Array(P.count * 3);
+    for (let i = 0; i < P.count; i++) {
+      const px = P.getX(i), py = P.getY(i), pz = P.getZ(i), [x, y] = gloveUV(g, px, py, pz), [d2, fi, onF] = flat(x, y);
+      const mot = 0.5 + 0.5 * Math.sin(x * 260 + Math.sin(y * 210) * 2 + g.ph) * Math.sin(y * 240 + x * 120);
+      if (y > CUFF0 + 0.002) { cc.copy(canvasC); if (Math.abs(y - CUFF0 - 0.03) < 0.006) cc.copy(canvasStripe); cc.multiplyScalar(0.9 + 0.15 * mot); }
+      else {
+        cc.copy(tan).lerp(tanLo, 0.35 * mot);
+        /* the worn, darkened shine on the palm and the gripping pads of the fingers, front face only */
+        if (pz > 0 || Math.hypot(px, py) > RR) { const pad = Math.exp(-Math.pow((x - 0.006) / 0.03, 2) - Math.pow((y - 0.118) / 0.026, 2)); const tips = onF ? Math.max(0, (FT[fi] + 0.026 - y) / 0.026) : 0; cc.lerp(shine, Math.min(0.7, 0.75 * pad + 0.6 * tips)); }
+        cc.lerp(grime, Math.max(0, 0.45 - Math.abs(d2 + 0.0015) / 0.004) * 0.6);
+        if (Math.abs(d2 + 0.0034) < 0.0008 && Math.sin((x + y) * 1900) > 0.1) cc.copy(threadC);          /* stitches on the welt */
+        if (Math.abs(y - CUFF0 + 0.003) < 0.0009 && Math.sin(x * 1900) > 0.1) cc.copy(threadC);
+      }
+      C[i * 3] = cc.r; C[i * 3 + 1] = cc.g; C[i * 3 + 2] = cc.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(C, 3));
+    const mesh = new THREE.Mesh(geo, leather); mesh.name = 'work-glove-' + gi; mesh.userData.txBevel = false; gloves.add(mesh);
+  });
+  TXT.add(R, gloves);

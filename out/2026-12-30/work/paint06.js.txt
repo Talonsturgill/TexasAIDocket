@@ -1,0 +1,70 @@
+  /* ---- THE ENAMEL AND ITS WEAR, painted per texel into four maps (flipY off, so canvas y is the texture's v):
+   *   colour; ORM with clearcoat in R, roughness in G, metalness in B; and a height map for the bump, so the paint has
+   *   a thickness and a chip has a wall. The torus maps u round the wheel (0 at +x, counter clockwise) and v round the
+   *   tube, v 0 on the outer edge, 0.25 on the front face toward the lens, 0.5 inside, 0.75 at the back. ---- */
+  const hash = (i, j, s) => { let h = (i * 374761393 + j * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const vnoise = (x, y, pu, pv, s) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const m = (a, p) => ((a % p) + p) % p, i0 = m(i, pu), i1 = m(i + 1, pu), j0 = m(j, pv), j1 = m(j + 1, pv);
+    const a = hash(i0, j0, s), b = hash(i1, j0, s), c = hash(i0, j1, s), d = hash(i1, j1, s); return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy; };
+  const fbm = (u, v, fu, fv, s, oct) => { let t = 0, amp = 0.5, n = 0; for (let o = 0; o < oct; o++) { const k = 1 << o; t += amp * vnoise(u * fu * k, v * fv * k, fu * k, fv * k, s + o * 17); n += amp; amp *= 0.5; } return t / n; };
+  const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const vdist = (v, c) => { const d = Math.abs(v - c) % 1; return Math.min(d, 1 - d); };
+  const wheelMaps = (w, h, o) => {
+    const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+    const col = mk(), orm = mk(), hgt = mk();
+    const A = col.getContext('2d').createImageData(w, h), B = orm.getContext('2d').createImageData(w, h), Hh = hgt.getContext('2d').createImageData(w, h);
+    const F = o.fu, G = o.fv;   /* noise cells round the wheel and round the tube, kept square on the metal */
+    for (let y = 0; y < h; y++) {
+      const v = y / h;
+      for (let x = 0; x < w; x++) {
+        const u = x / w, deg = u * 360, k = (y * w + x) * 4;
+        /* the enamel: deep red, never one value, with a faint orange peel and drips that ran round the tube */
+        const n1 = fbm(u, v, F / 8, G / 8, o.seed, 3), peel = vnoise(u * F * 6, v * G * 6, F * 6, G * 6, o.seed + 5);
+        let r = 182 + 40 * (n1 - 0.5), g = 30 + 14 * (n1 - 0.5), b = 24 + 10 * (n1 - 0.5);
+        let cc = 210, rough = 96 + 36 * peel + 30 * (n1 - 0.5), metal = 0, ht = 200 + 14 * peel;
+        /* dirt in the inside and at the back of the tube, where nobody wipes it */
+        const dirt = o.dirt ? sstep(0.12, 0.0, Math.min(vdist(v, 0.55), vdist(v, 0.7))) * (0.5 + 0.5 * fbm(u, v, F / 4, G / 4, o.seed + 9, 3)) : 0;
+        r -= 70 * dirt; g -= 10 * dirt; b -= 4 * dirt; rough += 70 * dirt; cc -= 140 * dirt;
+        /* how worn: hands polish the rim where it is gripped, hardest on the outer and front faces */
+        let wear = 0;
+        if (o.grips) for (const [d0, d1, s] of o.grips) {
+          const edgeN = 6 * (fbm(u, v, F / 3, G / 3, o.seed + 21, 3) - 0.5);
+          const across = sstep(d0 - 4 + edgeN, d0 + 3 + edgeN, deg) * sstep(d1 + 4 - edgeN, d1 - 3 - edgeN, deg);
+          const round = sstep(0.32, 0.08, vdist(v, 0.1));   /* outer edge through the front face, falling off inside and behind */
+          wear = Math.max(wear, s * across * round);
+        }
+        if (o.rub) wear = Math.max(wear, o.rub * sstep(0.2, 0.02, vdist(v, 0.04)));   /* a light rub all along the outer edge */
+        const wn = fbm(u, v, F, G, o.seed + 33, 4);
+        const W1 = wear + 0.9 * (wn - 0.5) * (wear > 0.02 ? 1 : 0);
+        /* chips: separate small flakes, crowded on the outer edge, rare on the faces */
+        const chipN = fbm(u, v, F * 2.2, G * 2.2, o.seed + 47, 3), chipBias = o.chips * (0.35 + 0.65 * sstep(0.22, 0.0, vdist(v, 0.02)));
+        const C1 = chipN - (1 - chipBias);
+        const bare = W1 > 0.52 || C1 > 0.06, halo = !bare && (W1 > 0.43 || C1 > 0.0);
+        if (bare) {
+          /* bright bare iron, polished round the wheel by hands: streaks run along u */
+          const streak = vnoise(u * F * 0.6, v * G * 28, Math.max(1, Math.round(F * 0.6)), G * 28, o.seed + 61), pit = vnoise(u * F * 9, v * G * 9, F * 9, G * 9, o.seed + 71);
+          const lift = 0.75 + 0.25 * Math.min(1, (W1 - 0.52) * 3 + (C1 > 0.06 ? 0.5 : 0));
+          r = (186 + 40 * streak) * lift + 30 * (1 - lift); g = (190 + 38 * streak) * lift + 22 * (1 - lift); b = (198 + 36 * streak) * lift + 18 * (1 - lift);
+          rough = 44 + 46 * (1 - streak) + 40 * (1 - lift); metal = 255; cc = 0; ht = 150;
+          if (pit > 0.84) { r = 132; g = 64; b = 30; rough = 220; metal = 40; ht = 140; }   /* a rust pit in the iron */
+        } else if (halo) {
+          /* the rust halo where the paint lifts, orange to brown, rough and dull */
+          const t = Math.min(1, Math.max(0, W1 > 0.43 ? (W1 - 0.43) / 0.09 : C1 / 0.06)), rn = vnoise(u * F * 5, v * G * 5, F * 5, G * 5, o.seed + 81);
+          r = 170 - 50 * t + 30 * rn; g = 78 - 22 * t + 14 * rn; b = 30 - 8 * t; rough = 215; metal = 0; cc = 20; ht = 185 - 20 * t;
+        }
+        A.data[k] = r; A.data[k + 1] = g; A.data[k + 2] = b; A.data[k + 3] = 255;
+        B.data[k] = cc; B.data[k + 1] = Math.min(255, Math.max(0, rough)); B.data[k + 2] = metal; B.data[k + 3] = 255;
+        Hh.data[k] = Hh.data[k + 1] = Hh.data[k + 2] = Math.min(255, Math.max(0, ht)); Hh.data[k + 3] = 255;
+      }
+    }
+    col.getContext('2d').putImageData(A, 0, 0); orm.getContext('2d').putImageData(B, 0, 0); hgt.getContext('2d').putImageData(Hh, 0, 0);
+    const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+    return { map: tex(col, true), orm: tex(orm, false), bump: tex(hgt, false) };
+  };
+  const enamel = (maps, name, bumpScale) => { const m = new THREE.MeshPhysicalMaterial({ name, color: 0xffffff, map: maps.map, roughnessMap: maps.orm, metalnessMap: maps.orm, clearcoatMap: maps.orm, bumpMap: maps.bump, bumpScale, roughness: 1, metalness: 1, clearcoat: 0.5, clearcoatRoughness: 0.32 }); m.userData.txSurface = false; return m; };
+  /* rim: 0.5 m of wheel in 6144 texels round, 0.145 m of tube in 512, so the wear is sharp at the lens */
+  const rimMaps = wheelMaps(6144, 512, { seed: 61, fu: 192, fv: 16, grips: GRIPS, rub: 0.38, chips: 0.2, dirt: true });
+  const castMaps = wheelMaps(1024, 512, { seed: 83, fu: 32, fv: 16, chips: 0.1, dirt: false });
+  const rimMat = enamel(rimMaps, 'wheel-red-enamel-rim', 1.6), castMat = enamel(castMaps, 'wheel-red-enamel-cast', 1.2);
+  /* the figure the wear stands for is not a count, so no check reads it; the grip bands are checked to be on the
+   * visible top arc below, so the use is where the lens sees it */

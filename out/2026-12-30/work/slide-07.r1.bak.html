@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-30, frame 7 of 9, THE ONE THEY DROPPED (c21 c38). LOOK V2 win.
+     TWO DRUMS, OPENED. Two generic delayed coking drums stand cut open on a cobalt studio sweep over a butter floor.
+     The near drum is big and runs off the top of the frame: inside it a ragged black violet mass of coke heaves into a
+     foamy top, humping above and dipping below one thin flat glass ring set at a single height (the level a model would
+     guess). The far drum is being bored clean by a spinning drill stem whose water jet throws a white blade and spray.
+     A brass bar of FIG.score_of round lamps with FIG.score_right lit warm white stands on a low steel deck between them,
+     a small kit pickup at the far drum's foot for scale. Type in the cobalt sweep, top right, above the far drum. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:484px; top:150px; width:516px; text-align:right">It scored 75 percent. They didn't keep it</h1>
+<p class="dek" id="dek" data-follow="18" style="left:544px; width:456px; text-align:right; font-size:28px">A second model predicted the level inside the coke drums. Switching drums also depends on conditions outside its scope.</p>
+<script>window.FIG = {"score_right": 3, "score_of": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-30-earlysteam-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- THE LAYOUT, metres ---- */
+const D1 = [-6, 0, 4];          /* the near drum, full of foaming coke */
+const D2 = [11, 0, -70];         /* the far drum, being cut clean */
+const FOV = 40, FROM = [3, 3, 42], LOOK = [2, 13.2, -6];
+
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'score_right,score_of') throw new Error('FIG must carry exactly score_right, score_of: ' + keys);
+  if (!(Number.isInteger(FIG.score_right) && Number.isInteger(FIG.score_of) && FIG.score_right >= 0 && FIG.score_right <= FIG.score_of)) throw new Error('bad score figures');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The one they dropped', counter: '07 / 09', src: 'c21 c38', fit: { min: 62, max: 78, maxLines: 4 } });
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.3, far: 3000, fog: 0 });
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 300, d: 280, h: 150, radius: 26, top: 0x1636a8 }));
+
+  /* ---- THE DRUMS (chassis kit, cut open) ---- */
+  const drum1 = CH.put(K.make('coke_drum', { cut: true }), true); drum1.position.set(D1[0], 0, D1[2]); drum1.name = 'drum-full';
+  const drum2 = CH.put(K.make('coke_drum', { cut: true }), true); drum2.position.set(D2[0], 0, D2[2]); drum2.rotation.y = -0.18; drum2.name = 'drum-cutting';
+  const IN = drum1.userData.inside, r = IN.r, Rr = r + 0.33;
+
+  /* the cone's inner floor under x (the kit's own profile: an outlet at R*0.24 rising to the shell at y0*1.02) */
+  const coneR0 = 4.4 * 0.24 - 0.33, coneR1 = 4.4 * 0.985 - 0.33, coneY0 = IN.y0 * 0.5, coneY1 = IN.y0 * 1.02;
+  const floorAt = (x) => { const a = Math.abs(x); if (a <= coneR0) return coneY0; return coneY0 + Math.min(1, (a - coneR0) / (coneR1 - coneR0)) * (coneY1 - coneY0); };
+
+  /* ---- THE COKE: a displaced porous mass with a heaving foam top, cut on a section plane behind the opening ---- */
+  const cokeMat = new THREE.MeshPhysicalMaterial({ name: 'coke-porous-carbon', vertexColors: true, roughness: 0.74, metalness: 0.18, clearcoat: 0.0, sheen: 0.3, sheenColor: new THREE.Color(0x8a6cff), sheenRoughness: 0.5 });
+  cokeMat.userData.txSurface = 'concrete';
+  const glintMat = new THREE.MeshStandardMaterial({ name: 'coke-glint', color: 0xe8e4ff, metalness: 1, roughness: 0.08, emissive: 0x6a5acd, emissiveIntensity: 0.25 });
+  glintMat.userData.txSurface = false;
+  const cA = new THREE.Color(0x1d1430), cB = new THREE.Color(0x3a2a5e), cF = new THREE.Color(0x6b5a8e), cS = new THREE.Color(0x120d1e);
+  const makeCoke = (level, amp, seed, hole) => {
+    const g = new THREE.Group(), rnd = CH.rng(seed), zc = 0.38 * r;
+    const blobs = []; for (let i = 0; i < 16; i++) blobs.push([(rnd() - 0.5) * 2 * r, -rnd() * r, 0.7 + rnd() * 1.6, (rnd() - 0.5) * amp]);
+    const H = (x, z) => { let h = level + 0.4 * amp * Math.sin(x * 0.9 + z * 0.3 + seed) + 0.22 * amp * TX.fbm2(x * 0.45 + seed, z * 0.45, { octaves: 4 }); for (const b of blobs) { const d2 = (x - b[0]) ** 2 + (z - b[1]) ** 2; h += b[3] * Math.exp(-d2 / (b[2] * b[2])); }
+      if (hole) { const d = Math.hypot(x, z); if (d < hole) h = floorAt(0) + 0.4; else if (d < hole + 0.6) h = Math.min(h, floorAt(0) + 0.4 + (d - hole) / 0.6 * (h - floorAt(0))); } return h; };
+    const colAt = (y, top, x, z, c) => { const dt = top - y; const band = 0.5 + 0.5 * Math.sin(y * 3.1 + TX.fbm2(x * 0.6, y * 0.4 + seed, { octaves: 3 }) * 4); c.copy(cA).lerp(cB, band * 0.55); if (dt < 1.4) c.lerp(cF, (1 - dt / 1.4) * 0.75); const sp = TX.fbm2(x * 3 + z * 2, y * 3, { octaves: 3 }); if (sp > 0.6) c.lerp(cS, 0.6); return c; };
+    /* top surface over the half disc behind the section plane */
+    const nu = 110, nv = 70, P = [], C = [], I = [], c = new THREE.Color();
+    for (let i = 0; i <= nu; i++) { const x = (-0.995 + 1.99 * i / nu) * r, zm = Math.sqrt(Math.max(0, r * r - x * x)), z0 = -zm, z1 = Math.min(zc, zm);
+      for (let j = 0; j <= nv; j++) { const z = z0 + (z1 - z0) * j / nv, y = H(x, z); P.push(x, y, z); colAt(y, y, x, z, c); const f = TX.fbm2(x * 2.2, z * 2.2, { octaves: 3 }); c.lerp(f > 0 ? cF : cA, Math.abs(f) * 0.6); C.push(c.r, c.g, c.b); } }
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+    const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); tg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); tg.setIndex(I); tg.computeVertexNormals();
+    const top = new THREE.Mesh(tg, cokeMat); top.name = 'coke-top'; top.userData.txBevel = false; g.add(top);
+    /* the section face at z = zc: strata, pores and a broken top edge that meets the top surface */
+    const hw = Math.sqrt(r * r - zc * zc) * 0.995, mx = 120, my = 160, P2 = [], C2 = [], I2 = [];
+    for (let i = 0; i <= mx; i++) { const x = -hw + 2 * hw * i / mx, yb = floorAt(x), yt = H(x, zc);
+      for (let j = 0; j <= my; j++) { const y = yb + (yt - yb) * j / my, edge = Math.min(i, mx - i, j, my - j) < 2 ? 0 : 1; const dz = edge * (0.12 * TX.fbm2(x * 1.3, y * 1.3 + seed, { octaves: 4 }) + 0.05 * TX.fbm2(x * 6, y * 6, { octaves: 2 }));
+        let zz = zc + dz; if (hole && Math.abs(x) < hole) zz = zc - Math.sqrt(Math.max(0, hole * hole - x * x)) * (y > floorAt(0) + 0.4 ? 1 : 0);
+        P2.push(x, y, zz); colAt(y, yt, x, zz, c); if (hole && Math.abs(x) < hole && y > floorAt(0) + 0.4) c.lerp(new THREE.Color(0x4a3a72), 0.5); C2.push(c.r, c.g, c.b); } }
+    for (let i = 0; i < mx; i++) for (let j = 0; j < my; j++) { const a = i * (my + 1) + j, b = a + my + 1; I2.push(a, b, a + 1, b, b + 1, a + 1); }
+    const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(P2, 3)); fg.setAttribute('color', new THREE.Float32BufferAttribute(C2, 3)); fg.setIndex(I2); fg.computeVertexNormals();
+    const face = new THREE.Mesh(fg, cokeMat); face.name = 'coke-section'; face.userData.txBevel = false; g.add(face);
+    /* foam bubbles on the top and glints of needle coke on the section */
+    const foamMat = new THREE.MeshPhysicalMaterial({ name: 'coke-foam-wet', color: 0x5a4684, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.2, metalness: 0.1 }); foamMat.userData.txSurface = 'plastic';
+    const bub = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), foamMat, 700), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), bc = new THREE.Color();
+    for (let k = 0; k < bub.count; k++) { let x, z; do { x = (rnd() - 0.5) * 2 * r * 0.97; z = -rnd() * r * 0.97 + zc * rnd(); } while (x * x + z * z > r * r * 0.94 || z > zc - 0.1 || (hole && Math.hypot(x, z) < hole + 0.7)); const s = 0.04 + Math.pow(rnd(), 3) * 0.2;
+      m4.compose(new THREE.Vector3(x, H(x, z) + s * 0.25, z), q, new THREE.Vector3(s, s * 0.7, s)); bub.setMatrixAt(k, m4); bub.setColorAt(k, bc.copy(cF).lerp(cB, rnd() * 0.7)); }
+    bub.name = 'coke-foam'; bub.userData.txBevel = false; g.add(bub);
+    const gl2 = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0), glintMat, 110);
+    for (let k = 0; k < gl2.count; k++) { const x = (rnd() - 0.5) * 2 * hw * 0.95, yt = H(x, zc), yb = floorAt(x), y = yb + (yt - yb) * rnd(), s = 0.015 + rnd() * 0.025;
+      q.setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, rnd() * 3)); m4.compose(new THREE.Vector3(x, y, zc + 0.12), q, new THREE.Vector3(s, s * 2.2, s)); gl2.setMatrixAt(k, m4); }
+    gl2.userData.txBevel = false; g.add(gl2);
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    g.userData.H = H; g.userData.zc = zc; return g;
+  };
+
+  /* the near drum: coke to just over half the shell, heaving a metre and a half either side of one level */
+  const LEVEL1 = IN.y0 + (IN.y1 - IN.y0) * 0.36;
+  const coke1 = makeCoke(LEVEL1, 2.4, 3, 0); drum1.add(coke1);
+  /* the guessed level: one thin flat glass ring on the wall, at a single height, that the foam crosses above and below */
+  const ringMat = new THREE.MeshPhysicalMaterial({ name: 'level-ring-glass', color: 0x7ff3e6, emissive: 0x2fd6c8, emissiveIntensity: 0.9, roughness: 0.15, clearcoat: 1, transmission: 0 });
+  ringMat.userData.txSurface = false;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 0.985, 0.07, 14, 160, Math.PI * 1.28), ringMat);
+  ring.rotation.x = Math.PI / 2; ring.rotation.z = -Math.PI * 1.14; ring.position.y = LEVEL1; ring.name = 'level-ring'; ring.userData.txBevel = false; drum1.add(ring);
+  { const zc1 = coke1.userData.zc, hw1 = Math.sqrt(r * r - zc1 * zc1);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 2 * hw1, 24), ringMat); rod.rotation.z = Math.PI / 2; rod.position.set(0, LEVEL1, zc1 + 0.35); rod.name = 'level-line'; rod.userData.txBevel = false; drum1.add(rod);
+    [-1, 1].forEach((sd) => { const cap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14), ringMat); cap.position.set(sd * hw1, LEVEL1, zc1 + 0.35); drum1.add(cap); }); }
+  { /* the wall above the foam is streaked where it has stood higher and lower: drips and tide lines of coke */
+    const tex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const rr = CH.rng(77); g.clearRect(0, 0, w, h);
+      for (let k = 0; k < 5; k++) { const y = h * (0.92 - k * 0.17 - rr() * 0.05); g.strokeStyle = 'rgba(38,26,62,' + (0.55 - k * 0.09) + ')'; g.lineWidth = 10 + rr() * 14; g.filter = 'blur(3px)'; g.beginPath(); for (let x = 0; x <= w; x += 8) { const yy = y + Math.sin(x * 0.02 + k) * 9 + (rr() - 0.5) * 5; x ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); }
+      g.filter = 'blur(2px)'; for (let i = 0; i < 90; i++) { const x = rr() * w, y0 = h * (0.55 + rr() * 0.45), L = 30 + rr() * 120, wd = 6 + rr() * 12; const gr = g.createLinearGradient(0, y0 - L, 0, y0); gr.addColorStop(0, 'rgba(38,26,62,0)'); gr.addColorStop(1, 'rgba(38,26,62,' + (0.2 + rr() * 0.3) + ')'); g.fillStyle = gr; g.fillRect(x, y0 - L, wd, L); }
+      g.filter = 'none'; for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(30,20,50,' + (0.15 + rr() * 0.35) + ')'; g.beginPath(); g.arc(rr() * w, h * (0.6 + 0.4 * Math.pow(rr(), 0.6)), 1 + rr() * 3, 0, 7); g.fill(); } });
+    const tm = new THREE.MeshStandardMaterial({ name: 'coke-residue-film', map: tex, transparent: true, depthWrite: false, roughness: 0.7, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }); tm.userData.txSurface = false;
+    const y0 = LEVEL1 - 1.5, y1 = LEVEL1 + 6.5, film = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(r - 0.03, y0), new THREE.Vector2(r - 0.03, y1)], 128, Math.PI * 0.36, Math.PI * 1.28), tm);
+    film.geometry.attributes.uv.array.forEach((v, i, A) => { if (i % 2 === 1) A[i] = 1 - v; }); film.renderOrder = 2; film.userData.txBevel = false; film.name = 'tide-marks'; drum1.add(film); }
+  { /* check: the foam truly breaks the ring's line both ways */ let up = 0, dn = 0; for (let x = -r * 0.9; x <= r * 0.9; x += 0.2) { const h = coke1.userData.H(x, coke1.userData.zc); if (h > LEVEL1 + 0.3) up++; if (h < LEVEL1 - 0.3) dn++; } if (!up || !dn) throw new Error('the foam does not cross the guessed level both ways: ' + up + ' ' + dn); }
+
+  /* the far drum: being cut, a bored hole down the middle, the coke left in the lower third */
+  const LEVEL2 = IN.y0 + (IN.y1 - IN.y0) * 0.22;
+  const coke2 = makeCoke(LEVEL2, 1.4, 11, 0.9); drum2.add(coke2);
+  /* the drill stem down from the top flange, its cutting head just over the coke, throwing a flat water blade */
+  const stemMat = K.mat('es-drillstem-steel', { color: 0xcfd6e4, metalness: 0.92, roughness: 0.28 });
+  const drill = new THREE.Group(); drill.name = 'drill-stem'; drill.position.set(0, 0, 0); drum2.add(drill);
+  const yHead = LEVEL2 + 3.2, yTop = IN.y1 + 4.4 * 0.55 + 6;
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, yTop - yHead, 32), stemMat); stem.position.y = (yTop + yHead) / 2; drill.add(stem);
+  for (let y = yHead + 2; y < yTop; y += 3) { const j = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.35, 32), stemMat); j.position.y = y; drill.add(j); }
+  const head = N3(new THREE.LatheGeometry([[0.01, -0.5], [0.3, -0.45], [0.42, -0.1], [0.42, 0.5], [0.24, 0.8], [0.18, 1.0]].map((p) => new THREE.Vector2(p[0], p[1])), 48), stemMat); head.position.y = yHead; drill.add(head);
+  function N3(geo, mat) { return new THREE.Mesh(geo, mat); }
+  const jetMat = new THREE.MeshStandardMaterial({ name: 'water-jet', color: 0xffffff, emissive: 0xdff6ff, emissiveIntensity: 0.55, roughness: 0.2, transparent: true, opacity: 0.88, side: THREE.DoubleSide, depthWrite: false });
+  jetMat.userData.txSurface = false;
+  const jets = [];
+  [0, Math.PI].forEach((a, n) => { const jg = new THREE.ConeGeometry(0.42, r - 0.4, 24, 1, true); jg.rotateZ(-Math.PI / 2); jg.translate((r - 0.4) / 2 + 0.4, 0, 0); jg.scale(1, 0.38, 1);
+    const jet = new THREE.Mesh(jg, jetMat); jet.rotation.y = a; jet.position.y = yHead + 0.1; jet.rotation.x = 0; jet.userData.txBevel = false; jet.userData.noCast = true; jet.castShadow = false; jet.name = 'jet-' + n; drill.add(jet); jets.push(jet); });
+  const sprayTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const rr = CH.rng(313), c = w / 2; g.clearRect(0, 0, w, h);
+    for (let i = 0; i < 1100; i++) { const a = rr() * 6.283, d = c * Math.pow(rr(), 0.8) * 0.92, s = 1 + rr() * 4 * (1 - d / c), al = 0.55 * (1 - d / c) + 0.1; g.fillStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')'; g.beginPath(); g.arc(c + Math.cos(a) * d, c + Math.sin(a) * d, s, 0, 7); g.fill(); }
+    const gr = g.createRadialGradient(c, c, 0, c, c, c * 0.7); gr.addColorStop(0, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const sprays = [];
+  [0, Math.PI].forEach((a, n) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprayTex, transparent: true, depthWrite: false, opacity: 0.9 })); sp.scale.set(3.2, 2.4, 1); sp.position.set(Math.cos(a) * (r - 0.6), yHead + 0.2, -Math.sin(a) * (r - 0.6)); sp.name = 'spray-' + n; drill.add(sp); sprays.push(sp); });
+  /* a derrick yoke over the far drum's top flange, so the stem hangs from something */
+  const yokeMat = K.mat('es-derrick-paint', { color: 0x1fa7a0, roughness: 0.4, clearcoat: 0.5 }, true);
+  const ytop = IN.y1 + 4.4 * 0.55 + 4.4 * 0.3;
+  [-1, 1].forEach((s) => { K.bar(new THREE.Vector3(s * 2.2, ytop, -1.2), new THREE.Vector3(s * 0.5, yTop + 0.5, 0), 0.14, yokeMat, 12, drum2); K.bar(new THREE.Vector3(s * 2.2, ytop, 1.2), new THREE.Vector3(s * 0.5, yTop + 0.5, 0), 0.14, yokeMat, 12, drum2); });
+  CH.rb(1.6, 0.5, 1.0, 0.12, yokeMat, 0, yTop + 0.6, 0, drum2);
+
+  /* ---- THE DECK AND THE SCORE: a low steel deck between the drums, a brass bar of lamps on it ---- */
+  const deckMat = K.mat('es-deck-steel-paint', { color: 0x2b3f8f, roughness: 0.45, clearcoat: 0.3 }, true);
+  const deck = new THREE.Group(); deck.name = 'deck'; deck.position.set(1.8, 0, 0);
+  CH.rb(7.4, 0.9, 3.0, 0.22, deckMat, 0, 0.75, 0, deck);
+  CH.rb(7.6, 0.12, 3.2, 0.05, CH.M.brass, 0, 1.24, 0, deck);
+  CH.rb(7.0, 0.1, 2.6, 0.04, CH.M.iron, 0, 0.27, 0, deck);
+  [[-3.3, -1.1], [3.3, -1.1], [-3.3, 1.1], [3.3, 1.1]].forEach((q) => { const ft = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.3, 32), CH.M.steel); ft.position.set(q[0], 0.15, q[1]); deck.add(ft); });
+  for (let i = 0; i < 10; i++) { const bt = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), CH.M.brass); bt.position.set(-3.2 + i * 0.71, 0.75, 1.52); deck.add(bt); }
+  deck.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); CH.put(deck, true);
+  const lamps = K.make('score_lamps', { right: FIG.score_right, of: FIG.score_of, w: 6.2 }); lamps.position.set(1.8, 1.2, 0.4); lamps.rotation.y = 0.3; CH.put(lamps);
+  const lit = [], dark = []; lamps.traverse((m) => { if (m.name === 'lamp-lit') lit.push(m); if (m.name === 'lamp-dark') dark.push(m); });
+  if (lit.length !== FIG.score_right || lit.length + dark.length !== FIG.score_of) throw new Error('drew ' + lit.length + ' lit of ' + (lit.length + dark.length) + ', the figures say ' + FIG.score_right + ' of ' + FIG.score_of);
+  lamps.updateMatrixWorld(true);
+  lit.forEach((m) => { const p = new THREE.Vector3(); m.getWorldPosition(p); CH.lampGlow(THREE, R, [p.x, p.y, p.z + 0.25], 0xfff0c8, 1.5, 0); });
+
+  /* ---- THE PICKUP for scale, at the far drum's foot ---- */
+  const truck = K.make('pickup', { color: 0xffffff, seed: 4 }); truck.position.set(D2[0] + 8, 0, D2[2] + 9); truck.rotation.y = -0.7; CH.put(truck, true);
+
+  /* ---- THE LIGHT: the deck key from the upper left front, so the open drums are lit inside ---- */
+  CH.rig(TXT, R, W, 110, [3, 8, -28], { distance: 160, shadowFar: 360 });
+
+  /* ---- THE ACT: the drill stem turns its jets round the far drum, the spray breathes, the near foam heaves ---- */
+  TXT.act(R, drill, 'spin', { name: 'drill-stem', axis: 'y', speed: 3.2 });
+  sprays.forEach((s, n) => TXT.act(R, s, 'pulse', { name: 'spray-' + n, amp: 0.35, period: 0.9 + 0.2 * n }));
+  TXT.act(R, coke1.children.find((m) => m.name === 'coke-foam'), 'bob', { name: 'foam-heave', axis: 'y', amp: 0.35, period: 3.1 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: s === '.tx-site' ? 0.5 : (s === '.kick' ? 0.6 : 0.36), fade: s === '.kick' ? 110 : 80 }); });
+    { const sk = cx.createLinearGradient(0, 0, 0, 640); sk.addColorStop(0, 'rgba(22,48,160,0.55)'); sk.addColorStop(0.6, 'rgba(22,48,160,0.38)'); sk.addColorStop(1, 'rgba(22,48,160,0)'); const mk = document.createElement('canvas'); mk.width = CH.W; mk.height = 640; const mg = mk.getContext('2d'); mg.fillStyle = sk; mg.fillRect(0, 0, CH.W, 640); const hx = mg.createLinearGradient(330, 0, 470, 0); hx.addColorStop(0, 'rgba(0,0,0,0)'); hx.addColorStop(1, 'rgba(0,0,0,1)'); mg.globalCompositeOperation = 'destination-in'; mg.fillStyle = hx; mg.fillRect(0, 0, CH.W, 640); cx.drawImage(mk, 0, 0); }   /* the sky deepens to cobalt above the type, as the sweep does */
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.26, fade: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

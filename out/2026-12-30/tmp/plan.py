@@ -1,4 +1,8 @@
-import json, sys, yaml
+import json, sys, yaml, re
+def fmt(d):
+    o=yaml.safe_dump(d,sort_keys=False,width=10000)
+    o=re.sub(r'^claims:\n((?:- .*\n)+)',lambda m:'claims: ['+', '.join(re.findall(r'- (\S+)',m.group(1)))+']\n',o,flags=re.M)
+    t=d['type'];return re.sub(r'^type:\n(?:  .*\n)+',lambda m:'type:\n  hook: '+json.dumps(t['hook'],ensure_ascii=False)+'\n  dek: '+json.dumps(t['dek'],ensure_ascii=False)+'\n',o,flags=re.M)
 from pathlib import Path
 D=Path('out/2026-12-30'); DATE='2026-12-30'
 ACC='#FF2E88'; MEAN='a warning raised before the alarm'
@@ -77,7 +81,7 @@ dict(n=8,layout='FULL_BLEED',kick='The slow one',hook='About the same score, ove
  why='A month becomes a wall you can count, and the repeated lamps say the score is the same.',
  seat='a plain run of pale refractory brick at the top or bottom', accuse=None,
  note='Never say or imply this model was kept or that it won. Keep firelight orange and gold, well clear of the hot pink accent. Do not imply the tubes are failing.',fig=('cycle_hi','number of heater tubes, from FIG.cycle_hi, with coke from FIG.cycle_lo on'),nums=[{'value':'75','value_from':'figures.tube_score'},{'value':'28','value_from':'figures.cycle_lo'},{'value':'30','value_from':'figures.cycle_hi'}],camera='interior',eye=1.6,hor=0.5,h='the wall of tubes'),
-dict(n=9,layout='GRID',kick='Still being tested',hook='Would you trust it on your shift?',dek="An alarm guide covering more than 300 coker tags is still in an extended evaluation. Klein said it isn't plug-and-play and needs support. Every result here is the companies' own account.",claims=['c25','c26','c29','c36'],acc=False,
+dict(n=9,layout='FULL_BLEED',kick='Still being tested',hook='Would you trust it on your shift?',dek="An alarm guide covering more than 300 coker tags is still in an extended evaluation. Klein said it isn't plug-and-play and needs support. Every result here is the companies' own account.",claims=['c25','c26','c29','c36'],acc=False,
  subj="one empty operator's chair turned toward us in front of a curved wall of 300 small glowing cream alarm windows, a mug and a headset left on the desk",
  shot='WIDE but close behind the desk, eye about 1.2 m, the chair large in the near third and the wall of windows wrapping past both sides',
  big='the high backed chair, soft worn teal leather with piping and a dented seat, chrome base with contact shadow on a glossy floor that mirrors the wall of lights',
@@ -150,7 +154,7 @@ VALUE CUT: frame 7, the pink goes out and the deck steps indoors to a clean stud
         if s['fig']: d['acceptance'].append('a viewer can count it at full size: '+s['fig'][1])
         d['risks']=[s['note']]
         d['depth']={'camera':s['camera'],'eye':s['eye'],'horizon':s['hor'],'cues':['CAST_SHADOW','OCCLUSION','RELATIVE_SIZE','FORM_SHADING']}
-        o+='```yaml\n'+yaml.safe_dump(d,sort_keys=False,width=10000)+'```\n\n'
+        o+='```yaml\n'+fmt(d)+'```\n\n'
     (D/'storyboard.md').write_text(o)
     json.dump({'hex':ACC,'name':'signal_pink','meaning':MEAN,'frames':[s['n'] for s in S if s['acc']]},open(D/'accent.json','w'),indent=1)
     json.dump({'hardest_frame':4,'visual_argument':"A kettle about to whistle asks what an early warning is worth. The deck shows what a steam dip can cost, then counts the minutes in railroad ties and pipe bays until a gloved hand acts. Then the pink goes out. Two models score the same, one is dropped, and the deck ends on an empty chair.",'build_risk':'Frame 4 must keep 12 lit ties countable at 432 px, frame 5 needs 18 large bays in one fold, and frame 6 needs a glove that grips.','distinct_from_recent':"December 25th was a clinic, the 26th a Gulf beach, the 27th a pool and street lamps, the 28th a freeway ramp, the 29th a reading room. This deck is a kitchen range, a flare over marsh, a chart recorder, a rail crossing, a pipe from the air, a valve wheel, a cutaway, a furnace and an empty control room."},open(D/'art_plan.json','w'),indent=1)

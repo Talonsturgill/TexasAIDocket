@@ -1,0 +1,266 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-30, frame 5 of 9, THE JUNE ARTICLE (c1 c16 c36 c41). LOOK V2 win.
+     THE RACK ACROSS THE MARSH. A fat banded steam line rises out of a concrete anchor at the top left, turns flat onto
+     a rack of red oxide bents and folds in one big U around a deep turquoise marsh channel, back out of the frame at the
+     bottom left. A parallel camera 40 degrees above the marsh, turned 22 degrees off square, keeps every bay the same
+     true length: FIG.sooner_hi bays from the anchor bent, one minute each, and the signal pink quilted sleeve runs from
+     bent FIG.sooner_lo to bent FIG.sooner_hi, the stretch the article gives. The headline sits on the calm deep water
+     inside the fold. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:84px; top:392px; width:740px">10 to 18 minutes earlier, by another measure</h1>
+<p class="dek" id="dek" data-follow="18" style="left:86px; width:720px; font-size:29px">A June trade article labeled Sponsored says the models predicted pressure dips 10 to 18 minutes earlier than before. It never says what before means. This isn't the same measure as the 12. Each bay of pipe is one minute.</p>
+<script>window.FIG = {"sooner_lo": 10, "sooner_hi": 18};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-30-earlysteam-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+const V3 = THREE.Vector3, PI = Math.PI, rad = PI / 180;
+/* THE CAMERA: parallel, SPAN metres across the frame, PITCH down, YAW off square so every bent shows a lit face, a shaded face and a cast */
+const SPAN = 66, PITCH = 40, YAW = 22;
+/* THE RACK: pipe outer radius, beam top, pipe centre height, column spacing across the beam */
+const PR = 1.05, BEAM_TOP = 4.4, SHOE = 0.16, HP = BEAM_TOP + SHOE + PR, COLX = 1.75, WATER_Y = -0.35;
+/* THE KEY: low from the left and a little in front, so casts run long to the right across marsh and water */
+const KEY = { az: -72, el: 33 };
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURES ---- */
+  const keys = Object.keys(FIG).sort().join(',');
+  if (keys !== 'sooner_hi,sooner_lo') throw new Error('FIG must carry exactly sooner_lo and sooner_hi: ' + keys);
+  const LO = FIG.sooner_lo, HI = FIG.sooner_hi;
+  if (!Number.isInteger(LO) || !Number.isInteger(HI) || !(LO > 0 && LO < HI)) throw new Error('bad figures ' + LO + ' ' + HI);
+  if (document.getElementById('hook').textContent.indexOf(LO + ' to ' + HI + ' minutes') !== 0) throw new Error('headline does not carry FIG');
+  if (document.getElementById('dek').textContent.indexOf(LO + ' to ' + HI + ' minutes') < 0) throw new Error('dek does not carry FIG');
+  const NBAY = HI, NBENT = HI + 1;            /* one bay per minute, bent 0 at the anchor, bent k at minute k */
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The June article', counter: '05 / 09', src: 'c1 c16 c36 c41', fit: { min: 70, max: 86, maxLines: 3 } });
+  const W2 = Object.assign({}, W, { clouds: 0.2, sunDisc: 0, zenith: 0x1468c4, horizon: 0x9fdcff, haze: 0xc8eeff });
+  const R = CH.stage(TXT, gl, W2, { fog: 0 });
+
+  /* ---- THE PARALLEL CAMERA ---- */
+  const hw = SPAN / 2, hh = hw * CH.H / CH.W, pxm = CH.W / SPAN;
+  R.camera = new THREE.OrthographicCamera(-hw, hw, hh, -hh, 1, 1200);
+  const toCam = new V3(Math.sin(YAW * rad) * Math.cos(PITCH * rad), Math.sin(PITCH * rad), Math.cos(YAW * rad) * Math.cos(PITCH * rad));
+  R.camera.position.copy(toCam.clone().multiplyScalar(420)); R.camera.lookAt(0, 0, 0); R.camera.updateMatrixWorld(true); R.camera.updateProjectionMatrix();
+  const fwd = new V3(); R.camera.getWorldDirection(fwd);
+  const at = (sx, sy, y) => { const o = new V3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, -1).unproject(R.camera); const k = (y - o.y) / fwd.y; return o.addScaledVector(fwd, k); };
+  const scr = (p) => CH.project(THREE, R, [p.x, p.y, p.z]);
+  TXT.sky(R, W2);
+
+  /* ---- THE PLACE, laid out in the frame: the channel through the middle of the fold, a shell road outside its foot ---- */
+  const toXZ = (pts, y) => pts.map((q) => { const v = at(q[0], q[1], y); return [v.x, v.z]; });
+  const smoothLine = (pts, n) => { const c = new THREE.CatmullRomCurve3(pts.map((q) => new V3(q[0], 0, q[1]))); return c.getSpacedPoints(n).map((v) => [v.x, v.z]); };
+  const CHAN = smoothLine(toXZ([[-260, 545], [200, 585], [620, 660], [1000, 650], [1360, 610]], 0), 120);
+  const ROAD = smoothLine(toXZ([[-260, 178], [300, 168], [760, 150], [1360, 118]], 0), 80);
+  const segDist = (L) => (x, z) => { let d = 1e9, s = 0, best = 0, acc = 0; for (let i = 0; i < L.length - 1; i++) { const ax = L[i][0], az = L[i][1], bx = L[i + 1][0] - ax, bz = L[i + 1][1] - az, l2 = bx * bx + bz * bz, t = Math.max(0, Math.min(1, ((x - ax) * bx + (z - az) * bz) / l2)), dx = x - ax - bx * t, dz = z - az - bz * t, q = dx * dx + dz * dz; if (q < d) { d = q; best = acc + t * Math.sqrt(l2); } acc += Math.sqrt(l2); } return [Math.sqrt(d), best]; };
+  const CREEKS = [smoothLine(toXZ([[300, 860], [260, 960], [380, 1060], [300, 1180], [360, 1400]], 0), 60), smoothLine(toXZ([[760, 430], [700, 340], [790, 262], [742, 214]], 0), 60), smoothLine(toXZ([[560, 860], [640, 990], [700, 1120], [620, 1250], [700, 1420]], 0), 50)].map(segDist);
+  const chanD = segDist(CHAN), roadD = segDist(ROAD);
+  const HALF = 24;                                   /* the channel's half width, metres */
+  const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const chanHalf = (s) => HALF + 3.2 * TX.simplex2(s * 0.03, 4.1) + 1.4 * TX.simplex2(s * 0.11, 9.3);
+  const hAt = (x, z) => {
+    const [d, s] = chanD(x, z), hc = chanHalf(s);
+    const marsh = 0.06 + 0.1 * TX.fbm2(x * 0.08, z * 0.08, { octaves: 4 }) + 0.05 * TX.simplex2(x * 0.5, z * 0.5);
+    const bed = -1.5 + 0.25 * TX.simplex2(x * 0.06, z * 0.06);
+    let h = marsh + (bed - marsh) * sm(hc + 1.2, hc - 7, d);
+    CREEKS.forEach((f, ci) => { const [cd, cs] = f(x, z), cw = (ci === 2 ? 0.6 : 0.85) + 0.3 * TX.simplex2(cs * 0.08, ci * 7.7); h = Math.min(h, h + (-0.8 - h) * sm(cw + 0.7, cw - 0.6, cd)); });
+    const [rd] = roadD(x, z); h = Math.max(h, h + (0.24 - h) * (1 - sm(1.8, 2.8, rd))) - 0.06 * (Math.abs(rd - 1.0) < 0.3 ? 1 : 0);
+    return h;
+  };
+
+  /* ---- THE GROUND: a displaced marsh with its own relief, vertex coloured, under a grass streak map ---- */
+  const cornersG = [[0, 0], [CH.W, 0], [0, CH.H], [CH.W, CH.H]].map((q) => at(q[0], q[1], 0));
+  const gx0 = Math.min(...cornersG.map((v) => v.x)) - 14, gx1 = Math.max(...cornersG.map((v) => v.x)) + 14;
+  const gz0 = Math.min(...cornersG.map((v) => v.z)) - 14, gz1 = Math.max(...cornersG.map((v) => v.z)) + 30;
+  const GW = gx1 - gx0, GD = gz1 - gz0, NX = Math.round(GW / 0.36), NZ = Math.round(GD / 0.36);
+  const gg = new THREE.PlaneGeometry(GW, GD, NX, NZ); gg.rotateX(-PI / 2); gg.translate((gx0 + gx1) / 2, 0, (gz0 + gz1) / 2);
+  { const P = gg.attributes.position, C = new Float32Array(P.count * 3), c = new THREE.Color();
+    const marshA = new THREE.Color(0x268a44), marshB = new THREE.Color(0x4aa648), gold = new THREE.Color(0xb0b848), deep = new THREE.Color(0x1a7a44);
+    const mud = new THREE.Color(0x8c7444), wetMud = new THREE.Color(0x5e5a3c), bedC = new THREE.Color(0x1f8f8a), bedDeep = new THREE.Color(0x0d4f66);
+    const shell = new THREE.Color(0xf6f0e2), rut = new THREE.Color(0xd8ccb2);
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), z = P.getZ(i), h = hAt(x, z); P.setY(i, h);
+      const n1 = TX.fbm2(x * 0.045, z * 0.045, { octaves: 4 }), n2 = TX.simplex2(x * 0.25, z * 0.25), n3 = TX.fbm2(x * 0.7, z * 0.7, { octaves: 3 });
+      c.copy(marshA).lerp(marshB, 0.5 + 0.5 * n1).lerp(gold, Math.max(0, n2) * 0.35).lerp(deep, Math.max(0, -n1 - 0.25) * 1.2).lerp(n3 > 0 ? gold : deep, Math.min(0.55, Math.abs(n3) * 0.9));
+      if (h < 0.05) c.lerp(wetMud, sm(0.05, -0.1, h));
+      if (h < -0.12) c.copy(mud).lerp(wetMud, sm(-0.12, -0.4, h));
+      if (h < -0.4) c.copy(bedC).lerp(bedDeep, sm(-0.5, -1.3, h));
+      const [rd] = roadD(x, z), edge = 2.1 + 0.35 * TX.simplex2(x * 0.4, z * 0.4); if (rd < edge + 0.4) { const g2 = TX.simplex2(x * 2.1, z * 2.1); c.copy(shell).lerp(rut, 0.25 + 0.2 * g2); if (Math.abs(rd - 1.0) < 0.32) c.lerp(new THREE.Color(0xb8a88a), 0.55); if (rd < 0.35) c.lerp(marshB, 0.45 + 0.3 * g2); if (rd > edge - 0.3) c.lerp(gold, 0.35).lerp(marshA, sm(edge - 0.3, edge + 0.4, rd)); }
+      C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b;
+    }
+    gg.setAttribute('color', new THREE.BufferAttribute(C, 3)); gg.computeVertexNormals(); }
+  const grassPaint = (bump) => (g, w, h) => { const r = CH.rng(bump ? 51 : 51); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 30000; i++) { const x = r() * w, y = r() * h, l = 3 + r() * 9, a = r() * PI; const lt = r() > 0.55;
+      g.strokeStyle = bump ? (lt ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.45)') : (lt ? 'rgba(255,250,200,.42)' : 'rgba(16,52,36,.42)'); g.lineWidth = 1 + r() * 1.6;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } };
+  const gMap = CH.canvasTex(THREE, 1024, 1024, grassPaint(false), [GW / 5, GD / 5]);
+  const gBump = CH.canvasTex(THREE, 1024, 1024, grassPaint(true), [GW / 5, GD / 5]); gBump.colorSpace = THREE.NoColorSpace;
+  const groundMat = new THREE.MeshStandardMaterial({ name: 'marsh-dirt-turf', vertexColors: true, map: gMap, bumpMap: gBump, bumpScale: 1.6, roughness: 0.92 });
+  const ground = new THREE.Mesh(gg, groundMat); ground.receiveShadow = true; ground.name = 'marsh'; ground.userData.txBevel = false; R.scene.add(ground);
+
+  /* ---- THE WATER: one sheet at the tide line; the marsh stands above it everywhere but the channel ---- */
+  const ripH = (() => { const n = 512, a = new Float32Array(n * n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = x / n, v = y / n; a[y * n + x] = 0.6 * TX.simplex2(Math.cos(u * 2 * PI) * 3 + 10, Math.sin(u * 2 * PI) * 3 + v * 0) * 0 + Math.sin(u * 2 * PI * 6 + 2.2 * Math.sin(v * 2 * PI * 3)) * 0.5 + Math.sin(v * 2 * PI * 17 + 1.6 * Math.sin(u * 2 * PI * 4)) * 0.6 + 0.3 * Math.sin((u * 9 + v * 23) * 2 * PI); } return [a, n]; })();
+  const ripN = (() => { const [a, n] = ripH, d = new Uint8Array(n * n * 4); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const hx = a[y * n + (x + 1) % n] - a[y * n + (x + n - 1) % n], hy = a[((y + 1) % n) * n + x] - a[((y + n - 1) % n) * n + x], k = 0.5; let nx = -hx * k, ny = -hy * k, nz = 1; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l; const o = (y * n + x) * 4; d[o] = (nx * 0.5 + 0.5) * 255; d[o + 1] = (ny * 0.5 + 0.5) * 255; d[o + 2] = (nz * 0.5 + 0.5) * 255; d[o + 3] = 255; } const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(GW / 14, GD / 14); t.needsUpdate = true; return t; })();
+  const waterMat = new THREE.MeshPhysicalMaterial({ name: 'channel-water', color: 0x1497a6, roughness: 0.1, metalness: 0, normalMap: ripN, normalScale: new THREE.Vector2(0.55, 0.55), transparent: true, opacity: 0.8, envMapIntensity: 0.9, clearcoat: 0.6, clearcoatRoughness: 0.08 });
+  waterMat.userData.txSurface = false;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(GW, GD), waterMat); water.rotation.x = -PI / 2; water.position.set((gx0 + gx1) / 2, WATER_Y, (gz0 + gz1) / 2); water.receiveShadow = true; water.name = 'channel-water'; water.userData.txBevel = false; R.scene.add(water);
+
+  /* ---- THE PIPE'S RUN, laid out in the frame at pipe height ---- */
+  const A1 = at(150, 214, HP), A0 = A1.clone(); A0.y = 0.9;
+  const RUN = [A0, A1, at(940, 262, HP), at(985, 1062, HP), at(-420, 1118, HP)].map((v) => [v.x, v.y, v.z]);
+  const pipeProbe = CH.pipeCurve(RUN, 7.5), PLEN = pipeProbe.getLength(), cl = pipeProbe.getCurveLengths();
+  const S0 = cl[1] + 0.7;                                   /* bent 0 stands just past the riser's elbow */
+  /* bent NBAY lands at x 128 px on the run back out: find that arc length on the last straight */
+  let SEND = 0; { const a = cl[cl.length - 2], b = PLEN; let lo = a, hi = b; for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (scr(pipeProbe.getPointAt(m / PLEN))[0] > 128) lo = m; else hi = m; } SEND = (lo + hi) / 2; }
+  const BAY = (SEND - S0) / NBAY;
+  const SB = []; for (let k = 0; k < NBENT; k++) SB.push(S0 + k * BAY);
+  const pipe = K.make('jacketed_pipe', { points: RUN, r: PR, bend: 7.5, band: BAY / 4, wrap: [SB[LO] / PLEN, SB[HI] / PLEN], seed: 5 });
+  pipe.name = 'steam-line'; R.scene.add(pipe);
+  const cv = pipe.userData.curve;
+  if (Math.abs(cv.getLength() - PLEN) > 1e-6) throw new Error('the pipe was built on another run');
+  const sleeve = pipe.getObjectByName('accent-sleeve'); if (!sleeve) throw new Error('no accent sleeve on the pipe');
+  const sleeveMat = sleeve.material; sleeveMat.emissiveIntensity = 0.16; sleeveMat.roughness = 0.68; sleeveMat.name = 'es-accent-quilt-sleeve-fabric';
+  /* the sleeve is a quilt: stitched rolls every quarter bay along it, in the same pink */
+  const quiltMat = new THREE.MeshPhysicalMaterial({ name: 'es-accent-quilt-fabric', color: 0xe8216f, emissive: 0xff2e88, emissiveIntensity: 0.22, roughness: 0.7, sheen: 0.6, sheenColor: new THREE.Color(0xffb0d0) });
+  const stitchMat = new THREE.MeshStandardMaterial({ name: 'es-accent-quilt-stitch', color: 0xa8104e, emissive: 0xff2e88, emissiveIntensity: 0.05, roughness: 0.8 });
+  const quilts = []; for (let s = SB[LO] + BAY / 6; s < SB[HI] - 0.05; s += BAY / 6) { const u = s / PLEN, c = cv.getPointAt(u), d = cv.getTangentAt(u); const tr = new THREE.Mesh(new THREE.TorusGeometry(PR * 1.15, PR * 0.035, 8, 48), stitchMat); tr.position.copy(c); tr.quaternion.setFromUnitVectors(new V3(0, 0, 1), d); tr.name = 'sleeve-stitch'; pipe.add(tr); quilts.push(tr); }
+  for (let k = LO; k < HI; k++) { const b = CH.bandAt(cv, (SB[k] + BAY / 2) / PLEN, PR * 1.2, PR * 0.16, quiltMat, pipe); b.name = 'sleeve-strap'; }
+  /* sleeve ends match the bents exactly */
+  { const pts = sleeve.geometry.parameters.path.points; const e0 = pts[0], e1 = pts[pts.length - 1], b0 = cv.getPointAt(SB[LO] / PLEN), b1 = cv.getPointAt(SB[HI] / PLEN);
+    if (e0.distanceTo(b0) > 0.05 || e1.distanceTo(b1) > 0.05) throw new Error('the sleeve does not run from bent ' + LO + ' to bent ' + HI); }
+
+  /* ---- THE BENTS: red oxide W-section portal frames on concrete feet, one at every minute mark ---- */
+  const kbar = (a, b, r, m, seg, p) => K.bar(a.toArray(), b.toArray(), r, m, seg, p);
+  const oxide = K.mat('es-red-oxide-paint', { color: 0xc8452b, roughness: 0.62, metalness: 0.12 });
+  const oxideDk = K.mat('es-red-oxide-paint-weathered', { color: 0x9a3a2a, roughness: 0.7, metalness: 0.1 });
+  const galv = K.mat('es-galv-steel', { color: 0xc9d1dc, roughness: 0.38, metalness: 0.85 });
+  const conc = K.mat('es-conc-pier', { color: 0xe6d6b4, roughness: 0.9 });
+  const concWet = K.mat('es-conc-pier-tidal', { color: 0x7f8a6a, roughness: 0.85 });
+  const iShape = (b, d, tf, tw) => { const S = new THREE.Shape(), x = b / 2, y = d / 2, w = tw / 2; [[-x, -y], [x, -y], [x, -y + tf], [w, -y + tf], [w, y - tf], [x, y - tf], [x, y], [-x, y], [-x, y - tf], [-w, y - tf], [-w, -y + tf], [-x, -y + tf]].forEach((p, i) => i ? S.lineTo(p[0], p[1]) : S.moveTo(p[0], p[1])); S.closePath(); return S; };
+  const COL = iShape(0.44, 0.46, 0.04, 0.026), BEAMS = iShape(0.38, 0.55, 0.04, 0.026), TIE = iShape(0.22, 0.34, 0.03, 0.02);
+  const bents = new THREE.Group(); bents.name = 'bents'; R.scene.add(bents);
+  const footPts = [];
+  for (let k = 0; k < NBENT; k++) {
+    const u = SB[k] / PLEN, p = cv.getPointAt(u), t = cv.getTangentAt(u); t.y = 0; t.normalize();
+    const g = new THREE.Group(); g.position.set(p.x, 0, p.z); g.rotation.y = Math.atan2(-t.x, -t.z); g.name = 'bent-' + k;
+    const nrm = new V3(-t.z, 0, t.x);
+    [-1, 1].forEach((sd) => {
+      const wx = p.x + nrm.x * COLX * sd, wz = p.z + nrm.z * COLX * sd, gh = hAt(wx, wz), wet = gh < WATER_Y + 0.05;
+      const top = Math.max(gh, WATER_Y) + (wet ? 0.7 : 0.45), base = gh - 0.6;
+      const ped = wet ? new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, top - base, 28), conc) : TXT.roundedBox(0.95, top - base, 0.95, 0.07, conc);
+      ped.position.set(sd * COLX, (top + base) / 2, 0); g.add(ped);
+      if (wet) { const band = new THREE.Mesh(new THREE.CylinderGeometry(0.565, 0.575, 0.5, 28), concWet); band.position.set(sd * COLX, WATER_Y + 0.15, 0); g.add(band); }
+      const bp = TXT.roundedBox(0.62, 0.05, 0.62, 0.012, galv); bp.position.set(sd * COLX, top + 0.025, 0); g.add(bp);
+      const ch = BEAM_TOP - 0.46 - top - 0.05, cg = new THREE.ExtrudeGeometry(COL, { depth: ch, bevelEnabled: false }); cg.rotateX(-PI / 2); cg.rotateY(PI / 2);
+      const col = new THREE.Mesh(cg, oxide); col.position.set(sd * COLX, top + 0.05, 0); g.add(col);
+      const kb = kbar(new V3(sd * COLX, BEAM_TOP - 1.5, 0), new V3(sd * (COLX - 0.9), BEAM_TOP - 0.46, 0), 0.06, oxideDk, 8, g);
+      footPts.push(new V3(wx, top, wz));
+    });
+    const bg = new THREE.ExtrudeGeometry(BEAMS, { depth: COLX * 2 + 0.7, bevelEnabled: false }); bg.rotateY(PI / 2); bg.translate(-(COLX + 0.35), BEAM_TOP - 0.23, 0);
+    g.add(new THREE.Mesh(bg, oxide));
+    const shoe = TXT.roundedBox(0.7, SHOE + 0.05, 0.42, 0.03, galv); shoe.position.set(0, BEAM_TOP + SHOE / 2 - 0.02, 0); g.add(shoe);
+    const sideA = TXT.roundedBox(0.06, 0.38, 0.5, 0.01, galv); sideA.position.set(-0.55, BEAM_TOP + 0.19, 0); g.add(sideA);
+    const sideB = sideA.clone(); sideB.position.x = 0.55; g.add(sideB);
+    bents.add(g);
+  }
+  /* the longitudinal ties: a W-section girder down each side of every bay at beam level, so each bay reads as one steel frame */
+  for (let k = 0; k < NBAY; k++) [-1, 1].forEach((sd) => {
+    const ends = [k, k + 1].map((j) => { const u = SB[j] / PLEN, p = cv.getPointAt(u), t = cv.getTangentAt(u); t.y = 0; t.normalize(); return new V3(p.x - t.z * COLX * sd, BEAM_TOP - 0.3, p.z + t.x * COLX * sd); });
+    const len = ends[0].distanceTo(ends[1]) - 0.44, tg = new THREE.ExtrudeGeometry(TIE, { depth: len, bevelEnabled: false }); tg.translate(0, 0, -len / 2);
+    const tie = new THREE.Mesh(tg, oxide); tie.position.copy(ends[0]).add(ends[1]).multiplyScalar(0.5); tie.lookAt(ends[1].x, tie.position.y, ends[1].z); tie.name = 'tie-' + k; bents.add(tie); });
+  /* the anchor: the riser stands out of a cast block with a flange */
+  { const blk = TXT.roundedBox(3.4, 1.2, 3.4, 0.12, conc); blk.position.set(A0.x, hAt(A0.x, A0.z) + 0.3, A0.z); blk.name = 'anchor-block'; R.scene.add(blk);
+    const fl = new THREE.Mesh(new THREE.CylinderGeometry(PR * 1.25, PR * 1.25, 0.18, 40), galv); fl.position.set(A0.x, hAt(A0.x, A0.z) + 1.0, A0.z); R.scene.add(fl); }
+  R.scene.traverse((m) => { if (m.isMesh && m !== ground && m !== water) { m.castShadow = true; m.receiveShadow = true; } });
+  if (bents.children.filter((c) => /^bent-/.test(c.name)).length !== NBENT) throw new Error('drew ' + bents.children.length + ' bents for ' + NBENT);
+
+  /* ---- THE CORDGRASS: tufts on the marsh, never on the road, never in the water ---- */
+  { const r = CH.rng(3011), blades = []; for (let b = 0; b < 7; b++) { const c = new THREE.ConeGeometry(0.026, 0.55 + 0.35 * r(), 4); c.translate(0, 0.3, 0); c.rotateX((r() - 0.3) * 0.7); c.rotateY(b / 7 * 6.28 + r()); c.translate((r() - 0.5) * 0.12, 0, (r() - 0.5) * 0.12); blades.push(c.toNonIndexed()); }
+    const cone = (() => { const pos = []; blades.forEach((g) => pos.push(...g.attributes.position.array)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; })();
+    const gm = new THREE.MeshStandardMaterial({ name: 'marsh-cordgrass-leaf', roughness: 0.85 }), N = 56000, im = new THREE.InstancedMesh(cone, gm, N), M = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
+    let n = 0, tries = 0; const shades = [0x3a9a44, 0x5cb04c, 0x8fb848, 0x2b8240, 0xbcc35a, 0x6fa63e];
+    while (n < N && tries < N * 6) { tries++;
+      const x = gx0 + r() * GW, z = gz0 + r() * GD, h = hAt(x, z); if (h < 0.0) continue; if (roadD(x, z)[0] < 3.2) continue;
+      if (TX.fbm2(x * 0.06, z * 0.06, { octaves: 3 }) < -0.15) continue;
+      const s = 0.55 + r() * 0.6; q.setFromEuler(new THREE.Euler((r() - 0.5) * 0.5, r() * 6.28, (r() - 0.5) * 0.5));
+      M.compose(new V3(x, h - 0.05, z), q, new V3(s, s * (0.8 + r() * 0.6), s)); im.setMatrixAt(n, M); im.setColorAt(n, col.setHex(shades[Math.floor(r() * shades.length)])); n++; }
+    im.count = n; im.castShadow = true; im.receiveShadow = true; im.name = 'cordgrass'; R.scene.add(im); }
+
+  /* ---- THE EGRETS: a few great egrets for scale, standing in the shallows, one flying over the marsh ---- */
+  const egMat = K.mat('egret-feather', { color: 0xfdfcf6, roughness: 0.78 }), beakMat = K.mat('egret-beak', { color: 0xf3b21f, roughness: 0.5 }), legMat = K.mat('egret-leg', { color: 0x222838, roughness: 0.6 });
+  const egret = (fly) => { const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 12), egMat); body.scale.set(0.85, 0.8, 2.0); body.rotation.x = fly ? 0 : -0.45; body.position.y = fly ? 0 : 0.78; g.add(body);
+    const neck = fly ? [[0, 0.02, -0.3], [0, 0.08, -0.38], [0, 0.06, -0.46]] : [[0, 0.86, -0.22], [0, 1.02, -0.27], [0, 1.12, -0.2], [0, 1.24, -0.27]];
+    g.add(TXT.tube(neck, 0.042, egMat, { segments: 16, radial: 8 }));
+    const hd = neck[neck.length - 1], head = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10), egMat); head.position.set(hd[0], hd[1] + 0.01, hd[2] - 0.03); g.add(head);
+    const bk = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.2, 8), beakMat); bk.rotation.x = -PI / 2 - 0.15; bk.position.set(0, hd[1], hd[2] - 0.16); g.add(bk);
+    if (!fly) [-1, 1].forEach((sd) => kbar(new V3(sd * 0.05, 0.72, 0.05), new V3(sd * 0.06, -0.15, 0.08), 0.014, legMat, 6, g));
+    else { [-1, 1].forEach((sd) => kbar(new V3(sd * 0.04, 0, 0.3), new V3(sd * 0.04, -0.02, 0.75), 0.013, legMat, 6, g));
+      const wing = (sd) => { const S = new THREE.Shape(); [[0, -0.12], [sd * 0.45, -0.16], [sd * 0.85, -0.05], [sd * 0.8, 0.08], [sd * 0.4, 0.14], [0, 0.16]].forEach((p, i) => i ? S.lineTo(p[0], p[1]) : S.moveTo(p[0], p[1])); S.closePath();
+        const geo = new THREE.ExtrudeGeometry(S, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 1 }); geo.rotateX(PI / 2);
+        const p = new THREE.Group(); p.position.set(sd * 0.08, 0.04, -0.02); p.add(new THREE.Mesh(geo, egMat)); g.add(p); return p; };
+      g.userData.wings = [wing(1), wing(-1)]; }
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
+  const EGS = 1.5;                                          /* drawn a touch over life size so they read at the thumb */
+  [[1018, 440, 0.6], [1046, 880, 2.4], [850, 930, -1.0], [470, 1302, 0.4], [520, 1290, 2.0]].forEach((q, i) => { const p = at(q[0], q[1], 0); const e = egret(false); e.position.set(p.x, Math.max(hAt(p.x, p.z), WATER_Y - 0.12), p.z); e.rotation.y = q[2]; e.scale.setScalar(EGS); e.name = 'egret-' + i; R.scene.add(e); });
+  const flyer = egret(true); { const p = at(560, 300, 13); flyer.position.copy(p); flyer.rotation.y = -1.9; flyer.scale.setScalar(EGS * 1.1); flyer.name = 'egret-flying'; R.scene.add(flyer); }
+
+  /* ---- THE CHECKS: every bay drawn the same true length, large, counted from FIG; the type stays clear of the rack ---- */
+  for (let k = 1; k < NBENT; k++) { const d = SB[k] - SB[k - 1]; if (Math.abs(d - BAY) > 1e-6) throw new Error('bay ' + k + ' is ' + d + ' m'); }
+  const bentPx = SB.map((s) => scr(cv.getPointAt(s / PLEN)));
+  for (let k = 1; k < NBENT; k++) { const d = Math.hypot(bentPx[k][0] - bentPx[k - 1][0], bentPx[k][1] - bentPx[k - 1][1]); if (d < 60) throw new Error('bay ' + k + ' draws only ' + d.toFixed(0) + ' px, too small to count'); }
+  bentPx.forEach((q, k) => { if (q[0] < 70 || q[0] > CH.W - 40 || q[1] < 150 || q[1] > 1200) throw new Error('bent ' + k + ' off the frame at ' + q.map(Math.round)); });
+  { const nx = scr(cv.getPointAt(Math.min(1, (SB[HI] + BAY) / PLEN))); if (nx[0] > 10) throw new Error('a bent past ' + HI + ' would show at ' + nx.map(Math.round)); }
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tb = [Math.min(hk.left, dk.left) - 14, hk.top - 14, Math.max(hk.right, dk.right) + 14, dk.bottom + 14];
+  const rackPts = []; for (let i = 0; i <= 600; i++) { const s = S0 - 6 + (SEND - S0 + 12) * i / 600, u = Math.max(0, Math.min(1, s / PLEN)), p = cv.getPointAt(u); rackPts.push(scr(p), scr(new V3(p.x, 0, p.z))); }
+  rackPts.concat(footPts.map(scr)).forEach((q) => { if (q[0] > tb[0] && q[0] < tb[2] && q[1] > tb[1] && q[1] < tb[3]) throw new Error('the rack crosses the type at ' + q.map(Math.round) + ' box ' + tb.map(Math.round)); });
+
+  /* ---- THE LIGHT ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 80, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 160, shadowFar: 420, normalBias: 0.02 }), { light: KEY }));
+  CH.unacne(R, 0.02);
+  R.scene.add(new THREE.HemisphereLight(0x7f8cff, 0x2f8a6a, 0.42));       /* the open sky fills every shade violet and teal, never black */
+  if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 0.85;
+  window.__dbg05 = { BAY, S0, SEND, PLEN, bentPx: bentPx.map((q) => q.map(Math.round)), tb: tb.map(Math.round), sleevePx: [bentPx[LO], bentPx[HI]].map((q) => q.map(Math.round)) };
+
+  /* ---- THE FILM: the sleeve breathes its warning, the egret flies, the channel ripples ---- */
+  TXT.act(R, sleeve, 'fn', { name: 'accent-sleeve', fn: (t) => { const k = 0.5 - 0.5 * Math.cos(2 * PI * t / 2.4); sleeveMat.emissiveIntensity = 0.16 + 0.5 * k; quiltMat.emissiveIntensity = 0.22 + 0.45 * k; } });
+  TXT.act(R, flyer, 'fn', { name: 'egret-flying', fn: (t, obj, rest) => { const f = Math.sin(2 * PI * t / 0.9);
+    obj.userData.wings[0].rotation.z = 0.55 * f - 0.0; obj.userData.wings[1].rotation.z = -0.55 * f;
+    const th = rest.rotation.y; obj.position.set(rest.position.x - 2.2 * t * Math.sin(th), rest.position.y + 0.3 * Math.sin(2 * PI * t / 3), rest.position.z - 2.2 * t * Math.cos(th)); } });
+  TXT.act(R, water, 'fn', { name: 'channel-ripple', fn: (t) => { ripN.offset.set(0.012 * t, 0.02 * t); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [['.kick', 0.58], ['.count', 0.5], ['.src', 0.5], ['.tx-site', 0.5]].forEach(([s, a]) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a, fade: 80 }); });
+    TXLOOK.footWash(cx, { tone: 'win', w: CH.W, h: CH.H, height: 150, a: 0.5 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 140 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

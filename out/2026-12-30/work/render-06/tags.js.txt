@@ -1,0 +1,28 @@
+  /* ---- THE TAGS: exactly FIG.alerts_acted blank shipping tags in signal pink, each wired round the rim and hanging
+   * in front of it: a card with clipped top corners, real thickness, a reinforcing washer round the eyelet both
+   * sides, a slight curl and twist so it catches the light. ---- */
+  const tagMat = new THREE.MeshPhysicalMaterial({ name: 'tag-accent-card', color: 0xff2e88, emissive: 0xff2e88, emissiveIntensity: 0.3, roughness: 0.62, sheen: 0.3, sheenColor: 0xffc0dc });
+  tagMat.userData.txSurface = 'fabric';
+  const washMat = new THREE.MeshPhysicalMaterial({ name: 'tag-washer-card', color: 0xff76b0, roughness: 0.66 }); washMat.userData.txSurface = 'fabric';
+  const wireMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-wire', color: 0xd6dbe6, metalness: 0.9, roughness: 0.3 });
+  const TW = 0.056, TH = 0.094, TC = 0.013, TT = 0.0013, HOLE = [0, -0.012];
+  const tagShape = new THREE.Shape(); tagShape.moveTo(-TW / 2, -TH); tagShape.lineTo(TW / 2, -TH); tagShape.lineTo(TW / 2, -TC); tagShape.lineTo(TW / 2 - TC, 0); tagShape.lineTo(-TW / 2 + TC, 0); tagShape.lineTo(-TW / 2, -TC); tagShape.closePath();
+  const hp = new THREE.Path(); hp.absarc(HOLE[0], HOLE[1], 0.0034, 0, Math.PI * 2, true); tagShape.holes.push(hp);
+  const bendTag = (g, curl, twist) => { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, P.getZ(i) + curl * Math.pow(-y / TH, 2) + twist * x * (-y / TH)); } P.needsUpdate = true; g.computeVertexNormals(); return g; };
+  const tags = [];
+  for (let i = 0; i < NTAG; i++) {
+    const t = TAGS_AT[i] * rad, at = V3(Math.cos(t) * RR, Math.sin(t) * RR, 0);
+    /* the wire's twist round the rim, then down to the eyelet in front of it */
+    const tw = []; for (let k = 0; k <= 60; k++) { const f = k / 60 * Math.PI * 2 * 2.2, s = (k / 60 - 0.5) * 0.012; tw.push([at.x + Math.cos(f) * (rr + 0.0016) * Math.cos(t) - s * Math.sin(t), at.y + Math.cos(f) * (rr + 0.0016) * Math.sin(t) + s * Math.cos(t), Math.sin(f) * (rr + 0.0016)]); }
+    wheel.add(TXT.tube(tw, 0.0011, wireMat, { segments: 120, radial: 6 }));
+    const piv = new THREE.Group(); piv.position.set(at.x - Math.cos(t) * rr * 0.55, at.y - Math.sin(t) * rr * 0.55, rr * 0.9); piv.name = 'tag-' + i; wheel.add(piv);
+    const L = 0.03 + 0.016 * i, tg = new THREE.Group(); piv.add(tg);
+    tg.add(TXT.tube([[0, 0, 0], [0.003, -L * 0.45, 0.004], [0.001, -L + 0.004, 0.004], [-0.0025, -L - 0.001, 0.001], [0, -L - 0.004, -0.002]], 0.001, wireMat, { segments: 30, radial: 6 }));
+    const cg = new THREE.ExtrudeGeometry(tagShape, { depth: TT, bevelEnabled: true, bevelThickness: 0.0004, bevelSize: 0.0004, bevelSegments: 2, curveSegments: 20, steps: 1 });
+    cg.translate(0, 0, -TT / 2); for (let k = 0; k < 4; k++) { /* subdivide by tessellating finer along y for the curl */ }
+    const card = new THREE.Mesh(bendTag(cg, i ? 0.007 : 0.005, i ? -0.06 : 0.05), tagMat); card.position.set(0, -L - 0.008, 0.002); card.name = 'tag-card-' + i; card.userData.txBevel = false; tg.add(card);
+    [1, -1].forEach((s) => { const wg = new THREE.RingGeometry(0.0034, 0.0085, 32); const w = new THREE.Mesh(wg, washMat); w.position.set(HOLE[0], -L - 0.008 + HOLE[1], 0.002 + s * (TT / 2 + 0.0006)); if (s < 0) w.rotation.y = Math.PI; tg.add(w); });
+    tg.rotation.z = (i ? -0.07 : 0.05); tg.rotation.y = (i ? 0.3 : -0.22); tg.rotation.x = -0.12;
+    piv.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    tags.push(tg);
+  }

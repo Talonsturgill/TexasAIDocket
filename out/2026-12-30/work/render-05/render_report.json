@@ -1,0 +1,258 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "scale": 2.0,
+    "px": [
+      2160,
+      2700
+    ]
+  },
+  "text_window": 320,
+  "slides": [
+    {
+      "file": "slide-05.html",
+      "png": "slide-05.png",
+      "console_errors": [
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "page_errors": [],
+      "overflow_warnings": [],
+      "fonts_missing": [],
+      "text_nodes": [
+        {
+          "text": "texasaidocket.com",
+          "x": 727,
+          "y": 1234,
+          "w": 273,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(251, 255, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              727,
+              1236,
+              273,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "10 to 18 minutes earlier, by another measure",
+          "x": 84,
+          "y": 344,
+          "w": 440,
+          "h": 259,
+          "font_px": 66,
+          "weight": "700",
+          "family": "Fraunces",
+          "color": "rgb(251, 255, 240)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              84,
+              335,
+              436,
+              82
+            ],
+            [
+              84,
+              400,
+              272,
+              82
+            ],
+            [
+              84,
+              464,
+              216,
+              82
+            ],
+            [
+              84,
+              529,
+              236,
+              82
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "A June trade article labeled Sponsored says the models predicted pressure dips 10 to 18 minutes earlier than before. It never says what before means. This isn't the same measure as the 12. Each bay of pipe is one minute.",
+          "x": 86,
+          "y": 621,
+          "w": 436,
+          "h": 298,
+          "font_px": 27,
+          "weight": "600",
+          "family": "Manrope",
+          "color": "rgb(226, 246, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              86,
+              621,
+              348,
+              37
+            ],
+            [
+              86,
+              658,
+              353,
+              37
+            ],
+            [
+              86,
+              695,
+              404,
+              37
+            ],
+            [
+              86,
+              732,
+              380,
+              37
+            ],
+            [
+              86,
+              770,
+              396,
+              37
+            ],
+            [
+              86,
+              807,
+              392,
+              37
+            ],
+            [
+              86,
+              844,
+              379,
+              37
+            ],
+            [
+              86,
+              881,
+              98,
+              37
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "The June article",
+          "x": 80,
+          "y": 80,
+          "w": 265,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(226, 246, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              82,
+              265,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "05 / 09",
+          "x": 884,
+          "y": 80,
+          "w": 116,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(226, 246, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              884,
+              82,
+              116,
+              31
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "c1 c16 c36 c41",
+          "x": 80,
+          "y": 1234,
+          "w": 225,
+          "h": 36,
+          "font_px": 24,
+          "weight": "400",
+          "family": "JetBrains Mono",
+          "color": "rgb(226, 246, 255)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              80,
+              1236,
+              225,
+              31
+            ]
+          ],
+          "anc": []
+        }
+      ],
+      "body_overflow": false,
+      "canvas_text": [],
+      "svg_plates": [],
+      "rules": [],
+      "encodings": [],
+      "contacts": [],
+      "nondeterminism": [],
+      "render_ms": 20865,
+      "ok": true,
+      "load_ms": 164,
+      "canvases": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1350,
+          "bw": 2160,
+          "bh": 2700,
+          "area_frac": 1,
+          "backing_ratio": 2,
+          "sample_ok": true,
+          "mean": 105.2,
+          "variance": 902.3
+        }
+      ],
+      "breather": false,
+      "leaders": [],
+      "map": {
+        "map": false,
+        "ok": true,
+        "problems": [],
+        "notes": [],
+        "labels_checked": 0,
+        "marks": 0
+      },
+      "native_crops": {
+        "ok": true,
+        "dir": "crops",
+        "tiles": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-30, frame 8 of 9, THE HEATER TUBES (c23 c24). LOOK V2 win.
+     THE COIL WALL. Inside a coker heater's firebox, eye 1.7 m on the floor beside the burner row, the camera rakes down
+     the right hand wall: FIG.cycle_hi matte red heater tubes stacked one above the next, one per day of the cycle,
+     joined by bright U bends at the far end, the tubes from FIG.cycle_lo on crusted with cracked black coke. The same
+     FIG.score_of brass lamps as frame 7, FIG.score_right lit, sit in the far end wall. Firelight from the floor burners,
+     plum shade. Type in a column on the left, over the plain refractory side wall. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:500px; text-align:left">About the same score, over a month</h1>
+<p class="dek" id="dek" data-follow="20" style="left:74px; width:470px; text-align:left">A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.</p>
+<script>window.FIG = {"cycle_lo": 28, "cycle_hi": 30, "score_right": 3, "score_of": 4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-30-earlysteam-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* ---- THE FIGURES ---- */
+  if (Object.keys(FIG).join(',') !== 'cycle_lo,cycle_hi,score_right,score_of') throw new Error('FIG keys differ: ' + Object.keys(FIG));
+  const NT = FIG.cycle_hi, C0 = FIG.cycle_lo - 1;          /* tube index from which the coke crust starts (day cycle_lo) */
+  if (!(Number.isInteger(NT) && Number.isInteger(FIG.cycle_lo) && FIG.cycle_lo >= 1 && FIG.cycle_lo <= NT)) throw new Error('cycle figures out of range');
+  if (!(FIG.score_right <= FIG.score_of)) throw new Error('score_right exceeds score_of');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The heater tubes', counter: '08 / 09', src: 'c23 c24', fit: { min: 70, max: 92, maxLines: 3 } });
+
+  /* ---- THE FIREBOX: x -3 to 3, floor y 0, ceiling y 10, far end wall z -11.2. The coil hangs on the right wall ---- */
+  const XW = 3.0, ZF = -11.2, HC = 10;
+  const XT = 2.68, RT = 0.09, PITCH = 0.26, Y0 = 0.8, Z0 = 0.3, Z1 = -9.4;   /* tube centres, radius, pitch, first tube height, run ends */
+  const FOV = 62, FROM = [0.9, 1.7, 2.8], LOOK = [1.6, 3.8, -13];
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.1, far: 200, fog: 0 });
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
+  const room = TXT.interior(R, { w: XW * 2, d: -ZF * 2, h: HC, ceiling: true, window: null, floor: 'concrete', wall: 0xf0dcbc, light: 0.4 });
+  room.clear();
+
+  /* ---- REFRACTORY BRICK: pale firebrick, tan mortar, soot toward the roof, glaze where the flame has licked ---- */
+  const brickPaint = (bump, seed, soot) => (g, w, h) => {
+    const r = CH.rng(seed), rows = 16, cols = 4, bh = h / rows, bw = w / cols;
+    g.fillStyle = bump ? '#5a5a5a' : '#c9a98a'; g.fillRect(0, 0, w, h);
+    for (let j = 0; j < rows; j++) for (let i = -1; i < cols; i++) {
+      const x = (i + (j % 2 ? 0.5 : 0)) * bw, y = j * bh, m = bw * 0.035;
+      const v = r();
+      if (bump) { g.fillStyle = 'rgb(' + (190 + v * 40 | 0) + ',' + (190 + v * 40 | 0) + ',' + (190 + v * 40 | 0) + ')'; }
+      else { const l = 0.9 + 0.1 * v; g.fillStyle = 'rgb(' + (250 * l | 0) + ',' + (234 * l | 0) + ',' + (208 * l | 0) + ')'; }
+      g.beginPath(); g.roundRect(x + m, y + m, bw - 2 * m, bh - 2 * m, m * 1.4); g.fill();
+      for (let q = 0; q < 60; q++) { g.fillStyle = bump ? 'rgba(0,0,0,.25)' : 'rgba(170,120,90,.18)'; g.fillRect(x + m + r() * (bw - 2 * m), y + m + r() * (bh - 2 * m), 2 + r() * 3, 1.5 + r() * 2); }
+      if (!bump && r() < 0.18) { g.fillStyle = 'rgba(214,150,96,.22)'; g.fillRect(x + m, y + m, bw - 2 * m, bh - 2 * m); }
+    }
+    if (!bump && soot) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(90,50,60,' + soot + ')'); gr.addColorStop(1, 'rgba(90,50,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h * 0.6); }
+  };
+  /* the canvas is 4 bricks (0.23 m) wide by 16 courses (0.076 m) tall */
+  const BW = 4 * 0.23, BH = 16 * 0.076;
+  const brickMat = (name, wdt, hgt, seed, soot) => {
+    const map = CH.canvasTex(THREE, 512, 512, brickPaint(false, seed, soot), [wdt / BW, hgt / BH]);
+    const bump = CH.canvasTex(THREE, 512, 512, brickPaint(true, seed, 0), [wdt / BW, hgt / BH]); bump.colorSpace = THREE.NoColorSpace;
+    const m = new THREE.MeshStandardMaterial({ name, color: 0xe2c6a8, map, bumpMap: bump, bumpScale: 2.2, roughness: 0.9 });
+    m.userData.txSurface = 'concrete'; return m;
+  };
+  /* CERAMIC FIBRE MODULES: soft folded blanket blocks, 0.3 m square, laid in parquet, for the walls without tubes */
+  const fibrePaint = (bump, seed) => (g, w, h) => {
+    const r = CH.rng(seed), n = 4, s = w / n;
+    g.fillStyle = bump ? '#707070' : '#d8bfa4'; g.fillRect(0, 0, w, h);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const x = i * s, y = j * s, v = r(), horiz = (i + j) % 2 === 0;
+      const gr = horiz ? g.createLinearGradient(x, y, x, y + s) : g.createLinearGradient(x, y, x + s, y);
+      if (bump) { gr.addColorStop(0, '#8a8a8a'); gr.addColorStop(0.5, '#c4c4c4'); gr.addColorStop(1, '#8a8a8a'); }
+      else { const l = 0.93 + 0.07 * v; const c = (a) => 'rgb(' + (246 * l * a | 0) + ',' + (226 * l * a | 0) + ',' + (200 * l * a | 0) + ')'; gr.addColorStop(0, c(0.95)); gr.addColorStop(0.5, c(1)); gr.addColorStop(1, c(0.95)); }
+      g.fillStyle = gr; g.beginPath(); g.roundRect(x + 2, y + 2, s - 4, s - 4, 10); g.fill();
+      g.strokeStyle = bump ? 'rgba(0,0,0,.10)' : 'rgba(150,110,80,.06)'; g.lineWidth = 2;   /* the folds of the blanket */
+      for (let f = 1; f < 8; f++) { g.beginPath(); if (horiz) { g.moveTo(x + 6, y + f * s / 8); g.lineTo(x + s - 6, y + f * s / 8); } else { g.moveTo(x + f * s / 8, y + 6); g.lineTo(x + f * s / 8, y + s - 6); } g.stroke(); }
+    }
+    for (let q = 0; q < 5000; q++) { g.fillStyle = bump ? (r() < 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.12)') : 'rgba(160,110,80,.06)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+  };
+  const fibreMat = (name, wdt, hgt, seed) => {
+    const M = 1.2, map = CH.canvasTex(THREE, 512, 512, fibrePaint(false, seed), [wdt / M, hgt / M]);
+    const bump = CH.canvasTex(THREE, 512, 512, fibrePaint(true, seed), [wdt / M, hgt / M]); bump.colorSpace = THREE.NoColorSpace;
+    const m = new THREE.MeshStandardMaterial({ name, color: 0xe8d2bc, map, bumpMap: bump, bumpScale: 1.6, roughness: 0.97 }); m.userData.txSurface = 'fabric'; return m;
+  };
+  const wallMesh = (w, h, mat, pos, rotY, rotX) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(pos[0], pos[1], pos[2]); m.rotation.set(rotX || 0, rotY || 0, 0, 'YXZ'); m.receiveShadow = true; m.userData.txBevel = false; room.add(m); return m; };
+  const LEN = -ZF + 4;
+  { const cw = brickMat('firebrick-coil-wall', LEN, HC, 11, 0.3); cw.color.set(0x9c6a70); wallMesh(LEN, HC, cw, [XW, HC / 2, ZF + LEN / 2], -Math.PI / 2); }
+  wallMesh(LEN, HC, fibreMat('ceramic-fibre-side-wall', LEN, HC, 23), [-XW, HC / 2, ZF + LEN / 2], Math.PI / 2);
+  wallMesh(XW * 2, HC, fibreMat('ceramic-fibre-end-wall', XW * 2, HC, 37), [0, HC / 2, ZF], 0);
+  wallMesh(XW * 2, LEN, fibreMat('ceramic-fibre-roof', XW * 2, LEN, 41), [0, HC, ZF + LEN / 2], 0, Math.PI / 2);
+  { const fm = brickMat('refractory-floor-tile', XW * 2, LEN, 53, 0); fm.color.set(0xe8c7a4); const f = wallMesh(XW * 2, LEN, fm, [0, 0.005, ZF + LEN / 2], 0, -Math.PI / 2); }
+
+  /* ---- THE COIL: NT tubes, one per day, bottom (day 1) to top (day NT), joined by U bends ---- */
+  const scalePaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 71 : 71);
+    g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, s = 3 + r() * 14;
+      g.fillStyle = bump ? (r() < 0.5 ? 'rgba(0,0,0,.3)' : 'rgba(255,255,255,.3)') : (r() < 0.55 ? 'rgba(120,40,30,.12)' : 'rgba(255,190,150,.08)');
+      g.beginPath(); g.ellipse(x, y, s, s * (0.4 + r() * 0.5), r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 6000; i++) { g.fillStyle = bump ? 'rgba(0,0,0,.25)' : 'rgba(80,30,30,.12)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+  };
+  const scaleMap = CH.canvasTex(THREE, 1024, 256, scalePaint(false), [1, 14]);
+  const scaleBump = CH.canvasTex(THREE, 1024, 256, scalePaint(true), [1, 14]); scaleBump.colorSpace = THREE.NoColorSpace;
+  const tubeMat = new THREE.MeshPhysicalMaterial({ name: 'cast-steel-heater-tube', color: 0xc23a26, map: scaleMap, bumpMap: scaleBump, bumpScale: 0.7, roughness: 0.42, metalness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.4 });
+  const bendMat = new THREE.MeshPhysicalMaterial({ name: 'cast-steel-return-bend', color: 0xe4a27c, map: scaleMap, bumpMap: scaleBump, bumpScale: 1.0, roughness: 0.34, metalness: 0.7 });
+  const crackPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(91);
+    g.fillStyle = bump ? '#a0a0a0' : '#2a1e26'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1800; i++) { const s = 2 + r() * 10; g.fillStyle = bump ? (r() < 0.5 ? 'rgba(255,255,255,.25)' : 'rgba(0,0,0,.25)') : (r() < 0.5 ? 'rgba(14,9,16,.3)' : 'rgba(84,66,80,.14)'); g.beginPath(); g.arc(r() * w, r() * h, s, 0, 7); g.fill(); }
+    g.strokeStyle = bump ? 'rgba(0,0,0,.95)' : 'rgba(10,6,12,.9)'; g.lineCap = 'round';
+    for (let c = 0; c < 110; c++) { let x = r() * w, y = r() * h; g.lineWidth = 2 + r() * 4; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 7; k++) { x += (r() - 0.5) * 60; y += (r() - 0.5) * 60; g.lineTo(x, y); } g.stroke(); }
+  };
+  const crustMap = CH.canvasTex(THREE, 1024, 256, crackPaint(false), [1, 16]);
+  const crustBump = CH.canvasTex(THREE, 1024, 256, crackPaint(true), [1, 16]); crustBump.colorSpace = THREE.NoColorSpace;
+  const crustMat = new THREE.MeshPhysicalMaterial({ name: 'petroleum-coke-crust', color: 0xffffff, map: crustMap, bumpMap: crustBump, bumpScale: 3.0, roughness: 0.38, metalness: 0.2, clearcoat: 0.45, clearcoatRoughness: 0.35 });
+  crustMat.userData.txSurface = 'concrete';
+
+  const coil = new THREE.Group(); coil.name = 'heater-coil'; R.scene.add(coil);
+  const L = Z0 - Z1, yOf = (k) => Y0 + (NT - 1 - k) * PITCH;   /* day 1 at the top, the last days at the bottom, nearest the fire */
+  const tubes = [], crusts = [];
+  const tubeGeo = new THREE.CylinderGeometry(RT, RT, L, 40, 1, true); tubeGeo.rotateX(Math.PI / 2);
+  for (let k = 0; k < NT; k++) {
+    const t = new THREE.Mesh(tubeGeo, tubeMat); t.position.set(XT, yOf(k), (Z0 + Z1) / 2); t.name = 'tube-day-' + (k + 1); t.castShadow = t.receiveShadow = true; t.userData.txBevel = false;
+    coil.add(t); tubes.push(t);
+    if (k >= C0) {   /* the coke crust: a thick, lumpy, cracked sleeve, heavier on the top side and thickening day on day */
+      const sg = new THREE.CylinderGeometry(1, 1, L - 0.1, 48, 220, true); sg.rotateX(Math.PI / 2);
+      const P = sg.attributes.position, r = CH.rng(300 + k), ph = [r() * 9, r() * 9, r() * 9], grow = (k - C0 + 1) / (NT - C0);
+      for (let i = 0; i < P.count; i++) {
+        const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = Math.atan2(y, x);
+        const n = TX.fbm3 ? TX.fbm3(x * 2.2 + ph[0], y * 2.2 + ph[1], z * 1.6 + ph[2], { octaves: 4 }) : Math.sin(z * 7 + a * 3);
+        const lump = 0.5 + 0.5 * n, top = 0.6 + 0.4 * Math.max(0, Math.sin(a));
+        const rr = RT * (1.08 + (0.18 + 0.22 * grow) * top * (0.55 + 0.9 * lump));
+        P.setXYZ(i, x * rr, y * rr, z);
+      }
+      sg.computeVertexNormals();
+      const s = new THREE.Mesh(sg, crustMat); s.position.copy(t.position); s.name = 'coke-crust-day-' + (k + 1); s.castShadow = s.receiveShadow = true; s.userData.txBevel = false;
+      coil.add(s); crusts.push(s);
+    }
+  }
+  /* U bends: tube k to k+1 at the far end when k is even, at the near end when k is odd */
+  const bends = [];
+  for (let k = 0; k < NT - 1; k++) {
+    const far = k % 2 === 0, hold = new THREE.Group();
+    const m = new THREE.Mesh(new THREE.TorusGeometry(PITCH / 2, RT * 1.06, 20, 40, Math.PI), bendMat); m.rotation.z = -Math.PI / 2;
+    m.castShadow = m.receiveShadow = true; hold.add(m);
+    /* a welded collar at each end of the bend */
+    [-1, 1].forEach((s) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(RT * 1.16, RT * 1.16, 0.05, 32), bendMat); c.rotation.x = Math.PI / 2; c.position.set(XT, s > 0 ? yOf(k) : yOf(k + 1), far ? Z1 : Z0); c.castShadow = true; coil.add(c); });
+    hold.position.set(XT, yOf(k + 1) + PITCH / 2, far ? Z1 : Z0); hold.rotation.y = far ? Math.PI / 2 : -Math.PI / 2; hold.name = 'return-bend-' + (k + 1);
+    coil.add(hold); bends.push(hold);
+  }
+  /* tube guides: cast alloy hangers on the wall every 2.7 m, a hooked arm under each tube */
+  const guideMat = new THREE.MeshStandardMaterial({ name: 'cast-alloy-tube-guide', color: 0x9a6a62, roughness: 0.6, metalness: 0.6 });
+  const armGeo = TXT.roundedBox(0.3, 0.035, 0.06, 0.012, guideMat).geometry, armList = [];
+  for (let z = Z0 - 1.6; z > Z1 + 0.6; z -= 2.7) {
+    const bar = TXT.roundedBox(0.05, yOf(0) - Y0 + 0.6, 0.1, 0.018, guideMat); bar.position.set(XW - 0.04, (Y0 + yOf(0)) / 2, z); bar.castShadow = bar.receiveShadow = true; coil.add(bar);
+    for (let k = 0; k < NT; k++) armList.push([XW - 0.18, yOf(k) - RT - 0.02, z]);
+  }
+  const arms = new THREE.InstancedMesh(armGeo, guideMat, armList.length), M4 = new THREE.Matrix4();
+  armList.forEach((p, i) => { M4.makeTranslation(p[0], p[1], p[2]); arms.setMatrixAt(i, M4); }); arms.castShadow = arms.receiveShadow = true; coil.add(arms);
+
+  /* ---- THE COUNT, checked ---- */
+  if (tubes.length !== NT) throw new Error('drew ' + tubes.length + ' tubes for a ' + NT + ' day cycle');
+  if (crusts.length !== NT - C0 || crusts[0].name !== 'coke-crust-day-' + FIG.cycle_lo) throw new Error('coke crust on ' + crusts.length + ' tubes, from ' + (crusts[0] && crusts[0].name) + '; the figures say from day ' + FIG.cycle_lo);
+  if (bends.length !== NT - 1) throw new Error('bends ' + bends.length);
+
+  /* ---- THE BURNERS: a row of floor burners, each a refractory quarl and a flame of nested lobes ---- */
+  const quarlMat = new THREE.MeshStandardMaterial({ name: 'refractory-burner-quarl', color: 0xe0a47c, roughness: 0.85 });
+  const throatMat = new THREE.MeshBasicMaterial({ name: 'burner-throat-glow', color: 0xd8642a }); throatMat.userData.txSurface = false;
+  /* a flame lobe: a lathe whose glow fades to its silhouette and its tip, with licking bands that climb (uT) */
+  const flameLobe = (h, rad, color, op, seed) => {
+    const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24; pts.push(new THREE.Vector2(rad * Math.sin(Math.PI * Math.pow(t, 0.55)) * (1 - 0.5 * t), h * t)); }
+    const mat = new THREE.ShaderMaterial({ name: 'burner-flame', transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+      uniforms: { uCol: { value: new THREE.Color(color) }, uOp: { value: op }, uH: { value: h }, uT: { value: 0 }, uS: { value: seed } },
+      vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vF; varying float vA; uniform float uH; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vF = position.y / uH; vA = atan(position.z, position.x); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform vec3 uCol; uniform float uOp, uT, uS; varying vec3 vN; varying vec3 vV; varying float vF; varying float vA; void main(){ float fr = pow(abs(dot(normalize(vN), vV)), 1.1); float band = 0.72 + 0.28 * sin(vF * 17.0 - uT * 11.0 + sin(vA * 3.0 + uS) * 2.0); float a = uOp * fr * band * (1.0 - smoothstep(0.35, 1.0, vF)) * smoothstep(0.0, 0.06, vF); gl_FragColor = vec4(uCol * a, a); }' });
+    const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 40), mat);
+    m.material.userData.txSurface = false; m.userData.txBevel = false; m.castShadow = false; m.receiveShadow = false; m.userData.noCast = true; return m;
+  };
+  const flames = [], fires = [];
+  const BZ = [-2.6, -5.0, -7.4, -9.7], BX = -0.2;
+  BZ.forEach((z, i) => {
+    const q = TXT.lathe([[0.2, 0.0], [0.2, 0.02], [0.26, 0.07], [0.42, 0.07], [0.5, 0.035], [0.54, 0.0]], quarlMat, { segments: 56 }); q.position.set(BX, 0, z); q.receiveShadow = true; R.scene.add(q);
+    const th = new THREE.Mesh(new THREE.CircleGeometry(0.2, 40), throatMat); th.rotation.x = -Math.PI / 2; th.position.set(BX, 0.012, z); th.userData.txBevel = false; R.scene.add(th);
+    const f = new THREE.Group(); f.position.set(BX, 0.08, z); f.name = 'flame-' + i;
+    const hh = 2.6 + 0.4 * Math.sin(i * 2.1);
+    f.add(flameLobe(hh, 0.5, 0xff4a14, 0.9, i)); f.add(flameLobe(hh * 0.75, 0.36, 0xff8424, 0.85, i + 3)); f.add(flameLobe(hh * 0.42, 0.2, 0xffc860, 0.8, i + 6));
+    R.scene.add(f); flames.push(f);
+    const pl = new THREE.PointLight(0xff8a3c, 3.2, 10, 1.6); pl.position.set(BX, 0.9, z); pl.name = 'firelight-' + i; R.scene.add(pl); fires.push(pl);
+  });
+  /* the fire's shadow light: low in the burner row, thrown up the coil wall so every tube casts on the brick behind */
+  const sp = new THREE.SpotLight(0xffa458, 45, 30, 1.05, 0.7, 1.2); sp.position.set(-0.6, 0.5, -4.5); sp.target.position.set(XW, 4.2, -6.5);
+  sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.015; sp.shadow.camera.near = 0.5; sp.shadow.camera.far = 30;
+  R.scene.add(sp); R.scene.add(sp.target);
+  /* a warm gold wash high on the left, the glow of the flame mass reflected off the roof, so tube tops read */
+  const roof = new THREE.DirectionalLight(0xffc47a, 0.25); roof.position.set(-4, 12, 2); roof.target.position.set(XT, 4, -6); R.scene.add(roof); R.scene.add(roof.target);
+  /* plum shade, never black */
+  const hemi = new THREE.HemisphereLight(0x7a4ab4, 0xc8603e, 0.5); R.scene.add(hemi);
+  /* an environment in the fire's colours: plum above, coral and gold below */
+  { const env = new THREE.Scene(); const dome = new THREE.Mesh(new THREE.SphereGeometry(30, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'varying vec3 vP; void main(){ float y = vP.y; vec3 hi = vec3(0.42,0.26,0.62), mid = vec3(1.0,0.55,0.32), lo = vec3(1.0,0.72,0.35); vec3 c = y > 0.0 ? mix(mid, hi, smoothstep(0.0,0.8,y)) : mix(mid, lo, smoothstep(0.0,-0.5,y)); gl_FragColor = vec4(c*1.2, 1.0); }' }));
+    env.add(dome); const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose(); R.scene.environmentIntensity = 0.26; }
+  R.scene.background = new THREE.Color(0x6a3c7a);
+
+  /* ---- THE SCORE LAMPS, the same as frame 7, set in the far end wall ---- */
+  const lamps = K.make('score_lamps', { right: FIG.score_right, of: FIG.score_of, w: 2.2 });
+  lamps.position.set(-0.9, 1.35, ZF + 0.02); R.scene.add(lamps);
+  const lit = [], dark = []; lamps.traverse((m) => { if (m.name === 'lamp-lit') lit.push(m); if (m.name === 'lamp-dark') dark.push(m); });
+  if (lit.length !== FIG.score_right || lit.length + dark.length !== FIG.score_of) throw new Error('lamps ' + lit.length + ' lit of ' + (lit.length + dark.length));
+  const glows = lit.map((m) => { m.updateMatrixWorld(true); const p = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld); return CH.lampGlow(THREE, R, [p.x, p.y, p.z + 0.06], 0xfff0c8, 0.85, 0); });
+
+  /* ---- CAMERA CHECKS: every tube shows at the far end, apart enough to count, and clear of the type ---- */
+  const far = tubes.map((t, k) => CH.project(THREE, R, [XT - RT, yOf(k), Z1 + 0.6]));
+  for (let k = 1; k < NT; k++) { const d = far[k][1] - far[k - 1][1]; if (d < 12) throw new Error('tubes ' + k + ' and ' + (k + 1) + ' only ' + d.toFixed(1) + ' px apart at the far end'); }
+  if (far[0][1] < 200 || far[NT - 1][1] > 1200) throw new Error('the far end of the coil leaves the frame: ' + far[0] + ' ' + far[NT - 1]);
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  far.forEach((q, k) => { if (q[0] < Math.max(hk.right, dk.right) + 8 && q[1] > hk.top - 8 && q[1] < dk.bottom + 8) throw new Error('tube ' + (k + 1) + ' far end at x ' + Math.round(q[0]) + ' runs under the type'); });
+  window.__dbg08 = { far: far.map((q) => q.map(Math.round)), hook: [hk.left, hk.top, hk.right, hk.bottom].map(Math.round), dek: [dk.left, dk.top, dk.right, dk.bottom].map(Math.round) };
+
+  /* ---- THE FILM: the flames lick and the firelight with them; the lit lamps breathe and stay lit ---- */
+  flames.forEach((f, i) => TXT.act(R, f, 'fn', { name: 'flame-' + i, fn: (t, obj, rest) => {
+    const w = 2 * Math.PI * t, s = 0.12 * (Math.sin(w * 1.7 + i) - Math.sin(i)) + 0.07 * (Math.sin(w * 3.1 + i * 2.3) - Math.sin(i * 2.3));
+    obj.scale.set(rest.scale.x * (1 - 0.4 * s), rest.scale.y * (1 + s), rest.scale.z * (1 - 0.4 * s)); obj.rotation.z = rest.rotation.z + 0.05 * (Math.sin(w * 0.9 + i) - Math.sin(i));
+    obj.children.forEach((m) => { m.material.uniforms.uT.value = t; });
+  } }));
+  fires.forEach((l, i) => TXT.act(R, l, 'fn', { name: 'firelight-' + i, fn: (t, obj) => { const w = 2 * Math.PI * t; obj.intensity = 3.2 * (1 + 0.18 * (Math.sin(w * 1.7 + i) - Math.sin(i))); } }));
+  TXT.act(R, sp, 'fn', { name: 'fire-shadow-light', fn: (t, obj) => { obj.intensity = 45 * (1 + 0.1 * Math.sin(2 * Math.PI * t * 1.3)); } });
+  glows.forEach((g, i) => TXT.act(R, g, 'pulse', { name: 'lamp-glow-' + i, amp: 0.12, period: 2.4 }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 80 }); });
+    /* the firelit wall behind the type is deepened toward ember red by a soft multiply first, so the seat itself can stay light and never reads as a grey card */
+    { const db = document.getElementById('dek').getBoundingClientRect();
+      /* a long falloff, strongest at the left wall behind the type and gone before the coil, so it reads as the wall's own shade, never a block */
+      const m = document.createElement('canvas'); m.width = CH.W; m.height = CH.H; const k = m.getContext('2d');
+      const gx = k.createLinearGradient(0, 0, 700, 0); gx.addColorStop(0, 'rgba(184,112,156,1)'); gx.addColorStop(0.55, 'rgba(184,112,156,0.8)'); gx.addColorStop(1, 'rgba(184,112,156,0)');
+      k.fillStyle = gx; k.fillRect(0, 0, CH.W, CH.H);
+      const gy = k.createLinearGradient(0, 0, 0, CH.H); gy.addColorStop(0, 'rgba(0,0,0,0.85)'); gy.addColorStop((db.bottom - 40) / CH.H, 'rgba(0,0,0,1)'); gy.addColorStop(Math.min(1, (db.bottom + 24) / CH.H), 'rgba(0,0,0,0)');   /* gone above the lamps, so the lit lamps stay warm white */ gy.addColorStop(1, 'rgba(0,0,0,0)');
+      k.globalCompositeOperation = 'destination-in'; k.fillStyle = gy; k.fillRect(0, 0, CH.W, CH.H);
+      const w = document.createElement('canvas'); w.width = CH.W; w.height = CH.H; const q = w.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0, 0, CH.W, CH.H); q.drawImage(m, 0, 0);
+      cx.save(); cx.globalCompositeOperation = 'multiply'; cx.drawImage(w, 0, 0, CH.W, CH.H); cx.restore(); }
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.32, fade: 140 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

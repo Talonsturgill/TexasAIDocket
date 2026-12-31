@@ -1,0 +1,24 @@
+[warn] slide-01.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-02.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-03.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-04.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-05.html  fails=0 warns=2
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+    warn: busy art under text (bg edge density 0.03) beneath 'c1 c16 c36 c41' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+[warn] slide-06.html  fails=0 warns=1
+    warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
+[warn] slide-07.html  fails=0 warns=3
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+    warn: worst-point contrast 3.7 on 'texasaidocket.com' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 4.4 on 'A second model predicted the level insid' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text
+[warn] slide-08.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-09.html  fails=0 warns=3
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built
+    warn: worst-point contrast 4.2 on 'texasaidocket.com' (box mean 6.4) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 2.6 on 'c25 c26 c29 c36' (box mean 4.4) -- below the rubric's 4.5 line somewhere along the run of the text
+verdict: WARN  (report -> out/2026-12-30/render/machine_qa.json)

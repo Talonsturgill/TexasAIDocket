@@ -1,0 +1,309 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-30, frame 1 of 9, THE COVER (c2 c36). LOOK V2 win.
+     THE KETTLE A BREATH BEFORE. A polished chrome stovetop kettle on a ring of blue gas flame, shot close and low at
+     counter height (eye 0.25 m over a turquoise enamel range), in a morning kitchen of butter and coral tile under a
+     cobalt picture window. The whistle cap is still shut; one thin curl of signal pink steam is just leaving it, the
+     deck's accent and its one meaning (a warning raised before the alarm). The chrome reflects the real kitchen through
+     a cube camera. Type in the window's sky above the kettle. No figures. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:76px; top:132px; width:900px">What if you knew before it whistled?</h1>
+<p class="dek" id="dek" data-follow="20" style="left:78px; width:860px">At TotalEnergies' Port Arthur refinery, a Honeywell AI pilot has warned operators ahead of an alarm. The kettle is drawn to illustrate.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-30-earlysteam-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  /* ---- THE FIGURES: none. The cover asks; it draws no count. ---- */
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 1 carries no figures, FIG has ' + Object.keys(window.FIG).join(','));
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Port Arthur, Texas", counter: "01 / 09", src: "c2 c36", fit: { min: 84, max: 112, maxLines: 2 } });
+  const PI = Math.PI, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  /* ---- THE WORLD: a deep morning sky through the window, cobalt all the way down so cream type holds on it ---- */
+  const W2 = Object.assign({}, W, { zenith: 0x0f4fb4, horizon: 0x3f92e6, haze: 0x6fb2f0, span: 0.32, clouds: 0.5, sunDisc: 0, horizonGlow: 0.2, fogDensity: 0.0001 });
+  const FOV = 34;
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.01, far: 60, fog: 0.0001 });
+  const FROM = [0.07, 0.25, 0.80];
+  TXT.frame(R, { fov: FOV, from: FROM, look: [0, 0.15, 0] });
+  TXT.sky(R, W2);
+
+  /* ---- materials ---- */
+  const tex = (w, h, paint, rep, data) => { const t = CH.canvasTex(THREE, w, h, paint, rep); if (data) t.colorSpace = THREE.NoColorSpace; return t; };
+  const rnd = CH.rng(20261230);
+
+  /* THE BACKSPLASH: 80 mm handmade glazed tiles, one coral course at the foot, butter above, each glaze a shade apart,
+   * pillowed edges and recessed grout in the bump, glossy glaze and dull grout in the roughness */
+  const TW = 2.0, TH = 0.25, TS = 0.0625, COLS = Math.round(TW / TS), ROWS = Math.round(TH / TS), PX = 96;
+  const tileCol = []; for (let r = 0; r < ROWS; r++) { tileCol.push([]); for (let c = 0; c < COLS; c++) tileCol[r].push([rnd(), rnd(), rnd()]); }
+  const tilePaint = (mode) => (g, w, h) => {
+    g.fillStyle = mode === 'col' ? '#efe2c2' : mode === 'bump' ? '#202020' : '#d8d8d8'; g.fillRect(0, 0, w, h);
+    const gr = 5;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const x = c * PX + gr / 2, y = (ROWS - 1 - r) * PX + gr / 2, s = PX - gr, k = tileCol[r][c];
+      if (mode === 'col') {
+        const base = r === 0 ? [255, 116, 74] : [255, 204 + k[0] * 18, 92 + k[1] * 30];
+        const f = 0.94 + k[2] * 0.08;
+        g.fillStyle = 'rgb(' + base.map((v) => Math.min(255, Math.round(v * f))).join(',') + ')'; g.fillRect(x, y, s, s);
+        /* glaze pools darker at the edges, thinner at the crown */
+        const rg = g.createRadialGradient(x + s * (0.4 + k[0] * 0.2), y + s * (0.4 + k[1] * 0.2), s * 0.1, x + s / 2, y + s / 2, s * 0.75);
+        rg.addColorStop(0, 'rgba(255,250,225,0.16)'); rg.addColorStop(0.7, 'rgba(255,240,200,0)'); rg.addColorStop(1, r === 0 ? 'rgba(150,40,40,0.22)' : 'rgba(170,90,20,0.2)');
+        g.fillStyle = rg; g.fillRect(x, y, s, s);
+        for (let n = 0; n < 40; n++) { g.fillStyle = 'rgba(' + (rnd() < 0.5 ? '255,255,235,' : '160,90,30,') + (0.05 + rnd() * 0.08) + ')'; g.beginPath(); g.arc(x + rnd() * s, y + rnd() * s, 0.6 + rnd() * 1.6, 0, 7); g.fill(); }
+      } else if (mode === 'bump') {
+        for (let q = 0; q < 6; q++) { const v = 120 + q * 22; g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; const m = q * 1.6; g.beginPath(); g.roundRect(x + m, y + m, s - 2 * m, s - 2 * m, 8); g.fill(); }
+      } else { g.fillStyle = '#2a2a2a'; g.beginPath(); g.roundRect(x, y, s, s, 6); g.fill(); }
+    }
+  };
+  const tileMat = new THREE.MeshPhysicalMaterial({ name: 'glazed-tile-backsplash', map: tex(COLS * PX, ROWS * PX, tilePaint('col')), bumpMap: tex(COLS * PX, ROWS * PX, tilePaint('bump'), null, true), bumpScale: 1.6, roughnessMap: tex(COLS * PX, ROWS * PX, tilePaint('rough'), null, true), roughness: 1, clearcoat: 0.8, clearcoatRoughness: 0.08 });
+  tileMat.userData.txSurface = 'glass';
+  const coralMat = new THREE.MeshPhysicalMaterial({ name: 'coral-glazed-bullnose', color: 0xff6a46, roughness: 0.2, clearcoat: 0.9, clearcoatRoughness: 0.08 });
+  coralMat.userData.txSurface = 'glass';
+  /* the range: turquoise porcelain enamel with a few toast crumbs, a water ring and fine wipe scratches */
+  const enamelPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 71 : 71);
+    g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { g.strokeStyle = bump ? 'rgba(40,40,40,.25)' : 'rgba(255,255,255,.12)'; g.lineWidth = 0.6; const x = r() * w, y = r() * h, a = r() * 0.6 - 0.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 60, y + Math.sin(a) * 60); g.stroke(); }
+    for (let i = 0; i < 3; i++) { g.strokeStyle = bump ? 'rgba(160,160,160,.4)' : 'rgba(225,245,240,.25)'; g.lineWidth = 3; g.beginPath(); g.arc(r() * w, r() * h, 30 + r() * 30, 0, 7); g.stroke(); }
+    for (let i = 0; i < 1800; i++) { g.fillStyle = bump ? 'rgba(0,0,0,.08)' : 'rgba(10,60,70,.06)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+  };
+  const enamel = new THREE.MeshPhysicalMaterial({ name: 'range-enamel-turquoise', color: 0x19a5a0, map: tex(1024, 1024, enamelPaint(false), [2, 2]), bumpMap: tex(1024, 1024, enamelPaint(true), [2, 2], true), bumpScale: 0.25, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06 });
+  const trimChrome = new THREE.MeshPhysicalMaterial({ name: 'range-trim-chrome', color: 0xf0f4f8, metalness: 1, roughness: 0.12 });
+  const ironBump = tex(512, 512, (g, w, h) => { const r = CH.rng(5); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const v = 90 + r() * 90; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.5)'; g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 2.2, 0, 7); g.fill(); } }, [6, 6], true);
+  const iron = new THREE.MeshPhysicalMaterial({ name: 'cast-iron-grate', color: 0x46528a, metalness: 0.55, roughness: 0.4, bumpMap: ironBump, bumpScale: 0.8, clearcoat: 0.6, clearcoatRoughness: 0.32 });
+  const burnerCapMat = new THREE.MeshPhysicalMaterial({ name: 'burner-cap-enamel', color: 0x232a46, roughness: 0.35, clearcoat: 0.6 });
+  const burnerHeadMat = new THREE.MeshStandardMaterial({ name: 'cast-aluminium-burner-head', color: 0xb9c0cc, metalness: 0.8, roughness: 0.5 });
+  const sillMat = new THREE.MeshPhysicalMaterial({ name: 'window-sill-paint', color: 0x1c8f9a, roughness: 0.4, clearcoat: 0.5 });
+  const frameMat = new THREE.MeshPhysicalMaterial({ name: 'window-frame-paint', color: 0x167f8c, roughness: 0.42, clearcoat: 0.4 });
+
+  /* ---- THE KITCHEN (the room this frame stands in) ---- */
+  const room = new THREE.Group(); room.name = 'kitchen'; R.scene.add(room);
+  const RANGE_FRONT = 0.38, WALL_Z = -0.44;
+  const top = TXT.roundedBox(1.9, 0.05, RANGE_FRONT - WALL_Z, 0.012, enamel); top.position.set(0, -0.025, (RANGE_FRONT + WALL_Z) / 2); top.name = 'range-top'; room.add(top);
+  const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 1.9, 24), trimChrome); lip.rotation.z = PI / 2; lip.position.set(0, -0.004, RANGE_FRONT); room.add(lip);
+  const splash = new THREE.Mesh(new THREE.PlaneGeometry(TW, TH), tileMat); splash.position.set(0, TH / 2, WALL_Z); splash.name = 'backsplash'; room.add(splash);
+  const bull = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, TW, 32, 1, false, 0, PI), coralMat); bull.rotation.set(0, 0, PI / 2); bull.rotation.order = 'ZYX'; bull.position.set(0, TH + 0.002, WALL_Z); bull.name = 'bullnose'; room.add(bull);
+  const capFace = TXT.roundedBox(TW, 0.03, 0.02, 0.008, coralMat); capFace.position.set(0, TH + 0.012, WALL_Z - 0.006); room.add(capFace);
+  const SILL_Y = TH + 0.026;
+  const sill = TXT.roundedBox(TW, 0.018, 0.07, 0.007, sillMat); sill.position.set(0, SILL_Y + 0.009, WALL_Z + 0.012); sill.name = 'sill'; room.add(sill);
+  const rail = TXT.roundedBox(TW, 0.022, 0.03, 0.006, frameMat); rail.position.set(0, SILL_Y + 0.018 + 0.011, WALL_Z - 0.025); rail.name = 'window-rail';
+  /* the wall the window is cut in, out past the frame on both sides and over the top, so the opening is the sky */
+  const wallM = new THREE.MeshStandardMaterial({ name: 'plaster-wall-paint', color: 0x1c8f9a, roughness: 0.8 });
+  [[-1.6, 1], [1.6, 1]].forEach((p) => { const w = TXT.roundedBox(1.2, 2, 0.05, 0.01, wallM); w.position.set(p[0], SILL_Y + 1, WALL_Z - 0.05); room.add(w); });
+  room.traverse((m) => { if (m.isMesh) { m.receiveShadow = true; m.castShadow = true; } });
+
+  /* a tapered tube along a curve: radius r0 at the start to r1 at the end */
+  const taper = (pts, r0, r1, m, seg, radial, ease) => {
+    const cv = new THREE.CatmullRomCurve3(pts.map((p) => V3(p[0], p[1], p[2])));
+    const g = new THREE.TubeGeometry(cv, seg || 64, 1, radial || 24, false), P = g.attributes.position, rad = radial || 24, S = seg || 64, c = V3(0, 0, 0), v = V3(0, 0, 0);
+    for (let i = 0; i <= S; i++) { const u = i / S, rr = r0 + (r1 - r0) * (ease ? ease(u) : u); cv.getPointAt(u, c);
+      for (let j = 0; j <= rad; j++) { const k = i * (rad + 1) + j; v.fromBufferAttribute(P, k).sub(c).multiplyScalar(rr).add(c); P.setXYZ(k, v.x, v.y, v.z); } }
+    g.computeVertexNormals(); const mesh = new THREE.Mesh(g, m); mesh.userData.curve = cv; return mesh;
+  };
+  /* ---- THE GRATE: cast iron, a square frame on four feet, four fingers to the pot ---- */
+  const grate = (x, z, s) => {
+    const g = new THREE.Group(), half = 0.16 * s, b = 0.014, hy = 0.016;
+    { /* the frame: four cast rods, oval in section, meeting in rounded corners */
+      const c = half, rr = 0.0074;
+      [[0, -c, 0], [0, c, 0], [-c, 0, 1], [c, 0, 1]].forEach((q) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(rr, 2 * c, 6, 18), iron);
+        m.rotation.set(q[2] ? PI / 2 : 0, 0, q[2] ? 0 : PI / 2); m.position.set(q[0], 0.0168, q[1]); m.name = 'grate-rod'; g.add(m); });
+      /* the fingers: rods from each corner rising to a crest at 35 mm where the pot sits */
+      for (let i = 0; i < 4; i++) { const a = i * PI / 2, ca = Math.cos(a), sa = Math.sin(a), at = (r, y) => [ca * r, y, sa * r], L = c;
+        const f = taper([at(L, 0.0168), at(L * 0.82, 0.019), at(0.108, 0.029), at(0.076, 0.0318), at(0.06, 0.0312)], 0.0072, 0.0056, iron, 40, 16); f.name = 'grate-finger'; g.add(f);
+        const nub = new THREE.Mesh(new THREE.SphereGeometry(0.0057, 16, 12), iron); nub.position.set(...at(0.06, 0.0312)); g.add(nub); } }
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((q) => { const ft = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.009, 0.01, 16), burnerCapMat); ft.position.set(q[0] * half, 0.005, q[1] * half); g.add(ft); });
+    /* the burner beneath: a cast head and an enamel cap */
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.016, 48), burnerHeadMat); head.position.y = 0.008; g.add(head);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.05, 0.007, 48), burnerCapMat); cap.position.y = 0.0195; g.add(cap);
+    g.position.set(x, 0, z); g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); room.add(g); return g;
+  };
+  grate(0, 0, 1); grate(-0.43, -0.1, 1);
+
+  /* crumbs on the enamel in front, toast brown, a few millimetres each */
+  { const cg = new THREE.DodecahedronGeometry(1, 0), cm = new THREE.MeshStandardMaterial({ name: 'toast-crumb', color: 0xb8742e, roughness: 0.9 }), n = 46, im = new THREE.InstancedMesh(cg, cm, n), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    for (let i = 0; i < n; i++) { const s = 0.0008 + Math.pow(rnd(), 2) * 0.0022; e.set(rnd() * 6, rnd() * 6, rnd() * 6); q.setFromEuler(e); M.compose(V3(-0.36 + rnd() * 0.5, s * 0.6, 0.17 + rnd() * 0.18), q, V3(s, s * 0.6, s * 1.2)); im.setMatrixAt(i, M); }
+    im.castShadow = true; im.receiveShadow = true; im.name = 'crumbs'; room.add(im); }
+
+  /* ---- THE KETTLE ---- */
+  const chrome = new THREE.MeshPhysicalMaterial({ name: 'polished-chrome-kettle', color: 0xffffff, metalness: 1, roughness: 0.045, vertexColors: true });
+  chrome.userData.txSurface = 'glass';
+  const chromeB = new THREE.MeshPhysicalMaterial({ name: 'polished-chrome-fittings', color: 0xf4f6fa, metalness: 1, roughness: 0.07 });
+  chromeB.userData.txSurface = 'glass';
+  const phenolic = new THREE.MeshPhysicalMaterial({ name: 'phenolic-handle', color: 0x1a1c2c, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.15 });
+  phenolic.userData.txSurface = 'plastic';
+  const kettle = new THREE.Group(); kettle.name = 'kettle';
+  const lathe = (pts, m, seg) => new THREE.Mesh(new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(p[0], p[1])), seg || 128), m);
+  const BASE = 0.035;
+  const prof = [[0.0, 0], [0.084, 0], [0.104, 0.002], [0.115, 0.006], [0.1205, 0.012], [0.1215, 0.019], [0.1197, 0.026], [0.1178, 0.032], [0.1148, 0.04],
+    [0.111, 0.05], [0.104, 0.068], [0.096, 0.088], [0.088, 0.107], [0.08, 0.124], [0.072, 0.138], [0.064, 0.149], [0.057, 0.157], [0.052, 0.162], [0.0495, 0.1655], [0.051, 0.168], [0.0525, 0.1705], [0.05, 0.1725], [0.0465, 0.171]].map((p) => [p[0], p[1] + BASE]);
+  const bodyGeo = new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p[0], p[1])), 160);
+  { /* the heat tint where the flame licks the base: straw to bronze to a blue blush, then clean chrome */
+    const P = bodyGeo.attributes.position, C = new Float32Array(P.count * 3), c = new THREE.Color(), straw = new THREE.Color(0xfff4dc), bronze = new THREE.Color(0xf4d2b0), blue = new THREE.Color(0xcdd4ff), white = new THREE.Color(0xffffff);
+    for (let i = 0; i < P.count; i++) { const y = P.getY(i) - BASE;
+      if (y < 0.012) c.copy(blue).lerp(bronze, y / 0.012); else if (y < 0.026) c.copy(bronze).lerp(straw, (y - 0.012) / 0.014); else if (y < 0.07) c.copy(straw).lerp(white, Math.pow((y - 0.026) / 0.044, 0.7)); else c.copy(white);
+      C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b; }
+    bodyGeo.setAttribute('color', new THREE.BufferAttribute(C, 3)); }
+  const body = new THREE.Mesh(bodyGeo, chrome); body.name = 'kettle-body'; kettle.add(body);
+  const lidM = new THREE.MeshPhysicalMaterial({ name: 'polished-chrome-lid', color: 0xffffff, metalness: 1, roughness: 0.05 }); lidM.userData.txSurface = 'glass';
+  const lid = lathe([[0.0475, 0.204], [0.0455, 0.2075], [0.04, 0.2125], [0.031, 0.2175], [0.02, 0.2205], [0.009, 0.2222], [0.0, 0.2226]], lidM); kettle.add(lid);
+  const knob = lathe([[0.0, 0.2215], [0.0125, 0.2215], [0.0142, 0.2245], [0.0118, 0.2295], [0.0108, 0.2335], [0.0152, 0.2385], [0.0156, 0.2425], [0.0118, 0.2458], [0.0, 0.2468]], phenolic, 64); kettle.add(knob);
+
+  /* the spout: a gooseneck from low on the body, tapering to the whistle */
+  const spoutPts = [[-0.088, 0.085, 0], [-0.118, 0.112, 0], [-0.142, 0.15, 0], [-0.158, 0.19, 0], [-0.166, 0.214, 0]];
+  const spout = taper(spoutPts, 0.021, 0.0105, chromeB, 80, 32, (u) => 1 - Math.pow(1 - u, 1.4)); spout.name = 'spout'; kettle.add(spout);
+  const scv = spout.userData.curve;
+  { const p = scv.getPointAt(0.14), t = scv.getTangentAt(0.14); const collar = new THREE.Mesh(new THREE.TorusGeometry(0.0205, 0.0028, 12, 48), chromeB); collar.position.copy(p); collar.quaternion.setFromUnitVectors(V3(0, 0, 1), t); kettle.add(collar); }
+  /* the whistle cap, still shut: a chrome sleeve on the spout tip, a domed end with its whistle slot, a hinge and a phenolic thumb lever */
+  const capG = new THREE.Group(); capG.name = 'whistle-cap';
+  { const tip = scv.getPointAt(1), tan = scv.getTangentAt(1);
+    capG.position.copy(tip); capG.quaternion.setFromUnitVectors(V3(0, 1, 0), tan);
+    const sleeve = lathe([[0.0108, -0.014], [0.0128, -0.0125], [0.0132, 0.004], [0.0128, 0.012], [0.011, 0.0165], [0.007, 0.0188], [0.0, 0.0194]], chromeB, 64); capG.add(sleeve);
+    const slot = TXT.roundedBox(0.0085, 0.0016, 0.0026, 0.0007, new THREE.MeshStandardMaterial({ name: 'whistle-slot-shadow', color: 0x101426, roughness: 0.9 })); slot.position.set(0, 0.0192, 0); capG.add(slot);
+    const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.012, 16), chromeB); hinge.rotation.x = PI / 2; hinge.position.set(0.0128, 0.0, 0); capG.add(hinge);
+    const lever = new THREE.Group(); lever.name = 'cap-lever'; lever.position.set(0.0128, 0.0, 0); capG.add(lever);
+    const lv = taper([[0.0, 0.0, 0], [0.008, 0.006, 0], [0.018, 0.004, 0], [0.03, -0.004, 0], [0.04, -0.008, 0]], 0.0032, 0.0052, phenolic, 32, 16); lever.add(lv);
+    const pad = new THREE.Mesh(new THREE.SphereGeometry(0.0062, 24, 16), phenolic); pad.scale.set(1.3, 0.7, 1.1); pad.position.set(0.041, -0.008, 0); lever.add(pad);
+    capG.userData.lever = lever; }
+  kettle.add(capG);
+  /* the handle: two chrome posts off the shoulder and a phenolic grip arched over the lid */
+  const posts = [[-0.05, -1], [0.055, 1]];
+  posts.forEach((q) => { const x = q[0], s = q[1];
+    const p = taper([[x * 0.92, 0.186, 0], [x * 1.12, 0.215, 0], [x * 1.2, 0.25, 0], [x * 1.15, 0.272, 0]], 0.0062, 0.0052, chromeB, 40, 20); kettle.add(p);
+    const plate = new THREE.Mesh(new THREE.SphereGeometry(0.011, 32, 16, 0, PI * 2, 0, PI / 2), chromeB); plate.scale.set(1, 0.35, 1);
+    plate.position.set(x * 0.92, 0.183, 0); plate.lookAt(V3(x * 3, 0.24, 0)); plate.rotateX(PI / 2); kettle.add(plate); });
+  const grip = taper([[-0.072, 0.28, 0], [-0.04, 0.292, 0], [0.0, 0.296, 0], [0.04, 0.292, 0], [0.077, 0.28, 0]], 1, 1, phenolic, 64, 28);
+  { const P = grip.geometry.attributes.position, cv = grip.userData.curve, c = V3(0, 0, 0), v = V3(0, 0, 0);   /* a fat grip that swells in the middle */
+    for (let i = 0; i <= 64; i++) { const u = i / 64, rr = 0.0105 + 0.0035 * Math.sin(u * PI); cv.getPointAt(u, c); for (let j = 0; j <= 28; j++) { const k = i * 29 + j; v.fromBufferAttribute(P, k).sub(c).normalize().multiplyScalar(rr).add(c); P.setXYZ(k, v.x, v.y, v.z); } }
+    grip.geometry.computeVertexNormals(); kettle.add(grip);
+    [0, 1].forEach((u) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.0106, 28, 18), phenolic); e.position.copy(cv.getPointAt(u)); kettle.add(e);
+      const f = new THREE.Mesh(new THREE.TorusGeometry(0.0098, 0.0018, 10, 36), chromeB); f.position.copy(cv.getPointAt(u === 0 ? 0.03 : 0.97)); f.quaternion.setFromUnitVectors(V3(0, 0, 1), cv.getTangentAt(u)); kettle.add(f); }); }
+  kettle.rotation.y = -0.62;          /* the spout swings to the lens's left and a little away */
+  kettle.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  R.scene.add(kettle); kettle.updateMatrixWorld(true);
+
+  /* ---- THE CAMERA: the kettle's waist at x 790, y 900, so it bleeds off the right edge and the sky above is the type's ---- */
+  const look = CH.aim(THREE, R, TXT, FROM, [0, 0.15, 0], 800, 958, FOV);
+  TXT.frame(R, { fov: FOV, from: FROM, look });
+
+  /* ---- THE FLAME: a ring of blue tongues licking out under the base ---- */
+  const soft = (a, b, op, add) => new THREE.ShaderMaterial({
+    name: add ? 'gas-flame-glow' : 'steam-curl', transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, side: THREE.DoubleSide, toneMapped: false,
+    uniforms: { uA: { value: new THREE.Color(a) }, uB: { value: new THREE.Color(b) }, uOp: { value: op }, uT: { value: 0 }, uSeed: { value: 0 } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uA,uB; uniform float uOp,uT,uSeed; varying vec3 vN; varying vec3 vV; varying vec2 vUv; void main(){ float f = abs(dot(normalize(vN), normalize(vV))); float core = pow(f, 1.7); float u = vUv.x; float ends = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.62, 1.0, u)); float wisp = 0.62 + 0.38 * sin(u * 37.0 - uT * 5.0 + uSeed) * sin(vUv.y * 18.85 + u * 13.0 + uSeed * 2.0); vec3 c = mix(uA, uB, smoothstep(0.0, 1.0, u) * 0.6 + (1.0 - f) * 0.4); gl_FragColor = vec4(c, uOp * core * ends * wisp); }'
+  });
+  const flames = new THREE.Group(); flames.name = 'gas-flame';
+  const NF = 30;
+  for (let i = 0; i < NF; i++) {
+    const a = i / NF * PI * 2 + 0.05, ca = Math.cos(a), sa = Math.sin(a), at = (r, y) => [ca * r, y, sa * r];
+    const fl = taper([at(0.054, 0.019), at(0.08, 0.022), at(0.106, 0.028), at(0.124, 0.038), at(0.131, 0.052), at(0.129, 0.064)], 0.0062, 0.0018, soft(0xb8f4ff, 0x5a6cff, 2.0, true), 24, 10);
+    fl.material.uniforms.uSeed.value = i * 1.7; fl.userData.txBevel = false; fl.material.userData.txSurface = false; fl.renderOrder = 5; flames.add(fl);
+  }
+  R.scene.add(flames);
+  const flameLight = new THREE.PointLight(0x5a7bff, 0.25, 0.35, 2); flameLight.position.set(0, 0.03, 0.14); R.scene.add(flameLight);
+
+  /* ---- THE FIRST CURL: signal pink, just leaving the shut cap. The deck's accent, only here. ---- */
+  const steam = new THREE.Group(); steam.name = 'first-curl';
+  const capTip = V3(0, 0.0194, 0).applyMatrix4(capG.matrixWorld);
+  { const up = V3(0, 1, 0), L = V3(-1, 0, 0.12).normalize(), P0 = capTip.clone(), pt = (l, u) => P0.clone().addScaledVector(L, l).addScaledVector(up, u).toArray();
+    const path = [pt(0, 0.0), pt(0.004, 0.011), pt(0.013, 0.024), pt(0.016, 0.038), pt(0.009, 0.05), pt(-0.003, 0.054), pt(-0.012, 0.05), pt(-0.014, 0.06), pt(-0.008, 0.072)];
+    [[1.0, 0.0018, 0.012, 0.58], [0.5, 0.0012, 0.005, 0.72], [1.9, 0.003, 0.026, 0.22]].forEach((q, n) => {
+      const s = taper(path, q[1], q[2], soft(0xff2e88, 0xff8cc0, q[3], false), 120, 20, (u) => Math.sqrt(u));
+      s.material.uniforms.uSeed.value = n * 2.3; s.userData.txBevel = false; s.material.userData.txSurface = false; s.renderOrder = 6 + n; s.name = 'curl-' + n; steam.add(s); });
+  }
+  R.scene.add(steam);
+
+  /* ---- THE LIGHT: a morning key from the front left, a teal rim off the right, a butter softbox and a teal strip the chrome can see ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 1.3, 2048), Object.assign(CH.rigOpts([0, 0.12, 0], { distance: 3, shadowFar: 8, normalBias: 0.004 }), { light: { az: -38, el: 34 } }));
+  CH.unacne(R, 0.004);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.radius = 4; l.shadow.bias = -0.0002; } });
+  const rimL = new THREE.DirectionalLight(0x5ff0dc, 2.2); rimL.position.set(0.9, 0.35, -0.7); R.scene.add(rimL);
+  const panel = (w, h, col, k, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })); m.material.color.multiplyScalar(k); m.position.set(pos[0], pos[1], pos[2]); m.lookAt(0, 0.13, 0); m.userData.txBevel = false; m.material.userData.txSurface = false; m.name = 'reflector'; R.scene.add(m); return m; };
+  const softbox = panel(0.16, 1.1, 0xfff0c0, 2.6, [-0.62, 0.45, 0.6]);
+  const tealStrip = panel(0.12, 0.8, 0x3fe0d0, 2.0, [0.85, 0.3, -0.25]);
+  /* the rest of the kitchen, seen only by the chrome: coral cabinet doors behind the lens with dark reveals, violet walls, a cream ceiling */
+  const shell = new THREE.Group(); shell.name = 'reflected-kitchen';
+  { /* one smooth half dome behind the lens, turquoise low through violet to lavender high, so the chrome carries colour with no hard seam */
+    const C = (h) => new THREE.Color(h);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 32, 0, PI), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+      uniforms: { a: { value: C(0x1a8f98) }, b: { value: C(0x4e3a9e) }, c: { value: C(0x9a92e8) }, d: { value: C(0xd2ccff) } },
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 a,b,c,d; varying vec3 vP; void main(){ float y = vP.y; vec3 col = mix(a, b, smoothstep(-0.45, 0.0, y)); col = mix(col, c, smoothstep(0.0, 0.5, y)); col = mix(col, d, smoothstep(0.5, 0.95, y)); gl_FragColor = vec4(col, 1.0); }' }));
+    dome.position.set(0, 0.13, 0); shell.add(dome);
+    [-0.5, 0.35].forEach((x) => { const lt = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 2.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff2c8).multiplyScalar(1.8), side: THREE.DoubleSide })); lt.position.set(x, 1.5, 0.6); lt.rotation.x = PI / 2; shell.add(lt); });
+    shell.traverse((m) => { if (m.isMesh) { m.userData.txBevel = false; m.material.userData.txSurface = false; } }); }
+  R.scene.add(shell);
+
+  /* ---- THE REFLECTION: the chrome sees this kitchen, rendered from the kettle's own place ---- */
+  const crt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+  const cube = new THREE.CubeCamera(0.005, 58, crt); cube.position.set(0, 0.13, 0); R.scene.add(cube);
+  kettle.visible = false; steam.visible = false; flames.visible = false; R.scene.updateMatrixWorld(true); cube.update(R.renderer, R.scene); kettle.visible = true; steam.visible = true; flames.visible = true;
+  [chrome, chromeB, lidM].forEach((m) => { m.envMap = crt.texture; m.envMapIntensity = 1.0; m.needsUpdate = true; });
+  /* the reflectors are for the chrome alone: out of the lens */
+  [softbox, tealStrip, shell].forEach((m) => { m.visible = false; });
+
+  R.room = room;
+
+  /* ---- THE CHECKS (throw) ---- */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tipPx = CH.project(THREE, R, capTip.toArray());
+  const curlTop = CH.project(THREE, R, steam.children[0].userData.curve.getPointAt(0.8).toArray());
+  if (curlTop[1] < dk.bottom + 18) throw new Error('the curl rises into the dek: curl at y ' + curlTop[1].toFixed(0) + ', dek ends ' + dk.bottom.toFixed(0));
+  if (tipPx[0] < 90 || tipPx[0] > 700) throw new Error('the spout tip sits at x ' + tipPx[0].toFixed(0));
+  const kbox = CH.rectOf(THREE, R, kettle, 0);
+  if (kbox[3] < 1350 / 3) throw new Error('the kettle is only ' + kbox[3].toFixed(0) + ' px tall');
+  if (kbox[0] + kbox[2] < 1080) throw new Error('the kettle does not bleed off the right edge');
+  window.__dbg01 = { tip: tipPx.map(Math.round), curlTop: curlTop.map(Math.round), kbox: kbox.map(Math.round), hook: [hk.left, hk.top, hk.right, hk.bottom].map(Math.round), dek: [dk.left, dk.top, dk.right, dk.bottom].map(Math.round) };
+  console.log('DBG01 ' + JSON.stringify(window.__dbg01));
+
+  /* ---- THE FILM: the flame breathes and flickers, the curl rises and unfurls, the cap lever trembles ---- */
+  flames.children.forEach((f, i) => TXT.act(R, f, 'fn', { name: 'flame-' + i, fn: (t, obj, rest) => {
+    const w = Math.sin(t * 9.0 + i * 1.3) * 0.5 + Math.sin(t * 13.7 + i * 0.7) * 0.5 - (Math.sin(i * 1.3) * 0.5 + Math.sin(i * 0.7) * 0.5);
+    obj.scale.set(rest.scale.x * (1 + 0.08 * w), rest.scale.y * (1 + 0.25 * w), rest.scale.z * (1 + 0.08 * w)); obj.material.uniforms.uT.value = t; } }));
+  TXT.act(R, flameLight, 'fn', { name: 'flame-glow', fn: (t, obj) => { obj.intensity = 0.25 * (1 + 0.3 * (Math.sin(t * 11) * Math.sin(t * 7.3))); } });
+  steam.children.forEach((s, n) => TXT.act(R, s, 'fn', { name: 'curl-' + n, fn: (t, obj, rest) => {
+    obj.material.uniforms.uT.value = t;
+    const k = 1 + 0.18 * Math.sin(2 * PI * t / 3.2) * (t > 0 ? 1 : 0);
+    obj.scale.set(rest.scale.x, rest.scale.y * k, rest.scale.z);
+    obj.position.set(rest.position.x, rest.position.y + capTip.y * (1 - k), rest.position.z);
+    obj.material.uniforms.uOp.value = [0.58, 0.72, 0.22][n] * (0.8 + 0.2 * Math.cos(2 * PI * t / 2.1)); } }));
+  TXT.act(R, capG.userData.lever, 'swing', { name: 'cap-lever-tremble', axis: 'z', amp: 0.06, period: 0.35 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.3, fade: 80 }); });
+    TXLOOK.footWash(cx, { tone: "win", w: CH.W, h: CH.H, height: 150, a: 0.42 });
+    [".tx-site", ".src"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 70 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.38, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

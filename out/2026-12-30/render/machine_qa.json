@@ -1,0 +1,129 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2458,
+        0.6197,
+        0.6397
+      ],
+      "band_ratio": 1.2592
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.1891,
+        0.4727,
+        0.9504
+      ],
+      "band_ratio": 1.7088
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.2899,
+        0.5525,
+        0.6562
+      ],
+      "band_ratio": 1.2952
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.4328,
+        0.8403,
+        0.9504
+      ],
+      "band_ratio": 1.266
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "busy art under text (bg edge density 0.03) beneath 'c1 c16 c36 c41' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.8214,
+        0.6975,
+        0.7482
+      ],
+      "band_ratio": 0.9905
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.4958,
+        0.7626,
+        0.7022
+      ],
+      "band_ratio": 1.0708
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 3.7 on 'texasaidocket.com' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.4 on 'A second model predicted the level insid' (box mean 5.0) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.479,
+        0.7962,
+        0.8511
+      ],
+      "band_ratio": 1.19
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+      ],
+      "bands": [
+        0.4895,
+        0.687,
+        1.0
+      ],
+      "band_ratio": 1.3551
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built",
+        "worst-point contrast 4.2 on 'texasaidocket.com' (box mean 6.4) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 2.6 on 'c25 c26 c29 c36' (box mean 4.4) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4328,
+        0.8403,
+        0.7886
+      ],
+      "band_ratio": 1.1399
+    }
+  ],
+  "fails": 0,
+  "warns": 14,
+  "verdict": "WARN"
+}

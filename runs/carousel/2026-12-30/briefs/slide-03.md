@@ -31,7 +31,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `The engineer`
 - counter: `03 / 09`
 - headline (verbatim): `The engineer says he doesn't do AI`
-- dek (verbatim): `Thomas Klein does process control engineering at the plant. He presented the pilot TotalEnergies launched with Honeywell in October 2024. One of its jobs is spotting the next steam dip.`
+- dek (verbatim): `"I do process control engineering," Thomas Klein told the room. Then he presented the AI pilot TotalEnergies launched with Honeywell in October 2024. One of its jobs is spotting the next steam dip.`
 - labels: []
 - claim ids (the `src` furniture): `c4 c5 c6 c13`
 - site line `.tx-site`: `texasaidocket.com`

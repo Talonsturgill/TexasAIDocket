@@ -68,12 +68,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF2E88'
-claims:
-- c2
-- c36
+claims: [c2, c36]
 type:
-  hook: What if you knew before it whistled?
-  dek: At TotalEnergies' Port Arthur refinery, a Honeywell AI pilot has warned operators ahead of an alarm. The kettle is drawn to illustrate.
+  hook: "What if you knew before it whistled?"
+  dek: "At TotalEnergies' Port Arthur refinery, a Honeywell AI pilot has warned operators ahead of an alarm. The kettle is drawn to illustrate."
 job: Everyone knows the seconds before a kettle goes off, so the idea of an early warning lands with no jargon.
 numerals: []
 composition:
@@ -121,12 +119,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c12
-- c15
+claims: [c12, c15]
 type:
-  hook: When steam dips, this can light up
-  dek: Control Global lists what follows a pressure dip at a coker. Compressors can trip. Plants can shut down and flare.
+  hook: "When steam dips, this can light up"
+  dek: "Control Global lists what follows a pressure dip at a coker. Compressors can trip. Plants can shut down and flare."
 job: The flare is the part of a refinery that neighbours see, so the cost of a steam dip has a face.
 numerals: []
 composition:
@@ -174,14 +170,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF2E88'
-claims:
-- c4
-- c5
-- c6
-- c13
+claims: [c4, c5, c6, c13]
 type:
-  hook: The engineer says he doesn't do AI
-  dek: Thomas Klein does process control engineering at the plant. He presented the pilot TotalEnergies launched with Honeywell in October 2024. One of its jobs is spotting the next steam dip.
+  hook: "The engineer says he doesn't do AI"
+  dek: "\"I do process control engineering,\" Thomas Klein told the room. Then he presented the AI pilot TotalEnergies launched with Honeywell in October 2024. One of its jobs is spotting the next steam dip."
 job: A pen on moving paper shows what the model reads, one line over time, without another screen.
 numerals:
 - value: '2024'
@@ -231,13 +223,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF2E88'
-claims:
-- c33
-- c35
-- c36
+claims: [c33, c35, c36]
 type:
-  hook: 12 minutes before the alarm
-  dek: TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events, an average of 12 minutes ahead of an alarm. Each lit tie is one minute.
+  hook: "12 minutes before the alarm"
+  dek: "TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events, an average of 12 minutes ahead of an alarm. Each lit tie is one minute."
 job: A crossing is a warning everybody has waited at, and ties are a ruler you can count.
 numerals:
 - value: '12'
@@ -293,14 +282,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF2E88'
-claims:
-- c1
-- c16
-- c36
-- c41
+claims: [c1, c16, c36, c41]
 type:
-  hook: 10 to 18 minutes earlier, by another measure
-  dek: A June trade article labeled Sponsored says the models predicted pressure dips 10 to 18 minutes earlier than before. It never says what before means. This isn't the same measure as the 12. Each bay of pipe is one minute.
+  hook: "10 to 18 minutes earlier, by another measure"
+  dek: "A June trade article labeled Sponsored says the models predicted pressure dips 10 to 18 minutes earlier than before. It never says what before means. This isn't the same measure as the 12. Each bay of pipe is one minute."
 job: Minutes become steel bays you can count, and the answer is a stretch rather than a point.
 numerals:
 - value: '10'
@@ -358,11 +343,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF2E88'
-claims:
-- c19
+claims: [c19]
 type:
-  hook: At least twice, operators acted on it
-  dek: Klein said that's how many AI alerts operators had acted on since the steam model went in. The article doesn't say what happened after.
+  hook: "At least twice, operators acted on it"
+  dek: "Klein said that's how many AI alerts operators had acted on since the steam model went in. The article doesn't say what happened after."
 job: The model warns, a person turns the wheel. The glove says whose hands they are.
 numerals:
 - value: twice
@@ -416,12 +400,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c21
-- c38
+claims: [c21, c38]
 type:
-  hook: It scored 75 percent. They didn't keep it
-  dek: A second model predicted the level inside the coke drums. Switching drums also depends on conditions outside its scope.
+  hook: "It scored 75 percent. They didn't keep it"
+  dek: "A second model predicted the level inside the coke drums. Switching drums also depends on conditions outside its scope."
 job: You can see inside for once, and what is inside is messy enough to explain why a level guess was not enough.
 numerals:
 - value: '75'
@@ -475,12 +457,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c23
-- c24
+claims: [c23, c24]
 type:
-  hook: About the same score, over a month
-  dek: A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.
+  hook: "About the same score, over a month"
+  dek: "A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept."
 job: A month becomes a wall you can count, and the repeated lamps say the score is the same.
 numerals:
 - value: '75'
@@ -524,7 +504,7 @@ depth:
 
 ```yaml
 slide: 9
-layout: GRID
+layout: FULL_BLEED
 primary_image:
   subject: one empty operator's chair turned toward us in front of a curved wall of 300 small glowing cream alarm windows, a mug and a headset left on the desk
   rect:
@@ -538,14 +518,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c25
-- c26
-- c29
-- c36
+claims: [c25, c26, c29, c36]
 type:
-  hook: Would you trust it on your shift?
-  dek: In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result here is the companies' own account.
+  hook: "Would you trust it on your shift?"
+  dek: "In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result here is the companies' own account."
 job: The seat is empty because the question is for whoever sits there next.
 numerals:
 - value: '300'
