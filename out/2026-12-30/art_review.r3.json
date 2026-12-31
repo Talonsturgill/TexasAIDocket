@@ -1,0 +1,76 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "93e5fa79b969dff69869340ef3af1ae998afd49b1163257e927eb955c34ba881",
+    "render/slide-01.png": "09310f9936603ef7ed562fd42061104a65e9b5f3ef9555a74806a4b2253b6229",
+    "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "7247dcd58abe356d016a8ce3d5bf0dbc65a2054fddabe73fccc37b6146eaf789",
+    "render/slide-04.png": "8d7ebabe89d2f8aafb88d99c41814e93c24f22df3db29470717f8b276ad06d8b",
+    "slides/slide-09.html": "bb4f1819417ee6f2b1cdd58e6c79923ffcccbba6e495c6af6b2fb74ef258cc15",
+    "render/slide-09.png": "a066d91e8a597048504d383d7dd4342bb8a69b874aa6a26e3fad51c14db7b3bc"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A chrome stovetop kettle with a black phenolic handle and a shut flip cap on the spout. It stands on the right-hand burner of a turquoise range against butter and orange tile. One pink curl of steam leaves the spout and fades to white. An unlit burner and its cast iron grate sit on the left.",
+      "visual_consequence": "Without the headline a reader sees a kettle in the seconds before it whistles. The cap is still shut and only the first pink wisp has left the spout. At thumb size the pink curl is the one warning mark in the frame.",
+      "weakness": "The r2 charges are only partly cleared. Cleared: the base rim is now opaque chrome, and the glow loops are now separate flame shapes. Not cleared, tile r3c2: the flames are long flat wavy blue ribbons, like seaweed fronds, that fan out about 150 px past the kettle on each side. They are not short cones rising from the burner ports. No grate finger visibly meets the kettle base, and there is no dark contact shadow at any touch point. The base floats over a pale blue glow disc, and the grate bars pass behind the flames without touching the base. A band of dark port-like rectangles shows just above the rim, so the lower body reads as see-through. The grates on the left (tile r3c1) and the handle, knob and spout (tile r2c2) are finished.",
+      "repair": "Seat the kettle base on three visible grate fingers, with a dark contact shadow where each finger meets the chrome. Replace the ribbon fronds with 12 to 16 short, crisp blue cones that rise from the burner ports under the base and do not spread beyond its footprint.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "93e5fa79b969dff69869340ef3af1ae998afd49b1163257e927eb955c34ba881",
+        "render/slide-01.png": "09310f9936603ef7ed562fd42061104a65e9b5f3ef9555a74806a4b2253b6229",
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "An empty green leather operator chair on a chrome five-star base with casters, in the near right third. It sits at a curved honey-edged console in front of five teal cabinets that hold walls of calm cream alarm windows. A headset and an orange mug are left on the desk.",
+      "visual_consequence": "A reader sees an empty seat facing a large wall of lit alarm windows. All the windows are calm and none is pink. The shift is unattended, and the question is who sits there next.",
+      "weakness": "The r2 charge is cleared. At the left edge (tile r2c1, x 0 to 40) there is now only a blank teal cabinet strip with no window bezels. At the right edge the wall ends on a pilaster with only a blank teal sliver beyond it. Five panels of 6 by 10 windows hold every window mark in the frame, so the count of 300 stands. Minor faults remain. The leather back still carries thin scratch lines (tile r2c2), which read as wear rather than defect. The bottom-left floor is a soft blurred reflection field, but grout lines hold it as glossy tile (tile r3c1). The casters and the chrome star have contact shadows on the floor (tile r3c2).",
+      "repair": "none required",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "bb4f1819417ee6f2b1cdd58e6c79923ffcccbba6e495c6af6b2fb74ef258cc15",
+        "render/slide-09.png": "a066d91e8a597048504d383d7dd4342bb8a69b874aa6a26e3fad51c14db7b3bc"
+      }
+    }
+  ]
+}

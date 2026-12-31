@@ -1,0 +1,426 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-30, frame 4 of 9, THE FIRST RESULT (c33 c35 c36). LOOK V2 win. THE SHOWSTOPPER.
+     THE LIT RUN TO THE CROSSING. A low eye stands between the rails of a dead straight line across the coastal prairie
+     under a broad blue noon. From the bottom of the frame, FIG.lead_minutes crossties glow signal pink across their tops,
+     one per minute, contiguous, ending at the near edge of a skewed grade crossing whose gate arm is still raised and
+     whose two round lamps are still dark: the alarm has not come. Past the crossing the ties run on unlit to the
+     vanishing point. Track, ties, plates, spikes, ballast, crossing panels, road and mast are built here.
+     The type sits in the cobalt sky, top left, beside the mast. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="file:///home/user/TexasAIDocket/assets/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:136px; width:660px; text-align:left">12 minutes before the alarm</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:640px; text-align:left">TotalEnergies said on November 11th, 2025 that the pilot had forecast five potential events, an average of 12 minutes ahead of an alarm. Each lit tie is one minute.</p>
+<script>window.FIG = {"lead_minutes": 12};</script>
+<script src="file:///home/user/TexasAIDocket/assets/js/noise.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txtype.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txcolor.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txpost.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txdeck.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txlook.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/deck/2026-12-30-earlysteam-bespoke.js"></script>
+<script src="file:///home/user/TexasAIDocket/assets/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from 'file:///home/user/TexasAIDocket/assets/js/three.module.min.js';
+import { init } from 'file:///home/user/TexasAIDocket/assets/js/txthree.js';
+import { initKit } from 'file:///home/user/TexasAIDocket/assets/js/txkit.js';
+
+/* THE TRACK, true scale (metres): standard gauge, 8 ft 6 in by 7 by 9 in timber ties at 22 in centres */
+const S = 0.56;            /* tie centre spacing along the track */
+const TL = 2.59, TH = 0.178, TD = 0.229;   /* tie length (x), height, depth (z) */
+const TOP = 0.06;          /* tie top above the crib ballast (ties stand proud) */
+const RX = 0.755;          /* rail centre lines, +-x (1.435 m gauge plus half a head) */
+const PLATE = 0.018, RAILH = 0.172;
+const GROUND = -0.34;      /* prairie level, below the ballast shoulder */
+/* THE CAMERA: an eye EYE above the tie tops, a normal lens, yawed PSI right so the mast stands inside the frame,
+ * pitched so the horizon falls at YH; the first lit tie is solved to sit at Y0 */
+const FOV = 46, EYE = 1.4, PSI = 1.6, YH = 592, Y0 = 1158;
+/* THE CROSSING: a farm road crossing the line at a skew of PHI, RW half width */
+const PHI = 40, RW = 3.4;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURE ---- */
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'lead_minutes') throw new Error('FIG must carry exactly lead_minutes: ' + keys);
+  const NLIT = FIG.lead_minutes;
+  if (!Number.isInteger(NLIT) || NLIT < 1 || NLIT > 30) throw new Error('lead_minutes must be a whole count of minutes: ' + NLIT);
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The first result", counter: "04 / 09", src: "c33 c35 c36", fit: { min: 84, max: 110, maxLines: 2 } });
+  const rad = Math.PI / 180, rng = CH.rng(20261204);
+
+  /* ---- THE WORLD: the win tone's broad blue noon, a few more clouds than the preset ---- */
+  const W2 = Object.assign({}, W, { clouds: 0.3, sunDisc: 0, zenith: 0x1250c0, horizon: 0x9cd8ff, span: 0.2 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 4000 });
+  const f = (CH.H / 2) / Math.tan(FOV / 2 * rad), pitch = Math.atan((CH.H / 2 - YH) / f);
+  const CAM = [0, TOP + EYE, 0];
+  const LOOK = [CAM[0] + 100 * Math.sin(PSI * rad) * Math.cos(pitch), CAM[1] - 100 * Math.sin(pitch), CAM[2] - 100 * Math.cos(PSI * rad) * Math.cos(pitch)];
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.sky(R, W2);
+
+  /* ---- THE RUN, solved by projection: the first lit tie's top centre lands at Y0 ---- */
+  const yAt = (t) => CH.project(THREE, R, [0, TOP, -t])[1];
+  let lo = 0.8, hi = 20; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (yAt(m) > Y0) lo = m; else hi = m; }
+  const T0 = (lo + hi) / 2;
+  const tLit = []; for (let k = 0; k < NLIT; k++) tLit.push(T0 + k * S);
+  const TLAST = tLit[NLIT - 1];
+  const PANEL_NEAR = TLAST + TD / 2 + 0.2;              /* the crossing's near edge, one crib past the last lit tie */
+  const HP = RW / Math.cos(PHI * rad) + 1.6 * Math.tan(PHI * rad);   /* half length of the panel strip along the track */
+  const ZC = -(PANEL_NEAR + HP);                        /* the road's centre line meets the track here */
+  const PANEL_FAR = PANEL_NEAR + 2 * HP;
+
+  /* ---- MATERIALS ---- */
+  /* creosoted timber: weathered warm brown, long split grain, checks, sun bleach on top */
+  const woodPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 41 : 41);
+    g.fillStyle = bump ? '#8a8a8a' : '#6e4a33'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 46; i++) { const y = r() * h, hh = 6 + r() * 40, c = r();
+      g.fillStyle = bump ? 'rgba(' + (c > 0.5 ? '200,200,200' : '60,60,60') + ',0.18)' : (c > 0.55 ? 'rgba(170,128,92,' + (0.12 + 0.2 * r()) + ')' : 'rgba(58,30,26,' + (0.12 + 0.2 * r()) + ')'); g.fillRect(0, y, w, hh); }
+    for (let i = 0; i < 520; i++) { const y = r() * h, a = 1 + r() * 4, ph = r() * 6.28, lw = 0.6 + r() * 1.8, dk = r() > 0.4;
+      g.strokeStyle = bump ? (dk ? 'rgba(20,20,20,0.5)' : 'rgba(240,240,240,0.3)') : (dk ? 'rgba(40,20,18,' + (0.18 + 0.3 * r()) + ')' : 'rgba(196,156,112,' + (0.1 + 0.2 * r()) + ')');
+      g.lineWidth = lw; g.beginPath(); for (let x = 0; x <= w; x += 16) { const yy = y + Math.sin(x / w * 9 + ph) * a; if (x) g.lineTo(x, yy); else g.moveTo(x, yy); } g.stroke(); }
+    /* checks: long dark splits that wander with the grain */
+    for (let i = 0; i < 22; i++) { let x = r() * w, y = r() * h; const L = 80 + r() * 520;
+      g.strokeStyle = bump ? 'rgba(0,0,0,0.8)' : 'rgba(40,20,20,0.55)'; g.lineWidth = 0.7 + r() * 1.1; g.beginPath(); g.moveTo(x, y);
+      for (let s = 0; s < L; s += 12) { x += 12; y += (r() - 0.5) * 1.2; g.lineTo(x, y); } g.stroke(); }
+  };
+  const woodMap = CH.canvasTex(THREE, 2048, 512, woodPaint(false));
+  const woodBump = CH.canvasTex(THREE, 2048, 512, woodPaint(true)); woodBump.colorSpace = THREE.NoColorSpace;
+  [woodMap, woodBump].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
+  const tieMat = new THREE.MeshStandardMaterial({ name: 'creosote-timber-tie', color: 0xd6bcaa, map: woodMap, bumpMap: woodBump, bumpScale: 2.2, roughness: 0.88 });
+  tieMat.userData.txSurface = 'wood';
+  /* the rail: rolled steel weathered to rust on web and foot, the running band of the head polished by wheels */
+  const railMat = new THREE.MeshStandardMaterial({ name: 'rail-steel-rust', color: 0x8a4e34, metalness: 0.45, roughness: 0.62 });
+  const headMat = new THREE.MeshStandardMaterial({ name: 'rail-head-polished-steel', color: 0xe6ecf6, metalness: 1.0, roughness: 0.2 });
+  const plateMat = new THREE.MeshStandardMaterial({ name: 'tie-plate-cast-steel', color: 0x7c4a36, metalness: 0.55, roughness: 0.55 });
+  const spikeMat = new THREE.MeshStandardMaterial({ name: 'cut-spike-steel', color: 0x5f4a4a, metalness: 0.6, roughness: 0.5 });
+
+  /* crushed granite ballast, warm rose and tan, a stone map with a gap between every stone */
+  const ballPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(77); const pal = ['#c79a86', '#b98e7e', '#d6b49a', '#a7848a', '#caa894', '#9c7a7e', '#e0c2a6', '#b08070'];
+    g.fillStyle = bump ? '#202020' : '#5a3e48'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4200; i++) { const cx = r() * w, cy = r() * h, R0 = 7 + r() * 15, n = 5 + Math.floor(r() * 4), a0 = r() * 6.28, col = pal[Math.floor(r() * pal.length)];
+      const pts = []; for (let k = 0; k < n; k++) { const a = a0 + k / n * 6.28, rr = R0 * (0.7 + 0.45 * r()); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.85]); }
+      [-w, 0, w].forEach((dx) => [-h, 0, h].forEach((dy) => { if (Math.abs(cx + dx - w / 2) > w / 2 + 30 || Math.abs(cy + dy - h / 2) > h / 2 + 30) return;
+        g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p[0] + dx, p[1] + dy) : g.moveTo(p[0] + dx, p[1] + dy)); g.closePath();
+        if (bump) { const gr = g.createRadialGradient(cx + dx - R0 * 0.3, cy + dy - R0 * 0.3, 1, cx + dx, cy + dy, R0); gr.addColorStop(0, '#f0f0f0'); gr.addColorStop(1, '#707070'); g.fillStyle = gr; g.fill(); }
+        else { g.fillStyle = col; g.fill(); const gr = g.createLinearGradient(cx + dx - R0, cy + dy - R0, cx + dx + R0, cy + dy + R0); gr.addColorStop(0, 'rgba(255,240,220,0.28)'); gr.addColorStop(0.55, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(60,30,60,0.32)'); g.fillStyle = gr; g.fill(); } })); }
+  };
+  const ballMap = CH.canvasTex(THREE, 1024, 1024, ballPaint(false)), ballBump = CH.canvasTex(THREE, 1024, 1024, ballPaint(true)); ballBump.colorSpace = THREE.NoColorSpace;
+  [ballMap, ballBump].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
+  const ballMat = new THREE.MeshStandardMaterial({ name: 'crushed-granite-ballast', color: 0xffffff, map: ballMap, bumpMap: ballBump, bumpScale: 3.0, roughness: 0.93 });
+  ballMat.userData.txSurface = 'concrete';
+
+  /* ---- THE BALLAST BED: a flat top, shoulders falling to the prairie, UVs in metres (1.2 m tile) ---- */
+  const strip = (xs, ys, z0, z1, nz, tile) => {
+    const nx = xs.length, pos = [], uv = [], idx = [];
+    for (let j = 0; j <= nz; j++) { const z = z0 + (z1 - z0) * Math.pow(j / nz, 2.2); for (let i = 0; i < nx; i++) { pos.push(xs[i], ys[i], z); uv.push(xs[i] / tile, -z / tile); } }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1; idx.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  };
+  const bed = new THREE.Mesh(strip([-3.4, -2.6, -1.85, -0.9, 0, 0.9, 1.85, 2.6, 3.4], [GROUND - 0.02, -0.24, -0.01, 0, 0, 0, -0.01, -0.24, GROUND - 0.02], 3, -900, 900, 1.2), ballMat);
+  bed.name = 'ballast-bed'; bed.receiveShadow = true; bed.userData.txBevel = false; R.scene.add(bed);
+
+  /* ---- THE PRAIRIE ---- */
+  const ground = TXT.ground(R, { surface: 'grass', size: 1800, color: 0x8a843c, seed: 1204 });
+  ground.position.y = GROUND;
+
+  /* ---- THE TIES ---- */
+  const tieGeo = (seed) => { const g = TXT.roundedBox(TL, TH, TD, 0.014, tieMat).geometry.clone(); K.uvBox(g, 2.6); const uv = g.attributes.uv, r = CH.rng(seed), du = r(), dv = r();
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + du, uv.getY(i) + dv); return g; };
+  const plateGeo = TXT.roundedBox(0.356, PLATE, 0.197, 0.006, plateMat).geometry;
+  const spikeGeo = TXT.roundedBox(0.03, 0.016, 0.026, 0.004, spikeMat).geometry;
+  const trackParts = new THREE.Group(); trackParts.name = 'track'; R.scene.add(trackParts);
+  const plateList = [], spikeList = [];
+  const dressTie = (x, y, z, yaw) => {   /* two plates and eight cut spikes on a tie top at y */
+    [-RX, RX].forEach((rx) => { const px = x + rx + (rx > 0 ? 0.012 : -0.012); plateList.push([px, y + PLATE / 2, z, yaw]);
+      [[-0.06, -0.07], [0.06, 0.07], [-0.06, 0.05], [0.06, -0.05]].forEach((q, i) => spikeList.push([px + q[0] * 1.0 + (q[0] > 0 ? 0.0 : 0), y + PLATE + 0.008, z + q[1], yaw + (i % 2) * 0.3])); });
+  };
+  /* the lit ties, one per minute, each its own mesh with a routed glowing seam along its top */
+  const litTies = [], seams = [], spills = [];
+  const glowTex = CH.canvasTex(THREE, 256, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const SEAM_W = 0.13;
+  for (let k = 0; k < NLIT; k++) {
+    const t = tLit[k], yaw = (rng() - 0.5) * 0.012, x = (rng() - 0.5) * 0.03;
+    const tie = new THREE.Mesh(tieGeo(100 + k), tieMat); tie.position.set(x, TOP - TH / 2, -t); tie.rotation.y = yaw; tie.name = 'tie-lit-' + k; tie.castShadow = tie.receiveShadow = true; trackParts.add(tie); litTies.push(tie);
+    /* the seam: a pink glow inlaid in a routed groove, three runs between and outside the plates */
+    const sm = new THREE.MeshBasicMaterial({ name: 'accent-seam', color: CH.ACCENT, toneMapped: false }); sm.userData.txSurface = false;
+    const seam = new THREE.Group(); seam.name = 'lit-seam-' + k;
+    [[-TL / 2 + 0.06, -RX - 0.2], [-RX + 0.2, RX - 0.2], [RX + 0.2, TL / 2 - 0.06]].forEach((s) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(s[1] - s[0], 0.004, SEAM_W), sm); m.position.set((s[0] + s[1]) / 2, TH / 2 - 0.0005, 0); m.userData.txBevel = false; m.castShadow = false; m.userData.noCast = true; seam.add(m);
+      /* the groove's two walls: one catches the key, one is in shade */
+      [[-1, 0x3a1e1a], [1, 0x9a6a52]].forEach((wl) => { const wm = new THREE.Mesh(new THREE.BoxGeometry(s[1] - s[0], 0.012, 0.006), new THREE.MeshStandardMaterial({ name: 'groove-wall-timber', color: wl[1], roughness: 0.9 })); wm.position.set((s[0] + s[1]) / 2, TH / 2 - 0.004, wl[0] * (SEAM_W / 2 + 0.003)); wm.userData.txBevel = false; seam.add(wm); });
+    });
+    tie.add(seam); seams.push(sm);
+    /* the spill: the seam's light lying on the crib stones either side */
+    const spm = new THREE.MeshBasicMaterial({ name: 'accent-spill', map: glowTex, color: CH.ACCENT, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); spm.userData.txSurface = false;
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(TL + 0.3, 0.42), spm); sp.rotation.x = -Math.PI / 2; sp.position.set(x, 0.012, -t); sp.renderOrder = 3; sp.userData.txBevel = false; sp.name = 'lit-spill-' + k; TXT.add(R, sp, { cast: false, receive: false }); spills.push(sp);
+    dressTie(x, TOP, -t, yaw);
+  }
+  if (litTies.length !== NLIT || seams.length !== NLIT) throw new Error('drew ' + litTies.length + ' lit ties for ' + NLIT + ' minutes');
+  /* the unlit ties: four near the lens before the run, every tie past the crossing to the horizon */
+  const darkT = []; for (let k = 1; k <= 5; k++) darkT.push(T0 - k * S);
+  for (let t = PANEL_FAR + 0.3; t < 760; t += S) darkT.push(t);
+  const farTieGeo = tieGeo(7), tieInst = new THREE.InstancedMesh(farTieGeo, tieMat, darkT.length), m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler();
+  darkT.forEach((t, i) => { const yaw = (rng() - 0.5) * 0.02, x = (rng() - 0.5) * 0.04, y = TOP - TH / 2 + (rng() - 0.5) * 0.008; q4.setFromEuler(e4.set(0, yaw, 0)); m4.compose(new THREE.Vector3(x, y, -t), q4, new THREE.Vector3(1, 1, 1)); tieInst.setMatrixAt(i, m4); if (t > 0) dressTie(x, TOP, -t, yaw); });
+  tieInst.name = 'ties-unlit'; tieInst.castShadow = tieInst.receiveShadow = true; trackParts.add(tieInst);
+  const inst = (geo, mat, list, name) => { const im = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((p, i) => { q4.setFromEuler(e4.set(0, p[3], 0)); m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q4, new THREE.Vector3(1, 1, 1)); im.setMatrixAt(i, m4); }); im.name = name; im.castShadow = im.receiveShadow = true; trackParts.add(im); return im; };
+  inst(plateGeo, plateMat, plateList.filter((p) => -p[2] < PANEL_NEAR || -p[2] > PANEL_FAR), 'tie-plates');
+  inst(spikeGeo, spikeMat, spikeList.filter((p) => -p[2] < PANEL_NEAR || -p[2] > PANEL_FAR), 'cut-spikes');
+
+  /* ---- THE RAILS: an extruded rail section (head, web, foot), its running band polished ---- */
+  const rs = new THREE.Shape(); [[-0.076, 0], [0.076, 0], [0.076, 0.011], [0.02, 0.03], [0.0085, 0.045], [0.0085, 0.118], [0.02, 0.128], [0.037, 0.137], [0.037, 0.162], [0.03, 0.169], [0.015, 0.172], [-0.015, 0.172], [-0.03, 0.169], [-0.037, 0.162], [-0.037, 0.137], [-0.02, 0.128], [-0.0085, 0.118], [-0.0085, 0.045], [-0.02, 0.03], [-0.076, 0.011]].forEach((p, i) => i ? rs.lineTo(p[0], p[1]) : rs.moveTo(p[0], p[1]));
+  const RLEN = 1000;
+  [-RX, RX].forEach((rx, i) => {
+    const g = new THREE.ExtrudeGeometry(rs, { depth: RLEN, bevelEnabled: false, steps: 1, curveSegments: 4 }); g.translate(0, 0, -RLEN + 3);
+    const rail = new THREE.Mesh(g, railMat); rail.position.set(rx, TOP + PLATE, 0); rail.name = 'rail-' + i; rail.castShadow = rail.receiveShadow = true; rail.userData.txBevel = false; trackParts.add(rail);
+    const band = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.002, RLEN), headMat); band.position.set(rx + (rx < 0 ? 0.006 : -0.006), TOP + PLATE + RAILH + 0.0006, -RLEN / 2 + 3); band.userData.txBevel = false; band.name = 'rail-running-band-' + i; trackParts.add(band);
+  });
+
+  /* ---- THE CROSSING: moulded rubber panels to the rail head, a raised tread worn smooth in the tyre paths, bevelled
+   * edges, lag bolts in cast washers, flangeways open beside each rail, asphalt header strips meeting each end ---- */
+  const panPaint = (bump) => (g, w, h) => { const r = CH.rng(55); g.fillStyle = bump ? '#5a5a5a' : '#4f4760'; g.fillRect(0, 0, w, h);
+    const P = 32;   /* the moulded tread: a raised diamond lug on a 32 px pitch */
+    for (let y = 0; y < h + P; y += P) for (let x = ((y / P) % 2) * P / 2; x < w + P; x += P) {
+      g.beginPath(); g.moveTo(x, y - 11); g.lineTo(x + 11, y); g.lineTo(x, y + 11); g.lineTo(x - 11, y); g.closePath();
+      g.fillStyle = bump ? '#e0e0e0' : 'rgba(132,120,150,0.55)'; g.fill();
+      if (!bump) { g.fillStyle = 'rgba(28,22,44,0.5)'; g.beginPath(); g.moveTo(x, y + 11); g.lineTo(x + 11, y); g.lineTo(x + 13, y + 2); g.lineTo(x, y + 14); g.closePath(); g.fill(); } }
+    for (let i = 0; i < 6000; i++) { const v = r(); g.fillStyle = bump ? (v > 0.5 ? 'rgba(200,200,200,.15)' : 'rgba(40,40,40,.15)') : (v > 0.5 ? 'rgba(170,150,170,.14)' : 'rgba(30,24,40,.16)'); const q = 1 + r() * 2; g.fillRect(r() * w, r() * h, q, q); }
+    for (let i = 0; i < 4; i++) { const y = (0.14 + 0.22 * i + 0.04 * r()) * h, hh = h * (0.07 + 0.04 * r());   /* tyre paths worn the lugs flat and dusted them pale */
+      const gr = g.createLinearGradient(0, y, 0, y + hh); gr.addColorStop(0, 'rgba(150,132,128,0)'); gr.addColorStop(0.5, bump ? 'rgba(90,90,90,.85)' : 'rgba(150,132,128,.5)'); gr.addColorStop(1, 'rgba(150,132,128,0)'); g.fillStyle = gr; g.fillRect(0, y, w, hh); }
+    for (let i = 0; i < 30; i++) { g.strokeStyle = bump ? 'rgba(0,0,0,.6)' : 'rgba(20,16,30,.5)'; g.lineWidth = 1 + r() * 1.5; let x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 30; y += (r() - 0.5) * 30; g.lineTo(x, y); } g.stroke(); } };
+  const panMap = CH.canvasTex(THREE, 1024, 1024, panPaint(false)), panBump = CH.canvasTex(THREE, 1024, 1024, panPaint(true)); panBump.colorSpace = THREE.NoColorSpace;
+  [panMap, panBump].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.rotation = PHI * rad; });
+  const panelMat = new THREE.MeshStandardMaterial({ name: 'moulded-rubber-crossing-panel', color: 0xd8d0e6, map: panMap, bumpMap: panBump, bumpScale: 2.4, roughness: 0.86 });
+  panelMat.userData.txSurface = 'rubber';
+  const boltMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-lag-bolt', color: 0xb8bcc8, metalness: 0.85, roughness: 0.35 });
+  const boltGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.016, 6), washGeo = new THREE.CylinderGeometry(0.04, 0.042, 0.008, 20);
+  const boltL = [];
+  const PT = TOP + PLATE + RAILH + 0.003, NPAN = 4, PL = 2 * HP / NPAN;
+  [[-RX + 0.037 + 0.065, RX - 0.037 - 0.065], [RX + 0.037 + 0.065, 1.62], [-1.62, -RX - 0.037 - 0.065]].forEach((sx) => {
+    for (let p = 0; p < NPAN; p++) { const pn = TXT.roundedBox(sx[1] - sx[0] - 0.01, 0.2, PL - 0.03, 0.035, panelMat); pn.geometry = pn.geometry.clone(); K.uvBox(pn.geometry, 1.6); const zc = -(PANEL_NEAR + PL * (p + 0.5)); pn.position.set((sx[0] + sx[1]) / 2, PT - 0.1, zc); pn.name = 'crossing-panel'; TXT.add(R, pn); trackParts.attach(pn);
+      const wdt = sx[1] - sx[0], nb2 = wdt > 1 ? 3 : 2;   /* lag bolts along both ends of every panel */
+      for (let bI = 0; bI < nb2; bI++) [-1, 1].forEach((e) => boltL.push([sx[0] + wdt * (bI + 0.5) / nb2, zc + e * (PL / 2 - 0.12)]));
+      if (p === 0) { const nose = TXT.roundedBox(sx[1] - sx[0] - 0.01, 0.17, 0.03, 0.006, new THREE.MeshStandardMaterial({ name: 'panel-steel-nosing', color: 0x8a8296, metalness: 0.7, roughness: 0.42 })); nose.position.set((sx[0] + sx[1]) / 2, PT - 0.088, -PANEL_NEAR + 0.006); TXT.add(R, nose); trackParts.attach(nose); } }
+  });
+  { const bI = new THREE.InstancedMesh(boltGeo, boltMat, boltL.length), wI = new THREE.InstancedMesh(washGeo, boltMat, boltL.length);
+    boltL.forEach((q, i) => { m4.compose(new THREE.Vector3(q[0], PT + 0.012, q[1]), q4.setFromEuler(e4.set(0, i * 0.7, 0)), new THREE.Vector3(1, 1, 1)); bI.setMatrixAt(i, m4); m4.compose(new THREE.Vector3(q[0], PT + 0.003, q[1]), q4, new THREE.Vector3(1, 1, 1)); wI.setMatrixAt(i, m4); });
+    bI.name = 'panel-lag-bolts'; wI.name = 'panel-bolt-washers'; TXT.add(R, bI); TXT.add(R, wI); }
+  /* asphalt header strips: a darker hot patch poured against each outer panel end, its top rolled to the panel */
+  { const patch = new THREE.MeshStandardMaterial({ name: 'asphalt-header-patch', color: 0x5a4c66, roughness: 0.92 }); patch.userData.txSurface = 'concrete';
+    [-1, 1].forEach((sd) => { const hs = TXT.roundedBox(0.42, 0.16, 2 * HP + 0.5, 0.04, patch); hs.position.set(sd * (1.62 + 0.21), PT - 0.085, -(PANEL_NEAR + HP)); hs.name = 'asphalt-header'; TXT.add(R, hs, { cast: false }); }); }
+  { const ang = new THREE.MeshStandardMaterial({ name: 'flangeway-steel-angle', color: 0x6f5a5a, metalness: 0.7, roughness: 0.45 });
+    [-1, 1].forEach((sd) => [-1, 1].forEach((io) => { const x = sd * RX + io * (0.037 + 0.065); const a = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 2 * HP - 0.02), ang); a.position.set(x - io * 0.006, PT - 0.004, -(PANEL_NEAR + HP)); a.userData.txBevel = false; trackParts.add(a); })); }
+  /* the road: asphalt on a raised grade that ramps up to the panels, with its painted edge and centre lines */
+  const r_ = [Math.cos(PHI * rad), -Math.sin(PHI * rad)], n_ = [Math.sin(PHI * rad), Math.cos(PHI * rad)];
+  const roadY = (x) => { const a = Math.abs(x); if (a < 1.62) return PT - 0.012; const s = Math.min(1, (a - 1.62) / 9); return PT - 0.012 + (GROUND + 0.04 - PT) * s * s * (3 - 2 * s); };
+  const roadGrid = (v0, v1, nv, mat, lift, name) => {
+    const nu = 220, U = 150, pos = [], uv = [], idx = [];
+    for (let j = 0; j <= nu; j++) { const u = -U + 2 * U * j / nu; for (let i = 0; i <= nv; i++) { const v = v0 + (v1 - v0) * i / nv, x = r_[0] * u + n_[0] * v, z = ZC + r_[1] * u + n_[1] * v; pos.push(x, roadY(x) + lift - (lift > 0 && Math.abs(x) < 1.75 ? 0.12 : 0), z);   /* no paint in the flangeways */ uv.push(u / 3, v / 3); } }
+    for (let j = 0; j < nu; j++) for (let i = 0; i < nv; i++) { const a = j * (nv + 1) + i, b = a + 1, c = a + nv + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.userData.txBevel = false; m.name = name; R.scene.add(m); return m;
+  };
+  const asph = new THREE.MeshStandardMaterial({ name: 'asphalt-farm-road', color: 0x7a6a78, roughness: 0.9 });
+  roadGrid(-RW - 0.6, RW + 0.6, 8, asph, -0.006, 'farm-road');
+  const white = new THREE.MeshStandardMaterial({ name: 'road-paint-white', color: 0xf2efe6, roughness: 0.6 }), yel = new THREE.MeshStandardMaterial({ name: 'road-paint-yellow', color: 0xf2b41c, roughness: 0.6 });
+  roadGrid(RW - 0.25, RW - 0.15, 1, white, 0.004, 'edge-line'); roadGrid(-RW + 0.15, -RW + 0.25, 1, white, 0.004, 'edge-line');
+  roadGrid(-0.16, -0.06, 1, yel, 0.004, 'centre-line'); roadGrid(0.06, 0.16, 1, yel, 0.004, 'centre-line');
+
+  /* ---- THE MAST: galvanized pipe on a concrete footing, a gate mechanism with its arm raised, two dark round lamps
+   * turned to the road behind them, a blank crossbuck and a bell. Nothing is lit: the alarm has not come. ---- */
+  const galv = new THREE.MeshStandardMaterial({ name: 'galv-steel-mast', color: 0xc4ccd8, metalness: 0.85, roughness: 0.38 });
+  const blackPaint = new THREE.MeshStandardMaterial({ name: 'signal-black-paint', color: 0x23263a, roughness: 0.45, metalness: 0.2 });
+  const lensOff = new THREE.MeshPhysicalMaterial({ name: 'signal-lens-glass-unlit', color: 0x6a1420, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, metalness: 0.1 });
+  const conc = new THREE.MeshStandardMaterial({ name: 'conc-footing', color: 0xb8a088, roughness: 0.92 });
+  const buckMat = new THREE.MeshStandardMaterial({ name: 'crossbuck-sheeting-white', color: 0xe6e2d8, roughness: 0.55 });
+  const MX = 4.3, MZ = ZC - MX * Math.tan(PHI * rad) + RW / Math.cos(PHI * rad) + 0.95;
+  const mast = new THREE.Group(); mast.name = 'crossing-mast'; mast.position.set(MX, GROUND + 0.05, MZ); R.scene.add(mast);
+  const foot = TXT.roundedBox(0.8, 0.3, 0.8, 0.04, conc); foot.position.y = 0.0; mast.add(foot);
+  const MH = 4.9; const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.062, MH, 32), galv); pipe.position.y = 0.2 + MH / 2; mast.add(pipe);
+  const baseFl = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.05, 32), galv); baseFl.position.y = 0.235; mast.add(baseFl);
+  /* the facing of the lamp pair the camera sees: toward traffic that has crossed, turned a quarter toward the lens */
+  const nB = [-Math.cos(PHI * rad), Math.sin(PHI * rad)], faceYaw = Math.atan2(nB[0], nB[1]);
+  const head = new THREE.Group(); head.rotation.y = faceYaw; head.position.y = 0.2; mast.add(head);
+  const arm = TXT.roundedBox(1.15, 0.09, 0.07, 0.02, galv); arm.position.set(0, 3.0, 0); head.add(arm);
+  [-0.38, 0.38].forEach((lx, i) => {
+    const L = new THREE.Group(); L.position.set(lx, 3.0, 0.06); head.add(L);
+    const back = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.255, 0.03, 48), blackPaint); back.rotation.x = Math.PI / 2; back.position.z = 0.02; L.add(back);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.255, 0.012, 10, 48), galv); rim.position.z = 0.036; L.add(rim);
+    const house = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.22, 40), blackPaint); house.rotation.x = Math.PI / 2; house.position.z = -0.09; L.add(house);
+    const lens = new THREE.Mesh(new THREE.SphereGeometry(0.15, 40, 20), lensOff); lens.scale.z = 0.3; lens.position.z = 0.05; lens.name = 'lamp-dark-' + i; L.add(lens);
+    const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.175, 0.26, 40, 1, true, -Math.PI / 2, Math.PI), blackPaint); hood.material = blackPaint; hood.rotation.x = Math.PI / 2; hood.rotation.y = 0; hood.position.z = 0.16; L.add(hood);
+    /* the back pair facing the other way, the backs of their housings toward us */
+    const bh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.22, 40), blackPaint); bh.rotation.x = Math.PI / 2; bh.position.z = -0.3; L.add(bh);
+  });
+  /* the crossbuck: two thick aluminium blades with a rolled border, on a galvanized channel bracket clamped to the pipe
+   * by two U bolts; blank, no lettering */
+  const rimMat = new THREE.MeshStandardMaterial({ name: 'crossbuck-aluminium-edge', color: 0x9aa2b4, metalness: 0.8, roughness: 0.4 });
+  [-1, 1].forEach((s) => { const g = new THREE.Group(); g.position.set(0, 4.25, 0.11); g.rotation.z = s * Math.PI / 4; head.add(g);
+    const b = TXT.roundedBox(1.22, 0.228, 0.045, 0.014, buckMat); b.position.z = 0.0; g.add(b);
+    [-1, 1].forEach((e) => { const ed = TXT.roundedBox(1.2, 0.018, 0.014, 0.005, rimMat); ed.position.set(0, e * 0.104, 0.026); g.add(ed); });
+    [-1, 1].forEach((e) => { const ed = TXT.roundedBox(0.018, 0.2, 0.014, 0.005, rimMat); ed.position.set(e * 0.6, 0, 0.026); g.add(ed); });
+    [-0.42, 0.42].forEach((rx) => { const rv = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.012, 12), rimMat); rv.rotation.x = Math.PI / 2; rv.position.set(rx, 0, 0.028); g.add(rv); }); });
+  const bracket = TXT.roundedBox(0.11, 0.62, 0.05, 0.012, galv); bracket.position.set(0, 4.25, 0.07); head.add(bracket);
+  [4.06, 4.44].forEach((uy) => { const u = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.009, 8, 24, Math.PI), galv); u.position.set(0, uy, 0.0); u.rotation.set(-Math.PI / 2, 0, 0); head.add(u);
+    [-1, 1].forEach((e) => { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.1, 8), galv); leg.rotation.x = Math.PI / 2; leg.position.set(e * 0.068, uy, 0.05); head.add(leg); });
+    [-1, 1].forEach((e) => { const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.02, 6), galv); nut.rotation.x = Math.PI / 2; nut.position.set(e * 0.068, uy, 0.1); head.add(nut); }); });
+  const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.04, 6), galv); bolt.rotation.x = Math.PI / 2; bolt.position.set(0, 4.25, 0.15); head.add(bolt);
+  const bell = TXT.lathe([[0.001, 0], [0.13, 0.0], [0.12, 0.04], [0.09, 0.12], [0.05, 0.16], [0.001, 0.17]], blackPaint, { segments: 40 }); bell.position.y = MH + 0.2; mast.add(bell);
+  /* the gate mechanism and the raised arm, standing straight up: oxide and white bands, its own lamps dark */
+  const gateG = new THREE.Group(); gateG.rotation.y = faceYaw + Math.PI / 2; gateG.position.y = 0.2; mast.add(gateG);
+  const mech = TXT.roundedBox(0.36, 0.62, 0.3, 0.04, blackPaint); mech.position.set(0, 1.25, 0.26); gateG.add(mech);
+  const gtex = CH.canvasTex(THREE, 64, 1024, (g, w, h) => { const n = 18; for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#f4f0e6' : '#c8452b'; g.beginPath(); const y = i * h / n; g.moveTo(0, y); g.lineTo(w, y - w * 0.8); g.lineTo(w, y - w * 0.8 + h / n); g.lineTo(0, y + h / n); g.closePath(); g.fill(); } });
+  const gArmMat = new THREE.MeshStandardMaterial({ name: 'gate-arm-paint', map: gtex, color: 0xffffff, roughness: 0.5 });
+  gtex.wrapS = gtex.wrapT = THREE.RepeatWrapping; gtex.repeat.set(1, 1);
+  const gArm = TXT.roundedBox(0.12, 7.2, 0.09, 0.03, gArmMat); gArm.geometry = gArm.geometry.clone(); K.uvBox(gArm.geometry, 7.2); gArm.position.set(0, 1.4 + 3.6, 0.48); gArm.name = 'gate-arm-raised'; gateG.add(gArm);
+  const cw = TXT.roundedBox(0.28, 0.5, 0.16, 0.03, blackPaint); cw.position.set(0, 1.05, 0.48); gateG.add(cw);
+  const piv = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.34, 20), galv); piv.rotation.x = Math.PI / 2; piv.position.set(0, 1.38, 0.4); gateG.add(piv);
+  mast.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  TXT.contact(R, foot);
+
+  /* ---- THE GRASS: dense prairie blocks either side of the bed, kept off the road ---- */
+  const onRoad = (x, z, pad) => Math.abs((x - 0) * n_[0] + (z - ZC) * n_[1]) < RW + 0.55 + (pad || 0);
+  const blocks = [];
+  let nb = 0;
+  const placeBlock = (x, z, bw, seed) => {   /* a block on the road splits into four smaller ones, down to 2 m, so the grass meets the road edge */
+    const corners = [[x - bw / 2, z - bw / 2], [x + bw / 2, z - bw / 2], [x - bw / 2, z + bw / 2], [x + bw / 2, z + bw / 2], [x, z]];
+    if (corners.some((c) => onRoad(c[0], c[1], 0))) { if (bw > 1.1) [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((q, i) => placeBlock(x + q[0] * bw / 4, z + q[1] * bw / 4, bw / 2, seed * 4 + i)); return; }
+    const p = K.make('pasture', { width: bw, depth: bw, height: 0.62, density: z > -36 ? 2.4 : 0.9, season: seed % 3 ? 'summer' : 'spring', seed: seed % 997 });
+    p.position.set(x, GROUND, z); R.scene.add(p); blocks.push(p); nb++;
+  };
+  for (let side = -1; side <= 1; side += 2) for (let zi = 0; zi < 7; zi++) for (let xi = 0; xi < 3; xi++) {
+    const bw = 8; placeBlock(side * (2.75 + bw / 2 + xi * bw), -(1 + bw / 2 + zi * bw), bw, 30 + zi * 3 + xi + (side > 0 ? 50 : 0));
+  }
+  TXT.scatter(R, { kind: 'grass', count: 3200, area: [-80, -400, 80, -50], avoid: [[-3.6, -420, 3.6, 0]], seed: 1230 });
+  TXT.scatter(R, { kind: 'grass', count: 1400, area: [-30, -60, 30, 0], avoid: [[-3.0, -70, 3.0, 2]], seed: 1231 });
+
+  /* ---- HAND MADE CLUMPS near the lens, tall seed grass that flexes in the Gulf wind (they act in the film) ---- */
+  const bladeMat = new THREE.MeshStandardMaterial({ name: 'grass-blade', vertexColors: true, roughness: 0.75, side: THREE.DoubleSide });
+  bladeMat.userData.txSurface = false;
+  const clump = (seed, H) => {
+    const r = CH.rng(seed), pos = [], col = [], idx = []; let base = 0;
+    const cA = new THREE.Color(0x6f8a34), cB = new THREE.Color(0xe2c46a), c = new THREE.Color();
+    for (let b = 0; b < 34; b++) {
+      const a = r() * 6.28, lean = 0.15 + r() * 0.5, h = H * (0.55 + r() * 0.5), w0 = 0.008 + r() * 0.006, bx = Math.cos(a) * 0.05 * r(), bz = Math.sin(a) * 0.05 * r(), gold = r();
+      const segs = 6; for (let s = 0; s <= segs; s++) { const t = s / segs, bend = lean * t * t, y = h * t * (1 - 0.15 * t), off = h * bend * 0.7, w = w0 * (1 - t * 0.92);
+        const cx2 = bx + Math.cos(a) * off, cz2 = bz + Math.sin(a) * off, px = -Math.sin(a) * w, pz = Math.cos(a) * w;
+        pos.push(cx2 - px, y, cz2 - pz, cx2 + px, y, cz2 + pz); c.copy(cA).lerp(cB, Math.min(1, gold * 0.9 + t * 0.5)); col.push(c.r, c.g, c.b, c.r, c.g, c.b); }
+      for (let s = 0; s < segs; s++) { const q = base + s * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } base += (segs + 1) * 2;
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, bladeMat); m.castShadow = true; m.userData.txBevel = false;
+    const grp = new THREE.Group(); grp.add(m);
+    for (let k = 0; k < 6; k++) { const a = r() * 6.28, h = H * (1.05 + r() * 0.3), l = 0.1 + r() * 0.15;   /* seed heads on bare stems */
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.003, h, 5), new THREE.MeshStandardMaterial({ name: 'grass-stem', color: 0xc8b070, roughness: 0.8 })); st.position.set(Math.cos(a) * h * l * 0.5, h / 2, Math.sin(a) * h * l * 0.5); st.rotation.set(Math.sin(a) * l, 0, -Math.cos(a) * l); st.userData.txBevel = false; grp.add(st);
+      const hd = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), new THREE.MeshStandardMaterial({ name: 'grass-seed-head', color: 0xe8cf86, roughness: 0.8 })); hd.scale.y = 4.5; hd.position.set(Math.cos(a) * h * l, h + 0.03, Math.sin(a) * h * l); hd.userData.txBevel = false; grp.add(hd); }
+    return grp;
+  };
+  const clumps = [];
+  [[2.15, -6.3, 0.85], [2.6, -7.4, 0.95], [2.3, -8.9, 0.8], [3.0, -5.6, 0.9], [-2.2, -11.5, 0.8], [-2.5, -13.2, 0.9], [-2.05, -9.8, 0.7]].forEach((q, i) => {
+    const sh = (x) => { const a = Math.abs(x); return a < 1.85 ? 0 : a < 2.6 ? -0.24 * (a - 1.85) / 0.75 : -0.24 + (GROUND + 0.24) * Math.min(1, (a - 2.6) / 0.8); };
+    const cg = clump(300 + i, q[2]); cg.position.set(q[0], sh(q[0]) - 0.01, q[1]); cg.name = 'grass-clump-' + i; R.scene.add(cg); clumps.push(cg);
+  });
+
+  /* ---- INSTANCED STONES on the crib and shoulders near the lens ---- */
+  const stoneGeos = [0, 1, 2, 3].map((v) => { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position, r = CH.rng(900 + v);
+    const key = {}; for (let i = 0; i < p.count; i++) { const k = p.getX(i).toFixed(3) + p.getY(i).toFixed(3) + p.getZ(i).toFixed(3); if (!key[k]) key[k] = 0.66 + r() * 0.6; const s = key[k]; p.setXYZ(i, p.getX(i) * s, p.getY(i) * s * 0.62, p.getZ(i) * s * 0.85); } g.computeVertexNormals(); return g; });
+  const stoneMat = new THREE.MeshStandardMaterial({ name: 'granite-ballast-stone', color: 0xffffff, roughness: 0.84, flatShading: true });
+  const stonePal = [0xb88672, 0xa47468, 0xc89e82, 0x94707e, 0xbb9078, 0x8a6670, 0xd2aa8c, 0xa06a5c].map((h) => new THREE.Color(h));
+  const allTieT = tLit.concat(darkT.filter((t) => t < PANEL_NEAR));
+  const bedY = (x) => { const a = Math.abs(x); return a < 1.85 ? 0 : a < 2.6 ? -0.24 * (a - 1.85) / 0.75 : null; };
+  const stoneL = [[], [], [], []];
+  for (let i = 0; i < 60000 && stoneL.flat().length < 22000; i++) {
+    const t = 0.8 + Math.pow(rng(), 1.3) * 12, x = (rng() - 0.5) * 5.1, y0 = bedY(x);
+    if (y0 == null || t > PANEL_NEAR - 0.05) continue;
+    if (Math.abs(x) < TL / 2 + 0.03 && allTieT.some((tt) => Math.abs(tt - t) < TD / 2 + 0.01)) continue;   /* not inside a tie */
+    const s = 0.011 + Math.pow(rng(), 2) * 0.016, v = Math.floor(rng() * 4);
+    stoneL[v].push([x, y0 + s * 0.15, -t, s, rng() * 6.28, rng()]);
+  }
+  stoneL.forEach((L, v) => { const im = new THREE.InstancedMesh(stoneGeos[v], stoneMat, L.length);
+    L.forEach((p, i) => { q4.setFromEuler(e4.set(p[5] * 0.6, p[4], p[5] * 0.4)); m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q4, new THREE.Vector3(p[3], p[3], p[3])); im.setMatrixAt(i, m4); im.setColorAt(i, stonePal[Math.floor(p[5] * 7.99)]); });
+    im.name = 'ballast-stones-' + v; im.castShadow = false; im.receiveShadow = true; R.scene.add(im); });
+
+  /* ---- THE HORIZON: a refinery far off across the prairie, the haze taking it ---- */
+  const sky = K.make('refinery_skyline', { w: 300, seed: 4 }); sky.scale.setScalar(0.7); sky.position.set(250, GROUND, -1000); R.scene.add(sky);
+
+  /* ---- THE TRAIN: still far down the line past the crossing, only its headlight and ditch lights read; the 12 lit ties
+   * are the lead it gives. Illustrative, like every tie: no number is drawn from it. ---- */
+  const ZT = 360; if (!(ZT > PANEL_FAR + 100)) throw new Error('the train must stand far past the crossing');
+  const loco = new THREE.Group(); loco.name = 'far-locomotive'; loco.position.set(0, TOP + PLATE + RAILH, -ZT); loco.rotation.y = Math.PI;   /* its nose toward the lens */
+  { const paint = new THREE.MeshStandardMaterial({ name: 'loco-body-paint-cobalt', color: 0x2b4aa0, roughness: 0.45, metalness: 0.2 });
+    const stripe = new THREE.MeshStandardMaterial({ name: 'loco-stripe-paint-butter', color: 0xf2c64a, roughness: 0.5 });
+    const under = new THREE.MeshStandardMaterial({ name: 'loco-truck-cast-steel', color: 0x3a3250, roughness: 0.7, metalness: 0.4 });
+    const glass = new THREE.MeshStandardMaterial({ name: 'loco-windshield-glass', color: 0x1c2a48, roughness: 0.1, metalness: 0.3 });
+    const part = (w, h, d, mat, x, y, z, r) => { const m = TXT.roundedBox(w, h, d, r || 0.12, mat); m.position.set(x, y, z); loco.add(m); return m; };
+    [2.5, 15.5].forEach((tz) => part(2.7, 0.9, 3.6, under, 0, 0.5, tz, 0.08));
+    part(3.0, 0.35, 19, under, 0, 1.15, 9.2, 0.06);
+    part(2.6, 2.7, 13.4, paint, 0, 2.65, 11.8, 0.25);
+    part(3.1, 3.4, 3.6, paint, 0, 3.0, 3.4, 0.22);
+    part(2.8, 1.5, 1.9, paint, 0, 2.05, 0.75, 0.2);
+    part(3.12, 0.28, 19, stripe, 0, 1.45, 9.2, 0.06);
+    part(2.7, 0.75, 0.06, glass, 0, 3.9, 1.6, 0.05); }
+  const starTex = CH.canvasTex(THREE, 256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.07, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.2, 'rgba(255,255,255,0.32)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.07)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const lampMat = (c) => { const m = new THREE.SpriteMaterial({ name: 'loco-lamp-glow', map: starTex, color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false }); m.userData.txSurface = false; return m; };
+  const headL = new THREE.Sprite(lampMat(0xfff1c8)); headL.scale.set(9, 9, 1); headL.position.set(0, 2.9, -0.4); headL.name = 'loco-headlight'; loco.add(headL);
+  const core = new THREE.Sprite(lampMat(0xffffff)); core.scale.set(2.2, 2.2, 1); core.position.set(0, 2.9, -0.5); core.name = 'loco-headlight-core'; loco.add(core);
+  const ditch = [-1, 1].map((e) => { const d = new THREE.Sprite(lampMat(0xffe6b0)); d.scale.set(4.2, 4.2, 1); d.position.set(e * 1.05, 1.35, -0.3); d.name = 'loco-ditch-light'; loco.add(d); return d; });
+  TXT.add(R, loco, { cast: false });
+
+  /* ---- THE LIGHT: a high noon key from behind the right shoulder, so every tie face and the mast take the sun ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 22, 4096), Object.assign(CH.rigOpts([1.5, 0, -9], { distance: 70, shadowFar: 200, normalBias: 0.015 }), { light: { az: 32, el: 47 } }));
+  CH.unacne(R, 0.015);
+
+  /* ---- THE CHECKS (throw) ---- */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tbox = [Math.min(hk.left, dk.left) - 14, hk.top - 14, Math.max(hk.right, dk.right) + 14, dk.bottom + 14];
+  const cen = tLit.map((t) => CH.project(THREE, R, [0, TOP, -t]));
+  for (let k = 1; k < NLIT; k++) { const g = cen[k - 1][1] - cen[k][1]; if (g < 9) throw new Error('lit ties ' + (k - 1) + ' and ' + k + ' sit ' + g.toFixed(1) + ' px apart, the count would not read'); }
+  cen.forEach((q, k) => { if (q[1] < tbox[3] || q[1] > 1300) throw new Error('lit tie ' + k + ' at y ' + q[1].toFixed(0) + ' leaves the run band'); });
+  const pn = CH.project(THREE, R, [0, PT, -PANEL_NEAR])[1];
+  if (!(pn < cen[NLIT - 1][1] - 3)) throw new Error('the crossing edge does not close the run: ' + pn.toFixed(0) + ' vs last lit ' + cen[NLIT - 1][1].toFixed(0));
+  const before = CH.project(THREE, R, [0, TOP, -(T0 - S)])[1];
+  if (!(before > cen[0][1] + 20)) throw new Error('the unlit tie before the run is not below the first lit tie');
+  const mtop = CH.project(THREE, R, [MX, GROUND + MH, MZ]), mbase = CH.project(THREE, R, [MX, GROUND, MZ]);
+  if (mtop[0] < tbox[2] + 40 || mtop[0] > CH.W - 70) throw new Error('the mast stands at x ' + mtop[0].toFixed(0) + ', outside its column beside the type');
+  window.__dbg04 = { T0, TLAST, PANEL_NEAR, ZC, MZ, cen: cen.map((q) => q.map(Math.round)), panelY: Math.round(pn), mast: [mtop.map(Math.round), mbase.map(Math.round)], tbox: tbox.map(Math.round) };
+
+  /* ---- THE FILM: a slow pulse runs up the lit ties toward the crossing, and the near seed grass flexes in the wind ---- */
+  const chase = (t, i) => { const ramp = Math.min(1, t / 0.9); return 1 - 0.42 * ramp * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t / 2.6 - i / NLIT))); };
+  const base = new THREE.Color(CH.ACCENT);
+  seams.forEach((m, i) => { TXT.act(R, litTies[i].children[0], 'fn', { name: 'lit-seam-' + i, fn: (t) => { m.color.copy(base).multiplyScalar(chase(t, i)); } }); });
+  spills.forEach((s, i) => { TXT.act(R, s, 'fn', { name: 'lit-spill-' + i, fn: (t, obj) => { obj.material.opacity = 0.13 * chase(t, i); } }); });
+  /* the ditch lights alternate as a train does nearing a crossing; at t 0 both are on */
+  ditch.forEach((d, i) => TXT.act(R, d, 'fn', { name: 'ditch-light-' + i, fn: (t, obj) => { const ph = Math.sin(2 * Math.PI * t / 1.1 + i * Math.PI); obj.material.opacity = t < 0.05 ? 1 : (ph > 0 ? 1 : 0.18); } }));
+  TXT.act(R, headL, 'pulse', { name: 'loco-headlight', amp: 0.12, period: 2.4 });
+  clumps.forEach((c, i) => TXT.act(R, c, 'swing', { name: 'grass-clump-' + i, axis: i % 2 ? 'x' : 'z', amp: 0.09 + 0.02 * (i % 3), period: 2.2 + 0.35 * i }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 80 }); });
+    TXLOOK.footWash(cx, { tone: "win", w: CH.W, h: CH.H, height: 210, a: 0.64 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.34, fade: 160 });
+    CH.seat(cx, { sel: '.dek', a: 0.48, fade: 110 });
+    CH.seat(cx, { sel: '.tx-site', a: 0.45, fade: 70 });
+    CH.seat(cx, { sel: '.src', a: 0.4, fade: 70 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

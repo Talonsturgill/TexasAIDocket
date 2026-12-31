@@ -1,0 +1,744 @@
+[
+ {
+  "slide": 1,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "The pink steam is a single flat stroke, a squiggle painted on the air; rebuild it as a soft volumetric curl (layered translucent sprites or a noise-shaded volume) that leaves the spout tip, pink only at its first wisp and fading to white within a few centimetres, and keep the whistle cap visibly shut beside it. Same pass: the kettle reads as lavender plastic with stripes, so give the chrome a real kitchen environment map (tile, window, flame) and a darker, sharper reflection range so it reads as polished steel.",
+   "The top 40 percent is a plain blue gradient holding the type, a flat empty field with no kitchen in it; carry the room up instead (upper tile courses, a window or cabinet soffit softly out of focus, morning light falling across them) and seat the type in that wall with CH.seat. Lift the camera slightly so the grate, the blue burner flame and the kettle's base in contact with it are in frame rather than cut by the bottom edge."
+  ],
+  "verdict": "rework",
+  "render_sha256": "850f6b3038fee9ce26f247ed831d85bcdb1df015fb84dc9015674dc0c9fa164d"
+ },
+ {
+  "slide": 2,
+  "score": 5.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 4,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "fixes": [
+   "Go to the planned camera: drop the eye into the cordgrass at about half a metre, move much closer to the stack and look up so the flare tip, platform ring and flame own the upper two thirds, with big hand built grass blades crossing the foreground across the whole bottom edge, not a tuft at the right margin. Right now the stack is a thin stick in a frame that is about 80 percent smooth sky and water, and the refinery is a row of tiny primitives in a thin horizon band.",
+   "Rebuild the flame as a shaped volume (layered lobes or raymarched noise) with a hard pale yellow core, licking orange edges and some wind tearing, instead of a soft blurred blob with detached dots at its tip; and make the channel reflection a true mirror that meets the reflected stack tip, broken by wind ripple, with cloud structure in the sky, so the open sky and water that hold the type carry real detail."
+  ],
+  "verdict": "rework",
+  "render_sha256": "896e13330eb28b5e0a72f2f454d5c737b24d103dfbec82d826c4aa5d4d51aafb"
+ },
+ {
+  "slide": 3,
+  "score": 5.7,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 5,
+   "composed": 6,
+   "crafted": 4,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "The recorder is a machine built from boxes and cylinders seen from a high three quarter view, so it reads as a toy, and the paper is three separate cut slabs; take the planned macro instead: camera a few centimetres above one continuous curved paper mesh, raked low from the lens end, the brass pen arm and nib huge and in focus with a contact shadow under the nib, the recorder body soft behind as turquoise enamel with knurled platen and sprocket holes, and put the window lit workbench in the background in place of the flat violet to peach void.",
+   "Make the line say the story in one read: one unbroken ink trace that runs flat and steady, then visibly sags in one clear dip, with the pink pennant pinned on the paper clearly before the sag in the direction time runs (and a saturated #FF2E88, not the pale candy pink it renders now), instead of a wandering line with the flag sitting on it where no dip has started."
+  ],
+  "verdict": "rework",
+  "render_sha256": "70a1aec4e7649b7c56e748fe1245e5e65286dab67b58576f01e51d3bcd60f73b"
+ },
+ {
+  "slide": 4,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Make the 12 countable at 432 px: the far lit ties compress into a stack of thin pink lines just below the crossing while the nearest one is cropped under the footer. Raise the eye slightly or use a slightly longer lens so the run of 12 spans the lower half with each band separated by visible dark timber and ballast, start the run one tie above the footer, and keep the pink spill tight to each tie so the ballast stones stop reading pink between them.",
+   "Craft where the eye lands: the crossing is three flat tan planks and the crossbuck a flat cutout, at the exact point the run ends. Model the rubber or timber crossing panels with bevels, bolt heads, worn edges and asphalt meeting them, give the crossbuck thickness and a mounting bracket, and put the planned small train headlight far down the line past the crossing so the approaching thing the 12 minutes lead is actually there."
+  ],
+  "verdict": "rework",
+  "render_sha256": "d07302bcc78f2eb39a169d1153fa7a9da136798ea5dc42b16d2c6adb989d0257"
+ },
+ {
+  "slide": 5,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Make the bays readable as a count: at 432 px the bents are thin red sticks at uneven screen spacing round the corners, so nobody can find bay 10 or bay 18. Thicken the bents into real red oxide portal frames with a visible crossbeam and concrete foot, keep the corner bends between bents rather than across them, and put a clear stainless strap band at each bent on the jacket so the sleeve's start and end land visibly on a bent; this also gives the eye detail where it lands.",
+   "Clean the ground: the hard rectangular blue grid on the water at the right reads as a render artefact (shadow of the rack or a mesh seam), and the marsh is a uniform noisy grass texture that reads as abstract terrain. Replace it with shaped marsh (clumped cordgrass islands, mud banks with a wet edge where they meet the channel, the shell road with ruts and a few scattered egrets casting shadows), and let the pipe's long hard shadows fall across both water and grass."
+  ],
+  "verdict": "rework",
+  "render_sha256": "776a16154c3451fe0c0be8f7f94ea2190e1f34e95245a0a0abaa08dedcf4badb"
+ },
+ {
+  "slide": 6,
+  "score": 6.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "fixes": [
+   "Cut the gripping hand: it reads as a lumpy toy hand of sausage fingers on a blue sleeve, the kit hand the judges always mark down, and the sleeve breaks the brief's no-body note. Take the brief's own fallback, an empty pair of stuffed leather work gloves draped over the rim at the top left, with stitched seams, creased palms, a worn shiny patch and real contact shadow on the enamel; the wheel then carries the act by being turned a few degrees off square, the stem thread showing fresh grease.",
+   "Rework the wheel's surface where the eye lands: the chips are flat grey decal splotches scattered evenly. Paint chipped enamel as worn-through edges concentrated on the rim's outer face and where hands grip, bright bare iron under them with a thin rust halo, and give the two pink tags card thickness, a reinforced eyelet and a slight swing and curl so they read as manila tags, not two flat pink rectangles."
+  ],
+  "verdict": "rework",
+  "render_sha256": "aef0460dbd351be2c80b65e0683019649f8e0128534c89d2719aba07bf2d00d6"
+ },
+ {
+  "slide": 7,
+  "score": 5.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 5,
+   "composed": 6,
+   "crafted": 4,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "Recompose to the planned pair: the two drums should stand side by side at one scale filling the frame edge to edge, one half full of coke and one being cut clean, not one giant cropped drum at the left and a small one far off at the right with a toy truck, which reads as two different scenes. The 3 of 4 lamp unit is a teal box on a blue slab, the machine built from boxes where the eye lands; model it as a steel lamp bar set into the deck between the drums (cast housings, wire guards, cable run, bolted base), and give the coke displaced geometry with sparkle instead of a violet noise fill with white flecks.",
+   "Make 'They didn't keep it' visible: nothing in the picture says the model was dropped. Let the one tool that stands for the level model carry it, for example the level probe on the right drum unclamped and laid on the deck beside its empty bracket, or the lamp bar's cable unplugged and coiled, so the frame reads 3 of 4 and then set aside; and replace the bare butter floor void with a real deck surface (grated steel or concrete with drain lines and stains) so the drums have contact and ground."
+  ],
+  "verdict": "rework",
+  "render_sha256": "53bbdfe0ef8d6c86e0a00b0aaa6f53ff79572028099e787f11ba2fec5aa2e505"
+ },
+ {
+  "slide": 8,
+  "score": 6.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 8,
+   "honest": 6
+  },
+  "fixes": [
+   "The dek says each tube is one day, but the stack runs off the top of the frame and converges into a red blur, so the 30 can't be seen or counted and the three crusted tubes read as an arbitrary dark band. Pull the camera back or swing it more square to the wall so the whole coil of 30 sits inside the frame, with the bright U bends at the far end showing each pass as its own tube, and the crust starting on tube 28 with a visible clean tube above it.",
+   "Craft the tubes and fire: they are identical smooth red cylinders with a hairy noise crust, and the burner flames are soft blurred blobs over flat discs. Give the tubes scaled oxide skin, weld rings, hanger brackets into the brick and hot glowing returns; build the crust as displaced cracked lumps; make the flames shaped lobes rising from real burner tiles; and seat the 3 of 4 lamps as a cast fixture set into the brick rather than a small teal box floating on the wall."
+  ],
+  "verdict": "rework",
+  "render_sha256": "af9b19bd5d57517a4242a330a8965bda370f86287fb7ea17cd9ee6462256d367"
+ },
+ {
+  "slide": 9,
+  "score": 5.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 4,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "fixes": [
+   "The 300 windows are a flat rectangular grid of cream cells hung square to camera on a bare violet wall, so it reads as a spreadsheet or UI card, not an alarm annunciator. Recompose: drop the eye toward 1.2 m and swing the camera so a curved annunciator wall wraps past both frame edges in perspective, the windows as instanced chamfered glass lenses in a steel frame with depth, bezels and slight glow variation, banked in four or more panels with mullions between them, reflected in a glossy floor and the desk top; the wall, ceiling soffit and floor then fill the void that now surrounds it.",
+   "Rebuild the chair: it is rounded slabs on a thin pole, a primitive left as a primitive. Model a high backed control room chair with shaped lumbar curve, piped worn teal leather with creases and a dented seat cushion, padded arms on brackets and a five star chrome base whose casters cast contact shadows on the floor; turn it a little toward the viewer, and give the desk an edge profile, a console surface and the mug and headset at a scale the eye can read."
+  ],
+  "verdict": "rework",
+  "render_sha256": "78bdf0b6c46e04375c6e8777d00d889e4d8d6679fbef41b88bd64576399b79a7"
+ },
+ {
+  "slide": 1,
+  "round": 2,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 6,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "volumetric steam curl, pink only at first wisp, and real chrome environment",
+    "landed": "mostly",
+    "note": "The chrome now reads as polished steel with kitchen reflections, and the lavender plastic is gone. The steam fades from pink to a white wisp and is softer, but the pink part is still a dense wiggly ribbon more than a volume."
+   },
+   {
+    "fix": "carry the room up behind the type, lift camera so grate, flame and base contact show",
+    "landed": "partly",
+    "note": "Camera lift landed: grate, second burner and the blue flame ring under the kettle are in frame with contact. The top 35 percent is still a smooth blue field with faint blurred squares, so the type still sits in an empty band, not a kitchen wall."
+   }
+  ],
+  "fixes": [
+   "Replace the blue field behind the type with the actual upper kitchen: carry the butter tile up past the coral rail into a soft-focus window or cabinet soffit with morning light falling across it, and seat the type in that out-of-focus wall with CH.seat so it no longer sits on a flat gradient band.",
+   "Move the camera in and down so the kettle fills about two thirds of the frame and bleeds off the right edge as briefed (it now owns about 40 percent), and break the pink first curl into layered translucent sprites with soft edges so it reads as vapour at thumb size, not a painted squiggle."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "rework",
+  "render_sha256": "cdea0c7cfcff6faabf7b37723fb4cbe789dedefca509ab598472e59c3f4295f5"
+ },
+ {
+  "slide": 2,
+  "round": 2,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "low eye in the cordgrass, closer stack owning the upper two thirds, big blades across the whole foreground",
+    "landed": "yes",
+    "note": "The stack now reads as a real banded structure with two platform rings, caged ladder and a knockout drum at its foot, and the flame and stack own the right two thirds top to bottom. Hand built blades cross the full bottom edge. The skyline behind is still a thin band of white sticks."
+   },
+   {
+    "fix": "shaped flame volume, true mirror channel, cloud structure in the sky",
+    "landed": "partly",
+    "note": "The flame is now layered lobes from a yellow core to red edges with wind tearing, a clear gain. The channel mirrors the stack and drum with ripple, but the orange flame light on the water is only a faint smear. The sky is still a smooth violet to cobalt airbrush with no cloud form, so the type sits on an empty gradient."
+   }
+  ],
+  "fixes": [
+   "Give the sky real structure: build a few lit cumulus or stratus banks catching orange flare light on their undersides and peach morning light behind, with a calmer patch left behind the headline, so the type sits in sky rather than on an airbrushed violet field.",
+   "Make the water carry the flame: tilt or extend the channel so the flame's orange reflection lands in it as a long rippled column under the stack, and replace the line of white sticks on the horizon with a few modelled low units (columns, pipe racks) catching the same light."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "rework",
+  "render_sha256": "b245f938d54c36a74157be8998f5c728441dddfd717d5394142adfb504d0baa6"
+ },
+ {
+  "slide": 3,
+  "round": 2,
+  "score": 6.2,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 6,
+   "composed": 7,
+   "crafted": 5,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "planned macro camera low along one continuous paper mesh, pen and nib huge, turquoise body soft behind, window lit workbench instead of the void",
+    "landed": "partly",
+    "note": "The window, the wooden bench and the violet wall landed and give the frame a room. The paper is now one sheet with sprocket holes. The camera did not move: it is still a high three quarter view of the whole machine, so the recorder is still a toy built from rounded boxes and cylinders, the pen arm a bar on two pucks with no nib or contact shadow, and a hard shading step cuts across the paper at the table edge."
+   },
+   {
+    "fix": "one unbroken trace, flat then one clear sag, saturated pink flag clearly before the sag",
+    "landed": "partly",
+    "note": "The flag is now a saturated #FF2E88 pennant with a pin and reads at thumb size. The line is still a wobble then an S curve near the pen, so no single dip reads, and nothing says which way time runs."
+   }
+  ],
+  "fixes": [
+   "Take the macro camera the brief planned: lens a few centimetres above the paper at the lens end, raked up its length, so the brass pen arm and nib fill the upper middle in focus with a contact shadow under the tip, the turquoise body and platen soft behind, and the boxy housing mostly out of frame. This removes the machine built from boxes from where the eye lands.",
+   "Redraw the trace as one story: a long flat steady line coming off the pen, then one deep unmistakable sag lower on the paper, with the pink pennant pinned on the flat run clearly before the sag in the paper's direction of travel, and a small ink pool or nib shadow at the pen so the drawing direction reads."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "rework",
+  "render_sha256": "ccf427d83c698bb9a0105f9cc41e6d49b93ab4a19e6a6583905893bfd90d70b8"
+ },
+ {
+  "slide": 4,
+  "round": 2,
+  "score": 8.1,
+  "points": {
+   "only_this_sentence": 9,
+   "one_idea": 9,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "make the 12 countable at 432 px, start the run above the footer, keep the pink spill tight",
+    "landed": "yes",
+    "note": "Measured down the centre of the track: exactly 12 pink bands, the nearest seated above the footer, each separated by dark timber and ballast. The far four are tight at thumb size but separable at full size. The pink sits on the tie tops and the stones between are no longer pink."
+   },
+   {
+    "fix": "model the crossing panels and crossbuck, put the train headlight far down the line",
+    "landed": "yes",
+    "note": "The crossing is now bevelled panels with bolt heads meeting the asphalt, the crossbuck has a mounting post, lamps stay unlit with the gate up, and a small headlight sits on the vanishing point, so the thing the 12 minutes lead is now there."
+   }
+  ],
+  "fixes": [
+   "The sky that holds the type is still a plain cobalt gradient with a dark teal smudge behind the dek; add a few tall white cumulus far over the prairie (the brief's noon clouds) and let the type sit in the clear blue between them, so the wash is not doing the work.",
+   "Spread the far end of the run slightly (a touch more eye height or lens length) so ties 1 to 4 below the crossing read as four bars at 432 px rather than a pink stripe, and give the crossbuck blades visible thickness and a bolted centre plate."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "ship",
+  "render_sha256": "8d7ebabe89d2f8aafb88d99c41814e93c24f22df3db29470717f8b276ad06d8b"
+ },
+ {
+  "slide": 5,
+  "round": 2,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "earlier_fixes": [
+   {
+    "fix": "bents as real portal frames with crossbeam and concrete foot, strap band at each bent, sleeve ends landing on bents",
+    "landed": "yes",
+    "note": "Each bent is now a red oxide portal frame on concrete feet with a crossbeam, a stainless strap marks every bent on the jacket, and the sleeve starts and ends on a strap. Counting at full size gives about nine grey bays from the start elbow and nine pink, which agrees with the brief, but it takes work."
+   },
+   {
+    "fix": "remove the blue grid artefact, shaped marsh with wet mud banks, egrets, shadows across water and grass",
+    "landed": "mostly",
+    "note": "The grid artefact is gone. Islands now have mud banks and wet edges, egrets stand in the shallows with shadows, and the rack throws long shadows across water and grass. The grass itself is still one uniform noise texture over every island, which reads as terrain carpet at 432 px."
+   }
+  ],
+  "fixes": [
+   "Go to the brief's long lens or orthographic camera so every bay is one screen length: now the side run of the fold is foreshortened into short crowded bays while the bottom run's bays are twice as long, so 'each bay is one minute' can't be read at a glance. Fold the run so all 18 bays plus the start elbow sit large in the lower two thirds and bay 1 is plainly the first.",
+   "The headline and dek sit on a darkened teal pool that reads as a wash plate over the water; let the type sit on brighter open water with real ripple and sky reflection, and break the grass into clumped cordgrass tufts with height and shadow rather than one tiled noise texture."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "rework",
+  "render_sha256": "a7498216dc6952334b98d7e7ef1a81f6f7cb4348c15b301804ce1b027578731c"
+ },
+ {
+  "slide": 6,
+  "round": 2,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "cut the kit hand and sleeve, drape an empty pair of stuffed leather gloves over the rim with seams, creases and contact shadow; wheel a few degrees off square",
+    "landed": "partly",
+    "note": "The kit hand and blue sleeve are gone and the gloves have stitched seams. But the pair hangs flat in front of the rim like two cutouts on a hook: the palms do not fold over the rim's round section, the fingers fall straight down into air, and there is no contact shadow or squash where leather meets enamel. The gloves are now where the eye lands and they read as stiff props."
+   },
+   {
+    "fix": "chips concentrated on the grip face with bare iron and rust halo; tags with card thickness, eyelet, swing and curl",
+    "landed": "mostly",
+    "note": "The tags now have card thickness, reinforced eyelets, a bend and wire loops, and there are exactly two, matching FIG.alerts_acted. Wear is concentrated on the top of the rim, but it is pale grey flecks with no bright iron or rust, and the enamel still reads as glossy red plastic."
+   }
+  ],
+  "fixes": [
+   "Re-drape the gloves as soft bodies over the rim: the cuffs and palms folded over the top of the rim's round bar, fingers curling around and under it, one glove slipping lower, with a contact shadow and slight squash where leather meets enamel and a darker sweat-worn palm. If a drape can't read, hang one glove by its cuff from the rim beside the tags instead.",
+   "Give the rim enamel weight: a slightly rougher clearcoat with a broken highlight, chips that show bright bare iron with a thin orange rust halo on the outer grip face, and the threaded stem with a dark grease line, so the wheel stops reading as a plastic toy at full size."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "rework",
+  "render_sha256": "5955e7c99c438f5874187f17228d99f4161084b54de230b2d03cb4e3c532fff9"
+ },
+ {
+  "slide": 7,
+  "round": 2,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "two drums side by side at one scale edge to edge; lamp unit as a steel bar with housings, guards, cable and bolted base; coke as displaced geometry with sparkle",
+    "landed": "yes",
+    "note": "The pair now stands at one scale, filling the frame and running past the top, with the type seated in the tall quiet column between them. The lamp bar is a bolted plate with four guarded lamps on a railed platform, three lit warm white and one dark, which matches FIG.score_right of FIG.score_of. The coke is displaced and catches light, though its violet glitter reads more like crystal foam than porous coke."
+   },
+   {
+    "fix": "make 'They didn't keep it' visible (a probe unclamped and set aside or a cable unplugged); replace the butter void with a real deck",
+    "landed": "partly",
+    "note": "The floor is now concrete with a drain grate, stains and shadows, so the drums stand on ground. The only gesture toward the dropped model is a leaning arm with a teal head beside the lamp bar, which reads as a conveyor or crane part, not a level probe taken out of service. Nothing a stranger reads says set aside."
+   }
+  ],
+  "fixes": [
+   "Make the dropping legible in one object: lay the level probe flat on the platform deck in front of the lamp bar, its cable coiled and unplugged beside an empty clamp bracket on the drum wall, lit so it is the second thing the eye finds after the lamps.",
+   "Sell the cutaway: give each shell a bright, thick cut edge with paint, insulation and jacket layers visible in section, and make the right drum read as being cut clean, a deep bored channel down to bare steel with water spray and falling chunks, so the two drums read as full versus being emptied rather than two similar piles of violet glitter."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "rework",
+  "render_sha256": "7b19f1d4c05082054443638089b105ae75f50f673d59496e0d9f14e5bb7f1d2c"
+ },
+ {
+  "slide": 8,
+  "round": 2,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 6,
+   "crafted": 7,
+   "unlike_neighbours": 7,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "pull back or square up so the whole coil of 30 sits in frame with bright U bends and the crust starting on tube 28",
+    "landed": "yes",
+    "note": "Counted at full size: one serpentine coil of 30 tubes (14 return bends on the right, 15 on the left), the bottom three crusted with a clean tube above. The count is now honest and countable. The cost is that the camera went flat on to the wall, so the near ends are no longer as thick as an arm."
+   },
+   {
+    "fix": "scaled tube skin, weld rings, hangers into the brick, displaced cracked crust, shaped flames on burner tiles, lamps as a cast fixture in the brick",
+    "landed": "mostly",
+    "note": "Tubes have a scaled skin, weld rings and hanger straps into the brick; the crust is displaced lumps; the lamps sit in a bezelled fixture set into the wall, three lit and one dark. The flames are still soft sprites on flat tiles cut by the bottom edge, and the tubes do not glow, so the firebox reads lukewarm."
+   }
+  ],
+  "fixes": [
+   "Rake the camera back along the wall as briefed (eye about 1.6 m, looking down the coil at roughly 35 to 45 degrees) so the 30 tubes stay countable by their U bends receding into depth: square on, the coil reads as a radiator grille or a bar chart of red stripes rather than a furnace you are standing inside.",
+   "Light it as a firebox: replace the mint tile wall that holds the type with pale lit refractory brick taking orange and gold bounce, give the tubes a hot glow on their fire side and the flames shaped lobes rising from proper burner tiles in full view, so the frame holds its warm interior and stays clear of the grey-green that now fills the top 40 percent."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "rework",
+  "render_sha256": "9cd1f1f1b3d0ce2e640b01490713beb350c6b7cef850059fe75d04975e1d2ac1"
+ },
+ {
+  "slide": 9,
+  "round": 2,
+  "score": 7.1,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "curved annunciator wall wrapping past both frame edges in perspective, chamfered lenses in a steel frame with mullions, glow variation, reflected in a glossy floor and desk",
+    "landed": "partly",
+    "note": "The glossy tile floor now mirrors the lit windows across the lower third, and the wall is banked into five framed panels with mullions. Counted: 5 panels of 6 by 10, exactly 300 windows, which matches FIG.alarm_tags. But the panels are still hung nearly square to camera in the middle of a bare violet wall, stopping well short of both edges, and each window is a flat cream square with no lens depth or glow variation, so the count still reads as five grid cards or room screens on posts, the tray-or-UI-card charge."
+   },
+   {
+    "fix": "rebuild the chair with lumbar curve, piped worn leather, dented seat, padded arms, five star chrome base with caster shadows; desk with edge profile, mug and headset at readable scale",
+    "landed": "yes",
+    "note": "The chair is now channel-stitched creased teal leather with padded arms and a chrome five-star base whose casters reflect in the floor, and the desk has a wood edge with a readable mug, headset and keyboard. The chair could turn a little more toward the viewer, and its back reads slightly stiff."
+   }
+  ],
+  "fixes": [
+   "Wrap the annunciator around the room: swing the camera so the curved wall of panels runs from behind the chair past both frame edges in perspective, the near panels larger and the far ones receding, so the 300 windows form a room you sit inside rather than five boards on a violet wall. Keep the count, and let the violet wall disappear behind it.",
+   "Give each window a glass lens: a chamfered bezel catching a highlight, a recessed cream lamp with slight warm and cool variation from window to window, and soft glow spill onto the mullions, so at full size they read as an alarm panel and at thumb size the wall stops reading as a spreadsheet."
+  ],
+  "better_than_round1": true,
+  "rebuild": false,
+  "verdict": "rework",
+  "render_sha256": "346bc84d67ab09091396e7f1afd898dd5d026f5245340313ea81c88c8600f367"
+ },
+ {
+  "slide": 3,
+  "round": 3,
+  "score": 5.6,
+  "points": {
+   "only_this_sentence": 5,
+   "one_idea": 6,
+   "composed": 6,
+   "crafted": 4,
+   "unlike_neighbours": 7,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "macro camera low along the paper, brass pen arm and nib in focus with a contact shadow, boxy housing out of frame",
+    "landed": "partly",
+    "note": "The camera did go low and the boxy housing is gone, but it took the recorder with it. What is left is a flat brass bar with a plain cylinder on it and a cone nib, over a grid plane that runs to the horizon like a game floor. No platen, no paper edge, curl or sprocket holes, so the paper no longer reads as chart paper, and the top half of the frame is an unfocused blue and violet smear. The ink dot under the nib is the one new detail that works."
+   },
+   {
+    "fix": "one trace, a long flat run then one deep sag, the pennant on the flat run before the sag, drawing direction readable",
+    "landed": "no",
+    "note": "The line leaves the nib, runs right, doubles back and drops to the bottom edge, a zigzag with no flat run and no single sag. The pennant sits at the bend, not clearly before anything, so time still has no direction."
+   }
+  ],
+  "fixes": [
+   "Put the recorder back around the pen: a real strip of cream chart paper with both edges and sprocket holes in frame, curling over a knurled steel platen roller just behind the nib, the turquoise enamel body soft but recognisable behind it, so the grid stops reading as an endless floor plane and the half frame of blur becomes a machine and a bench.",
+   "Model the pen arm as an instrument part, not a bar: a tapered brass arm with a pivot hub, a screw and a capillary ink reservoir, and redraw the trace as one long flat run off the nib then one deep sag nearer the lens, with the pink pennant pinned on the flat run before the sag."
+  ],
+  "better_than_r2": false,
+  "verdict": "rebuild",
+  "render_sha256": "379316694ff5533dc344e6b5a970173095c74645eb11a0324d10e03cc5d52a3c"
+ },
+ {
+  "slide": 5,
+  "round": 3,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 7
+  },
+  "earlier_fixes": [
+   {
+    "fix": "long lens or orthographic camera so every bay is one screen length, all 18 bays plus the start elbow large in the lower two thirds",
+    "landed": "no",
+    "note": "The picture is the round 2 frame: 0.36 percent of pixels differ, all inside the water behind the type. The side run of the fold is still foreshortened into short crowded bays while the bottom run's bays are about twice as long, so 'each bay is one minute' still takes work to read and the count of 18 with the sleeve from 10 is not plain at a glance."
+   },
+   {
+    "fix": "type on brighter open water with ripple and sky reflection, grass broken into clumped cordgrass tufts",
+    "landed": "partly",
+    "note": "The water behind the type is a touch lighter and more even than in round 2, but it still reads as a darker teal pool with no reflection, a faint wash under the type. The grass is unchanged, one tiled noise carpet over every island."
+   }
+  ],
+  "fixes": [
+   "Change the camera, not the water: an orthographic or very long lens from about 40 degrees so every bay is the same screen length, and fold the run in two or three equal straight legs so the start elbow, 9 grey bays and the 9 pink sleeved bays all sit large in the lower two thirds and bay 1 is plainly first.",
+   "Lift the open water under the type with sky reflection, sun glitter and a few ripple rings so it is lit water rather than a darker pool, and break the grass carpet into clumped cordgrass tufts with height and cast shadow along the island edges."
+  ],
+  "better_than_r2": false,
+  "verdict": "rework",
+  "render_sha256": "cb5afb121c0e2c73b4e2528938efd3ef54a7e6fab7a51293ab1d3033bb3aff1a"
+ },
+ {
+  "slide": 6,
+  "round": 3,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "re-drape the gloves as soft bodies over the rim, or hang one by its cuff",
+    "landed": "replaced",
+    "note": "The gloves are gone rather than re-draped. The stiff props no longer pull the eye, and the wheel now owns the frame, bleeding off the left, right and bottom edges with the two tags reading first. The cost is the beat's human half: nothing but the hand-worn patches on the rim says a person turned this wheel."
+   },
+   {
+    "fix": "rougher enamel, chips to bright bare iron with an orange rust halo on the grip face, a grease line on the stem",
+    "landed": "mostly",
+    "note": "Wear now sits where hands go, on the top and upper right of the rim, as bright scuffed metal with orange rust edges and pitting, and it reads at thumb size. The rest of the enamel is still a clean glossy plastic red, the worn patches lean silver blue like reflective paint more than grey iron, and the stem is a bright brass thread with a domed tip and no grease line, which reads as a toy screw."
+   }
+  ],
+  "fixes": [
+   "Give the hand back without a mannequin: one stuffed leather work glove hung by its cuff from the rim between the two tags, or tucked through a spoke, fingers slack with a contact shadow on the enamel, so 'operators acted' has a person in it and the beat's 'whose hands' lands.",
+   "Finish the iron: knock the enamel's gloss down to a broken satin with fine scratches across the whole rim, make the worn patches warm grey steel rather than silver blue, and darken the stem thread with grease and grime so the brass reads as a working valve stem; lighten the navy smudge behind the headline into clean sky so the type stops sitting on a cloud of wash."
+  ],
+  "better_than_r2": true,
+  "verdict": "rework",
+  "render_sha256": "ab46a65426d8e0f215c7047ad39e0d025de5db124484ddff2982e4abf1b19f67"
+ },
+ {
+  "slide": 7,
+  "round": 3,
+  "score": 7.3,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "code-only change this round; picture must still score as itself",
+    "landed": "confirmed",
+    "note": "The render is byte-identical to round 2 (sha256 7b19f1d4... in both), so the picture scores as itself on the same bar: the two cut drums at one scale run past the top with the type seated in the quiet column between them, the lamp bar shows three warm white lit of four guarded lamps, matching FIG.score_right of FIG.score_of, and the concrete floor grounds the drums. Neither round 2 fix was acted on in the picture: the dropped model is still told only by a leaning arm that reads as a conveyor part, and both drums are similar piles of violet glitter that read as crystal foam more than porous coke."
+   }
+  ],
+  "fixes": [
+   "Make the dropping legible in one object: lay the level probe flat on the platform deck in front of the lamp bar, its cable coiled and unplugged beside an empty clamp bracket on the drum wall, lit so it is the second thing the eye finds after the lamps.",
+   "Sell the cutaway: give each shell a bright, thick cut edge with paint, insulation and jacket layers in section, and make the right drum read as being cut clean, a deep bored channel down to bare steel with water spray and falling chunks, with the coke matte black violet and porous rather than glittering, so the pair reads as full versus being emptied."
+  ],
+  "better_than_r2": false,
+  "verdict": "rework",
+  "render_sha256": "7b19f1d4c05082054443638089b105ae75f50f673d59496e0d9f14e5bb7f1d2c"
+ },
+ {
+  "slide": 8,
+  "round": 3,
+  "score": 6.6,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 5,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "rake the camera along the wall so the 30 tubes recede into depth and stop reading as a grille or bar chart",
+    "landed": "yes, at a cost",
+    "note": "The camera now looks up the coil at a steep angle and the tubes recede, so it no longer reads as a radiator face or a bar chart. Counted at full size: 15 return bends on the right edge with the inlet at the top and outlet at the bottom, 30 tubes, the bottom three crusted black, which agrees with FIG.cycle_hi and FIG.cycle_lo. But the coil shrank to about a third of the frame, and the worm's eye turned the furnace into a brick courtyard open to a deep teal void."
+   },
+   {
+    "fix": "pale lit refractory brick holding the type, tubes glowing on the fire side, shaped flame lobes from real burner tiles in full view",
+    "landed": "partly",
+    "note": "The tubes are hotter red with a glowing core and the brick takes some warm bounce. The type now sits on a large flat dark teal field over a mint tile band, the empty field or wall band the brief warns against, larger than in round 2, and it reads as sky, so the firebox feels cold and outdoors. The flames are still small sprites on flat tiles cut by the bottom edge, and the return bends are smooth glossy orange like plastic fittings."
+   }
+  ],
+  "fixes": [
+   "Close the box: bring the camera into the firebox at about 1.6 m, raked along the wall at 35 to 45 degrees but level enough that a refractory roof and the far wall close the top, so the coil fills two thirds of the frame and the type sits on pale lit refractory brick taking orange and gold bounce, never on the teal void and the mint tile band.",
+   "Make it burn: a row of real burner tiles along the floor in full view with tall shaped flame lobes rising toward the coil and lighting its underside, the left wall's peepholes glowing orange, and the return bends given the same scaled, darkened steel skin as the tubes instead of glossy orange."
+  ],
+  "better_than_r2": false,
+  "verdict": "rework",
+  "render_sha256": "e2edc412e3e25eefb9aa1ce6f46e30e616dc01b89accc05a74ce9d37d9826e00"
+ },
+ {
+  "slide": 9,
+  "round": 3,
+  "score": 7.6,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "wrap the annunciator around the room past both frame edges in perspective so the 300 windows form a room you sit inside",
+    "landed": "yes",
+    "note": "The wall is now a curved ring of steel banks running off both edges, near banks larger, the violet wall gone, and the type split between the violet ceiling and the desk front in quiet the picture made. The tray-or-UI-card charge no longer applies. The code builds FIG.alarm_tags as 10 banks of 6 rows by 5 columns and throws on any other figure; about four and a half banks show, so 300 can't be counted in frame, which the brief's wrap accepts and the dek's 'more than 300' does not contradict."
+   },
+   {
+    "fix": "glass lenses with chamfered bezels, recessed lamps varying warm and cool, glow spill on the mullions",
+    "landed": "mostly",
+    "note": "Each window now has a raised bezel with a highlight and the lamps vary slightly in warmth, so at full size it reads as an alarm panel. The glow barely spills onto the frames, and the lamp faces are still flat cream squares with no lens depth."
+   }
+  ],
+  "fixes": [
+   "Rework the chair, which is where the eye lands: the back and seat read as inflated rubber cushions with a slab headrest. Give it a lumbar curve, piped seams, a sagging, creased seat dished by use, and turn it a few degrees toward the viewer so it looks just vacated rather than placed.",
+   "Finish the room under the wall: put panel seams, recessed handles, scuffs and a kick plate on the flat teal cabinet doors, turn the dark navy pillars into brushed steel mullions catching the window light, and let each window spill a soft cream glow onto its bezel and the desk top."
+  ],
+  "better_than_r2": true,
+  "verdict": "rework",
+  "render_sha256": "8a7b813f6b57a14d384ab0b775ee0994fb547fc0c9dcd25737e08f8f678daeea"
+ },
+ {
+  "slide": 1,
+  "round": 4,
+  "score": 6.2,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 5,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "replace the blue field behind the type with the upper kitchen, window or soffit, seat the type in soft focus wall",
+    "landed": "no",
+    "note": "An orange cabinet soffit now runs along the top edge, but the type sits in a hard edged, saturated cobalt rectangle spanning the full width from the soffit to the coral rail. The code calls it a window sky, but there is no frame, mullion, sash, sill or depth, so at 432 px it reads as a type plate. This is a worse version of the flat band named in round 2, with a harder edge."
+   },
+   {
+    "fix": "camera in and down, kettle two thirds and bleeding off right, steam as layered translucent sprites",
+    "landed": "no",
+    "note": "The kettle is the same size and seat as before, about 40 percent of the frame, and still only grazes the right edge. The pink first curl is still a dense wiggly ribbon, not vapour."
+   }
+  ],
+  "fixes": [
+   "Make the band a real window: a cream painted sash frame with a centre mullion and a deep sill whose shadow falls on the tile, a soft focus morning sky and a blurred yard or palm through the glass, so the headline sits in an out of focus view rather than on a flat cobalt plate. Or drop the band and run the butter tile and soffit all the way up, so the type sits in soft focus tile.",
+   "Move the camera closer and lower so the chrome kettle fills about two thirds of the frame and is cut off by the right edge, and rebuild the pink first curl as several overlapping translucent soft edged puffs that thin into the white wisp."
+  ],
+  "better_than_previous": false,
+  "verdict": "rework",
+  "render_sha256": "7d0423592848209b1626aa06f0696455c9edf02e516eef50b7fac6a9fa2569bd"
+ },
+ {
+  "slide": 3,
+  "round": 4,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "recorder back around the pen, real chart paper with sprocket holes, platen, turquoise body behind",
+    "landed": "mostly",
+    "note": "One continuous strip of cream chart paper with sprocket holes on both edges now pours over the bench toward the lens, the turquoise recorder body and a knurled roller sit behind it, and the warm wood bench and violet wall give it a room. The endless floor and blur are gone. The right side drive housing is still a rounded box with a button, and the cream window frame at top left is a bare extruded rectangle."
+   },
+   {
+    "fix": "tapered brass instrument arm with pivot, one flat run then one deep sag, pennant on the flat run before the sag",
+    "landed": "partly",
+    "note": "The arm now has a pivot hub, a slot and a reservoir spool, and the nib has an ink dot. But the trace runs straight toward the lens and then swings sideways in one smooth curve up to the nib. There is no dip anywhere, so the steam dip that the flag should come before is not drawn, and the picture reads as a route on a map with a flag on it."
+   }
+  ],
+  "fixes": [
+   "Redraw the ink line as the beat. From the lens end, a long steady run with a slight tremor, then, nearer the nib, one deep sharp sag across the grid and a recovery, with the pink pennant pinned on the steady run a clear distance before the sag. Drop the smooth S swing.",
+   "Replace the rounded box drive housing with an instrument part: a cast enamel gearbox with a seam, screw heads, a knurled feed knob and a slot for the paper, and give the cream window frame a sash profile and sill, so no primitive is left where the eye moves after the flag."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "e14aabf10cdf32ff06e0e2c40b3e01d3ff5f47c565fb45807bb44a59c0cfc2e8"
+ },
+ {
+  "slide": 9,
+  "round": 4,
+  "score": 7.7,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "rework the chair: lumbar curve, piped seams, creased dished seat, turned toward the viewer",
+    "landed": "partly",
+    "note": "The rubber cushion look is gone. The leather now has creases and a seam lip, and the seat is a flatter pad. The back is still one rounded slab with no lumbar curve or piping, the seat is not dished by use, and the chair still faces left across the desk, so it reads as placed rather than just left."
+   },
+   {
+    "fix": "cabinet seams, handles, scuffs, kick plates; brushed steel mullions; window glow spill",
+    "landed": "partly",
+    "note": "The navy pillars are now brushed steel mullions catching the light, and the banks are taller and read as a wall you sit inside. The code draws 5 banks of 10 rows by 6 from FIG.alarm_tags with every window whole in frame, so the 300 can now be counted. The teal cabinet doors are still flat panels with bar handles and no wear or kick plate, and the window faces are still flat cream squares with little glow on the bezels."
+   }
+  ],
+  "fixes": [
+   "Turn the chair about 25 degrees toward the lens and rebuild its back with a lumbar bulge, a piped edge and a headrest roll, the seat dished and creased toward the front lip, with a slight roll back from the desk so it reads as just vacated.",
+   "Give each window lens depth, a domed glass face with a soft warm core and a faint bloom spilling onto its bezel and onto the desk's wood edge, and add kick plates, scuffs and door seams on the teal cabinets below."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "6a80a5c938ecd3c3c00c58a85a7d6f8bba74d0c2d584e7123cd624eff16968e7"
+ }
+]

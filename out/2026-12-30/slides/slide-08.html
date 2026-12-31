@@ -1,10 +1,10 @@
 <!doctype html>
 <!-- BESPOKE, 2026-12-30, frame 8 of 9, THE HEATER TUBES (c23 c24). LOOK V2 win. Round 1 rework.
-     THE COIL WALL. Standing on a coker heater's firebox floor past the near end, raked about 35 degrees along the tube wall, looking up:
+     THE COIL WALL. A long lens from far back across a coker heater's firebox floor, a raking three quarter on the tube wall:
      FIG.cycle_hi oxide red heater tubes stacked one above the next, one per day, joined by hot U bends at both ends, the
      tubes from FIG.cycle_lo on crusted with cracked plates of coke. Burner tiles in the floor with blue rooted flames below.
      The same FIG.score_of lamps as frame 7, FIG.score_right lit, in a cast turquoise housing set into the lining above.
-     Firelight below, a turquoise key from the high left. Type top left, three lines, over the fibre roof and end wall. -->
+     Firelight below, a turquoise key from the high left. Type across the top over the fibre lining. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -13,8 +13,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:72px; top:146px; width:560px; text-align:left">About the same score, over a month</h1>
-<p class="dek" id="dek" data-follow="18" style="left:74px; width:560px; text-align:left">A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.</p>
+<h1 class="hook" id="hook" style="left:72px; top:142px; width:500px; text-align:left">About the same score, over a month</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:740px; text-align:left">A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.</p>
 <script>window.FIG = {"cycle_lo": 28, "cycle_hi": 30, "score_right": 3, "score_of": 4};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -38,14 +38,14 @@ window.renderReady = (async () => {
   if (!(FIG.score_right <= FIG.score_of)) throw new Error('score_right exceeds score_of');
 
   const TXT = init(THREE);
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The heater tubes', counter: '08 / 09', src: 'c23 c24', fit: { min: 70, max: 92, maxLines: 3 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The heater tubes', counter: '08 / 09', src: 'c23 c24', fit: { min: 70, max: 92, maxLines: 2 } });
 
   /* ---- THE FIREBOX, seen from far back across the floor at a raking three quarter (a long lens, near axonometric),
    *      so the whole coil sits in frame: the tube wall is the plane x = XW, the tubes run along z from Z0 (near, frame right)
    *      to Z1 (far, frame left). Brick behind the coil, ceramic fibre above it where the type sits. ---- */
-  const XW = 3.0, ZE = -12.9, HC = 14;
+  const XW = 3.0, ZE = -12.9, HC = 26;
   const RT = 0.062, XT = XW - 0.42, PITCH = 0.2, Y0 = 1.9, Z0 = 0.0, Z1 = -12.0, YB = 8.25;   /* tube radius, centres off the wall, pitch, lowest tube, run ends, top of the brick */
-  const FOV = 64, FROM = [-6.4, 2.0, 7.0], LOOK = [5.0, 12.5, -12.0];   /* standing on the firebox floor past the near end, raked about 35 degrees along the coil, looking up */
+  const FOV = 35, FROM = [-15.5, 3.4, 9.5], LOOK = [XT, 7.2, -5.3];
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.5, far: 200, fog: 0 });
   TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
   const room = TXT.interior(R, { w: XW * 2, d: -ZE * 2, h: HC, ceiling: true, window: null, floor: 'concrete', wall: 0xf0dcbc, light: 0.4 });
@@ -95,28 +95,14 @@ window.renderReady = (async () => {
   };
   const wallMesh = (w, h, mat, pos, rotY, rotX) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(pos[0], pos[1], pos[2]); m.rotation.set(rotX || 0, rotY || 0, 0, 'YXZ'); m.receiveShadow = true; m.userData.txBevel = false; room.add(m); return m; };
   const ZN = 16, LEN = ZN - ZE;
-  { const cw = brickMat('firebrick-coil-wall', LEN, YB, 11, 0); cw.color.set(0xc49a86); wallMesh(LEN, YB, cw, [XW, YB / 2, ZE + LEN / 2], -Math.PI / 2); }
-  { const uw = fibreMat('ceramic-fibre-upper-wall', LEN, HC - YB, 23); uw.color.set(0x6cc2bb); wallMesh(LEN, HC - YB, uw, [XW, (HC + YB) / 2, ZE + LEN / 2], -Math.PI / 2); }
-  const weldMatE = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-door-handle', color: 0xe6b490, roughness: 0.3, metalness: 0.8 });
-  const corbelMat = new THREE.MeshStandardMaterial({ name: 'cast-refractory-corbel', color: 0xe8cdb0, roughness: 0.85 }); corbelMat.userData.txSurface = 'concrete';
+  { const cw = brickMat('firebrick-coil-wall', LEN, YB, 11, 0.18); cw.color.set(0xc49a86); wallMesh(LEN, YB, cw, [XW, YB / 2, ZE + LEN / 2], -Math.PI / 2); }
+  wallMesh(LEN, HC - YB, fibreMat('ceramic-fibre-upper-wall', LEN, HC - YB, 23), [XW, (HC + YB) / 2, ZE + LEN / 2], -Math.PI / 2);
   const EW = 16;
-  const roofMat = fibreMat('ceramic-fibre-roof', EW, LEN, 61); roofMat.color.set(0x3f86aa); roofMat.emissive = new THREE.Color(0x0e5578); roofMat.emissiveIntensity = 0.9;
-  wallMesh(EW, LEN, roofMat, [XW - EW / 2, HC, ZE + LEN / 2], 0, Math.PI / 2);
-  { const em = brickMat('firebrick-end-wall', EW, YB, 37, 0); em.color.set(0xc49a86); wallMesh(EW, YB, em, [XW - EW / 2, YB / 2, ZE], 0); }
-  { const em = fibreMat('ceramic-fibre-end-wall', EW, HC - YB, 41); em.color.copy(roofMat.color); em.emissive = roofMat.emissive.clone(); em.emissiveIntensity = 0.9; wallMesh(EW, HC - YB, em, [XW - EW / 2, (HC + YB) / 2, ZE], 0); }
-  /* cast observation doors in the end wall brick, each with a slot glowing from the fire behind it */
-  { const doorMat = new THREE.MeshPhysicalMaterial({ name: 'cast-iron-observation-door', color: 0x6a4a52, roughness: 0.48, metalness: 0.65, clearcoat: 0.3 }); doorMat.userData.txSurface = 'cast-metal';
-    const slotMat = new THREE.MeshStandardMaterial({ name: 'observation-slot-glow', color: 0x803018, emissive: 0xff7a22, emissiveIntensity: 1.8 }); slotMat.userData.txSurface = false;
-    [[-0.7, 5.4], [-3.1, 3.6]].forEach(([x, y], i) => { const g = new THREE.Group(); g.name = 'sight-port-' + i;
-      const ring = TXT.lathe([[0.0, 0.0], [0.3, 0.0], [0.32, 0.03], [0.32, 0.09], [0.27, 0.11], [0.2, 0.11]], corbelMat, { segments: 64 }); ring.rotation.x = Math.PI / 2; g.add(ring);
-      const d = TXT.lathe([[0.0, 0.0], [0.2, 0.0], [0.22, 0.03], [0.21, 0.13], [0.15, 0.16], [0.0, 0.17]], doorMat, { segments: 64 }); d.rotation.x = Math.PI / 2; d.position.z = 0.06; g.add(d);
-      const sl = new THREE.Mesh(new THREE.CircleGeometry(0.055, 32), slotMat); sl.position.set(0, 0, 0.235); sl.userData.txBevel = false; g.add(sl);
-      for (let r = 0; r < 8; r++) { const bt = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 8), weldMatE); bt.scale.z = 0.5; const an = r / 8 * Math.PI * 2; bt.position.set(0.26 * Math.cos(an), 0.26 * Math.sin(an), 0.11); g.add(bt); }
-      const hd = TXT.roundedBox(0.05, 0.05, 0.16, 0.015, weldMatE); hd.position.set(0.12, 0, 0.24); g.add(hd);
-      g.position.set(x, y, ZE + 0.01); g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); TXT.add(R, g); }); }
-  { const wl = new THREE.PointLight(0xff9448, 7, 11, 1.5); wl.position.set(-1.2, 0.6, ZE + 1.6); R.scene.add(wl); }
+  { const em = brickMat('firebrick-end-wall', EW, YB, 37, 0.18); em.color.set(0xc49a86); wallMesh(EW, YB, em, [XW - EW / 2, YB / 2, ZE], 0); }
+  wallMesh(EW, HC - YB, fibreMat('ceramic-fibre-end-wall', EW, HC - YB, 41), [XW - EW / 2, (HC + YB) / 2, ZE], 0);
   { const fm = brickMat('refractory-floor-tile', 40, LEN, 53, 0); fm.color.set(0xeec6a0); wallMesh(40, LEN, fm, [XW - 20, 0.005, ZE + LEN / 2], 0, -Math.PI / 2); }
   /* a cast refractory corbel where the brick meets the fibre lining, running the length of the wall */
+  const corbelMat = new THREE.MeshStandardMaterial({ name: 'cast-refractory-corbel', color: 0xe8cdb0, roughness: 0.85 }); corbelMat.userData.txSurface = 'concrete';
   { const c = TXT.roundedBox(0.26, 0.2, LEN, 0.05, corbelMat); c.position.set(XW - 0.13, YB, ZE + LEN / 2); TXT.add(R, c); }
 
   /* ---- THE COIL: NT tubes, one per day, day 1 at the top, the last days at the bottom nearest the fire ---- */
@@ -130,7 +116,7 @@ window.renderReady = (async () => {
   };
   const scaleMap = CH.canvasTex(THREE, 512, 256, scalePaint(false), [1, 60]);
   const scaleBump = CH.canvasTex(THREE, 512, 256, scalePaint(true), [1, 60]); scaleBump.colorSpace = THREE.NoColorSpace;
-  const tubeMat = new THREE.MeshPhysicalMaterial({ name: 'cast-steel-heater-tube-oxide', color: 0xb8462e, map: scaleMap, bumpMap: scaleBump, bumpScale: 0.28, roughness: 0.4, metalness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.35 });
+  const tubeMat = new THREE.MeshPhysicalMaterial({ name: 'cast-steel-heater-tube-oxide', color: 0xb8462e, map: scaleMap, bumpMap: scaleBump, bumpScale: 0.55, roughness: 0.44, metalness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.45 });
   const bendMat = new THREE.MeshPhysicalMaterial({ name: 'cast-steel-return-bend', color: 0xf0b080, emissive: 0xff6a1c, emissiveIntensity: 0.32, map: scaleMap, bumpMap: scaleBump, bumpScale: 0.9, roughness: 0.32, metalness: 0.65 });
   const weldMat = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-weld-bead', color: 0xe6b490, roughness: 0.3, metalness: 0.8 });
 
@@ -168,8 +154,7 @@ window.renderReady = (async () => {
   const crustMat = new THREE.MeshPhysicalMaterial({ name: 'petroleum-coke-crust', color: 0xffffff, vertexColors: true, roughness: 0.42, metalness: 0.1, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 0.3 });
   crustMat.userData.txSurface = 'concrete';
   for (let k = 0; k < NT; k++) {
-    const tm = tubeMat.clone(); tm.name = 'cast-steel-heater-tube-oxide-' + (k + 1); tm.emissive = new THREE.Color(0xff5a1a); tm.emissiveIntensity = 0.03 + 0.2 * Math.pow(k / (NT - 1), 1.5);
-    const t = new THREE.Mesh(tubeGeo, tm); t.position.set(XT, yOf(k), (Z0 + Z1) / 2); t.name = 'tube-day-' + (k + 1); t.userData.txBevel = false;
+    const t = new THREE.Mesh(tubeGeo, tubeMat); t.position.set(XT, yOf(k), (Z0 + Z1) / 2); t.name = 'tube-day-' + (k + 1); t.userData.txBevel = false;
     coil.add(t); tubes.push(t);
     if (k >= C0) { const s = new THREE.Mesh(crustGeo(k), crustMat); s.position.copy(t.position); s.name = 'coke-crust-day-' + (k + 1); s.userData.txBevel = false; coil.add(s); crusts.push(s); }
   }
@@ -187,16 +172,6 @@ window.renderReady = (async () => {
     hold.position.set(XT, yOf(k + 1) + PITCH / 2, far ? Z1 : Z0); hold.rotation.y = far ? Math.PI / 2 : -Math.PI / 2; hold.name = 'return-bend-' + (k + 1);
     coil.add(hold); bends.push(hold);
   }
-  /* the inlet (day 1) and outlet (day NT) at the near end: a welded long radius elbow turning into the wall, a flange where it passes the brick */
-  const elbows = [];
-  [0, NT - 1].forEach((k) => {
-    const Rb = 0.15, eg = new THREE.TorusGeometry(Rb, RT, 20, 32, Math.PI / 2);
-    eg.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)));
-    const e = new THREE.Mesh(eg, bendMat); e.position.set(XT + Rb, yOf(k), Z0); e.name = 'terminal-elbow-day-' + (k + 1); e.userData.txBevel = false; coil.add(e); elbows.push(e);
-    const sl = XW - (XT + Rb), st = new THREE.Mesh(new THREE.CylinderGeometry(RT, RT, sl, 32, 1, true), bendMat); st.rotation.z = Math.PI / 2; st.position.set(XT + Rb + sl / 2, yOf(k), Z0 + Rb); st.userData.txBevel = false; coil.add(st);
-    const fl = new THREE.Mesh(new THREE.CylinderGeometry(RT * 2.1, RT * 2.1, 0.05, 36), weldMat); fl.rotation.z = Math.PI / 2; fl.position.set(XW - 0.04, yOf(k), Z0 + Rb); coil.add(fl);
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(RT * 1.22, RT * 1.22, 0.06, 32), weldMat); c.rotation.x = Math.PI / 2; c.position.set(XT, yOf(k), Z0); coil.add(c);
-  });
   /* tube guides: a cast alloy ladder every 2.4 m, a hooked arm under each tube, its brackets bolted into the brick */
   const guideMat = new THREE.MeshStandardMaterial({ name: 'cast-alloy-tube-guide', color: 0x8a6e66, roughness: 0.55, metalness: 0.7 });
   const armGeo = TXT.roundedBox(0.46, 0.03, 0.07, 0.012, guideMat).geometry, armList = [];
@@ -216,7 +191,6 @@ window.renderReady = (async () => {
   if (crusts.length !== NT - C0 || crusts[0].name !== 'coke-crust-day-' + FIG.cycle_lo) throw new Error('coke crust on ' + crusts.length + ' tubes, from ' + (crusts[0] && crusts[0].name) + '; the figures say from day ' + FIG.cycle_lo);
   if (tubes[C0 - 1].name !== 'tube-day-' + (FIG.cycle_lo - 1) || crusts.some((c) => c.name === tubes[C0 - 1].name.replace('tube', 'coke-crust'))) throw new Error('the tube above the crust must be clean');
   if (bends.length !== NT - 1) throw new Error('bends ' + bends.length);
-  if (elbows.length !== 2 || bends.filter((b, i) => i % 2 === 1).length * 2 + 2 !== NT) throw new Error('near end: ' + elbows.length + ' terminals');
 
   /* ---- THE BURNERS: refractory burner tiles in the floor below the coil, each with a blue root and shaped tongues of flame ---- */
   const tileMat = new THREE.MeshStandardMaterial({ name: 'cast-refractory-burner-tile', color: 0xf0c49a, roughness: 0.82 }); tileMat.userData.txSurface = 'concrete';
@@ -232,26 +206,26 @@ window.renderReady = (async () => {
     m.material.userData.txSurface = false; m.userData.txBevel = false; m.castShadow = false; m.receiveShadow = false; m.userData.noCast = true; return m;
   };
   const flames = [], fires = [];
-  const BX = 1.3, BZ = []; for (let z = Z0 - 1.0; z > Z1; z -= 2.0) BZ.push(z);
+  const BX = 1.75, BZ = []; for (let z = Z0 - 1.0; z > Z1; z -= 2.0) BZ.push(z);
   BZ.forEach((z, i) => {
-    const tile = TXT.roundedBox(0.78, 0.12, 0.78, 0.04, tileMat); tile.position.set(BX, 0.04, z); TXT.add(R, tile, { cast: false });
-    const q = TXT.lathe([[0.12, 0.1], [0.14, 0.1], [0.2, 0.13], [0.3, 0.13], [0.33, 0.1]], tileMat, { segments: 56 }); q.position.set(BX, 0, z); TXT.add(R, q, { cast: false });
-    const th = new THREE.Mesh(new THREE.CircleGeometry(0.13, 40), throatMat); th.rotation.x = -Math.PI / 2; th.position.set(BX, 0.105, z); th.userData.txBevel = false; TXT.add(R, th, { cast: false, receive: false });
-    const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.06, 24), tipMat); tip.position.set(BX, 0.12, z); TXT.add(R, tip, { cast: false, receive: false });
+    const tile = TXT.roundedBox(0.78, 0.12, 0.78, 0.04, tileMat); tile.position.set(BX, 0.04, z); tile.castShadow = false; tile.receiveShadow = true; R.scene.add(tile);
+    const q = TXT.lathe([[0.12, 0.1], [0.14, 0.1], [0.2, 0.13], [0.3, 0.13], [0.33, 0.1]], tileMat, { segments: 56 }); q.position.set(BX, 0, z); q.receiveShadow = true; R.scene.add(q);
+    const th = new THREE.Mesh(new THREE.CircleGeometry(0.13, 40), throatMat); th.rotation.x = -Math.PI / 2; th.position.set(BX, 0.105, z); th.userData.txBevel = false; R.scene.add(th);
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.06, 24), tipMat); tip.position.set(BX, 0.12, z); R.scene.add(tip);
     const f = new THREE.Group(); f.position.set(BX, 0.12, z); f.name = 'flame-' + i;
-    const hh = 1.25 + 0.1 * Math.sin(i * 2.1);
+    const hh = 1.8 + 0.12 * Math.sin(i * 2.1);
     f.add(flameLobe(0.32, 0.17, 0x2a9cff, 0.95, i + 9));   /* the blue root of a gas flame */
     [[-0.2, 0.1], [0.0, 0.0], [0.18, -0.1]].forEach(([lean, off], j) => {
       const tg = new THREE.Group(); tg.position.set(0.06 * Math.sign(lean), 0.02, off); tg.rotation.set(0.12 * (j - 1), 0, lean - 0.1);
       const s = j === 1 ? 1 : 0.72 + 0.1 * Math.sin(i + j);
-      tg.add(flameLobe(hh * s, 0.34, 0xff4a14, 0.9, i + j)); tg.add(flameLobe(hh * s * 0.72, 0.28, 0xff8a26, 0.8, i + j + 3)); tg.add(flameLobe(hh * s * 0.4, 0.09, 0xffcc66, 0.75, i + j + 6));
+      tg.add(flameLobe(hh * s, 0.42, 0xff4a14, 0.9, i + j)); tg.add(flameLobe(hh * s * 0.72, 0.28, 0xff8a26, 0.8, i + j + 3)); tg.add(flameLobe(hh * s * 0.4, 0.09, 0xffcc66, 0.75, i + j + 6));
       f.add(tg);
     });
-    TXT.add(R, f, { cast: false, receive: false }); flames.push(f);
+    R.scene.add(f); flames.push(f);
     const pl = new THREE.PointLight(0xff8a3c, 2.2, 7, 1.6); pl.position.set(BX, 0.9, z); pl.name = 'firelight-' + i; R.scene.add(pl); fires.push(pl);
   });
   /* the fire's shadow light, low in the burner row and thrown up the coil wall, so every tube and guide casts on the brick */
-  const sp = new THREE.SpotLight(0xffa458, 34, 24, 1.25, 0.85, 1.2); sp.position.set(0.0, 0.5, -6); sp.target.position.set(XW, 4.6, -6);
+  const sp = new THREE.SpotLight(0xffa458, 34, 24, 1.25, 0.85, 1.2); sp.position.set(0.2, 0.5, -6); sp.target.position.set(XW, 4.6, -6);
   sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0004; sp.shadow.normalBias = 0.012; sp.shadow.camera.near = 0.5; sp.shadow.camera.far = 24;
   R.scene.add(sp); R.scene.add(sp.target);
   /* the cool key: turquoise light from the high left, the deck's second colour, on the tube tops and the lining above the coil */
@@ -266,9 +240,8 @@ window.renderReady = (async () => {
     env.add(dome); const pm = new THREE.PMREMGenerator(R.renderer); R.scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose(); R.scene.environmentIntensity = 0.42; }
   R.scene.background = new THREE.Color(0x2f8fa0);
 
-  const LAMP_Y = 9.2, LAMP_Z = -1.6;
   /* ---- THE SCORE LAMPS, the same as frame 7, in a cast enamel housing set into the lining above the near end of the coil ---- */
-  const LW = 1.8, lampFix = new THREE.Group(); lampFix.name = 'score-lamp-fixture';
+  const LW = 1.5, lampFix = new THREE.Group(); lampFix.name = 'score-lamp-fixture';
   const lamps = K.make('score_lamps', { right: FIG.score_right, of: FIG.score_of, w: LW });
   const LS = LW / FIG.score_of, LH = LS * 1.15;
   const enamel = new THREE.MeshPhysicalMaterial({ name: 'cast-iron-enamel-housing', color: 0x1f9e90, roughness: 0.36, metalness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.3 }); enamel.userData.txSurface = 'paint';
@@ -276,34 +249,24 @@ window.renderReady = (async () => {
     const lip = TXT.roundedBox(LW + 0.5, LH + 0.46, 0.06, 0.03, corbelMat); lip.position.set(0, LH / 2, -0.03); lampFix.add(lip);
     [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sy]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 10), weldMat); b.scale.z = 0.5; b.position.set(sx * (LW / 2 + 0.1), LH / 2 + sy * (LH / 2 + 0.08), 0.1); lampFix.add(b); }); }
   lamps.position.set(0, 0, 0.1); lampFix.add(lamps);
-  lampFix.rotation.y = -Math.PI / 2; lampFix.position.set(XW - 0.02, LAMP_Y, LAMP_Z); TXT.add(R, lampFix);
+  lampFix.rotation.y = -Math.PI / 2; lampFix.position.set(XW - 0.02, 9.3, -0.6); TXT.add(R, lampFix);
   const lit = [], dark = []; lamps.traverse((m) => { if (m.name === 'lamp-lit') lit.push(m); if (m.name === 'lamp-dark') dark.push(m); });
   if (lit.length !== FIG.score_right || lit.length + dark.length !== FIG.score_of) throw new Error('lamps ' + lit.length + ' lit of ' + (lit.length + dark.length));
   lampFix.updateMatrixWorld(true);
   const glows = lit.map((m) => { const p = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld); return CH.lampGlow(THREE, R, [p.x - 0.08, p.y, p.z], 0xfff0c8, 0.6, 0); });
 
-  /* ---- CAMERA CHECKS: every tube in frame along its whole run, apart enough to count at both ends, clear of the type; the lamps clear of it ---- */
+  /* ---- CAMERA CHECKS: every tube in frame at both ends, apart enough to count, below the type, the lamps clear of it ---- */
   const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
-  if ((hk.left + hk.right) / 2 >= 360) throw new Error('headline box centre at x ' + ((hk.left + hk.right) / 2).toFixed(0) + ', the deck needs it left of 360');
-  console.log('slide08 type: hook ' + [hk.left, hk.top, hk.right, hk.bottom].map(Math.round) + ' dek ' + [dk.left, dk.top, dk.right, dk.bottom].map(Math.round) + ' font ' + getComputedStyle(document.getElementById('hook')).fontSize);
-  const inType = (q, m) => [hk, dk].some((b) => q[0] > b.left - m && q[0] < b.right + m && q[1] > b.top - m && q[1] < b.bottom + m);
-  const spacing = {};
+  const typeBottom = (x) => (x < dk.right + 12 ? dk.bottom : hk.bottom);
   [Z0, Z1].forEach((zz) => {
     const pr = tubes.map((t, k) => CH.project(THREE, R, [XT - RT, yOf(k), zz]));
-    let mn = 1e9; for (let k = 1; k < NT; k++) mn = Math.min(mn, pr[k][1] - pr[k - 1][1]);
-    if (mn < 9) throw new Error('tubes only ' + mn.toFixed(1) + ' px apart at z ' + zz); spacing[zz] = mn;
+    for (let k = 1; k < NT; k++) { const d = pr[k][1] - pr[k - 1][1]; if (d < 13) throw new Error('tubes ' + k + ' and ' + (k + 1) + ' only ' + d.toFixed(1) + ' px apart at z ' + zz); }
+    pr.forEach((q, k) => { if (q[0] < 30 || q[0] > 1050 || q[1] > 1200) throw new Error('tube ' + (k + 1) + ' leaves the frame at z ' + zz + ': ' + q.map(Math.round)); if (q[1] - 12 < typeBottom(q[0]) + 10) throw new Error('tube ' + (k + 1) + ' at ' + q.map(Math.round) + ' runs under the type'); });
   });
-  for (let k = 0; k < NT; k++) for (let j = 0; j <= 12; j++) {
-    const zz = Z0 + (Z1 - Z0) * j / 12, q = CH.project(THREE, R, [XT, yOf(k) + RT, zz]);
-    if (q[0] < 30 || q[0] > 1050 || q[1] < 60 || q[1] > 1215) throw new Error('tube ' + (k + 1) + ' leaves the frame at z ' + zz.toFixed(1) + ': ' + q.map(Math.round));
-    if (inType(q, 14)) window.__clash = (window.__clash || []).concat([[k + 1, zz, q.map(Math.round)]]); if (false) throw new Error('tube ' + (k + 1) + ' at ' + q.map(Math.round) + ' runs under the type');
-  }
-  { const pts = []; [LAMP_Y - 0.25, LAMP_Y + LH + 0.25].forEach((y) => [LAMP_Z + LW / 2 + 0.3, LAMP_Z - LW / 2 - 0.3].forEach((z) => pts.push(CH.project(THREE, R, [XW - 0.1, y, z]))));
-    const x0 = Math.min(...pts.map((q) => q[0])), x1 = Math.max(...pts.map((q) => q[0])), y0 = Math.min(...pts.map((q) => q[1])), y1 = Math.max(...pts.map((q) => q[1]));
-    [hk, dk].forEach((b) => { if (x0 < b.right + 14 && x1 > b.left - 14 && y0 < b.bottom + 14 && y1 > b.top - 14) throw new Error('the lamp housing ' + [x0, y0, x1, y1].map(Math.round) + ' runs under the type ' + [b.left, b.top, b.right, b.bottom].map(Math.round)); });
-    if (x1 > 1030 || y0 < 150) throw new Error('the lamp housing leaves its place: ' + [x0, y0, x1, y1].map(Math.round));
-    if (window.__clash) throw new Error('type clash ' + JSON.stringify(window.__clash.slice(0, 4)) + ' n ' + window.__clash.length + ' hook ' + [hk.left, hk.top, hk.right, hk.bottom].map(Math.round) + ' dek ' + [dk.left, dk.top, dk.right, dk.bottom].map(Math.round) + ' font ' + getComputedStyle(document.getElementById('hook')).fontSize);
-    console.log('slide08 camera: spacing near ' + spacing[Z0].toFixed(1) + ' far ' + spacing[Z1].toFixed(1) + '; lamps ' + [x0, y0, x1, y1].map(Math.round) + '; hook ' + [hk.left, hk.top, hk.right, hk.bottom].map(Math.round) + ' dek ' + [dk.left, dk.top, dk.right, dk.bottom].map(Math.round)); }
+  { const corners = [[XW - 0.1, 9.3 - 0.25, -0.6 + LW / 2 + 0.3], [XW - 0.1, 9.3 + LH + 0.25, -0.6 - LW / 2 - 0.3]].map((p) => CH.project(THREE, R, p));
+    const x0 = Math.min(corners[0][0], corners[1][0]), x1 = Math.max(corners[0][0], corners[1][0]), y0 = Math.min(corners[0][1], corners[1][1]), y1 = Math.max(corners[0][1], corners[1][1]);
+    [hk, dk].forEach((b) => { if (x0 < b.right + 10 && x1 > b.left - 10 && y0 < b.bottom + 10 && y1 > b.top - 10) throw new Error('the lamp housing ' + [x0, y0, x1, y1].map(Math.round) + ' runs under the type ' + [b.left, b.top, b.right, b.bottom].map(Math.round)); });
+    if (x1 > 1030 || y0 < 150) throw new Error('the lamp housing leaves its place: ' + [x0, y0, x1, y1].map(Math.round)); }
 
   /* ---- THE FILM: the flames lick and the firelight with them; the hot returns breathe; the lit lamps stay lit ---- */
   flames.forEach((f, i) => TXT.act(R, f, 'fn', { name: 'flame-' + i, fn: (t, obj, rest) => {
@@ -323,7 +286,7 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 80 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.46, fade: 170 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.52, fade: 150 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

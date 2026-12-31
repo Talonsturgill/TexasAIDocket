@@ -87,3 +87,22 @@ Gates on 27: qa pass (WARN, 0 fails, 3 warns: ROOM IN FRAME verdict note; worst 
 over the floor reflection). value_register pass (vivid 0.473, grey mid 0.063, near black 0.032). Probe ok, changed_share 0.0507.
 Still weak: cabinet band and cornice are plain teal fields; lamps evenly lit so the tile grid is regular; ceiling is plain violet.
 Self score 8.
+
+## Round 3 repair (r3-slide-09.json 7.6 + art_review.r1 slide 9: 300 not countable in frame; chair inflated; flat cabinets)
+Backup of the round 3 slide: out/2026-12-30/work/slide-09.r3.html. Camera, console, chair place, type seats, copy, washes unchanged.
+- Board: NB 5 banks x ROWS 10 x BC 6 = FIG.alarm_tags (throws otherwise), DPH 20 deg, PH0 -18.5, rows 1.55 to 2.6 m, ceiling 3.0.
+  Layout solved offline with out/2026-12-30/work/tmp09/proj.py (python copy of the camera). NF 3 blank louvred panels (steel slats,
+  no windows) each side carry the curved wall past both frame edges, so the room still wraps.
+- New checks (throw): every window's four bezel corners project inside the frame with a 24 px margin; all NT counted per bank;
+  no window centre under the headline or behind the chair rect. Old "outer banks must be cut" checks removed.
+- Mullions: brushed steel (0x56628a, metal 0.7, rough 0.42, env 0.32) plus six weak point lights at the mullions; first try
+  (0xb8c4d8, metal 0.92, 0.6 lights) blew out white.
+- Cabinets: raised door field in a routed seam, recessed dark finger pull under a steel lip, steel kick plate.
+- Chair: one continuous back with the headrest grown out of it (no slab pillow): lumbar 0.085, recline 0.08, head taper, three
+  sunk stitched seams (pinch) with thicker lighter piping tubes; seat puff 0.045, dish 0.055, crease ripple; bump 5 to 2.2;
+  pan tucked under the seat; turned rotation.y 0.5 (about 20 deg past the lens).
+Renders: 5 (28 to 32). Gates on 32: qa pass (WARN, 0 fails, 1 warn ROOM IN FRAME verdict note, no contrast warns),
+value_register pass (vivid 0.394, grey mid 0.073, near black 0.014). Probe ok, changed_share 0.0488.
+Still weak: windows are small (about 26 px wide at 1080) so counting needs the full size; chair still reads near frontal so
+the lumbar S shows only in shading; glare blooms on the middle banks; seat front edge is a little layered.
+Self score 8.

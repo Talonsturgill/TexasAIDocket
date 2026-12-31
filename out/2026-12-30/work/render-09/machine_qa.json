@@ -4,19 +4,17 @@
       "file": "slide-09.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built",
-        "worst-point contrast 4.2 on 'texasaidocket.com' (box mean 6.4) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 2.6 on 'c25 c26 c29 c36' (box mean 4.4) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot stands inside something built"
       ],
       "bands": [
-        0.4328,
-        0.8403,
-        0.7886
+        0.4811,
+        0.9265,
+        0.7849
       ],
-      "band_ratio": 1.1399
+      "band_ratio": 1.0704
     }
   ],
   "fails": 0,
-  "warns": 3,
+  "warns": 1,
   "verdict": "WARN"
 }

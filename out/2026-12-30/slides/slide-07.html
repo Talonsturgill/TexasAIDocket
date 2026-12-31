@@ -312,13 +312,13 @@ window.renderReady = (async () => {
       kg.globalCompositeOperation = 'destination-in'; kg.save(); kg.scale(1, 200 / 760 * 2.2); kg.fillStyle = mx; kg.fillRect(0, 0, 760, 760); kg.restore();
       cx.drawImage(kb, 1360, 2420); }
     cx.scale(2, 2);
-    ['.kick', '.count', '.tx-site', '.src'].forEach((sl) => { if (document.querySelector(sl)) CH.seat(cx, { sel: sl, a: sl === '.tx-site' ? 0.5 : (sl === '.kick' ? 0.6 : 0.4), fade: sl === '.kick' ? 110 : 80 }); });
+    ['.kick', '.count', '.tx-site', '.src'].forEach((sl) => { if (document.querySelector(sl)) CH.seat(cx, { sel: sl, a: sl === '.tx-site' ? 0.68 : (sl === '.kick' ? 0.6 : 0.4), fade: sl === '.kick' ? 110 : 80 }); });
     { /* the cobalt deepens in the column between the drums, where the type stands */
       const mk = document.createElement('canvas'); mk.width = CH.W; mk.height = 820; const mg = mk.getContext('2d');
       const sk = mg.createLinearGradient(0, 0, 0, 820); sk.addColorStop(0, 'rgba(20,44,156,0.5)'); sk.addColorStop(0.72, 'rgba(20,44,156,0.5)'); sk.addColorStop(1, 'rgba(20,44,156,0)'); mg.fillStyle = sk; mg.fillRect(0, 0, CH.W, 820);
       const hx = mg.createLinearGradient(300, 0, 780, 0); hx.addColorStop(0, 'rgba(0,0,0,0)'); hx.addColorStop(0.18, 'rgba(0,0,0,1)'); hx.addColorStop(0.82, 'rgba(0,0,0,1)'); hx.addColorStop(1, 'rgba(0,0,0,0)');
       mg.globalCompositeOperation = 'destination-in'; mg.fillStyle = hx; mg.fillRect(0, 0, CH.W, 820); cx.drawImage(mk, 0, 0); }
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 150 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.36, fade: 150 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

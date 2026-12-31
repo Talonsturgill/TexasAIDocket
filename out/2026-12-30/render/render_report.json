@@ -178,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19613,
+      "render_ms": 32210,
       "ok": true,
-      "load_ms": 161,
+      "load_ms": 482,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133,
-          "variance": 3007.4
+          "mean": 125.3,
+          "variance": 3176.2
         }
       ],
       "breather": false,
@@ -630,9 +630,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 39253,
+      "render_ms": 32491,
       "ok": true,
-      "load_ms": 513,
+      "load_ms": 443,
       "canvases": [
         {
           "x": 0,
@@ -644,8 +644,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133.4,
-          "variance": 3079
+          "mean": 150,
+          "variance": 2372.4
         }
       ],
       "breather": false,
@@ -1579,10 +1579,10 @@
         {
           "text": "About the same score, over a month",
           "x": 72,
-          "y": 146,
-          "w": 560,
-          "h": 269,
-          "font_px": 91.5,
+          "y": 142,
+          "w": 500,
+          "h": 206,
+          "font_px": 70,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -1591,21 +1591,21 @@
           "lines": [
             [
               72,
-              134,
-              368,
-              112
+              133,
+              444,
+              86
             ],
             [
               72,
-              224,
-              438,
-              112
+              202,
+              354,
+              86
             ],
             [
               72,
-              313,
-              487,
-              112
+              270,
+              191,
+              86
             ]
           ],
           "anc": []
@@ -1613,9 +1613,9 @@
         {
           "text": "A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.",
           "x": 74,
-          "y": 433,
-          "w": 560,
-          "h": 299,
+          "y": 366,
+          "w": 740,
+          "h": 214,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -1625,44 +1625,32 @@
           "lines": [
             [
               74,
-              433,
-              558,
+              366,
+              727,
               42
             ],
             [
               74,
-              476,
-              486,
+              409,
+              701,
               42
             ],
             [
               74,
-              519,
-              538,
+              451,
+              678,
               42
             ],
             [
               74,
-              561,
-              519,
+              494,
+              636,
               42
             ],
             [
               74,
-              604,
-              535,
-              42
-            ],
-            [
-              74,
-              647,
-              491,
-              42
-            ],
-            [
-              74,
-              690,
-              75,
+              537,
+              471,
               42
             ]
           ],
@@ -1742,9 +1730,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 30867,
+      "render_ms": 28588,
       "ok": true,
-      "load_ms": 347,
+      "load_ms": 307,
       "canvases": [
         {
           "x": 0,
@@ -1756,8 +1744,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 89.6,
-          "variance": 522.6
+          "mean": 90.1,
+          "variance": 769.1
         }
       ],
       "breather": false,
@@ -1956,9 +1944,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 35425,
+      "render_ms": 49864,
       "ok": true,
-      "load_ms": 395,
+      "load_ms": 442,
       "canvases": [
         {
           "x": 0,
@@ -1970,8 +1958,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 105.4,
-          "variance": 2505
+          "mean": 112.2,
+          "variance": 3118.1
         }
       ],
       "breather": false,

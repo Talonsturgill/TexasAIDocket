@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-30, frame 6 of 9, WHAT PEOPLE DID (c19). LOOK V2 win.
-     THE GLOVE ON THE WHEEL. A big red cast iron handwheel on a steam gate valve in a sunlit pipe alley, seen close at
-     eye level from a three quarter on the right, its rim bleeding off the right and bottom edges. A stuffed tan leather
-     work glove with a turquoise canvas cuff grips the far rim mid turn, its cuff leaving the frame on the left: the model
-     warns, a person turns the wheel. Exactly FIG.alerts_acted blank signal pink tags hang wired from the rim, one per
-     alert operators acted on. Type in the cobalt sky over the far pipe rack, top right. -->
+<!-- BESPOKE, 2026-12-30, frame 6 of 9, WHAT PEOPLE DID (c19). LOOK V2 win. REBUILD round 3.
+     THE WORN WHEEL. The handwheel of a steam gate valve is the whole picture: the camera stands close, a little above and
+     to the right, so the red enamel rim bleeds off the left, right and bottom edges. Nobody is in the frame: the use is
+     carried by the wheel itself, bright bare iron polished by hands where the rim is gripped, rust halos where the paint
+     lifts, a turned brass stem with a dark grease line on its thread. Exactly FIG.alerts_acted signal pink tags swing on
+     wire from the top of the rim, one per alert operators acted on. Type in the cobalt sky above the rim, top right. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -30,12 +30,12 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 /* THE SET, in metres, y up. The steam line runs along x at height H, the valve's stem points at +z, so the wheel is
- * a vertical disc facing +z at WC. Every glove part is built in the rim's own frame at the grip angle. */
+ * a vertical disc facing +z at WC. */
 const H = 1.25, RR = 0.25, rr = 0.023;
-const GRIP = 164;               /* degrees round the wheel (0 = +x, 90 = up) where the glove holds the rim */
-const SPOKE0 = 54;              /* first spoke angle: five spokes, the glove and both tags sit in the gaps */
-const TAGS_AT = [77, 103];      /* degrees round the rim where the tags' wires are twisted on */
-const YAW = 30, DIST = 0.8, FOV = 40, WC_PX = [690, 1100];
+const SPOKE0 = 47;              /* first spoke angle (0 = +x, 90 = up): turned a few degrees off square, mid turn */
+const TAGS_AT = [70, 114];      /* degrees round the rim where the tags' wires are twisted on, between the grip bands */
+const GRIPS = [[45, 62, 1.0], [80, 102, 1.25], [124, 141, 0.9]];   /* where hands take the rim: degrees from, to, how hard worn */
+const YAW = 24, DIST = 0.72, EYE = 0.16, FOV = 40, WC_PX = [560, 1225];
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
@@ -51,190 +51,158 @@ window.renderReady = (async () => {
   const rad = Math.PI / 180, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
   /* ---- THE WORLD: the deck's sunny day, a clean cobalt overhead ---- */
-  const W2 = Object.assign({}, W, { clouds: 0.25, zenith: 0x1a46b4, horizon: 0x86bdf0 });
+  const W2 = Object.assign({}, W, { clouds: 0.25, zenith: 0x163da2, horizon: 0x86bdf0 });
   const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.03, far: 3000, fog: W.fogDensity * 0.5 });
   const WC = [0, H, 0.755];
-  const FROM = [WC[0] + DIST * Math.sin(YAW * rad), H + 0.12, WC[2] + DIST * Math.cos(YAW * rad)];
+  const FROM = [WC[0] + DIST * Math.sin(YAW * rad), H + EYE, WC[2] + DIST * Math.cos(YAW * rad)];
   CH.aim(THREE, R, TXT, FROM, WC, WC_PX[0], WC_PX[1], FOV);
   TXT.sky(R, W2);
   TXT.ground(R, { surface: 'concrete', size: 400, tile: 3, joints: true });
 
-  /* ---- paint, wear and chips, painted into maps: colour, and roughness in G, metalness in B ---- */
-  const paintMaps = (w, h, o) => {
-    const r = CH.rng(o.seed), col = document.createElement('canvas'), orm = document.createElement('canvas');
-    col.width = orm.width = w; col.height = orm.height = h;
-    const a = col.getContext('2d'), b = orm.getContext('2d');
-    a.fillStyle = '#d62a1e'; a.fillRect(0, 0, w, h); b.fillStyle = 'rgb(255,58,0)'; b.fillRect(0, 0, w, h);
-    /* enamel runs and a faint sag, so the red is never one value */
-    for (let i = 0; i < 240; i++) { const x = r() * w, y = r() * h, s = 8 + r() * 60; a.fillStyle = r() < 0.5 ? 'rgba(150,12,18,' + (0.05 + 0.1 * r()) + ')' : 'rgba(255,90,60,' + (0.04 + 0.08 * r()) + ')'; a.beginPath(); a.ellipse(x, y, s * 2.2, s * 0.6, 0, 0, 7); a.fill(); }
-    const blob = (cx, cy, s, fillA, fillB, ring) => {
-      const n = 9 + Math.floor(r() * 6), pts = [];
-      for (let k = 0; k < n; k++) { const t = k / n * 6.283, q = s * (0.45 + 0.75 * r()); pts.push([cx + Math.cos(t) * q * 1.4, cy + Math.sin(t) * q]); }
-      [[a, ring, 1.35], [a, fillA, 1], [b, fillB, 1]].forEach(([g, c, k]) => { if (!c) return; g.fillStyle = c; g.beginPath(); pts.forEach((p, i) => { const x = cx + (p[0] - cx) * k, y = cy + (p[1] - cy) * k; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); });
-    };
-    /* chips: grey cast iron showing through, with a thin rust brown halo */
-    for (let i = 0; i < o.chips; i++) { const s = 2 + Math.pow(r(), 3) * o.chipMax; blob(r() * w, r() * h, s, 'rgb(' + (92 + r() * 30 | 0) + ',' + (96 + r() * 26 | 0) + ',' + (112 + r() * 24 | 0) + ')', 'rgb(255,175,130)', 'rgba(120,52,30,0.85)'); }
-    /* bright worn metal where hands go: bands of wear on the outer and front faces, at the grip and the tags */
-    if (o.wear) o.wear.forEach(([u0, u1, k]) => {
-      for (let i = 0; i < 160 * k; i++) {
-        const u = (u0 + (u1 - u0) * r()) * w, v = (o.vFront[0] + (o.vFront[1] - o.vFront[0]) * Math.pow(r(), 0.8)) * h, s = 3 + r() * 14;
-        a.fillStyle = 'rgba(' + (196 + r() * 30 | 0) + ',' + (200 + r() * 26 | 0) + ',' + (210 + r() * 24 | 0) + ',' + (0.5 + 0.5 * r()) + ')'; a.beginPath(); a.ellipse(u, v, s * 3, s, 0, 0, 7); a.fill();
-        b.fillStyle = 'rgba(255,' + (70 + r() * 50 | 0) + ',255,' + (0.6 + 0.4 * r()) + ')'; b.beginPath(); b.ellipse(u, v, s * 3, s, 0, 0, 7); b.fill();
+  /* ---- THE ENAMEL AND ITS WEAR, painted per texel into four maps (flipY off, so canvas y is the texture's v):
+   *   colour; ORM with clearcoat in R, roughness in G, metalness in B; and a height map for the bump, so the paint has
+   *   a thickness and a chip has a wall. The torus maps u round the wheel (0 at +x, counter clockwise) and v round the
+   *   tube, v 0 on the outer edge, 0.25 on the front face toward the lens, 0.5 inside, 0.75 at the back. ---- */
+  const hash = (i, j, s) => { let h = (i * 374761393 + j * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const vnoise = (x, y, pu, pv, s) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const m = (a, p) => ((a % p) + p) % p, i0 = m(i, pu), i1 = m(i + 1, pu), j0 = m(j, pv), j1 = m(j + 1, pv);
+    const a = hash(i0, j0, s), b = hash(i1, j0, s), c = hash(i0, j1, s), d = hash(i1, j1, s); return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy; };
+  const fbm = (u, v, fu, fv, s, oct) => { let t = 0, amp = 0.5, n = 0; for (let o = 0; o < oct; o++) { const k = 1 << o; t += amp * vnoise(u * fu * k, v * fv * k, fu * k, fv * k, s + o * 17); n += amp; amp *= 0.5; } return t / n; };
+  const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const vdist = (v, c) => { const d = Math.abs(v - c) % 1; return Math.min(d, 1 - d); };
+  const wheelMaps = (w, h, o) => {
+    const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+    const col = mk(), orm = mk(), hgt = mk();
+    const A = col.getContext('2d').createImageData(w, h), B = orm.getContext('2d').createImageData(w, h), Hh = hgt.getContext('2d').createImageData(w, h);
+    const F = o.fu, G = o.fv;   /* noise cells round the wheel and round the tube, kept square on the metal */
+    for (let y = 0; y < h; y++) {
+      const v = y / h;
+      for (let x = 0; x < w; x++) {
+        const u = x / w, deg = u * 360, k = (y * w + x) * 4;
+        /* the enamel: deep red, never one value, with a faint orange peel and drips that ran round the tube */
+        const n1 = fbm(u, v, F / 8, G / 8, o.seed, 3), peel = vnoise(u * F * 6, v * G * 6, F * 6, G * 6, o.seed + 5);
+        let r = 170 + 40 * (n1 - 0.5), g = 30 + 14 * (n1 - 0.5), b = 24 + 10 * (n1 - 0.5);
+        let cc = 210, rough = 96 + 36 * peel + 30 * (n1 - 0.5), metal = 0, ht = 200 + 14 * peel;
+        /* dirt in the inside and at the back of the tube, where nobody wipes it */
+        const dirt = o.dirt ? sstep(0.12, 0.0, Math.min(vdist(v, 0.55), vdist(v, 0.7))) * (0.5 + 0.5 * fbm(u, v, F / 4, G / 4, o.seed + 9, 3)) : 0;
+        r -= 70 * dirt; g -= 10 * dirt; b -= 4 * dirt; rough += 70 * dirt; cc -= 140 * dirt;
+        /* how worn: hands polish the rim where it is gripped, hardest on the outer and front faces */
+        let wear = 0;
+        const edgeN = o.grips ? 6 * (fbm(u, v, F / 3, G / 3, o.seed + 21, 3) - 0.5) : 0;
+        if (o.grips) for (const [d0, d1, s] of o.grips) {
+          const across = sstep(d0 - 4 + edgeN, d0 + 3 + edgeN, deg) * sstep(d1 + 4 - edgeN, d1 - 3 - edgeN, deg);
+          const round = sstep(0.32, 0.08, vdist(v, 0.1));   /* outer edge through the front face, falling off inside and behind */
+          wear = Math.max(wear, s * across * round);
+        }
+        if (o.rub) wear = Math.max(wear, o.rub * sstep(0.2, 0.02, vdist(v, 0.04)));   /* a light rub all along the outer edge */
+        const wn = fbm(u, v, F, G, o.seed + 33, 4);
+        const W1 = wear + 0.9 * (wn - 0.5) * (wear > 0.02 ? 1 : 0);
+        /* chips: separate small flakes, crowded on the outer edge, rare on the faces */
+        const chipN = fbm(u, v, F * 2.2, G * 2.2, o.seed + 47, 3), chipBias = o.chips * (0.35 + 0.65 * sstep(0.22, 0.0, vdist(v, 0.02)));
+        const C1 = chipN - (1 - chipBias);
+        const bare = W1 > 0.52 || C1 > 0.06, halo = !bare && (W1 > 0.43 || C1 > 0.0);
+        if (bare) {
+          /* bright bare iron, polished round the wheel by hands: streaks run along u */
+          const streak = vnoise(u * F * 0.6, v * G * 28, Math.max(1, Math.round(F * 0.6)), G * 28, o.seed + 61), pit = vnoise(u * F * 9, v * G * 9, F * 9, G * 9, o.seed + 71);
+          const lift = 0.75 + 0.25 * Math.min(1, (W1 - 0.52) * 3 + (C1 > 0.06 ? 0.5 : 0));
+          r = (186 + 40 * streak) * lift + 30 * (1 - lift); g = (190 + 38 * streak) * lift + 22 * (1 - lift); b = (198 + 36 * streak) * lift + 18 * (1 - lift);
+          rough = 44 + 46 * (1 - streak) + 40 * (1 - lift); metal = 255; cc = 0; ht = 150;
+          if (pit > 0.9) { r = 132; g = 64; b = 30; rough = 220; metal = 40; ht = 140; }   /* a rust pit in the iron */
+        } else if (halo) {
+          /* the rust halo where the paint lifts, orange to brown, rough and dull */
+          const t = Math.min(1, Math.max(0, W1 > 0.43 ? (W1 - 0.43) / 0.09 : C1 / 0.06)), rn = vnoise(u * F * 5, v * G * 5, F * 5, G * 5, o.seed + 81);
+          r = 170 - 50 * t + 30 * rn; g = 78 - 22 * t + 14 * rn; b = 30 - 8 * t; rough = 215; metal = 0; cc = 20; ht = 185 - 20 * t;
+        }
+        A.data[k] = r; A.data[k + 1] = g; A.data[k + 2] = b; A.data[k + 3] = 255;
+        B.data[k] = cc; B.data[k + 1] = Math.min(255, Math.max(0, rough)); B.data[k + 2] = metal; B.data[k + 3] = 255;
+        Hh.data[k] = Hh.data[k + 1] = Hh.data[k + 2] = Math.min(255, Math.max(0, ht)); Hh.data[k + 3] = 255;
       }
-    });
-    const tc = new THREE.CanvasTexture(col); tc.colorSpace = THREE.SRGBColorSpace; tc.anisotropy = 8;
-    const to = new THREE.CanvasTexture(orm); to.colorSpace = THREE.NoColorSpace; to.anisotropy = 8;
-    if (o.repeat) [tc, to].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(o.repeat[0], o.repeat[1]); });
-    return { map: tc, orm: to };
+    }
+    col.getContext('2d').putImageData(A, 0, 0); orm.getContext('2d').putImageData(B, 0, 0); hgt.getContext('2d').putImageData(Hh, 0, 0);
+    const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+    return { map: tex(col, true), orm: tex(orm, false), bump: tex(hgt, false) };
   };
-  const enamel = (maps, name) => { const m = new THREE.MeshPhysicalMaterial({ name, color: 0xffffff, map: maps.map, roughnessMap: maps.orm, metalnessMap: maps.orm, roughness: 1, metalness: 1, clearcoat: 0.55, clearcoatRoughness: 0.18 }); m.userData.txSurface = 'paint'; return m; };
-  /* the torus maps u round the wheel and v round the tube, v 0 on the outer edge, 0.25 on the front face */
-  const gu = (GRIP / 360 + 1) % 1, tagU = TAGS_AT.map((d) => d / 360);
-  const rimMaps = paintMaps(4096, 256, { seed: 61, chips: 900, chipMax: 9, vFront: [0.0, 0.36],
-    wear: [[gu - 0.035, gu + 0.035, 3], [0.98, 1.0, 1.2], [0.0, 0.05, 1.2], [0.42, 0.5, 1], [0.7, 0.78, 1.4], [tagU[0] - 0.01, tagU[1] + 0.01, 0.6]] });
-  const castMaps = paintMaps(1024, 1024, { seed: 83, chips: 160, chipMax: 7, repeat: [1, 1] });
-  const rimMat = enamel(rimMaps, 'wheel-red-enamel-rim'), castMat = enamel(castMaps, 'wheel-red-enamel-cast');
+  const enamel = (maps, name, bumpScale) => { const m = new THREE.MeshPhysicalMaterial({ name, color: 0xffffff, map: maps.map, roughnessMap: maps.orm, metalnessMap: maps.orm, clearcoatMap: maps.orm, bumpMap: maps.bump, bumpScale, roughness: 1, metalness: 1, clearcoat: 0.4, clearcoatRoughness: 0.36 }); m.userData.txSurface = false; return m; };
+  /* rim: 0.5 m of wheel in 6144 texels round, 0.145 m of tube in 512, so the wear is sharp at the lens */
+  const rimMaps = wheelMaps(6144, 512, { seed: 61, fu: 192, fv: 16, grips: GRIPS, rub: 0.38, chips: 0.2, dirt: true });
+  const castMaps = wheelMaps(1024, 512, { seed: 83, fu: 32, fv: 16, chips: 0.17, dirt: false });
+  const rimMat = enamel(rimMaps, 'wheel-red-enamel-rim', 1.6), castMat = enamel(castMaps, 'wheel-red-enamel-cast', 1.2);
+  /* the figure the wear stands for is not a count, so no check reads it; the grip bands are checked to be on the
+   * visible top arc below, so the use is where the lens sees it */
 
   /* ---- THE VALVE: the chassis gate valve without its wheel, stem pointing at +z, on the line ---- */
   CH.M.iron.color.set(0x3f5f95); CH.M.iron.roughness = 0.5; CH.M.steel.color.set(0x7d879b); CH.M.steel.roughness = 0.42;
   const valve = K.make('gate_valve', { wheel: false, open: 0.6 });
-  valve.rotation.x = Math.PI / 2; valve.position.set(0, H, -0.3); R.scene.add(valve);
+  valve.rotation.x = Math.PI / 2; valve.position.set(0, H, -0.3); TXT.add(R, valve);
   const stemTopZ = -0.3 + valve.userData.stemTop;
 
   /* ---- THE WHEEL, rebuilt for the close up ---- */
-  const wheel = new THREE.Group(); wheel.name = 'handwheel'; wheel.position.set(WC[0], WC[1], WC[2]); R.scene.add(wheel);
+  const wheel = new THREE.Group(); wheel.name = 'handwheel'; wheel.position.set(WC[0], WC[1], WC[2]); TXT.add(R, wheel);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(RR, rr, 40, 320), rimMat); rim.name = 'wheel-rim'; wheel.add(rim);
   /* five dished, tapered spokes with fillets at the hub and the rim */
   const HUBZ = -0.035;
   const spokeProfile = [[0.001, 0], [0.024, 0], [0.019, 0.02], [0.0155, 0.06], [0.0135, 0.17], [0.017, 0.215], [0.026, 0.236], [0.001, 0.24]];
   for (let k = 0; k < 5; k++) {
-    const t = (SPOKE0 + k * 72) * rad, a = V3(Math.cos(t) * 0.04, Math.sin(t) * 0.04, HUBZ + 0.004), b = V3(Math.cos(t) * (RR - 0.012), Math.sin(t) * (RR - 0.012), 0);
+    const t = (SPOKE0 + k * 72) * rad, a = V3(Math.cos(t) * 0.018, Math.sin(t) * 0.018, HUBZ - 0.002), b = V3(Math.cos(t) * (RR - 0.012), Math.sin(t) * (RR - 0.012), 0);
     const g = new THREE.LatheGeometry(spokeProfile.map((p) => new THREE.Vector2(p[0], p[1] * a.distanceTo(b) / 0.24)), 32);
     const s = new THREE.Mesh(g, castMat); s.scale.set(1, 1, 0.72); s.position.copy(a); s.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize());
     s.rotateY(Math.PI / 2); s.name = 'wheel-spoke-' + k; wheel.add(s);
   }
   /* the hub boss, its keyed bore, and the hex retaining nut on the stem */
-  const hub = new THREE.Mesh(new THREE.LatheGeometry([[0.021, -0.04], [0.05, -0.04], [0.056, -0.03], [0.058, 0.0], [0.05, 0.012], [0.021, 0.014]].map((p) => new THREE.Vector2(p[0], p[1])), 64), castMat);
+  const hub = new THREE.Mesh(new THREE.LatheGeometry([[0.021, -0.04], [0.05, -0.04], [0.057, -0.032], [0.062, -0.004], [0.059, 0.012], [0.05, 0.022], [0.036, 0.027], [0.021, 0.028]].map((p) => new THREE.Vector2(p[0], p[1])), 64), castMat);
   hub.rotation.x = Math.PI / 2; hub.position.z = HUBZ + 0.0; hub.name = 'wheel-hub'; wheel.add(hub);
   const nutMat = new THREE.MeshStandardMaterial({ name: 'cast-steel-nut', color: 0x9aa6b8, metalness: 0.85, roughness: 0.32 });
-  const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.024, 6), nutMat); nut.rotation.x = Math.PI / 2; nut.position.z = HUBZ + 0.025; nut.userData.txBevel = true; wheel.add(nut);
+  const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.024, 6), nutMat); nut.rotation.x = Math.PI / 2; nut.position.z = HUBZ + 0.038; nut.userData.txBevel = true; wheel.add(nut);
   /* the rising stem's thread beyond the nut: a real helix in greased brass, with grease caught in it */
   const brass = new THREE.MeshPhysicalMaterial({ name: 'brushed-brass-stem', color: 0xd9a03a, metalness: 0.95, roughness: 0.26, clearcoat: 0.6, clearcoatRoughness: 0.1 });
-  const z0 = HUBZ + 0.035, z1 = stemTopZ - WC[2], pitch = 0.0065, hel = [];
-  for (let z = z0; z <= z1; z += pitch / 20) { const f = (z - z0) / pitch * Math.PI * 2; hel.push([Math.cos(f) * 0.0192, Math.sin(f) * 0.0192, z]); }
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0175, z1 - z0, 32), brass); core.rotation.x = Math.PI / 2; core.position.z = (z0 + z1) / 2; wheel.add(core);
-  wheel.add(TXT.tube(hel, 0.0029, brass, { segments: hel.length, radial: 8 }));
+  const z0 = HUBZ + 0.05, z1 = stemTopZ - WC[2], pitch = 0.0065, hel = [];
+  for (let z = z0; z <= z1; z += pitch / 20) { const f = (z - z0) / pitch * Math.PI * 2; hel.push([Math.cos(f) * 0.0185, Math.sin(f) * 0.0185, z]); }
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(0.0163, 0.0163, z1 - z0, 32), brass); core.rotation.x = Math.PI / 2; core.position.z = (z0 + z1) / 2; wheel.add(core);
+  wheel.add(TXT.tube(hel, 0.0024, brass, { segments: hel.length, radial: 8 }));
   const cap = new THREE.Mesh(new THREE.SphereGeometry(0.0185, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), brass); cap.rotation.x = Math.PI / 2; cap.position.z = z1; wheel.add(cap);
-  const grease = new THREE.MeshPhysicalMaterial({ name: 'grease-glossy', color: 0x6b3a12, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }); grease.userData.txSurface = false;
+  /* the dark grease line: black grease packed into the thread's root on the outboard stem, a pushed up collar of it
+   * where the wheel's nut last ran it back, and bright turned brass between, so the stem shows it has been turned */
+  const grease = new THREE.MeshPhysicalMaterial({ name: 'grease-dark-glossy', color: 0x3a2412, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.16 }); grease.userData.txSurface = false;
+  { const zg = z0 + 0.3 * (z1 - z0), root = [];
+    for (let z = zg; z <= z1 - 0.007; z += pitch / 24) { const f = (z - z0) / pitch * Math.PI * 2 + Math.PI; root.push([Math.cos(f) * 0.0181, Math.sin(f) * 0.0181, z]); }
+    const gl0 = TXT.tube(root, 0.0022, grease, { segments: root.length, radial: 8 }); gl0.name = 'stem-grease-line'; gl0.userData.txBevel = false; wheel.add(gl0);
+    const gr = CH.rng(17), collar = new THREE.Mesh(new THREE.TorusGeometry(0.0198, 0.0032, 12, 64), grease); collar.position.z = zg; collar.scale.set(1, 1, 0.8); collar.userData.txBevel = false; wheel.add(collar);
+    const bead = new THREE.SphereGeometry(1, 14, 10);
+    for (let k = 0; k < 18; k++) { const ph = gr() * Math.PI * 2, m = new THREE.Mesh(bead, grease); m.position.set(Math.cos(ph) * 0.0205, Math.sin(ph) * 0.0205, zg + (gr() - 0.6) * 0.004); const sz = 0.0018 + gr() * 0.0022; m.scale.set(sz * 1.5, sz * 1.5, sz); m.userData.txBevel = false; wheel.add(m); }
+    /* the line itself: a smear of grease wiped lengthwise along the crests on the side the lens sees, thick at the
+     * collar and thinning out to the tip */
+    { const ln = [], PHI = 52 * rad; for (let z = zg + 0.002; z <= z1 - 0.004; z += 0.0008) { const f = (z - zg) / (z1 - zg), q = PHI + 0.05 * Math.sin(z * 900); ln.push([Math.cos(q) * 0.0204, Math.sin(q) * 0.0204, z]); }
+      const sm = TXT.tube(ln, 0.0027, grease, { segments: ln.length, radial: 10 }); sm.name = 'stem-grease-smear'; sm.scale.set(1, 1, 1); sm.userData.txBevel = false; wheel.add(sm);
+      for (let k = 0; k < 9; k++) { const z = zg + 0.004 + k * (z1 - zg - 0.01) / 9, q = PHI + (gr() - 0.5) * 0.25, m = new THREE.Mesh(bead, grease); m.position.set(Math.cos(q) * 0.0212, Math.sin(q) * 0.0212, z); const sz = 0.0021 - k * 0.0001; m.scale.set(sz * 1.15, sz * 1.15, sz * 3); m.userData.txBevel = false; wheel.add(m); } }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0212, 0.0036, 10, 48), grease); ring.position.z = z0 + 0.001; ring.scale.set(1, 1, 0.7); ring.userData.txBevel = false; wheel.add(ring);
+    if (!(zg > z0 + 0.02 && zg < z1 - 0.02)) throw new Error('the grease line should end on the stem, not at its ends'); }
 
-  /* ---- THE GLOVE: one signed distance field in the rim's frame at GRIP (u out from the wheel's centre, v along the
-   * rim, w toward the operator): four fat stuffed fingers hooked round the rim's inner edge, knuckles standing up under
-   * a strap, a thumb laid along the rim's front face, the rim pressed into the palm. The cuff is canvas and leaves the frame. ---- */
-  const th = GRIP * rad, eR = V3(Math.cos(th), Math.sin(th), 0), eT = V3(-Math.sin(th), Math.cos(th), 0), eZ = V3(0, 0, 1);
-  const PSI = 12 * rad, D = [Math.cos(PSI), -Math.sin(PSI)], Nn = [-Math.sin(PSI), -Math.cos(PSI)];   /* the forearm leaves out and back along D in (u, w); the hand lies behind the rim */
-  const HOFF = rr + 0.0135;
-  const HL = (s) => [Nn[0] * HOFF + D[0] * s, Nn[1] * HOFF + D[1] * s];
-  const seg = (p, a, b, ra, rb) => { const bx = b[0] - a[0], by = b[1] - a[1], bz = b[2] - a[2], px = p[0] - a[0], py = p[1] - a[1], pz = p[2] - a[2], l2 = bx * bx + by * by + bz * bz; let t = (px * bx + py * by + pz * bz) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t; return [Math.hypot(px - bx * t, py - by * t, pz - bz * t) - (ra + (rb - ra) * t), t]; };
-  const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
-  const VI = [-0.039, -0.013, 0.013, 0.039], LEN = [0.074, 0.088, 0.082, 0.066], FR = [0.0132, 0.0139, 0.0135, 0.0121];
-  const knuck = HL(-0.042);
-  const fingers = VI.map((v, i) => {
-    const phi0 = Math.atan2(knuck[1], knuck[0]), rK = Math.hypot(knuck[0], knuck[1]), RW = rr + FR[i] + 0.0008, pts = [[knuck[0], v, knuck[1]]];
-    let acc = 0, ph = phi0, rcur = rK;
-    while (acc < LEN[i]) { ph -= 0.11; const rn = RW + (rcur - RW) * 0.5; const q = [Math.cos(ph) * rn, v * (1 + 0.015 * acc / 0.08) + (i - 1.5) * 0.0008 * acc / 0.08, Math.sin(ph) * rn]; const lp = pts[pts.length - 1]; acc += Math.hypot(q[0] - lp[0], q[1] - lp[1], q[2] - lp[2]); pts.push(q); rcur = rn; }
-    return pts;
-  });
-  /* a point on the rim's front face, a few degrees round from the grip, in the glove's own (u, v, w) */
-  const rimFront = (alpha, lift, tilt) => { const a = th + alpha, px = RR * Math.cos(a) + Math.cos(a) * (rr + lift) * Math.cos(tilt), py = RR * Math.sin(a) + Math.sin(a) * (rr + lift) * Math.cos(tilt), pz = (rr + lift) * Math.sin(tilt);
-    const dx = px - RR * eR.x, dy = py - RR * eR.y; return [dx * eR.x + dy * eR.y, dx * eT.x + dy * eT.y, pz]; };
-  /* the thumb comes round the outer edge from behind and lies on the front face, meeting the fingertips */
-  const sec = (phi, r, v) => [Math.cos(phi) * r + RR * (Math.cos(v / RR) - 1), v, Math.sin(phi) * r];
-  const tb = HL(0.022);
-  const thumb = [[tb[0] - Nn[0] * 0.01, -0.05, tb[1] - Nn[1] * 0.01], sec(-35 * rad, rr + 0.0142, -0.056), sec(5 * rad, rr + 0.0134, -0.06), sec(42 * rad, rr + 0.0124, -0.058)];
-  const TR = [0.0165, 0.0148, 0.0135, 0.0118];
-  const wrist = HL(0.065), wristFar = HL(0.15);
-  const toWheel = (u, v, w) => [RR * eR.x + u * eR.x + v * eT.x, RR * eR.y + u * eR.y + v * eT.y, w];
-  const rimD = (p) => Math.hypot(Math.hypot(p[0], p[1]) - RR, p[2]) - rr;
-  const kn = VI.map((v, i) => [knuck[0] + Nn[0] * 0.0055 + D[0] * 0.004, v * 0.97, knuck[1] + Nn[1] * 0.0055 + D[1] * 0.004]);
-  const fx_last = [0, 0, 0, 0], fd_last = [0, 0, 0, 0];
-  const gloveF = (u, v, w) => {
-    const p = [u, v, w];
-    let fing = 1e9, hand = 1e9;
-    for (let i = 0; i < 4; i++) {
-      const F = fingers[i], n = F.length - 1; let fd = 1e9, best = 0, acc = 0;
-      for (let j = 0; j < n; j++) { const L = Math.hypot(F[j + 1][0] - F[j][0], F[j + 1][1] - F[j][1], F[j + 1][2] - F[j][2]); const r0 = FR[i] * (1 - 0.12 * acc / LEN[i]), r1 = FR[i] * (1 - 0.12 * (acc + L) / LEN[i]); const [dd, t] = seg(p, F[j], F[j + 1], r0, r1); if (dd < fd) { fd = dd; best = acc + t * L; } acc += L; }
-      const fx = best / acc;
-      const cz = 0.0019 * (0.8 + 0.4 * Math.sin(v * 900 + u * 400));
-      fd += cz * (Math.exp(-Math.pow((fx - 0.38 - 0.02 * i) / 0.026, 2)) + Math.exp(-Math.pow((fx - 0.66) / 0.022, 2)) + 0.6 * Math.exp(-Math.pow((fx - 0.5) / 0.015, 2)));   /* joint creases */
-      fx_last[i] = fx; fd_last[i] = fd;
-      fing = smin(fing, fd, 0.0045);
-      const [md] = seg(p, [knuck[0], VI[i] * 0.98, knuck[1]], [wrist[0], VI[i] * 0.45, wrist[1]], FR[i] + 0.003, 0.019); hand = smin(hand, md, 0.014);
-      const kd = Math.hypot(u - kn[i][0], v - kn[i][1], w - kn[i][2]) - 0.0112; hand = smin(hand, kd, 0.006);
-    }
-    let d = smin(hand, fing, 0.008);
-    let t2 = 1e9; for (let j = 0; j < thumb.length - 1; j++) t2 = smin(t2, seg(p, thumb[j], thumb[j + 1], TR[j], TR[j + 1])[0], 0.004);
-    d = smin(d, t2, 0.009);
-    const [wd] = seg(p, [wrist[0], 0, wrist[1]], [wristFar[0], 0, wristFar[1]], 0.033, 0.036); d = smin(d, wd, 0.02);
-    /* the knuckle strap: a second layer of leather across the back of the hand, a little proud, with a hard edge */
-    const ks = HL(-0.014), sd = Math.hypot(u - ks[0], w - ks[1]);
-    if (Math.abs(v) < 0.05) { const strap = Math.max(d - 0.0016, sd - 0.017); d = Math.min(d, strap); }
-    /* the rim presses into the palm and the curled fingers */
-    const q = toWheel(u, v, w); d = Math.max(d, -(rimD(q) - 0.0005));
-    return d;
-  };
-  const gBox = [-0.09, -0.085, -0.135, 0.185, 0.075, 0.075];
-  const gGeo = K.sdfMesh(gloveF, gBox, 0.002);
-  /* vertex colour: tan cowhide, darker where it grips and on the fingertips, a richer split leather on the strap */
-  { const P = gGeo.attributes.position, C = new Float32Array(P.count * 3), base = new THREE.Color(0xd08a45), dirt = new THREE.Color(0x6a4630), strapC = new THREE.Color(0xa4532a), c = new THREE.Color(), ks = HL(-0.014);
-    for (let i = 0; i < P.count; i++) {
-      const u = P.getX(i), v = P.getY(i), w = P.getZ(i), q = toWheel(u, v, w), rd = rimD(q);
-      const mot = 0.5 + 0.5 * Math.sin(u * 310 + Math.sin(v * 270) * 2) * Math.sin(w * 290 + v * 130);
-      c.copy(base).lerp(strapC, 0.22 * mot);
-      const ds = Math.hypot(u - ks[0], w - ks[1]); if (ds < 0.0172 + 0.003 && Math.abs(v) < 0.05) c.lerp(strapC, 0.75);
-      c.lerp(dirt, Math.max(0, 0.6 - rd / 0.01) * 0.85);
-      gloveF(u, v, w); let bi = 0; for (let k = 1; k < 4; k++) if (fd_last[k] < fd_last[bi]) bi = k;
-      if (fd_last[bi] < 0.004) { const fx = fx_last[bi], cr = Math.exp(-Math.pow((fx - 0.38 - 0.02 * bi) / 0.03, 2)) + Math.exp(-Math.pow((fx - 0.66) / 0.026, 2)); c.lerp(dirt, Math.min(0.55, 0.45 * cr + Math.max(0, fx - 0.82) * 2.2)); }
-      c.multiplyScalar(0.9 + 0.2 * mot);
-      C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b;
-    }
-    gGeo.setAttribute('color', new THREE.BufferAttribute(C, 3)); }
-  const leather = new THREE.MeshPhysicalMaterial({ name: 'cowhide-leather-glove', vertexColors: true, roughness: 0.55, sheen: 0.5, sheenColor: 0xffd0a0, sheenRoughness: 0.45, clearcoat: 0.18, clearcoatRoughness: 0.5 });
-  leather.userData.txSurface = 'skin'; leather.userData.txRelief = 2.2;
-  const glove = new THREE.Group(); glove.name = 'work-glove';
-  glove.matrixAutoUpdate = false; glove.matrix.makeBasis(eR, eT, eZ).setPosition(RR * eR.x, RR * eR.y, 0); wheel.add(glove);
-  const gMesh = new THREE.Mesh(gGeo, leather); gMesh.userData.txBevel = false; glove.add(gMesh);
-  const thread = new THREE.MeshStandardMaterial({ name: 'waxed-cotton-thread', color: 0x8a5a30, roughness: 0.7 });
-  /* the canvas gauntlet cuff, flaring, with a bound leather edge at the wrist */
-  const weave = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(29); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 4) { g.fillStyle = 'rgba(30,40,90,' + (0.1 + 0.08 * r()) + ')'; g.fillRect(0, y, w, 2); }
-    for (let x = 0; x < w; x += 4) { g.fillStyle = 'rgba(30,40,90,' + (0.06 + 0.06 * r()) + ')'; g.fillRect(x, 0, 2, h); }
-    for (let i = 0; i < 40; i++) { const x = r() * w, y = r() * h, R0 = 20 + r() * 70, gr = g.createRadialGradient(x, y, 0, x, y, R0); gr.addColorStop(0, 'rgba(70,50,30,' + (0.08 + 0.1 * r()) + ')'); gr.addColorStop(1, 'rgba(70,50,30,0)'); g.fillStyle = gr; g.fillRect(x - R0, y - R0, R0 * 2, R0 * 2); } }, [3, 6]);
-  const canvasMat = new THREE.MeshStandardMaterial({ name: 'cobalt-canvas-cuff', color: 0x2f66d8, map: weave, roughness: 0.9, side: THREE.DoubleSide });
-  { const prof = []; for (let k = 0; k <= 60; k++) { const t = k / 60 * 0.6; prof.push([0.035 + 0.026 * Math.pow(t / 0.6, 0.7) + (0.0035 * Math.sin(t * 46) + 0.0018 * Math.sin(t * 113 + 1)) * Math.min(1, t / 0.04), t]); }
-    const cg = new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p[0], p[1])), 64); const cuff = new THREE.Mesh(cg, canvasMat);
-    const a = HL(0.085); cuff.position.set(a[0], 0, a[1]); cuff.quaternion.setFromUnitVectors(V3(0, 1, 0), V3(D[0], 0, D[1])); cuff.scale.set(1, 1, 0.82); cuff.name = 'glove-cuff'; glove.add(cuff);
-    const bind = new THREE.Mesh(new THREE.TorusGeometry(0.0362, 0.0038, 10, 64), new THREE.MeshPhysicalMaterial({ name: 'cowhide-leather-binding', color: 0xb36a32, roughness: 0.55, sheen: 0.3 })); bind.position.copy(cuff.position); bind.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(D[0], 0, D[1])); bind.scale.set(1, 0.82, 1); glove.add(bind);
-    /* a seam down the cuff */
-    const sp = []; for (let k = 0; k <= 20; k++) { const t = k / 20 * 0.6, pr = 0.035 + 0.026 * Math.pow(t / 0.6, 0.7); sp.push([a[0] + D[0] * t + Nn[0] * pr * 1.02, 0, a[1] + D[1] * t + Nn[1] * pr * 1.02]); }
-    glove.add(TXT.tube(sp, 0.0015, thread, { segments: 40, radial: 6 })); }
 
-  /* ---- THE TAGS: exactly FIG.alerts_acted, blank, signal pink, each on a twisted steel wire round the rim ---- */
-  const tagMat = new THREE.MeshPhysicalMaterial({ name: 'tag-accent-plastic', color: 0xff2e88, emissive: 0xff2e88, emissiveIntensity: 0.32, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.2 });
+  /* ---- THE TAGS: exactly FIG.alerts_acted blank shipping tags in signal pink, each wired round the rim and hanging
+   * in front of it: a card with clipped top corners, real thickness, a reinforcing washer round the eyelet both
+   * sides, a slight curl and twist so it catches the light. ---- */
+  const tagMat = new THREE.MeshPhysicalMaterial({ name: 'tag-accent-card', color: 0xff2e88, emissive: 0xff2e88, emissiveIntensity: 0.14, roughness: 0.7, sheen: 0.3, sheenColor: 0xffc0dc });
+  tagMat.userData.txSurface = 'fabric';
+  const washMat = new THREE.MeshPhysicalMaterial({ name: 'tag-washer-card', color: 0xff76b0, roughness: 0.66 }); washMat.userData.txSurface = 'fabric';
   const wireMat = new THREE.MeshStandardMaterial({ name: 'galv-steel-wire', color: 0xd6dbe6, metalness: 0.9, roughness: 0.3 });
-  const grom = new THREE.MeshStandardMaterial({ name: 'brass-grommet', color: 0xd9a03a, metalness: 0.95, roughness: 0.3 });
+  const TW = 0.048, TH = 0.08, TC = 0.011, TT = 0.0013, HOLE = [0, -0.011];
+  const tagShape = new THREE.Shape(); tagShape.moveTo(-TW / 2, -TH); for (let k = 1; k <= 8; k++) tagShape.lineTo(-TW / 2 + TW * k / 8, -TH); for (let k = 1; k <= 18; k++) tagShape.lineTo(TW / 2, -TH + (TH - TC) * k / 18); tagShape.lineTo(TW / 2 - TC, 0); tagShape.lineTo(-TW / 2 + TC, 0); for (let k = 0; k <= 18; k++) tagShape.lineTo(-TW / 2, -TC - (TH - TC) * k / 18); tagShape.closePath();
+  const hp = new THREE.Path(); hp.absarc(HOLE[0], HOLE[1], 0.0034, 0, Math.PI * 2, true); tagShape.holes.push(hp);
+  const bendTag = (g, curl, twist) => { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, P.getZ(i) + curl * Math.pow(-y / TH, 2) + twist * x * (-y / TH)); } P.needsUpdate = true; g.computeVertexNormals(); return g; };
   const tags = [];
   for (let i = 0; i < NTAG; i++) {
     const t = TAGS_AT[i] * rad, at = V3(Math.cos(t) * RR, Math.sin(t) * RR, 0);
-    /* the twist round the rim */
+    /* the wire's twist round the rim, then down to the eyelet in front of it */
     const tw = []; for (let k = 0; k <= 60; k++) { const f = k / 60 * Math.PI * 2 * 2.2, s = (k / 60 - 0.5) * 0.012; tw.push([at.x + Math.cos(f) * (rr + 0.0016) * Math.cos(t) - s * Math.sin(t), at.y + Math.cos(f) * (rr + 0.0016) * Math.sin(t) + s * Math.cos(t), Math.sin(f) * (rr + 0.0016)]); }
     wheel.add(TXT.tube(tw, 0.0011, wireMat, { segments: 120, radial: 6 }));
-    const piv = new THREE.Group(); piv.position.set(at.x - Math.cos(t) * (rr + 0.002), at.y - Math.sin(t) * (rr + 0.002), 0.004); piv.name = 'tag-' + i; wheel.add(piv);
-    const L = 0.055 + 0.022 * i, tg = new THREE.Group(); piv.add(tg);
-    tg.add(TXT.tube([[0, 0, 0], [0.002, -L * 0.5, 0.002], [0, -L, 0]], 0.0011, wireMat, { segments: 20, radial: 6 }));
-    const card = TXT.roundedBox(0.054, 0.09, 0.0045, 0.007, tagMat); card.position.set(0, -L - 0.045 + 0.009, 0); card.name = 'tag-card-' + i; tg.add(card);
-    const gr = new THREE.Mesh(new THREE.TorusGeometry(0.0055, 0.0018, 10, 24), grom); gr.position.set(0, -L + 0.001, 0.0026); tg.add(gr);
-    const gr2 = gr.clone(); gr2.position.z = -0.0026; tg.add(gr2);
-    tg.rotation.z = (i ? -0.08 : 0.06); tg.rotation.y = (i ? 0.25 : -0.18);
+    const piv = new THREE.Group(); piv.position.set(at.x - Math.cos(t) * rr * 0.55, at.y - Math.sin(t) * rr * 0.55, rr * 0.9); piv.name = 'tag-' + i; wheel.add(piv);
+    const L = 0.03 + 0.006 * i, tg = new THREE.Group(); piv.add(tg);
+    tg.add(TXT.tube([[0, 0, 0], [0.003, -L * 0.45, 0.004], [0.001, -L + 0.004, 0.004], [-0.0025, -L - 0.001, 0.001], [0, -L - 0.004, -0.002]], 0.001, wireMat, { segments: 30, radial: 6 }));
+    const cg = new THREE.ExtrudeGeometry(tagShape, { depth: TT, bevelEnabled: true, bevelThickness: 0.0004, bevelSize: 0.0004, bevelSegments: 2, curveSegments: 20, steps: 1 });
+    cg.translate(0, 0, -TT / 2);
+    const card = new THREE.Mesh(bendTag(cg, i ? 0.007 : 0.005, i ? -0.06 : 0.05), tagMat); card.position.set(0, -L - 0.008, 0.002); card.name = 'tag-card-' + i; card.userData.txBevel = false; tg.add(card);
+    [1, -1].forEach((s) => { const wg = new THREE.RingGeometry(0.0034, 0.0085, 32); const w = new THREE.Mesh(wg, washMat); w.position.set(HOLE[0], -L - 0.008 + HOLE[1], 0.002 + s * (TT / 2 + 0.0006)); if (s < 0) w.rotation.y = Math.PI; tg.add(w); });
+    tg.rotation.z = (i ? -0.07 : 0.05); tg.rotation.y = (i ? -0.28 : 0.12); tg.rotation.x = -0.12;
     piv.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     tags.push(tg);
   }
@@ -270,28 +238,30 @@ window.renderReady = (async () => {
   [2.6, 3.8].forEach((y) => [RZ - 1.4, RZ + 1.4].forEach((z) => R.scene.add(CH.rb(110, 0.22, 0.16, 0.02, CH.M.oxide, -10, y - 0.05, z))));
   const sky = K.make('refinery_skyline', { w: 700, seed: 7 }); sky.position.set(0, 0, -320); R.scene.add(sky);
 
-  /* ---- THE LIGHT: hard sun from the front left and high, so the wheel's face and the back of the glove take it and
-   * the spokes throw their casts down and right across the bonnet ---- */
-  TXT.deckRig(R, CH.rigSpec(W2, 3.2, 4096), Object.assign(CH.rigOpts([WC[0] - 0.1, WC[1] - 0.2, WC[2] - 0.2], { distance: 12, shadowFar: 30, normalBias: 0.004 }), { light: { az: -62, el: 40 } }));
+  /* ---- THE LIGHT: hard sun from the front left and high, raking the top of the rim so the polished grip bands flash,
+   * the spokes throwing their casts down and right across the bonnet ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 3.2, 4096), Object.assign(CH.rigOpts([WC[0] - 0.1, WC[1] - 0.2, WC[2] - 0.2], { distance: 12, shadowFar: 30, normalBias: 0.004 }), { light: { az: -58, el: 36 } }));
   CH.unacne(R, 0.004);
   wheel.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   valve.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 
-  /* ---- THE CHECKS (throw): the wheel big and bleeding, the glove and both tags in frame and clear of the type, the cuff out ---- */
+  /* ---- THE CHECKS (throw): the wheel is the whole picture, its rim leaving at least two edges, both tags and every
+   * grip band on the visible arc, clear of the type ---- */
   const P = (v) => CH.project(THREE, R, [v.x, v.y, v.z]);
-  const rimPx = []; for (let k = 0; k < 72; k++) { const t = k * 5 * rad; rimPx.push(P(V3(Math.cos(t) * RR, Math.sin(t) * RR, 0).add(V3(...WC)))); }
-  const offR = rimPx.some((q) => q[0] > CH.W), offB = rimPx.some((q) => q[1] > CH.H);
-  if (!(offR && offB)) throw new Error('the rim should leave the frame right and bottom: ' + offR + ' ' + offB);
+  const rimAt = (deg) => P(V3(Math.cos(deg * rad) * (RR + rr), Math.sin(deg * rad) * (RR + rr), 0).add(V3(...WC)));
+  const rimPx = []; for (let k = 0; k < 360; k++) rimPx.push(rimAt(k));
+  const off = { left: rimPx.some((q) => q[0] < 0), right: rimPx.some((q) => q[0] > CH.W), bottom: rimPx.some((q) => q[1] > CH.H) };
+  const nOff = Object.values(off).filter(Boolean).length;
+  if (nOff < 2) throw new Error('the rim should bleed off at least two edges: ' + JSON.stringify(off));
   const top = Math.min(...rimPx.map((q) => q[1]));
   const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
   const typeBottom = Math.max(hk.bottom, dk.bottom);
-  if (CH.H - top < CH.H / 3) throw new Error('the wheel stands only ' + Math.round(CH.H - top) + ' px tall');
+  if (top < typeBottom + 30) throw new Error('the rim top at ' + Math.round(top) + ' runs into the type ending at ' + Math.round(typeBottom));
+  if (CH.H - top < CH.H * 0.55) throw new Error('the wheel stands only ' + Math.round(CH.H - top) + ' px tall');
+  GRIPS.forEach(([d0, d1]) => { const c = rimAt((d0 + d1) / 2); if (c[0] < 40 || c[0] > CH.W - 40 || c[1] < 0 || c[1] > CH.H) throw new Error('grip band ' + d0 + ' to ' + d1 + ' is off the frame at ' + c.map(Math.round)); });
   const tagPx = tags.map((tg) => { tg.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(tg.children[1]); return [P(b.min), P(b.max), P(b.getCenter(V3(0, 0, 0)))]; });
   tagPx.forEach((q, i) => { const c = q[2]; if (c[0] < 70 || c[0] > CH.W - 70 || c[1] < typeBottom + 30 || c[1] > 1180) throw new Error('tag ' + i + ' at ' + c.map(Math.round) + ' is not clear in frame'); });
-  const gC = P(V3(...toWheel(0, 0, 0)).add(V3(...WC)));
-  const cuffEnd = HL(0.085 + 0.6), ce = P(V3(...toWheel(cuffEnd[0], 0, cuffEnd[1])).add(V3(...WC)));
-  if (!(ce[0] < 0 || ce[1] > CH.H || ce[1] < 0)) throw new Error('the cuff ends inside the frame at ' + ce.map(Math.round));
-  window.__dbg06 = { top: Math.round(top), typeBottom: Math.round(typeBottom), tags: tagPx.map((q) => q[2].map(Math.round)), glove: gC.map(Math.round), cuff: ce.map(Math.round) };
+  window.__dbg06 = { top: Math.round(top), typeBottom: Math.round(typeBottom), off, tags: tagPx.map((q) => q[2].map(Math.round)) };
 
   /* ---- THE FILM: both tags swing on their wires, a steam trap far down the rack breathes ---- */
   tags.forEach((tg, i) => TXT.act(R, tg, 'swing', { name: 'tag-' + i, axis: 'z', amp: 0.16 - 0.03 * i, period: 2.3 + 0.6 * i }));
@@ -306,8 +276,8 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [['.kick', 0.45], ['.count', 0.45], ['.tx-site', 0.62], ['.src', 0.6]].forEach(([s, a]) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 160 });
+    [['.kick', 0.45], ['.count', 0.45], ['.tx-site', 0.78], ['.src', 0.74]].forEach(([s, a]) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.56, fade: 170 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

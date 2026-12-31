@@ -1,12 +1,11 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-30, frame 3 of 9, THE ENGINEER (c4 c5 c6 c13). LOOK V2 win. REBUILD (round 3).
-     THE PEN AT THE NIB, MACRO. The lens sits a few centimetres above a strip chart recorder's paper at its lens end and
-     rakes up the paper's length. The paper pours out of the turquoise enamel housing (soft, out of focus, behind), over a
-     knurled platen and down the steel writing table toward the lens. A brass pen arm swings in from the left, huge and
-     sharp, its nib on the paper with a wet ink bead and a cast. Time runs toward the lens: blank paper ahead of the nib,
-     the newest ink at the nib. Just behind the nib the line has dropped hard to one side (the dip); farther back, on the
-     older stretch, it runs level, and one signal pink pennant on a steel pin stands on that level stretch, before the dip.
-     No digits, no letters, no scale values on the chart. Type top right over the soft housing. -->
+<!-- BESPOKE, 2026-12-30, frame 3 of 9, THE ENGINEER (c4 c5 c6 c13). LOOK V2 win.
+     THE PEN ON THE SLOPE. A turquoise enamel strip chart recorder on a honey workbench, shot from the lens end of its
+     paper a hand away and low: a brass pen arm writes one violet ink line down the recorder's tilted writing deck. Just
+     under the nib (the newest ink) the line sags; further down the paper, over the knurled platen and out along the bench
+     toward the lens (older ink), it runs steady. One signal pink pennant on a brass pin stands on that steady stretch,
+     so the warning sits earlier in time than the dip. No digits, no letters, no scale values on the chart.
+     Type: a left column in the middle of the frame, over the soft violet wall beside the recorder. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -32,273 +31,288 @@ import { init } from '@@ASSETS@@/js/txthree.js';
 import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 /* The chart is illustrative: no figure is drawn, so window.FIG is empty and the page refuses anything else in it. */
-const PW = 0.20;                 /* chart paper width, metres */
-const Z_NIB = -0.085;            /* where the pen writes, along the table */
-const Z_FLAG = 0.016;            /* the pennant, on the older, level ink, nearer the lens */
-const CAM = [-0.045, 0.05, 0.15];/* a few centimetres above the paper at its lens end */
-const FOV = 44;
+const PW = 0.19;                 /* chart paper width, metres */
+const CW = 0.28;                 /* recorder case width */
+const SL = [-0.816, 0.577];      /* the writing deck's slope direction in (z, y), front-bottom to back-top (35 degrees) */
+const NV = [0.577, 0.816];       /* its outward normal */
+const F0 = [0.0, 0.056];         /* the slope's front-bottom corner in (z, y) */
+const TOP = 0.285;               /* the slope's length to the paper slot under the hood */
+const PAPER_OFF = 0.0155;        /* paper above the case's slope line (bevel 8 mm, steel deck 4 mm, a hair) */
+const S_PEN = 0.10;              /* the pen writes this far down the paper from the slot */
+const R_ADD = [];
+const MARGIN = 0.075;            /* the chart's printed field starts this share in from each edge */
+const uX = (u) => (MARGIN + (1 - 2 * MARGIN) * u - 0.5) * PW;   /* a value share to its world x on the paper, the same map the ink uses */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
   if (Object.keys(window.FIG).length !== 0) throw new Error('frame 3 draws no figure; window.FIG must stay empty');
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The engineer", counter: "03 / 09", src: "c4 c5 c6 c13", fit: { min: 72, max: 84, maxLines: 3 } });
-  const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-  /* ---- THE PAPER'S PATH in (z, y): out of the housing's slot, over the knurled platen, down onto the steel table,
-   * flat toward the lens. Arc length s runs from the slot, so the paper's age past the pen is s - s(nib). ---- */
-  const PLATEN = { z: -0.282, y: -0.0035, r: 0.0125 };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const slopePt = (t, off) => [F0[0] + SL[0] * t + NV[0] * off, F0[1] + SL[1] * t + NV[1] * off];
+
+  /* ---- THE PAPER'S PATH in (z, y): out of the slot, down the deck, round the platen, down onto the bench, one loose
+   * loop, then flat toward the lens. Arc length s runs from the slot, so s is the paper's age past the pen. ---- */
+  const PLATEN = { z: 0.0, y: 0.049, r: 0.0145 };
   const path = [];
-  { const p0 = [-0.300, 0.0112], c1 = [-0.272, 0.0112], c2 = [-0.25, 0.0016], p3 = [-0.225, 0.0016];
-    for (let i = 0; i <= 80; i++) { const t = i / 80, u = 1 - t; path.push([u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p3[1]]); } }
-  for (let z = -0.223; z <= 0.20; z += 0.001) path.push([z, 0.0016]);
-  for (let i = 0; i < path.length; i++) { const p = path[i], d = Math.hypot(p[0] - PLATEN.z, p[1] - PLATEN.y); if (d < PLATEN.r + 0.0006) throw new Error('the paper cuts the platen at ' + i + ' d ' + d.toFixed(4)); }
+  for (let i = 0; i <= 60; i++) { const t = TOP - (TOP - 0.03) * i / 60; path.push(slopePt(t, PAPER_OFF)); }
+  { /* one smooth bend: off the deck's foot, over the platen, down onto the bench, tangent continuous at both ends */
+    const p0 = path[path.length - 1], p3 = [0.10, 0.0012], c1 = [p0[0] - SL[0] * 0.035, p0[1] - SL[1] * 0.035], c2 = [0.06, 0.0012];
+    for (let i = 1; i <= 60; i++) { const t = i / 60, u = 1 - t; path.push([u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p3[1]]); }
+  }
+  for (let z = 0.104; z <= 0.70; z += 0.002) {   /* flat toward the lens with one soft loose rise past the flag */
+    const h = 0.0035 * Math.exp(-Math.pow((z - 0.27) / 0.05, 2));
+    path.push([z, 0.0012 + h]);
+  }
+  for (let i = 1; i < path.length; i++) { const p = path[i], d = Math.hypot(p[0] - PLATEN.z, p[1] - PLATEN.y); if (d < PLATEN.r + 0.0008) throw new Error('the paper cuts the platen at ' + i); }
   const sArr = [0]; for (let i = 1; i < path.length; i++) sArr.push(sArr[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
   const L = sArr[sArr.length - 1];
   const at = (s) => { let i = 1; while (i < sArr.length - 1 && sArr[i] < s) i++; const f = (s - sArr[i - 1]) / (sArr[i] - sArr[i - 1] || 1); return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * f, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * f]; };
-  const sAtZ = (z) => { for (let i = 1; i < path.length; i++) if (path[i][0] >= z && path[i - 1][0] < z && path[i][1] < 0.01) return sArr[i]; throw new Error('no paper at z ' + z); };
-  const S_NIB = sAtZ(Z_NIB), S_FLAG = sAtZ(Z_FLAG);
+  const sAtZ = (z) => { for (let i = 1; i < path.length; i++) if (path[i][0] >= z && path[i - 1][0] < z && path[i][1] < 0.04) return sArr[i]; throw new Error('no paper at z ' + z); };
 
-  /* ---- THE INK: its across-share u by age past the pen. Age 0 is the nib, the newest ink. Older ink is nearer the
-   * lens. Level and steady for the older stretch, then one hard drop to the far side (the dip) that the pen sits at the
-   * bottom of, just lifting. A shape drawn to illustrate, never a reading. ---- */
-  const HIGH = 0.36, LOW = 0.80, XB = 0.34, A_DROP = 0.078, A_BOT = XB * A_DROP;
-  const sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-  const wob = (a) => 0.0009 * Math.sin(a * 140) + 0.0005 * Math.sin(a * 377 + 1.3);
-  const ink = (a) => {
-    if (a < 0) return null;
-    const x = a / A_DROP;   /* one trough: down from the level line, a bottom, and the pen climbing back out at the nib */
-    const S = x >= 1 ? 0 : x >= XB ? sm((1 - x) / (1 - XB)) : 0.42 + 0.58 * sm(x / XB);
-    return HIGH + (LOW - HIGH) * S + wob(a) * (1 - S);
-  };
-  const A_FLAG = S_FLAG - S_NIB;
-  if (!(A_FLAG > A_DROP + 0.02)) throw new Error('the flag must stand clearly earlier than the dip: age ' + A_FLAG.toFixed(3));
-  if (Math.abs(ink(A_FLAG) - HIGH) > 0.01) throw new Error('the flag must stand on the level stretch');
-  if (!(ink(A_BOT) - HIGH > 0.33)) throw new Error('the dip must be deep');
+  /* ---- THE INK: one line, its across-share u as a function of the paper's age past the pen. Newest just under the nib,
+   * the dip; older, further down the paper, steady. The values are drawn to illustrate a shape, never a reading. ---- */
+  /* one story: level everywhere older than SAG_LEN, then one smooth sag that only ever moves one way and ends at the nib */
+  const LOW = 0.80, HIGH = 0.30, SAG_LEN = 0.085;
+  const ink = (s) => { const age = s - S_PEN; if (age < 0) return null; if (age >= SAG_LEN) return HIGH;
+    const x = 1 - age / SAG_LEN, f = x * x;   /* leaves the level line tangent, still falling as the pen writes */ return HIGH + (LOW - HIGH) * f; };
+  const S_FLAG = sAtZ(0.112);
+  { let prev = ink(S_PEN); for (let s = S_PEN + 0.0005; s < L; s += 0.0005) { const u = ink(s); if (u > prev + 1e-9) throw new Error('the trace doubles back at age ' + (s - S_PEN).toFixed(4)); prev = u; } }
+  if (Math.abs(ink(S_PEN) - LOW) > 1e-6) throw new Error('the sag must end at the nib');
+  if (!(S_FLAG - S_PEN > SAG_LEN + 0.04)) throw new Error('the pennant sits after the sag begins: flag age ' + (S_FLAG - S_PEN).toFixed(3) + ' sag starts at ' + SAG_LEN);
+  if (Math.abs(ink(S_FLAG) - HIGH) > 1e-6) throw new Error('the flag must stand on the steady stretch');
 
-  /* ---- THE CHART PAPER: cream stock, a teal printed grid, sprocket holes cut in both margins, the violet line,
-   * glossy and wet only near the nib ---- */
-  const TW = 2048, TH = 8192, MARG = 0.075;
-  const pxPerM = TH / L, x0 = MARG * TW, x1 = (1 - MARG) * TW;
-  const inkPath = (g, from, to) => { g.beginPath(); let first = true; for (let s = from; s <= to; s += 0.0002) { const u = ink(s - S_NIB); if (u == null) continue; const x = x0 + (x1 - x0) * u, y = s * pxPerM; if (first) { g.moveTo(x, y); first = false; } else g.lineTo(x, y); } };
+  /* ---- THE CHART PAPER'S FACE: cream stock, a teal printed grid, sprocket holes cut in both margins, the violet line ---- */
+  const TW = 2048, TH = 8192, MARG = MARGIN;
+  const pxPerM = TH / L;
   const paperCanvas = document.createElement('canvas'); paperCanvas.width = TW; paperCanvas.height = TH;
   { const g = paperCanvas.getContext('2d'), r = CH.rng(303);
-    g.fillStyle = '#fbe3ad'; g.fillRect(0, 0, TW, TH);
-    for (let i = 0; i < 60000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(170,130,90,0.07)' : 'rgba(255,255,248,0.10)'; g.fillRect(r() * TW, r() * TH, 1 + r() * 3, 1 + r() * 2); }
-    for (let k = 0; k <= 20; k++) { const x = x0 + (x1 - x0) * k / 20, hv = k % 5 === 0; g.fillStyle = hv ? 'rgba(12,128,118,0.85)' : 'rgba(18,140,128,0.52)'; g.fillRect(x - (hv ? 4 : 2), 0, hv ? 8 : 4, TH); }
-    for (let s = 0, k = 0; s < L; s += 0.006, k++) { const y = s * pxPerM, hv = k % 5 === 0; g.strokeStyle = hv ? 'rgba(12,128,118,0.85)' : 'rgba(18,140,128,0.5)'; g.lineWidth = hv ? 8 : 4; g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo((x0 + x1) / 2, y - 22, x1, y); g.stroke(); }
-    g.fillStyle = 'rgba(236,200,150,0.55)'; g.fillRect(0, 0, x0, TH); g.fillRect(x1, 0, TW - x1, TH);
+    g.fillStyle = '#fde6ae'; g.fillRect(0, 0, TW, TH);
+    for (let i = 0; i < 52000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(170,130,90,0.06)' : 'rgba(255,255,248,0.10)'; g.fillRect(r() * TW, r() * TH, 1 + r() * 3, 1 + r() * 2); }   /* fibre */
+    const x0 = MARG * TW, x1 = (1 - MARG) * TW;
+    /* value lines along the paper: 20 divisions, every fifth heavier */
+    for (let k = 0; k <= 20; k++) { const x = x0 + (x1 - x0) * k / 20; g.fillStyle = k % 5 === 0 ? 'rgba(10,128,120,0.85)' : 'rgba(14,140,128,0.42)'; g.fillRect(x - (k % 5 === 0 ? 3 : 1.3), 0, k % 5 === 0 ? 6 : 2.6, TH); }
+    /* time lines across the paper every 8 mm, every fifth heavier and slightly curved like a pen's arc */
+    for (let s = 0, k = 0; s < L; s += 0.008, k++) { const y = s * pxPerM; g.strokeStyle = k % 5 === 0 ? 'rgba(10,128,120,0.85)' : 'rgba(14,140,128,0.42)'; g.lineWidth = k % 5 === 0 ? 6 : 2.8; g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo((x0 + x1) / 2, y - 18, x1, y); g.stroke(); }
+    /* the margins: a tinted strip and a row of round sprocket holes (cut out through alpha) */
+    g.fillStyle = 'rgba(236,206,160,0.55)'; g.fillRect(0, 0, x0, TH); g.fillRect(x1, 0, TW - x1, TH);
+    /* the ink line, a little ragged and darker where the pen rested */
     g.lineCap = 'round'; g.lineJoin = 'round';
-    /* a faint feathering into the fibre, then the line, darker and fuller where it is still wet */
-    g.strokeStyle = 'rgba(90,50,180,0.16)'; g.lineWidth = 30; inkPath(g, S_NIB, L); g.stroke();
-    g.strokeStyle = 'rgba(56,20,160,0.97)'; g.lineWidth = 14; inkPath(g, S_NIB, L); g.stroke();
-    g.strokeStyle = 'rgba(38,10,120,0.9)'; g.lineWidth = 18; inkPath(g, S_NIB, S_NIB + 0.03); g.stroke();
+    for (const [w, c] of [[34, 'rgba(80,40,170,0.18)'], [17, 'rgba(58,22,158,0.98)']]) {
+      g.strokeStyle = c; g.lineWidth = w; g.beginPath(); let first = true;
+      for (let s = S_PEN; s < L; s += 0.0004) { const u = ink(s); const x = x0 + (x1 - x0) * u, y = s * pxPerM; if (first) { g.moveTo(x, y); first = false; } else g.lineTo(x, y); }
+      g.stroke();
+    }
+    { const u = ink(S_PEN), x = x0 + (x1 - x0) * u, y = S_PEN * pxPerM; g.fillStyle = 'rgba(52,20,130,0.9)'; g.beginPath(); g.ellipse(x, y, 14, 14, 0, 0, 7); g.fill(); }
     g.globalCompositeOperation = 'destination-out';
-    for (let s = 0.004; s < L; s += 0.0085) { const y = s * pxPerM; [x0 * 0.5, TW - x0 * 0.5].forEach((x) => { g.beginPath(); g.ellipse(x, y, 0.0018 * TW / PW, 0.0018 * pxPerM, 0, 0, 7); g.fill(); }); }
+    for (let s = 0.004; s < L; s += 0.0085) { const y = s * pxPerM; [x0 * 0.5, TW - x0 * 0.5].forEach((x) => { g.beginPath(); g.ellipse(x, y, 0.0019 * TW / PW, 0.0019 * pxPerM, 0, 0, 7); g.fill(); }); }
     g.globalCompositeOperation = 'source-over'; }
-  const roughCanvas = document.createElement('canvas'); roughCanvas.width = 512; roughCanvas.height = 2048;
-  { const g = roughCanvas.getContext('2d'), ky = 2048 / L, kx = 512 / TW; g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 2048);
-    g.lineCap = 'round';
-    for (let s = S_NIB; s < S_NIB + 0.035; s += 0.0008) { const a = s - S_NIB, u0 = ink(a), u1 = ink(a + 0.0008), v = Math.round(60 + 195 * sm(a / 0.035));
-      g.strokeStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.lineWidth = 6; g.beginPath(); g.moveTo((x0 + (x1 - x0) * u0) * kx, s * ky); g.lineTo((x0 + (x1 - x0) * u1) * kx, (s + 0.0008) * ky); g.stroke(); } }
   const paperTex = new THREE.CanvasTexture(paperCanvas); paperTex.colorSpace = THREE.SRGBColorSpace; paperTex.flipY = false; paperTex.anisotropy = 16;
-  const roughTex = new THREE.CanvasTexture(roughCanvas); roughTex.colorSpace = THREE.NoColorSpace; roughTex.flipY = false;
-  const paperMat = new THREE.MeshStandardMaterial({ name: 'chart-paper', map: paperTex, roughness: 0.86, roughnessMap: roughTex, side: THREE.DoubleSide, alphaTest: 0.5 });
+  const paperMat = new THREE.MeshStandardMaterial({ name: 'chart-paper', map: paperTex, roughness: 0.88, side: THREE.DoubleSide, alphaTest: 0.5, transparent: false });
   paperMat.userData.txSurface = false;
-  let paper;
-  { const rows = 1600, cols = 24, pos = [], uv = [], idx = [];
+  /* the ribbon: rows along the path, columns across the width */
+  { const rows = 1400, cols = 16, pos = [], uv = [], idx = [];
     for (let i = 0; i <= rows; i++) { const s = L * i / rows, p = at(s);
-      for (let j = 0; j <= cols; j++) { const u = j / cols, x = (u - 0.5) * PW; const lift = p[1] < 0.005 ? 0.0011 * Math.pow(Math.abs(u - 0.5) * 2, 3) * (0.6 + 0.4 * Math.sin(s * 40)) : 0; pos.push(x, p[1] + lift, p[0]); uv.push(u, s / L); } }
+      for (let j = 0; j <= cols; j++) { const u = j / cols, x = (u - 0.5) * PW; const cup = 0.0022 * (Math.cos(u * Math.PI * 2) * 0.5 + 0.5); pos.push(x, p[1] + (p[1] < 0.01 ? cup : 0), p[0]); uv.push(u, s / L); } }
     for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) { const a = i * (cols + 1) + j, b = a + cols + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-    paper = new THREE.Mesh(geo, paperMat); paper.name = 'chart-paper'; paper.castShadow = true; paper.receiveShadow = true; paper.userData.txBevel = false;
-    paper.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: paperTex, alphaTest: 0.5 }); }
+    const paper = new THREE.Mesh(geo, paperMat); paper.name = 'chart-paper'; paper.castShadow = true; paper.receiveShadow = true; paper.userData.txBevel = false;
+    paper.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: paperTex, alphaTest: 0.5 });
+    R_ADD.push(paper); }
 
   /* ---- THE STAGE ---- */
+  const FOV = 44;
   const W3 = Object.assign({}, W);
-  var R = CH.stage(TXT, gl, W3, { fov: FOV, near: 0.005, far: 40, fog: 0.05 });
+  var R = CH.stage(TXT, gl, W3, { fov: FOV, near: 0.01, far: 40, fog: 0.12 });
   TXT.studio(R, Object.assign(CH.studioOpts(), { w: 9, d: 5, h: 4.5, radius: 1.4, y: -0.92, wall: 0x5a3cc0, top: 0x2c1c96, floor: 0x8a5ad8 }));
-  TXT.add(R, paper);
+  if (R.scene.fog) R.scene.fog.color = new THREE.Color(0x6a4ad8);
+  R_ADD.forEach((m) => TXT.add(R, m));
 
-  /* materials */
-  const enamel = new THREE.MeshPhysicalMaterial({ name: 'recorder-enamel-case', color: 0x14a89e, roughness: 0.32, clearcoat: 0.85, clearcoatRoughness: 0.16 });
-  const enamelDeep = new THREE.MeshPhysicalMaterial({ name: 'recorder-enamel-face', color: 0x0a4682, roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.2 });
-  const brass = new THREE.MeshPhysicalMaterial({ name: 'worn-brass', color: 0xe0a83e, metalness: 0.92, roughness: 0.36 });
-  const brassDark = new THREE.MeshPhysicalMaterial({ name: 'cast-brass-dark', color: 0xb07a26, metalness: 0.92, roughness: 0.4 });
-  const steel = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-table', color: 0xdfe4ee, metalness: 0.88, roughness: 0.34 });
-  const chrome = new THREE.MeshPhysicalMaterial({ name: 'chrome-bezel-metal', color: 0xeef2fa, metalness: 1.0, roughness: 0.14 });
-  const glass = new THREE.MeshPhysicalMaterial({ name: 'ink-capsule-glass', color: 0xeef8ff, roughness: 0.05, transmission: 0.75, thickness: 0.003, transparent: true, opacity: 0.55 });
-  const inkMat = new THREE.MeshPhysicalMaterial({ name: 'violet-ink-wet', color: 0x3c14a8, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.05 });
+  /* ---- THE WORKSHOP WALL behind the bench: violet plaster, and a mullioned window on the left with the morning sky in it ---- */
+  { const plaster = new THREE.MeshStandardMaterial({ name: 'painted-wall', color: 0x5d3fd6, roughness: 0.8 }); plaster.userData.txSurface = false;
+    const wall = CH.rb(4.0, 2.2, 0.06, 0.01, plaster, 0, 1.07, -0.64); wall.name = 'workshop-wall'; TXT.add(R, wall);
+    const skyTex = CH.canvasTex(THREE, 512, 1024, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0e2a96'); gr.addColorStop(0.5, '#1f56c4'); gr.addColorStop(0.85, '#3f86e0'); gr.addColorStop(1, '#f6b85a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      const r = CH.rng(77); for (let k = 0; k < 9; k++) { const cx0 = r() * w, cy0 = h * (0.25 + r() * 0.4), rw = 60 + r() * 120; const cg = g.createRadialGradient(cx0, cy0, 0, cx0, cy0, rw); cg.addColorStop(0, 'rgba(255,244,226,0.55)'); cg.addColorStop(1, 'rgba(255,248,236,0)'); g.fillStyle = cg; g.beginPath(); g.ellipse(cx0, cy0, rw * 1.8, rw * 0.6, 0, 0, 7); g.fill(); } });
+    const skyMat = new THREE.MeshBasicMaterial({ name: 'window-sky', map: skyTex }); skyMat.userData.txSurface = false;
+    const WX = -0.12, WY = 0.66, WW = 0.52, WH = 0.66, WZ = -0.605;
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(WW, WH), skyMat); pane.position.set(WX, WY, WZ - 0.004); pane.userData.txBevel = false; R.scene.add(pane);
+    const sash = new THREE.MeshPhysicalMaterial({ name: 'window-sash-paint', color: 0xf0d6a6, roughness: 0.55, clearcoat: 0.25 });
+    [[WX, WY + WH / 2, WW + 0.05, 0.035], [WX, WY - WH / 2, WW + 0.05, 0.035], [WX, WY, WW, 0.018]].forEach((b) => TXT.add(R, CH.rb(b[2], b[3], 0.03, 0.006, sash, b[0], b[1], WZ + 0.01)));
+    [[WX - WW / 2, 0.035], [WX + WW / 2, 0.035], [WX, 0.018]].forEach((b) => TXT.add(R, CH.rb(b[1], WH + 0.05, 0.03, 0.006, sash, b[0], WY, WZ + 0.01)));
+    const sill = CH.rb(WW + 0.12, 0.022, 0.08, 0.008, sash, WX, WY - WH / 2 - 0.028, WZ + 0.035); sill.name = 'window-sill'; TXT.add(R, sill); }
 
-  /* ---- THE ROOM behind, all soft: a violet wall with a mullioned window, the honey maple bench under the recorder ---- */
-  { const plaster = new THREE.MeshStandardMaterial({ name: 'painted-wall', color: 0x6a44dc, roughness: 0.8 }); plaster.userData.txSurface = false;
-    TXT.add(R, CH.rb(4.0, 2.2, 0.06, 0.01, plaster, 0, 1.0, -1.25));
-    const skyMat = new THREE.MeshBasicMaterial({ name: 'window-sky', color: 0x3f86e0 }); skyMat.userData.txSurface = false;
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.8), skyMat); pane.position.set(-0.6, 0.55, -1.215); pane.userData.txBevel = false; R.scene.add(pane);
-    const sash = new THREE.MeshStandardMaterial({ name: 'window-sash-paint', color: 0xf0d6a6, roughness: 0.55 });
-    [[-0.6, 0.95, 0.76, 0.04], [-0.6, 0.15, 0.76, 0.04], [-0.6, 0.55, 0.7, 0.025]].forEach((b) => TXT.add(R, CH.rb(b[2], b[3], 0.03, 0.006, sash, b[0], b[1], -1.2)));
-    [[-0.95, 0.04], [-0.25, 0.04], [-0.6, 0.025]].forEach((b) => TXT.add(R, CH.rb(b[1], 0.84, 0.03, 0.006, sash, b[0], 0.55, -1.2))); }
+  /* the workbench: a thick honey maple top with a worn front arris */
   const benchMat = CH.woodMat(THREE, 0xe0883e, [14, 20], 31, { roughness: 0.5, clearcoat: 0.25 }); benchMat.name = 'maple-bench-wood';
-  const bench = CH.rb(4.0, 0.05, 3.0, 0.01, benchMat, 0, -0.077, -1.0); bench.name = 'workbench'; TXT.add(R, bench);
+  const bench = CH.rb(4.0, 0.06, 6.0, 0.012, benchMat, 0, -0.03, -2.2); bench.name = 'workbench'; bench.receiveShadow = true; bench.castShadow = true; TXT.add(R, bench);
 
-  /* ---- THE RECORDER ---- */
-  const rec = new THREE.Group(); rec.name = 'strip-chart-recorder'; TXT.add(R, rec);
-  /* the case under the writing table, and the steel table the paper slides on */
-  rec.add(CH.rb(0.36, 0.046, 0.62, 0.012, enamel, 0, -0.029, -0.08));
-  { const tbl = CH.rb(PW + 0.014, 0.006, 0.47, 0.0025, steel, 0, -0.0028, -0.025); tbl.name = 'writing-table'; rec.add(tbl); }
-  /* the enamel side rails along both paper edges, each with a chrome guide lip over the margin */
-  [-1, 1].forEach((sd) => { const xr = sd * (PW / 2 + 0.023);
-    const rail = CH.rb(0.034, 0.024, 0.50, 0.006, enamel, xr, 0.002, -0.03); rail.name = 'side-rail'; rec.add(rail);
-    const lip = CH.rb(0.008, 0.0022, 0.46, 0.001, chrome, sd * (PW / 2 + 0.002), 0.0042, -0.03); lip.name = 'guide-lip'; rec.add(lip);
-    for (let k = 0; k < 5; k++) { const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0026, 0.0026, 0.0014, 20), chrome); sc.position.set(xr, 0.0145, -0.24 + k * 0.1); rec.add(sc); } });
-  /* the housing behind: turquoise enamel with a deep cobalt face, a chrome bezel, a slot the paper leaves by */
-  { const body = CH.rb(0.44, 0.15, 0.24, 0.022, enamel, 0, 0.055, -0.42); body.name = 'housing'; rec.add(body);
-    const face = CH.rb(0.38, 0.098, 0.01, 0.006, enamelDeep, 0, 0.076, -0.297); face.name = 'housing-face'; rec.add(face);
-    [[0, 0.1255, 0.39, 0.006], [0, 0.0265, 0.39, 0.006]].forEach((b) => rec.add(CH.rb(b[2], b[3], 0.008, 0.003, enamel, b[0], b[1], -0.294)));
-    [-0.193, 0.193].forEach((x) => rec.add(CH.rb(0.006, 0.104, 0.008, 0.003, enamel, x, 0.076, -0.294)));
-    const slot = CH.rb(PW + 0.03, 0.006, 0.012, 0.0025, chrome, 0, 0.0165, -0.297); slot.name = 'paper-slot'; rec.add(slot);
-    [-0.17, -0.135].forEach((x, i) => { const kn = TXT.lathe([[0.0001, 0], [0.011, 0], [0.012, 0.004], [0.011, 0.014], [0.009, 0.016], [0.0001, 0.016]], brass); kn.rotation.x = Math.PI / 2; kn.position.set(x, 0.1 - i * 0.03, -0.3); kn.name = 'housing-knob'; rec.add(kn); }); }
-  const lampMat = new THREE.MeshStandardMaterial({ name: 'pilot-lamp-glow', color: 0xffc35a, emissive: 0xffb02e, emissiveIntensity: 1.8, roughness: 0.2 });
-  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 32, 20), lampMat); lamp.position.set(-0.165, 0.048, -0.298); lamp.scale.z = 0.6; lamp.name = 'pilot-lamp'; rec.add(lamp);
-  { const bz = new THREE.Mesh(new THREE.TorusGeometry(0.0088, 0.0024, 12, 40), brass); bz.position.set(-0.165, 0.048, -0.299); rec.add(bz); }
-  /* the knurled platen with brass sprocket wheels at both ends */
+  /* ---- THE RECORDER, built here: an enamel case with a sloped writing deck, a hood over the chart roll, side cheeks
+   * that carry the knurled platen, a pivoting brass pen arm with its ink well and counterweight ---- */
+  const enamel = new THREE.MeshPhysicalMaterial({ name: 'recorder-enamel-case', color: 0x17a39b, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.18 });
+  const enamelDeep = new THREE.MeshPhysicalMaterial({ name: 'recorder-enamel-trim', color: 0x0f6f8a, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+  const brass = new THREE.MeshPhysicalMaterial({ name: 'worn-brass', color: 0xd2a852, metalness: 1.0, roughness: 0.34 });
+  const steel = new THREE.MeshPhysicalMaterial({ name: 'brushed-steel-deck', color: 0xdfe4ee, metalness: 0.9, roughness: 0.32 });
+  const rubber = new THREE.MeshStandardMaterial({ name: 'rubber-foot', color: 0x2a2450, roughness: 0.85 });
+  const rec = new THREE.Group(); rec.name = 'strip-chart-recorder'; rec.position.x = 0.0; TXT.add(R, rec);
+  { const S = new THREE.Shape(), pr = [[-0.36, 0.012], [-0.005, 0.012], [-0.005, F0[1]], slopePt(TOP + 0.03, 0).map((v, i) => v), [-0.36, F0[1] + SL[1] * (TOP + 0.03)]];
+    pr.forEach((p, i) => i ? S.lineTo(p[0], p[1]) : S.moveTo(p[0], p[1])); S.closePath();
+    const g = new THREE.ExtrudeGeometry(S, { depth: CW - 0.016, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 5, curveSegments: 4 });
+    g.rotateY(-Math.PI / 2); g.translate(CW / 2 - 0.008, 0, 0); g.computeVertexNormals();
+    const body = new THREE.Mesh(g, enamel); body.name = 'case'; body.userData.txBevel = false; rec.add(body); }
+  /* the steel writing deck under the paper */
+  { const deck = CH.rb(PW + 0.03, 0.004, TOP - 0.02, 0.0018, steel, 0, 0, 0); const c = slopePt(0.01 + (TOP - 0.02) / 2, 0.008 + 0.002 + 0.002);
+    deck.position.set(0, c[1], c[0]); deck.rotation.x = Math.atan2(SL[1], -SL[0]); deck.name = 'writing-deck'; rec.add(deck); }
+  /* the hood over the chart roll, a half round enamel housing across the top of the deck */
+  { const hc = slopePt(TOP + 0.012, 0.026); const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, CW - 0.01, 64, 1, false, 0, Math.PI * 1.15), enamelDeep);
+    hood.rotation.z = Math.PI / 2; hood.rotation.x = 0.15; hood.position.set(0, hc[1], hc[0]); hood.name = 'chart-hood'; rec.add(hood);
+    [-1, 1].forEach((sd) => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.037, 0.008, 64), enamelDeep); cap.rotation.z = Math.PI / 2; cap.position.set(sd * (CW / 2 - 0.005), hc[1], hc[0]); rec.add(cap);
+      const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.018, 32), brass); knob.rotation.z = Math.PI / 2; knob.position.set(sd * (CW / 2 + 0.006), hc[1], hc[0]); knob.name = 'chart-knob'; rec.add(knob);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.0372, 0.0372, 0.006, 64, 1, false, 0, Math.PI * 1.15), brass); band.rotation.z = Math.PI / 2; band.rotation.x = 0.15; band.position.set(sd * (CW / 2 - 0.035), hc[1], hc[0]); band.name = 'hood-band'; rec.add(band);
+      for (let k = 0; k < 3; k++) { const a = 0.5 + k * 0.9, sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.0016, 16), steel); sc.position.set(sd * (CW / 2 + 0.0005), hc[1] + Math.sin(a) * 0.027, hc[0] + Math.cos(a) * 0.027); sc.rotation.z = Math.PI / 2; rec.add(sc); } }); }
+  /* the cheeks that carry the platen */
+  [-1, 1].forEach((sd) => { const ch = CH.rb(0.03, 0.07, 0.07, 0.008, enamel, sd * (PW / 2 + 0.03), 0.052, 0.012); ch.name = 'cheek'; rec.add(ch);
+    const scr = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.003, 20), steel); scr.rotation.z = Math.PI / 2; scr.position.set(sd * (PW / 2 + 0.046), PLATEN.y, PLATEN.z); rec.add(scr);
+    [[0.022, 0.022], [-0.022, 0.022], [0.022, -0.022], [-0.022, -0.022]].forEach((o) => { const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 0.0018, 16), steel); sc.rotation.z = Math.PI / 2; sc.position.set(sd * (PW / 2 + 0.0455), 0.052 + o[0], 0.012 + o[1]); sc.name = 'cheek-screw'; rec.add(sc); }); });
+  /* the knurled platen: a diamond knurl in its bump and map, sprocket rings at both ends */
   const knurlTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(30,30,30,0.85)'; g.lineWidth = 3;
     for (let k = -w; k < w * 2; k += 16) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke(); g.beginPath(); g.moveTo(k, h); g.lineTo(k + h, 0); g.stroke(); } }, [3, 6]);
   knurlTex.colorSpace = THREE.NoColorSpace;
   const knurl = new THREE.MeshPhysicalMaterial({ name: 'knurled-steel', color: 0xcfd6e2, metalness: 0.9, roughness: 0.36, bumpMap: knurlTex, bumpScale: 1.6, roughnessMap: knurlTex });
   const platen = new THREE.Group(); platen.position.set(0, PLATEN.y, PLATEN.z); platen.name = 'platen'; rec.add(platen);
   { const core = new THREE.Mesh(new THREE.CylinderGeometry(PLATEN.r, PLATEN.r, PW + 0.03, 72), knurl); core.rotation.z = Math.PI / 2; platen.add(core);
-    [-1, 1].forEach((sd) => { const sp = new THREE.Mesh(new THREE.CylinderGeometry(PLATEN.r + 0.0015, PLATEN.r + 0.0015, 0.007, 72), brass); sp.rotation.z = Math.PI / 2; sp.position.x = sd * (PW / 2 - 0.0075); platen.add(sp);
-      for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2, pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0013, 0.0013, 0.0035, 8), brass); pin.position.set(sd * (PW / 2 - 0.0075), Math.cos(a) * (PLATEN.r + 0.003), Math.sin(a) * (PLATEN.r + 0.003)); pin.rotation.x = a; pin.userData.txBevel = false; platen.add(pin); } }); }
+    [-1, 1].forEach((sd) => { const sp = new THREE.Mesh(new THREE.CylinderGeometry(PLATEN.r + 0.002, PLATEN.r + 0.002, 0.008, 72), brass); sp.rotation.z = Math.PI / 2; sp.position.x = sd * (PW / 2 - 0.008); platen.add(sp);
+      for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2, pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, 0.004, 8), brass); pin.position.set(sd * (PW / 2 - 0.008), Math.cos(a) * (PLATEN.r + 0.0035), Math.sin(a) * (PLATEN.r + 0.0035)); pin.rotation.x = a; pin.userData.txBevel = false; platen.add(pin); }
+      const ax = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.02, 24), steel); ax.rotation.z = Math.PI / 2; ax.position.x = sd * (PW / 2 + 0.018); platen.add(ax); }); }
+  /* rubber feet and four chrome screws on the case side */
+  [[-1, 0.0], [1, 0.0], [-1, -0.33], [1, -0.33]].forEach((q) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.012, 32), rubber); f.position.set(q[0] * (CW / 2 - 0.03), 0.006, q[1] - 0.012); f.name = 'rubber-foot'; rec.add(f); });
+  /* the pilot lamp on the right cheek front: an amber jewel in a brass bezel */
+  const lampMat = new THREE.MeshStandardMaterial({ name: 'pilot-lamp-glow', color: 0xffc35a, emissive: 0xffb02e, emissiveIntensity: 1.6, roughness: 0.2 });
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 32, 20), lampMat); lamp.position.set(PW / 2 + 0.03, 0.05, 0.05); lamp.scale.z = 0.6; lamp.name = 'pilot-lamp'; rec.add(lamp);
+  { const bz = new THREE.Mesh(new THREE.TorusGeometry(0.0085, 0.0022, 12, 40), brass); bz.position.set(PW / 2 + 0.03, 0.05, 0.048); rec.add(bz); }
+  /* vent slots across the back top */
+  for (let k = 0; k < 7; k++) { const v = CH.rb(CW * 0.6, 0.003, 0.006, 0.0014, enamelDeep, 0, F0[1] + SL[1] * (TOP + 0.03) + 0.008, -0.345 + k * 0.012); rec.add(v); }
+
+  /* ---- THE PEN ARM: a brass lever that swings across the deck about a post near its right edge ---- */
+  const nibS = at(S_PEN), nibU = ink(S_PEN), nibW = V(uX(nibU), nibS[1], nibS[0]);
+  const tP = TOP - 0.038, pivotZY = slopePt(tP, 0.020), pivotW = V(-0.034, pivotZY[1], pivotZY[0]);   /* the pivot hangs from a bridge over the blank paper ahead of the nib */
+  const Xa = V(1, 0, 0), Ya = V(0, NV[1], NV[0]), Za = V().crossVectors(Xa, Ya);
+  const arm = new THREE.Group(); arm.name = 'pen-arm'; arm.position.copy(pivotW); arm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xa, Ya, Za)); rec.add(arm);
+  arm.updateMatrixWorld(true);
+  const nibL = arm.worldToLocal(nibW.clone());
+  /* the bridge the pen hangs from: a cast enamel beam across the deck on two brass standards, screwed to the rails */
+  { const bc = slopePt(tP, 0.074), ang = Math.atan2(SL[1], -SL[0]);
+    const beam = CH.rb(CW - 0.02, 0.012, 0.022, 0.004, enamelDeep, 0, bc[1], bc[0]); beam.rotation.x = ang; beam.name = 'pen-bridge'; rec.add(beam);
+    [-1, 1].forEach((sd) => { const b0 = slopePt(tP, 0.008), std = TXT.lathe([[0.0001, 0], [0.0075, 0], [0.0075, 0.003], [0.0045, 0.005], [0.0042, 0.060], [0.0062, 0.062], [0.0062, 0.068], [0.0001, 0.068]], brass);
+      std.position.set(sd * (CW / 2 - 0.022), b0[1], b0[0]); std.rotation.x = Math.atan2(NV[0], NV[1]); std.name = 'bridge-standard'; rec.add(std); });
+    const hub = TXT.lathe([[0.0001, 0], [0.012, 0], [0.012, 0.003], [0.0095, 0.006], [0.0001, 0.006]], brass); const hc = slopePt(tP, 0.068); hub.position.set(pivotW.x, hc[1], hc[0]); hub.rotation.x = Math.atan2(NV[0], NV[1]) + Math.PI; hub.name = 'galvo-hub'; rec.add(hub); }
+  const ARMY = 0.026;
+  /* the pivot post and its knurled cap */
+  { const post = TXT.lathe([[0.0001, ARMY - 0.011], [0.0042, ARMY - 0.011], [0.0058, ARMY - 0.009], [0.0058, ARMY - 0.005], [0.0095, ARMY - 0.0035], [0.0095, ARMY + 0.009], [0.006, ARMY + 0.011], [0.006, 0.05], [0.0001, 0.05]], brass); post.name = 'arm-post'; arm.add(post); }
+  const inkMat = new THREE.MeshPhysicalMaterial({ name: 'violet-ink-wet', color: 0x3c14a8, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.05 });
+  { const len = Math.hypot(nibL.x, nibL.z), phi = Math.atan2(-nibL.z, nibL.x);
+    const brassDark = new THREE.MeshPhysicalMaterial({ name: 'cast-brass-dark', color: 0xb07a26, metalness: 0.92, roughness: 0.42 });
+    const chrome = new THREE.MeshPhysicalMaterial({ name: 'chrome-nib-metal', color: 0xeef2fa, metalness: 1.0, roughness: 0.14 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ name: 'ink-capsule-glass', color: 0xeef8ff, roughness: 0.05, transmission: 0.75, thickness: 0.003, transparent: true, opacity: 0.55 });
+    /* the jewel bearing on the post cap */
+    const jewel = new THREE.Mesh(new THREE.SphereGeometry(0.0028, 24, 16), new THREE.MeshPhysicalMaterial({ name: 'ruby-jewel-bearing', color: 0xc0204a, roughness: 0.1, clearcoat: 1 })); jewel.position.set(0, ARMY + 0.0035, 0.0095); jewel.scale.z = 0.5; arm.add(jewel);
+    [0, 2.1, 4.2].forEach((a) => { const sc = TXT.lathe([[0.0001, 0], [0.0024, 0], [0.0024, 0.0006], [0.0014, 0.0016], [0.0001, 0.0018]], steel); sc.position.set(Math.cos(a) * 0.0074, ARMY + 0.009, Math.sin(a) * 0.0074); sc.name = 'post-screw'; arm.add(sc); });
+    const holder = new THREE.Group(); holder.rotation.y = phi; holder.position.y = ARMY; arm.add(holder);
+    /* the lever: a tapered brass plate with rounded ends and a lightening slot, bevelled */
+    const LEN = len, w0 = 0.0095, w1 = 0.005, sh = new THREE.Shape();
+    sh.moveTo(0, -w0); sh.lineTo(LEN, -w1); sh.absarc(LEN, 0, w1, -Math.PI / 2, Math.PI / 2, false); sh.lineTo(0, w0); sh.absarc(0, 0, w0, Math.PI / 2, Math.PI * 1.5, false);
+    const hole = new THREE.Path(); hole.moveTo(0.016, -0.0028); hole.lineTo(LEN * 0.42, -0.0018); hole.absarc(LEN * 0.42, 0, 0.0018, -Math.PI / 2, Math.PI / 2, false); hole.lineTo(0.016, 0.0028); hole.absarc(0.016, 0, 0.0028, Math.PI / 2, Math.PI * 1.5, false); sh.holes.push(hole);
+    const lg = new THREE.ExtrudeGeometry(sh, { depth: 0.0032, bevelEnabled: true, bevelThickness: 0.0009, bevelSize: 0.0009, bevelSegments: 3, curveSegments: 24 });
+    lg.rotateX(Math.PI / 2); lg.translate(0, 0.0022, 0); lg.computeVertexNormals();
+    const lever = new THREE.Mesh(lg, brass); lever.name = 'arm-lever'; lever.userData.txBevel = false; holder.add(lever);
+    /* the counterweight behind the pivot: a turned brass drum on a short rod */
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 0.034, 20), steel); rod.rotation.z = Math.PI / 2; rod.position.set(-0.011, 0.001, 0); rod.scale.y = 0.6; holder.add(rod);
+    const cw = TXT.lathe([[0.0001, -0.006], [0.0062, -0.006], [0.0078, -0.0045], [0.0078, 0.0045], [0.0062, 0.006], [0.0001, 0.006]], brassDark); cw.rotation.z = Math.PI / 2; cw.position.set(-0.022, 0.001, 0); cw.name = 'counterweight'; holder.add(cw);
+    /* the glass ink capsule riding the lever */
+    const cx0 = LEN * 0.62, cy0 = 0.0026;
+    const cap1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0058, 0.0058, 0.016, 40), glassMat); cap1.position.set(cx0, cy0 + 0.0095, 0); cap1.name = 'ink-capsule'; holder.add(cap1);
+    const inkIn = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.010, 40), inkMat); inkIn.position.set(cx0, cy0 + 0.0068, 0); holder.add(inkIn);
+    [cy0 + 0.0012, cy0 + 0.0178].forEach((y) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.0064, 0.0064, 0.002, 40), brass); c.position.set(cx0, y, 0); holder.add(c); });
+    const clip = new THREE.Mesh(new THREE.TorusGeometry(0.0061, 0.0008, 10, 40), brass); clip.rotation.x = Math.PI / 2; clip.position.set(cx0, cy0 + 0.0085, 0); holder.add(clip);
+    /* the pen sleeve plumb over the paper at the lever's tip, a chrome cone nib down onto the newest ink */
+    const pY = nibL.y - ARMY, sleeveTop = 0.0058, sleeveBot = pY + 0.0078;
+    const sleeve = TXT.lathe([[0.0001, sleeveBot], [0.0036, sleeveBot], [0.0048, sleeveBot + 0.002], [0.0048, sleeveTop - 0.0026], [0.006, sleeveTop - 0.0015], [0.006, sleeveTop], [0.0001, sleeveTop + 0.0005]], brass); sleeve.position.x = LEN; sleeve.name = 'pen-sleeve'; holder.add(sleeve);
+    const nib = TXT.lathe([[0.0001, pY + 0.0002], [0.0008, pY + 0.0009], [0.0035, sleeveBot + 0.0002], [0.0001, sleeveBot + 0.0004]], chrome); nib.position.x = LEN; nib.name = 'pen-nib'; holder.add(nib);
+    holder.add(TXT.tube([[cx0 + 0.006, cy0 + 0.003, 0], [(cx0 + LEN) / 2 + 0.004, sleeveTop + 0.005, 0], [LEN, sleeveTop + 0.0006, 0]], 0.0008, inkMat, { segments: 32, radial: 8 }));
+    /* the wet ink bead where the nib meets the paper */
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 32, 16), inkMat); bead.scale.y = 0.3; bead.position.set(LEN, pY + 0.0003, 0); bead.name = 'ink-bead'; bead.userData.txSurface = false; holder.add(bead);
+    /* a soft contact shadow pooled round the nib on the paper */
+    const shTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(40,20,90,0.55)'); gr.addColorStop(0.45, 'rgba(40,20,90,0.22)'); gr.addColorStop(1, 'rgba(40,20,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+    const shMat = new THREE.MeshBasicMaterial({ name: 'nib-contact-shadow', map: shTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); shMat.userData.txSurface = false;
+    const shd = new THREE.Mesh(new THREE.PlaneGeometry(0.016, 0.016), shMat); shd.rotation.x = -Math.PI / 2; shd.position.set(LEN + 0.002, pY + 0.0002, 0.002); shd.userData.txBevel = false; shd.name = 'nib-contact'; holder.add(shd);
+  }
+  /* the case finished: a panel seam between the steel deck and each enamel rail, and domed screws down both rails */
+  { const seamMat = new THREE.MeshStandardMaterial({ name: 'enamel-seam-shadow', color: 0x0a4a62, roughness: 0.7 });
+    const rx = Math.atan2(NV[0], NV[1]);
+    [-1, 1].forEach((sd) => {
+      const mid = slopePt(0.01 + (TOP - 0.02) / 2, 0.0085), seam = CH.rb(0.0018, 0.0012, TOP - 0.02, 0.0005, seamMat, sd * (PW / 2 + 0.019), mid[1], mid[0]);
+      seam.rotation.x = Math.atan2(SL[1], -SL[0]); seam.name = 'case-seam'; rec.add(seam);
+      [0.05, 0.13, 0.21, 0.27].forEach((t) => { const p = slopePt(t, 0.008); const sc = TXT.lathe([[0.0001, 0], [0.0034, 0], [0.0034, 0.0005], [0.0022, 0.0016], [0.0001, 0.0019]], steel); sc.position.set(sd * (PW / 2 + 0.033), p[1], p[0]); sc.rotation.x = rx; sc.name = 'rail-screw'; rec.add(sc);
+        const slot = CH.rb(0.0046, 0.0007, 0.0008, 0.0002, seamMat, 0, 0.0019, 0); slot.rotation.y = 0.6 + t * 7; sc.add(slot); }); }); }
+  arm.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   rec.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  { const nc = arm.getObjectByName('nib-contact'); nc.castShadow = false; nc.receiveShadow = false; }
   lamp.castShadow = false;
 
-  /* ---- THE PEN ARM: a galvanometer lever hung from a brass hub on the housing face, sloping down toward the lens, a
-   * slotted taper out to a pen sleeve, a glass ink capsule riding it, a capillary down to a steel nib on the newest ink ---- */
-  const nibP = at(S_NIB), nibX = (ink(0) - 0.5) * PW, nibW = V(nibX, nibP[1], nibP[0]);
-  const PIV = V(-0.072, 0.074, -0.282), TIP = V(nibW.x, 0.0175, nibW.z);
-  const Xa = TIP.clone().sub(PIV), LEN = Xa.length(); Xa.normalize();
-  const Za = new THREE.Vector3().crossVectors(Xa, V(0, 1, 0)).normalize(), Ya = new THREE.Vector3().crossVectors(Za, Xa).normalize();
-  { const boss = TXT.lathe([[0.0001, 0], [0.019, 0], [0.019, 0.003], [0.0165, 0.0045], [0.0125, 0.0055], [0.0125, 0.010], [0.0001, 0.0105]], brassDark); boss.rotation.x = Math.PI / 2; boss.position.set(PIV.x, PIV.y, -0.292); boss.name = 'galvo-hub'; rec.add(boss);
-    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.4, sc = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, 0.0012, 16), chrome); sc.rotation.x = Math.PI / 2; sc.position.set(PIV.x + Math.cos(a) * 0.0155, PIV.y + Math.sin(a) * 0.0155, -0.2885); rec.add(sc); } }
-  const arm = new THREE.Group(); arm.name = 'pen-arm'; arm.position.copy(PIV); arm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xa, Ya, Za)); TXT.add(R, arm);
-  arm.updateMatrixWorld(true);
-  const toArm = (m) => { m.updateMatrixWorld(true); arm.attach(m); return m; };
-  { const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0072, 0.0072, 0.007, 40), brass); collar.rotation.x = Math.PI / 2; collar.name = 'arm-collar'; arm.add(collar);
-    const jewel = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 24, 16), new THREE.MeshPhysicalMaterial({ name: 'ruby-jewel-bearing', color: 0xc0204a, roughness: 0.1, clearcoat: 1 })); jewel.position.z = 0.0036; jewel.scale.z = 0.5; arm.add(jewel);
-    /* the lever: a tapered brass plate with rounded ends and a lightening slot, bevelled, its face up to the light */
-    const w0 = 0.0062, w1 = 0.0036, sh = new THREE.Shape();
-    sh.moveTo(0, -w0); sh.lineTo(LEN, -w1); sh.absarc(LEN, 0, w1, -Math.PI / 2, Math.PI / 2, false); sh.lineTo(0, w0); sh.absarc(0, 0, w0, Math.PI / 2, Math.PI * 1.5, false);
-    const hole = new THREE.Path(); hole.moveTo(0.022, -0.0026); hole.lineTo(LEN * 0.62, -0.0016); hole.absarc(LEN * 0.62, 0, 0.0016, -Math.PI / 2, Math.PI / 2, false); hole.lineTo(0.022, 0.0026); hole.absarc(0.022, 0, 0.0026, Math.PI / 2, Math.PI * 1.5, false); sh.holes.push(hole);
-    const lg = new THREE.ExtrudeGeometry(sh, { depth: 0.0022, bevelEnabled: true, bevelThickness: 0.0007, bevelSize: 0.0007, bevelSegments: 3, curveSegments: 24 });
-    lg.rotateX(Math.PI / 2); lg.translate(0, 0.0018, 0); lg.computeVertexNormals();
-    const lever = new THREE.Mesh(lg, brass); lever.name = 'arm-lever'; lever.userData.txBevel = false; arm.add(lever);
-    /* the glass ink capsule riding the lever, violet ink inside, brass end caps */
-    const cx0 = LEN * 0.8, cy0 = 0.0026;
-    const cap1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0048, 0.014, 40), glass); cap1.position.set(cx0, cy0 + 0.0085, 0); cap1.name = 'ink-capsule'; arm.add(cap1);
-    const inkIn = new THREE.Mesh(new THREE.CylinderGeometry(0.0041, 0.0041, 0.009, 40), inkMat); inkIn.position.set(cx0, cy0 + 0.0062, 0); arm.add(inkIn);
-    [cy0 + 0.0012, cy0 + 0.0158].forEach((y) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.0054, 0.0054, 0.0018, 40), brass); c.position.set(cx0, y, 0); arm.add(c); });
-    const clip = new THREE.Mesh(new THREE.TorusGeometry(0.0051, 0.0007, 10, 40), brass); clip.rotation.x = Math.PI / 2; clip.position.set(cx0, cy0 + 0.0075, 0); arm.add(clip);
-    /* the pen sleeve, plumb over the paper at the lever's tip, a steel cone nib down onto the paper */
-    const sleeveTop = TIP.y + 0.0045, sleeveBot = nibW.y + 0.0072;
-    const sleeve = TXT.lathe([[0.0001, sleeveBot], [0.0032, sleeveBot], [0.0043, sleeveBot + 0.0018], [0.0043, sleeveTop - 0.0024], [0.0054, sleeveTop - 0.0014], [0.0054, sleeveTop], [0.0001, sleeveTop + 0.0005]], brass); sleeve.position.set(nibW.x, 0, nibW.z); sleeve.name = 'pen-sleeve'; toArm(sleeve);
-    const nib = TXT.lathe([[0.0001, nibW.y + 0.0002], [0.0007, nibW.y + 0.0008], [0.0031, sleeveBot + 0.0002], [0.0001, sleeveBot + 0.0004]], chrome); nib.position.set(nibW.x, 0, nibW.z); nib.name = 'pen-nib'; toArm(nib);
-    const capBase = arm.localToWorld(V(cx0 + 0.0045, cy0 + 0.003, 0));
-    toArm(TXT.tube([[capBase.x, capBase.y, capBase.z], [(capBase.x + nibW.x) / 2, Math.max(capBase.y, sleeveTop) + 0.003, (capBase.z + nibW.z) / 2], [nibW.x, sleeveTop + 0.0006, nibW.z]], 0.0007, inkMat, { segments: 32, radial: 8 }));
-    arm.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); }
-  /* the wet ink bead where the nib meets the paper */
-  { const bead = new THREE.Mesh(new THREE.SphereGeometry(0.0016, 32, 16), inkMat); bead.scale.y = 0.3; bead.position.set(nibW.x, nibW.y + 0.0002, nibW.z); bead.name = 'ink-bead'; TXT.add(R, bead); }
-
-  /* ---- THE ONE FLAG: a signal pink pennant on a steel pin, standing on the level stretch, earlier than the dip ---- */
-  const flagP = at(S_FLAG), flagX = (ink(A_FLAG) - 0.5) * PW;
+  /* ---- THE ONE FLAG: a signal pink pennant on a brass map pin, standing on the steady stretch, earlier than the dip ---- */
+  const flagP = at(S_FLAG), flagX = uX(ink(S_FLAG));
   const flag = new THREE.Group(); flag.name = 'warning-flag'; flag.position.set(flagX, flagP[1], flagP[0]); TXT.add(R, flag);
-  const PINH = 0.019;
-  let fly;
-  { const pin = TXT.lathe([[0.0001, -0.003], [0.00045, 0.0], [0.0005, PINH - 0.002], [0.0001, PINH - 0.001]], new THREE.MeshPhysicalMaterial({ name: 'steel-pin', color: 0xe4e9f2, metalness: 0.95, roughness: 0.2 })); pin.name = 'flag-pin'; flag.add(pin);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.0016, 32, 20), brass); head.position.y = PINH; flag.add(head);
-    const pS = new THREE.Shape(); pS.moveTo(0, 0); pS.bezierCurveTo(0.006, -0.0008, 0.012, 0.0015, 0.018, -0.0038); pS.bezierCurveTo(0.012, -0.0062, 0.006, -0.0075, 0, -0.0100); pS.closePath();
-    const pg = new THREE.ExtrudeGeometry(pS, { depth: 0.0003, bevelEnabled: true, bevelThickness: 0.0002, bevelSize: 0.0002, bevelSegments: 2, curveSegments: 16 });
-    { const P = pg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setZ(i, P.getZ(i) + 0.0018 * Math.sin(x / 0.018 * Math.PI * 1.2)); } pg.computeVertexNormals(); }
+  const PINH = 0.062;
+  { const pin = TXT.lathe([[0.0001, -0.004], [0.0009, 0.0], [0.0011, PINH - 0.004], [0.0001, PINH - 0.002]], new THREE.MeshPhysicalMaterial({ name: 'steel-pin', color: 0xe4e9f2, metalness: 0.95, roughness: 0.2 })); pin.name = 'flag-pin'; flag.add(pin);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 32, 20), brass); head.position.y = PINH; flag.add(head);
+    const pS = new THREE.Shape(); pS.moveTo(0, 0); pS.bezierCurveTo(0.015, -0.002, 0.028, 0.004, 0.043, -0.009); pS.bezierCurveTo(0.028, -0.015, 0.015, -0.018, 0, -0.024); pS.closePath();
+    const pg = new THREE.ExtrudeGeometry(pS, { depth: 0.0008, bevelEnabled: true, bevelThickness: 0.0005, bevelSize: 0.0005, bevelSegments: 2, curveSegments: 16 });
+    { const P = pg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setZ(i, P.getZ(i) + 0.0042 * Math.sin(x / 0.043 * Math.PI * 1.2)); } pg.computeVertexNormals(); }
     const pm = new THREE.MeshStandardMaterial({ name: 'es-accent-pennant-cloth', color: 0x4a0a28, emissive: 0xff3c8a, emissiveIntensity: 0.86, roughness: 0.6, side: THREE.DoubleSide, toneMapped: false });
     pm.userData.txSurface = false;
-    const pennant = new THREE.Mesh(pg, pm); pennant.scale.setScalar(0.86); pennant.position.set(0.0005, PINH - 0.0013, 0); pennant.name = 'pennant';
-    fly = new THREE.Group(); fly.rotation.y = Math.PI + 0.45; fly.add(pennant); flag.add(fly);
+    const pennant = new THREE.Mesh(pg, pm); pennant.position.set(0.0012, PINH - 0.004, 0); pennant.name = 'pennant';
+    const fly = new THREE.Group(); fly.rotation.y = -0.55; fly.add(pennant); flag.add(fly); flag.userData.fly = fly;
     flag.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); }
 
-  /* ---- THE CAMERA: a few centimetres above the paper at the lens end, raked up its length, the nib right of centre ---- */
-  const look = CH.aim(THREE, R, TXT, CAM, [nibW.x, nibW.y, nibW.z], 560, 955, FOV);
-  TXT.frame(R, { fov: FOV, from: CAM, look });
+  /* ---- THE CAMERA: low at the lens end of the paper, a hand above the bench, the pen huge and right of centre ---- */
+  const FROM = [-0.07, 0.24, 0.60];
+  const look = CH.aim(THREE, R, TXT, FROM, [-PW / 2, nibW.y, nibW.z], 44, 560, FOV);   /* the paper's left edge at the nib's row, so both edges stand in frame */
+  TXT.frame(R, { fov: FOV, from: FROM, look });
 
-  /* ---- THE LIGHT: late morning window light from the upper left and behind, the arm's cast falls right and toward
-   * the lens across the paper ---- */
-  TXT.deckRig(R, CH.rigSpec(W3, 0.5, 4096), Object.assign(CH.rigOpts([0, 0.0, -0.08], { distance: 3, shadowFar: 8, normalBias: 0.0015 }), { light: { az: -112, el: 32 } }));
-  CH.unacne(R, 0.0012);
-  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00008; l.shadow.camera.near = 0.3; l.shadow.camera.updateProjectionMatrix(); } });
+  /* ---- THE LIGHT: late morning window light from the upper left, casts running right and toward the lens ---- */
+  TXT.deckRig(R, CH.rigSpec(W3, 0.9, 4096), Object.assign(CH.rigOpts([0, 0.08, 0.1], { distance: 5, shadowFar: 12, normalBias: 0.004 }), { light: { az: -58, el: 34 } }));
+  CH.unacne(R, 0.003);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00015; l.shadow.camera.near = 0.5; l.shadow.camera.updateProjectionMatrix(); } });
+  TXT.contact(R, rec);
 
-  /* ---- THE CHECKS: the flag nearer the lens than the dip, the nib above the newest ink, everything in frame ---- */
+  /* ---- THE CHECKS: the nib on the line's newest point, the flag in frame and nearer the lens than the dip ---- */
   const q = (p) => CH.project(THREE, R, p);
-  const dipA = (A_BOT + A_DROP) / 2, dipP = at(S_NIB + dipA);
-  const nibPx = q([nibW.x, nibW.y, nibW.z]), flagPx = q([flagX, flagP[1], flagP[0]]), dipPx = q([(ink(dipA) - 0.5) * PW, dipP[1], dipP[0]]), flagTopPx = q([flagX, flagP[1] + PINH, flagP[0]]);
-  if (!(flagPx[1] > dipPx[1] && dipPx[1] > nibPx[1])) throw new Error('time must run toward the lens: nib, dip, flag ' + [nibPx, dipPx, flagPx].map((p) => p.map(Math.round)).join(' | '));
-  [nibPx, flagPx, dipPx, flagTopPx].forEach((p, i) => { if (p[0] < 80 || p[0] > CH.W - 80 || p[1] < 80 || p[1] > CH.H - 80) throw new Error('point ' + i + ' leaves the frame ' + p.map(Math.round)); });
-  window.__dbg03 = { nibPx, flagPx, dipPx, flagTopPx, L };
+  const nibPx = q([nibW.x, nibW.y, nibW.z]), flagPx = q([flagX, flagP[1], flagP[0]]), dipPx = q([uX(ink(S_PEN + SAG_LEN * 0.5)), at(S_PEN + SAG_LEN * 0.5)[1], at(S_PEN + SAG_LEN * 0.5)[0]]);
+  if (!(flagPx[1] > dipPx[1] && dipPx[1] > nibPx[1])) throw new Error('time must run from the lens to the pen: nib, dip, flag ' + [nibPx, dipPx, flagPx].map((p) => p.map(Math.round)).join(' | '));
+  [nibPx, flagPx, dipPx].forEach((p, i) => { if (p[0] < 64 || p[0] > CH.W - 64 || p[1] < 64 || p[1] > CH.H - 64) throw new Error('point ' + i + ' leaves the frame ' + p.map(Math.round)); });
+  window.__dbg03 = { nibPx, flagPx, dipPx, S_FLAG, L };
+  { const edges = [S_PEN - 0.02, S_PEN, S_PEN + SAG_LEN, S_FLAG].map((sx) => { const p = at(sx); return [q([-PW / 2, p[1], p[0]]), q([PW / 2, p[1], p[0]]), q([PW / 2 + (CW - PW) / 2, p[1], p[0]])].map((v) => v.map(Math.round)); });
+    const piv = q([pivotW.x, pivotW.y + 0.026, pivotW.z]).map(Math.round);
+    if (window.__DBG_THROW) throw new Error('DBG edges ' + JSON.stringify(edges) + ' nib ' + nibPx.map(Math.round) + ' pivot ' + piv);
+    edges.forEach((e) => { if (e[0][0] < 16) throw new Error('the left paper edge leaves the frame ' + e[0]); }); }
 
-  /* ---- THE FILM: the platen turns, the pen trembles on its line, the pilot lamp blinks, the pennant stirs ---- */
-  TXT.act(R, platen, 'spin', { name: 'platen', axis: 'x', speed: 1.2 });
-  TXT.act(R, arm, 'fn', { name: 'pen-arm', fn: (t, obj) => { obj.rotateY(0.006 * Math.sin(2 * Math.PI * t / 0.9) + 0.004 * Math.sin(2 * Math.PI * t / 0.37)); } });
+  /* ---- THE FILM: the platen turns, the pen arm trembles on its line, the pilot lamp blinks, the pennant stirs ---- */
+  TXT.act(R, platen, 'spin', { name: 'platen', axis: 'x', speed: 0.9 });
+  TXT.act(R, arm, 'fn', { name: 'pen-arm', fn: (t, obj, rest) => { obj.rotateY(0.007 * Math.sin(2 * Math.PI * t / 0.9) + 0.004 * Math.sin(2 * Math.PI * t / 0.37)); } });
   TXT.act(R, lamp, 'blink', { name: 'pilot-lamp', period: 1.4, duty: 0.55, low: 0.2 });
-  TXT.act(R, fly, 'swing', { name: 'pennant', axis: 'y', amp: 0.2, period: 2.6 });
+  TXT.act(R, flag.userData.fly, 'swing', { name: 'pennant', axis: 'y', amp: 0.16, period: 2.8 });
 
+  /* the near things stay clear of the room's violet haze; the bench and the wall fall into it */
   [rec, arm, flag].forEach((g) => g.traverse((m) => { if (m.isMesh && m.material) m.material.fog = false; }));
   paperMat.fog = false;
+  const rr = CH.rectOf(THREE, R, rec, 0); window.__dbg03.rec = rr.map(Math.round);
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
-
-  /* ---- THE LENS: a macro's shallow focus, measured from the scene's own depth. A depth pass gives each pixel its
-   * blur (sharp from the flag to the nib, softer toward the housing and the room, a little at the paper under the
-   * lens); three blurred copies of the frame are laid over the sharp one through those masks. ---- */
-  const MW = 540, MH = 675;
-  const cocMat = new THREE.ShaderMaterial({
-    uniforms: { n0: { value: 0.085 }, n1: { value: 0.275 }, kf: { value: 0.75 }, kn: { value: 0.12 } },
-    vertexShader: 'varying float vD; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'varying float vD; uniform float n0; uniform float n1; uniform float kf; uniform float kn; void main(){ float c = 0.0; if (vD > n1) c = (1.0 / n1 - 1.0 / vD) * kf; if (vD < n0) c = (1.0 / vD - 1.0 / n0) * kn; gl_FragColor = vec4(clamp(c, 0.0, 1.0), 0.0, 0.0, 1.0); }'
-  });
-  const rt = new THREE.WebGLRenderTarget(MW, MH);
-  const cocBuf = new Uint8Array(MW * MH * 4);
-  const LEVELS = [[0.04, 0.3, 3.5], [0.3, 0.62, 9], [0.62, 0.95, 22]];
-  const masks = LEVELS.map(() => { const c = document.createElement('canvas'); c.width = MW; c.height = MH; return c; });
-  function depthMasks() {
-    const r = R.renderer, sc = R.scene, bg = sc.background, cc = new THREE.Color(); r.getClearColor(cc); const ca = r.getClearAlpha(), prev = r.getRenderTarget();
-    sc.background = null; sc.overrideMaterial = cocMat; r.setRenderTarget(rt); r.setClearColor(0xff0000, 1); r.clear(); r.render(sc, R.camera);
-    r.readRenderTargetPixels(rt, 0, 0, MW, MH, cocBuf);
-    r.setRenderTarget(prev); r.setClearColor(cc, ca); sc.background = bg; sc.overrideMaterial = null;
-    LEVELS.forEach(([a, b], k) => { const g = masks[k].getContext('2d'), im = g.createImageData(MW, MH);
-      for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) { const c = cocBuf[((MH - 1 - y) * MW + x) * 4] / 255, o = (y * MW + x) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = Math.round(255 * sm((c - a) / (b - a))); }
-      g.putImageData(im, 0, 0); });
-  }
-  const HW = CH.W, HH = CH.H, PAD = 40;
-  const layer = document.createElement('canvas'); layer.width = HW + 2 * PAD; layer.height = HH + 2 * PAD;
-  function lens(cx) {
-    depthMasks();
-    const g = layer.getContext('2d');
-    LEVELS.forEach(([a, b, rad], k) => {
-      g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.clearRect(0, 0, layer.width, layer.height);
-      const gw = gl.width, gh = gl.height, e = 4;   /* clamp the frame's own edges into the pad so the blur never pulls in a void */
-      g.drawImage(gl, 0, 0, e, gh, 0, PAD, PAD, HH); g.drawImage(gl, gw - e, 0, e, gh, PAD + HW, PAD, PAD, HH);
-      g.drawImage(gl, 0, 0, gw, e, PAD, 0, HW, PAD); g.drawImage(gl, 0, gh - e, gw, e, PAD, PAD + HH, HW, PAD);
-      g.filter = 'blur(' + rad + 'px)'; g.drawImage(gl, PAD, PAD, HW, HH); g.filter = 'blur(2px)';
-      g.globalCompositeOperation = 'destination-in'; g.drawImage(masks[k], PAD, PAD, HW, HH);
-      g.filter = 'none'; g.globalCompositeOperation = 'source-over';
-      cx.drawImage(layer, PAD, PAD, HW, HH, 0, 0, CH.W * 2, CH.H * 2);
-    });
-  }
 
   async function develop(cx, t) {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
-    lens(cx);
     cx.scale(2, 2);
-    [[".kick", 0.62], [".count", 0.45], [".tx-site", 0.7], [".src", 0.66]].forEach(([s, a]) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 150 });
+    [[".kick", 0.66], [".count", 0.45], [".tx-site", 0.72], [".src", 0.68]].forEach(([s, a]) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.34, fade: 150 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

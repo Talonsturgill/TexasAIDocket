@@ -111,3 +111,26 @@ Renders this round: 6 (plus 4 that threw on my own checks before drawing).
 Self score 7.8. Still weak: the dip is a lateral excursion seen foreshortened, so it reads as the line swerving right
 and back rather than dropping; the top half is a soft violet/cobalt blur field (housing face) holding the type, which a
 judge may call an empty field; the arm's lit top reads olive-dark under the back-left key.
+
+## Round 3 REPAIR on the round 2 frame (2026-12-31)
+Start file kept at work/slide-03.r4-start.html. Type place and copy unchanged (hook top right, right aligned, dek under it).
+Changes:
+- Trace: ink(age) is exactly level (u 0.30) for age >= SAG_LEN 0.085 m, then one sag f = x^2 to u 0.80 at the nib (still
+  falling as the pen writes). Throws: trace doubles back (monotone scan), sag not ending at nib, pennant age <= SAG_LEN + 0.04
+  ("the pennant sits after the sag begins"), flag off the level, screen order nib < dip < flag, left paper edge out of frame.
+- Fixed a long standing mismatch: world x of nib/flag/dip now uses the same printed-field map as the ink (uX with MARGIN 0.075),
+  so the nib sits on the end of the line.
+- Pen: galvo arm hung from an enamel bridge (two brass standards on the rails, brass hub) over blank paper ahead of the nib:
+  tapered bevelled brass lever with lightening slot, ruby jewel, three domed screws on the collar, small turned counterweight,
+  glass ink capsule with violet ink, capillary, plumb brass sleeve, chrome cone nib, wet ink bead, soft contact shadow decal.
+- Paper narrowed to 0.19 m (case 0.28) so both edges, sprocket holes and the right rail all fit left of the dek; grid alpha and
+  widths raised so it reads at 432. Rail seams and slotted domed screws on both rails.
+- Camera FROM [-0.07, 0.24, 0.60] (was [-0.10,0.25,0.75]); aim puts the paper's left edge at the nib row at (44, 560).
+- Wall moved to z -0.64 (horizon at y ~700, below dek) after the old wall shadow and the right rail struck the dek's last line.
+- Pen tremble reduced to 0.007+0.004 rad so the nib stays on its line in the film.
+Renders: 6 successful (34-37, 39, 40) plus 2 thrown on own checks / a debug throw. Final qa pass WARN 0 fails 1 warn (ROOM IN
+FRAME console note); value_register pass (L* 63.9, grey 0.104, vivid 0.465, near black 0.001). Motion probe ok, changed_share
+0.0075, unrigged [], weak [].
+Self score 7.6. Still weak: the sag is a lateral swerve to the right; a stranger may read "the line turns" rather than "dips".
+Brass still reads a little orange and smooth; the bridge beam merges with the hood; the lever's cast is not visible on the paper
+under the left-front key (az -58 el 34).
