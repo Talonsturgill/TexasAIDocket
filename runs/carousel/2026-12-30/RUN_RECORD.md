@@ -72,9 +72,9 @@
 | aggregates     | PASS   | 8 declaration(s), 9 numeric phrase(s) in the render, all re-derived |
 | assembly       | STALE  | final/assemble_report.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
 | score          | STALE  | score.json predates the newest render, so it describes a deck that no longer exists. Re-run it |
-| labels         | ABSENT | label_report.json not written yet. Run scripts/carousel/label_guard.py <run-dir> |
-| quantifiers    | ABSENT | quantifier_report.json not written yet. Run scripts/carousel/quantifier_check.py <run-dir> |
-| verbatim       | ABSENT | verbatim_report.json not written yet. Run scripts/carousel/verbatim_check.py --date <date> |
+| labels         | PASS   | 24 claim id(s) checked, every label beside one traces to the shape its claim proves |
+| quantifiers    | PASS   | 72 published string(s) read from one list, every universal names its set |
+| verbatim       | WARN   | no dossier declares a `verbatim:` block, so no on-frame string was held to a quote |
 | dossiers       | PASS   | 32,192 chars planned |
 | caption        | PASS   | 144 words |
 | craft floor    | PASS   | 9 frame(s), median 2112, floor 380 |
