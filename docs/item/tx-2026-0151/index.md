@@ -11,7 +11,7 @@ The authors include radiologists at the University of Texas MD Anderson Cancer C
 - Public access: Write to the decider
 - Take part: https://europepmc.org/article/MED/42716711
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -49,6 +49,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The MD Anderson and UTMB paper still reports the MRI model scoring lower on patients outside its training data.
+- 2026-12-30 · The published result still stands. The MRI model scored lower on patients it was not built on.
 
 ## Evidence
 

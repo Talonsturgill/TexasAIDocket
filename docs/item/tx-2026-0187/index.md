@@ -9,7 +9,7 @@ The Public Utility Commission of Texas adopted new 16 TAC §25.194, the large lo
 - Public access: Closed
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58481&ItemMatch=Equal&DocumentType=ALL&SortOrder=Descending
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -47,6 +47,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The commission's large load interconnection rule still stands as adopted, with the security requirement the record quotes.
+- 2026-12-30 · The commission's large load rule still reads as adopted, with the security it asks of new projects unchanged.
 
 ## Evidence
 

@@ -11,7 +11,7 @@ The Institute for Fusion Studies, the Oden Institute and the Cockrell School joi
 - Public access: Write to the decider
 - Take part: https://news.utexas.edu/2026/08/31/fusion-energy-seed-grants-launch-new-interdisciplinary-collaborations-at-ut-austin/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -50,6 +50,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · UT Austin's fusion seed grants still stand, and its release still says the AI method offers limited guarantees.
+- 2026-12-30 · UT Austin's release still carries its own caution that the AI method offers limited guarantees.
 
 ## Evidence
 

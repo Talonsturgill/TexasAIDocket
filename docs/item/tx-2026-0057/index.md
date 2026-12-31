@@ -1,6 +1,6 @@
-# TCEQ canceled the Carson County public meeting on Fermi Equipment Holdco's new air permits and says it will be rescheduled
+# TCEQ sets a January 4th public meeting in Panhandle on Fermi Equipment Holdco's new air permits
 
-The Texas Commission on Environmental Quality had scheduled a public meeting for August 24th, 2026 at the Panhandle High School Auditorium. It concerns proposed new air quality permits for Fermi Equipment Holdco, LLC. The agency posted a cancelation and stated the meeting will be rescheduled for a later date. The application covers a state new source review permit plus prevention of significant deterioration and greenhouse gas PSD permits. That is the permit family a large behind the meter generating plant needs. The site is in Carson County in the Texas Panhandle, which sits outside ERCOT.
+The Texas Commission on Environmental Quality will hold a public meeting at 7:00 PM on January 4th, 2027 at the Panhandle High School Auditorium. It concerns proposed new air quality permits for Fermi Equipment Holdco, LLC. The agency had canceled the first meeting set for August 24th, 2026 and said it would be rescheduled. The application covers a state new source review permit plus prevention of significant deterioration and greenhouse gas PSD permits for an electric generation facility. The site is in Carson County in the Texas Panhandle, which sits outside ERCOT.
 
 - Topic: land-water-and-permitting
 - Decided by: Texas Commission on Environmental Quality, Office of the Chief Clerk (state-agency)
@@ -9,14 +9,15 @@ The Texas Commission on Environmental Quality had scheduled a public meeting for
   - Amarillo, TX
 - Status: pending
 - Public access: Public meeting
-- Take part: https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271
+- Take part: https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1
 
-- Last checked: 2026-12-29
+- Last checked: 2026-12-30
 
 ## Dates
 
 - 2026-08-12 · filed: last modified date shown on the TCEQ cancelation page
 - 2026-08-24 · hearing: public meeting as originally scheduled, 7:00 PM Central, Panhandle High School Auditorium, since canceled
+- 2027-01-04 · hearing: rescheduled public meeting, 7:00 PM Central, Panhandle High School Auditorium
 
 ## How this decision moved
 
@@ -71,6 +72,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-23 · The Carson County meeting on the Fermi permits remains canceled. TCEQ has posted no new date.
 - 2026-12-26 · No new date has been set for the Carson County public meeting on the Fermi permit.
 - 2026-12-29 · The canceled Carson County meeting on the Fermi permit has not been given a new date.
+- 2026-12-30 · The Carson County public meeting is back on. TCEQ posted a new notice for January 4th, 2027 at 7:00 PM at the Panhandle High School Auditorium. The first one, set for August 24th, had been canceled.
 
 ## Evidence
 
@@ -87,4 +89,22 @@ Source (primary_official): https://www.tceq.texas.gov/agency/decisions/hearings/
 > Cancelation of Public Meeting: Fermi Equipment Holdco, LLC, 183462, PSDTX1704, AND GHGPSDTX271
 
 Source (primary_official): https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271
+
+### TCEQ will hold a public meeting on the three permits.
+
+> The TCEQ will hold a public meeting on Fermi Equipment Holdco, LLC's proposed Air Quality Permit 183462
+
+Source (primary_official): https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1
+
+### The date and time.
+
+> Jan 04, 2027 from 07:00 PM
+
+Source (primary_official): https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1
+
+### The place.
+
+> Panhandle High School Auditorium, 106 W 11th St, Panhandle, 79068, Carson
+
+Source (primary_official): https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1
 

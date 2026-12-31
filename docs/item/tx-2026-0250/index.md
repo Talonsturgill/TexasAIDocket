@@ -11,7 +11,7 @@ The Texas Advanced Computing Center at UT Austin has opened its Horizon supercom
 - Public access: Write to the decider
 - Take part: https://news.utexas.edu/2026/11/17/horizon-opens-to-early-users-americas-most-powerful-academic-supercomputer-begins-serving-science/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -26,6 +26,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · Horizon's opening to early users in Round Rock still reads as announced.
+- 2026-12-30 · Horizon's place on the world list still reads as published.
 
 ## Evidence
 

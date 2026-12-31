@@ -11,7 +11,7 @@ The University of North Texas announced a gift from Anuradha and Vikas Sinha and
 - Public access: Write to the decider
 - Take part: https://news.unt.edu/news/2026/unt-receives-20-million-gift-to-advance-artificial-intelligence-advanced-analytics.html
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -51,6 +51,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The University of North Texas gift and the college of artificial intelligence named for it still stand as announced.
+- 2026-12-30 · The University of North Texas still credits the gift behind its AI college as the record states.
 
 ## Evidence
 

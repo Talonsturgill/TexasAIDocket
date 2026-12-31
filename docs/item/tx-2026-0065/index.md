@@ -11,7 +11,7 @@ San Angelo passed Ordinance 2026-078, which adds Section 11.02.043 to the city w
 - Public access: Public meeting
 - Take part: https://www.sanangelo.gov/803/Data-Center-Information
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -56,6 +56,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-21 · San Angelo's ordinance capping cooling water still reads as adopted, and the city's data center page still points to it.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · San Angelo's ordinance capping data center cooling water still reads as adopted.
+- 2026-12-30 · San Angelo's ordinance capping cooling water was read again in full text and every quoted limit is still in it.
 
 ## Evidence
 

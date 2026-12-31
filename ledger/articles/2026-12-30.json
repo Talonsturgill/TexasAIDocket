@@ -7,7 +7,7 @@
  },
  "section": "Energy and industry",
  "dek": {
-  "text": "[TotalEnergies says an AI pilot at its Port Arthur refinery warned operators ahead of an alarm](c36). [It also dropped a model that scored {{number:c21}} percent](c21).",
+  "text": "[TotalEnergies says an AI pilot at its Port Arthur refinery warned operators ahead of an alarm](c36). [It also dropped a model that scored {{number:c21}}](c21).",
   "claims": [
    "c36",
    "c21"
@@ -15,7 +15,7 @@
  },
  "introduction": [
   {
-   "text": "[A refinery's turbines need steady high pressure steam](c15). [When the pressure dips, compressors can trip and plants can shut down and flare](c12). At TotalEnergies' refinery in Port Arthur, [a pilot with Honeywell](c2) [used AI to warn of those dips](c13) on the delayed coker, the unit that [cracks heated feed inside large drums](c38). [That part of the pilot has since closed, a June trade article says](c7).",
+   "text": "[A refinery's turbines need steady high pressure steam](c15). [When the pressure dips, compressors can trip and plants can shut down and flare](c12). At TotalEnergies' refinery in Port Arthur, [a pilot with Honeywell](c2) [used AI to warn of those dips](c13) on the delayed coker. That unit [cracks heated feed inside large drums](c38). [That part of the pilot has since closed, a June trade article says](c7).",
    "claims": [
     "c2",
     "c7",
@@ -39,7 +39,7 @@
    "heading": "An engineer who says he doesn't do AI",
    "paragraphs": [
     {
-     "text": "[The pilot launched in October {{number:c6}}](c6). [Thomas Klein, a process control professional at the plant, presented it at a Honeywell user conference](c4). [\"I don't do AI. I do process control engineering,\" he said](c5).",
+     "text": "[The pilot launched in October {{number:c6}}](c6). [Process control professional Thomas Klein presented it at a Honeywell user conference](c4). [He opened by saying he does process control engineering and not AI](c5).",
      "claims": [
       "c4",
       "c5",
@@ -47,7 +47,7 @@
      ]
     },
     {
-     "text": "Control Global, a trade magazine, reported his talk in June. [The magazine labels that article Sponsored](c41) and files it under its Honeywell conference coverage, so it is not independent reporting. Every result below comes from TotalEnergies or its engineer.",
+     "text": "The trade magazine Control Global reported his talk in June. [The magazine labels that article Sponsored](c41) and files it under its Honeywell conference coverage. That is not independent reporting. Every result below comes from TotalEnergies or its engineer.",
      "claims": [
       "c1",
       "c41"
@@ -77,13 +77,13 @@
    "heading": "Two models, about the same score",
    "paragraphs": [
     {
-     "text": "[A second model predicted the level inside the coke drums. It reached {{number:c21}} percent accuracy and the refinery didn't keep it, because switching drums also depends on conditions beyond the model's scope](c21).",
+     "text": "[A second model predicted the level inside the coke drums. It reached {{number:c21}} accuracy and the refinery didn't keep it, because switching drums also depends on conditions beyond the model's scope](c21).",
      "claims": [
       "c21"
      ]
     },
     {
-     "text": "[A third looks for coke building up in heater tubes. It reached about {{number:c23}} percent over a typical cycle of {{number:c23:1}} to {{number:c23:2}} days](c23). [It gives early signs of buildup and advice on timing](c24). The article doesn't say whether that model was kept, or how either score was measured.",
+     "text": "[A third looks for coke building up in heater tubes. It reached about {{number:c23}} over a typical cycle of {{number:c23:1}} to {{number:c23:2}} days](c23). [It gives early signs of buildup and advice on timing](c24). The article doesn't say whether that model was kept or how either score was measured.",
      "claims": [
       "c21",
       "c23",

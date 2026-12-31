@@ -9,7 +9,7 @@ A team in UT Dallas's School of Economic, Political and Policy Sciences studied 
 - Public access: Closed
 - Take part: https://news.utdallas.edu/social-sciences/air-pollution-cancer-study-2026/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -24,6 +24,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The UT Dallas map of air pollution against cancer by county still reads as published.
+- 2026-12-30 · The UT Dallas study still reads as published. It ties pollution to cancer county by county without claiming cause.
 
 ## Evidence
 

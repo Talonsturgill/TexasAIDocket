@@ -11,7 +11,7 @@ Applied Optoelectronics filed its third quarter results with the SEC on November
 - Public access: Write to the decider
 - Take part: https://www.sec.gov/Archives/edgar/data/0001158114/000168316826008351/aaoi_ex9901.htm
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -30,6 +30,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The Sugar Land optics maker still says its expansion waits on electrical power.
+- 2026-12-30 · The Sugar Land company still says its growth here waits on electrical power.
 
 ## Evidence
 

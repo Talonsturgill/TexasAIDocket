@@ -9,7 +9,7 @@ On September 21st, 2026 the Governor directed the Texas Commission on Environmen
 - Public access: Write to the decider
 - Take part: https://www.texastribune.org/2026/09/21/texas-data-center-moratorium-water-energy/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -49,6 +49,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The governor's directive to the environmental agency still reads as issued in the source the record cites.
+- 2026-12-30 · The agency has taken down its notice that the filing portal was shut for data center reviews. Its stormwater page now gives industrial permit holders until February 9th, 2027 to renew. The agency's October letter to the Governor still reads as sent.
 
 ## Evidence
 
@@ -102,21 +103,21 @@ Source (primary_official): https://www.tceq.texas.gov/downloads/response/tceq-re
 
 Source (primary_official): https://www.tceq.texas.gov/downloads/response/tceq-response-gov-abbott-dc-directive.pdf
 
-### TCEQ says it shut its electronic filing portal so that staff review every application related to data centers, under the Governor's directive.
+### In November TCEQ said it had shut its electronic filing portal so that staff could review every application related to data centers, under the Governor's directive.
 
 > The Texas Commission on Environmental Quality’s electronic filing portal, the State of Texas Environmental Electronic Reporting System (STEERS), has been temporarily shut down to ensure all applications related to data centers are reviewed by TCEQ staff
 
 Source (primary_official): https://www.tceq.texas.gov/permitting/stormwater
 
-### TCEQ says it is changing the portal so staff can review applications before an authorization is issued, and expects that work to finish in mid November.
+### In November TCEQ said it was changing the portal so staff could review applications before an authorization was issued and expected to finish in the middle of that month.
 
 > TCEQ is working to modify STEERS functionality to allow staff to review applications before an authorization is issued. TCEQ anticipates that this work will be completed in mid-November.
 
 Source (primary_official): https://www.tceq.texas.gov/permitting/stormwater
 
-### While the portal is down, TCEQ has extended the renewal deadline for its industrial stormwater general permit to December 28th, 2026.
+### TCEQ's stormwater page now says existing industrial permit holders can renew through February 9th, 2027.
 
-> The deadline is extended until Monday, Dec. 28, 2026.
+> The renewal period is only available from August 14 - February 09, 2027.
 
 Source (primary_official): https://www.tceq.texas.gov/permitting/stormwater
 

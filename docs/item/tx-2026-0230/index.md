@@ -11,7 +11,7 @@ Tesla published its update for the third quarter of 2026 on October 21st. It say
 - Public access: Closed
 - Take part: https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -33,6 +33,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · Tesla's capacity table still lists the Cybercab in production in Texas and the Texas Optimus line as still to come.
+- 2026-12-30 · Tesla's own table still lists the Cybercab in production and the Texas robot line under construction in the edition the record cites.
 
 ## Evidence
 

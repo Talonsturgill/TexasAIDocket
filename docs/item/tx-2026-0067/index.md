@@ -11,7 +11,7 @@ San Angelo adopted Ordinance 2026-076, which adds a data center subsection to th
 - Public access: Public meeting
 - Take part: https://www.sanangelo.gov/803/Data-Center-Information
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -57,6 +57,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · San Angelo's sewer rules still require data centers to report the coolant they discharge.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · San Angelo's reporting rules for coolant sent to the city sewer still stand as adopted.
+- 2026-12-30 · San Angelo's coolant reporting ordinance was read again and its quoted duties are unchanged.
 
 ## Evidence
 

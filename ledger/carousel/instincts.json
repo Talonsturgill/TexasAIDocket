@@ -2173,7 +2173,9 @@
       "learned": "2026-12-11",
       "instinct": "Spend the last repair round on the named defects of the frames you have, never on a new concept for a frame, because a concept built in one pass arrives rawer than the frame it replaced.",
       "evidence": "2026-12-11: frame 8 was re-commissioned from a drone macro to a gold ingot in round 3, all three judges named the ingot as a stock image that broke the accent, and the panel median fell from 7.446 in round 2 to 7.174 at the cap.",
-      "confirmed": [],
+      "confirmed": [
+        "2026-12-31"
+      ],
       "contradicted": []
     },
     {
@@ -2197,7 +2199,9 @@
       "learned": "2026-12-23",
       "instinct": "Run renders and assembles one at a time on a run folder, because two in flight overwrite each other and leave a stale PNG or a raster PDF.",
       "evidence": "2026-12-23: a concurrent render skipped slide 5 and an overlapping assemble fell back to raster; both were found only by re-reading hashes and fixed by serial reruns",
-      "confirmed": [],
+      "confirmed": [
+        "2026-12-31"
+      ],
       "contradicted": []
     },
     {
@@ -2232,7 +2236,8 @@
       "instinct": "Copy a provisional archive and run shipped_check before the first panel round, because its fatal lines edit slide sources the reviews are bound to.",
       "evidence": "No. 107 found four fatal lines at Phase 16, after the last panel, and nine sources changed with a byte-identical render.",
       "confirmed": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-31"
       ],
       "contradicted": []
     },
@@ -2249,7 +2254,9 @@
       "learned": "2026-12-28",
       "instinct": "Stop slide repairs at eighteen artist spawns so the panel's named frames can still be redrawn, because the last budgeted spawns are worth most after three judges have agreed on the defect.",
       "evidence": "no. 108 entered the panel repair with two spawns left and five of seven named frames were refused; frames 3, 4 and 7 were named again in round 2",
-      "confirmed": [],
+      "confirmed": [
+        "2026-12-31"
+      ],
       "contradicted": []
     },
     {
@@ -2265,6 +2272,14 @@
       "learned": "2026-12-29",
       "instinct": "When a picture or a line shows the remainder of a percentage, say what the source found in that remainder, because the reader fills it with the opposite of the stated share.",
       "evidence": "No. 110 slide 6: 95 percent used generic labels, and the one unstamped window with 'about one in twenty didn't' read as good descriptions to two of three judges while the study found 5 PDFs.",
+      "confirmed": [],
+      "contradicted": []
+    },
+    {
+      "id": "open-the-article-and-read-every-number",
+      "learned": "2026-12-31",
+      "instinct": "Open the built article and read each number with the word beside it before the pull request.",
+      "evidence": "No. 111's article and five older ones printed 75% percent and every gate was green.",
       "confirmed": [],
       "contradicted": []
     }
