@@ -740,5 +740,463 @@
   "better_than_previous": true,
   "verdict": "rework",
   "render_sha256": "6a80a5c938ecd3c3c00c58a85a7d6f8bba74d0c2d584e7123cd624eff16968e7"
+ },
+ {
+  "slide": 2,
+  "round": 5,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "panel: closer and lower, stack several times thicker running off the top, volumetric flame that lights stack, platforms and water",
+    "landed": "partly",
+    "note": "The stack is roughly twice as thick as round 1, with banded paint, two railed platforms, a caged ladder, a flared foot and a knockout drum, and the flame is now a large layered mass from a pale core to red edges. The flame still reads as a soft painted blob with no inner structure or tearing at its edges, and it throws almost no warm light on the tip platform or the upper bands. The stack stops inside the frame and fills about a fifth of its width. The water now carries a short broken orange streak under the drum, still faint."
+   },
+   {
+    "fix": "r2: lit cloud banks in the sky, flame reflected as a long column, modelled skyline in place of white sticks",
+    "landed": "no",
+    "note": "The sky is still a smooth violet to cobalt airbrush with one dark smear behind the headline, and the horizon is still a row of thin pale sticks."
+   }
+  ],
+  "fixes": [
+   "Give the flame a hard bright core and ragged torn tongues at its edges, and put a warm point light inside it so the tip platform, the railings and the top two bands go orange on the side facing the flame, with the same orange running down the water as a long rippled column under the stack.",
+   "Build two or three lit cumulus banks with peach tops and orange undersides on the flame side, leaving a calm patch behind the headline, and swap the horizon sticks for a few modelled low columns and pipe racks catching that light."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "c7a6ac3593ae2ea26f46860050e82270904392ce7e4108c03dad39c300f7a157"
+ },
+ {
+  "slide": 3,
+  "round": 5,
+  "score": 6.8,
+  "points": {
+   "only_this_sentence": 6,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "r4: redraw the ink line as a steady run, then one deep sag and recovery, the pennant pinned on the steady run before the sag",
+    "landed": "no",
+    "note": "The trace is still a straight run toward the lens that swings sideways in one smooth S up to the nib. No dip is drawn anywhere, so the flag does not come before anything and the frame still reads as a route on a map with a flag on it. The picture matches round 1. The only change visible is the dek's tense ('was' for 'is'), which is a copy repair, not an art repair."
+   },
+   {
+    "fix": "r4: replace the rounded box drive housing with a cast gearbox with seam, screws and a knurled knob, and give the window frame a sash profile and sill",
+    "landed": "no",
+    "note": "The drive housing is still a rounded mint box with one round button, and the cream window at top left is still a bare extruded rectangle."
+   }
+  ],
+  "fixes": [
+   "Redraw the ink line as the beat. From the lens end, a long steady run with a slight tremor, then nearer the nib one deep sharp sag across the grid and a recovery, with the pink pennant pinned on the steady run a clear distance before the sag. Drop the smooth S swing.",
+   "Replace the rounded box drive housing with a cast enamel gearbox with a parting seam, screw heads, a knurled feed knob and a paper slot, and give the window a sash profile and sill, so no primitive is left where the eye travels after the flag."
+  ],
+  "better_than_previous": false,
+  "verdict": "rework",
+  "render_sha256": "268d8dc79986b32c1508f7e126ab2c94413dd9438dd97ca63e4f09fe7d837aff"
+ },
+ {
+  "slide": 4,
+  "round": 5,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 9,
+   "one_idea": 9,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "integrity panel: put 'average' back into the headline",
+    "landed": "yes",
+    "note": "The headline now reads '12 minutes before an alarm, on average' and the dek is down to three lines. Measured down the track centre there are exactly 12 pink tie bands, contiguous, the nearest well above the footer, matching FIG.lead_minutes. The lamps are unlit and the gate is up."
+   },
+   {
+    "fix": "craft panel and r2: lose the dark teal wash cloud behind the dek, let tall white cumulus give the type its quiet",
+    "landed": "no",
+    "note": "The art is unchanged from round 1. A dark teal smudge still sits behind the headline and dek in an otherwise clean cobalt sky, reading as a soft plate, and there are still no noon clouds. The far four ties below the crossing still close into a stripe at 432 px, and the crossbuck blades are still thin flat cards."
+   }
+  ],
+  "fixes": [
+   "Add three or four tall white cumulus far over the prairie on the horizon, keep a clear deep cobalt patch above them for the type, and drop the typeWash opacity until contrast passes on the sky alone so the teal smudge disappears.",
+   "Give the crossbuck blades visible thickness with a bolted centre plate and reflective edge, and raise the eye or lengthen the lens slightly so the far four lit ties read as separate bars at thumb size."
+  ],
+  "better_than_previous": true,
+  "verdict": "ship",
+  "render_sha256": "b72e0fb0a05e3add70345c9fe5ef8cb39ddae5904d7269a85a668aadc48b9a69"
+ },
+ {
+  "slide": 5,
+  "round": 5,
+  "score": 7.5,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "integrity panel: end the pipe inside the frame at bay 18 on an anchor block, nothing beyond",
+    "landed": "yes",
+    "note": "The grey stub that ran off the left edge is gone. The run now starts at an elbow on a concrete anchor at the top of the fold and ends at a second elbow on an anchor block at lower left, so the pipe has a first and a last bay and the pink sleeve finishes the run."
+   },
+   {
+    "fix": "panel and r3: orthographic or very long lens so every bay is the same screen length, legs large in the lower two thirds",
+    "landed": "no",
+    "note": "The camera is unchanged perspective. The top leg's bays are about half the screen length of the bottom leg's, and the right leg is foreshortened into crowded bents, so 18 bays with the sleeve on the last 9 still can't be counted at feed size. The water under the type is still a darker teal pool and the grass still one tiled carpet."
+   }
+  ],
+  "fixes": [
+   "Switch to an orthographic camera at about 40 degrees and refold the run into two or three equal straight legs in the lower two thirds, so all 18 bays are the same screen length and a bright strap band at every bent lets the 9 grey and 9 pink bays count cleanly.",
+   "Lift the open water under the type with sky reflection, sun glitter and a few ripple rings so it reads as lit water rather than a darker pool, and break the grass into clumped cordgrass tufts with height and cast shadow along the island edges."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "7dd1971e48e6f56327577647fc2d6a3d2bbbb67ff7ba6c1961df75bda550b948"
+ },
+ {
+  "slide": 6,
+  "round": 5,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "reader panel: lift the lower right corner out of near black with a fill bounce",
+    "landed": "yes",
+    "note": "The bottom right corner is measurably lighter than round 1 (mean luminance about 54 against 45) and now reads as navy bonnet rather than a black hole. Exactly FIG.alerts_acted = 2 blank tags hang on wire from the rim."
+   },
+   {
+    "fix": "reader panel: rotate the wheel to three quarter so the stem rises out of the bonnet behind the hub",
+    "landed": "no",
+    "note": "The hub and the bright brass stem still point straight at the lens out of the bottom of the frame, so the lower third is a confusing knot of hub, nut and toy-like thread under the footer."
+   },
+   {
+    "fix": "r3: a hung leather glove for the human half, satin enamel, warm grey worn steel, greased stem, lighten the navy smudge behind the headline",
+    "landed": "no",
+    "note": "No glove, the enamel is still glossy plastic red, the worn patches still lean silver blue, the stem is still clean bright brass, and a dark navy cloud of wash still sits behind the headline."
+   }
+  ],
+  "fixes": [
+   "Swing the camera about 30 degrees round the valve so the wheel is seen three quarter and the greased, grimy stem rises out of the bolted bonnet behind the hub, and hang one stuffed leather work glove by its cuff from a spoke between the two tags with a contact shadow on the enamel, so 'operators acted' has a person in it.",
+   "Knock the enamel down to a scratched broken satin, turn the worn patches warm grey steel instead of silver blue, and replace the navy smudge behind the headline with clean sky by lowering the wash until contrast passes on the sky alone."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "2a369ae1612b3d1fb227e9dd1e4cc148ddeff05ea0685d2ff1d81c49408015a7"
+ },
+ {
+  "slide": 7,
+  "round": 5,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "panel: both drums whole and sharp with a lit cut edge of visible wall thickness, shells in focus to the top",
+    "landed": "partly",
+    "note": "The camera has pulled back and both drums now stand whole and sharp from top flange to skirt, with the type in the cobalt above and between them. The cut edge is only a thin pale rim, with no paint, insulation or jacket layers in section, and the inside of each shell is a flat orange gradient crossed by wavy lines and stalk shapes that read as a sunset skyline seen through glass, so the drums read more as glass silos than as sectioned steel."
+   },
+   {
+    "fix": "panel: matte porous black violet coke with no sparkle, the jet aimed down carving a bore",
+    "landed": "mostly",
+    "note": "The glitter is gone. The coke is now a matte blotchy violet mass with a lumpy crown in the left drum, and the right drum's jet points down from its stem and has cut a visible bore with spray and falling chunks, so full against being emptied now reads. The texture is still a uniform blotch noise rather than porous lumps with depth."
+   },
+   {
+    "fix": "panel: four score lamps at about a third of the frame width on the deck between the drums",
+    "landed": "yes",
+    "note": "Four guarded lamps now span about a third of the width on the centre deck, three warm white lit and one dark, matching FIG.score_right of FIG.score_of, and they are the second thing the eye finds."
+   }
+  ],
+  "fixes": [
+   "Replace the orange skyline backdrop inside each shell with the drum's own inner wall, warm clay steel with weld seams and a soft glow, and give the cut edge real section, a bright steel lip with jacket and insulation layers a hand's width thick, so the pair reads as cutaway steel drums rather than glass silos.",
+   "Say 'didn't keep it' in one object: lay the level probe flat on the deck beside the lamp bar with its cable coiled and unplugged and an empty clamp bracket on the left drum wall at the teal level line, and fill the flat pale gradient between the dek and the lamps with that deck so no grey mid band holds the centre."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "94ba0513d7afbe6dace421cf3b54ff3e55dd4244718f7a1b0d328a38dd98b764"
+ },
+ {
+  "slide": 8,
+  "round": 5,
+  "score": 6.9,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "reader panel: replace the third same-score heater frame with one that brings the slide 2 flare back for Port Arthur neighbours and the uncounted flares avoided",
+    "landed": "yes, new concept",
+    "note": "The heater tube grille is gone. A blank ruled slate hangs on a porch post in three quarter view, running off the left edge, with a far calm flare over the marsh at sundown, a rail and a mug for scale. The slide's code draws FIG.events = 5 ruled rows from figures.json (c35) and the dek says what they are, so the count is honest. The turn from slide 7's studio cutaway is strong. The panel's heater fixes (refractory brick, raked tubes, lamp plaque) no longer apply."
+   }
+  ],
+  "fixes": [
+   "Make the slate a real object where the eye lands: weathered grey brown oak with open grain, dings and rounded worn corners in place of the glossy orange frame, a chalk groove with visible white dust and a short stub resting in it, soft eraser ghosts on the slate face, and stop the ruled area at the fifth row so no thin sixth strip shows above the tray; rebuild the post as chipped turquoise clapboard with a nail and the string's shadow on it, losing the glassy pale gradient at its top.",
+   "Give the far flare its world and lift the plate: add a strip of gold tidal water across the marsh that carries the flare's orange reflection, break the grass carpet into clumped cordgrass with height near the rail, and lower the wash behind the dek until the coral to violet sky alone holds contrast, so no dark cloud sits under the type."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "01536a04234383e76e7a3791b7aa54e6d824dec7e509480b4268d73ec05ddaec"
+ },
+ {
+  "slide": 9,
+  "round": 5,
+  "score": 7.7,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 8,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "integrity panel: attribute the closer to TotalEnergies and a sponsored article, not 'the companies'",
+    "landed": "yes",
+    "note": "The dek now ends 'Every result comes from TotalEnergies or a sponsored article.' The headline sits on two lines over the violet ceiling with a better break, and the dek still seats on the desk front. Five banks of 10 rows by 6 cream windows read whole in frame, matching FIG.alarm_tags = 300, all calm, none pink."
+   },
+   {
+    "fix": "r4: turn the chair toward the lens, rebuild its back with lumbar, piping and headrest roll, dished creased seat, rolled back from the desk",
+    "landed": "no",
+    "note": "The chair is unchanged: one rounded green slab back with surface creases, a flat pad seat, still facing left across the desk, so it reads as placed rather than just vacated."
+   },
+   {
+    "fix": "r4: domed window lenses with warm cores and bloom on bezels and desk edge, kick plates, scuffs and seams on the teal cabinets",
+    "landed": "no",
+    "note": "The windows are still flat cream squares in pale bezels with no glow spilling, and the teal cabinet doors are still clean flat panels with bar handles."
+   }
+  ],
+  "fixes": [
+   "Turn the chair about 25 degrees toward the lens and rebuild its back with a lumbar bulge, a piped edge and a headrest roll, the seat dished and creased toward the front lip, rolled slightly back from the desk so it reads as just vacated.",
+   "Give each window lens depth, a domed glass face with a soft warm core and a faint bloom onto its bezel and the desk's wood edge, and add kick plates, scuffs and door seams on the teal cabinets below."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62"
+ },
+ {
+  "slide": 2,
+  "round": 6,
+  "score": 7.4,
+  "points": {
+   "only_this_sentence": 8,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "r5: hard bright core and ragged torn tongues on the flame, a warm point light inside it lighting tip platform, railings and top bands, a long rippled orange column on the water",
+    "landed": "no",
+    "note": "The picture is the r5 frame with 1.5 percent of pixels changed, all below the horizon. The flame is the same soft painted blob, its top still a comb of five identical stacked ellipses, and the tip platform and top bands carry no orange from it. The water gained a few short broken orange streaks around the stack's reflection, still no column."
+   },
+   {
+    "fix": "r5: two or three lit cumulus banks with peach tops on the flame side, modelled low columns and pipe racks in place of the horizon sticks",
+    "landed": "no",
+    "note": "The sky is still a smooth violet to cobalt airbrush with the dark smear behind the headline, and the horizon is still a row of thin pale sticks."
+   }
+  ],
+  "fixes": [
+   "Rebuild the flame as a turbulent volume with a hard white yellow core at the tip and ragged torn tongues breaking off its edges (replace the five stacked ellipse fingers at its crown), and put a warm point light inside it so the tip platform, railings and top two paint bands go orange on the flame side.",
+   "Build two or three lit cumulus banks with peach tops and orange undersides on the flame side, leaving a calm patch behind the headline, and swap the horizon sticks for a few modelled low columns and pipe racks catching that light."
+  ],
+  "better_than_previous": false,
+  "verdict": "rework",
+  "render_sha256": "4fe3cba6b21d8c67833dec90f07d925ecf782b10bb924b490de5225e83ed65d5"
+ },
+ {
+  "slide": 3,
+  "round": 6,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "r5: a long steady run with tremor, then one deep sharp sag and recovery near the nib, the pennant on the steady run before it",
+    "landed": "partly",
+    "note": "The trace now runs steady with a fine tremor from the lens end, the pennant pinned on it, and only near the nib does it swing hard sideways and back, so time and the warning now read one way and the flag clearly comes before the excursion. The excursion is a soft rounded swing rather than a sharp sag and recovery, so it reads as a wander as much as a dip at 432 px."
+   },
+   {
+    "fix": "r5: cast enamel gearbox with seam, screws, knurled knob and paper slot in place of the rounded box; sash profile and sill on the window",
+    "landed": "no",
+    "note": "The drive housing is still the rounded mint box with one round button, the window is still a bare extruded cream rectangle, and the desk wood is still a smeared streak texture."
+   }
+  ],
+  "fixes": [
+   "Sharpen the excursion into the beat: hold the line steady, then one abrupt deep drop across several grid columns with a steep recovery just before the nib, so it reads as a sag and not a wander; keep the pennant where it is.",
+   "Replace the rounded mint box with a cast enamel gearbox (parting seam, screw heads, knurled feed knob, paper slot), give the window a sash profile and sill, and give the desk crisp open oak grain in place of the smeared streaks."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "d3857b5b14c38c0667b579bbbcf9a44f568db11c77936a283b0a69c90b14fb9e"
+ },
+ {
+  "slide": 4,
+  "round": 6,
+  "score": 8.0,
+  "points": {
+   "only_this_sentence": 9,
+   "one_idea": 9,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "r5: tall white cumulus on the horizon, clear cobalt for the type, typeWash lowered so the teal smudge goes",
+    "landed": "no",
+    "note": "No clouds. The dark teal smudge behind headline and dek is unchanged and still reads as a soft plate."
+   },
+   {
+    "fix": "r5: thick bolted crossbuck blades, eye raised or lens lengthened so the far ties separate at thumb size",
+    "landed": "partly",
+    "note": "Crossbuck is unchanged thin cards. The tie accent changed from painted tops to inset emissive strips with a bright core; measured down the track centre there are exactly 12 lit ties (FIG.lead_minutes), contiguous, all above the footer, and the far four now separate a little better at 432 px. The strips read as neon tubes laid on the ties, with no spill onto the ballast, a lateral change rather than a gain."
+   }
+  ],
+  "fixes": [
+   "Add three or four tall white cumulus over the horizon prairie, keep a clear deep cobalt patch above them for the type, and drop the typeWash opacity until contrast holds on the sky alone so the teal smudge disappears.",
+   "Let the 12 lit ties glow from within the timber with a soft pink spill onto the ballast beside each one instead of a thin tube on top, and give the crossbuck blades thickness with a bolted centre plate."
+  ],
+  "better_than_previous": false,
+  "verdict": "ship",
+  "render_sha256": "3902542e2aae1cc5b26bd2104bb2a4e4c8a1ccfa24dcb0c3298a113684f10cd8"
+ },
+ {
+  "slide": 8,
+  "round": 6,
+  "score": 7.0,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 7,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "r5: weathered oak frame with grain and dings, chalk groove with dust and stub, eraser ghosts, ruled area stopping at the fifth row, chipped turquoise clapboard post with nail and string shadow",
+    "landed": "partly",
+    "note": "The ruled area now holds exactly five full rows with no sixth strip, matching the dek, and the frame carries visible grain and a chalk tray with a short stub. The frame is still glossy orange, not weathered oak, the eraser ghosts are faint, and the post is still a smooth glassy turquoise beam with a pale gradient at its top, no clapboard, chipped paint or string shadow."
+   },
+   {
+    "fix": "r5: gold tidal water carrying the flare's reflection, clumped cordgrass with height near the rail, wash behind the dek lowered",
+    "landed": "no",
+    "note": "No water: a pale strip still runs between grass and skyline. The grass is still an even carpet of identical tufts, and a dark violet cloud still sits under the dek."
+   }
+  ],
+  "fixes": [
+   "Make the slate and post real where the eye lands: grey brown weathered oak with dings and worn round corners in place of the glossy orange frame, visible chalk dust in the groove, and the post rebuilt as chipped turquoise clapboard with the nail and the string's shadow on it.",
+   "Lay a band of gold tidal water across the marsh carrying the flare's orange reflection, break the grass carpet into clumped cordgrass with height near the rail, and lower the wash behind the dek until the sky alone holds contrast."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "192e7e9f3bdbbf61295db2dd52cb777729f8b35ea378dd3660e163c3583556ac"
+ },
+ {
+  "slide": 3,
+  "round": 7,
+  "score": 7.2,
+  "points": {
+   "only_this_sentence": 7,
+   "one_idea": 8,
+   "composed": 7,
+   "crafted": 6,
+   "unlike_neighbours": 8,
+   "honest": 8
+  },
+  "earlier_fixes": [
+   {
+    "fix": "r6: sharpen the excursion into the beat, steady line then one abrupt deep drop with a steep recovery just before the nib, pennant kept where it is",
+    "landed": "yes",
+    "note": "The trace now runs steady with a fine tremor from the lens end past the pennant, then turns at a hard corner, swings far across several grid columns and snaps back to the nib. At 432 px it reads as one sharp event after a long calm, and the pink pennant sits clearly on the earlier, older paper. Time reads one way."
+   },
+   {
+    "fix": "r6: cast enamel gearbox with seam, screws, knurled knob and paper slot; window sash and sill; crisp oak grain on the desk",
+    "landed": "no",
+    "note": "The drive housing is still the rounded mint box with one round button, the window is still a bare extruded cream rectangle, and the desk is still a horizontal smear texture. The paper loop below the pennant also falls into a dull grey green shade band with a hard edge across the sheet, and the sprocket holes show stray green and orange dots behind them."
+   }
+  ],
+  "fixes": [
+   "Replace the rounded mint box with a cast enamel gearbox (parting seam, four screw heads, knurled feed knob, a paper slot the sheet visibly exits), and give the desk crisp open oak grain with a real contact shadow under the recorder feet in place of the motion smear.",
+   "Light the paper's lower loop as a curl with a warm bounce so it stays cream rather than a grey band, soften that hard shade edge into the curvature, and back the sprocket holes with the desk colour so no stray coloured dots show."
+  ],
+  "better_than_previous": true,
+  "verdict": "rework",
+  "render_sha256": "32ce8d53a4987168e621a4a1227cc7893a4e80a4eb8f9f418f7d0e1d70b925b6"
+ },
+ {
+  "slide": 4,
+  "round": 7,
+  "score": 8.1,
+  "points": {
+   "only_this_sentence": 9,
+   "one_idea": 9,
+   "composed": 7,
+   "crafted": 7,
+   "unlike_neighbours": 8,
+   "honest": 9
+  },
+  "earlier_fixes": [
+   {
+    "fix": "r6: three or four tall white cumulus over the horizon, clear cobalt patch for the type, typeWash lowered so the teal smudge goes",
+    "landed": "no",
+    "note": "Still no clouds. The sky is a plain cobalt to haze gradient and the darker teal smudge behind the headline and dek is unchanged, still reading as a soft plate."
+   },
+   {
+    "fix": "r6: the 12 lit ties glow from within the timber with a pink spill onto the ballast, and a thick bolted crossbuck",
+    "landed": "partly",
+    "note": "The spill landed: warm pink light now falls on the ballast between ties and across the rail webs, so the ties read as glowing rather than as tubes laid on wood. Measured down the track centre there are exactly 12 lit ties (FIG.lead_minutes), contiguous, from the crossing panel to the last tie above the footer; accent share about 2.7 percent of the frame. The strips themselves are still thin bright tubes on the tie tops, the rail webs flood a hot orange red that reads slightly as CG, and the crossbuck is unchanged thin cards."
+   }
+  ],
+  "fixes": [
+   "Add three or four tall white cumulus standing on the horizon prairie, leave a deep clear cobalt patch above them for the type, and lower the typeWash opacity until contrast holds on the sky alone so the teal smudge disappears.",
+   "Sink the pink into the tie tops as a glow through the split grain instead of a thin tube, pull the spill on the rail webs back to a soft pink rim rather than an orange flood, and give the crossbuck blades thickness with a bolted centre plate."
+  ],
+  "better_than_previous": true,
+  "verdict": "ship",
+  "render_sha256": "e23c55e8c8cae805ae1ea45a664e923c35435c21fae53be01b4db0c119b14b5c"
  }
 ]

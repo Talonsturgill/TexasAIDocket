@@ -1,0 +1,32 @@
+{
+ "slide": 2,
+ "round": 6,
+ "score": 7.4,
+ "points": {
+  "only_this_sentence": 8,
+  "one_idea": 8,
+  "composed": 7,
+  "crafted": 7,
+  "unlike_neighbours": 8,
+  "honest": 9
+ },
+ "earlier_fixes": [
+  {
+   "fix": "r5: hard bright core and ragged torn tongues on the flame, a warm point light inside it lighting tip platform, railings and top bands, a long rippled orange column on the water",
+   "landed": "no",
+   "note": "The picture is the r5 frame with 1.5 percent of pixels changed, all below the horizon. The flame is the same soft painted blob, its top still a comb of five identical stacked ellipses, and the tip platform and top bands carry no orange from it. The water gained a few short broken orange streaks around the stack's reflection, still no column."
+  },
+  {
+   "fix": "r5: two or three lit cumulus banks with peach tops on the flame side, modelled low columns and pipe racks in place of the horizon sticks",
+   "landed": "no",
+   "note": "The sky is still a smooth violet to cobalt airbrush with the dark smear behind the headline, and the horizon is still a row of thin pale sticks."
+  }
+ ],
+ "fixes": [
+  "Rebuild the flame as a turbulent volume with a hard white yellow core at the tip and ragged torn tongues breaking off its edges (replace the five stacked ellipse fingers at its crown), and put a warm point light inside it so the tip platform, railings and top two paint bands go orange on the flame side.",
+  "Build two or three lit cumulus banks with peach tops and orange undersides on the flame side, leaving a calm patch behind the headline, and swap the horizon sticks for a few modelled low columns and pipe racks catching that light."
+ ],
+ "better_than_previous": false,
+ "verdict": "rework",
+ "render_sha256": "4fe3cba6b21d8c67833dec90f07d925ecf782b10bb924b490de5225e83ed65d5"
+}

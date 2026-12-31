@@ -39,3 +39,27 @@ Still weak:
 - The blur knock-out behind the site line shows as a faint frosted patch.
 - The coke still reads somewhat as glittery violet gravel.
 - The shadowed strip under the deck and the plain concrete below it are quiet, but still a little empty.
+
+## Rework round 2 (fresh artist, 2026-12-31, after panel round 1, all three judges named 7 the weakest)
+Findings (score-craft/reader/integrity, r3-slide-07): drums read as blurred orange silos with no cut edge, coke as purple glitter, the jet sprayed sideways, the lamps were a small plate about 1/10 of the width, a dark band under the platform, the dropped model not legible.
+Rebuilt camera and layout (same concept 1, the planned pair):
+- Drums: kit coke_drum cut, d 12 h 30, at x = +-12.3, each turned to face the lens (atan2(DX, 80) + 0.04). Whole from skirt to flange, sharp, no blur.
+- Camera: fov 31.4, from [0,18,80], look [0,20,0] (nearly level, so the verticals stay true). Key: deck rig az -48 el 38, shadow size 84, target [0,14,0]. Studio w340 d320 h120, wall 0x3c8ae6, top 0x1838a6.
+- Cut edge: three extruded layers (alu jacket 0.07, mineral wool to 0.25, bright steel to the wall 0.45 m) on both cut planes, full profile. Reads as a bright rim; the layers are only visible at full size.
+- Inside wall: ring weld seams (no verticals), inner colour 0xc4643f rougher, a residue drip film above the coke in both drums (cut to 34 drips, it read as a barcode).
+- Coke: MeshStandard roughness 0.96, metalness 0, a pore map and bump (UV per metre), vertex colours black violet, no glints, no clearcoat. Foam crown matte. Code checks the crown crosses LEVEL1 both ways.
+- Level: a turquoise rod with steel caps strung across the left drum's opening at LEVEL1, plus the painted ring on the wall.
+- Bore: in the right drum, a cylinder r 2.2 at zb = 0.38r - 0.9 drilled to y 9.4, opening into the section as a wet channel (cW lerp). The drill stem comes down from the flange; the head sits 3.4 m above the floor, two jets at 1.08 rad BELOW horizontal (code throws if they do not point down), spray sprites where they hit and a mist on the floor, chunks falling.
+- Score: four separate cast lamp housings on trunnion yokes on a galv rail at the deck's front edge, S 2.85, RH 1.12. Code checks lit = FIG.score_right and lit + dark = FIG.score_of, and throws unless the bar spans 0.27 to 0.42 of the frame width (it spans about a third). A navy operator shelter on the deck behind them, so the lit lenses read against dark.
+- Deck at y 11 on oxide columns, back X brace, a two flight yellow stair with a landing (it gives scale), a heap of cut coke on the pad under it (kept left of the site line, which it struck before).
+- Type: hook top centre on the cobalt sweep above the drums (left 72, top 146, width 936, 2 lines, fit 60 to 92); dek in the column between the domes (left 392, width 296, 24 px, follow 30). A 2D cobalt deepening across the top 640 css and a soft one down the column, then CH.seat (hook/dek 0.3, furniture 0.22, site 0.45).
+- No probe-on-the-deck prop this round (the r3 critic asked for it, the three judges did not). The dropped model is told by the dek and the dark fourth lamp.
+- Act: drill spin 3.2, three spray pulses, falling chunks fn, foam bob, lamp glow pulses. Probe ok, changed_share 0.0266.
+- Renders this round: 6. 1, new layout (hook hit kicker, cyan sweep, empty pale column). 2, cobalt studio, deck lowered, heap: site line struck by a shadow edge. 3, shelter behind lamps, level rod, wider bore: the column wash showed as a panel and the strike stayed. 4, wash softened, heap moved: qa pass. 5, stair, darker coke. 6, fewer drips, bigger spray and glow.
+- Final: qa WARN 0 fail 3 warn (ROOM IN FRAME verdict, dek worst point 3.6 box 4.6, c21 c38 worst point 2.9 box 4.8). value_register ok (vivid 0.565, grey 0.070, near black 0.099).
+Still weak:
+- The orange back walls are still large plain areas. Seams and drips help, but a critic may call them flat.
+- The jets read as two white blades, a little like a claw, more than as water.
+- The cut edge layers are only legible at full size. At 432 px they show as one pale rim.
+- Under the deck, the horizon glow is pale cream behind the stair.
+Before the rework: out/2026-12-30/work/render-07/before-r2.png. Previous slide backed up at out/2026-12-30/work/slide-07.r1rework.bak.html.

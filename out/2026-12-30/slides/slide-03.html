@@ -2,7 +2,7 @@
 <!-- BESPOKE, 2026-12-30, frame 3 of 9, THE ENGINEER (c4 c5 c6 c13). LOOK V2 win.
      THE PEN ON THE SLOPE. A turquoise enamel strip chart recorder on a honey workbench, shot from the lens end of its
      paper a hand away and low: a brass pen arm writes one violet ink line down the recorder's tilted writing deck. Just
-     under the nib (the newest ink) the line sags; further down the paper, over the knurled platen and out along the bench
+     under the nib (the newest ink) the line has just sagged and come back; further down the paper, over the knurled platen and out along the bench
      toward the lens (older ink), it runs steady. One signal pink pennant on a brass pin stands on that steady stretch,
      so the warning sits earlier in time than the dip. No digits, no letters, no scale values on the chart.
      Type: a left column in the middle of the frame, over the soft violet wall beside the recorder. -->
@@ -72,15 +72,18 @@ window.renderReady = (async () => {
 
   /* ---- THE INK: one line, its across-share u as a function of the paper's age past the pen. Newest just under the nib,
    * the dip; older, further down the paper, steady. The values are drawn to illustrate a shape, never a reading. ---- */
-  /* one story: level everywhere older than SAG_LEN, then one smooth sag that only ever moves one way and ends at the nib */
-  const LOW = 0.80, HIGH = 0.30, SAG_LEN = 0.085;
-  const ink = (s) => { const age = s - S_PEN; if (age < 0) return null; if (age >= SAG_LEN) return HIGH;
-    const x = 1 - age / SAG_LEN, f = x * x;   /* leaves the level line tangent, still falling as the pen writes */ return HIGH + (LOW - HIGH) * f; };
+  /* one story: level everywhere older than SAG_LEN, one deep sag, and the line coming back level under the nib */
+  const LOW = 0.12, HIGH = 0.70, SAG_LEN = 0.062, SAG_AT = 0.044;
+  const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+  const ink = (s) => { const age = s - S_PEN; if (age < 0) return null;
+    const jit = 0.0035 * Math.sin(age * 210) + 0.0025 * Math.sin(age * 370 + 1.1);   /* the pen's small tremor */
+    if (age >= SAG_LEN) return HIGH + jit;
+    const f = age > SAG_AT ? smooth((SAG_LEN - age) / (SAG_LEN - SAG_AT)) : smooth((age - 0.006) / (SAG_AT - 0.006)); return HIGH + (LOW - HIGH) * f + jit; };
   const S_FLAG = sAtZ(0.112);
-  { let prev = ink(S_PEN); for (let s = S_PEN + 0.0005; s < L; s += 0.0005) { const u = ink(s); if (u > prev + 1e-9) throw new Error('the trace doubles back at age ' + (s - S_PEN).toFixed(4)); prev = u; } }
-  if (Math.abs(ink(S_PEN) - LOW) > 1e-6) throw new Error('the sag must end at the nib');
+  if (Math.abs(ink(S_PEN) - HIGH) > 0.02) throw new Error('the line must be level again at the nib');
+  if (Math.abs(ink(S_PEN + SAG_AT) - LOW) > 0.02) throw new Error('the sag never reaches its floor');
   if (!(S_FLAG - S_PEN > SAG_LEN + 0.04)) throw new Error('the pennant sits after the sag begins: flag age ' + (S_FLAG - S_PEN).toFixed(3) + ' sag starts at ' + SAG_LEN);
-  if (Math.abs(ink(S_FLAG) - HIGH) > 1e-6) throw new Error('the flag must stand on the steady stretch');
+  if (Math.abs(ink(S_FLAG) - HIGH) > 0.01) throw new Error('the flag must stand on the steady stretch');
 
   /* ---- THE CHART PAPER'S FACE: cream stock, a teal printed grid, sprocket holes cut in both margins, the violet line ---- */
   const TW = 2048, TH = 8192, MARG = MARGIN;
@@ -285,7 +288,7 @@ window.renderReady = (async () => {
 
   /* ---- THE CHECKS: the nib on the line's newest point, the flag in frame and nearer the lens than the dip ---- */
   const q = (p) => CH.project(THREE, R, p);
-  const nibPx = q([nibW.x, nibW.y, nibW.z]), flagPx = q([flagX, flagP[1], flagP[0]]), dipPx = q([uX(ink(S_PEN + SAG_LEN * 0.5)), at(S_PEN + SAG_LEN * 0.5)[1], at(S_PEN + SAG_LEN * 0.5)[0]]);
+  const nibPx = q([nibW.x, nibW.y, nibW.z]), flagPx = q([flagX, flagP[1], flagP[0]]), dipPx = q([uX(ink(S_PEN + SAG_AT)), at(S_PEN + SAG_AT)[1], at(S_PEN + SAG_AT)[0]]);
   if (!(flagPx[1] > dipPx[1] && dipPx[1] > nibPx[1])) throw new Error('time must run from the lens to the pen: nib, dip, flag ' + [nibPx, dipPx, flagPx].map((p) => p.map(Math.round)).join(' | '));
   [nibPx, flagPx, dipPx].forEach((p, i) => { if (p[0] < 64 || p[0] > CH.W - 64 || p[1] < 64 || p[1] > CH.H - 64) throw new Error('point ' + i + ' leaves the frame ' + p.map(Math.round)); });
   window.__dbg03 = { nibPx, flagPx, dipPx, S_FLAG, L };

@@ -1,0 +1,307 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-30, frame 2 of 9, WHAT A DIP DOES (c12 c15). LOOK V2 win. ROUND 1 REWORK.
+     THE FLARE OVER THE MARSH, FROM IN THE CORDGRASS. The eye is half a metre up among the near blades at the edge of a
+     Sabine tidal channel, looking up at a guyless refinery flare on the far bank 70 m off. The flare tip, its platforms
+     and a big shaped flame own the upper two thirds; the channel carries the stack's mirror and an orange glitter path;
+     big hand built blades cross the whole bottom edge. Type in the open cobalt sky, middle left, upwind of the flame.
+     No count is drawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:430px; width:540px; text-align:left">When steam dips, this can light up</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:520px; text-align:left">Control Global lists what follows a pressure dip at a coker. Compressors can trip. Plants can shut down and flare.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-30-earlysteam-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE LAYOUT, in metres: the camera crouches in the near cordgrass at the channel's edge, looking down the channel (-z) and up. */
+const FOV = 60, EYE = 0.5, PITCH = 15.5;          /* vertical fov, eye height, degrees the lens tips up */
+const SD = 70, SX = 12.6, SH = 35, SR = 1.3;     /* the flare stands SD m off, SX m right of the axis, SH m tall, riser radius */
+const FL = 26.5, LEAN = 0.26;                        /* flame length (m) and its lean off vertical (rad), the wind from the left */
+const BANK = SD - 7;                              /* the far bank's water line */
+
+window.renderReady = (async () => {
+  if (Object.keys(window.FIG).length !== 0) throw new Error('this frame draws no figure; FIG must be empty');
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'What a dip does', counter: '02 / 09', src: 'c12 c15', fit: { min: 70, max: 86, maxLines: 3 } });
+
+  /* ---- THE WORLD: the deck's win sky tuned to early morning, deep cobalt overhead, peach on the line, real cloud ---- */
+  const W2 = Object.assign({}, TXT.worlds.v2win, { zenith: 0x1240b4, horizon: 0x6aa8ff, haze: 0xffb488, sun: 0xffe2b0,
+    sunDisc: 0, glow: 0.6, horizonGlow: 0.4, span: 0.3, clouds: 0.95, seed: 23, fogDensity: 0.0009, exposure: 1.0 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.03, far: 6000, fog: 0.0009 });
+  const p = PITCH * Math.PI / 180;
+  TXT.frame(R, { fov: FOV, from: [0, EYE, 0], look: [0, EYE + 100 * Math.tan(p), -100] });
+  TXT.sky(R, W2);
+  let dome = null; R.scene.traverse((m) => { if (m.userData && m.userData.txSky) dome = m; });
+  if (!dome) throw new Error('no sky dome to mirror');
+
+  /* ---- THE MIRROR: the sky's own shader on a lower hemisphere, reading the direction flipped, so the still channel
+   * carries the sky above it; every model that stands over the water is cloned upside down about the water line ---- */
+  const mSky = new THREE.ShaderMaterial({ uniforms: dome.material.uniforms, vertexShader: dome.material.vertexShader.replace('vec4(position, 0.0)', 'vec4(position.x, -position.y, position.z, 0.0)'),
+    fragmentShader: dome.material.fragmentShader, side: THREE.BackSide, depthWrite: false, fog: false });
+  if (mSky.vertexShader === dome.material.vertexShader) throw new Error('the mirrored sky was not flipped');
+  const mirrorDome = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mSky);
+  mirrorDome.scale.setScalar(R.camera.far * 0.9); mirrorDome.frustumCulled = false; mirrorDome.renderOrder = -999;
+  mirrorDome.onBeforeRender = (r, s, cam) => { mirrorDome.position.copy(cam.position); mirrorDome.updateMatrixWorld(); };
+  mirrorDome.userData.txSurface = false; mirrorDome.userData.txBevel = false; R.scene.add(mirrorDome);
+  const mirror = (obj, dim) => {
+    obj.updateMatrixWorld(true);
+    const c = obj.clone(true); c.position.y = -obj.position.y; c.scale.y = -obj.scale.y; c.name = 'reflection-' + (obj.name || 'part');
+    c.traverse((m) => { if (!m.isMesh) return; m.castShadow = false; m.receiveShadow = false; m.userData.txBevel = false;
+      const mm = (Array.isArray(m.material) ? m.material[0] : m.material).clone(); mm.side = THREE.DoubleSide; mm.userData.txSurface = false;
+      if (mm.color && dim) mm.color.multiplyScalar(dim); m.material = mm; });
+    R.scene.add(c); return c;
+  };
+
+  /* ---- THE FAR BANK: a marsh shelf at the water line, a dark mud lip, dense cordgrass along the edge ---- */
+  const marshTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#7a9a3e'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { const c = ['#5f8a34', '#9aa848', '#c2b25a', '#4f7a2e', '#88a040'][Math.floor(r() * 5)]; g.fillStyle = c; g.fillRect(r() * w, r() * h, 2 + r() * 10, 1 + r() * 2); } }, [60, 60]);
+  const marsh = new THREE.Mesh(new THREE.PlaneGeometry(6000, 3000), new THREE.MeshStandardMaterial({ name: 'marsh-grass', map: marshTex, roughness: 0.9 }));
+  marsh.rotation.x = -Math.PI / 2; marsh.position.set(0, 0.05, -BANK - 1500); marsh.userData.txBevel = false; TXT.add(R, marsh, { cast: false });
+  const lip = CH.rb(6000, 0.26, 2.0, 0.1, new THREE.MeshStandardMaterial({ name: 'wet-mud', color: 0x3e3430, roughness: 0.38 }), 0, -0.02, -BANK - 1);
+  lip.userData.txBevel = false; TXT.add(R, lip, { cast: false });
+  const bankGrass = TXT.scatter(R, { kind: 'grass', count: 11000, area: [-45, -BANK - 26, 75, -BANK - 0.2], near: false, scale: [1.4, 2.6], clumping: 0.2,
+    colors: [0x6f9a3a, 0x86a844, 0xb8ac4e, 0x5b8a34, 0xcdb060], seed: 302 });
+  bankGrass.name = 'far-bank-cordgrass';
+
+  /* ---- THE REFINERY BEHIND: a pair of coke drums in their structure to the right, the long skyline far off in haze ---- */
+  const drums = new THREE.Group(); drums.name = 'coker-drums';
+  [[0, 0], [12, -2]].forEach((q, i) => { const d = K.make('coke_drum', { h: 32, d: 8 }); d.position.set(q[0], 0, q[1]); drums.add(d); });
+  drums.position.set(118, 0, -470); TXT.add(R, drums);
+  const sky1 = K.make('refinery_skyline', { w: 520, seed: 5 }); sky1.position.set(160, 0, -1100); sky1.name = 'far-refinery'; TXT.add(R, sky1);
+  const sky2 = K.make('refinery_skyline', { w: 300, seed: 9 }); sky2.position.set(-260, 0, -1600); sky2.name = 'far-refinery-2'; TXT.add(R, sky2);
+
+  /* ---- THE FLARE: the chassis's flare_stack, self supported on its pad, ladder cage and platforms facing the lens ---- */
+  const stack = K.make('flare_stack', { h: SH, r: SR, guys: false }); stack.position.set(SX, 0, -SD); stack.rotation.y = -0.15; stack.name = 'flare-stack'; TXT.add(R, stack);
+  const pad = CH.rb(9, 0.6, 9, 0.2, CH.M.concrete, SX, 0.25, -SD); pad.name = 'stack-pad'; TXT.add(R, pad);
+  /* its knock out drum and riser line beside it, so the stack stands in a plant and not alone */
+  const ko = K.make('coke_drum', { h: 9, d: 3.2 }); ko.position.set(SX + 6.5, 0, -SD - 4); ko.name = 'knockout-drum'; TXT.add(R, ko);
+  const riser = CH.tubeOf([[SX + 6.5, 7.5, -SD - 4], [SX + 6.5, 9.5, -SD - 4], [SX + 1.2, 9.5, -SD - 0.6], [SX + 1.0, 6, -SD - 0.4]], 0.32, CH.M.steel, { segments: 40, radial: 16 }); riser.name = 'flare-header'; TXT.add(R, riser);
+  const tip = [SX, SH, -SD];
+
+  /* ---- THE FLAME: layered lobes along a wind bent spine. Each lobe is a noise displaced ellipsoid whose alpha is a hard
+   * threshold of fresnel times flow stretched noise, so the edges are crisp and ragged and lick upward: a deep orange
+   * skirt, an orange body, a gold heart and an opaque pale yellow core. The group sits AT the tip so its flicker
+   * scales about the tip. ---- */
+  const NOISE = `
+    float h3(vec3 p){ p = fract(p*0.3183099 + .1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+    float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
+      return mix(mix(mix(h3(i+vec3(0,0,0)),h3(i+vec3(1,0,0)),f.x), mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+                 mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x), mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y), f.z); }
+    float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int k = 0; k < 5; k++) { s += a*vn(p); p = p*2.03 + 7.1; a *= 0.5; } return s; }`;
+  const uT = { value: 0 };
+  const v3 = (col) => new THREE.Vector3(((col >> 16) & 255) / 255, ((col >> 8) & 255) / 255, (col & 255) / 255);
+  const flameMat = (L) => new THREE.ShaderMaterial({
+    uniforms: { uT, uC: { value: v3(L.col) }, uC2: { value: v3(L.rim) }, uI: { value: L.I }, uP: { value: L.P }, uAmp: { value: L.amp }, uTh: { value: L.th }, uSoft: { value: L.soft } },
+    vertexShader: NOISE + `
+      uniform float uT, uAmp; varying vec3 vN; varying vec3 vW;
+      void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vec3 nw = normalize(mat3(modelMatrix) * normal);
+        float n = fbm(vec3(w.x * 0.30, w.y * 0.16, w.z * 0.30) + vec3(-uT * 0.8, -uT * 2.6, 0.0));
+        w.xyz += nw * (n - 0.42) * uAmp; vW = w.xyz; vN = nw; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: NOISE + `
+      uniform float uT, uI, uP, uTh, uSoft; uniform vec3 uC, uC2; varying vec3 vN; varying vec3 vW;
+      void main(){ vec3 V = normalize(cameraPosition - vW); float f = abs(dot(normalize(vN), V));
+        float n = fbm(vec3(vW.x * 0.62, vW.y * 0.24, vW.z * 0.62) + vec3(-uT * 1.2, -uT * 3.8, 0.0));
+        float v = pow(f, uP) * (0.42 + 0.95 * n);
+        float a = smoothstep(uTh, uTh + uSoft, v) * uI;
+        if (a < 0.01) discard;
+        float n2 = fbm(vec3(vW.x * 0.35, vW.y * 0.14, vW.z * 0.35) + vec3(3.0, -uT * 2.4, 1.0));
+        vec3 c = mix(uC2, uC, smoothstep(0.34, 0.8, n2 * 0.62 + f * 0.42)) * (0.8 + 0.2 * f) ;
+        gl_FragColor = vec4(c, a); }`,
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false });
+  const spine = (s) => { const x = Math.sin(LEAN) * FL * Math.pow(s, 1.3), y = Math.cos(LEAN) * FL * s + 0.8 * s * (1 - s) * 4, z = 1.2 * s * s;
+    return new THREE.Vector3(tip[0] + x, tip[1] + 0.6 + y, tip[2] + z); };
+  const flame = new THREE.Group(); flame.name = 'flare-flame'; flame.position.set(tip[0], tip[1], tip[2]);
+  const lobeGeo = new THREE.SphereGeometry(1, 48, 32);
+  const rr = CH.rng(4021);
+  const RM = 7.4;
+  const prof = (s) => (0.22 + 0.78 * Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, s * 1.08))), 0.75)) * (1 - 0.3 * s);
+  const layers = [
+    { col: 0xff6c18, rim: 0xe8420e, I: 1.0, P: 0.9, amp: 2.8, th: 0.22, soft: 0.2, k: 1.0, s1: 1.0, n: 26, name: 'flame-skirt', ro: 20 },
+    { col: 0xffa630, rim: 0xff7c1c, I: 1.0, P: 1.0, amp: 2.0, th: 0.32, soft: 0.26, k: 0.72, s1: 0.88, n: 22, name: 'flame-body', ro: 21 },
+    { col: 0xffde74, rim: 0xffb440, I: 1.0, P: 1.2, amp: 1.3, th: 0.4, soft: 0.28, k: 0.5, s1: 0.68, n: 16, name: 'flame-heart', ro: 22 },
+    { col: 0xfff8dc, rim: 0xffeaa0, I: 1.0, P: 1.4, amp: 0.7, th: 0.44, soft: 0.26, k: 0.3, s1: 0.46, n: 11, name: 'flame-core', ro: 23 }
+  ];
+  const flameMats = [];
+  layers.forEach((L) => {
+    const mat = flameMat(L); mat.name = L.name; flameMats.push(mat);
+    for (let i = 0; i < L.n; i++) {
+      const s = L.s1 * (i + 0.5) / L.n, c = spine(s), d = spine(Math.min(1, s + 0.02)).sub(spine(Math.max(0, s - 0.02))).normalize();
+      const rad = RM * L.k * prof(s) * (0.78 + 0.44 * rr());
+      const m = new THREE.Mesh(lobeGeo, mat);
+      m.position.copy(c).add(new THREE.Vector3((rr() - 0.5) * rad * 0.45, (rr() - 0.5) * rad * 0.3, (rr() - 0.5) * rad * 0.4)).sub(flame.position);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d); m.scale.set(rad, FL * L.s1 / L.n * 1.6 + rad * 0.55, rad * 0.9);
+      m.userData.txSurface = false; m.userData.txBevel = false; m.renderOrder = L.ro; flame.add(m);
+    }
+  });
+  /* wind tearing at the crown: long thin tongues still joined to the body, streaming downwind, never loose dots */
+  for (let j = 0; j < 5; j++) {
+    const s0 = 0.78 + 0.05 * j, c = spine(s0), off = new THREE.Vector3((j - 2) * 0.9, (rr() - 0.3) * 1.2, (rr() - 0.5) * 1.5);
+    const d = spine(Math.min(1.1, s0 + 0.1)).sub(spine(s0 - 0.05)).normalize().add(new THREE.Vector3(0.25 * (j - 2) / 2, 0, 0)).normalize();
+    [0, 1].forEach((li) => { const m = new THREE.Mesh(lobeGeo, flameMats[li]); const w = (li ? 0.55 : 0.9) * (1.3 - 0.12 * j);
+      m.position.copy(c).add(off).addScaledVector(d, 2.6).sub(flame.position); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+      m.scale.set(w, 4.2 - 0.4 * j, w * 0.9); m.userData.txSurface = false; m.userData.txBevel = false; m.renderOrder = 20 + li; flame.add(m); });
+  }
+  TXT.add(R, flame, { cast: false, receive: false });
+  const flameLight = new THREE.PointLight(0xff8a30, 5200, 130, 1.2); flameLight.position.copy(spine(0.2)); flameLight.name = 'flame-light'; R.scene.add(flameLight);
+
+  /* ---- THE CHANNEL: a still teal skin over the mirrored world, a wind ripple that breaks it, an orange glitter path ---- */
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(4000, BANK + 2), new THREE.MeshPhysicalMaterial({ name: 'channel-water', color: 0x0a5a82, roughness: 0.08, metalness: 0.0,
+    transparent: true, opacity: 0.46, depthWrite: false, envMapIntensity: 0.6 }));
+  water.material.userData.txSurface = false; water.userData.txBevel = false;
+  water.rotation.x = -Math.PI / 2; water.position.set(0, 0, -(BANK + 2) / 2 + 1.0); water.renderOrder = 10; TXT.add(R, water, { cast: false });
+  const ripple = new THREE.Mesh(new THREE.PlaneGeometry(4000, BANK), new THREE.ShaderMaterial({ name: 'channel-ripple',
+    uniforms: { uT },
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: NOISE + `
+      uniform float uT; varying vec3 vW;
+      void main(){ float dz = -vW.z;
+        vec3 q = vec3(vW.x * 0.9 + vn(vec3(vW.x * 0.2, vW.z * 0.5, 1.0)) * 2.0, vW.z * 5.5 - uT * 1.6, uT * 0.25);
+        float n = vn(q) * 0.65 + vn(q * 2.3 + 4.0) * 0.35;
+        float far = exp(-dz / 26.0);
+        float lit = smoothstep(0.6, 0.78, n), dark = smoothstep(0.42, 0.24, n);
+        vec3 c = mix(vec3(0.03, 0.14, 0.42), vec3(0.78, 0.88, 1.0), lit / max(lit + dark, 1e-3));
+        float a = (lit * 0.34 + dark * 0.42) * far * smoothstep(1.2, 2.4, dz);
+        gl_FragColor = vec4(c, a); }`,
+    transparent: true, depthWrite: false, fog: false }));
+  ripple.material.userData.txSurface = false; ripple.userData.txBevel = false;
+  ripple.rotation.x = -Math.PI / 2; ripple.position.set(0, 0.005, -BANK / 2); ripple.renderOrder = 11; TXT.add(R, ripple, { cast: false, receive: false });
+  const fc = spine(0.4); const KF = fc.x / -fc.z;
+  const glitter = new THREE.Mesh(new THREE.PlaneGeometry(4000, BANK), new THREE.ShaderMaterial({ name: 'flame-glitter',
+    uniforms: { uT, uK: { value: KF }, uWid: { value: 0.05 } },
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: NOISE + `
+      uniform float uT, uK, uWid; varying vec3 vW;
+      void main(){ float k = vW.x / max(0.3, -vW.z); float d = (k - uK) / (uWid * (1.0 + 2.0 / max(1.0, -vW.z))); float m = exp(-d * d);
+        float n = vn(vec3(vW.x * 2.6 + uT * 0.4, vW.z * 7.0 - uT * 2.2, uT * 0.6)) * 0.7 + vn(vec3(vW.x * 7.0, vW.z * 19.0 + uT * 3.0, 3.0)) * 0.3;
+        float g = smoothstep(0.54, 0.72, n) * m * smoothstep(2.0, 5.0, -vW.z);
+        vec3 c = mix(vec3(1.0, 0.42, 0.1), vec3(1.0, 0.84, 0.48), smoothstep(0.68, 0.9, n));
+        gl_FragColor = vec4(c, g * 0.95); }`,
+    transparent: true, depthWrite: false, fog: false }));
+  glitter.material.userData.txSurface = false; glitter.userData.txBevel = false;
+  glitter.rotation.x = -Math.PI / 2; glitter.position.set(0, 0.01, -BANK / 2); glitter.renderOrder = 12; TXT.add(R, glitter, { cast: false, receive: false });
+
+  /* the reflections: stack, pad, drum, header, coker and refinery upside down about the water line; the flame mirrored
+   * at scale -1 about the same line, so its reflection meets the reflected tip exactly */
+  [stack, pad, ko, riser, drums, sky1, sky2].forEach((o) => mirror(o, 0.8));
+  const flameRef = flame.clone(true); flameRef.position.y = -flame.position.y; flameRef.scale.y = -1; flameRef.name = 'reflection-flame';
+  flameRef.traverse((m) => { if (m.isMesh) m.renderOrder = 14; }); R.scene.add(flameRef);
+  if (Math.abs(flameRef.position.y + tip[1]) > 1e-6 || flameRef.scale.y !== -1) throw new Error('the flame reflection does not meet the reflected tip');
+
+  /* ---- THE RIGHT BANK: a marsh edge running from the right of the frame down the channel to the far bank ---- */
+  { const pts = [], n = 40, SL = 0.36; for (let i = 0; i <= n; i++) { const z = -2.5 - (BANK - 2.5) * Math.pow(i / n, 1.6); pts.push([SL * -z + 0.5 + 0.05 * Math.sin(i * 0.9) * Math.sqrt(-z), z]); }
+    const sh = new THREE.Shape(); sh.moveTo(pts[0][0], -pts[0][1]); pts.forEach((q) => sh.lineTo(q[0], -q[1])); sh.lineTo(400, -pts[n][1]); sh.lineTo(400, -pts[0][1]); sh.closePath();
+    const g = new THREE.ShapeGeometry(sh, 4); g.rotateX(-Math.PI / 2);
+    const bank = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ name: 'marsh-mud', color: 0x4a6230, map: marshTex, roughness: 0.85 })); bank.position.y = 0.06; bank.userData.txBevel = false; bank.name = 'right-bank'; TXT.add(R, bank, { cast: false });
+    const rg = TXT.scatter(R, { kind: 'grass', count: 9000, area: [1, -BANK, 60, -2.5], avoid: [], scale: [1.2, 2.2], nearRadius: 30, clumping: 0.1, colors: [0x6f9a3a, 0x86a844, 0xc8b058, 0x5b8a34, 0xd8b860], seed: 404, y: 0.1 });
+    rg.traverse((m) => { if (!m.isInstancedMesh) return; const M4 = new THREE.Matrix4(), v = new THREE.Vector3(); let j = 0;
+      for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, M4); v.setFromMatrixPosition(M4); if (v.x > SL * -v.z + 0.4) { m.setMatrixAt(j, M4); if (m.instanceColor) { const c = new THREE.Color(); m.getColorAt(i, c); m.setColorAt(j, c); } j++; } }
+      m.count = j; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
+    rg.name = 'right-bank-cordgrass'; }
+
+  /* ---- CHECKS ON THE PICTURE (throw): the flare owns the upper two thirds, the stack's foot on the line, clear of the type ---- */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const tb = [Math.min(hk.left, dk.left) - 20, hk.top - 20, Math.max(hk.right, dk.right) + 20, dk.bottom + 20];
+  const P = (v) => CH.project(THREE, R, Array.isArray(v) ? v : v.toArray());
+  let fTop = 1e9, fRight = -1e9, fLeft = 1e9;
+  for (let s = 0; s <= 1.0001; s += 0.05) { const c = spine(s), r = RM * prof(s); const a = P([c.x, c.y + r, c.z]), b = P([c.x + r, c.y, c.z]), e = P([c.x - r, c.y, c.z]); fTop = Math.min(fTop, a[1]); fRight = Math.max(fRight, b[0]); fLeft = Math.min(fLeft, e[0]); }
+  const foot = P([SX, 0, -SD]), sTop = P(tip), horizon = P([0, 0, -5000]);
+  window.__dbg02 = { fTop, fRight, fLeft, foot, sTop, horizon, tb, kf: KF };
+  if (fTop < 60 || fTop > 240) throw new Error('flame top at y ' + Math.round(fTop) + ', planned 60 to 240');
+  if (fRight > CH.W - 40) throw new Error('the flame runs off the right at x ' + Math.round(fRight));
+  if (foot[0] < tb[2] + 30 || fLeft < tb[2] + 10) throw new Error('the flare crowds the type box ending ' + Math.round(tb[2]) + ' (foot ' + Math.round(foot[0]) + ', flame left ' + Math.round(fLeft) + ')');
+  if ((foot[1] - fTop) < CH.H * 0.6) throw new Error('the flare owns less than the upper two thirds: ' + Math.round(foot[1] - fTop));
+
+  /* ---- THE NEAR CORDGRASS: big folded tapering blades right at the lens, across the whole bottom edge. Every blade is
+   * projected before it is kept: none may cross the type, the claim ids, the site line, the kicker or the flare ---- */
+  const forbid = [tb];
+  ['.kick', '.count', '.src', '.tx-site'].forEach((sel) => { const el = document.querySelector(sel); if (!el) return; const b = el.getBoundingClientRect(); forbid.push([b.left - 30, b.top - 26, b.right + 30, b.bottom + 400]); });
+  forbid.push([fLeft - 40, 0, CH.W, sTop[1] + 60]);
+  forbid.push([foot[0] - 50, 0, foot[0] + 50, foot[1] - 120]);
+  const inForbid = (q) => forbid.some((b) => q[0] > b[0] && q[0] < b[2] && q[1] > b[1] && q[1] < b[3]);
+  const bladeMat = new THREE.MeshStandardMaterial({ name: 'cordgrass-blade', vertexColors: true, side: THREE.DoubleSide, roughness: 0.55 });
+  const seedMat = new THREE.MeshStandardMaterial({ name: 'cordgrass-seed', color: 0xb08a52, roughness: 0.8 });
+  const cBase = new THREE.Color(0x2c5a34), cMid = new THREE.Color(0x5f9a36), cTip = new THREE.Color(0xe6bc58);
+  const bladeGeo = (base, len, dir, bend, w0, r) => {
+    const n = 26, pos = [], col = [], idx = [], spineP = [];
+    const up = new THREE.Vector3(0, 1, 0), side = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, cc = new THREE.Vector3().copy(base).addScaledVector(up, len * t * (1 - 0.35 * bend * t)).addScaledVector(dir, len * bend * t * t);
+      const w = w0 * (1 - Math.pow(t, 1.5)) * (0.65 + 0.35 * Math.sin(Math.PI * Math.min(1, t * 3 + 0.3))), fold = w * 0.4;
+      const nrm = new THREE.Vector3().crossVectors(side, new THREE.Vector3().copy(up).multiplyScalar(1 - bend * t).addScaledVector(dir, 2 * bend * t).normalize()).normalize();
+      pos.push(...cc.clone().addScaledVector(side, -w).toArray(), ...cc.clone().addScaledVector(nrm, fold).toArray(), ...cc.clone().addScaledVector(side, w).toArray());
+      spineP.push(cc.clone().addScaledVector(side, -w), cc.clone().addScaledVector(side, w));
+      const k = new THREE.Color().copy(cBase).lerp(cMid, Math.min(1, t * 1.7)).lerp(cTip, Math.max(0, t - 0.4) * 1.5 * (0.5 + 0.5 * r));
+      const kr = k.clone().multiplyScalar(1.12); col.push(k.r * 0.8, k.g * 0.8, k.b * 0.8, kr.r, kr.g, kr.b, k.r * 0.95, k.g * 0.95, k.b * 0.95);
+      if (i < n) { const a = i * 3; idx.push(a, a + 3, a + 1, a + 1, a + 3, a + 4, a + 1, a + 4, a + 2, a + 2, a + 4, a + 5); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+    return { g, pts: spineP };
+  };
+  const clumps = []; let kept = 0, tried = 0;
+  const clump = (x, z, n, hMin, hMax, lean, seed, wMul) => {
+    const r = CH.rng(seed), g = new THREE.Group(); g.position.set(x, -0.15, z); g.name = 'cordgrass-clump-' + seed;
+    for (let i = 0; i < n; i++) {
+      tried++;
+      const a = (r() - 0.5) * 1.1 + lean, dir = new THREE.Vector3(Math.sin(a), 0, -Math.cos(a) * 0.35).normalize();
+      const B = bladeGeo(new THREE.Vector3((r() - 0.5) * 0.1, 0, (r() - 0.5) * 0.1), hMin + (hMax - hMin) * r(), dir, 0.12 + 0.5 * r(), (0.009 + 0.009 * r()) * wMul, r());
+      if (B.pts.some((v) => inForbid(P([v.x + x, v.y - 0.15, v.z + z])))) { B.g.dispose(); continue; }
+      const m = new THREE.Mesh(B.g, bladeMat); m.userData.txBevel = false; g.add(m); kept++;
+    }
+    if (g.children.length) { TXT.add(R, g, { cast: false }); clumps.push(g); }
+    return g;
+  };
+  { const r = CH.rng(9090); let sd = 100;
+    for (let i = 0; i < 30; i++) { const z = -0.75 - r() * 0.9, half = (-z) * 0.47, x = (i / 29 - 0.5) * 2.1 * half + (r() - 0.5) * 0.08;
+      clump(x, z, 16 + Math.floor(r() * 10), 0.3, 0.62 + 0.25 * r(), (x < 0 ? -0.25 : 0.25) + (r() - 0.5) * 0.6, sd++, 1.0 + 0.4 * (1.2 + z)); }
+    /* the edge clumps: taller, framing the frame's sides */
+    clump(0.62, -1.05, 28, 0.6, 1.25, 0.45, 201, 1.3); clump(0.7, -1.35, 22, 0.6, 1.3, 0.3, 202, 1.2);
+    clump(-0.6, -1.1, 20, 0.5, 1.1, -0.45, 203, 1.2); }
+  if (kept < 180) throw new Error('only ' + kept + ' of ' + tried + ' near blades survived the type and flare boxes; the foreground is thin');
+
+  /* ---- THE LIGHT: an early morning key low from behind the left shoulder, lighting the stack's face; the flame lights its tip ---- */
+  TXT.deckRig(R, CH.rigSpec(W2, 160, 2048), Object.assign(CH.rigOpts([SX, 20, -SD], { distance: 300, shadowFar: 700, normalBias: 0.02 }), { light: { az: -62, el: 17 } }));
+  CH.unacne(R, 0.02);
+
+  /* ---- THE FILM: the flame churns and flickers about its tip, its light with it, the water runs, the near grass stirs ---- */
+  TXT.act(R, flame, 'fn', { name: 'flame', fn: (t, obj, rest) => { uT.value = t; const k = 1 + 0.04 * Math.sin(2 * Math.PI * t / 0.9) + 0.025 * Math.sin(2 * Math.PI * t / 0.37);
+    obj.scale.set(rest.scale.x * k, rest.scale.y * (1.5 - 0.5 * k), rest.scale.z * k); } });
+  TXT.act(R, flameLight, 'fn', { name: 'flame-light', fn: (t, obj) => { obj.intensity = 5200 * (1 + 0.18 * Math.sin(2 * Math.PI * t / 0.45) * Math.sin(2 * Math.PI * t / 1.3)); } });
+  clumps.forEach((c, i) => TXT.act(R, c, 'swing', { name: 'cordgrass-' + i, axis: 'z', amp: 0.018 + 0.008 * (i % 3), period: 2.4 + 0.37 * (i % 7) }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.34, fade: 80 }); });
+    TXLOOK.footWash(cx, { tone: 'win', w: CH.W, h: CH.H, height: 170, a: 0.44 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 170 });
+    CH.seat(cx, { sel: '.src', a: 0.36, fade: 110 });
+    CH.seat(cx, { sel: '.tx-site', a: 0.38, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

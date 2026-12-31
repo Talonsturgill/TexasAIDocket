@@ -96,8 +96,8 @@ window.renderReady = (async () => {
   const tieMat = new THREE.MeshStandardMaterial({ name: 'creosote-timber-tie', color: 0xd6bcaa, map: woodMap, bumpMap: woodBump, bumpScale: 2.2, roughness: 0.88 });
   tieMat.userData.txSurface = 'wood';
   /* the rail: rolled steel weathered to rust on web and foot, the running band of the head polished by wheels */
-  const railMat = new THREE.MeshStandardMaterial({ name: 'rail-steel-rust', color: 0x8a4e34, metalness: 0.45, roughness: 0.62 });
-  const headMat = new THREE.MeshStandardMaterial({ name: 'rail-head-polished-steel', color: 0xe6ecf6, metalness: 1.0, roughness: 0.2 });
+  const railMat = new THREE.MeshStandardMaterial({ name: 'rail-steel-rust', color: 0x96583c, metalness: 0.3, roughness: 0.66 });
+  const headMat = new THREE.MeshStandardMaterial({ name: 'rail-head-polished-steel', color: 0xf2efe8, metalness: 0.75, roughness: 0.38 });
   const plateMat = new THREE.MeshStandardMaterial({ name: 'tie-plate-cast-steel', color: 0x7c4a36, metalness: 0.55, roughness: 0.55 });
   const spikeMat = new THREE.MeshStandardMaterial({ name: 'cut-spike-steel', color: 0x5f4a4a, metalness: 0.6, roughness: 0.5 });
 
@@ -135,7 +135,7 @@ window.renderReady = (async () => {
   const tieGeo = (seed) => { const g = TXT.roundedBox(TL, TH, TD, 0.014, tieMat).geometry.clone(); K.uvBox(g, 2.6); const uv = g.attributes.uv, r = CH.rng(seed), du = r(), dv = r();
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + du, uv.getY(i) + dv); return g; };
   const plateGeo = TXT.roundedBox(0.356, PLATE, 0.197, 0.006, plateMat).geometry;
-  const spikeGeo = TXT.roundedBox(0.03, 0.016, 0.026, 0.004, spikeMat).geometry;
+  const spikeGeo = TXT.roundedBox(0.044, 0.026, 0.038, 0.007, spikeMat).geometry;
   const trackParts = new THREE.Group(); trackParts.name = 'track'; R.scene.add(trackParts);
   const plateList = [], spikeList = [];
   const dressTie = (x, y, z, yaw) => {   /* two plates and eight cut spikes on a tie top at y */
@@ -146,11 +146,13 @@ window.renderReady = (async () => {
   const litTies = [], seams = [], spills = [];
   const glowTex = CH.canvasTex(THREE, 256, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
   const SEAM_W = 0.13;
+  /* the seam's face: a hot pale core falling to full pink at the routed edges, so it reads as a lit inlay and never as a card */
+  const seamTex = CH.canvasTex(THREE, 16, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#b8005a'); gr.addColorStop(0.16, '#ff2e88'); gr.addColorStop(0.42, '#ff8fc2'); gr.addColorStop(0.5, '#ffd2e6'); gr.addColorStop(0.58, '#ff8fc2'); gr.addColorStop(0.84, '#ff2e88'); gr.addColorStop(1, '#b8005a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
   for (let k = 0; k < NLIT; k++) {
     const t = tLit[k], yaw = (rng() - 0.5) * 0.012, x = (rng() - 0.5) * 0.03;
     const tie = new THREE.Mesh(tieGeo(100 + k), tieMat); tie.position.set(x, TOP - TH / 2, -t); tie.rotation.y = yaw; tie.name = 'tie-lit-' + k; tie.castShadow = tie.receiveShadow = true; trackParts.add(tie); litTies.push(tie);
     /* the seam: a pink glow inlaid in a routed groove, three runs between and outside the plates */
-    const sm = new THREE.MeshBasicMaterial({ name: 'accent-seam', color: CH.ACCENT, toneMapped: false }); sm.userData.txSurface = false;
+    const sm = new THREE.MeshBasicMaterial({ name: 'accent-seam', color: 0xffffff, map: seamTex, toneMapped: false }); sm.userData.txSurface = false;
     const seam = new THREE.Group(); seam.name = 'lit-seam-' + k;
     [[-TL / 2 + 0.06, -RX - 0.2], [-RX + 0.2, RX - 0.2], [RX + 0.2, TL / 2 - 0.06]].forEach((s) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(s[1] - s[0], 0.004, SEAM_W), sm); m.position.set((s[0] + s[1]) / 2, TH / 2 - 0.0005, 0); m.userData.txBevel = false; m.castShadow = false; m.userData.noCast = true; seam.add(m);
@@ -159,8 +161,13 @@ window.renderReady = (async () => {
     });
     tie.add(seam); seams.push(sm);
     /* the spill: the seam's light lying on the crib stones either side */
-    const spm = new THREE.MeshBasicMaterial({ name: 'accent-spill', map: glowTex, color: CH.ACCENT, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); spm.userData.txSurface = false;
+    const spm = new THREE.MeshBasicMaterial({ name: 'accent-spill', map: glowTex, color: CH.ACCENT, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); spm.userData.txSurface = false;
     const sp = new THREE.Mesh(new THREE.PlaneGeometry(TL + 0.3, 0.42), spm); sp.rotation.x = -Math.PI / 2; sp.position.set(x, 0.012, -t); sp.renderOrder = 3; sp.userData.txBevel = false; sp.name = 'lit-spill-' + k; TXT.add(R, sp, { cast: false, receive: false }); spills.push(sp);
+    /* the same light standing in the air just over the tie and on the stone tops beside it */
+    const h2 = new THREE.Mesh(new THREE.PlaneGeometry(TL + 0.5, S * 1.05), spm); h2.rotation.x = -Math.PI / 2; h2.position.set(x, TOP + 0.006, -t); h2.renderOrder = 4; h2.userData.txBevel = false; h2.name = 'lit-halo-' + k; TXT.add(R, h2, { cast: false, receive: false });
+    /* its real light: two short range pink lamps low over the crib, so the stones, the tie faces, the plates and the rail web take the colour */
+    /* the last tie's lamps stay off: they would light the crossing's end face and read as one more minute */
+    if (k < NLIT - 1) [-0.38, 0.38].forEach((lx, j) => { const pl = new THREE.PointLight(0xff4fb0, 0.24 + 0.012 * k, k > NLIT - 4 ? 0.8 : 1.05, 1.6); pl.position.set(x + lx, TOP + 0.1, -t + S * 0.42); pl.name = 'lit-lamp-' + k + '-' + j; R.scene.add(pl); });
     dressTie(x, TOP, -t, yaw);
   }
   if (litTies.length !== NLIT || seams.length !== NLIT) throw new Error('drew ' + litTies.length + ' lit ties for ' + NLIT + ' minutes');
@@ -395,7 +402,7 @@ window.renderReady = (async () => {
   const chase = (t, i) => { const ramp = Math.min(1, t / 0.9); return 1 - 0.42 * ramp * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t / 2.6 - i / NLIT))); };
   const base = new THREE.Color(CH.ACCENT);
   seams.forEach((m, i) => { TXT.act(R, litTies[i].children[0], 'fn', { name: 'lit-seam-' + i, fn: (t) => { m.color.copy(base).multiplyScalar(chase(t, i)); } }); });
-  spills.forEach((s, i) => { TXT.act(R, s, 'fn', { name: 'lit-spill-' + i, fn: (t, obj) => { obj.material.opacity = 0.13 * chase(t, i); } }); });
+  spills.forEach((s, i) => { TXT.act(R, s, 'fn', { name: 'lit-spill-' + i, fn: (t, obj) => { obj.material.opacity = 0.2 * chase(t, i); } }); });
   /* the ditch lights alternate as a train does nearing a crossing; at t 0 both are on */
   ditch.forEach((d, i) => TXT.act(R, d, 'fn', { name: 'ditch-light-' + i, fn: (t, obj) => { const ph = Math.sin(2 * Math.PI * t / 1.1 + i * Math.PI); obj.material.opacity = t < 0.05 ? 1 : (ph > 0 ? 1 : 0.18); } }));
   TXT.act(R, headL, 'pulse', { name: 'loco-headlight', amp: 0.12, period: 2.4 });
@@ -410,8 +417,8 @@ window.renderReady = (async () => {
     cx.scale(2, 2);
     [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 80 }); });
     TXLOOK.footWash(cx, { tone: "win", w: CH.W, h: CH.H, height: 210, a: 0.64 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 240 });
-    CH.seat(cx, { sel: '.dek', a: 0.36, fade: 200 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.24, fade: 260 });
+    CH.seat(cx, { sel: '.dek', a: 0.4, fade: 220 });
     CH.seat(cx, { sel: '.tx-site', a: 0.45, fade: 70 });
     CH.seat(cx, { sel: '.src', a: 0.4, fade: 70 });
   }

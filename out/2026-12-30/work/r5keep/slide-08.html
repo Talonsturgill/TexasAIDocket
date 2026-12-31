@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-30, frame 8 of 9, FOR THE NEIGHBORS (c14 c35). LOOK V2 win. Rebuild after panel round 1.
+     THE PORCH SLATE. Standing on a Port Arthur back porch at sundown, close on a green school slate hung by a cotton string
+     from a nail on a turquoise porch post, a three quarter view: worn oak frame, brass corner screws, a chalk ledge full of dust,
+     a felt eraser, old wipe smears and NOT ONE MARK. A stub of chalk hangs on its own string. Beyond the porch rail and a coffee
+     mug, the marsh runs gold to the horizon, where one small generic refinery flare burns. Honey key low from behind the left
+     shoulder. Type top right in the cobalt sky above the flare. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:580px; top:136px; width:420px; text-align:left">Fewer flares was the hope. How many fewer?</h1>
+<p class="dek" id="dek" data-follow="18" style="left:582px; width:418px; text-align:left; font-size:26px; line-height:1.34">TotalEnergies expected fewer flaring events from the pilot. Neither its 2025 release nor the June article says how many were avoided. The slate has a blank row for each of the five forecast events. A neighbor can ask the refinery for that count.</p>
+<script>window.FIG = {"events": 5};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-30-earlysteam-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE LAYOUT, metres, y up. The marsh and its water are y = 0; the porch floor stands PF above them on piers.
+ * The camera stands on the porch looking out (-z), a touch right and up, so the sky holds the type. */
+const PF = 1.2, EYE = PF + 1.5, FOV = 48;
+const LOOKDIR = [0.15, 0.19, -1];                   /* yaw about 8.5 degrees right, pitch about 11 up */                  /* yaw about 6 degrees right, pitch about 9 up */
+const SL = [-0.11, PF + 1.84, -1.5], SROT = -0.5;   /* the slate's centre and its turn: its face to the low sun, its right edge nearer */
+const SW = 0.7, SH = 0.52, RW = 0.052, SD = 0.026;  /* the oak frame: outer width, height, rail width, depth */
+const RAILZ = -2.8, RAILY = PF + 1.0;               /* the porch rail */
+const FD = 900, FH = 85;                            /* the flare: distance out, stack height */
+
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'events') throw new Error('FIG keys differ: ' + Object.keys(FIG));
+  if (!(Number.isInteger(FIG.events) && FIG.events >= 1 && FIG.events <= 12)) throw new Error('events out of range: ' + FIG.events);
+  const ROWS = FIG.events;   /* one ruled, empty row on the slate per forecast event (figures.json events, c35) */
+  let rowsDrawn = 0;
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'For the neighbors', counter: '08 / 09', src: 'c14 c35', fit: { min: 56, max: 64, maxLines: 4 } });
+
+  /* ---- THE WORLD: the deck's win sky turned to sundown, cobalt and violet overhead, coral and honey on the line ---- */
+  const W2 = Object.assign({}, TXT.worlds.v2win, { zenith: 0x2440c0, horizon: 0xff9f7a, haze: 0xffb98c, sun: 0xffc890, ground: 0x6f9a3c,
+    sunDisc: 0, glow: 0.7, horizonGlow: 0.85, span: 0.26, clouds: 0.55, seed: 31, fogDensity: 0.0005, exposure: 1.0 });
+  W2.rig = { key: { color: 0xffc98a, i: 4.6, radius: 11 }, rim: { color: 0xffd6a8, i: 1.4, pos: [6, 4, -8] },
+             fill: { color: 0x6a5ad8, i: 0.85, pos: [5, 3, 6] }, ambient: { color: 0x7484e0, i: 0.5 } };
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.03, far: 8000, fog: 0.0007 });
+  TXT.frame(R, { fov: FOV, from: [0, EYE, 0], look: [LOOKDIR[0] * 10, EYE + LOOKDIR[1] * 10, LOOKDIR[2] * 10] });
+  TXT.sky(R, W2);
+  const rr = CH.rng(8080);
+  const named = (m, n, cls) => { m.name = n; if (cls !== undefined) m.userData.txSurface = cls; return m; };
+
+  /* ================= THE SLATE ================= */
+  const slate = new THREE.Group(); slate.name = 'slate'; slate.position.set(SL[0], SL[1], SL[2]); slate.rotation.y = SROT;
+  /* the slate panel: deep chalkboard green, fine stone tooth, old wipe smears with a little depth, a dust haze near the ledge. No mark. */
+  const IW = SW - 2 * RW + 0.012, IH = SH - 2 * RW + 0.012;
+  const slatePaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 91 : 91);
+    g.fillStyle = bump ? '#7a7a7a' : '#1b7254'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26000; i++) { const v = r(); g.fillStyle = bump ? (v < 0.5 ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.10)') : (v < 0.5 ? 'rgba(10,40,30,.10)' : 'rgba(120,180,150,.06)'); g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
+    /* broad mottle in the stone */
+    for (let i = 0; i < 40; i++) { const x = r() * w, y = r() * h, R0 = 60 + r() * 180, gr = g.createRadialGradient(x, y, 0, x, y, R0);
+      gr.addColorStop(0, bump ? 'rgba(140,140,140,.10)' : (r() < 0.5 ? 'rgba(18,70,52,.12)' : 'rgba(40,110,82,.09)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - R0, y - R0, R0 * 2, R0 * 2); }
+    /* eraser wipes: long soft arcs of chalk haze, the felt's swing, nothing legible */
+    for (let k = 0; k < 9; k++) {
+      const cx0 = w * (0.15 + 0.7 * r()), cy0 = h * (0.2 + 0.7 * r()), rad = w * (0.25 + 0.35 * r()), a0 = -0.6 + r() * 0.4 + Math.PI, span = 0.7 + r() * 0.6;
+      for (let s = 0; s < 14; s++) {
+        g.strokeStyle = bump ? 'rgba(200,200,200,.05)' : 'rgba(215,236,222,' + (0.008 + 0.008 * r()) + ')';
+        g.lineWidth = 18 + r() * 26; g.lineCap = 'round';
+        g.beginPath(); g.arc(cx0, cy0 + rad, rad + (s - 7) * 3.5, a0 + 0.3, a0 + 0.3 + span); g.stroke();
+      }
+    }
+    /* THE RULED ROWS: ROWS evenly spaced scored lines, each the baseline of one empty writing row */
+    const top = h * 0.06, bot = h * 0.9, pitch = (bot - top) / ROWS;
+    for (let k = 1; k <= ROWS; k++) { const y = top + k * pitch;
+      if (bump) { g.fillStyle = '#202020'; g.fillRect(0, y - 5, w, 11); g.fillStyle = '#d0d0d0'; g.fillRect(0, y + 6, w, 3); }
+      else { g.fillStyle = 'rgba(8,40,28,.6)'; g.fillRect(0, y - 7, w, 3); g.fillStyle = 'rgba(226,138,108,.92)'; g.fillRect(0, y - 4, w, 10); g.fillStyle = 'rgba(255,236,200,.4)'; g.fillRect(0, y + 6, w, 2); rowsDrawn++; } }
+    if (!bump) { const gr = g.createLinearGradient(0, h, 0, h * 0.7); gr.addColorStop(0, 'rgba(220,238,226,.22)'); gr.addColorStop(1, 'rgba(220,238,226,0)'); g.fillStyle = gr; g.fillRect(0, h * 0.7, w, h * 0.3); }
+  };
+  const sMap = CH.canvasTex(THREE, 1024, 768, slatePaint(false));
+  if (rowsDrawn !== FIG.events) throw new Error('the slate has ' + rowsDrawn + ' ruled rows, FIG.events is ' + FIG.events);
+  const sBump = CH.canvasTex(THREE, 1024, 768, slatePaint(true)); sBump.colorSpace = THREE.NoColorSpace;
+  const slateMat = named(new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: sMap, bumpMap: sBump, bumpScale: 0.6, roughness: 0.82, clearcoat: 0.08, clearcoatRoughness: 0.7 }), 'slate-stone-board', false);
+  { const back = TXT.roundedBox(IW, IH, 0.008, 0.002, named(new THREE.MeshStandardMaterial({ color: 0x174a38, roughness: 0.9 }), 'slate-stone-edge', 'concrete')); back.position.set(0, 0, -0.004); slate.add(back);
+    /* the face on a plane with whole 0..1 UVs, so the ruled rows land where the texture draws them */
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(IW, IH), slateMat); p.position.set(0, 0, 0.0005); p.userData.txBevel = false; p.receiveShadow = true; slate.add(p); }
+  /* the oak frame: four honey oak rails, rounded and worn, darker where hands hold it */
+  const oak = named(CH.woodMat(THREE, 0xc8874a, [0.6, 0.6], 17, { roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 }), 'oak-frame-wood', 'wood');
+  const oakV = named(CH.woodMat(THREE, 0xbd7c40, [0.6, 0.6], 29, { roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 }), 'oak-frame-wood-stile', 'wood');
+  [oakV.map, oakV.bumpMap].forEach((t) => { t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; });   /* the stiles' grain runs up the stile */
+  { const top = TXT.roundedBox(SW, RW, SD, 0.009, oak); top.position.set(0, SH / 2 - RW / 2, 0); slate.add(top);
+    const bot = TXT.roundedBox(SW, RW, SD, 0.009, oak); bot.position.set(0, -SH / 2 + RW / 2, 0); slate.add(bot);
+    [-1, 1].forEach((s) => { const st = TXT.roundedBox(RW, SH - 0.004, SD + 0.002, 0.009, oakV); st.position.set(s * (SW / 2 - RW / 2), 0, 0); slate.add(st); });
+    /* the chalk ledge: a lip along the bottom with a groove, and the groove full of dust */
+    const ledge = TXT.roundedBox(SW - 0.06, 0.016, 0.05, 0.006, oak); ledge.position.set(0, -SH / 2 + RW - 0.008, SD / 2 + 0.022); slate.add(ledge);
+    const lip = TXT.roundedBox(SW - 0.06, 0.02, 0.008, 0.003, oak); lip.position.set(0, -SH / 2 + RW + 0.004, SD / 2 + 0.044); slate.add(lip);
+    const dustMap = CH.canvasTex(THREE, 512, 64, (g, w, h) => { const r = CH.rng(5); g.fillStyle = '#e8ece4'; g.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(160,150,130,.25)' : 'rgba(255,255,255,.5)'; g.fillRect(r() * w, r() * h, 2, 2); } for (let i = 0; i < 18; i++) { g.fillStyle = 'rgba(200,170,130,.4)'; g.fillRect(r() * w, 0, 6 + r() * 30, h); } });
+    const dust = new THREE.Mesh(new THREE.BoxGeometry(SW - 0.08, 0.004, 0.032), named(new THREE.MeshStandardMaterial({ color: 0xf4f2ea, map: dustMap, roughness: 1 }), 'chalk-dust-groove', 'concrete'));
+    dust.position.set(0, -SH / 2 + RW, SD / 2 + 0.024); dust.userData.txBevel = false; slate.add(dust);
+    /* a felt eraser left on the ledge: a wood back, grey-blue felt worn white with chalk */
+    const felt = named(new THREE.MeshStandardMaterial({ color: 0x8fa2c8, roughness: 1 }), 'felt-eraser', 'fabric');
+    const eb = TXT.roundedBox(0.12, 0.022, 0.04, 0.008, oakV); eb.position.set(-SW / 2 + 0.15, -SH / 2 + RW + 0.025, SD / 2 + 0.024); slate.add(eb);
+    const ef = TXT.roundedBox(0.118, 0.014, 0.038, 0.005, felt); ef.position.set(-SW / 2 + 0.15, -SH / 2 + RW + 0.008, SD / 2 + 0.024); slate.add(ef);
+  }
+  /* brass corner screws, domed and slotted, and two screw eyes on the top rail for the hanging string */
+  const brass = named(new THREE.MeshPhysicalMaterial({ color: 0xe0a640, metalness: 0.9, roughness: 0.32 }), 'brass-screw', 'metal');
+  const eyes = [];
+  [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sy]) => {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), brass); h.rotation.x = Math.PI / 2; h.scale.y = 0.45;
+    h.position.set(sx * (SW / 2 - RW / 2), sy * (SH / 2 - RW / 2), SD / 2); slate.add(h);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.0016, 0.002), named(new THREE.MeshStandardMaterial({ color: 0x6a4a20, roughness: 0.6 }), 'screw-slot', false)); slot.rotation.z = 0.5 + sx * sy; slot.position.set(h.position.x, h.position.y, SD / 2 + 0.0034); slot.userData.txBevel = false; slate.add(slot);
+  });
+  [-1, 1].forEach((s) => { const e = new THREE.Mesh(new THREE.TorusGeometry(0.008, 0.0018, 8, 24), brass); e.position.set(s * (SW / 2 - 0.09), SH / 2 + 0.008, 0); slate.add(e); eyes.push(e.position.clone()); });
+  TXT.add(R, slate);
+
+  /* ================= THE POST, the nail and the strings ================= */
+  const postPaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 61 : 61);
+    g.fillStyle = bump ? '#909090' : '#21aaa2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 14000; i++) { g.fillStyle = bump ? (r() < 0.5 ? 'rgba(0,0,0,.07)' : 'rgba(255,255,255,.07)') : (r() < 0.5 ? 'rgba(10,90,90,.08)' : 'rgba(160,240,230,.06)'); g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); }
+    /* brush strokes down the grain */
+    for (let i = 0; i < 160; i++) { g.strokeStyle = bump ? 'rgba(60,60,60,.08)' : 'rgba(12,110,104,.08)'; g.lineWidth = 1 + r() * 3; const x = r() * w; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + r() * 6 - 3, h / 3, x + r() * 6 - 3, h * 2 / 3, x + r() * 4 - 2, h); g.stroke(); }
+    /* chips: the paint gone to the grey cedar under it, each with a pale broken edge */
+    for (let i = 0; i < 46; i++) { const x = r() * w, y = r() * h, s = 4 + r() * 22;
+      g.beginPath(); for (let a = 0; a < 9; a++) { const ang = a / 9 * Math.PI * 2, rad = s * (0.5 + 0.6 * r()); const px = x + Math.cos(ang) * rad * 0.6, py = y + Math.sin(ang) * rad * 1.6; if (a) g.lineTo(px, py); else g.moveTo(px, py); } g.closePath();
+      if (bump) { g.fillStyle = 'rgba(30,30,30,.6)'; g.fill(); } else { g.fillStyle = '#a89482'; g.fill(); g.strokeStyle = 'rgba(220,255,248,.6)'; g.lineWidth = 1.5; g.stroke(); } }
+  };
+  const pMap = CH.canvasTex(THREE, 512, 1024, postPaint(false), [1, 2]);
+  const pBump = CH.canvasTex(THREE, 512, 1024, postPaint(true), [1, 2]); pBump.colorSpace = THREE.NoColorSpace;
+  const postMat = named(new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: pMap, bumpMap: pBump, bumpScale: 0.9, roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.5 }), 'turquoise-paint-porch-post', 'paint');
+  const PW = 0.12, PTOP = PF + 3.4;
+  const post = new THREE.Group(); post.name = 'porch-post'; post.position.copy(slate.position); post.rotation.y = SROT;
+  { const b = TXT.roundedBox(PW, PTOP - PF, PW, 0.014, postMat); b.position.set(0, (PF + PTOP) / 2 - SL[1], -SD / 2 - PW / 2 - 0.004); post.add(b);
+    /* a moulded collar where the post meets the rail height, and a base block */
+    const c = TXT.roundedBox(PW + 0.04, 0.05, PW + 0.04, 0.012, postMat); c.position.set(0, PF + 0.12 - SL[1], -SD / 2 - PW / 2 - 0.004); post.add(c); }
+  TXT.add(R, post);
+  /* the nail: a steel shank with a flat head, driven into the post's face above the slate */
+  const steel = named(new THREE.MeshPhysicalMaterial({ color: 0x9aa4b4, metalness: 0.85, roughness: 0.42 }), 'steel-nail', 'metal');
+  const NAIL = new THREE.Vector3(0, SH / 2 + 0.17, -SD / 2 + 0.018);
+  { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.03, 10), steel); sh.rotation.x = Math.PI / 2; sh.position.set(NAIL.x, NAIL.y, NAIL.z - 0.012); slate.add(sh);
+    const hd = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.002, 18), steel); hd.rotation.x = Math.PI / 2; hd.position.set(NAIL.x, NAIL.y, NAIL.z + 0.004); slate.add(hd); }
+  const cotton = named(new THREE.MeshStandardMaterial({ color: 0xf6ead2, roughness: 0.95 }), 'cotton-string', 'fabric');
+  eyes.forEach((e) => { const t = TXT.tube([[e.x, e.y + 0.006, e.z], [e.x * 0.5, (e.y + NAIL.y) / 2, (e.z + NAIL.z) / 2 + 0.002], [NAIL.x + Math.sign(e.x) * 0.003, NAIL.y + 0.002, NAIL.z]], 0.0022, cotton, { segments: 24, radial: 6 }); slate.add(t); });
+  /* the chalk on its own string, tied at the near bottom corner screw; a pivot so it can swing */
+  const chalkPivot = new THREE.Group(); chalkPivot.name = 'chalk-on-string';
+  chalkPivot.position.set(SW / 2 - 0.012, -SH / 2 + 0.02, SD / 2 + 0.004); slate.add(chalkPivot);
+  const CL = 0.2;
+  { const s = TXT.tube([[0, 0, 0], [0.004, -CL * 0.5, 0.006], [0, -CL, 0.008]], 0.0018, cotton, { segments: 16, radial: 6 }); chalkPivot.add(s);
+    const chalkMat = named(new THREE.MeshStandardMaterial({ color: 0xf4f1e6, roughness: 0.98 }), 'chalk-stick', 'concrete');
+    const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0058, 0.055, 18), chalkMat); ch.position.set(0, -CL - 0.026, 0.008); ch.rotation.z = 0.08; chalkPivot.add(ch);
+    const knot = new THREE.Mesh(new THREE.SphereGeometry(0.0035, 10, 8), cotton); knot.position.set(0, -CL + 0.001, 0.008); chalkPivot.add(knot); }
+
+  /* ================= THE PORCH RAIL and the mug on it ================= */
+  const railMat = named(new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: CH.canvasTex(THREE, 512, 1024, postPaint(false), [3, 0.4]), bumpMap: pBump, bumpScale: 0.6, roughness: 0.5, clearcoat: 0.2 }), 'turquoise-paint-porch-rail', 'paint');
+  const rail = new THREE.Group(); rail.name = 'porch-rail';
+  { const top = TXT.roundedBox(7, 0.045, 0.14, 0.012, railMat); top.position.set(1.0, RAILY - 0.0225, RAILZ); rail.add(top);
+    const sub = TXT.roundedBox(7, 0.07, 0.07, 0.01, railMat); sub.position.set(1.0, RAILY - 0.08, RAILZ); rail.add(sub);
+    const bot = TXT.roundedBox(7, 0.06, 0.07, 0.01, railMat); bot.position.set(1.0, PF + 0.1, RAILZ); rail.add(bot);
+    for (let x = -2.4; x < 4.5; x += 0.13) { const b = TXT.roundedBox(0.04, RAILY - PF - 0.2, 0.04, 0.008, railMat); b.position.set(x, (RAILY + PF) / 2 - 0.03, RAILZ); rail.add(b); }
+    const fl = TXT.roundedBox(8, 0.06, 4, 0.01, named(CH.woodMat(THREE, 0xd8a868, [4, 1], 41, { roughness: 0.7, clearcoat: 0.1 }), 'porch-floor-boards', 'wood')); fl.position.set(1, PF - 0.03, -1.2); rail.add(fl);
+  }
+  TXT.add(R, rail);
+  /* a cobalt enamel camp mug, coffee in it, sitting on the rail cap */
+  const MUG = [0.66, RAILY, RAILZ + 0.01];
+  const mug = new THREE.Group(); mug.name = 'coffee-mug'; mug.position.set(MUG[0], MUG[1], MUG[2]); mug.rotation.y = 0.5;
+  { const enamel = named(new THREE.MeshPhysicalMaterial({ color: 0x2456c8, roughness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.2 }), 'cobalt-enamel-mug', 'paint');
+    const rimM = named(new THREE.MeshPhysicalMaterial({ color: 0xf2efe6, roughness: 0.3, clearcoat: 0.6 }), 'enamel-rim-white', 'paint');
+    const b = TXT.lathe([[0.001, 0], [0.04, 0], [0.043, 0.004], [0.043, 0.09], [0.039, 0.09], [0.039, 0.006], [0.001, 0.006]], enamel, { segments: 40 }); mug.add(b);
+    const rimT = new THREE.Mesh(new THREE.TorusGeometry(0.041, 0.0028, 8, 40), rimM); rimT.rotation.x = Math.PI / 2; rimT.position.y = 0.09; mug.add(rimT);
+    const cof = new THREE.Mesh(new THREE.CircleGeometry(0.039, 32), named(new THREE.MeshPhysicalMaterial({ color: 0x5a2e18, roughness: 0.12, clearcoat: 1 }), 'coffee', false)); cof.rotation.x = -Math.PI / 2; cof.position.y = 0.072; mug.add(cof);
+    const hnd = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 10, 24, Math.PI * 1.2), enamel); hnd.position.set(0.045, 0.048, 0); hnd.rotation.z = -Math.PI * 0.6; mug.add(hnd); }
+  TXT.add(R, mug);
+
+  /* ================= THE MARSH: water to the horizon, marsh shelves on it, cordgrass ================= */
+  /* a wind ripple on the water: a tileable normal map of small crossing wavelets, so the channel glitters instead of lying flat */
+  const rippleN = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(313); g.fillStyle = 'rgb(128,128,255)'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1400; i++) { const x = r() * w, y = r() * h, l = 10 + r() * 40, up = r() < 0.5; g.strokeStyle = up ? 'rgba(128,175,240,.55)' : 'rgba(128,80,240,.55)'; g.lineWidth = 2 + r() * 3; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y + (up ? -3 : 3), x + l, y); g.stroke(); } }, [900, 1800]);
+  rippleN.colorSpace = THREE.NoColorSpace;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(9000, 6000), named(new THREE.MeshPhysicalMaterial({ color: 0x2a9a92, roughness: 0.07, metalness: 0.0, envMapIntensity: 0.9, normalMap: rippleN, normalScale: new THREE.Vector2(0.16, 0.16) }), 'marsh-water', false));
+  water.rotation.x = -Math.PI / 2; water.position.set(0, 0, -2990); water.userData.txBevel = false; TXT.add(R, water, { cast: false });
+  const marshTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const r = CH.rng(77); g.fillStyle = '#5f9a38'; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const v = r(); g.fillStyle = v < 0.33 ? 'rgba(200,180,80,.25)' : v < 0.66 ? 'rgba(40,100,40,.3)' : 'rgba(150,190,70,.25)'; g.fillRect(r() * w, r() * h, 2 + r() * 6, 1 + r() * 3); } }, [40, 40]);
+  const marshMat = named(new THREE.MeshStandardMaterial({ color: 0xffffff, map: marshTex, roughness: 0.95 }), 'marsh-cordgrass-mud', 'dirt');
+  const shelf = (z0, z1, x0, x1, seed) => {
+    const r = CH.rng(seed), s = new THREE.Shape(), n = 60;
+    s.moveTo(x0, -z1);
+    for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; s.lineTo(x, -z0 - (z1 - z0) * 0.08 * (Math.sin(i * 0.7 + seed) + r())); }
+    for (let i = n; i >= 0; i--) { const x = x0 + (x1 - x0) * i / n; s.lineTo(x, -z1 + (z1 - z0) * 0.1 * (Math.sin(i * 0.9 + seed * 2) + r())); }
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(s), marshMat); m.rotation.x = -Math.PI / 2; m.position.y = 0.06; m.userData.txBevel = false; m.name = 'marsh-shelf-' + seed; TXT.add(R, m, { cast: false }); return m;
+  };
+  /* the near marsh is the ground: a cordgrass and mud shelf from under the porch out to the first channel */
+  const gnd = TXT.ground(R, { surface: 'grass', size: 200, tile: 6, color: 0x5f9a38, seed: 3080 }); gnd.position.set(10, 0.05, -100); gnd.name = 'near-marsh-ground';
+  shelf(-260, -380, -600, 800, 5);
+  shelf(-FD + 40, -4000, -4000, 4000, 9);
+  const grassCols = [0x6f9a3a, 0x86a844, 0xc8b058, 0x5b8a34, 0xd8b860, 0x9ab04a];
+  TXT.scatter(R, { kind: 'grass', count: 7000, area: [-30, -56, 40, -11], scale: [0.8, 1.45], nearRadius: 30, clumping: 0.3, colors: grassCols, seed: 808, y: 0.06 });
+  TXT.scatter(R, { kind: 'grass', count: 5000, area: [-200, -370, 300, -268], scale: [1.4, 2.4], near: false, clumping: 0.3, colors: grassCols, seed: 809, y: 0.06 });
+
+  /* ================= THE FLARE, small and far, one calm flame and its light on the water ================= */
+  const FX = FD * 0.344;
+  const skyl = K.make('refinery_skyline', { w: 360, seed: 11 }); skyl.position.set(FX - 60, 0.06, -FD - 120); skyl.name = 'far-refinery'; TXT.add(R, skyl);
+  const stack = K.make('flare_stack', { h: FH, r: 0.9, guys: true }); stack.position.set(FX, 0.06, -FD); stack.name = 'flare-stack'; TXT.add(R, stack);
+  const tip = stack.userData.tip; const TIP = new THREE.Vector3(FX + tip[0], tip[1] + 0.06, -FD + tip[2]);
+  const glowT = CH.glowTex(THREE);
+  const flame = new THREE.Group(); flame.name = 'flare-flame'; flame.position.copy(TIP);
+  [[0xff5a14, 18, 36, 14, 0.95], [0xff9024, 13, 25, 10, 1], [0xffd060, 8, 14, 7, 1], [0xfff4d0, 4, 7, 4, 1]].forEach(([c, w, h, y, o], i) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: c, transparent: true, opacity: o, depthWrite: false, fog: false, toneMapped: false }));
+    sp.scale.set(w, h, 1); sp.position.set(0.8 * i * 0.2, y, 0); sp.renderOrder = 30 + i; sp.name = 'flame-lobe-' + i; flame.add(sp); });
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: 0xffa050, transparent: true, opacity: 0.45, depthWrite: false, fog: false }));
+  halo.scale.set(60, 60, 1); halo.position.set(TIP.x, TIP.y + 8, TIP.z); halo.name = 'flare-halo'; halo.renderOrder = 29; R.scene.add(halo);
+  TXT.add(R, flame, { cast: false, receive: false });
+  /* its light on the water: a broken vertical streak of orange glitter on the channel in front of the stack */
+  const streak = new THREE.Group(); streak.name = 'flare-on-water';
+  for (let i = 0; i < 9; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: i % 2 ? 0xffb050 : 0xff8030, transparent: true, opacity: 0.55, depthWrite: false, depthTest: false, fog: false }));
+    sp.scale.set(16 - i, 6, 1); sp.position.set(FX + (rr() - 0.5) * 3, 0.2, -FD + 50 + i * 26); sp.renderOrder = 28; streak.add(sp); }
+  R.scene.add(streak);
+
+  /* ================= THE LIGHT: the low honey sun behind the left shoulder on the slate's face ================= */
+  TXT.deckRig(R, CH.rigSpec(W2, 7, 2048), Object.assign(CH.rigOpts([SL[0], SL[1] - 0.6, SL[2] - 0.6], { distance: 30, shadowFar: 70, normalBias: 0.01 }), { light: { az: -55, el: 34 } }));
+  CH.unacne(R, 0.01);
+
+  /* ================= CHECKS: the slate big and clear of the type, the flare under it and in frame ================= */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  slate.updateMatrixWorld(true);
+  const sp = [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([sx, sy]) => { const v = new THREE.Vector3(sx * SW / 2, sy * SH / 2, SD / 2).applyMatrix4(slate.matrixWorld); return CH.project(THREE, R, [v.x, v.y, v.z]); });
+  const sx1 = Math.max(...sp.map((q) => q[0])), sy0 = Math.min(...sp.map((q) => q[1])), sy1 = Math.max(...sp.map((q) => q[1])), sx0 = Math.min(...sp.map((q) => q[0]));
+  if (sy1 - sy0 < CH.H / 3) throw new Error('the slate is only ' + Math.round(sy1 - sy0) + ' px tall; it must own a third of the frame');
+  if (sx1 > Math.min(hk.left, dk.left) - 12) throw new Error('the slate reaches x ' + Math.round(sx1) + ', under the type at ' + Math.round(Math.min(hk.left, dk.left)));
+  if (sx1 - Math.max(0, sx0) < CH.W * 0.4) throw new Error('the slate is only ' + Math.round(sx1 - Math.max(0, sx0)) + ' px wide in frame');
+  const fTop = CH.project(THREE, R, [TIP.x, TIP.y + 16, TIP.z]), fBase = CH.project(THREE, R, [FX, 0, -FD]);
+  if (fTop[1] < dk.bottom + 14) throw new Error('the flame top at y ' + Math.round(fTop[1]) + ' runs into the dek ending ' + Math.round(dk.bottom));
+  if (fTop[0] < dk.left || fTop[0] > CH.W - 70) throw new Error('the flare stands at x ' + Math.round(fTop[0]) + ', outside the quiet right half');
+  if (fBase[1] - fTop[1] < 90) throw new Error('the flare is only ' + Math.round(fBase[1] - fTop[1]) + ' px tall; it must read at thumb size');
+  console.log('slate px', [sx0, sy0, sx1, sy1].map(Math.round), 'flare', fTop.map(Math.round), fBase.map(Math.round), 'dek bottom', Math.round(dk.bottom));
+
+  /* ================= THE FILM: the chalk swings on its string, the slate sways a hair on its nail, the far flame breathes ================= */
+  TXT.act(R, chalkPivot, 'swing', { name: 'chalk-swing', axis: 'z', amp: 0.16, period: 2.6 });
+  TXT.act(R, flame, 'fn', { name: 'flame-breathe', fn: (t, obj, rest) => { const w = 2 * Math.PI * t; const k = 1 + 0.12 * Math.sin(w / 0.7) + 0.07 * Math.sin(w / 0.31);
+    obj.scale.set(rest.scale.x * (2 - k), rest.scale.y * k, rest.scale.z); obj.rotation.z = 0.05 * Math.sin(w / 1.9); } });
+  TXT.act(R, halo, 'pulse', { name: 'flare-halo', amp: 0.1, period: 1.1 });
+  TXT.act(R, streak, 'fn', { name: 'glitter', fn: (t, obj) => { obj.children.forEach((s, i) => { s.material.opacity = 0.3 + 0.3 * (0.5 + 0.5 * Math.sin(2 * Math.PI * t * 1.4 + i * 1.7)); }); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.62, fade: 80 }); });
+    TXLOOK.footWash(cx, { tone: 'win', w: CH.W, h: CH.H, height: 170, a: 0.4 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.36, fade: 110 });
+    CH.seat(cx, { sel: '.src', a: 0.5, fade: 110 });
+    CH.seat(cx, { sel: '.tx-site', a: 0.4, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

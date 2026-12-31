@@ -14,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:72px; top:112px; width:936px; text-align:center">It scored 75 percent. They didn't keep it</h1>
-<p class="dek" id="dek" data-follow="22" style="left:378px; width:324px; text-align:center; font-size:25px">A second model predicted the level inside the coke drums. Switching drums also depends on conditions outside its scope.</p>
+<h1 class="hook" id="hook" style="left:72px; top:146px; width:936px; text-align:center">It scored 75 percent. They didn't keep it</h1>
+<p class="dek" id="dek" data-follow="30" style="left:392px; width:296px; text-align:center; font-size:24px">A second model predicted the level inside the coke drums. Switching drums also depends on conditions outside its scope.</p>
 <script>window.FIG = {"score_right": 3, "score_of": 4};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -33,8 +33,8 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 /* ---- THE LAYOUT, metres ---- */
 const DD = 12, DH = 30;                  /* drum diameter and height (kit options) */
 const DX = 12.3;                         /* the drums stand at x = -DX and +DX */
-const DECK_Y = 17;                       /* the elevated deck between them */
-const FOV = 31.4, FROM = [0, 12, 80], LOOK = [0, 19.8, 0];
+const DECK_Y = 11;                       /* the elevated deck between them */
+const FOV = 31.4, FROM = [0, 18, 80], LOOK = [0, 20, 0];
 
 window.renderReady = (async () => {
   const FIG = window.FIG;
@@ -46,7 +46,7 @@ window.renderReady = (async () => {
   const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'The one they dropped', counter: '07 / 09', src: 'c21 c38', fit: { min: 60, max: 92, maxLines: 2 } });
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.5, far: 3000, fog: 0 });
   TXT.frame(R, { fov: FOV, from: FROM, look: LOOK });
-  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 340, d: 320, h: 190, radius: 34, top: 0x1636a8 }));
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 340, d: 320, h: 120, radius: 34, wall: 0x3c8ae6, top: 0x1838a6 }));
 
   /* ---- THE GROUND: a warm concrete pad with saw joints, cracks and coke stains ---- */
   const padTex = CH.canvasTex(THREE, 2048, 2048, (g, w, h) => { const rr = CH.rng(91);
@@ -88,9 +88,9 @@ window.renderReady = (async () => {
   cutEdges(drumL); cutEdges(drumR);
 
   /* the inside wall: weld seams in rings and a few verticals, so the back wall reads as plate steel */
-  const seamMat = K.mat('weld-seam-steel', { color: 0xe39a68, metalness: 0.45, roughness: 0.5 });
+  const seamMat = K.mat('weld-seam-steel', { color: 0xcf7a4c, metalness: 0.45, roughness: 0.5 });
   const seams = (drum) => { for (let y = IN.y0 * 1.2; y < IN.y1; y += 2.4) { const t = new THREE.Mesh(new THREE.TorusGeometry(r - 0.015, 0.05, 6, 120, AL), seamMat), hold = new THREE.Group(); t.rotation.set(-Math.PI / 2, 0, 0); t.position.y = y; hold.add(t); hold.rotation.y = -Math.PI / 2 + A0; drum.add(hold); }
-    [Math.PI * 0.75, Math.PI, Math.PI * 1.25].forEach((ph, k) => { const v = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, IN.y1 - IN.y0 * 1.1, 6), seamMat); v.position.set(Math.sin(ph) * (r - 0.02), (IN.y1 + IN.y0 * 1.1) / 2, Math.cos(ph) * (r - 0.02)); drum.add(v); }); };
+    [].forEach((ph, k) => { const v = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, IN.y1 - IN.y0 * 1.1, 6), seamMat); v.position.set(Math.sin(ph) * (r - 0.02), (IN.y1 + IN.y0 * 1.1) / 2, Math.cos(ph) * (r - 0.02)); drum.add(v); }); };
   seams(drumL); seams(drumR);
 
   /* the cone's inner floor under x (the kit's own profile less the wall) */
@@ -100,13 +100,13 @@ window.renderReady = (async () => {
   /* ---- THE COKE: matte porous carbon, black violet, displaced with cavities and strata, a foamy crown, no sparkle ---- */
   const poreCanvas = (bump) => CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const rr = CH.rng(bump ? 61 : 61);
     g.fillStyle = bump ? '#a0a0a0' : '#e4e0ea'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) { const x = rr() * w, y = rr() * h, q = 3 + Math.pow(rr(), 2.2) * 34; g.fillStyle = bump ? 'rgba(20,20,20,0.75)' : 'rgba(70,56,96,0.7)'; g.beginPath(); g.ellipse(x, y, q, q * (0.6 + rr() * 0.5), rr() * 3, 0, 7); g.fill();
+    for (let i = 0; i < 2600; i++) { const x = rr() * w, y = rr() * h, q = 3 + Math.pow(rr(), 2.2) * 34; g.fillStyle = bump ? 'rgba(20,20,20,0.75)' : 'rgba(80,66,108,0.5)'; g.beginPath(); g.ellipse(x, y, q, q * (0.6 + rr() * 0.5), rr() * 3, 0, 7); g.fill();
       g.strokeStyle = bump ? 'rgba(230,230,230,0.5)' : 'rgba(255,250,255,0.25)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x + 1, y - 1.5, q * 1.1, q * 0.8, 0, 3.4, 5.9); g.stroke(); }
     for (let i = 0; i < 14000; i++) { g.fillStyle = bump ? 'rgba(40,40,40,0.5)' : 'rgba(90,76,120,0.4)'; g.fillRect(rr() * w, rr() * h, 2, 2); } }, [1, 1]);
   const poreMap = poreCanvas(false), poreBump = poreCanvas(true); poreBump.colorSpace = THREE.NoColorSpace;
   const cokeMat = new THREE.MeshStandardMaterial({ name: 'coke-porous-matte', vertexColors: true, map: poreMap, bumpMap: poreBump, bumpScale: 2.2, roughness: 0.96, metalness: 0 });
   cokeMat.userData.txSurface = false;
-  const cA = new THREE.Color(0x3b2b6c), cB = new THREE.Color(0x5a45a2), cF = new THREE.Color(0x8b7acb), cS = new THREE.Color(0x1d1440), cW = new THREE.Color(0x2c2158);
+  const cA = new THREE.Color(0x33255f), cB = new THREE.Color(0x4f3d94), cF = new THREE.Color(0x8574c4), cS = new THREE.Color(0x1d1440), cW = new THREE.Color(0x24306e);
   const makeCoke = (level, amp, seed, bore) => {
     const g = new THREE.Group(), rnd = CH.rng(seed), zc = 0.38 * r;
     const blobs = []; for (let i = 0; i < 16; i++) blobs.push([(rnd() - 0.5) * 2 * r, -rnd() * r, 0.8 + rnd() * 1.8, (rnd() - 0.5) * amp]);
@@ -132,7 +132,7 @@ window.renderReady = (async () => {
         const pit = edge * pitAt(x, y), dz = edge * (0.18 * TX.fbm2(x * 1.0, y * 1.0 + seed, { octaves: 4 }) + 0.14 * (strata(x, y) - 0.5) - pit * 0.6);
         let zz = zc + dz, wet = 0;
         if (inCh && y > bore.yBot) { const k = Math.min(1, (y - bore.yBot) / 0.6); zz = zc + (bore.zb - Math.sqrt(bore.hb * bore.hb - x * x) - 0.25 * Math.abs(TX.fbm2(x * 2.4, y * 1.2, { octaves: 3 })) - zc) * k + dz * (1 - k) * 0.5; wet = k; }
-        P2.push(x, y, zz); U2.push(x / 3, y / 3); colAt(y, yt, x, pit, c); if (wet) c.lerp(cW, 0.55 * wet); C2.push(c.r, c.g, c.b); } }
+        P2.push(x, y, zz); U2.push(x / 3, y / 3); colAt(y, yt, x, pit, c); if (wet) c.lerp(cW, 0.8 * wet); C2.push(c.r, c.g, c.b); } }
     for (let i = 0; i < mx; i++) for (let j = 0; j < my; j++) { const a = i * (my + 1) + j, b = a + my + 1; I2.push(a, b, a + 1, b, b + 1, a + 1); }
     const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(P2, 3)); fg.setAttribute('color', new THREE.Float32BufferAttribute(C2, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(U2, 2)); fg.setIndex(I2); fg.computeVertexNormals();
     const face = new THREE.Mesh(fg, cokeMat); face.name = 'coke-section'; face.userData.txBevel = false; g.add(face);
@@ -159,12 +159,17 @@ window.renderReady = (async () => {
   const LEVEL1 = IN.y0 + (IN.y1 - IN.y0) * 0.5;
   const coke1 = makeCoke(LEVEL1, 2.6, 3, null); drumL.add(coke1);
   /* the level the model guessed: one painted line round the inner wall at one height, the foam crossing it both ways */
-  const markMat = K.mat('level-mark-paint', { color: 0x2fd8c8, roughness: 0.45, clearcoat: 0.3 });
-  { const t = new THREE.Mesh(new THREE.TorusGeometry(r - 0.02, 0.16, 12, 160, AL), markMat), hold = new THREE.Group(); t.rotation.set(-Math.PI / 2, 0, 0); t.position.y = LEVEL1; t.userData.txBevel = false; hold.add(t); hold.rotation.y = -Math.PI / 2 + A0; hold.name = 'level-mark'; drumL.add(hold); }
+  const markMat = new THREE.MeshStandardMaterial({ name: 'level-mark-paint', color: 0x3ff0dc, emissive: 0x0f7f74, emissiveIntensity: 0.5, roughness: 0.45 });
+  { const t = new THREE.Mesh(new THREE.TorusGeometry(r - 0.04, 0.24, 12, 160, AL), markMat), hold = new THREE.Group(); t.rotation.set(-Math.PI / 2, 0, 0); t.position.y = LEVEL1; t.userData.txBevel = false; hold.add(t); hold.rotation.y = -Math.PI / 2 + A0; hold.name = 'level-mark'; drumL.add(hold); }
+  { /* and the same level drawn across the cut, a taut turquoise rod between the two cut edges, so the crown is seen
+       heaving above it and sagging below it in front */
+    const zr = 0.38 * r + 0.12, xr = Math.sqrt(r * r - zr * zr) - 0.02;
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2 * xr, 20), markMat); rod.rotation.z = Math.PI / 2; rod.position.set(0, LEVEL1, zr); rod.name = 'level-rod'; rod.userData.txBevel = false; rod.castShadow = true; drumL.add(rod);
+    [-1, 1].forEach((sd) => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.3, 24), CH.M.steel); cap.rotation.z = Math.PI / 2; cap.position.set(sd * (xr - 0.1), LEVEL1, zr); drumL.add(cap); }); }
   { /* the wall above the coke is streaked where it has stood higher and lower: drips and tide lines */
     const tex = CH.canvasTex(THREE, 1024, 512, (g, w, h) => { const rr = CH.rng(77); g.clearRect(0, 0, w, h);
       for (let k = 0; k < 5; k++) { const y = h * (0.92 - k * 0.17 - rr() * 0.05); g.strokeStyle = 'rgba(42,28,70,' + (0.5 - k * 0.08) + ')'; g.lineWidth = 7 + rr() * 10; g.filter = 'blur(2px)'; g.beginPath(); for (let x = 0; x <= w; x += 8) { const yy = y + Math.sin(x * 0.02 + k) * 9 + (rr() - 0.5) * 5; x ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); }
-      g.filter = 'blur(1px)'; for (let i = 0; i < 120; i++) { const x = rr() * w, y0 = h * (0.5 + rr() * 0.5), L = 30 + rr() * 140, wd = 4 + rr() * 10; const gr = g.createLinearGradient(0, y0 - L, 0, y0); gr.addColorStop(0, 'rgba(42,28,70,0)'); gr.addColorStop(1, 'rgba(42,28,70,' + (0.25 + rr() * 0.3) + ')'); g.fillStyle = gr; g.fillRect(x, y0 - L, wd, L); }
+      g.filter = 'blur(1px)'; for (let i = 0; i < 34; i++) { const x = rr() * w, y0 = h * (0.5 + rr() * 0.5), L = 30 + rr() * 140, wd = 6 + rr() * 14; const gr = g.createLinearGradient(0, y0 - L, 0, y0); gr.addColorStop(0, 'rgba(42,28,70,0)'); gr.addColorStop(1, 'rgba(42,28,70,' + (0.25 + rr() * 0.3) + ')'); g.fillStyle = gr; g.fillRect(x, y0 - L, wd, L); }
       g.filter = 'none'; });
     const tm = new THREE.MeshStandardMaterial({ name: 'coke-residue-film', map: tex, transparent: true, depthWrite: false, roughness: 0.75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }); tm.userData.txSurface = false;
     const film = (drum, lv) => { const y0 = lv - 1.5, y1 = lv + 7, f = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(r - 0.03, y0), new THREE.Vector2(r - 0.03, y1)], 128, A0, AL), tm);
@@ -174,23 +179,23 @@ window.renderReady = (async () => {
 
   /* the right drum: being cut. A bore drilled from the top down to yBot, opening into the section as a channel */
   const LEVEL2 = IN.y0 + (IN.y1 - IN.y0) * 0.62;
-  const BORE = { zb: 0.38 * r - 0.55, hb: 1.75, yBot: 10.6 };
+  const BORE = { zb: 0.38 * r - 0.9, hb: 2.2, yBot: 9.4 };
   const coke2 = makeCoke(LEVEL2, 1.3, 11, BORE); drumR.add(coke2);
   if (!(coke2.userData.chw > 1.2)) throw new Error('the bore does not open into the section: ' + coke2.userData.chw);
   /* the drill stem down through the top flange into the bore, its head over the bore floor, two jets pointing DOWN */
   const stemMat = K.mat('es-drillstem-steel', { color: 0xd4dbe8, metalness: 0.9, roughness: 0.3 });
   const drill = new THREE.Group(); drill.name = 'drill-stem'; drill.position.z = BORE.zb; drumR.add(drill);
-  const yHead = BORE.yBot + 2.3, yTop = IN.y1 + RO * 0.55 + RO * 0.3 + 0.7;
+  const yHead = BORE.yBot + 3.4, yTop = IN.y1 + RO * 0.55 + RO * 0.3 + 0.25;
   const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, yTop - yHead, 32), stemMat); stem.position.y = (yTop + yHead) / 2; drill.add(stem);
   for (let y = yHead + 1.6; y < yTop - 0.5; y += 3) { const j = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.42, 32), stemMat); j.position.y = y; drill.add(j); }
   const head = new THREE.Mesh(new THREE.LatheGeometry([[0.01, -0.7], [0.4, -0.62], [0.55, -0.2], [0.55, 0.55], [0.34, 0.9], [0.24, 1.2]].map((p) => new THREE.Vector2(p[0], p[1])), 48), stemMat); head.position.y = yHead; drill.add(head);
-  const JA = 0.92;                     /* the jets point this many radians below the horizontal */
+  const JA = 1.08;                     /* the jets point this many radians below the horizontal */
   const jetMat = new THREE.MeshStandardMaterial({ name: 'water-jet', color: 0xffffff, emissive: 0xe6f7ff, emissiveIntensity: 0.55, roughness: 0.25, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }); jetMat.userData.txSurface = false;
   const coreMat = new THREE.MeshStandardMaterial({ name: 'water-jet-core', color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.9, roughness: 0.2 }); coreMat.userData.txSurface = false;
   const jetHits = [];
   [0, Math.PI].forEach((a, n) => { const arm = new THREE.Group(); arm.rotation.y = a; arm.position.y = yHead - 0.35; drill.add(arm);
     const nz = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.4, 20), stemMat); nz.position.set(Math.cos(JA) * 0.6, -Math.sin(JA) * 0.6, 0); nz.rotation.z = Math.PI / 2 + JA; arm.add(nz);
-    const L = (BORE.hb - 0.2) / Math.cos(JA), jg = new THREE.ConeGeometry(0.42, L, 28, 1, true); jg.rotateZ(-Math.PI / 2); jg.translate(L / 2 + 0.7, 0, 0); jg.rotateZ(-JA);
+    const L = (BORE.hb - 0.2) / Math.cos(JA), jg = new THREE.ConeGeometry(0.34, L, 28, 1, true); jg.rotateZ(Math.PI / 2); jg.translate(L / 2 + 0.7, 0, 0); jg.rotateZ(-JA);
     const jet = new THREE.Mesh(jg, jetMat); jet.userData.txBevel = false; jet.castShadow = false; jet.name = 'jet-' + n; arm.add(jet);
     const cg = new THREE.CylinderGeometry(0.05, 0.08, L, 12); cg.rotateZ(-Math.PI / 2); cg.translate(L / 2 + 0.7, 0, 0); cg.rotateZ(-JA); const core = new THREE.Mesh(cg, coreMat); core.userData.txBevel = false; core.castShadow = false; arm.add(core);
     jetHits.push(new THREE.Vector3(Math.cos(a) * (L + 0.7) * Math.cos(JA), yHead - 0.35 - (L + 0.7) * Math.sin(JA), -Math.sin(a) * (L + 0.7) * Math.cos(JA))); });
@@ -201,11 +206,20 @@ window.renderReady = (async () => {
     for (let i = 0; i < 1500; i++) { const a = rr() * 6.283, d = c * Math.pow(rr(), 0.8) * 0.92, s = 1 + rr() * 4 * (1 - d / c), al = 0.6 * (1 - d / c) + 0.1; g.fillStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')'; g.beginPath(); g.arc(c + Math.cos(a) * d, c + Math.sin(a) * d, s, 0, 7); g.fill(); }
     const gr = g.createRadialGradient(c, c, 0, c, c, c * 0.7); gr.addColorStop(0, 'rgba(255,255,255,.65)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
   const sprays = [];
-  jetHits.forEach((p, n) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprayTex, transparent: true, depthWrite: false, opacity: 0.92 })); sp.scale.set(2.6, 2.0, 1); sp.position.copy(p); sp.position.y += 0.3; sp.name = 'spray-' + n; drill.add(sp); sprays.push(sp); });
-  { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprayTex, transparent: true, depthWrite: false, opacity: 0.7 })); sp.scale.set(3.4, 1.6, 1); sp.position.set(0, BORE.yBot + 0.5, 0); drill.add(sp); sprays.push(sp); }
+  jetHits.forEach((p, n) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprayTex, transparent: true, depthWrite: false, opacity: 0.92 })); sp.scale.set(4.0, 3.2, 1); sp.position.copy(p); sp.position.y += 0.3; sp.name = 'spray-' + n; drill.add(sp); sprays.push(sp); });
+  { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprayTex, transparent: true, depthWrite: false, opacity: 0.7 })); sp.scale.set(5.2, 3.0, 1); sp.position.set(0, BORE.yBot + 1.1, 0.6); drill.add(sp); sprays.push(sp); }
   /* chunks of coke knocked loose, falling in the bore */
   const chunks = new THREE.Group(); chunks.name = 'falling-chunks'; chunks.position.set(0, 0, BORE.zb); drumR.add(chunks);
   { const rr = CH.rng(808); for (let k = 0; k < 9; k++) { const m = new THREE.Mesh(coke2.userData.lumpGeo, coke2.userData.lumpMat), s = 0.12 + rr() * 0.2; m.scale.set(s, s * 0.8, s); m.rotation.set(rr() * 3, rr() * 3, rr() * 3); const a = rr() * 6.28, d = 0.6 + rr() * 0.9; m.position.set(Math.cos(a) * d, BORE.yBot + 0.4 + rr() * 2.2, Math.abs(Math.sin(a)) * d * 0.6); m.castShadow = true; chunks.add(m); } }
+
+  { /* the cut coke, washed out of the right drum's bottom, heaped on the pad under the deck */
+    const hg = new THREE.DodecahedronGeometry(1, 2), pa = hg.attributes.position; for (let i = 0; i < pa.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pa, i); v.multiplyScalar(0.7 + 0.6 * Math.abs(TX.fbm2(v.x * 2 + v.z * 1.3, v.y * 2, { octaves: 2 }))); pa.setXYZ(i, v.x, v.y, v.z); } hg.computeVertexNormals();
+    const hm = new THREE.MeshStandardMaterial({ name: 'coke-lump-heap-matte', color: 0xffffff, map: poreMap, roughness: 0.94, metalness: 0 }); hm.userData.txSurface = false;
+    const heap = new THREE.InstancedMesh(hg, hm, 700), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), rr = CH.rng(404), cl = new THREE.Color();
+    const HX = 0.6, HZ = 1.6, HR = 4.3, HH = 2.4;
+    for (let k = 0; k < heap.count; k++) { const a = rr() * 6.283, d = HR * Math.sqrt(rr()), sz = 0.16 + Math.pow(rr(), 2.4) * 0.6, hh = HH * Math.pow(Math.max(0, 1 - d / HR), 1.3); q.setFromEuler(new THREE.Euler(rr() * 3, rr() * 3, rr() * 3));
+      m4.compose(new THREE.Vector3(HX + Math.cos(a) * d * 1.15, Math.max(sz * 0.4, hh * (0.75 + 0.25 * rr())), HZ + Math.sin(a) * d * 0.7), q, new THREE.Vector3(sz, sz * 0.8, sz)); heap.setMatrixAt(k, m4); heap.setColorAt(k, cl.copy(cA).lerp(cB, rr() * 0.8)); }
+    heap.name = 'coke-heap'; heap.castShadow = heap.receiveShadow = true; heap.userData.txBevel = false; CH.put(heap); }
 
   /* ---- THE DECK: an elevated grated steel deck between the drums on oxide columns and braces ---- */
   const grTex = CH.canvasTex(THREE, 512, 512, (g, w, h) => { const rr = CH.rng(19);
@@ -225,12 +239,32 @@ window.renderReady = (async () => {
   const cols = [[-DW / 2 + 0.4, DZ1 - 0.4], [DW / 2 - 0.4, DZ1 - 0.4], [-DW / 2 + 0.4, DZ0 + 0.4], [DW / 2 - 0.4, DZ0 + 0.4]];
   cols.forEach((p) => { CH.rb(0.5, DECK_Y - 0.55, 0.5, 0.07, oxide, p[0], -(DECK_Y - 0.55) / 2 - 0.55, p[1], deck); CH.rb(0.95, 0.07, 0.95, 0.02, CH.M.steel, p[0], -DECK_Y + 0.07, p[1], deck); });
   /* a mid tie beam and X braces in the front and back bays */
-  [DZ1 - 0.4, DZ0 + 0.4].forEach((z) => { CH.rb(DW - 0.8, 0.45, 0.32, 0.05, oxide, 0, -DECK_Y / 2, z, deck);
-    [[-1, 1], [1, -1]].forEach(([a, b]) => { K.bar([a * (DW / 2 - 0.5), -DECK_Y + 0.6, z], [b * (DW / 2 - 0.5), -DECK_Y / 2 - 0.3, z], 0.09, oxide, 12, deck); K.bar([a * (DW / 2 - 0.5), -DECK_Y / 2 + 0.3, z], [b * (DW / 2 - 0.5), -0.6, z], 0.09, oxide, 12, deck); }); });
+  [DZ0 + 0.4].forEach((z) => { CH.rb(DW - 0.8, 0.45, 0.32, 0.05, oxide, 0, -DECK_Y / 2, z, deck);
+    [[-1, 1], [1, -1]].forEach(([a, b]) => { K.bar([a * (DW / 2 - 0.5), -DECK_Y + 0.6, z], [b * (DW / 2 - 0.5), -0.7, z], 0.09, oxide, 12, deck); }); });
   /* a handrail along the back edge only, so nothing crosses the lamps */
   [-DW / 2 + 0.3, 0, DW / 2 - 0.3].forEach((x) => CH.rb(0.1, 1.15, 0.1, 0.03, yel, x, 0.58, DZ0 + 0.2, deck));
   K.bar([-DW / 2 + 0.3, 1.12, DZ0 + 0.2], [DW / 2 - 0.3, 1.12, DZ0 + 0.2], 0.055, yel, 16, deck);
   K.bar([-DW / 2 + 0.3, 0.6, DZ0 + 0.2], [DW / 2 - 0.3, 0.6, DZ0 + 0.2], 0.045, yel, 16, deck);
+  { /* the cutting operator's shelter on the deck, behind the lamps: navy steel, a flat roof with an overhang, a door, louvres */
+    const cabMat = new THREE.MeshPhysicalMaterial({ name: 'cab-navy-paint', color: 0x22307a, roughness: 0.5, metalness: 0.2, clearcoat: 0.35 }); cabMat.userData.txSurface = 'paint';
+    const CW = DW - 1.6, CHh = 4.4, CD = 3.4, cz = DZ0 + 0.6 + CD / 2;
+    CH.rb(CW, CHh, CD, 0.12, cabMat, 0, CHh / 2, cz, deck);
+    CH.rb(CW + 0.8, 0.3, CD + 0.9, 0.08, CH.M.steel, 0, CHh + 0.15, cz + 0.2, deck);
+    for (let k = 0; k < 9; k++) CH.rb(CW - 0.2, 0.05, 0.08, 0.02, K.mat('cab-rib', { color: 0x2e3e94, roughness: 0.45 }), 0, 0.5 + k * 0.45, cz + CD / 2 + 0.03, deck);
+    const door = CH.rb(1.2, 2.6, 0.1, 0.04, K.mat('cab-door-navy', { color: 0x2c3f98, roughness: 0.35, clearcoat: 0.5 }), -CW / 2 + 1.4, 1.35, cz + CD / 2 + 0.06, deck);
+    CH.rb(0.7, 0.6, 0.06, 0.03, new THREE.MeshPhysicalMaterial({ name: 'cab-door-glass', color: 0x16204e, roughness: 0.05, clearcoat: 1 }), -CW / 2 + 1.4, 2.1, cz + CD / 2 + 0.13, deck);
+    [[CW / 2 - 1.6, 3.2]].forEach(([x, y]) => { CH.rb(1.4, 0.9, 0.12, 0.04, CH.M.steel, x, y, cz + CD / 2 + 0.07, deck); for (let k = 0; k < 5; k++) CH.rb(1.2, 0.06, 0.1, 0.02, K.mat('louvre-dark', { color: 0x1a2258, roughness: 0.6 }), x, y - 0.32 + k * 0.16, cz + CD / 2 + 0.14, deck); }); }
+  { /* the stair up to the deck: two flights and a landing, yellow stringers and rails, galvanised grating treads */
+    const tread = K.mat('stair-tread-galv', { color: 0xc9d2df, metalness: 0.8, roughness: 0.4 });
+    const flight = (x0, y0, x1, y1, z) => { const n = Math.round((y1 - y0) / 0.26);
+      [-0.55, 0.55].forEach((dz) => { K.bar([x0, y0 - DECK_Y, z + dz], [x1, y1 - DECK_Y, z + dz], 0.09, yel, 12, deck); K.bar([x0, y0 - DECK_Y + 1.05, z + dz], [x1, y1 - DECK_Y + 1.05, z + dz], 0.045, yel, 12, deck); });
+      for (let k = 1; k < n; k++) { const t = k / n; CH.rb(0.3, 0.05, 1.05, 0.015, tread, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - DECK_Y + 0.08, z, deck); }
+      for (let k = 1; k < 4; k++) { const t = k / 4; CH.rb(0.05, 1.05, 0.05, 0.01, yel, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - DECK_Y + 0.55, z + 0.55, deck); } };
+    const yL = DECK_Y / 2, xL = DW / 2 - 1.6;
+    flight(-DW / 2 + 1.4, 0.05, xL - 0.7, yL, -0.9);
+    CH.rb(1.6, 0.14, 3.6, 0.03, grateMat, xL, yL - DECK_Y, -2.05, deck);
+    flight(xL - 0.7, yL, -DW / 2 + 1.4, DECK_Y - 0.05, -3.2);
+    [[xL + 0.7, -0.4], [xL + 0.7, -3.7]].forEach(([x, z]) => CH.rb(0.24, yL, 0.24, 0.04, oxide, x, yL / 2 - DECK_Y, z, deck)); }
   deck.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); CH.put(deck);
 
   /* ---- THE SCORE: FIG.score_of big guarded lamps on trunnion yokes along the deck's front edge, FIG.score_right lit ---- */
@@ -238,7 +272,7 @@ window.renderReady = (async () => {
   const hoodMat = castMat.clone(); hoodMat.name = 'cast-iron-hood'; hoodMat.side = THREE.DoubleSide;
   const galv = K.mat('galv-steel-plate', { color: 0xc8d1de, metalness: 0.85, roughness: 0.35 });
   const guardMat = K.mat('wire-guard-steel', { color: 0xe6ebf2, metalness: 0.9, roughness: 0.25 });
-  const lampOn = new THREE.MeshStandardMaterial({ name: 'lamp-lens-lit', color: 0xfff1cf, emissive: 0xffd88e, emissiveIntensity: 3.4, roughness: 0.15 }); lampOn.userData.txSurface = false;
+  const lampOn = new THREE.MeshStandardMaterial({ name: 'lamp-lens-lit', color: 0xffe9b4, emissive: 0xffc768, emissiveIntensity: 4.2, roughness: 0.15 }); lampOn.userData.txSurface = false;
   const lampOff = new THREE.MeshPhysicalMaterial({ name: 'lamp-lens-dark', color: 0x1f2a5e, roughness: 0.06, clearcoat: 1, metalness: 0.15 }); lampOff.userData.txSurface = 'glass';
   const bar = new THREE.Group(); bar.name = 'score-lamps';
   const n = FIG.score_of, S = 2.85, BW = n * S, RH = 1.12, CY = 1.55;
@@ -265,7 +299,7 @@ window.renderReady = (async () => {
   if (lensLit.length !== FIG.score_right || lensLit.length + lensDark.length !== FIG.score_of) throw new Error('drew ' + lensLit.length + ' lit of ' + (lensLit.length + lensDark.length) + ', the figures say ' + FIG.score_right + ' of ' + FIG.score_of);
   bar.position.set(0, DECK_Y, DZ1 - 0.75); bar.traverse((m) => { if (m.isMesh && !m.userData.noCast) { m.castShadow = m.receiveShadow = true; } }); CH.put(bar);
   bar.updateMatrixWorld(true);
-  const glows = lensLit.map((m) => { const p = new THREE.Vector3(0, 0.6, 0); m.localToWorld(p); return CH.lampGlow(THREE, R, [p.x, p.y, p.z], 0xffd890, 3.6, 0); });
+  const glows = lensLit.map((m) => { const p = new THREE.Vector3(0, 0.6, 0); m.localToWorld(p); return CH.lampGlow(THREE, R, [p.x, p.y, p.z], 0xffcf78, 5.2, 0); });
   { /* the score bar must span about a third of the frame width */ const a = CH.project(THREE, R, [-BW / 2, DECK_Y + CY, bar.position.z]), b = CH.project(THREE, R, [BW / 2, DECK_Y + CY, bar.position.z]), share = (b[0] - a[0]) / CH.W; if (share < 0.27 || share > 0.42) throw new Error('lamp bar spans ' + share.toFixed(2) + ' of the frame width'); }
 
   /* ---- THE LIGHT: the deck key from the upper left front, so both open drums are lit inside ---- */
@@ -286,8 +320,16 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    ['.kick', '.count', '.tx-site', '.src'].forEach((sl) => { if (document.querySelector(sl)) CH.seat(cx, { sel: sl, a: sl === '.tx-site' ? 0.5 : 0.32, fade: 70 }); });
+    ['.kick', '.count', '.tx-site', '.src'].forEach((sl) => { if (document.querySelector(sl)) CH.seat(cx, { sel: sl, a: sl === '.tx-site' ? 0.45 : sl === '.src' ? 0.62 : 0.22, fade: 70 }); });
+    { /* the cobalt sweep deepens toward the top, where the headline stands */
+      const sk = cx.createLinearGradient(0, 0, 0, 640); sk.addColorStop(0, 'rgba(18,40,150,0.5)'); sk.addColorStop(0.5, 'rgba(18,40,150,0.32)'); sk.addColorStop(1, 'rgba(18,40,150,0)'); cx.fillStyle = sk; cx.fillRect(0, 0, CH.W, 640);
+      /* and down the column between the drums, behind the dek, to the shelter roof */
+      const mk = document.createElement('canvas'); mk.width = CH.W; mk.height = 860; const mg = mk.getContext('2d');
+      const cv = mg.createLinearGradient(0, 300, 0, 860); cv.addColorStop(0, 'rgba(24,52,168,0)'); cv.addColorStop(0.3, 'rgba(24,52,168,0.3)'); cv.addColorStop(0.72, 'rgba(24,52,168,0.28)'); cv.addColorStop(1, 'rgba(24,52,168,0)'); mg.fillStyle = cv; mg.fillRect(0, 300, CH.W, 560);
+      const hx = mg.createLinearGradient(330, 0, 750, 0); hx.addColorStop(0, 'rgba(0,0,0,0)'); hx.addColorStop(0.1, 'rgba(0,0,0,1)'); hx.addColorStop(0.9, 'rgba(0,0,0,1)'); hx.addColorStop(1, 'rgba(0,0,0,0)');
+      mg.globalCompositeOperation = 'destination-in'; mg.fillStyle = hx; mg.fillRect(0, 0, CH.W, 860); cx.drawImage(mk, 0, 0); }
     CH.seat(cx, { sel: '.hook, .dek', a: 0.3, fade: 140 });
+    CH.seat(cx, { sel: '.dek', a: 0.34, fade: 120 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

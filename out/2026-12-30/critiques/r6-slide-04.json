@@ -1,0 +1,32 @@
+{
+ "slide": 4,
+ "round": 6,
+ "score": 8.0,
+ "points": {
+  "only_this_sentence": 9,
+  "one_idea": 9,
+  "composed": 7,
+  "crafted": 7,
+  "unlike_neighbours": 8,
+  "honest": 9
+ },
+ "earlier_fixes": [
+  {
+   "fix": "r5: tall white cumulus on the horizon, clear cobalt for the type, typeWash lowered so the teal smudge goes",
+   "landed": "no",
+   "note": "No clouds. The dark teal smudge behind headline and dek is unchanged and still reads as a soft plate."
+  },
+  {
+   "fix": "r5: thick bolted crossbuck blades, eye raised or lens lengthened so the far ties separate at thumb size",
+   "landed": "partly",
+   "note": "Crossbuck is unchanged thin cards. The tie accent changed from painted tops to inset emissive strips with a bright core; measured down the track centre there are exactly 12 lit ties (FIG.lead_minutes), contiguous, all above the footer, and the far four now separate a little better at 432 px. The strips read as neon tubes laid on the ties, with no spill onto the ballast, a lateral change rather than a gain."
+  }
+ ],
+ "fixes": [
+  "Add three or four tall white cumulus over the horizon prairie, keep a clear deep cobalt patch above them for the type, and drop the typeWash opacity until contrast holds on the sky alone so the teal smudge disappears.",
+  "Let the 12 lit ties glow from within the timber with a soft pink spill onto the ballast beside each one instead of a thin tube on top, and give the crossbuck blades thickness with a bolted centre plate."
+ ],
+ "better_than_previous": false,
+ "verdict": "ship",
+ "render_sha256": "3902542e2aae1cc5b26bd2104bb2a4e4c8a1ccfa24dcb0c3298a113684f10cd8"
+}

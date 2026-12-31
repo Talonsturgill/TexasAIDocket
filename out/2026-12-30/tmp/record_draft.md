@@ -16,7 +16,11 @@
 - One slide critic a round and one flow critic. Round 1: 6.8, 5.9, 5.7, 7.2, 6.9, 6.4, 5.8, 6.6, 5.9 for slides 1 to 9. Round 2: 7.4, 7.6, 6.2, 8.1, 7.5, 6.9, 7.3, 7.0, 7.1.
 - **Only four of the eight frames under 8.0 were sent to a fresh artist after round 2** (3, 6, 8, 9), to keep the last artists of the 27 for the panel. Slides 1 and 5 were edited by hand. Slides 2 and 7 kept their round 2 frames.
 - A closer camera on slide 1 was tried twice and put back, because the kettle ran into the site line and the frame edge.
-@@R3@@
+- Round 3 sent slides 3, 6, 8 and 9 to fresh artists. The rebuilds of 3 (5.6) and 8 (6.6) scored under the frames they replaced and were put back. Rounds 4 to 7 of the slide critic covered repaired frames only, the last at 7.2 for slide 3 and 8.1 for slide 4.
+- The panel's first round scored 7.366 with no hard fail. It asked for a reason a Port Arthur reader should care and something they can do, so slide 8 became a blank slate with one empty row for each of the five forecast events, and its copy says a neighbor can ask the refinery for the count. Slide 7 was rebuilt. Slides 2, 3, 4, 5, 6 and 9 were repaired by hand.
+- The art director refused the cover's kettle three times before accepting it, and refused slide 4 three times after the panel. The last refusal was real. Pink light on the crossing's edge read as a 13th minute.
+- NON-NEGOTIABLE 11 says a bespoke run spawns no art director. One was used because frames 1 and 9 were under the slide critic's 8.0 and nothing else can bind them.
+- Budgets used: all 27 artists, all 8 slide and flow critics.
 
 ## The night's record work
 

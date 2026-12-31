@@ -1,0 +1,415 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-30, frame 9 of 9, THE CLOSE (c25 c26 c29 c36). LOOK V2 win.
+     THE EMPTY SEAT. A high backed turquoise leather operator's chair, spun round to face us, stands empty in front of a
+     horseshoe console; a mug still steaming and a headset are left on the desk. The room's wall IS the annunciator: five
+     steel banks of ten rows by six carry exactly FIG.alarm_tags calm cream glass windows, every one whole in frame, all
+     blank, none lit as a warning; plain cabinet panels carry the curved wall on past both frame edges. Eye 1.2 m, the honey key from the upper left. Headline on the violet ceiling over the far
+     banks; dek on the console fascia. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:124px; width:620px; text-align:left">Would you trust it on your shift?</h1>
+<p class="dek" id="dek" style="left:82px; top:850px; width:560px; font-size:24px; line-height:1.24">In June an alarm guide covering more than 300 coker tags was still in an extended evaluation. Klein said AI on the console isn't plug-and-play and needs support. Every result comes from TotalEnergies or a sponsored article.</p>
+<script>window.FIG = {"alarm_tags": 300};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-30-earlysteam-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE ROOM, in metres. A round control room: the annunciator IS the wall. Ten steel banks of alarm windows stand edge to
+ * edge round a 250 degree arc, dark mullions between them, cabinets under them, a cornice up to the ceiling. The camera
+ * stands near the open side, off the room's axis and swung left, so the banks run from far on the left to near and
+ * large on the right, wrapping past both frame edges. A horseshoe console is concentric with the wall; the empty chair
+ * stands in front of it, turned toward us, on a glossy access floor. */
+const EYE = 1.2, FOV = 62;
+const FROM = [1.5, EYE, 0.6], LOOKAT = [-1.2, 1.36, -5];
+const WR = 2.9, WC = -1.8, CEIL = 3.0;                /* wall radius, the z of the room's centre, the ceiling */
+const CON_R0 = 1.45, CON_R1 = 2.05, CON_TOP = 0.8, CA0 = -100, CA1 = 56;   /* console radii and its arc, degrees */
+const ROWS = 10, NB = 5, DPH = 20, PH0 = -18.5, NF = 3;  /* rows of windows, alarm banks, degrees per bank, the board's centre; NF plain cabinet panels each side carry the wall on past the frame. Columns per bank are FIG.alarm_tags / (ROWS * NB) */
+const SPAN = (NB + 2 * NF) * DPH;
+const ROW_Y0 = 1.55, ROW_Y1 = 2.6;                    /* bottom and top window centres */
+const CHAIR = [1.04, -2.45];                           /* chair foot, x and z */
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'alarm_tags') throw new Error('FIG must carry exactly alarm_tags: ' + keys);
+  const NT = FIG.alarm_tags;
+  if (!Number.isInteger(NT) || NT <= 0 || NT % (ROWS * NB)) throw new Error('alarm_tags ' + NT + ' does not fill ' + NB + ' banks of ' + ROWS + ' even rows');
+  const BC = NT / (ROWS * NB);                         /* columns in each bank */
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Still being tested", counter: "09 / 09", src: "c25 c26 c29 c36", fit: { min: 76, max: 78, maxLines: 2 } });
+  const rad = Math.PI / 180;
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 60, fog: 0 });
+  TXT.frame(R, { fov: FOV, from: FROM, look: LOOKAT });
+  const sweep = TXT.studio(R, Object.assign(CH.studioOpts(), { w: 16, d: 14, h: 5, radius: 1.2, floor: 0x2a2f7a, wall: 0x4a3aa6, top: 0x3a2f8f, env: 0.55, hemi: 0.4 }));
+  if (sweep && sweep.position) sweep.position.y = -7;  /* the studio stays for the light and the room; its sweep drops under the glossy floor */
+
+  const P = (o) => new THREE.MeshPhysicalMaterial(o);
+  /* points on an arc round the room's centre: th in degrees, 0 straight across the room from the camera */
+  const arcPt = (r, th, y) => new THREE.Vector3(r * Math.sin(th * rad), y, WC - r * Math.cos(th * rad));
+  const wallPt = arcPt;
+  const MIRROR = [];                                   /* what stands on the floor near enough to lie in it */
+  const add = (obj, o) => TXT.add(R, obj, o);
+
+  /* ---- THE FLOOR: a raised access floor of 600 mm tiles under a poured clear coat, glossy enough to carry the chair,
+   * the console and the windows' glow. It is laid a little translucent over a mirrored copy of the room. ---- */
+  const TILE = 0.6, FR = 9, TPR = 4, rep = (2 * FR) / (TILE * TPR);
+  const floorTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(91), t = w / TPR;
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < TPR; i++) for (let j = 0; j < TPR; j++) { g.fillStyle = 'rgba(120,120,200,' + (0.04 + r() * 0.1) + ')'; g.fillRect(i * t, j * t, t, t); }
+    for (let i = 0; i < 14000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(60,60,120,.10)' : 'rgba(255,255,255,.12)'; g.fillRect(r() * w, r() * h, 1.5, 1.5); }
+    for (let k = 0; k <= TPR; k++) { const x = k * t; g.fillStyle = 'rgba(30,24,90,.75)'; g.fillRect(x - 3, 0, 6, h); g.fillRect(0, x - 3, w, 6); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x + 3, 0, 2, h); g.fillRect(0, x + 3, w, 2); } }, [rep, rep]);
+  const floorMat = P({ name: 'epoxy-access-floor-violet', color: 0x4a42a8, map: floorTex, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.8 });
+  floorMat.userData.txSurface = false;
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(FR, 120), floorMat); floor.rotation.x = -Math.PI / 2; floor.rotation.z = 0.55; floor.position.y = 0.002; floor.userData.txBevel = false; floor.renderOrder = -1;
+  add(floor, { cast: false });
+  const under = new THREE.Mesh(new THREE.CircleGeometry(FR, 64), new THREE.MeshBasicMaterial({ name: 'floor-underlay', color: 0x231f63 })); under.rotation.x = -Math.PI / 2; under.position.y = -3.2; under.material.userData.txSurface = false; under.userData.txBevel = false; add(under, { cast: false, receive: false });
+
+  /* ---- THE SHELL: a deep navy wall behind the banks (it shows only in the mullion recesses) and a violet ceiling ---- */
+  const wallMat = P({ name: 'painted-wall-navy', color: 0x2a2478, roughness: 0.8, side: THREE.DoubleSide });
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(WR, WR, CEIL, 240, 1, true, Math.PI - (SPAN / 2 + 8) * rad, (SPAN + 16) * rad), wallMat);
+  wall.position.set(0, CEIL / 2, WC); add(wall, { cast: false });
+  const ceilTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(23); g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 30000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(90,80,150,.07)' : 'rgba(255,255,255,.08)'; g.fillRect(r() * w, r() * h, 2, 2); } }, [4, 4]);
+  const ceil = new THREE.Mesh(new THREE.CircleGeometry(9, 96), P({ name: 'painted-ceiling-violet', color: 0x7a64e0, map: ceilTex, roughness: 0.92, side: THREE.DoubleSide }));
+  ceil.rotation.x = Math.PI / 2; ceil.position.y = CEIL; ceil.userData.txBevel = false; add(ceil, { cast: false, receive: false });
+
+  /* ---- THE ANNUNCIATOR: NB banks round the wall, each a steel framed teal enamel panel tilted a little toward the room,
+   * holding ROWS x BC windows. Each window is a chamfered cast bezel (a frame with a hole), a frosted lamp recessed in
+   * it and a pillowed glass lens over the lamp. A two door cabinet stands under each bank and a cornice above it runs up
+   * to the ceiling. Dark mullions stand between the banks so the banks stay apart at any size. ---- */
+  const BR = WR - 0.1, rowStep = (ROW_Y1 - ROW_Y0) / (ROWS - 1), YM = (ROW_Y0 + ROW_Y1) / 2;
+  const BW = 2 * BR * Math.sin(DPH * rad / 2) * 0.88, BH = (ROW_Y1 - ROW_Y0) + rowStep + 0.08;
+  const colStep = (BW - 0.1) / BC, winW = colStep * 0.88, winH = rowStep * 0.88;
+  const steel = P({ name: 'brushed-steel-frame', color: 0xc9d2e2, metalness: 0.85, roughness: 0.32 });
+  const enamel = P({ name: 'enamel-board-teal', color: 0x146a74, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.22 });
+  const cabMat = P({ name: 'enamel-cabinet-teal', color: 0x1b7d86, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.25 });
+  const mullMat = P({ name: 'brushed-steel-mullion', color: 0x56628a, metalness: 0.7, roughness: 0.42, anisotropy: 0.5, envMapIntensity: 0.32 });
+  const slotMat = P({ name: 'painted-recess-navy', color: 0x10184a, roughness: 0.7 });
+  const rrect = (sh, w, h, r) => { const x = -w / 2, y = -h / 2; sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h); sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y); return sh; };
+  const holeW = winW * 0.74, holeH = winH * 0.68;
+  const bezShape = rrect(new THREE.Shape(), winW, winH, 0.012); bezShape.holes.push(rrect(new THREE.Path(), holeW, holeH, 0.008));
+  const bezelGeo = new THREE.ExtrudeGeometry(bezShape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.007, bevelSize: 0.007, bevelSegments: 1, curveSegments: 3 });
+  const lampGeo = TXT.roundedBox(holeW, holeH, 0.006, 0.0025, null);
+  const glassGeo = TXT.roundedBox(holeW * 0.98, holeH * 0.98, 0.014, 0.0065, null, { segments: 4 });
+  const bezelMat = P({ name: 'cast-alu-bezel', color: 0xb9c6d6, metalness: 0.8, roughness: 0.26 });
+  const lampTex = CH.canvasTex(THREE, 128, 96, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * 0.45, 4, w / 2, h / 2, w * 0.64); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.5, '#f7eedc'); gr.addColorStop(1, '#cdb894'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const r = CH.rng(5); for (let i = 0; i < 1400; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,.2)' : 'rgba(160,130,90,.10)'; g.fillRect(r() * w, r() * h, 1, 1); } });
+  const lampMat = new THREE.MeshBasicMaterial({ name: 'lamp-frosted-glow', color: 0xffffff, map: lampTex, toneMapped: false }); lampMat.userData.txSurface = false;
+  const glassMat = P({ name: 'glass-lens-clear', color: 0xfffaf0, roughness: 0.05, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.32, depthWrite: false, envMapIntensity: 1.8 });
+  glassMat.userData.txSurface = false;
+  const bezels = new THREE.InstancedMesh(bezelGeo, bezelMat, NT), lamps = new THREE.InstancedMesh(lampGeo, lampMat, NT), glass = new THREE.InstancedMesh(glassGeo, glassMat, NT);
+  const m4 = new THREE.Matrix4(), tm = new THREE.Matrix4(), col = new THREE.Color(), rr = CH.rng(3091);
+  const warm = new THREE.Color(1.0, 0.85, 0.6), cool = new THREE.Color(0.96, 0.94, 0.86);
+  const centres = [], corners = [], banks = [];
+  let n = 0;
+  const CAB0 = 0.7, CAB1 = YM - BH / 2 - 0.05, CORN = CEIL - 0.04;
+  for (let b = -NF; b < NB + NF; b++) {
+    const ph = PH0 - NB * DPH / 2 + DPH * (b + 0.5), blank = b < 0 || b >= NB;
+    const bank = new THREE.Group(); bank.name = (blank ? 'plain-panel-' : 'annunciator-bank-') + b;
+    bank.position.copy(wallPt(BR, ph, YM)); bank.rotation.order = 'YXZ'; bank.rotation.y = -ph * rad; bank.rotation.x = 0.05;
+    const frame = TXT.roundedBox(BW, BH, 0.1, 0.026, steel); bank.add(frame);
+    const face = TXT.roundedBox(BW - 0.05, BH - 0.05, 0.02, 0.008, enamel); face.position.z = 0.05; bank.add(face);
+    const brow = TXT.roundedBox(BW + 0.02, 0.03, 0.1, 0.012, steel); brow.position.set(0, BH / 2 + 0.01, 0.06); bank.add(brow);
+    if (blank) { const pl = TXT.roundedBox(BW - 0.16, BH - 0.16, 0.03, 0.012, cabMat); pl.position.set(0, 0, 0.07); bank.add(pl); }
+    /* the cabinet under the bank: a steel carcass, two enamel doors with a shadow gap, chrome pulls */
+    const cabH = CAB1 - CAB0, cabY = (CAB0 + CAB1) / 2 - YM;
+    const carc = TXT.roundedBox(BW, cabH, 0.12, 0.02, steel); carc.position.set(0, cabY, -0.02); bank.add(carc);
+    const kick = TXT.roundedBox(BW - 0.02, 0.1, 0.04, 0.006, P({ name: 'brushed-steel-kick-plate', color: 0xaeb8c8, metalness: 0.9, roughness: 0.38 })); kick.position.set(0, CAB0 - YM + 0.05, 0.03); bank.add(kick);
+    [-1, 1].forEach((sd) => { const dw = BW / 2 - 0.05, dh = cabH - 0.16, dy = cabY + 0.05;
+      const dr = TXT.roundedBox(dw, dh, 0.025, 0.01, cabMat); dr.position.set(sd * (BW / 4 - 0.005), dy, 0.05); bank.add(dr);
+      /* a raised field inside a routed seam, so each door has a lit and a shadowed edge */
+      const fld = TXT.roundedBox(dw - 0.1, dh - 0.14, 0.014, 0.006, cabMat); fld.position.set(sd * (BW / 4 - 0.005), dy, 0.068); bank.add(fld);
+      /* a recessed finger pull: a dark slot under a steel lip, on the meeting edge */
+      const slot = TXT.roundedBox(0.026, 0.15, 0.012, 0.005, slotMat); slot.position.set(sd * 0.03, dy + 0.06, 0.06); bank.add(slot);
+      const lipP = TXT.roundedBox(0.03, 0.012, 0.024, 0.004, steel); lipP.position.set(sd * 0.03, dy + 0.14, 0.07); bank.add(lipP); });
+    /* the cornice from the brow up to the ceiling */
+    const cH = CORN - (YM + BH / 2 + 0.03), corn = TXT.roundedBox(BW + 0.02, cH, 0.14, 0.02, cabMat); corn.position.set(0, BH / 2 + 0.03 + cH / 2, 0.0); bank.add(corn);
+    const inset = TXT.roundedBox(BW - 0.12, cH - 0.1, 0.03, 0.012, enamel); inset.position.set(0, BH / 2 + 0.03 + cH / 2, 0.07); bank.add(inset);
+    const lip = TXT.roundedBox(BW + 0.04, 0.025, 0.18, 0.01, steel); lip.position.set(0, CORN - YM - 0.02, 0.02); bank.add(lip);
+    add(bank); bank.updateMatrixWorld(true); MIRROR.push(bank); if (blank) continue; banks.push(bank);
+    for (let i = 0; i < ROWS; i++) for (let j = 0; j < BC; j++) {
+      const x = -BW / 2 + 0.05 + colStep * (j + 0.5), y = -BH / 2 + 0.04 + rowStep * (0.5 + i);
+      tm.makeTranslation(x, y, 0.067); m4.multiplyMatrices(bank.matrixWorld, tm); bezels.setMatrixAt(n, m4);
+      tm.makeTranslation(x, y, 0.066); m4.multiplyMatrices(bank.matrixWorld, tm); lamps.setMatrixAt(n, m4);
+      tm.makeTranslation(x, y, 0.077); m4.multiplyMatrices(bank.matrixWorld, tm); glass.setMatrixAt(n, m4);
+      const k = 0.74 + 0.16 * rr();
+      col.copy(warm).lerp(cool, rr()).multiplyScalar(k); lamps.setColorAt(n, col);
+      centres.push(new THREE.Vector3(x, y, 0.077).applyMatrix4(bank.matrixWorld));
+      corners.push([-1, 1].flatMap((sx) => [-1, 1].map((sy) => new THREE.Vector3(x + sx * (winW / 2 + 0.007), y + sy * (winH / 2 + 0.007), 0.08).applyMatrix4(bank.matrixWorld)))); n++;
+    }
+  }
+  [bezels, lamps, glass].forEach((im) => { im.frustumCulled = false; im.userData.txBevel = false; });
+  bezels.name = 'window-bezels'; lamps.name = 'alarm-windows'; glass.name = 'window-lenses';
+  add(bezels, { cast: false }); add(lamps, { cast: false, receive: false }); add(glass, { cast: false, receive: false });
+  if (lamps.count !== NT || glass.count !== NT || bezels.count !== NT || n !== NT || centres.length !== NT) throw new Error('drew ' + n + ' windows for ' + NT + ' alarm tags');
+  if (banks.length * ROWS * BC !== NT) throw new Error('banks hold ' + banks.length * ROWS * BC + ' windows for ' + NT);
+  /* the mullions between and beside the banks, floor to ceiling, set a little proud */
+  const mullW = 2 * BR * Math.sin(DPH * rad / 2) - BW + 0.04;
+  for (let k = -NF; k <= NB + NF; k++) { const ph = PH0 + (k - NB / 2) * DPH; const ml = TXT.roundedBox(mullW, CEIL - 0.02, 0.2, 0.02, mullMat); ml.position.copy(wallPt(BR - 0.02, ph, (CEIL - 0.02) / 2)); ml.rotation.y = -ph * rad; ml.name = 'mullion-' + k; add(ml); MIRROR.push(ml); }
+  MIRROR.push(bezels, lamps);
+  /* the board's glow on the room: warm points just in front of the banks */
+  for (let b = 0; b < NB; b++) { const ph = PH0 - NB * DPH / 2 + DPH * (b + 0.5); const l = new THREE.PointLight(0xffe4b4, 0.85, 2.6, 1.6); l.position.copy(wallPt(BR - 0.7, ph, 2.0)); R.scene.add(l); }
+  for (let k = 0; k <= NB; k++) { const lm = new THREE.PointLight(0xfff0d0, 0.12, 0.7, 2); lm.position.copy(wallPt(BR - 0.3, PH0 + (k - NB / 2) * DPH, 2.05)); R.scene.add(lm); }  /* the window light grazing the steel mullions */
+
+  /* ---- THE CONSOLE: a horseshoe desk concentric with the wall, honey oak top with a rolled bullnose front, a navy lino
+   * work surface inset in it, a deep teal laminate fascia, a navy kick ---- */
+  const annulus = (r0, r1, a0, a1) => { const sh = new THREE.Shape();
+    for (let i = 0; i <= 96; i++) { const a = (a0 + (a1 - a0) * i / 96) * rad; const x = r0 * Math.sin(a), z = r0 * Math.cos(a); i ? sh.lineTo(x, z) : sh.moveTo(x, z); }
+    for (let i = 96; i >= 0; i--) { const a = (a0 + (a1 - a0) * i / 96) * rad; sh.lineTo(r1 * Math.sin(a), r1 * Math.cos(a)); } sh.closePath(); return sh; };
+  const con = new THREE.Group(); con.name = 'console';
+  const cylArc = (r, h, y, mat) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 200, 1, true, Math.PI - CA1 * rad, (CA1 - CA0) * rad), mat); m.position.set(0, y, WC); return m; };
+  const torArc = (r, t, y, mat) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, t, 16, 220, (CA1 - CA0) * rad), mat); m.rotation.x = Math.PI / 2; m.rotation.z = CA0 * rad - Math.PI / 2; m.position.set(0, y, WC); return m; };
+  const topGeo = new THREE.ExtrudeGeometry(annulus(CON_R0, CON_R1, CA0, CA1), { depth: 0.03, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 4, curveSegments: 4 });
+  topGeo.rotateX(-Math.PI / 2); topGeo.translate(0, CON_TOP - 0.03, WC); K.uvBox(topGeo, 1.4); topGeo.computeVertexNormals();
+  const woodMat = CH.woodMat(THREE, 0xd99a4e, [2, 1], 33, { name: 'oak-veneer-desk', roughness: 0.3, clearcoat: 0.75, clearcoatRoughness: 0.12 });
+  con.add(new THREE.Mesh(topGeo, woodMat));
+  con.add(torArc(CON_R0 - 0.005, 0.028, CON_TOP - 0.02, woodMat));
+  const linoGeo = new THREE.ExtrudeGeometry(annulus(CON_R0 + 0.12, CON_R1 - 0.07, CA0 + 2, CA1 - 2), { depth: 0.004, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.004, bevelSegments: 2, curveSegments: 4 });
+  linoGeo.rotateX(-Math.PI / 2); linoGeo.translate(0, CON_TOP + 0.014, WC); linoGeo.computeVertexNormals();
+  con.add(new THREE.Mesh(linoGeo, P({ name: 'lino-worksurface-navy', color: 0x283a8c, roughness: 0.55, clearcoat: 0.3 })));
+  const fasciaMat = P({ name: 'laminate-fascia-teal', color: 0x0f5a66, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.35, side: THREE.DoubleSide });
+  con.add(cylArc(CON_R0 + 0.06, CON_TOP - 0.1, 0.06 + (CON_TOP - 0.1) / 2, fasciaMat));
+  con.add(cylArc(CON_R0 + 0.1, 0.06, 0.03, P({ name: 'rubber-kick-navy', color: 0x0c3f52, roughness: 0.8, side: THREE.DoubleSide })));
+  con.add(torArc(CON_R0 + 0.065, 0.007, CON_TOP - 0.05, P({ name: 'brushed-steel-trim', color: 0xd7dde8, metalness: 0.9, roughness: 0.3 })));
+  [CA0, CA1].forEach((a) => { const e = TXT.roundedBox(0.04, CON_TOP - 0.02, CON_R1 - CON_R0, 0.012, fasciaMat); e.position.copy(arcPt((CON_R0 + CON_R1) / 2, a, (CON_TOP - 0.02) / 2)); e.rotation.y = -a * rad; con.add(e); });
+  /* keyboards and a row of unmarked push buttons on the lino */
+  const kbMat = P({ name: 'plastic-keyboard-navy', color: 0x2a2f6a, roughness: 0.55 }), keyMat = P({ name: 'plastic-key-cream', color: 0xe8e0c8, roughness: 0.5 });
+  [[-6, 1.78], [34, 1.78]].forEach(([a, r0]) => { const kb = TXT.roundedBox(0.46, 0.025, 0.16, 0.01, kbMat); kb.position.copy(arcPt(r0, a, CON_TOP + 0.03)); kb.rotation.y = -a * rad; con.add(kb);
+    for (let k = 0; k < 4; k++) { const ky = TXT.roundedBox(0.42, 0.008, 0.025, 0.003, keyMat); ky.position.set(0, 0.016, -0.055 + k * 0.037); kb.add(ky); } });
+  const btnMats = [P({ name: 'plastic-button-amber', color: 0xffb547, roughness: 0.3, clearcoat: 0.6 }), P({ name: 'plastic-button-teal', color: 0x2ec4b6, roughness: 0.3, clearcoat: 0.6 }), keyMat];
+  for (let k = 0; k < 24; k++) { const a = -70 + k * 4.2 + (k > 11 ? 40 : 0); const bt = TXT.lathe([[0, 0], [0.016, 0], [0.017, 0.012], [0.013, 0.018], [0, 0.019]], btnMats[k % 3], { segments: 24 }); bt.position.copy(arcPt(1.96, a, CON_TOP + 0.018)); con.add(bt); }
+  add(con); MIRROR.push(con);
+
+  /* ---- THE MUG, left on the desk, still warm ---- */
+  const MS = 1.5;
+  const mugMat = P({ name: 'glazed-ceramic-mug', color: 0xff8a3d, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const mug = TXT.lathe([[0.0, 0], [0.036, 0], [0.04, 0.004], [0.042, 0.02], [0.043, 0.09], [0.045, 0.098], [0.041, 0.1], [0.038, 0.094], [0.037, 0.02], [0.0, 0.016]], mugMat, { segments: 64 });
+  const mugAt = arcPt(1.62, -22, CON_TOP + 0.003); mug.position.copy(mugAt); mug.rotation.y = 0.9; mug.scale.setScalar(MS);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.008, 12, 32, Math.PI * 1.25), mugMat); handle.position.set(0.045, 0.05, 0); handle.rotation.z = -Math.PI * 0.62; mug.add(handle);
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.037, 40), P({ name: 'coffee-surface', color: 0x3b1d10, roughness: 0.1, clearcoat: 1 })); coffee.rotation.x = -Math.PI / 2; coffee.position.y = 0.082; coffee.userData.txBevel = false; mug.add(coffee);
+  add(mug); TXT.contact(R, mug);
+  const steamTex = CH.canvasTex(THREE, 128, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * 0.6, 4, w / 2, h * 0.6, w * 0.5); gr.addColorStop(0, 'rgba(255,250,240,.6)'); gr.addColorStop(1, 'rgba(255,250,240,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const wisps = [0, 1, 2].map((k) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ name: 'steam', map: steamTex, transparent: true, depthWrite: false, opacity: 0.4 })); s.scale.set(0.1, 0.2, 1); s.position.set(mugAt.x + 0.015 * k, mugAt.y + 0.22 + 0.07 * k, mugAt.z); s.name = 'steam-' + k; R.scene.add(s); return s; });
+
+  /* ---- THE HEADSET, set down on the desk: padded band, two ear cups, a boom mic and a coiled cord ---- */
+  const hs = new THREE.Group(); hs.name = 'headset';
+  const hsBlack = P({ name: 'soft-touch-plastic-graphite', color: 0x2b2f45, roughness: 0.5 });
+  const hsPad = P({ name: 'leatherette-pad-teal', color: 0x1f8f95, roughness: 0.6, sheen: 0.5 });
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.009, 12, 48, Math.PI), hsBlack); band.rotation.y = Math.PI / 2; hs.add(band);
+  const bandPad = new THREE.Mesh(new THREE.TorusGeometry(0.079, 0.011, 12, 40, Math.PI * 0.5), hsPad); bandPad.rotation.y = Math.PI / 2; bandPad.rotation.x = Math.PI * 0.25; hs.add(bandPad);
+  [-1, 1].forEach((s) => { const cup = TXT.lathe([[0, 0], [0.04, 0], [0.045, 0.012], [0.042, 0.022], [0, 0.024]], hsBlack, { segments: 40 }); cup.rotation.x = s * Math.PI / 2; cup.position.set(0, 0, s * 0.085); hs.add(cup);
+    const cush = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.012, 12, 36), hsPad); cush.position.set(0, 0, s * 0.072); hs.add(cush); });
+  hs.add(TXT.tube([[0, -0.01, 0.1], [0.05, -0.03, 0.11], [0.11, -0.03, 0.08]], 0.004, hsBlack, { segments: 24, radial: 8 }));
+  const micBall = new THREE.Mesh(new THREE.SphereGeometry(0.011, 16, 12), P({ name: 'foam-mic', color: 0x34385a, roughness: 0.95 })); micBall.position.set(0.115, -0.03, 0.078); hs.add(micBall);
+  const hsAt = arcPt(1.72, -40, CON_TOP + 0.06); hs.position.copy(hsAt); hs.rotation.set(0, 1.2, 0.12); hs.scale.setScalar(MS);
+  add(hs);
+  add(CH.coil([[hsAt.x, CON_TOP + 0.02, hsAt.z + 0.03], [hsAt.x + 0.12, CON_TOP + 0.012, hsAt.z + 0.22], [hsAt.x + 0.06, CON_TOP + 0.012, hsAt.z + 0.36], [hsAt.x + 0.2, CON_TOP - 0.02, hsAt.z + 0.5]], 0.011, 30, 0.0032, hsBlack));
+
+  /* ---- THE CHAIR: a high backed control room chair in worn teal leather. The back is shaped: wider at the shoulders,
+   * a lumbar roll low down, channels stitched with piping, a headrest pillow. The seat has a waterfall front and a dent
+   * where the last shift sat, both creased. Padded arms on graphite brackets, a polished five star base on twin
+   * wheel casters, each with its own contact on the floor. Turned a little toward us, empty. ---- */
+  const creaseTex = (seed, mode) => { const t = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(seed); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 40000; i++) { const x = r() * w, y = r() * h, s2 = 1 + r() * 2.5; g.fillStyle = r() < 0.5 ? 'rgba(40,40,40,.22)' : 'rgba(220,220,220,.18)'; g.beginPath(); g.ellipse(x, y, s2, s2 * (0.5 + r() * 0.5), r() * 3, 0, 7); g.fill(); }
+      const crease = (x, y, len, ang, wv) => { g.lineCap = 'round'; [['rgba(20,20,20,.55)', 3.5, 0], ['rgba(235,235,235,.35)', 2, 3]].forEach(([c, lw, off]) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); for (let k = 0; k <= 12; k++) { const t2 = k / 12, px = x + Math.cos(ang) * len * t2 - Math.sin(ang) * (Math.sin(t2 * 6 + seed) * wv + off), py = y + Math.sin(ang) * len * t2 + Math.cos(ang) * (Math.sin(t2 * 6 + seed) * wv + off); k ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }); };
+      if (mode === 'back') for (let i = 0; i < 34; i++) crease(w * (0.12 + r() * 0.6), h * (0.5 + r() * 0.3), 80 + r() * 220, (r() - 0.5) * 0.3, 3 + r() * 4);
+      if (mode === 'seat') for (let i = 0; i < 30; i++) { const a = r() * Math.PI * 2, rd = 120 + r() * 260; crease(w / 2 + Math.cos(a) * rd, h / 2 + Math.sin(a) * rd, 60 + r() * 140, a + Math.PI / 2 + (r() - 0.5) * 0.5, 2 + r() * 4); }
+      if (mode === 'arm') for (let i = 0; i < 14; i++) crease(w * r(), h * r(), 60 + r() * 120, r() * 3, 3); });
+    t.colorSpace = THREE.NoColorSpace; return t; };
+  const leatherOf = (name, tex) => { const m = P({ name, color: 0x02403a, roughness: 0.58, bumpMap: tex, bumpScale: 2.2, clearcoat: 0.32, clearcoatRoughness: 0.34, envMapIntensity: 0.42, sheen: 0.15, sheenColor: 0x9ff5e6, vertexColors: true }); m.userData.txSurface = false; /* keeps its own grain and crease map */ return m; };
+  const leatherBack = leatherOf('leather-teal-worn-back', creaseTex(77, 'back')), leatherSeat = leatherOf('leather-teal-worn-seat', creaseTex(78, 'seat')), leatherArm = leatherOf('leather-teal-worn-arm', creaseTex(79, 'arm'));
+  const piping = P({ name: 'leather-piping-teal', color: 0x2a8a72, roughness: 0.4, clearcoat: 0.4 });
+  const shellMat = P({ name: 'moulded-shell-navy', color: 0x23285e, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+  const graphite = P({ name: 'cast-alu-bracket-graphite', color: 0x3a3f5c, metalness: 0.6, roughness: 0.35 });
+  const chrome = P({ name: 'polished-chrome', color: 0xe8eef6, metalness: 1, roughness: 0.1 });
+  const rubber = P({ name: 'caster-rubber', color: 0x262a40, roughness: 0.7 });
+  /* a cushion: a rounded box shaped vertex by vertex. o.face 'front' puffs the +z face in channels, adds a lumbar
+   * roll and tapers it; o.face 'top' domes the +y face, dents it and rolls its front edge down (waterfall).
+   * Vertex colour pales it where o.wear says (worn leather). */
+  function cushion(w, h, d, r, mat, o) {
+    /* an evenly tessellated box rounded here (TXT.roundedBox keeps its faces one quad, too coarse to puff) */
+    const geo = new THREE.BoxGeometry(w, h, d, 32, 32, 12), m = new THREE.Mesh(geo, mat), pa = geo.attributes.position, cols = new Float32Array(pa.count * 3);
+    const hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r, cl = (a, b) => Math.max(-b, Math.min(b, a));
+    for (let i = 0; i < pa.count; i++) {
+      let x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i);
+      { const ix = cl(x, hx), iy = cl(y, hy), iz = cl(z, hz), dx = x - ix, dy = y - iy, dz = z - iz, L = Math.hypot(dx, dy, dz); if (L > 1e-9) { x = ix + dx / L * r; y = iy + dy / L * r; z = iz + dz / L * r; } }
+      const u = x / (w / 2), v = y / (h / 2), edge = Math.max(0, 1 - u * u) * Math.max(0, 1 - v * v);
+      if (o.face === 'front' && z > 0) { let pf = o.puff * edge; if (o.bands) { const bb = Math.abs(Math.sin(Math.PI * o.bands * (v + 1) / 2)); pf *= 0.35 + 0.65 * Math.pow(bb, 0.6); } z += pf; }
+      if (o.face === 'front' && o.lumbar) z += o.lumbar * Math.exp(-(((v + 0.4) / 0.32) ** 2)) * Math.max(0, 1 - 0.6 * u * u);
+      if (o.face === 'front' && o.pinch && z > 0) o.pinch.forEach((vs) => { z -= o.pinchD * Math.exp(-(((v - vs) / 0.05) ** 2)) * Math.max(0, 1 - 0.7 * u * u); });
+      if (o.taper) x *= 1 - o.taper * (1 - (v + 1) / 2);
+      if (o.head && v > o.head) x *= 1 - 0.2 * ((v - o.head) / (1 - o.head)) ** 2;
+      if (o.recline) z -= o.recline * ((v + 1) / 2) ** 2;
+      if (o.face === 'top' && y > 0) { const zn = z / (d / 2), ez = Math.max(0, 1 - zn * zn); y += o.puff * Math.max(0, 1 - u * u) * ez;
+        if (o.dent) y -= o.dent * Math.exp(-((u * 1.3) ** 2) - ((zn + 0.1) * 1.5) ** 2);
+        if (o.fall && zn > 0.45) y -= o.fall * ((zn - 0.45) / 0.55) ** 2;
+        if (o.bolster) y += o.bolster * Math.pow(Math.abs(u), 3) * ez; }
+      if (o.wrap) z -= o.wrap * x * x;
+      if (o.face === 'top' && y > 0 && o.ripple) { const ang = Math.atan2(z, x), rr2 = Math.hypot(u, z / (d / 2)); y -= o.ripple * Math.sin(ang * 9 + 1.3) * Math.exp(-(((rr2 - 0.55) / 0.22) ** 2)); }
+      pa.setXYZ(i, x, y, z);
+      const wv = o.wear ? o.wear(x / (w / 2), y / (h / 2), z / (d / 2)) : 0;
+      cols[i * 3] = 1 + 0.35 * wv; cols[i * 3 + 1] = 1 + 0.2 * wv; cols[i * 3 + 2] = 1 + 0.12 * wv;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(cols, 3)); geo.computeVertexNormals(); m.userData.txBevel = false; return m;
+  }
+  /* piping along a cushion's face edge, following the same shaping */
+  function pipe(w, h, r, zf, o, plane) {
+    const pts = [], hw = w / 2 - r * 0.55, hh = h / 2 - r * 0.55, rc = r * 0.9;
+    const corners = [[hw - rc, hh - rc, 0], [-hw + rc, hh - rc, 90], [-hw + rc, -hh + rc, 180], [hw - rc, -hh + rc, 270]];
+    corners.forEach(([cx0, cy0, a0]) => { for (let k = 0; k <= 8; k++) { const a = (a0 + k * 90 / 8) * rad; let x = cx0 + Math.cos(a) * rc, y = cy0 + Math.sin(a) * rc;
+      if (plane === 'xz') { let yy = zf; const zn = -y / (h / 2); if (o.fall && zn > 0.45) yy -= o.fall * ((zn - 0.45) / 0.55) ** 2 * 0.9; pts.push([x, yy, -y]); }
+      else { const v = y / (h / 2); let z = zf + (o.lumbar ? o.lumbar * Math.exp(-(((v + 0.4) / 0.32) ** 2)) * 0.4 : 0); if (o.taper) x *= 1 - o.taper * (1 - (v + 1) / 2); if (o.head && v > o.head) x *= 1 - 0.2 * ((v - o.head) / (1 - o.head)) ** 2; if (o.recline) z -= o.recline * ((v + 1) / 2) ** 2; pts.push([x, y, z - (o.wrap || 0) * x * x]); } } });
+    pts.push(pts[0]);
+    const t = TXT.tube(pts, 0.0075, piping, { segments: 240, radial: 10 }); t.userData.txBevel = false; return t;
+  }
+  const chair = new THREE.Group(); chair.name = 'operator-chair';
+  const base = new THREE.Group(); chair.add(base);
+  base.add(TXT.lathe([[0, 0.1], [0.06, 0.1], [0.072, 0.115], [0.062, 0.138], [0.03, 0.148], [0, 0.148]], chrome, { segments: 48 }));
+  const blobTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(18,14,60,.85)'); gr.addColorStop(0.5, 'rgba(18,14,60,.4)'); gr.addColorStop(1, 'rgba(18,14,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const blobMat = new THREE.MeshBasicMaterial({ name: 'caster-contact', map: blobTex, transparent: true, depthWrite: false }); blobMat.userData.txSurface = false;
+  for (let k = 0; k < 5; k++) {
+    const a = k * 2 * Math.PI / 5 + 0.3, ca = Math.cos(a), sa = Math.sin(a);
+    const arm = TXT.tube([[ca * 0.05, 0.128, sa * 0.05], [ca * 0.2, 0.114, sa * 0.2], [ca * 0.33, 0.094, sa * 0.33]], 0.02, chrome, { segments: 16, radial: 14 }); arm.scale.y = 0.7; base.add(arm);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.02, 16, 12), chrome); cap.position.set(ca * 0.335, 0.091, sa * 0.335); cap.scale.y = 0.7; base.add(cap);
+    const hood = TXT.roundedBox(0.034, 0.03, 0.06, 0.012, shellMat); hood.position.set(ca * 0.35, 0.06, sa * 0.35); hood.rotation.y = -a; base.add(hood);
+    [-1, 1].forEach((sd) => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.016, 28), rubber); wh.rotation.order = 'YXZ'; wh.rotation.y = -a + Math.PI / 2; wh.rotation.x = Math.PI / 2; const off = sd * 0.021; wh.position.set(ca * 0.36 - sa * off, 0.03, sa * 0.36 + ca * off); base.add(wh); });
+    const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16), blobMat); blob.rotation.x = -Math.PI / 2; blob.position.set(ca * 0.36, 0.004, sa * 0.36); blob.renderOrder = 2; blob.userData.txBevel = false; blob.name = 'caster-contact-' + k; base.add(blob);
+  }
+  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.2, 32), chrome); column.position.y = 0.24; base.add(column);
+  base.add(TXT.lathe([[0, 0.13], [0.038, 0.13], [0.035, 0.25], [0.028, 0.262], [0, 0.262]], shellMat, { segments: 40 }));
+  /* the seat */
+  const mech = TXT.roundedBox(0.26, 0.05, 0.3, 0.015, graphite); mech.position.set(0, 0.35, 0); chair.add(mech);
+  const lever = TXT.tube([[0.12, 0.35, 0.05], [0.24, 0.34, 0.1], [0.28, 0.33, 0.12]], 0.007, chrome, { segments: 12, radial: 8 }); chair.add(lever);
+  const pan = TXT.roundedBox(0.48, 0.03, 0.42, 0.012, shellMat); pan.position.set(0, 0.385, -0.03); chair.add(pan);
+  const SO = { face: 'top', puff: 0.045, dent: 0.055, fall: 0.055, bolster: 0.04, ripple: 0.005, wear: (u, v, z) => Math.max(0, 1 - (u * 1.3) ** 2 - ((z + 0.1) * 1.4) ** 2) * 0.9 + (Math.abs(u) > 0.82 ? 0.35 : 0) + (z > 0.85 ? 0.3 : 0) };
+  const seat = cushion(0.55, 0.1, 0.53, 0.05, leatherSeat, SO); seat.position.set(0, 0.45, 0.01); chair.add(seat);
+  const seatPipe = pipe(0.55, 0.53, 0.04, 0.497, SO, 'xz'); seatPipe.position.z = 0.01; chair.add(seatPipe);
+  /* the back */
+  const backG = new THREE.Group(); backG.position.set(0, 0.48, -0.24); backG.rotation.x = -0.13; chair.add(backG);
+  /* one continuous back, the headrest grown out of it above a pinched seam (no separate pillow): an S profile with a
+   * lumbar curve low down and a recline at the shoulders, three sunk stitched seams, piping all round */
+  const BKH = 0.76, BKW = 0.53, WRAP = 0.24, SEAMS = [-0.62, 0.0, 0.56];
+  const BO = { face: 'front', puff: 0.018, wrap: WRAP, lumbar: 0.085, taper: 0.16, head: 0.6, recline: 0.08, pinch: SEAMS, pinchD: 0.016,
+    wear: (u, v, z) => (z > 0 ? Math.max(0, 0.7 - Math.abs(v + 0.25)) * 0.7 + Math.max(0, Math.abs(u) - 0.7) * 1.2 + Math.max(0, 0.35 - Math.abs(v - 0.78)) * 0.8 : 0) };
+  const back = cushion(BKW, BKH, 0.1, 0.06, leatherBack, BO); back.position.y = BKH / 2 + 0.05; backG.add(back);
+  const backPipe = pipe(BKW, BKH, 0.05, 0.05, BO, 'xy'); backPipe.position.y = BKH / 2 + 0.05; backG.add(backPipe);
+  SEAMS.forEach((vv) => { const yv = vv * BKH / 2, pts = []; for (let i = 0; i <= 18; i++) { let x = (-BKW / 2 + 0.06 + (BKW - 0.12) * i / 18) * (1 - BO.taper * (1 - (vv + 1) / 2)); if (vv > BO.head) x *= 1 - 0.2 * ((vv - BO.head) / (1 - BO.head)) ** 2; const un = x / (BKW / 2), edge = Math.max(0, 1 - un * un) * Math.max(0, 1 - vv * vv);
+    pts.push([x, yv, 0.05 + BO.puff * edge - BO.pinchD * Math.max(0, 1 - 0.7 * un * un) + BO.lumbar * Math.exp(-(((vv + 0.4) / 0.32) ** 2)) * Math.max(0, 1 - 0.6 * un * un) - BO.recline * ((vv + 1) / 2) ** 2 - WRAP * x * x + 0.003]); }
+    const sm = TXT.tube(pts, 0.0062, piping, { segments: 40, radial: 8 }); sm.position.y = BKH / 2 + 0.05; sm.userData.txBevel = false; backG.add(sm); });
+  const shell = TXT.roundedBox(BKW - 0.02, BKH + 0.02, 0.06, 0.03, shellMat); shell.position.set(0, BKH / 2 + 0.05, -0.06); backG.add(shell);
+  { const sp = shell.geometry.attributes.position; for (let i = 0; i < sp.count; i++) { const v = sp.getY(i) / ((BKH + 0.02) / 2); let x = sp.getX(i) * (1 - BO.taper * (1 - (v + 1) / 2)); if (v > BO.head) x *= 1 - 0.2 * ((v - BO.head) / (1 - BO.head)) ** 2; sp.setX(i, x); sp.setZ(i, sp.getZ(i) - WRAP * x * x - BO.recline * ((v + 1) / 2) ** 2); } shell.geometry.computeVertexNormals(); shell.userData.txBevel = false; }
+  chair.add(TXT.tube([[0, 0.36, -0.1], [0, 0.4, -0.3], [0, 0.6, -0.34]], 0.024, graphite, { segments: 24, radial: 12 }));
+  /* the arms: a graphite bracket out from under the seat and up, a padded leather rest with piping */
+  [-1, 1].forEach((sd) => {
+    const out = TXT.roundedBox(0.12, 0.022, 0.06, 0.008, graphite); out.position.set(sd * 0.25, 0.37, -0.02); chair.add(out);
+    const post = TXT.tube([[sd * 0.3, 0.37, -0.02], [sd * 0.31, 0.5, -0.03], [sd * 0.3, 0.62, -0.04]], 0.019, graphite, { segments: 20, radial: 12 }); post.scale.z = 1.6; chair.add(post);
+    const plate = TXT.roundedBox(0.07, 0.016, 0.24, 0.006, graphite); plate.position.set(sd * 0.3, 0.63, -0.02); chair.add(plate);
+    const AO = { face: 'top', puff: 0.012, wear: (u, v, z) => Math.max(0, z) * 1.0 + Math.max(0, v) * 0.3 };
+    const pad = cushion(0.085, 0.04, 0.3, 0.018, leatherArm, AO); pad.position.set(sd * 0.3, 0.66, -0.01); chair.add(pad);
+  });
+  const pivot = new THREE.Group(); pivot.name = 'chair-swivel'; pivot.position.set(CHAIR[0], 0, CHAIR[1]); pivot.add(chair);
+  pivot.rotation.y = 0.5;                  /* swung out a few degrees past the lens, as if just stood up from */
+  add(pivot); TXT.contact(R, chair); MIRROR.push(pivot);
+
+  /* ---- THE MIRROR: the console and the chair, mirrored under the clear floor, so the floor carries them ---- */
+  const mirror = new THREE.Group(); mirror.scale.y = -1; mirror.name = 'floor-mirror';
+  let mPivot = null;
+  MIRROR.forEach((o) => { const c = o.clone(true); if (o === pivot) { mPivot = c; c.name = 'chair-reflection'; }
+    mirror.add(c); });
+  add(mirror, { cast: false, receive: false });
+  mirror.traverse((m) => { if (m.isMesh && m.material && m.material.transparent) m.visible = false; });
+
+  /* ---- THE LIGHT: the deck's honey key from the upper left ---- */
+  CH.KEY_SCALE = 0.8; TXT.deckRig(R, CH.rigSpec(W, 7, 2048), Object.assign(CH.rigOpts([0.2, 0.9, -2.4], { distance: 16, shadowFar: 40, normalBias: 0.02 }), { light: { az: -40, el: 42 } }));
+  CH.unacne(R, 0.02);
+  /* a warm practical over the chair from the upper left, so the puffed channels and the seat dent model */
+  { const sp = new THREE.SpotLight(0xffe3b8, 20, 7, 0.5, 0.7, 1.6); sp.position.set(CHAIR[0] - 1.2, 2.85, CHAIR[1] + 1.3); sp.target.position.set(CHAIR[0], 0.6, CHAIR[1]); R.scene.add(sp); R.scene.add(sp.target); }
+
+  /* ---- THE ROOM IN THE REFLECTIONS: an environment taken low in front of the console, so the glossy floor, the
+   * chrome and the leather carry the cream windows ---- */
+  {
+    const crt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+    const cc = new THREE.CubeCamera(0.05, 30, crt); cc.position.set(0.3, 0.45, -1.4);
+    pivot.visible = false; mirror.visible = false; R.scene.add(cc); cc.update(R.renderer, R.scene); pivot.visible = true; mirror.visible = true; R.scene.remove(cc);
+    const pm = new THREE.PMREMGenerator(R.renderer); const tex = pm.fromCubemap(crt.texture).texture; pm.dispose();
+    R.scene.environment = tex; if ('environmentIntensity' in R.scene) R.scene.environmentIntensity = 1.0;
+  }
+
+  /* ---- THE TYPE: the dek is set on the console fascia, between the desk lip and the kick, measured here ---- */
+  const proj = (v) => CH.project(THREE, R, [v.x, v.y, v.z]);
+  const dekEl = document.getElementById('dek');
+  const lipY = proj(arcPt(CON_R0 - 0.03, -42, CON_TOP - 0.05))[1], footY = proj(arcPt(CON_R0 + 0.1, -42, 0.06))[1];
+  { const dh = dekEl.getBoundingClientRect().height; dekEl.style.top = Math.round(lipY + Math.max(14, (footY - lipY - dh) / 2)) + 'px'; }
+
+  /* ---- THE CHECKS (throw) ---- */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = dekEl.getBoundingClientRect();
+  const crect = CH.rectOf(THREE, R, chair, 6);
+  R.camera.updateMatrixWorld(true);
+  /* every window, bezel and all, projects whole inside the frame: the full FIG.alarm_tags can be counted, none cut by an edge */
+  const MARG = 24; let yTop = 1e9, yBot = 0, shown = 0; const perBank = new Array(NB).fill(0);
+  const pjs = (c) => { const v = c.clone().project(R.camera); if (v.z > 1 || v.z < -1) return null; return [(v.x + 1) / 2 * CH.W, (1 - v.y) / 2 * CH.H]; };
+  corners.forEach((cs, i) => {
+    const ps = cs.map(pjs);
+    if (ps.some((q) => !q || q[0] < MARG || q[0] > CH.W - MARG || q[1] < MARG || q[1] > CH.H - MARG)) throw new Error('window ' + i + ' leaves the frame: ' + JSON.stringify(ps.map((q) => q && q.map(Math.round))));
+    const s = pjs(centres[i]);
+    shown++; perBank[Math.floor(i / (ROWS * BC))]++; yTop = Math.min(yTop, ...ps.map((q) => q[1])); yBot = Math.max(yBot, ...ps.map((q) => q[1]));
+    if (s[1] - 40 < hk.bottom && s[0] > hk.left - 20 && s[0] < hk.right + 20) throw new Error('window ' + i + ' sits under the headline: ' + s.map(Math.round));
+    if (s[0] > crect[0] && s[0] < crect[0] + crect[2] && s[1] > crect[1] - 6) throw new Error('window ' + i + ' is hidden behind the chair: ' + s.map(Math.round));
+  });
+  if (shown !== NT || perBank.some((k) => k !== ROWS * BC)) throw new Error('only ' + shown + ' of ' + NT + ' windows show whole: ' + perBank.join(','));
+  const chairH = crect[3] / CH.H;
+  if (chairH < 0.33) throw new Error('the chair owns only ' + chairH.toFixed(2) + ' of the frame height');
+  if (dk.right > crect[0] - 10) throw new Error('the dek runs into the chair: dek right ' + Math.round(dk.right) + ' chair left ' + Math.round(crect[0]));
+  if (dk.top < lipY + 8) throw new Error('the dek starts on the desk lip: dek top ' + Math.round(dk.top) + ' lip ' + Math.round(lipY));
+  if (dk.bottom > footY - 10) throw new Error('the dek runs into the console kick: dek bottom ' + Math.round(dk.bottom) + ' kick at ' + Math.round(footY));
+  window.__dbg09 = { banks: NB, cols: BC, rows: ROWS, perBank: perBank.join(','), shown, yTop: Math.round(yTop), yBot: Math.round(yBot), chair: crect.map(Math.round), chairH: +chairH.toFixed(3), hook: [hk.left, hk.top, hk.right, hk.bottom].map(Math.round), dek: [dk.left, dk.top, dk.right, dk.bottom].map(Math.round), lipY: Math.round(lipY), footY: Math.round(footY) };
+  console.log('DBG09 ' + JSON.stringify(window.__dbg09));
+
+  /* ---- THE FILM: the empty chair drifts on its swivel (and in the floor), the steam rises, the board breathes ---- */
+  TXT.act(R, pivot, 'swing', { name: 'chair-swivel', axis: 'y', amp: 0.16, period: 7.5 });
+  TXT.act(R, mPivot, 'swing', { name: 'chair-reflection', axis: 'y', amp: 0.16, period: 7.5 });
+  wisps.forEach((s, k) => TXT.act(R, s, 'fn', { name: 'steam-' + k, fn: (t, obj, rest) => {
+    const p = ((t / 2.4 + k / 3) % 1); obj.position.set(rest.position.x + 0.03 * Math.sin(t * 2 + k), mugAt.y + 0.18 + 0.4 * p, rest.position.z); obj.material.opacity = 0.45 * Math.sin(Math.PI * p); obj.scale.set(0.08 + 0.12 * p, 0.16 + 0.14 * p, 1);
+  } }));
+  TXT.act(R, lamps, 'fn', { name: 'board-breath', fn: (t, obj) => { const k = 1 + 0.06 * Math.sin(2 * Math.PI * t / 4.75); obj.material.color.setScalar(k); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.save(); cx.globalCompositeOperation = 'screen'; cx.globalAlpha = 0.24; cx.filter = 'blur(16px)'; cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2); cx.restore();
+    cx.scale(2, 2);
+    ['.kick', '.count'].forEach((s) => CH.seat(cx, { sel: s, a: 0.6, fade: 80 }));
+    TXLOOK.footWash(cx, { tone: 'win', w: CH.W, h: CH.H, height: 200, a: 0.86 });
+    CH.seat(cx, { sel: '.src', a: 0.62, fade: 90 }); CH.seat(cx, { sel: '.tx-site', a: 0.4, fade: 90 });
+    CH.seat(cx, { sel: '.hook', a: 0.4, fade: 120 });
+    CH.seat(cx, { sel: '.dek', a: 0.36, fade: 110 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

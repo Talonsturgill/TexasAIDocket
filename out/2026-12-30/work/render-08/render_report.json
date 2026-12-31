@@ -47,8 +47,8 @@
           "x": 580,
           "y": 136,
           "w": 420,
-          "h": 280,
-          "font_px": 71.5,
+          "h": 249,
+          "font_px": 63.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -57,38 +57,38 @@
           "lines": [
             [
               580,
-              127,
-              360,
-              88
+              128,
+              320,
+              78
             ],
             [
               580,
-              197,
-              391,
-              88
+              190,
+              348,
+              78
             ],
             [
               580,
-              267,
-              318,
-              88
+              252,
+              283,
+              78
             ],
             [
               580,
-              337,
-              205,
-              88
+              315,
+              182,
+              78
             ]
           ],
           "anc": []
         },
         {
-          "text": "TotalEnergies expected fewer flaring events from the pilot. Neither its 2025 release nor the June article says how many were avoided. A neighbor can ask the refinery for that count.",
+          "text": "TotalEnergies expected fewer flaring events from the pilot. Neither its 2025 release nor the June article says how many were avoided. The slate has a blank row for each of the five forecast events. A neighbor can ask the refinery for that count.",
           "x": 582,
-          "y": 434,
+          "y": 403,
           "w": 418,
-          "h": 299,
-          "font_px": 31,
+          "h": 279,
+          "font_px": 26,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(226, 246, 255)",
@@ -97,45 +97,51 @@
           "lines": [
             [
               582,
-              434,
-              349,
-              42
+              402,
+              367,
+              36
             ],
             [
               582,
-              477,
-              368,
-              42
+              437,
+              351,
+              36
             ],
             [
               582,
-              520,
-              375,
-              42
+              472,
+              389,
+              36
             ],
             [
               582,
-              563,
-              401,
-              42
+              506,
+              402,
+              36
             ],
             [
               582,
-              605,
-              300,
-              42
+              541,
+              417,
+              36
             ],
             [
               582,
-              648,
-              408,
-              42
+              576,
+              340,
+              36
             ],
             [
               582,
-              691,
-              393,
-              42
+              611,
+              377,
+              36
+            ],
+            [
+              582,
+              646,
+              282,
+              36
             ]
           ],
           "anc": []
@@ -214,9 +220,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 29260,
+      "render_ms": 25604,
       "ok": true,
-      "load_ms": 608,
+      "load_ms": 458,
       "canvases": [
         {
           "x": 0,
@@ -228,8 +234,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 117.5,
-          "variance": 1569.7
+          "mean": 116.3,
+          "variance": 1480.1
         }
       ],
       "breather": false,

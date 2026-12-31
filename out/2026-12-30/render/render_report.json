@@ -392,9 +392,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 22344,
+      "render_ms": 14195,
       "ok": true,
-      "load_ms": 435,
+      "load_ms": 168,
       "canvases": [
         {
           "x": 0,
@@ -406,8 +406,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 127.7,
-          "variance": 1406
+          "mean": 130.3,
+          "variance": 1528.3
         }
       ],
       "breather": false,
@@ -630,9 +630,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 32381,
+      "render_ms": 29348,
       "ok": true,
-      "load_ms": 429,
+      "load_ms": 411,
       "canvases": [
         {
           "x": 0,
@@ -645,7 +645,7 @@
           "backing_ratio": 2,
           "sample_ok": true,
           "mean": 150,
-          "variance": 2372.4
+          "variance": 2375.5
         }
       ],
       "breather": false,
@@ -832,9 +832,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 32133,
+      "render_ms": 42649,
       "ok": true,
-      "load_ms": 342,
+      "load_ms": 451,
       "canvases": [
         {
           "x": 0,
@@ -846,8 +846,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 113.5,
-          "variance": 2227.5
+          "mean": 119.4,
+          "variance": 2112
         }
       ],
       "breather": false,
@@ -1278,9 +1278,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 24963,
+      "render_ms": 25380,
       "ok": true,
-      "load_ms": 304,
+      "load_ms": 336,
       "canvases": [
         {
           "x": 0,
@@ -1292,8 +1292,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 112.7,
-          "variance": 1821.5
+          "mean": 110.9,
+          "variance": 1865.8
         }
       ],
       "breather": false,
@@ -1346,11 +1346,11 @@
         },
         {
           "text": "It scored 75 percent. They didn't keep it",
-          "x": 350,
-          "y": 150,
-          "w": 380,
-          "h": 280,
-          "font_px": 71.5,
+          "x": 72,
+          "y": 146,
+          "w": 936,
+          "h": 179,
+          "font_px": 91.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -1358,39 +1358,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              368,
-              141,
-              344,
-              88
+              157,
+              134,
+              765,
+              112
             ],
             [
-              419,
-              211,
-              243,
-              88
-            ],
-            [
-              375,
-              281,
-              330,
-              88
-            ],
-            [
-              443,
-              351,
-              195,
-              88
+              197,
+              224,
+              686,
+              112
             ]
           ],
           "anc": []
         },
         {
           "text": "A second model predicted the level inside the coke drums. Switching drums also depends on conditions outside its scope.",
-          "x": 356,
-          "y": 448,
-          "w": 368,
-          "h": 179,
-          "font_px": 26,
+          "x": 392,
+          "y": 355,
+          "w": 296,
+          "h": 199,
+          "font_px": 24,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(226, 246, 255)",
@@ -1398,34 +1386,40 @@
           "overlap_ok": false,
           "lines": [
             [
-              379,
-              447,
-              321,
-              36
+              450,
+              355,
+              181,
+              33
             ],
             [
-              391,
-              483,
-              298,
-              36
+              396,
+              388,
+              287,
+              33
             ],
             [
-              362,
-              519,
-              356,
-              36
+              449,
+              422,
+              183,
+              33
             ],
             [
-              399,
-              555,
-              282,
-              36
+              418,
+              455,
+              244,
+              33
             ],
             [
-              430,
-              591,
-              220,
-              36
+              410,
+              488,
+              260,
+              33
+            ],
+            [
+              439,
+              521,
+              203,
+              33
             ]
           ],
           "anc": []
@@ -1504,9 +1498,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 28256,
+      "render_ms": 21976,
       "ok": true,
-      "load_ms": 329,
+      "load_ms": 311,
       "canvases": [
         {
           "x": 0,
@@ -1518,8 +1512,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 127.7,
-          "variance": 2465.5
+          "mean": 110.5,
+          "variance": 2657.6
         }
       ],
       "breather": false,
@@ -1542,7 +1536,7 @@
       "file": "slide-08.html",
       "png": "slide-08.png",
       "console_errors": [
-        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -1571,12 +1565,12 @@
           "anc": []
         },
         {
-          "text": "About the same score, over a month",
-          "x": 72,
-          "y": 142,
-          "w": 500,
-          "h": 206,
-          "font_px": 70,
+          "text": "Fewer flares was the hope. How many fewer?",
+          "x": 580,
+          "y": 136,
+          "w": 420,
+          "h": 249,
+          "font_px": 63.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -1584,33 +1578,39 @@
           "overlap_ok": false,
           "lines": [
             [
-              72,
-              133,
-              444,
-              86
+              580,
+              128,
+              320,
+              78
             ],
             [
-              72,
-              202,
-              354,
-              86
+              580,
+              190,
+              348,
+              78
             ],
             [
-              72,
-              270,
-              191,
-              86
+              580,
+              252,
+              283,
+              78
+            ],
+            [
+              580,
+              315,
+              182,
+              78
             ]
           ],
           "anc": []
         },
         {
-          "text": "A third model gives early signs of coke building up in the heater tubes. It reached about 75 percent prediction accuracy over a typical 28 to 30 day cycle. Each tube here is one day. The article doesn't say whether it was kept.",
-          "x": 74,
-          "y": 366,
-          "w": 740,
-          "h": 214,
-          "font_px": 31,
+          "text": "TotalEnergies expected fewer flaring events from the pilot. Neither its 2025 release nor the June article says how many were avoided. The slate has a blank row for each of the five forecast events. A neighbor can ask the refinery for that count.",
+          "x": 582,
+          "y": 403,
+          "w": 418,
+          "h": 279,
+          "font_px": 26,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(226, 246, 255)",
@@ -1618,43 +1618,61 @@
           "overlap_ok": false,
           "lines": [
             [
-              74,
-              366,
-              727,
-              42
+              582,
+              402,
+              367,
+              36
             ],
             [
-              74,
-              409,
-              701,
-              42
+              582,
+              437,
+              351,
+              36
             ],
             [
-              74,
-              451,
-              678,
-              42
+              582,
+              472,
+              389,
+              36
             ],
             [
-              74,
-              494,
-              636,
-              42
+              582,
+              506,
+              402,
+              36
             ],
             [
-              74,
-              537,
-              471,
-              42
+              582,
+              541,
+              417,
+              36
+            ],
+            [
+              582,
+              576,
+              340,
+              36
+            ],
+            [
+              582,
+              611,
+              377,
+              36
+            ],
+            [
+              582,
+              646,
+              282,
+              36
             ]
           ],
           "anc": []
         },
         {
-          "text": "The heater tubes",
+          "text": "For the neighbors",
           "x": 80,
           "y": 80,
-          "w": 265,
+          "w": 282,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1666,7 +1684,7 @@
             [
               80,
               82,
-              265,
+              282,
               31
             ]
           ],
@@ -1695,7 +1713,7 @@
           "anc": []
         },
         {
-          "text": "c23 c24",
+          "text": "c14 c35",
           "x": 80,
           "y": 1234,
           "w": 113,
@@ -1724,9 +1742,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 28588,
+      "render_ms": 17036,
       "ok": true,
-      "load_ms": 307,
+      "load_ms": 242,
       "canvases": [
         {
           "x": 0,
@@ -1738,8 +1756,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 90.1,
-          "variance": 769.1
+          "mean": 115.7,
+          "variance": 1456.1
         }
       ],
       "breather": false,
@@ -1792,11 +1810,11 @@
         },
         {
           "text": "Would you trust it on your shift?",
-          "x": 80,
+          "x": 72,
           "y": 124,
-          "w": 920,
-          "h": 164,
-          "font_px": 83.5,
+          "w": 620,
+          "h": 152,
+          "font_px": 77.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(251, 255, 240)",
@@ -1804,16 +1822,16 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
+              72,
               113,
-              885,
-              103
+              567,
+              96
             ],
             [
-              80,
-              195,
-              198,
-              103
+              72,
+              189,
+              438,
+              96
             ]
           ],
           "anc": []
@@ -1938,9 +1956,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 51829,
+      "render_ms": 54324,
       "ok": true,
-      "load_ms": 329,
+      "load_ms": 455,
       "canvases": [
         {
           "x": 0,
@@ -1952,8 +1970,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 112.1,
-          "variance": 3119.2
+          "mean": 113.9,
+          "variance": 3140.5
         }
       ],
       "breather": false,

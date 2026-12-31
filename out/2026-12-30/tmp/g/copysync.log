@@ -1,12 +1,4 @@
-copy sync: 5 string(s) in copy.json did not reach the render
-
-  S8: "For the neighbors" is in copy.json but was not laid out
-  S8: "Fewer flares was the hope. How many fewer?" is in copy.json but was not laid out
-  S8: "TotalEnergies expected fewer flaring events from the ..." is in copy.json but was not laid out
-  S8: "c14 c35" is in copy.json but was not laid out
-  S8: "A third model gives early signs of coke building up i..." was laid out but is in no authored string
-
-  This is the record disagreeing with the deck. It almost always means a slide's
-  HTML was edited during pixel review and copy.json was not updated to match.
-  FIX copy.json to say what the slide says. Never edit the slide to match a stale
-  record: the render is what a reader receives.
+copy sync: clean, 9 slide(s) match what the browser laid out
+copy sync: no em dash, en dash, curly quote or emoji in the copy or the render
+copy sync: no date on any frame prints 2026, the post's own year
+copy sync: 1 quoted phrase(s) traced to a claim the slide declares

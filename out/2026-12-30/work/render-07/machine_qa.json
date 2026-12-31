@@ -2,28 +2,21 @@
   "slides": [
     {
       "file": "slide-07.html",
-      "fails": [
-        "text collision (32% overprint): 'It scored 75 percent. They didn't ke' x 'The one they dropped' near 80,112",
-        "contrast 2.9 at WORST POINT on 'It scored 75 percent. They didn't keep i' (box mean reads 3.5) -- the ground under this line is graded; give it a reserve or move it"
-      ],
+      "fails": [],
       "warns": [
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "low contrast ~3.5 on 'It scored 75 percent. They didn't keep i' (est.)",
-        "low contrast ~2.5 on 'A second model predicted the level insid' (est.)",
-        "worst-point contrast 2.1 on 'A second model predicted the level insid' (box mean 2.5) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.0 on 'The one they dropped' (box mean 4.4) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.0 on '07 / 09' (box mean 4.2) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 2.9 on 'c21 c38' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "worst-point contrast 3.6 on 'A second model predicted the level insid' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 2.9 on 'c21 c38' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.4853,
-        0.7584,
-        0.7647
+        0.3235,
+        0.7479,
+        0.8511
       ],
-      "band_ratio": 1.1349
+      "band_ratio": 1.3086
     }
   ],
-  "fails": 2,
-  "warns": 7,
-  "verdict": "FAIL"
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN"
 }

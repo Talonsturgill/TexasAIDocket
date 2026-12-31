@@ -1,8 +1,2 @@
   warn  slide(s) 3, 7 carry no acceptance item a render could contradict
-
-plan_render_check: 4 frame(s) do not match their own plan
-
-  - slide 8: the dossier declares hook as 'Fewer flares was the hope. How many fewer?' and the render does not carry that string. A plan the frame did not execute is what let a refused build ship stale HTML to three scoring judges on 2026-08-21
-  - slide 8: the dossier declares dek as 'TotalEnergies expected fewer flaring events from the pilot. Neither its 2025 release nor the June article says how many were avoided. The slate has a blank row for each of the five forecast events. A neighbor can ask the refinery for that count.' and the render does not carry that string. A plan the frame did not execute is what let a refused build ship stale HTML to three scoring judges on 2026-08-21
-  - slide 8: the dossier declares c14 c35 and the frame's claim strip says c23 c24, absent there c14, c35, absent from the plan c23, c24. Three frames drifted this way on 2026-09-07, were repaired, and the same judge found two more in the next round
-  - slide 8: an acceptance item says the frame carries 'Fewer flares was the hope. How many fewer?' and the render does not print it
+plan_render_check: 9 slide(s), 7 of 51 acceptance items carry a machine-checkable assertion, and every one holds. 18 of 18 declared display string(s) were found on their own frame. 18 claim set comparison(s) over 9 frame(s) that declare one, and every set agrees

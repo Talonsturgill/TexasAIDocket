@@ -68,31 +68,33 @@ window.renderReady = (async () => {
     for (let i = 0; i < 26000; i++) { const v = r(); g.fillStyle = bump ? (v < 0.5 ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.10)') : (v < 0.5 ? 'rgba(10,40,30,.10)' : 'rgba(120,180,150,.06)'); g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); }
     /* broad mottle in the stone */
     for (let i = 0; i < 40; i++) { const x = r() * w, y = r() * h, R0 = 60 + r() * 180, gr = g.createRadialGradient(x, y, 0, x, y, R0);
-      gr.addColorStop(0, bump ? 'rgba(140,140,140,.10)' : (r() < 0.5 ? 'rgba(18,70,52,.35)' : 'rgba(40,110,82,.25)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - R0, y - R0, R0 * 2, R0 * 2); }
+      gr.addColorStop(0, bump ? 'rgba(140,140,140,.10)' : (r() < 0.5 ? 'rgba(18,70,52,.12)' : 'rgba(40,110,82,.09)')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - R0, y - R0, R0 * 2, R0 * 2); }
     /* eraser wipes: long soft arcs of chalk haze, the felt's swing, nothing legible */
     for (let k = 0; k < 9; k++) {
       const cx0 = w * (0.15 + 0.7 * r()), cy0 = h * (0.2 + 0.7 * r()), rad = w * (0.25 + 0.35 * r()), a0 = -0.6 + r() * 0.4 + Math.PI, span = 0.7 + r() * 0.6;
       for (let s = 0; s < 14; s++) {
-        g.strokeStyle = bump ? 'rgba(200,200,200,.05)' : 'rgba(215,236,222,' + (0.022 + 0.02 * r()) + ')';
+        g.strokeStyle = bump ? 'rgba(200,200,200,.05)' : 'rgba(215,236,222,' + (0.008 + 0.008 * r()) + ')';
         g.lineWidth = 18 + r() * 26; g.lineCap = 'round';
         g.beginPath(); g.arc(cx0, cy0 + rad, rad + (s - 7) * 3.5, a0 + 0.3, a0 + 0.3 + span); g.stroke();
       }
     }
     /* THE RULED ROWS: ROWS evenly spaced scored lines, each the baseline of one empty writing row */
-    const top = h * 0.06, bot = h * 0.9, pitch = (bot - top) / ROWS;
+    const top = h * 0.06, bot = h * 0.95, pitch = (bot - top) / ROWS;
     for (let k = 1; k <= ROWS; k++) { const y = top + k * pitch;
-      if (bump) { g.fillStyle = '#202020'; g.fillRect(0, y - 4, w, 8); g.fillStyle = '#d0d0d0'; g.fillRect(0, y + 4, w, 3); }
-      else { g.fillStyle = 'rgba(8,40,28,.55)'; g.fillRect(0, y - 5, w, 3); g.fillStyle = 'rgba(214,120,96,.9)'; g.fillRect(0, y - 3, w, 7); g.fillStyle = 'rgba(255,236,200,.35)'; g.fillRect(0, y + 3, w, 2); rowsDrawn++; } }
+      if (bump) { g.fillStyle = '#202020'; g.fillRect(0, y - 5, w, 11); g.fillStyle = '#d0d0d0'; g.fillRect(0, y + 6, w, 3); }
+      else { g.fillStyle = 'rgba(8,40,28,.6)'; g.fillRect(0, y - 7, w, 3); g.fillStyle = 'rgba(226,138,108,.92)'; g.fillRect(0, y - 4, w, 10); g.fillStyle = 'rgba(255,236,200,.4)'; g.fillRect(0, y + 6, w, 2); rowsDrawn++; } }
     if (!bump) { const gr = g.createLinearGradient(0, h, 0, h * 0.7); gr.addColorStop(0, 'rgba(220,238,226,.22)'); gr.addColorStop(1, 'rgba(220,238,226,0)'); g.fillStyle = gr; g.fillRect(0, h * 0.7, w, h * 0.3); }
   };
   const sMap = CH.canvasTex(THREE, 1024, 768, slatePaint(false));
   if (rowsDrawn !== FIG.events) throw new Error('the slate has ' + rowsDrawn + ' ruled rows, FIG.events is ' + FIG.events);
   const sBump = CH.canvasTex(THREE, 1024, 768, slatePaint(true)); sBump.colorSpace = THREE.NoColorSpace;
   const slateMat = named(new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: sMap, bumpMap: sBump, bumpScale: 0.6, roughness: 0.82, clearcoat: 0.08, clearcoatRoughness: 0.7 }), 'slate-stone-board', false);
-  { const p = TXT.roundedBox(IW, IH, 0.01, 0.003, slateMat); p.position.set(0, 0, -0.002); p.userData.txBevel = false; slate.add(p); }
+  { const back = TXT.roundedBox(IW, IH, 0.008, 0.002, named(new THREE.MeshStandardMaterial({ color: 0x174a38, roughness: 0.9 }), 'slate-stone-edge', 'concrete')); back.position.set(0, 0, -0.004); slate.add(back);
+    /* the face on a plane with whole 0..1 UVs, so the ruled rows land where the texture draws them */
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(IW, IH), slateMat); p.position.set(0, 0, 0.0005); p.userData.txBevel = false; p.receiveShadow = true; slate.add(p); }
   /* the oak frame: four honey oak rails, rounded and worn, darker where hands hold it */
-  const oak = named(CH.woodMat(THREE, 0xc8874a, [0.6, 0.6], 17, { roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 }), 'oak-frame-wood', 'wood');
-  const oakV = named(CH.woodMat(THREE, 0xbd7c40, [0.6, 0.6], 29, { roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 }), 'oak-frame-wood-stile', 'wood');
+  const oak = named(CH.woodMat(THREE, 0xa88a68, [0.6, 0.6], 17, { roughness: 0.78, clearcoat: 0.04, clearcoatRoughness: 0.5 }), 'oak-frame-wood', 'wood');
+  const oakV = named(CH.woodMat(THREE, 0x98795a, [0.6, 0.6], 29, { roughness: 0.78, clearcoat: 0.04, clearcoatRoughness: 0.5 }), 'oak-frame-wood-stile', 'wood');
   [oakV.map, oakV.bumpMap].forEach((t) => { t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; });   /* the stiles' grain runs up the stile */
   { const top = TXT.roundedBox(SW, RW, SD, 0.009, oak); top.position.set(0, SH / 2 - RW / 2, 0); slate.add(top);
     const bot = TXT.roundedBox(SW, RW, SD, 0.009, oak); bot.position.set(0, -SH / 2 + RW / 2, 0); slate.add(bot);
@@ -253,7 +255,7 @@ window.renderReady = (async () => {
     cx.scale(2, 2);
     ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.62, fade: 80 }); });
     TXLOOK.footWash(cx, { tone: 'win', w: CH.W, h: CH.H, height: 170, a: 0.4 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.36, fade: 110 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.36, fade: 120 });
     CH.seat(cx, { sel: '.src', a: 0.5, fade: 110 });
     CH.seat(cx, { sel: '.tx-site', a: 0.4, fade: 130 });
   }

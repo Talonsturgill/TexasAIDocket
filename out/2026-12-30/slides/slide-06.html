@@ -278,7 +278,7 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [['.kick', 0.45], ['.count', 0.45], ['.tx-site', 0.78], ['.src', 0.74]].forEach(([s, a]) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a, fade: 90 }); });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 230 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.56, fade: 230 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);
