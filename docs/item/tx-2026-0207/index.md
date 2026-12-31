@@ -11,7 +11,7 @@ The U.S. Department of Agriculture's National Institute of Food and Agriculture 
 - Public access: Write to the decider
 - Take part: https://news.tamus.edu/stories/wt-to-build-beef-cattle-research-facility-with-9-75-million-usda-grant/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -39,6 +39,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · West Texas A&M's research feedlot near Canyon still stands as funded.
+- 2026-12-30 · The research feedlot award near Canyon still reads as granted to West Texas A&M.
 
 ## Evidence
 

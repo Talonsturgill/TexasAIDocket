@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "gates": [
    "banned words",
    "claims",
@@ -216,7 +216,7 @@
      "fetched": "2026-12-23"
     }
    ],
-   "last_verified": "2026-12-23",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "This is the rulemaking most directly downstream of SB 6 (89R). The docket record itself does not recite SB 6 in the case style, so the SB 6 linkage is asserted separately in the SB 6 item and should not be presented here as something the PUCT record states. The underlying proposal PDF is at https://interchange.puc.texas.gov/Documents/58000_9_1664204.PDF and was NOT parsed: no PDF text extractor was available in this environment. A follow up should read it and pull the four coincident peak allocation language directly. Party names are reproduced exactly as the Interchange spells them, including its truncation of long filing descriptions. Geography is statewide on the reading tx-2026-0024 established, that a statewide body acted under the Texas Administrative Code and the comment door is open to any Texan. `on_ercot` carries that the rule governs the ERCOT market. A review bot read the generated answer as telling non-ERCOT Texans the rule covers them, and it was right about the SENTENCE: it said 'It applies statewide.' flat. The flag was not the defect and could not be the fix, because gate_schema refuses an item that names no county and is not statewide, so there is no third value. schema.py now answers the applicability question with the ERCOT region when on_ercot is set.",
    "history": [
@@ -420,6 +420,11 @@
     {
      "date": "2026-12-23",
      "note": "The commission adopted the rule. Its order, filed December 17th, swaps the four peak method for a twelve peak method, and the Texas Register lists the rule as effective January 6th, 2027."
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The commission's order replacing the four peak method still reads as filed. The Texas Register still lists the date the rule takes effect.",
+     "checked": true
     }
    ]
   },
@@ -1431,7 +1436,7 @@
      "fetched": "2026-08-16"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Sourced to the enacted statute rather than to the bill history, which is both the better primary source and an allowed one. Dollar figures appear only inside verbatim statutory quotes. Note the chapter title is Artificial Intelligence Protection, not the act's popular name.",
    "history": [
@@ -1606,6 +1611,11 @@
      "date": "2026-11-29",
      "note": "The AI law still reads as in force, and enforcement still belongs to the Attorney General alone.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Texas AI act still sits in the Business and Commerce Code with the Attorney General as its only enforcer.",
+     "checked": true
     }
    ]
   },
@@ -1667,7 +1677,7 @@
      "fetched": "2026-08-11"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "This item exists to give readers the legal frame for the August 3rd audit directive. It states what the statute says and stops there. It does NOT assert that the governor's directive was improper: the section binds the commission's directives to ERCOT, and a governor's letter to both agencies is a different instrument. Any characterisation beyond the quoted text needs a lawyer and a named source.",
    "history": [
@@ -1841,6 +1851,11 @@
     {
      "date": "2026-11-29",
      "note": "The statute still limits how the commission may direct the grid operator, and the bar on verbal directives still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The limits on how the commission may direct ERCOT are still in the Utilities Code, the bar on verbal directives included.",
      "checked": true
     }
    ]
@@ -2493,7 +2508,7 @@
      "fetched": "2026-08-11"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Kept as its own item because it is the provision most likely to collide with the local data center fights elsewhere in this docket. IMPORTANT DISTINCTION a fact checker must preserve: this preempts local rules about the USE OF AI SYSTEMS. A city zoning ordinance about data center buildings is land use regulation, not AI use regulation, so San Marcos's ban is NOT obviously preempted by this section. Do not let the two be conflated in the write up.",
    "history": [
@@ -2668,6 +2683,11 @@
      "date": "2026-11-29",
      "note": "The preemption of city and county AI rules still stands in the statute as written.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "State law still keeps cities and counties from writing their own AI rules.",
+     "checked": true
     }
    ]
   },
@@ -2714,7 +2734,7 @@
      "fetched": "2026-08-18"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Verified: prior research was right. The project type strings are reproduced verbatim and in the order the page prints them, including the page's own mid word truncations, so a checker can diff them against the live table. The row count is deliberately not stated in prose: it should be computed by the build from the captured rows rather than typed. CAVEAT ON SCOPE, which the item must carry: JETI is the school district value limitation program only. A data center can still receive city or county tax abatements under Local Government Code Chapter 312, Chapter 380 or 381 agreements, and freeport exemptions, none of which appear on this page. The honest claim is that data centers are absent from THIS list, not that they get no Texas tax breaks.",
    "history": [
@@ -2889,6 +2909,11 @@
     {
      "date": "2026-11-29",
      "note": "The comptroller's list of current JETI agreements still names no data center project.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Comptroller's list of current school tax agreements still names no data center.",
      "checked": true
     }
    ]
@@ -5417,7 +5442,7 @@
     }
    ],
    "id": "tx-2026-0030",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -5590,6 +5615,11 @@
      "date": "2026-11-29",
      "note": "Austin's surveillance technology chapter is still the ordinance the council adopted, and the city code still carries it.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Austin's surveillance technology chapter is still in the city code as the council adopted it.",
+     "checked": true
     }
    ]
   },
@@ -5667,7 +5697,7 @@
     }
    ],
    "id": "tx-2026-0031",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -5839,6 +5869,11 @@
     {
      "date": "2026-11-29",
      "note": "The regents' approval of the School of Computing at UT Austin still stands as recorded.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The regents' approval of a School of Computing at UT Austin still reads as given.",
      "checked": true
     }
    ]
@@ -7576,7 +7611,7 @@
     }
    ],
    "id": "tx-2026-0038",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -7740,6 +7775,11 @@
     {
      "date": "2026-11-29",
      "note": "The Harlingen Waterworks effluent agreement for the proposed data center still stands as the board approved it.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Harlingen's reclaimed water agreement for the proposed data center still stands as the waterworks board approved it.",
      "checked": true
     }
    ]
@@ -8054,7 +8094,7 @@
     }
    ],
    "id": "tx-2026-0040",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -8226,6 +8266,11 @@
     {
      "date": "2026-11-29",
      "note": "The regents' money to finish San Pedro II for the UTSA computing college still stands as approved.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The regents' money to finish San Pedro II for the UT San Antonio AI college still reads as approved.",
      "checked": true
     }
    ]
@@ -9935,7 +9980,7 @@
     }
    ],
    "id": "tx-2026-0047",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -10108,6 +10153,11 @@
     {
      "date": "2026-11-29",
      "note": "Amarillo's water sale agreement with Fermi America still stands as the council authorized it.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Amarillo's authorization to sell city water to the Fermi America project still stands.",
      "checked": true
     }
    ]
@@ -12521,8 +12571,8 @@
    ]
   },
   {
-   "title": "TCEQ canceled the Carson County public meeting on Fermi Equipment Holdco's new air permits and says it will be rescheduled",
-   "summary": "The Texas Commission on Environmental Quality had scheduled a public meeting for August 24th, 2026 at the Panhandle High School Auditorium. It concerns proposed new air quality permits for Fermi Equipment Holdco, LLC. The agency posted a cancelation and stated the meeting will be rescheduled for a later date. The application covers a state new source review permit plus prevention of significant deterioration and greenhouse gas PSD permits. That is the permit family a large behind the meter generating plant needs. The site is in Carson County in the Texas Panhandle, which sits outside ERCOT.",
+   "title": "TCEQ sets a January 4th public meeting in Panhandle on Fermi Equipment Holdco's new air permits",
+   "summary": "The Texas Commission on Environmental Quality will hold a public meeting at 7:00 PM on January 4th, 2027 at the Panhandle High School Auditorium. It concerns proposed new air quality permits for Fermi Equipment Holdco, LLC. The agency had canceled the first meeting set for August 24th, 2026 and said it would be rescheduled. The application covers a state new source review permit plus prevention of significant deterioration and greenhouse gas PSD permits for an electric generation facility. The site is in Carson County in the Texas Panhandle, which sits outside ERCOT.",
    "topic": "land-water-and-permitting",
    "decider": {
     "name": "Texas Commission on Environmental Quality, Office of the Chief Clerk",
@@ -12539,6 +12589,11 @@
    "status": "pending",
    "key_dates": [
     {
+     "date": "2027-01-04",
+     "kind": "hearing",
+     "note": "rescheduled public meeting, 7:00 PM Central, Panhandle High School Auditorium"
+    },
+    {
      "date": "2026-08-24",
      "kind": "hearing",
      "note": "public meeting as originally scheduled, 7:00 PM Central, Panhandle High School Auditorium, since canceled",
@@ -12552,8 +12607,8 @@
    ],
    "public_access": {
     "room": "open_meeting",
-    "how": "Written comments go to the TCEQ Office of the Chief Clerk at P.O. Box 13087 in Austin. Use mail code MC-105 and postal code 78711-3087. Comments may also be filed electronically before the public comment period closes. TCEQ says the canceled meeting will be rescheduled, so the room reopens on a date the agency has not yet published.",
-    "url": "https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271",
+    "how": "Speak at the public meeting at 7:00 PM on January 4th, 2027 at the Panhandle High School Auditorium, 106 W 11th St in Panhandle. Written comments go to the TCEQ Office of the Chief Clerk at P.O. Box 13087 in Austin. Use mail code MC-105 and postal code 78711-3087. Comments may also be filed electronically before the public comment period closes.",
+    "url": "https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1",
     "closes": null
    },
    "claims": [
@@ -12574,10 +12629,37 @@
      "source_type": "primary_official",
      "fetched": "2026-08-14",
      "id": "tx-2026-0057-c2"
+    },
+    {
+     "text": "TCEQ will hold a public meeting on the three permits.",
+     "verbatim_quote": "The TCEQ will hold a public meeting on Fermi Equipment Holdco, LLC's proposed Air Quality Permit 183462",
+     "source_url": "https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1",
+     "source_title": "Public Meeting: Fermi Equipment Holdco, LLC | TCEQ",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0057-c3"
+    },
+    {
+     "text": "The date and time.",
+     "verbatim_quote": "Jan 04, 2027 from 07:00 PM",
+     "source_url": "https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1",
+     "source_title": "Public Meeting: Fermi Equipment Holdco, LLC | TCEQ",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0057-c4"
+    },
+    {
+     "text": "The place.",
+     "verbatim_quote": "Panhandle High School Auditorium, 106 W 11th St, Panhandle, 79068, Carson",
+     "source_url": "https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1",
+     "source_title": "Public Meeting: Fermi Equipment Holdco, LLC | TCEQ",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0057-c5"
     }
    ],
    "id": "tx-2026-0057",
-   "last_verified": "2026-12-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -12807,6 +12889,10 @@
      "date": "2026-12-29",
      "note": "The canceled Carson County meeting on the Fermi permit has not been given a new date.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Carson County public meeting is back on. TCEQ posted a new notice for January 4th, 2027 at 7:00 PM at the Panhandle High School Auditorium. The first one, set for August 24th, had been canceled."
     }
    ]
   },
@@ -13169,7 +13255,7 @@
     }
    ],
    "id": "tx-2026-0059",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -13342,6 +13428,11 @@
      "date": "2026-11-29",
      "note": "Tarrant Regional Water District still says it has signed no water contract for a data center.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Tarrant water district still says it has signed no data center water contract.",
+     "checked": true
     }
    ]
   },
@@ -13396,7 +13487,7 @@
     }
    ],
    "id": "tx-2026-0060",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -13568,6 +13659,11 @@
     {
      "date": "2026-11-29",
      "note": "The groundwater district's resolution asking the Legislature to clarify its authority still reads as signed.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Blanco-Pedernales district's request that lawmakers clarify its authority still reads as signed.",
      "checked": true
     }
    ]
@@ -14923,7 +15019,7 @@
     }
    ],
    "id": "tx-2026-0065",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -15083,6 +15179,11 @@
      "date": "2026-11-29",
      "note": "San Angelo's ordinance capping data center cooling water still reads as adopted.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "San Angelo's ordinance capping cooling water was read again in full text and every quoted limit is still in it.",
+     "checked": true
     }
    ]
   },
@@ -15202,7 +15303,7 @@
     }
    ],
    "id": "tx-2026-0066",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -15367,6 +15468,11 @@
      "date": "2026-11-29",
      "note": "San Angelo's zoning code still treats a data center as a conditional use only.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "San Angelo's zoning ordinance was read again and data centers are still a conditional use there.",
+     "checked": true
     }
    ]
   },
@@ -15467,7 +15573,7 @@
     }
    ],
    "id": "tx-2026-0067",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -15631,6 +15737,11 @@
     {
      "date": "2026-11-29",
      "note": "San Angelo's reporting rules for coolant sent to the city sewer still stand as adopted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "San Angelo's coolant reporting ordinance was read again and its quoted duties are unchanged.",
      "checked": true
     }
    ]
@@ -16246,7 +16357,7 @@
     }
    ],
    "id": "tx-2026-0070",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-19",
@@ -16418,6 +16529,11 @@
     {
      "date": "2026-11-29",
      "note": "Tom Green County's refusal of the Precinct 4 moratorium still stands, and no later vote revisited it.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Tom Green County still has no moratorium on record for Precinct 4.",
      "checked": true
     }
    ]
@@ -19319,7 +19435,7 @@
     }
    ],
    "id": "tx-2026-0080",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-21",
@@ -19488,6 +19604,11 @@
      "date": "2026-11-29",
      "note": "The Prairie View A and M grid optimization award still appears on the foundation's award page as made.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The federal award to Prairie View A&M for splitting up the grid problem is still active on the agency's page as quoted.",
+     "checked": true
     }
    ]
   },
@@ -19561,7 +19682,7 @@
     }
    ],
    "id": "tx-2026-0081",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-21",
@@ -19730,6 +19851,11 @@
      "date": "2026-11-29",
      "note": "The UT Austin award for learned robot safety still appears on the foundation's award page as made.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The federal award for learning robot safety rules from demonstrations still reads as granted to UT Austin.",
+     "checked": true
     }
    ]
   },
@@ -19794,7 +19920,7 @@
     }
    ],
    "id": "tx-2026-0082",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-21",
@@ -19963,6 +20089,11 @@
      "date": "2026-11-29",
      "note": "UTMB still describes its health record as running in Microsoft's cloud, for the reasons the record quotes.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UTMB's account of moving its health record into Microsoft's cloud is still published as quoted.",
+     "checked": true
     }
    ]
   },
@@ -20094,7 +20225,7 @@
      "fetched": "2026-08-23"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Award date 07/31/2026, announced by the agency on 08/03/2026. Award number 2534344, principal investigator Raymundo Arroyave.",
    "history": [
@@ -20285,6 +20416,11 @@
      "date": "2026-11-29",
      "note": "The Texas A&M robot run alloy laboratory award still stands, and outside researchers can still book it.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Texas A&M alloy laboratory still reads as open to outside researchers who book it.",
+     "checked": true
     }
    ]
   },
@@ -20398,7 +20534,7 @@
      "fetched": "2026-08-23"
     }
    ],
-   "last_verified": "2026-12-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Award 2619079 lists San Antonio as both awardee city and place of performance. Award 2619080 lists College Station as awardee city and Houston as place of performance, so only Bexar County is claimed here.",
    "history": [
@@ -20595,6 +20731,11 @@
      "date": "2026-12-29",
      "note": "The National Science Foundation still lists both awards, to UT San Antonio and to Texas A&M.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The award to shrink language models for modest machines still lists both Texas campuses.",
+     "checked": true
     }
    ]
   },
@@ -20690,7 +20831,7 @@
      "fetched": "2026-08-23"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Award number 2616828, principal investigator Hengrui Luo. The abstract states training activities anchored outside Texas, and the collaborating institution is not named here.",
    "history": [
@@ -20881,6 +21022,11 @@
     {
      "date": "2026-11-29",
      "note": "The Rice award pairing AI proposed algorithms with a proof checker still stands as made.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Rice's award still ties every AI proposed algorithm to a proof checker.",
      "checked": true
     }
    ]
@@ -21321,7 +21467,7 @@
     }
    ],
    "id": "tx-2026-0095",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-26",
@@ -21489,6 +21635,11 @@
     {
      "date": "2026-11-29",
      "note": "The first funding for the UT Dell Medical Center still sits in the regents' capital program as approved.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The medical center's first money still reads as placed in the UT capital program.",
      "checked": true
     }
    ]
@@ -22141,7 +22292,7 @@
     }
    ],
    "id": "tx-2026-0098",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-26",
@@ -22292,6 +22443,11 @@
     {
      "date": "2026-11-29",
      "note": "The Rice laboratory where a model plans and a robot runs the experiment still stands as funded.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Rice laboratory that lets a model plan the experiment still reads as funded and bookable from outside.",
      "checked": true
     }
    ]
@@ -22578,7 +22734,7 @@
     }
    ],
    "id": "tx-2026-0100",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-26",
@@ -22743,6 +22899,11 @@
      "date": "2026-11-29",
      "note": "UT Austin's core still carries the computer science and AI course every undergraduate takes.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UT Austin's computer science and AI course is still described as part of the undergraduate core.",
+     "checked": true
     }
    ]
   },
@@ -22798,7 +22959,7 @@
     }
    ],
    "id": "tx-2026-0101",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-26",
@@ -22963,6 +23124,11 @@
      "date": "2026-11-29",
      "note": "Houston Methodist still describes its imaging AI as imperfect, in the words the record quotes.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Houston Methodist still says in its own words that the imaging AI is imperfect.",
+     "checked": true
     }
    ]
   },
@@ -23019,7 +23185,7 @@
     }
    ],
    "id": "tx-2026-0103",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-26",
@@ -23188,6 +23354,11 @@
     {
      "date": "2026-11-29",
      "note": "The four Texas campuses still hold the roles the Energy Department named in its AI for science program.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The four Texas campuses are still named in the Energy Department's AI program.",
      "checked": true
     }
    ]
@@ -23505,7 +23676,7 @@
      "fetched": "2026-08-22"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "The award abstract names SUNY Poly and the University of Texas at Austin as partners. The performance site on the award record is Houston, so the record carries Harris County only. The estimated total appears in the claim quote in the unformatted form the award record uses, because news.rice.edu returned a 406 on two attempts and no fetched source this run states the figure in a readable form. A key_date of kind 'expires' was removed from this item. The published calendar's KIND_LABEL map carries no label for it, so docket_calendar's own self-test goes red on the whole record, and scripts/site/ is human's lane rather than daily's, so a routine may not add the label. The award end date is a grant's own horizon rather than a public step a reader can take, and key_dates are what feed the calendar of steps. The date is still on the record in this item's summary and in its claim quotes, so nothing a reader can see was lost. Proposal for the human lane, recorded in the run record: either label 'expires' or state that the record does not use it.",
    "history": [
@@ -23677,6 +23848,11 @@
      "date": "2026-11-29",
      "note": "The Rice self driving laboratory agreement still stands as the foundation awarded it.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Rice's cooperative agreement for a self driving laboratory still reads as awarded.",
+     "checked": true
     }
    ]
   },
@@ -23763,7 +23939,7 @@
      "fetched": "2026-08-22"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "The university's own release places the platform at the RELLIS Campus in Bryan while the award record's performance city is College Station. Both are Brazos County, so the county is safe and the city is not settled and is not published here. Figures in the university release on users per year and alloys per month do not appear in the award record and are not carried. A key_date of kind 'expires' was removed from this item. The published calendar's KIND_LABEL map carries no label for it, so docket_calendar's own self-test goes red on the whole record, and scripts/site/ is human's lane rather than daily's, so a routine may not add the label. The award end date is a grant's own horizon rather than a public step a reader can take, and key_dates are what feed the calendar of steps. The date is still on the record in this item's summary and in its claim quotes, so nothing a reader can see was lost. Proposal for the human lane, recorded in the run record: either label 'expires' or state that the record does not use it.",
    "history": [
@@ -23944,6 +24120,11 @@
     {
      "date": "2026-11-29",
      "note": "The Texas A and M national user facility for robot and AI design still stands as awarded.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Texas A&M's national user facility still reads as funded, with outside researchers in its plan.",
      "checked": true
     }
    ]
@@ -24850,7 +25031,7 @@
     }
    ],
    "id": "tx-2026-0102",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-27",
@@ -25019,6 +25200,11 @@
     {
      "date": "2026-11-29",
      "note": "UT Southwestern still says AI does most of the grading on its students' clinical exam notes.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UT Southwestern still says AI does most of the grading on those exam notes.",
      "checked": true
     }
    ],
@@ -25357,7 +25543,7 @@
      "fetched": "2026-08-27"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "A measurement rather than a decision, admitted because the record's data center items are a stack of local fights and this is the statewide reading those fights are a sample of. The detailed crosstabs and the question wording live in a summary document that was not opened.",
    "history": [
@@ -25523,6 +25709,11 @@
     {
      "date": "2026-11-29",
      "note": "The poll finding that most Texas voters oppose a data center nearby still reads as published.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The poll still shows most Texas voters against a data center in their own community. No later wave is on the decision.",
      "checked": true
     }
    ]
@@ -25691,7 +25882,7 @@
      "fetched": "2026-08-29"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "The agency's own award search HTML page rendered empty when fetched, so every figure here is read from the awards API record rather than from the award search page. No university release about this award was located. ON c8, BECAUSE A SCORING JUDGE REFUSED IT AND THE REFUSAL WAS WRONG, and the next reader deserves the bytes rather than the argument. Round four called c8 a fabrication on the reasoning that a JSON document cannot carry both '\"fundsObligatedAmt\":\"5999999\"' and 'FY 2026 = $5,999,999.00', and honestly flagged that it could not fetch the URL to check. It can and it does, in adjacent fields. The response reads ',\"fundsObligated\":[\"FY 2026 = $5,999,999.00\"],\"fundsObligatedAmt\":\"5999999\",' and the raw bytes were read this run. c8's text used to announce its own purpose, that the quote carried the separators the summary needed, which is what made a genuine quote read as one written to license a format. It now says what the source says. THE LESSON IS THE FRAMING: a claim that explains why the run wanted it invites exactly this reading, whatever its bytes. A key_date of kind 'expires' was removed from this item. The published calendar's KIND_LABEL map carries no label for it, so docket_calendar's own self-test goes red on the whole record, and scripts/site/ is human's lane rather than daily's, so a routine may not add the label. The award end date is a grant's own horizon rather than a public step a reader can take, and key_dates are what feed the calendar of steps. The date is still on the record in this item's summary and in its claim quotes, so nothing a reader can see was lost. Proposal for the human lane, recorded in the run record: either label 'expires' or state that the record does not use it.",
    "history": [
@@ -25871,6 +26062,11 @@
     {
      "date": "2026-11-29",
      "note": "The UT Austin human and robot co-adaptation center still stands as the foundation funded it.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The UT Austin center on people and robots adapting to each other still reads as funded.",
      "checked": true
     }
    ]
@@ -26530,7 +26726,7 @@
      "fetched": "2026-09-02"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Armstrong County is named in the order's own findings of fact rather than inferred. Status is decided because the commission voted not to add the rehearing motion to any open meeting agenda, leaving its order and conditions in place. Two figures in this docket look alike and are not the same thing. 265.5 MW is GOODNIT1's generating capacity in the commission's finding, and the commission's finding for the first data center load is 265 MW. The 525.5 MW total is Ensign and Crusoe's contention which the order records without adopting.",
    "history": [
@@ -26693,6 +26889,11 @@
     {
      "date": "2026-11-29",
      "note": "The order telling the Armstrong County data center to shed its whole load still stands with its conditions in place.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The conditions the commission left on the Armstrong County site still read as ordered.",
      "checked": true
     }
    ]
@@ -27123,7 +27324,7 @@
     }
    ],
    "id": "tx-2026-0111",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-08-30",
@@ -27282,6 +27483,11 @@
     {
      "date": "2026-11-29",
      "note": "The governor's pause on state funding for Flock cameras still stands, with no published end date.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Governor's pause on state money for Flock cameras still reads as ordered in the published accounts.",
      "checked": true
     }
    ]
@@ -28955,7 +29161,7 @@
    "confidence": "high",
    "notes_for_editor": "The provost's page states the requirement and the required statement. It does not publish a count of how many courses chose each designation, and no such count was found, so the record makes no claim about the split.",
    "id": "tx-2026-0117",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-03",
@@ -29093,6 +29299,11 @@
     {
      "date": "2026-11-29",
      "note": "UT Austin still requires every syllabus to say whether AI is permitted, prohibited or partially permitted.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UT Austin still requires each syllabus to state its AI policy.",
      "checked": true
     }
    ]
@@ -29388,11 +29599,16 @@
      "date": "2026-11-29",
      "note": "The Texas A&M System supercomputer's place on the world list still reads as recorded.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Texas A&M System machine still holds the place the list gave it when it entered.",
+     "checked": true
     }
    ],
    "notes_for_editor": "Published statewide rather than by county, and the reason is on the page rather than in an inference. No source fetched names a county or a city for the West Campus Data Center. The TOP500 site field credits the Texas A&M University System, the chancellor describes the reach as 12 universities and eight state agencies, and that System spans the state, so statewide is what the sources support. A county would be a guess from a headquarters address. Two things this item deliberately does not say. It does not call VISION the fastest university supercomputer in the United States, because TOP500 publishes no university category and that framing belongs to the System rather than to the list. It does not report a dated Board of Regents vote, because none was found and the newsroom's assertion carries no meeting date or agenda item. The regents minutes are published only as PDFs and could not be text extracted this run, so a later run with a PDF extractor should go and get the item number. A vocabulary note for the next run. The three TOP500 claims are stored as primary_official because the docket's vocabulary has no slot for an authoritative third party dataset. claims_check.py carries a 'data' source type and docket_build.py does not, so the same claim needs two different words depending on which gate reads it. TOP500 is the primary publication of the benchmark result rather than a report about one, so primary_official is the honest fit among the three available.",
    "id": "tx-2026-0119",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "Homeland Security tested facial biometric capture on pedestrians walking out of the country at the Progreso International Bridge",
@@ -29766,7 +29982,7 @@
    "confidence": "high",
    "notes_for_editor": "The dollar value of the cooperative award and any share flowing to UT Austin are not stated on the announcement.",
    "id": "tx-2026-0121",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-04",
@@ -29911,6 +30127,11 @@
      "date": "2026-11-29",
      "note": "The national AI research resource still runs in standing operations with Austin as a co-operator.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The national AI research resource still names Austin in its operations award.",
+     "checked": true
     }
    ]
   },
@@ -29993,7 +30214,7 @@
    ],
    "notes_for_editor": "Admitted on the university's own announcement. The award number and the dollar value are not stated on the page and are not claimed here.",
    "id": "tx-2026-0122",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-05",
@@ -30142,6 +30363,11 @@
      "date": "2026-11-29",
      "note": "The Texas A&M alloy screening tool award still stands as made.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Texas A&M alloy screening award still reads as granted.",
+     "checked": true
     }
    ]
   },
@@ -30215,7 +30441,7 @@
    ],
    "notes_for_editor": "The dollar value of the seed grants is not stated in the announcement and is not claimed here.",
    "id": "tx-2026-0123",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-05",
@@ -30359,6 +30585,11 @@
     {
      "date": "2026-11-29",
      "note": "UT Austin's fusion seed grants still stand, and its release still says the AI method offers limited guarantees.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UT Austin's release still carries its own caution that the AI method offers limited guarantees.",
      "checked": true
     }
    ]
@@ -31950,7 +32181,7 @@
     }
    ],
    "id": "tx-2026-0131",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-08",
@@ -32085,6 +32316,11 @@
      "date": "2026-11-29",
      "note": "Texas State's AI pavement inspection method still reads as moving toward statewide highway use.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Texas State's account of the pavement method and its road toward statewide use has not changed.",
+     "checked": true
     }
    ],
    "confidence": "high"
@@ -32149,7 +32385,7 @@
     }
    ],
    "id": "tx-2026-0132",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-08",
@@ -32284,6 +32520,11 @@
      "date": "2026-11-29",
      "note": "Texas A&M still tells its campus to use AI through the university portal rather than a public chatbot.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Texas A&M still points its campus to the university portal for AI work.",
+     "checked": true
     }
    ],
    "confidence": "high"
@@ -32324,7 +32565,7 @@
     }
    ],
    "id": "tx-2026-0133",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-08",
@@ -32494,6 +32735,11 @@
     {
      "date": "2026-11-29",
      "note": "The University of North Texas still lists its undergraduate artificial intelligence degree.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The University of North Texas still lists the AI degree.",
      "checked": true
     }
    ],
@@ -32965,7 +33211,7 @@
     }
    ],
    "id": "tx-2026-0137",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-09",
@@ -33107,6 +33353,11 @@
     {
      "date": "2026-11-29",
      "note": "The Houston Methodist study where case managers outperformed the discharge AI on the final day still reads as published.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The published finding still stands. Case managers were closer than the AI on the last day.",
      "checked": true
     }
    ]
@@ -34107,7 +34358,7 @@
     }
    ],
    "id": "tx-2026-0130",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-08",
@@ -34245,6 +34496,11 @@
     {
      "date": "2026-11-29",
      "note": "UT Austin's supercomputing center still holds its operating role in the national AI research resource.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The supercomputing center's operating role in the national AI resource still reads as awarded.",
      "checked": true
     }
    ],
@@ -34689,7 +34945,7 @@
     }
    ],
    "id": "tx-2026-0141",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-10",
@@ -34831,6 +35087,11 @@
     {
      "date": "2026-11-29",
      "note": "UT San Antonio's flood sensor that runs its model on the chip still reads as described.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UT San Antonio still describes the flood sensor as one that runs its model on the chip.",
      "checked": true
     }
    ]
@@ -35768,7 +36029,7 @@
    "confidence": "high",
    "notes_for_editor": "The attachment heads itself Text of Proposed New and its url sits in the June meeting folder, and the item itself records that changes were recommended since first reading. It is the ONE attachment the second reading and final adoption item publishes, which is what this record says and all it says. The rule as filed with the Texas Register was not fetched, so nothing here claims the artificial intelligence language survived into the filed rule. The item prints both an August 31st committee heading and a September 4th date line and never joins either to either body.",
    "id": "tx-2026-0142",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-11",
@@ -35896,6 +36157,11 @@
     {
      "date": "2026-11-29",
      "note": "The board's high school money course still names AI tools in the adopted text the record quotes.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The adopted course text was read again and it still names AI tools where the record quotes them.",
      "checked": true
     }
    ]
@@ -36225,7 +36491,7 @@
     "closes": null
    },
    "id": "tx-2026-0148",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Grimes County because the announcement names Navasota as the project location and Navasota is the Grimes County seat. The university's own Dallas headquarters is a decider address and is deliberately not carried as a county.",
    "history": [
@@ -36358,6 +36624,11 @@
      "date": "2026-11-29",
      "note": "The Energy Department's test pit for mining automation at the Navasota site still stands as funded.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Navasota underground test pit still reads as funded by the Energy Department.",
+     "checked": true
     }
    ],
    "claims": [
@@ -36414,7 +36685,7 @@
     "closes": null
    },
    "id": "tx-2026-0149",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Brazos County because the award record gives College Station as the performing city and College Station sits in Brazos County. No dollar figure is carried in reader copy because the amount appears in the award record rather than in a quoted sentence.\n\ntx-2026-0149-c3's quote named only the awardee while the claim asserted the performing city, which a code review caught on 2026-09-12. The city is load bearing, because it is what places this item in Brazos County, so the quote now carries the NSF API's own contiguous perfCity run. It is quoted as JSON rather than prose because that is the form the document is served in.",
    "history": [
@@ -36546,6 +36817,11 @@
     {
      "date": "2026-11-29",
      "note": "The Texas A&M award for AI digital twins of small water systems still stands as made.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Texas A&M engineering station's water system award still reads as granted.",
      "checked": true
     }
    ],
@@ -36682,7 +36958,7 @@
    ],
    "confidence": "high",
    "id": "tx-2026-0150",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-13",
@@ -36822,6 +37098,11 @@
      "date": "2026-11-29",
      "note": "The Texas Children's and UT Southwestern paper finding that imaging AI largely skipped children still reads as published.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The radiologists' published warning still stands. Imaging AI has largely skipped children.",
+     "checked": true
     }
    ]
   },
@@ -36923,7 +37204,7 @@
    ],
    "confidence": "high",
    "id": "tx-2026-0151",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-13",
@@ -37058,6 +37339,11 @@
      "date": "2026-11-29",
      "note": "The MD Anderson and UTMB paper still reports the MRI model scoring lower on patients outside its training data.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The published result still stands. The MRI model scored lower on patients it was not built on.",
+     "checked": true
     }
    ]
   },
@@ -37110,7 +37396,7 @@
    ],
    "confidence": "high",
    "id": "tx-2026-0152",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-13",
@@ -37233,6 +37519,11 @@
     {
      "date": "2026-11-29",
      "note": "The grid operator's provisional Batch Zero placements still carry the conditions the record quotes.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "ERCOT's notice still calls those Batch Zero placements provisional.",
      "checked": true
     }
    ]
@@ -37381,7 +37672,7 @@
     }
    ],
    "id": "tx-2026-0156",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-14",
@@ -37509,6 +37800,11 @@
      "date": "2026-11-29",
      "note": "The questionnaire the grid operator sent every conditionally classified large load still carries its notarized attestation.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "ERCOT's questionnaire guide and its November update were read again and the attestation rule still reads the same.",
+     "checked": true
     }
    ]
   },
@@ -37608,7 +37904,7 @@
     }
    ],
    "id": "tx-2026-0157",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-14",
@@ -37726,6 +38022,11 @@
     {
      "date": "2026-11-29",
      "note": "The developer's account to shareholders of what the Batch Zero list did to its Texas projects still reads as filed.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The developer's shareholder update still lists the same outcome for its Texas projects.",
      "checked": true
     }
    ]
@@ -38916,7 +39217,7 @@
     }
    ],
    "id": "tx-2026-0163",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-17",
@@ -39036,6 +39337,11 @@
      "date": "2026-11-29",
      "note": "The UT Austin center for assistive robots in homes and workplaces still stands as funded.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The UT Austin home robotics center still reads as funded.",
+     "checked": true
     }
    ]
   },
@@ -39109,7 +39415,7 @@
     }
    ],
    "id": "tx-2026-0165",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-17",
@@ -39254,6 +39560,11 @@
     {
      "date": "2026-11-29",
      "note": "The University of North Texas gift and the college of artificial intelligence named for it still stand as announced.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The University of North Texas still credits the gift behind its AI college as the record states.",
      "checked": true
     }
    ]
@@ -41209,7 +41520,7 @@
     }
    ],
    "id": "tx-2026-0167",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-18",
@@ -41332,6 +41643,11 @@
     {
      "date": "2026-11-29",
      "note": "UT San Antonio's solar flood sensor that runs its model on the device still reads as described.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The flood sensor is still described as running its model on the device and not on a server.",
      "checked": true
     }
    ]
@@ -41818,7 +42134,7 @@
     }
    ],
    "id": "tx-2026-0175",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-20",
@@ -41954,6 +42270,11 @@
      "date": "2026-11-29",
      "note": "Texas Southern University still leads its regional node in the foundation's HBCU network.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Texas Southern is still named to lead one of the network's regional nodes.",
+     "checked": true
     }
    ]
   },
@@ -42028,7 +42349,7 @@
     }
    ],
    "id": "tx-2026-0176",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-20",
@@ -42143,6 +42464,11 @@
     {
      "date": "2026-11-29",
      "note": "The Texas A&M project for AI digital twins of water systems still stands as funded.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The award for digital twins of small water systems still names Texas A&M.",
      "checked": true
     }
    ]
@@ -43074,7 +43400,7 @@
     },
     {
      "id": "tx-2026-0182-c9",
-     "text": "TCEQ says it shut its electronic filing portal so that staff review every application related to data centers, under the Governor's directive.",
+     "text": "In November TCEQ said it had shut its electronic filing portal so that staff could review every application related to data centers, under the Governor's directive.",
      "verbatim_quote": "The Texas Commission on Environmental Quality’s electronic filing portal, the State of Texas Environmental Electronic Reporting System (STEERS), has been temporarily shut down to ensure all applications related to data centers are reviewed by TCEQ staff",
      "source_url": "https://www.tceq.texas.gov/permitting/stormwater",
      "source_title": "TCEQ, Stormwater Permits",
@@ -43083,7 +43409,7 @@
     },
     {
      "id": "tx-2026-0182-c10",
-     "text": "TCEQ says it is changing the portal so staff can review applications before an authorization is issued, and expects that work to finish in mid November.",
+     "text": "In November TCEQ said it was changing the portal so staff could review applications before an authorization was issued and expected to finish in the middle of that month.",
      "verbatim_quote": "TCEQ is working to modify STEERS functionality to allow staff to review applications before an authorization is issued. TCEQ anticipates that this work will be completed in mid-November.",
      "source_url": "https://www.tceq.texas.gov/permitting/stormwater",
      "source_title": "TCEQ, Stormwater Permits",
@@ -43092,12 +43418,12 @@
     },
     {
      "id": "tx-2026-0182-c11",
-     "text": "While the portal is down, TCEQ has extended the renewal deadline for its industrial stormwater general permit to December 28th, 2026.",
-     "verbatim_quote": "The deadline is extended until Monday, Dec. 28, 2026.",
+     "text": "TCEQ's stormwater page now says existing industrial permit holders can renew through February 9th, 2027.",
+     "verbatim_quote": "The renewal period is only available from August 14 - February 09, 2027.",
      "source_url": "https://www.tceq.texas.gov/permitting/stormwater",
      "source_title": "TCEQ, Stormwater Permits",
      "source_type": "primary_official",
-     "fetched": "2026-11-01"
+     "fetched": "2026-12-30"
     },
     {
      "id": "tx-2026-0182-c12",
@@ -43164,7 +43490,7 @@
     }
    ],
    "id": "tx-2026-0182",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-23",
@@ -43304,6 +43630,10 @@
      "date": "2026-11-29",
      "note": "The governor's directive to the environmental agency still reads as issued in the source the record cites.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The agency has taken down its notice that the filing portal was shut for data center reviews. Its stormwater page now gives industrial permit holders until February 9th, 2027 to renew. The agency's October letter to the Governor still reads as sent."
     }
    ]
   },
@@ -43852,7 +44182,7 @@
    ],
    "notes_for_editor": "Admitted on the commission's own adoption order and the Texas Register receipt in Project 58481.",
    "id": "tx-2026-0187",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-24",
@@ -43986,6 +44316,11 @@
     {
      "date": "2026-11-29",
      "note": "The commission's large load interconnection rule still stands as adopted, with the security requirement the record quotes.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The commission's large load rule still reads as adopted, with the security it asks of new projects unchanged.",
      "checked": true
     }
    ]
@@ -44977,10 +45312,15 @@
      "date": "2026-11-29",
      "note": "College Station's vote to keep its Flock cameras still stands.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "College Station's vote to keep its plate reader cameras still stands.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0190",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "PUCT wildfire plan blueprint lists cameras suggested, not required",
@@ -45120,6 +45460,11 @@
     {
      "date": "2026-11-29",
      "note": "The commission's wildfire plan blueprint still lists cameras as suggested rather than required.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The wildfire plan blueprint still lists cameras as a suggestion.",
      "checked": true
     }
    ],
@@ -45279,7 +45624,7 @@
     }
    ],
    "id": "tx-2026-0191",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "Asked for AI camera fire detections, Xcel counted cameras",
@@ -45423,6 +45768,11 @@
      "date": "2026-11-29",
      "note": "Xcel's answer still counts cameras rather than AI fire detections, as the record describes.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Xcel's answer still counts cameras where the question was about AI fire detections.",
+     "checked": true
     }
    ],
    "claims": [
@@ -45518,7 +45868,7 @@
     }
    ],
    "id": "tx-2026-0192",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "Texas utility regulators approve El Paso Electric's McCloud gas plant for Meta's data center, with other customers held harmless",
@@ -46055,6 +46405,11 @@
      "date": "2026-11-29",
      "note": "The state's scoring design still has a machine score the longer English STAAR answers first.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The state still has a machine score the longer English answers first.",
+     "checked": true
     }
    ],
    "claims": [
@@ -46248,7 +46603,7 @@
      "id": "tx-2026-0194-c21"
     }
    ],
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "Amazon and Wiwynn say they will expand the El Paso County plant that builds the racks going into AI data centers",
@@ -46339,7 +46694,7 @@
    "confidence": "high",
    "notes_for_editor": "Amazon's copy of the release carries no date. Wiwynn's copy of the same release, read 2026-10-01, says Updated on September 10, 2026, so the key date rests on that page rather than on wire coverage. El Paso County is from the Texas Municipal League directory entry for Socorro. The release says nothing about whether the line itself uses AI or robotics.",
    "id": "tx-2026-0146",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-09-11",
@@ -46436,6 +46791,11 @@
     {
      "date": "2026-11-29",
      "note": "The Amazon and Wiwynn plan to expand the El Paso County rack plant still reads as announced.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Amazon and Wiwynn's plan to expand in El Paso County still reads as announced.",
      "checked": true
     }
    ]
@@ -46562,7 +46922,7 @@
      "fetched": "2026-10-02"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Sourced to Texas Children's own release of the study and to the Texome Project's site. The journal article at doi.org/10.1016/j.ajhg.2026.09.005 rendered no text to the fetcher. A follow up should watch for the hospital or Baylor stating whether AI-MARRVEL is used in clinical diagnosis rather than research.",
    "history": [
@@ -46662,6 +47022,11 @@
     {
      "date": "2026-11-29",
      "note": "The Texas Children's and Baylor finding on the rare disorder's likely genetic cause still reads as published.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The researchers' paper still names the gene the AI tool flagged as a likely cause.",
      "checked": true
     }
    ]
@@ -46806,7 +47171,7 @@
      "fetched": "2026-10-02"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Sourced to the opinion as CourtListener stores it. The PDF text sets the footnote marker against the company's name, so no quote starts at 'Appellant CreateAI'. A follow up should watch for a petition for review in the Supreme Court of Texas and for the Business Court's trial setting.",
    "history": [
@@ -46902,6 +47267,11 @@
     {
      "date": "2026-11-29",
      "note": "The appeals court ruling leaving Bot Auto free to keep building driverless trucks still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The appeals court's ruling still leaves Bot Auto free to build while the suit goes on.",
      "checked": true
     }
    ]
@@ -47015,7 +47385,7 @@
      "fetched": "2026-10-02"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Sourced to NSF's public award API, because the nsf.gov award page renders with a script and shows no text to the fetcher. The record carries no dollar figure, since the API gives the estimated total and the obligation as bare fields and nothing published states them in prose.",
    "history": [
@@ -47111,6 +47481,11 @@
     {
      "date": "2026-11-29",
      "note": "The foundation's choice of Texas Southern University as a regional node still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Texas Southern is still listed among the regional nodes of the AI and quantum network.",
      "checked": true
     }
    ]
@@ -47661,7 +48036,7 @@
      "fetched": "2026-10-03"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "confidence": "high",
    "notes_for_editor": "Sourced to NSF's public award API, as tx-2026-0197 is, because the nsf.gov award page renders with a script. No dollar figure is carried, since the API gives it as bare fields. TACC's own pages are excluded by robots and were not read.",
    "history": [
@@ -47757,6 +48132,11 @@
     {
      "date": "2026-11-29",
      "note": "The Sagebrush inference platform hosted at UT Austin still stands as funded.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Sagebrush still reads as funded and hosted at the UT Austin center.",
      "checked": true
     }
    ]
@@ -48126,7 +48506,7 @@
     }
    ],
    "id": "tx-2026-0200",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-04",
@@ -48215,6 +48595,11 @@
     {
      "date": "2026-11-29",
      "note": "The account of state education staff helping Alpha School's platform into district pilots still reads as reported.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The published account of the state's help placing Alpha School's platform still reads the same.",
      "checked": true
     }
    ]
@@ -48388,7 +48773,7 @@
    ],
    "notes_for_editor": "Admitted on the UT System's own pilot page. The page is undated. The Houston Chronicle's October 2nd reporting on the program sits on a host that bars this project and is not cited. Counties are the participating institutions' home counties. UT Rio Grande Valley is placed in Hidalgo, its Edinburg home, because the page names the institution and no site.",
    "id": "tx-2026-0201",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-05",
@@ -48476,6 +48861,11 @@
     {
      "date": "2026-11-29",
      "note": "The UT REAL Health AI pilot projects still stand as funded.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The UT pilot projects still read as funded across its hospitals and medical schools.",
      "checked": true
     }
    ]
@@ -49508,7 +49898,7 @@
    ],
    "confidence": "high",
    "notes_for_editor": "Admitted on TxDOT's own release. The release says the first phase tests across the state, so the item is statewide and names no county, and the kickoff is placed at Fort Worth Alliance Airport in the text. The autonomy demonstration rests on Merlin's own release, read on finviz as GlobeNewswire syndicated it. The release does not say whether a pilot was aboard, and no TxDOT or FAA statement describes how the demonstration performed. TxDOT's release lists autonomous flight technologies only among the concepts in the nationwide program.",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-08",
@@ -49593,6 +49983,11 @@
      "date": "2026-11-29",
      "note": "TxDOT's Project Nexus test of next generation aircraft still reads as started.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Project Nexus is still described as a state test whose first flights carry no passengers.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0205"
@@ -49658,7 +50053,7 @@
    ],
    "confidence": "high",
    "notes_for_editor": "Admitted on Volvo Group's own release, dated October 5th. The counties are Dallas and Harris, the two ends of the corridor the release names, as the record placed the same corridor for Kodiak's lane.",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-08",
@@ -49742,6 +50137,11 @@
     {
      "date": "2026-11-29",
      "note": "Volvo and Waabi still describe their Dallas to Houston freight runs with an observer aboard.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Volvo and Waabi still describe the Dallas to Houston runs with an observer in the cab.",
      "checked": true
     }
    ],
@@ -49844,7 +50244,7 @@
    ],
    "confidence": "high",
    "notes_for_editor": "Admitted on the A&M System's own release, datelined Canyon. The feedlot is built beside WT's Nance Ranch about seven miles east of Canyon, which is the seat of Randall County, so the county is Randall. The release names no AI tool, vendor or result, so the item records a funded plan to test AI powered methods and nothing more.",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-08",
@@ -49931,6 +50331,11 @@
     {
      "date": "2026-11-29",
      "note": "West Texas A&M's research feedlot near Canyon still stands as funded.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The research feedlot award near Canyon still reads as granted to West Texas A&M.",
      "checked": true
     }
    ],
@@ -50126,9 +50531,14 @@
      "date": "2026-11-29",
      "note": "UTMB still describes OpenEvidence inside its health record and the share of clinicians using it.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UTMB still says more than half of its clinicians use the tool inside the health record.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "id": "tx-2026-0208"
   },
   {
@@ -50284,9 +50694,14 @@
      "date": "2026-11-29",
      "note": "Kodiak and Charger still describe their Dallas to Laredo runs with a safety driver aboard.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Kodiak and Charger still describe the Laredo runs with a safety driver aboard.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "id": "tx-2026-0209"
   },
   {
@@ -50440,9 +50855,14 @@
      "date": "2026-11-29",
      "note": "The systemwide agreement for Abridge's ambient note taking across UT health institutions still stands.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The agreement on AI note taking still reads as open to the UT health institutions.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "id": "tx-2026-0210"
   },
   {
@@ -50893,6 +51313,11 @@
      "date": "2026-11-29",
      "note": "UT San Antonio's free platform for finding flaws in AI written code still reads as described.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UT San Antonio's training platform is still offered free.",
+     "checked": true
     }
    ],
    "claims": [
@@ -50952,7 +51377,7 @@
     }
    ],
    "id": "tx-2026-0213",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "Federal trucking regulators let driverless trucks warn traffic with a cab beacon instead of triangles",
@@ -51051,7 +51476,7 @@
     }
    ],
    "id": "tx-2026-0214",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-12",
@@ -51130,6 +51555,11 @@
     {
      "date": "2026-11-29",
      "note": "The federal decision letting driverless trucks warn traffic with a cab beacon still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The federal waiver on cab beacons still reads as granted.",
      "checked": true
     }
    ]
@@ -51462,7 +51892,7 @@
     }
    ],
    "id": "tx-2026-0216",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-16",
@@ -51536,6 +51966,11 @@
     {
      "date": "2026-11-29",
      "note": "Waymo's open service in San Antonio still reads as described, airport included.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Waymo's San Antonio service is still open to anyone with its app, the airport included.",
      "checked": true
     }
    ]
@@ -51674,7 +52109,7 @@
     }
    ],
    "id": "tx-2026-0217",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-17",
@@ -51748,6 +52183,11 @@
     {
      "date": "2026-11-29",
      "note": "The MD Anderson model reading where T cells gather in tumor tissue still reads as published.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The MD Anderson finding on mucin still reads as published. It is a research result and not a test in clinic use.",
      "checked": true
     }
    ]
@@ -52773,7 +53213,7 @@
     }
    ],
    "id": "tx-2026-0221",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-18",
@@ -52843,6 +53283,11 @@
     {
      "date": "2026-11-29",
      "note": "The Google.org award for AI surrogate models of fusion reactors at UT Austin still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The fusion modeling award to the UT Austin team still reads as announced.",
      "checked": true
     }
    ]
@@ -53134,7 +53579,7 @@
    ],
    "notes_for_editor": "The 25 is an estimate with a 95 percent interval of 8.3 to 41.0, and associated is the authors' word. The cameras do record during surgery (c18), so never say they don't see the operation. Turnover falling is the hospital blog's claim and not a study finding (c24). Video and audio retention is the paper's account and the blog says no audio is captured, so attribute either one (c17). The 5417 is the suite's case count over the window, not cases the cameras watched (c5).",
    "id": "tx-2026-0222",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-20",
@@ -53202,6 +53647,11 @@
     {
      "date": "2026-11-29",
      "note": "Houston Methodist still ties its operating room camera AI to the added cases the record quotes.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Houston Methodist still reports the added cases and still says it can't prove the cameras caused them.",
      "checked": true
     }
    ]
@@ -53887,7 +54337,7 @@
    ],
    "notes_for_editor": "Read on the Comptroller's GovDelivery bulletin of October 13th, 2026. The release is statewide in scope and names no county.",
    "id": "tx-2026-0226",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-22",
@@ -53951,6 +54401,11 @@
     {
      "date": "2026-11-29",
      "note": "The comptroller's bar on state grant money for Flock cameras and other plate readers still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Comptroller's bar on grant money for plate readers still reads as issued.",
      "checked": true
     }
    ]
@@ -54263,7 +54718,7 @@
     }
    ],
    "id": "tx-2026-0228",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-23",
@@ -54332,6 +54787,11 @@
     {
      "date": "2026-11-29",
      "note": "The UT Southwestern finding on AI triage models moving some patients down the line still reads as published.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The published finding still stands. One stigmatizing word moved some patients down the line.",
      "checked": true
     }
    ]
@@ -54415,7 +54875,7 @@
     }
    ],
    "id": "tx-2026-0229",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-23",
@@ -54479,6 +54939,11 @@
     {
      "date": "2026-11-29",
      "note": "The grant for the Aggie AI Foundry still stands as announced.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The gift behind the Aggie AI Foundry still reads as accepted.",
      "checked": true
     }
    ]
@@ -54660,7 +55125,7 @@
     }
    ],
    "id": "tx-2026-0230",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-24",
@@ -54719,6 +55184,11 @@
     {
      "date": "2026-11-29",
      "note": "Tesla's capacity table still lists the Cybercab in production in Texas and the Texas Optimus line as still to come.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Tesla's own table still lists the Cybercab in production and the Texas robot line under construction in the edition the record cites.",
      "checked": true
     }
    ]
@@ -54794,7 +55264,7 @@
     }
    ],
    "id": "tx-2026-0231",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-10-25",
@@ -54853,6 +55323,11 @@
     {
      "date": "2026-11-29",
      "note": "The UT Austin dance and engineering award for a movement model still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The UT Austin dance and engineering award still reads as won.",
      "checked": true
     }
    ]
@@ -55979,7 +56454,7 @@
     }
    ],
    "id": "tx-2026-0236",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-02",
@@ -56028,6 +56503,11 @@
     {
      "date": "2026-11-29",
      "note": "San Antonio's count of loose dogs with phone cameras and detection software still reads as described.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "San Antonio's loose dog count still reads as described, with phone cameras doing the looking.",
      "checked": true
     }
    ]
@@ -56123,7 +56603,7 @@
     }
    ],
    "id": "tx-2026-0238",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-03",
@@ -56167,6 +56647,11 @@
     {
      "date": "2026-11-29",
      "note": "San Antonio's rule that every new data center needs council approval still stands.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "San Antonio still requires a council vote on every new data center.",
      "checked": true
     }
    ]
@@ -56627,7 +57112,7 @@
      "id": "tx-2026-0240-c18"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-05",
@@ -56671,6 +57156,11 @@
     {
      "date": "2026-11-29",
      "note": "Permian Resources still tells investors it runs an AI system watching its artificial lift.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Permian Resources still tells investors the system is watching its wells.",
      "checked": true
     }
    ]
@@ -56862,7 +57352,7 @@
      "id": "tx-2026-0241-c17"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-05",
@@ -56906,6 +57396,11 @@
     {
      "date": "2026-11-29",
      "note": "The Sugar Land optics maker still says its expansion waits on electrical power.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Sugar Land company still says its growth here waits on electrical power.",
      "checked": true
     }
    ]
@@ -57402,9 +57897,14 @@
      "date": "2026-11-29",
      "note": "Texas A&M's disaster post sorting model still reads as untested in a real emergency.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Texas A&M still says the disaster post model has not been used in a live disaster.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "id": "tx-2026-0243"
   },
   {
@@ -58405,9 +58905,14 @@
      "date": "2026-11-29",
      "note": "The chip fund award to Texas Tech for the Lubbock computing cluster still stands as announced.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The state chip fund's award to Texas Tech still reads as made.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "id": "tx-2026-0247"
   },
   {
@@ -58560,10 +59065,15 @@
      "date": "2026-11-29",
      "note": "The Texas 2036 findings on classroom AI and district policy still read as published.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Texas 2036 finding still stands. Most classrooms have AI and few districts have a written policy.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0248",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "UT San Antonio and the VA test whether AI can read signs of mild brain injury in veterans' own stories",
@@ -58757,10 +59267,15 @@
      "date": "2026-11-29",
      "note": "The UT San Antonio and VA pilot on veterans' stories still reads as a test with no result yet.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The veterans' pilot is still described as a test and no result is on the decision yet.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0249",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "TACC opens Horizon to early users, a GPU supercomputer in Round Rock that ranks No. 24 in the world",
@@ -58873,10 +59388,15 @@
      "date": "2026-11-29",
      "note": "Horizon's opening to early users in Round Rock still reads as announced.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Horizon's place on the world list still reads as published.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0250",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "id": "tx-2026-0251",
@@ -59060,9 +59580,14 @@
      "date": "2026-11-29",
      "note": "The UT Dallas map of air pollution against cancer by county still reads as published.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The UT Dallas study still reads as published. It ties pollution to cancer county by county without claiming cause.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "id": "tx-2026-0252",
@@ -59230,7 +59755,7 @@
      "id": "tx-2026-0252-c15"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-19",
@@ -59249,6 +59774,11 @@
     {
      "date": "2026-11-29",
      "note": "The UT Arlington screwworm trap project still reads as funded, with no trap built yet.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The screwworm trap project still reads as funded with UT Arlington in the lead.",
      "checked": true
     }
    ]
@@ -59412,7 +59942,7 @@
      "id": "tx-2026-0253-c14"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-20",
@@ -59426,6 +59956,11 @@
     {
      "date": "2026-11-29",
      "note": "The East Texas A&M test of AI that flags a spoofed drone still reads as published.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The drone spoofing test still reads as published by East Texas A&M.",
      "checked": true
     }
    ],
@@ -59658,7 +60193,7 @@
      "id": "tx-2026-0254-c21"
     }
    ],
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-21",
@@ -59682,6 +60217,11 @@
     {
      "date": "2026-11-29",
      "note": "The Triage Challenge results at Disaster City still read as DARPA announced them.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Triage Challenge finals are over and the published account of them has not changed.",
      "checked": true
     }
    ],
@@ -60095,7 +60635,7 @@
     }
    ],
    "id": "tx-2026-0256",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-22",
@@ -60109,6 +60649,11 @@
     {
      "date": "2026-11-29",
      "note": "Horizon's opening to its first researchers still reads as the university announced it.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Horizon is still described as open to its first researchers.",
      "checked": true
     }
    ]
@@ -60183,7 +60728,7 @@
     }
    ],
    "id": "tx-2026-0257",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-22",
@@ -60197,6 +60742,11 @@
     {
      "date": "2026-11-29",
      "note": "The Dell Med and IC2 simulated visit study still reads as announced, with no findings yet.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Dell Med study still reads as announced, with half the clinicians working beside an AI.",
      "checked": true
     }
    ]
@@ -60326,7 +60876,7 @@
    ],
    "notes_for_editor": "County is Brazos, where Texas A&M's College Station campus sits. The release names no Texas county or Texas user.",
    "id": "tx-2026-0258",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-24",
@@ -60340,6 +60890,11 @@
     {
      "date": "2026-11-29",
      "note": "CLARKE and its adoption by Florida's state drone team still read as Texas A&M described them.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "Texas A&M still describes the damage maps as made in minutes and still names the Florida team that has used them.",
      "checked": true
     }
    ]
@@ -60423,7 +60978,7 @@
     }
    ],
    "id": "tx-2026-0259",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-24",
@@ -60437,6 +60992,11 @@
     {
      "date": "2026-11-29",
      "note": "The Texas Tech telecom security testbed at Reese still reads as opened.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Lubbock testbed still reads as open, with the drone tracking shown there.",
      "checked": true
     }
    ]
@@ -60472,7 +61032,7 @@
     "closes": null
    },
    "id": "tx-2026-0260",
-   "last_verified": "2026-11-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-11-25",
@@ -60481,6 +61041,11 @@
     {
      "date": "2026-11-29",
      "note": "UTMB's lung nodule program still reads as described.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "UTMB still says most of the nodules in its program came from the AI's reading of reports.",
      "checked": true
     }
    ],
@@ -61235,10 +61800,15 @@
      "date": "2026-11-29",
      "note": "Texas Tech and the Fort Worth contractor's maintenance tool for the Army still reads as delivered.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The Army aircraft maintenance tool still reads as delivered by Texas Tech and its Fort Worth partner.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0263",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "Railroad Commissioner Wayne Christian tells Texas oil and gas operators to harden their networks against AI driven cyberattacks",
@@ -61342,10 +61912,15 @@
      "date": "2026-11-29",
      "note": "Commissioner Christian's warning to operators on networks and AI driven attacks still reads as issued.",
      "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The commissioner's warning to oil and gas operators still reads as issued.",
+     "checked": true
     }
    ],
    "id": "tx-2026-0264",
-   "last_verified": "2026-11-29"
+   "last_verified": "2026-12-30"
   },
   {
    "title": "Zipline starts delivering Uber Eats orders by drone in the Houston area, first in Spring",
@@ -66452,7 +67027,7 @@
     }
    ],
    "id": "tx-2026-0314",
-   "last_verified": "2026-12-26",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-12-02",
@@ -66506,6 +67081,11 @@
     {
      "date": "2026-12-26",
      "note": "The board's vote on the land sale is not confirmed.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The land sale is still not confirmed either way. Some published accounts are closed to rereading and stand on their earlier reading.",
      "checked": true
     }
    ],
@@ -76240,7 +76820,7 @@
      "fetched": "2026-12-09"
     }
    ],
-   "last_verified": "2026-12-29",
+   "last_verified": "2026-12-30",
    "history": [
     {
      "date": "2026-12-09",
@@ -76264,6 +76844,11 @@
     {
      "date": "2026-12-29",
      "note": "The court's order still reads as signed, and the citation duty starts with the new year.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-30",
+     "note": "The court's rule still takes effect with the new year and still makes each filer vouch for the citations.",
      "checked": true
     }
    ]
@@ -79687,6 +80272,476 @@
     }
    ],
    "last_verified": "2026-12-29"
+  },
+  {
+   "title": "TCEQ takes comments until January 22nd on the air permit for Nexus Hubbard Power's data center gas plant",
+   "summary": "Nexus Hubbard Power wants a state air quality permit for gas generation at 880 State Highway 171 in Hubbard, in Hill County, to run a data center. TCEQ held its public meeting at the Hubbard Civic Center on December 28th, 2026 and dozens of residents came. No decision was made that night. Written comments are open until January 22nd, 2027. That date is part of a statewide extension the agency made after a cyber incident took its public comment tools offline. After the window closes TCEQ says it will answer every comment in writing.",
+   "topic": "land-water-and-permitting",
+   "decider": {
+    "name": "Texas Commission on Environmental Quality",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Hill"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "pending",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-28",
+     "kind": "hearing",
+     "note": "TCEQ public meeting at the Hubbard Civic Center"
+    },
+    {
+     "date": "2027-01-22",
+     "kind": "comment_closes",
+     "note": "extended close of the public comment period"
+    }
+   ],
+   "public_access": {
+    "room": "open_comment",
+    "how": "File a written comment through TCEQ's online comment page or by mail to the Office of the Chief Clerk before the window closes.",
+    "url": "https://www.tceq.texas.gov/goto/comment",
+    "closes": "2027-01-22"
+   },
+   "claims": [
+    {
+     "text": "Nexus Hubbard Power is seeking an air quality permit from TCEQ for the site at 880 State Highway 171.",
+     "verbatim_quote": "is now seeking an air quality permit from the Texas Commission on Environmental Quality",
+     "source_url": "https://kwtx.com/2026/12/29/hubbard-residents-raise-concerns-over-data-center-permit",
+     "source_title": "KWTX, Hubbard residents raise concerns over data center permit",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0456-c1"
+    },
+    {
+     "text": "The comment period was extended to January 22nd, 2027.",
+     "verbatim_quote": "The public comment period has now been extended until Jan. 22, 2027.",
+     "source_url": "https://kwtx.com/2026/12/29/hubbard-residents-raise-concerns-over-data-center-permit",
+     "source_title": "KWTX, Hubbard residents raise concerns over data center permit",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0456-c2"
+    },
+    {
+     "text": "No decision was made at the December 28th meeting.",
+     "verbatim_quote": "While no decision was made at the hearing, it gave community members a chance to ask important questions",
+     "source_url": "https://kwtx.com/2026/12/29/hubbard-residents-raise-concerns-over-data-center-permit",
+     "source_title": "KWTX, Hubbard residents raise concerns over data center permit",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0456-c3"
+    },
+    {
+     "text": "TCEQ will answer the comments in writing.",
+     "verbatim_quote": "After the comment period ends, TCEQ says it will prepare a written response to all comments.",
+     "source_url": "https://kwtx.com/2026/12/29/hubbard-residents-raise-concerns-over-data-center-permit",
+     "source_title": "KWTX, Hubbard residents raise concerns over data center permit",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0456-c4"
+    },
+    {
+     "text": "TCEQ extended every comment period that was due to close between November 30th, 2026 and January 21st, 2027.",
+     "verbatim_quote": "TCEQ is making a final comment extension for all public comment periods originally scheduled to close between Nov. 30, 2026, and Jan. 21, 2027.",
+     "source_url": "https://www.tceq.texas.gov/news/releases/tceq-announces-full-restoration-of-external-applications-following-cyber-incident",
+     "source_title": "TCEQ, Full Restoration of External Applications Following Cyber Incident",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0456-c5"
+    },
+    {
+     "text": "Why the agency extended them.",
+     "verbatim_quote": "This extension will ensure that all comment periods have at least 30 days with full access to TCEQ’s public participation applications.",
+     "source_url": "https://www.tceq.texas.gov/news/releases/tceq-announces-full-restoration-of-external-applications-following-cyber-incident",
+     "source_title": "TCEQ, Full Restoration of External Applications Following Cyber Incident",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0456-c6"
+    },
+    {
+     "text": "Most of the agency's systems are back online.",
+     "verbatim_quote": "Most TCEQ systems used to conduct business, file reports, submit comments, and apply for licenses and permits are now back online and available.",
+     "source_url": "https://www.tceq.texas.gov/agency/cyber-incident",
+     "source_title": "TCEQ, Update on TCEQ's Cyber Incident",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0456-c7"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-30",
+     "note": "Admitted on local reporting of the December 28th meeting and TCEQ's own December 23rd extension release. The permit file itself was not opened, so no emissions figure is carried."
+    }
+   ],
+   "id": "tx-2026-0456",
+   "last_verified": "2026-12-30"
+  },
+  {
+   "title": "NRG signs an unnamed AI hyperscaler and plans a gas plant near Donie to power its data center",
+   "summary": "NRG Energy said on December 30th, 2026 that it signed a long term power purchase agreement with a cloud and AI hyperscaler it doesn't name. The deal serves about one gigawatt of new data center load. NRG plans two combined cycle gas units totaling 1.2 gigawatts near Donie and says the extra 200 megawatts would be available to the ERCOT grid. It puts the generation project at about $3.2 billion with 30 permanent jobs. NRG says it and the customer expect to announce community details and events in January 2027. The release names no air permit and no local tax agreement.",
+   "topic": "power-and-the-grid",
+   "decider": {
+    "name": "NRG Energy, Inc.",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Freestone"
+    ],
+    "on_ercot": true,
+    "metro": null
+   },
+   "status": "pending",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-30",
+     "kind": "signed",
+     "note": "NRG announces the signed power purchase agreement"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "NRG says community details and events are expected in January 2027. Its filed release is the public account until then.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "NRG signed a power purchase agreement with an unnamed hyperscaler for about one gigawatt of data center load.",
+     "verbatim_quote": "signed a long-term power purchase agreement (PPA) with a leading, investment-grade global cloud and AI hyperscaler to serve approximately one GW of new data center load",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+     "source_title": "NRG Energy release filed with the SEC, Exhibit 99.1",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0457-c1"
+    },
+    {
+     "text": "The plant is two combined cycle gas units near Donie.",
+     "verbatim_quote": "NRG plans to develop, own and operate two combined-cycle natural gas units totaling 1.2 GW near Donie, Texas",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+     "source_title": "NRG Energy release filed with the SEC, Exhibit 99.1",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0457-c2"
+    },
+    {
+     "text": "What would reach the grid.",
+     "verbatim_quote": "with the additional 200 MW available to support the ERCOT grid",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+     "source_title": "NRG Energy release filed with the SEC, Exhibit 99.1",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0457-c3"
+    },
+    {
+     "text": "The projected cost.",
+     "verbatim_quote": "The total generation project is expected to be an approximately $3.2 billion investment in Texas",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+     "source_title": "NRG Energy release filed with the SEC, Exhibit 99.1",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0457-c4"
+    },
+    {
+     "text": "Construction and permanent jobs.",
+     "verbatim_quote": "a total of 3,000 jobs over the course of three years, as well as 30 permanent jobs",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+     "source_title": "NRG Energy release filed with the SEC, Exhibit 99.1",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0457-c5"
+    },
+    {
+     "text": "Cooling.",
+     "verbatim_quote": "The plant plans to use dry cooling technology, which uses up to 96% less water than traditional wet cooling.",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+     "source_title": "NRG Energy release filed with the SEC, Exhibit 99.1",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0457-c6"
+    },
+    {
+     "text": "When the community hears more.",
+     "verbatim_quote": "In January 2027, NRG and the customer expect to announce additional community details and upcoming community events.",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+     "source_title": "NRG Energy release filed with the SEC, Exhibit 99.1",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0457-c7"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-30",
+     "note": "Admitted the day NRG announced it, on the release filed with the SEC. The release doesn't name the county. Donie sits in Freestone County."
+    }
+   ],
+   "id": "tx-2026-0457",
+   "last_verified": "2026-12-30"
+  },
+  {
+   "title": "TotalEnergies' Port Arthur refinery runs an AI pilot that warns coker operators before steam pressure drops",
+   "summary": "Board operators on the delayed coking unit at the TotalEnergies refinery in Port Arthur are working with an AI assistant built with Honeywell. The pilot launched in October 2024. TotalEnergies says it forecast five potential events an average of 12 minutes ahead of an alarm. In June 2026 its process control engineer Thomas Klein told a Honeywell user meeting that the models saw steam pressure dips 10 to 18 minutes earlier than before. Klein said operators had acted on at least two alerts. The refinery dropped the model that predicted drum levels. Klein said the tool is not plug and play and needs support. The June account ran in a trade magazine under a Sponsored label.",
+   "topic": "power-and-the-grid",
+   "decider": {
+    "name": "TotalEnergies Port Arthur Platform",
+    "type": "company"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Jefferson"
+    ],
+    "on_ercot": false,
+    "metro": "Beaumont-Port Arthur, TX"
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2025-11-11",
+     "kind": "decided",
+     "note": "TotalEnergies and Honeywell announce the ongoing pilot"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "A company decision with no public proceeding. The TotalEnergies release and the trade account of the engineer's talk are the public record of it.",
+    "url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "TotalEnergies announced the pilot at Port Arthur.",
+     "verbatim_quote": "ongoing pilot of its AI-assisted Experion Operations Assistant at TotalEnergies’ Port Arthur Refinery in Texas",
+     "source_url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+     "source_title": "TotalEnergies USA, AI-Assisted Control Room pilot",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c1"
+    },
+    {
+     "text": "The pilot is on the delayed coking unit.",
+     "verbatim_quote": "TotalEnergies has already implemented an initial pilot of Experion Operations Assistant at the Port Arthur site’s Delayed Coking Unit (DCU).",
+     "source_url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+     "source_title": "TotalEnergies USA, AI-Assisted Control Room pilot",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c2"
+    },
+    {
+     "text": "Preliminary results.",
+     "verbatim_quote": "Preliminary results show the AI-assisted solution has successfully forecasted five potential events, helping to minimize downtime and reduce emissions from flaring.",
+     "source_url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+     "source_title": "TotalEnergies USA, AI-Assisted Control Room pilot",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c3"
+    },
+    {
+     "text": "Average warning time in the first results.",
+     "verbatim_quote": "The predictions were made an average of 12 minutes in advance of an alarm incident, enabling operators to quickly implement corrective actions before an event.",
+     "source_url": "https://corporate.totalenergies.us/news/totalenergies-and-honeywell-pilot-ai-assisted-control-room-accelerated-shift-industrial",
+     "source_title": "TotalEnergies USA, AI-Assisted Control Room pilot",
+     "source_type": "primary_corporate",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c4"
+    },
+    {
+     "text": "When the pilot launched.",
+     "verbatim_quote": "launching its pilot in October 2024",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c5"
+    },
+    {
+     "text": "How much earlier the later models saw pressure dips.",
+     "verbatim_quote": "able to predict pressure dips 10-18 minutes earlier than before",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c6"
+    },
+    {
+     "text": "What a pressure dip can lead to.",
+     "verbatim_quote": "Pressure dips caused by the disturbances, which lead to compressor trips, resulting in plant shutdowns, flaring and other disruptions",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c7"
+    },
+    {
+     "text": "Operators have acted on alerts.",
+     "verbatim_quote": "our operators have acted on at least two AI-based alerts since the model was implemented",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c8"
+    },
+    {
+     "text": "The drum level model was not kept.",
+     "verbatim_quote": "The drum-level prediction model achieved 75% prediction accuracy, but drum switching also depends on conditions beyond the model’s scope, so this use case wasn’t retained",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c9"
+    },
+    {
+     "text": "The spalling model.",
+     "verbatim_quote": "it achieved about 75% prediction accuracy with two-hour updates over a typical 28- to 30-day cycle",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c10"
+    },
+    {
+     "text": "The alarm guidance tool's reach.",
+     "verbatim_quote": "EADS was deployed on more than 300 coker tags, and subsequent alarm guidance was validated and approved by TotalEnergies subject matter experts.",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c11"
+    },
+    {
+     "text": "The engineer's caution.",
+     "verbatim_quote": "it’s not plug-and-play and needs support",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c12"
+    },
+    {
+     "text": "The engineer's advice.",
+     "verbatim_quote": "Our advice is getting operators involved in with deploying AI from the beginning, so they succeed with it on their consoles.",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c13"
+    },
+    {
+     "text": "Control Global labels the June article Sponsored.",
+     "verbatim_quote": "Sponsored Honeywell Users Group Honeywell AI pilot aids coker unit operations at TotalEnergies refinery",
+     "source_url": "https://www.controlglobal.com/show-coverage/honeywell-users-group/article/55383668/honeywell-ai-pilot-aids-coker-unit-operations-at-totalenergies-refinery",
+     "source_title": "Control Global, Honeywell AI pilot aids coker unit operations",
+     "source_type": "journalism",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0458-c14"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-30",
+     "note": "Admitted on the TotalEnergies release and a trade account of the engineer's June 2026 talk. The results are the companies' own. No outside test of them was found."
+    }
+   ],
+   "id": "tx-2026-0458",
+   "last_verified": "2026-12-30"
+  },
+  {
+   "title": "Texas A&M AgriLife in Dallas will build an AI phone app and a counting camera against an invasive thrips",
+   "summary": "Two USDA funded projects led from the AgriLife center at Dallas take on the short-spined thrips. The insect is about the size of a printed hyphen. It scars and stunts peppers and ornamentals. The team first detected it in November 2025. One project will build a smartphone app with a clip-on lens and an AI identifier, with confirmed detections feeding a statewide map. The other will build an AI-assisted camera that counts the insects in greenhouses. Together they total almost $1.5 million. Both tools are still to be built and the release gives no accuracy figure.",
+   "topic": "research-and-science",
+   "decider": {
+    "name": "Texas A&M AgriLife Research",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Dallas"
+    ],
+    "on_ercot": true,
+    "metro": "Dallas-Fort Worth-Arlington, TX"
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-21",
+     "kind": "decided",
+     "note": "AgriLife announces the two funded projects"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "AgriLife's release names the project leads and the map where confirmed detections will appear.",
+    "url": "https://agrilifetoday.tamu.edu/2026/12/21/texas-am-agrilife-receives-1-5-million-to-fight-invasive-thrips/",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "Two projects total almost $1.5 million.",
+     "verbatim_quote": "leading two projects totaling almost $1.5 million to combat the short-spined thrips, a new invasive pest that threatens Texas vegetable and ornamental plant production",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/21/texas-am-agrilife-receives-1-5-million-to-fight-invasive-thrips/",
+     "source_title": "AgriLife Today, $1.5 million to fight invasive thrips",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0459-c1"
+    },
+    {
+     "text": "The app.",
+     "verbatim_quote": "An artificial intelligence-enabled smartphone app with a clip-on lens will help users identify and report the pest.",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/21/texas-am-agrilife-receives-1-5-million-to-fight-invasive-thrips/",
+     "source_title": "AgriLife Today, $1.5 million to fight invasive thrips",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0459-c2"
+    },
+    {
+     "text": "The camera.",
+     "verbatim_quote": "Develop an AI-assisted camera system that automatically detects and counts short-spined thrips in greenhouses and high tunnels, reducing hand scouting.",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/21/texas-am-agrilife-receives-1-5-million-to-fight-invasive-thrips/",
+     "source_title": "AgriLife Today, $1.5 million to fight invasive thrips",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0459-c3"
+    },
+    {
+     "text": "How big the insect is.",
+     "verbatim_quote": "about the size and shape of a printed hyphen",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/21/texas-am-agrilife-receives-1-5-million-to-fight-invasive-thrips/",
+     "source_title": "AgriLife Today, $1.5 million to fight invasive thrips",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0459-c4"
+    },
+    {
+     "text": "Where confirmed detections go.",
+     "verbatim_quote": "Confirmed detections will feed an interactive Texas map",
+     "source_url": "https://agrilifetoday.tamu.edu/2026/12/21/texas-am-agrilife-receives-1-5-million-to-fight-invasive-thrips/",
+     "source_title": "AgriLife Today, $1.5 million to fight invasive thrips",
+     "source_type": "primary_official",
+     "fetched": "2026-12-30",
+     "id": "tx-2026-0459-c5"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-30",
+     "note": "Admitted on AgriLife's own release. The grants fund work that has not been done yet."
+    }
+   ],
+   "id": "tx-2026-0459",
+   "last_verified": "2026-12-30"
   }
  ]
 }

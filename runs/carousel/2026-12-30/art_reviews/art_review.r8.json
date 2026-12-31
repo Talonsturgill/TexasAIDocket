@@ -1,0 +1,46 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "0fc0bbdb9ecae475ba3c6284cdb8f88d624e5a89eff94454d14b434ede0878a2",
+    "render/slide-04.png": "6cf775e950285e0173569c094003d8487970275dc86ff4d3c5da66cfa5d74a3c"
+  },
+  "frames": [
+    {
+      "slide": 4,
+      "role": "evidence",
+      "subject": "A low view from between the rails down a straight track through gold-green coastal prairie. Recessed magenta inlays light twelve creosoted ties, running from the rubber crossing panels toward the lens. The nearest tie, under the footer, is unlit. A far headlight sits on the vanishing point. On the right stands a crossbuck mast with dark lamps and a raised gate arm.",
+      "visual_consequence": "Without the headline a reader sees a measured run of glowing ties between a far train and the spot where they stand. The crossing lamps are dark and the gate is up, so the warning has come before the alarm. The pink run is the frame's main mark and it reads at thumb size.",
+      "weakness": "The r7 charge is cleared on the dominant subject. In tiles r3c1 and r3c2 the rail now has a bright railhead, a sloped web face and a foot flange. Dark spike heads sit along the foot at each tie plate, so the rail no longer reads as a kit box. The pink spill now lands. The ballast stones between the lit ties take a magenta cast, and so do the vertical tie faces under each inlay. Every tie meets the ballast with a contact shadow. One new defect hurts the count. The inlay lights also reach the front face of the centre crossing panel (full frame at 1600 px, x about 590 to 880, y about 1150 to 1190, and tile r2c1 lower right). That face glows pale pink as a broad bar just above the first lit tie. At 432 px it is the widest and brightest pink block at the head of the run and reads as a thirteenth mark, against FIG.lead_minutes of 12. The accent belongs only on the 12 ties. Minor, not blocking: the rail webs flood a hot orange red under the spill (r3c1, r3c2) rather than a soft pink rim. The sky still has no clouds. Soft darker halos sit behind the kicker and the counter (r1c1, r1c2) but do not form a hard plate.",
+      "repair": "Cut the inlay lights off before they reach the crossing panels. Shorten the distance of the light nearest the crossing, or move the panel meshes to a layer those lights skip. The panel end face should then render grey with no pink, and the run should show exactly 12 pink marks. In the same pass, lower the spill's strength on the rail web to a soft pink rim.",
+      "encoding_reads": false,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-04.html": "0fc0bbdb9ecae475ba3c6284cdb8f88d624e5a89eff94454d14b434ede0878a2",
+        "render/slide-04.png": "6cf775e950285e0173569c094003d8487970275dc86ff4d3c5da66cfa5d74a3c"
+      }
+    }
+  ]
+}

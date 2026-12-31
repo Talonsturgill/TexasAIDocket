@@ -11,7 +11,7 @@ The University of North Texas lists a Bachelor of Science in Artificial Intellig
 - Public access: Write to the decider
 - Take part: https://engineering.unt.edu/cse/undergraduate/bsai.html
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -55,6 +55,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The University of North Texas still lists its undergraduate artificial intelligence degree.
+- 2026-12-30 · The University of North Texas still lists the AI degree.
 
 ## Evidence
 

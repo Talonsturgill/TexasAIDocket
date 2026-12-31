@@ -9,7 +9,7 @@ Texas 2036 is a nonprofit policy group. On November 10th, 2026 it published a pr
 - Public access: Write to the decider
 - Take part: https://texas2036.org/news-analysis/whos-in-control-of-ai-in-texas-schools/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -25,6 +25,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-26 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The Texas 2036 findings on classroom AI and district policy still read as published.
+- 2026-12-30 · The Texas 2036 finding still stands. Most classrooms have AI and few districts have a written policy.
 
 ## Evidence
 

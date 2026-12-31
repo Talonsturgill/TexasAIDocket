@@ -9,7 +9,7 @@ UT Arlington is coordinating a $3.1 million project funded by the U.S. Departmen
 - Public access: Closed
 - Take part: https://www.uta.edu/news/news-releases/2026/11/12/uta-leads-fight-against-screw-worm
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -23,6 +23,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The UT Arlington screwworm trap project still reads as funded, with no trap built yet.
+- 2026-12-30 · The screwworm trap project still reads as funded with UT Arlington in the lead.
 
 ## Evidence
 

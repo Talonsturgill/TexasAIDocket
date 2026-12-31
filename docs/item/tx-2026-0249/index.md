@@ -11,7 +11,7 @@ The San Antonio Medical Foundation gave a $200,000 grant to a one year pilot. Re
 - Public access: Closed
 - Take part: https://news.uthscsa.edu/collaborative-ai-project-seeks-to-improve-care-for-veterans-with-mild-brain-injuries/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -26,6 +26,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · The UT San Antonio and VA pilot on veterans' stories still reads as a test with no result yet.
+- 2026-12-30 · The veterans' pilot is still described as a test and no result is on the decision yet.
 
 ## Evidence
 

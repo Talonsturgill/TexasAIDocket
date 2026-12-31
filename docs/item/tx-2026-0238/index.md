@@ -11,7 +11,7 @@ San Antonio City Council passed a new process for considering data centers on Oc
 - Public access: Write to the decider
 - Take part: https://www.sa.gov/Directory/News-Releases/Mayor%E2%80%99s-Statement-on-Council-Decision-on-Data-Centers
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -30,6 +30,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · San Antonio's rule that every new data center needs council approval still stands.
+- 2026-12-30 · San Antonio still requires a council vote on every new data center.
 
 ## Evidence
 

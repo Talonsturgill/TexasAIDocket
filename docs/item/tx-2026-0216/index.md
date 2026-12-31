@@ -11,7 +11,7 @@ Waymo opened its San Antonio robotaxi service to anyone with the app on October 
 - Public access: Write to the decider
 - Take part: https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=26E026
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -36,6 +36,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · Waymo's open service in San Antonio still reads as described, airport included.
+- 2026-12-30 · Waymo's San Antonio service is still open to anyone with its app, the airport included.
 
 ## Evidence
 

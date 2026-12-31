@@ -11,7 +11,7 @@ The University of Texas at San Antonio published an account on September 28th, 2
 - Public access: Write to the decider
 - Take part: http://news.utsa.edu/2026/09/ut-san-antonio-researcher-builds-self-powered-smart-warning-system-to-catch-local-floods-before-disaster-strikes/
 
-- Last checked: 2026-11-29
+- Last checked: 2026-12-30
 
 ## Dates
 
@@ -46,6 +46,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-22 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-25 · Checked and unchanged. The decision still stands as decided.
 - 2026-11-29 · UT San Antonio's solar flood sensor that runs its model on the device still reads as described.
+- 2026-12-30 · The flood sensor is still described as running its model on the device and not on a server.
 
 ## Evidence
 

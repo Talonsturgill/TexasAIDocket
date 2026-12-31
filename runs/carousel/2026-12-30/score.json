@@ -1,0 +1,192 @@
+{
+ "weighted_score": 7.596,
+ "judges": [
+  7.626,
+  7.42,
+  7.77
+ ],
+ "spread": 0.35,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.8,
+   "weight": 0.22,
+   "judges": [
+    7.8,
+    7.5,
+    8.0
+   ]
+  },
+  "deck_coherence": {
+   "score": 7.9,
+   "weight": 0.12,
+   "judges": [
+    7.9,
+    7.5,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.6,
+   "weight": 0.2,
+   "judges": [
+    7.6,
+    7.5,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.2,
+   "weight": 0.16,
+   "judges": [
+    7.2,
+    7.0,
+    7.5
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.7,
+   "weight": 0.1,
+   "judges": [
+    7.7,
+    7.5,
+    8.0
+   ]
+  },
+  "voice": {
+   "score": 7.4,
+   "weight": 0.1,
+   "judges": [
+    7.4,
+    7.5,
+    7.0
+   ]
+  },
+  "variety": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.8,
+    7.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 1 refused on the threshold, not on a fault, and scored 7.626 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 1,
+   "score": 7.626,
+   "reason": "judge 1 refused on the threshold, not on a fault, and scored 7.626 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "This frame is unchanged since round 1. The flame is a flat painted sprite that throws no light, on a pencil-thin stack. The subject fills far under half the frame width, and the water reflection carries almost no flame glow.",
+     "fix": "Move the camera closer and lower so the stack is several times thicker and runs off the top edge. Build the flame as layered volumetric shells with a warm point light that lights the stack, the platforms and the reflection in the marsh water."
+    },
+    {
+     "judge": 2,
+     "problem": "The flame now has volume, but the stack carrying it is a thin stick less than a tenth of the frame width, and the flame barely lights it.",
+     "fix": "Move the camera closer so the stack is about twice as thick, and add warm orange bounce from the flame down the stack's left face and onto the top platform railing."
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "A large dark navy typeWash cloud sits in the bright sky behind the headline and dek, a soft plate rather than quiet the picture made.",
+     "fix": "Remove the wash and tilt the camera up so the deeper zenith blue of the sky sits behind the type, so contrast passes on the sky alone."
+    },
+    {
+     "judge": 3,
+     "problem": "Unchanged from round 1. The hub and threaded stem point straight at the lens and make confusing geometry across the bottom third, and the lower right corner drops toward near black.",
+     "fix": "Turn the wheel to a three-quarter view so the stem rises out of the bonnet behind the hub, and add a warm fill bounce from the pipe rack to lift the lower right corner."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The coke is glittery violet heaps behind translucent orange shells. The drums read as glass silos rather than steel drums cut open, and the specular sparkle makes the coke look like crystal.",
+     "fix": "Make the shells opaque steel with a lit cut edge of visible wall thickness. Give the coke a matte, porous black-violet material with no sparkle, and light the interior from the cut side."
+    },
+    {
+     "judge": 2,
+     "problem": "The centre column behind the dek is a grey-lavender haze sitting in the grey middle. The cutaway drum interiors are a flat orange gradient crossed by stray squiggle lines that read as a render artifact.",
+     "fix": "Carry the cobalt sky gradient down to the platform roof so the gap between the drums is saturated, and replace the drum interior with a lit curved steel wall with weld seams and a warm rim instead of the artifacted orange plane."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The post's upper half is a stretched, streaky texture. The slate rows are flat untextured green and the slate is cropped by the left edge. The flare that carries the question is a tiny match-head on the horizon.",
+     "fix": "Re-UV the post with a painted steel texture, add chalk-dust roughness and a raking light to the five rows, pull the camera back so the whole slate frame shows, and lengthen the lens so the flare stack stands about a fifth of the frame height behind the slate."
+    },
+    {
+     "judge": 3,
+     "problem": "The slate is cropped off the left edge, the post above it is a smeared, stretched teal texture, and the refinery flare that carries the frame's meaning is a tiny match-head on the horizon.",
+     "fix": "Pull the camera back and right so the whole slate and its post stand in frame with a properly textured post, and drop the camera lower in the cordgrass on a longer lens so the flare stack stands at least a fifth of the frame's height behind the slate."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The body text says 'Each bay of pipe is one minute', but the bays shrink in perspective and the pink sleeve turns the corner. A reader can't count the bays or check 10 or 18 at 432 px.",
+     "fix": "Switch to a long-lens or orthographic aerial view so every bay is the same size, and run all 18 bays on one straight run. Mark the 10th bay with a white band, so the grey and pink split can be counted."
+    },
+    {
+     "judge": 3,
+     "problem": "'Each bay of pipe is one minute' can't be counted at feed size. The lit pink bays and the grey bays blur together around the corner, so the 10 to 18 scale is asserted rather than seen.",
+     "fix": "Set the pipe so the 10 lit bays and the 8 unlit bays run on one straight leg nearer the camera, with a thicker pale band at each bay joint so a reader can count them at 432 px."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The chair, the frame's subject, is about a quarter of the frame. The lower third is a murky navy floor reflection with nothing in it.",
+     "fix": "Dolly in and down so the chair fills about half the frame from the lower right, cropping the floor to a thin band of lit tile under its casters."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared": 2,
+ "at_cap": true,
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.596, 0.404 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.8 is under 8.5 and the deck ships as it is. Name it in the run record"
+}

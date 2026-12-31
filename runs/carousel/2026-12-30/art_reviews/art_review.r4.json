@@ -1,0 +1,46 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "9083efc3288dda13b0cdaac956cf7506e3d42cf2460582db6063149d8c942210",
+    "render/slide-01.png": "31ba9572e0deab9bafe12ad44474142cd89d033b12162ee1d5844482875e5edc",
+    "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+  },
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A chrome stovetop kettle with a black phenolic bail handle on two chrome posts, a black lid knob and a shut whistle cap with a black lever on the spout. It stands on the right-hand burner of a turquoise range in front of butter and orange tile with a coral and teal rail. One pink curl of steam leaves the spout and fades to white. An unlit burner and its cast iron grate sit on the left.",
+      "visual_consequence": "Without the headline a reader sees a kettle in the seconds before it whistles. The cap is still shut and only the first wisp has left the spout. At thumb size the pink curl is the one warning mark in the frame.",
+      "weakness": "Two of the three r3 charges are cleared. Cleared: the long blue ribbon fronds are gone, and short teardrop flame cones now sit inside the base footprint (tile r3c2, y about 720 to 770). The dark port-like rectangles above the rim are gone. Not cleared, tile r3c2: the kettle is still not seated on its grate. Below the grey chrome rim (y about 560 to 650) the body continues downward as a glossy, glowing cobalt dome (x about 200 to 850, y 600 to 800). The grate fingers at x about 250 to 340, 640 to 720 and 870 to 1000 cross in front of that dome, so the kettle reads as sunk into the burner bowl and not resting on top of the fingers. No finger tip ends under the rim, and there is no dark contact shadow at any touch point. The site line texasaidocket.com is set directly over the flame cones and the touch zone, which hides the one area that proves contact. The handle, knob, spout and cap (tile r2c2), the left grate with its foot shadows (tile r3c1) and the tile wall (tile r2c1) are finished. The blurred blue wall behind the type (tiles r1c1 and r1c2) is soft but holds tile lines and works as a type seat.",
+      "repair": "Raise the kettle so its flat bottom sits exactly on the top plane of the grate, with nothing of the body below the fingers. Run three grate fingers in under the rim to visible tips, add a dark teal contact shadow where each tip meets the chrome, and keep the flame cones visible in the gap beneath. Move the site line or the camera so the text does not sit on that contact zone.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "9083efc3288dda13b0cdaac956cf7506e3d42cf2460582db6063149d8c942210",
+        "render/slide-01.png": "31ba9572e0deab9bafe12ad44474142cd89d033b12162ee1d5844482875e5edc",
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    }
+  ]
+}

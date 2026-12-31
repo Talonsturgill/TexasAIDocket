@@ -1,0 +1,57 @@
+{
+  "decision": "revise",
+  "frames": [
+    {
+      "slide": 1,
+      "role": "cover",
+      "subject": "A chrome stovetop kettle on a gas range against butter and coral tile. Its flip cap is shut and a single pink curl of steam leaves the spout. A second empty burner and grate sit on the left.",
+      "visual_consequence": "Without the headline a reader sees a kettle just before it whistles. The cap is still shut and only the first pink wisp has left the spout. At thumb size the pink curl is the one warning mark in the frame.",
+      "weakness": "The r1 repair landed only in part. The grates are now matte dark cast iron with grain, chamfered fingers, feet and cast shadows (tile r3c1), so that charge is cleared. The flame and contact under the kettle did not land (tile r3c2). The flame is still a smeared ring of translucent cyan glow loops around the base, with no discrete blue flame tongues. The kettle's bottom rim renders as a clear glassy band, and no grate finger touches the base. The kettle reads as hovering over a dark disc rather than sitting on the grate. The top 40 percent is still a soft blurred blue wall band holding the type, with a blurred orange cabinet edge above it.",
+      "repair": "Seat the kettle on two or three visible grate fingers, with a dark contact shadow where each finger meets the base. Replace the glow loops with a ring of 12 to 16 short, crisp, cone-shaped blue flame tongues coming out of the burner cap's ports. Make the base rim opaque chrome, not glass.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "slides/slide-01.html": "b2b2b60281b29cbc0b3a0eb2a18537b341aa9d8548a3498092704a25148b547a",
+        "render/slide-01.png": "7d0423592848209b1626aa06f0696455c9edf02e516eef50b7fac6a9fa2569bd",
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "An empty green leather operator chair on a chrome five-star base in the near right third, at a curved console in front of a wall of calm cream alarm windows. A headset and mug are left on the desk.",
+      "visual_consequence": "A reader sees an empty seat facing a large wall of lit alarm windows that are all calm and none pink. The shift is unattended, and the question is who sits there next.",
+      "weakness": "The count repair mostly landed. Five whole panels now sit in frame, each 6 columns by 10 rows, so 300 windows can be counted at full size. The repair also asked that no panel be cut off by a frame edge, and that part did not land. A sixth panel shows at the left edge, with a column of window bezels seen edge-on (tile r2c1, x 0 to 30). A teal panel sliver also shows at the right edge. A reader counting sees more than 300 window marks, so the count is no longer exact. Secondary faults: the chair fills about 41 percent of the frame height. The bottom-left quarter of the floor is a large soft blurred reflection field (tile r3c1). The leather still carries thin crinkle lines on the back.",
+      "repair": "End the window wall on a pilaster inside both frame edges. Either blank the out-of-frame panels to plain cabinet, or pull the lens wide enough that only the five 60-window panels hold windows, so exactly 300 marks show.",
+      "encoding_reads": false,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "724b344156aeaf87d21236a335f3f23b7e8caf78745d446e1197092102dbe908",
+        "render/slide-09.png": "6a80a5c938ecd3c3c00c58a85a7d6f8bba74d0c2d584e7123cd624eff16968e7"
+      }
+    }
+  ]
+}

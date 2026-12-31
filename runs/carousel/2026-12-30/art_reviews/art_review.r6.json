@@ -1,0 +1,76 @@
+{
+  "decision": "revise",
+  "inputs": {
+    "slides/slide-01.html": "eb5c906b5689a43b91a0863db646c2c84b793ecef566100c3990d9b5d09cf49c",
+    "render/slide-01.png": "1cfc5cae2934d5ddf05e816cd37177f6bb5851fbf02d7cb4810c82b9bbd76a79",
+    "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-04.html": "91b5fea9a16b2dd433a530820d64ccab2cd946a748ccfa1f86b79ef9320ebb31",
+    "render/slide-04.png": "b72e0fb0a05e3add70345c9fe5ef8cb39ddae5904d7269a85a668aadc48b9a69",
+    "slides/slide-09.html": "761ecb5c45734b457578ce0f9d022d478b982d22c06ff9f970d2466e331d3dc6",
+    "render/slide-09.png": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62"
+  },
+  "frames": [
+    {
+      "slide": 4,
+      "role": "evidence",
+      "subject": "A low view from between the rails of a straight track through gold-green coastal prairie. The nearest ties are huge, and a magenta strip runs across the top of each of the 12 ties between the rubber crossing panels and the lens. A far headlight sits on the vanishing point, and a crossbuck mast stands on the right with both lamps dark and the gate up.",
+      "visual_consequence": "Without the headline a reader sees a run of marked ties between the train's far headlight and the place they stand. It reads as a ruler of warning laid down before the crossing lamps light. The pink run is the one warning mark and reads at thumb size.",
+      "weakness": "The dominant subject, the lit ties where the eye lands, is not finished. Tiles r3c1 and r3c2 show each accent as a flat, unshaded magenta rectangle pasted on the tie top, like a sticker or a card. Its edges are hard, it has no thickness or bevel, and no glow lifts off it. No pink light spills onto the ballast stones, the tie sides, the plates or the rail web beside it, although the brief asks for that spill. The ballast between lit ties is lit only by the sun. The rails (r3c1, r3c2) are plain rectangular brown bars with a flat blue stripe on top. They have no railhead lip, web or foot flange, and no spikes show on the flat plate rectangles, so they read as kit boxes at native size. The tie timber grain, the instanced ballast, the crossing panels, the grass and the mast (r1c2, r2c2) are finished. At 432 px the five farthest lit ties next to the crossing compress to about 4 px of spacing and merge, so the full count of 12 holds only at full size.",
+      "repair": "Rebuild the 12 tie accents as recessed, bevelled emissive inlays set into the tie tops. Bloom them, and add a short-range pink fill light per tie so a visible magenta spill falls on the ballast between ties and on the rail web and plates. In the same pass, give the rails a true head, web and foot profile with spike heads on the plates.",
+      "encoding_reads": true,
+      "dominant_subject_finished": false,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-04.html": "91b5fea9a16b2dd433a530820d64ccab2cd946a748ccfa1f86b79ef9320ebb31",
+        "render/slide-04.png": "b72e0fb0a05e3add70345c9fe5ef8cb39ddae5904d7269a85a668aadc48b9a69"
+      }
+    },
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "An empty green leather operator chair on a chrome five-star base with casters, in the near right third. It sits at a curved honey-edged console in front of five teal cabinets holding walls of calm cream alarm windows. A headset and an orange mug are left on the desk.",
+      "visual_consequence": "A reader sees an empty seat facing a large wall of lit alarm windows. All of them are calm and none is pink. The shift is unattended, and the frame asks who sits there next.",
+      "weakness": "The r3 acceptance holds against the new image. The type change moves the dek onto the navy console front (r2c1, r3c1). It is clear of the chair, the desk edge and the headset cord, and it reads as seated on a modelled surface, not a plate. Five panels of 6 by 10 windows still carry every window mark, and the left edge (r2c1) and right pilaster show no stray bezels. The leather on the back and seat (r2c2, r3c2) has grain, piping and wear creases. The casters and the star base cast contact shadows and reflect in the glossy tile (r3c2). Minor, not blocking: the bottom-left floor (r3c1) is a soft, blurred reflection field, but grout lines hold it as glossy tile.",
+      "repair": "none required",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-30-earlysteam-bespoke.js": "a8399f9a19115805f3c9661731701c38f26874eebc83271ce6623cdbca3cf660",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "761ecb5c45734b457578ce0f9d022d478b982d22c06ff9f970d2466e331d3dc6",
+        "render/slide-09.png": "fe1d73c11e99f1a4560f34e0a78355a44c52aece81e9abe65912bb1bc57f4c62"
+      }
+    }
+  ]
+}

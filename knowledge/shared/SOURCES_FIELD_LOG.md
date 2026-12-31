@@ -2905,3 +2905,13 @@ and was read through `fetch_doc.py`.
 - **`texreg.sos.state.tx.us` answered 502 again.** The issue is read through `sos.texas.gov/texas-register/pdf/current-issues`.
 - **arXiv serves an HTML build of a paper (`arxiv.org/html/<id>`) with its tables and captions as text.** The accessibility study prints two different counts for one figure (384 in a caption and 364 in the text), so read both before quoting either.
 - **CourtListener was not polled.** Its search answers 401 without an account.
+
+## 2026-12-30
+
+- **A rescheduled TCEQ public meeting gets a NEW page, the old address with `-1` on the end.** The Fermi Equipment Holdco cancelation page never changed, so re-reading it said "still canceled" while the calendar at `tceq.texas.gov/agency/decisions/hearings` listed January 4th, 2027. Check the calendar, not only the item's own page.
+- **`tceq.texas.gov/agency/it-outage` now forwards to `/agency/cyber-incident`** and carries the December 23rd extension. Every comment period due to close from November 30th, 2026 through January 21st, 2027 now closes January 22nd, 2027.
+- **SEC EDGAR exhibits read whole with this project's agent.** A company release filed as Exhibit 99.1 is a stable primary copy when the company's own newsroom refuses.
+- **`controlglobal.com` show coverage reads whole** and prints engineers' talks at user group meetings with long quotations. Company results at those meetings are the companies' own.
+- **`archive.epa.gov` still serves the 2003 EPA and OSHA delayed coker alert as a PDF with a text layer.** The OSHA copy of the same document answers 403.
+- **Laredo's Axon agreement, Mesquite ISD's IEP tool and the CloudBurst motion are staged in the seed** (tx-2026-0460 to 0462) and wait for a city, district or TCEQ document.
+- **Shares left unread.** Laredo Legistar (403 and robots), hpcwire.com (403), a Lockheed Martin news page (404), marketplace.org (403 to `curl`, read through WebFetch).
