@@ -1,7 +1,7 @@
 {
   "_spec": {
     "version": 2,
-    "generated": "2026-12-30",
+    "generated": "2026-12-31",
     "note": "Observed daily maximum and minimum at one anchor station, from NCEI daily summaries. A day with no observation is absent rather than zero. Normals are the 1991 to 2020 period computed from the same record and shipped beside it."
   },
   "normals": {
@@ -13119,6 +13119,56 @@
       "station": "USW00003927",
       "tmax_f": 73,
       "tmin_f": 62,
+      "verified": true
+    },
+    {
+      "_spec": 2,
+      "date": "2026-12-23",
+      "prcp_in": 0.0,
+      "source": "ncei daily-summaries",
+      "station": "USW00003927",
+      "tmax_f": 62,
+      "tmin_f": 33,
+      "verified": true
+    },
+    {
+      "_spec": 2,
+      "date": "2026-12-24",
+      "prcp_in": 0.0,
+      "source": "ncei daily-summaries",
+      "station": "USW00003927",
+      "tmax_f": 46,
+      "tmin_f": 29,
+      "verified": true
+    },
+    {
+      "_spec": 2,
+      "date": "2026-12-25",
+      "prcp_in": 0.0,
+      "source": "ncei daily-summaries",
+      "station": "USW00003927",
+      "tmax_f": 61,
+      "tmin_f": 29,
+      "verified": true
+    },
+    {
+      "_spec": 2,
+      "date": "2026-12-26",
+      "prcp_in": 0.0,
+      "source": "ncei daily-summaries",
+      "station": "USW00003927",
+      "tmax_f": 72,
+      "tmin_f": 44,
+      "verified": true
+    },
+    {
+      "_spec": 2,
+      "date": "2026-12-27",
+      "prcp_in": 0.0,
+      "source": "ncei daily-summaries",
+      "station": "USW00003927",
+      "tmax_f": 58,
+      "tmin_f": 39,
       "verified": true
     }
   ]
