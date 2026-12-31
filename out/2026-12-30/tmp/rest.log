@@ -1,0 +1,61 @@
+ok  48 The shipped-deck runner can go red, and every gate in it is reachable
+ok  0 Noun trace self-test (a named thing needs a source, and a label is not a name)
+ok  1 Panel self-test (three judges, a per-criterion median, hard fails unioned)
+ok  0 Texan self-test (where it happened, and what a reader can do next)
+ok  80 Plan versus render self-test (the frame matches the plan it was drawn from)
+ok  0 Absence self-test (a negative needs a document behind it)
+ok  1 Craft floor self-test (no frame ships that nobody drew)
+ok  0 Coherence self-test (the deck reads as one object, and the footer is the domain)
+ok  2 Completion self-test (a run cannot call itself done under the threshold)
+ok  0 Weekly machine pass due check self-test (weekly, early for a repeat offender, never twice a day)
+ok  1 Week digest self-test (the week's scores and recurring themes, counted)
+ok  1 Machine QA self-test (replayed against real captured renders)
+ok  0 Render self-test (a shader that fails to compile fails its slide)
+ok  0 House style self-test (our prose is checked, a quote never is)
+ok  0 CSS token self-test (a name nothing defines is not a colour)
+ok  0 The scan page and the scanner repo agree on the contract
+ok  0 The content security policy, and the checker that proves it can go red
+ok  17 The structured data is checked as the published copy it is
+ok  70 The published site keeps the house rules
+ok  4 Every var() in the built stylesheets resolves
+ok  0 Link and canonical self-test (both faults, replayed)
+ok  10 Every canonical resolves and every page is reachable
+ok  1 The record shape cannot move without saying so
+ok  0 The liveness checker can still go red
+ok  2 The record is findable, which no gate here was checking
+ok  0 Ask engine self-test (routes not cached answers, and it phones nobody)
+ok  8 The gold set is built, and it still has negatives in it
+RED 4 The answering record, and what an answer may contain
+up the same decisions this one did  744 in neither field, 744 unlisted, 925 carried
+  PASS  ...and the old core is not the better alternative here, it is a red build and no pack  744 decisions the old core holds, at 3,247,222 chars against a 420,000 ceiling
+  PASS  and every county a blinded decision names is still counted in full by the shape block  []
+  PASS  and the index still states how many of the total it did not list  744 of 1024
+  PASS  no decision with an open window was shortened  []
+  PASS  and none was unlisted either, at a record ten times the size  []
+and the ceiling can still go red, on the case no rung can give up
+  PASS  a record whose windows are all open overflows the ceiling and says so  190,169 chars from 600 open decisions
+  PASS  and the horizon reports zero room rather than a number  {'full': -1, 'named': -1, 'fits': -1, 'probe': 4096}
+
+ask_pack self-test FAILED
+
+ok  0 What a written answer is allowed to say
+ok  0 The written lane's client, and every word it shows
+ok  0 The index can be told a page changed
+ok  0 Glyph outlines come out of the committed fonts
+ok  0 The site's drawn surfaces prove they can go red
+ok  15 The ask box's gold set still builds from the record
+ok  8 A shared link has a card rather than a bare string
+ok  0 The tab icon is drawn, not defaulted
+ok  0 Web fonts are committed, licensed, and actually served
+ok  0 Theme self-test (every contrast ratio computed and gated, red stays reserved)
+ok  0 Map self-test (orientation, extent, determinism, and the scale bar tells the truth)
+RED 1 Ownership check
+branch= range=origin/main...HEAD
+ownership: --diff-per-commit needs --branch
+
+ok  2 Ownership checker can go red
+ok  0 No assistant attribution in the range's commits
+ok  2 Attribution check can go red
+ok  0 Port manifest is current
+ok  68 Port audit
+END
