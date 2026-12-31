@@ -1,8 +1,8 @@
 {
  "_spec": 1,
- "read": "2026-12-30",
+ "read": "2026-12-31",
  "source": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
- "digest": "eb403716e840c184",
+ "digest": "2954ff10d47f173a",
  "facilities": [
   {
    "name": "NADC",
@@ -887,7 +887,8 @@
    "name": "Cutten Data Center",
    "effective": "2024-10-10",
    "owners": [
-    "SF HOUC, LLC"
+    "SF HOUC, LLC",
+    "SF CTX1, LLC"
    ],
    "occupants": [
     "SF HOUC, LLC"
@@ -2709,6 +2710,55 @@
    ]
   },
   {
+   "name": "Project Marquez",
+   "effective": "2026-12-04",
+   "owners": [
+    "Marquez PWR LLC",
+    "Marquez DC Owner 2 LLC"
+   ],
+   "occupants": [
+    "Marquez DC Owner 2, LLC"
+   ],
+   "operators": [
+    "Marquez PWR LLC",
+    "Marquez DC Owner 2 LLC"
+   ]
+  },
+  {
+   "name": "Project Nebula",
+   "effective": "2026-12-04",
+   "owners": [
+    "Spur PWR LLC",
+    "Spur DC Owner 1 LLC",
+    "Spur DC Owner 2 LLC"
+   ],
+   "occupants": [
+    "Spur DC Owner 1 LLC"
+   ],
+   "operators": [
+    "Spur DC Owner 1 LLC",
+    "Spur DC Owner 2 LLC",
+    "Spur PWR LLC"
+   ]
+  },
+  {
+   "name": "Project Peninsula",
+   "effective": "2026-12-04",
+   "owners": [
+    "Haskell DC Owner, LLC",
+    "Haskell DC Owner 1 LLC",
+    "Haskell DC Owner 2 LLC"
+   ],
+   "occupants": [
+    "Haskell DC Owner, LLC"
+   ],
+   "operators": [
+    "Haskell DC Owner, LLC",
+    "Haskell DC Owner 1 LLC",
+    "Haskell DC Owner 2 LLC"
+   ]
+  },
+  {
    "name": "CV PropCo 2 – Building1",
    "effective": "2026-12-07",
    "owners": [
@@ -2939,6 +2989,17 @@
    ]
   },
   {
+   "name": "AMD Met Center",
+   "effective": "2026-12-14",
+   "owners": [],
+   "occupants": [
+    "Advanced Micro Devices, Inc."
+   ],
+   "operators": [
+    "Advanced Micro Devices, Inc."
+   ]
+  },
+  {
    "name": "Poolside Data Center, Pecos County III",
    "effective": "2026-12-15",
    "owners": [
@@ -2988,6 +3049,20 @@
    ],
    "operators": [
     "Amazon Data Services, Inc."
+   ]
+  },
+  {
+   "name": "DFW 45",
+   "effective": "2026-12-18",
+   "owners": [
+    "Digital Garland 2C, L.P."
+   ],
+   "occupants": [
+    "Digital Garland 2C, L.P."
+   ],
+   "operators": [
+    "Digital Garland 2C, L.P.",
+    "Digital Realty Trust, L.P."
    ]
   }
  ]
