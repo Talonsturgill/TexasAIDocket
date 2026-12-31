@@ -1,0 +1,113 @@
+{
+  "beat": "research-and-machines",
+  "findings": [
+    {
+      "headline": "Rice roboticists Lydia Kavraki and Thai Duong describe robot motion planners that plan in milliseconds on CPU only computers.",
+      "what_happened": "Rice News reported on December 21st that Kavraki, director of the Ken Kennedy Institute, and postdoctoral researcher Thai Duong published a Viewpoint in Science Robotics' 10th anniversary issue on fast kinodynamic planning built on differential flatness. Rice says planners built this way chart feasible motions in milliseconds on cheap CPU only computers, where older sampling planners typically take several seconds. The piece outlines seven research frontiers and covers arms, ground robots, quadrotor drones and soft arms.",
+      "who_decided": "Rice University (Kavraki lab, Department of Computer Science)",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "Motion planners built on this approach can chart smooth, dynamically feasible and safe robot motions in milliseconds",
+      "url": "https://news.rice.edu/news/2026/rice-research-ultrafast-kinodynamic-planning-unfolds-exciting-opportunities-robotics",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A robot arm or drone that can replan in milliseconds on a cheap computer is one a Houston plant or warehouse could afford to run near people.",
+      "unverified": [
+        "This is a Viewpoint (perspective) article, not an experiment. The release reports no tested robot, no measured speedup factor and no field deployment.",
+        "The Science Robotics paper (doi 10.1126/scirobotics.ael2794) was not opened.",
+        "The release says the method applies to differentially flat systems; how it handles robots that are not flat is not stated.",
+        "No Texas user of the planners is named. Funding is Army ERDC W912HZ-23-2-0003 and NSF 2336612 and 2411219 per the release.",
+        "Weak for nine slides: thin on human stake and on figures."
+      ]
+    },
+    {
+      "headline": "Apple began final assembly of the Mac mini at its Foxconn run Houston plant, which already ships AI servers for Apple data centers.",
+      "what_happened": "Apple's December 15th release says Mac mini final assembly is now taking place in Houston, at the site that began shipping advanced AI servers for Apple data centers less than a year after Apple picked it. The Mac mini factory doubles the Houston site's footprint, and an Advanced Manufacturing Center opened there in August where Rice and University of Houston students worked with Apple engineers on manufacturing problems. Apple restates a $600 billion U.S. manufacturing commitment and more than $60 billion for Texas from 2025 to 2028.",
+      "who_decided": "Apple Inc. (plant operated by contract manufacturer Foxconn, per InnovationMap)",
+      "when": "2026-12-15",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "we're proud that final assembly is now taking place in Houston",
+      "url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
+      "source_type": "primary_corporate",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Houston now assembles both the servers that run Apple's AI and a computer people buy, though the parts still come from abroad and Apple gives no headcount.",
+      "unverified": [
+        "The quote is a fragment returned by the fetch tool from CEO John Ternus's remarks; check the apostrophe (straight or curly) and the full sentence on the page before use.",
+        "Apple gives no Houston headcount, no number of AI servers built and no construction cost. The release says only that Houston operations will create 'thousands of jobs' in total.",
+        "The release does not mention robots; it names 'advanced automation' only as a topic taught at the Advanced Manufacturing Center.",
+        "That parts are sourced from other countries and that Foxconn runs the plant come from InnovationMap (https://houston.innovationmap.com/apple-mac-mini-factory-houston-2678776627.html, December 18th), not from Apple's release.",
+        "Ties to the NVIDIA and Foxconn Houston DSX POD story told December 6th; it is a separate product line, but check the 30 day topic rule."
+      ]
+    },
+    {
+      "headline": "Texas A&M materials engineers lead three NSF projects that pair machine learning with lab work on tougher chip materials, cooling gels and printable turbine alloys.",
+      "what_happened": "Texas A&M Engineering reported on December 14th that three Materials Science and Engineering faculty lead NSF DMREF projects. Dr. Qing Tu's has $1.52 million from NSF to find 2D metal halide perovskites with fracture energy nearly 100 times the best value reported so far. Dr. Svetlana Sukhishvili's works on salt hydrate 'salogels' for thermal storage in buildings, and Dr. Raymundo Arroyave's OPTIMA project searches for 3D printable refractory alloys. Together the projects support 12 Ph.D. students and one postdoctoral researcher.",
+      "who_decided": "Texas A&M University College of Engineering, funded by the National Science Foundation DMREF program",
+      "when": "2026-12-14",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": true},
+      "quote": "nearly 100 times higher than the best value reported so far.",
+      "url": "https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Tougher semiconductor materials and alloys that can be sourced when supply chains break are inputs to the chip plants now being built in Brazos County and across Texas.",
+      "unverified": [
+        "The release reports no results; these are funded projects and the 'nearly 100 times' figure is a target, not an achievement.",
+        "Other figures per the fetch summary, not yet copied verbatim: Sukhishvili award $2 million total with $1.6 million to Texas A&M from October 1st, 2025; OPTIMA $1.8 million from February 15th, 2024 through January 2028. Tu's project runs September 1st through August 2030 per the summary.",
+        "The release says the salogels currently leak and supercool in bulk; wording not copied verbatim.",
+        "No award documents on nsf.gov were opened.",
+        "Not a story of AI at real work yet; better as context than as a deck."
+      ]
+    },
+    {
+      "headline": "Austin's TerraFirma raised $290 million to grow a fleet of 80 excavators, dozers and loaders run by robot pilots from a Texas control room.",
+      "what_happened": "TerraFirma announced a $290 million Series B led by Felicis at a $2.9 billion valuation on December 1st. At its Texas headquarters a room called Mission Control connects robot pilots to heavy machines on job sites, and each pilot supervises three to four machines at once. The company's own site lists Austin jobs including Andrews Elementary School, Circuit of The Americas and the Kohlenberg Power Substation.",
+      "who_decided": "TerraFirma, Inc. (private company; investors Felicis, Kleiner Perkins, Bain Capital Ventures)",
+      "when": "2026-12-01",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": true},
+      "quote": "Each pilot can supervise three to four machines simultaneously",
+      "url": "https://techstartups.com/2026/12/01/construction-robotics-startup-terrafirma-raises-290m-at-2-9b-valuation-to-build-the-worlds-largest-robotic-construction-fleet/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The earthwork under an Austin school and a power substation is being dug by machines whose operator sits in a control room, one person to three or four machines.",
+      "unverified": [
+        "The company's BusinessWire release (https://www.businesswire.com/news/home/20261201217174/en/) returned 403 and was not read; figures come from techstartups.com and theaiinsider.tech coverage.",
+        "terrafirma.inc was opened: it lists the Austin projects and describes Mission Control as a 'Remote command-and-control center' but its Series B note carries no date or figures.",
+        "Expected 2026 revenue of more than $90 million is a company forecast, not a result. Headcount 53 in June to 166 in November and the 80 machine fleet are self reported.",
+        "Project count differs by source: 16 or more vs 18 or more across three continents.",
+        "No safety record, incident data or what the machines do without a human is published. Theaiinsider says operators take direct control when equipment hits situations it can't handle.",
+        "Date is 29 days before the run, outside the 21 day window; nobody in the brief has covered it.",
+        "The effect on equipment operator jobs is not documented by any source opened."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas university researchers AI December 2026",
+    "UT Austin engineers machine learning news December 2026",
+    "Texas factory AI robots plant December 2026",
+    "Rice University engineers AI model news",
+    "University of Houston researchers artificial intelligence study December",
+    "TACC supercomputer AI research news December 2026",
+    "UTSA researchers AI new tool 2026 December",
+    "Texas Tech researchers machine learning December 2026",
+    "UTEP OR SMU OR UNT researchers AI study December 2026",
+    "Apptronik Apollo humanoid December 2026",
+    "Samsung Taylor fab production 2026 December news",
+    "Saronic autonomous vessels Texas December 2026",
+    "Houston company AI deployed refinery OR plant OR oilfield December 2026",
+    "Austin robotics startup announces December 2026",
+    "Texas Instruments Sherman fab AI manufacturing December 2026",
+    "Texas university machine learning battery OR semiconductor study December 2026",
+    "TerraFirma Series B $290 million Felicis autonomous heavy equipment",
+    "TerraFirma robot pilots Mission Control Austin",
+    "Baylor OR UNT OR Texas State researchers AI robot chip news December 2026",
+    "Tesla Optimus Giga Texas production line December 2026",
+    "Intuitive Machines OR Axiom Space Houston autonomy AI December 2026",
+    "Texas A&M researchers AI robot December 2026",
+    "eurekalert Texas university artificial intelligence December 2026",
+    "Texas semiconductor plant AI inspection OR yield December 2026",
+    "Dallas Fort Worth manufacturer robots AI factory opens December 2026",
+    "newsroom listings fetched: news.rice.edu, stories.tamu.edu, news.utexas.edu, news.utdallas.edu, uh.edu/news-events, news.utsa.edu AI tag, uta.edu/news, news.engineering.tamu.edu, cs.utexas.edu/news, ttu.edu/now, swri.org press releases, robotics.utexas.edu, houston.innovationmap.com",
+    "checked and dropped: Rice heart ultrasound AI (already told), UT Dallas indoor air ML (study is South Korean buildings), UT CS Pixel and robot learning Viewpoint (no new work), UH embedded computing grant (no AI), UTA space weather (no AI), SwRI casualty transport (no AI, planned work), TotalEnergies Port Arthur Honeywell AI (November 2025), MD Anderson SPACER (released October 13th), UT PODS-PACK (no figures)"
+  ]
+}

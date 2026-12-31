@@ -1,0 +1,224 @@
+# What is off the table (deck topics of the last 32 days, then every story posted in the last week)
+
+- 2026-11-18: A UT Dallas team paired satellite readings of air pollutants from 2022 with CDC cancer prevalence for every Texas county and used machine learning. Counties with more pollution tended to have more cancer, sulfur dioxide was the st
+- 2026-11-19: UT Arlington coordinates a $3.1 million USDA funded project against New World screwworm, which has reemerged with more than 120 confirmed animal cases, most in Texas. Its AI smart trap is meant to tell wild flies from sterile ones
+- 2026-11-20: East Texas A&M researchers in Commerce tested whether AI can spot false location in a drone's flight records from its own motion sensors, with no GPS readings. On a public dataset of 96 recorded flights, 42 normal and 54 spoofed, 
+- 2026-11-21: TEEX staged the finals of DARPA's Triage Challenge at Disaster City in College Station from November 5th to November 13th, a 52 acre mock community with structures that can collapse, rubble piles and a derailed train. Autonomous d
+- 2026-11-22: The IC² Institute and Dell Medical School announced the AI Learning Lab on October 20th. Its 80 Dell Med clinicians, faculty, residents and students, meet paid actors in simulated encounters. Half get Claude and half rely on UpToD
+- 2026-11-24: Texas A&M developed CLARKE, an AI tool that stitches drone imagery into an orthomosaic, rates the damage to each building in a color coded view and finds damaged roads so crews can route around them, with a trained operator review
+- 2026-11-25: UTMB Health uses an AI system built with Bunkerhill to review radiology reports and flag lung nodules for a patient navigator, who ranks follow up by a validated risk score, and most of the nodules the program found came from pati
+- 2026-11-26: Texas Tech's Institute for Materials, Manufacturing and Sustainment and Fort Worth based AVX Defense Technologies built an AI enabled maintenance decision tool and an engine life tracker under the Army's FleetSpace program, and Te
+- 2026-11-27: Texas Comptroller Don Huffines proposed amendments to Rule 3.308 that would class cloud, AI and quantum computing as hosted technology services outside the tax on data processing, with his office's own fiscal note estimating the s
+- 2026-11-29: UT Austin announced on November 17th that TACC's Horizon, the NSF Leadership-Class Computing Facility supercomputer, opened to early users with a first phase of 4,000 GPUs in a new 20 megawatt liquid cooled data center in Round Ro
+- 2026-11-30: Rice University announced on November 30th that its engineers and a Sungkyunkwan University team built a stretchable skin sensor of extremely thin silicon in a soft material that separates stretching, bending and temperature in it
+- 2026-12-02: TSMC Arizona Corporation applied under the Texas JETI Act for a College Station ISD school tax limitation on a proposed leading edge chip campus in Brazos County. The Comptroller estimates the plant's school levy at $759,302,247 w
+- 2026-12-03: On December 1st, 2026 the Lubbock City Council voted 6 to 1 to postpone its proposed zoning rules for large data centers to January 26th, 2027, and voted 7 to 0 to advance a separate water reservation fee on first reading. The dra
+- 2026-12-04: ERCOT ran voltage ride-through tests on the computer models of about 260 large load projects in ERCOT's first large load batch from September to November 2026. By its preliminary count 31% of the tested large computational loads r
+- 2026-12-05: Firefly completed the critical design review for its Blue Ghost lander bound for the lunar south pole, targeted to launch no earlier than 2029 and land near Haworth Crater with rovers and NASA instruments. Firefly says the autonom
+- 2026-12-06: NVIDIA said on December 1st that Foxconn in Houston will be the first to manufacture containers built to its DSX POD reference design, arriving with Vera Rubin infrastructure integrated and tested and deployable at a prepared site
+- 2026-12-07: Galveston police selected Veritone Investigate, an AI evidence platform, for active investigations and long running cold cases, the vendor announced on November 19th. KRIV reported that the department counts roughly 100 unsolved h
+- 2026-12-08: RoboTTT, a robot policy from NVIDIA, Stanford and UT Austin co-advised by UT's Yuke Zhu, carries 8K timesteps of visuomotor context, about 5 minutes at 30 Hz, and was a Best Paper finalist at CoRL 2026, the conference's first Aust
+- 2026-12-09: The Supreme Court of Texas gave final approval on December 4th to rewritten Rule 13 and appellate Rules 9 and 52, effective January 1st, 2027. A signer of a civil or appellate filing represents that they reviewed it and either ver
+- 2026-12-11: The Texas A&M System tested drones, fixed wing aircraft, Near Earth Autonomy's RUC-60 autonomous helicopter and ground vehicles against a simulated wildfire at Texas A&M-RELLIS in Bryan on December 8th, capping the first phase of 
+- 2026-12-15: Kodiak AI says it now runs a daily commercial driverless highway service for IKEA between Dallas and Houston with no human inside the cab, after a first driverless route on Saturday, December 5th. The 219 mile leg runs primarily a
+- 2026-12-16: Round Rock police switched off their Flock Safety plate reader network. The department had run plate readers since 2010 and Flock since 2022, with 30 of its 63 Flock cameras paid for by a state grant and plate data kept for a week
+- 2026-12-17: TxDMV's December 14th report lists 4,678 automated vehicles under 18 companies. Tesla Robotaxi holds 2,295 and Waymo 1,535, and the other sixteen companies share the rest. The authorization carries no fee and no expiry, and the de
+- 2026-12-22: Texas A&M researchers built an AI tool called DreAMS that searches existing patient data for clinical role models, similar patients at lower predicted risk, to set treatment goals. A proof of concept case study reports a predicted
+- 2026-12-23: Texas A&M veterinary researchers trained an AI on smartphone microscope photos of lymph node aspirates from dogs. It separated lymphoma from non-lymphoma in every sample of its test set, on 34 lymphoma samples of a single type and
+- 2026-12-25: HHSC is offering $37.5 million in federal money to rural health networks for AI paperwork tools and telehealth under Rural Texas Strong. Networks need at least 60% rural members and applications close February 2nd, 2027. No award 
+- 2026-12-26: Starbase's commission approved a 10 year abatement of SpaceX's city property tax 2 to 0. SpaceX presented $24 billion and 500 jobs. The agreement requires $5 billion and 100 jobs by December 31st, 2030 and sets no duty to build. T
+- 2026-12-27: Parkland Health in Dallas checks its AI after it goes live. It caught a vendor update that altered an algorithm's outputs and an adult deterioration tool used on a child. Its board accepted a plan with a conservative approach to A
+- 2026-12-28: San Antonio's freeway ramp sensors took street sweepers for wrong-way drivers, and TxDOT added AI video processing to sort the alerts. A radar test from before the AI logged 97 detections on 10 ramps and 39 percent were real. No s
+- 2026-12-29: UT Austin is scaling an AI reading workflow built by doctoral student Jaxsen Day, who has low vision, into ClearDay, an AI tool that remakes course PDFs for screen readers. UT's page gives no accuracy figure and tells faculty and 
+
+## Posted on any platform in the last seven days
+- The AI wrote a lie into the police report on purpose. Eight Hays County sheriff's deputies tried Axo
+- The lie in the report The lie in the report
+- Texas now prices its data center sales tax break at about $6.6 billion over two years, double the Ja
+- Texas data center sales tax break, $6.6 billion in two years The Texas Comptroller's December 18th r
+- <b>&lt;b&gt;Texas data center tax break now priced at $6.6 billion&lt;/b&gt;</b> The comptroller's D
+- The Texas Comptroller now values the state's data center sales tax break at about $6.6 billion for f
+- The filing for up to 129 gas turbines near Bishop asks to call them portable. Rep. Greg Casar says t
+- Qualifying Texas data centers skip the state's 6.25% sales tax on what they buy to build and run, el
+- A pallet of server racks rolls off a truck at a Texas data center dock. The receiving clerk scans th
+- The Texas Comptroller values the data center sales tax exemption at about $6.6 billion for fiscal 20
+- Texas skips its sales tax on data center purchases. The new price tag is about $6.6 billion in two y
+- Five days before the cold Five days before the cold
+- A forecast of water temperature is now part of how Texas rescues sea turtles. The Laguna Madre avera
+- <b>Hood County can't pause data centers, Texas AG agrees</b> Residents demanded a pause and commissi
+- An AI read dog lymphoma from phone photos
+- Eight Hays County deputies tried AI that drafts police reports and plants an absurd sentence in each
+- Hood County residents wanted a pause on data centers. The county said it had no power to do it. Now 
+- This sea turtle is about to stop swimming, and a lab in Corpus Christi saw it coming five days out. 
+- <b>She put on a respirator in 110 degree heat to save a patch of bluebonnets.</b> West of Austin, Gr
+- Where not to spray Where not to spray
+- All 34 lymphoma samples were one type, intermediate-to-large B-cell lymphoma. Dr. Candice Chu says t
+- She put on a respirator in 110 degree heat to save a patch of bluebonnets. Her son cofounded Hermes 
+- Texas A&M researchers trained an AI on smartphone microscope photos of dog lymph node samples. It ca
+- Before clinical use it would need samples from multiple institutions and a broader range of diseases
+- <b>Up to 129 portable turbines near Bishop</b> SpaceX paid the fee for a permit covering up to 129 g
+- HHSC is offering $37.5 million in federal money to rural health networks for AI paperwork tools and 
+- Texas A&M AI reads dog lymphoma from smartphone microscope photos Texas A&M veterinary researchers i
+- Eastland County approved a 100% county property tax break for 10 years per phase for proposed OpenAI
+- Texas A&M researchers built an AI tool that looks for patients like the one in the exam room. DreAMS
+- DreAMS has a list to clear before a clinic. A physician survey. A connection to patient records. A w
+- <b>Unnamed AI tenant leases 180 MW in Ector County</b> New Era Energy &amp; Digital values the 15 ye
+- An AI company the landlord won't name just leased 180 megawatts of Ector County for 15 years. The la
+- Texas State students in Round Rock will rehearse job interviews with AI in a new Dell AI Innovation 
+- <b>Texas A&amp;M researchers built an AI tool that sets treatment goals from similar patients at low
+- An AI company nobody has named just leased 180 megawatts in Ector County for 15 years. An AI company
+- Eastland County's 10 year tax break for OpenAI data centers Eastland County commissioners approved a
+- A Texas A&M research tool looks for patients like the patient. How far along is it? The paper is dat
+- The dog a human missed under a car A human missed a dog under a car and the AI caught it. That is ho
+- The dog under the car The dog under the car
+- Hood County can't pause data centers, Texas AG agrees Hood County residents demanded a moratorium on
+- A human missed a dog under a car and the AI caught it, says San Antonio's animal services director. 
+- TSMC wants water piped 35 miles from private wells in Robertson County to its College Station chip p
+- For Texas agencies and businesses the week's signal is money and rules arriving before the Legislatu
+- <b>Round Rock students will rehearse job interviews with AI</b> Texas State is establishing a Dell A
+- Starbase's commission approved a 10 year abatement of SpaceX's city property tax 2 to 0. SpaceX pres
+- Filed Texas bill SB 594 says AI is not a person, and when nobody an AI acts for can be identified it
+- The dog under the car that a human missed San Antonio is counting its loose dogs again with phones o
+- <b>Texas bill says AI is not a person</b> Senate Bill 594 from Sen. Angela Paxton would bar an AI fr
+- Tomball's next solar plant, an estimated $350 million, lets AI inspection reject flawed panels in re
+- <b>Texas is offering $37.5 million to rural health networks</b> The money covers AI paperwork tools 
+- Texas is offering $37.5 million to rural health networks for AI paperwork tools and telehealth. A ne
+- A filed Texas bill says AI is not a person. If an AI does harm and nobody it acts for is identified,
+- $37.5 million for rural AI and telehealth in Texas Where does a rural AI grant land? Texas expects a
+- Texas offers $37.5 million for rural health AI grants HHSC is offering $37.5 million to rural health
+- Texas offered $37.5 million to rural health networks for AI tools and telehealth this week. Also a n
+- <b>TSMC's 35 mile water pipeline</b> TSMC proposes piping water from private wells in Robertson Coun
+- $37.5 million for rural health AI in Texas
+- Starbase approved SpaceX's tax deal. What does it require? Starbase's mayor and one commissioner sai
+- Texas rural health AI and telehealth grants Texas HHSC is offering $37.5 million to rural health net
+- The grants can also set up community telehealth access points for rural residents with limited broad
+- Parkland Health in Dallas checks its AI after it goes live. It caught a vendor update that altered a
+- Texas froze $19.1 million in plate camera grants. Flock is letting police agencies keep the cameras 
+- What Starbase's SpaceX tax deal requires in Texas Starbase, Texas approved a property tax abatement 
+- Permian drillers want data centers to buy their cleaned brine. Cleaning a barrel costs $2 to $3 and 
+- 500 permanent jobs were presented. 100 are required, and workers transferred from other SpaceX sites
+- <b>Tomball's estimated $350M solar plant puts AI on inspection</b> SEG Solar's Tomball No. 3 is buil
+- Developers told ERCOT two-thirds of 429 planned Texas data centers have no customer under contract, 
+- Tomball is getting an estimated $350 million solar factory where AI checks the panels at k Tomball i
+- <b>Permian drillers pitch their brine to data centers</b> Every barrel of oil brings up three to fiv
+- Every barrel of Permian oil brings up three to five barrels of brine. Drillers are pitching data cen
+- Who is watching the hospital's AI?
+- How Parkland Health caught two problems with its AI Built for adults. Used on a child. Parkland is t
+- Texas stops taxing AI platforms, cloud computing and web hosting January 11th. The comptroller's est
+- <b>Texas police cameras run unpaid</b> The state froze $19.1 million in promised Flock camera grants
+- Oilfield brine pitched to Texas data centers Every barrel of Permian oil brings up three to five bar
+- <b>&lt;b&gt;429 Texas data centers, two-thirds with no customer signed&lt;/b&gt;</b> That is what de
+- San Antonio's freeway ramp sensors took street sweepers for wrong-way drivers, and TxDOT added AI vi
+- Roblox will pay Texas $75 million to settle a child safety lawsuit. Every user must pass a face scan
+- Texas stops taxing AI and cloud services From January 11th a new Texas rule ends sales tax on AI pla
+- Parkland Health switched off an AI tool after a vendor's software update changed what it was putting
+- Dozens of Texans shared an Austin water tower that says you can't drink data. The tower doesn't exis
+- Picture the monthly bill a small Texas print shop pays to host its website, keep its files in the cl
+- <b>ERCOT and MIT will test whether machine learning can speed up the studies that keep the Texas gri
+- <b>ERCOT's board backs a limit on how much demand one grid failure may knock offline, and the utilit
+- <b>Austin will not let a large data center operate without a license the city council approves after
+- A Houston factory worker straps a camera to his forehead, because his apprentice is AI. He turns ste
+- What his hands know What his hands know
+- TxDOT says its AI cuts false alerts on San Antonio's wrong-way ramps. Its pages give no rate and don
+- <b>Texas stops taxing AI and cloud services January 11th</b> For the proposed rule the comptroller's
+- Eight data center shells filed for Hockley on Christmas Eve, no tenant named Eight state constructio
+- What set off San Antonio's wrong-way signs Interstate 35 exit ramps, San Antonio. March 2011. An int
+- January 11th is the day Texas stops taxing AI platforms, cloud computing and web hosting as data pro
+- What set off San Antonio's WRONG WAY signs
+- Starting January 11th Texas stops taxing AI platforms, cloud computing and web hosting as data proce
+- Texas stops taxing AI, cloud and web hosting January 11th. Texas stops taxing AI, cloud and web host
+- <b>Roblox pays Texas $75 million</b> Every user must pass a face scan or ID check before chat, per I
+- <b>The Austin water tower that doesn't exist</b> A report found 17 Facebook pages and groups run mai
+- UT Austin is scaling an AI reading workflow built by doctoral student Jaxsen Day, who has low vision
+- A West Texas ranch county scheduled a December 28th vote on a tax break for an $8.8 billion AI campu
+- On Wednesday, December 23rd, a video showed a parking lot across from the FOX 4 building in downtown
+- A Texas A&M AI misread some dog cells and still called every test sample right. It was looking for l
+- This AI misread cells but called every test right A Texas A&M AI misread some dog cells and still ca
+- The mix told the truth The mix told the truth
+- <b>A Texas A&amp;M AI misread some dog cells and still called every test sample right for lymphoma.<
+- Researchers at Texas A&M trained an AI to help judge lymphoma, a common cancer in dogs, from microsc
+- <b>Eight data center shells filed for Hockley on Christmas Eve</b> About 4.58 million square feet an
+- Hays County paused tax breaks for data centers and heavy industrial water users in June over falling
+- This AI misread some dog cells and still called every test sample right. A Texas A&M team trained it
+- Picture a tear-off desk calendar at the Hays County courthouse down to its last page. When that page
+- An AI at Texas A&M misread some dog cells and still called every test sample right for lymphoma. The
+- Hays County's pause on tax breaks for data centers and big industrial water users ends December 31st
+- <b>Albany's tax break vote on an $8.8 billion AI campus</b> Shackelford County scheduled a December 
+- Jaxsen Day has low vision and reads research papers by listening. UT Austin is scaling the AI workfl
+- How AI helps check dogs for lymphoma at Texas A&M Lymphoma is a common cancer in dogs, and vets chec
+- <b>&lt;b&gt;Driverless Cybercabs parked by the dozens in Dallas and Plano&lt;/b&gt;</b> A tracker of
+- GM agreed to pay Texas $52.5 million over driving data the state says was sold for insurance scores.
+- Of 19,997 research PDFs a University of Washington study tested, 74.9 percent met none of six access
+- Image. Figure. Logo. Those are the labels a screen reader gets for a chart in 95 percent of the pape
+- He built an AI way to read papers and UT is scaling it
+- Houston City College will train chip plant technicians in Stafford and at the West Houston Institute
+- Picture a nurse pulling out of a hospital lot after a night shift and driving home past midnight. Sh
+- UT Austin is scaling a student's AI workflow for reading papers
+- Hays County's tax break pause on data centers ends December 31st The June pause covers sites built f
+- GM agrees to pay Texas $52.5 million over driving data The state says Chevrolet, GMC, Cadillac and B
+- GM pays Texas $52.5 million over driving data, and drivers get no check
+- Chip plant training comes to Stafford and the West Houston Institute Houston City College starts a s
+- Texas says GM sold drivers' trips to data firms that built driving scores for insurers. GM agreed to
+- Texas says Chevy drivers' trips were sold and turned into scores for insurers. GM agreed to pay the 
+
+## Newest items the public record already holds
+- tx-2026-0391: Wellington ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0392: Stratford ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 11th, 2025
+- tx-2026-0393: Aspermont ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0394: Crowell ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 8th, 2025
+- tx-2026-0395: Menard ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 12th, 2025
+- tx-2026-0396: Eden CISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on December 15th, 2025
+- tx-2026-0397: McMullen County ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on October 27th, 2025
+- tx-2026-0398: Quanah ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0399: Paducah ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0400: Leakey ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on January 19th, 2026
+- tx-2026-0401: Brackett ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 10th, 2025
+- tx-2026-0402: Motley County ISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 11th, 2025
+- tx-2026-0403: Munday CISD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on June 15th, 2026
+- tx-2026-0404: Guthrie CSD trustees adopt a local AI policy through TASB Update 126, and the district policy page records adoption on November 17th, 2025
+- tx-2026-0405: Federal conference that advises agencies takes comment on rules for generative super intelligence in agency adjudication
+- tx-2026-0407: Commerce puts license rules on overseas data centers that rent American AI chips to companies in countries of concern, and takes comment until January
+- tx-2026-0408: Labor sends the time use survey's new questions on artificial intelligence to budget office review, with comments taken until December 18th
+- tx-2026-0409: ERCOT finds most tested Batch Zero large loads fail its voltage ride-through test and bars them from energizing until their models pass
+- tx-2026-0406: Utility commission staff propose one standard interconnection contract for data centers and other large loads on the ERCOT grid
+- tx-2026-0410: Firefly finishes the design review for its Blue Ghost lander bound for the lunar south pole and moves it into production
+- tx-2026-0411: Conroe City Council sends a proposed ordinance limiting city mass surveillance and systematic tracking to the May 2027 ballot
+- tx-2026-0412: The Energy Information Administration proposes a survey of every American data center of at least one megawatt, with comments taken until January 26th
+- tx-2026-0413: NVIDIA names Foxconn's Houston plant the first to build its DSX POD containers for modular AI factories, with Wistron's Fort Worth plant already build
+- tx-2026-0414: Galveston police test an AI evidence search platform on cold case homicides
+- tx-2026-0416: Ector County accepts a $10,000 donation from Occidental Petroleum for the sheriff's AI facial recognition software
+- tx-2026-0418: Harmattan AI signs for a 100,000 square foot Austin site to build its autonomous defense systems
+- tx-2026-0417: A robot model co-advised at UT Austin remembers five minutes of its own work and finishes a ten stage assembly, a Best Paper finalist at CoRL in Austi
+- tx-2026-0419: The Supreme Court of Texas makes every filer certify that the citations in a court filing are not fabricated, a rule it adopted because of AI
+- tx-2026-0421: Memorial Hermann-Texas Medical Center treats liver and kidney tumors with an AI supported robotic needle system
+- tx-2026-0422: HPE gives the University of Houston $10 million for an AI professorship, AI microcredentials and research computing
+- tx-2026-0420: The Texas A&M System flies an autonomous helicopter, drones and aircraft against a staged wildfire to close the first phase of SAFER Texas
+- tx-2026-0425: ERCOT's Batch Zero audit disqualifies 18 large loads and qualifies 344
+- tx-2026-0424: Supreme Court of Texas rules a deposition transcript can't be struck only because no certified court reporter made it, in a case about an AI transcrip
+- tx-2026-0426: Amazon tests delivery robots in Austin that carry packages from the van to the doorstep
+- tx-2026-0427: Round Rock police end all use of Flock license plate reader cameras
+- tx-2026-0428: NIST asks forensic examiners and police how they handle deepfakes, with comments taken until February 16th, 2027
+- tx-2026-0429: Texas A&M veterinary researchers train an AI to read smartphone microscope photos of dog lymph nodes for lymphoma
+- tx-2026-0430: Rice and Houston Methodist researchers map when heart ultrasound AI misreads how well the heart pumps
+- tx-2026-0431: UT Arlington wins an Air Force research grant to build AI that helps sensors track moving targets
+- tx-2026-0432: Texas State sets up a Dell AI Innovation Lab at its Round Rock campus for AI coached interviews and teaching
+- tx-2026-0433: Texas A&M University-Corpus Christi puts its AI cold stunning forecast into service for the 2026 to 2027 cold season
+- tx-2026-0436: Texas A&M researchers build an AI tool that sets treatment goals from similar patients at lower risk
+- tx-2026-0437: HHSC opens federal grants for rural health networks to put AI tools to work
+- tx-2026-0438: SEG Solar plans a fourth module factory in Tomball with AI inspection on its lines
+- tx-2026-0439: Caldwell County opposes high volume water cooling for large data centers
+- tx-2026-0441: Rice and Houston Methodist researchers find which heart ultrasound videos lead AI to misread pumping strength
+- tx-2026-0443: Federal highway safety agency takes comments through July on new safety guidance for driverless cars
+- tx-2026-0444: Federal highway safety agency plans a study of how ready drivers are to take over from driver assistance
+- tx-2026-0440: Eastland County approves a 10 year tax abatement for OpenAI's planned Project Primrose data center campus
+- tx-2026-0445: Parkland Health commits to a conservative approach to AI as its board hears of 19 deployed models
+- tx-2026-0446: UT Austin will lead a five year Air Force project on testing how autonomous machines handle ethical decisions
+- tx-2026-0449: ERCOT and MIT will test whether machine learning can speed up the studies that keep the Texas grid running
+- tx-2026-0450: ERCOT starts approving verified large data centers to power up again and sets a January 29th deadline to withdraw or shrink
+- tx-2026-0452: Austin will not let a large data center operate without a license the city council approves after a public hearing
+- tx-2026-0448: ERCOT publishes what 429 proposed data centers say they will draw, burn, drink and build in Texas
+- tx-2026-0451: ERCOT's board backs a limit on how much demand one grid failure may knock offline, and the utility commission decides next
+- tx-2026-0447: San Antonio puts AI on its wrong-way driver cameras so alerts go out only for real ones
+- tx-2026-0453: Texas A&M builds an AI guided 3D printer that checks a child's tablet while it is being printed
+- tx-2026-0454: Caldwell County approves a development agreement for the Prime Data Centers campus near Lockhart
+- tx-2026-0455: UT Austin launches ClearDay, an AI tool that makes course materials readable by a screen reader

@@ -1,0 +1,157 @@
+{
+  "beat": "power-and-compute",
+  "findings": [
+    {
+      "headline": "NRG signed a power deal with an unnamed AI hyperscaler and plans a gas plant near Donie to serve it.",
+      "what_happened": "NRG Energy announced on December 30th that it signed a long term power purchase agreement with an unnamed investment grade cloud and AI hyperscaler to serve about one GW of new data center load. NRG plans two combined cycle gas units totaling 1.2 GW near Donie, with the extra 200 MW available to the ERCOT grid. The first unit is expected in late 2029 and full contracted capacity by early 2030.",
+      "who_decided": "NRG Energy, Inc.",
+      "when": "2026-12-30",
+      "where": {"counties": ["Freestone"], "statewide": false, "ercot": true},
+      "quote": "NRG plans to develop, own and operate two combined-cycle natural gas units totaling 1.2 GW near Donie, Texas.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm",
+      "source_type": "primary_corporate",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A data center that brings its own gas plant puts a new 1.2 GW power station in a rural East Texas county, and only 200 MW of it is offered to the rest of the grid.",
+      "unverified": [
+        "The release does not name a county; Freestone is inferred from Donie's location and is not stated in the source",
+        "The customer is not named",
+        "The data center site is not stated as co-located at Donie in the words fetched beyond 'co-located 1.2 GW natural gas power plant'",
+        "No air permit or local tax decision for the plant was found"
+      ]
+    },
+    {
+      "headline": "TCEQ set a January 4th public meeting in Panhandle on air permits for Fermi's proposed power plant in Carson County.",
+      "what_happened": "The Texas Commission on Environmental Quality will hold a public meeting on Fermi Equipment Holdco, LLC's proposed air permit 183462, PSD permit PSDTX1704 and greenhouse gas permit GHGPSDTX271 for an electric generation facility. The meeting is January 4th, 2027 at 7 PM at the Panhandle High School Auditorium. Written comments go to the TCEQ chief clerk before the comment period closes.",
+      "who_decided": "Texas Commission on Environmental Quality",
+      "when": "2027-01-04",
+      "where": {"counties": ["Carson"], "statewide": false, "ercot": false},
+      "quote": "The TCEQ will hold a public meeting on Fermi Equipment Holdco, LLC's proposed Air Quality Permit 183462, issuance of",
+      "url": "https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Panhandle residents get one evening in a high school auditorium to speak on the air permits for a power plant tied to a proposed AI campus before the state decides.",
+      "unverified": [
+        "The TCEQ page does not state what the plant would power; the link to Fermi America's AI campus (Project Matador) is not in the fetched source",
+        "The comment period's closing date is not given on the page",
+        "The facility's location near U.S. 60 and FM 2373 comes from datacenterstx.com, not the TCEQ page",
+        "Which grid the Carson County site serves (ERCOT or SPP) was not confirmed; ercot set false as unconfirmed",
+        "The Texas Register notice TRD-202605309 (December 18th issue) could not be read; the PDF did not parse"
+      ]
+    },
+    {
+      "headline": "The PUCT adopted a rule making large loads pay transmission charges on at least 85% of contracted peak for 15 years.",
+      "what_happened": "At its December 17th open meeting the Public Utility Commission of Texas approved a transmission cost rule under Senate Bill 6 that bills large loads on at least 85% of their contracted peak demand for a minimum of 15 years, below the 100% staff proposed. It also moved ERCOT's transmission cost method from four summer coincident peaks to 12 monthly peaks. Secondary trackers report a January 6th, 2027 effective date.",
+      "who_decided": "Public Utility Commission of Texas",
+      "when": "2026-12-17",
+      "where": {"counties": [], "statewide": true, "ercot": true},
+      "quote": "requiring large loads to pay transmission charges on at least 85% of their contracted peak demand",
+      "url": "https://www.utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The rule decides how much of the grid's wire bill a data center carries even before it draws power, instead of leaving that cost on household bills.",
+      "unverified": [
+        "The PUCT order (Project 58000, Item 89, interchange.puc.texas.gov/Documents/58000_89_1711275.PDF) returned HTTP 402 and was not read",
+        "The January 6th, 2027 effective date comes from secondary trackers, not a fetched primary",
+        "The 75 MW threshold is reported by trackers as defined in rule 25.194, not confirmed in this order",
+        "The vote date sits one day before the beat window",
+        "Check the record for an existing item on Project 58000 before use"
+      ]
+    },
+    {
+      "headline": "A Dallas Morning News count puts about 30 data center bills on file before the January 12th session.",
+      "what_happened": "The Dallas Morning News, republished by the Victoria Advocate on December 29th, reported that lawmakers filed about 30 data center bills ahead of the session. Rep.-elect Cecilia Castellano of Atascosa County wants a two year moratorium on most new data center construction and local voter approval for future data centers. Gov.-elect Gina Hinojosa has called for a moratorium on all data center permit approvals until lawmakers act.",
+      "who_decided": "Texas Legislature (filed bills, no action yet)",
+      "when": "2026-12-29",
+      "where": {"counties": ["Atascosa"], "statewide": true, "ercot": true},
+      "quote": "Castellano's wants to place a two-year moratorium on most new data center construction",
+      "url": "https://victoriaadvocate.com/2026/12/29/texas-lawmakers-take-aim-at-data-center-boom-testing-states-business-friendly-ways/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A county vote on each future data center would move the final say from commissioners and councils to local voters.",
+      "unverified": [
+        "No bill number for the Castellano proposal was found and the bill text was not opened",
+        "Whether the Castellano bill is filed or only announced is not clear from the article",
+        "The sales tax repeal and $6.6 billion figure in the same article are already told and must not come back"
+      ]
+    },
+    {
+      "headline": "Laredo's council approved a $38,971,632.90 Axon police contract that includes Draft One AI report writing.",
+      "what_happened": "Laredo City Council approved a 10 year agreement with Axon Enterprise running February 1st, 2027 to January 31st, 2037 for Tasers, drones, cameras, a records system and Draft One and Form One report tools. It passed by voice vote after about 10 residents raised privacy, surveillance, AI and cost concerns. The chief said officers will keep human review of AI assisted reports, and the city can cancel if funding lapses.",
+      "who_decided": "Laredo City Council",
+      "when": "2026-12-15",
+      "where": {"counties": ["Webb"], "statewide": false, "ercot": true},
+      "quote": "Draft One and Form One, which Rodriguez said can assist officers with reports",
+      "url": "https://www.govtech.com/public-safety/laredo-texas-approves-39m-pact-to-modernize-police-tech",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Laredo police reports will start from an AI draft built on body camera audio, the same tool Hays County deputies tested.",
+      "unverified": [
+        "The vote date of December 15th comes from a search summary of a council meeting listing, not the fetched article; GovTech's republication is dated December 21st",
+        "Council minutes and agenda were not opened",
+        "Laredo's grid (ERCOT) not confirmed against a source",
+        "Overlaps the already told Hays County Draft One story in subject; a different city and purchase"
+      ]
+    },
+    {
+      "headline": "IREN says 3.2 GW of its West Texas data center projects made ERCOT's Batch Zero Base Load.",
+      "what_happened": "IREN announced on December 18th that four Texas projects were classified as Base Load in ERCOT's Batch Zero, Sweetwater 1 at 1.4 GW, Sweetwater 2, Childress and a new Roscoe site at 0.6 GW each. A further 0.15 GW at Childress was left out over what the company called an administrative matter. The release gave no energization dates or named customers.",
+      "who_decided": "IREN (company report on ERCOT and utility confirmation)",
+      "when": "2026-12-18",
+      "where": {"counties": ["Nolan", "Childress"], "statewide": false, "ercot": true},
+      "quote": "The others are Sweetwater 2 at 0.6 GW, Childress at 0.6 GW, and a new West Texas project in Roscoe, also at 0.6 GW.",
+      "url": "https://www.blackridgeresearch.com/press-releases/iren-confirms-3-2-gw-ercot-base-load-for-sweetwater-childress-and-roscoe-data-center-projects-in-texas-us",
+      "source_type": "journalism",
+      "confidence": "low",
+      "why_it_matters_to_a_texan": "A new 0.6 GW site in Roscoe surfaced only through a grid classification, before any local vote on it was found.",
+      "unverified": [
+        "IREN's own release at iren.gcs-web.com returned HTTP 403; the quote is from a third party summary",
+        "Counties are inferred from town names and not stated in the source",
+        "ERCOT has not been seen confirming the classification in a fetched ERCOT document",
+        "Overlaps the record's Batch Zero items (tx-2026-0425, tx-2026-0450)"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Shackelford County Bolt data center abatement commissioners December 28",
+    "Albany News Bolt abatement approved Shackelford commissioners",
+    "Shackelford County Bolt Project North vote Monday abatement approved OR tabled OR delayed KTXS",
+    "fetched txdatacenterwatch.com Bolt Project North page and thealbanynews.net/news: no report of the December 28th outcome found; civiciq page 403",
+    "Texas data center county commissioners approve December 2026",
+    "Texas attorney general Paxton artificial intelligence investigation December 2026",
+    "Paxton landmark investigation hundreds of data center developments Texas",
+    "Taylor Texas data center parkland Paxton investigation",
+    "texasattorneygeneral.gov news pages returned HTTP 402",
+    "PUCT large load rule adopted December 2026 SB 6 open meeting",
+    "PUC Texas adopts transmission cost allocation rule large load 85 percent minimum billing 15 years",
+    "interchange.puc.texas.gov 58000 order adopting 25.192 transmission service rates large load",
+    "data center Texas city council vote December 29 OR December 30 2026",
+    "Sherman city council data centers zoning vote result",
+    "Sherman Texas council removes data centers zoning districts vote December 21",
+    "Bailey County Texas data center",
+    "Muleshoe Bailey County commissioners large load OR tax abatement OR AI December 2026",
+    "Hartley County Texas data center",
+    "Channing OR Hartley ISD OR Hartley County commissioners abatement OR artificial intelligence 2026",
+    "Texas new laws take effect January 1 2027 artificial intelligence",
+    "Texas police department AI contract approved council December 2026",
+    "Laredo Morning Times council Axon $38.9 million Draft One vote",
+    "Texas Legislature filed bill data centers 2027 session December 2026 prefiled water large load",
+    "Cecilia Castellano data center moratorium bill filed voter approval",
+    "Data Center Coalition Texas pledges December 2026 hire locally disclose water use",
+    "Texas data center campus announced gigawatt December 2026",
+    "NRG Energy press release 15-year agreement data center 1,200 MW gas plant Texas",
+    "NRG December 30 2026 Donie Texas data center 15-year contract",
+    "Galaxy Digital Helios ERCOT approval 1.63 gigawatts",
+    "IREN ERCOT Base Load 3.2 GW Sweetwater Childress Roscoe December 2026",
+    "Texas Register December 2026 proposed rule comments data center OR large load OR artificial intelligence",
+    "reinvestment zone data center commissioners court Texas approved December 21 OR December 22 OR December 23 2026",
+    "Temple City Council Polmer Meta data center abatement Synergy Park reinvestment zone 51",
+    "Texas city water supply agreement data center approved council late December 2026",
+    "ERCOT news release December 2026 large load",
+    "Texas city council Flock OR drone as first responder OR facial recognition vote December 2026",
+    "Texas ISD school board AI weapons detection OR AI cameras OR AI tutoring contract approved December 2026",
+    "Paxton sues OR settlement OR civil investigative demand technology company December 2026",
+    "Texas data center news week of December 21 2026 county judge vote abatement water",
+    "fetched datacenterstx.com/news for December 17th to 31st items (leads: Integra Mission Critical 11 pending TCEQ standard permit applications received November 13th to December 23rd; Wichita Falls Skybox PUCT docket 60431 dispute; Abilene Oncor yard first reading December 17th; none verified at a primary)"
+  ]
+}

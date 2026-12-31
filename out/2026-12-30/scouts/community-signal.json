@@ -1,0 +1,145 @@
+{
+  "beat": "community-signal",
+  "findings": [
+    {
+      "headline": "Hubbard residents packed a TCEQ hearing on the air permit for a data center power plant, and the comment period now runs to January 22nd.",
+      "what_happened": "TCEQ held a public hearing at the Hubbard Civic Center on the evening of Monday, December 28th, on an air quality permit for Nexus Hubbard Power at 880 SH-171. Dozens of residents and advocates spoke against it, Nexus representatives took questions, and the public comment period was extended to January 22nd, 2027.",
+      "who_decided": "Texas Commission on Environmental Quality (hearing and extended comment period); Nexus Hubbard Power is the applicant",
+      "when": "2026-12-28",
+      "where": {"counties": ["Hill"], "statewide": false, "ercot": true},
+      "quote": "The public comment period has now been extended until Jan. 22, 2027.",
+      "url": "https://kwtx.com/2026/12/29/hubbard-residents-raise-concerns-over-data-center-permit",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A Hill County resident who wants a say on this plant has until January 22nd to file a comment with TCEQ.",
+      "unverified": [
+        "The article does not name the county; Hill County is where Hubbard sits, not stated by the source",
+        "No megawatt figure for the plant appears in the article",
+        "A Public Citizen figure of more than 23 million tons of pollution a year was reported secondhand and looks implausible; not carried",
+        "Other quotes on the page: \"Bringing your own electricity doesn’t mean you’re bringing your own air, your own water or your own natural resources,\" and \"If y’all are OK with it, then put it in your backyard,\" (unnamed commenters, as returned by the fetch tool; check curly apostrophes against the page)",
+        "TCEQ's own hearing notice was not fetched"
+      ]
+    },
+    {
+      "headline": "Cedar Creek residents asked TCEQ to pause data center permits while a cyber incident limits access to the records.",
+      "what_happened": "On December 16th Bastrop County residents went to TCEQ's Austin headquarters and asked it to pause data center related permit approvals in Cedar Creek, where Pacifico Energy seeks a permit for a gas plant to power a planned BlackChamber data center campus. Rep. Stan Gerdes asked TCEQ to wait until January, and an ongoing cyber incident has limited access to the plant's permit records. Bastrop County's own online records portal is offline until early February.",
+      "who_decided": "Residents and Lost Pines Watch petitioned the Texas Commission on Environmental Quality; no TCEQ decision reported",
+      "when": "2026-12-16",
+      "where": {"counties": ["Bastrop"], "statewide": false, "ercot": true},
+      "quote": "If the public can’t see the record, TCEQ shouldn’t be making decisions on it,",
+      "url": "https://communityimpact.com/bastrop-cedar-creek/business/bastrop-residents-seek-permit-delays-as-tceq-outage-continues/",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Neighbors of a proposed AI campus are being asked to weigh in on a permit whose records they say they can't fully see.",
+      "unverified": [
+        "When the TCEQ cyber incident began and which systems it affects; the article does not say",
+        "Whether TCEQ has ruled on the permit since December 21st",
+        "Anthropic was named in November CBS Austin reporting as a possible lessee with no lease signed; not restated in this article",
+        "Quote speaker is Cameron Allen of Lost Pines Watch; apostrophes as returned by the fetch tool, check against the page"
+      ]
+    },
+    {
+      "headline": "Prestonwood Baptist in Plano showed an AI made Nativity video on Christmas Eve and defended it after a backlash.",
+      "what_happened": "Prestonwood Baptist Church showed a roughly three minute Nativity video using AI generated imaging at its December 24th Christmas Eve service, introduced by Pastor Jack Graham as the work of the church's animators. Critics online called it AI slop. Associate pastor Jeremiah J. Johnston told the Christian Post the attention came from a slow news week and that the words were Scripture.",
+      "who_decided": "Prestonwood Baptist Church",
+      "when": "2026-12-24",
+      "where": {"counties": ["Collin"], "statewide": false, "ercot": true},
+      "quote": "The pictures served the text. No machine wrote the story. Matthew did,",
+      "url": "https://www.christianpost.com/news/prestonwood-defends-ai-video-at-christmas-eve-service.html",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "One of the biggest churches in Texas put AI imagery into its Christmas Eve service, and its congregation and critics split over it.",
+      "unverified": [
+        "Whether Graham told the congregation the video was AI; he called it \"animated\" by \"our animators here at Prestonwood\" and the AI description is the reporter's",
+        "Chron and WFAA versions could not be fetched (chron redirects to a paid gateway, thv11 syndication returned 403)",
+        "A view count of more than 130,000 on X was seen only in a search summary",
+        "Church attendance and decision counts in the article are the church's own claims",
+        "Plano campus county given as Collin from general knowledge, not the source"
+      ]
+    },
+    {
+      "headline": "Abilene renters are being displaced as landlords switch to short term rentals for Stargate construction workers.",
+      "what_happened": "Marketplace reported that Abilene average rents rose 66% from December 2025 to December 2026 by Zillow data, with Stargate drawing more than 9,000 workers on site daily at peak. Renter Tres Ratliff lost his lease when his landlord moved to short term rentals, and Habitat for Humanity Abilene's director says most Abilene families are losing.",
+      "who_decided": "No government action; landlords and the Stargate builders (Oracle, OpenAI, Crusoe) are the actors named",
+      "when": "2026-12-15",
+      "where": {"counties": ["Taylor"], "statewide": false, "ercot": true},
+      "quote": "Zillow data show average rents there have increased 66% from December 2025 to December 2026.",
+      "url": "https://www.marketplace.org/episode/2026/12/30/when-data-centers-move-in-renters-get-pushed-out",
+      "source_type": "journalism",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A data center boom town's rent spike falls on the families who already lived there, not just on the workers who came for the job.",
+      "unverified": [
+        "The Zillow series itself was not fetched; other outlets give different Abilene rent figures (51% over two years, nearly 50% in a year to August)",
+        "Story aired December 15th; page dated December 30th",
+        "Other quotes: Rosten Callarman, \"most Abilene families right now are losing.\" and Ratliff, \"He (the landlord) was switching from long-term rental to short-term rental essentially because of the AI stuff.\"",
+        "Taylor County from general knowledge, not stated by the source"
+      ]
+    },
+    {
+      "headline": "A driverless Tesla Cybercab with no passengers hit a barrier on RM 620 in Round Rock on December 15th.",
+      "what_happened": "Round Rock police said a Tesla Cybercab traveling westbound on RM 620 with no one aboard crashed into a barrier on December 15th, days after Tesla expanded its service area north of Austin. Police are looking into an account that it swerved to avoid a collision, issued no citations and asked Tesla for video. NHTSA is seeking information but has not opened a formal investigation.",
+      "who_decided": "Round Rock Police Department (investigating); NHTSA (information request); Tesla operates the vehicle",
+      "when": "2026-12-15",
+      "where": {"counties": ["Williamson"], "statewide": false, "ercot": true},
+      "quote": "The agency clarified that it has not opened a formal investigation.",
+      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Robotaxis now share Round Rock and Cedar Park roads with commuters, and the first serious crash there is still under police review.",
+      "unverified": [
+        "Round Rock police statement not fetched from a primary source",
+        "Tesla did not comment",
+        "Injuries: none reported, per TechCrunch",
+        "A recent TxDMV automated vehicle deck (December 17th) covered robotaxi counts; this is a separate incident but check the story rule"
+      ]
+    },
+    {
+      "headline": "Hays and Guadalupe residents asked TCEQ to overturn the air permit for the gas plant that would power the CloudBurst data center.",
+      "what_happened": "The Data Center Action Coalition and nearby residents filed a motion on December 7th asking TCEQ to reverse its executive director's November 16th approval of the Evolve Energy plant for CloudBurst near New Braunfels. They argue the plant and data center were split into two permits to stay under major source thresholds that would have given neighbors a hearing. TCEQ extended its deadline to act to February 11th.",
+      "who_decided": "Data Center Action Coalition and residents (motion); Texas Commission on Environmental Quality decides",
+      "when": "2026-12-07",
+      "where": {"counties": ["Hays", "Guadalupe"], "statewide": false, "ercot": true},
+      "quote": "It’s obvious that CloudBurst is splitting one project into two permits to stay under the major source thresholds,",
+      "url": "https://communityimpact.com/san-marcos-buda-kyle/government/residents-request-approval-of-gas-plant-to-power-cloudburst-data-center-in-new-braunfels-be-overturned/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Whether neighbors get a hearing on a data center power plant can turn on how a developer splits its permits.",
+      "unverified": [
+        "Older than 14 days (filed December 7th, reported December 9th)",
+        "Resident count differs: five (Community Impact) vs six (hyperlocalloop.com, December 18th)",
+        "The February 11th deadline comes from hyperlocalloop.com, not Community Impact",
+        "Plant size reported as 1,605 megawatts in the headline and 975 megawatts of fuel cells in the body; not reconciled",
+        "The TCEQ motion itself was not fetched; quote speaker is Bobby Levinski, Save Our Springs Alliance"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas AI residents December 2026",
+    "Texas data center neighbors meeting residents oppose December 2026",
+    "Texas new laws January 1 2027 artificial intelligence",
+    "KSAT CloudBurst air permit motion residents Data Center Action Coalition",
+    "Texas teachers AI classroom story December 2026",
+    "Texas small business owner using AI December 2026",
+    "Texas deepfake students school December 2026",
+    "Waymo OR Tesla robotaxi Austin Houston Dallas riders incident December 2026",
+    "Flock cameras city council Texas vote December 2026",
+    "Texas rancher OR farmer AI tool news December 2026",
+    "Texas church pastor AI sermon OR Texas artist AI generated music news December 2026",
+    "Prestonwood Baptist AI-generated Nativity video Christmas Jack Graham",
+    "Prestonwood Christmas Eve AI video backlash \"AI slop\" 2026",
+    "texastribune.org AI December 2026",
+    "Texas workers laid off AI replaced jobs December 2026 Dallas Houston Austin",
+    "KXAN OR KVUE OR WFAA OR KSAT artificial intelligence Texas family neighbors December 2026",
+    "poll Texans artificial intelligence data centers survey December 2026",
+    "Texas truck drivers driverless trucks Aurora Kodiak union concerns December 2026",
+    "Texas ISD AI weapons detection OR AI cameras parents school board December 2026",
+    "Texas county commissioners data center moratorium residents petition late December 2026",
+    "Texas AI voice clone scam police warn December 2026",
+    "Abilene OR Amarillo OR Midland OR Odessa residents AI data center housing rent December 2026",
+    "Cedar Creek Bastrop data center Anthropic neighbors hearing December",
+    "Texas Christmas AI gift OR AI toy parents warning Texas attorney general December 2026",
+    "Texas family lawsuit AI chatbot teen filed December 2026",
+    "Austin OR Houston OR Dallas musician OR artist OR illustrator AI work lost jobs December 2026"
+  ]
+}

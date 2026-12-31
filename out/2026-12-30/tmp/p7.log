@@ -1,0 +1,16 @@
+== scripts/gridwatch/gridwatch_pagecheck.py
+  ADVISORY. The routine may fix PRESENTATION only. The collector, the ledgers and
+  the model config are off limits to it: cron writes those. Anything else goes in
+  the run record as a proposal.
+exit 2
+== scripts/gridwatch/waterwatch_pagecheck.py
+
+  ADVISORY. This never blocks a run. Presentation fixes go in scripts/site/waterwatch_page.py
+  and nowhere else. The collector and the ledgers belong to cron.
+exit 2
+== scripts/site/waterwatch_page.py --self-test
+  ok    a slug the registry does not know is counted as reaching nothing
+
+waterwatch_page self-test: all passed
+exit 0
+== scripts/site/site_build.py --out out/2026-12-30/tmp/site --today 2026-12-30
