@@ -27,6 +27,8 @@ up in `UPGRADE_BACKLOG.md` and named at the top of the email.
 
 ## Open
 
+- [ ] 2026-12-30 | repeat: 0 | docket-title-carries-a-measurement | evidence: tx-2026-0457's title said 1.2 GW, docket_build --validate passed it, and ask_pack's self-test turned gates red in CI after two pushes | fix: docket_build --validate refuses a unit figure in a title, with ask_pack's own unit list
+- [ ] 2026-12-30 | repeat: 0 | phase-16-list-misses-two-gates-steps | evidence: no. 111, email_check --all needs gmail_payload.json, which Phase 19 builds after the merge, and ask_pack --self-test is not on the Phase 16 list, so gates went red twice | fix: Phase 17 builds the payload before the push, and Phase 16 runs ask_pack --self-test
 - [ ] 2026-12-30 | repeat: 0 | article-number-token-prints-percent-twice | evidence: no. 111 and five live articles (October 2nd, 3rd, 5th, December 22nd, 29th) printed 75% percent, because {{number:cN}} keeps the quote's percent sign | fix: article_check refuses a number token that ends in % followed by the word percent
 - [ ] 2026-12-30 | repeat: 0 | house-style-reads-the-article-only-after-the-build | evidence: no. 111, ten findings (two summaries over 30 words, a comma rate of 4.39 with the claim texts counted) surfaced after the first site build and cost a rebuild | fix: Phase 7 runs the sentence and comma rules on new docket summaries and on claims.json text
 - [ ] 2026-12-30 | repeat: 0 | type-wash-reads-as-a-dark-cloud | evidence: no. 111 round 2 judges, frames 3, 5, 6 and 7, the TXLOOK.typeWash seat behind light type reads as a dark cloud, worst on frame 6 | fix: a wash that follows the scene's own shadow side, or type placed over a subject that is already dark
