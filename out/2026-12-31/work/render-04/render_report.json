@@ -43,31 +43,9 @@
           "anc": []
         },
         {
-          "text": "Without AI, 71",
-          "x": 80,
-          "y": 438,
-          "w": 349,
-          "h": 58,
-          "font_px": 34,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              102,
-              443,
-              305,
-              45
-            ]
-          ],
-          "anc": []
-        },
-        {
           "text": "In one study, AI caught more heart attacks",
           "x": 80,
-          "y": 518,
+          "y": 898,
           "w": 920,
           "h": 164,
           "font_px": 83.5,
@@ -79,13 +57,13 @@
           "lines": [
             [
               80,
-              507,
+              887,
               784,
               103
             ],
             [
               80,
-              589,
+              969,
               644,
               103
             ]
@@ -95,7 +73,7 @@
         {
           "text": "One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one percent.",
           "x": 82,
-          "y": 700,
+          "y": 1076,
           "w": 900,
           "h": 120,
           "font_px": 29,
@@ -107,19 +85,19 @@
           "lines": [
             [
               82,
-              700,
+              1076,
               891,
               40
             ],
             [
               82,
-              740,
+              1116,
               882,
               40
             ],
             [
               82,
-              780,
+              1156,
               262,
               40
             ]
@@ -127,12 +105,12 @@
           "anc": []
         },
         {
-          "text": "With AI, 92",
-          "x": 80,
-          "y": 844,
-          "w": 283,
-          "h": 58,
-          "font_px": 34,
+          "text": "Without AI, 71",
+          "x": 415,
+          "y": 134,
+          "w": 295,
+          "h": 51,
+          "font_px": 28,
           "weight": "700",
           "family": "JetBrains Mono",
           "color": "rgb(4, 33, 42)",
@@ -140,10 +118,32 @@
           "overlap_ok": false,
           "lines": [
             [
-              102,
-              849,
-              239,
-              45
+              437,
+              140,
+              251,
+              37
+            ]
+          ],
+          "anc": []
+        },
+        {
+          "text": "With AI, 92",
+          "x": 107,
+          "y": 802,
+          "w": 241,
+          "h": 51,
+          "font_px": 28,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(4, 33, 42)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              129,
+              808,
+              197,
+              37
             ]
           ],
           "anc": []
@@ -222,9 +222,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 34786,
+      "render_ms": 26971,
       "ok": true,
-      "load_ms": 135,
+      "load_ms": 143,
       "canvases": [
         {
           "x": 0,
@@ -236,8 +236,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 130,
-          "variance": 783.5
+          "mean": 111.7,
+          "variance": 1486.9
         }
       ],
       "breather": false,

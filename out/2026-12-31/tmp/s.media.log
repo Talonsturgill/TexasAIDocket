@@ -1,0 +1,12 @@
+media: 9 broken reference(s)
+  - runs/carousel/2026-12-31: slide-01 is planned in copy.json and has no webp and no png
+  - runs/carousel/2026-12-31: slide-02 is planned in copy.json and has no webp and no png
+  - runs/carousel/2026-12-31: slide-03 is planned in copy.json and has no webp and no png
+  - runs/carousel/2026-12-31: slide-04 is planned in copy.json and has no webp and no png
+  - runs/carousel/2026-12-31: slide-05 is planned in copy.json and has no webp and no png
+  - runs/carousel/2026-12-31: slide-06 is planned in copy.json and has no webp and no png
+  - runs/carousel/2026-12-31: slide-07 is planned in copy.json and has no webp and no png
+  - runs/carousel/2026-12-31: slide-08 is planned in copy.json and has no webp and no png
+  - runs/carousel/2026-12-31: slide-09 is planned in copy.json and has no webp and no png
+
+  A reader sees a broken image for every one of these. Fix the builder, never docs/.

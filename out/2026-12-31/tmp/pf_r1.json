@@ -1,0 +1,146 @@
+{
+  "version": 2,
+  "selected": [
+    1,
+    6,
+    9
+  ],
+  "inputs": {
+    "slides/slide-01.html": "46ce2eb239586a1959c430a820c64cfc7af2daf8443b583f193ecfde88e0ccd6",
+    "render/slide-01.png": "735480ffaec22d849afbe65dd48bfb2e4ab5094ce860dcf982f99ce6101c07ad",
+    "assets/js/deck/2026-12-31-rideback-bespoke.js": "7cd71b8c238d2834f0f0dcf95ad2080629e9894e6e73dd6cea183b22e795e41d",
+    "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+    "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+    "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+    "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+    "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+    "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+    "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+    "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+    "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+    "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+    "slides/slide-06.html": "ec1a7e95a21d8385eea82c8b5b2d2b8b9e38a9f8a4f963db2282e279fc3bba51",
+    "render/slide-06.png": "e2bca2e7671bbb95338b49db0336fa27c803671d705518285db01e47f0cde14e",
+    "assets/js/d3.v7.min.js": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+    "assets/js/topojson-client.min.js": "25cd02ae486cc5063e0215a4e4cfb15de83700c87ac48bac4d57dc6aaf3ebb89",
+    "assets/js/txgeo.js": "2dbd363c28b04cafc69726e0efc351e1f43dc03657ae0851c34618297e43df0f",
+    "slides/slide-09.html": "6dd3e1b60b41e850d7d2d8cd900d2fc23b4b6adc05dabe598be011be7652b477",
+    "render/slide-09.png": "f219c1c5947d5672ca194ae5ec1e5f17ced52f4e85da493240e949df2b50117b"
+  },
+  "value_measurements": [
+    {
+      "frame": "slide-01.png",
+      "median_L": 58.3,
+      "mid": 0.404,
+      "dark": 0.043,
+      "grey_mid": 0.048,
+      "vivid": 0.521,
+      "median_C": 31.9
+    },
+    {
+      "frame": "slide-06.png",
+      "median_L": 60.6,
+      "mid": 0.775,
+      "dark": 0.0,
+      "grey_mid": 0.028,
+      "vivid": 0.755,
+      "median_C": 49.2
+    },
+    {
+      "frame": "slide-09.png",
+      "median_L": 56.9,
+      "mid": 0.558,
+      "dark": 0.009,
+      "grey_mid": 0.127,
+      "vivid": 0.496,
+      "median_C": 29.5
+    }
+  ],
+  "review": {
+    "decision": "revise",
+    "inputs": {
+      "slides/slide-01.html": "46ce2eb239586a1959c430a820c64cfc7af2daf8443b583f193ecfde88e0ccd6",
+      "render/slide-01.png": "735480ffaec22d849afbe65dd48bfb2e4ab5094ce860dcf982f99ce6101c07ad",
+      "assets/js/deck/2026-12-31-rideback-bespoke.js": "7cd71b8c238d2834f0f0dcf95ad2080629e9894e6e73dd6cea183b22e795e41d",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-06.html": "ec1a7e95a21d8385eea82c8b5b2d2b8b9e38a9f8a4f963db2282e279fc3bba51",
+      "render/slide-06.png": "e2bca2e7671bbb95338b49db0336fa27c803671d705518285db01e47f0cde14e",
+      "assets/js/d3.v7.min.js": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+      "assets/js/topojson-client.min.js": "25cd02ae486cc5063e0215a4e4cfb15de83700c87ac48bac4d57dc6aaf3ebb89",
+      "assets/js/txgeo.js": "2dbd363c28b04cafc69726e0efc351e1f43dc03657ae0851c34618297e43df0f",
+      "slides/slide-09.html": "6dd3e1b60b41e850d7d2d8cd900d2fc23b4b6adc05dabe598be011be7652b477",
+      "render/slide-09.png": "f219c1c5947d5672ca194ae5ec1e5f17ced52f4e85da493240e949df2b50117b"
+    },
+    "frames": []
+  },
+  "plan": {
+    "hardest_frame": 6,
+    "visual_argument": "You look up into the open back of an ambulance and ask whether anyone will tell you about the AI. The answer starts as an orange line on a wristband, rides with you on the cot, becomes one tab in a thick file, then hangs as a single tag on one key of seven. Two quiet objects, a clipboard on a shut laptop and a mailbox at a ranch road, hand the last move to the reader.",
+    "build_risk": "Frame 6 must keep 745 toys as separate toys inside a Texas that reads at 432 px. Frame 2 must keep 365 ticks real. Frame 7 needs seven keys and seven labels readable on a phone.",
+    "distinct_from_recent": "December 27th was a pool and street lamps, the 28th a freeway ramp, the 29th a reading room, the 30th a refinery. This deck is an ambulance, a wristband, a ride, electrode pads, a tabbed packet, a floor of toys, a key board, a playroom and a mailbox."
+  },
+  "frame_inputs": {
+    "1": {
+      "slides/slide-01.html": "46ce2eb239586a1959c430a820c64cfc7af2daf8443b583f193ecfde88e0ccd6",
+      "render/slide-01.png": "735480ffaec22d849afbe65dd48bfb2e4ab5094ce860dcf982f99ce6101c07ad",
+      "assets/js/deck/2026-12-31-rideback-bespoke.js": "7cd71b8c238d2834f0f0dcf95ad2080629e9894e6e73dd6cea183b22e795e41d",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de"
+    },
+    "6": {
+      "assets/js/deck/2026-12-31-rideback-bespoke.js": "7cd71b8c238d2834f0f0dcf95ad2080629e9894e6e73dd6cea183b22e795e41d",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-06.html": "ec1a7e95a21d8385eea82c8b5b2d2b8b9e38a9f8a4f963db2282e279fc3bba51",
+      "render/slide-06.png": "e2bca2e7671bbb95338b49db0336fa27c803671d705518285db01e47f0cde14e",
+      "assets/js/d3.v7.min.js": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+      "assets/js/topojson-client.min.js": "25cd02ae486cc5063e0215a4e4cfb15de83700c87ac48bac4d57dc6aaf3ebb89",
+      "assets/js/txgeo.js": "2dbd363c28b04cafc69726e0efc351e1f43dc03657ae0851c34618297e43df0f"
+    },
+    "9": {
+      "assets/js/deck/2026-12-31-rideback-bespoke.js": "7cd71b8c238d2834f0f0dcf95ad2080629e9894e6e73dd6cea183b22e795e41d",
+      "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+      "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+      "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+      "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+      "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+      "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+      "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+      "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+      "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+      "slides/slide-09.html": "6dd3e1b60b41e850d7d2d8cd900d2fc23b4b6adc05dabe598be011be7652b477",
+      "render/slide-09.png": "f219c1c5947d5672ca194ae5ec1e5f17ced52f4e85da493240e949df2b50117b"
+    }
+  },
+  "needs_review": [
+    1,
+    6,
+    9
+  ]
+}

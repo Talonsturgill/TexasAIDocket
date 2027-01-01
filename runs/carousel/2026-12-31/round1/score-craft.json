@@ -1,0 +1,79 @@
+{
+  "lens": "craft",
+  "round": 1,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.2,
+      "why": "Three frames meet the LOOK V2 showstopper: 06 (745 toy ambulances packed into a raised wood Texas, crisp indigo cast shadows, a window-light shadow on the cobalt mat, type seated in the open mat lower right), 01 (ambulance rear filling the frame width, warm cabin against the blue-hour exterior, tread-plate step and contact light on caliche) and 02 (macro wristband spiral with 365 raised ticks on the orange line, snap and label patch, linen folds). 05 (31 stepped tabs, orange last, ambulance seen through the bay door) and 09 (mailbox on a cedar post, 31 fence posts countable, the small ambulance leaving on the rise) are solid 7.5s. What charges the score: 04 is a cyan pad board floating in a flat cerulean void with no world or contact surface, it reads as a chart or tray at 432 px and the 71 vs 92 difference is barely visible because clipped and bare pads differ only by a thin yellow clip; 08 is a generic clipboard-and-toys still life whose closed laptop underneath reads as a glass tray, so the 'machine shut under the paper' idea is lost and the picture could run on any consent story; 03's blanket reads as lumpy mint terrain rather than knees on a cot (no cot rails or foot end visible at feed size); 07's seven keys are well lit with good cast shadows on oak, but the label pills crowd and collide (Renewals pill butts the Hospitals hook, Cities pill sits on a key shank) and the orange tag overlaps its own key. Recurring artifact: the kicker/counter seat washes show as dark blue smudges on light fields (02 top corners, 06 top capsules, 09 footer), and 09's dek leaves 'day.' orphaned on its own line."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "Spine holds on the contact sheet: one cobalt/cerulean palette with cream, mint and butter, Fraunces/Manrope/JetBrains Mono at constant furniture sizes, the counter and site line in place on all nine. The accent keeps its one declared meaning (the line that says a patient must be told) on 02 band, 03 band, 05 last tab, 07 tag, and is absent elsewhere as planned. The ambulance recurs as a real continuity device (near on 01, around you on 03, in the bay on 05, a toy on 06, leaving on 09). Story runs in order. Slight outlier: 04's saturated cyan/teal board in a void sits outside the lit-world vocabulary of its neighbours."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 7.8,
+      "why": "Every slide numeral traces: 745 and 8.4 to c32/c34, 71/92/1,032 to c38 kept as 'more than 1,032' as printed, 31 items computed from the EE letter (figures.list_items), February 1st computed from c10 with the first comment saying so, 365 ticks from law_days. 07's 'these six' matches kinds_listed and the dek adds 'The state law itself doesn't change', so it does not imply the law stops. The caption's preamble-vs-text contrast is quoted exactly (c3 vs c9). Looser points: 03's headline 'telling you can wait' is an interpretive gloss of 'as soon as reasonably possible', and the heart-attack figures lean on the co-author institution's news post while the JACC paper was not fetched."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.4,
+      "why": "The body (Texas health officials / the agency), the decision (a proposed license-papers line, 05), the twist (paragraph 8 exempts renewals and five kinds of applicant, 07) and the deadline (February 1st, 09, with the 26R019 subject line) are all named. But neither slide 09 nor the caption tells the reader where to send the comment (no email or address, though c47 carries the mailing address), so the action is incomplete, which the run's own texan gate flags ('next step NO'). No place below state level is named."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Cover question earns the swipe and 02 pays at once ('State law already says you must be told'). The turn at 07 ('The next paragraph lets these six skip it') is a real change in understanding and the close is an action. 04 (the heart study) and 08 (behavior analysts) are side trips; 08 in particular could be cut without loss to the ambulance story."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Plain, specific and unhyped: 'Filed December 14th, printed New Year's Day', 'It's the last of 31 items', the closing question 'Will the AI line still skip renewals by then?'. No banned words, no dashes, no colons. A few flat lines: 'Drawn to illustrate' on the cover dek, and 'The ambulance line is about telling you' on 08 reads as connective scaffolding. Little Texas texture beyond the ranch road and bluebonnets on 09."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 6.5,
+      "why": "The opening move (an ambulance rear on a ranch road) and palette are fresh, but the slide-04 brief's own 'what the last decks drew' list shows repeats from the past five days: a mailbox (09) and a hook board (07) were both drawn December 26th, binders (05) December 27th, a laptop (08) December 29th. A fresh concept carrying several familiar props."
+    }
+  ],
+  "weighted_score": 7.44,
+  "hard_fails": [],
+  "ship": false,
+  "one_sentence_fix": "Rebuild slide 4 as a lit world rather than a board in a void: lay the two pad sheets on a real surface (a steel crash-cart tray or the cot mattress) under a raking side key, and make the clipped pads read at 432 px by giving each a bold cobalt lead and leaving the bare ones as stark empty white discs, so 71 against 92 is visible before the labels are read.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "A cyan pad board floating in a flat cerulean void with no surface or contact; it reads as a chart or tray, and clipped vs bare pads differ only by a thin yellow clip, so 71 vs 92 is invisible at feed size.",
+      "fix": "Set both sheets on a modelled steel crash-cart tray with a raking window key and cast shadows, and give every counted pad a thick cobalt snap lead while bare pads stay plain white, so the two blocks of bare pads (29 and 8) read as shapes."
+    },
+    {
+      "slide": 8,
+      "problem": "Generic clipboard and toys still life; the closed laptop under the clipboard reads as a glass tray, so the beat 'paper on top, machine shut underneath' is lost and the picture could illustrate any consent story.",
+      "fix": "Pull the camera back and lower so the closed laptop's hinge, edge and lid are unmistakable under the clipboard, with the pen resting on an empty signature line in sharp focus, and cut the toy count to two so the laptop-under-paper silhouette owns the frame."
+    },
+    {
+      "slide": 3,
+      "problem": "The mint blanket reads as lumpy abstract terrain rather than knees on a cot; no cot rail or foot end anchors scale at 432 px.",
+      "fix": "Model the steel cot side rails and the foot end of the mattress in the lower frame, reduce the blanket to two knee rises with one hemmed edge, and let the wristband cross the nearest rise so scale reads before the windows do."
+    },
+    {
+      "slide": 7,
+      "problem": "Label pills crowd and collide with hooks and key shanks (Renewals against the Hospitals hook, Cities on a shank), and the orange tag overlaps its own key, so the one tagged key of seven does not read as a clear singular.",
+      "fix": "Space the seven hooks on one even row, seat each pill directly below its own key tip with clear air, and hang the orange tag to the side of its key so the one tagged key stands apart."
+    },
+    {
+      "slide": 9,
+      "problem": "The dek orphans 'day.' on its own line, and the footer seat washes show as dark blotches on the pale caliche.",
+      "fix": "Rebreak the dek column wider by about 40 px so it sets in four lines, and seat the footer on the road with a lighter wash so no dark patch shows."
+    }
+  ]
+}

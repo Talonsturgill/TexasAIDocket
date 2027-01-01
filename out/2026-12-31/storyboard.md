@@ -213,9 +213,9 @@ depth:
 
 ```yaml
 slide: 4
-layout: GRID
+layout: OBJECT_AND_CAPTION
 primary_image:
-  subject: two sheets of round stick on heart monitor pads, 100 pads each in ten rows of ten, with bright snap leads clipped on 71 pads of the first sheet and 92 pads of the second
+  subject: one thick open book of round stick on heart monitor pads, 100 pads a page in ten rows of ten, with bright snap leads clipped on 71 pads of the far page and 92 of the near page
   rect:
   - 0
   - 0
@@ -241,10 +241,10 @@ numerals:
   value_from: figures.patients
 data_in_art:
   figure: caught_with
-  drives: count of clipped pads on the second sheet of 100, from FIG.caught_with, beside FIG.caught_before on the first
+  drives: count of clipped pads on the near page of 100, from FIG.caught_with, beside FIG.caught_before on the far page
 composition:
   structure: BESPOKE. The slide artist composes the picture and places the type where this picture leaves quiet (knowledge/carousel/BESPOKE.md).
-  bands: Top third, the setting with real tone and light and the type where the seat falls (a calm band of the sweep above or between the sheets). Middle third, two sheets of round stick on heart monitor pads, 100 pads each in ten rows of ten, with bright snap leads clipped on 71 pads of the first sheet and 92. Bottom third, modelled ground or surface with contact shadow and grain to the frame edge.
+  bands: Top third, the rolled lip of a blue steel tray and the far page of the pad book with its label. Middle third, one thick open book of round stick on heart monitor pads, 100 pads a page, clipped on 71 of the far page and 92 of the near page. Bottom third, the brushed tray in raking light with the type seated on it.
   focal: 'the pads: white foam discs with a soft edge, a clear gel ring and a silver snap stud, and glossy coloured snap clips with short coiled wires clicked on the counted ones'
 art:
   technique: txthree
@@ -254,11 +254,11 @@ art:
 verbatim: []
 acceptance:
 - the headline reads 'In one study, AI caught more heart attacks'
-- the largest object is present and modelled with material and contact at 432 px, two sheets of round stick on heart monitor pads, 100 pads each in ten rows of ten, with bright snap leads clip
-- the pad sheet owns at least a third of the frame height, 190 px or more tall at 432 px wide
+- the largest object is present and modelled with material and contact at 432 px, one thick open book of round stick on heart monitor pads, 100 pads a page in ten rows of ten, with bright snap leads
+- the pad book owns at least a third of the frame height, 190 px or more tall at 432 px wide
 - the type is seated with CH.seat where the picture left quiet, never on a plate
 - no legible text, logo or brand mark is drawn in the art
-- 'a viewer can count it at full size: count of clipped pads on the second sheet of 100, from FIG.caught_with, beside FIG.caught_before on the first'
+- 'a viewer can count it at full size: count of clipped pads on the near page of 100, from FIG.caught_with, beside FIG.caught_before on the far page'
 risks:
 - Exactly FIG.caught_before clips on one sheet and FIG.caught_with on the other. The label pills name each sheet. Never say or show that a Texas ambulance uses it.
 depth:
@@ -291,7 +291,7 @@ accent: '#FF5A1F'
 claims: [c5, c7, c1]
 type:
   hook: "Now one line would put it in writing"
-  dek: "The state proposes adding a policy for telling patients about AI to the papers for an ambulance service license. It's the last of 31 items."
+  dek: "The Department of State Health Services wants ambulance license papers to include a policy for telling patients about AI. It's the last of 31 items."
 job: The whole rule is one tab in a thick file, and you can see exactly how small it is.
 numerals:
 - value: '31'
@@ -510,10 +510,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims: [c10, c46]
+claims: [c10, c46, c47]
 type:
   hook: "Tell the state by February 1st"
-  dek: "Comments close 31 days after the January 1st notice. Put Comments on Proposed Rule 26R019 in the subject line. Each fence post is one day."
+  dek: "Comments close 31 days after the January 1st notice. Mail the Rules Coordination Office, P.O. Box 13247, Mail Code 4102, Austin 78711. Name Proposed Rule 26R019. Each fence post is one day."
 job: The ride is over and the last move belongs to the reader.
 numerals:
 - value: '31'

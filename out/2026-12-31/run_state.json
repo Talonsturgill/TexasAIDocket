@@ -14,15 +14,15 @@
   "directors": "done",
   "copy": "done",
   "chassis": "done",
-  "art": "in_progress",
-  "pixel": "pending",
-  "gates12b": "pending",
-  "aggregate": "pending",
-  "assembly": "pending",
-  "panel_ready": "pending",
-  "scoring": "pending",
-  "ship": "pending",
-  "retro": "pending",
+  "art": "done",
+  "pixel": "done",
+  "gates12b": "done",
+  "aggregate": "done",
+  "assembly": "done",
+  "panel_ready": "done",
+  "scoring": "done",
+  "ship": "in_progress",
+  "retro": "done",
   "email": "pending"
  },
  "notes": {
@@ -30,6 +30,9 @@
   "story": "tx-2026-0464 EMS AI disclosure. First pick tx-2026-0463 (A&M tablet printer) REFUSED by dedupe_check exit 3: Dec 16 and 17 claims files already cite its source page.",
   "owed": "Dec 30 deck delivery; youtube retries 0e798e75829d4bc3a4ccc714607c4aa7 and 3f665d75761d4cf99f59679b234b2036 after 08:00 UTC",
   "windows": "PUCT calendar, Texas Register Jan 1 issue, Federal Register all swept",
-  "carousel_no": 112
+  "carousel_no": 112,
+  "pr": 749,
+  "blocked": "main red on ask_pack coincidence; wait for gridwatch cron 14:00 UTC, merge main, rebuild, CI green, merge",
+  "velocity": "research done, claims.json in out/velocity/2027-01-01/1..3; pick 3 being replaced"
  }
 }

@@ -1,0 +1,79 @@
+{
+  "lens": "integrity",
+  "round": 2,
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.2,
+      "why": "Three frames meet the LOOK V2 showstopper: slide 2's coiled wristband (365 raised ticks, snap, label patch, linen folds, cast tick shadows), slide 6's raised wood Texas packed with toy ambulances, with a window light shadow on the cobalt mat, and slide 7's seven brass hooks and keys, each with its own shadow on the oak and one orange tag. Slide 1's lit open ambulance rear on caliche is a strong cover. The counts I could check hold. Slide 4 shows 71 clipped pads on the far page (7 full rows plus 1) and 92 on the near page (9 rows plus 2). Slide 5 has 31 tabs with the last one orange. Slide 9 has 31 fence posts. The rest is weaker. Slide 4 is blue pads on a blue page on a blue sweep and reads as a tray or chart, which is the standing charge. Slide 3's blanket is a lumpy mint mound that doesn't read as knees, and the wristband on it is a flat strip. On slide 5 the packet is a slab standing on a blurred floor, the 'ambulance' behind it reads as a utility pickup, and a hard roller door splits the frame. Slide 8's toy table is generic and the laptop it is about is almost hidden. On slide 9 the grass is billboard cards and the foreground road is a flat texture. Every frame differs in world, camera and scale, so the bespoke bar is met. One frame leans on a default, which is the 7 descriptor, and three more soften it."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine holds across all nine: one cobalt tone wash behind the type, one serif headline face and mono kicker, the counter and the site line in the same places, and the ember accent only on 2 (the band), 3 (the band on the blanket), 5 (the last tab) and 7 (the tag), as the storyboard declares. The ambulance recurs near on 1, around you on 3, as toys on 6 and small and leaving on 9. The value arc runs from the lit cabin at blue hour to full morning on the ranch road. Slide 8 sits slightly outside the spine: a playroom with no ambulance thread and no accent. The storyboard declares that cut, but it reads as a detour."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 6.5,
+      "why": "Every numeral traces. 71, 92 and 1,032 trace to c38, 31 items to compute.py (EE is the 31st letter, c5 and c7), 745 to c32, 8.4 to c34, 31 days to c10, February 1st is computed in figures close_date, the 365 ticks are law_days, 'six' is kinds_listed, and 13247, 4102 and 78711 are in the c47 quote. 'More than 1,032' is kept as printed. The exemption is carefully put as 'As printed' (c9), and the caption quotes c3 exactly. The deck also honours c5's note by never calling the AI line a standing duty. WHAT HOLDS IT DOWN: claims.json explicitly rejects 'the statute covers ambulance crews' (no source, no AG opinion), and the web article says it outright: 'The statute doesn't name ambulance crews.' The deck never says so, and its arrangement asserts the opposite. Slide 2 ('State law already says you must be told') follows an ambulance cover. Slide 3 sets the statute's emergency timing (c18) inside a moving ambulance, under 'In an emergency, telling you can wait'. Slide 7 and the caption then close the exemption with 'The state law itself doesn't change' and 'For a year, the provider of your care has had to say...'. A reader comes away believing ambulance crews are already bound by 552.051, which is the rejected finding. DSHS's own preamble (c2) and authority citation partly support applying it to EMS, which is why this is not a hard fail, but it changes what the reader believes. Smaller points: the cover's 'AI in the ambulance' leans on c40, which is a statement of possibility with no Texas ambulance use in the record. 'Drawn to illustrate' softens it. Slide 9 applies c46's email subject line instruction to a mailed comment ('Name Proposed Rule 26R019'). Slide 4 rests on an institution's news post while the JACC paper went unfetched. Slide 6 gives the July 2026 briefing's 745 with no date. Gate block: labels, quantifiers and verbatim reports are ABSENT, and assembly and score are STALE in RUN_RECORD.md. The QA gate shows 0 fails, so these are unfinished checks and not a QA failure."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.8,
+      "why": "It names the body (Department of State Health Services, slide 5), the decision (a proposed line in the license papers, last of 31), the twist (paragraph 8 exempts renewals and five kinds of applicant, slide 7) and the deadline with a concrete action (February 1st, the full mailing address and the rule number, slide 9). The stake for a patient is concrete on slides 2 and 3. It falls short of 10 because no county or place applies (it is statewide, so that is fair), the email route is absent, so only the slow channel is offered, and the reader is never told what the exemption means in practice (the state just won't ask to see the policy). The article says that and the deck doesn't. texan_check reports 'next step NO' even though slide 9 carries one."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover asks a clean question and slide 2 answers it at once. The turn on 7 ('The next paragraph lets these six skip it') is a real change of understanding, and 9 lands on an action. Slide 4 (the UTHealth study) interrupts the law, timing, new line order and could move without loss, as the flow critic said. Slide 8 (behavior analysts) is a comparison that could be cut. Two movable frames keep this just under the 8 line."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The voice is plain and human: 'In an emergency, telling you can wait', 'Tell the state by February 1st', 'Will the final rule still skip renewals?' It doesn't boost and doesn't doom. Texas specificity is mostly in the art (caliche road, bluebonnets, a ranch mailbox) rather than the words. Some lines go flat: 'Texas counts 745 EMS providers' reads as a data label, and 'Now one line would put it in writing' is vague until the dek. 'Each clipped pad is one percent' and 'Each fence post is one day' are useful legends but mechanical in the rhythm."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 6.5,
+      "why": "No topic repeats in the 30 day window (checked ledger/carousel/topics.json). The beat does repeat, though. This is the fifth health care AI deck in ten days (Dec 22 DreAMS, Dec 23 the veterinary lymphoma AI, Dec 25 HHSC rural AI, Dec 27 Parkland, Dec 31), and the second Register or rule instrument with a comment window close in a week (HHSC Feb 2nd). The cover-as-question opening is familiar. The palette is all cobalt, which differs from the recent gold, lime and dusk accents, and the spatial scenes per frame are fresh. A fresh concept with more than one familiar move."
+    }
+  ],
+  "weighted_score": 7.24,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Put the claims file's own limit on slide 2 or slide 3, a line such as 'The law doesn't name ambulance crews', and cut 'The state law itself doesn't change' from slide 7 and its twin in the caption, so the deck stops arranging a reader into the rejected finding that 552.051 already binds ambulance crews.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "Blue clipped pads on a blue page on a blue sweep read as a tray or chart. The clipped and unclipped counts only separate by white against blue, and the book has no real spine, thickness or contact.",
+      "fix": "Make the pad sheets cream paper on a peach or butter table with the book's gutter and page edges modelled and a side light. Colour the snap clips in one saturated non-cobalt hue so the 71 and 92 pop against the bare white pads."
+    },
+    {
+      "slide": 3,
+      "problem": "The mint blanket is a shapeless mound that doesn't read as two knees, and the wristband lying on it is a flat ribbon with no thickness or shadow.",
+      "fix": "Remodel the blanket over two clear knee forms with a stitched hem and the cot's steel rail in the foreground. Give the band the slide 2 vinyl thickness and a contact shadow where it drapes over the fold."
+    },
+    {
+      "slide": 5,
+      "problem": "The packet is a slab on a blurred floor, the background vehicle reads as a utility pickup rather than the deck's ambulance, and the roller door edge splits the frame into two unrelated halves.",
+      "fix": "Lower the camera so the packet sits on a modelled station desk with a binder clip and contact shadow. Swap the background for the deck's white and cobalt ambulance rear in a sunlit bay opening."
+    },
+    {
+      "slide": 9,
+      "problem": "The grass tufts are flat billboard cards and the foreground road is a smeared texture, so the close is the least finished world in the deck.",
+      "fix": "Replace the card grass with instanced blades, give the caliche road ruts and pebbles with a low raking morning light, and push the ambulance's tail lights so the eye travels down the fence to it."
+    },
+    {
+      "slide": 8,
+      "problem": "A generic toy table. The closed laptop the beat is about is almost fully hidden under the clipboard and cropped off the bottom.",
+      "fix": "Pull back so the laptop lid, closed and latched, shows clearly under the clipboard. Keep the blocks to one side so the paper-over-machine idea reads at feed size."
+    }
+  ]
+}

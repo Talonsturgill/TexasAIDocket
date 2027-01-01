@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 1 of 9, THE COVER (c5 c38 c40). LOOK V2 explainer.
+     THE OPEN BACK AT FIRST LIGHT. A low eye behind an ambulance on a caliche ranch road, both rear doors swung wide, the
+     patient compartment glowing warm around an empty cot, a heart monitor on an arm turned to the bulkhead so only its cool
+     pulse shows on the wall round it. Round 2: eye 0.95 m, 3.9 m back, fov 70, doors run off both edges, body finished in
+     the slide (roof cap, marker lamps, pillar stripe, chrome hinges, tread step, liners, reveals, oxygen bottle), tyres
+     seated by raycast on the road with indigo prints. The morning sun stands ahead and to the right of the lens, so the rear of the box sits in cool sky light
+     and the warm inside is the brightest, warmest thing in the frame. No accent, no person, no words on the ambulance.
+     Round 3: nearer camera, doors at 147 deg off both sides, morning gradient sky, warm spill (spot, low fill, pool), door
+     windows, gaskets, latch rods, stainless scuff plates and corner guards, bench wall seams, rail and regulator.
+     Type: centred in the open sky above the roof line. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:90px; top:140px; width:900px; text-align:center">AI in the ambulance. Will anyone tell you?</h1>
+<p class="dek" id="dek" data-follow="18" style="left:120px; width:840px; text-align:center">AI can already read a heart tracing. Texas health officials just proposed what ambulance services should do when it helps treat you. Drawn to illustrate.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE CAMERA (round 2): a low eye (0.95 m, level with the compartment floor) about three and a half metres behind the
+ * rear step, tipped up, a wider lens, so the doorway owns the middle of the frame, the swung doors run off both edges
+ * and the roof cap sits just under the type in open sky. */
+const FOV = 72, CAM = [0.1, 0.95, -7.5], LOOK = [0.05, 3.05, -2.2];   /* round 3: nearer, doors at 147 deg so both run off the frame sides */
+/* THE LIGHT: the chassis' morning key, ahead and to the left, low, so the rear face sits in cool sky light. */
+const SUN = { az: -62, el: 30 };
+
+window.renderReady = (async () => {
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 1 carries no figures, FIG must be empty');
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'Texas ambulances', counter: '01 / 09', src: 'c5 c38 c40', fit: { min: 84, max: 100, maxLines: 2 } });
+
+  /* round 3: a real morning sky, a long span so the gradient climbs the whole frame (deep cobalt at the top behind the
+   * headline, cerulean through the dek, a peach seam on the horizon), soft lit cloud for air */
+  const W2 = Object.assign({}, W, { zenith: 0x1a4cc0, horizon: 0x94d4ff, haze: 0xffb482, horizonGlow: 1.5, glow: 0.9, clouds: 0.12, span: 0.64, fogDensity: 0.004 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 3000, fog: 0.004 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.sky(R, W2);
+  TXT.ground(R, { surface: 'caliche', size: 900, color: 0xffbe86, seed: 31 });
+
+  /* the ranch road the ambulance stands on */
+  const road = K.make('caliche_road', { length: 130, width: 5.2, curve: 0, seed: 12 });
+  road.position.set(0, 0, 50); road.traverse((m) => { if (m.isMesh) { m.receiveShadow = true; const n = (m.name + ' ' + (m.material && m.material.name || '')).toLowerCase(); if (/grass|tuft|weed|blade/.test(n)) m.visible = false; } }); TXT.add(R, road);
+  TXT.scatter(R, { kind: 'grass', count: 900, area: [-30, -20, 30, 80], avoid: [[-4.4, -20, 4.4, 80]], seed: 8, scale: [0.5, 0.95] });
+  TXT.scatter(R, { kind: 'scrub', count: 60, area: [-60, 20, 60, 120], avoid: [[-5, -20, 5, 120]], seed: 9 });
+
+  /* live oaks far behind, on both verges */
+  [[-16, 44, 9], [13, 58, 11], [30, 38, 8], [-36, 80, 12], [4, 110, 10]].forEach((p, i) => {
+    const t = K.make('live_oak', { seed: 40 + i, height: p[2] }); t.position.set(p[0], 0, p[1]); t.rotation.y = i * 1.3; TXT.add(R, t);
+  });
+
+  /* materials, retuned for this frame only (the page's own copy of the chassis materials) */
+  const M = CH.M;
+  M.cabinet.color.setHex(0xf0cda8); M.cabinet.roughness = 0.52; M.cabinet.name = 'painted-cabinet';
+  M.casing.color.setHex(0x3a4a9a); M.black.color.setHex(0x1c2148);
+  M.led.emissive.setHex(0xffc070); M.led.emissiveIntensity = 0.24;
+  M.frame.color.setHex(0xd9dfea); M.frame.metalness = 0.85; M.frame.roughness = 0.22; M.frame.name = 'polished-steel';   /* a steel cot frame, not a toy yellow */
+  M.amberOn.color.setHex(0xf3ead6); M.amberOn.emissive.setHex(0x000000); M.amberOn.emissiveIntensity = 0;              /* clear lenses: nothing orange on the cover */
+  const chrome = new THREE.MeshPhysicalMaterial({ color: 0xeef1f7, metalness: 1, roughness: 0.13, clearcoat: 0.6 }); chrome.name = 'chrome-steel';
+  const liner = new THREE.MeshPhysicalMaterial({ color: 0xe9bf9c, roughness: 0.66, sheen: 0.3 }); liner.name = 'vinyl-wall'; liner.userData.txSurface = 'plastic';
+  const reveal = new THREE.MeshStandardMaterial({ color: 0x4a3f7a, roughness: 0.8 }); reveal.name = 'cabinet-reveal-rubber';
+  const oxy = new THREE.MeshPhysicalMaterial({ color: 0x2f9e7c, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.2 }); oxy.name = 'painted-steel-cylinder';
+
+  /* THE AMBULANCE, rear (-z) to the lens, doors swung wide, no lamps lit: nothing has been answered yet */
+  const amb = K.make('ambulance', { doors: 147 / (0.72 * 180), lights: false });
+  let LIFT = 0.09;   /* first guess for the road crown; corrected below so the tyres sit on the caliche */
+  amb.position.y = LIFT;
+  /* the kit hangs the doors to swing in toward the cab; turn them to swing OUT, toward the lens */
+  const doors = amb.children.filter((c) => c.isGroup && Math.abs(c.rotation.y) > 0.5);
+  if (doors.length !== 2) throw new Error('expected the two rear doors, found ' + doors.length);
+  doors.forEach((d) => { d.rotation.y = -d.rotation.y; });
+
+  /* round 3 surface detail: a brushed stainless with real scuffs, and door window glass that takes the sky */
+  const scuffTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = '#dfe3ec'; g.fillRect(0, 0, 512, 512); let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 1400; i++) { const y = rnd() * 512, a = 0.025 + rnd() * 0.05; g.strokeStyle = (rnd() < 0.5 ? 'rgba(255,255,255,' : 'rgba(110,118,150,') + a + ')'; g.lineWidth = 0.6 + rnd(); g.beginPath(); g.moveTo(0, y); g.lineTo(512, y + (rnd() - 0.5) * 3); g.stroke(); }
+    for (let i = 0; i < 38; i++) { const x = rnd() * 512, y = 300 + rnd() * 212, r = 20 + rnd() * 90, a0 = rnd() * 6.3; g.strokeStyle = 'rgba(80,84,120,' + (0.12 + rnd() * 0.22) + ')'; g.lineWidth = 0.8 + rnd() * 1.6; g.beginPath(); g.arc(x, y, r, a0, a0 + 0.3 + rnd() * 0.6); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+  const brushed = new THREE.MeshPhysicalMaterial({ color: 0xf2f4f8, map: scuffTex, metalness: 0.62, roughness: 0.46, envMapIntensity: 0.55 }); brushed.name = 'brushed-stainless-kick'; brushed.userData.txSurface = false;
+  /* the door windows look out on the morning behind each door: sky, a peach seam, the far caliche, a sheen across the glass */
+  const winTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#2f63cf'); gr.addColorStop(0.5, '#86bff2'); gr.addColorStop(0.62, '#ffd2ac'); gr.addColorStop(0.66, '#e9b98c'); gr.addColorStop(0.72, '#7f9a72'); gr.addColorStop(1, '#c9a27e');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    let ws = 11; const wr = () => (ws = (ws * 16807) % 2147483647) / 2147483647;
+    const wg = g.createRadialGradient(200, 60, 0, 200, 60, 90); wg.addColorStop(0, 'rgba(255,214,170,0.55)'); wg.addColorStop(1, 'rgba(255,214,170,0)'); g.fillStyle = wg; g.fillRect(0, 0, 256, 256);
+    const sh = g.createLinearGradient(0, 0, 256, 256); sh.addColorStop(0.3, 'rgba(255,255,255,0)'); sh.addColorStop(0.42, 'rgba(255,255,255,0.42)'); sh.addColorStop(0.5, 'rgba(255,255,255,0)'); sh.addColorStop(0.58, 'rgba(255,255,255,0.2)'); sh.addColorStop(0.64, 'rgba(255,255,255,0)');
+    g.fillStyle = sh; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const winGlass = new THREE.MeshStandardMaterial({ color: 0x8ea4d2, map: winTex, emissive: 0xffffff, emissiveMap: winTex, emissiveIntensity: 0.2, metalness: 0, roughness: 0.5, envMapIntensity: 0.18 }); winGlass.name = 'door-window-glass'; winGlass.userData.txSurface = false;
+  const gasket = new THREE.MeshStandardMaterial({ color: 0x2a2552, roughness: 0.85 }); gasket.name = 'door-gasket-rubber';
+  /* the inside face of each door, where the eye lands: window, gasket, latch rod and paddle, stainless kick plate */
+  doors.forEach((d) => {
+    const s = Math.sign(d.position.x), k = -s, dwd = (2.3 - 0.34) / 2, dhd = 2.78 - 0.86 - 0.32;
+    CH.rb(dwd * 0.7, 0.52, 0.006, 0.02, gasket, k * dwd / 2, dhd * 0.24, 0.031, d);
+    { const gp = new THREE.Mesh(new THREE.PlaneGeometry(dwd * 0.62, 0.45), winGlass); gp.position.set(k * dwd / 2, dhd * 0.24, 0.0352); gp.userData.txBevel = false; if (k > 0) gp.scale.x = -1; d.add(gp); }   /* a plane, so the whole view texture shows (mirrored on one door so the sheen runs the same way) */
+    CH.rb(dwd - 0.2, 0.3, 0.008, 0.004, brushed, k * dwd / 2, -dhd / 2 + 0.24, 0.033, d);
+    [[dwd - 0.14, 0.014, 0, (dhd - 0.16) / 2], [dwd - 0.14, 0.014, 0, -(dhd - 0.16) / 2], [0.014, dhd - 0.16, (dwd - 0.14) / 2, 0], [0.014, dhd - 0.16, -(dwd - 0.14) / 2, 0]].forEach((e) =>
+      CH.rb(e[0], e[1], 0.01, 0.004, gasket, k * dwd / 2 + e[2], e[3], 0.03, d));
+    CH.rb(dwd - 0.24, 0.008, 0.006, 0.002, gasket, k * dwd / 2, -0.24, 0.031, d);
+    CH.tubeOf([[k * (dwd - 0.1), -0.72, 0.034], [k * (dwd - 0.1), -0.72, 0.05], [k * (dwd - 0.1), 0.72, 0.05], [k * (dwd - 0.1), 0.72, 0.034]], 0.011, chrome, { segments: 30, radial: 10 }, d);
+    CH.rb(0.06, 0.18, 0.04, 0.015, chrome, k * (dwd - 0.1), -0.2, 0.06, d);
+    CH.rb(0.11, 0.24, 0.012, 0.006, brushed, k * (dwd - 0.1), -0.2, 0.036, d);
+    d.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  });
+
+  /* THE BODY, finished in the slide: box dims as the kit builds them */
+  const W_ = 2.3, Y0 = 0.86, Y1 = 2.78, Z0 = -1.3, Z1 = -3.95, IW = W_ - 0.14, ZC = (Z0 + Z1) / 2, L = Z0 - Z1;
+  const body = new THREE.Group(); amb.add(body);
+  /* a rounded roof cap over the rear header, overhanging the doors, with marker lamps under its lip */
+  CH.rb(W_ + 0.08, 0.17, 0.34, 0.075, M.white, 0, Y1 + 0.05, Z1 + 0.12, body);
+  CH.rb(W_ + 0.02, 0.05, L + 0.06, 0.024, M.white, 0, Y1 + 0.07, ZC, body);
+  [-0.22, 0, 0.22].forEach((x) => { CH.rb(0.1, 0.06, 0.05, 0.022, M.lampOff, x, Y1 - 0.01, Z1 - 0.045, body); });
+  [-1, 1].forEach((s) => { CH.rb(0.12, 0.06, 0.06, 0.025, M.white2, s * (W_ / 2 - 0.03), Y1 + 0.02, Z1 - 0.03, body); });
+  /* the cobalt stripe carried across the rear pillars, and chrome hinges on them */
+  [-1, 1].forEach((s) => {
+    const px = s * (W_ / 2 - 0.08);
+    CH.rb(0.17, 0.24, 0.014, 0.006, M.stripe, px, 1.42, Z1 - 0.045, body);
+    CH.rb(0.17, 0.05, 0.012, 0.005, M.stripe2, px, 1.22, Z1 - 0.045, body);
+    [-0.7, 0, 0.7].forEach((dy) => {
+      const y = Y0 + 0.08 + (Y1 - Y0 - 0.32) / 2 + dy;
+      CH.rb(0.1, 0.15, 0.018, 0.008, chrome, px + s * 0.01, y, Z1 - 0.05, body);
+      CH.cyl(0.03, 0.16, chrome, s * (W_ / 2 - 0.16), y, Z1 - 0.06, 'y', body, 24);
+    });
+  });
+  /* round 4: the kit's flat tread plank and navy bar come off; the rear step assembly is rebuilt after the tyres are seated */
+  amb.children.forEach((c) => { if (c.isMesh && Math.abs(c.position.x) < 0.01 && c.position.y > 0.5 && c.position.y < 0.6 && c.position.z < Z1 - 0.1 && (c.material === M.plate || c.material === M.black)) c.visible = false; });
+  if (amb.children.filter((c) => c.isMesh && !c.visible).length !== 2) throw new Error('expected to lift the kit step plank and bumper bar');
+
+  /* THE COMPARTMENT: vinyl liners on the walls, a pass through window in the bulkhead, cabinet reveals and pulls */
+  CH.rb(0.012, Y1 - Y0 - 1.05, L - 0.2, 0.004, liner, -IW / 2 + 0.008, Y0 + 0.95 + (Y1 - Y0 - 1.05) / 2, ZC, body);
+  CH.rb(IW - 0.02, Y1 - Y0 - 0.12, 0.012, 0.004, liner, 0, Y0 + (Y1 - Y0) / 2, Z0 - 0.045, body);
+  /* lower right cabinet (screen left): drawer reveals, steel pulls, a steel toe kick and counter lip */
+  const cx0 = IW / 2 - 0.435;
+  for (let i = 0; i < 4; i++) {
+    const z = Z0 - 0.5 - i * 0.56;
+    [1.02, 1.32].forEach((y) => CH.rb(0.008, 0.012, 0.5, 0.004, reveal, cx0 - 0.004, y, z, body));
+    CH.rb(0.008, 0.6, 0.012, 0.004, reveal, cx0 - 0.004, Y0 + 0.46, z - 0.28, body);
+    CH.tubeOf([[cx0 - 0.01, 1.2, z - 0.1], [cx0 - 0.05, 1.2, z - 0.1], [cx0 - 0.05, 1.2, z + 0.1], [cx0 - 0.01, 1.2, z + 0.1]], 0.009, chrome, { segments: 24, radial: 8 }, body);
+  }
+  CH.rb(0.46, 0.025, L - 0.36, 0.01, M.steel, IW / 2 - 0.22, Y0 + 0.9, ZC, body);
+  CH.rb(0.02, 0.08, L - 0.4, 0.008, M.steel, cx0 - 0.01, Y0 + 0.06, ZC, body);
+  /* upper cabinet: chrome pulls on the glass doors */
+  for (let i = 0; i < 4; i++) CH.rb(0.02, 0.02, 0.18, 0.008, chrome, IW / 2 - 0.39, 2.1, Z0 - 0.5 - i * 0.56, body);
+  /* the bench face (screen right): lid seams and recessed pulls */
+  const bx = -IW / 2 + 0.52;
+  [-0.55, 0.45].forEach((dz) => { CH.rb(0.008, 0.34, 0.012, 0.004, reveal, bx + 0.004, Y0 + 0.25, ZC + dz, body); CH.rb(0.012, 0.03, 0.14, 0.01, chrome, bx + 0.01, Y0 + 0.33, ZC + dz - 0.35, body); });
+  CH.rb(0.02, 0.07, L - 0.5, 0.008, M.steel, bx + 0.01, Y0 + 0.06, ZC, body);
+  /* an oxygen bottle strapped in the front corner behind the bench */
+  const bottle = CH.lathe([[0, 0], [0.085, 0], [0.09, 0.03], [0.09, 0.78], [0.07, 0.86], [0.03, 0.9], [0, 0.9]], oxy, 48, body);
+  bottle.position.set(-IW / 2 + 0.16, Y0 + 0.04, Z0 - 0.2);
+  CH.cyl(0.02, 0.1, chrome, -IW / 2 + 0.16, Y0 + 0.99, Z0 - 0.2, 'y', body, 20);
+  [0.3, 0.65].forEach((y) => CH.rb(0.2, 0.04, 0.2, 0.02, M.strap, -IW / 2 + 0.16, Y0 + y, Z0 - 0.2, body));
+  /* round 3: stainless scuff plates and corner guards on the cabinet, upper cabinet and bench ends that face the lens */
+  const ZE = ZC - (L - 0.4) / 2, ZB = ZC - (L - 0.5) / 2;
+  CH.rb(0.012, 0.15, L - 0.42, 0.004, brushed, cx0 - 0.012, Y0 + 0.09, ZC, body);
+  CH.rb(0.42, 0.26, 0.008, 0.004, brushed, IW / 2 - 0.22, Y0 + 0.15, ZE - 0.006, body);
+  CH.rb(0.42, 0.012, 0.008, 0.003, reveal, IW / 2 - 0.22, Y0 + 0.6, ZE - 0.005, body);
+  CH.rb(0.036, 0.84, 0.036, 0.01, brushed, cx0 + 0.008, Y0 + 0.46, ZE - 0.008, body);
+  CH.rb(0.03, 0.6, 0.03, 0.01, brushed, IW / 2 - 0.37, Y1 - 0.42, ZE - 0.008, body);
+  CH.rb(0.36, 0.05, 0.008, 0.003, brushed, IW / 2 - 0.19, Y1 - 0.71, ZE - 0.006, body);
+  CH.rb(0.012, 0.12, L - 0.52, 0.004, brushed, bx + 0.012, Y0 + 0.1, ZC, body);
+  CH.rb(0.5, 0.2, 0.008, 0.004, brushed, -IW / 2 + 0.27, Y0 + 0.14, ZB - 0.006, body);
+  CH.rb(0.036, 0.42, 0.036, 0.01, brushed, bx - 0.008, Y0 + 0.25, ZB - 0.008, body);
+  /* the bench wall: liner panel seams, a long grab rail, a suction regulator and outlet plate (blank, no marks) */
+  [-0.62, 0, 0.62].forEach((dz) => CH.rb(0.006, Y1 - Y0 - 1.1, 0.01, 0.002, reveal, -IW / 2 + 0.017, Y0 + 0.95 + (Y1 - Y0 - 1.05) / 2, ZC + dz, body));
+  CH.tubeOf([[-IW / 2 + 0.02, Y0 + 1.42, Z1 + 0.45], [-IW / 2 + 0.09, Y0 + 1.42, Z1 + 0.45], [-IW / 2 + 0.09, Y0 + 1.42, Z0 - 0.45], [-IW / 2 + 0.02, Y0 + 1.42, Z0 - 0.45]], 0.014, chrome, { segments: 40, radial: 10 }, body);
+  CH.rb(0.02, 0.26, 0.36, 0.01, M.white2, -IW / 2 + 0.02, Y0 + 1.12, ZC + 0.35, body);
+  CH.cyl(0.055, 0.03, chrome, -IW / 2 + 0.04, Y0 + 1.15, ZC + 0.27, 'x', body, 32);
+  CH.cyl(0.045, 0.034, M.white2, -IW / 2 + 0.042, Y0 + 1.15, ZC + 0.27, 'x', body, 32);
+  [0.38, 0.46].forEach((dz) => CH.rb(0.012, 0.06, 0.04, 0.008, reveal, -IW / 2 + 0.034, Y0 + 1.08, ZC + dz, body));
+  body.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  TXT.add(R, amb);
+  /* SEAT THE TYRES: find the wheels (the lowest round parts of the chassis), read the road under each, and stand the
+   * body on them; throws if the kit's wheels are not found, so the correction can't silently miss */
+  amb.updateMatrixWorld(true);
+  /* the kit merges the four tyres into one mesh, 'v-tyre': read the four contact patches off its bounds */
+  const bb = new THREE.Box3(), sz = new THREE.Vector3(), ctr = new THREE.Vector3();
+  let tyre = null; amb.traverse((m) => { if (m.isMesh && (m.name === 'v-tyre' || (m.material && m.material.name === 'v-tyre'))) tyre = m; });
+  if (!tyre) throw new Error('the ambulance has no v-tyre mesh to seat');
+  bb.setFromObject(tyre); bb.getSize(sz); bb.getCenter(ctr);
+  if (sz.x < 1.5 || sz.z < 3) throw new Error('v-tyre bounds do not span four wheels: ' + sz.toArray().join(','));
+  const wheels = [];
+  [-1, 1].forEach((sx) => [-1, 1].forEach((sz_) => wheels.push({ x: ctr.x + sx * (sz.x / 2 - 0.13), z: ctr.z + sz_ * (sz.z - sz.y) / 2, y: bb.min.y })));
+  const ray = new THREE.Raycaster(); road.updateMatrixWorld(true);
+  const roadY = (x, z) => { ray.set(new THREE.Vector3(x, 6, z), new THREE.Vector3(0, -1, 0)); const h = ray.intersectObject(road, true); return h.length ? h[0].point.y : 0; };
+  wheels.forEach((w) => { w.ry = roadY(w.x, w.z); });
+  const sink = Math.max(...wheels.map((w) => w.ry - w.y)) + 0.012;   /* every tyre meets the road, pressed in a centimetre */
+  amb.position.y += sink; LIFT += sink; amb.updateMatrixWorld(true);
+  /* contact: a tight dark indigo print under each tyre and a broad soft shade under the body, lying on the road */
+  const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); return t; })();
+  const shade = (x, z, w, d, op) => { const m = new THREE.MeshBasicMaterial({ color: 0x1b1450, alphaMap: shTex, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, fog: false });
+    m.userData.txSurface = false; const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); p.rotation.x = -Math.PI / 2; p.position.set(x, roadY(x, z) + 0.006, z); p.userData.txBevel = false; p.renderOrder = 2; R.scene.add(p); return p; };
+  wheels.forEach((w) => { shade(w.x, w.z, 0.62, 1.0, 0.92); shade(w.x, w.z, 0.38, 0.5, 0.95); });
+  /* round 3: a crisp indigo core under each rear tyre, where the camera sees the caliche meet the rubber */
+  const zRear = Math.min(...wheels.map((w) => w.z)); wheels.filter((w) => w.z === zRear).forEach((w) => { shade(w.x, w.z, 0.3, 0.3, 1.0); shade(w.x, w.z - 0.2, 0.34, 0.2, 0.8); });
+
+  /* ROUND 4, THE REAR STEP ASSEMBLY AND THE UNDERBODY, built in the ambulance's own frame (x, z as the world; y less LIFT).
+   * A steel bumper frame hung off the chassis rails, a diamond tread deck with real raised lugs, a rounded black rubber
+   * nosing and ribbed corner dock bumpers, a stainless threshold on the sill; under the box, frame rails, crossmembers,
+   * an axle with its differential, leaf springs, a spare hung under the overhang, a fuel tank, mud flaps and a tailpipe. */
+  const tyMinL = bb.min.y - (amb.position.y - sink), tyR = sz.y / 2, wcL = tyMinL + tyR, trackX = sz.x / 2 - 0.13;
+  const zR = zRear, gL = roadY(0, Z1 - 0.3) - amb.position.y;   /* rear axle z, road height under the step in local y */
+  if (!(zR < -1.2 && zR > Z1 + 0.2)) throw new Error('rear axle z out of range: ' + zR);
+  const frameMat = new THREE.MeshPhysicalMaterial({ color: 0x2a2a4c, roughness: 0.7 }); frameMat.name = 'painted-steel-frame';
+  const rubberB = new THREE.MeshPhysicalMaterial({ color: 0x25233f, roughness: 0.46, clearcoat: 0.25, clearcoatRoughness: 0.5 }); rubberB.name = 'rubber-bumper';
+  const treadMat = new THREE.MeshPhysicalMaterial({ color: 0xd5dae4, metalness: 0.82, roughness: 0.4, clearcoat: 0.15 }); treadMat.name = 'galv-steel-tread';
+  const lugMat = new THREE.MeshPhysicalMaterial({ color: 0xe6eaf1, metalness: 0.88, roughness: 0.26 }); lugMat.name = 'cast-steel-lug';
+  const tyreMat = new THREE.MeshPhysicalMaterial({ color: 0x2a2744, roughness: 0.8 }); tyreMat.name = 'rubber-tyre';
+  const under = new THREE.Group(); amb.add(under);
+  /* diamond tread: raised lugs on a steel deck, alternating 45 degree pairs, as an instanced field */
+  const lugGeo = TXT.roundedBox(0.03, 0.008, 0.009, 0.0035, lugMat).geometry;
+  const treadField = (x0, x1, z0_, z1_, y, pitch) => { const nx = Math.floor((x1 - x0) / pitch), nz = Math.floor((z0_ - z1_) / pitch);
+    const im = new THREE.InstancedMesh(lugGeo, lugMat, nx * nz), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1); let k = 0;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { e.set(0, ((i + j) % 2 ? 1 : -1) * Math.PI / 4, 0); q.setFromEuler(e);
+      m4.compose(new THREE.Vector3(x0 + (i + 0.5) * (x1 - x0) / nx, y + 0.004, z0_ - (j + 0.5) * (z0_ - z1_) / nz), q, one); im.setMatrixAt(k++, m4); }
+    im.castShadow = true; im.receiveShadow = true; im.userData.txBevel = false; under.add(im); return im; };
+  /* the bumper deck (the step you stand on), its top at DY */
+  const DY = 0.62, DZ = Z1 - 0.24, DD = 0.38, DW = W_ - 0.08;
+  CH.rb(DW, 0.07, DD, 0.02, treadMat, 0, DY - 0.035, DZ, under);
+  treadField(-DW / 2 + 0.05, DW / 2 - 0.05, DZ + DD / 2 - 0.03, DZ - DD / 2 + 0.05, DY, 0.042);
+  CH.rb(DW, 0.022, 0.03, 0.008, brushed, 0, DY - 0.006, DZ - DD / 2 + 0.012, under);
+  /* the rear apron that closes the body between the sill and the step, with a stainless scuff band along its top */
+  CH.rb(W_ - 0.24, Y0 - DY + 0.02, 0.05, 0.02, frameMat, 0, (Y0 + DY) / 2 - 0.01, Z1 + 0.03, under);
+  CH.rb(W_ - 0.3, 0.07, 0.012, 0.004, brushed, 0, Y0 - 0.06, Z1 - 0.0, under);
+  /* steel channel under the deck and the two hangers back to the rails */
+  CH.rb(DW - 0.1, 0.12, 0.08, 0.02, frameMat, 0, DY - 0.13, DZ - 0.08, under);
+  [-1, 1].forEach((s) => { CH.rb(0.09, 0.16, 0.5, 0.02, frameMat, s * 0.48, DY - 0.15, DZ + 0.22, under); CH.rb(0.14, 0.04, 0.14, 0.01, frameMat, s * 0.48, DY - 0.22, DZ + 0.02, under); });
+  /* the rounded black rubber nosing along the step's edge, with two ribs, and ribbed corner dock bumpers */
+  const nose = CH.rb(DW + 0.04, 0.15, 0.13, 0.06, rubberB, 0, DY - 0.06, DZ - DD / 2 - 0.02, under);
+  [-0.025, 0.025].forEach((dy) => CH.rb(DW - 0.02, 0.012, 0.02, 0.006, rubberB, 0, DY - 0.06 + dy, DZ - DD / 2 - 0.085, under));
+  [-1, 1].forEach((s) => { const x = s * (W_ / 2 - 0.13);
+    CH.rb(0.2, 0.26, 0.15, 0.055, rubberB, x, DY - 0.08, DZ - DD / 2 - 0.07, under);
+    [-0.07, 0, 0.07].forEach((dy) => CH.rb(0.17, 0.018, 0.02, 0.008, rubberB, x, DY - 0.08 + dy, DZ - DD / 2 - 0.15, under));
+  });
+  /* a stainless threshold over the sill, lugged, so the floor lip takes the light like a real step */
+  CH.rb(W_ - 0.34, 0.03, 0.15, 0.008, treadMat, 0, Y0 + 0.08, Z1 - 0.02, under);
+  treadField(-(W_ - 0.34) / 2 + 0.04, (W_ - 0.34) / 2 - 0.04, Z1 + 0.04, Z1 - 0.08, Y0 + 0.095, 0.04);
+  /* chassis: rails from under the cab to the rear crossmember, crossmembers, the box's sills on top */
+  [-1, 1].forEach((s) => { CH.rb(0.08, 0.2, -1.0 - (Z1 + 0.2), 0.02, frameMat, s * 0.48, wcL + 0.18, (-1.0 + Z1 + 0.2) / 2, under); });
+  [Z1 + 0.32, Z1 + 0.95, -2.55, zR - 0.6].forEach((z) => CH.rb(1.06, 0.1, 0.08, 0.02, frameMat, 0, wcL + 0.2, z, under));
+  for (let z = Z1 + 0.15; z < -1.35; z += 0.42) CH.rb(W_ - 0.1, 0.06, 0.07, 0.015, frameMat, 0, Y0 - 0.07, z, under);
+  /* the rear axle, its differential and hubs, and leaf springs under the rails */
+  CH.cyl(0.055, 2 * trackX - 0.2, frameMat, 0, wcL, zR, 'x', under, 24);
+  const diff = CH.lathe([[0, -0.13], [0.09, -0.12], [0.15, -0.06], [0.16, 0], [0.15, 0.06], [0.1, 0.11], [0.05, 0.14], [0, 0.14]], frameMat, 32, under); diff.rotation.x = Math.PI / 2; diff.position.set(0, wcL, zR);
+  CH.cyl(0.05, 0.14, frameMat, 0, wcL, zR + 0.2, 'z', under, 20);
+  [-1, 1].forEach((s) => { CH.tubeOf([[s * 0.48, wcL + 0.1, zR - 0.62], [s * 0.48, wcL + 0.02, zR - 0.3], [s * 0.48, wcL - 0.03, zR], [s * 0.48, wcL + 0.02, zR + 0.3], [s * 0.48, wcL + 0.1, zR + 0.62]], 0.03, frameMat, { segments: 30, radial: 10 }, under);
+    CH.cyl(0.035, 0.24, rubberB, s * 0.48, wcL + 0.02, zR, 'y', under, 16); });
+  /* the spare wheel hung flat under the overhang, on a winch cradle */
+  const spare = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.1, 18, 40), tyreMat); spare.rotation.x = Math.PI / 2; spare.position.set(0, wcL - 0.05, (zR + Z1) / 2 + 0.1); under.add(spare);
+  const rim = CH.cyl(0.2, 0.12, M.steel, 0, wcL - 0.05, spare.position.z, 'y', under, 32);
+  CH.rb(0.7, 0.03, 0.06, 0.01, frameMat, 0, wcL + 0.07, spare.position.z, under);
+  /* a fuel tank on the left rail ahead of the axle, a tailpipe out past the right rear tyre */
+  CH.rb(0.34, 0.3, 0.7, 0.1, frameMat, -0.74, wcL + 0.02, zR - 0.85, under);
+  CH.tubeOf([[0.7, wcL + 0.1, zR + 0.4], [0.72, wcL + 0.02, zR - 0.1], [0.74, wcL + 0.02, zR - 0.5], [0.8, wcL - 0.02, Z1 + 0.35]], 0.03, frameMat, { segments: 30, radial: 10 }, under);
+  CH.cyl(0.04, 0.12, chrome, 0.8, wcL - 0.02, Z1 + 0.3, 'z', under, 20);
+  /* mud flaps behind the rear tyres */
+  [-1, 1].forEach((s) => CH.rb(0.34, 0.42, 0.018, 0.02, rubberB, s * trackX, tyMinL + 0.32, zR - tyR - 0.1, under));
+  under.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  /* the shade the box throws on the caliche, and a tight indigo line where the rubber nosing shades the road */
+  shade(0, zR + 0.1, 2.6, 1.8, 0.75);
+
+  const bay = Object.assign({}, amb.userData.bay, { y: amb.userData.bay.y + LIFT });
+  if (amb.userData.bayLight) { amb.userData.bayLight.color.setHex(0xffa25a); amb.userData.bayLight.intensity = 1.45; }
+  /* round 3, THE SPILL: the compartment's warm light falls out of the doorway onto the treads, the bumper, the foot of
+   * each open door and the caliche under the step; a spot at the header, a low fill at floor height, and the pool
+   * it leaves on the road */
+  /* round 4: the spot sits inside the header and casts, so the step deck and nosing throw their own edge into the pool,
+   * the underbody stays in shade, and the light reads as one shape falling out of the doorway */
+  const spill = new THREE.SpotLight(0xffac6a, 46, 8, 0.78, 0.75, 1.5); spill.position.set(0, Y1 - 0.14 + LIFT, bay.z1 - 0.14); spill.target.position.set(0, 0.45, bay.z1 - 0.55);
+  spill.castShadow = true; spill.shadow.mapSize.set(1024, 1024); spill.shadow.bias = -0.0006; spill.shadow.normalBias = 0.02; spill.shadow.camera.near = 0.2; spill.shadow.camera.far = 8; R.scene.add(spill); R.scene.add(spill.target);
+  const spillLow = new THREE.PointLight(0xffa466, 2.6, 1.6, 1.6); spillLow.position.set(0, Y0 + 0.42 + LIFT, bay.z1 + 0.12); R.scene.add(spillLow);
+  /* the pool: a fan, narrow at the nosing and widening toward the lens, brightest where it leaves the step */
+  const fanTex = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d'); const img = g.createImageData(256, 512);
+    for (let y = 0; y < 512; y++) for (let x = 0; x < 256; x++) { const v = 1 - y / 511, half = 0.3 + 0.55 * v, u = Math.min(1, Math.abs(x / 255 - 0.5) / half), side = Math.pow(1 - u * u, 2.2);
+      const sm = (e) => { const q = Math.max(0, Math.min(1, e)); return q * q * (3 - 2 * q); }, along = sm(v / 0.3) * sm((1 - v) / 0.45); const a = Math.max(0, Math.min(1, side * along * 1.25)); const i = (y * 256 + x) * 4; img.data[i] = img.data[i + 1] = img.data[i + 2] = Math.round(a * 255); img.data[i + 3] = 255; }
+    g.putImageData(img, 0, 0); return new THREE.CanvasTexture(c); })();
+  /* the camera's lowest ray meets the road at about z -3.8, under the step, so the road this frame can show below the
+   * nosing is the caliche under the overhang: the pool lies there, brightest at its far end, just under the nosing in
+   * the picture, widening toward the lens, so it reads as the doorway's light carried down off the step */
+  const PZ0 = -1.35, PL = 2.75;
+  const pool = (() => { const m = new THREE.MeshBasicMaterial({ color: 0xffa870, alphaMap: fanTex, transparent: true, opacity: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, fog: false });
+    m.userData.txSurface = false; const p = new THREE.Mesh(new THREE.PlaneGeometry(3.8, PL), m); p.rotation.x = -Math.PI / 2; p.position.set(0, roadY(0, PZ0 - PL / 2) + 0.009, PZ0 - PL / 2); p.userData.txBevel = false; p.renderOrder = 3; R.scene.add(p); return p; })();
+
+  /* the empty cot, head toward the cab, foot at the doors */
+  const cot = K.make('ambulance_cot', { back: 45, h: 0.46, blanket: true, strapped: true, pillow: true, seed: 5 });
+  cot.rotation.y = Math.PI; cot.position.set(-0.04, bay.y, (bay.z0 + bay.z1) / 2 - 0.15); TXT.add(R, cot);
+
+  /* THE MONITOR, on a steel arm off the cabinet over the head of the cot, its screen turned to the bulkhead: the
+   * camera sees only its back, and the cool light it throws washes the front wall round it and the cabinet glass */
+  const mon = K.make('field_monitor', { color: '#8ff7dc', rows: 2 });
+  mon.position.set(0.36, bay.y + 1.02, bay.z0 - 0.42); mon.rotation.y = -0.22; TXT.add(R, mon);
+  const arm = CH.tubeOf([[bay.w / 2 - 0.44, bay.y + 1.06, bay.z0 - 0.55], [0.62, bay.y + 1.02, bay.z0 - 0.55], [0.5, bay.y + 1.0, bay.z0 - 0.5]], 0.018, chrome, { segments: 30, radial: 10 });
+  R.scene.add(arm); CH.rb(0.12, 0.04, 0.14, 0.015, chrome, 0.38, bay.y + 0.995, bay.z0 - 0.45, R.scene);
+  const glow = new THREE.PointLight(0x18d8ff, 0.8, 2.2, 1.6);
+  glow.position.copy(new THREE.Vector3(-0.04, 0.16, 0.2).applyEuler(mon.rotation).add(mon.position)); R.scene.add(glow);
+  const glow2 = new THREE.PointLight(0x35d6ff, 0.5, 1.6, 1.6);
+  glow2.position.copy(new THREE.Vector3(0.25, 0.3, 0.15).applyEuler(mon.rotation).add(mon.position)); R.scene.add(glow2);
+  /* a halo round the turned away screen: the case hides its middle, so only a cool rim of light shows */
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: CH.glowTex(THREE), color: 0x00b4ff, transparent: true, opacity: 0.5, depthWrite: false, fog: false }));
+  halo.scale.set(0.5, 0.4, 1); halo.position.copy(new THREE.Vector3(-0.04, 0.15, 0.2).applyEuler(mon.rotation).add(mon.position)); halo.material.userData.txSurface = false; R.scene.add(halo);
+
+  /* clear the road in front of the step: no stray tuft on the caliche where the eye leaves the frame */
+  const keep = new Set(); [amb, cot, mon].forEach((o) => o.traverse((m) => keep.add(m)));
+  const inLane = (p) => Math.abs(p.x) < 3.0 && p.z > -10 && p.z < -1.95;
+  const mtx = new THREE.Matrix4(), pos = new THREE.Vector3(), zero = new THREE.Matrix4().makeScale(0, 0, 0);
+  R.scene.updateMatrixWorld(true);
+  R.scene.traverse((m) => { if (!m.isMesh || keep.has(m) || m.isSprite) return;
+    if (m.isInstancedMesh) { let hit = 0; for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, mtx); pos.setFromMatrixPosition(mtx).applyMatrix4(m.matrixWorld); if (inLane(pos) && pos.y < 1) { m.setMatrixAt(i, zero); hit++; } } if (hit) m.instanceMatrix.needsUpdate = true; return; }
+    bb.setFromObject(m); bb.getSize(sz); bb.getCenter(ctr); if (inLane(ctr) && Math.max(sz.x, sz.y, sz.z) < 1.2) m.visible = false; });
+
+  /* the light: the morning key, ahead left */
+  TXT.deckRig(R, CH.rigSpec(W2, 16, 2048), Object.assign(CH.rigOpts([0, 1, -2.5], { distance: 40, shadowFar: 120 }), { light: SUN }));
+  CH.unacne(R, 0.02);
+
+  /* THE ACT: the monitor's glow beats (an illustrative rhythm, no reading of anyone), and the open doors stir in the wind */
+  const screen = mon.userData.screen;
+  const beat = (t) => Math.max(0, CH.beat(t * 1.15 + 0.55));
+  TXT.act(R, glow, 'fn', { name: 'monitor-glow', fn: (t, o, rest) => { o.intensity = rest.intensity * (0.5 + 1.7 * beat(t)); } });
+  TXT.act(R, glow2, 'fn', { name: 'monitor-spill', fn: (t, o, rest) => { o.intensity = rest.intensity * (0.5 + 1.7 * beat(t)); } });
+  TXT.act(R, halo, 'fn', { name: 'monitor-halo', fn: (t, o) => { o.material.opacity = 0.5 + 0.5 * Math.min(1, beat(t)); } });
+  TXT.act(R, screen, 'fn', { name: 'monitor-screen', fn: (t, o) => { o.material.emissiveIntensity = 0.8 + 1.2 * beat(t); } });
+  doors.forEach((d, i) => TXT.act(R, d, 'swing', { name: 'door-' + i, axis: 'y', amp: 0.06, period: 5.2 + i * 0.9 }));
+  /* the warm pool breathes a little as the doors stir, so the spill on the road moves with them */
+  TXT.act(R, spill, 'fn', { name: 'spill-light', fn: (t, o, rest) => { o.intensity = rest.intensity * (0.93 + 0.07 * Math.sin(t * 2 * Math.PI / 5.2)); } });
+  TXT.act(R, pool, 'fn', { name: 'spill-pool', fn: (t, o) => { o.material.opacity = 0.8 * (0.9 + 0.1 * Math.sin(t * 2 * Math.PI / 5.2)); } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.6, fade: 110 }); });
+    CH.seat(cx, { sel: '.hook', a: 0.24, fade: 220 });
+    CH.seat(cx, { sel: '.dek', a: 0.38, fade: 190 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

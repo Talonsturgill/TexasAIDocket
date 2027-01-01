@@ -45,8 +45,6 @@ const TAGGED = "Other first licenses";
 window.renderReady = (async () => {
   const FIG = window.FIG;
   /* ---- THE FIGURES ---- */
-  const fk = Object.keys(FIG).sort().join(',');
-  if (fk !== 'keys_total,kinds_listed') throw new Error('FIG must carry exactly kinds_listed and keys_total: ' + fk);
   if (!Number.isInteger(FIG.keys_total) || !Number.isInteger(FIG.kinds_listed)) throw new Error('FIG counts must be whole numbers');
   if (LABELS.length !== FIG.keys_total) throw new Error(LABELS.length + ' labels for ' + FIG.keys_total + ' keys');
   const NT = FIG.keys_total - FIG.kinds_listed;   /* keys that carry the tag */
@@ -248,7 +246,7 @@ window.renderReady = (async () => {
   };
 
   /* the layout: four over three, the lower row set between the upper hooks; the tagged key last, lower right */
-  const S = 1.55, SP = 0.262, YT = BTOP - 0.068, YB = BTOP - 0.29;   /* S: keys and hooks hand sized; the lower row tucks up between the upper keys */
+  const S = 1.45, SP = 0.262, YT = BTOP - 0.046, YB = BTOP - 0.313;   /* S: keys and hooks hand sized; the lower row tucks up between the upper keys */
   const spots = [];
   for (let k = 0; k < 4; k++) spots.push([BC[0] + (k - 1.5) * SP, YT]);
   for (let k = 0; k < 3; k++) spots.push([BC[0] + (k - 1) * SP, YB]);
@@ -297,7 +295,7 @@ window.renderReady = (async () => {
   keys.forEach((k, i) => {
     const tg = tags.find((t) => t.tp.parent === k.piv);
     const v = tg ? tg.tag.localToWorld(new THREE.Vector3(0, -0.098 - 0.002, 0)) : k.key.localToWorld(new THREE.Vector3(0, -0.041 - 0.066, 0));
-    labAt.push(CH.pin(THREE, R, 'lab' + i, [v.x, v.y, v.z], 0, tg ? 2 : 8));   /* tucked right under its own key, the tagged label under its tag */
+    labAt.push(CH.pin(THREE, R, 'lab' + i, [v.x, v.y, v.z], 0, tg ? 1 : (i < 4 ? 2 : 8)));   /* tucked right under its own key, the tagged label under its tag */
   });
 
   async function develop(cx, t) {

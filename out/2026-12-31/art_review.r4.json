@@ -1,0 +1,31 @@
+{
+  "decision": "accept",
+  "frames": [
+    {
+      "slide": 9,
+      "role": "close",
+      "subject": "A large galvanized rural mailbox on a weathered cedar post at the right, red flag up, door dropped open on a white envelope, gold grass and bluebonnets at its foot, a caliche road and a post-and-wire fence running away over a green rise, a small ambulance with red lamps at the far treeline",
+      "visual_consequence": "The ride has passed, and the mailbox with its flag up and a letter at the mouth hands the reader the move of sending something. The fence running to the horizon gives the wait a length",
+      "weakness": "I read all six native tiles again. The art above the footer looks the same as the r3 accepted frame. The mailbox is still finished: spangled galvanized skin, rolled rim, a dropped door with latch and pull, a red flag on its arm, and a grained cedar post with grass around its base (tiles r1c2, r2c2). The dek wash and its clearance from the envelope have not changed (tiles r2c1, r2c2). The footer seats have changed. They are now deeper indigo ovals, about 500 native px wide, behind 'c10 c46 c47' at the bottom left and 'texasaidocket.com' at the bottom right (tiles r3c1, r3c2). Their edges are still feathered, and the road's dab texture shows through them, so they read as pooled violet shade on the caliche rather than a band or plate. The light mono type now holds clear contrast on them. Nothing in the scene casts those two pools, and at feed size they show as two slightly decal-like blue patches at the bottom corners. They sit away from where the eye lands and don't compete with the mailbox. The smaller defects from r3 remain. The envelope is a thin flat card. The box interior is a flat navy void. The foreground road carries a stretched, rippled dab texture that looks more like smeared water than packed caliche. The mailbox shadow lies on the road, detached from the post base. The dek is needed to read the 31 posts as a count. None of these stops the frame reading at feed size",
+      "repair": "none required",
+      "encoding_reads": true,
+      "dominant_subject_finished": true,
+      "feed_legible": true,
+      "inputs": {
+        "assets/js/deck/2026-12-31-rideback-bespoke.js": "7cd71b8c238d2834f0f0dcf95ad2080629e9894e6e73dd6cea183b22e795e41d",
+        "assets/js/noise.js": "ae48620fda646edad7262f62e8c7b394d971103327e75d405a113bd4ef4ebeaa",
+        "assets/js/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+        "assets/js/txcolor.js": "0da3f0e2bc0fc005bd501806550590ad711be135d5c371012fee6af0048fb01c",
+        "assets/js/txdeck.js": "8cc8c4aecdb329a0e2c31530fe94ed42b5691c638160f318d72f2ca69e4d8380",
+        "assets/js/txkit.js": "2c652acb9d7585c4f39a5dd29287000af28e260b64cc410dce5e6ecacc2d70c5",
+        "assets/js/txlayout.js": "a31072fd1ed965a34ad16d80007633a1055fe92897c1c8f6c870a1c33348d04e",
+        "assets/js/txlook.js": "0e7fb4f8456999a1ab9cd1cb49dc99315a0f81742ebb7163ae2fe66b2303cdbb",
+        "assets/js/txpost.js": "e46fc8aa813b870b7eaba8b152079b8b902081718369e612eac7fdd22cd816f0",
+        "assets/js/txthree.js": "3a7103a53974079a362c7d54c8169f665b0d5f5af5daae18ed702bcf6eccf58c",
+        "assets/js/txtype.js": "b1dfe1eb2e283498b839301766453c3693add52601bb99db0f36412f3f4bc3de",
+        "slides/slide-09.html": "c27fb74c50e91f2ea5ec7dba6c5de705ebcb36fe44e7eb78c6a4574d72a1dade",
+        "render/slide-09.png": "076fe7d8fc6873331c8f1aee61341d8acda4436e471f88a21f4eed94f7ec5134"
+      }
+    }
+  ]
+}

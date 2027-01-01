@@ -1,0 +1,140 @@
+dates
+  PASS  2026-07-09 reads July 9th, 2026  July 9th, 2026
+  PASS  2026-08-01 reads August 1st, 2026  August 1st, 2026
+  PASS  2026-08-02 reads August 2nd, 2026  August 2nd, 2026
+  PASS  2026-08-03 reads August 3rd, 2026  August 3rd, 2026
+  PASS  2026-08-11 reads August 11th, 2026  August 11th, 2026
+  PASS  2026-08-12 reads August 12th, 2026  August 12th, 2026
+  PASS  2026-08-13 reads August 13th, 2026  August 13th, 2026
+  PASS  2026-08-21 reads August 21st, 2026  August 21st, 2026
+data center units
+  PASS  every dossier unit has plain Ask wording  []
+  PASS  gpm reads as gallons per minute  1,200 gallons per minute
+  PASS  a power price reads as dollars per kilowatt hour  $0.047 per kilowatt hour
+  PASS  Ask dollar formatting matches the facility formatter  []
+  PASS  facility order keeps its ordinal in Ask  1st facility
+  PASS  range, alternatives and context stay in facility prose
+the record is all there
+  PASS  every decision is in the pack  429 items
+  PASS  every decision is citable by id, from whichever field carries it  []
+the house voice, because the model writes what it reads
+  PASS  nested verbatim quotes keep their source punctuation exemption
+  PASS  the old quote-pair matcher exposes the nested source colon
+  PASS  a changed nested quotation does not inherit the exact-source exemption
+  PASS  source exemption leaves adjacent editorial ':' visible
+  PASS  source exemption leaves adjacent editorial ';' visible
+  PASS  source exemption leaves adjacent editorial '—' visible
+  PASS  source exemption leaves adjacent editorial '–' visible
+  PASS  source exemption leaves adjacent editorial '“' visible
+  PASS  source exemption leaves adjacent editorial '’' visible
+  PASS  unmatched quotes cannot hide another line's editorial colon
+  PASS  an odd source quote cannot hide adjacent editorial punctuation
+  PASS  no colons outside a quoted source
+  PASS  no semicolons outside a quoted source
+  PASS  no em or en dashes outside a quoted source
+  PASS  no curly quotes outside a quoted source
+  PASS  no bare url reached the pack
+  PASS  the system prompt keeps its own rules
+no verdict may be modelled by example
+  PASS  the pack never says 'blackout'
+  PASS  the pack never says 'will be approved'
+  PASS  the pack never says 'is likely to pass'
+the instruments are current, never the series
+  PASS  no settled day older than the last 14 is shown  found 63931.2
+  FAIL  at most 14 daily peaks reach the pack  15
+  PASS  no hourly array reached the pack
+the index, which is what makes sending a slice safe
+  PASS  every decision has its exact line or is counted and disclosed, oldest settled first  []
+  PASS  listed lines and disclosed omissions account for exactly every decision  278 listed, 151 unlisted of 429
+  PASS  every dossier is still citable from the index, though rolled onto one line  []
+  PASS  every county the dossiers name is present in the rolled head  []
+  PASS  the index never introduces a number the record does not carry  []
+  PASS  no measurement rides on an index line, only identifiers and a closing date  []
+  PASS  every county count in the shape block is the record's own, taken in Python  []
+  PASS  and the shape names every county the record names, and no other  246 counties
+  PASS  the shape block travels inside the index, so it is paid for on every question  3,067 chars
+  PASS  the head claims exactly the facets the shape block carries, and no other  ['By county,'] carried against ['BY COUNTY'] claimed
+  PASS  the index is a fraction of the bodies it stands in for  59960 against 1636888
+the split contract, which the worker cuts on
+  PASS  the core pack carries the 'THE DECISIONS.' mark once  1
+  PASS  nothing above the core mark could be mistaken for a block
+  PASS  the facility pack carries the 'THE DECISIONS.' mark once  1
+  PASS  nothing above the facility mark could be mistaken for a block
+  PASS  every block below the mark starts with an id at the start of a line  []
+  PASS  there are exactly as many blocks as the pack says it holds  780 blocks, 780 declared
+  PASS  the two body fields partition the decisions, none lost and none written twice  156 in the core, 273 carried, 429 in the record
+  PASS  the core carries the decisions it kept, in the record's own order
+  PASS  the sibling field carries exactly what the budget handed it, oldest settled first  ['tx-2026-0001', 'tx-2026-0002', 'tx-2026-0003'] against ['tx-2026-0001', 'tx-2026-0002', 'tx-2026-0003']
+  PASS  ...and never a decision a reader can still act on, whatever the budget cost  []
+  PASS  and every dossier is still in the sibling field  423
+  PASS  every id is unique  0 repeated
+  PASS  every id is one the page's citation pattern can render  []
+  PASS  and every family is present in the count the pack publishes  {'tx': 429, 'county': 61, 'water': 140, 'facility': 150} against {'tx': 429, 'facility': 150, 'county': 61, 'water': 140}
+  PASS  no body contains a blank line, which would split it in two
+the citation map answers to its arguments and to nothing else
+  PASS  with no place pages, every county points at the register  []
+  PASS  naming one place page moves exactly that one county and no other  ['county-bexar']
+  PASS  and the names never move, whatever the pages do
+size, which is a bill and not a warning
+  PASS  the index is under its ceiling of 60000 chars, which is the one every question pays for  59,960
+  PASS  the core pack is under its ceiling of 420000 chars  418677 chars, roughly 104669 tokens
+the core pack fits its ceiling by construction, not by luck
+  PASS  every published body is byte for byte the complete sourced prose
+  PASS  this build's core fits, and reports what the budget cost  418,677 chars, 273 bodies carried
+  PASS  the carried notice is present exactly when a body was handed over  carried 273
+  PASS  the build publishes how far the first rung is  {'full': -1, 'fits': None, 'probe': 4096}
+  PASS  and it is measured against the core this build actually shipped  {'full': -1, 'fits': None, 'probe': 4096}
+  PASS  a record grown just past the first rung still fits  419,188 chars from 430 bodies
+  PASS  and handing a body over was necessary, so this proves the path not the bypass  274 carried, the old shape would be 1,373,377
+  PASS  ...and the old shape went red there, which is what makes that a gate  1,373,377
+  PASS  a record far past the first rung still fits  418,998 chars from 1029 bodies
+  PASS  and it carried a great many bodies rather than going quiet about it  880 carried
+  PASS  ...and the old shape is far over there, more than three times the ceiling  2,810,977
+  PASS  every body is still published, in one field or the other  350 + 1030 against 1380
+  PASS  growth preserves every complete body, not only its id or its block count
+  PASS  no decision with an open window was carried, at any rung  []
+and the core's ceiling can still go red, on the case no rung can give up
+  PASS  a record whose windows are all open overflows the core and says so  1,229,588 chars, 0 carried
+  PASS  and the horizon reports no room rather than a number  {'full': -1, 'fits': -1, 'probe': 4096}
+the index fits its ceiling by construction, not by luck
+  PASS  this build's index fits, and reports what each rung cost  59,960 chars, 269 shortened, 151 unlisted
+  PASS  the shortened notice is present exactly when a line was shortened  shortened 269
+  PASS  the unlisted notice is present exactly when a decision lost its line  unlisted 151
+  PASS  the build publishes how far each rung is, measured against the index it ships  -1 at full lines, -1 before one goes unnamed
+  PASS  and a record already standing on the shortening rung is green, not red  -1 at full lines, 201 before one goes unnamed
+  PASS  and the horizon in the pack is the one measured with the rolled families in it  {'full': -1, 'named': -1, 'fits': None, 'probe': 4096} against {'full': -1, 'named': -1, 'fits': None, 'probe': 4096}
+  PASS  and a rate to read it by, measured off the record rather than assumed  2 a day
+  PASS  a record grown just past the full-line rung still fits  59,914 chars from 178 decisions
+  PASS  and shortening it was necessary, so this proves the path and not the bypass  13 shortened
+  PASS  and nothing was unlisted while shortening was still enough  0 unlisted
+  PASS  and every one of its decisions still has a line to be found on  178 of 178
+  PASS  and every one of them is still citable by id  []
+  PASS  a naming horizon of 0 keeps a valid bounded index  375 decisions, 0 unlisted, {'full': -1, 'named': 0, 'fits': None, 'probe': 4096}
+  PASS  a naming horizon of -1 keeps a valid bounded index  376 decisions, 7 unlisted, {'full': -1, 'named': -1, 'fits': None, 'probe': 4096}
+the three failures the index deletes, planted past the old design's floor
+  PASS  a record far past the old wall still produces an index that fits  59,880 chars from 1029 decisions
+  PASS  and it says how many decisions it could not list, rather than going quiet  751 unlisted
+  PASS  the grown index keeps the same exact disclosure and open-window contract  []
+  PASS  the index contract rejects a missing omission notice
+  PASS  the index contract rejects an incorrect omission count
+  PASS  the index contract rejects a silently missing named decision
+  PASS  the index contract rejects a missing county manifest
+  PASS  even a correctly counted short line may never shorten an open window
+  PASS  even a correctly counted omission may never hide an open window
+  PASS  county coverage survives, so the box can never answer none where the record holds one  []
+  PASS  and the shape block is what carries it, so the check is not answered by the register  3,079 of 59,880
+  PASS  ...and the old shape lost it here, which is what makes that check a gate  97 of 246 counties lost
+  PASS  and every county count is the record's own, not a count of the lines that survived  Harris 106
+  PASS  what rung 3 gives up is naming, and the index says so rather than going silent  751 of 1029 unlisted
+  PASS  and everything it does not name, it counts, so the two add up to the record  278 named plus 751 unlisted against 1029
+  PASS  at this depth the core's rung gives up the same decisions this one did  751 in neither field, 751 unlisted, 926 carried
+  PASS  ...and the old core is not the better alternative here, it is a red build and no pack  751 decisions the old core holds, at 3,254,827 chars against a 420,000 ceiling
+  PASS  and every county a blinded decision names is still counted in full by the shape block  []
+  PASS  and the index still states how many of the total it did not list  751 of 1029
+  PASS  no decision with an open window was shortened  []
+  PASS  and none was unlisted either, at a record ten times the size  []
+and the ceiling can still go red, on the case no rung can give up
+  PASS  a record whose windows are all open overflows the ceiling and says so  190,052 chars from 600 open decisions
+  PASS  and the horizon reports zero room rather than a number  {'full': -1, 'named': -1, 'fits': -1, 'probe': 4096}
+
+ask_pack self-test FAILED

@@ -4,20 +4,18 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.2 on 'One heart tracing AI raised the catch ra' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.4 on 'c38 c39' (box mean 5.8) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "busy art under text (bg edge density 0.09) beneath 'c38 c39' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "top-loaded composition: the bottom third carries 68% of this slide's own average craft density (top 79% / mid 82% / bottom 47% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.6891,
-        0.4853,
-        0.7776
+        0.7857,
+        0.8172,
+        0.4651
       ],
-      "band_ratio": 1.1846
+      "band_ratio": 0.6848
     }
   ],
   "fails": 0,
-  "warns": 4,
+  "warns": 2,
   "verdict": "WARN"
 }

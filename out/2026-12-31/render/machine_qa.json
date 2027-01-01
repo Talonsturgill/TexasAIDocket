@@ -7,25 +7,24 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3151,
-        0.6492,
-        0.6526
+        0.3424,
+        0.7689,
+        0.7445
       ],
-      "band_ratio": 1.1993
+      "band_ratio": 1.1925
     },
     {
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.4 on 'If AI is used in your care, the provider' (box mean 5.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.6681,
-        0.6576,
-        0.8254
+        0.7815,
+        0.8025,
+        0.9007
       ],
-      "band_ratio": 1.1433
+      "band_ratio": 1.0832
     },
     {
       "file": "slide-03.html",
@@ -34,28 +33,25 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3592,
-        0.5147,
-        0.7757
+        0.4622,
+        0.5777,
+        0.8107
       ],
-      "band_ratio": 1.3848
+      "band_ratio": 1.2957
     },
     {
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.0 on 'texasaidocket.com' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "busy art under text (bg edge density 0.04) beneath 'texasaidocket.com' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
-        "worst-point contrast 3.4 on 'c38 c39' (box mean 3.9) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "busy art under text (bg edge density 0.04) beneath 'c38 c39' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "top-loaded composition: the bottom third carries 68% of this slide's own average craft density (top 79% / mid 82% / bottom 47% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.3214,
-        0.6912,
-        0.7169
+        0.7857,
+        0.8172,
+        0.4651
       ],
-      "band_ratio": 1.2299
+      "band_ratio": 0.6848
     },
     {
       "file": "slide-05.html",
@@ -64,41 +60,38 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.4349,
-        0.6366,
-        0.818
+        0.8088,
+        0.75,
+        0.8382
       ],
-      "band_ratio": 1.2814
+      "band_ratio": 1.0467
     },
     {
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "console error: FRAME06 {\"L\":0.06430000000000338,\"spots\":745,\"rows\":52,\"fy\":[263,885],\"D\":4.019747983779329,\"fit\":[40,1040,250,937]}",
+        "console error: FRAME06 {\"fov\":86,\"px\":[19,28,55],\"L\":0.06670000000000312,\"spots\":745,\"rows\":54,\"fy\":[190,882],\"fit\":[50,1030,190,882]}",
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.7794,
-        0.9496,
-        0.7739
+        0.687,
+        0.9391,
+        0.7629
       ],
-      "band_ratio": 0.9307
+      "band_ratio": 0.9598
     },
     {
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.3 on 'Counties' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.4 on 'Emergency districts' (box mean 5.1) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.3 on 'c9 c8 c17' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.7668,
-        0.7143,
-        0.6728
+        0.7248,
+        0.7563,
+        0.7665
       ],
-      "band_ratio": 0.9398
+      "band_ratio": 1.0221
     },
     {
       "file": "slide-08.html",
@@ -120,14 +113,14 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3361,
-        0.7773,
-        0.9908
+        0.3109,
+        0.7794,
+        0.9926
       ],
-      "band_ratio": 1.3866
+      "band_ratio": 1.4023
     }
   ],
   "fails": 0,
-  "warns": 18,
+  "warns": 11,
   "verdict": "WARN"
 }

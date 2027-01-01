@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-31, frame 9 of 9, YOUR TURN (c10 c46). LOOK V2 explainer.
+<!-- BESPOKE, 2026-12-31, frame 9 of 9, YOUR TURN (c10 c46 c47). LOOK V2 explainer.
      THE MAILBOX AND THE FENCE. A low eye (0.85 m) stands on a caliche ranch road on a clear Hill Country morning.
      A dented galvanized rural mailbox on a weathered cedar post stands big at the right, red flag up, its door dropped open
      on a white envelope. A fence of exactly FIG.window_days cedar posts, one per day of the comment window, starts at the
@@ -14,7 +14,7 @@
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
 <h1 class="hook" id="hook" style="left:72px; top:150px; width:620px; font-size:88px; text-align:left">Tell the state by February 1st</h1>
-<p class="dek" id="dek" data-follow="18" style="left:74px; width:540px">Comments close 31 days after the January 1st notice. Put Comments on Proposed Rule 26R019 in the subject line. Each fence post is one day.</p>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:600px">Comments close 31 days after the January 1st notice. Mail the Rules Coordination Office, P.O. Box 13247, Mail Code 4102, Austin 78711. Name Proposed Rule 26R019. Each fence post is one day.</p>
 <script>window.FIG = {"window_days": 31};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -53,7 +53,7 @@ window.renderReady = (async () => {
   if (Object.keys(FIG).length !== 1 || FIG.window_days !== 31) throw new Error('frame 9 carries exactly FIG.window_days');
   const NPOST = FIG.window_days;
 
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'Your turn', counter: '09 / 09', src: 'c10 c46', fit: { min: 80, max: 98, maxLines: 2 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'Your turn', counter: '09 / 09', src: 'c10 c46 c47', fit: { min: 80, max: 98, maxLines: 2 } });
   CH.follow();
   const WORLD = Object.assign({}, W, { clouds: 0.2, fogDensity: 0.0019, span: 0.32, zenith: 0x1850bc });   /* the sky deepens fast above the crest, so the type sits on cobalt sky, not on a wash */
   const R = CH.stage(TXT, gl, WORLD, { fov: FOV, near: 0.05, far: 2500 });
@@ -279,8 +279,9 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.58, fade: 90 }); });
-    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 150, a: 0.4 });
+    ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.4, fade: 120 }); });
+    ['.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.62, fade: 120 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 110, a: 0.22 });
     CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 160 });
   }
   const cx = document.getElementById('art').getContext('2d');

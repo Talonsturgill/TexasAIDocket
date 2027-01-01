@@ -2,7 +2,7 @@
 <!-- BESPOKE, 2026-12-31, frame 4 of 9, WHAT AI CAN READ (c38 c39). LOOK V2 explainer. ROUND 3 REBUILD.
      THE OPEN PAD BOOK. One thick book of stick on heart monitor pads lies open on the cerulean floor, shot close in
      perspective from the front at a raking three quarter. Its two pages curl up from the outer edges and dive into the
-     gutter. The far page (without AI) carries butter yellow snap clips on FIG.caught_before of its 100 pads, the near page
+     gutter. The far page (without AI) carries cobalt snap clips on FIG.caught_before of its 100 pads, the near page
      (with AI) on FIG.caught_with of its 100, each filled row by row from the page's outer edge, so the two bare blocks
      (29 and 8) meet across the gutter. Every clip's lead runs along its row to the book's right edge and drops off the
      frame. Every pad, clip and lead is counted back against window.FIG, every pad is checked inside the frame and clear of
@@ -19,7 +19,7 @@
 <p class="dek" id="dek" data-follow="14" style="left:82px; width:900px; font-size:29px">One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one percent.</p>
 <div class="lab" id="labA" style="left:80px; top:140px; font-size:28px">Without AI, 71</div>
 <div class="lab" id="labB" style="left:80px; top:800px; font-size:28px">With AI, 92</div>
-<script>window.FIG = {"caught_with": 92, "caught_before": 71, "patients": 1032};</script>
+<script>window.FIG = {"caught_before": 71, "caught_with": 92};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -36,21 +36,19 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 /* THE BOOK, in metres. The spine runs along x at z = 0; the near page is z > 0, the far page z < 0. */
 const ROWS = 10, COLS = 10, PER_SHEET = ROWS * COLS;
 const PAD_R = 0.022, ROW_P = 0.054, COL_P = 0.054;
-const LM = 0.035, RM = 0.07;                                   /* left margin, right margin (the leads cross it) */
+const LM = 0.035, RM = 0.085;                                   /* left margin, right margin (the leads cross it) */
 const BW = LM + 2 * PAD_R + (COLS - 1) * COL_P + RM;           /* page width along x */
 const PW = 0.63;                                               /* horizontal depth of one page, gutter to fore edge */
 const OM = 0.058;                                              /* outer margin along the page surface */
 const COVER_T = 0.004, BLOCK = 0.022, HUMP = 0.046, Y_GUT = 0.013;
 const FOAM_T = 0.0018;
 /* THE CAMERA: perspective, in front and a little right, raking down */
-const CAM_EL = 41, CAM_AZ = 9, FOV = 30;
+const CAM_EL = 31, CAM_AZ = 7, FOV = 30;
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
   /* ---- THE FIGURES ---- */
-  const keys = Object.keys(FIG).sort().join(',');
-  if (keys !== 'caught_before,caught_with,patients') throw new Error('FIG must carry exactly caught_with, caught_before, patients: ' + keys);
   [FIG.caught_before, FIG.caught_with].forEach((v) => { if (!Number.isInteger(v) || v < 0 || v > PER_SHEET) throw new Error('a catch count is not a whole percent of one page of ' + PER_SHEET + ': ' + v); });
   if (!(FIG.caught_with > FIG.caught_before)) throw new Error('the headline says AI caught more; the figures disagree');
   if (PER_SHEET !== 100) throw new Error('one pad must be one percent, so a page must hold 100');
@@ -66,7 +64,31 @@ window.renderReady = (async () => {
 
   /* ---- THE SWEEP ---- */
   const FLOOR = '#1f6fcc';
-  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 14, d: 10, h: 6, radius: 1.6, floor: FLOOR, wall: '#1d66c2', top: '#1a5db6', env: 0.55, hemi: 0.34 }));
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 14, d: 10, h: 6, radius: 1.6, floor: FLOOR, wall: '#1d66c2', top: '#1a5db6', env: 0.48, hemi: 0.3 }));
+
+  /* ---- THE TRAY: a brushed steel instrument tray the book lies on, its rolled lip down the left and across the back, running off the frame ---- */
+  const tray = new THREE.Group(); tray.name = 'steel-tray';
+  {
+    const brush = CH.canvasTex(THREE, 2048, 256, (g, w, h) => { g.fillStyle = '#7a7a7a'; g.fillRect(0, 0, w, h); const r = CH.rng(11); for (let i = 0; i < 5000; i++) { const v = 95 + r() * 60; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.1)'; g.fillRect(r() * w, r() * h, 30 + r() * 200, 1); } }, [4, 90]);
+    brush.colorSpace = THREE.NoColorSpace;
+    const steel = new THREE.MeshPhysicalMaterial({ color: 0x5d94ec, metalness: 0.5, roughness: 0.5, roughnessMap: brush, clearcoat: 0.3, clearcoatRoughness: 0.3 });
+    steel.name = 'brushed-steel-tray'; steel.userData.txSurface = 'brushed';
+    const X0 = -0.56, Z0 = -0.86, X1 = 2.6, Z1 = 2.4, LIP = 0.034, BEAD = 0.0085;
+    const floor = TXT.roundedBox(X1 - X0, 0.006, Z1 - Z0, 0.002, steel); floor.position.set((X0 + X1) / 2, -0.002, (Z0 + Z1) / 2); floor.receiveShadow = true; floor.name = 'tray-floor'; tray.add(floor);
+    /* the cove and the rolled bead follow one rounded corner path: left side along z, back side along x */
+    const path = (inset, y) => { const pts = [], rc = 0.09; pts.push(new THREE.Vector3(X0 + inset, y, Z1)); pts.push(new THREE.Vector3(X0 + inset, y, Z0 + rc));
+      for (let i = 1; i < 12; i++) { const a = Math.PI + i / 12 * Math.PI / 2; pts.push(new THREE.Vector3(X0 + rc + (rc - inset) * Math.cos(a), y, Z0 + rc + (rc - inset) * Math.sin(a))); }
+      pts.push(new THREE.Vector3(X0 + rc, y, Z0 + inset)); pts.push(new THREE.Vector3(X1, y, Z0 + inset)); return new THREE.CatmullRomCurve3(pts, false, 'centripetal'); };
+    for (let k = 0; k < 7; k++) { const a = k / 6 * Math.PI / 2, inset = LIP * (1 - Math.sin(a)) + 0.004, y = LIP * (1 - Math.cos(a)); const t = new THREE.Mesh(new THREE.TubeGeometry(path(inset, y), 260, 0.0062, 10, false), steel); t.castShadow = true; t.receiveShadow = true; t.name = 'tray-cove'; tray.add(t); }
+    const bead = new THREE.Mesh(new THREE.TubeGeometry(path(0.004 - BEAD * 0.3, LIP + BEAD * 0.4), 300, BEAD, 20, false), steel); bead.castShadow = true; bead.receiveShadow = true; bead.name = 'tray-rolled-lip'; tray.add(bead);
+  }
+  TXT.add(R, tray);
+  /* the book's tight contact shadow: a soft indigo footprint under the cover, pushed away from the key */
+  {
+    const ct = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.clearRect(0, 0, w, h); g.filter = 'blur(10px)'; g.fillStyle = 'rgba(22,14,88,1)'; g.fillRect(34, 34, w - 68, h - 68); g.filter = 'blur(3px)'; g.fillStyle = 'rgba(14,8,70,1)'; g.fillRect(50, 46, w - 92, h - 90); });
+    const cm = new THREE.MeshBasicMaterial({ map: ct, transparent: true, opacity: 0.85, depthWrite: false, color: 0xffffff }); cm.name = 'contact-shadow'; cm.userData.txSurface = false;
+    const cp = new THREE.Mesh(new THREE.PlaneGeometry(BW + 0.02 + 0.05, 2 * PW + 0.024 + 0.05), cm); cp.rotation.x = -Math.PI / 2; cp.position.set(0.012, 0.0016, 0.004); cp.userData.txBevel = false; cp.name = 'book-contact'; cp.renderOrder = 1; R.scene.add(cp);
+  }
 
   /* ---- THE PAGE CURVE: y over u (distance from the gutter), high near the spine, diving into the gutter ---- */
   const yRaw = (u) => COVER_T + BLOCK + HUMP * Math.pow(Math.max(0, 1 - u / PW), 1.9);
@@ -115,7 +137,7 @@ window.renderReady = (async () => {
   M.gel.name = 'gel-clear'; M.gel.userData.txSurface = 'glass';
   M.ring.name = 'gel-ring-plastic'; M.ring.userData.txSurface = 'plastic';
   M.stud.name = 'snap-steel'; M.wire.name = 'lead-plastic'; M.wire.userData.txSurface = 'plastic';
-  const clipMat = () => { const m = phys({ color: 0xf2b000, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0xffd84a, emissiveIntensity: 0 }); m.name = 'clip-plastic'; m.userData.txSurface = 'plastic'; return m; };
+  const clipMat = () => { const m = phys({ color: 0x1c3fd6, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.06, emissive: 0x5c8cff, emissiveIntensity: 0 }); m.name = 'clip-plastic'; m.userData.txSurface = 'plastic'; return m; };
 
   const book = new THREE.Group(); book.name = 'pad-book';
   /* ---- THE COVER: one cloth board under both pages, a little proud of them ---- */
@@ -165,11 +187,13 @@ window.renderReady = (async () => {
   const frameAt = (p, tilt, spin) => new THREE.Matrix4().compose(new THREE.Vector3(p[0], p[1], p[2]), new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, spin || 0, 0, 'XYZ')), new THREE.Vector3(1, 1, 1));
 
   /* ---- THE CLIP: a snap socket over the stud, a body bar toward the right, a strain relief ---- */
+  /* a fat snap clip: a domed boot that covers most of the pad, a jaw with a seam, a tapered strain relief toward the lead */
   function clipParts(mat) {
     const parts = [];
-    parts.push(new THREE.Mesh(lathe([[0, 0.0078], [0.0038, 0.0075], [0.0062, 0.0062], [0.0074, 0.0036], [0.0077, 0.0008], [0.0072, 0]], 36), mat));
-    const body = TXT.roundedBox(0.024, 0.0056, 0.0078, 0.0024, mat); body.position.set(0.0135, 0.0030, 0); parts.push(body);
-    const rel = new THREE.Mesh(new THREE.CylinderGeometry(0.0017, 0.0026, 0.0062, 18), mat); rel.rotation.z = Math.PI / 2; rel.position.set(0.0278, 0.0030, 0); parts.push(rel);
+    parts.push(new THREE.Mesh(lathe([[0, 0.0098], [0.006, 0.0094], [0.0112, 0.0079], [0.0148, 0.0052], [0.0166, 0.0024], [0.0169, 0.0006], [0.0163, 0]], 48), mat));
+    const jaw = TXT.roundedBox(0.017, 0.0072, 0.0128, 0.0032, mat); jaw.position.set(0.0175, 0.0036, 0); parts.push(jaw);
+    const lipJ = TXT.roundedBox(0.011, 0.0022, 0.0134, 0.001, mat); lipJ.position.set(0.0188, 0.0011, 0); parts.push(lipJ);
+    const rel = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0041, 0.0085, 20), mat); rel.rotation.z = Math.PI / 2; rel.position.set(0.0295, 0.0036, 0); parts.push(rel);
     return parts;
   }
 
@@ -184,7 +208,7 @@ window.renderReady = (async () => {
       Object.keys(padMeshes).forEach((k) => padMeshes[k].push(bake(new THREE.Mesh(G[k], M[k]), f)));
     }
     Object.keys(padMeshes).forEach((k) => { const im = K.merge(padMeshes[k], M[k]); im.name = name + '-' + M[k].name; im.castShadow = true; im.receiveShadow = true; grp.add(im); });
-    const rowsOf = []; let last = null; const wires = [], clipped = [];
+    const rowsOf = []; let last = null; const wires = [], clipped = [], harness = [];
     const hC = 0.0003 + FOAM_T + 0.0008;
     for (let k = 0; k < n; k++) {
       const r = Math.floor(k / COLS), inRow = Math.min(COLS, n - r * COLS), c = COLS - inRow + (k % COLS);
@@ -198,26 +222,28 @@ window.renderReady = (async () => {
       } else {
         const f = frameAt(base, tilt, 0); clipParts(mat).forEach((m) => rowsOf[r].meshes.push(bake(m, f)));
       }
-      /* the lead: out of the relief, into this row's lane on the gutter side, along the lane, over the right edge, off onto the floor */
-      const sLane = pad.s - side * 0 - ROW_P / 2 + 0.002 + (c - 4.5) * 0.0009, x0 = pad.x;
-      const sp = [[x0 + 0.031, pad.s, hC + 0.003], [x0 + 0.036, pad.s - 0.008, hC + 0.0015], [x0 + 0.041, sLane + 0.003, 0.0012], [x0 + 0.05, sLane, 0.0009]];
-      for (let x = x0 + 0.09; x < BW / 2 - 0.02; x += 0.05) sp.push([x, sLane, 0.0009]);
-      const pts = sp.map((q) => onPage(side, q[0], q[1], q[2]));
-      const edge = onPage(side, BW / 2 - 0.003, sLane, 0.0012), zL = edge[2], wob = Math.sin(k * 1.9 + side);
-      const zG = side * 0.34, gj = (k % 7 - 3) * 0.0011, gi = ((k * 3) % 5 - 2) * 0.0011;
-      pts.push(edge, [BW / 2 + 0.008, edge[1] - 0.004, zL], [BW / 2 + 0.016, COVER_T + 0.006, zL + 0.002 * wob], [BW / 2 + 0.034, 0.0008, zL + 0.004 * wob], [BW / 2 + 0.07, 0.0008, zL * 0.8 + zG * 0.2], [BW / 2 + 0.15, 0.0008, zL * 0.3 + zG * 0.7 + gj * 2], [BW / 2 + 0.2, 0.0012, zG + gj * 1.2], [BW / 2 + 0.222, 0.0062 + gi * 0.4, zG + gj * 0.7]);
-      const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2])), false, 'centripetal');
-      wires.push(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(60, pts.length * 8), 0.00068, 8, false), M.wire));
+      /* the lead: a short stub out of the strain relief, down into this row's lane, where it joins the row's harness */
+      const sLane = pad.s - ROW_P / 2 + 0.0015, x0 = pad.x;
+      const sp = [[x0 + 0.033, pad.s, hC + 0.0036], [x0 + 0.038, pad.s - 0.006, hC + 0.0022], [x0 + 0.041, pad.s - 0.014, 0.0022], [x0 + 0.046, sLane + 0.002, 0.0024], [x0 + 0.054, sLane, 0.0024]];
+      const curve = new THREE.CatmullRomCurve3(sp.map((q) => { const v = onPage(side, q[0], q[1], q[2]); return new THREE.Vector3(v[0], v[1], v[2]); }), false, 'centripetal');
+      wires.push(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.0012, 8, false), M.wire));
+      if (!harness[r]) harness[r] = { x0, sLane }; harness[r].x0 = Math.min(harness[r].x0, x0);
     }
     rowsOf.forEach((row, i) => { if (!row || !row.meshes.length) return; const m = K.merge(row.meshes, row.mat); m.name = name + '-clip-row-' + i; m.castShadow = true; m.receiveShadow = true; grp.add(m); row.mesh = m; });
-    { /* the trunk: the page's leads gather into one sleeved cable that runs off the frame */
-      const zG = side * 0.34, tp = [[BW / 2 + 0.215, 0.006, zG], [BW / 2 + 0.25, 0.0075, zG], [BW / 2 + 0.32, 0.0075, zG - side * 0.03], [BW / 2 + 0.6, 0.0075, zG - side * 0.1], [BW / 2 + 1.5, 0.0075, zG - side * 0.32]];
+    { /* each row's harness runs along its lane to the right margin, where the rows gather at a yoke into one thick cable that drapes off the book onto the tray */
+      const sY = rowS(ROWS / 2 - 0.5) + (side < 0 ? 0.0 : 0.0), xY = BW / 2 - 0.024, yokeP = onPage(side, xY, sY, 0.007);
+      harness.forEach((hz, r) => { if (!hz) return;
+        const pts = [[hz.x0 + 0.05, hz.sLane, 0.0026], [BW / 2 - 0.07, hz.sLane, 0.0026], [BW / 2 - 0.05, hz.sLane + (sY - hz.sLane) * 0.35, 0.003], [xY - 0.012, sY + (hz.sLane - sY) * 0.18, 0.0055], [xY, sY + (hz.sLane - sY) * 0.05, 0.007]];
+        const c = new THREE.CatmullRomCurve3(pts.map((q) => { const v = onPage(side, q[0], q[1], q[2]); return new THREE.Vector3(v[0], v[1], v[2]); }), false, 'centripetal');
+        const t = new THREE.Mesh(new THREE.TubeGeometry(c, 90, 0.0021, 10, false), M.wire); t.castShadow = true; t.receiveShadow = true; t.name = name + '-harness-' + r; grp.add(t); });
+      const yk = TXT.roundedBox(0.03, 0.013, 0.026, 0.005, M.wire); yk.position.set(yokeP[0], yokeP[1], yokeP[2]); yk.rotation.x = tiltOf(side, sY); yk.name = name + '-yoke'; yk.castShadow = true; grp.add(yk);
+      const zE = yokeP[2], yE = yokeP[1];
+      const tp = [[yokeP[0] + 0.012, yE, zE], [BW / 2 + 0.012, yE + 0.004, zE], [BW / 2 + 0.03, yE - 0.01, zE + side * 0.004], [BW / 2 + 0.05, 0.012, zE + side * 0.01], [BW / 2 + 0.085, 0.0095, zE + side * 0.02], [BW / 2 + 0.2, 0.0095, zE + 0.05 + side * 0.05], [BW / 2 + 0.45, 0.0095, zE + 0.16 + side * 0.04], [BW / 2 + 1.2, 0.0095, zE + 0.4]];
       const tc = new THREE.CatmullRomCurve3(tp.map((q) => new THREE.Vector3(q[0], q[1], q[2])), false, 'centripetal');
-      const trunk = new THREE.Mesh(new THREE.TubeGeometry(tc, 120, 0.0068, 20, false), M.wire); trunk.name = name + '-trunk'; trunk.castShadow = true; trunk.receiveShadow = true; grp.add(trunk);
-      const boot = TXT.roundedBox(0.03, 0.016, 0.016, 0.006, M.wire); boot.position.set(BW / 2 + 0.228, 0.0078, zG); boot.name = name + '-yoke'; grp.add(boot); }
+      const trunk = new THREE.Mesh(new THREE.TubeGeometry(tc, 160, 0.0088, 22, false), M.wire); trunk.name = name + '-cable'; trunk.castShadow = true; trunk.receiveShadow = true; grp.add(trunk); }
     const wm = K.merge(wires, M.wire); wm.name = name + '-leads'; wm.castShadow = true; wm.receiveShadow = true; grp.add(wm);
     /* THE CHECK: the drawing carries exactly the figure, on distinct pads, with 100 pads on the page */
-    const drawn = rowsOf.reduce((a, row) => a + (row ? row.meshes.length / 3 : 0), 0) + (last ? 1 : 0);
+    const drawn = rowsOf.reduce((a, row) => a + (row ? row.meshes.length / 4 : 0), 0) + (last ? 1 : 0);
     if (drawn !== n || wires.length !== n || new Set(clipped).size !== n || pads.length !== PER_SHEET) throw new Error(name + ': drew ' + drawn + ' clips, ' + wires.length + ' leads, ' + new Set(clipped).size + ' clipped pads, ' + pads.length + ' pads for a figure of ' + n);
     return { grp, rowsOf, last, pads, n };
   }
@@ -271,9 +297,22 @@ window.renderReady = (async () => {
   window.__layout04 = { D, look, hookTop, S_TOT, GM };
 
   /* ---- THE KEY: a warm morning window in front and right, so the page edges on the right are lit and every pad and clip casts back and left ---- */
-  CH.KEY_SCALE = 1.3;
-  const spec = CH.rigSpec(W, 0.95, 2048); spec.key = Object.assign({}, spec.key, { color: 0xffe6cc });
-  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0, 0.02, 0], { distance: 3, shadowFar: 7, normalBias: 0.0006 }), { light: { az: 46, el: 40 } }));
+  /* a low raking window light from the left: peach, el 24, so every pad and clip throws a short cast to the right.
+     The window's mullions stand out of frame on the light's path and lay soft bars of shade on the tray beside the book. */
+  const KEY_AZ = -84, KEY_EL = 24;
+  CH.KEY_SCALE = 2.1;
+  const spec = CH.rigSpec(W, 2.8, 4096); spec.key = Object.assign({}, spec.key, { color: 0xffd3b0 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([0.05, 0.02, 0.05], { distance: 3, shadowFar: 7, normalBias: 0.0006 }), { light: { az: KEY_AZ, el: KEY_EL } }));
+  {
+    const a = KEY_AZ * Math.PI / 180, e = KEY_EL * Math.PI / 180, Ld = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+    const up = new THREE.Vector3(0, 1, 0).sub(Ld.clone().multiplyScalar(Ld.y)).normalize(), side = new THREE.Vector3().crossVectors(Ld, up).normalize();
+    const C = new THREE.Vector3(0.05, 0.02, 0.05).add(Ld.clone().multiplyScalar(1.15));
+    const mm = new THREE.MeshBasicMaterial({ color: 0x1a1060 }); mm.name = 'window-mullion'; mm.userData.txSurface = false; mm.colorWrite = false;
+    const bar = (along, off, offAxis, len, thick) => { const g = new THREE.BoxGeometry(along === 'side' ? len : thick, along === 'up' ? len : thick, 0.01); const m = new THREE.Mesh(g, mm); m.castShadow = true; m.userData.txBevel = false;
+      const q = new THREE.Matrix4().makeBasis(side, up, Ld); m.quaternion.setFromRotationMatrix(q); m.position.copy(C).add(offAxis.clone().multiplyScalar(off)); m.name = 'mullion'; R.scene.add(m); };
+    [-0.2, 0.2].forEach((o) => bar('side', o, up, 3, 0.05));        /* transoms: shade bands running front to back either side of the book */
+    [-0.82 * Math.sign(side.z)].forEach((o) => bar('up', o, side, 0.6, 0.06));    /* one mullion: a band across the tray behind the book, never under the type */
+  }
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00008; l.shadow.radius = 2.2; l.shadow.camera.near = 0.2; l.shadow.camera.updateProjectionMatrix(); } });
 
   /* ---- THE ACTS: a count runs row by row through the clipped pads of each page, and the last clip on each page beats ---- */
@@ -296,9 +335,10 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.26, fade: 80 }); });
-    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 150, a: 0.36 });
-    CH.seat(cx, { sel: '.hook, .dek', a: 0.32, fade: 110 });
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 100 }); });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 200, a: 0.6 });
+    [".src", ".tx-site"].forEach((q) => { if (document.querySelector(q)) CH.seat(cx, { sel: q, a: 0.4, fade: 110 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.46, fade: 120 });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

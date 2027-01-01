@@ -1,0 +1,320 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 7 of 9, THE NEXT PARAGRAPH (c9 c8 c17). LOOK V2 explainer.
+     THE KEY BOARD. A varnished oak key board screwed to a painted teal brick station wall in raking morning sun: seven
+     turned brass hooks in two rows, four over three, seven ambulance keys on split rings, six hanging bare and one,
+     the key for other first licenses, wearing a thick orange tag on a beaded chain. Every key, hook and tag is counted
+     from window.FIG. The camera stands turned 20 degrees to the right of square on, so the board runs past both frame
+     edges and every key throws its own shadow on the oak. Type on the painted brick above the board. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+  .lab { font-size:24px; padding:4px 13px 5px; line-height:1.1; white-space:nowrap; transform:translate(-50%, 0); border-radius:22px; }
+</style>
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:134px; width:920px">The next paragraph lets these six skip it</h1>
+<p class="dek" id="dek" data-follow="18" style="left:82px; width:900px; font-size:29px">As printed, the list doesn't apply to license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups. The state law itself doesn't change.</p>
+<div class="lab" id="lab0">Renewals</div>
+<div class="lab" id="lab1">Cities</div>
+<div class="lab" id="lab2">Counties</div>
+<div class="lab" id="lab3">Emergency<br>districts</div>
+<div class="lab" id="lab4">Hospitals</div>
+<div class="lab" id="lab5">Volunteer<br>groups</div>
+<div class="lab" id="lab6">Other first<br>licenses</div>
+<script>window.FIG = {"kinds_listed": 6, "keys_total": 7};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const LABELS = ["Renewals", "Cities", "Counties", "Emergency districts", "Hospitals", "Volunteer groups", "Other first licenses"];
+const TAGGED = "Other first licenses";
+
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  /* ---- THE FIGURES ---- */
+  const fk = Object.keys(FIG).sort().join(',');
+  if (fk !== 'keys_total,kinds_listed') throw new Error('FIG must carry exactly kinds_listed and keys_total: ' + fk);
+  if (!Number.isInteger(FIG.keys_total) || !Number.isInteger(FIG.kinds_listed)) throw new Error('FIG counts must be whole numbers');
+  if (LABELS.length !== FIG.keys_total) throw new Error(LABELS.length + ' labels for ' + FIG.keys_total + ' keys');
+  const NT = FIG.keys_total - FIG.kinds_listed;   /* keys that carry the tag */
+  if (NT !== 1) throw new Error('the copy names one tagged key, the figures give ' + NT);
+  if (LABELS.indexOf(TAGGED) !== FIG.keys_total - 1) throw new Error('the tagged key must be the last label');
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The next paragraph", counter: "07 / 09", src: "c9 c8 c17", fit: { min: 70, max: 86, maxLines: 2 } });
+  const rng = CH.rng(70731);
+
+  /* ---- THE CAMERA: turned 20 degrees right of square on, a 24 degree lens, the board centre low in frame ---- */
+  const FOV = 36, TURN = 32 * Math.PI / 180, DIST = 1.78;   /* close and turned hard: the rows recede left, the tagged key is nearest the lens */
+  const BTOP = 1.80, BC = [0, BTOP - 0.36, 0];     /* the board's top edge and the middle of its keys, metres */
+  const from = [BC[0] + 0.10 + DIST * Math.sin(TURN), BTOP - 0.1, DIST * Math.cos(TURN)];   /* eye just under the board top: its edge lies near level above the rows */
+  const W2 = Object.assign({}, W);
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.1, far: 200, fog: 0 });
+  const look = CH.aim(THREE, R, TXT, from, [BC[0] + 0.04, BTOP - 0.31, 0.03], 578, 818, FOV);
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 12, d: 10, h: 5, env: 0.42, hemi: 0.22 }));   /* the environment the brass and chrome reflect; the brick wall hides its sweep */
+
+  /* ---- THE WALL: painted running bond brick, teal over a cream dado, its mortar sunk under the paint ---- */
+  const BW = 0.215, BH = 0.065, MJ = 0.011, CW = BW + MJ, CHh = BH + MJ;
+  const TW = 4, TH = 16;                            /* the tile: 4 bricks by 16 courses */
+  const brickTex = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 911 : 911), sx = w / (TW * CW), sy = h / (TH * CHh);
+    g.fillStyle = bump ? '#3a3a3a' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let c = 0; c < TH; c++) {
+      const off = (c % 2) * CW / 2;
+      for (let b = -1; b <= TW; b++) {
+        const x = (b * CW + off) * sx, y = c * CHh * sy, bw = BW * sx, bh = BH * sy, v = r();
+        if (bump) {
+          const gr = g.createLinearGradient(0, y, 0, y + bh); gr.addColorStop(0, '#9c9c9c'); gr.addColorStop(0.12, '#d2d2d2'); gr.addColorStop(0.85, '#cacaca'); gr.addColorStop(1, '#8c8c8c');
+          g.fillStyle = gr; g.beginPath(); g.roundRect(x + 1, y + 1, bw - 2, bh - 2, 7); g.fill();
+        } else {
+          const k = 238 + Math.round(v * 17); g.fillStyle = 'rgb(' + k + ',' + k + ',' + k + ')'; g.beginPath(); g.roundRect(x, y, bw, bh, 6); g.fill();
+        }
+      }
+    }
+    for (let p = 0; p < 5200; p++) {   /* pits and drags in the paint over the brick face */
+      const s = 0.8 + Math.pow(r(), 3) * 3; g.fillStyle = bump ? 'rgba(40,40,40,' + (0.25 + 0.4 * r()) + ')' : 'rgba(200,200,200,' + (0.06 + 0.08 * r()) + ')';
+      g.beginPath(); g.ellipse(r() * w, r() * h, s, s * 0.7, r() * 3, 0, 7); g.fill();
+    }
+  };
+  const wallMap = CH.canvasTex(THREE, 2048, 2048, brickTex(false), [3, 3]);
+  const wallBump = CH.canvasTex(THREE, 2048, 2048, brickTex(true), [3, 3]); wallBump.colorSpace = THREE.NoColorSpace;
+  const TILE = [TW * CW, TH * CHh];
+  const wallGeo = (w, h) => { const geo = new THREE.PlaneGeometry(w, h); const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / TILE[0] / 3, uv.getY(i) * h / TILE[1] / 3); return geo; };
+  const teal = new THREE.MeshPhysicalMaterial({ color: 0x12809a, map: wallMap, bumpMap: wallBump, bumpScale: 3.2, roughness: 0.62, clearcoat: 0.18, clearcoatRoughness: 0.5 }); teal.name = 'painted-brick-teal';
+  const cream = new THREE.MeshPhysicalMaterial({ color: 0xf3e2c4, map: wallMap, bumpMap: wallBump, bumpScale: 3.2, roughness: 0.6, clearcoat: 0.18, clearcoatRoughness: 0.5 }); cream.name = 'painted-brick-cream';
+  const DADO = 0.82;                                /* the cream dado line, metres up the wall */
+  const upper = new THREE.Mesh(wallGeo(8, 4), teal); upper.position.set(0, DADO + 2, 0); upper.receiveShadow = true; R.scene.add(upper);
+  const lower = new THREE.Mesh(wallGeo(8, DADO), cream); lower.position.set(0, DADO / 2, 0); lower.receiveShadow = true; R.scene.add(lower);
+  /* the chair rail between them, a painted moulding with a real round */
+  const railM = new THREE.MeshPhysicalMaterial({ color: 0x1f56c4, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.2 }); railM.name = 'rail-paint';
+  const rail = TXT.roundedBox(8, 0.06, 0.03, 0.012, railM); rail.position.set(0, DADO, 0.015); rail.castShadow = rail.receiveShadow = true; R.scene.add(rail);
+
+  /* ---- THE BOARD: varnished oak, a routed rounded edge, four brass screws, standing off the brick on a cleat ---- */
+  const BWID = 2.9, BHT = 1.35, BTH = 0.032, BZ = 0.012;   /* tall enough to run off the foot of the frame */
+  /* flat sawn pale ash, painted at the board's own aspect so nothing stretches: cathedral growth rings around a
+     wandering pith, early wood pale, late wood a thin honey line, open pores along the rings, a few pin knots */
+  const TEXW = 4096, TEXH = Math.round(4096 * BHT / (BWID / 2));   /* two repeats across the board: about 0.7 mm a texel */
+  const ashTex = (bump) => (g, w, h) => {
+    const r = CH.rng(4243);
+    g.fillStyle = bump ? '#8a8a8a' : '#ffffff'; g.fillRect(0, 0, w, h);
+    /* cathedral rings as stroked, anti aliased contours: around each pith the ring k sits at |y - pc| = (k - arch(x)) * sp,
+       where arch is periodic in x so the two repeats meet without a seam */
+    const piths = [h / 6, h / 2, h * 5 / 6], sp = h / 250, NR = Math.floor(h / 6 / sp);   /* NR rings each side: no pith's rings reach the next */
+    piths.forEach((pc, pi) => {
+      const ph = r(), A = 4 + r() * 5;
+      const arch = (x) => A * (1 - Math.cos(2 * Math.PI * (x / w - ph))) / 2 + Math.sin(x / w * 2 * Math.PI * 3 + pi) * 0.5;
+      for (let k = 0; k < NR; k++) {
+        const late = r(), lw = bump ? 2.2 : 1.6 + late * 2.4;
+        g.strokeStyle = bump ? 'rgba(40,40,40,' + (0.3 + 0.3 * late) + ')' : 'rgba(' + (150 - late * 30) + ',' + (98 - late * 25) + ',' + (40 - late * 10) + ',' + (0.12 + 0.2 * late) + ')';
+        g.lineWidth = lw;
+        [-1, 1].forEach((sg) => {
+          g.beginPath(); let on = false;
+          for (let x = 0; x <= w; x += 6) {
+            const dd = (k + 0.5 - arch(x)) * sp;
+            if (dd <= 0) { if (on) { g.stroke(); g.beginPath(); on = false; } continue; }
+            const y = pc + sg * dd; if (on) g.lineTo(x, y); else { g.moveTo(x, y); on = true; }
+          }
+          if (on) g.stroke();
+        });
+      }
+    });
+    for (let i = 0; i < 2600; i++) {                 /* fine hairline grain between the rings, short and crisp */
+      const y = r() * h, ph = r() * 6.28, a = 0.5 + r() * 2.5, x0 = r() * w, len = 120 + r() * 700;
+      g.strokeStyle = bump ? 'rgba(30,30,30,' + (0.25 + 0.3 * r()) + ')' : 'rgba(130,84,36,' + (0.08 + 0.14 * r()) + ')';
+      g.lineWidth = 0.6 + r() * 0.8; g.beginPath();
+      for (let x = x0; x <= x0 + len; x += 10) { const yy = y + Math.sin(x / w * 12.56 + ph) * a; if (x > x0) g.lineTo(x, yy); else g.moveTo(x, yy); }
+      g.stroke();
+    }
+    for (let p = 0; p < 9000; p++) {                 /* pores, short dashes along the grain */
+      const x = r() * w, y = r() * h, l = 3 + r() * 10; g.fillStyle = bump ? 'rgba(30,30,30,0.5)' : 'rgba(120,80,40,' + (0.14 + 0.16 * r()) + ')'; g.fillRect(x, y, l, 1 + 0.6 * r());
+    }
+    [[0.62, 0.36], [0.27, 0.73]].forEach(([u, v]) => {   /* two pin knots with their ring swirl */
+      const x = u * w, y = v * h; for (let k = 6; k > 0; k--) { g.strokeStyle = bump ? 'rgba(40,40,40,0.35)' : 'rgba(140,84,36,' + (0.12 + 0.05 * k) + ')'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 5 + k * 7, 3 + k * 3, 0, 0, 7); g.stroke(); }
+      g.fillStyle = bump ? '#333' : 'rgba(110,62,26,0.85)'; g.beginPath(); g.ellipse(x, y, 7, 4.5, 0, 0, 7); g.fill();
+    });
+    for (let p = 0; p < 60; p++) {                   /* handling wear: a few soft scuffs in the varnish */
+      g.fillStyle = bump ? 'rgba(170,170,170,0.2)' : 'rgba(255,255,255,0.05)'; g.beginPath(); g.ellipse(r() * w, r() * h, 20 + r() * 60, 4 + r() * 10, r() * 3, 0, 7); g.fill();
+    }
+  };
+  const oakMap = CH.canvasTex(THREE, TEXW, TEXH, ashTex(false), [2, 1]); oakMap.anisotropy = 16;
+  const oakBump = CH.canvasTex(THREE, TEXW, TEXH, ashTex(true), [2, 1]); oakBump.colorSpace = THREE.NoColorSpace; oakBump.anisotropy = 16;
+  const oak = new THREE.MeshPhysicalMaterial({ color: 0xe6c07a, map: oakMap, bumpMap: oakBump, bumpScale: 1.1, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.2 }); oak.name = 'ash-board-varnished-wood';
+  const board = TXT.roundedBox(BWID, BHT, BTH, 0.014, oak, { segments: 6 });
+  board.position.set(BC[0], BTOP - BHT / 2, BZ + BTH / 2); TXT.add(R, board);
+  const cleat = TXT.roundedBox(BWID - 0.1, BHT - 0.1, BZ, 0.003, oak); cleat.position.set(BC[0], BTOP - BHT / 2, BZ / 2); R.scene.add(cleat);
+  const FACE = BZ + BTH;                            /* the board's face, z */
+  const brass = new THREE.MeshPhysicalMaterial({ color: 0xe0a848, metalness: 1, roughness: 0.26, clearcoat: 0.3, clearcoatRoughness: 0.3 }); brass.name = 'brass-hook';
+  const screwAt = (x, y, parent) => {
+    const h = TXT.lathe([[0, 0], [0.0062, 0], [0.0064, 0.0008], [0.0052, 0.0022], [0.003, 0.0029], [0, 0.003]], brass, { segments: 32 });
+    h.rotation.x = Math.PI / 2; h.position.set(x, y, FACE); h.castShadow = true; parent.add(h);
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.0095, 0.0011, 0.0012), new THREE.MeshStandardMaterial({ color: 0x5a3a14, roughness: 0.8 }));
+    slot.position.set(x, y, FACE + 0.0029); slot.rotation.z = rng() * 3; slot.userData.txBevel = false; parent.add(slot);
+  };
+  [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => screwAt(BC[0] + sx * 0.62, BTOP - 0.035 + (sy < 0 ? -0.5 : 0), R.scene));
+
+  /* ---- THE HOOKS, THE RINGS AND THE KEYS ---- */
+  const steel = new THREE.MeshPhysicalMaterial({ color: 0xdfe6ee, metalness: 1, roughness: 0.2 }); steel.name = 'chrome-split-ring';
+  const nickel = new THREE.MeshPhysicalMaterial({ color: 0xcfd6de, metalness: 1, roughness: 0.3 }); nickel.name = 'nickel-key-blade';
+  const bladeBrass = new THREE.MeshPhysicalMaterial({ color: 0xe8b860, metalness: 1, roughness: 0.3 }); bladeBrass.name = 'brass-key-blade';
+  const HEADS = [0x1f56c4, 0x2ab3a6, 0xffc83d, 0x6a4fd0, 0x2f8fe0, 0xd94f9a, 0x244a9e];
+  const rubber = HEADS.map((c, i) => { const m = new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.62, sheen: 0.4, sheenRoughness: 0.6, sheenColor: 0xffffff }); m.name = 'rubber-key-head-' + i; return m; });
+
+  /* the key head: a rounded fob outline with its ring hole, extruded with a real bevel and three grip ridges */
+  const headShape = () => {
+    const s = new THREE.Shape(), w = 0.021, t = 0.004, b = -0.043;
+    s.moveTo(-0.008, t); s.quadraticCurveTo(0, t + 0.007, 0.008, t);
+    s.bezierCurveTo(0.018, t - 0.002, w + 0.002, -0.012, w, -0.024);
+    s.bezierCurveTo(w - 0.001, -0.036, 0.014, b, 0.007, b); s.lineTo(-0.007, b);
+    s.bezierCurveTo(-0.014, b, -w + 0.001, -0.036, -w, -0.024);
+    s.bezierCurveTo(-w - 0.002, -0.012, -0.018, t - 0.002, -0.008, t);
+    const hole = new THREE.Path(); hole.absarc(0, -0.0015, 0.0042, 0, Math.PI * 2, true); s.holes.push(hole);
+    return s;
+  };
+  const headGeo = new THREE.ExtrudeGeometry(headShape(), { depth: 0.0105, bevelEnabled: true, bevelThickness: 0.0028, bevelSize: 0.0024, bevelSegments: 6, curveSegments: 28 });
+  headGeo.translate(0, 0, -0.00525);
+  /* the blade: a shouldered stub and a toothed blade with an angled tip, extruded thin with a small bevel */
+  const bladeGeo = (seed) => {
+    const r = CH.rng(seed), s = new THREE.Shape(), L = 0.066, hw = 0.0052;
+    s.moveTo(-0.0085, 0); s.lineTo(0.0085, 0); s.lineTo(0.0085, -0.006); s.lineTo(hw, -0.0085);
+    s.lineTo(hw, -L + 0.006); s.lineTo(0.0008, -L);
+    const teeth = 7, y0 = -L + 0.004, y1 = -0.011;
+    s.lineTo(-hw + 0.0012, -L + 0.0035);
+    for (let k = 0; k < teeth; k++) { const y = y0 + (y1 - y0) * (k + 0.5) / teeth, d = 0.0012 + r() * 0.0024; s.lineTo(-hw + d, y - 0.0016); s.lineTo(-hw, y + 0.0012); }
+    s.lineTo(-hw, -0.0085); s.lineTo(-0.0085, -0.006); s.lineTo(-0.0085, 0);
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.0021, bevelEnabled: true, bevelThickness: 0.0004, bevelSize: 0.0004, bevelSegments: 2 });
+    g.translate(0, 0, -0.00105); return g;
+  };
+  const groove = new THREE.MeshStandardMaterial({ color: 0x3a4250, metalness: 1, roughness: 0.45 }); groove.name = 'blade-groove-steel';
+
+  const makeKey = (i) => {
+    const key = new THREE.Group();
+    const head = new THREE.Mesh(headGeo, rubber[i]); key.add(head);
+    const ridgeM = rubber[i];
+    for (let k = 0; k < 3; k++) { const rd = TXT.roundedBox(0.022 - k * 0.003, 0.0016, 0.0014, 0.0006, ridgeM); rd.position.set(0, -0.027 - k * 0.0042, 0.0084); key.add(rd); }
+    const bl = new THREE.Mesh(bladeGeo(100 + i), i % 3 === 1 ? bladeBrass : nickel); bl.position.set(0, -0.041, 0); key.add(bl);
+    const gv = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.045, 0.0006), groove); gv.position.set(0.0012, -0.041 - 0.036, 0.0013); gv.userData.txBevel = false; key.add(gv);
+    key.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    return key;
+  };
+
+  /* the hook: a turned rosette screwed to the oak, an arm out of it and a turned up tip with a ball */
+  const makeHook = () => {
+    const g = new THREE.Group();
+    const ros = TXT.lathe([[0, 0], [0.017, 0], [0.0172, 0.0016], [0.0158, 0.0026], [0.0122, 0.0031], [0.0118, 0.0038], [0.0072, 0.0046], [0.0052, 0.0062], [0, 0.0064]], brass, { segments: 48 });
+    ros.rotation.x = Math.PI / 2; g.add(ros);
+    const arm = TXT.tube([[0, 0, 0.005], [0, -0.0012, 0.03], [0, -0.0005, 0.048], [0, 0.007, 0.058], [0, 0.017, 0.06]], 0.0041, brass, { segments: 48, radial: 18 }); g.add(arm);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.0054, 24, 16), brass); ball.position.set(0, 0.019, 0.06); g.add(ball);
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    return g;
+  };
+
+  /* the thick orange tag: a rounded card with a steel grommet and two embossed bars, on a beaded chain */
+  const tagM = new THREE.MeshStandardMaterial({ color: 0x5a1a06, emissive: CH.ACCENT, emissiveIntensity: 0.92, roughness: 0.5, toneMapped: false }); tagM.userData.txSurface = 'plastic'; tagM.name = 'tag-paint-ember';
+  const tagBarM = new THREE.MeshStandardMaterial({ color: 0x3a1004, emissive: CH.ACCENT, emissiveIntensity: 0.62, roughness: 0.6, toneMapped: false }); tagBarM.name = 'tag-paint-ember-bar';
+  const makeTag = () => {
+    const g = new THREE.Group(), TW_ = 0.064, TH_ = 0.098, TD = 0.0055;
+    const s = new THREE.Shape(), r = 0.01;
+    s.moveTo(-TW_ / 2 + r, 0); s.lineTo(TW_ / 2 - r, 0); s.quadraticCurveTo(TW_ / 2, 0, TW_ / 2, -r);
+    s.lineTo(TW_ / 2, -TH_ + r); s.quadraticCurveTo(TW_ / 2, -TH_, TW_ / 2 - r, -TH_); s.lineTo(-TW_ / 2 + r, -TH_); s.quadraticCurveTo(-TW_ / 2, -TH_, -TW_ / 2, -TH_ + r);
+    s.lineTo(-TW_ / 2, -r); s.quadraticCurveTo(-TW_ / 2, 0, -TW_ / 2 + r, 0);
+    const hole = new THREE.Path(); hole.absarc(0, -0.011, 0.0042, 0, Math.PI * 2, true); s.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: TD, bevelEnabled: true, bevelThickness: 0.0014, bevelSize: 0.0014, bevelSegments: 4, curveSegments: 20 }); geo.translate(0, 0, -TD / 2);
+    const card = new THREE.Mesh(geo, tagM); g.add(card);
+    const grom = new THREE.Mesh(new THREE.TorusGeometry(0.0054, 0.0016, 12, 32), steel); grom.position.set(0, -0.011, TD / 2 + 0.0012); g.add(grom);
+    const grom2 = grom.clone(); grom2.position.z = -TD / 2 - 0.0012; g.add(grom2);
+    [[0.042, -0.04], [0.042, -0.053], [0.028, -0.066], [0.042, -0.079]].forEach(([w, y]) => { const b = TXT.roundedBox(w, 0.0042, 0.0012, 0.0005, tagBarM); b.position.set(-0.044 / 2 + w / 2, y + 0.004, TD / 2 + 0.0016); g.add(b); });
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    return g;
+  };
+  const beadM = new THREE.MeshPhysicalMaterial({ color: 0xd9e1ea, metalness: 1, roughness: 0.22 }); beadM.name = 'bead-chain-steel';
+  const beadChain = (pts) => {
+    const c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2]))), L = c.getLength(), n = Math.floor(L / 0.0034);
+    const geo = new THREE.SphereGeometry(0.00145, 12, 8), im = new THREE.InstancedMesh(geo, beadM, n), m4 = new THREE.Matrix4();
+    for (let k = 0; k < n; k++) { const p = c.getPointAt(k / (n - 1)); m4.makeTranslation(p.x, p.y, p.z); im.setMatrixAt(k, m4); }
+    im.castShadow = true; im.userData.txBevel = false; return { mesh: im, beads: n };
+  };
+
+  /* the layout: four over three, the lower row set between the upper hooks; the tagged key last, lower right */
+  const S = 1.45, SP = 0.262, YT = BTOP - 0.046, YB = BTOP - 0.313;   /* S: keys and hooks hand sized; the lower row tucks up between the upper keys */
+  const spots = [];
+  for (let k = 0; k < 4; k++) spots.push([BC[0] + (k - 1.5) * SP, YT]);
+  for (let k = 0; k < 3; k++) spots.push([BC[0] + (k - 1) * SP, YB]);
+  if (spots.length !== FIG.keys_total) throw new Error('laid out ' + spots.length + ' hooks for ' + FIG.keys_total + ' keys');
+
+  const RING_R = 0.0165, ARM_Z = FACE + 0.046 * S;
+  const keys = [], tags = [];
+  let hooksBuilt = 0;
+  spots.forEach(([x, y], i) => {
+    const hk = makeHook(); hk.scale.setScalar(S); hk.position.set(x, y, FACE); R.scene.add(hk); hooksBuilt++;
+    /* the pivot is where the ring sits in the hook's arm; everything that hangs swings about it */
+    const piv = new THREE.Group(); piv.position.set(x, y - 0.0046 * S, ARM_Z); piv.scale.setScalar(S); piv.rotation.z = [0.07, -0.05, 0.1, -0.08, -0.06, 0.09, 0.04][i]; R.scene.add(piv);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.00135, 12, 64), steel); ring.position.set(0, -RING_R, 0); ring.castShadow = true; piv.add(ring);
+    const ring2 = ring.clone(); ring2.position.z = 0.0018; ring2.scale.setScalar(0.985); piv.add(ring2);   /* a split ring is two turns */
+    const key = makeKey(i); key.position.set(0.0012, -2 * RING_R + 0.0015, 0.001); key.rotation.set(-0.03, (rng() - 0.5) * 0.9, (rng() - 0.5) * 0.08); piv.add(key);
+    keys.push({ piv, key, label: LABELS[i] });
+    if (LABELS[i] === TAGGED) {
+      const tp = new THREE.Group(); tp.position.set(-RING_R * 0.6, -RING_R * 1.75, 0.006); piv.add(tp);   /* the chain leaves the ring on the window side */
+      const ch = beadChain([[0, 0, 0], [-0.005, -0.014, 0.005], [-0.009, -0.028, 0.009], [-0.0105, -0.038, 0.011]]); tp.add(ch.mesh);
+      const tag = makeTag(); tag.position.set(-0.0105, -0.038 + 0.011 - 0.0042, 0.011); tag.rotation.set(0.06, -0.5, 0.05); tp.add(tag);   /* twisted toward the window */
+      tags.push({ tp, tag });
+    }
+  });
+  /* THE CHECKS: what is drawn is what the figures say */
+  if (hooksBuilt !== FIG.keys_total || keys.length !== FIG.keys_total) throw new Error('drew ' + keys.length + ' keys on ' + hooksBuilt + ' hooks, FIG says ' + FIG.keys_total);
+  if (tags.length !== NT) throw new Error('drew ' + tags.length + ' tags, the figures give ' + NT);
+  const bare = keys.filter((k) => !tags.some((t) => t.tp.parent === k.piv)).length;
+  if (bare !== FIG.kinds_listed) throw new Error('drew ' + bare + ' bare keys, FIG.kinds_listed is ' + FIG.kinds_listed);
+
+  /* ---- THE LIGHT: low morning sun raking in from the window on the left ---- */
+  const made = TXT.deckRig(R, CH.rigSpec(W2, 2.6, 2048), Object.assign(CH.rigOpts([BC[0], BC[1], 0], { distance: 12, shadowFar: 30, normalBias: 0.004 }), { light: { az: -55, el: 24 } }));
+  CH.unacne(R, 0.004);
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.radius = 0.9; } });
+
+  /* ---- THE ACT: every key sways a little on its hook, the tag swings on its chain ---- */
+  keys.forEach((k, i) => TXT.act(R, k.piv, 'swing', { name: 'key-' + i, axis: 'z', amp: 0.035 + 0.01 * (i % 3), period: 2.6 + 0.37 * i }));
+  TXT.act(R, tags[0].tp, 'swing', { name: 'tag', axis: 'z', amp: 0.16, period: 2.1 });
+  TXT.act(R, tags[0].tag, 'swing', { name: 'tag-turn', axis: 'y', amp: 0.22, period: 3.3 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  /* ---- THE LABELS, each under its own key ---- */
+  R.scene.updateMatrixWorld(true);
+  const labAt = [];
+  keys.forEach((k, i) => {
+    const tg = tags.find((t) => t.tp.parent === k.piv);
+    const v = tg ? tg.tag.localToWorld(new THREE.Vector3(0, -0.098 - 0.002, 0)) : k.key.localToWorld(new THREE.Vector3(0, -0.041 - 0.066, 0));
+    labAt.push(CH.pin(THREE, R, 'lab' + i, [v.x, v.y, v.z], 0, tg ? 1 : (i < 4 ? 2 : 8)));   /* tucked right under its own key, the tagged label under its tag */
+  });
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 200, a: 0.62 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.46, fade: 130 });
+    [".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.42, fade: 110 }); });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

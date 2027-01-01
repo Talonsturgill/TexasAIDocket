@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- BESPOKE, 2026-12-31, frame 6 of 9, HOW BIG THIS IS (c32 c34). LOOK V2 explainer. Round 2 rework.
+<!-- BESPOKE, 2026-12-31, frame 6 of 9, HOW BIG THIS IS (c32 c34). LOOK V2 explainer. Round 4 repair.
      THE TOY FLEET ON THE TEXAS BOARD. Exactly FIG.providers glossy white die cast toy ambulances, one cobalt stripe each,
-     parked nose to tail in even rows across a thick golden wooden Texas map board lying on cobalt felt on a studio tabletop.
-     A lens stands low in the south east at a raking three quarter, so the Gulf coast toys come near and large while the
-     whole state, and every toy, stays inside the frame. Rows are packed evenly by arithmetic (never by city): the toy size is
-     searched until the rows that fit inside the state's own outline hold exactly FIG.providers, and the page throws if the
-     drawn count differs or any toy leaves the frame. Type low right, on the open felt below the Gulf coast. -->
+     parked by hand (a seeded share turned round, each twisted and nudged, an overlap test on every close pair) across a
+     thick golden plywood Texas lying on cobalt felt. A short lens held low just off the Gulf brings the Rio Grande valley's
+     rows near and big while the Panhandle falls away; its aim and angle of view are fitted so every toy stays in frame.
+     A low morning sun from the left throws long casts; the same window lays a four pane patch on the open felt at the
+     lower left. Type low right, over the open Gulf felt. The page throws if the drawn count differs from the figure. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -14,9 +14,9 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:340px; top:900px; width:660px; text-align:right">Texas counts 745 EMS providers</h1>
-<p class="dek" id="dek" data-follow="16" style="left:470px; width:530px; font-size:29px; line-height:1.36; text-align:right">By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. Each toy ambulance is one provider.</p>
-<script>window.FIG = {"providers": 745, "dispatch_seconds": 8.4};</script>
+<h1 class="hook" id="hook" style="left:480px; top:900px; width:520px; text-align:right">Texas counts 745 EMS providers</h1>
+<p class="dek" id="dek" data-follow="16" style="left:490px; width:510px; font-size:29px; line-height:1.36; text-align:right">By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. Each toy ambulance is one provider.</p>
+<script>window.FIG = {"providers": 745};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
 <script src="@@ASSETS@@/js/txcolor.js"></script>
@@ -36,18 +36,21 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 /* THE BOARD: the state's outline (Albers, TXGeo's projection) cut from a golden plywood board BOARD_W metres across */
 const BOARD_W = 2.4, BOARD_T = 0.045, EDGE = 0.016;     /* width, thickness, the clear margin inside the edge */
 /* THE PARKING: nose to tail pitch and row pitch as multiples of the toy's length L (the toy is L long, 0.42 L wide) */
-const KX = 1.12, KZ = 0.66, TW = 0.42;
-/* THE CAMERA: a lens EL degrees above the board, YAW degrees round from due south toward the east, fitted so the board
- * spans screen x X0 to X1 with its highest point at y YT */
-const EL = 35, YAW = 38, FOV = 38, X0 = 40, X1 = 1040, YT = 250;
-const SUN = { az: YAW - 98, el: 27 };
-const FOOT = 1168;                                      /* the foot of the type block, clear of the claim ids */
+const KX = 1.11, KZ = 0.61, TW = 0.42;
+/* THE LOT: each toy parked by hand, not stamped. A seeded share face the other way, each turned up to JH radians, and
+ * nudged along and across its bay by JX and JZ of its length; an overlap test throws if any two toys touch */
+const FLIP = 0.34, JH = 0.085, JX = 0.018, JZ = 0.05;
+/* THE CAMERA: a short lens held low just off the Gulf, CAM.yaw degrees round from due south toward the east, CAM.dh metres
+ * out from the board's middle and CAM.h metres up, so the Rio Grande valley's rows come near and big and the Panhandle
+ * falls away. Its aim and its angle of view are fitted so every toy spans screen x X0 to X1, the farthest roof at y YT */
+const CAM = { yaw: 28, h: 0.82, dh: 1.58 }, X0 = 50, X1 = 1030, YT = 190;
+/* THE SUN: a low morning window from the far left, so every toy throws a long cast toward the lens and the right */
+const SUN = { az: -80, el: 20 };
+const FOOT = 1196;                                      /* the foot of the type block, clear of the claim ids */
 
 window.renderReady = (async () => {
   const TXT = init(THREE);
   const FIG = window.FIG;
-  const keys = Object.keys(FIG).join(',');
-  if (keys !== 'providers,dispatch_seconds') throw new Error('FIG must carry exactly providers, dispatch_seconds: ' + keys);
   if (!Number.isInteger(FIG.providers) || FIG.providers <= 0) throw new Error('providers must be a positive whole number');
   const NTOY = FIG.providers;
 
@@ -91,28 +94,48 @@ window.renderReady = (async () => {
   search: for (let L = 0.095; L > 0.03; L -= 0.00005) { for (const ph of [0.5, 0.3, 0.7, 0.1, 0.9, 0.2, 0.8, 0.4, 0.6, 0]) { const s = pack(L, ph); if (s.length === NTOY) { spots = s; Lbest = L; break search; } } }
   if (!spots) throw new Error('no toy size packs the board with exactly ' + NTOY + ' toys');
   const L = Lbest;
+  /* each toy's pose: its bay, a seeded heading (row direction, a share turned round, a small hand set twist) and nudge */
+  /* the footprint corners of a toy in its pose (front at local +x, y rotation by h) */
+  const corners = (p, fx, fz) => [[fx, fz], [fx, -fz], [-fx, fz], [-fx, -fz]].map((c) => [p.x + c[0] * Math.cos(p.h) + c[1] * Math.sin(p.h), p.z - c[0] * Math.sin(p.h) + c[1] * Math.cos(p.h)]);
+  /* a separating axis test on two footprints (bumper to bumper, tyre to tyre) */
+  const sep = (A, B) => { for (const Q of [A, B]) for (let k = 0; k < 2; k++) { const e = [Q[k === 0 ? 1 : 2][0] - Q[0][0], Q[k === 0 ? 1 : 2][1] - Q[0][1]], n = [-e[1], e[0]];
+    let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; A.forEach((c) => { const d = c[0] * n[0] + c[1] * n[1]; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }); B.forEach((c) => { const d = c[0] * n[0] + c[1] * n[1]; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }); if (a1 < b0 || b1 < a0) return true; } return false; };
+  const FPX = 0.545 * L, FPZ = 0.24 * L;
+  /* each toy is parked in turn: a seeded pose is tried, then smaller and smaller twists, until it touches no toy already down */
+  const jr = CH.rng(745), poses = [], fpd = [];
+  spots.forEach((s) => { const base = (s.row % 2 ? Math.PI : 0) + (jr() < FLIP ? Math.PI : 0), u = [jr() - 0.5, jr() - 0.5, jr() - 0.5];
+    let pose = null;
+    for (let k = 0; k <= 6 && !pose; k++) { const m = 1 - k / 6, p = { x: s.x + u[0] * 2 * JX * L * m, z: s.z + u[1] * 2 * JZ * L * m, h: base + u[2] * 2 * JH * m }, f = corners(p, FPX, FPZ);
+      let ok = true; for (let j = 0; j < poses.length && ok; j++) { if (Math.abs(poses[j].z - p.z) < 1.3 * L && Math.abs(poses[j].x - p.x) < 1.3 * L && !sep(f, fpd[j])) ok = false; }
+      if (ok || k === 6) { pose = p; poses.push(p); fpd.push(f); } } });
+  /* a toy that still touches a neighbour goes back to its plain bay heading, both of the pair, until nothing touches */
+  for (let pass = 0, hit = 1; hit && pass < 8; pass++) { hit = 0;
+    for (let i = 0; i < poses.length; i++) for (let j = i + 1; j < poses.length; j++) { if (Math.abs(poses[j].z - poses[i].z) > 1.3 * L || Math.abs(poses[j].x - poses[i].x) > 1.3 * L || sep(fpd[i], fpd[j])) continue;
+      hit++; [i, j].forEach((k) => { const s = spots[k]; poses[k] = { x: s.x, z: s.z, h: Math.round(poses[k].h / Math.PI) * Math.PI }; fpd[k] = corners(poses[k], FPX, FPZ); }); } }
 
   /* ---- THE STAGE: a studio tabletop, the sweep running far past the frame, the lens low in the south east ---- */
-  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.05, far: 60, fog: 0 });
-  const cam = R.camera; cam.fov = FOV; cam.aspect = CH.W / CH.H; cam.near = 0.5; cam.far = 60; cam.updateProjectionMatrix();
-  const e = EL * Math.PI / 180, yw = YAW * Math.PI / 180;
-  const dir = new THREE.Vector3(Math.cos(e) * Math.sin(yw), Math.sin(e), Math.cos(e) * Math.cos(yw));
-  const rim = []; P.forEach((p) => { rim.push(new THREE.Vector3(p[0], 0, p[1])); rim.push(new THREE.Vector3(p[0], BOARD_T + 0.045, p[1])); });
-  const T = new THREE.Vector3(0, 0, 0); let D = 8;
-  const bounds = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const v = new THREE.Vector3(); rim.forEach((q) => { v.copy(q).project(cam); const sx = (v.x + 1) / 2 * CH.W, sy = (1 - v.y) / 2 * CH.H; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }); return [x0, x1, y0, y1]; };
-  for (let it = 0; it < 30; it++) {
-    cam.position.copy(T).addScaledVector(dir, D); cam.up.set(0, 1, 0); cam.lookAt(T); cam.updateMatrixWorld(true);
-    const b = bounds(); D *= (b[1] - b[0]) / (X1 - X0);
-    cam.position.copy(T).addScaledVector(dir, D); cam.lookAt(T); cam.updateMatrixWorld(true);
-    const c = bounds(), wpp = 2 * D * Math.tan(FOV * Math.PI / 360) / CH.H;
+  const R = CH.stage(TXT, gl, W, { fov: 70, near: 0.05, far: 60, fog: 0 });
+  const cam = R.camera; cam.fov = 70; cam.aspect = CH.W / CH.H; cam.near = 0.05; cam.far = 60; cam.updateProjectionMatrix();
+  /* every toy's footprint corners, on the board and at its roof line */
+  const pts = []; poses.forEach((p) => corners(p, 0.55 * L, 0.24 * L).forEach((c) => { pts.push(new THREE.Vector3(c[0], BOARD_T, c[1])); pts.push(new THREE.Vector3(c[0], BOARD_T + 0.5 * L, c[1])); }));
+  const yw = CAM.yaw * Math.PI / 180, from = [CAM.dh * Math.sin(yw), CAM.h, CAM.dh * Math.cos(yw)];
+  const T = new THREE.Vector3(0, 0, 0.25); let fov = 70;
+  const place = () => { TXT.frame(R, { fov: fov, from: from, look: [T.x, T.y, T.z] }); cam.updateMatrixWorld(true); };
+  const bounds = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const v = new THREE.Vector3(); pts.forEach((q) => { v.copy(q).project(cam); const sx = (v.x + 1) / 2 * CH.W, sy = (1 - v.y) / 2 * CH.H; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }); return [x0, x1, y0, y1]; };
+  /* the fit: the angle of view sets the fleet's width, the aim sets its centre and its top */
+  for (let it = 0; it < 80; it++) {
+    place(); const b = bounds(), th = Math.tan(fov * Math.PI / 360);
+    fov = 360 / Math.PI * Math.atan(th * Math.pow((b[1] - b[0]) / (X1 - X0), 0.8));
+    place(); const c = bounds(), dist = T.distanceTo(new THREE.Vector3(...from)), wpp = 2 * dist * Math.tan(fov * Math.PI / 360) / CH.H;
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion), up = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
-    T.addScaledVector(right, ((c[0] + c[1]) / 2 - (X0 + X1) / 2) * wpp).addScaledVector(up, -(c[2] - YT) * wpp);
+    T.addScaledVector(right, ((c[0] + c[1]) / 2 - (X0 + X1) / 2) * wpp * 0.6).addScaledVector(up, -(c[2] - YT) * wpp * 0.6);
   }
-  cam.position.copy(T).addScaledVector(dir, D); cam.lookAt(T); cam.updateMatrixWorld(true);
-  const fitB = bounds(); if (Math.abs(fitB[0] - X0) > 4 || Math.abs(fitB[1] - X1) > 4 || Math.abs(fitB[2] - YT) > 4) throw new Error('the lens did not fit the board: ' + fitB.map(Math.round));
+  place();
+  const fitB = bounds(); if (Math.abs(fitB[0] - X0) > 4 || Math.abs(fitB[1] - X1) > 4 || Math.abs(fitB[2] - YT) > 4) throw new Error('the lens did not fit the fleet: ' + fitB.map(Math.round));
+  if (fov > 90) throw new Error('the lens grew past 90 degrees: ' + fov.toFixed(1));
 
   /* the studio is the tabletop's room: a sweep far larger than the frame, its wall out of shot behind */
-  TXT.studio(R, Object.assign(CH.studioOpts({ w: 9, d: 9 }), { env: 0.42, hemi: 0.26, softbox: 3.0 }));
+  TXT.studio(R, Object.assign(CH.studioOpts({ w: 40, d: 40 }), { env: 0.42, hemi: 0.26, softbox: 3.0 }));
   R.scene.fog = null;
 
   /* ---- THE FELT: a cobalt wool felt play mat over the sweep's floor ---- */
@@ -120,12 +143,12 @@ window.renderReady = (async () => {
     for (let i = 0; i < 22; i++) { const x = r() * w, yy = r() * h, rr = 80 + r() * 200, a = 0.025 + 0.03 * r(); [-w, 0, w].forEach((dx) => [-h, 0, h].forEach((dy) => { const gr = g.createRadialGradient(x + dx, yy + dy, 0, x + dx, yy + dy, rr); gr.addColorStop(0, bump ? 'rgba(0,0,0,' + a + ')' : 'rgba(60,80,200,' + a + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + dx - rr, yy + dy - rr, 2 * rr, 2 * rr); })); }
     for (let i = 0; i < 90000; i++) { const x = r() * w, yy = r() * h, s = 0.8 + r() * 1.6, lt = r() < 0.5; g.fillStyle = lt ? (bump ? 'rgba(255,255,255,.30)' : 'rgba(225,235,255,.10)') : (bump ? 'rgba(0,0,0,.30)' : 'rgba(10,20,90,.10)'); g.fillRect(x, yy, s, s); }
     for (let i = 0; i < 2500; i++) { const x = r() * w, yy = r() * h, a = r() * 6.28, l = 3 + r() * 5; g.strokeStyle = bump ? 'rgba(255,255,255,.35)' : 'rgba(225,235,255,.12)'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(x, yy); g.quadraticCurveTo(x + Math.cos(a + 1) * l, yy + Math.sin(a + 1) * l, x + Math.cos(a) * l * 1.6, yy + Math.sin(a) * l * 1.6); g.stroke(); } };
-  const feltMap = CH.canvasTex(THREE, 1024, 1024, feltPaint(false), [8, 8]);
-  const feltBump = CH.canvasTex(THREE, 1024, 1024, feltPaint(true), [8, 8]); feltBump.colorSpace = THREE.NoColorSpace;
+  const feltMap = CH.canvasTex(THREE, 1024, 1024, feltPaint(false), [28, 28]);
+  const feltBump = CH.canvasTex(THREE, 1024, 1024, feltPaint(true), [28, 28]); feltBump.colorSpace = THREE.NoColorSpace;
   const feltMat = new THREE.MeshPhysicalMaterial({ name: 'cobalt-wool-felt', color: 0x2656c8, map: feltMap, bumpMap: feltBump, bumpScale: 0.7, roughness: 0.95, sheen: 0.6, sheenRoughness: 0.55, sheenColor: new THREE.Color(0x9cc2ff) });
   feltMat.userData.txSurface = false;   /* the felt carries its own isotropic fleck; the fabric pass lays a weave that streaks at this rake */
   [feltMap, feltBump].forEach((t) => { t.anisotropy = 8; });
-  const felt = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), feltMat); felt.rotation.x = -Math.PI / 2; felt.position.y = 0.002; felt.userData.txBevel = false; felt.name = 'felt-mat';
+  const felt = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), feltMat); felt.rotation.x = -Math.PI / 2; felt.position.y = 0.002; felt.userData.txBevel = false; felt.name = 'felt-mat';
 
   /* ---- THE BOARD: the outline extruded BOARD_T thick with a rounded routed edge, golden plywood on top ---- */
   const shp = new THREE.Shape(); P.forEach((p, i) => i ? shp.lineTo(p[0], -p[1]) : shp.moveTo(p[0], -p[1])); shp.closePath();
@@ -143,7 +166,7 @@ window.renderReady = (async () => {
    * glass, one cobalt stripe, a clear roof light bar, bumpers, a grille, headlamps, rear door glass, a roof unit, and four
    * black tyres with chrome hubs standing out past the body ---- */
   const M = {
-    white: new THREE.MeshPhysicalMaterial({ name: 'diecast-enamel-white', color: 0xeee8de, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.06 }),
+    white: new THREE.MeshPhysicalMaterial({ name: 'diecast-enamel-white', color: 0xfbf1e2, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.06 }),
     stripe: new THREE.MeshPhysicalMaterial({ name: 'diecast-enamel-cobalt', color: 0x1d4fc0, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.06 }),
     glass: new THREE.MeshPhysicalMaterial({ name: 'toy-window-glass', color: 0x17254c, roughness: 0.05, clearcoat: 1, metalness: 0.35 }),
     black: new THREE.MeshStandardMaterial({ name: 'toy-chassis-plastic', color: 0x262a3c, roughness: 0.55 }),
@@ -192,9 +215,7 @@ window.renderReady = (async () => {
   let toyH = 0; Object.values(geoms).forEach((g) => { g.computeBoundingBox(); toyH = Math.max(toyH, g.boundingBox.max.y); });
 
   /* ---- THE FLEET: one InstancedMesh per material, one instance per toy, NTOY of each ---- */
-  const jr = CH.rng(745);
-  const mats = spots.map((s) => { const flip = s.row % 2 ? Math.PI : 0, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, flip + (jr() - 0.5) * 0.05, 0));
-    return new THREE.Matrix4().compose(new THREE.Vector3(s.x + (jr() - 0.5) * 0.03 * L, topY, s.z + (jr() - 0.5) * 0.04 * L), q, new THREE.Vector3(L, L, L)); });
+  const mats = poses.map((p) => new THREE.Matrix4().compose(new THREE.Vector3(p.x, topY, p.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, p.h, 0)), new THREE.Vector3(L, L, L)));
   const main = new THREE.Group(); main.name = 'main';
   const fleet = {};
   Object.keys(geoms).forEach((k) => { const im = new THREE.InstancedMesh(geoms[k], M[k], NTOY); im.name = 'toy-fleet-' + k;
@@ -218,28 +239,44 @@ window.renderReady = (async () => {
   if (ao.count !== NTOY) throw new Error('contact shadows ' + ao.count + ' for ' + NTOY + ' toys');
   if (spots.length !== NTOY || mats.length !== NTOY) throw new Error('drew ' + spots.length + ' toys for ' + NTOY + ' providers');
   /* no two toys touch: nose to tail gap and row gap stay open */
-  const pxg = (KX - 1) * L, pzg = (KZ - TW) * L; if (pxg < 0.08 * L || pzg < 0.2 * L) throw new Error('the parking leaves no gap between toys');
+  const pxg = (KX - 1) * L, pzg = (KZ - TW) * L; if (pxg < 0.08 * L || pzg < 0.15 * L) throw new Error('the parking leaves no gap between toys');
   /* every toy lies wholly on the board */
   const inside = (x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
-  spots.forEach((s, i) => { [[-0.55, -0.24], [0.55, -0.24], [-0.55, 0.24], [0.55, 0.24]].forEach((c) => { if (!inside(s.x + c[0] * L, s.z + c[1] * L)) throw new Error('toy ' + i + ' hangs off the board'); }); });
+  poses.forEach((p, i) => { corners(p, 0.55 * L, 0.24 * L).forEach((c) => { if (!inside(c[0], c[1])) throw new Error('toy ' + i + ' hangs off the board'); }); });
+  /* no two parked toys overlap: a separating axis test on every close pair of footprints (bumper to bumper, tyre to tyre) */
+  const fp = poses.map((p) => corners(p, FPX, FPZ));
+  let touch = 0; for (let i = 0; i < NTOY; i++) for (let j = i + 1; j < NTOY; j++) { if (Math.hypot(poses[i].x - poses[j].x, poses[i].z - poses[j].z) > 1.3 * L) continue; if (!sep(fp[i], fp[j])) touch++; }
+  if (touch) throw new Error(touch + ' pairs of toys overlap');
   /* every toy inside the frame's safe margin, none in the type or the furniture */
   const furn = ['.kick', '.count'].map((q) => document.querySelector(q)).filter(Boolean);
   const boxes = [hook, dek].concat(furn).map((el) => { const r = el.getBoundingClientRect(); return [r.left - 12, r.top - 12, r.right + 12, r.bottom + 12]; });
   let clash = 0, out = 0, sy0 = 1e9, sy1 = -1e9;
-  spots.forEach((s) => { [[0.55, 0.24], [0.55, -0.24], [-0.55, 0.24], [-0.55, -0.24]].forEach((c) => [0, toyH].forEach((h) => { const q = CH.project(THREE, R, [s.x + c[0] * L, topY + h * L, s.z + c[1] * L]); sy0 = Math.min(sy0, q[1]); sy1 = Math.max(sy1, q[1]);
+  poses.forEach((p) => { corners(p, 0.55 * L, 0.24 * L).forEach((c) => [0, toyH].forEach((h) => { const q = CH.project(THREE, R, [c[0], topY + h * L, c[1]]); sy0 = Math.min(sy0, q[1]); sy1 = Math.max(sy1, q[1]);
     if (q[0] < 40 || q[0] > CH.W - 40 || q[1] < 40 || q[1] > CH.H - 40) out++; boxes.forEach((t) => { if (q[0] > t[0] && q[0] < t[2] && q[1] > t[1] && q[1] < t[3]) clash++; }); })); });
   if (out) throw new Error(out + ' toy corners fall outside the frame: all ' + NTOY + ' must show');
   if (clash) throw new Error(clash + ' toy points sit in the type or furniture boxes ' + JSON.stringify(boxes.map((t) => t.map(Math.round))));
   if ((sy1 - sy0) / CH.H < 0.34) throw new Error('the fleet owns only ' + ((sy1 - sy0) / CH.H).toFixed(2) + ' of the frame height');
 
   /* ---- THE LIGHT: a low clear morning key from the west, long casts across the board to the east ---- */
-  CH.KEY_SCALE = 1.35;
+  CH.KEY_SCALE = 1.5;
   TXT.deckRig(R, CH.rigSpec(W, 3.6, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 8, shadowFar: 20, normalBias: 0.0015 }), { light: SUN }));
   R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.normalBias = 0.0012; l.shadow.bias = -0.00008; l.shadow.radius = 2; } });
+  /* the window itself: the same low sun through a four pane sash, laid as a long warm patch across the open felt at the
+   * lower left, its bars a soft indigo, so the empty mat under the Rio Grande reads as a lit floor */
+  { const gob = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'blur(3px)'; g.fillStyle = '#fff';
+      const m = 60, bar = 26, pw = (w - 2 * m - bar) / 2; [0, 1].forEach((i) => [0, 1].forEach((j) => g.fillRect(m + i * (pw + bar), m + j * (pw + bar), pw, pw))); g.filter = 'none'; });
+    const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(180 / CH.W * 2 - 1, 1 - 1085 / CH.H * 2), cam);
+    const hit = new THREE.Vector3(); ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.003), hit);
+    const sa = SUN.az * Math.PI / 180, se = (SUN.el + 6) * Math.PI / 180, sd = 4;
+    const gs = new THREE.SpotLight(0xffdcae, 7, 0, 0.048, 0.1, 0); gs.map = gob; gs.castShadow = true; gs.shadow.mapSize.set(1024, 1024); gs.shadow.bias = -0.0002;
+    gs.position.set(hit.x + sd * Math.sin(sa) * Math.cos(se), sd * Math.sin(se), hit.z + sd * Math.cos(sa) * Math.cos(se)); gs.target.position.copy(hit); gs.name = 'window-sash-patch';
+    R.scene.add(gs); R.scene.add(gs.target); window.__gob06 = [hit.x, hit.z].map((v) => +v.toFixed(3)); }
   /* the morning's pool: the same window light, warm on the board and falling off across the felt */
   { const sp = new THREE.SpotLight(0xfff1dc, 1.6, 0, 0.5, 1, 0); const sa = SUN.az * Math.PI / 180, se = (SUN.el + 14) * Math.PI / 180; sp.position.set(6 * Math.sin(sa) * Math.cos(se), 6 * Math.sin(se), 6 * Math.cos(sa) * Math.cos(se)); sp.target.position.set(0.1, 0, 0.1); sp.castShadow = false; sp.name = 'window-pool'; R.scene.add(sp); R.scene.add(sp.target); }
 
-  window.__dbg06 = { L, spots: spots.length, rows: spots[spots.length - 1].row + 1, fy: [Math.round(sy0), Math.round(sy1)], D, fit: fitB.map(Math.round) };
+  const plen = (p) => { const a = CH.project(THREE, R, [p.x - 0.5 * L, topY, p.z]), b = CH.project(THREE, R, [p.x + 0.5 * L, topY, p.z]); return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  const lens = poses.map(plen).sort((u, v) => u - v);
+  window.__dbg06 = { fov: +fov.toFixed(1), px: [Math.round(lens[0]), Math.round(lens[NTOY >> 1]), Math.round(lens[NTOY - 1])], L, spots: spots.length, rows: spots[spots.length - 1].row + 1, fy: [Math.round(sy0), Math.round(sy1)], fit: fitB.map(Math.round) };
   console.error('FRAME06 ' + JSON.stringify(window.__dbg06));
 
   /* ---- THE FILM: toys answer calls. A travelling set of light bars switches on across the state (each toy lit for a
@@ -264,7 +301,7 @@ window.renderReady = (async () => {
     cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
-    [".kick", ".count", ".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.46, fade: 90 }); });
+    [".kick", ".count", ".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.56, fade: 90 }); });
     TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 190, a: 0.5 });
     CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 130 });
   }

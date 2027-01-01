@@ -48,3 +48,28 @@ qa WARN, 0 fails, warns: ROOM IN FRAME verdict line, dek worst-point contrast 4.
 - The liners read as flat cobalt slabs edge to edge; they need a visible thickness, a turned up corner or perforations, and
   the whole can read as a grid or chart. A lower, closer camera on sheet B with A receding would feel more like an object.
 - Clip shadows are small; the casts are there but the env fill softens them.
+
+## Round 3 final rework (last rework, 2026-12-31 edition)
+Findings fixed (three judges): floating void, 71 v 92 not reading at 432, camera too high with hair-thin leads.
+- Surface: brushed steel instrument tray (name 'brushed-steel-tray', colour 0x5d94ec, metalness 0.5, roughness 0.5, fine
+  brushed roughness map) whose floor runs off the frame; a rolled lip (cove of 7 tubes plus a bead) down the left side
+  and across the back, both running off the frame. Soft indigo contact shadow plane under the cover (blurred canvas),
+  pushed away from the key.
+- Light: TXT.deckRig light az -84 el 24 (low raking from the left), peach 0xffd3b0, KEY_SCALE 2.1, shadow size 2.8 at
+  4096. Out-of-frame window bars (colorWrite false, castShadow) on the light path: two transoms lay shade bands left and
+  right of the book, one mullion behind it. The first try put a mullion shadow across the dek (qa strikethrough FAIL);
+  its offset is now signed from side.z so it always lands behind the book.
+- Clips: fat glossy deep cobalt (0x1c3fd6) snap clips, domed boot r 16.9 mm over a 22 mm pad, jaw, lip and tapered strain
+  relief (4 parts per clip; the count check now divides by 4). Bare pads stay pale foam with the stud, so the 29 bare
+  block and the 8 bare block read as white shapes against blue.
+- Leads: a short stub per clip (count checked = figure) into the row lane, one thick harness per row to the right margin,
+  a yoke, then one thick cable per page draping off the book's right edge onto the tray and off the frame.
+- Camera: el 41 to 31, az 7, same solver (far edge under pill A, near edge above the hook), RM 0.085.
+- Seats: hook+dek a 0.46 fade 120 (was 0.32). Env 0.48, hemi 0.3 for deeper casts.
+Renders this round: 6 (11 mullion strike FAIL, 12 tray too pale and lavender, contrast 3.5, 13 pass, 14 reflection
+retuned and strike again, 15 mullion moved behind, pass, 16 brush streaks softened, pass).
+Gates: qa WARN 0 fails 2 warns (top-loaded composition, ROOM IN FRAME verdict line); value_register ok (grey mid 0.000,
+vivid 0.910, near black 0.000). Motion probe ok, changed_share 0.0394.
+Still weak: the tray shows almost no peach (the key lands lavender on blue steel); the teal pages are still lit fairly
+evenly; pads are about 60 px at 1080, under thumb size, because every counted pad must stay in frame; the tray's upper
+area still shows some reflection streaks.

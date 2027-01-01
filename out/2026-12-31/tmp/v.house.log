@@ -1,0 +1,10 @@
+house_style_check: 4 violation(s) in copy this project wrote
+
+  articles/2026-12-31/index.html
+    - range "8 - 202": write it "X to Y"
+    - sentence of 34 words, over the 30 word backstop. Split it at a clause. Starts "The executive commissioner of the Texas Health and Human Ser..."
+    - sentence of 31 words, over the 30 word backstop. Split it at a clause. Starts "Paragraph (8), directly after the AI line, says paragraph (7..."
+    - sentence of 31 words, over the 30 word backstop. Split it at a clause. Starts "If an AI system is used in relation to a health care service..."
+
+  Quoted source text is exempt and was not checked. Everything above is a sentence
+  this project wrote and can rewrite. Fix it in the builder, not in docs/.

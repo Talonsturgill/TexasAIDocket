@@ -1,26 +1,19 @@
 [warn] slide-01.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-[warn] slide-02.html  fails=0 warns=2
+[warn] slide-02.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-    warn: worst-point contrast 4.4 on 'If AI is used in your care, the provider' (box mean 5.9) -- below the rubric's 4.5 line somewhere along the run of the text
 [warn] slide-03.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-[warn] slide-04.html  fails=0 warns=5
+[warn] slide-04.html  fails=0 warns=2
+    warn: top-loaded composition: the bottom third carries 68% of this slide's own average craft density (top 79% / mid 82% / bottom 47% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-    warn: worst-point contrast 4.0 on 'texasaidocket.com' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: busy art under text (bg edge density 0.04) beneath 'texasaidocket.com' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
-    warn: worst-point contrast 3.4 on 'c38 c39' (box mean 3.9) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: busy art under text (bg edge density 0.04) beneath 'c38 c39' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
 [warn] slide-05.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
 [warn] slide-06.html  fails=0 warns=2
-    warn: console error: FRAME06 {"L":0.06430000000000338,"spots":745,"rows":52,"fy":[263,885],"D":4.019747983779329,"fit":[40,1040,250,937]}
+    warn: console error: FRAME06 {"fov":86,"px":[19,28,55],"L":0.06670000000000312,"spots":745,"rows":54,"fy":[190,882],"fit":[50,1030,190,882]}
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-[warn] slide-07.html  fails=0 warns=4
+[warn] slide-07.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-    warn: worst-point contrast 4.3 on 'Counties' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 4.4 on 'Emergency districts' (box mean 5.1) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 4.3 on 'c9 c8 c17' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text
 [warn] slide-08.html  fails=0 warns=1
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
 [warn] slide-09.html  fails=0 warns=1

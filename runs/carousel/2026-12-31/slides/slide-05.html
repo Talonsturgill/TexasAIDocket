@@ -1,0 +1,347 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 5 of 9, THE NEW LINE (c5 c7 c1). LOOK V2 explainer.
+     THE FAT PACKET, LOW AT THE TABS. An ambulance service license application packet, hundreds of cream leaves in
+     FIG.list_items sections, stands on its tail edge on a station desk. Each section starts with a stiff pressboard
+     divider whose rounded tab stands proud of the fore edge, and the tabs step down the edge in a staircase, the first
+     at the top and back, the last at the bottom and front, nearest the lens. Only that last tab is ember orange, the
+     accent's one meaning: the line that says a patient must be told. A low lens just above the desk top, three quarter
+     on the fore edge, so the packet towers and every tab shows a lit face, an edge and a cast. Behind, the station's
+     cobalt painted bay wall and its open bay door onto the morning, an ambulance parked in the opening.
+     Type in the quiet of the bay wall, upper left, above the packet's front page. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:364px; text-align:left">Now one line would put it in writing</h1>
+<p class="dek" id="dek" data-follow="20" style="left:74px; width:380px; text-align:left">The Department of State Health Services wants ambulance license papers to include a policy for telling patients about AI. It's the last of 31 items.</p>
+<script>window.FIG = {"list_items": 31};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE PACKET, in metres. Letter leaves (W across, spine at -x, fore edge at +x; H tall, standing on the tail edge),
+ * stacked along +z from the back. Tab k (1 = first item) sits on divider k; dividers and leaves run back to front. */
+const LW = 0.216, LH = 0.356;      /* a legal leaf */
+const DIV = 0.0009;                /* a pressboard divider's thickness */
+const TAB_OUT = 0.02;             /* how far a tab stands proud of the fore edge */
+const MARGIN = 0.008;              /* the tab band's margin at head and tail */
+const FAN = 0.8 * Math.PI / 180;   /* the packet leans open a little at its head */
+const FANY = 7 * Math.PI / 180;    /* and fans open at the fore edge about its bound spine: the back and front sections swing this far */
+const DESK_Y = 0.76;
+
+window.renderReady = (async () => {
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'list_items') throw new Error('FIG must carry exactly list_items: ' + keys);
+  const NT = FIG.list_items;
+  if (!Number.isInteger(NT) || NT < 2) throw new Error('list_items must be a whole number above 1: ' + NT);
+
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The new line", counter: "05 / 09", src: "c5 c7 c1", fit: { min: 66, max: 80, maxLines: 2 } });
+  const rng = CH.rng(20261231 + 5);
+
+  /* ---- THE WORLD: the deck's bright morning, seen through the bay door ---- */
+  const Wv = Object.assign({}, W, { clouds: 0.2, sunDisc: 0, span: 0.7 });
+  const FOV = 44, AIM_X = 730, AIM_Y = 1060, AMB_X = -2.7, AMB_TURN = -0.22;
+  CH.KEY_SCALE = 0.62;
+  const R = CH.stage(TXT, gl, Wv, { fov: FOV, near: 0.02, far: 3000, fog: Wv.fogDensity * 0.4 });
+  TXT.frame(R, { fov: FOV, from: [0.1, DESK_Y + 0.07, 0.62], look: [0, DESK_Y + 0.14, 0] });   /* a first frame; THE CAMERA below sets the real one */
+  TXT.sky(R, Wv);
+  TXT.ground(R, { surface: 'concrete', size: 400, color: 0xffc68a });
+
+  /* the ambulance parked out on the apron, seen under the half raised bay door, lamps lit */
+  const amb = K.make('ambulance', { doors: 0, lights: true });
+  /* its amber corner lamps would be a second orange in the frame: they burn clear white here */
+  const clearLamp = new THREE.MeshStandardMaterial({ color: 0xf4f7ff, emissive: 0xdde8ff, emissiveIntensity: 0.9, roughness: 0.2 }); clearLamp.name = 'clear-lamp-lens';
+  amb.traverse((m) => { if (m.isMesh && m.material === CH.M.amberOn) m.material = clearLamp; });
+
+  /* ---- THE DESK ---- */
+  const desk = K.make('desk', { w: 1.6, d: 0.8, h: DESK_Y, pedestal: 'right', wood: 0xd99a56 });
+  desk.position.set(-0.2, 0, -0.05); TXT.add(R, desk);
+  desk.traverse((m) => { if (m.isMesh) [].concat(m.material).forEach((q) => { ['map', 'bumpMap', 'roughnessMap', 'normalMap'].forEach((k) => { if (q[k]) { q[k].anisotropy = 16; q[k].needsUpdate = true; } }); }); });   /* the grain stays sharp at the grazing angle */
+
+  /* ---- THE PACKET ---- */
+  /* the leaf edge: hundreds of leaves in bundles, fine lines of shade between them, a warm soiling where hands hold it */
+  const EDGE_M = 0.05;   /* metres of stack per edge tile */
+  const edgePaint = (bump) => (g, w, h) => {
+    const r = CH.rng(bump ? 3 : 3);
+    g.fillStyle = bump ? '#bdbdbd' : '#f5eddc'; g.fillRect(0, 0, w, h);
+    let x = 0;
+    while (x < w) { const step = 4 + r() * 12, a = 0.3 + r() * 0.5, gap = r() < 0.12;
+      g.fillStyle = bump ? 'rgba(20,20,20,' + (a + (gap ? 0.3 : 0)) + ')' : 'rgba(112,92,150,' + (a * (gap ? 1.2 : 0.6)) + ')';
+      g.fillRect(x, 0, gap ? 2.6 : 1.3, h);
+      if (!bump && r() < 0.3) { g.fillStyle = 'rgba(255,250,236,' + (0.3 * r()) + ')'; g.fillRect(x + 1.5, 0, step * 0.6, h); }
+      x += step; }
+    if (!bump) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(176,120,80,0.10)'); gr.addColorStop(0.5, 'rgba(176,120,80,0)'); gr.addColorStop(1, 'rgba(176,120,80,0.08)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+  };
+  const edgeMap = CH.canvasTex(THREE, 1024, 64, edgePaint(false), [1, 1]), edgeBump = CH.canvasTex(THREE, 1024, 64, edgePaint(true), [1, 1]);
+  edgeBump.colorSpace = THREE.NoColorSpace; edgeMap.wrapS = edgeMap.wrapT = edgeBump.wrapS = edgeBump.wrapT = THREE.RepeatWrapping;
+  const leafMat = new THREE.MeshPhysicalMaterial({ color: 0xeadfcb, map: edgeMap, bumpMap: edgeBump, bumpScale: 1.6, roughness: 0.9, sheen: 0.3, sheenColor: new THREE.Color(0xfff2dc) });
+  leafMat.name = 'paper-leaf-edge'; leafMat.userData.txSurface = false;
+  /* box-project the edge tile in metres along the stack (z), so every leaf line runs across the fore and head edges */
+  function edgeUV(geo, zOff) {
+    const P = geo.attributes.position, Nn = geo.attributes.normal, uv = new Float32Array(P.count * 2);
+    for (let i = 0; i < P.count; i++) { const nx = Math.abs(Nn.getX(i)), ny = Math.abs(Nn.getY(i));
+      uv[i * 2] = (P.getZ(i) + zOff) / EDGE_M; uv[i * 2 + 1] = (nx >= ny ? P.getY(i) : P.getX(i)) / 0.3; }
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  }
+  /* a page: grey bars only, a form's blocks and rules, nothing legible */
+  const pageTex = (seed, worn) => CH.canvasTex(THREE, 640, 828, (g, w, h) => {
+    const r = CH.rng(seed);
+    g.clearRect(0, 0, w, h);
+    /* a worn leaf: rounded, softened corners and a few nicks on the long edges, cut out in the alpha */
+    const rr = worn ? 16 + r() * 10 : 6;
+    g.save(); g.beginPath(); g.moveTo(rr, 0); g.lineTo(w - rr, 0); g.quadraticCurveTo(w, 0, w, rr); g.lineTo(w, h - rr); g.quadraticCurveTo(w, h, w - rr, h); g.lineTo(rr, h); g.quadraticCurveTo(0, h, 0, h - rr); g.lineTo(0, rr); g.quadraticCurveTo(0, 0, rr, 0); g.closePath(); g.clip();
+    g.fillStyle = '#f6efe0'; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(60,64,110,0.8)'; g.fillRect(70, 64, 300, 24);
+    g.fillStyle = 'rgba(92,96,128,0.35)'; g.fillRect(70, 100, 190, 12);
+    let y = 150;
+    while (y < h - 80) {
+      if (r() < 0.22) { g.strokeStyle = 'rgba(92,96,128,0.45)'; g.lineWidth = 2; g.strokeRect(70, y, w - 140, 54); y += 74; continue; }
+      const L = 160 + r() * (w - 300); g.fillStyle = 'rgba(70,74,120,' + (0.5 + r() * 0.2) + ')'; g.fillRect(70, y, L, 10);
+      if (r() < 0.3) { g.strokeStyle = 'rgba(92,96,128,0.5)'; g.lineWidth = 2; g.strokeRect(w - 100, y - 6, 20, 20); }
+      y += 24 + (r() < 0.2 ? 16 : 0);
+    }
+    if (worn) {
+      /* hand soiling along both long edges and at the corners a thumb finds */
+      [0, w].forEach((ex) => { const gr = g.createLinearGradient(ex, 0, ex === 0 ? 46 : w - 46, 0); gr.addColorStop(0, 'rgba(150,104,70,0.22)'); gr.addColorStop(1, 'rgba(150,104,70,0)'); g.fillStyle = gr; g.fillRect(ex === 0 ? 0 : w - 46, 0, 46, h); });
+      [[0, h], [0, 0], [w, h]].forEach(([cx0, cy0]) => { const gr = g.createRadialGradient(cx0, cy0, 0, cx0, cy0, 120); gr.addColorStop(0, 'rgba(130,90,70,0.26)'); gr.addColorStop(1, 'rgba(130,90,70,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      g.restore();
+      g.globalCompositeOperation = 'destination-out';
+      for (let n = 0; n < 5; n++) { const ex = r() < 0.5 ? 0 : w, ey = 60 + r() * (h - 120), rad = 2 + r() * 4; g.beginPath(); g.arc(ex, ey, rad, 0, Math.PI * 2); g.fill(); }
+      g.globalCompositeOperation = 'source-over';
+    } else g.restore();
+  }, null);
+  const pressCol = [0x2f8fe0, 0xf1ede4, 0x1f56c4, 0xf4e2b8, 0x6fb6f0, 0xf1ede4];
+  const pressMats = pressCol.map((c, i) => { const m = new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.6, envMapIntensity: 0.5 }); m.name = 'pressboard-card-' + i; return m; });
+  const tabOrange = new THREE.MeshStandardMaterial({ color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.72, roughness: 0.6, metalness: 0, envMapIntensity: 0.05, toneMapped: false });   /* glows from within and skips the tone map, so it holds #FF5A1F on screen */
+  tabOrange.userData.txSurface = false;
+  tabOrange.name = 'accent-tab-plastic';
+
+  /* the tab band: tab k's centre on the fore edge, from the head (k = 1) to the tail (k = NT) */
+  /* tab 1 at the head of the back section, each next tab one step lower and one section nearer, the last (NT) at the
+   * tail of the front section nearest the lens, and cut LAST_BIG times taller and half again prouder than the rest */
+  const LAST_BIG = 3.4, LAST_OUT = 2.4;
+  const pitch = (LH - 2 * MARGIN) / (NT - 1 + LAST_BIG);
+  const tabH = (k) => (k === NT ? pitch * LAST_BIG * 0.95 : pitch * 0.9);
+  const tabY = (k) => (k === NT ? MARGIN + pitch * LAST_BIG / 2 : LH - MARGIN - (k - 0.5) * pitch);
+  const manila = new THREE.MeshPhysicalMaterial({ color: 0xf0d9a8, roughness: 0.7, sheen: 0.3 }); manila.name = 'pressboard-card-manila';
+  function divider(k, mat) {
+    const g = new THREE.Group(), hh = tabH(k), y0 = tabY(k) - hh / 2, y1 = tabY(k) + hh / 2, xr = LW / 2 - 0.0025, xt = LW / 2 + TAB_OUT * (k === NT ? LAST_OUT : 1), rc = Math.min(k === NT ? 0.006 : 0.0032, hh * 0.35), th = DIV - 0.0003;
+    const B = new THREE.Shape(); B.moveTo(-LW / 2 + 0.002, 0.0015); B.lineTo(xr, 0.0015); B.lineTo(xr, LH - 0.0015); B.lineTo(-LW / 2 + 0.002, LH - 0.0015); B.closePath();
+    const bg = new THREE.ExtrudeGeometry(B, { depth: th, bevelEnabled: false }); bg.translate(0, 0, -th / 2);
+    const body = new THREE.Mesh(bg, manila); body.userData.txBevel = false; g.add(body);
+    const S = new THREE.Shape(), xi = xr - 0.012;
+    S.moveTo(xi, y0); S.lineTo(xt - rc, y0); S.quadraticCurveTo(xt, y0, xt, y0 + rc); S.lineTo(xt, y1 - rc); S.quadraticCurveTo(xt, y1, xt - rc, y1); S.lineTo(xi, y1); S.closePath();
+    const tt = th * (k === NT ? 2.2 : 1.3), tg = new THREE.ExtrudeGeometry(S, { depth: tt - 0.0004, bevelEnabled: true, bevelThickness: 0.0002, bevelSize: 0.0003, bevelSegments: 3, curveSegments: 8 }); tg.translate(0, 0, -(tt - 0.0004) / 2);
+    const tab = new THREE.Mesh(tg, mat); tab.userData.txBevel = false; g.add(tab); g.userData.tab = tab; tab.userData.quad = [[xr, y0], [xt, y0], [xt, y1], [xr, y1]];   /* the proud face of the tab, for the size check */
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
+    return g;
+  }
+
+  const packet = new THREE.Group(); const stack = new THREE.Group(); packet.add(stack);
+  /* section thickness: a seeded spread, illustrative; the count of sections is FIG.list_items */
+  const secT = []; for (let k = 1; k <= NT; k++) secT.push(0.0032 + rng() * 0.0034 + (k === 1 ? 0.004 : 0));
+  const depth = 0.0016 + secT.reduce((a, b) => a + b, 0) + NT * DIV;
+  let z = -depth / 2;
+  /* the back board, cobalt pressboard */
+  const pivot = (zz, yaw, lean) => { const pv = new THREE.Group(); pv.position.set(-LW / 2, 0, zz); pv.rotation.set(lean, yaw, 0); stack.add(pv);
+    const inner = new THREE.Group(); inner.position.x = LW / 2; pv.add(inner); return inner; };
+  const fanOf = (j) => -FANY * ((j - (NT - 1) / 2) / ((NT - 1) / 2));   /* back sections swing their fore edge back, front ones forward */
+  const board = CH.rb(LW + 0.004, LH + 0.002, 0.0016, 0.0006, pressMats[2], 0.001, LH / 2 + 0.0002, 0.0008, pivot(z, fanOf(0), -FAN)); z += 0.0016;
+  const tabs = [], secs = [];
+  for (let k = 1; k <= NT; k++) {
+    const j = k - 1, lean = FAN * ((j - (NT - 1) / 2) / ((NT - 1) / 2));
+    const sec = pivot(z, fanOf(j), lean);
+    const last = k === NT;
+    const dv = divider(k, last ? tabOrange : pressMats[j % pressMats.length]); dv.position.z = DIV / 2; sec.add(dv);
+    tabs.push({ k, mesh: dv.userData.tab, sec, dv });
+    /* the leaves of section k, in two or three bundles a hair off square, so the edge reads as leaves, never one slab */
+    const nb = 2 + (rng() < 0.5 ? 1 : 0); let zz = DIV;
+    for (let b = 0; b < nb; b++) {
+      const t = secT[j] / nb, w = LW - 0.0012 - rng() * 0.0016, h = LH - 0.0008 - rng() * 0.0018;
+      const geo = TXT.roundedBox(w, h, t * 0.96, Math.min(0.0007, t * 0.3), leafMat).geometry.clone();
+      edgeUV(geo, z + zz + rng() * 0.2);
+      const m = new THREE.Mesh(geo, leafMat); m.position.set((rng() - 0.5) * 0.0009, h / 2 + 0.0004 + rng() * 0.0006, zz + t / 2);
+      m.rotation.z = (rng() - 0.5) * 0.004; m.castShadow = m.receiveShadow = true; m.userData.txBevel = false; sec.add(m); zz += t;
+    }
+    secs.push(sec); z += DIV + secT[j];
+  }
+  /* the front leaves lift off the binding: NP loose pages of grey bars, each hinged at the binding strip's inner edge,
+   * each opened a little further and bowed, so the front reads as curved paper with indigo shade between the leaves */
+  const fs = secs[NT - 1], zf = DIV + secT[NT - 1];   /* the front section leans with the fan, so its pages ride on it */
+  const under = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.003, LH - 0.003), new THREE.MeshPhysicalMaterial({ color: 0xe9dcc6, map: pageTex(91, false), roughness: 0.88 }));
+  under.material.name = 'paper-form-page-under'; under.position.set(0, LH / 2, zf + 0.0002); under.receiveShadow = true; fs.add(under);
+  const NP = 5, SPX = 0.027, PW = LW - SPX - 0.0015;
+  const ANG = [2.2, 5.6, 9.8, 14.6, 20.5].map((d) => d * Math.PI / 180);
+  const pageMaps = [under.material.map], hinges = [];
+  for (let i = 0; i < NP; i++) {
+    const mat = new THREE.MeshPhysicalMaterial({ color: 0xeee2cb, map: pageTex(55 + i * 17, true), roughness: 0.88, sheen: 0.4, sheenColor: new THREE.Color(0xfff0d8), side: THREE.DoubleSide, alphaTest: 0.5 });
+    mat.name = 'paper-form-page-' + i; pageMaps.push(mat.map);
+    const ph = LH - 0.0025 - rng() * 0.0015;
+    const geo = new THREE.PlaneGeometry(PW, ph, 30, 34); geo.translate(PW / 2, ph / 2, 0);
+    const droop = PW * Math.sin(ANG[i]) * (0.34 + 0.06 * rng()), wave = 0.0016 + rng() * 0.0012;
+    { const P = geo.attributes.position; for (let q = 0; q < P.count; q++) { const u = P.getX(q) / PW, v = P.getY(q) / ph;
+        /* bowed: the leaf leaves the binding on its hinge angle and its fore edge sags back toward the stack, with a soft
+         * wave head to tail, and the tail corner curls a little further off */
+        const curl = Math.max(0, (u + (1 - v) - 1.5) / 0.5);
+        P.setZ(q, -droop * u * u + wave * Math.sin(Math.PI * v) * u + 0.006 * curl * curl); } geo.computeVertexNormals(); }
+    const pg = new THREE.Mesh(geo, mat); pg.castShadow = pg.receiveShadow = true; pg.userData.txBevel = false;
+    const hg = new THREE.Group(); hg.position.set(-LW / 2 + SPX, 0.0006 + (rng() - 0.5) * 0.0012, zf + 0.0006 + i * 0.00035); hg.rotation.set(0, -ANG[i], (rng() - 0.5) * 0.004);
+    hg.add(pg); fs.add(hg); hinges.push(hg);
+  }
+  const hinge = hinges[NP - 1];
+  /* the binding: a navy strip over the leaves' hinge line, two chrome screw posts */
+  const navy = new THREE.MeshPhysicalMaterial({ color: 0x2a2f8a, roughness: 0.45, clearcoat: 0.5 }); navy.name = 'binding-strip-plastic';
+  const chrome = K.finish.chrome(), zb = zf + 0.0006 + NP * 0.00035 + 0.0014;
+  CH.rb(SPX, LH + 0.002, 0.0026, 0.0008, navy, -LW / 2 + SPX / 2, LH / 2, zb, fs);
+  [0.07, LH - 0.07].forEach((y) => {
+    CH.cyl(0.0072, 0.0022, chrome, -LW / 2 + 0.013, y, zb + 0.0022, 'z', fs, 32);
+    const slot = CH.rb(0.0105, 0.0012, 0.0008, 0.0003, navy, -LW / 2 + 0.013, y, zb + 0.0034, fs); slot.rotation.z = rng() * Math.PI;
+  });
+  stack.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+
+  /* the packet on the desk. It is built spine at -x and mirrored, so from the lens the front page is on the right and
+   * the stair of tabs runs left to right, far and high to near and low. The lens sits low on the fore edge side,
+   * two parts fore edge to one part front, so the front section's tail corner, and its orange tab, is nearest. */
+  const CAM_L = [0.64, 0.77];                        /* the lens's bearing in the packet's own frame: fore edge (x), front (z) */
+  const D_CAM = 0.74, H_CAM = 0.15;                /* metres from the packet's tail corner, and above the desk top */
+  packet.scale.x = -1;
+  const phiLocal = Math.atan2(-CAM_L[0], CAM_L[1]);   /* mirrored x */
+  const YAW = Math.atan2(0.1, 1) - phiLocal;          /* turn that bearing to face the lens at the bay's +z side */
+  packet.rotation.y = YAW; packet.position.set(0.02, DESK_Y, -0.02);
+  R.scene.add(packet); TXT.contact(R, packet);
+  pageMaps.forEach((m) => { m.wrapS = THREE.RepeatWrapping; m.repeat.x = -1; m.offset.x = 1; m.needsUpdate = true; });   /* the form reads the right way round */
+
+  /* ---- THE COUNT, checked on what was built ---- */
+  if (tabs.length !== NT) throw new Error('drew ' + tabs.length + ' tabs, FIG.list_items is ' + NT);
+  const orange = tabs.filter((t) => t.mesh.material === tabOrange);
+  if (orange.length !== 1 || orange[0].k !== NT) throw new Error('exactly one tab, the last, must be orange');
+  if (tabs.filter((t) => t.mesh.material.color.getHex() === CH.ACCENT).length !== 1) throw new Error('another tab wears the accent');
+  for (let k = 1; k < NT; k++) if (!(tabY(k) > tabY(k + 1))) throw new Error('tabs do not step down the edge from the first to the last');
+
+  /* ---- THE CAMERA: low on the desk, near the front tail corner ---- */
+  packet.updateMatrixWorld(true);
+  const w = (p) => packet.localToWorld(new THREE.Vector3(p[0], p[1], p[2])).toArray();
+  const nL = Math.hypot(CAM_L[0], CAM_L[1]);
+  const FROM = w([LW / 2 + TAB_OUT + D_CAM * CAM_L[0] / nL, H_CAM, depth / 2 + D_CAM * CAM_L[1] / nL]);
+  CH.aim(THREE, R, TXT, FROM, w([LW / 2 + TAB_OUT, tabY(NT), depth / 2]), AIM_X, AIM_Y, FOV);   /* the orange tab is the point the frame is aimed by */
+
+  /* ---- THE BAY, built around the camera: the station's roll up door stands half raised. Its cobalt slatted curtain is
+   * the quiet the type sits on, upper left; under its bottom bar the morning comes in, the sunlit apron and the parked
+   * ambulance soft beyond it, and the low sun rakes warm across the desk ---- */
+  const camW = new THREE.Vector3(...R.camera.position.toArray());
+  const WZ = -9.5, DX0 = -14, DX1 = 0.55, DH = 7.5, WH = 14.0;
+  const dekEl = document.querySelector('#dek'), dekBottom = dekEl.getBoundingClientRect().bottom;
+  /* the curtain's bottom bar sits just under the dek, found by projection, so the type is on the door and the daylight below it */
+  let lo = 1.2, hi = 3.6;
+  for (let it = 0; it < 30; it++) { const mid = (lo + hi) / 2, y = CH.project(THREE, R, [-3, mid, WZ + 0.14])[1]; if (y > dekBottom + 44) lo = mid; else hi = mid; }
+  const CB = Math.min(2.6, Math.max(1.45, (lo + hi) / 2));
+  const slatTex = (bump) => CH.canvasTex(THREE, 64, 512, (g, w, h) => {
+    /* four roll up door slats per tile: a convex face lit on top, a shaded hook joint below */
+    for (let c = 0; c < 4; c++) { const y = c * h / 4, sh = h / 4;
+      const gr = g.createLinearGradient(0, y, 0, y + sh);
+      if (bump) { gr.addColorStop(0, '#7a7a7a'); gr.addColorStop(0.1, '#d0d0d0'); gr.addColorStop(0.55, '#c0c0c0'); gr.addColorStop(0.88, '#9a9a9a'); gr.addColorStop(0.94, '#5a5a5a'); gr.addColorStop(1, '#7a7a7a'); }
+      else { gr.addColorStop(0, '#e2e3ff'); gr.addColorStop(0.1, '#ffffff'); gr.addColorStop(0.55, '#f2f3ff'); gr.addColorStop(0.88, '#dcdcf8'); gr.addColorStop(0.94, '#b2aae4'); gr.addColorStop(1, '#d4d2f4'); }
+      g.fillStyle = gr; g.fillRect(0, y, w, sh); }
+  }, null);
+  const SLAT = 0.16, CW = DX1 - DX0, CHh = DH - CB;
+  const cMap = slatTex(false), cBump = slatTex(true); cBump.colorSpace = THREE.NoColorSpace;
+  [cMap, cBump].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, CHh / (4 * SLAT)); t.needsUpdate = true; });
+  const curtainMat = new THREE.MeshPhysicalMaterial({ color: 0x3452c8, map: cMap, bumpMap: cBump, bumpScale: 1.2, roughness: 0.62, metalness: 0.15, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+  curtainMat.name = 'painted-steel-door-slats';
+  const curtain = new THREE.Mesh(new THREE.PlaneGeometry(CW, CHh), curtainMat); curtain.position.set((DX0 + DX1) / 2, CB + CHh / 2, WZ + 0.14); curtain.receiveShadow = true; curtain.userData.txBevel = false; R.scene.add(curtain);
+  /* the curtain's brushed aluminium bottom bar, its navy rubber seal and a lift handle */
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xd4dcf2, metalness: 0.75, roughness: 0.32 }); alu.name = 'brushed-alu-bottom-bar';
+  const rubber = new THREE.MeshPhysicalMaterial({ color: 0x232a66, roughness: 0.8 }); rubber.name = 'rubber-door-seal';
+  CH.rb(CW, 0.075, 0.07, 0.016, alu, (DX0 + DX1) / 2, CB + 0.03, WZ + 0.16, R.scene);
+  CH.rb(CW, 0.03, 0.045, 0.012, rubber, (DX0 + DX1) / 2, CB - 0.012, WZ + 0.16, R.scene);
+  CH.rb(0.22, 0.05, 0.05, 0.02, alu, -2.2, CB + 0.13, WZ + 0.21, R.scene);
+  /* the wall beside the door, its steel guide rail and the butter jamb guard */
+  const wallMat = new THREE.MeshPhysicalMaterial({ color: 0x2c4cc0, roughness: 0.8 }); wallMat.name = 'painted-block-wall';
+  [[-30, DX0], [DX1, 30]].forEach(([x0, x1]) => { const m = CH.rb(x1 - x0, WH, 0.3, 0.02, wallMat, (x0 + x1) / 2, WH / 2, WZ, R.scene); m.receiveShadow = true; });
+  CH.rb(CW + 0.4, WH - DH, 0.3, 0.02, wallMat, (DX0 + DX1) / 2, (DH + WH) / 2, WZ, R.scene);
+  const rail = new THREE.MeshPhysicalMaterial({ color: 0x9fb0e0, metalness: 0.7, roughness: 0.4 }); rail.name = 'galv-steel-guide-rail';
+  CH.rb(0.13, DH, 0.12, 0.02, rail, DX1 - 0.02, DH / 2, WZ + 0.2, R.scene);
+  const butter = new THREE.MeshPhysicalMaterial({ color: 0xffc83d, roughness: 0.38, clearcoat: 0.6 }); butter.name = 'jamb-guard-paint';
+  CH.cyl(0.09, 1.2, butter, DX1 + 0.2, 0.6, WZ + 0.35, 'y', R.scene, 28);
+  /* the bay's epoxy floor inside the door; outside, the apron is the sunlit ground */
+  const epoxy = new THREE.MeshPhysicalMaterial({ color: 0x5a78d8, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.2 }); epoxy.name = 'epoxy-floor-paint';
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 12), epoxy); fl.rotation.x = -Math.PI / 2; fl.position.set(1, 0.004, WZ + 6.05); fl.receiveShadow = true; R.scene.add(fl);
+  /* the ambulance, side on out on the apron, nose to the right behind the packet, so its white box and stripe fill the opening */
+  amb.position.set(AMB_X, 0, WZ - 4.2);
+  amb.rotation.y = Math.PI / 2 + AMB_TURN;
+  TXT.add(R, amb); TXT.contact(R, amb);
+
+  /* ---- THE LIGHT: a clear morning key from the left of the lens, so the front page and every tab face take the
+   * sun and the fore edge falls to an indigo half shade the tabs cast across ---- */
+  TXT.deckRig(R, CH.rigSpec(Wv, 1.2, 2048), Object.assign(CH.rigOpts([0, DESK_Y + 0.1, 0], { distance: 6, shadowFar: 14, normalBias: 0.004 }), { light: { az: -30, el: 50 } }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.normalBias = 0.005; l.shadow.radius = 4; } });
+  /* the low sun under the door's bottom bar: a warm rake from behind and left that catches the tab tops and throws the
+   * packet's long shade forward across the desk */
+  const rake = new THREE.SpotLight(0xffa85c, 1.7, 0, 0.5, 0.75, 0);
+  rake.position.set(-2.4, CB - 0.1, -4.2); rake.target.position.set(0.05, DESK_Y + 0.05, 0.0);
+  rake.castShadow = true; rake.shadow.mapSize.set(1024, 1024); rake.shadow.bias = -0.0004; rake.shadow.normalBias = 0.006; rake.shadow.radius = 3; rake.shadow.camera.near = 0.5; rake.shadow.camera.far = 12;
+  R.scene.add(rake, rake.target);
+
+  /* every tab on screen, the last nearest the lens and drawn largest */
+  const cenOf = (t) => { t.mesh.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(t.mesh); return bb; };
+  const boxes = tabs.map(cenOf);
+  const dist = boxes.map((bb) => { const c = new THREE.Vector3(); bb.getCenter(c); return c.distanceTo(camW); });
+  const scr = boxes.map((bb) => { const xs = [], ys = []; [bb.min.x, bb.max.x].forEach((x) => [bb.min.y, bb.max.y].forEach((y) => [bb.min.z, bb.max.z].forEach((zq) => { const q = CH.project(THREE, R, [x, y, zq]); xs.push(q[0]); ys.push(q[1]); }))); return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; });
+  const area = tabs.map((t) => { const q = t.mesh.userData.quad.map(([x, y]) => CH.project(THREE, R, t.mesh.localToWorld(new THREE.Vector3(x, y, 0)).toArray()));
+    let a2 = 0; for (let i = 0; i < 4; i++) { const p0 = q[i], p1 = q[(i + 1) % 4]; a2 += p0[0] * p1[1] - p1[0] * p0[1]; } return Math.abs(a2) / 2; });   /* screen area of each tab's proud face */
+  window.__dbg05 = { scr: [scr[0], scr[NT - 1]], dist: [dist[0], dist[NT - 1]], area: [area[0], area[NT - 1]] };
+  console.log('DBG05 ' + JSON.stringify(window.__dbg05));
+  for (let i = 0; i < NT - 1; i++) if (!(dist[NT - 1] < dist[i])) throw new Error('tab ' + (i + 1) + ' is nearer the lens than the last');
+  if (!(area[NT - 1] / (CH.W * CH.H) > 0.0025)) throw new Error('the orange tab covers only ' + (area[NT - 1] / (CH.W * CH.H)).toFixed(4) + ' of the frame');
+  { const lastR = scr[NT - 1]; if (!(lastR.y1 < 1150)) throw new Error('the orange tab sinks into the footer: ' + lastR.y1.toFixed(0)); }
+  if (!(area[NT - 1] > 2.5 * area[0])) throw new Error('the last tab is not drawn well larger than the first: ' + area[NT - 1].toFixed(0) + ' vs ' + area[0].toFixed(0));
+  /* every tab clear of the type block, so each one can be counted */
+  const typeR = ['#hook', '#dek'].map((q) => document.querySelector(q)).filter(Boolean).map((e) => e.getBoundingClientRect());
+  const typeBottom = Math.max(...typeR.map((b) => b.bottom));
+  const hitsType = (r) => typeR.some((b) => r.x1 > b.left - 12 && r.x0 < b.right + 12 && r.y1 > b.top - 12 && r.y0 < b.bottom + 12);
+  const OFF = []; scr.forEach((r, i) => { if (!(r.x0 > 20 && r.x1 < 1060 && r.y0 > 160 && r.y1 < 1200) || hitsType(r)) OFF.push(i + 1); }); if (OFF.length && !window.__soft05) throw new Error('tabs off the frame or under the type: ' + OFF.join(' ') + ' type bottom ' + typeBottom.toFixed(0) + ' tab 1 ' + JSON.stringify(scr[0]) + ' last ' + JSON.stringify(scr[NT - 1]));
+  for (let i = 0; i < NT - 1; i++) if (!(scr[i + 1].y0 + scr[i + 1].y1 > scr[i].y0 + scr[i].y1)) throw new Error('tab ' + (i + 2) + ' does not sit below tab ' + (i + 1) + ' on screen');
+
+  /* ---- THE FILM: the last page lifts at its corner in the bay's draught, the orange tab warms, the ambulance's lamps flash ---- */
+  TXT.act(R, hinge, 'fn', { name: 'last-page-lift', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y - 0.32 * (1 - Math.cos(2 * Math.PI * t / 4.75)) / 2; } });
+  TXT.act(R, orange[0].mesh, 'fn', { name: 'orange-tab-glow', fn: (t, obj) => { obj.material.emissiveIntensity = 0.22 + 0.3 * (1 - Math.cos(2 * Math.PI * t / 1.9)) / 2; } });
+  const lamps = []; amb.traverse((m) => { if (m.isMesh && m.material === CH.M.lampOn) lamps.push(m); });
+  if (lamps.length) TXT.act(R, lamps[0], 'fn', { name: 'ambulance-lamps', fn: (t, obj) => { obj.material.emissiveIntensity = ((t % 0.8) / 0.8 < 0.5 || t === 0) ? 0.9 : 0.15; } });
+  const clears = []; amb.traverse((m) => { if (m.isMesh && m.material === clearLamp) clears.push(m); });
+  if (clears.length) TXT.act(R, clears[0], 'fn', { name: 'ambulance-clear-lamps', fn: (t, obj) => { obj.material.emissiveIntensity = ((t % 0.8) / 0.8 >= 0.5 && t !== 0) ? 1.4 : 0.5; } });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 170, a: 0.45 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
