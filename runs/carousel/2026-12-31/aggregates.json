@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-31",
+ "aggregates": [
+  {
+   "phrase": "745 EMS providers",
+   "slide": "slide-06.html",
+   "kind": "count",
+   "value": 745,
+   "claim_ids": [
+    "c32"
+   ],
+   "quoted_from": "c32",
+   "quote": "745 EMS Providers"
+  },
+  {
+   "phrase": "8.4 seconds",
+   "slide": "slide-06.html",
+   "kind": "duration",
+   "value": 8.4,
+   "claim_ids": [
+    "c34"
+   ],
+   "quoted_from": "c34",
+   "quote": "every 8.4 seconds"
+  },
+  {
+   "phrase": "31 days",
+   "slide": "slide-09.html",
+   "kind": "duration",
+   "value": 31,
+   "claim_ids": [
+    "c10"
+   ],
+   "quoted_from": "c10",
+   "quote": "31 days after"
+  },
+  {
+   "phrase": "31 days",
+   "slide": "first_comment.txt",
+   "kind": "duration",
+   "value": 31,
+   "claim_ids": [
+    "c10"
+   ],
+   "quoted_from": "c10",
+   "quote": "31 days after"
+  },
+  {
+   "phrase": "31 items",
+   "slide": "slide-05.html",
+   "kind": "count",
+   "value": 31,
+   "claim_ids": [
+    "c5",
+    "c7"
+   ],
+   "computed_by": "compute.py reads the letter of item EE in claim c5 and takes its place in the printed sequence A to Z then AA on, which is figures.json list_items"
+  },
+  {
+   "phrase": "31 items",
+   "slide": "caption.txt",
+   "kind": "count",
+   "value": 31,
+   "claim_ids": [
+    "c5",
+    "c7"
+   ],
+   "computed_by": "compute.py reads the letter of item EE in claim c5 and takes its place in the printed sequence A to Z then AA on, which is figures.json list_items"
+  },
+  {
+   "phrase": "one day",
+   "kind": "duration",
+   "value": 1,
+   "slide": "slide-09.html",
+   "claim_ids": [
+    "c10"
+   ],
+   "from_date": "2027-01-01",
+   "to_date": "2027-01-02",
+   "computed_by": "compute.py counts days between two dates and the slide draws one mark per counted day, so one mark stands for a one day step"
+  },
+  {
+   "phrase": "one day",
+   "kind": "duration",
+   "value": 1,
+   "slide": "slide-02.html",
+   "claim_ids": [
+    "c19"
+   ],
+   "from_date": "2026-01-01",
+   "to_date": "2026-01-02",
+   "computed_by": "compute.py counts days between two dates and the slide draws one mark per counted day, so one mark stands for a one day step"
+  },
+  {
+   "phrase": "1,032 hospital patients",
+   "slide": "slide-04.html",
+   "kind": "count",
+   "value": 1032,
+   "claim_ids": [
+    "c38"
+   ],
+   "quoted_from": "c38",
+   "quote": "more than 1,032 patients"
+  }
+ ]
+}

@@ -1,0 +1,758 @@
+{
+ "item_id": "tx-2026-0464",
+ "story": "The Texas Department of State Health Services proposed new EMS provider license rules in the January 1st, 2027 Texas Register. One item in the list of documents that must accompany a license application is a policy and process to tell a patient when artificial intelligence is used to treat or diagnose them. The very next paragraph says that whole list does not apply to license renewals or to municipalities, counties, emergency services districts, hospitals or volunteer EMS organizations. Business and Commerce Code 552.051(f), added by HB 149, has required the provider of a health care service to give an AI disclosure since January 1st, 2026. Comments are due no later than 31 days after the issue date.",
+ "verification_note": "Fetched again live on 2027-01-01 by the system clock (run date 2026-12-31), so every claim carries retrieved 2027-01-01. TEXAS REGISTER DSHS PROPOSAL (8.txt): live. WebFetch confirmed (EE), paragraph (8), the list heading, the comment sentence, the section by section sentence, the filing line and the earliest adoption line on the live page. Every quote is character exact against 8.txt. I read 8.txt from the preamble through 157.2, all of new 157.11 and 157.32 to 157.34(d). No other AI sentence turns up in that span. 157.36 and 157.37 were not read. The issue date, January 1st, 2027, comes from the URL path (issue-...-2027-01-01, January12027). The saved page text never prints it. STATUTE (BC.552): live. WebFetch confirmed 552.101(a), 552.104(b)(1), 552.105(a)(2) and (3), 552.106(b)(2) and the Added by line verbatim, and paraphrased the longer subsections consistently with the saved text. Long quotes are exact against the saved txt. PDFs (DSHS resource document, PCC briefing, summer newsletter, NASEMSO guidance): all four answered live, but WebFetch couldn't read their text layers. The PCC deck is images only. The quotes were checked against the saved text extractions and against the rendered pages of the same files as served today: resource document pages 1 and 25, PCC slides 1, 4, 6 and 7, newsletter page 13, NASEMSO pages 1 and 2. Multi-line PDF quotes are matched with whitespace collapsed. UTHealth page: live, two strings confirmed. TDLR adoption: live, four strings confirmed. ADVERSARIAL ANSWERS. (1) EXEMPTION. As printed, (EE) is a subparagraph of paragraph (7) of subsection (c). Paragraph (7) opens The following documents must accompany a license application. Paragraph (8) reads Paragraph (7) of this subsection does not apply to EMS provider license renewals or to municipalities, counties, emergency services districts, hospitals, or volunteer EMS organizations in the state applying for licenses. Read literally, the AI policy requirement falls with the rest of (7) for every renewal and for those five kinds of applicant (c5, c7, c8, c9). It is a submission requirement only. Nothing in 157.11(i) protocols or (n) provider responsibilities repeats an AI duty, so no exemption-proof AI duty is left in the proposed text. The preamble says something else. It says 157.11 requires EMS providers to inform patients when AI is used in diagnosis or treatment, with no exception (c3), and the public benefit paragraph says the same (c4). Signs that (8) was meant more narrowly, all inference and none stated by DSHS: items (H)(-b-), (AA)(ii)(IV) and (BB) carry their own exemptions for government-run providers, which would be redundant if (8) already removed all of (7) for them, and paragraph (10) repeats the same list of entities for the two year expansion limit. The DSHS draft (RESOURCE DOCUMENT, watermarked DRAFT) reads Paragraph (7) of subsection (FF) does not apply, where (FF) is the governmental entity letter of approval (c28, c29). That wording is itself garbled because (FF) is a subparagraph, not a subsection. It supports the narrower reading but doesn't prove it. The draft is not dated July. Its only date-like mark is the footer RESOURCE DOCUMENT 8 - 202 - 2026, which can't be decoded with confidence, and no published document ties it to a month. The July 2026 document is the PCC briefing. (2) AMBULANCE CREWS. 552.051(a) defines health care services as services related to diagnosis, prevention or treatment provided by an individual licensed, registered, or certified under applicable state or federal law (c15). The rule's own definitions make an EMT an individual certified by the department (c14), and paramedics are certified or licensed. On the text, care by certified EMS personnel fits. DSHS cites 552.051 as its authority, and its preamble treats HB 149 as covering EMS (c2). Limits: no AG opinion or court ruling is in the record. 552.051(f) puts the duty on the provider of the service or treatment, and it doesn't say whether that means the crew member or the licensed EMS agency. (3) CLOSING DATE. The notice says no later than 31 days after the date of this issue (c10). With a January 1st, 2027 issue that counts to February 1st, 2027, a Monday. That date and weekday are NOT printed in the source. They must be computed in code before any slide uses them, and the claims file carries only the 31 day wording. The notice also moves a deadline that falls on a holiday to the following business day. No source here says whether February 1st is a holiday. The page prints Earliest possible date of adoption: January 31, 2027 (c11), which is one day before the counted close. (4) WHAT THE STATUTE MAKES PROVIDERS DISCLOSE. 552.051(b) requires disclosure that the consumer is interacting with an artificial intelligence system (c16), and (f) makes the health care provider give the disclosure under Subsection (b) (c17). The statute's content is interacting with AI. It doesn't literally say that AI was used to diagnose or treat. The DSHS line instead triggers on AI used to provide treatment or diagnose a patient (c5). The trigger and the content differ, and neither source reconciles them. OTHER LIMITS. The UTHealth figures come from patients across three major hospitals (c38). The page says the tool can be used in ambulances, but it reports no ambulance use and no Texas EMS deployment. Only a planned six month Memorial Hermann pilot is mentioned (c40). The PCC slide numbers are DSHS's own counts with no method given.",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The executive commissioner of the Texas Health and Human Services Commission, on behalf of the Department of State Health Services, proposes an amendment to 157.2 and new EMS rules in Title 25, Chapter 157.",
+   "quote": "on behalf of the Texas Department of State Health Services (DSHS), proposes an amendment to \u00a7157.2",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The sentence continues: the repeal of \u00a7\u00a7157.11, 157.32 - 157.34, 157.36, and 157.37; and new \u00a7\u00a7157.11, 157.32 - 157.34, 157.36, and 157.37. The filing line reads Filed with the Office of the Secretary of State on December 14, 2026, signed by General Counsel Cynthia Hernandez. This is a proposal, not an adopted rule.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c2",
+   "text": "DSHS says HB 149 added Chapter 552 to the Business and Commerce Code to require certain disclosures when artificial intelligence is used in health care services.",
+   "quote": "HB 149 added Chapter 552, Texas Business & Commerce Code, to require certain disclosures when artificial intelligence is used in health care services.",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "HB 149 is one of seven bills the preamble lists (HB 33, HB 35, HB 149, HB 742, HB 5629, SB 1021, SB 1818). Each statutory authority block ends with and Texas Business and Commerce Code \u00a7552.051.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c3",
+   "text": "The agency's section by section summary says proposed 157.11 requires EMS providers to inform patients when artificial intelligence is used in diagnosis or treatment.",
+   "quote": "and requires EMS providers to inform patients when artificial intelligence is used in diagnosis or treatment",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The summary states no exception. Compare c9, where the rule text as printed exempts renewals and five kinds of applicant from the whole list that holds the AI item. The summary sentence opens Proposed new \u00a7157.11 enhances EMS personnel education when responding to an active shooter event.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c4",
+   "text": "The public benefit statement lists requiring disclosure when artificial intelligence is used in patient care among the key changes.",
+   "quote": "requiring disclosure when artificial intelligence is used in patient care",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The statement is attributed to Dr. Timothy Stevenson, Deputy Commissioner, Consumer Protection Division.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c5",
+   "text": "Item (EE) of proposed 157.11(c)(7) is a policy and process to disclose to a patient when AI is used to provide treatment or diagnose a patient.",
+   "quote": "a policy and process to disclose to a patient when artificial intelligence (AI) is used to provide treatment or diagnose a patient",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "As printed it is a document to accompany an application (see c7), not a standalone duty. The trigger is AI used to provide treatment or diagnose. The statute's disclosure content is that the consumer is interacting with an AI system (c16). Keep the two wordings apart.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c6",
+   "text": "In an emergency, the proposed line says the information must be given to the patient as soon as possible after the response.",
+   "quote": "This information must be provided to the patient in an emergency as soon as possible after the response.",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The second sentence of (EE). The statute's emergency wording is as soon as reasonably possible (c18).",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c7",
+   "text": "The AI policy sits in proposed 157.11(c)(7), a list headed as the documents that must accompany a license application.",
+   "quote": "The following documents must accompany a license application:",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Paragraph (7) runs from (A) verification of volunteer status to (EE), the AI policy, which is the last item. (DD), just before it, is the governmental entity letter of approval.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c8",
+   "text": "Subsection (c) of proposed 157.11, which holds the document list, is headed initial or renewal application requirements.",
+   "quote": "Initial or renewal application requirements.",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The subsection covers renewals, but paragraph (8) takes renewals out of paragraph (7) (c9).",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c9",
+   "text": "Paragraph (8), directly after the AI line, says paragraph (7) does not apply to license renewals or to municipalities, counties, emergency services districts, hospitals or volunteer EMS organizations applying for licenses.",
+   "quote": "Paragraph (7) of this subsection does not apply to EMS provider license renewals or to municipalities, counties, emergency services districts, hospitals, or volunteer EMS organizations in the state applying for licenses.",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Read literally this covers (EE). DSHS doesn't say whether that was intended. See the verification note for the signs of a narrower intent, all of them inference. Don't state what the agency meant. The statute (c17) applies on its own terms whatever the rule exempts.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c10",
+   "text": "Comments must be submitted no later than 31 days after the date of the Texas Register issue.",
+   "quote": "To be considered, comments must be submitted no later than 31 days after the date of this issue of the Texas Register",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "NO CALENDAR DATE IS PRINTED. Compute the close in code from the issue date (January 1st, 2027, taken from the URL path) plus 31 days. A holiday moves the deadline to the following business day. Emailed comments go to the Rules Coordination Office with Comments on Proposed Rule 26R019 in the subject line.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c11",
+   "text": "The proposal gives January 31st, 2027 as the earliest possible date of adoption.",
+   "quote": "Earliest possible date of adoption: January 31, 2027",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Earliest possible is a legal floor, not a planned date. The July 2026 briefing planned adoption in March 2027 (c35).",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c12",
+   "text": "The fiscal note ties the added cost for local EMS agencies to the required patient tracking wristband, at an estimated incremental cost of $0.07 per patient.",
+   "quote": "the required use of a wristband with an estimated incremental cost of $0.07 per patient",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "note": "The fiscal note names no cost for the AI disclosure. Use only the printed form $0.07. The public benefit section prints the same cost as .07 cents, which is inconsistent, so don't repeat that. Any other unit has to be produced in code.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c13",
+   "text": "DSHS estimates that EMS treats and transports about four million patients a year.",
+   "quote": "approximately four million patients that are treated and transported by EMS annually",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "note": "An estimate in the small business analysis. It is a different measure from the 5.3 million patient care reports in 2025 on the July briefing slide (c34). Never put the two side by side as one figure.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c14",
+   "text": "The proposed rules define an emergency medical technician as an individual certified by the department.",
+   "quote": "Emergency medical technician (EMT)--An individual certified by the department as minimally proficient in performing emergency prehospital care",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Definition (65) in amended 157.2. The AEMT definition uses the same words, An individual certified by the department. This is what ties crews to the statute's certified individual wording in c15. That link is a reading of two texts, not a ruling.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c15",
+   "text": "State law defines health care services for the AI disclosure as services provided by an individual licensed, registered or certified under state or federal law.",
+   "quote": "provided by an individual licensed, registered, or certified under applicable state or federal law to provide those services",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Artificial Intelligence Protection, Sec. 552.051(a)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The full definition is services related to human health or to the diagnosis, prevention, or treatment of a human disease or impairment. The statute doesn't name EMS. No AG opinion or ruling in this file applies it to ambulance crews.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.051"
+  },
+  {
+   "id": "c16",
+   "text": "The disclosure the statute describes in 552.051(b) is that the consumer is interacting with an artificial intelligence system.",
+   "quote": "shall disclose to each consumer, before or at the time of interaction, that the consumer is interacting with an artificial intelligence system",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Artificial Intelligence Protection, Sec. 552.051(b)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Subsection (b) is addressed to a governmental agency that makes available an AI system intended to interact with consumers. Subsection (f) borrows this disclosure for health care (c17). Subsection (d) requires it to be clear and conspicuous and in plain language. Subsection (c) requires it even if AI use would be obvious.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.051"
+  },
+  {
+   "id": "c17",
+   "text": "If an AI system is used in relation to a health care service or treatment, the statute requires the provider of that service or treatment to give the subsection (b) disclosure.",
+   "quote": "If an artificial intelligence system is used in relation to health care service or treatment, the provider of the service or treatment shall provide the disclosure under Subsection (b)",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Artificial Intelligence Protection, Sec. 552.051(f)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The disclosure goes to the recipient of the service or treatment or the recipient's personal representative. The statute says the provider of the service or treatment, not health care providers. It doesn't say whether that means the individual or the agency.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.051"
+  },
+  {
+   "id": "c18",
+   "text": "The statute sets the timing as no later than the date the service is first provided, or in an emergency as soon as reasonably possible.",
+   "quote": "not later than the date the service or treatment is first provided, except in the case of emergency, in which case the provider shall provide the required disclosure as soon as reasonably possible",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Artificial Intelligence Protection, Sec. 552.051(f)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The DSHS line says as soon as possible after the response (c6).",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.051"
+  },
+  {
+   "id": "c19",
+   "text": "Section 552.051 was added by HB 149 in 2025 and took effect January 1st, 2026.",
+   "quote": "Added by Acts 2025, 89th Leg., R.S., Ch. 1174 (H.B. 149 ), Sec. 4, eff. January 1, 2026.",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Artificial Intelligence Protection, history note under Sec. 552.051",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The space before the closing parenthesis is in the saved text (a link anchor). The live WebFetch rendered it as (H.B. 149). Every section of Chapter 552 carries the same line.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.051"
+  },
+  {
+   "id": "c20",
+   "text": "The attorney general has exclusive authority to enforce Chapter 552, except as provided by Section 552.106.",
+   "quote": "The attorney general has exclusive authority to enforce this chapter, except to the extent provided by Section 552.106.",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Sec. 552.101(a)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Exclusive, with an exception. Don't write sole. 552.101(b) adds that the chapter gives no private right of action. 552.106 lets a licensing agency sanction its licensees under conditions (c26).",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.101"
+  },
+  {
+   "id": "c21",
+   "text": "The attorney general must keep an online page where a consumer can submit a complaint under the chapter.",
+   "quote": "an online mechanism on the attorney general's Internet website through which a consumer may submit a complaint under this chapter",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Sec. 552.102",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The statute requires the mechanism. Whether it exists was not checked in this run, and no URL for it is in the record.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.102"
+  },
+  {
+   "id": "c22",
+   "text": "After the attorney general sends written notice of a violation, no suit can be brought before the 60th day.",
+   "quote": "before the 60th day after the date the attorney general provides the notice under Subsection (a)",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Sec. 552.104(b)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "552.104(b)(2) bars the action if, before the 60th day, the person cures the violation and gives a written statement of the cure, supporting documentation and policy changes.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.104"
+  },
+  {
+   "id": "c23",
+   "text": "An uncured violation the court finds curable carries a civil penalty of $10,000 to $12,000 per violation.",
+   "quote": "not less than $10,000 and not more than $12,000",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Sec. 552.105(a)(1)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The full item reads for each violation the court determines to be curable or a breach of a statement submitted to the attorney general under Section 552.104 (b)(2). It applies only to a person who does not cure under 552.104. 552.105(c) gives a rebuttable presumption of reasonable care.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.105"
+  },
+  {
+   "id": "c24",
+   "text": "A violation the court finds uncurable carries $80,000 to $200,000 per violation.",
+   "quote": "for each violation the court determines to be uncurable, not less than $80,000 and not more than $200,000",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Sec. 552.105(a)(2)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Penalty ranges in the statute. Nothing in the record shows any penalty imposed on anyone.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.105"
+  },
+  {
+   "id": "c25",
+   "text": "A continued violation carries $2,000 to $40,000 for each day it continues.",
+   "quote": "for a continued violation, not less than $2,000 and not more than $40,000 for each day the violation continues",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Sec. 552.105(a)(3)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Live page confirmed this string verbatim.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.105"
+  },
+  {
+   "id": "c26",
+   "text": "A state agency may sanction a person it licenses, registers or certifies for a Subchapter B violation under the conditions 552.106 lists.",
+   "quote": "A state agency may impose sanctions against a person licensed, registered, or certified by that agency for a violation of Subchapter B if:",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Sec. 552.106(a)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The conditions are (1) the person has been found in violation of this chapter under Section 552.105 and (2) the attorney general has recommended additional enforcement by the applicable agency. Sanctions may include suspension, probation or revocation and a monetary penalty not to exceed $100,000. 552.051 is in Subchapter B. This file doesn't establish whether DSHS's proposed rule relies on this section.",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.106"
+  },
+  {
+   "id": "c27",
+   "text": "A DSHS draft of the same rules, marked DRAFT, phrased the AI line as a duty. It said an EMS provider must have a policy and process to disclose AI use in treatment or diagnosis.",
+   "quote": "An EMS provider must have a policy and process to disclose to a patient when artificial intelligence (AI) is used to provide treatment or diagnosis of a patient.",
+   "url": "https://www.dshs.texas.gov/sites/default/files/CP-EMSTraumaSystems/rules/docs/2026-ems-rules-resource-document.pdf",
+   "source_title": "DSHS, 2026 EMS rules resource document, watermarked DRAFT, footer RESOURCE DOCUMENT 8 - 202 - 2026",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "match": "rendered_page",
+   "note": "Item (GG) on page 25, highlighted yellow in the PDF. The text layer interleaves line numbers, so the quote was matched on the rendered page 25 of the live-served PDF. WebFetch couldn't read the PDF text. In the draft the AI item was (GG). (EE) was the Medicaid exclusion and (FF) the governmental entity letter of approval.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS draft Chapter 157 resource document"
+  },
+  {
+   "id": "c28",
+   "text": "In the draft, (FF) was the governmental entity letter of approval.",
+   "quote": "(FF) A governmental entity letter of approval must be submitted:",
+   "url": "https://www.dshs.texas.gov/sites/default/files/CP-EMSTraumaSystems/rules/docs/2026-ems-rules-resource-document.pdf",
+   "source_title": "DSHS, 2026 EMS rules resource document, watermarked DRAFT, footer RESOURCE DOCUMENT 8 - 202 - 2026",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "note": "Page 24 of the text extraction, line 1013. The letter comes from the municipality's governing body or the county commissioners court. It attests that another licensed provider won't harm existing services or cause an oversupply. In the Register text the same letter is (DD).",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS draft Chapter 157 resource document"
+  },
+  {
+   "id": "c29",
+   "text": "The draft's exemption paragraph read paragraph (7) of subsection (FF) does not apply to renewals or to the same five kinds of applicant.",
+   "quote": "Paragraph (7) of subsection (FF) does not apply to EMS provider license renewals",
+   "url": "https://www.dshs.texas.gov/sites/default/files/CP-EMSTraumaSystems/rules/docs/2026-ems-rules-resource-document.pdf",
+   "source_title": "DSHS, 2026 EMS rules resource document, watermarked DRAFT, footer RESOURCE DOCUMENT 8 - 202 - 2026",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "match": "rendered_page",
+   "note": "Page 25, paragraph (8). It continues or to municipalities, counties, emergency services districts, hospitals, or volunteer EMS organizations in the state applying for licenses. The wording is garbled: (FF) is a subparagraph of (7), not a subsection. Reading it as limited to the approval letter is an inference. Don't state it as the draft's meaning. The Register version (c9) reads Paragraph (7) of this subsection.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS draft Chapter 157 resource document"
+  },
+  {
+   "id": "c30",
+   "text": "The draft's footer reads RESOURCE DOCUMENT 8 - 202 - 2026.",
+   "quote": "RESOURCE DOCUMENT 8 - 202 - 2026",
+   "url": "https://www.dshs.texas.gov/sites/default/files/CP-EMSTraumaSystems/rules/docs/2026-ems-rules-resource-document.pdf",
+   "source_title": "DSHS, 2026 EMS rules resource document, watermarked DRAFT",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "note": "The text layer spaces it as in the quote. The rendered page shows RESOURCE DOCUMENT 8-202-2026, letterspaced. The DRAFT watermark is an image and isn't in the text layer (seen on rendered pages 1 and 25). NO DATE CAN BE ESTABLISHED. 8-202-2026 isn't a valid date and may be a typo, but don't decode it. Don't call it the July draft.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS draft Chapter 157 resource document"
+  },
+  {
+   "id": "c31",
+   "text": "A DSHS slide deck titled Texas PCC Proposed rule briefing is dated July 2026.",
+   "quote": "Texas PCC Proposed rule briefing July 2026",
+   "url": "https://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf",
+   "source_title": "DSHS, Texas PCC Proposed rule briefing, July 2026 (slides)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "The deck is images only. Verified on rendered slide 1, which carries HHS and DSHS logos. The file name carries 07.15.2026, but the slide itself says July 2026. Use the month. The contact slide names Joe Schmider, State EMS Director.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS PCC proposed rule briefing, July 2026"
+  },
+  {
+   "id": "c32",
+   "text": "The briefing counts 745 EMS providers and 640 first responder organizations in Texas.",
+   "quote": "745 EMS Providers \u2022 640 First Responder Organizations",
+   "url": "https://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf",
+   "source_title": "DSHS, Texas PCC Proposed rule briefing, July 2026 (slides)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "From the EMS by the numbers slide, verified on rendered slide 4. No as-of date or method is given for the counts. Texas is implied by the deck, not printed on the slide.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS PCC proposed rule briefing, July 2026"
+  },
+  {
+   "id": "c33",
+   "text": "The briefing counts 84,918 certified or licensed EMS personnel.",
+   "quote": "84,918 Certify/License Personnel",
+   "url": "https://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf",
+   "source_title": "DSHS, Texas PCC Proposed rule briefing, July 2026 (slides)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Slide 4, as printed (Certify/License). No as-of date is given.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS PCC proposed rule briefing, July 2026"
+  },
+  {
+   "id": "c34",
+   "text": "The briefing counts 5.3 million patient care reports in 2025 and an EMS dispatch every 8.4 seconds.",
+   "quote": "5.3 million PCRs in 2025 \u2022 EMS Dispatch every 8.4 seconds",
+   "url": "https://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf",
+   "source_title": "DSHS, Texas PCC Proposed rule briefing, July 2026 (slides)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "match": "whitespace_collapsed",
+   "note": "PCR is the slide's abbreviation. Patient care reports is the rule's own term, used in 157.11(n)(9). The slide gives no method for the 8.4 second figure. Don't derive one figure from the other in prose, and don't merge either with the four million patients estimate (c13).",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS PCC proposed rule briefing, July 2026"
+  },
+  {
+   "id": "c35",
+   "text": "In July 2026 DSHS planned public comments for October 2026 and adoption in March 2027.",
+   "quote": "Public comments October 2026 \u2022 Adoption March 2027",
+   "url": "https://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf",
+   "source_title": "DSHS, Texas PCC Proposed rule briefing, July 2026 (slides)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "From the Purpose of updated rules slide, verified on rendered slide 6. The proposal was filed December 14th, 2026 and published in the January 1st, 2027 issue. The same slide lists Copilot review among the purposes and doesn't explain it. Don't interpret it.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS PCC proposed rule briefing, July 2026"
+  },
+  {
+   "id": "c36",
+   "text": "The briefing lists AI in EMS treatment decisions, under HB 149, among the rule updates from the 89th Legislature.",
+   "quote": "AI in EMS treatment decisions (HB 149)",
+   "url": "https://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf",
+   "source_title": "DSHS, Texas PCC Proposed rule briefing, July 2026 (slides)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "Slide 7, Rules update from 89R, verified on the rendered slide. The slide lists Stalking Conviction as SB 2021. The Register says SB 1021, so don't carry the slide's bill number for stalking.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS PCC proposed rule briefing, July 2026"
+  },
+  {
+   "id": "c37",
+   "text": "The agency's summer 2026 newsletter says current Texas EMS rules stay fully in effect until the proposed updates are formally adopted.",
+   "quote": "Current Texas EMS rules remain fully in effect until these proposed updates are formally adopted.",
+   "url": "https://www.dshs.texas.gov/sites/default/files/CP-EMSTraumaSystems/newsletter/docs/newsletter-summer-2026.pdf",
+   "source_title": "DSHS, Texas EMS Trauma News, Summer 2026, Volume 13, No. 3",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "Page 13, verified on the rendered page. The same item lists AI in EMS: Regulations about artificial intelligence in treatment decisions. Nothing in this file says the proposed AI line is in force.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS Texas EMS Trauma News, Summer 2026"
+  },
+  {
+   "id": "c38",
+   "text": "UTHealth Houston reports that across more than 1,032 patients at three major hospitals, the Queen of Hearts heart tracing AI raised sensitivity for severe heart attacks from 71% to 92%.",
+   "quote": "By analyzing more than 1,032 patients across three major hospitals, the Queen of Hearts AI improved sensitivity from 71% to 92%",
+   "url": "https://med.uth.edu/blog/2025/12/02/groundbreaking-study-shows-ai-benefits-in-heart-attack-detection/",
+   "source_title": "UTHealth Houston McGovern Medical School, Groundbreaking study shows AI benefits in heart attack detection, December 2nd, 2025",
+   "source_type": "primary_corporate",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "note": "The news post of a co-author's own institution. The tool is made by Powerful Medical. The data came from hospital patients, and Memorial Hermann\u2013Texas Medical Center was one contributing site. Keep the page's wording more than 1,032 as printed. Heart tracing is plain language for electrocardiogram, the word the page uses.",
+   "item_id": "tx-2026-0464",
+   "document": "UTHealth Houston news, December 2nd, 2025"
+  },
+  {
+   "id": "c39",
+   "text": "The same study cut false positive activations from 41.8% to 7.9%.",
+   "quote": "cut false-positive activations from 41.8% to 7.9%",
+   "url": "https://med.uth.edu/blog/2025/12/02/groundbreaking-study-shows-ai-benefits-in-heart-attack-detection/",
+   "source_title": "UTHealth Houston McGovern Medical School, Groundbreaking study shows AI benefits in heart attack detection, December 2nd, 2025",
+   "source_type": "primary_corporate",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "note": "Reported by the institution. The study was published in JACC: Cardiovascular according to the page and was not fetched here.",
+   "item_id": "tx-2026-0464",
+   "document": "UTHealth Houston news, December 2nd, 2025"
+  },
+  {
+   "id": "c40",
+   "text": "UTHealth says the tool can run on a smartphone or inside hospital systems, making it practical for emergency departments and ambulances.",
+   "quote": "making it practical for emergency medicine departments, as well as ambulances",
+   "url": "https://med.uth.edu/blog/2025/12/02/groundbreaking-study-shows-ai-benefits-in-heart-attack-detection/",
+   "source_title": "UTHealth Houston McGovern Medical School, Groundbreaking study shows AI benefits in heart attack detection, December 2nd, 2025",
+   "source_type": "primary_corporate",
+   "retrieved": "2027-01-01",
+   "confidence": "medium",
+   "note": "A statement of possibility. The page reports no ambulance use. The next step it names is a planned six month pilot: The team at Memorial Hermann is planning a six-month pilot program through the Memorial Hermann Innovation Hub (confirmed live). No source here shows any Texas ambulance using this tool.",
+   "item_id": "tx-2026-0464",
+   "document": "UTHealth Houston news, December 2nd, 2025"
+  },
+  {
+   "id": "c41",
+   "text": "National guidance from state EMS officials, approved December 4th, 2025, says AI remains in an early stage of adoption in EMS.",
+   "quote": "AI remains in an early stage of adoption",
+   "url": "https://nemsis.org/wp-content/uploads/2026/02/Artificial_Intelligence_Use_In_EMS.pdf",
+   "source_title": "NASEMSO, Guidance Document, Artificial Intelligence Use In EMS, approved December 4th, 2025",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Page 1 reads This guidance document was created by the NASEMSO Data Managers Council and approved by the NASEMSO Board of Directors on December 4, 2025. NASEMSO is an association of state EMS officials, not a regulator, and the guidance binds no one. Verified on rendered page 1.",
+   "item_id": "tx-2026-0464",
+   "document": "NASEMSO guidance, Artificial Intelligence Use In EMS"
+  },
+  {
+   "id": "c42",
+   "text": "The guidance says any patient care report fields filled by generative AI need human review before the report is submitted.",
+   "quote": "Any fields populated with generative AI requires human review prior to report submission.",
+   "url": "https://nemsis.org/wp-content/uploads/2026/02/Artificial_Intelligence_Use_In_EMS.pdf",
+   "source_title": "NASEMSO, Guidance Document, Artificial Intelligence Use In EMS, approved December 4th, 2025",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "match": "whitespace_collapsed",
+   "note": "Page 2, verified on the rendered page. The grammar (fields ... requires) is the source's own. Page 1 lists as a benefit that AI tools can suggest narrative content or auto-fill elements of electronic patient care reports.",
+   "item_id": "tx-2026-0464",
+   "document": "NASEMSO guidance, Artificial Intelligence Use In EMS"
+  },
+  {
+   "id": "c43",
+   "text": "A different Texas agency, TDLR, adopted rules requiring licensed behavior analysts to get a client's written consent before using client data for research or for use by AI.",
+   "quote": "require license holders to obtain a client's written consent before using client data for research or for use by artificial intelligence (AI)",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Adopted Rules, 16 TAC Chapter 121 Behavior Analyst (TDLR)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The adopted rule text, 121.75(b)(12)(A), covers using AI for client treatment design, assessment, treatment implementation, report generation directly impacting client treatment and assessment, usage in marketing materials, or the evaluation of a treatment plan. The Commission adopted it at its December 8th, 2026 meeting. This is consent, a higher bar than the DSHS disclosure, and it is adopted, not proposed.",
+   "item_id": "tx-2026-0465",
+   "document": "TDLR adopted behavior analyst rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c44",
+   "text": "The TDLR behavior analyst rules take effect January 15th, 2027.",
+   "quote": "Effective date: January 15, 2027",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Adopted Rules, 16 TAC Chapter 121 Behavior Analyst (TDLR)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Printed under each adopted section. Filed with the Office of the Secretary of State on December 17, 2026. Proposal publication date June 19, 2026. Confirmed live.",
+   "item_id": "tx-2026-0465",
+   "document": "TDLR adopted behavior analyst rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c45",
+   "text": "The TDLR rules also bar behavior analysts from using AI as the sole basis for treatment design, assessment, implementation, reports or evaluations.",
+   "quote": "New subsection (a) prohibits license holders from using AI as the sole basis for treatment design, assessment, implementation, reports, or evaluations.",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Adopted Rules, 16 TAC Chapter 121 Behavior Analyst (TDLR)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "From the section by section summary of new 121.100, confirmed live in two segments. The full text of 121.100 is not in the saved extraction, so quote the summary only.",
+   "item_id": "tx-2026-0465",
+   "document": "TDLR adopted behavior analyst rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c46",
+   "text": "Emailed comments should carry the line Comments on Proposed Rule 26R019.",
+   "quote": "\"Comments on Proposed Rule 26R019\" in the subject line",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Checked against the saved notice by the showrunner.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c47",
+   "text": "Written comments can be mailed to the Rules Coordination Office at P.O. Box 13247, Mail Code 4102, Austin.",
+   "quote": "Rules Coordination Office, P.O. Box 13247, Mail Code 4102, Austin, Texas 78711-3247",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "Checked against the saved notice by the showrunner.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  },
+  {
+   "id": "c48",
+   "text": "The chapter gives no private right of action.",
+   "quote": "is not subject to, a private right of action for a violation of this chapter",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Sec. 552.101(a)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "552.101(b).",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.101"
+  },
+  {
+   "id": "c49",
+   "text": "The disclosure must be clear, conspicuous and in plain language.",
+   "quote": "(1) must be clear and conspicuous; (2) must be written in plain language",
+   "url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+   "source_title": "Texas Business and Commerce Code Chapter 552, Artificial Intelligence Protection, Sec. 552.051(b)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "552.051(d).",
+   "item_id": "tx-2026-0464",
+   "document": "Business and Commerce Code 552.051"
+  },
+  {
+   "id": "c50",
+   "text": "The proposal was filed on December 14th, 2026.",
+   "quote": "Filed with the Office of the Secretary of State on December 14, 2026.",
+   "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+   "source_title": "Texas Register, January 1st, 2027 issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care (DSHS)",
+   "source_type": "primary_official",
+   "retrieved": "2027-01-01",
+   "confidence": "high",
+   "note": "The filing line printed under the proposed rules.",
+   "item_id": "tx-2026-0464",
+   "document": "DSHS proposed EMS rules, Texas Register, January 1st, 2027"
+  }
+ ],
+ "dropped": [
+  {
+   "finding": "the agency's July draft of the same sentence",
+   "reason": "The draft carries no July date. It is watermarked DRAFT and its footer reads RESOURCE DOCUMENT 8 - 202 - 2026, which isn't a valid date. July 2026 is the date of the separate PCC briefing deck (c31). Call it a DSHS draft and give no month."
+  },
+  {
+   "finding": "the July draft was narrower, applying the exemption only to (FF), the local approval letter",
+   "reason": "The draft reads Paragraph (7) of subsection (FF) does not apply, which is garbled because (FF) is a subparagraph. Reading it as limited to the letter is an inference. Only the quote is carried (c29)."
+  },
+  {
+   "finding": "comments are open to February 1st, 2027",
+   "reason": "No source prints that date. The notice says no later than 31 days after the date of this issue (c10). The date and weekday have to be computed in code from the issue date, which comes from the URL path, before any slide uses them."
+  },
+  {
+   "finding": "the attorney general's sole enforcement",
+   "reason": "552.101(a) says exclusive authority ... except to the extent provided by Section 552.106. Under 552.106 a licensing agency may also sanction its licensees after a 552.105 finding and an AG recommendation (c20, c26)."
+  },
+  {
+   "finding": "state law has required health care providers to disclose since January 1st, 2026",
+   "reason": "Carried in the statute's words instead. 552.051(f) binds the provider of the service or treatment (c17), the section took effect January 1, 2026 (c19), and the disclosure content is that the consumer is interacting with an AI system (c16)."
+  },
+  {
+   "finding": "the statute covers ambulance crews",
+   "reason": "Not stated by any source. What is carried are the definition of health care services by a licensed, registered, or certified individual (c15) and the rule's definition of an EMT as an individual certified by the department (c14). Putting them together is a reading, and no ruling or AG opinion is in the record."
+  },
+  {
+   "finding": "nothing shows a Texas ambulance using the heart tracing AI",
+   "reason": "An absence can't be quoted. Carried as a limit in c40's note: the UTHealth page reports hospital patients only and a planned Memorial Hermann pilot."
+  },
+  {
+   "finding": "the agency intended the exemption to leave the AI duty in place for renewals and public providers",
+   "reason": "No source says so. The preamble (c3) states no exception, the rule text (c9) exempts all of paragraph (7), and DSHS doesn't reconcile them."
+  },
+  {
+   "finding": "sections 157.36 and 157.37 of the proposal",
+   "reason": "Not read in this run. The parts read were the preamble, 157.2, all of 157.11 and 157.32 to 157.34(d), and no other AI provision appears in them. The remainder deals with personnel discipline and criminal history per the preamble."
+  },
+  {
+   "finding": "the wristband cost as .07 cents per patient, or restated as 7 cents",
+   "reason": "The public benefit section prints .07 cents, but the fiscal note prints $0.07. Only the fiscal note's printed form is carried (c12). Any restatement in another unit would be a converted number."
+  },
+  {
+   "finding": "Stalking Conviction may be a disqualifier under SB 2021 (PCC slide 7)",
+   "reason": "The Register names SB 1021 for stalking. The slide's bill number conflicts and is not carried."
+  }
+ ],
+ "rejected": [
+  {
+   "finding": "the agency's July draft of the same sentence",
+   "reason": "The draft carries no July date. It is watermarked DRAFT and its footer reads RESOURCE DOCUMENT 8 - 202 - 2026, which isn't a valid date. July 2026 is the date of the separate PCC briefing deck (c31). Call it a DSHS draft and give no month."
+  },
+  {
+   "finding": "the July draft was narrower, applying the exemption only to (FF), the local approval letter",
+   "reason": "The draft reads Paragraph (7) of subsection (FF) does not apply, which is garbled because (FF) is a subparagraph. Reading it as limited to the letter is an inference. Only the quote is carried (c29)."
+  },
+  {
+   "finding": "comments are open to February 1st, 2027",
+   "reason": "No source prints that date. The notice says no later than 31 days after the date of this issue (c10). The date and weekday have to be computed in code from the issue date, which comes from the URL path, before any slide uses them."
+  },
+  {
+   "finding": "the attorney general's sole enforcement",
+   "reason": "552.101(a) says exclusive authority ... except to the extent provided by Section 552.106. Under 552.106 a licensing agency may also sanction its licensees after a 552.105 finding and an AG recommendation (c20, c26)."
+  },
+  {
+   "finding": "state law has required health care providers to disclose since January 1st, 2026",
+   "reason": "Carried in the statute's words instead. 552.051(f) binds the provider of the service or treatment (c17), the section took effect January 1, 2026 (c19), and the disclosure content is that the consumer is interacting with an AI system (c16)."
+  },
+  {
+   "finding": "the statute covers ambulance crews",
+   "reason": "Not stated by any source. What is carried are the definition of health care services by a licensed, registered, or certified individual (c15) and the rule's definition of an EMT as an individual certified by the department (c14). Putting them together is a reading, and no ruling or AG opinion is in the record."
+  },
+  {
+   "finding": "nothing shows a Texas ambulance using the heart tracing AI",
+   "reason": "An absence can't be quoted. Carried as a limit in c40's note: the UTHealth page reports hospital patients only and a planned Memorial Hermann pilot."
+  },
+  {
+   "finding": "the agency intended the exemption to leave the AI duty in place for renewals and public providers",
+   "reason": "No source says so. The preamble (c3) states no exception, the rule text (c9) exempts all of paragraph (7), and DSHS doesn't reconcile them."
+  },
+  {
+   "finding": "sections 157.36 and 157.37 of the proposal",
+   "reason": "Not read in this run. The parts read were the preamble, 157.2, all of 157.11 and 157.32 to 157.34(d), and no other AI provision appears in them. The remainder deals with personnel discipline and criminal history per the preamble."
+  },
+  {
+   "finding": "the wristband cost as .07 cents per patient, or restated as 7 cents",
+   "reason": "The public benefit section prints .07 cents, but the fiscal note prints $0.07. Only the fiscal note's printed form is carried (c12). Any restatement in another unit would be a converted number."
+  },
+  {
+   "finding": "Stalking Conviction may be a disqualifier under SB 2021 (PCC slide 7)",
+   "reason": "The Register names SB 1021 for stalking. The slide's bill number conflicts and is not carried."
+  }
+ ]
+}

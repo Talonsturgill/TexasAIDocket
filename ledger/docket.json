@@ -1,7 +1,7 @@
 {
  "_spec": {
   "version": 2,
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "gates": [
    "banned words",
    "claims",
@@ -216,7 +216,7 @@
      "fetched": "2026-12-23"
     }
    ],
-   "last_verified": "2026-12-30",
+   "last_verified": "2026-12-31",
    "confidence": "high",
    "notes_for_editor": "This is the rulemaking most directly downstream of SB 6 (89R). The docket record itself does not recite SB 6 in the case style, so the SB 6 linkage is asserted separately in the SB 6 item and should not be presented here as something the PUCT record states. The underlying proposal PDF is at https://interchange.puc.texas.gov/Documents/58000_9_1664204.PDF and was NOT parsed: no PDF text extractor was available in this environment. A follow up should read it and pull the four coincident peak allocation language directly. Party names are reproduced exactly as the Interchange spells them, including its truncation of long filing descriptions. Geography is statewide on the reading tx-2026-0024 established, that a statewide body acted under the Texas Administrative Code and the comment door is open to any Texan. `on_ercot` carries that the rule governs the ERCOT market. A review bot read the generated answer as telling non-ERCOT Texans the rule covers them, and it was right about the SENTENCE: it said 'It applies statewide.' flat. The flag was not the defect and could not be the fix, because gate_schema refuses an item that names no county and is not statewide, so there is no third value. schema.py now answers the applicability question with the ERCOT region when on_ercot is set.",
    "history": [
@@ -424,6 +424,11 @@
     {
      "date": "2026-12-30",
      "note": "The commission's order replacing the four peak method still reads as filed. The Texas Register still lists the date the rule takes effect.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-31",
+     "note": "The commission's order replacing the four peak method reads as filed. The Texas Register still gives January 6th, 2027 as the day it takes effect.",
      "checked": true
     }
    ]
@@ -1170,9 +1175,18 @@
      "source_title": "PUCT Interchange, Docket 59315 filings",
      "source_type": "primary_official",
      "fetched": "2026-11-30"
+    },
+    {
+     "id": "tx-2026-0003-c26",
+     "text": "The commission's docket for the application now lists 5884 filings.",
+     "verbatim_quote": "5884 filing(s).",
+     "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59315&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
+     "source_title": "PUCT Interchange, Docket 59315 filings",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
     }
    ],
-   "last_verified": "2026-11-30",
+   "last_verified": "2026-12-31",
    "confidence": "high",
    "notes_for_editor": "The 765 kV designation and the 22 county list are taken verbatim from the commission's own case style, not computed. Note for numeral_lint, 765 kV and the docket number are identifiers inside a quoted official title, not measurements this project derived. The Interchange web view renders only the first page of filing rows while reporting the full count on its index line, so the item count is quoted from that line and never counted from the table. The calendar feed's description field never carries a docket number for any entry, so its absence there is not evidence a matter has been dropped. Read the agenda PDF the entry links. This docket is included on the AI beat because 765 kV backbone capacity is the physical answer to large load growth, but the record fetched does NOT state that any particular data center drives this line, and the docket must not be described as a data center project without that link being established.",
    "history": [
@@ -1334,6 +1348,10 @@
     {
      "date": "2026-11-30",
      "note": "The final order approving Oncor's 765 kV line still governs, and the docket has taken one more filing since the last look. Its index now lists 5870."
+    },
+    {
+     "date": "2026-12-31",
+     "note": "The final order approving Oncor's 765 kV line still governs. Filings keep arriving after the decision and the docket index now lists 5884."
     }
    ]
   },
@@ -12659,7 +12677,7 @@
     }
    ],
    "id": "tx-2026-0057",
-   "last_verified": "2026-12-30",
+   "last_verified": "2026-12-31",
    "history": [
     {
      "date": "2026-08-19",
@@ -12893,6 +12911,11 @@
     {
      "date": "2026-12-30",
      "note": "The Carson County public meeting is back on. TCEQ posted a new notice for January 4th, 2027 at 7:00 PM at the Panhandle High School Auditorium. The first one, set for August 24th, had been canceled."
+    },
+    {
+     "date": "2026-12-31",
+     "note": "The public meeting on the Fermi permits is still set for January 4th, 2027 at the Panhandle High School Auditorium.",
+     "checked": true
     }
    ]
   },
@@ -18325,9 +18348,18 @@
      "source_title": "PUCT Interchange, Docket 59029 filings",
      "source_type": "primary_official",
      "fetched": "2026-11-30"
+    },
+    {
+     "id": "tx-2026-0076-c23",
+     "text": "The commission's docket for the application now lists 544 filings.",
+     "verbatim_quote": "544 filing(s).",
+     "source_url": "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59029&ItemMatch=Equal&DocumentType=ALL&SortOrder=Descending",
+     "source_title": "PUCT Interchange, Docket 59029 filings",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
     }
    ],
-   "last_verified": "2026-11-30",
+   "last_verified": "2026-12-31",
    "confidence": "high",
    "notes_for_editor": "The 765 kV designation and the county list come from the commission's own agenda entry, not computed. This is the companion application to Docket 59315, and the record does not state that any particular data center drives either line.",
    "history": [
@@ -18482,6 +18514,10 @@
     {
      "date": "2026-11-30",
      "note": "The commission's decision on Oncor's second 765 kV line in west Texas stands as recorded. Its docket now lists 537 filings."
+    },
+    {
+     "date": "2026-12-31",
+     "note": "The order approving Oncor's second West Texas line still stands. Landowners keep writing to the docket, which now lists 544 filings."
     }
    ]
   },
@@ -20534,7 +20570,7 @@
      "fetched": "2026-08-23"
     }
    ],
-   "last_verified": "2026-12-30",
+   "last_verified": "2026-12-31",
    "confidence": "high",
    "notes_for_editor": "Award 2619079 lists San Antonio as both awardee city and place of performance. Award 2619080 lists College Station as awardee city and Houston as place of performance, so only Bexar County is claimed here.",
    "history": [
@@ -20735,6 +20771,11 @@
     {
      "date": "2026-12-30",
      "note": "The award to shrink language models for modest machines still lists both Texas campuses.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-31",
+     "note": "Both awards for running language models on modest machines are still listed, one in San Antonio and one at Texas A&M.",
      "checked": true
     }
    ]
@@ -52194,7 +52235,7 @@
   },
   {
    "title": "USDA's Kerrville laboratory builds AI models that pick where, when and how many sterile flies to release against New World screwworm",
-   "summary": "The USDA Agricultural Research Service says it is managing New World screwworm with predictive models. It says the models use advanced analytic tools and artificial intelligence to read ecological, environmental and historical information. USDA uses what the models show to choose the locations, timing and number of sterile flies to release. The models also guide where aircraft, fly traps and surveillance go. Kim Lohmeyer directs the agency's Knipling-Bushland Livestock Insects Research Laboratory in Kerrville and says the models already select areas for surveillance, trapping and sterile fly releases. Lohmeyer also says the models can't predict every scenario, especially people moving infested animals. KRGV reports USDA saying its drones have flown across Texas more than 2,000 times since June. The flights observed more than 36,000 animals and found no screwworm cases. USDA officials told the station the drones are not foolproof and use artificial intelligence to inspect animal wounds. Neither source gives an accuracy figure for the models or the drones. The Texas Animal Health Commission counts 77 premises in 25 Texas counties with a confirmed detection, the first in a Zavala County calf on June 3rd. The drones' count of no cases covers only what the flights observed. An agency page last modified July 31st says USDA's dispersal facility in Edinburg deploys more than 80 million sterile flies a week over Texas and Mexico. The commission keeps movement restrictions in place across an established infested zone.",
+   "summary": "The USDA Agricultural Research Service says it is managing New World screwworm with predictive models. It says the models use advanced analytic tools and artificial intelligence to read ecological, environmental and historical information. USDA uses what the models show to choose the locations, timing and number of sterile flies to release. The models also guide where aircraft, fly traps and surveillance go. Kim Lohmeyer directs the agency's Knipling-Bushland Livestock Insects Research Laboratory in Kerrville and says the models already select areas for surveillance, trapping and sterile fly releases. Lohmeyer also says the models can't predict every scenario, especially people moving infested animals. KRGV reports USDA saying its drones have flown across Texas more than 2,000 times since June. The flights observed more than 36,000 animals and found no screwworm cases. USDA officials told the station the drones are not foolproof and use artificial intelligence to inspect animal wounds. Neither source gives an accuracy figure for the models or the drones. The Texas Animal Health Commission counts 225 premises in 43 Texas counties with a confirmed detection. The first was in a Zavala County calf on June 3rd. The drones' count of no cases covers only what the flights observed. An agency page last modified July 31st says USDA's dispersal facility in Edinburg deploys more than 80 million sterile flies a week over Texas and Mexico. The commission keeps movement restrictions in place across an established infested zone.",
    "topic": "research-and-science",
    "decider": {
     "name": "U.S. Department of Agriculture, Agricultural Research Service",
@@ -52664,10 +52705,37 @@
      "source_title": "Texas Animal Health Commission, New World Screwworm",
      "source_type": "primary_official",
      "fetched": "2026-11-30"
+    },
+    {
+     "id": "tx-2026-0218-c47",
+     "text": "The commission now counts 43 Texas counties with a confirmed screwworm detection.",
+     "verbatim_quote": "Total Texas counties with a confirmed NWS detection: 43",
+     "source_url": "https://www.tahc.texas.gov/emergency/nws.html",
+     "source_title": "Texas Animal Health Commission, New World Screwworm",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
+    },
+    {
+     "id": "tx-2026-0218-c48",
+     "text": "The commission now counts 225 Texas premises with a confirmed screwworm detection.",
+     "verbatim_quote": "Total Texas premises confirmed with at least one NWS detection: 225",
+     "source_url": "https://www.tahc.texas.gov/emergency/nws.html",
+     "source_title": "Texas Animal Health Commission, New World Screwworm",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
+    },
+    {
+     "id": "tx-2026-0218-c49",
+     "text": "The infested zone now reaches parts of Bexar and Comal counties. It also takes in Guadalupe and Hays. Nueces and Victoria are in it too.",
+     "verbatim_quote": "There are currently movement restrictions in place due to an established New World Screwworm Infested Zone in parts of the following Texas counties: Andrews, Atascosa, Bandera, Bee, Bexar, Brewster, Brooks, Cameron, Comal, Crockett, Culberson, DeWitt, Dimmit, Duval, Edwards, El Paso, Fisher, Frio, Goliad, Guadalupe, Hays, Hidalgo, Hudspeth, Irion, Jeff Davis, Jim Hogg, Jim Wells, Karnes, Kenedy, Kleberg, La Salle, Live Oak, Martin, Maverick, McMullen, Medina, Midland, Mitchell, Nolan, Nueces, Pecos, Presidio, Reagan, Reeves, Refugio, San Patricio, Schleicher, Scurry, Starr, Sutton, Terrell, Uvalde, Val Verde, Victoria, Webb, Willacy, Wilson, Zapata, Zavala.",
+     "source_url": "https://www.tahc.texas.gov/emergency/nws.html",
+     "source_title": "Texas Animal Health Commission, New World Screwworm",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
     }
    ],
    "id": "tx-2026-0218",
-   "last_verified": "2026-11-30",
+   "last_verified": "2026-12-31",
    "history": [
     {
      "date": "2026-10-18",
@@ -52726,6 +52794,10 @@
     {
      "date": "2026-11-30",
      "note": "The commission now counts 115 Texas premises with a confirmed screwworm detection, up from 104. The county count holds at 30 and the infested zone takes in the same counties as before. The USDA laboratory's account of its AI release models is not rechecked today."
+    },
+    {
+     "date": "2026-12-31",
+     "note": "The commission now counts 225 Texas premises in 43 counties with a confirmed screwworm detection. That is up from 115 premises in 30. The infested zone now takes in parts of Bexar and Comal counties. Guadalupe and Hays are in it now. So are Nueces and Victoria."
     }
    ]
   },
@@ -57719,7 +57791,7 @@
      "id": "tx-2026-0242-c30"
     }
    ],
-   "last_verified": "2026-11-30",
+   "last_verified": "2026-12-31",
    "history": [
     {
      "date": "2026-11-06",
@@ -57757,6 +57829,11 @@
     {
      "date": "2026-11-30",
      "note": "ExxonMobil's account of robotic pipe handling on its Permian rigs reads as cited. The company has posted nothing that revises it.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-31",
+     "note": "ExxonMobil's account of robotic pipe handling in the Permian reads the same, with the fleet wide rollout still ahead.",
      "checked": true
     }
    ]
@@ -58084,9 +58161,14 @@
      "date": "2026-11-30",
      "note": "The Texas A&M AlphaFold screen of mitochondrial protein pairs still reads as published, and its partner list remains free to use.",
      "checked": true
+    },
+    {
+     "date": "2026-12-31",
+     "note": "The Texas A&M protein screen still reads as published and its list of likely partners is still free to use.",
+     "checked": true
     }
    ],
-   "last_verified": "2026-11-30",
+   "last_verified": "2026-12-31",
    "id": "tx-2026-0244"
   },
   {
@@ -62020,7 +62102,7 @@
     }
    ],
    "id": "tx-2026-0265",
-   "last_verified": "2026-11-30",
+   "last_verified": "2026-12-31",
    "history": [
     {
      "date": "2026-11-27",
@@ -62029,6 +62111,11 @@
     {
      "date": "2026-11-30",
      "note": "Zipline's drone delivery of Uber Eats orders around Houston still stands as announced, starting in Spring.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-31",
+     "note": "Zipline's account of Uber Eats drone deliveries around Houston reads the same as at launch.",
      "checked": true
     }
    ]
@@ -76820,7 +76907,7 @@
      "fetched": "2026-12-09"
     }
    ],
-   "last_verified": "2026-12-30",
+   "last_verified": "2026-12-31",
    "history": [
     {
      "date": "2026-12-09",
@@ -76849,6 +76936,11 @@
     {
      "date": "2026-12-30",
      "note": "The court's rule still takes effect with the new year and still makes each filer vouch for the citations.",
+     "checked": true
+    },
+    {
+     "date": "2026-12-31",
+     "note": "The citation rule reads as signed. It takes effect on January 1st, 2027.",
      "checked": true
     }
    ]
@@ -78365,6 +78457,10 @@
     {
      "date": "2026-12-28",
      "note": "HHSC's program sheet still lists the application window as open, with the same close date and the same membership rule for networks."
+    },
+    {
+     "date": "2026-12-31",
+     "note": "The agency's release and its program sheet would not open today, so the February 2nd, 2027 close is unconfirmed since the last look."
     }
    ],
    "claims": [
@@ -78537,6 +78633,11 @@
      "date": "2026-12-28",
      "note": "SEG Solar's announcement of the Tomball factory reads the same. The plant is still a plan rather than a building.",
      "checked": true
+    },
+    {
+     "date": "2026-12-31",
+     "note": "SEG Solar's Tomball announcement reads the same. No delivery has happened yet.",
+     "checked": true
     }
    ],
    "claims": [
@@ -78604,7 +78705,7 @@
      "fetched": "2026-12-25"
     }
    ],
-   "last_verified": "2026-12-28"
+   "last_verified": "2026-12-31"
   },
   {
    "id": "tx-2026-0439",
@@ -79310,7 +79411,7 @@
   },
   {
    "title": "ERCOT starts approving verified large data centers to power up again and sets a January 29th deadline to withdraw or shrink",
-   "summary": "ERCOT said on December 18th that it will resume processing requests to energize data centers that count as large loads. The approvals had been paused since the governor's August letter. A site must be classed as base load in the Batch Zero study and must have passed its eligibility check. Developers have until 5 p.m. Central on January 29th, 2027 to withdraw, reduce or delay a project in the study. ERCOT says it will not extend that deadline.",
+   "summary": "ERCOT said on December 18th that it will resume processing requests to energize data centers that count as large loads. The approvals had been paused since the governor's August letter. A site must be classed as base load in the Batch Zero study and must have passed its eligibility check. Developers have until 5 p.m. Central on January 29th, 2027 to withdraw, reduce or delay a project in the study. ERCOT says it will not extend that deadline. ERCOT told the utility commission it will run the studies from April to October 2027. The study report is scheduled for October 8th, 2027.",
    "topic": "power-and-the-grid",
    "decider": {
     "name": "Electric Reliability Council of Texas",
@@ -79377,17 +79478,48 @@
      "source_type": "primary_official",
      "fetched": "2026-12-28",
      "id": "tx-2026-0450-c4"
+    },
+    {
+     "id": "tx-2026-0450-c5",
+     "text": "ERCOT plans to run the Batch Zero studies from April to October 2027.",
+     "verbatim_quote": "ERCOT performs Batch Zero studies",
+     "source_url": "https://interchange.puc.texas.gov/Documents/59142_108_1710810.PDF",
+     "source_title": "ERCOT, Batch Zero Verification Results and Study Schedule, PUCT Project 59142 item 108, filed December 16th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
+    },
+    {
+     "id": "tx-2026-0450-c6",
+     "text": "The Batch Zero study report is scheduled for October 8th, 2027.",
+     "verbatim_quote": "Oct. 8,2027 Batch Zero study report posted",
+     "source_url": "https://interchange.puc.texas.gov/Documents/59142_108_1710810.PDF",
+     "source_title": "ERCOT, Batch Zero Verification Results and Study Schedule, PUCT Project 59142 item 108, filed December 16th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
+    },
+    {
+     "id": "tx-2026-0450-c7",
+     "text": "ERCOT says contested cases still open in early April will likely move the study schedule.",
+     "verbatim_quote": "Contested cases unresolved by early April, and any resulting study case changes, will likely impact the Batch Zero",
+     "source_url": "https://interchange.puc.texas.gov/Documents/59142_108_1710810.PDF",
+     "source_title": "ERCOT, Batch Zero Verification Results and Study Schedule, PUCT Project 59142 item 108, filed December 16th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
     }
    ],
    "history": [
     {
      "date": "2026-12-28",
      "note": "Admitted on ERCOT's own market notice."
+    },
+    {
+     "date": "2026-12-31",
+     "note": "ERCOT's December 16th filing at the utility commission sets the study window at April to October 2027 with the report due October 8th, 2027. It says contested cases still open in early April will likely move that schedule."
     }
    ],
    "notes_for_editor": "Follows tx-2026-0202, the pause this notice lifts for verified sites.",
    "id": "tx-2026-0450",
-   "last_verified": "2026-12-28"
+   "last_verified": "2026-12-31"
   },
   {
    "title": "Austin will not let a large data center operate without a license the city council approves after a public hearing",
@@ -79719,11 +79851,16 @@
     {
      "date": "2026-12-28",
      "note": "Admitted on ERCOT's own rule page."
+    },
+    {
+     "date": "2026-12-31",
+     "note": "ERCOT's rule page reads the same. The limit still waits on the utility commission.",
+     "checked": true
     }
    ],
    "notes_for_editor": "The page names no data centers. The commission date is not given.",
    "id": "tx-2026-0451",
-   "last_verified": "2026-12-28"
+   "last_verified": "2026-12-31"
   },
   {
    "title": "San Antonio puts AI on its wrong-way driver cameras so alerts go out only for real ones",
@@ -80742,6 +80879,651 @@
    ],
    "id": "tx-2026-0459",
    "last_verified": "2026-12-30"
+  },
+  {
+   "title": "Texas bars behavior analysts from relying on AI alone and requires written consent before client data goes into it",
+   "summary": "New state licensing rules for behavior analysts take effect January 15th, 2027. A license holder can't use AI as the only basis for treatment design, assessment or reports. They must personally review anything AI produced. They need written consent before putting a client's confidential or personal data into AI for treatment or for training a model. One commenter asked the state to accept a general notice instead. The Texas Department of Licensing and Regulation disagreed and called consent an ethical mandate. The rules also require analysts to explain any treatment change driven by AI in clear language.",
+   "topic": "state-policy",
+   "decider": {
+    "name": "Texas Commission of Licensing and Regulation",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": true,
+    "counties": [],
+    "on_ercot": null,
+    "metro": null
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2027-01-15",
+     "kind": "effective",
+     "note": "Adopted behavior analyst rules take effect"
+    }
+   ],
+   "public_access": {
+    "room": "closed",
+    "how": "The comment period on these rules has ended and they are adopted.",
+    "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "AI can't be the sole basis for treatment design, assessment, implementation, reports or evaluations.",
+     "verbatim_quote": "New subsection (a) prohibits license holders from using AI as the sole basis for treatment design, assessment, implementation, reports, or evaluations.",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, adopted rules, Title 16 Economic Regulation",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0465-c1"
+    },
+    {
+     "text": "License holders must personally review AI treatment materials.",
+     "verbatim_quote": "New subsection (b) requires license holders to personally review any AI-generated or AI-assisted treatment materials.",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, adopted rules, Title 16 Economic Regulation",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0465-c2"
+    },
+    {
+     "text": "Written consent is required before client data is used for listed AI purposes.",
+     "verbatim_quote": "obtain written consent from a client to use the client's confidential or personal data and/or information for any of the following purposes:",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, adopted rules, Title 16 Economic Regulation",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0465-c3"
+    },
+    {
+     "text": "Training an AI on client data is one of those purposes.",
+     "verbatim_quote": "providing the client's confidential or personal data for the purpose of training AI; or",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, adopted rules, Title 16 Economic Regulation",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0465-c4"
+    },
+    {
+     "text": "The department called consent an ethical mandate and rejected a general notice.",
+     "verbatim_quote": "the Department's position is that obtaining client consent for the use of AI is an ethical mandate for all licensees",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, adopted rules, Title 16 Economic Regulation",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0465-c5"
+    },
+    {
+     "text": "Analysts must explain AI-driven changes in clear language.",
+     "verbatim_quote": "New subsection (f) requires license holders to explain the evidence behind any AI-driven changes to a client's treatment plan to their client in clear, understandable language",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, adopted rules, Title 16 Economic Regulation",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0465-c6"
+    },
+    {
+     "text": "The rules take effect January 15th, 2027.",
+     "verbatim_quote": "Effective date: January 15, 2027",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, adopted rules, Title 16 Economic Regulation",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0465-c7"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "note": "Admitted from the adopted rules printed in the January 1st, 2027 Texas Register."
+    }
+   ],
+   "id": "tx-2026-0465",
+   "last_verified": "2026-12-31"
+  },
+  {
+   "title": "Texas A&M builds an AI-guided 3D printer that checks a child's tablet while it is being made",
+   "summary": "Researchers at Texas A&M's Rangel College of Pharmacy are pairing a 3D printer with AI to make medicine in doses sized for children. Most medications come in standard adult doses. Pharmacists adapt them for a child by crushing tablets or changing a liquid's strength. In the new setup a near-infrared sensor on a robotic arm reads the tablet every three to six seconds as it builds. AI tools compare those readings with predictive models and the control system adjusts the print. The team's published test used the HIV drug lamivudine. The live model read 101.5% of the intended drug and the finished tablets measured 99.8%. The work is still in the laboratory. The federal grant records name support for using it at Driscoll Children's Hospital in South Texas. The sources report no child treated with a tablet from this system.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "Texas A&M University Irma Lerma Rangel College of Pharmacy",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Brazos"
+    ],
+    "on_ercot": true,
+    "metro": "College Station-Bryan, TX"
+   },
+   "status": "pending",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-15",
+     "kind": "filed",
+     "note": "Texas A&M describes the printing system"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "Texas A&M Health lists a media contact on its December 15th story. The team's published abstract is free to read at Europe PMC.",
+    "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "Most medications are made in standard adult doses and pharmacists adapt them for children.",
+     "verbatim_quote": "Most medications are designed and manufactured in standard adult doses, leaving pharmacists to adapt them for pediatric patients.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c1"
+    },
+    {
+     "text": "Adapting a dose can mean crushing tablets into liquids or changing concentrations.",
+     "verbatim_quote": "This can involve crushing tablets and blending them into liquids or adjusting their concentrations to accommodate a child’s age, weight and ability to swallow pills.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c2"
+    },
+    {
+     "text": "The robotic arm captures near-infrared signals every three to six seconds as the tablet builds.",
+     "verbatim_quote": "As the printer builds a tablet, the arm captures NIR signals every three to six seconds and transmits them to a computer.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c3"
+    },
+    {
+     "text": "AI guides a control system that changes printing variables until the readings return to normal.",
+     "verbatim_quote": "Guided by AI, the control system automatically tweaks printing variables — such as temperature, humidity or probe positioning — until the irregular data sets return to normal and the finished pill retains its required properties.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c4"
+    },
+    {
+     "text": "The automated tools compare the readings with predictive models.",
+     "verbatim_quote": "Working together, those automated tools process the continuous stream of readings and compare them against predictive models",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c5"
+    },
+    {
+     "text": "Dean Mansoor Khan says a missing drug signal is caught and the process adjusted at once.",
+     "verbatim_quote": "If a drug peak is missing, we immediately know and adjust the process, so the drug flows correctly",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c6"
+    },
+    {
+     "text": "Khan says hospitals and pharmacies lack the costly equipment traditional testing needs.",
+     "verbatim_quote": "Traditional testing requires a lot of equipment costing millions of dollars, which hospitals and pharmacies do not have",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c7"
+    },
+    {
+     "text": "Khan says FDA has not seen this kind of monitoring applied to 3D printing.",
+     "verbatim_quote": "Although the FDA understands PAT, they haven’t seen it applied to a 3D printing process, so there would be a lot of back-and-forth",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c8"
+    },
+    {
+     "text": "State pharmacy boards regulate compounding.",
+     "verbatim_quote": "Because state boards of pharmacy , rather than the FDA , regulate compounding, hospitals can adopt the technology without regulation delays associated with gaining federal approval for mass market drugs.",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c9"
+    },
+    {
+     "text": "The university says the project has a $6 million NIH grant and a $1.3 million NIST grant.",
+     "verbatim_quote": "Backed by a $6 million grant from the National Institutes of Health ( NIH ), a $1.3 million grant from the National Institute of Standards and Technology ( NIST )",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c10"
+    },
+    {
+     "text": "Khan hopes Texas will be the first state to put it into practice.",
+     "verbatim_quote": "we are hoping Texas will be the first state in the nation to implement this in practice",
+     "source_url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+     "source_title": "Texas A&M Stories, AI-powered 3D printing could deliver personalized medications for children, December 15th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c11"
+    },
+    {
+     "text": "The published test read each printed layer with a near-infrared probe without interrupting the print.",
+     "verbatim_quote": "During printing, the installed NIR probe was used to collect the NIR spectra of each printed layer without interfering during the printing process.",
+     "source_url": "https://europepmc.org/article/MED/40914557",
+     "source_title": "International Journal of Pharmaceutics, Real-time monitoring of selective laser sintering 3D printing process for lamivudine content, abstract at Europe PMC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c12"
+    },
+    {
+     "text": "The live model predicted 101.5% lamivudine and the offline method 98%.",
+     "verbatim_quote": "The real-time model predicted 101.5% lamivudine in the printlets, while the off-line method's prediction was 98%.",
+     "source_url": "https://europepmc.org/article/MED/40914557",
+     "source_title": "International Journal of Pharmaceutics, Real-time monitoring of selective laser sintering 3D printing process for lamivudine content, abstract at Europe PMC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c13"
+    },
+    {
+     "text": "The laboratory assay of the finished tablets gave 99.8%.",
+     "verbatim_quote": "when compared with the assay of the printlets, which yielded a 99.8% accuracy",
+     "source_url": "https://europepmc.org/article/MED/40914557",
+     "source_title": "International Journal of Pharmaceutics, Real-time monitoring of selective laser sintering 3D printing process for lamivudine content, abstract at Europe PMC",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c14"
+    },
+    {
+     "text": "The federal grant record cites support for using the tablets at Driscoll Children's Hospital in South Texas.",
+     "verbatim_quote": "support for deployment at Driscoll Children’s Hospital in South Texas",
+     "source_url": "https://reporter.nih.gov/project-details/11365779",
+     "source_title": "NIH RePORTER, project 5R01HD112077-04, Texas A&M University Health Science Center",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c15"
+    },
+    {
+     "text": "The grant record says Khan led the FDA team that approved the first and only 3D printed drug product.",
+     "verbatim_quote": "The PI led the FDA team of scientists and reviewers through the approval of the first and only 3D printed",
+     "source_url": "https://reporter.nih.gov/project-details/11365779",
+     "source_title": "NIH RePORTER, project 5R01HD112077-04, Texas A&M University Health Science Center",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c16"
+    },
+    {
+     "text": "A second NIH grant covers a three drug tablet for children with toxoplasmosis.",
+     "verbatim_quote": "no pediatric formulation of pyrimethamine is commercially available",
+     "source_url": "https://reporter.nih.gov/project-details/11377561",
+     "source_title": "NIH RePORTER, project 5R01HD110552-03, Texas A&M University Health Science Center",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c17"
+    },
+    {
+     "text": "NIST's award pays to study two ways of 3D printing medicine with live measurement.",
+     "verbatim_quote": "SUPPORT THE PAY AND MATERIALS COSTS FOR INVESTIGATING TWO MODES OF 3D PRINTING PHARMACEUTICAL MEDICINES",
+     "source_url": "https://www.usaspending.gov/award/ASST_NON_60NANB26D225_013",
+     "source_title": "USAspending.gov, NIST award 60NANB26D225",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0463-c18"
+    }
+   ],
+   "notes_for_editor": "Brazos County rests on the authors' printed affiliation at College Station and on NIH's record of the grantee's city. The college also has a Kingsville campus and the Texas A&M story doesn't say which building holds the printer. The published test describes a chemometric model. Texas A&M's story is the source that calls the analysis AI. The full paper at PubMed Central would not open behind a browser check, so only the abstract is cited.",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "note": "Admitted on Texas A&M's own story, the team's published abstract and the federal grant records. No patient result is reported in any of them."
+    }
+   ],
+   "id": "tx-2026-0463",
+   "last_verified": "2026-12-31"
+  },
+  {
+   "title": "State health agency proposes that ambulance crews tell patients when AI helped treat or diagnose them",
+   "summary": "The Texas Department of State Health Services has proposed new rules for emergency medical services providers. One line asks for a policy to tell a patient when AI is used to treat or diagnose them. In an emergency the patient would be told as soon as possible after the response. State law has required health care providers to make that disclosure since January 1st, 2026. The new line sits in the list of documents that go with a license application. The next paragraph says the list doesn't apply to renewals. It also leaves out cities, counties, emergency services districts, hospitals and volunteer groups. The agency's own summary describes the line as a duty on EMS providers. The comment window runs 31 days from the January 1st, 2027 issue of the Texas Register.",
+   "topic": "state-policy",
+   "decider": {
+    "name": "Texas Department of State Health Services",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": true,
+    "counties": [],
+    "on_ercot": null,
+    "metro": null
+   },
+   "status": "pending",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2027-01-01",
+     "kind": "comment_opens",
+     "note": "Proposed rules published in the Texas Register"
+    },
+    {
+     "date": "2027-02-01",
+     "kind": "comment_closes",
+     "note": "Last day for written comments, counted 31 days from the issue date"
+    }
+   ],
+   "public_access": {
+    "room": "open_comment",
+    "how": "Mail written comments to the DSHS Rules Coordination Office at P.O. Box 13247, Mail Code 4102, Austin, Texas 78711-3247. The Texas Register notice also gives an email address. Write Comments on Proposed Rule 26R019 in the subject line.",
+    "url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+    "closes": "2027-02-01"
+   },
+   "claims": [
+    {
+     "text": "The proposed rule asks providers for a policy to disclose AI use to patients and sets the emergency timing.",
+     "verbatim_quote": "a policy and process to disclose to a patient when artificial intelligence (AI) is used to provide treatment or diagnose a patient. This information must be provided to the patient in an emergency as soon as possible after the response.",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0464-c1"
+    },
+    {
+     "text": "The agency's summary says EMS providers would have to inform patients.",
+     "verbatim_quote": "requires EMS providers to inform patients when artificial intelligence is used in diagnosis or treatment",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0464-c2"
+    },
+    {
+     "text": "The disclosure comes from House Bill 149.",
+     "verbatim_quote": "HB 149 added Chapter 552, Texas Business & Commerce Code, to require certain disclosures when artificial intelligence is used in health care services.",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0464-c3"
+    },
+    {
+     "text": "Comments are due no later than 31 days after the issue date.",
+     "verbatim_quote": "To be considered, comments must be submitted no later than 31 days after the date of this issue of the Texas Register .",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0464-c4"
+    },
+    {
+     "text": "Emailed comments should name proposed rule 26R019.",
+     "verbatim_quote": "When emailing comments, please indicate \"Comments on Proposed Rule 26R019\" in the subject line.",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0464-c5"
+    },
+    {
+     "text": "The agency counts about four million EMS patients a year.",
+     "verbatim_quote": "approximately four million patients that are treated and transported by EMS annually",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0464-c6"
+    },
+    {
+     "text": "Written comments can be mailed to the DSHS Rules Coordination Office.",
+     "verbatim_quote": "may be submitted to Rules Coordination Office, P.O. Box 13247, Mail Code 4102, Austin, Texas 78711-3247",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0464-c7"
+    },
+    {
+     "id": "tx-2026-0464-c8",
+     "text": "State law has already required the disclosure since January 1st, 2026, with more time allowed in an emergency.",
+     "verbatim_quote": "If an artificial intelligence system is used in relation to health care service or treatment, the provider of the service or treatment shall provide the disclosure under Subsection (b) to the recipient of the service or treatment or the recipient's personal representative not later than the date the service or treatment is first provided, except in the case of emergency, in which case the provider shall provide the required disclosure as soon as reasonably possible.",
+     "source_url": "https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm",
+     "source_title": "Texas Business and Commerce Code, Chapter 552, Section 552.051",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
+    },
+    {
+     "id": "tx-2026-0464-c9",
+     "text": "The AI line sits in the list of documents that must accompany a license application.",
+     "verbatim_quote": "The following documents must accompany a license application:",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
+    },
+    {
+     "id": "tx-2026-0464-c10",
+     "text": "The next paragraph says that list doesn't apply to renewals or to several kinds of applicant.",
+     "verbatim_quote": "Paragraph (7) of this subsection does not apply to EMS provider license renewals or to municipalities, counties, emergency services districts, hospitals, or volunteer EMS organizations in the state applying for licenses.",
+     "source_url": "https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html",
+     "source_title": "Texas Register, January 1st, 2027 issue, proposed rules, Title 25 Health Services",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
+    },
+    {
+     "id": "tx-2026-0464-c11",
+     "text": "A July 2026 state briefing counted 745 EMS providers in Texas.",
+     "verbatim_quote": "745 EMS Providers",
+     "source_url": "https://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf",
+     "source_title": "Texas DSHS, EMS proposed rule briefing, July 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31"
+    }
+   ],
+   "notes_for_editor": "The Texas Register page masks the comment email address. The disclosure line sits in the paragraph on license applications, which the next paragraph says does not apply to renewals or to cities, counties, emergency services districts, hospitals and volunteer groups. The agency's own summary describes it more broadly as a duty on EMS providers.",
+   "history": [
+    {
+     "date": "2026-12-31",
+     "note": "Admitted from the January 1st, 2027 Texas Register. The closing date is counted from the issue date by the notice's own rule."
+    }
+   ],
+   "id": "tx-2026-0464",
+   "last_verified": "2026-12-31"
+  },
+  {
+   "title": "UTEP teaches El Paso residents over 50 to spot AI scams and use AI in city senior centers",
+   "summary": "The University of Texas at El Paso runs a free AI literacy program for adults 50 and over. It meets at City of El Paso senior centers and at the Osher Lifelong Learning Institute in English and Spanish. Sessions cover how AI works, the mistakes it makes and how scammers use deepfakes. Participants practice telling real images from AI ones. UTEP reports total attendance of more than 450 since April 2026. Microsoft TechSpark and the El Paso Community Foundation sponsor it. Researchers also use the program to study how older adults see AI.",
+   "topic": "health-and-education",
+   "decider": {
+    "name": "University of Texas at El Paso",
+    "type": "state-agency"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "El Paso"
+    ],
+    "on_ercot": false,
+    "metro": "El Paso, TX"
+   },
+   "status": "decided",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-02",
+     "kind": "filed",
+     "note": "UTEP reports the program's first year attendance"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "UTEP posts the schedule of free sessions and the registration steps on its AI Connect page.",
+    "url": "https://www.utep.edu/aaii/news/ai-connect.html",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "Total attendance passed 450 since April 2026.",
+     "verbatim_quote": "has reached a total attendance of more than 450 since April 2026 with the AI Connect program",
+     "source_url": "https://www.utep.edu/aaii/news/ai-connect-2026-impact.html",
+     "source_title": "UTEP Institute for Applied AI Innovation, AI Connect 2026 Impact",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0467-c1"
+    },
+    {
+     "text": "The free program serves adults 50 and over.",
+     "verbatim_quote": "AI Connect is a free artificial intelligence (AI) literacy program for older adults, aged 50 and over, thanks to the sponsorship of Microsoft TechSpark and El Paso Community Foundation .",
+     "source_url": "https://www.utep.edu/aaii/news/ai-connect-2026-impact.html",
+     "source_title": "UTEP Institute for Applied AI Innovation, AI Connect 2026 Impact",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0467-c2"
+    },
+    {
+     "text": "It is offered at city senior centers and at OLLI in English and Spanish.",
+     "verbatim_quote": "This program is offered at City of El Paso senior centers and at the Osher Lifelong Learning Institute (OLLI) at UTEP in both, English and Spanish.",
+     "source_url": "https://www.utep.edu/aaii/news/ai-connect-2026-impact.html",
+     "source_title": "UTEP Institute for Applied AI Innovation, AI Connect 2026 Impact",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0467-c3"
+    },
+    {
+     "text": "Presentations cover mistakes, deepfake scams and personal data.",
+     "verbatim_quote": "the mistakes it can make, how scammers use deepfakes, and what happens to personal information typed into AI tools",
+     "source_url": "https://www.utep.edu/aaii/news/ai-connect-2026-impact.html",
+     "source_title": "UTEP Institute for Applied AI Innovation, AI Connect 2026 Impact",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0467-c4"
+    },
+    {
+     "text": "Participants practice telling real images from generated ones.",
+     "verbatim_quote": "practice telling real images and videos from AI-generated ones",
+     "source_url": "https://www.utep.edu/aaii/news/ai-connect-2026-impact.html",
+     "source_title": "UTEP Institute for Applied AI Innovation, AI Connect 2026 Impact",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0467-c5"
+    },
+    {
+     "text": "The program enables research on how older adults see AI.",
+     "verbatim_quote": "AI Connect also enables research to better understand how older adults perceive AI",
+     "source_url": "https://www.utep.edu/aaii/news/ai-connect-2026-impact.html",
+     "source_title": "UTEP Institute for Applied AI Innovation, AI Connect 2026 Impact",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0467-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "note": "Admitted on UTEP's own account. Attendance counts visits and not separate people."
+    }
+   ],
+   "id": "tx-2026-0467",
+   "last_verified": "2026-12-31"
+  },
+  {
+   "title": "Houston's controller says the city gives full Copilot to 250 workers and has no documented way to judge the pilot",
+   "summary": "Houston's city controller told a council committee on December 7th, 2026 how the city's use of AI compares with other governments. Every city employee has basic Copilot Chat. Only 250 hold the full Copilot license. The report says that is about 1% of staff. It says the pilot has no documented success metrics and no substantive AI training. A participant survey is planned for the second quarter of 2027. The controller's office says the report is not an audit and not a critique of the city's technology department. It says peer savings figures are self reported and were not independently audited.",
+   "topic": "state-policy",
+   "decider": {
+    "name": "City of Houston",
+    "type": "city"
+   },
+   "geography": {
+    "statewide": false,
+    "counties": [
+     "Harris"
+    ],
+    "on_ercot": true,
+    "metro": "Houston-Pasadena-The Woodlands, TX"
+   },
+   "status": "pending",
+   "confidence": "high",
+   "key_dates": [
+    {
+     "date": "2026-12-07",
+     "kind": "filed",
+     "note": "Controller's office presents the comparison to the Budget and Fiscal Affairs Committee"
+    }
+   ],
+   "public_access": {
+    "room": "contact_only",
+    "how": "Houston City Council takes public comment at its regular meetings. The controller's slides are posted on the city's website.",
+    "url": "https://houstontx.gov/council/2026/AI_at_Work_How_Houston_Compares-120726.pdf",
+    "closes": null
+   },
+   "claims": [
+    {
+     "text": "The pilot is in progress with no documented success metrics.",
+     "verbatim_quote": "The City’s pilot is in progress but has no documented success metrics",
+     "source_url": "https://houstontx.gov/council/2026/AI_at_Work_How_Houston_Compares-120726.pdf",
+     "source_title": "Office of Houston City Controller Chris Hollins, AI at Work, How Houston Compares, December 7th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0466-c1"
+    },
+    {
+     "text": "Houston holds 250 full licenses, about 1% of employees.",
+     "verbatim_quote": "250 licenses (~1% of employees)",
+     "source_url": "https://houstontx.gov/council/2026/AI_at_Work_How_Houston_Compares-120726.pdf",
+     "source_title": "Office of Houston City Controller Chris Hollins, AI at Work, How Houston Compares, December 7th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0466-c2"
+    },
+    {
+     "text": "All employees have basic access.",
+     "verbatim_quote": "All employees have basic access",
+     "source_url": "https://houstontx.gov/council/2026/AI_at_Work_How_Houston_Compares-120726.pdf",
+     "source_title": "Office of Houston City Controller Chris Hollins, AI at Work, How Houston Compares, December 7th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0466-c3"
+    },
+    {
+     "text": "The pilot includes no substantive AI training.",
+     "verbatim_quote": "The City’s pilot doesn't include substantive AI training for employees",
+     "source_url": "https://houstontx.gov/council/2026/AI_at_Work_How_Houston_Compares-120726.pdf",
+     "source_title": "Office of Houston City Controller Chris Hollins, AI at Work, How Houston Compares, December 7th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0466-c4"
+    },
+    {
+     "text": "The survey is planned for the second quarter of 2027.",
+     "verbatim_quote": "The Q2 2027 survey will capture perceived value.",
+     "source_url": "https://houstontx.gov/council/2026/AI_at_Work_How_Houston_Compares-120726.pdf",
+     "source_title": "Office of Houston City Controller Chris Hollins, AI at Work, How Houston Compares, December 7th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0466-c5"
+    },
+    {
+     "text": "Peer figures were not independently audited.",
+     "verbatim_quote": "All figures are self- or city-reported and not independently audited.",
+     "source_url": "https://houstontx.gov/council/2026/AI_at_Work_How_Houston_Compares-120726.pdf",
+     "source_title": "Office of Houston City Controller Chris Hollins, AI at Work, How Houston Compares, December 7th, 2026",
+     "source_type": "primary_official",
+     "fetched": "2026-12-31",
+     "id": "tx-2026-0466-c6"
+    }
+   ],
+   "history": [
+    {
+     "date": "2026-12-31",
+     "note": "Admitted on the controller's own slides. The technology department's written response is cited on them and was not read."
+    }
+   ],
+   "id": "tx-2026-0466",
+   "last_verified": "2026-12-31"
   }
  ]
 }

@@ -2915,3 +2915,9 @@ and was read through `fetch_doc.py`.
 - **`archive.epa.gov` still serves the 2003 EPA and OSHA delayed coker alert as a PDF with a text layer.** The OSHA copy of the same document answers 403.
 - **Laredo's Axon agreement, Mesquite ISD's IEP tool and the CloudBurst motion are staged in the seed** (tx-2026-0460 to 0462) and wait for a city, district or TCEQ document.
 - **Shares left unread.** Laredo Legistar (403 and robots), hpcwire.com (403), a Lockheed Martin news page (404), marketplace.org (403 to `curl`, read through WebFetch).
+
+## 2026-12-31
+
+- **The January 1st, 2027 Texas Register was already readable on the evening of December 31st** through `sos.texas.gov/texas-register`. The ambulance disclosure proposal and the behavior analyst adoption both came from that read.
+- **The coded search for duplicates reads old claims files, not old decks.** The A&M tablet printer story was refused because two December claims files cite its page from scouting. No deck was ever made of it.
+- **CourtListener was not polled.** Its search answers 401 without an account.
