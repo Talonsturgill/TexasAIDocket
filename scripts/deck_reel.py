@@ -3235,7 +3235,7 @@ def selftest() -> int:
         first_said = starts_t[0] + VOICE_LEAD + speech_runs(vo_full["takes"][0], reel_voice.RATE)[0][0]
         check("the band opens on the cover's first spoken word, within two frames of it (T1)",
               pg[0].words[0].text == vo["lines"][0].split()[0] and abs(pg[0].t0 - first_said) <= 2 / FPS
-              and nv["captions"]["pages"] == len(pg) and abs(cap["first_cue_start"] - first_said) <= 2 / FPS)
+              and nv["captions"]["pages"] == len(caption_pages(vo_full, starts_t, cap["ends"])) and abs(cap["first_cue_start"] - first_said) <= 2 / FPS)
         heard_all = [(w.text, w.t0 + 0.07, w.t1 + 0.07) for p in pg for w in p.words]
         pg_heard = caption_pages(vo_full, starts_t, 999.0, heard_all)
         check("with the aligner's words, every page starts on the frame its first word is heard",
