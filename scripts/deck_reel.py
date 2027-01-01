@@ -1960,6 +1960,11 @@ def snap_to_voice(words: list, voice: np.ndarray | None, rate: int) -> None:
         w.t0 = max(last, video_gate.word_onset(level, thr, w.t0, reach=reach, after=reach + 0.15))
         w.t1 = max(w.t1, w.t0)
         last, opens = w.t0, ends_sentence(w.text)
+    # The film's first sound is its first word's (January 1st, 2027: the voice started at 0.24 s and the
+    # first caption came up at 0.31 s, 2.2 frames late, because the rise was taken for a breath).
+    first = video_gate.onset_after(level, thr, 0.0, words[0].t0) if words else None
+    if first is not None and words[0].t0 - first <= 0.1:
+        words[0].t0 = first
 
 
 def hold_pages(pages: list, end: float) -> None:
@@ -2044,6 +2049,34 @@ def pace_pages(pages: list, end: float, cps: float, floor: float = 0.5) -> None:
         settle()
     floor_pages(pages, end, cps, floor, tries, settle)
     fold_tails(pages, cps, settle)
+    join_short_sentence(pages, cps, settle)
+    if any(page_cps(q) > cps for q in pages):
+        resplit_sentences(pages, end, cps, floor, share=True)
+        settle()
+
+
+def join_short_sentence(pages: list, cps: float, settle) -> None:
+    """A short whole sentence said too fast for its own page shares the page before or after it when the
+    two fit the band and read no faster than `cps` (January 1st, 2027: December 30th's deck Reel was
+    refused whole for "They didn't keep it." at 22 characters a second, and no move above may cross a
+    sentence's end)."""
+    for p in [q for q in pages if page_cps(q) > cps]:
+        i = next((n for n, q in enumerate(pages) if q is p), None)
+        if i is None:
+            continue
+        for lo in (i - 1, i):
+            if lo < 0 or lo + 1 >= len(pages):
+                continue
+            keep = pages[lo:lo + 2]
+            one = Page(list(keep[0].words) + list(keep[1].words), [], 0.0, 0.0)
+            if not fit_page(one):
+                continue
+            pages[lo:lo + 2] = [one]
+            settle()
+            if page_cps(one) <= cps:
+                break
+            pages[lo:lo + 1] = keep
+            settle()
 
 
 def fold_tails(pages: list, cps: float, settle) -> None:
@@ -2066,14 +2099,16 @@ def fold_tails(pages: list, cps: float, settle) -> None:
         k += 1
 
 
-def resplit_sentences(pages: list, end: float, cps: float, floor: float) -> None:
+def resplit_sentences(pages: list, end: float, cps: float, floor: float, share: bool = False) -> None:
     """T2's last resort (December 24th, 2026). Word moves of up to three across one border could not
     slow the cues of December 23rd's deck Reel (\"Veterinary Pathobiology / says the study doesn't\" at
     23 characters a second, though the sentence as a whole read at 19). Each sentence that still holds
     a fast page is split again from scratch: every page starts on its first word as the voice says it
     (T1), fits the band (fit_page), is up at least `floor`, and the split chosen is the one whose
     fastest page is slowest. A page is counted up until the next one comes up, as settle() holds a fast
-    page. Kept only when it beats the sentence's current fastest page."""
+    page. Kept only when it beats the sentence's current fastest page. With `share`, a sentence still too
+    fast alone is split together with the one before it (January 1st, 2027: a velocity post's "So the
+    council will weigh special elections" read at 21 however it was split by itself)."""
     runs, cur = [], []
     for q in pages:
         cur.append(q)
@@ -2082,6 +2117,13 @@ def resplit_sentences(pages: list, end: float, cps: float, floor: float) -> None
             cur = []
     if cur:
         runs.append(cur)
+    if share:
+        k = 1
+        while k < len(runs):
+            if any(page_cps(q) > cps for q in runs[k]):
+                runs[k - 1:k + 1] = [runs[k - 1] + runs[k]]
+            else:
+                k += 1
     out = []
     for k, run in enumerate(runs):
         if all(page_cps(q) <= cps for q in run):
@@ -3193,7 +3235,7 @@ def selftest() -> int:
         first_said = starts_t[0] + VOICE_LEAD + speech_runs(vo_full["takes"][0], reel_voice.RATE)[0][0]
         check("the band opens on the cover's first spoken word, within two frames of it (T1)",
               pg[0].words[0].text == vo["lines"][0].split()[0] and abs(pg[0].t0 - first_said) <= 2 / FPS
-              and nv["captions"]["pages"] == len(pg) and abs(cap["first_cue_start"] - pg[0].t0) < 0.02)
+              and nv["captions"]["pages"] == len(pg) and abs(cap["first_cue_start"] - first_said) <= 2 / FPS)
         heard_all = [(w.text, w.t0 + 0.07, w.t1 + 0.07) for p in pg for w in p.words]
         pg_heard = caption_pages(vo_full, starts_t, 999.0, heard_all)
         check("with the aligner's words, every page starts on the frame its first word is heard",
@@ -3211,10 +3253,10 @@ def selftest() -> int:
         snap_to_voice(early, vox, rt)
         check("a word the aligner put early starts where the voice starts it, within a frame (T1)",
               abs(early[0].t0 - 0.5) <= 1 / FPS and abs(early[2].t0 - 2.0) <= 1 / FPS)
-        late = [Word("Late", 0.62, 1.0)]
+        late = [Word("One", 0.5, 0.6), Word("Late", 0.62, 1.0)]   # the film's first word may: see snap_to_voice
         snap_to_voice(late, vox, rt)
         check("a word is never put more than a frame before the aligner heard it",
-              late[0].t0 >= 0.62 - 1 / FPS - 1e-9)
+              late[1].t0 >= 0.62 - 1 / FPS - 1e-9)
         tail = [Word("tail.", 1.25, 1.5)]
         snap_to_voice(tail, vox, rt)
         check("a sentence's first word heard on the last one's tail moves past the pause",
@@ -3334,6 +3376,27 @@ def selftest() -> int:
               [len(q.words) for q in yp] == [2, 1, 2] and yp[1].t0 == 31.0
               and video_gate.caption_faults([cue(q) for q in yp]) == []
               and 0 <= yp[2].t0 - yw[3].t0 <= video_gate.CAPTION_LEAD_FRAMES / video_gate.CAPTION_FPS + 1e-9)
+        # December 30th's deck Reel: a short sentence said fast, with no move across a sentence's end.
+        sw = [Word("It", 47.1, 47.3), Word("scored", 47.3, 47.7), Word("75", 47.7, 48.3), Word("percent.", 48.3, 49.2),
+              Word("They", 49.38, 49.5), Word("didn't", 49.5, 49.8), Word("keep", 49.8, 50.0), Word("it.", 50.0, 50.2),
+              Word("A", 50.31, 50.4), Word("second", 50.4, 50.8), Word("model", 50.8, 51.2), Word("predicted", 51.2, 51.7)]
+        sp = [Page(sw[:4], [], 0.0, 0.0), Page(sw[4:8], [], 0.0, 0.0), Page(sw[8:], [], 0.0, 0.0)]
+        for q in sp:
+            fit_page(q)
+        pace_pages(sp, 52.6, video_gate.CAPTION_CPS_MAX, video_gate.CAPTION_MIN_S)
+        fw = [("to", 12.86), ("resign", 12.98), ("on", 13.5), ("January", 13.7), ("5th.", 14.405), ("So", 14.87),
+              ("the", 14.95), ("council", 15.15), ("will", 15.45), ("weigh", 15.66), ("special", 16.015),
+              ("elections", 16.3), ("for", 16.84), ("those", 16.967), ("seats", 17.32), ("May", 17.6), ("1st.", 17.9)]
+        fw = [Word(t, a, b) for (t, a), (_, b) in zip(fw, fw[1:] + [("", 18.31)])]
+        fp = paginate(fw)
+        pace_pages(fp, 18.31, video_gate.CAPTION_CPS_MAX, video_gate.CAPTION_MIN_S)
+        check(f"a sentence too fast by itself is split with the one before it ({max(page_cps(q) for q in fp):.1f})",
+              max(page_cps(q) for q in fp) <= video_gate.CAPTION_CPS_MAX
+              and [w.text for q in fp for w in q.words] == [w.text for w in fw])
+        check(f"a short sentence said too fast shares a page ({max(page_cps(q) for q in sp):.1f} characters a second)",
+              max(page_cps(q) for q in sp) <= video_gate.CAPTION_CPS_MAX
+              and [w.text for q in sp for w in q.words] == [w.text for w in sw]
+              and all(q.t0 == q.words[0].t0 and len(q.lines) <= CAP_MAX_LINES for q in sp))
         # Read a frame while the first captioned words are spoken: the band's box is drawn there.
         mid = t / "mid.png"
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{pg[0].t0 + 0.2:.2f}", "-i", str(t / "reel4.mp4"),
