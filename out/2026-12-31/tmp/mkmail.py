@@ -6,7 +6,8 @@ json.dump(g,open(D+'gates.json','w'),indent=1)
 json.dump(["The deck shipped at 7.524 at the round cap, under the 8.0 bar. The art median is 7.2 and all three judges named slide 4 as the weakest frame.",
 "The prompt audit can't read this runner's log format, so whether anything prompted is unmeasured. The no stall hook was armed and refused nothing.",
 "CourtListener was not polled and the scanner request counts were not read, because this run has no access to either.",
-"December 30th's deck was still owed on five platforms when this run started. Its delivery follows the merge."],open(D+'degraded.json','w'),indent=1)
+"December 30th's deck was still owed on five platforms when this run started. Its Reel is being built now and goes out today.",
+"Today's deck went out as the photo carousel on every platform but YouTube. Its Reel takes hours of plate rendering, so YouTube waits for it."],open(D+'degraded.json','w'),indent=1)
 json.dump([],open(D+'upgrades.json','w'))
 open(D+'notes.txt','w').write("""The deck is the state health department's proposal to add an AI disclosure policy to the papers an ambulance service files for a license. Comments close February 1st.
 
@@ -16,7 +17,7 @@ The first pick was the A&M tablet printer. The repeat check refused it because t
 
 Round 1 of the panel found two lines in the web article that said more than their sources. Both were corrected before anything was published.
 
-The main branch's own checks were red before this run touched it. The ask engine's test expected one fewer daily grid peak than the data held on January 1st, and the next grid update clears it.
+The main branch's checks were red overnight, which held the merge until this morning. The ask engine's test counted a forecast as an old peak, and PR 750 fixed it.
 
 Nothing was upgraded tonight. Six machine items were queued and two were raised. The weekly machine pass is due and runs at 9 AM Central.
 """)

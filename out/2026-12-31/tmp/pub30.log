@@ -1,0 +1,15 @@
+deck publish 2026-12-30 (Reel)
+telegram    SCHEDULED job_id=a7667e766461474e8a38023b8937a1b0 request_id=6c6240ecacbc4b29a35773a99e6270d5 slot=Fri Jan 1, 6:30 PM Central
+instagram   SCHEDULED job_id=65043ab05d70479085c7591016d19a77 request_id=e1a6c28642154c1081f66bef1b6c12c4 slot=Sat Jan 2, 6:15 AM Central
+facebook    SCHEDULED job_id=5f25dd3e497246fe97a6660620319e89 request_id=0ddf8d5e7ad5469faa8f57fc64368075 slot=Fri Jan 1, 3:30 PM Central
+linkedin    SCHEDULED job_id=3505ad882b094ec9b23371866fd656ad request_id=0d78c8ec69434f56a1044e37ca9ce531 slot=Fri Jan 1, 3:30 PM Central
+tiktok      SCHEDULED job_id=613c244f5cc0493fb74d534f5d1743b9 request_id=ed34448aec6b4f83a80822df52c9e6c6 slot=Fri Jan 1, 6:15 PM Central
+youtube     SCHEDULED job_id=56be5cf32526454b9e404785409069f1 request_id=361f5fdb773c4502985809f4af2d6e93 slot=Sat Jan 2, 6:30 AM Central
+x           SCHEDULED job_id=a7cbcb42bb174fae9e52042d5f54d6f7 request_id=e576667a2a0c4d5392d73ca5b4ca1247 slot=Fri Jan 1, 12:30 PM Central
+x-1         SKIPPED story rule: this copy would land on 2027-01-02, after the edition first ran on 2027-01-01; a story runs one day, so a late copy is dropped, not delayed
+x-2         SKIPPED story rule: this copy would land on 2027-01-02, after the edition first ran on 2027-01-01; a story runs one day, so a late copy is dropped, not delayed
+bluesky     SCHEDULED job_id=505689cb1b494a4097e69a347c9c82e3 request_id=316854575ff8429fa1e89cfb54efd2d4 slot=Sat Jan 2, 5:00 PM Central
+pinterest   SCHEDULED job_id=491797fb4600401b97afa0d04f749f3b request_id=1819d197958741f58723888263ec907b slot=Fri Jan 1, 12:30 PM Central
+owed check exit 0: deck delivery: nothing owed for 2026-12-30.
+RESULT ok, every platform scheduled or legitimately skipped
+PUBDONE 0

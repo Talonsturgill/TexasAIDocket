@@ -1,0 +1,2069 @@
+{
+ "film_id": "deck-2026-12-31",
+ "lane": "deck",
+ "proposition": "Texas law already says you must be told when AI helps in your care, and a proposed ambulance license rule would put that in writing, though the paragraph after it lets renewals and five kinds of applicant skip it until comments close February 1st.",
+ "payoff_frame": "The rural mailbox with its red flag up and an envelope in the open door, beside 31 cedar posts running to a rise where an ambulance drives over the crest.",
+ "hook_question": "When AI helps treat you in an ambulance, will anyone tell you?",
+ "hook_answered_at_s": 7.811,
+ "protagonist": {
+  "cast_id": "telling-line",
+  "named_in_line": "s2-l1",
+  "objective": "Reach every patient AI helps treat, in writing, through every ambulance service's license file.",
+  "obstacle": "In an emergency the telling can wait, and as printed the next paragraph lets renewals and five kinds of applicant skip the list."
+ },
+ "cast": {
+  "telling-line": {
+   "named_as": "must be told",
+   "drawn_as": "the deck's ember orange accent, one meaning, the line that says a patient must be told (out/2026-12-31/accent.json): the wristband's printed line (s2, s3), the last tab (s5), the key tag (s7)"
+  },
+  "heart-reader": {
+   "named_as": "heart tracing",
+   "drawn_as": "the monitor's cool beating glow (s1) and the beating last clips on the pad book (s4)"
+  },
+  "fleet": {
+   "named_as": "EMS providers",
+   "drawn_as": "the 745 toy ambulances' red light bars (s6)"
+  },
+  "six-skippers": {
+   "named_as": "these six",
+   "drawn_as": "the six bare keys on the key board (s7)"
+  },
+  "consent-page": {
+   "named_as": "ask first",
+   "drawn_as": "the pen at the empty signature line on the consent page over the shut laptop (s8)"
+  },
+  "state-mailbox": {
+   "named_as": "Tell the state",
+   "drawn_as": "the mailbox's raised red flag (s9)"
+  }
+ },
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "AI can already read a heart tracing, so a patient in an ambulance may be treated with help from it.",
+   "lines": [
+    {
+     "line_id": "s1-l1",
+     "text": "AI in the ambulance. Will anyone tell you? AI can already read a heart tracing.",
+     "start_s": 0.21,
+     "end_s": 5.14,
+     "accent_word": "tracing",
+     "accent_word_s": 4.64,
+     "claim_ids": [
+      "c5",
+      "c38",
+      "c40"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 5.3,
+       "framing": "low eye behind the ambulance on a caliche ranch road, doors off both frame edges",
+       "what_the_viewer_sees": "An ambulance's two rear doors swung wide on a ranch road at first light, the compartment glowing warm around an empty cot; a heart monitor on an arm turned to the bulkhead beats in an illustrative rhythm, and each beat flashes its cool spill across the bulkhead and cabin ceiling so the whole cabin blinks blue. A pill reads Drawn to illustrate.",
+       "what_it_adds_beyond_the_words": "The monitor faces away from the cot and nobody lies on it, so the machine works while the patient's side stays empty; the open doors frame a morning ranch road, placing the story in rural Texas service. The rhythm is drawn, no reading of anyone, and no Texas ambulance is shown using the tool.",
+       "action": {
+        "who": "monitor glow and its cabin spill",
+        "verb": "beats, the spill flaring across bulkhead and ceiling",
+        "peak_s": 4.64,
+        "peak_word": "tracing"
+       },
+       "characters": [
+        {
+         "cast_id": "heart-reader",
+         "acts_on_words": "read a heart tracing",
+         "verb": "beats its cool light across the bulkhead and ceiling",
+         "pose_card_meaning": "working, unseen",
+         "entrance": "E1",
+         "objective": "Read the rhythm before anyone asks it to.",
+         "obstacle": "It faces the wall, so no one on the cot sees it working."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s1",
+         "carries_words": "ambulance",
+         "text_on_screen": "TEXAS AMBULANCES"
+        },
+        {
+         "id": "headline-s1",
+         "carries_words": "Will anyone tell you",
+         "text_on_screen": "AI in the ambulance. Will anyone tell you?"
+        },
+        {
+         "id": "empty-cot",
+         "carries_words": "Will anyone tell you",
+         "text_on_screen": ""
+        },
+        {
+         "id": "monitor-halo",
+         "carries_words": "heart tracing",
+         "text_on_screen": ""
+        },
+        {
+         "id": "pill-drawn",
+         "carries_words": "read a heart tracing",
+         "text_on_screen": "Drawn to illustrate",
+         "why": "Fact note 21: the tracing beat is illustration, not a Texas ambulance using the tool (c40). Released slide wording, accent pill at 48 px or more inside the safe box, still from frame 0."
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Held anchor: the cot's white linen under the warm spill hands to the rumpled white linen under the wristband; the voice bridges the dissolve.",
+       "transition": "dissolve 0.5 s (the deck builder's fade)",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 0.0
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 1 word for word",
+         "at_s": 0.21,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "AI in the ambulance.",
+       "plate": "out/2026-12-31/reel/rigs/slide-01.html",
+       "removed_and_why": "spill-light and spill-pool stilled (they carried no word, P4, M7). No sound effect by release.",
+       "background_life": [
+        {
+         "what": "monitor-glow, monitor-spill, monitor-halo, monitor-screen beat (phase set so beats fall at 0.29, 1.16 ... 4.64 s)",
+         "why": "The strong motion: a visible cabin-wide beat before 1.5 s (H8) and on tracing (P2).",
+         "words": "read a heart tracing"
+        },
+        {
+         "what": "door-0 and door-1 stir on their hinges",
+         "why": "Morning wind on a road stop; the open doors frame who is let in on what happens inside.",
+         "words": "in the ambulance"
+        }
+       ]
+      }
+     ],
+     "accent_source": "words.json word start"
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b2",
+   "summary": "State law already says the patient must be told, yet in an emergency the telling can wait.",
+   "lines": [
+    {
+     "line_id": "s2-l1",
+     "text": "State law already says you must be told. If AI is used in your care, the provider has to tell you you're interacting with it.",
+     "start_s": 5.51,
+     "end_s": 12.18,
+     "accent_word": "told",
+     "accent_word_s": 7.811,
+     "claim_ids": [
+      "c16",
+      "c17",
+      "c19"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 5.3,
+       "duration_s": 7.04,
+       "framing": "macro 20 cm off the sheet, raked about 40 degrees, snap end running at the lens lower right",
+       "what_the_viewer_sees": "A cerulean patient wristband curled on white linen by a morning window, an ember orange line printed down its strap under a row of raised cream ruler ticks; a glint runs tick by tick along the band, and the orange line flares on told and again on tell you.",
+       "what_it_adds_beyond_the_words": "One raised tick per day the law has been in force, so already becomes a run of days counted on the band itself, and the orange line on a patient's own wristband ties the duty to the person wearing it.",
+       "action": {
+        "who": "ember orange line on the wristband",
+        "verb": "flares to its brightest orange",
+        "peak_s": 7.811,
+        "peak_word": "told"
+       },
+       "characters": [
+        {
+         "cast_id": "telling-line",
+         "acts_on_words": "you must be told",
+         "verb": "flares along the strap on told and on tell you",
+         "pose_card_meaning": "the duty, printed",
+         "entrance": "E1",
+         "objective": "Stay printed on the patient's own band.",
+         "obstacle": "The band has just been cut off the wrist."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s2",
+         "carries_words": "State law",
+         "text_on_screen": "STATE LAW"
+        },
+        {
+         "id": "headline-s2",
+         "carries_words": "State law already says you must be told",
+         "text_on_screen": "State law already says you must be told"
+        },
+        {
+         "id": "day-ticks",
+         "carries_words": "already",
+         "text_on_screen": ""
+        },
+        {
+         "id": "wristband",
+         "carries_words": "your care",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Held anchor: the same orange striped wristband carries into the next shot, now lying on the patient's lap.",
+       "transition": "dissolve 0.5 s (the deck builder's fade)",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 5.3
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 2 word for word",
+         "at_s": 5.51,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "State law already says you must be told.",
+       "plate": "out/2026-12-31/reel/rigs/slide-02.html",
+       "removed_and_why": "curtain-breeze stilled (no word, P4, M7).",
+       "background_life": [
+        {
+         "what": "days-counted glint running along the ticks",
+         "why": "A counting light walks day by day along the strap and carries the law's age.",
+         "words": "already"
+        },
+        {
+         "what": "ember-line flare, second peak at 10.75 s",
+         "why": "Critic A note 13: the duty lights again as the voice says who must tell.",
+         "words": "tell you"
+        }
+       ]
+      }
+     ],
+     "accent_source": "words.json word start"
+    },
+    {
+     "line_id": "s3-l1",
+     "text": "In an emergency, telling you can wait. Normally it's due by the date your care starts.",
+     "start_s": 12.56,
+     "end_s": 16.98,
+     "accent_word": "wait",
+     "accent_word_s": 14.12,
+     "claim_ids": [
+      "c18",
+      "c6"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 12.34,
+       "duration_s": 4.81,
+       "framing": "wide lens at the patient's eye from the head of the cot, symmetrical, rolled a touch with the ride",
+       "what_the_viewer_sees": "From the cot inside a moving ambulance, two knees under a mint wool blanket, the orange striped wristband on the lap, and through the two rear door windows a divided highway running away into the morning; a sun patch slides over the lap and lights the band's orange line on wait, a grab strap rocking with the ride.",
+       "what_it_adds_beyond_the_words": "The view is the patient's own, mid ride, the band with its printed duty lying on the lap the whole way, lit in passing while the road keeps going: the telling is held during the response, still in reach, not dropped.",
+       "action": {
+        "who": "sun patch on the wristband's orange line",
+        "verb": "slides across the band and lights its orange line",
+        "peak_s": 14.12,
+        "peak_word": "wait"
+       },
+       "characters": [
+        {
+         "cast_id": "telling-line",
+         "acts_on_words": "telling you can wait",
+         "verb": "lights up as the sun patch crosses it on wait",
+         "pose_card_meaning": "held back, still there",
+         "entrance": "E1",
+         "objective": "Reach the patient during the ride.",
+         "obstacle": "The emergency comes first, so the telling waits until as soon as possible after the response (c6, c18)."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s3",
+         "carries_words": "can wait",
+         "text_on_screen": "HOW SOON"
+        },
+        {
+         "id": "headline-s3",
+         "carries_words": "In an emergency, telling you can wait",
+         "text_on_screen": "In an emergency, telling you can wait"
+        },
+        {
+         "id": "rear-windows-road",
+         "carries_words": "emergency",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Topic turn from the ride to the evidence; the dissolve runs on the voice, and the wristband's orange hands off the frame as the study begins.",
+       "transition": "dissolve 0.5 s (the deck builder's fade)",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 12.34
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 3 word for word",
+         "at_s": 12.56,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "In an emergency, telling you can wait.",
+       "plate": "out/2026-12-31/reel/rigs/slide-03.html",
+       "removed_and_why": "panel-lamp stilled (no word, P4). car-falling-behind stilled: a car dropping away suggests an open-ended delay the law does not give (fact note 25).",
+       "background_life": [
+        {
+         "what": "highway-falling-away in the rear windows",
+         "why": "The ambulance is mid response; it is the ride the telling waits for.",
+         "words": "In an emergency"
+        },
+        {
+         "what": "strap-sway, calmed to 0.12 rad",
+         "why": "The moving ambulance rocks it.",
+         "words": "emergency"
+        },
+        {
+         "what": "sun-patch-0 and sun-patch-1 (phase set so patch 0 crosses the band on wait)",
+         "why": "How the printed duty catches light during the ride.",
+         "words": "telling you can wait"
+        }
+       ]
+      }
+     ],
+     "accent_source": "words.json word start"
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b3",
+   "summary": "One hospital study found a heart tracing AI caught more severe heart attacks, and its makers say it could run in ambulances, so whether a patient is told is a live question (c38, c40); no source shows a Texas ambulance using it.",
+   "lines": [
+    {
+     "line_id": "s4-l1",
+     "text": "In one study, AI caught more heart attacks. One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients.",
+     "start_s": 17.36,
+     "end_s": 27.4,
+     "accent_word": "92",
+     "accent_word_s": 23.334,
+     "claim_ids": [
+      "c38"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 17.15,
+       "duration_s": 10.42,
+       "framing": "close three quarter on an open book of heart monitor pads on the floor",
+       "what_the_viewer_sees": "A thick book of stick on heart monitor pads open on a cerulean floor, cobalt snap clips on 71 of 100 pads on the far page and 92 of 100 on the near page; from One heart tracing a glow counts once row by row through the clipped pads, the far page's last clip beating on 71 and the near page's on 92, and the bare rows stay dark.",
+       "what_it_adds_beyond_the_words": "Each clipped pad is one percent, so the two bare blocks of 29 and 8 meet across the gutter and the catch difference is a count of pads the eye can compare, with the leads running off toward the machines.",
+       "action": {
+        "who": "last clip on the near (with AI) page",
+        "verb": "beats with a scale pulse as its count lands",
+        "peak_s": 23.334,
+        "peak_word": "92"
+       },
+       "characters": [
+        {
+         "cast_id": "heart-reader",
+         "acts_on_words": "92 percent",
+         "verb": "pulses its last clip on the near page",
+         "pose_card_meaning": "counting, sure",
+         "entrance": "E1",
+         "objective": "Clip the heart attacks the tracing shows.",
+         "obstacle": "Eight pads on its page stay bare."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s4",
+         "carries_words": "heart tracing AI",
+         "text_on_screen": "WHAT AI CAN READ"
+        },
+        {
+         "id": "headline-s4",
+         "carries_words": "AI caught more heart attacks",
+         "text_on_screen": "In one study, AI caught more heart attacks"
+        },
+        {
+         "id": "clipped-pads",
+         "carries_words": "catch rate",
+         "text_on_screen": ""
+        },
+        {
+         "id": "far-page-clips",
+         "carries_words": "71",
+         "text_on_screen": ""
+        },
+        {
+         "id": "near-page-clips",
+         "carries_words": "92 percent",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Matched shape: rows of clipped pads stepping across the book hand to the staircase of tabs stepping down the packet's edge.",
+       "transition": "dissolve 0.5 s (the deck builder's fade)",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 17.15
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 4 word for word",
+         "at_s": 17.36,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "In one study, AI caught more heart attacks.",
+       "plate": "out/2026-12-31/reel/rigs/slide-04.html (working copy of runs/carousel/2026-12-31/slides/slide-04.html)",
+       "removed_and_why": "The Without AI and With AI pad labels (about 24 px, T5) hidden in the moving plate; the voice and captions carry 71 and 92.",
+       "background_life": [
+        {
+         "what": "page-without-count-row-N and page-with-count-row-N, run once ending on 71 and 92",
+         "why": "The count reads as a count and stops at the bare rows (critic A note 9, critic B note 2).",
+         "words": "catch rate from 71 to 92 percent"
+        },
+        {
+         "what": "page-without-last-clip-beat, peak on 71",
+         "why": "The far page's total lands as its number is said.",
+         "words": "71"
+        },
+        {
+         "what": "page-with-last-clip-beat, peak on 92",
+         "why": "The strong beat; the pulses hold the plate through the study line.",
+         "words": "92 percent"
+        }
+       ]
+      }
+     ],
+     "accent_source": "words.json word start"
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b4",
+   "summary": "The state now wants every ambulance license file to carry a telling policy, across 745 providers.",
+   "lines": [
+    {
+     "line_id": "s5-l1",
+     "text": "Now one line would put it in writing. The Department of State Health Services wants ambulance license papers to include a policy for telling patients about AI.",
+     "start_s": 27.78,
+     "end_s": 36.18,
+     "accent_word": "one",
+     "accent_word_s": 28.02,
+     "claim_ids": [
+      "c1",
+      "c5",
+      "c7"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 27.57,
+       "duration_s": 8.79,
+       "framing": "low lens just above a station desk, three quarter on the packet's fore edge",
+       "what_the_viewer_sees": "A tall license application packet on its tail edge on a station desk, pressboard tabs stepping down its fore edge to one ember orange tab at the bottom nearest the lens; the orange tab warms on one and again on policy, the loose pages riffle harder on papers, an ambulance parked in the open bay door behind.",
+       "what_it_adds_beyond_the_words": "The AI policy is a single tab at the very end of a long stack of required documents, so the viewer sees how small and late in the paperwork the new line sits next to the ambulance it would license.",
+       "action": {
+        "who": "ember orange last tab",
+        "verb": "warms to its brightest glow",
+        "peak_s": 28.02,
+        "peak_word": "one"
+       },
+       "characters": [
+        {
+         "cast_id": "telling-line",
+         "acts_on_words": "one line",
+         "verb": "glows warm on the last tab",
+         "pose_card_meaning": "the duty, in writing",
+         "entrance": "E1",
+         "objective": "Get into the papers every applicant files.",
+         "obstacle": "It is the last tab in a towering stack."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s5",
+         "carries_words": "one line",
+         "text_on_screen": "THE NEW LINE"
+        },
+        {
+         "id": "headline-s5",
+         "carries_words": "one line would put it in writing",
+         "text_on_screen": "Now one line would put it in writing"
+        },
+        {
+         "id": "packet-tabs",
+         "carries_words": "ambulance license papers",
+         "text_on_screen": ""
+        },
+        {
+         "id": "parked-ambulance",
+         "carries_words": "ambulance",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Matched object: the ambulance parked in the bay door hands to the board of toy ambulances.",
+       "transition": "dissolve 0.5 s (the deck builder's fade)",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 27.57
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 5 word for word",
+         "at_s": 27.78,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "Now one line would put it in writing.",
+       "plate": "out/2026-12-31/reel/rigs/slide-05.html",
+       "removed_and_why": "ambulance-lamps and ambulance-clear-lamps stilled in round one.",
+       "background_life": [
+        {
+         "what": "orange-tab-glow, peaks on one (28.02 s) and policy (34.13 s)",
+         "why": "The telling-line warms on its line and again on what it asks for (critic A note 12).",
+         "words": "a policy for telling patients"
+        },
+        {
+         "what": "page-riffle-N with a burst on papers",
+         "why": "The bay's draught riffles the pages; the burst makes them read as papers (naive note 4).",
+         "words": "ambulance license papers"
+        }
+       ]
+      }
+     ],
+     "accent_source": "words.json word start"
+    },
+    {
+     "line_id": "s6-l1",
+     "text": "Texas counts 745 EMS providers. By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds.",
+     "start_s": 36.57,
+     "end_s": 45.15,
+     "accent_word": "745",
+     "accent_word_s": 37.996,
+     "claim_ids": [
+      "c32",
+      "c34"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 36.36,
+       "duration_s": 8.96,
+       "framing": "short lens low off the Gulf across a golden plywood Texas on cobalt felt",
+       "what_the_viewer_sees": "745 glossy white toy ambulances parked across a thick plywood Texas on cobalt felt, long morning casts from the left; their red light bars count off once in order, the last lighting as 745 is said, then answer in scattered turns across the map through dispatched. The white lamps hold still.",
+       "what_it_adds_beyond_the_words": "Each toy is one provider, so the count becomes a crowded map the eye can sweep from the Rio Grande valley to the Panhandle, the fleet counting itself off to the spoken number, then calls landing in scattered places, drawn to illustrate and never clocked to the 8.4 second figure.",
+       "action": {
+        "who": "red light bars across the fleet",
+        "verb": "count off in order, the last bar lighting",
+        "peak_s": 38.06,
+        "peak_word": "745"
+       },
+       "characters": [
+        {
+         "cast_id": "fleet",
+         "acts_on_words": "745 EMS providers",
+         "verb": "light their bars one by one, then answer in scattered turns",
+         "pose_card_meaning": "answering, everywhere",
+         "entrance": "E1",
+         "objective": "Answer each call where it lands.",
+         "obstacle": "The state is wide and the calls never stop."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s6",
+         "carries_words": "745",
+         "text_on_screen": "HOW BIG THIS IS"
+        },
+        {
+         "id": "headline-s6",
+         "carries_words": "Texas counts 745 EMS providers",
+         "text_on_screen": "Texas counts 745 EMS providers"
+        },
+        {
+         "id": "toy-fleet",
+         "carries_words": "745 EMS providers",
+         "text_on_screen": ""
+        },
+        {
+         "id": "plywood-texas",
+         "carries_words": "somewhere in Texas",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Held anchor: ambulances as toys on a board hand to ambulance keys on a board.",
+       "transition": "dissolve 0.5 s (the deck builder's fade)",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 36.36
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 6 word for word",
+         "at_s": 36.57,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "Texas counts 745 EMS providers.",
+       "plate": "runs/carousel/2026-12-31/slides/slide-06.html",
+       "removed_and_why": "clear-lamps stilled in round one.",
+       "background_life": [
+        {
+         "what": "answering-light-bars, count 0.2 to 1.7 s local",
+         "why": "The middle number lands with a visible event (critic A note 15, R9).",
+         "words": "745"
+        },
+        {
+         "what": "answering-light-bars, scattered answers on a 4.4 s cycle",
+         "why": "Calls land in scattered places; never on an 8.4 s period (fact note 26).",
+         "words": "EMS gets dispatched somewhere in Texas"
+        }
+       ]
+      }
+     ],
+     "accent_source": "words.json word start"
+    }
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b5",
+   "summary": "The next paragraph lets six kinds of applicant skip it.",
+   "lines": [
+    {
+     "line_id": "s7-l1",
+     "text": "The next paragraph lets these six skip it. As printed, the list doesn't apply to license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups.",
+     "start_s": 45.53,
+     "end_s": 55.7,
+     "accent_word": "six",
+     "accent_word_s": 47.302,
+     "claim_ids": [
+      "c9",
+      "c17"
+     ],
+     "shots": [
+      {
+       "shot_id": "s7-a",
+       "start_s": 45.32,
+       "duration_s": 10.56,
+       "framing": "raking three quarter on an oak key board on a teal brick wall, board past both frame edges",
+       "what_the_viewer_sees": "Seven ambulance keys on brass hooks on an oak board, six hanging bare and one wearing a thick orange tag; the tag swings out on six, then settles while each bare key is knocked as its kind is said: renewals, cities, counties, emergency services districts, hospitals, volunteer groups. A pill reads State law doesn't change.",
+       "what_it_adds_beyond_the_words": "Only one key of seven still carries the orange duty, so the exemptions outnumber the applicants left holding it, each skipped kind gets its own hook knocked in turn, and the pill keeps the statute's duty in view so no viewer hears that hospitals and cities needn't tell at all.",
+       "action": {
+        "who": "orange tag on the seventh key",
+        "verb": "swings out on its beaded chain",
+        "peak_s": 47.302,
+        "peak_word": "six"
+       },
+       "characters": [
+        {
+         "cast_id": "six-skippers",
+         "acts_on_words": "these six skip it",
+         "verb": "swing out one by one as each is named",
+         "pose_card_meaning": "let off, untagged",
+         "entrance": "E1",
+         "objective": "Hang free of the list.",
+         "obstacle": "The agency's summary names no exception, so a final rule could still tag them."
+        },
+        {
+         "cast_id": "telling-line",
+         "acts_on_words": "the list",
+         "verb": "swings on its chain from the one tagged key",
+         "pose_card_meaning": "the duty, narrowed",
+         "entrance": "E1",
+         "objective": "Stay on every key.",
+         "obstacle": "The next paragraph takes six keys out from under it."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s7",
+         "carries_words": "The next paragraph",
+         "text_on_screen": "THE NEXT PARAGRAPH"
+        },
+        {
+         "id": "headline-s7",
+         "carries_words": "lets these six skip it",
+         "text_on_screen": "The next paragraph lets these six skip it"
+        },
+        {
+         "id": "bare-keys",
+         "carries_words": "license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups",
+         "text_on_screen": ""
+        },
+        {
+         "id": "orange-tag",
+         "carries_words": "the list",
+         "text_on_screen": ""
+        },
+        {
+         "id": "pill-state-law",
+         "carries_words": "As printed",
+         "text_on_screen": "State law doesn't change",
+         "why": "Fact note 22: c17's qualifier from the released slide, on screen through the line, 48 px or more inside the safe box, still."
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Contrast: the orange tag hanging on a key hands to a pen resting on an unsigned consent page, one rule that tells and one that asks.",
+       "transition": "dissolve 0.5 s (the deck builder's fade)",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 45.32
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 7 word for word",
+         "at_s": 45.53,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "The next paragraph lets these six skip it.",
+       "plate": "runs/carousel/2026-12-31/slides/slide-07.html",
+       "removed_and_why": "The seven small key labels (about 24 px, one off frame, T4, T5) hidden in the moving plate; the voice and captions carry each kind.",
+       "background_life": [
+        {
+         "what": "tag swing, peak on six, easing to a quiet sway by 5.2 s local",
+         "why": "The one duty-holding key moves on the count, then yields to the knocks (C11).",
+         "words": "these six"
+        },
+        {
+         "what": "tag-turn, calmed",
+         "why": "The orange face catches the raking sun.",
+         "words": "the list"
+        },
+        {
+         "what": "key-0 to key-5 knocked at local 5.3, 6.15, 6.55, 7.55, 8.55, 9.35 s",
+         "why": "Each exemption acts as its word is said (critic A note 8, critic B detector 10).",
+         "words": "renewals or to cities, counties, emergency services districts, hospitals and volunteer groups"
+        }
+       ]
+      }
+     ],
+     "accent_source": "words.json word start"
+    }
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b6",
+   "summary": "Even where it applies, the ambulance line only tells; a different Texas rule, in force January 15th, makes behavior analysts ask first, so telling is the weaker promise.",
+   "lines": [
+    {
+     "line_id": "s8-l1",
+     "text": "Behavior analysts have to ask first. The ambulance line is about telling you.",
+     "start_s": 56.09,
+     "end_s": 60.31,
+     "accent_word": "ask",
+     "accent_word_s": 57.689,
+     "claim_ids": [
+      "c43",
+      "c44",
+      "c5"
+     ],
+     "shots": [
+      {
+       "shot_id": "s8-a",
+       "start_s": 55.88,
+       "duration_s": 5.16,
+       "framing": "child's eye macro across a buttercup play table",
+       "what_the_viewer_sees": "A clipboard lying across the lid of a shut laptop on a play table, its cream consent page under a chrome clip; a fat pen lifts off the empty signature line, hovers over it as an offer on ask, and settles back onto the page on telling while the laptop's sleep light breathes. A pill reads Takes effect January 15th.",
+       "what_it_adds_beyond_the_words": "The paper sits on the shut machine and the signature line is still empty, so consent comes before the AI ever wakes; the pen lifting to ask and lying back down on telling shows the two duties side by side, and the date says the rule is not yet in force.",
+       "action": {
+        "who": "pen at the empty signature line",
+        "verb": "lifts off the line and hovers as an offer",
+        "peak_s": 57.58,
+        "peak_word": "ask"
+       },
+       "characters": [
+        {
+         "cast_id": "consent-page",
+         "acts_on_words": "ask first",
+         "verb": "lifts its pen off the signature line, then lays it back on telling",
+         "pose_card_meaning": "asking, unsigned",
+         "entrance": "E1",
+         "objective": "Get a signature before the laptop opens.",
+         "obstacle": "The line is still empty."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s8",
+         "carries_words": "Behavior analysts",
+         "text_on_screen": "ANOTHER RULE"
+        },
+        {
+         "id": "headline-s8",
+         "carries_words": "Behavior analysts have to ask first",
+         "text_on_screen": "Behavior analysts have to ask first"
+        },
+        {
+         "id": "shut-laptop",
+         "carries_words": "ask first",
+         "text_on_screen": ""
+        },
+        {
+         "id": "pill-effective",
+         "carries_words": "have to ask first",
+         "text_on_screen": "Takes effect January 15th",
+         "why": "Fact note 20: c44's effective date on screen so the Reel does not imply the rule binds today; released slide wording, still."
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Cause: the pen lying back on the page hands to the envelope in the mailbox, writing then sending.",
+       "transition": "dissolve 0.5 s (the deck builder's fade)",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 55.88
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 8 word for word",
+         "at_s": 56.09,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "Behavior analysts have to ask first.",
+       "plate": "out/2026-12-31/reel/rigs/slide-08.html",
+       "removed_and_why": "ring-rattle and block-rock gone (rig). pen-roll, spinning-top and top-precess stilled: no word, and they fight the pen (P4, P6, naive note 5).",
+       "background_life": [
+        {
+         "what": "pen-offer: lift 0.1 to 1.7 s local, hover, settle 3.9 to 4.7 s local",
+         "why": "The strong motion: asking shown, then telling shown as the pen lying back (critic A note 14, critic B note 16).",
+         "words": "ask first ... telling you"
+        },
+        {
+         "what": "laptop-sleep-light breathing",
+         "why": "The AI stays asleep under the page until consent.",
+         "words": "ask first"
+        }
+       ]
+      }
+     ],
+     "accent_source": "words.json word start"
+    }
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b7",
+   "summary": "Comments close February 1st, so the viewer can tell the state.",
+   "lines": [
+    {
+     "line_id": "s9-l1",
+     "text": "Tell the state by February 1st. Comments close 31 days after the January 1st notice.",
+     "start_s": 61.43,
+     "end_s": 66.56,
+     "accent_word": "Tell",
+     "accent_word_s": 61.43,
+     "claim_ids": [
+      "c10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s9-a",
+       "start_s": 61.04,
+       "duration_s": 6.06,
+       "framing": "low eye 0.85 m on a caliche ranch road, mailbox big at right",
+       "what_the_viewer_sees": "A dented rural mailbox on a cedar post, red flag rocking up in the breeze on Tell, its door dropped open on a white envelope that flutters, beside a fence of 31 cedar posts running up a green rise where a small ambulance stands on the crest and lights its lamps on notice.",
+       "what_it_adds_beyond_the_words": "The raised flag says mail is going out, and the fence is the comment window counted one post per day, so the deadline becomes a distance from the mailbox to the last post on the rise.",
+       "action": {
+        "who": "red mailbox flag",
+        "verb": "rocks up in the breeze",
+        "peak_s": 61.43,
+        "peak_word": "Tell"
+       },
+       "characters": [
+        {
+         "cast_id": "state-mailbox",
+         "acts_on_words": "Tell the state",
+         "verb": "rocks its raised red flag",
+         "pose_card_meaning": "sending, open",
+         "entrance": "E1",
+         "objective": "Get the comment out before the window shuts.",
+         "obstacle": "The last post is already in sight."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "kicker-s9",
+         "carries_words": "Tell the state",
+         "text_on_screen": "YOUR TURN"
+        },
+        {
+         "id": "headline-s9",
+         "carries_words": "Tell the state by February 1st",
+         "text_on_screen": "Tell the state by February 1st"
+        },
+        {
+         "id": "envelope",
+         "carries_words": "Comments",
+         "text_on_screen": ""
+        },
+        {
+         "id": "fence-posts",
+         "carries_words": "31 days",
+         "text_on_screen": ""
+        }
+       ],
+       "camera": {
+        "move": "locked off on the released frame",
+        "motivated_by": "Framing and locked cameras are fixed by release; the rigged part inside the frame does the line, so a move would only compete with it (M4, C11)."
+       },
+       "carry_into_next_cut": "Loop: the small ambulance on a caliche ranch road at the end leads back to frame 0's ambulance on a caliche ranch road.",
+       "transition": "none, the Reel ends on this frame",
+       "sound": [
+        {
+         "type": "music",
+         "what": "Amazing Plan by Kevin MacLeod, ducked under the voice",
+         "why": "The bed plays under every line so no frame of the Reel is silent (A2, A1b).",
+         "at_s": 61.04
+        },
+        {
+         "type": "voice",
+         "what": "Charon reads line 9 word for word",
+         "at_s": 61.43,
+         "why": "The recorded take carries the released facts; the picture moves on its accent word."
+        }
+       ],
+       "caption_chunk": "Tell the state by February 1st.",
+       "plate": "out/2026-12-31/reel/rigs/slide-09.html",
+       "removed_and_why": "door stilled (no word, competes with the flag, C11). The ambulance's drive stilled: a few pixels of travel carried nothing.",
+       "background_life": [
+        {
+         "what": "envelope-flutter in the open door",
+         "why": "The breeze lifts the letter waiting to go.",
+         "words": "Comments"
+        },
+        {
+         "what": "ambulance lamp-0..n and lamp-lens, dark until 5.0 s local, then flashing to the last frame",
+         "why": "The eye finds the ambulance on the last word so the last frame loops to frame 0's ambulance (L2, naive note 7, critic B note 17).",
+         "words": "notice"
+        }
+       ],
+       "payoff_hold": "Named payoff hold (R3): the mailbox frame from the last word 66.56 s to the cut 67.1 s, kept alive by the flag, envelope and the ambulance lamps, never frozen."
+      }
+     ],
+     "accent_source": "words.json word start",
+     "figure_ids": {
+      "February 1st": "out/2026-12-31/figures.json close_date 2027-02-01 (from c10: issue date plus 31 days, computed by compute.py)",
+      "31": "out/2026-12-31/figures.json window_days 31 (c10)"
+     }
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "amazing_plan",
+  "bpm": 114.5,
+  "in_at_frame": 0,
+  "ending": "The track's real ending, joined at 60.78 s, hits at 65.50 s; the builder owns the join (build1 render).",
+  "edits_on_downbeats": false
+ },
+ "ending": {
+  "last_line_id": "s9-l1",
+  "loops_to_frame_0": "The ambulance on the crest lights its lamps on notice and holds them flashing to the last frame, leading the eye back to frame 0's ambulance standing open on a caliche ranch road."
+ },
+ "length_s": 67.1,
+ "director_notes": [
+  "Accent times are word starts from room/words.json; director_room.py timing holds them. Local rig times are measured from each shot's start_s.",
+  "Round two writes the live rigs' acts into the plan. Round one's rig_changes on slides 3, 5 and 9 are applied; the owner's changes to slides 6, 7 and 8 are written in. Every moving element left in background_life names its words; every words-null mover is stilled in rig_changes.",
+  "Peak times in each action are the rig's own, after the rig_changes below: s6 peaks at 38.06 (0.06 s after 745), s8 at 57.58 (0.11 s before ask).",
+  "Pictures, framing, headline cards, the script, dissolves, locked cameras and length are fixed by release. Every camera is locked off and in-frame motion carries each line (M4, M6 cost named). No sound effects by release (A6 cost named). Every cut is the builder's 0.5 s dissolve (R7 cost named).",
+  "Slides 4 and 7 hold 10.42 and 10.56 s against a 9.5 s plate film; past its end the Reel holds a frozen frame (detector 4), so their films run 11 s.",
+  "The s4 caption band sits over the page gutter; its place is the builder's (deck_reel.py), not the plan's. The plan cures what it can: the count stops on the bare rows, and the far page's 29 bare pads sit above the band. Ask the builder to raise that one band if it can.",
+  "The music join (hit 65.50 s, 0.63 s before notice) is the builder's; the plan asks it to land the hit on or just after notice at 66.13 s if the join allows.",
+  "Three on-screen pills carry facts the voice drops (c40 Drawn to illustrate, c17 State law doesn't change, c44 Takes effect January 15th); each is released slide wording, 48 px or more, inside x 120 to 900 and y 240 to 1248, clear of the caption band, present from the shot's first frame and still (T5, T6, T7).",
+  "The kicker, counter and site line are release furniture; kickers are listed with their words, counter and site line carry none."
+ ],
+ "key_idea_metaphors": {
+  "key_idea": "a duty to tell the patient, and who is let off it",
+  "candidates": [
+   "An orange line printed on a patient's own wristband (s2, s3): personal and immediate, but it can't show who is exempt.",
+   "One orange tab at the foot of a towering license packet (s5): shows how small and late the line sits, but not the exemptions.",
+   "Seven keys on a station board, six bare and one wearing the orange tag (s7): the exemptions become countable hooks against the one left holding the duty."
+  ],
+  "pick": "The key board carries the turn of the story, because six bare hooks against one tag make the exemption countable at a glance; the wristband opens because it puts the duty on the viewer's own wrist. All are released slides; this records the reason (S8)."
+ },
+ "rig_changes": [
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-01.html",
+   "act": "monitor-glow, monitor-spill, monitor-halo, monitor-screen",
+   "change": "beat phase CH.beat(t*1.15 + 0.55) to CH.beat(t*1.15 + 0.034)",
+   "why": "Beats now fall at 0.29, 1.16 ... 4.64 s; the old phase put tracing 0.42 s between beats (P2) and left nothing before 1.5 s (H8)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-01.html",
+   "act": "monitor-spill",
+   "change": "intensity rest*(0.5 + 1.7*beat) to rest*(0.3 + 3.2*beat)",
+   "why": "The spill flashes the bulkhead and ceiling so the beat reads at phone size (naive note 1, C10)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-01.html",
+   "act": "spill-light, spill-pool",
+   "change": "still",
+   "why": "Words null (P4, M7)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-01.html",
+   "act": "new pill",
+   "change": "accent pill 'Drawn to illustrate', 48 px or more, in the safe box above the caption band, still from frame 0",
+   "why": "Fact note 21 (c40)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-02.html",
+   "act": "ember-line",
+   "change": "0.5 - 0.5*cos(2*PI*t/2.4) to 0.5 - 0.5*cos(2*PI*(t - 1.04)/2.94)",
+   "why": "Peaks at 2.51 s local (told) and 5.45 s (tell you); the old wave was at its trough on told (P2, critic A note 13)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-02.html",
+   "act": "curtain-breeze",
+   "change": "still",
+   "why": "Words null (P4)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-03.html",
+   "act": "panel-lamp",
+   "change": "still",
+   "why": "Words null (P4)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-03.html",
+   "act": "car-falling-behind",
+   "change": "still",
+   "why": "Fact note 25: no open-ended delay image."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-03.html",
+   "act": "sun-patch-0, sun-patch-1",
+   "change": "p = ((t + 0.17)/1.3 + k*0.5) % 1",
+   "why": "Patch 0 crosses the band at 1.78 s local, on wait (P2)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-04.html",
+   "act": "working copy",
+   "change": "copy runs/carousel/2026-12-31/slides/slide-04.html here; the shipped slide stays untouched",
+   "why": "Slide 4 has no working rig."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-04.html",
+   "act": "labA, labB",
+   "change": "hide in the moving plate",
+   "why": "24 px pad labels (T5); voice and captions carry 71 and 92."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-04.html",
+   "act": "page-without-count-row-N, page-with-count-row-N",
+   "change": "run once, no 3.6 s repeat: start = target - 0.35 - (lastRow - i)*0.22, target 5.86 s local (71) for page-without and 6.18 s (92) for page-with; dark after",
+   "why": "The count builds from One heart tracing and stops on the bare rows (critic A note 9, critic B note 2)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-04.html",
+   "act": "page-without-last-clip-beat, page-with-last-clip-beat",
+   "change": "pulse to fn: scale 1 + 0.2*sin(2*PI*(t - T + 0.275)/1.1), T = 5.86 (without), 6.18 (with)",
+   "why": "Old peaks missed 92 by 0.41 s (P2); each total beats on its word (P6)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-04.html",
+   "act": "TXT.film",
+   "change": "seconds 9.5 to 11",
+   "why": "Shot holds 10.42 s; a frozen 0.92 s tail otherwise (detector 4)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-05.html",
+   "act": "orange-tab-glow",
+   "change": "cos(2*PI*t/1.9) to cos(2*PI*(t + 0.569)/2.038)",
+   "why": "Peaks at 0.45 s local (one) and 6.56 s (policy); the old peak missed one by 0.5 s (P2, critic A note 12)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-05.html",
+   "act": "page-riffle-N",
+   "change": "base 0.34 to 0.2, times (1 + 1.5*exp(-((t - 5.48)/0.35)^2))",
+   "why": "A riffle burst on papers so the packet reads as pages (naive note 4); calmer riffle leaves the tab the lead."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-07.html",
+   "act": "lab0 to lab6",
+   "change": "hide in the moving plate",
+   "why": "24 px labels, one off frame (T4, T5); voice and captions carry each kind."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-07.html",
+   "act": "new pill",
+   "change": "accent pill 'State law doesn't change', 48 px or more, in the safe box above the caption band, still through the shot",
+   "why": "Fact note 22 (c17)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-07.html",
+   "act": "tag",
+   "change": "swing to fn: 0.16*sin(2*PI*(t - 1.457)/2.1), amplitude easing to 0.05 from 4.5 to 5.2 s local",
+   "why": "Old peak missed six by 0.64 s (P2); the tag yields to the knocks (C11)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-07.html",
+   "act": "tag-turn",
+   "change": "amp 0.22 to 0.1",
+   "why": "One focal motion during the knocks (C11)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-07.html",
+   "act": "TXT.film",
+   "change": "seconds 9.5 to 11",
+   "why": "Shot holds 10.56 s; frozen 1.06 s tail otherwise (detector 4)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-08.html",
+   "act": "pen-roll, spinning-top, top-precess",
+   "change": "still",
+   "why": "No word; they fight the pen-offer (P4, P6, naive note 5)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-08.html",
+   "act": "new pill",
+   "change": "accent pill 'Takes effect January 15th', 48 px or more, in the safe box above the caption band, still",
+   "why": "Fact note 20 (c44)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-09.html",
+   "act": "door",
+   "change": "still",
+   "why": "Words null, competes with the flag (P4, C11)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-09.html",
+   "act": "flag",
+   "change": "sin(2*PI*t/0.78) to sin(2*PI*(t - 0.195)/0.78)",
+   "why": "Peak on Tell at 0.39 s local (P2)."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-09.html",
+   "act": "ambulance",
+   "change": "still",
+   "why": "Its drive carried no word."
+  },
+  {
+   "file": "out/2026-12-31/reel/rigs/slide-09.html",
+   "act": "lamp-0..n, lamp-lens",
+   "change": "dark (k 0) until 5.0 s local, then blink period 0.5 to the end",
+   "why": "Lamps light on notice (5.09 s local) so the eye finds the loop anchor (L2) without competing with Tell."
+  }
+ ],
+ "room": {
+  "playbook_sha256": "aa111e172da0f463cf42d2239295ba2805058337ba611a9845e1c5f54f08a7af",
+  "rounds": [
+   {
+    "round": 1,
+    "notes": [
+     {
+      "role": "naive_viewer",
+      "at": "0.0s to 5.3s (s1-a)",
+      "rubric": "P7",
+      "note": "I read the headline at the top, then hunted the bottom quarter for the AI. The monitor is a thumbnail-sized blue box deep in the cabin, and I never saw it pulse. With the sound off I saw an empty ambulance and a question. Also (critic_b, C10): The heart-reader is drawn at well under a tenth of the frame's height, so its beat at 4.64s is invisible at phone size. Raise the halo's spill on the bulkhead and cabin ceiling so the whole cabin breathes with it.",
+      "merged_from": [
+       "naive_viewer",
+       "critic_b"
+      ],
+      "id": 1
+     },
+     {
+      "role": "naive_viewer",
+      "at": "17.15s to 27.57s (s4-a)",
+      "rubric": "P7",
+      "note": "The pad book reads as two trays of blue buttons. The caption box sits right across the seam where the empty pads would show, so I couldn't see one page had fewer. The Without and With labels are tiny mono text. Ten seconds of this is where my thumb moved. Also (critic_b, P7): The caption chunk sits exactly over the join between pages, hiding the empty pads that make 71 versus 92 visible. The picture's one job is blocked for ten seconds. The count glow should end on the empty rows, where they can be seen.",
+      "merged_from": [
+       "naive_viewer",
+       "critic_b"
+      ],
+      "id": 2
+     },
+     {
+      "role": "naive_viewer",
+      "at": "5.3s to 12.34s (s2-a)",
+      "rubric": "P7",
+      "note": "The coiled blue band with the orange stripe looked like a hose or cable on a blanket. Only the headline told me it was about being told. I couldn't work out what the ticks or the warming stripe meant.",
+      "id": 3
+     },
+     {
+      "role": "naive_viewer",
+      "at": "27.57s to 36.36s (s5-a)",
+      "rubric": "S6",
+      "note": "The packet on its end looks like a white tower or server rack, and the orange tab is a speck at its foot. I didn't read it as papers with one new line in them.",
+      "id": 4
+     },
+     {
+      "role": "naive_viewer",
+      "at": "55.88s to 61.04s (s8-a)",
+      "rubric": "P8",
+      "note": "A clipboard among kids' toys came out of nowhere after the ambulance story. I didn't know what a behavior analyst is or why the toys are there. The pen hovering over the line did read as sign here, and that landed.",
+      "id": 5
+     },
+     {
+      "role": "naive_viewer",
+      "at": "45.32s to 55.88s (s7-a)",
+      "rubric": "T4",
+      "note": "I understood six keys hanging bare and one tagged, which was the clearest frame. The tagged key's label, Other first licenses, runs off the bottom edge, so I couldn't read who still has to comply.",
+      "id": 6
+     },
+     {
+      "role": "naive_viewer",
+      "at": "61.04s to 67.1s (s9-a)",
+      "rubric": "L2",
+      "note": "Mailbox with its flag up, so send something by February 1st. I never noticed the ambulance on the crest. It is a few pixels at the right edge, so I didn't feel the loop back to the start. Also (critic_b, L2): The loop anchor is a crest ambulance about 20 pixels tall at the right edge, beside the caption box. It reads as a dot, not as frame 0's open ambulance. Give the ambulance the last second's motion so the eye finds it.",
+      "merged_from": [
+       "naive_viewer",
+       "critic_b"
+      ],
+      "id": 7
+     },
+     {
+      "role": "critic_a",
+      "at": "45.53s to 55.7s (s7-l1)",
+      "rubric": "P3",
+      "note": "After the tag's swing peaks on six at 47.30s, eight seconds of six named exemptions pass with the keys barely swaying. Light or tip each bare key on its spoken name (renewals, cities, counties, emergency services districts, hospitals, volunteer groups). Also (critic_b, detector 10): During the list of exemptions, the caption highlight is the only thing that changes. Text carries the story here while the board sits idle. Each label's key should act as its word is said.",
+      "merged_from": [
+       "critic_a",
+       "critic_b"
+      ],
+      "id": 8
+     },
+     {
+      "role": "critic_a",
+      "at": "17.36s to 23.0s (s4-l1)",
+      "rubric": "P3",
+      "note": "Nearly six seconds go by from the study line to 71 with only the continuous count-row glow moving. That ambient crawl is no visible change, so the longest line of the Reel goes flat before its number lands.",
+      "id": 9
+     },
+     {
+      "role": "critic_a",
+      "at": "length_s 67.1",
+      "rubric": "L3",
+      "note": "A 67.1 second runtime runs past the 60 second ceiling and nearly doubles the 20 to 35 default. Nothing in the plan records a 70% three second hold that would earn the long form. Expect the swipe between 17s and 45s.",
+      "id": 10
+     },
+     {
+      "role": "critic_a",
+      "at": "0.0s to 1.5s (s1-a background_life door-0, door-1)",
+      "rubric": "H8",
+      "note": "The only motion before 1.5s is the door stir, at low amplitude on doors cut by both frame edges. The first real change is the monitor peak at 4.64s, so the opening reads as a still.",
+      "id": 11
+     },
+     {
+      "role": "critic_a",
+      "at": "28.2s to 36.18s (s5-l1)",
+      "rubric": "P3",
+      "note": "After the tab peaks on one at 28.02s, the eight second DSHS sentence gets only a continuous page riffle. Time a riffle burst or a second tab warm to license papers or to policy.",
+      "id": 12
+     },
+     {
+      "role": "critic_a",
+      "at": "8.6s to 12.18s (s2-l1)",
+      "rubric": "P3",
+      "note": "After told at 7.81s the wristband holds for about 3.6 seconds through the provider has to tell you. Let the glint reach the band's end, or the orange line flare again, on tell you.",
+      "id": 13
+     },
+     {
+      "role": "critic_a",
+      "at": "58.4s to 60.31s (s8-l1)",
+      "rubric": "P3",
+      "note": "The pen-offer peaks on ask, then The ambulance line is about telling you plays over an unchanged clipboard. The contrast between telling and asking is spoken but not seen. Settle the pen back onto the page on telling.",
+      "id": 14
+     },
+     {
+      "role": "critic_a",
+      "at": "36.57s to 38.5s (s6-l1)",
+      "rubric": "R9",
+      "note": "The mid-film number 745 is spoken with no visual event. The fleet ripple waits for dispatched at 41.51s, so the middle re-engagement beat lands three seconds late.",
+      "id": 15
+     },
+     {
+      "role": "critic_b",
+      "at": "s8-a action and background_life",
+      "rubric": "P4",
+      "note": "The plan still says the pen rocks on its barrel and lists ring-rattle and block-rock. The cut now has the pen-offer and still toys. Rewrite the action as the pen lifting off the signature line, its peak on ask at 57.689, and drop the rattles.",
+      "id": 16
+     },
+     {
+      "role": "critic_b",
+      "at": "s9-a background_life (door, ambulance-crest); s1 spill-light; s2 curtain-breeze; s3 panel-lamp; s5 ambulance-lamps; s6 clear-lamps",
+      "rubric": "P4",
+      "note": "These moving elements still carry words null. Either name the words each one carries or fade it per M7. On s9 the knocking door and the blinking crest ambulance compete with the flag on Tell (C11).",
+      "id": 17
+     },
+     {
+      "role": "critic_b",
+      "at": "music.ending (hit 65.50s) vs s9-l1 end 66.56s",
+      "rubric": "A9",
+      "note": "The track's real ending hits 1.06 seconds before the last word, under January 1st notice. The button lands mid-sentence and the voice outlives the music. Move the join so the hit falls on or just after notice.",
+      "id": 18
+     },
+     {
+      "role": "critic_b",
+      "at": "transitions, all eight cuts",
+      "rubric": "R7",
+      "note": "Every cut is the builder's 0.5 second dissolve, 100% one type. The release fixes it, but the cost should be named beside M6 and A6 for the judge.",
+      "id": 19
+     },
+     {
+      "role": "fact_checker",
+      "at": "56.09s (s8-l1, claim_ids c43 c5)",
+      "rubric": "fact",
+      "note": "Have to ask first is present tense, but c44 says the TDLR rule takes effect January 15th, 2027. The voice drops that date and the line cites no c44. Cite c44 on s8-l1 and add the effective date to the on-screen caption or pinned copy so the Reel doesn't imply the rule binds today.",
+      "id": 20
+     },
+     {
+      "role": "fact_checker",
+      "at": "0.0s to 5.3s (s1-a action, b3 summary)",
+      "rubric": "fact",
+      "note": "A heart monitor pulsing inside a Texas ambulance on tracing, plus the b3 summary's AI in emergency care is real, goes past c40. That claim is a statement of possibility: no source shows any Texas ambulance using the tool. Keep the slide's Drawn to illustrate visible, and reword b3 to match c38 and c40.",
+      "id": 21
+     },
+     {
+      "role": "fact_checker",
+      "at": "45.53s to 55.7s (s7-l1, claim_ids c9)",
+      "rubric": "fact",
+      "note": "The voice says these six skip it but drops the slide's qualifier from c17 that state law itself doesn't change. A viewer can hear that hospitals and cities needn't tell patients at all. c9's note says the statute applies whatever the rule exempts, so the qualifier needs to stay on screen through the line.",
+      "id": 22
+     },
+     {
+      "role": "fact_checker",
+      "at": "17.36s to 27.4s (s4-l1, c38)",
+      "rubric": "fact",
+      "note": "c38 is severe heart attacks, sensitivity, from the co-author institution's news post at medium confidence. The voice says heart attacks and catch rate. 71, 92 and more than 1,032 match the quote as printed, so the numbers pass. The plain-language widening stays within the released copy.",
+      "id": 23
+     },
+     {
+      "role": "fact_checker",
+      "at": "61.43s to 66.56s (s9-l1, c10)",
+      "rubric": "fact",
+      "note": "February 1st checks as January 1st, 2027 plus 31 days, a Monday and not a holiday, so c10's business-day shift doesn't apply. The date must still trace to the computed value in figures.json. The line cites only c10, which prints no calendar date.",
+      "id": 24
+     },
+     {
+      "role": "fact_checker",
+      "at": "12.56s to 16.98s (s3-l1, c18)",
+      "rubric": "fact",
+      "note": "Telling you can wait compresses c18's as soon as reasonably possible into a looser phrase. It is released copy, but the trailing-car image of dropping back shouldn't suggest an open-ended delay. The plan's c6 on the slide (as soon as possible after the response) isn't cited on the line.",
+      "id": 25
+     },
+     {
+      "role": "fact_checker",
+      "at": "36.57s to 45.15s (s6-l1, c32 c34)",
+      "rubric": "fact",
+      "note": "745 and 8.4 seconds match c32 and c34 as printed. Both come from a July 2026 DSHS briefing with no as-of date or method, and 8.4 seconds is medium confidence. Keep the ripple off any 8.4 second period, as the director notes promise.",
+      "id": 26
+     }
+    ],
+    "responses": [
+     {
+      "note": 1,
+      "decision": "accept",
+      "reason": "Monitor beat rephased to land on tracing and before 1.5 s, spill raised to flash the cabin (rig_changes slide-01)."
+     },
+     {
+      "note": 2,
+      "decision": "counter",
+      "reason": "Pad labels hidden (T5) and the count runs once, stopping on the bare rows at 71 and 92. The caption band's place is the builder's, not the plan's; the far page's bare pads sit above it, and the builder is asked to raise that band."
+     },
+     {
+      "note": 3,
+      "decision": "counter",
+      "reason": "The wristband picture is released and can't be redrawn. The ember line now flares on told and again on tell you, so the strap's stripe is tied to the words each time they are said."
+     },
+     {
+      "note": 4,
+      "decision": "counter",
+      "reason": "The packet picture is released. The orange tab warms on one and again on policy, and a riffle burst on papers makes the stack read as pages."
+     },
+     {
+      "note": 5,
+      "decision": "counter",
+      "reason": "The script is released, so beat b6 stays; its summary now states the contrast (ask versus tell). The toys are stilled so the pen's offer leads, and a pill dates the rule January 15th."
+     },
+     {
+      "note": 6,
+      "decision": "accept",
+      "reason": "Key labels and the tag label are hidden in the moving plate (T4, T5); a 48 px pill carries the c17 qualifier inside the safe box."
+     },
+     {
+      "note": 7,
+      "decision": "accept",
+      "reason": "The crest ambulance lights its lamps on notice and flashes to the last frame so the eye finds the loop anchor; its size is released."
+     },
+     {
+      "note": 8,
+      "decision": "accept",
+      "reason": "Each bare key is knocked as its kind is said (rig, local 5.3 to 9.35 s); the film runs 11 s so the last knock is not frozen."
+     },
+     {
+      "note": 9,
+      "decision": "counter",
+      "reason": "The count now runs once from One heart tracing and lands on 71 and 92; both clip beats move throughout, so the line is never flat."
+     },
+     {
+      "note": 10,
+      "decision": "reject",
+      "reason": "The voice is the released copy word for word and a deck Reel reads it whole; cutting lines would drop sourced facts. Length is fixed by release, named for the judge."
+     },
+     {
+      "note": 11,
+      "decision": "accept",
+      "reason": "With the rephase the monitor beats at 0.29 and 1.16 s with a cabin-wide spill, a visible change before 1.5 s (H8)."
+     },
+     {
+      "note": 12,
+      "decision": "accept",
+      "reason": "The orange tab warms again on policy and the pages riffle in a burst on papers."
+     },
+     {
+      "note": 13,
+      "decision": "accept",
+      "reason": "The ember line flares again on tell you (10.75 s)."
+     },
+     {
+      "note": 14,
+      "decision": "accept",
+      "reason": "The pen settles back onto the page on telling (3.9 to 4.7 s local), written into s8."
+     },
+     {
+      "note": 15,
+      "decision": "accept",
+      "reason": "The fleet's light bars count off and the last lights as 745 is said; 745 is now the line's accent and the mid-film re-engagement."
+     },
+     {
+      "note": 16,
+      "decision": "accept",
+      "reason": "s8 now plans the pen-offer peaking on ask; rattles are gone from the rig, pen-roll and the top are stilled."
+     },
+     {
+      "note": 17,
+      "decision": "accept",
+      "reason": "Every words-null mover is stilled (s1 spill, s2 curtain, s3 panel lamp, s9 door and drive); s9's lamps now carry notice and stay dark on Tell."
+     },
+     {
+      "note": 18,
+      "decision": "counter",
+      "reason": "The join is the builder's (release), and the hit already falls in the last 2 s with no fade. The plan asks the builder to land it on or just after notice if the join allows."
+     },
+     {
+      "note": 19,
+      "decision": "reject",
+      "reason": "The 0.5 s dissolve is the deck builder's fixed transition by release; the R7 cost is named beside M6 and A6 in director_notes for the judge."
+     },
+     {
+      "note": 20,
+      "decision": "accept",
+      "reason": "c44 cited on s8-l1 and a pill reads Takes effect January 15th on screen."
+     },
+     {
+      "note": 21,
+      "decision": "accept",
+      "reason": "b3 reworded to c38 and c40; s1 marks the beat as illustrative and a Drawn to illustrate pill is on screen."
+     },
+     {
+      "note": 22,
+      "decision": "accept",
+      "reason": "c17 cited on s7-l1 and a State law doesn't change pill holds through the line."
+     },
+     {
+      "note": 23,
+      "decision": "accept",
+      "reason": "c38 wording kept within the released copy; numbers unchanged."
+     },
+     {
+      "note": 24,
+      "decision": "accept",
+      "reason": "s9-l1 traces February 1st and 31 to figures.json close_date and window_days (computed from c10)."
+     },
+     {
+      "note": 25,
+      "decision": "accept",
+      "reason": "c6 cited on s3-l1; the trailing car is stilled and the band stays lit on the lap, so no open-ended delay is implied."
+     },
+     {
+      "note": 26,
+      "decision": "accept",
+      "reason": "The answers run on a 4.4 s cycle and the count on 745, never on an 8.4 s period."
+     }
+    ],
+    "judge": {
+     "round": 1,
+     "score": 53,
+     "by_area": {
+      "hook": 17,
+      "story": 10,
+      "picture_and_words": 9,
+      "characters": 6,
+      "cuts_and_motion": 8,
+      "sound": 3,
+      "ending": 0
+     },
+     "hard_fails": [
+      "P4",
+      "P7",
+      "T4",
+      "T5",
+      "fact"
+     ],
+     "items": {
+      "H1": {
+       "yes": true,
+       "evidence": "frame 0 is the finished ambulance plate with headline, no fade or card"
+      },
+      "H2": {
+       "yes": true,
+       "evidence": "music in_at_frame 0; first word AI starts 0.21s in words.json"
+      },
+      "H3": {
+       "yes": true,
+       "evidence": "ambulance and 'Will anyone tell you?' in words and picture by 2s"
+      },
+      "S2": {
+       "yes": true,
+       "evidence": "every link_to_next is THEREFORE or BUT, no AND THEN"
+      },
+      "P1": {
+       "yes": true,
+       "evidence": "nine lines, nine shots, each shot tied to its line"
+      },
+      "P2": {
+       "yes": true,
+       "evidence": "every peak_s equals its accent_word_s from words.json"
+      },
+      "P4": {
+       "yes": false,
+       "evidence": "s8-a still plans the rocking pen and ring-rattle the cut no longer has; s1 spill-light, s2 curtain-breeze, s3 panel-lamp, s9 door and crest ambulance move with words null"
+      },
+      "P7": {
+       "yes": false,
+       "evidence": "s4-a caption box sits over the page seam hiding the bare pads for 10.4s; s1 monitor beat unreadable muted (naive viewer, dailies t002.10)"
+      },
+      "C1": {
+       "yes": true,
+       "evidence": "every character lists line, verb, objective and obstacle"
+      },
+      "C2": {
+       "yes": true,
+       "evidence": "each cast member is its line's subject (heart-reader, telling-line, fleet, keys, page, mailbox)"
+      },
+      "C4": {
+       "yes": true,
+       "evidence": "no timed pose swaps; loops phased to accent words"
+      },
+      "M1": {
+       "yes": true,
+       "evidence": "no linear easing found in the eight rigs or released plates"
+      },
+      "A1": {
+       "yes": true,
+       "evidence": "loudness is measured on the final file; plan keeps the -16 LUFS Reel path"
+      },
+      "A2": {
+       "yes": true,
+       "evidence": "music at_s 0.0 on s1, in_at_frame 0"
+      },
+      "A3": {
+       "yes": true,
+       "evidence": "music ducked under every line per plan sound fields"
+      },
+      "A5": {
+       "yes": true,
+       "evidence": "voice and music only, no effects by release"
+      },
+      "A7": {
+       "yes": true,
+       "evidence": "no effects planned, so none can miss sync"
+      },
+      "A9": {
+       "yes": true,
+       "evidence": "real ending hit 65.50s falls inside the last 2s (65.10 to 67.10), no fade; voice outlives it 1.06s, noted"
+      },
+      "T1": {
+       "yes": true,
+       "evidence": "caption chunks follow the recorded script word for word in dailies"
+      },
+      "T2": {
+       "yes": true,
+       "evidence": "chunks two lines, about 20 characters a line in the contact sheet"
+      },
+      "T4": {
+       "yes": false,
+       "evidence": "s7 tag label 'Other first licenses' is cut by the frame's bottom edge, below y 1248 (t048.23, t052.42)"
+      },
+      "T5": {
+       "yes": false,
+       "evidence": "s7 key labels and s4 'Without AI, 71' / 'With AI, 92' are about 24 px at 1080 wide, under the 48 px floor"
+      },
+      "L1": {
+       "yes": true,
+       "evidence": "ends on the deadline line, no outro card or follow line"
+      },
+      "detector_1": {
+       "yes": true,
+       "evidence": "every shot names its words and peaks within 0.5s"
+      },
+      "detector_2": {
+       "yes": true,
+       "evidence": "no character only enters or idles; each acts its line"
+      },
+      "detector_4": {
+       "yes": true,
+       "evidence": "every plate carries a periodic rig motion; dailies are stills"
+      },
+      "detector_9": {
+       "yes": true,
+       "evidence": "beat links read BUT or THEREFORE, not and then"
+      },
+      "fact": {
+       "yes": false,
+       "evidence": "five fact flags open: s8 c44 effective date, b3 summary past c40, s7 c17 qualifier, s9 February 1st computed trace, s3 c6 cite"
+      },
+      "hook_test_four_questions (8)": {
+       "yes": true,
+       "evidence": "about AI in ambulances, stake is being told, question open, big ambulance at frame 0"
+      },
+      "hook_concrete_noun (3)": {
+       "yes": true,
+       "evidence": "hook line names the ambulance"
+      },
+      "hook_answered_at_second (3)": {
+       "yes": true,
+       "evidence": "hook_answered_at_s 7.811 on 'told'"
+      },
+      "first_visual_change_by_1.5s (3)": {
+       "yes": false,
+       "evidence": "only low door stir before 1.5s; first real change is the monitor peak at 4.64s (H8)"
+      },
+      "nothing_off_hook_first_3s (3)": {
+       "yes": true,
+       "evidence": "ambulance, empty cot and monitor all serve the question"
+      },
+      "every_link_but_or_therefore (5)": {
+       "yes": false,
+       "evidence": "b5 to b6 BUT into behavior analysts reads as an aside; naive viewer lost at 55.88s (P8)"
+      },
+      "stake_line (3)": {
+       "yes": true,
+       "evidence": "'State law already says you must be told' names who gains"
+      },
+      "one_new_fact_per_sentence (3)": {
+       "yes": true,
+       "evidence": "each sentence adds one released fact, no preview lines"
+      },
+      "three_metaphors (4)": {
+       "yes": true,
+       "evidence": "key_idea_metaphors lists three candidates and a written pick (S8)"
+      },
+      "every_shot_adds (6)": {
+       "yes": true,
+       "evidence": "each shot's what_it_adds_beyond_the_words states a distinct addition"
+      },
+      "no_line_over_3s_without_change (4)": {
+       "yes": false,
+       "evidence": "s7 8s of list over still keys, s5 8s after 28.02s, s4 6s before 71 (P3)"
+      },
+      "one_signal_per_key_word (3)": {
+       "yes": true,
+       "evidence": "one named action per accent; s4 paired pulse named P6"
+      },
+      "adjacent_pairs_meaning (4)": {
+       "yes": false,
+       "evidence": "s7 keys to s8 play table carries no stated contrast a viewer reads (P8)"
+      },
+      "sound_off_with_ease (3)": {
+       "yes": false,
+       "evidence": "naive viewer could not read s1, s2, s4, s5 muted"
+      },
+      "characters_verb_objective_obstacle (5)": {
+       "yes": false,
+       "evidence": "s8-a consent-page verb 'rocks its pen' no longer matches the pen-offer cut"
+      },
+      "entrances_fit (3)": {
+       "yes": true,
+       "evidence": "all E1, mid-action, fits released plates"
+      },
+      "recurring_character_job (3)": {
+       "yes": true,
+       "evidence": "orange telling-line used only on must-be-told beats"
+      },
+      "moving_holds_one_focal (4)": {
+       "yes": false,
+       "evidence": "s9 flag, envelope, door and blinking crest ambulance move together on Tell (C11)"
+      },
+      "shot_lengths_vary_payoff_hold (4)": {
+       "yes": false,
+       "evidence": "lengths vary 4.8 to 10.6s but no payoff hold is named (R3)"
+      },
+      "half_cuts_carry (4)": {
+       "yes": true,
+       "evidence": "seven of eight cuts name a held anchor or matched shape"
+      },
+      "ambient_only_at_most_1_in_4 (4)": {
+       "yes": true,
+       "evidence": "every shot has a peaked action on its accent word"
+      },
+      "j_or_l_cuts (3)": {
+       "yes": false,
+       "evidence": "every line starts about 0.21s after its cut; voice never leads or trails a cut (R8)"
+      },
+      "effects_4_to_8 (4)": {
+       "yes": false,
+       "evidence": "zero effects, fixed by release; cost named in director_notes"
+      },
+      "music_downbeats_real_ending (3)": {
+       "yes": false,
+       "evidence": "music.edits_on_downbeats is false; ending hit under the last sentence"
+      },
+      "voice_pace_and_pause (3)": {
+       "yes": true,
+       "evidence": "184 words over 66.35s is 166 wpm; 1.12s pause before s9 payoff"
+      },
+      "loops_to_frame_0 (3)": {
+       "yes": false,
+       "evidence": "crest ambulance about 20 px at right edge, reads as a dot (L2)"
+      },
+      "length_within_L3 (2)": {
+       "yes": false,
+       "evidence": "length_s 67.1 is past the 60s ceiling"
+      }
+     },
+     "bar": 85,
+     "passed": false,
+     "notes": "Dailies read: no faces or eyes in any frame, none blurred or torn. Release-fixed costs scored honestly (effects, dissolves, length)."
+    },
+    "moderator": {
+     "ended": "again",
+     "round": 1,
+     "cap": 2,
+     "merged": [
+      "naive s1 + critic_b C10 monitor halo",
+      "naive s4 + critic_b s4 caption",
+      "naive s9 + critic_b L2 loop anchor",
+      "critic_a s7 P3 + critic_b detector 10"
+     ],
+     "dropped": [],
+     "responses_pending": "The director has not yet answered; the round two director answers every note here (accept, reject or counter with reason) before round two is scored. Fact notes are accepted and fixed, never argued.",
+     "act_on": [
+      "Fix the hard fails first: P4 rewrite s8-a as pen-offer (lift off the signature line, peak on ask 57.689), drop ring-rattle/block-rock; give every words-null mover its words or still it (s1 spill, s2 curtain, s3 panel-lamp, s9 door, crest ambulance).",
+      "P7: move the s4 caption off the page seam so the bare pads show; make the s1 monitor halo spill across the cabin.",
+      "T4/T5: in the Reel layer, put s7 labels (and the tag) at 48 px or more inside x 120 to 900, y 240 to 1248; same for s4's Without/With labels.",
+      "Facts: cite c44 on s8 with the January 15th effective date on screen; reword b3 to c38/c40 and keep Drawn to illustrate; keep the c17 qualifier on screen through s7; trace February 1st to figures.json; cite c6 on s3.",
+      "Scored: P3 key-by-key lights on s7 names, tab or riffle burst on s5, glint on s2 'tell you', pen settles on 'telling' s8, ripple or count pop on 745; give the crest ambulance last-second motion for L2; name the s9 payoff hold; earlier visible change by 1.5s on s1.",
+      "Answer with reason (release-fixed): dissolves (R7), no effects (A6), length (L3), music join (A9 note)."
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "notes": [],
+    "responses": [],
+    "judge": {
+     "round": 2,
+     "score": 77,
+     "by_area": {
+      "hook": 20,
+      "story": 15,
+      "picture_and_words": 13,
+      "characters": 15,
+      "cuts_and_motion": 8,
+      "sound": 3,
+      "ending": 3
+     },
+     "hard_fails": [],
+     "items": {
+      "H1": {
+       "yes": true,
+       "evidence": "frame 0 is the finished ambulance plate with headline and pill"
+      },
+      "H2": {
+       "yes": true,
+       "evidence": "music in_at_frame 0; first word AI at 0.21s"
+      },
+      "H3": {
+       "yes": true,
+       "evidence": "ambulance and 'Will anyone tell you?' in words and picture by 2s"
+      },
+      "S2": {
+       "yes": true,
+       "evidence": "links THEREFORE, THEREFORE, THEREFORE, BUT, BUT, THEREFORE; none AND THEN"
+      },
+      "P1": {
+       "yes": true,
+       "evidence": "nine lines, nine shots, each shot tied to its line"
+      },
+      "P2": {
+       "yes": true,
+       "evidence": "worst offset s8 peak 57.58 vs ask 57.689, 0.11s; timing check ok"
+      },
+      "P4": {
+       "yes": true,
+       "evidence": "every background_life mover names words; words-null movers stilled in rig_changes; s8 plans the pen-offer"
+      },
+      "P7": {
+       "yes": true,
+       "evidence": "s1 spill flashes the whole cabin, s2 and s5 flare on their words, captions carry 71 and 92 over visible far-page bare rows"
+      },
+      "C1": {
+       "yes": true,
+       "evidence": "every character lists line, verb, objective and obstacle"
+      },
+      "C2": {
+       "yes": true,
+       "evidence": "each cast member is its line's subject"
+      },
+      "C4": {
+       "yes": true,
+       "evidence": "no timed pose swaps; rig peaks phased to accent words"
+      },
+      "M1": {
+       "yes": true,
+       "evidence": "no linear easing in the nine working rigs"
+      },
+      "A1": {
+       "yes": true,
+       "evidence": "measured on the final file; -16 LUFS Reel path unchanged"
+      },
+      "A2": {
+       "yes": true,
+       "evidence": "music at_s 0.0, in_at_frame 0"
+      },
+      "A3": {
+       "yes": true,
+       "evidence": "music ducked under every line per plan sound fields"
+      },
+      "A5": {
+       "yes": true,
+       "evidence": "voice and music only, no effects by release"
+      },
+      "A7": {
+       "yes": true,
+       "evidence": "no effects planned, none can miss sync"
+      },
+      "A9": {
+       "yes": true,
+       "evidence": "real ending hit 65.50s inside the last 2s, no fade"
+      },
+      "T1": {
+       "yes": true,
+       "evidence": "caption chunks follow the recorded script word for word"
+      },
+      "T2": {
+       "yes": true,
+       "evidence": "chunks two lines, about 20 characters a line"
+      },
+      "T4": {
+       "yes": true,
+       "evidence": "s4 and s7 small labels hidden; 50 px pills measured at reel x 147 to 869, y about 876 to 975 through the push"
+      },
+      "T5": {
+       "yes": true,
+       "evidence": "remaining plate text is the three 50 px pills; 24 px labels hidden"
+      },
+      "L1": {
+       "yes": true,
+       "evidence": "ends on the deadline line, no outro card or follow line"
+      },
+      "detector_1": {
+       "yes": true,
+       "evidence": "every shot names its words and peaks within 0.5s"
+      },
+      "detector_2": {
+       "yes": true,
+       "evidence": "every character acts its line; s8 toys stilled"
+      },
+      "detector_4": {
+       "yes": true,
+       "evidence": "every plate moves; s4 and s7 films run 11s past their 10.4 and 10.6s holds"
+      },
+      "detector_9": {
+       "yes": true,
+       "evidence": "beat links read BUT or THEREFORE, b6 states the ask versus tell contrast"
+      },
+      "fact": {
+       "yes": true,
+       "evidence": "all seven fact notes accepted: c44 cited with Takes effect January 15th pill, b3 reworded to c38/c40 with Drawn to illustrate, c17 pill on s7, February 1st traced to figures.json, c6 on s3"
+      },
+      "hook_test_four_questions (8)": {
+       "yes": true,
+       "evidence": "AI in ambulances, stake is being told, question open, big ambulance at frame 0"
+      },
+      "hook_concrete_noun (3)": {
+       "yes": true,
+       "evidence": "hook line names the ambulance"
+      },
+      "hook_answered_at_second (3)": {
+       "yes": true,
+       "evidence": "hook_answered_at_s 7.811 on 'told'"
+      },
+      "first_visual_change_by_1.5s (3)": {
+       "yes": true,
+       "evidence": "monitor beats with cabin-wide spill at 0.29 and 1.16s"
+      },
+      "nothing_off_hook_first_3s (3)": {
+       "yes": true,
+       "evidence": "ambulance, empty cot, monitor and pill all serve the question"
+      },
+      "every_link_but_or_therefore (5)": {
+       "yes": true,
+       "evidence": "b6 now a stated contrast (telling is the weaker promise) linking into b7"
+      },
+      "stake_line (3)": {
+       "yes": true,
+       "evidence": "'State law already says you must be told' names who gains"
+      },
+      "one_new_fact_per_sentence (3)": {
+       "yes": true,
+       "evidence": "each sentence adds one released fact"
+      },
+      "three_metaphors (4)": {
+       "yes": true,
+       "evidence": "key_idea_metaphors lists three candidates and a written pick"
+      },
+      "every_shot_adds (6)": {
+       "yes": true,
+       "evidence": "each what_it_adds_beyond_the_words states a distinct addition"
+      },
+      "no_line_over_3s_without_change (4)": {
+       "yes": false,
+       "evidence": "s5 runs 28.02 to 33.05s (5.0s) on only the continuous riffle before the papers burst (P3)"
+      },
+      "one_signal_per_key_word (3)": {
+       "yes": true,
+       "evidence": "one named action per accent; s4 paired clip beats named"
+      },
+      "adjacent_pairs_meaning (4)": {
+       "yes": true,
+       "evidence": "s7 tag that tells hands to s8 pen that asks, a stated contrast"
+      },
+      "sound_off_with_ease (3)": {
+       "yes": false,
+       "evidence": "s4 caption band still covers the near page's 8 bare pads and With/Without labels are hidden"
+      },
+      "characters_verb_objective_obstacle (5)": {
+       "yes": true,
+       "evidence": "s8 pen lifts to ask and lays back on telling, matching the rig"
+      },
+      "entrances_fit (3)": {
+       "yes": true,
+       "evidence": "all E1, mid-action, fits released plates"
+      },
+      "recurring_character_job (3)": {
+       "yes": true,
+       "evidence": "orange telling-line used only on must-be-told beats"
+      },
+      "moving_holds_one_focal (4)": {
+       "yes": true,
+       "evidence": "s9 door stilled, crest lamps dark until notice; s7 tag settles before the knocks"
+      },
+      "shot_lengths_vary_payoff_hold (4)": {
+       "yes": false,
+       "evidence": "named payoff_hold is 0.54s (66.56 to 67.1), not a long hold (R3)"
+      },
+      "half_cuts_carry (4)": {
+       "yes": true,
+       "evidence": "seven of eight cuts name a held anchor, matched shape or contrast"
+      },
+      "ambient_only_at_most_1_in_4 (4)": {
+       "yes": true,
+       "evidence": "every shot has a peaked action on its accent word"
+      },
+      "j_or_l_cuts (3)": {
+       "yes": false,
+       "evidence": "every line still starts about 0.21s after its cut; no voice lead or trail (R8)"
+      },
+      "effects_4_to_8 (4)": {
+       "yes": false,
+       "evidence": "zero effects, fixed by release; cost named"
+      },
+      "music_downbeats_real_ending (3)": {
+       "yes": false,
+       "evidence": "music.edits_on_downbeats false; hit lands 0.63s before notice"
+      },
+      "voice_pace_and_pause (3)": {
+       "yes": true,
+       "evidence": "166 wpm; 1.12s pause before s9 payoff"
+      },
+      "loops_to_frame_0 (3)": {
+       "yes": true,
+       "evidence": "crest ambulance flashes its lamps to the last frame, leading to frame 0's ambulance"
+      },
+      "length_within_L3 (2)": {
+       "yes": false,
+       "evidence": "length_s 67.1 past the 60s ceiling, fixed by release"
+      }
+     },
+     "bar": 85,
+     "passed": false,
+     "notes": "Scored on the revised plan with the applied rigs. No faces in any frame. Pill extents measured from rig CSS and deck_reel.py plate geometry, nothing rendered."
+    },
+    "moderator": {
+     "ended": "cap",
+     "round": 2,
+     "cap": 2,
+     "released_round": 2,
+     "fixed": [],
+     "why": "Round 2 has zero hard fails but scores 77, under 85, at the deck cap of two. Best round is 2 (77 against 53); its plan is the one in place, and it has no hard fails to fix. Ships at the cap, shortfall named: P3 on s5, s4 caption over the near page's bare pads, short payoff hold, no J/L cuts, and the release-fixed costs (effects, downbeat edits, length).",
+     "builder_ask": "Optional, not blocking: raise the s4 caption band in deck_reel.py so the near page's 8 bare pads show."
+    },
+    "note": "No new critic notes in round 2; the director answered all 26 round 1 notes in rounds[0].responses."
+   }
+  ],
+  "approval": {
+   "ruling": "approve",
+   "by": "moderator",
+   "plan_sha256": "42b9e3f1fcc89dc5f7d6f2299198280ef2992a9f7d5897a09201e4632ac6a8cf",
+   "release": "round_cap"
+  }
+ }
+}

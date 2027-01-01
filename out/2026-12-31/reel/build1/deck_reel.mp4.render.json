@@ -1,0 +1,645 @@
+{
+ "lane": "deck",
+ "script": "AI in the ambulance. Will anyone tell you? AI can already read a heart tracing. State law already says you must be told. If AI is used in your care, the provider has to tell you you're interacting with it. In an emergency, telling you can wait. Normally it's due by the date your care starts. In one study, AI caught more heart attacks. One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. Now one line would put it in writing. The Department of State Health Services wants ambulance license papers to include a policy for telling patients about AI. Texas counts 745 EMS providers. By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. The next paragraph lets these six skip it. As printed, the list doesn't apply to license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups. Behavior analysts have to ask first. The ambulance line is about telling you. Tell the state by February 1st. Comments close 31 days after the January 1st notice.",
+ "voice_spans": [
+  [
+   0.21,
+   5.14
+  ],
+  [
+   5.51,
+   12.18
+  ],
+  [
+   12.56,
+   14.36
+  ],
+  [
+   14.73,
+   16.98
+  ],
+  [
+   17.36,
+   27.4
+  ],
+  [
+   27.78,
+   36.18
+  ],
+  [
+   36.57,
+   45.15
+  ],
+  [
+   45.53,
+   47.94
+  ],
+  [
+   48.3,
+   55.7
+  ],
+  [
+   56.09,
+   60.31
+  ],
+  [
+   61.43,
+   66.56
+  ]
+ ],
+ "stems": {
+  "voice": "out/2026-12-31/reel/build1/deck_reel.voice.wav",
+  "music": "out/2026-12-31/reel/build1/deck_reel.music.wav",
+  "bed": "out/2026-12-31/reel/build1/deck_reel.bed.wav"
+ },
+ "take": {
+  "transcript": "AI in the ambulance. Will anyone tell you? AI can already read a heart tracing. State law already says you must be told. If AI is used in your care, the provider has to tell you you\u2019re interacting with it. In an emergency, telling you can wait. Normally, it\u2019s due by the date your care starts. In one study, AI caught more heart attacks. One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. Now, one line would put it in writing. The Department of State Health Services wants ambulance license papers to include a policy for telling patients about AI. Texas counts 745 EMS providers. By the state\u2019s count, EMS gets dispatched somewhere in Texas every 8.4 seconds. The next paragraph lets these six skip it. As printed, the list doesn\u2019t apply to license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups. Behavior analysts have to ask first. The ambulance line is about telling you. Tell the state by February 1st. Comments close 31 days after the January 1st notice.",
+  "voice_sha256": "83eafe8f711968358ca6e07f236c671a5a40ef9b51d04eadb6b814d01f2ba7fa"
+ },
+ "captions": [
+  {
+   "text": "AI in the ambulance.",
+   "start": 0.21,
+   "end": 1.91,
+   "px": 66,
+   "lines": 1,
+   "x": 158,
+   "y": 1119,
+   "w": 703,
+   "h": 121
+  },
+  {
+   "text": "Will anyone tell you?",
+   "start": 1.91,
+   "end": 3.07,
+   "px": 66,
+   "lines": 1,
+   "x": 155,
+   "y": 1119,
+   "w": 710,
+   "h": 121
+  },
+  {
+   "text": "AI can already read a\nheart tracing.",
+   "start": 3.07,
+   "end": 5.51,
+   "px": 66,
+   "lines": 2,
+   "x": 155,
+   "y": 1038,
+   "w": 709,
+   "h": 202
+  },
+  {
+   "text": "State law already says\nyou must be told.",
+   "start": 5.51,
+   "end": 8.14,
+   "px": 66,
+   "lines": 2,
+   "x": 128,
+   "y": 1038,
+   "w": 764,
+   "h": 202
+  },
+  {
+   "text": "If AI is used in your",
+   "start": 8.14,
+   "end": 9.49,
+   "px": 66,
+   "lines": 1,
+   "x": 187,
+   "y": 1119,
+   "w": 646,
+   "h": 121
+  },
+  {
+   "text": "care, the provider has\nto tell",
+   "start": 9.49,
+   "end": 11.0,
+   "px": 66,
+   "lines": 2,
+   "x": 135,
+   "y": 1038,
+   "w": 750,
+   "h": 202
+  },
+  {
+   "text": "you you're interacting\nwith it.",
+   "start": 11.0,
+   "end": 12.56,
+   "px": 66,
+   "lines": 2,
+   "x": 128,
+   "y": 1038,
+   "w": 763,
+   "h": 202
+  },
+  {
+   "text": "In an emergency,\ntelling you can wait.",
+   "start": 12.56,
+   "end": 14.73,
+   "px": 66,
+   "lines": 2,
+   "x": 163,
+   "y": 1038,
+   "w": 693,
+   "h": 202
+  },
+  {
+   "text": "Normally it's",
+   "start": 14.73,
+   "end": 15.49,
+   "px": 66,
+   "lines": 1,
+   "x": 284,
+   "y": 1119,
+   "w": 451,
+   "h": 121
+  },
+  {
+   "text": "due by the date your\ncare starts.",
+   "start": 15.49,
+   "end": 17.36,
+   "px": 66,
+   "lines": 2,
+   "x": 157,
+   "y": 1038,
+   "w": 706,
+   "h": 202
+  },
+  {
+   "text": "In one study, AI caught\nmore heart attacks.",
+   "start": 17.36,
+   "end": 20.39,
+   "px": 64,
+   "lines": 2,
+   "x": 130,
+   "y": 1042,
+   "w": 759,
+   "h": 198
+  },
+  {
+   "text": "One heart tracing AI\nraised the",
+   "start": 20.39,
+   "end": 21.95,
+   "px": 66,
+   "lines": 2,
+   "x": 163,
+   "y": 1038,
+   "w": 694,
+   "h": 202
+  },
+  {
+   "text": "catch rate from 71 to\n92 percent in",
+   "start": 21.95,
+   "end": 24.23,
+   "px": 66,
+   "lines": 2,
+   "x": 157,
+   "y": 1038,
+   "w": 705,
+   "h": 202
+  },
+  {
+   "text": "more than 1,032\nhospital patients.",
+   "start": 24.23,
+   "end": 27.78,
+   "px": 66,
+   "lines": 2,
+   "x": 198,
+   "y": 1038,
+   "w": 623,
+   "h": 202
+  },
+  {
+   "text": "Now one line would\nput it in writing.",
+   "start": 27.78,
+   "end": 30.1,
+   "px": 66,
+   "lines": 2,
+   "x": 175,
+   "y": 1038,
+   "w": 669,
+   "h": 202
+  },
+  {
+   "text": "The Department of\nState",
+   "start": 30.1,
+   "end": 31.18,
+   "px": 66,
+   "lines": 2,
+   "x": 182,
+   "y": 1038,
+   "w": 656,
+   "h": 202
+  },
+  {
+   "text": "Health Services wants\nambulance license",
+   "start": 31.18,
+   "end": 33.05,
+   "px": 66,
+   "lines": 2,
+   "x": 125,
+   "y": 1038,
+   "w": 770,
+   "h": 202
+  },
+  {
+   "text": "papers to include a\npolicy",
+   "start": 33.05,
+   "end": 34.54,
+   "px": 66,
+   "lines": 2,
+   "x": 180,
+   "y": 1038,
+   "w": 659,
+   "h": 202
+  },
+  {
+   "text": "for telling patients\nabout AI.",
+   "start": 34.54,
+   "end": 36.57,
+   "px": 66,
+   "lines": 2,
+   "x": 185,
+   "y": 1038,
+   "w": 650,
+   "h": 202
+  },
+  {
+   "text": "Texas counts 745 EMS\nproviders.",
+   "start": 36.57,
+   "end": 39.94,
+   "px": 66,
+   "lines": 2,
+   "x": 133,
+   "y": 1038,
+   "w": 753,
+   "h": 202
+  },
+  {
+   "text": "By the state's count,",
+   "start": 39.94,
+   "end": 40.99,
+   "px": 66,
+   "lines": 1,
+   "x": 153,
+   "y": 1119,
+   "w": 713,
+   "h": 121
+  },
+  {
+   "text": "EMS gets dispatched\nsomewhere in Texas",
+   "start": 40.99,
+   "end": 43.43,
+   "px": 66,
+   "lines": 2,
+   "x": 146,
+   "y": 1038,
+   "w": 727,
+   "h": 202
+  },
+  {
+   "text": "every 8.4 seconds.",
+   "start": 43.43,
+   "end": 45.53,
+   "px": 66,
+   "lines": 1,
+   "x": 185,
+   "y": 1119,
+   "w": 650,
+   "h": 121
+  },
+  {
+   "text": "The next paragraph\nlets these six skip it.",
+   "start": 45.53,
+   "end": 48.3,
+   "px": 66,
+   "lines": 2,
+   "x": 156,
+   "y": 1038,
+   "w": 708,
+   "h": 202
+  },
+  {
+   "text": "As printed, the list",
+   "start": 48.3,
+   "end": 49.31,
+   "px": 66,
+   "lines": 1,
+   "x": 188,
+   "y": 1119,
+   "w": 643,
+   "h": 121
+  },
+  {
+   "text": "doesn't apply to license\nrenewals or to cities,",
+   "start": 49.31,
+   "end": 51.94,
+   "px": 62,
+   "lines": 2,
+   "x": 126,
+   "y": 1048,
+   "w": 768,
+   "h": 192
+  },
+  {
+   "text": "counties, emergency\nservices districts,",
+   "start": 51.94,
+   "end": 53.97,
+   "px": 66,
+   "lines": 2,
+   "x": 145,
+   "y": 1038,
+   "w": 730,
+   "h": 202
+  },
+  {
+   "text": "hospitals and\nvolunteer groups.",
+   "start": 53.97,
+   "end": 56.09,
+   "px": 66,
+   "lines": 2,
+   "x": 197,
+   "y": 1038,
+   "w": 625,
+   "h": 202
+  },
+  {
+   "text": "Behavior analysts\nhave to ask first.",
+   "start": 56.09,
+   "end": 58.27,
+   "px": 66,
+   "lines": 2,
+   "x": 197,
+   "y": 1038,
+   "w": 625,
+   "h": 202
+  },
+  {
+   "text": "The ambulance line is\nabout telling you.",
+   "start": 58.27,
+   "end": 60.96,
+   "px": 66,
+   "lines": 2,
+   "x": 138,
+   "y": 1038,
+   "w": 744,
+   "h": 202
+  },
+  {
+   "text": "Tell the state by\nFebruary 1st.",
+   "start": 61.43,
+   "end": 63.44,
+   "px": 66,
+   "lines": 2,
+   "x": 229,
+   "y": 1038,
+   "w": 561,
+   "h": 202
+  },
+  {
+   "text": "Comments close 31\ndays after the January",
+   "start": 63.44,
+   "end": 65.91,
+   "px": 66,
+   "lines": 2,
+   "x": 126,
+   "y": 1038,
+   "w": 767,
+   "h": 202
+  },
+  {
+   "text": "1st notice.",
+   "start": 65.91,
+   "end": 67.1,
+   "px": 66,
+   "lines": 1,
+   "x": 317,
+   "y": 1119,
+   "w": 386,
+   "h": 121
+  }
+ ],
+ "text": [
+  {
+   "text": "AI in the",
+   "x": 120,
+   "y": 316,
+   "w": 333,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "ambulance. Will",
+   "x": 120,
+   "y": 421,
+   "w": 640,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "anyone tell you?",
+   "x": 120,
+   "y": 526,
+   "w": 644,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "State law already",
+   "x": 120,
+   "y": 316,
+   "w": 675,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "says you must be",
+   "x": 120,
+   "y": 421,
+   "w": 658,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "told",
+   "x": 120,
+   "y": 526,
+   "w": 156,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "In an emergency,",
+   "x": 120,
+   "y": 316,
+   "w": 681,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "telling you can wait",
+   "x": 120,
+   "y": 421,
+   "w": 755,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "In one study, AI",
+   "x": 120,
+   "y": 316,
+   "w": 619,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "caught more heart",
+   "x": 120,
+   "y": 421,
+   "w": 731,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "attacks",
+   "x": 120,
+   "y": 526,
+   "w": 287,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "Now one line would",
+   "x": 120,
+   "y": 316,
+   "w": 766,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "put it in writing",
+   "x": 120,
+   "y": 421,
+   "w": 606,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "Texas counts 745",
+   "x": 120,
+   "y": 316,
+   "w": 679,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "EMS providers",
+   "x": 120,
+   "y": 421,
+   "w": 593,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "The next",
+   "x": 120,
+   "y": 316,
+   "w": 347,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "paragraph lets",
+   "x": 120,
+   "y": 421,
+   "w": 579,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "these six skip it",
+   "x": 120,
+   "y": 526,
+   "w": 590,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "Behavior analysts",
+   "x": 120,
+   "y": 316,
+   "w": 705,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "have to ask first",
+   "x": 120,
+   "y": 421,
+   "w": 610,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "Tell the state by",
+   "x": 120,
+   "y": 316,
+   "w": 611,
+   "h": 105,
+   "px": 96
+  },
+  {
+   "text": "February 1st",
+   "x": 120,
+   "y": 421,
+   "w": 493,
+   "h": 105,
+   "px": 96
+  }
+ ],
+ "end_card_start": null,
+ "lufs_target": -16.0,
+ "music": "amazing_plan",
+ "beats": [
+  {
+   "id": "slide2",
+   "at_s": 5.3
+  },
+  {
+   "id": "slide3",
+   "at_s": 12.34
+  },
+  {
+   "id": "slide4",
+   "at_s": 17.15
+  },
+  {
+   "id": "slide5",
+   "at_s": 27.57
+  },
+  {
+   "id": "slide6",
+   "at_s": 36.36
+  },
+  {
+   "id": "slide7",
+   "at_s": 45.32
+  },
+  {
+   "id": "slide8",
+   "at_s": 55.88
+  },
+  {
+   "id": "slide9",
+   "at_s": 61.04
+  }
+ ],
+ "text_boxes": "measured",
+ "sfx_cues": [],
+ "mix_style": "deck",
+ "music_source": "library",
+ "credit_on_screen_s": 0.0,
+ "sfx": []
+}

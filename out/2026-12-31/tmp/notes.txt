@@ -6,6 +6,6 @@ The first pick was the A&M tablet printer. The repeat check refused it because t
 
 Round 1 of the panel found two lines in the web article that said more than their sources. Both were corrected before anything was published.
 
-The main branch's own checks were red before this run touched it. The ask engine's test expected one fewer daily grid peak than the data held on January 1st, and the next grid update clears it.
+The main branch's checks were red overnight, which held the merge until this morning. The ask engine's test counted a forecast as an old peak, and PR 750 fixed it.
 
 Nothing was upgraded tonight. Six machine items were queued and two were raised. The weekly machine pass is due and runs at 9 AM Central.

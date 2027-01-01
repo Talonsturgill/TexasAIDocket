@@ -58,6 +58,9 @@
 
 - `main` was red before this run merged. `ask_pack --self-test` allows 14 daily peaks and found 15, because the December 30th forecast peak equals the December 11th measured peak. The file is a maintainer's. The next grid update should move the window past it, and this run waits for that before merging.
 
+- The Reel rigs for slides 1, 2, 3, 5, 6, 8 and 9 were reworked by the main session on working copies, because the night's artist budget was spent. The released slides are unchanged.
+- The moving plates took from 15 to 75 minutes a slide, so both deck Reels were built through the day after the run woke.
+
 ## Gate status
 
 <!-- gate-status:begin -->
