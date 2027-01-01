@@ -36,6 +36,7 @@ import argparse
 import datetime as _dt
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -1693,6 +1694,28 @@ def grid_series(feed: dict) -> str:
     ])
 
 
+def settled_days_shown(text: str, feed: dict) -> list:
+    """The settled days whose measured peak the text gives, found by the figure.
+
+    The current reading prints other figures in MW beside its peak. On December 30th, 2026 the
+    day ahead forecast was 59440.1 MW, the very number measured on December 11th, and a count of
+    bare figures called that a fifteenth day leaking in. So each current figure is set aside ONCE,
+    in the exact words `instruments` prints it in, and everything else still counts.
+    """
+    rs = (feed or {}).get("readings") or []
+    if not rs:
+        return []
+    r = rs[-1]
+    for own in (f"Mean load across the day was {r.get('mean_load_mw')} MW and the minimum was "
+                f"{r.get('min_load_mw')} MW",
+                f"Capacity at the peak was {r.get('capacity_at_peak_mw')} MW, leaving a reserve "
+                f"of {r.get('reserve_at_peak_mw')} MW",
+                f"The day ahead forecast peak was {r.get('forecast_peak_mw')} MW"):
+        text = text.replace(own, "", 1)
+    return [x.get("date") for x in rs if x.get("peak_load_mw") is not None
+            and re.search(rf"(?<![\d.]){re.escape(str(x['peak_load_mw']))}(?!\.?\d)", text)]
+
+
 def weather(feed: dict) -> str:
     """Heat and rain against the long run normal, at the one anchor station.
 
@@ -2318,13 +2341,22 @@ def self_test() -> int:
         # A day older than the window proves the whole series leaked in. This used to read
         # "only the current and previous", which was the rule before a week question was
         # answerable at all, and GRID_DAYS carries the reasoning that replaced it.
-        older = grid["readings"][-(GRID_DAYS + 1)].get("peak_load_mw")
+        older = {x.get("date") for x in grid["readings"][:-GRID_DAYS]}
+        leaked = [d for d in settled_days_shown(text, grid) if d in older]
         check(f"no settled day older than the last {GRID_DAYS} is shown",
-              str(older) not in text, f"found {older}")
-    peaks = [r.get("peak_load_mw") for r in (grid or {}).get("readings") or []]
-    check(f"at most {GRID_DAYS} daily peaks reach the pack",
-          sum(1 for x in peaks if x is not None and str(x) in text) <= GRID_DAYS,
-          f"{sum(1 for x in peaks if x is not None and str(x) in text)}")
+              not leaked, f"found {leaked}")
+    days_shown = settled_days_shown(text, grid)
+    check(f"at most {GRID_DAYS} daily peaks reach the pack", len(days_shown) <= GRID_DAYS,
+          f"{len(days_shown)}")
+    # A forecast that equals an old day's peak is not that day. The same figure anywhere else is.
+    twin = {"readings": [{"date": "2026-12-11", "peak_load_mw": 59440.1},
+                         {"date": "2026-12-30", "peak_load_mw": 59744.7, "forecast_peak_mw": 59440.1}]}
+    own = "Peak load reached 59744.7 MW. The day ahead forecast peak was 59440.1 MW, off by -304.6 MW"
+    check("a forecast equal to an old peak is not counted as that day",
+          settled_days_shown(own, twin) == ["2026-12-30"])
+    check("an old day that does leak in is still counted",
+          settled_days_shown(own + ". December 11th, 2026 at 59440.1 MW", twin)
+          == ["2026-12-11", "2026-12-30"])
     check("no hourly array reached the pack",
           "hour_ending" not in text and "load_mw" not in text)
 
