@@ -1,0 +1,70 @@
+{
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 7.8,
+      "why": "Bespoke bar met on most frames: each picture was made for its own sentence and differs from its neighbours in world, camera and scale. Slide 2 is a macro of a translucent wristband with raised ticks and real linen folds. Slide 6 is the showstopper, toy ambulances packed into a raised wooden Texas with crisp shadows. Slide 7 has seven keys on brass hooks, each casting its own shadow on oak, with the orange tag as the only accent. Slide 9 has a galvanized mailbox and the fence posts (I count 31, matching window_days). Slide 5 has exactly 31 tabs with the last one orange (counted). LOOK V2 holds: saturated cerulean and cobalt, no near black field, type on washes, accent pills. Three frames hold the score down. Slide 4's pad book is a flat grid floating on a plain cerulean sweep with no ground or contact, the standing 'count read as a tray or chart' charge. Slide 8's clipboard and toys are generic, and the closed laptop that carries the idea barely reads. Slide 3's mint blanket reads as a jelly mound with no weave, though its road through the rear windows works."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "The spine is intact. One explainer palette (cerulean, cobalt, cream, mint, butter) runs all nine frames, with the same serif headline and mono kicker, counter and site line. The orange accent keeps its one meaning on 2, 3, 5 and 7 (the band, the band on the blanket, the last tab, the one tagged key), and the mailbox flag on 9 is kept red rather than orange. The ambulance motif recurs (the rear on 1, the interior on 3, a truck in the bay on 5, toys on 6, leaving on 9). The story runs in order. Slide 8's playroom stands slightly outside the ambulance world, and the deck says so in words."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 6.5,
+      "why": "On the slides and in the caption, every numeral traces to a claim or a computation: 745 and 8.4 to c32/c34; 71, 92 and 1,032 to c38; 31 items computed as EE's place A to Z then AA; the 31 day window from c10; February 1st computed; 26R019 to c46; December 14th to c50. The caption's quote 'requires EMS providers to inform patients' is an exact substring of c3, and 'As printed' keeps slide 7 honest about c9. What leans: slide 4 rests on the institution's own news post (c38, primary_corporate) while the JACC paper exists and was not fetched. Slide 6's 'Texas counts' comes from a briefing slide that, per c32's note, never prints Texas. Slide 3 places the statute's emergency timing inside an ambulance cabin, which visually implies the statute reaches EMS crews, a reading the claims file rejects ('the statute covers ambulance crews ... Not stated by any source'). The web article goes further and states two things its claims do not support (see hard_fails). That is a claim stretching its source, the 4 descriptor, on a shipped surface of this run. The slides alone sit near 8."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 7.0,
+      "why": "A reader learns what happened (a proposed rule adds an AI disclosure policy to license papers), where it sits (last of 31 items, slide 5), the exemption (slide 7), the existing law (slide 2) and the deadline (February 1st, slide 9). There are gaps. The body is only 'Texas health officials' and 'the state', and DSHS appears only as a caption hashtag. No Texas place is named; the run's texan gate reports places NONE. Slide 9 gives the subject line but not where to send the comment, so the one action the deck asks for can't be completed from the deck. c47 carries the mailing address and no claim carries the email destination."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The cover asks a clean question and slide 2 answers it at once. The declared turn is slide 7 ('The next paragraph lets these six skip it'), and the close hands the reader a date. Slide 4 (the hospital study) is a detour that could move without loss, as the flow critic noted. Slide 8 (behavior analysts) is a second detour whose bridge line helps but whose frame is cuttable."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "Plain and on register: 'In an emergency, telling you can wait', 'Each toy ambulance is one provider', and the caption's closing question about renewals. No house rule breaks seen: no colons, no dashes, can't not cannot, no banned words, and no years on 2027 dates. Some lines are flat or procedural ('Now one line would put it in writing', 'Another rule'). The regional texture is thin, with no town, county or local EMS service anywhere."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 6.5,
+      "why": "The topic is clear of the 30 day window in topics.json. This is the fifth health care deck in ten days, though (12-22 DreAMS, 12-23 veterinary lymphoma, 12-25 HHSC rural AI, 12-27 Parkland, now EMS). The same txthree bespoke approach and the cover question as opening move are familiar. The HB 149 disclosure angle last ran on deck 27. The key board and toy map are fresh moves."
+    }
+  ],
+  "weighted_score": 7.246,
+  "hard_fails": [
+    "Unverified fact presented as verified, web article ledger/articles/2026-12-31.json, section 'Who the printed list leaves out': 'A hospital or city ambulance service that uses AI in a patient's care would still answer to [the disclosure law](c17).' c17 doesn't say the statute reaches EMS services. claims.json explicitly rejects 'the statute covers ambulance crews' as stated by no source. Rewrite in c17's own terms or cut it.",
+    "Unverified fact presented as verified, same article, section 'The law already asks for this': '[A consumer can file a complaint on the attorney general's website](c21).' c21 is only the statute's requirement that the AG maintain one, and its note says 'Whether it exists was not checked in this run.' Say the law requires the AG to offer an online complaint page, or verify that the page exists."
+  ],
+  "ship": false,
+  "one_sentence_fix": "Finish the reader's action and stop implying coverage: put where comments go (the Rules Coordination Office address in c47, or a fetched email destination) on slide 9, and rewrite every line that places the statute on ambulance crews (the article's 'would still answer to the disclosure law', slide 3's cabin framing) in c17's own conditional words.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "The pad book is a flat 10 by 10 grid floating on a bare cerulean sweep with no ground, contact shadow or world, so it reads as a chart or tray rather than an object.",
+      "fix": "Set the open pad book on a steel ambulance counter or cot mattress, with a raking side light that gives each foam pad and clip a cast shadow and a contact shadow under the spine, and crop it to run off the left and bottom edges."
+    },
+    {
+      "slide": 8,
+      "problem": "The clipboard and toys are generic props, and the closed laptop carrying the frame's idea (machine shut under paper) is a thin grey sliver that barely reads at feed size.",
+      "fix": "Lower the camera to table height and turn it so the closed brushed-metal laptop is a thick, clearly readable slab under the clipboard, with the pen resting on the empty signature line in the sharp foreground and the toys pushed out of focus behind."
+    },
+    {
+      "slide": 3,
+      "problem": "The mint blanket is a smooth glossy mound with no weave or stitched hem, so it reads as gel rather than wool, and it owns the frame's focal spot.",
+      "fix": "Model the blanket with a woven normal map, deep indigo fold shadows and a worn stitched hem where it drapes over the steel cot rail, and lower its gloss so the warm ceiling light falls on cloth."
+    }
+  ]
+}

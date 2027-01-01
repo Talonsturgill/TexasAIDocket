@@ -11,7 +11,7 @@ The Texas Commission on Environmental Quality will hold a public meeting at 7:00
 - Public access: Public meeting
 - Take part: https://www.tceq.texas.gov/agency/decisions/hearings/public-meeting-fermi-equipment-holdco-llc-183462-psdtx1704-and-ghgpsdtx271-1
 
-- Last checked: 2026-12-30
+- Last checked: 2026-12-31
 
 ## Dates
 
@@ -73,6 +73,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-26 · No new date has been set for the Carson County public meeting on the Fermi permit.
 - 2026-12-29 · The canceled Carson County meeting on the Fermi permit has not been given a new date.
 - 2026-12-30 · The Carson County public meeting is back on. TCEQ posted a new notice for January 4th, 2027 at 7:00 PM at the Panhandle High School Auditorium. The first one, set for August 24th, had been canceled.
+- 2026-12-31 · The public meeting on the Fermi permits is still set for January 4th, 2027 at the Panhandle High School Auditorium.
 
 ## Evidence
 

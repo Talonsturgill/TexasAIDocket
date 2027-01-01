@@ -6819,6 +6819,55 @@
     "hex": "#0E8FA8",
     "note": "Turquoise, cobalt and warm brick, no dark field."
    }
+  },
+  {
+   "date": "2026-12-31",
+   "carousel_no": 112,
+   "written_from": "the slide critics' scores, the panel's cards and the shipped renders.",
+   "register": "BESPOKE, LOOK V2 explainer tone in cobalt, cerulean, mint and peach with one ember orange line for being told. The open back of an ambulance at first light (1), a wristband coiled on linen with one tick a day (2), the patient's own view over their knees to the rear doors (3), an open book of heart monitor pads, clipped and bare (4), a fat license packet with one orange tab before a half raised bay door (5), toy ambulances parked on a plywood Texas (6), seven keys on a honey board with one orange tag (7), a consent form and a pen among wooden toys (8), a mailbox and a counted fence line (9).",
+   "structural_laws": [],
+   "techniques": [
+    "a closed underbody with a rubber bumper and a warm pool on the road",
+    "a ruler of 365 raised ticks along a coiled vinyl band",
+    "a wool throw draped over two knees",
+    "two hundred pads in one relief book, clips counted from FIG",
+    "31 index tabs stepped down a fanned packet",
+    "745 instanced toys on a wide low lens",
+    "a key board turned 32 degrees with raking shadows",
+    "painted wood grain blocks",
+    "31 fence posts on a curving road"
+   ],
+   "value": {
+    "note": "Measured by value_register.py off the final renders.",
+    "per_frame_median_L": [
+     53.6,
+     58.6,
+     68.1,
+     43.0,
+     46.9,
+     55.8,
+     65.6,
+     59.9,
+     58.0
+    ],
+    "deck_median_L": 58.0,
+    "max_adjacent_delta": 25.1
+   },
+   "accent": {
+    "hex": "#FF5A1F",
+    "name": "ember orange",
+    "frames": [
+     2,
+     3,
+     5,
+     7
+    ],
+    "note": "the line that says a patient must be told"
+   },
+   "ground": {
+    "hex": "#1E5FD6",
+    "note": "Cobalt and cerulean with warm wood and linen, no dark field."
+   }
   }
  ]
 }

@@ -31,7 +31,7 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `The new line`
 - counter: `05 / 09`
 - headline (verbatim): `Now one line would put it in writing`
-- dek (verbatim): `The state proposes adding a policy for telling patients about AI to the papers for an ambulance service license. It's the last of 31 items.`
+- dek (verbatim): `The Department of State Health Services wants ambulance license papers to include a policy for telling patients about AI. It's the last of 31 items.`
 - labels: []
 - claim ids (the `src` furniture): `c5 c7 c1`
 - site line `.tx-site`: `texasaidocket.com`

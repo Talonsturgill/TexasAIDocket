@@ -1,6 +1,6 @@
 # USDA's Kerrville laboratory builds AI models that pick where, when and how many sterile flies to release against New World screwworm
 
-The USDA Agricultural Research Service says it is managing New World screwworm with predictive models. It says the models use advanced analytic tools and artificial intelligence to read ecological, environmental and historical information. USDA uses what the models show to choose the locations, timing and number of sterile flies to release. The models also guide where aircraft, fly traps and surveillance go. Kim Lohmeyer directs the agency's Knipling-Bushland Livestock Insects Research Laboratory in Kerrville and says the models already select areas for surveillance, trapping and sterile fly releases. Lohmeyer also says the models can't predict every scenario, especially people moving infested animals. KRGV reports USDA saying its drones have flown across Texas more than 2,000 times since June. The flights observed more than 36,000 animals and found no screwworm cases. USDA officials told the station the drones are not foolproof and use artificial intelligence to inspect animal wounds. Neither source gives an accuracy figure for the models or the drones. The Texas Animal Health Commission counts 77 premises in 25 Texas counties with a confirmed detection, the first in a Zavala County calf on June 3rd. The drones' count of no cases covers only what the flights observed. An agency page last modified July 31st says USDA's dispersal facility in Edinburg deploys more than 80 million sterile flies a week over Texas and Mexico. The commission keeps movement restrictions in place across an established infested zone.
+The USDA Agricultural Research Service says it is managing New World screwworm with predictive models. It says the models use advanced analytic tools and artificial intelligence to read ecological, environmental and historical information. USDA uses what the models show to choose the locations, timing and number of sterile flies to release. The models also guide where aircraft, fly traps and surveillance go. Kim Lohmeyer directs the agency's Knipling-Bushland Livestock Insects Research Laboratory in Kerrville and says the models already select areas for surveillance, trapping and sterile fly releases. Lohmeyer also says the models can't predict every scenario, especially people moving infested animals. KRGV reports USDA saying its drones have flown across Texas more than 2,000 times since June. The flights observed more than 36,000 animals and found no screwworm cases. USDA officials told the station the drones are not foolproof and use artificial intelligence to inspect animal wounds. Neither source gives an accuracy figure for the models or the drones. The Texas Animal Health Commission counts 225 premises in 43 Texas counties with a confirmed detection. The first was in a Zavala County calf on June 3rd. The drones' count of no cases covers only what the flights observed. An agency page last modified July 31st says USDA's dispersal facility in Edinburg deploys more than 80 million sterile flies a week over Texas and Mexico. The commission keeps movement restrictions in place across an established infested zone.
 
 - Topic: research-and-science
 - Decided by: U.S. Department of Agriculture, Agricultural Research Service (federal)
@@ -20,7 +20,7 @@ The USDA Agricultural Research Service says it is managing New World screwworm w
 - Public access: Write to the decider
 - Take part: https://www.ars.usda.gov/news-events/news/research-news/2026/tracking-the-path-of-new-world-screwworm
 
-- Last checked: 2026-11-30
+- Last checked: 2026-12-31
 
 ## Dates
 
@@ -44,6 +44,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-24 · The commission now counts 95 Texas premises with a confirmed screwworm detection, up from 90. The county count holds at 29. Cameron County has joined the infested zone. The USDA laboratory's account of its AI release models reads as cited.
 - 2026-11-27 · The commission now counts 104 Texas premises in 30 counties with a confirmed screwworm detection, up from 95 premises in 29. The infested zone now takes in parts of Atascosa, Jim Wells, Live Oak and McMullen counties. The USDA laboratory's account of its AI release models reads as cited.
 - 2026-11-30 · The commission now counts 115 Texas premises with a confirmed screwworm detection, up from 104. The county count holds at 30 and the infested zone takes in the same counties as before. The USDA laboratory's account of its AI release models is not rechecked today.
+- 2026-12-31 · The commission now counts 225 Texas premises in 43 counties with a confirmed screwworm detection. That is up from 115 premises in 30. The infested zone now takes in parts of Bexar and Comal counties. Guadalupe and Hays are in it now. So are Nueces and Victoria.
 
 ## Evidence
 
@@ -322,6 +323,24 @@ Source (primary_official): https://www.tahc.texas.gov/emergency/nws.html
 ### The commission now counts 115 Texas premises with a confirmed screwworm detection.
 
 > Total Texas premises confirmed with at least one NWS detection: 115
+
+Source (primary_official): https://www.tahc.texas.gov/emergency/nws.html
+
+### The commission now counts 43 Texas counties with a confirmed screwworm detection.
+
+> Total Texas counties with a confirmed NWS detection: 43
+
+Source (primary_official): https://www.tahc.texas.gov/emergency/nws.html
+
+### The commission now counts 225 Texas premises with a confirmed screwworm detection.
+
+> Total Texas premises confirmed with at least one NWS detection: 225
+
+Source (primary_official): https://www.tahc.texas.gov/emergency/nws.html
+
+### The infested zone now reaches parts of Bexar and Comal counties. It also takes in Guadalupe and Hays. Nueces and Victoria are in it too.
+
+> There are currently movement restrictions in place due to an established New World Screwworm Infested Zone in parts of the following Texas counties: Andrews, Atascosa, Bandera, Bee, Bexar, Brewster, Brooks, Cameron, Comal, Crockett, Culberson, DeWitt, Dimmit, Duval, Edwards, El Paso, Fisher, Frio, Goliad, Guadalupe, Hays, Hidalgo, Hudspeth, Irion, Jeff Davis, Jim Hogg, Jim Wells, Karnes, Kenedy, Kleberg, La Salle, Live Oak, Martin, Maverick, McMullen, Medina, Midland, Mitchell, Nolan, Nueces, Pecos, Presidio, Reagan, Reeves, Refugio, San Patricio, Schleicher, Scurry, Starr, Sutton, Terrell, Uvalde, Val Verde, Victoria, Webb, Willacy, Wilson, Zapata, Zavala.
 
 Source (primary_official): https://www.tahc.texas.gov/emergency/nws.html
 

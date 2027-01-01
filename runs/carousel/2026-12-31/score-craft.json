@@ -1,0 +1,77 @@
+{
+  "criteria": [
+    {
+      "name": "artwork_craft",
+      "weight": 0.22,
+      "score": 6.9,
+      "why": "Two frames reach the bar and three fall well short. Slide 6 is the showstopper: 745 toy ambulances packed into a raised wood Texas, each one casting its own indigo shadow, with a window light pool on the cobalt mat and the type seated in open mat at lower right. Slide 2 also works: a macro of a coiled wristband with 365 raised ticks on an orange line, real linen folds, and the headline set on the blue blanket the picture leaves open. Slide 1 is bold too, a warm lit patient compartment inside cool open doors, filling the frame width, with the hook set in the sky. The rest is weaker. Slide 4 reads as a tray of about 200 identical cobalt buttons on a teal sheet. The 71 against 92 difference sits in a thin band of white pads that is hard to see at 432 px, the 'book' is two loose floating sheets, and the background is blurred cobalt streaks, so it is blue on blue on teal with no value anchor. On slide 3 the mint blanket reads as lumpy terrain or jelly rather than knees, and the cabinets are bare white primitives. On slide 5 the packet's leaves are one flat pinkish grey slab, the truck behind is cropped at the cab, the roll-up door is a flat striped field holding the type, and the bottom third is a smeared orange and brown blur. Slide 7's keys and brass hooks are well modelled, but every key throws a doubled shadow set, and the seventh key's orange tag is never explained on the frame. Slide 8 is clean but generic: a clipboard and toys that could run on any consent story, set on a glass-looking slab. On slide 9 the mailbox and the 31 posts are good, but the foreground road is a smeared texture. By the 7 descriptor ('one frame leans on a default') this deck has three such frames, not one."
+    },
+    {
+      "name": "deck_coherence",
+      "weight": 0.12,
+      "score": 8.0,
+      "why": "Read as a bespoke deck, the spine holds on all nine frames: Fraunces hook, Manrope dek, mono kicker, counter, claim ids and site line, with one cobalt and cerulean grade throughout. The accent keeps one meaning ('the line that says a patient must be told'): the band on 2, the same band on the blanket on 3, the last tab on 5, the tag on 7, and no orange on 1, 4, 6, 8 or 9. The mailbox flag on 9 is kept red-pink. The ambulance motif is declared and it works: near on 1, around you on 3, parked outside on 5, a toy on 6, small and leaving on 9. The story runs in order. One frame sits a little outside: slide 7's peach oak board is the warmest, least blue frame. Slide 8's playroom belongs to another agency's story, which the copy says out loud."
+    },
+    {
+      "name": "claim_integrity",
+      "weight": 0.2,
+      "score": 8.0,
+      "why": "Every numeral traces. 365 is figures.law_days, 71, 92 and 1,032 are c38, 31 items is computed from EE's place (c5, c7), 745 and 8.4 are c32 and c34, 31 days is c10, and February 1st is computed from c10 plus the issue date. The numerals gate passed 12 of 12 and aggregates re-derived all 9. Slide 7 stays with the printed text ('As printed, the list doesn't apply...') and says the state law doesn't change, as c9 and c17 support. The caption's quote 'requires EMS providers to inform patients' matches c3 verbatim. Two things hold it off 10. The heart study rests on the co-author institution's news post (c38, c39) and not on the JACC paper it names, which was not fetched. And slide 3's headline 'telling you can wait' is looser than 'as soon as reasonably possible' (c18), though the dek restores the exact wording."
+    },
+    {
+      "name": "story_and_stakes",
+      "weight": 0.16,
+      "score": 8.0,
+      "why": "A Texan learns what happened (DSHS proposed an AI disclosure policy as item 31 of the license papers), who decided it (the Department of State Health Services, named on 5), the catch (slide 7: renewals and five kinds of applicant skip the list as printed) and what to do next. Slide 9 gives the deadline, the Rules Coordination Office mailing address and the rule number 26R019. It falls short of 10 on two counts. The stake for a patient in a non-exempt ambulance stays general, since what a filed policy changes for the rider is never said. And only the mail route is given."
+    },
+    {
+      "name": "sequence_and_momentum",
+      "weight": 0.1,
+      "score": 7.0,
+      "why": "The cover question earns the swipe, and 2 answers it at once (the law already says you must be told). Slide 7 is the declared turn, where understanding changes, and 9 lands on a concrete action. Slide 4, the heart study, is a detour between timing (3) and the new line (5), and the flow critic itself wanted to move it. Slide 8, the behavior analyst rule, is a comparison a reader could lose without losing the story. That makes two movable frames."
+    },
+    {
+      "name": "voice",
+      "weight": 0.1,
+      "score": 7.5,
+      "why": "The copy is plain and on register, with no boosterism and no doom. 'Each toy ambulance is one provider.' and 'Tell the state by February 1st' are direct, and the ranch road with its caliche, bluebonnets and live oaks on 9 is regional. Slide 3's dek says 'as soon as ... possible' twice in a row and reads like a statute comparison. The caption's opener 'Filed December 14th, printed New Year's Day.' is good. A few deks (5, 8) stay agency-plain and not Texan-specific."
+    },
+    {
+      "name": "variety",
+      "weight": 0.1,
+      "score": 6.0,
+      "why": "The subject and the patient's-eye concept are fresh. But this brief's own 'do not repeat' list shows December 26th drew a mailbox and a hook board, and December 27th drew binders. This deck closes on a mailbox (9), uses a hook board (7) and builds a tabbed packet (5), all inside six days. All nine frames are txthree, with no relief, and the cobalt-dominant explainer palette matches recent v2 decks. That is a fresh concept with more than one familiar move."
+    }
+  ],
+  "weighted_score": 7.41,
+  "hard_fails": [],
+  "ship": true,
+  "one_sentence_fix": "Rebuild slide 4 so the 71 against 92 comparison reads at feed size: two separate raked pad sheets in contrasting values (warm cream sheet, cobalt clipped pads), with the unclipped pads grouped as one bold block on each sheet on a lit surface instead of a blurred cobalt void, because right now the deck's one evidence frame is a blue-on-blue tray whose difference lives in a sliver.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 4,
+      "problem": "It reads as a tray of about 200 identical cobalt buttons on teal. The 71 against 92 difference is a thin strip of white pads that can't be seen at 432 px, the 'book' is two loose floating sheets, and the background is blurred cobalt streaks, so there is no value anchor.",
+      "fix": "Lay two separate pad sheets on a lit cream or peach counter, raked at 35 degrees. Make the clipped pads the saturated cobalt and the unclipped ones bare white foam, grouped as one solid block at the end of each sheet (29 against 8), so the gap is a shape. Give each sheet a real contact shadow, and remove the blur streaks."
+    },
+    {
+      "slide": 3,
+      "problem": "The mint blanket reads as lumpy terrain or jelly, not as knees under a sheet. The cabinets and walls are flat white primitives, and the headline sits on a dark ceiling wash that works like a band.",
+      "fix": "Model the blanket as draped cloth over two clear knee forms, with a folded hem and visible steel cot rails under it. Drop the camera so the wristband and the knees fill the lower half. Add handles, latches and a scuffed floor to the cabinets, and let a real ceiling light fixture make the quiet for the type."
+    },
+    {
+      "slide": 5,
+      "problem": "The packet's leaves are one flat pinkish grey slab. The truck behind is cropped at the cab, the roll-up door is a flat striped field holding the type, and the bottom third is a large smeared blur.",
+      "fix": "Replace the blurred floor with a sharp worn station desk under the packet, with a cast shadow. Give the leaves varied cream tones and ragged edges. Crop the truck out, or show the whole ambulance rear through the bay. Seat the type on the sunlit bay wall, not on the flat door stripes."
+    },
+    {
+      "slide": 7,
+      "problem": "Each key throws two overlapping shadow sets, which reads as two keys of light fighting. The seventh, tagged key's meaning is never explained on the frame while the headline says six.",
+      "fix": "Light it with one key light so each key throws a single shadow. Set the tagged key a step apart from the six, on its own hook to the right, so the one that still files the policy reads as separate without a label."
+    },
+    {
+      "slide": 8,
+      "problem": "A generic clipboard and toy scene that could run on any consent story. The slab under the clipboard reads as glass, not as the closed laptop the beat depends on.",
+      "fix": "Model the laptop lid clearly, with brushed aluminium, a hinge edge and a keyboard glimpse at the seam, and have the clipboard lie across its closed lid. The picture then says 'machine shut until the page is signed'."
+    }
+  ]
+}

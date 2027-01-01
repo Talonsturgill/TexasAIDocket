@@ -17,7 +17,7 @@ Oncor Electric Delivery has applied to amend its certificate of convenience and 
 - Public access: Public meeting
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59315&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-11-30
+- Last checked: 2026-12-31
 
 ## Dates
 
@@ -64,6 +64,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-11-20 · Oncor's 765 kV line across the Panhandle and West Texas still stands approved under the commission's final order. The docket keeps taking filings and now lists 5868.
 - 2026-11-25 · The docket for Oncor's 765 kV line keeps drawing filings after the decision, and its index now lists 5869. The decision itself stands as recorded.
 - 2026-11-30 · The final order approving Oncor's 765 kV line still governs, and the docket has taken one more filing since the last look. Its index now lists 5870.
+- 2026-12-31 · The final order approving Oncor's 765 kV line still governs. Filings keep arriving after the decision and the docket index now lists 5884.
 
 ## Evidence
 
@@ -216,6 +217,12 @@ Source (primary_official): https://interchange.puc.texas.gov/search/filings/?Uti
 ### The commission's docket for the application now lists 5870 filings.
 
 > 5870 filing(s).
+
+Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59315&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
+
+### The commission's docket for the application now lists 5884 filings.
+
+> 5884 filing(s).
 
 Source (primary_official): https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59315&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 

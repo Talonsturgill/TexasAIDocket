@@ -9,7 +9,7 @@ The Public Utility Commission of Texas is amending its wholesale and investor ow
 - Public access: Closed
 - Take part: https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=58000&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending
 
-- Last checked: 2026-12-30
+- Last checked: 2026-12-31
 
 ## Dates
 
@@ -67,6 +67,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 - 2026-12-15 · The filing index for Project No. 58000 had grown since it was last read. The transmission cost rule was still awaiting the commission's vote.
 - 2026-12-23 · The commission adopted the rule. Its order, filed December 17th, swaps the four peak method for a twelve peak method, and the Texas Register lists the rule as effective January 6th, 2027.
 - 2026-12-30 · The commission's order replacing the four peak method still reads as filed. The Texas Register still lists the date the rule takes effect.
+- 2026-12-31 · The commission's order replacing the four peak method reads as filed. The Texas Register still gives January 6th, 2027 as the day it takes effect.
 
 ## Evidence
 

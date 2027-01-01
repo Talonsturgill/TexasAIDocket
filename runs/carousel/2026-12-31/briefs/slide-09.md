@@ -31,9 +31,9 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `Your turn`
 - counter: `09 / 09`
 - headline (verbatim): `Tell the state by February 1st`
-- dek (verbatim): `Comments close 31 days after the January 1st notice. Put Comments on Proposed Rule 26R019 in the subject line. Each fence post is one day.`
+- dek (verbatim): `Comments close 31 days after the January 1st notice. Mail the Rules Coordination Office, P.O. Box 13247, Mail Code 4102, Austin 78711. Name Proposed Rule 26R019. Each fence post is one day.`
 - labels: []
-- claim ids (the `src` furniture): `c10 c46`
+- claim ids (the `src` furniture): `c10 c46 c47`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.
