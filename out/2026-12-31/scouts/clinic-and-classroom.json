@@ -1,0 +1,87 @@
+{
+  "beat": "clinic-and-classroom",
+  "findings": [
+    {
+      "headline": "Nacogdoches County Hospital District's CEO credited the AI tool Claude with helping finish recovery from a January ransomware attack.",
+      "what_happened": "Eleven months after a cyberattack its CEO blamed on Russian threat actors, the district that runs Nacogdoches Memorial Hospital told KLTV that its IT staff and the AI tool Claude helped wrap up the recovery. CEO Rhonda McCabe put direct costs above $500,000, counting mailouts, the decryption key and staff time. The district has finished scanning all of its paper records and is waiting on reviews from the federal HHS Office for Civil Rights.",
+      "who_decided": "Nacogdoches County Hospital District (Nacogdoches Memorial Hospital)",
+      "when": "2026-12-16",
+      "where": {"counties": ["Nacogdoches"], "statewide": false, "ercot": false},
+      "quote": "credited the district's IT staff and the AI tool Claude with helping wrap up the recovery.",
+      "url": "https://www.kltv.com/2026/12/16/nacogdoches-hospital-district-nears-end-cyberattack-recovery/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A rural East Texas public hospital district turned to a general AI assistant to rebuild after a breach that cost it well over half a million dollars in direct expenses.",
+      "unverified": [
+        "What Claude actually did in the recovery. DistilINFO (https://distilinfo.com/2026/12/18/healthcare-cyberattack-recovery/, fetched) says the district has not publicly detailed the specific tasks Claude performed.",
+        "The quote is a reporter's paraphrase in KLTV's own words, not McCabe speaking. The fetch tool returned excerpts, so the surrounding sentence could not be read in full.",
+        "Becker's Hospital Review's version of the story returned 403 and was not read.",
+        "The breach size. A Maine AG filing figure came from a search snippet only and was not fetched, so no patient count is carried.",
+        "Whether Nacogdoches County sits in ERCOT or another grid was not checked. It is marked false and the finding has nothing to do with the grid.",
+        "Claude is made by Anthropic. The caller should weigh that before staging this story, since the scout doing this research runs on an Anthropic model."
+      ]
+    },
+    {
+      "headline": "Houston Methodist requires every AI agent to show a 3-to-1 return before it is switched on, and says the agents are replacing staff positions.",
+      "what_happened": "Michelle Stansbury of Houston Methodist told healthsystemCIO that any AI agent must project three dollars back for every dollar spent, or the system won't run it. A patient-facing agent called Zoe already books visits, and the system reviews calls from people who did not book. Departments that want more staff have to go to a Labor Efficiency Committee, because the positions are being replaced by agents. The system also says it will turn off tools that miss their return and has refused vendor AI features it judged overpriced.",
+      "who_decided": "Houston Methodist",
+      "when": "2026-11-23",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": true},
+      "quote": "If you really need FTEs elsewhere, you need to go to our Labor Efficiency Committee and request those additional FTEs, because these are being replaced by these agents,",
+      "url": "https://healthsystemcio.com/2026/11/23/ai-agent-roi-3-to-1/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "One of the Texas Medical Center's largest systems says plainly that AI agents taking patient scheduling calls are taking the place of staff positions. Job seekers and patients both meet that on the phone.",
+      "unverified": [
+        "No usage counts, hours saved or dollar figures for the Zoe agent appear in the article.",
+        "Stansbury's title was not confirmed from this page.",
+        "The quote came through the fetch tool's extraction. Check the characters against the live page before it ships.",
+        "Older counter-evidence from Houston Methodist's operating-room AI (Apella), dated August 2026 and outside the window: Unite.AI (https://www.unite.ai/peer-reviewed-studies-tie-ambient-ai-to-more-surgeries-at-houston-methodist/, fetched) reports a 7% case-volume rise with p-value 0.182 and that 'Houston Methodist Hospital holds a minority equity interest in Apella.'"
+      ]
+    },
+    {
+      "headline": "Bryan ISD trustees voted that every AI tool used by staff must pass a form review by teaching, tech support and cybersecurity, and named an AI risk officer post.",
+      "what_happened": "On December 7th, Bryan ISD's board unanimously approved state-guided AI workflow standards, an AI code of ethics and a designated AI risk officer. Under the rules, staff submit a form for any AI tool. Teaching and learning evaluates it first, then technical support, then cybersecurity. The district says it will post model details, testing and oversight information, and dispute options on its website. Trustees asked whether parents had questioned the vetting and were told not yet.",
+      "who_decided": "Bryan Independent School District Board of Trustees",
+      "when": "2026-12-07",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": true},
+      "quote": "The AI must go through the process of submitting a form.",
+      "url": "https://communityimpact.com/bryan-college-station/education/bryan-isd-adopts-state-ai-code-of-ethics-risk-officer/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A Brazos Valley district will vet every classroom AI tool one at a time and publish what it approves. Parents there will get a place to look up and dispute the software used on their kids.",
+      "unverified": [
+        "This is a DECISION (context), not a story of AI in use. The article names no AI tool actually running in Bryan ISD classrooms.",
+        "The speaker 'Johnson' is identified only by surname in the extraction, with no title confirmed.",
+        "No one is named to the AI risk officer post.",
+        "Which state guidance 'state-guided' refers to was not confirmed. No primary board agenda or minutes were fetched."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas hospital AI December 2026",
+    "Texas hospital district Claude cyberattack recovery",
+    "KTRE Nacogdoches Memorial Hospital cyberattack $500,000 Claude",
+    "Nacogdoches County Hospital District Rhonda McCabe Claude AI recovery board",
+    "Texas school district artificial intelligence classroom December 2026",
+    "MD Anderson OR UT Southwestern OR Baylor Scott White AI deployed patients December 2026",
+    "Houston Methodist AI newsroom December 2026",
+    "Houston Methodist 7% surgical volume AI operating room",
+    "Texas ISD AI tutor pilot results students November 2026",
+    "Texas community college AI program launch December 2026",
+    "Parkland Health board 19 AI models deployed pediatric",
+    "\"Texas\" hospital \"AI\" rural clinic deployed December 2026 news",
+    "UT Southwestern newsroom AI December 2026",
+    "MD Anderson AI news December 2026",
+    "ISD trustees AI December 2026 Texas teachers students tool",
+    "Texas Children's OR Harris Health OR JPS Health OR University Health San Antonio AI rollout 2026 nurses",
+    "Baylor Scott & White AI December 2026",
+    "Texas A&M OR Texas Tech OR UT Austin students AI tool campus launch fall 2026 results",
+    "texastribune.org 2026/12 AI schools OR hospital",
+    "Houston ISD AI December 2026 students teachers",
+    "Texas health system ambient AI scribe results physicians 2026 November OR December",
+    "STAAR automated scoring AI rescore December 2026",
+    "Texas school AI camera OR chatbot OR tutor \"December 2026\" district"
+  ]
+}
