@@ -1,0 +1,99 @@
+{
+  "beat": "ai-in-the-field",
+  "findings": [
+    {
+      "headline": "The FAA's AI air traffic tool SMART is now suggesting reroutes for flights into DFW International Airport.",
+      "what_happened": "The US Department of Transportation says SMART (Strategic Management of Airspace, Routes and Trajectories), an AI system that combines about 200 data streams such as weather, flight paths, traffic flow and staffing, is recommending reroutes at DFW that air traffic controllers can accept or refuse. The only DFW example the department gave was a cargo flight from Tampa that arrived 12 minutes early. It gave no date, no operator and no count of passenger flights helped.",
+      "who_decided": "U.S. Department of Transportation / Federal Aviation Administration",
+      "when": "2026-11-09",
+      "where": {"counties": ["Tarrant", "Dallas"], "statewide": false, "ercot": false},
+      "quote": "is being used to reduce commercial flight delays at DFW International Airport",
+      "url": "https://www.govtech.com/transportation/feds-say-ai-software-reducing-dallas-flight-delays",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Anyone flying through DFW now has a flight path that AI software may have suggested, though the only evidence of a benefit so far is one cargo flight the government won't identify.",
+      "unverified": [
+        "The page is a GovTech reprint of a Dallas Morning News story by Jordan Parker via Tribune Content Agency. The DOT's own release was not fetched.",
+        "The date SMART started at DFW or the Fort Worth center is not given. The article says only that it was first deployed in September for Washington-area airports.",
+        "No DFW-specific figure for delays reduced is given.",
+        "The AP version of the same Tampa flight says it cut 42 minutes, while this page says it arrived 12 minutes early. The two sources conflict.",
+        "The quote is a sentence fragment as the fetch tool returned it. Check the full sentence on the page before use."
+      ]
+    },
+    {
+      "headline": "AP says the $875 million AI air traffic system went nationwide November 10th and is under question from Congress and safety staff.",
+      "what_happened": "AP reports that SMART went nationwide on November 10th and covers 22 air traffic control centers. It was not linked to the November 14th ground stop that stranded travelers at Houston's George Bush Intercontinental, according to officials and the vendor Air Space Intelligence. House Democrats had asked the GAO on October 13th for an audit, and their letter said frontline safety staff had little to no input into building the system.",
+      "who_decided": "Federal Aviation Administration; vendor Air Space Intelligence",
+      "when": "2026-11-16",
+      "where": {"counties": ["Harris", "Tarrant", "Dallas"], "statewide": true, "ercot": false},
+      "quote": "has rightfully raised serious questions about its reliability and safety benefits",
+      "url": "https://www.adn.com/nation-world/2026/11/16/questions-swirl-around-faas-new-smart-ai-system-though-officials-say-no-link-to-ground-stop/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "This is the other side of the DFW story. The tool now shapes routes over every Texas airport, and Congress is asking for an audit of it while the controllers' union says it was left out.",
+      "unverified": [
+        "The page is the AP story (Barbara Ortutay and Josh Funk) as republished by the Anchorage Daily News.",
+        "The quote is from the House Democrats' October 13th letter as AP quotes it. The letter itself was not fetched.",
+        "The only Houston link is the photo caption and the ground stop, and officials deny the ground stop was related to SMART.",
+        "The $875 million cost is as AP reports it. Another outlet, Futurism citing CBS, gave a conflicting figure, and that was not fetched."
+      ]
+    },
+    {
+      "headline": "The Financial Times reports that Devon Energy uses AI and automated pipe handling on Permian rigs with much smaller crews.",
+      "what_happened": "A Financial Times feature dated November 27th, seen here through a republication, reports that Devon Energy and other shale producers use AI to drill longer wells more cheaply while cutting field crews. At a Devon rig in the Bone Spring play, automated pipe handling does the rig-floor work roughnecks used to do. Workers said crews shrank from double figures to about a handful. The same piece reports Texas oil and gas payrolls at 58,000, which it says is the lowest since the Dallas Fed series began in 1990.",
+      "who_decided": "Devon Energy",
+      "when": "2026-11-27",
+      "where": {"counties": [], "statewide": false, "ercot": true},
+      "quote": "Automated pipe-handling systems now handle the dangerous drilling jobs once done by roughnecks on the rig floor.",
+      "url": "https://news.lavx.hu/article/ai-automation-cuts-oil-field-jobs-as-shale-producers-drill-deeper-and-cheaper",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The job on the rig floor that paid a lot of West Texas mortgages is being handed to a machine, and the state's oil payroll is shrinking even though output is at a record.",
+      "unverified": [
+        "The cited page is LavX News, which republished the paywalled FT piece on November 30th. The FT original, 'Roughnecks lose out to AI as automation in the oil industry gathers pace', was not fetched.",
+        "The Bone Spring play covers both Texas and New Mexico. Whether the rig described is in Texas is not confirmed, so no county is given. The ercot flag assumes the Texas Delaware Basin and is unconfirmed.",
+        "The Texas payroll figure of 58,000 and the 'lowest since 1990' claim were not checked against the Dallas Fed series.",
+        "The crew-size claim comes from workers quoted by the FT. Devon's CTO Trey Lowe has framed AI as empowering employees rather than replacing jobs (AOGR, via explainx.ai). That source was not fetched directly.",
+        "Cost per foot figures ($800, down 28% since 2023) are from the republication and were not checked against Devon's filings.",
+        "The ercot field is a guess about location. The story is not about the grid."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas AI oilfield Permian deployment December 2026",
+    "Texas farmers AI irrigation December 2026",
+    "Texas methane detection AI satellite Permian operator December 2026",
+    "Port of Houston AI OR artificial intelligence 2026 December",
+    "Texas AI used oil gas operator drilling production news December 2026 (extended)",
+    "Texas ranch OR farm OR water utility AI deployed pilot results December 2026 (extended)",
+    "Devon Energy AI automation field crews Texas oil payrolls lowest since 1990",
+    "Project Watershed 250 Texas Cyber Command water utilities AI",
+    "Chevron Permian autonomous optimizer AI wells",
+    "Aurora driverless trucks Texas December 2026",
+    "Texas A&M AgriLife AI cattle OR cotton OR drone news December 2026",
+    "DFW Airport OR Houston airport AI system deployed December 2026",
+    "transportation.gov SMART Dallas-Fort Worth Duffy AI air traffic release",
+    "Oncor OR CenterPoint OR AEP Texas AI drones inspection vegetation 2026",
+    "Permian produced water AI seismicity Railroad Commission November 2026",
+    "Texas using AI field workers December 2026 (extended)",
+    "texastribune.org 2026/12 artificial intelligence",
+    "dallasinnovates AI December 2026 Texas deploys (plus fetched the dallasinnovates AI tag page)",
+    "energycapitalhtx AI oil gas Houston December 2026",
+    "Pano AI wildfire cameras Texas 2026",
+    "Hill Country flood warning system AI sensors Kerr County update November OR December 2026",
+    "feral hogs AI camera trap Texas 2026",
+    "worldoil 2026 Permian AI pilot wells results artificial lift",
+    "Laredo border crossing AI inspection trucks CBP 2026",
+    "BNSF OR Union Pacific AI machine vision inspection Texas 2026",
+    "Texas ranchers virtual fencing OR AI cattle collars 2026",
+    "Texas city AI water leak detection 2026 council approves",
+    "Texas AI construction site robots Stargate Abilene 2026",
+    "Bot Auto Houston driverless truck 2026",
+    "Aurora Innovation Texas route November/December 2026",
+    "Texas AI drone deployed December 2026 (extended)",
+    "Roughnecks lose out to AI",
+    "Baytown OR Deer Park OR Freeport plant AI control room 2026",
+    "fetched agrilifetoday.tamu.edu/tag/ai and the December 10th Beaumont organic rice story (drones and AI there are planned research, not in use, so it was dropped)"
+  ]
+}

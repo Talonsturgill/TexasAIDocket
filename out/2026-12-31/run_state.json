@@ -2,13 +2,13 @@
  "run_date": "2026-12-31",
  "effort": "medium",
  "phases": {
-  "wake": "pending",
-  "craft": "pending",
-  "sweep": "pending",
-  "reverify": "pending",
-  "discover": "pending",
-  "admit": "pending",
-  "claims": "pending",
+  "wake": "done",
+  "craft": "done",
+  "sweep": "done",
+  "reverify": "done",
+  "discover": "done",
+  "admit": "done",
+  "claims": "in_progress",
   "instrument": "pending",
   "selection": "pending",
   "directors": "pending",
@@ -26,6 +26,10 @@
   "email": "pending"
  },
  "notes": {
-  "threads": "reauth_required, dropped by owner anyway"
+  "threads": "reauth_required, dropped by owner anyway",
+  "story": "tx-2026-0464 EMS AI disclosure. First pick tx-2026-0463 (A&M tablet printer) REFUSED by dedupe_check exit 3: Dec 16 and 17 claims files already cite its source page.",
+  "owed": "Dec 30 deck delivery; youtube retries 0e798e75829d4bc3a4ccc714607c4aa7 and 3f665d75761d4cf99f59679b234b2036 after 08:00 UTC",
+  "windows": "PUCT calendar, Texas Register Jan 1 issue, Federal Register all swept",
+  "carousel_no": 112
  }
 }

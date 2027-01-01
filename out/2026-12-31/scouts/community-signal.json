@@ -1,0 +1,122 @@
+{
+  "beat": "community-signal",
+  "findings": [
+    {
+      "headline": "Houston's controller says the city gives full Copilot to 250 workers and has no way to tell if it works",
+      "what_happened": "The Office of City Controller Chris Hollins presented 'AI at Work: How Houston Compares' to City Council's Budget and Fiscal Affairs Committee. It finds every city employee has basic Copilot Chat, 250 hold full Microsoft 365 Copilot licenses, the pilot has no documented success metrics, and training is an AI safety module inside annual cybersecurity training. It rates Houston behind peers such as Los Angeles, San Diego and San Jose on full tools, training and measurement.",
+      "who_decided": "Office of City Controller Chris Hollins, City of Houston (a report, not a council action)",
+      "when": "2026-12-07",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "The City’s pilot is in progress but has no documented success metrics",
+      "url": "https://houstontx.gov/council/2026/AI_at_Work_How_Houston_Compares-120726.pdf",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "The largest city in Texas is paying for AI seats for its staff and its own controller says nobody has set a baseline to judge whether taxpayers get anything back.",
+      "unverified": [
+        "Other figures on the slides: '250 licenses, about 1% of staff' (slide 10), 'Meeting transcription opened to all employees on Nov. 16, 2026; AI meeting summaries still need the paid license.' (slide 5), 'The Q2 2027 survey will capture perceived value.' (slide 8). Read from the slide images of the fetched PDF, pages 1 to 10 of 12; pages 11 and 12 not read",
+        "License cost per seat is not on the slides read",
+        "HITS (Houston IT Services) reviewed a draft; its own response document was not fetched"
+      ]
+    },
+    {
+      "headline": "UTEP teaches El Paso residents over 50 how AI and deepfake scams work, in city senior centers",
+      "what_happened": "UTEP's Institute for Applied AI Innovation runs AI Connect, a free English and Spanish AI literacy program for adults 50 and older, held at City of El Paso senior centers and OLLI at UTEP with the city's Parks and Recreation Department. Sessions cover where AI shows up in daily life, how scammers use deepfakes and how to protect personal information. The Wellington Chew Senior Center hosted a four session workshop in November 2026.",
+      "who_decided": "Institute for Applied AI Innovation, The University of Texas at El Paso, with City of El Paso Parks and Recreation; sponsored by Microsoft TechSpark and the El Paso Community Foundation",
+      "when": "2026-12-02",
+      "where": {"counties": ["El Paso"], "statewide": false, "ercot": false},
+      "quote": "Many older adults already use AI every day without knowing it.",
+      "url": "https://www.utep.edu/aaii/news/ai-connect-2026-impact.html",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A grandparent in El Paso can learn at the rec center how a cloned voice or fake video scam works before it reaches their phone.",
+      "unverified": [
+        "Attendance: the page reports more than 450 total attendance since April 2026, but the fetch tool would not copy that sentence verbatim, so the figure needs a verbatim re-read before it is used",
+        "Quote is attributed on the page to Dr. Natalia Villanueva Rosales; returned by the fetch tool as a direct quote, not checked against raw HTML",
+        "El Paso is on the WECC grid, not ERCOT; grid not relevant to this finding"
+      ]
+    },
+    {
+      "headline": "Fluidstack held an open house in Harlingen and a city commissioner called it 'all steered'",
+      "what_happened": "Fluidstack, building an AI data center campus in Cameron County outside Harlingen city limits, held an open house at the Harlingen Convention Center on December 8th after residents pushed back on its request to drain stormwater into a city canal. Displays claimed 'low water use' with closed-loop cooling and said the company is reserving power through AEP Texas. Some residents welcomed hearing from engineers; Commissioner Frank Morales said he expected a presentation.",
+      "who_decided": "Fluidstack (company event); reported by the Valley Morning Star",
+      "when": "2026-12-11",
+      "where": {"counties": ["Cameron"], "statewide": false, "ercot": true},
+      "quote": "The information is OK. It's all steered for bringing them on.",
+      "url": "https://www.yahoo.com/news/articles/fluidstack-holds-open-house-harlingen-070000193.html",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Valley residents who asked about water and power got display boards instead of a town hall, and the city has no vote on whether the campus gets built.",
+      "unverified": [
+        "Original Valley Morning Star / MyRGV page (myrgv.com/local-news/2026/12/10/...) returned 403; the Yahoo republication dated December 11, 2026 was fetched instead",
+        "Power figure on the page: 'To fuel the data center, Fluidstack is working with AEP Texas, reserving 1.5 gigawatts of power.' (copied via the fetch tool)",
+        "Resident quote on the page: Mari Galvan, 'It's good information from real people, which we needed'",
+        "A $20 million donation to East Rio Hondo Water Supply Corporation appears in search snippets (KRGV) but not in the fetched article; not verified",
+        "AEP Texas territory in Cameron County assumed ERCOT; ercot flag is from general knowledge, not from the page"
+      ]
+    },
+    {
+      "headline": "Valley nonprofit VIDA gets a $250,000 OpenAI Foundation grant for AI literacy and job training",
+      "what_happened": "The Valley Initiative for Development and Advancement, a Rio Grande Valley workforce nonprofit led by Felida Villarreal, received a grant from the OpenAI Foundation's People-First AI Fund to expand AI literacy and workforce training for careers in nursing, welding, IT, engineering and business. The organization is also weighing an AI chatbot to answer prospective students' questions while keeping personal counseling.",
+      "who_decided": "OpenAI Foundation (funder); Valley Initiative for Development and Advancement (VIDA)",
+      "when": "2026-12-14",
+      "where": {"counties": ["Hidalgo", "Cameron"], "statewide": false, "ercot": true},
+      "quote": "received a $250,000 grant from the OpenAI Foundation's People-First AI Fund",
+      "url": "https://texasborderbusiness.com/vida-and-felida-villarreal-gain-national-exposure-for-bringing-artificial-intelligence-to-the-rio-grande-valley/",
+      "source_type": "journalism",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "The company behind ChatGPT is paying a Valley nonprofit to train welders and nurses to use AI, which is the company's own bet on who gets to use it.",
+      "unverified": [
+        "The date the grant was awarded is not established; December 14, 2026 is the article date, and the article features a series 'Published on December 9, 2026'. The grant may belong to the 2025 or 2026 People-First round",
+        "Quote is a sentence fragment returned by the fetch tool; not checked against raw HTML",
+        "Counties served are assumed from 'Rio Grande Valley'; not stated by county on the page",
+        "No primary OpenAI Foundation grantee list naming VIDA was fetched"
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas city AI December 2026",
+    "Texas AI New Year's Eve 2026 police drones fireworks",
+    "Texas 911 center AI call taker December 2026",
+    "Texas library OR zoo OR museum OR food bank artificial intelligence December 2026",
+    "Texas restaurant OR ranch OR small business using AI December 2026",
+    "Texas county AI pilot approved commissioners court December 2026",
+    "winter storm Texas AI forecast ERCOT December 2026",
+    "San Antonio AI city service new December 2026",
+    "El Paso OR Rio Grande Valley OR McAllen OR Brownsville AI launches December 2026",
+    "Texas school district AI December 2026 students",
+    "People-First AI Fund Texas grant December 2026",
+    "Fort Worth OR Dallas police AI report writing OR license plate December 2026",
+    "Austin AI startup news week of December 22 2026",
+    "Texas A&M AgriLife AI cattle OR cotton OR drone December 2026",
+    "H-E-B OR Whataburger OR Buc-ee's artificial intelligence 2026 new",
+    "TxDOT AI camera wrong-way OR crash detection holiday 2026",
+    "Texas AI December 2026 zoo OR museum OR library OR parks uses AI",
+    "texastribune.org/2026/12 artificial intelligence",
+    "kut.org OR tpr.org OR keranews.org AI December 2026",
+    "citizenportal.ai Texas city council artificial intelligence residents December 2026",
+    "Texas ranchers AI feral hog OR drone OR screwworm technology December 2026",
+    "screwworm Texas drones AI update December 2026",
+    "Pflugerville SAFE Act AI commission members appointed",
+    "AI Clearing Series B $32 million construction drones",
+    "Texas AI news December 29 2026",
+    "Texas city water leak detection AI satellite acoustic 2026",
+    "El Paso artificial intelligence city OR county OR UTEP December 2026",
+    "FBI El Paso AI holiday scams warning December 2026",
+    "communityimpact.com 2026/12 AI Texas city",
+    "Texas hospital AI new tool patients December 2026",
+    "Texas police warn AI-generated deepfake students school December 2026",
+    "Texas Workforce Commission AI Innovation Grant workforce boards",
+    "Texas 311 OR non-emergency line AI assistant launched city 2026",
+    "Ask Jacky 2.0 Midland",
+    "Ask McAllen AI assistant 62311",
+    "houstonpublicmedia.org articles 2026/12 AI Houston",
+    "dallasnews.com 2026/12 artificial intelligence Dallas residents",
+    "Dallas City Detect sanitation truck cameras citations December 2026",
+    "Waymo OR Zoox OR Avride robotaxi Texas launch December 2026",
+    "Aurora driverless trucks Texas December 2026 announcement",
+    "Harlingen commissioners table drainage agreement Fluidstack",
+    "Fluidstack open house Harlingen Convention Center residents",
+    "Texas public library AI workshop seniors scams class December 2026"
+  ]
+}

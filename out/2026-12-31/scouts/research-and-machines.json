@@ -1,0 +1,137 @@
+{
+  "beat": "research-and-machines",
+  "findings": [
+    {
+      "headline": "SEG Solar plans a fourth module plant in Tomball with AI inspection at every key station",
+      "what_happened": "Houston-based SEG Solar announced Tomball #3 on December 21st, a 4 GW heterojunction module plant on its Tomball Industrial Campus that the company calls its first fully automated, AI-run facility. AI inspection and electroluminescence (EL) testing checkpoints are planned at sorting, stringing, lamination, framing, final inspection and packaging, across four automated lines. The company gives a 700,000-square-foot plant, an estimated $350 million investment, and delivery at the end of 2027.",
+      "who_decided": "SEG Solar",
+      "when": "2026-12-21",
+      "where": {"counties": ["Harris"], "statewide": false, "ercot": false},
+      "quote": "Quality control is AI-driven from the start.",
+      "url": "https://www.prnewswire.com/news-releases/seg-solar-to-build-ai-powered-fully-automated-4-gw-module-factory-in-texas-302972632.html",
+      "source_type": "primary_corporate",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "A Harris County solar panel line where a camera and an EL test, not a person, decide which module gets rejected, and that changes what the jobs on the floor look like.",
+      "unverified": [
+        "This is a plan. The plant is not built and no AI inspection has run there yet. Delivery is stated as end of 2027.",
+        "No job count is given in the release.",
+        "The fetch tool would not return the full EL sentence verbatim. Only the fragment 'AI inspection and electroluminescence (EL) testing checkpoints are deployed across key stations' was returned word for word. The station list comes from the tool's summary.",
+        "Release quotes CEO Jim Wood. His full quote was not returned verbatim.",
+        "No defect rate, yield figure or inspection accuracy is published. That is the counter-image: 'minimal human intervention' is claimed and not measured.",
+        "The 14.6 GW U.S. capacity figure depends on Tomball #2 and #3 being commissioned on time (per pv magazine coverage, not fetched)."
+      ]
+    },
+    {
+      "headline": "Texas A&M pharmacy team pairs a tablet 3D printer with AI and a robotic-arm sensor to dose children",
+      "what_happened": "A Texas A&M Rangel College of Pharmacy team led by Dean Mansoor Khan, with doctoral student Swaroop Pansare, is building a system that 3D prints tablets on demand. Near-infrared sensors on a robotic arm read each tablet as it forms every three to six seconds, and AI compares the readings with predictive models and adjusts printer settings such as temperature, humidity and probe position. The aim is turning adult drugs into exact pediatric doses, with $6 million from NIH and $1.3 million from NIST.",
+      "who_decided": "Texas A&M University, Irma Lerma Rangel College of Pharmacy",
+      "when": "2026-12-15",
+      "where": {"counties": [], "statewide": false, "ercot": false},
+      "quote": "As the printer builds a tablet, the arm captures NIR signals every three to six seconds and transmits them to a computer.",
+      "url": "https://stories.tamu.edu/news/2026/12/15/ai-powered-3d-printing-could-deliver-personalized-medications-for-children/",
+      "source_type": "primary_official",
+      "confidence": "high",
+      "why_it_matters_to_a_texan": "Children's doses are often made by splitting or crushing adult pills, and this would put a machine that checks every tablet in a Texas compounding pharmacy.",
+      "unverified": [
+        "Lab stage only. No patient testing or clinical results are reported and no specific drug is named.",
+        "Counter-image in Khan's own words: 'Although the FDA understands PAT, they haven't seen it applied to a 3D printing process,' with 'a lot of back-and-forth' expected. The team is going to compounding pharmacies first because state boards regulate them.",
+        "Printer model is not named.",
+        "Which campus the lab sits on (College Station or another Rangel site) is not stated, so no county is given."
+      ]
+    },
+    {
+      "headline": "Texas A&M is building the Aggie AI Foundry, where AI picks alloys and robot arms melt and test them",
+      "what_happened": "Texas A&M materials scientists Ibrahim Karaman and Raymundo Arroyave are building an autonomous foundry with a $2 million WoodNext Foundation grant. An AI proposes new alloys and directs computer-controlled arms along an assembly line that mix, melt and test samples, aimed at alloys tested up to 3,000 degrees Celsius. The stated goal is cutting alloy development from months to a week or less. Arroyave also leads a $1.8M NSF project (OPTIMA) on 3D-printable refractory alloys for turbine parts, reported December 14th.",
+      "who_decided": "Texas A&M University Department of Materials Science and Engineering; WoodNext Foundation (funder)",
+      "when": "2026-10-26",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "Robotics will mix, melt and test the materials for the desired qualities using computer-controlled arms that will work along an assembly line that takes samples of materials.",
+      "url": "https://stories.tamu.edu/news/2026/10/26/texas-am-to-create-ai-powered-foundry-for-faster-alloy-discovery/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Turbine and jet engine metals for a state that builds engines and runs gas plants would be designed by a machine on the College Station campus.",
+      "unverified": [
+        "Dated October 26th, which is outside the 60 day window.",
+        "No construction or opening date is given. The foundry does not exist yet, and months-to-a-week is a goal, not a result.",
+        "Counter-image from Arroyave: 'there's no computational tool anywhere in the world that can predict how an alloy is going to behave', so physical melts are still needed.",
+        "The December 14th OPTIMA detail comes from https://news.engineering.tamu.edu/news/2026/12/14/three-nsf-projects-use-ai-to-design-better-materials/ (fetched). That page reports no validated material from any of its three projects.",
+        "The building is not named. Brazos County is assumed from the College Station campus."
+      ]
+    },
+    {
+      "headline": "Texas A&M researchers run a cell-reasoning AI, PertReason, on the new VISION supercomputer",
+      "what_happened": "Texas A&M electrical engineer Yang Shen's group, with Ph.D. student Yiming Gao leading, built PertReason, a model that traces how drugs and genetic changes affect cellular networks, and PertReasonQA, a benchmark that flags when a language model gets the right answer for the wrong reasons. The work was accepted to NeurIPS and runs on VISION, the A&M System supercomputer the article says recently arrived on campus. Shen plans to move toward digital twins of the human body.",
+      "who_decided": "Texas A&M University Department of Electrical and Computer Engineering; funded by the National Institute of General Medical Sciences",
+      "when": "2026-11-19",
+      "where": {"counties": ["Brazos"], "statewide": false, "ercot": false},
+      "quote": "produced the right answer but failed to use the proper data",
+      "url": "https://news.engineering.tamu.edu/news/2026/11/19/researchers-develop-ai-to-help-understand-and-treat-disease/",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A public university machine in College Station is being used to test whether AI biology answers rest on real evidence before any of it reaches a Texas patient.",
+      "unverified": [
+        "The quote is a fragment. The tool would not return the full sentence.",
+        "No accuracy or benchmark numbers are given.",
+        "No patient validation. Digital twins are a plan, not a capability.",
+        "VISION hardware details (NVIDIA DGX H200 SuperPOD, No. 66 on the June 2026 TOP500) come from search snippets only. Pages not fetched."
+      ]
+    },
+    {
+      "headline": "UT Austin image-repair research moved from a paper into Google products including Pixel phones",
+      "what_happened": "UT Austin professors Sanjay Shakkottai and Constantine Caramanis and former graduate student Litu Rout, now at Google DeepMind, developed posterior-sampling methods for diffusion models that fill in missing or blurred parts of an image. UT says the algorithms ran in Google products including Pixel phones and tablets, for tasks like removing a person from a photo background. Shakkottai says they cut high-resolution runs from minutes or hours to about 30 seconds.",
+      "who_decided": "University of Texas at Austin Department of Computer Science (NSF AI Institute IFML); Google",
+      "when": "2026-12-11",
+      "where": {"counties": ["Travis"], "statewide": false, "ercot": false},
+      "quote": "We were able to reduce it to 30 seconds, which means you can actually run it in the field, in real time.",
+      "url": "https://www.cs.utexas.edu/news/2026/industry-impact-research-paper-google-pixel",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "Math worked out on the Forty Acres is now in phones Texans carry, which is the rare case of university AI research shipping.",
+      "unverified": [
+        "No specific Pixel feature or model is named, and Google does not confirm it on the page.",
+        "The conditions behind the 30 second figure (hardware, image size) are not given.",
+        "This is software on a phone, not work done in Texas. It may fit the beat poorly."
+      ]
+    },
+    {
+      "headline": "SwRI is modeling how a wounded body worsens on a robot stretcher ride, for Navy autonomous evacuation",
+      "what_happened": "Southwest Research Institute in San Antonio will build a full-body computer model that represents existing injuries and predicts how they may worsen during transport. It will use the model to write safe-ride rules and program autonomous land and sea vehicles to avoid making injuries worse. The work is part of the Office of Naval Research's Trusted Autonomous Casualty Evacuation (TRACE) project, led at SwRI by Dr. Lance Frazer.",
+      "who_decided": "Southwest Research Institute; Office of Naval Research (sponsor)",
+      "when": "2026-11-30",
+      "where": {"counties": ["Bexar"], "statewide": false, "ercot": false},
+      "quote": "That is difficult to model, and the technological capabilities are not developed yet.",
+      "url": "https://www.swri.org/newsroom/press-releases/swri-aims-reduce-risk-of-worsening-injuries-during-battlefield-transport",
+      "source_type": "primary_official",
+      "confidence": "medium",
+      "why_it_matters_to_a_texan": "A San Antonio lab is writing the rules a driverless vehicle follows when its cargo is a wounded person, and the same question will reach civilian ambulances.",
+      "unverified": [
+        "source_type: SwRI is an independent nonprofit, so this is a primary institutional release, not a government action.",
+        "No dollar amount is stated.",
+        "The release does not say AI or machine learning. It says autonomy and computational modeling.",
+        "No vehicles are named and no results exist. Frazer says the capability is not developed yet."
+      ]
+    }
+  ],
+  "nothing_found": false,
+  "searched": [
+    "Texas university AI research December 2026",
+    "Texas A&M engineering AI robot December 2026",
+    "Texas factory AI manufacturing announced December 2026",
+    "SEG Solar Tomball #3 AI-run factory press release",
+    "Southwest Research Institute machine learning December 2026",
+    "Rice University AI news December 2026",
+    "Samsung Taylor fab production December 2026",
+    "Apptronik Austin humanoid December 2026",
+    "UT Dallas researchers AI model December 2026",
+    "University of Houston researchers artificial intelligence December 2026",
+    "Texas A&M VISION supercomputer arrives campus 2026",
+    "Tesla Optimus Giga Texas production line 2026 December",
+    "Texas Instruments Sherman fab AI December 2026",
+    "Intuitive Machines Houston December 2026 autonomous",
+    "Texas robotics startup factory robots deployed December 2026 Dallas Houston Austin",
+    "Houston AI server factory Apple Foxconn shipping servers 2026",
+    "\"Texas\" plant \"machine vision\" OR \"AI inspection\" manufacturing announces December 2026",
+    "fetched listings: research.utexas.edu/news, news.utexas.edu AI tag, news.engineering.tamu.edu AI tag, news.rice.edu AI tag, stories.tamu.edu AI tag, cs.utexas.edu research, swri.org press releases, ttu.edu/now, news.utsa.edu, uh.edu news-events (tacc.utexas.edu returned 403)",
+    "considered and dropped: CLARKE Nov 24 (already told), ClearDay (already told), dog lymphoma (already told), UT DoD MURI Dec 2 (funding, no drawable detail), UTSA TinyML flood node (originally Sept 8, republished Dec 23), Texas Tech robot-learning student profile Dec 8, Samsung Taylor December trial (journalism only, unconfirmed), TI/UBTECH humanoids (Jan 2026, unconfirmed)"
+  ]
+}

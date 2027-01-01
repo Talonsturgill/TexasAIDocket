@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset='UTF-8'>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AI and Emergency Medical Services – RHIhub Toolkit</title>        <style>
+            :root {
+                --app_url: "https://www.ruralhealthinfo.org";
+            }
+        </style>
+        <link rel="stylesheet" href="/static/css/rhihub.css?t=1798737351" type="text/css">
+                    <script type="module" src="/static/js/vite/app-CUIitMLL.js"></script>
+<link rel="modulepreload" href="/static/js/vite/rolldown-runtime-DoHqwKmD.js" as="script">
+<link rel="modulepreload" href="/static/js/vite/shared-B89PuAVZ.js" as="script">
+                <link rel="icon" href="/favicon.ico" type="image/x-icon">
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/100-26734/apple-touch-icon-180x180.png">
+        <link rel="image_src" href="/assets/100-6/fb-logo-156.jpg">
+        <link rel="index" href="/">
+        <link rel="next" href="/toolkits/ai/2/operational-financial" data-label="Operational &amp; Financial Management">
+        <link rel="prev" href="/toolkits/ai/2/access-delivery/conversational-agents" data-label="AI Conversational Agents">
+        <meta name="description" content="Explains how AI is helping to guide first responders in making decisions in real-time.">
+                <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM\u002DTB8DXP7');</script>
+    <script>
+                    function gtag() {
+                console.log('gtag():', arguments);
+                if (arguments[2] && arguments[2].event_callback) {
+                    arguments[2].event_callback();
+                }
+            }
+                    </script>
+    <script>
+        var _paq = window._paq = window._paq || [];
+                _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+                    (function() {
+                _paq.push(['setTrackerUrl', 'https\u003A\/\/analytics.mycrhnet.com\/matomo.php']);
+                _paq.push(['setSiteId', '13']);
+                var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+                g.async=true; g.src='https\u003A\/\/analytics.mycrhnet.com\/matomo.js'; s.parentNode.insertBefore(g,s);
+            })();
+        </script>
+        <meta property="og:title" content="AI and Emergency Medical Services – RHIhub Toolkit">
+        <meta name="twitter:description" content="Explains how AI is helping to guide first responders in making decisions in real-time.">
+            <meta property="og:image" content="https://www.ruralhealthinfo.org/assets/6613-31721/ai-toolkit.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="https://www.ruralhealthinfo.org/assets/6613-31721/ai-toolkit.png">
+            <meta name="crh:meta" content="RHIhub"
+                            data-search_section="Toolkits"
+                            data-search_date="2026-09-23"
+            >
+        <script type="application/x.crh_page_meta">
+                {
+    "search": {
+        "date_label": "Added"
+    }
+}
+            </script>
+            </head>
+    <body data-bs-no-jquery>
+                    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB8DXP7"
+                          height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+            <header id="top">
+    <div class="container-fluid">
+        <a id="skip-to-main" class="visually-hidden-focusable" href="#main" data-noindex="1">Skip to main content</a>
+        <div class="row d-none d-print-flex">
+            <div class="col-sm-12 col-md-12"><picture><source
+                        srcset="/assets/100-739/rhihub-logo.png" media="print"><img
+                        src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                        alt="Rural Health Information Hub" width="350" height="93"></picture></div>
+        </div>
+        <div class="row clearfix pt-3 pb-1 d-print-none">
+            <div class="col-sm-4 col-md-4">
+                <a href="/" style="text-decoration: none !important;"><picture><source
+                            srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" media="print"><img
+                            src="/assets/100-738/rhihub-logo.png" width="405" height="98"
+                            class="logo img-fluid" alt="" fetchpriority="high"></picture>
+                                            <div class="header-h1">Rural Health Information Hub</div>
+                                    </a>
+            </div>
+
+            <div id="header-right" class="col-sm-8 col-md-8 text-right d-none d-sm-block">
+                    <a href="/alerts">Updates &amp; Alerts</a>&nbsp; | &nbsp;<a href="/about">About RHIhub</a>&nbsp; | &nbsp;<a href="/contact">Contact Us</a>
+                                    <form id="main-search" method="get" action="/search" role="search" class="search-top float-right">
+                        <div class="input-group" style="width: 25em;">
+                            <input name="q" type="search" class="form-control" placeholder="Search" aria-label="search text" value="">
+                            <button class="btn btn-primary" type="submit">Search</button>
+                        </div>
+                    </form>
+                            </div>
+        </div>
+    </div>
+</header>
+        <nav id="main-nav" aria-label="primary">
+    <div class="navbar navbar-expand-sm navbar-default">
+        <div class="container-fluid">
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-menu"
+                    aria-controls="main-menu" aria-expanded="false">
+                Menu
+            </button>
+                            <form method="get" action="/search" role="search" class="d-sm-none flex-grow-1" style="padding: 10px 10px 10px 0;">
+                    <div class="input-group">
+                        <input name="q" type="text" class="form-control" aria-label="search text">
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </div>                </form>
+            
+            <div class="collapse navbar-collapse" id="main-menu">
+                <ul class="navbar-nav" role="menubar">
+                    <li
+                        class="nav-item dropdown"
+                        role="menuitem"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                    >
+                        <a
+                            href="/library"
+                            class="nav-link dropdown-toggle"
+                        >Online <br class="d-none d-sm-inline">Library
+                            </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/funding">Funding &amp; Opportunities</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/news">News</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/events">Calendar of Events</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/organizations">Organizations</a>
+                            </li>
+                            <li role="menuitem" class="last">
+                                <a class="dropdown-item" href="/resources"
+                                >Resources</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li
+                        class="nav-item dropdown"
+                        role="menuitem"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                    >
+                        <a
+                            href="/guides"
+                            class="nav-link dropdown-toggle"
+                        >Topics &amp; <br class="d-none d-sm-inline">States
+                            </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/topics">Topic Guides</a>
+                            </li>
+                            <li role="menuitem" class="last">
+                                <a class="dropdown-item" href="/states">State Guides</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li
+                        class="nav-item dropdown"
+                        role="menuitem"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                    >
+                        <a
+                            href="/visualizations"
+                            class="nav-link dropdown-toggle"
+                        >Rural Data <br class="d-none d-sm-inline">Visualizations
+                            </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/data-explorer">Rural Data Explorer</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/charts">Chart Gallery</a>
+                            </li>
+                            <li role="menuitem" class="last">
+                                <a class="dropdown-item" href="/rural-maps">Maps</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li
+                        class="nav-item dropdown"
+                        role="menuitem"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                    >
+                        <a
+                            href="/case-studies-conversations"
+                            class="nav-link dropdown-toggle"
+                        >Case Studies &amp; <br class="d-none d-sm-inline">Conversations
+                            </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/project-examples">Rural Health Models &amp; Innovations</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/rural-monitor">Rural Monitor</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/podcast">Exploring Rural Health Podcast</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/webinars">RHIhub Webinars</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/videos">RHIhub Videos</a>
+                            </li>
+                            <li role="menuitem" class="last">
+                                <a class="dropdown-item" href="/philanthropy">Rural Health Philanthropy</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li
+                        class="nav-item dropdown"
+                        role="menuitem"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                    >
+                        <a
+                            href="/success"
+                            class="nav-link dropdown-toggle"
+                        >Tools for <br class="d-none d-sm-inline">Success
+                            </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/am-i-rural">Am I Rural?</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/toolkits">Toolkits and Guides</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/forhp-funded-programs">FORHP Funded Programs</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/starting-points">Starting Points</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/econtool">Economic Impact Analysis Tool</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/community-health">Community Health Gateway</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/new-approaches">Testing New Approaches</a>
+                            </li>
+                            <li role="menuitem">
+                                <a class="dropdown-item" href="/care-management">Care Management Reimbursement</a>
+                            </li>
+                            <li role="menuitem" class="last">
+                                <a class="dropdown-item" href="/hospital-ta">FORHP Hospital &amp; RHC TA Finder</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+        
+        <div id="main-container">
+                            <div class="container">
+                    <div class="row mb-3">
+                           <nav class="sidebar sidebar-left col-sm-12 col-md-4 d-none d-md-block" aria-label="secondary">
+        
+    <p class="left-nav-header">
+        In this Toolkit
+    </p>
+
+    <p>
+        <strong>Modules</strong>
+    </p>
+
+    <ul class="sectionNav1-toolkit">
+        <li><a href="/toolkits/ai/1/introduction">1: Introduction</a>
+            <ul>
+                <li>
+                    <a href="/toolkits/ai/1/overview">Overview</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/1/deciding-whether-to-adopt-ai">Deciding Whether to Adopt AI</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/1/pathways-to-implementing-ai">Pathways to Implementing AI</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/1/selecting-ai-tools">Selecting AI Tools</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/1/data-governance-and-responsible-use">Data Governance and Responsible Use</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/1/ai-frameworks-and-guiding-principles">AI Frameworks and Guiding
+                        Principles</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/1/opportunities-for-ai">Opportunities for AI</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/1/limitations-and-challenges">Limitations and Challenges</a>
+                </li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="/toolkits/ai/2/program-models">2: Program Models</a>
+            <ul>
+                <li>
+                    <a href="/toolkits/ai/2/clinical-support">Clinical Decision Support</a>
+                    <ul>
+                        <li>
+                            <a href="/toolkits/ai/2/clinical-support/image-analysis">AI-Powered Image Analysis</a>
+                        </li>
+                        <li>
+                            <a href="/toolkits/ai/2/clinical-support/predictive-analytics">AI-Enabled Predictive
+                                Analytics</a>
+                        </li>
+                        <li>
+                            <a href="/toolkits/ai/2/clinical-support/discharge-assistants">AI Discharge Assistants</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/2/access-delivery">Access and Delivery</a>
+                    <ul>
+                        <li>
+                            <a href="/toolkits/ai/2/access-delivery/telehealth">AI-Powered Telehealth</a>
+                        </li>
+                        <li>
+                            <a href="/toolkits/ai/2/access-delivery/remote-patient-monitoring">AI-Powered Remote Patient
+                                Monitoring</a>
+                        </li>
+                        <li>
+                            <a href="/toolkits/ai/2/access-delivery/conversational-agents">AI Conversational Agents</a>
+                        </li>
+                        <li>
+                            <a href="/toolkits/ai/2/access-delivery/emergency-medical-services">AI and Emergency Medical
+                                Services</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/2/operational-financial">Operational &amp; Financial Management</a>
+                    <ul>
+                        <li>
+                            <a href="/toolkits/ai/2/operational-financial/clinical-documentation">AI-Assisted Clinical
+                                Documentation</a>
+                        </li>
+                        <li>
+                            <a href="/toolkits/ai/2/operational-financial/coding-and-billing">AI-Assisted Coding and
+                                Billing</a>
+                        </li>
+                        <li>
+                            <a href="/toolkits/ai/2/operational-financial/appointment-scheduling">AI-Assisted
+                                Appointment Scheduling</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+
+        <li><a href="/toolkits/ai/3/program-clearinghouse">3: Program Clearinghouse</a></li>
+
+        <li><a href="/toolkits/ai/4/implementation-considerations">4: Implementation Considerations</a>
+            <ul>
+                <li>
+                    <a href="/toolkits/ai/4/provider-patient-relationship">The Provider-Patient Relationship</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/4/training-and-capacity-building">Training and Capacity Building</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/4/clinical-champions">Clinical Champions</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/4/deskilling-and-non-skilling-workforce">Deskilling and Non-skilling in the
+                        Workforce</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/4/leadership">Leadership</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/4/trust-and-understanding">Trust and Understanding in Healthcare AI</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/4/privacy-security-and-ethical-considerations">Privacy, Security, and Ethical
+                        Considerations</a>
+                </li>
+            </ul>
+        </li>
+
+        <li><a href="/toolkits/ai/5/evaluation-considerations">5: Evaluation Considerations</a>
+            <ul>
+                <li>
+                    <a href="/toolkits/ai/5/cross-cutting-evaluation-considerations">Cross-Cutting Evaluation
+                        Considerations</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/5/evaluation-questions">Evaluation Questions for Rural AI Programs</a>
+                </li>
+            </ul>
+        </li>
+
+        <li><a href="/toolkits/ai/6/funding-and-sustainability">6: Funding and Sustainability</a>
+            <ul>
+                <li>
+                    <a href="/toolkits/ai/6/sustainability-questions">Sustainability Questions to Consider</a>
+                </li>
+                <li>
+                    <a href="/toolkits/ai/6/funding-sources">Funding Sources</a>
+                </li>
+            </ul>
+        </li>
+
+        <li><a href="/toolkits/ai/7/dissemination">7: Dissemination</a>
+            <ul>
+                <li><a href="/toolkits/ai/7/importance-of-dissemination">Importance of Dissemination</a></li>
+            </ul>
+        </li>
+        <li><a href="/toolkits/ai/about">About This Toolkit</a></li>
+    </ul>
+
+        </nav>
+    <div class="clearfix col-sm-12 col-md-8 border-main-twocol layout-2-col">
+                                    <nav class="breadcrumb_navigation breadcrumb_navigation_nonmobile"
+             aria-label="breadcrumb">
+            <ol vocab="http://schema.org/" typeof="BreadcrumbList"><li property="itemListElement" typeof="ListItem"><a href="/" property="item" typeof="WebPage"><span property="name">Rural Health</span></a><meta property="position" content="1">
+                    </li><li property="itemListElement" typeof="ListItem"><a href="/success" property="item" typeof="WebPage"><span property="name">Tools for Success</span></a><meta property="position" content="2">
+                    </li><li property="itemListElement" typeof="ListItem"><a href="/toolkits" property="item" typeof="WebPage"><span property="name">Evidence-based Toolkits</span></a><meta property="position" content="3">
+                    </li><li property="itemListElement" typeof="ListItem"><a href="/toolkits/ai" property="item" typeof="WebPage"><span property="name">AI in Rural Healthcare Toolkit</span></a><meta property="position" content="4">
+                    </li></ol>
+        </nav>
+                         <nav class="breadcrumb_navigation breadcrumb_navigation_mobile" aria-label="breadcrumb">
+            <ol>
+                                    <li>
+                                                    <a href="/toolkits/ai/2/access-delivery">
+                                <span>Access and Delivery</span>
+                            </a>
+                                            </li>
+                            </ol>
+        </nav>
+            <main id="main">
+            <button id="crh-toggle-leftnav" type="button" class="btn btn-primary d-block d-md-none d-print-none" data-noindex="1">
+                <span>View more</span>
+            </button>
+            
+    <h1>
+        AI and Emergency Medical Services
+    </h1>
+
+    <p>
+        AI (artificial intelligence) is helping rural emergency medical services (EMS) teams deliver safer, faster, and
+        more coordinated care, both in the field and during transport. Because rural EMS agencies often face long travel
+        times, limited staff, and fewer specialty care resources, AI tools can help fill these gaps. AI has a <a
+            href="https://alliedmedtraining.com/the-role-of-artificial-intelligence-in-ems/">range of applications in
+        EMS</a>, including supporting real-time clinical decisions in the field, improving communication with hospitals,
+        and strengthening EMS operations so teams can focus on patient care.
+    </p>
+
+    <p>
+        AI offers several benefits for rural EMS:
+    </p>
+
+    <ul>
+        <li>
+            Accelerating time-critical decisions
+        </li>
+        <li>
+            Improving the accuracy of assessments in the field
+        </li>
+        <li>
+            Supporting better communication with receiving hospitals
+        </li>
+        <li>
+            Reducing cognitive load for clinicians during high-stress situations
+        </li>
+        <li>
+            Standardizing documentation and workflows
+        </li>
+        <li>
+            Helping EMS agencies use limited resources more effectively
+        </li>
+    </ul>
+
+    <p>
+        AI tools help strengthen rural EMS agencies and systems by enabling teams to deliver faster, more reliable, and
+        better supported emergency care.
+    </p>
+
+    <h2>
+        Clinical Decision Support in the Field
+    </h2>
+
+    <p>
+        AI tools can analyze symptoms, vital signs, and patient history in real time to help EMS personnel assess risk
+        and prioritize care. This support is especially valuable in rural settings, where specialty care services are
+        often far away and transport times are longer.
+    </p>
+
+    <p>
+        Examples of clinical applications of AI in rural EMS and acute care include:
+    </p>
+
+    <ul>
+        <li>
+            Early <a
+                href="https://www.acc.org/latest-in-cardiology/articles/2025/10/24/16/56/tues-554pm-ai-tct-2025">detection
+            of heart attacks</a> using AI-assisted ECG analysis
+        </li>
+        <li>
+            Identifying high-risk patients based on real-time vital signs patterns
+        </li>
+        <li>
+            Predicting cardiac arrest or respiratory failure using pre-hospital data (initial paramedic assessments)
+        </li>
+        <li>
+            Supporting stroke assessment, trauma response, and sepsis triage
+        </li>
+        <li>
+            Enhancing routing decisions based on hospital capacity and availability
+        </li>
+    </ul>
+
+    <p>
+        When combined with telemedicine or remote clinical consultations, AI can provide EMS teams with immediate expert
+        input, improving triage accuracy and reducing time to critical interventions.
+    </p>
+
+    <h2>
+        Operational Improvements
+    </h2>
+
+    <p>
+        Beyond clinical care, AI can strengthen the operational side of EMS systems by improving dispatch and
+        administrative workflows. These efficiencies can help rural EMS agencies reduce costs, shorten response times,
+        and better manage limited staff and equipment.
+    </p>
+
+    <p>
+        Examples of operational applications of AI in rural EMS and acute care include:
+    </p>
+
+    <ul>
+        <li>
+            Optimizing dispatch and deployment decisions
+        </li>
+        <li>
+            Prioritizing ambulance response using AI-enhanced incoming 911 call analysis
+        </li>
+        <li>
+            Predicting service demand to position crews and equipment more effectively
+        </li>
+        <li>
+            Streamlining documentation through automated reporting
+        </li>
+        <li>
+            Supporting billing, reimbursement, and other revenue cycle processes
+        </li>
+        <li>
+            Enabling clearer, real-time communication between EMS teams and hospitals
+        </li>
+    </ul>
+
+    <p>
+        AI does not replace EMS providers. Instead, it supports them by providing better information, clearer
+        priorities, and faster access to decision and expert support.
+    </p>
+
+    <h2>
+        Examples of Rural Programs Using AI for EMS and Acute Care Support
+    </h2>
+
+    <ul>
+        <li>
+            In rural<strong> </strong>Iowa,<strong> </strong>EMS agencies are using an <a
+                href="https://www.public-health.uiowa.edu/news-items/developing-smarter-stroke-routing-for-rural-ems-systems/">AI-enabled
+            mobile app to help identify and route stroke patients</a> more accurately. The app analyzes symptoms and
+            vital signs at the point of triage, giving paramedics real-time support in recognizing stroke signs and
+            symptoms in the field. It also evaluates each patient's situation and recommends the most appropriate
+            hospital destination based on real-time data. This approach helps EMS teams make faster, more confident
+            decisions, minimizes transport delays, and ensures patients are taken directly to facilities equipped for
+            stroke intervention.
+        </li>
+    </ul>
+
+    <h2>
+        Considerations for Implementation
+    </h2>
+
+    <p>
+        Human oversight and governance are essential when integrating AI into rural EMS systems. Agencies should
+        establish clear governance structures, review committees, and protocols to ensure clinicians and providers
+        retain final decision-making authority. These guardrails can prevent overreliance on automated recommendations
+        and help maintain safety and clinical judgment in the field.
+    </p>
+
+    <p>
+        Operational readiness is another important implementation consideration. To effectively use AI tools, rural EMS
+        programs must ensure they have reliable connectivity in ambulances, appropriate cybersecurity protections, and
+        seamless integration with existing dispatch, documentation, and hospital communication systems. Training and
+        onboarding are also important to prepare workforce and build confidence, especially in areas with limited staff,
+        older equipment, or fewer transport units.
+    </p>
+
+    <p>
+        Planning for resource constraints is critical in rural areas. Limited funding, geographic barriers, few
+        ambulances, and workforce shortages can affect how and when AI tools are deployed. Agencies may need to phase
+        implementation, seek external funding, or prioritize solutions that offer the greatest value with the fewest
+        operational demands. Addressing these constraints upfront supports more sustainable and realistic adoption.
+    </p>
+
+    <h2>
+        Resources to Learn More
+    </h2>
+
+    <p>
+        <a href="https://ajhcs.org/articles/applying-artificial-intelligence-to-ems-strategy">Applying Artificial
+        Intelligence to EMS Strategy</a><br>
+        Document<br>
+        Explores the benefits, risks, limitations, and implementation challenges of current and emerging AI technologies
+        in EMS.<br>
+        <span class="source">Author(s): Bauter, E.<br>
+            Citation: American Journal of Healthcare Strategy, 1(3)<br>
+            Date: 9/2025</span>
+    </p>
+        </main>
+    </div>
+                    </div>
+                                    </div>
+                    </div>
+
+        <footer>
+            <div class="container mb-3">
+            <hr>
+            <p class="disclaimer">
+                As an information clearinghouse on rural health issues, RHIhub provides access to a wide range of
+                resources on relevant topics. Inclusion on RHIhub does not imply endorsement of, or agreement with,
+                the contents by RHIhub or the Health Resources and Services Administration.
+            </p>
+        </div>
+    
+    <div class="wrapper">
+        <div class="container-fluid">
+            <div class="row clearfix mb-3">
+                <div class="col-sm-8 col-md-8">
+                    <p>
+                        &copy; 2002&#8211;2026 Rural Health Information Hub. All rights reserved.
+                    </p>
+
+                    <p>Phone: 1-800-270-1898<br>
+                        Email: <a href="mailto:info@ruralhealthinfo.org">info@ruralhealthinfo.org</a>
+                    </p>
+
+                    <div class="d-md-none pb-3">
+                        <a href="/alerts">Updates &amp; Alerts</a> |
+                        <a href="/about">About RHIhub</a> |
+                        <a href="/contact">Contact Us</a></div>
+                    <a href="/other/accessibility">Accessibility</a> |
+                    <a href="/other/disclaimer">Disclaimer</a> |
+                    <a href="/other/editorial-ai-policy">Editorial &amp; AI Policy</a> |
+                    <a href="/other/privacy">Privacy Policy</a> |
+                    <a href="/sitemap">Sitemap</a>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="connect pb-1">
+                        Connect with Us
+                    </div>
+
+                    <div id="footer-connect">
+                        <a href="https://www.facebook.com/RHIhub"><img loading="lazy"
+                                src="/assets/321-17988/facebook-logo.svg" width="44" height="44" alt="Facebook"></a>
+                        <a href="https://www.linkedin.com/company/ruralhealthinfo/"><img loading="lazy"
+                                src="/assets/1078-25761/linkedIn-logo.svg" width="44" height="44" alt="Linkedin"></a>
+                        <a href="https://www.youtube.com/channel/UCA24bL6zHNG8xUbuU_gT1PQ"><img loading="lazy"
+                                src="/assets/322-25763/youtube-logo.svg" alt="YouTube" width="44" height="44"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row clearfix">
+                <div class="col-sm-12 col-md-12 ">
+                    <p>
+                        RHIhub is a project of the <a href="https://ruralhealth.und.edu">Center for Rural Health</a>
+                        located within the <a href="https://med.und.edu">School of Medicine &amp; Health Sciences</a> at
+                        the University of North Dakota.
+                    </p>
+
+                    <p class="source pt-3">The Rural Health Information Hub is supported by the Health Resources
+                        and Services Administration (HRSA) of the U.S. Department of Health and Human Services (HHS)
+                        under Grant Number U56RH05539 (Rural Assistance Center for Federal Office of Rural Health
+                        Policy Cooperative Agreement). Any information, content, or conclusions on this website are
+                        those of the authors and should not be construed as the official position or policy of, nor
+                        should any endorsements be inferred by HRSA, HHS or the U.S. Government.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="crh-back-to-top">
+        Back To Top
+    </div>
+</footer>
+            
+    <script type="module" src="/static/js/toolkit_nav.js?t=1798737351"></script>
+    </body>
+</html>
+
