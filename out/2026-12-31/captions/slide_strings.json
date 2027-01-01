@@ -1,0 +1,116 @@
+[
+ {
+  "n": 1,
+  "kick": "Texas ambulances",
+  "h": "AI in the ambulance. Will anyone tell you?",
+  "d": "AI can already read a heart tracing. Texas health officials just proposed what ambulance services should do when it helps treat you. Drawn to illustrate.",
+  "labels": null,
+  "claims": [
+   "c5",
+   "c38",
+   "c40"
+  ]
+ },
+ {
+  "n": 2,
+  "kick": "State law",
+  "h": "State law already says you must be told",
+  "d": "If AI is used in your care, the provider has to tell you you're interacting with it. That took effect a year ago. Each tick on the band is one day.",
+  "labels": null,
+  "claims": [
+   "c16",
+   "c17",
+   "c19"
+  ]
+ },
+ {
+  "n": 3,
+  "kick": "How soon",
+  "h": "In an emergency, telling you can wait",
+  "d": "Normally it's due by the day care first begins. In an emergency the law says as soon as reasonably possible. The state's new line says as soon as possible after the response.",
+  "labels": null,
+  "claims": [
+   "c18",
+   "c6"
+  ]
+ },
+ {
+  "n": 4,
+  "kick": "What AI can read",
+  "h": "In one study, AI caught more heart attacks",
+  "d": "One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one in 100.",
+  "labels": [
+   "Without AI, 71",
+   "With AI, 92"
+  ],
+  "claims": [
+   "c38",
+   "c39"
+  ]
+ },
+ {
+  "n": 5,
+  "kick": "The new line",
+  "h": "Now one line would put it in writing",
+  "d": "The state proposes adding a policy for telling patients about AI to the papers for an ambulance service license. It's the last of 31 items.",
+  "labels": null,
+  "claims": [
+   "c5",
+   "c7",
+   "c1"
+  ]
+ },
+ {
+  "n": 6,
+  "kick": "How big this is",
+  "h": "Texas counts 745 EMS providers",
+  "d": "By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. Each toy ambulance is one provider.",
+  "labels": null,
+  "claims": [
+   "c32",
+   "c34"
+  ]
+ },
+ {
+  "n": 7,
+  "kick": "The next paragraph",
+  "h": "The next paragraph lets these six skip it",
+  "d": "As printed, the list doesn't apply to license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups. The state law itself doesn't change.",
+  "labels": [
+   "Renewals",
+   "Cities",
+   "Counties",
+   "Emergency districts",
+   "Hospitals",
+   "Volunteer groups",
+   "Other first licenses"
+  ],
+  "claims": [
+   "c9",
+   "c8",
+   "c17"
+  ]
+ },
+ {
+  "n": 8,
+  "kick": "Another rule",
+  "h": "Behavior analysts have to ask first",
+  "d": "A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.",
+  "labels": null,
+  "claims": [
+   "c43",
+   "c44"
+  ]
+ },
+ {
+  "n": 9,
+  "kick": "Your turn",
+  "h": "Tell the state by February 1st",
+  "d": "Comments close 31 days after the January 1st notice. Put Comments on Proposed Rule 26R019 in the subject line. Each fence post is one day.",
+  "labels": null,
+  "claims": [
+   "c10",
+   "c46"
+  ]
+ }
+]

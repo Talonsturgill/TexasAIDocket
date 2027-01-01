@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css"></head><body>
+<canvas id="art" width="2160" height="2700"></canvas><div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px;top:140px;width:900px">Kit test</h1><p class="dek" id="dek" data-follow="16" style="left:80px;width:700px">A flat test shot.</p>
+<script src="@@ASSETS@@/js/noise.js"></script><script src="@@ASSETS@@/js/txtype.js"></script><script src="@@ASSETS@@/js/txcolor.js"></script><script src="@@ASSETS@@/js/txpost.js"></script><script src="@@ASSETS@@/js/txdeck.js"></script><script src="@@ASSETS@@/js/txlook.js"></script><script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script><script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';import { init } from '@@ASSETS@@/js/txthree.js';import { initKit } from '@@ASSETS@@/js/txkit.js';
+window.renderReady=(async()=>{const { TXT, K, gl, W } = await CH.boot(THREE, init, initKit, { kicker:'Test', counter:'01 / 09', src:'c1' });
+const fov=30, from=[2.4, 1.7, 3.0], look=[0.1, 0.6, 0];
+const R=CH.stage(TXT,gl,W,{fov,near:0.1,far:3000});TXT.frame(R,{fov,from,look});
+TXT.studio(R,Object.assign(CH.studioOpts(),{w:9,d:9,h:5}));CH.put(K.make('ambulance_cot',{}));const m=CH.put(K.make('field_monitor',{}));m.scale.setScalar(2);m.position.set(-1.1,0,0.9);m.rotation.y=0.7;
+CH.rig(TXT,R,W,9,look);
+const shot=await TXT.snapshot(R,{stage:false});const cx=CH.develop(shot,gl);CH.seat(cx,{sel:'.hook, .dek'});TXDECK.finish(cx);return true;})();
+</script></body></html>

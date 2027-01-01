@@ -1,0 +1,78 @@
+{
+ "winner": "neither",
+ "why": "Both candidates close on the excluded substance. The last shipped caption (2026-12-30) closed by asking the one question the decision leaves open, and the brief takes that off the menu. A ends \"Will the adopted rule still read the way it was printed?\" and B ends \"Will the rule it adopts read like column one or column two?\", which is the same open question. B also opens on \"Comments close February 1st, 2027.\", the doctrine's own example shape for the deadline move (\"Comments close September 4th.\"), so it fits any comment window on any docket and reads as a template. B narrates its scaffolding (\"Column one is the agency's own summary.\" / \"Column two is the rule as printed.\") and says \"The agency doesn't say which column it means\", an absence scoped wider than the claims file (c9 note, where only parts of the proposal were read) that leans toward stating intent. A has the better opening. \"Filed December 14th, printed New Year's Day.\" is seven words, traces to the c1 filing line and the issue date, sounds like a person, and doesn't answer the cover. A's weak spots are \"put new ambulance license rules in the January 1st, 2027 Texas Register\", which never says proposed, and the orphan \"The tools can help.\", a generalization no claim carries, placed before a hospital study that has nothing to do with the rule. The rewrite below keeps A's opening and ladder, grafts in B's verbatim c3 quote and its July plan line (c35), cuts the UTHealth paragraph so nothing hints at ambulance AI use, and moves the close to name what happens next and when, with the date inside the question.",
+ "violations": [
+  {
+   "candidate": "a",
+   "rule": "closing substance excluded by the ledger (last run asked the one question the decision leaves open)",
+   "line": "Will the adopted rule still read the way it was printed?"
+  },
+  {
+   "candidate": "a",
+   "rule": "unclaimed generalization, no claim id",
+   "line": "The tools can help."
+  },
+  {
+   "candidate": "a",
+   "rule": "brief requires the proposal be named as a proposal, stay inside the quote",
+   "line": "The Texas Department of State Health Services put new ambulance license rules in the January 1st, 2027 Texas Register."
+  },
+  {
+   "candidate": "b",
+   "rule": "closing substance excluded by the ledger (open question)",
+   "line": "Will the rule it adopts read like column one or column two?"
+  },
+  {
+   "candidate": "b",
+   "rule": "anti-template law, first line is the doctrine's example shape with the noun-free date swapped",
+   "line": "Comments close February 1st, 2027."
+  },
+  {
+   "candidate": "b",
+   "rule": "scaffolding narrating the structure",
+   "line": "Column one is the agency's own summary."
+  },
+  {
+   "candidate": "b",
+   "rule": "absence scoped beyond the document read, edges toward agency intent (brief says don't say what the agency meant)",
+   "line": "The agency doesn't say which column it means."
+  }
+ ],
+ "rewrite_brief": "Done here, the one rewrite. It keeps A's first line and ladder, uses B's verbatim c3 quote and c35 plan, drops the UTHealth paragraph, and closes on what happens next with March 2027 inside the question. The showrunner must run caption_check on it and confirm 31 (items A to EE) and February 1st, 2027 (issue plus 31 days) are in the computed set before shipping.",
+ "opening_move": "the quiet decision",
+ "structure": "ladder",
+ "closing_move": "name what happens next and when",
+ "claim_ids_used": [
+  "c1",
+  "c3",
+  "c5",
+  "c7",
+  "c9",
+  "c10",
+  "c16",
+  "c17",
+  "c18",
+  "c19",
+  "c35"
+ ],
+ "fact_trace": {
+  "Filed December 14th": "c1 note, filing line 'Filed with the Office of the Secretary of State on December 14, 2026'",
+  "printed New Year's Day / January 1st, 2027 Texas Register": "c1 url path issue-...-2027-01-01, verification_note",
+  "proposed": "c1 'proposes an amendment to \u00a7157.2' and note 'This is a proposal'",
+  "policy and process to tell a patient when AI is used to treat or diagnose them": "c5",
+  "last of 31 items": "c7 note, (A) to (EE) with (EE) last; 31 is a letter count that must sit in the computed set",
+  "whole list doesn't apply to renewals and the five kinds of applicant": "c9 quote",
+  "summary quote": "c3 quote, verbatim",
+  "summary names no exception": "c3 note 'The summary states no exception.'",
+  "none of it changes state law": "c9 note 'The statute (c17) applies on its own terms whatever the rule exempts.'",
+  "HB 149 a year ago": "c19",
+  "provider of the care tells you you're interacting with AI": "c16, c17",
+  "timing": "c18",
+  "Comments close February 1st, 2027": "c10, computed as issue date plus 31 days per the c10 note and the brief",
+  "subject line": "c10 note",
+  "July plan for March 2027 adoption": "c35"
+ },
+ "caption": "Filed December 14th, printed New Year's Day.\n\nTexas health officials proposed new ambulance license rules, and one line is about AI. An EMS provider applying for a license would hand in a policy to tell a patient when AI is used to treat or diagnose them. It's the last of 31 items on the list.\n\nAs printed, the next paragraph says that list doesn't apply to license renewals. It also leaves out cities, counties, emergency services districts, hospitals and volunteer groups. The agency's own summary says the rule \"requires EMS providers to inform patients\" and names no exception.\n\nState law doesn't change. For a year now, the provider of your care has had to tell you when you're interacting with AI.\n\nComments close February 1st. Put \"Comments on Proposed Rule 26R019\" in the subject line. The agency planned adoption for March. Will the AI line still skip renewals by then?\n\n#TexasEMS #DSHS #HB149",
+ "first_comment": "Sources\nc1 DSHS proposal filed December 14th, published in the January 1st, 2027 Texas Register https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html\nc3 DSHS section by section summary of 157.11 https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html\nc5 Proposed 157.11(c)(7)(EE), the AI disclosure policy https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html\nc7 Documents that must accompany a license application https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html\nc9 Paragraph (8), renewals and five kinds of applicant https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html\nc10 Comment window and subject line https://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html\nc16 Business and Commerce Code 552.051(b) https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm\nc17 Business and Commerce Code 552.051(f) https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm\nc18 Timing of the disclosure, 552.051(f) https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm\nc19 HB 149 history note, effective January 1st, 2026 https://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm\nc35 DSHS Texas PCC proposed rule briefing, July 2026 https://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf",
+ "showrunner_note": "Cut from 1,324 to the 900 character band and the years dropped, since the post goes out on January 1st, 2027. The brief had given the wrong length."
+}
