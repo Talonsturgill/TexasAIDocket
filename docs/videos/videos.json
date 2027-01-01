@@ -2,6 +2,26 @@
   "media_base": "https://raw.githubusercontent.com/Talonsturgill/TexasAIDispatch/main",
   "videos": [
     {
+      "id": "2027-01-01-the-seat-nobody-wants",
+      "date": "2027-01-01",
+      "title": "The seat nobody wants",
+      "caption": "A contractor beta tested a dirt roller with nobody in the seat on an airport project in Salado. It says the machine did the work correctly, though its commercial and high-end home jobs still aren't feasible because of safety and access.",
+      "video": "/runs/2027-01-01/dispatch.mp4",
+      "poster": "/runs/2027-01-01/poster.png",
+      "video_mobile": "/runs/2027-01-01/dispatch-720.mp4",
+      "poster_thumb": "/runs/2027-01-01/poster-540.jpg",
+      "county": "Bell",
+      "beat": "construction",
+      "entities": [
+        "Crewline",
+        "Dynamic Site Solutions",
+        "Salado",
+        "Bell County",
+        "drum roller",
+        "survey stake"
+      ]
+    },
+    {
       "id": "2026-12-31-the-falls-that-never-happened",
       "date": "2026-12-31",
       "title": "The falls that never happened",
