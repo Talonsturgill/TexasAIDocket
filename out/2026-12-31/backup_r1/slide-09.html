@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 9 of 9, YOUR TURN (c10 c46). LOOK V2 explainer.
+     THE MAILBOX AND THE FENCE. A low eye (0.85 m) stands on a caliche ranch road on a clear Hill Country morning.
+     A dented galvanized rural mailbox on a weathered cedar post stands big at the right, red flag up, its door dropped open
+     on a white envelope. A fence of exactly FIG.window_days cedar posts, one per day of the comment window, starts at the
+     left edge and runs away beside the road, bends right and climbs a green rise to its last post, and a small ambulance
+     drives off over the crest past it. The key is the morning sun from behind the left shoulder. Type in the tall sky, top left. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:620px; text-align:left">Tell the state by February 1st</h1>
+<p class="dek" id="dek" data-follow="18" style="left:82px; width:540px">Comments close 31 days after the January 1st notice. Put Comments on Proposed Rule 26R019 in the subject line. Each fence post is one day.</p>
+<script>window.FIG = {"window_days": 31};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+const FOV = 40;
+const EYE = 0.85;
+const CAM = [0, EYE, 0];
+const LOOK = [0, EYE, -60];
+const KEY = { az: -40, el: 26 };            /* the morning sun behind the left shoulder: casts run back and to the right */
+/* the fence line, a cubic in plan (x, z), from the left edge, away beside the road, bending right up the rise */
+const FENCE = [[-3.4, -13], [-3.6, -45], [-2.2, -80], [8, -125]];
+const ROAD_OFF = 2.6, ROAD_W = 2.9;          /* road centre to the right of the fence, metres; road width */
+const MB = { x: 0.7, z: -3.45, yaw: -0.6, postH: 1.12 };   /* the mailbox */
+
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+/* the land: flat where the camera stands, a green rise to 7 m by 125 m out, and far hills behind in haze */
+const hAt = (x, z) => { const d = -z; return 7 * ss(45, 125, d) + ss(170, 270, d) * (9 + 4 * Math.sin(x * 0.011 + 1.3)) + ss(300, 420, d) * (8 + 5 * Math.sin(x * 0.007 - 0.4)); };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).length !== 1 || FIG.window_days !== 31) throw new Error('frame 9 carries exactly FIG.window_days');
+  const NPOST = FIG.window_days;
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'Your turn', counter: '09 / 09', src: 'c10 c46', fit: { min: 80, max: 98, maxLines: 2 } });
+  CH.follow();
+  const WORLD = Object.assign({}, W, { clouds: 0.2, fogDensity: 0.0019 });
+  const R = CH.stage(TXT, gl, WORLD, { fov: FOV, near: 0.05, far: 2500 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.sky(R, WORLD);
+  TXT.deckRig(R, CH.rigSpec(WORLD, 48, 4096), Object.assign(CH.rigOpts([-1.5, 0, -20], { distance: 90, shadowFar: 220, normalBias: 0.02 }), { light: KEY }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0003; l.shadow.normalBias = 0.02; l.shadow.radius = 3; } });
+  R.scene.environmentIntensity = 0.7;
+
+  const rng = CH.rng(20261209);
+  const tex = (w, h, paint, rep, data) => { const t = CH.canvasTex(THREE, w, h, paint, rep); if (data) t.colorSpace = THREE.NoColorSpace; return t; };
+  const shadeAll = (g, cast = true) => { g.traverse((m) => { if (m.isMesh) { m.castShadow = cast; m.receiveShadow = true; } }); return g; };
+
+  /* ---------- the land ---------- */
+  {
+    const S = 900, N = 300, geo = new THREE.PlaneGeometry(S, S, N, N); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, -S / 2 + 40);
+    const P = geo.attributes.position, col = new Float32Array(P.count * 3), c = new THREE.Color();
+    const gold = new THREE.Color(0xd9b24a), straw = new THREE.Color(0xe6c86a), green = new THREE.Color(0x63ad4c), deep = new THREE.Color(0x3f8f58), far = new THREE.Color(0x4f9a78);
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), z = P.getZ(i), d = -z; P.setY(i, hAt(x, z));
+      const n = TX.fbm2(x * 0.05, z * 0.05, { octaves: 3 }), n2 = TX.simplex2(x * 0.013, z * 0.013);
+      c.copy(gold).lerp(straw, 0.5 + 0.5 * n).lerp(green, ss(30, 85, d) * (0.8 + 0.2 * n2)).lerp(deep, (ss(60, 110, d) * 0.45 * Math.max(0, TX.simplex2(x * 0.045 + 3, z * 0.03)) + ss(110, 200, d) * 0.5 * (0.5 + 0.5 * n2))).lerp(far, ss(220, 420, d) * 0.7);
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+    const grassMap = tex(1024, 1024, (g, w, h) => { g.fillStyle = '#d8d8d8'; g.fillRect(0, 0, w, h); const r = CH.rng(77); for (let i = 0; i < 9000; i++) { const x = r() * w, y = r() * h, l = 4 + r() * 14, v = 150 + r() * 105 | 0; g.strokeStyle = `rgba(${v},${v},${v * 0.85 | 0},0.5)`; g.lineWidth = 1 + r() * 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 4, y - l); g.stroke(); } }, [150, 150]);
+    const grassBump = tex(512, 512, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); const r = CH.rng(78); for (let i = 0; i < 5000; i++) { const v = r() > 0.5 ? 200 : 50; g.fillStyle = `rgba(${v},${v},${v},0.25)`; g.fillRect(r() * w, r() * h, 2, 5); } }, [300, 300], true);
+    const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ name: 'grass-field', vertexColors: true, map: grassMap, bumpMap: grassBump, bumpScale: 1.2, roughness: 0.95 }));
+    land.receiveShadow = true; land.userData.txGround = true; land.userData.txBevel = false; R.scene.add(land);
+  }
+
+  /* ---------- the fence line: FIG.window_days posts at equal steps along the cubic ---------- */
+  const bez = (t) => { const u = 1 - t; return [0, 1].map((i) => u * u * u * FENCE[0][i] + 3 * u * u * t * FENCE[1][i] + 3 * u * t * t * FENCE[2][i] + t * t * t * FENCE[3][i]); };
+  const dense = []; for (let i = 0; i <= 4000; i++) dense.push(bez(i / 4000));
+  const arc = [0]; for (let i = 1; i < dense.length; i++) arc.push(arc[i - 1] + Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]));
+  const TOT = arc[arc.length - 1];
+  const at = (s) => { let j = 1; while (j < arc.length - 1 && arc[j] < s) j++; const k = (s - arc[j - 1]) / Math.max(1e-6, arc[j] - arc[j - 1]); const p = dense[j - 1], q = dense[j]; return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, q[0] - p[0], q[1] - p[1]]; };
+  const postsXZ = []; for (let k = 0; k < NPOST; k++) postsXZ.push(at(TOT * k / (NPOST - 1)));
+  if (postsXZ.length !== FIG.window_days) throw new Error('fence posts ' + postsXZ.length + ' != FIG.window_days ' + FIG.window_days);
+
+  const cedarMap = tex(256, 1024, (g, w, h) => { g.fillStyle = '#9a7c60'; g.fillRect(0, 0, w, h); const r = CH.rng(31); for (let i = 0; i < 260; i++) { const x = r() * w, v = r(); g.strokeStyle = v > 0.55 ? `rgba(70,48,52,${0.2 + 0.35 * r()})` : `rgba(206,196,186,${0.15 + 0.3 * r()})`; g.lineWidth = 0.6 + r() * 3; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= h; y += 32) g.lineTo(x + Math.sin(y * 0.01 + i) * 6, y); g.stroke(); } for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(60,40,46,${0.3 + 0.3 * r()})`; g.beginPath(); g.ellipse(r() * w, r() * h, 3 + r() * 6, 8 + r() * 16, 0, 0, 6.3); g.fill(); } }, [1, 1]);
+  const cedarBump = tex(256, 1024, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); const r = CH.rng(32); for (let i = 0; i < 300; i++) { const x = r() * w; g.strokeStyle = r() > 0.5 ? 'rgba(20,20,20,0.5)' : 'rgba(235,235,235,0.35)'; g.lineWidth = 1 + r() * 3; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= h; y += 32) g.lineTo(x + Math.sin(y * 0.01 + i) * 6, y); g.stroke(); } }, [1, 1], true);
+  const cedar = new THREE.MeshStandardMaterial({ name: 'cedar-wood-weathered', map: cedarMap, bumpMap: cedarBump, bumpScale: 3, roughness: 0.88, color: 0xffffff });
+  /* a cedar post: a twisted, knotty round with a rough sawn top, standing on y = 0, leaning a little */
+  const cedarPost = (r0, hgt, seed) => {
+    const geo = new THREE.CylinderGeometry(r0 * 0.92, r0 * 1.08, hgt, 14, 12, false); const P = geo.attributes.position; const rr = CH.rng(seed);
+    const ph = rr() * 10, tw = (rr() - 0.5) * 0.8;
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = Math.atan2(z, x) + tw * (y / hgt), rad = Math.hypot(x, z); if (rad < 1e-4) { P.setY(i, y + (y > 0 ? (rr() - 0.5) * r0 * 0.3 : 0)); continue; }
+      const k = 1 + 0.13 * TX.simplex2(Math.cos(a) * 1.6 + ph, y * 3 + ph) + 0.06 * TX.simplex2(a * 3 + ph, y * 9);
+      P.setXYZ(i, Math.cos(a) * rad * k, y + (y > 0 ? Math.cos(a) * r0 * 0.18 : 0), Math.sin(a) * rad * k); }
+    geo.computeVertexNormals(); geo.translate(0, hgt / 2 - 0.02, 0);
+    const m = new THREE.Mesh(geo, cedar); m.rotation.set((rr() - 0.5) * 0.05, rr() * 6.28, (rr() - 0.5) * 0.05); m.castShadow = true; m.receiveShadow = true; return m;
+  };
+  const postTops = [];
+  postsXZ.forEach(([x, z], k) => { const y = hAt(x, z); const H = 1.3 + rng() * 0.12; const p = cedarPost(0.085 + rng() * 0.02, H, 500 + k); p.position.set(x, y, z); p.name = 'fence-post-' + (k + 1); R.scene.add(p); postTops.push([x, y, z, H]); });
+  /* four strands of galvanized wire on the road side of the posts, sagging a little between them */
+  const wire = new THREE.MeshStandardMaterial({ name: 'galv-steel-wire', color: 0xcdd3dd, metalness: 0.85, roughness: 0.35 });
+  [0.38, 0.66, 0.94, 1.2].forEach((hy) => {
+    const pts = [];
+    for (let k = 0; k < postTops.length; k++) { const [x, y, z] = postTops[k]; pts.push([x + 0.09, y + hy, z]); if (k < postTops.length - 1) { const [x2, y2, z2] = postTops[k + 1]; pts.push([(x + x2) / 2 + 0.09, (y + y2) / 2 + hy - 0.05, (z + z2) / 2]); } }
+    const w = TXT.tube(pts, 0.009, wire, { segments: pts.length * 3, radial: 5 }); w.castShadow = false; R.scene.add(w);
+  });
+
+  /* ---------- the road: a caliche ribbon to the right of the fence, on to the crest and past it ---------- */
+  const roadPts = [];
+  { for (let z = 4; z > -13; z -= 1) roadPts.push([FENCE[0][0] + ROAD_OFF, z]);
+    for (let i = 0; i <= 200; i++) { const p = at(TOT * i / 200), n = Math.hypot(p[2], p[3]) || 1; roadPts.push([p[0] - p[3] / n * ROAD_OFF, p[1] + p[2] / n * ROAD_OFF]); }
+    const e = at(TOT), n = Math.hypot(e[2], e[3]); for (let s = 2; s <= 120; s += 2) { const last = roadPts[roadPts.length - 1]; roadPts.push([last[0] + e[2] / n * 2, last[1] + e[3] / n * 2]); }
+  }
+  const roadEnd = at(TOT), roadDir = [roadEnd[2] / Math.hypot(roadEnd[2], roadEnd[3]), roadEnd[3] / Math.hypot(roadEnd[2], roadEnd[3])];
+  {
+    const pos = [], uv = [], idx = []; let v = 0;
+    for (let i = 0; i < roadPts.length; i++) { const p = roadPts[i], q = roadPts[Math.min(i + 1, roadPts.length - 1)], o = roadPts[Math.max(i - 1, 0)]; let dx = q[0] - o[0], dz = q[1] - o[1]; const n = Math.hypot(dx, dz) || 1; dx /= n; dz /= n;
+      for (const s of [-1, 1]) { const x = p[0] - dz * s * ROAD_W / 2 * -1, z = p[1] + dx * s * ROAD_W / 2 * -1; pos.push(x, hAt(x, z) + 0.035, z); uv.push(s < 0 ? 0 : 1, v); }
+      if (i) v += Math.hypot(p[0] - o[0], p[1] - o[1]) / ROAD_W; }
+    for (let i = 0; i < roadPts.length - 1; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    if (geo.attributes.normal.getY(0) < 0) { geo.setIndex(idx.map((_, j) => idx[j - (j % 3) + [0, 2, 1][j % 3]])); geo.computeVertexNormals(); }
+    const paintRoad = (bump) => (g, w, h) => { const r = CH.rng(bump ? 91 : 90); g.fillStyle = bump ? '#808080' : '#e6c88e'; g.fillRect(0, 0, w, h);
+      /* two packed wheel tracks, a weedy crown and loose edges */
+      [[0.24, 0.12], [0.76, 0.12]].forEach(([c, ww]) => { const gr = g.createLinearGradient((c - ww) * w, 0, (c + ww) * w, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, bump ? 'rgba(40,40,40,0.6)' : 'rgba(160,128,100,0.7)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+      for (let i = 0; i < 7000; i++) { const x = r() * w, y = r() * h, q = 1 + r() * 4; const v = r(); g.fillStyle = bump ? (v > 0.5 ? 'rgba(230,230,230,0.5)' : 'rgba(30,30,30,0.45)') : (v > 0.6 ? 'rgba(255,250,236,0.7)' : v > 0.25 ? 'rgba(170,146,118,0.5)' : 'rgba(120,112,150,0.35)'); g.fillRect(x, y, q, q * 0.8); }
+      if (!bump) { for (let i = 0; i < 500; i++) { const x = (0.44 + r() * 0.12) * w, y = r() * h; g.fillStyle = `rgba(${150 + r() * 40 | 0},${140 + r() * 40 | 0},60,0.55)`; g.fillRect(x, y, 2, 6 + r() * 8); } for (const e of [0, 1]) for (let i = 0; i < 900; i++) { const x = (e ? 1 - r() * 0.07 : r() * 0.07) * w, y = r() * h; g.fillStyle = `rgba(${190 + r() * 30 | 0},${160 + r() * 30 | 0},70,0.6)`; g.fillRect(x, y, 2, 5 + r() * 8); } } };
+    const mp = tex(512, 1024, paintRoad(false), [1, 1]); mp.wrapT = THREE.RepeatWrapping; const bp = tex(512, 1024, paintRoad(true), [1, 1], true); bp.wrapT = THREE.RepeatWrapping;
+    const road = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ name: 'caliche-road', map: mp, bumpMap: bp, bumpScale: 2.2, roughness: 0.96 }));
+    road.receiveShadow = true; road.userData.txBevel = false; R.scene.add(road);
+  }
+
+  /* ---------- the mailbox: a dented galvanized rural box on a cedar post, flag up, door open on an envelope ---------- */
+  const MBG = new THREE.Group(); MBG.name = 'mailbox'; MBG.position.set(MB.x, 0, MB.z); MBG.rotation.y = MB.yaw; TXT.add(R, MBG);
+  const mpost = cedarPost(0.088, MB.postH + 0.02, 4242); mpost.rotation.set(0.012, 0.6, -0.01); MBG.add(mpost);
+  const board = CH.rb(0.2, 0.035, 0.66, 0.01, cedar, 0, MB.postH + 0.017, 0.02, MBG);   /* the cedar board the box is screwed to */
+  const BW = 0.29, BS = 0.19, BR = BW / 2, BL = 0.58, T = 0.006, Y0 = MB.postH + 0.035;
+  const prof = (inset) => { const s = new THREE.Shape(), w = BR - inset; s.moveTo(-w, inset); s.lineTo(w, inset); s.lineTo(w, BS); s.absarc(0, BS, w, 0, Math.PI, false); s.lineTo(-w, inset); return s; };
+  const spangle = tex(1024, 1024, (g, w, h) => { g.fillStyle = '#b9c0cb'; g.fillRect(0, 0, w, h); const r = CH.rng(61); for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, s = 8 + r() * 26, v = 178 + r() * 44 | 0; g.fillStyle = `rgb(${v},${v + 4},${v + 12})`; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28 + r() * 0.6, q = s * (0.5 + r() * 0.6); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.fill(); }
+  }, [3, 3]);
+  const galv = new THREE.MeshPhysicalMaterial({ name: 'galv-steel-mailbox', map: spangle, metalness: 0.78, roughness: 0.38, clearcoat: 0.2, clearcoatRoughness: 0.5, color: 0xffffff, side: THREE.DoubleSide });
+  const rust = new THREE.MeshStandardMaterial({ name: 'rusted-steel-seam', color: 0x8a4a44, metalness: 0.4, roughness: 0.8 });
+  {
+    const shell = prof(0); shell.holes.push(new THREE.Path(prof(T).getPoints(48)));
+    const geo = new THREE.ExtrudeGeometry(shell, { depth: BL, steps: 40, curveSegments: 48, bevelEnabled: false }); geo.translate(0, 0, -BL / 2);
+    /* dents: a few soft pushes toward the box's axis, the way a rural box takes a mower and a winter */
+    const dents = [[0.1, 0.27, 0.12, 0.07, 0.018], [-0.02, 0.33, -0.15, 0.06, 0.012], [0.14, 0.12, -0.05, 0.05, 0.012], [-0.14, 0.09, 0.2, 0.05, 0.008]];
+    const P = geo.attributes.position;
+    for (let i = 0; i < P.count; i++) { let x = P.getX(i), y = P.getY(i), z = P.getZ(i); let dx = 0, dy = 0;
+      for (const [cx, cy, cz, r, d] of dents) { const dd = (x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2, k = d * Math.exp(-dd / (r * r)); const ax = x, ay = y - BS * 0.6; const n = Math.hypot(ax, ay) || 1; dx -= ax / n * k; dy -= ay / n * k; }
+      P.setXY(i, x + dx, y + dy); }
+    geo.computeVertexNormals();
+    const body = new THREE.Mesh(geo, galv); body.name = 'mailbox-body'; body.position.y = Y0; body.userData.txSurface = 'metal'; MBG.add(body);
+    /* rolled seams front and back, rust in them */
+    const ring = prof(-0.004).getPoints(64).map((p) => [p.x, p.y]);
+    for (const zz of [BL / 2 - 0.004, -BL / 2 + 0.004]) { const t = TXT.tube(ring.concat([ring[0]]).map(([x, y]) => [x, y + Y0, zz]), 0.0065, zz > 0 ? galv : rust, { segments: 120, radial: 8 }); MBG.add(t); }
+    /* the back wall */
+    const back = new THREE.Mesh(new THREE.ShapeGeometry(prof(0.002), 32), galv); back.position.set(0, Y0, -BL / 2 + 0.01); MBG.add(back);
+    /* the dark inside: a recessed plug in a deep violet so the open mouth reads as a hollow */
+    const liner = new THREE.MeshStandardMaterial({ name: 'mailbox-inside-shade', color: 0x1a1838, roughness: 0.95, envMapIntensity: 0.25 }); liner.userData.txSurface = false;
+    const plug = new THREE.Mesh(new THREE.ExtrudeGeometry(prof(T + 0.024), { depth: BL - 0.08, curveSegments: 32, bevelEnabled: false }), liner); plug.position.set(0, Y0, -BL / 2 + 0.01); MBG.add(plug);
+    /* rust along the two bottom seams */
+    for (const sx of [-1, 1]) { const t = TXT.tube([[sx * (BR - 0.002), Y0 + 0.004, -BL / 2], [sx * (BR - 0.002), Y0 + 0.004, BL / 2]], 0.005, rust, { segments: 4, radial: 8 }); MBG.add(t); }
+  }
+  /* the door, hinged at its foot, dropped open; a latch tab at the top */
+  const door = new THREE.Group(); door.name = 'mailbox-door'; door.position.set(0, Y0, BL / 2 + 0.006); MBG.add(door);
+  {
+    const geo = new THREE.ExtrudeGeometry(prof(-0.006), { depth: 0.008, curveSegments: 48, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2 });
+    const d = new THREE.Mesh(geo, galv); d.name = 'mailbox-door-plate'; door.add(d);
+    const tab = CH.rb(0.06, 0.03, 0.012, 0.005, galv, 0, BS + BR + 0.008, 0.012, door);
+    door.rotation.x = 2.75;   /* dropped open and hanging, the way a rural door hangs */
+  }
+  /* the envelope, resting in the mouth with its end out over the door */
+  const paperMap = tex(512, 256, (g, w, h) => { g.fillStyle = '#f7f2e8'; g.fillRect(0, 0, w, h); const r = CH.rng(5); for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(${r() > 0.5 ? '255,255,255' : '190,184,200'},0.25)`; g.fillRect(r() * w, r() * h, 1, 1); } g.strokeStyle = 'rgba(160,150,175,0.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.5, h * 0.55); g.lineTo(w, 0); g.stroke(); }, [1, 1]);
+  const paper = new THREE.MeshStandardMaterial({ name: 'paper-envelope', map: paperMap, roughness: 0.9, color: 0xf2ece0 });
+  const env = CH.rb(0.21, 0.005, 0.3, 0.002, paper, 0.01, Y0 + 0.06, BL / 2 + 0.03, MBG); env.rotation.set(0.3, 0.1, 0.04); env.name = 'envelope'; env.castShadow = true;
+  /* the flag: a deep red steel arm on a pivot on the side that faces the camera, raised */
+  const flag = new THREE.Group(); flag.name = 'mailbox-flag'; flag.position.set(BR + 0.012, Y0 + 0.12, -0.04); MBG.add(flag);
+  {
+    const red = new THREE.MeshPhysicalMaterial({ name: 'red-paint-flag', color: 0xb8102c, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+    CH.rb(0.009, 0.3, 0.038, 0.003, red, 0.005, 0.13, 0, flag);
+    CH.rb(0.009, 0.1, 0.15, 0.003, red, 0.005, 0.24, 0.07, flag);
+    CH.cyl(0.013, 0.02, galv, 0, 0, 0, 'x', flag);
+    flag.rotation.x = -0.08;
+  }
+  shadeAll(MBG);
+  TXT.contact(R, mpost, { size: 0.5, opacity: 0.5 });
+
+  /* ---------- the ambulance, going over the crest past the last post ---------- */
+  const amb = K.make('ambulance', { lights: true, doors: 0 }); amb.name = 'ambulance';
+  const AP = [roadEnd[0] - roadEnd[3] / Math.hypot(roadEnd[2], roadEnd[3]) * ROAD_OFF * 1.27 + roadDir[0] * 2, 0, roadEnd[1] + roadEnd[2] / Math.hypot(roadEnd[2], roadEnd[3]) * ROAD_OFF * 1.27 + roadDir[1] * 2];
+  AP[1] = hAt(AP[0], AP[2]) + 0.02; amb.position.set(AP[0], AP[1], AP[2]); amb.rotation.y = Math.atan2(roadDir[0], roadDir[1]); shadeAll(amb); R.scene.add(amb);
+  /* its lamps glow at feed size */
+  const glowMat = new THREE.SpriteMaterial({ map: CH.glowTex(THREE), color: 0xff2a3a, transparent: true, opacity: 0.95, depthWrite: false, fog: false });
+  const glows = [-1, 1].map((s) => { const g = new THREE.Sprite(glowMat.clone()); g.scale.set(1.3, 1.3, 1); g.position.set(s * 1.07, 2.64, -4.05); amb.add(g); return g; });
+
+  /* ---------- grass, bluebonnets, a live oak ---------- */
+  TXT.scatter(R, { kind: 'grass', count: 1300, area: [-16, -42, 14, -5.5], avoid: [[-2.3, -44, 0.7, 4]], seed: 11, colors: [0xd8b04a, 0xe2c25e, 0xb89a3c, 0x9fae48] });
+  TXT.scatter(R, { kind: 'grass', count: 34, area: [MB.x - 0.4, MB.z - 0.3, MB.x + 0.45, MB.z + 0.25], seed: 12, scale: [0.6, 1.0], colors: [0xd8b04a, 0xc9a23e, 0xa8b04a] });
+  TXT.scatter(R, { kind: 'rock', count: 420, area: [-2.3, -16, 0.7, -1.0], seed: 21, scale: [0.008, 0.028], colors: [0xcdb894, 0xb9a27e, 0x9c8c98] });
+  TXT.scatter(R, { kind: 'grass', count: 160, area: [-1.12, -26, -0.5, -1.6], seed: 23, scale: [0.28, 0.55], colors: [0xc2a44a, 0xa8a848, 0xd6b656] });   /* the weedy crown between the tracks */
+  const bb = K.make('pasture', { width: 9, depth: 22, height: 0.6, density: 0.9, flowers: 'bluebonnet', season: 'spring', seed: 3 }); bb.position.set(-9.6, 0, -24); R.scene.add(bb);
+  const bb2 = K.make('pasture', { width: 8, depth: 20, height: 0.6, density: 0.9, flowers: 'bluebonnet', season: 'spring', seed: 4 }); bb2.position.set(6.2, 0, -20); R.scene.add(bb2);
+  const oak = K.make('live_oak', { height: 9, spread: 18, seed: 5 }); oak.position.set(46, hAt(46, -205), -205); shadeAll(oak); R.scene.add(oak);
+  [[-19, -150, 11], [-27, -160, 12], [26, -150, 13]].forEach(([x, z, sd]) => { const m = K.make('mesquite', { height: 4 + (sd % 3), spread: 6, seed: sd }); m.position.set(x, hAt(x, z), z); shadeAll(m); R.scene.add(m); });
+  const oak2 = K.make('live_oak', { height: 8, spread: 16, seed: 8 }); oak2.position.set(-70, hAt(-70, -190), -190); shadeAll(oak2); R.scene.add(oak2);
+
+  /* ---------- checks: every post in frame and separable, the mailbox a third of the frame ---------- */
+  R.camera.updateMatrixWorld(true);
+  const proj = (p) => CH.project(THREE, R, p);
+  let prevX = null;
+  postTops.forEach(([x, y, z, H], k) => { const f = proj([x, y, z]), t = proj([x, y + H, z]); if (f[0] < 10 || f[0] > 1070 || t[1] < 140 || f[1] > 1210) throw new Error('fence post ' + (k + 1) + ' falls out of frame at ' + f.map(Math.round));
+    const wpx = 0.19 * (f[1] - t[1]) / H; if (prevX != null && Math.abs(f[0] - prevX) < 1.8 * wpx) throw new Error('fence post ' + (k + 1) + ' overlaps its neighbour'); prevX = f[0]; });
+  { const top = proj([MB.x, Y0 + BS + BR, MB.z]), foot = proj([MB.x, 0, MB.z]); if ((foot[1] - top[1]) / CH.H < 1 / 3) throw new Error('the mailbox is under a third of the frame height'); }
+
+  { const mr = CH.rectOf(THREE, R, MBG, 0), ac = proj([amb.position.x, amb.position.y + 1.4, amb.position.z]); console.log('S09 ambulance at ' + ac.map(Math.round) + ' mailbox rect ' + mr.map(Math.round));
+    if (ac[0] > mr[0] && ac[0] < mr[0] + mr[2] && ac[1] > mr[1] && ac[1] < mr[1] + mr[3]) console.warn('S09 the ambulance is inside the mailbox rect'); }
+  /* ---------- the acts: the flag rocks in the breeze, the door knocks, the ambulance drives on with its lamps flashing ---------- */
+  TXT.act(R, flag, 'swing', { name: 'flag', axis: 'x', amp: 0.07, period: 2.3 });
+  TXT.act(R, door, 'swing', { name: 'door', axis: 'x', amp: 0.04, period: 3.1 });
+  TXT.act(R, amb, 'drive', { name: 'ambulance', dir: [roadDir[0], 0, roadDir[1]], speed: 1.1, span: 14 });
+  glows.forEach((g, i) => TXT.act(R, g, 'blink', { name: 'lamp-' + i, period: 0.8, duty: 0.55, low: 0, }));
+  { let lamp = null; amb.traverse((m) => { if (!lamp && m.isMesh && m.material === CH.M.lampOn) lamp = m; }); if (lamp) TXT.act(R, lamp, 'blink', { name: 'lamp-lens', period: 0.8, duty: 0.55, low: 0.2 }); }
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 150, a: 0.36 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.56, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

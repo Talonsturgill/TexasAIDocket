@@ -111,7 +111,7 @@ window.renderReady = (async () => {
     }, [3, 3]);
     const linen = new THREE.MeshPhysicalMaterial({ color: 0xdfe7f2, map: tint, roughness: 0.92, sheen: 0.7, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xcfe4ff), bumpMap: weave, bumpScale: 1.1 });
     linen.name = 'linen-sheet';
-    const sheet = new THREE.Mesh(geo, linen); sheet.receiveShadow = true; sheet.castShadow = true; R.scene.add(sheet);
+    const sheet = new THREE.Mesh(geo, linen); TXT.add(R, sheet);
   }
 
   /* ---- THE STRAP: a rounded section swept along the path, lying on the swell ---- */

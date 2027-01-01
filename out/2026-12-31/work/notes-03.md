@@ -21,3 +21,15 @@ Checks: FIG empty; header under dek; blanket crest gives >= 0.34 of height; wris
 - r3: roof skin raised; waffle weave; cuff with satin band; two-knee cross-section. Header band still struck the dek's last line.
 - r4: pitch solved on the ceiling/header junction (GAP 10), doors at 1.75, dek 888 wide (3 lines). qa pass (warn: dek worst point 3.1 near cabinet corners), value ok vivid 0.42. Blanket reads as blanket; satin band too loud.
 - r5: LED strips moved under the cabinets (out of the type), satin band narrower and mint, acrylic fronts show shelves, seat a 0.56.
+- r6: cabinet heads wrapped in a cobalt valance; qa FAIL line 3 ends over the valance edge (5.0:1).
+- r7 (gate fix only): valance vinyl deepened to 0x1a3a9e. qa pass (1 warn: SKY IN FRAME verdict), value_register ok (vivid 0.437, grey 0.009, near black 0.008).
+- motion probe: ok, changed share 0.0061 (highway drive, car falling behind, strap swing, panel lamp blink), not weak.
+
+## Still weak (for a rework)
+- The blanket reads as a smooth mint mound with gingham-like waffle cells; knees are broad lumps, and the cuff's satin band
+  reads as a wavy stripe. Next: stronger discrete tension folds off each knee (they are in topH FOLDS but barely show:
+  raise amplitudes to ~0.02 and narrow them), a visible thick hanging drape in the lower corners, finer waffle (NC 28) at lower contrast.
+- The wristband is a standing ellipse ring that reads a little like a plastic cup; could lie flatter, partly collapsed, tail longer.
+- Ceiling above the type is a plain cobalt field (deliberately seamless so qa sees no rule through the dek).
+- The dek is 888 wide to stay on 3 lines; its ends run near the cabinet valances (deepened to pass qa).
+Self score 7.3.

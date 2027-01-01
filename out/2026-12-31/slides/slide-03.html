@@ -91,6 +91,8 @@ window.renderReady = (async () => {
   /* the ceiling is one smooth padded vinyl lid: no seams, so nothing draws a rule through the type that sits on it */
   const vGrain = CH.canvasTex(THREE, 512, 512, (c, w, h) => { const r = CH.rng(19); c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let k = 0; k < 9000; k++) { c.fillStyle = r() < 0.5 ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.10)'; c.beginPath(); c.arc(r() * w, r() * h, 0.6 + r() * 1.6, 0, 7); c.fill(); } }, [6, 9]); vGrain.colorSpace = THREE.NoColorSpace;
   const ceilM = phys({ name: 'padded-vinyl-ceiling', color: 0x2f5fd6, bumpMap: vGrain, bumpScale: 0.6, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.5, sheen: 0.4, sheenColor: new THREE.Color(0x9fb8ff) });
+  /* the valance faces the side lights, so its vinyl is a deeper cobalt to render at the ceiling's own value behind the type */
+  const valM = phys({ name: 'padded-vinyl-valance', color: 0x1a3a9e, bumpMap: vGrain, bumpScale: 0.6, roughness: 0.7, clearcoat: 0.15, clearcoatRoughness: 0.6 });
   const wallM = phys({ name: 'painted-panel', color: 0xf0e6d2, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.3 });
   const cabM = phys({ name: 'cabinet-paint', color: 0xf4ead6, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.2 });
   /* tinted acrylic cabinet fronts: behind the tint, a shelf and the soft shapes of boxed supplies, and one diagonal glint */
@@ -149,7 +151,7 @@ window.renderReady = (async () => {
     /* the padded ceiling vinyl wraps down over the cabinet heads as a valance, so the corners behind the type stay cobalt */
     const VAL = 0.2, CT0 = CEIL - VAL, cyc = (CT0 + CAB_Y0) / 2;
     CH.rb(dep, CT0 - CAB_Y0, CZ1 - CZ0, 0.03, cabM, s * (HW - dep / 2), cyc, (CZ0 + CZ1) / 2, room);
-    CH.rb(dep + 0.03, VAL + 0.02, CZ1 - CZ0 + 0.02, 0.05, ceilM, s * (HW - dep / 2 - 0.015), CEIL - VAL / 2, (CZ0 + CZ1) / 2, room);
+    CH.rb(dep + 0.03, VAL + 0.02, CZ1 - CZ0 + 0.02, 0.05, valM, s * (HW - dep / 2 - 0.015), CEIL - VAL / 2, (CZ0 + CZ1) / 2, room);
     const n = 4, seg = (CZ1 - CZ0) / n;
     for (let i = 0; i < n; i++) { const zc = CZ0 + seg * (i + 0.5);
       CH.rb(0.03, CT0 - CAB_Y0 - 0.06, seg - 0.05, 0.02, cabM, s * (CAB_IN - 0.012), cyc, zc, room);

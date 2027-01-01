@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 2 of 9, STATE LAW (c16 c17 c19). LOOK V2 explainer.
+     THE BAND AS A RULER. A cerulean vinyl patient wristband lies unrolled in three long sweeps across rumpled white
+     linen by a morning window: snap and blank label near the camera, an ember line printed down the whole strap after
+     the label, and FIG.law_days raised cream ticks standing on that line, one per day, every tenth a little longer.
+     Macro camera 15 cm off the sheet, raked low along the band; a low window key from the left casts every tick.
+     Type in the quiet linen lower left, under the band's first sweep. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:780px; width:560px; text-align:left">State law already says you must be told</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:520px; font-size:29px">If AI is used in your care, the provider has to tell you you're interacting with it. That took effect a year ago. Each tick on the band is one day.</p>
+<script>window.FIG = {"law_days": 365};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- THE BAND, in metres ---- */
+const BW = 0.026;          /* strap width */
+const BT = 0.0013;         /* strap thickness */
+const LINE_W = 0.0056;     /* the printed ember line's width */
+const LEAD = 0.125;        /* snap tip and label, before the line begins */
+const TAILR = 0.05;        /* the tail after the last tick, with its adjustment holes */
+/* the band's plan path (x, z) on the sheet: three sweeps from the snap near the camera to the tail far away */
+const PATH = [[0.058, 0.12], [0.078, 0.098], [0.09, 0.06], [0.08, 0.02], [0.04, -0.02], [-0.04, -0.05], [-0.12, -0.08], [-0.17, -0.12],
+  [-0.15, -0.17], [-0.06, -0.2], [0.08, -0.24], [0.19, -0.28], [0.22, -0.34], [0.16, -0.39], [0.0, -0.44], [-0.18, -0.5], [-0.32, -0.56]];
+const CAM = [0.012, 0.16, 0.25], LOOK = [0.002, -0.1, -0.2], FOV = 50;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'law_days') throw new Error('FIG must carry exactly law_days');
+  const DAYS = FIG.law_days;
+  if (!Number.isInteger(DAYS) || DAYS < 1) throw new Error('law_days must be a positive whole number');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "State law", counter: "02 / 09", src: "c16 c17 c19", fit: { min: 72, max: 86, maxLines: 3 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.004, far: 12, fog: 0.3, exposure: 0.82 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 9, d: 9, h: 4, y: -0.06, env: 0.55, hemi: 0.5 }));
+  R.scene.fog.color = new THREE.Color(0xdcecff);
+
+  /* ---- THE PATH: a smooth curve, resampled by arc length ---- */
+  const curve = new THREE.CatmullRomCurve3(PATH.map((p) => new THREE.Vector3(p[0], 0, p[1])), false, 'centripetal');
+  const DS = 0.0006, L = curve.getLength(), NS = Math.floor(L / DS) + 1;
+  const cp = curve.getSpacedPoints(NS - 1);
+  /* the room under the band: the sheet's slow swell, which the band follows, and the folds, which it presses flat */
+  const swell = (x, z) => 0.007 * Math.sin(x * 7.1 + 0.6) * Math.cos(z * 5.3 - 0.4) + 0.0045 * Math.sin(x * 3.2 - z * 9.4 + 1.2);
+  const bandPts = []; for (let i = 0; i < NS; i += 6) bandPts.push([cp[i].x, cp[i].z]);
+  const distToBand = (x, z) => { let d = 1e9; for (const p of bandPts) { const dx = x - p[0], dz = z - p[1], q = dx * dx + dz * dz; if (q < d) d = q; } return Math.sqrt(d); };
+  /* the folds of a slept in sheet: long ridges drawn from a seeded list, most running away from the pillow end */
+  const FOLDS = [[-0.75, 0.32, -0.05, 0.02, 0.012, 0.03], [0.1, -0.12, 0.7, -0.05, 0.009, 0.026], [0.32, -0.6, 0.9, -0.35, 0.011, 0.04],
+    [-0.9, -0.5, -0.32, -0.42, 0.009, 0.036], [-0.2, -1.1, 0.5, -0.85, 0.014, 0.06], [0.35, 0.3, 0.55, -0.02, 0.008, 0.02]];
+  { const fr = CH.rng(4411);
+    for (let i = 0; i < 24; i++) { const cx0 = -1.0 + 2.0 * fr(), cz0 = 0.2 - 2.0 * fr() * fr(), ang = -0.6 + 1.2 * fr() + (fr() > 0.7 ? 1.5 : 0), len = 0.15 + 0.4 * fr();
+      const sg = 0.012 + 0.022 * fr(); FOLDS.push([cx0, cz0, cx0 + Math.sin(ang) * len, cz0 - Math.cos(ang) * len, sg * (0.18 + 0.22 * fr()), sg * 1.3]); }
+    /* close to the lens the small crushed creases a macro sees, short and sharp */
+    for (let i = 0; i < 46; i++) { const cx0 = -0.3 + 0.5 * fr(), cz0 = 0.22 - 0.36 * fr(), ang = 0.3 + 1.0 * fr(), len = 0.04 + 0.1 * fr(), sg = 0.0045 + 0.005 * fr();
+      FOLDS.push([cx0, cz0, cx0 + Math.sin(ang) * len, cz0 - Math.cos(ang) * len, sg * (0.3 + 0.3 * fr()), sg]); } }
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function folds(x, z) {
+    let h = 0;
+    for (const f of FOLDS) {
+      const ax = f[2] - f[0], az = f[3] - f[1], l2 = ax * ax + az * az, t = Math.max(0, Math.min(1, ((x - f[0]) * ax + (z - f[1]) * az) / l2));
+      const dx = x - (f[0] + ax * t), dz = z - (f[1] + az * t), d = Math.hypot(dx, dz), taper = Math.sin(Math.PI * Math.min(1, Math.max(0, t * 0.9 + 0.05)));
+      h += f[4] * taper * Math.exp(-(d / f[5]) * (d / f[5]));
+    }
+    const ux = x * 0.8 + z * 0.6, uz = -x * 0.6 + z * 0.8;   /* creases run mostly one way, as cloth wrinkles do */
+    h += 0.0005 * TX.simplex2(ux * 14, uz * 52) + 0.00022 * TX.simplex2(ux * 40 + 3, uz * 120) + 0.0012 * TX.simplex2(x * 3.5, z * 3.5);
+    return h;
+  }
+
+  /* ---- THE LINEN ---- */
+  {
+    const X0 = -1.15, X1 = 1.15, Z0 = 0.4, Z1 = -2.2, NX = 780, NZ = 640;
+    const geo = new THREE.PlaneGeometry(X1 - X0, Z0 - Z1, NX, NZ); geo.rotateX(-Math.PI / 2); geo.translate((X0 + X1) / 2, 0, (Z0 + Z1) / 2);
+    const P = geo.attributes.position;
+    /* rows packed toward the lens (z' = Z0 - span * v^2), so the near creases get a fine mesh and the far linen a coarse one */
+    for (let i = 0; i < P.count; i++) { const v = (Z0 - P.getZ(i)) / (Z0 - Z1); P.setZ(i, Z0 - (Z0 - Z1) * v * v); }
+    { const UV = geo.attributes.uv; for (let i = 0; i < P.count; i++) UV.setXY(i, (P.getX(i) - X0) / (X1 - X0), (P.getZ(i) - Z1) / (Z0 - Z1)); }
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), z = P.getZ(i), near = z > -1.0 && z < 0.3 && x > -0.7 && x < 0.55;
+      const d = near ? distToBand(x, z) : 1, k = smooth(BW * 0.55, BW * 1.9, d);
+      P.setY(i, swell(x, z) + folds(x, z) * k - 0.0009 * (1 - k));
+    }
+    geo.computeVertexNormals();
+    const rr = CH.rng(77);
+    const weave = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+      g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) { const v = ((x + y) / 4) % 2 ? 150 + rr() * 30 : 92 + rr() * 30; g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(x, y, 4, 4); }
+      for (let n = 0; n < 60; n++) { g.fillStyle = 'rgba(' + (rr() > 0.5 ? '200,200,200' : '60,60,60') + ',0.35)'; g.fillRect(0, rr() * h, w, 1 + rr() * 2); }   /* slubs in the weft */
+    }, [16, 18]);
+    weave.colorSpace = THREE.NoColorSpace;
+    const tint = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+      g.fillStyle = '#fbf8f1'; g.fillRect(0, 0, w, h);
+      for (let n = 0; n < 900; n++) { g.fillStyle = 'rgba(' + (rr() > 0.5 ? '232,240,252' : '255,246,232') + ',0.04)'; g.beginPath(); g.arc(rr() * w, rr() * h, 20 + rr() * 60, 0, 7); g.fill(); }
+    }, [3, 3]);
+    const linen = new THREE.MeshPhysicalMaterial({ color: 0xdfe7f2, map: tint, roughness: 0.92, sheen: 0.7, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xcfe4ff), bumpMap: weave, bumpScale: 1.1 });
+    linen.name = 'linen-sheet';
+    const sheet = new THREE.Mesh(geo, linen); TXT.add(R, sheet);
+  }
+
+  /* ---- THE STRAP: a rounded section swept along the path, lying on the swell ---- */
+  const frames = [];
+  for (let i = 0; i < NS; i++) {
+    const p = cp[i], y = swell(p.x, p.z), e = 0.002;
+    const n = new THREE.Vector3(-(swell(p.x + e, p.z) - swell(p.x - e, p.z)) / (2 * e), 1, -(swell(p.x, p.z + e) - swell(p.x, p.z - e)) / (2 * e)).normalize();
+    const a = cp[Math.max(0, i - 1)], b = cp[Math.min(NS - 1, i + 1)], t = b.clone().sub(a); t.y = 0; t.normalize();
+    const s = new THREE.Vector3().crossVectors(t, n).normalize();
+    frames.push({ o: new THREE.Vector3(p.x, y, p.z), t, n, s, u: i * DS });
+  }
+  const at = (u) => { const f = Math.max(0, Math.min(NS - 1, u / DS)), i = Math.floor(f), j = Math.min(NS - 1, i + 1), k = f - i, A = frames[i], B = frames[j];
+    return { o: A.o.clone().lerp(B.o, k), t: A.t.clone().lerp(B.t, k).normalize(), n: A.n.clone().lerp(B.n, k).normalize(), s: A.s.clone().lerp(B.s, k).normalize() }; };
+  /* a rounded rectangle section (side, normal) with its normals; half width scaled near each end so the tips are round */
+  function sweep(u0, u1, halfW, lift, thick, rad, mat, roundEnds) {
+    const sec = [], cr = Math.min(rad, thick / 2 - 1e-5), hw = halfW - cr, hh = thick / 2 - cr, SEG = 4;
+    [[1, 1, 0], [-1, 1, Math.PI / 2], [-1, -1, Math.PI], [1, -1, Math.PI * 1.5]].forEach(([sx, sy, a0]) => {
+      for (let k = 0; k <= SEG; k++) { const a = a0 + k / SEG * Math.PI / 2; sec.push([sx * hw + cr * Math.cos(a), sy * hh + cr * Math.sin(a), Math.cos(a), Math.sin(a), sx * hw, sy]); }
+    });
+    const n0 = Math.max(2, Math.round((u1 - u0) / DS)), M = sec.length, pos = [], nor = [], uv = [], idx = [];
+    for (let i = 0; i <= n0; i++) {
+      const u = u0 + (u1 - u0) * i / n0, F = at(u);
+      let sc = 1;
+      if (roundEnds) { const d = Math.min(u - u0, u1 - u), r = halfW; if (d < r) sc = Math.max(0.12, Math.sqrt(1 - Math.pow(1 - d / r, 2))); }
+      for (let k = 0; k < M; k++) {
+        const q = sec[k], sx = q[4] * sc + (q[0] - q[4]), p = F.o.clone().addScaledVector(F.s, sx).addScaledVector(F.n, lift + thick / 2 + q[1]);
+        pos.push(p.x, p.y, p.z); const nv = F.s.clone().multiplyScalar(q[2]).addScaledVector(F.n, q[3]).normalize(); nor.push(nv.x, nv.y, nv.z); uv.push(u, k / (M - 1));
+      }
+    }
+    for (let i = 0; i < n0; i++) for (let k = 0; k < M; k++) { const a = i * M + k, b = i * M + (k + 1) % M, c = a + M, d = b + M; idx.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+    const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; R.scene.add(m); return m;
+  }
+  const vinyl = new THREE.MeshPhysicalMaterial({ color: 0x2f8fe0, roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.14, sheen: 0.3, sheenColor: new THREE.Color(0x9fd6ff) });
+  vinyl.name = 'vinyl-band';
+  const strap = sweep(0, L, BW / 2, 0, BT, 0.0006, vinyl, true);
+
+  /* ---- THE LABEL: a raised blank white patch with grey bars, nothing legible ---- */
+  const labTex = CH.canvasTex(THREE, 1024, 256, (g, w, h) => {
+    const r = CH.rng(31); g.fillStyle = '#f7f4ec'; g.fillRect(0, 0, w, h);
+    let bx = w * 0.62; while (bx < w * 0.93) { const bw = 2 + Math.floor(r() * 6); g.fillStyle = 'rgba(40,44,60,0.82)'; g.fillRect(bx, h * 0.22, bw, h * 0.56); bx += bw + 3 + Math.floor(r() * 6); }
+    [0.24, 0.42, 0.58, 0.74].forEach((y, k) => { g.fillStyle = k ? 'rgba(70,76,96,0.5)' : 'rgba(50,54,72,0.75)'; g.fillRect(w * 0.07, h * y, w * (k ? 0.2 + r() * 0.26 : 0.44), h * (k ? 0.05 : 0.08)); });
+  });
+  labTex.wrapS = labTex.wrapT = THREE.ClampToEdgeWrapping;
+  const labMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: labTex, roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+  labMat.name = 'label-plastic';
+  const LAB0 = 0.03, LAB1 = 0.105;
+  const lab = sweep(LAB0, LAB1, BW * 0.43, BT, 0.0005, 0.0002, labMat, false);
+  { const uvA = lab.geometry.attributes.uv; for (let i = 0; i < uvA.count; i++) uvA.setX(i, 1 - (uvA.getX(i) - LAB0) / (LAB1 - LAB0)); uvA.needsUpdate = true;
+    /* top face gets the print mapped across: v from the section's side offset */
+    const P = lab.geometry.attributes.position; for (let i = 0; i < uvA.count; i++) { const k = i % 20; uvA.setY(i, k < 10 ? (k < 5 ? 0.98 : 0.02) : 0.5); }
+  }
+
+  /* ---- THE SNAP: a domed plastic stud near the tip, with its collar ---- */
+  const snapMat = new THREE.MeshPhysicalMaterial({ color: 0xf2efe8, roughness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.1 }); snapMat.name = 'snap-plastic';
+  { const F = at(0.014), up = F.n, base = F.o.clone().addScaledVector(up, BT);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0068, 0.0074, 0.0016, 40), snapMat); collar.position.copy(base).addScaledVector(up, 0.0008); collar.quaternion.copy(q);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.0056, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), snapMat); dome.scale.set(1, 0.5, 1); dome.position.copy(base).addScaledVector(up, 0.0016); dome.quaternion.copy(q);
+    [collar, dome].forEach((m) => { m.castShadow = true; m.receiveShadow = true; R.scene.add(m); }); }
+
+  /* ---- THE EMBER LINE: printed down the strap from the label to the tail (the line that says a patient must be told) ---- */
+  const LINE0 = LEAD, LINE1 = L - TAILR;
+  const ember = new THREE.MeshPhysicalMaterial({ color: 0xff5a1f, emissive: 0xff5a1f, emissiveIntensity: 0.45, roughness: 0.38, clearcoat: 0.5 });
+  ember.name = 'ember-print-line'; ember.userData.txSurface = 'paint';
+  const line = sweep(LINE0, LINE1, LINE_W / 2, BT - 0.00005, 0.00022, 0.0001, ember, false);
+
+  /* ---- THE TICKS: exactly FIG.law_days raised cream ribs along the line, spaced to fill it ---- */
+  const STEP = (LINE1 - LINE0) / DAYS;
+  if (STEP < 0.0028 || STEP > 0.0045) throw new Error('tick pitch ' + STEP.toFixed(5) + ' m is out of range; the band path does not fit ' + DAYS + ' days');
+  const tickMat = new THREE.MeshPhysicalMaterial({ color: 0xfff7e8, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.18 }); tickMat.name = 'tick-vinyl';
+  const tickGeo = TXT.roundedBox(0.00095, 0.0008, 1, 0.00035, tickMat).geometry;
+  const ticks = new THREE.InstancedMesh(tickGeo, tickMat, DAYS); ticks.castShadow = true; ticks.receiveShadow = true;
+  const tickAt = [], m4 = new THREE.Matrix4();
+  for (let i = 0; i < DAYS; i++) {
+    const u = LINE0 + (i + 0.5) * STEP, F = at(u), tenth = (i + 1) % 10 === 0, len = tenth ? 0.0135 : 0.0088, hgt = tenth ? 1.35 : 1;
+    const basis = new THREE.Matrix4().makeBasis(F.t, F.n, F.s), pos = F.o.clone().addScaledVector(F.n, BT + 0.00017 + 0.0004 * hgt);
+    tickAt.push({ basis, pos, len, hgt });
+    m4.copy(basis).scale(new THREE.Vector3(1, hgt, len)).setPosition(pos); ticks.setMatrixAt(i, m4);
+  }
+  ticks.instanceMatrix.needsUpdate = true; R.scene.add(ticks);
+  if (ticks.count !== DAYS || tickAt.length !== DAYS) throw new Error('drew ' + ticks.count + ' ticks, FIG.law_days is ' + DAYS);
+
+  /* ---- THE TAIL: adjustment holes punched in the strap past the last day ---- */
+  const holeMat = new THREE.MeshPhysicalMaterial({ color: 0x1b2a6a, roughness: 0.8 }); holeMat.name = 'hole-shadow'; holeMat.userData.txSurface = false;
+  for (let k = 0; k < 4; k++) { const F = at(LINE1 + 0.01 + k * 0.009), h = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, BT * 0.3, 20), holeMat);
+    h.position.copy(F.o).addScaledVector(F.n, BT + 0.00003); h.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), F.n); h.userData.txBevel = false; R.scene.add(h); }
+
+  /* ---- THE LIGHT: a low window key from the left, raking along the band ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 0.6, 4096), Object.assign(CH.rigOpts([0, 0, -0.28], { distance: 4, shadowFar: 10, normalBias: 0.0004 }), { light: { az: -78, el: 21 } }));
+  CH.unacne(R, 0.0004); R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.bias = -0.00002; });
+
+  /* ---- THE CURTAIN, off camera to the left: its edge throws the near linen into soft cool shade ---- */
+  const curtain = (() => {
+    const XC = -2.6, ZA = 0.5, sh = new THREE.Shape();
+    /* outline in (z - ZA, y): a wavy leading edge where the folds of the curtain hang, a top that slopes a little */
+    sh.moveTo(0, 0); for (let k = 0; k <= 24; k++) { const y = 1.02 * k / 24; sh.lineTo(0.035 * Math.sin(y * 11) + 0.02 * Math.sin(y * 29), y); }
+    sh.lineTo(1.6, 1.02 + 0.12); sh.lineTo(1.6, 0); sh.lineTo(0, 0);
+    const g = new THREE.ShapeGeometry(sh, 24); g.rotateY(-Math.PI / 2);   /* shape x becomes world +z */
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xbfd8f4, roughness: 0.8, side: THREE.DoubleSide }));
+    m.material.name = 'curtain-cotton'; m.position.set(XC, 0, ZA); m.castShadow = true; m.receiveShadow = false; R.scene.add(m);
+    /* the curtain's top stands where its shadow edge falls just left of the band's near curl */
+    return m;
+  })();
+
+  /* ---- THE ACT: a counting glint runs day by day along the ticks, and the ember line breathes ---- */
+  const SEC = 9.5, v3 = new THREE.Vector3();
+  TXT.act(R, ticks, 'fn', { name: 'days-counted', fn: (t) => {
+    const env = smooth(0, 0.8, t), head = (t / SEC) * (DAYS + 40) - 20;
+    for (let i = 0; i < DAYS; i++) { const T = tickAt[i], d = i - head, lift = env * Math.exp(-(d * d) / 18);
+      m4.copy(T.basis).scale(v3.set(1 + 0.4 * lift, T.hgt * (1 + 1.6 * lift), T.len * (1 + 0.25 * lift))).setPosition(T.pos.clone().addScaledVector(new THREE.Vector3().setFromMatrixColumn(T.basis, 1), 0.0006 * lift)); ticks.setMatrixAt(i, m4); }
+    ticks.instanceMatrix.needsUpdate = true; } });
+  TXT.act(R, line, 'fn', { name: 'ember-line', fn: (t) => { ember.emissiveIntensity = 0.45 + 0.5 * smooth(0, 0.8, t) * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 2.4)); } });
+
+  TXT.act(R, curtain, 'swing', { name: 'curtain-breeze', axis: 'y', amp: 0.035, period: 5.2 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 190, a: 0.55 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 170 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: SEC });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

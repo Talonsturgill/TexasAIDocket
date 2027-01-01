@@ -2,22 +2,19 @@
   "slides": [
     {
       "file": "slide-03.html",
-      "fails": [
-        "text struck by a drawn rule: 'Normally it's due by the date your care ' has a canvas edge .pixels at 99,369 883x23.5 running through its glyph band (883px of the line, 10.9:1 against the paper beside it). At feed width that reads as a strikethrough. Move the type, move the rule, or knock the rule out behind the line"
-      ],
+      "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 4.2 on 'Normally it's due by the date your care ' (box mean 11.2) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3803,
-        0.5714,
-        0.7592
+        0.3613,
+        0.5546,
+        0.7812
       ],
-      "band_ratio": 1.3115
+      "band_ratio": 1.3574
     }
   ],
-  "fails": 1,
-  "warns": 2,
-  "verdict": "FAIL"
+  "fails": 0,
+  "warns": 1,
+  "verdict": "WARN"
 }

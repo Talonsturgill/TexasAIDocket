@@ -31,9 +31,9 @@ Type place is yours to decide where this picture leaves quiet. The deck needs ty
 - kicker: `Another rule`
 - counter: `08 / 09`
 - headline (verbatim): `Behavior analysts have to ask first`
-- dek (verbatim): `A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.`
+- dek (verbatim): `The ambulance line is about telling you. A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.`
 - labels: []
-- claim ids (the `src` furniture): `c43 c44`
+- claim ids (the `src` furniture): `c43 c44 c5`
 - site line `.tx-site`: `texasaidocket.com`
 
 Every factual sentence stays word for word. A dek sentence that only describes the picture is yours to rewrite to describe the picture you drew, with no new number, date, name or claim. "Drawn to illustrate" wording appears once a deck, on slide 1 only.

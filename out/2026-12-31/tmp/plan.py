@@ -75,7 +75,7 @@ dict(n=7,layout='DIAGRAM',kick='The next paragraph',shot='MEDIUM',h='The next pa
  seat='the painted brick above the board',note='Exactly seven keys, six bare, one tagged. Labels sit under their own key and stay readable at 432 px. Never imply the law stops for the six.',
  fig=('kinds_listed','count of keys with no tag, from FIG.kinds_listed, beside one tagged key of FIG.keys_total'),nums=[],dcam='interior',eye=1.5,hor=.5),
 dict(n=8,layout='OBJECT_AND_CAPTION',kick='Another rule',shot='MACRO',h='Behavior analysts have to ask first',
- d="A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.",claims=['c43','c44'],
+ d="The ambulance line is about telling you. A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.",claims=['c43','c44','c5'],
  subj='a closed laptop on a low clinic play table with a clipboard lying across its lid, a pen on the signature line, bright wooden blocks and a stacking ring toy around it',
  why='Paper on top, machine shut underneath. Nothing opens until the page is signed.',
  cam='close, at a child\'s eye height across the table top, the clipboard corner and pen huge and sharp',

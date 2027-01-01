@@ -1,0 +1,21 @@
+layout_check: BESPOKE run (knowledge/carousel/BESPOKE.md), the archetype rotation is reported and not blocking; every other finding still blocks
+  01  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.37 of 4325 cells (1303 under type)  silhouette 0.678 one 0.74  accent 0.0000
+  02  FIGURE_SCALE        area 1.000  bleeds TLRB  detail 0.23 of 4692 cells (936 under type)  silhouette 0.706 one 0.99  accent 0.0004
+  03  SPLIT_HORIZON       area 1.000  bleeds TLRB  detail 0.32 of 4462 cells (1166 under type)  silhouette 0.757 one 1.00  accent 0.0006
+  04  GRID                area 1.000  bleeds TLRB  detail 0.53 of 4404 cells (1224 under type)  silhouette 0.416 one 0.93  accent 0.0000
+  05  DOCUMENT            area 1.000  bleeds TLRB  detail 0.56 of 5628 cells (1004 under type)  silhouette 0.969 one 1.00  accent 0.0000
+  06  FIGURE_SCALE        area 1.000  bleeds TLRB  detail 0.36 of 4859 cells (769 under type)  silhouette 0.608 one 0.97  accent 0.0000
+  07  DIAGRAM             area 1.000  bleeds TLRB  detail 0.41 of 4257 cells (1371 under type)  silhouette 0.758 one 1.00  accent 0.0010
+  08  OBJECT_AND_CAPTION  area 1.000  bleeds TLRB  detail 0.35 of 4479 cells (1149 under type)  silhouette 0.686 one 0.93  accent 0.0000
+  09  FULL_BLEED          area 1.000  bleeds TLRB  detail 0.47 of 4652 cells (976 under type)  silhouette 0.806 one 1.00  accent 0.0000
+  warning: slide 2: the dossier says this frame uses the accent and 0.0004 of it is that colour
+  warning: slide 3: the dossier says this frame uses the accent and 0.0006 of it is that colour
+  warning: slide 5: the dossier says this frame uses the accent and 0.0000 of it is that colour
+  warning: slide 7: the dossier says this frame uses the accent and 0.0010 of it is that colour
+
+layout_check: 4 problem(s)
+
+  slide 2: 0.23 of the 4692 cells inside the primary image rect carry any detail (luminance std over 6), under the 0.25 line. The plan says 'a hospital style wristband unrolled and looping across rumpled white linen, an orange line printed along its whole length, 365 fine raised ticks along that line like a ruler' is drawn there and the pixels say a flat plate is. At this rect's median level of 190 that floor is a step of 2.2 L*, no more than it asks of a mid grey, so a darker plate earns no discount. NEVER ANSWER IT WITH A RULED GRID OR ROWS OF TICKS, which the judges charged as graph paper on three decks. Model the subject's own features inside the rect (joints, cuts, fixtures, wear in the albedo, a pool falling off across them), or draw the rect around the subject rather than the plate it stands on
+  slide 4: at thumb scale the subject comes apart into 2 piece(s) of 2% or more, under 4. A GRID is a count, and units a reader can't separate in the feed are not countable
+  the accent #FF5A1F is present on 0 frame(s) (none), under 3. One accent, used, is what makes a deck read as one deck
+  the accent #FF5A1F rendered nearest, on the frames where it is under 0.002, as: slide 1 #F8AD78 (Lab 52.6); slide 2 #F77225 (Lab 26.9); slide 3 #C89273 (Lab 63.2); slide 4 #D5B330 (Lab 62.9); slide 5 #E6912C (Lab 61.4); slide 6 #B27346 (Lab 53.5); slide 7 #F96314 (Lab 23.1); slide 8 #D5855F (Lab 51.1); slide 9 #BC8F1B (Lab 57.3). Within 12 Lab is the accent. A drift shared by the frames that should carry it is the light or the material moving the hue: give the accent material emissive or an unlit finish, or redeclare the hex it renders

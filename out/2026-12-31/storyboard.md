@@ -68,13 +68,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c5
-- c38
-- c40
+claims: [c5, c38, c40]
 type:
-  hook: AI in the ambulance. Will anyone tell you?
-  dek: AI can already read a heart tracing. Texas health officials just proposed what ambulance services should do when it helps treat you. Drawn to illustrate.
+  hook: "AI in the ambulance. Will anyone tell you?"
+  dek: "AI can already read a heart tracing. Texas health officials just proposed what ambulance services should do when it helps treat you. Drawn to illustrate."
 job: Everyone can picture looking up into the open back of an ambulance. The screen they can not see is the question.
 numerals: []
 composition:
@@ -122,13 +119,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF5A1F'
-claims:
-- c16
-- c17
-- c19
+claims: [c16, c17, c19]
 type:
-  hook: State law already says you must be told
-  dek: If AI is used in your care, the provider has to tell you you're interacting with it. That took effect a year ago. Each tick on the band is one day.
+  hook: "State law already says you must be told"
+  dek: "If AI is used in your care, the provider has to tell you you're interacting with it. That took effect a year ago. Each tick on the band is one day."
 job: A wristband is the one thing every patient takes home, so the law becomes something already on your wrist.
 numerals:
 - value: '365'
@@ -182,12 +176,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF5A1F'
-claims:
-- c18
-- c6
+claims: [c18, c6]
 type:
-  hook: In an emergency, telling you can wait
-  dek: Normally it's due by the date your care starts. In an emergency the law says as soon as reasonably possible. The state's new line says as soon as possible after the response.
+  hook: "In an emergency, telling you can wait"
+  dek: "Normally it's due by the date your care starts. In an emergency the law says as soon as reasonably possible. The state's new line says as soon as possible after the response."
 job: You have been in this spot or can imagine it. The road runs away behind you and the telling comes later.
 numerals: []
 composition:
@@ -235,12 +227,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c38
-- c39
+claims: [c38, c39]
 type:
-  hook: In one study, AI caught more heart attacks
-  dek: One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one percent.
+  hook: "In one study, AI caught more heart attacks"
+  dek: "One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one percent."
 job: These are the actual stickers that go on your chest for a heart tracing, so the score is counted in the thing itself.
 numerals:
 - value: '71'
@@ -298,13 +288,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF5A1F'
-claims:
-- c5
-- c7
-- c1
+claims: [c5, c7, c1]
 type:
-  hook: Now one line would put it in writing
-  dek: The state proposes adding a policy for telling patients about AI to the papers for an ambulance service license. It's the last of 31 items.
+  hook: "Now one line would put it in writing"
+  dek: "The state proposes adding a policy for telling patients about AI to the papers for an ambulance service license. It's the last of 31 items."
 job: The whole rule is one tab in a thick file, and you can see exactly how small it is.
 numerals:
 - value: '31'
@@ -358,12 +345,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c32
-- c34
+claims: [c32, c34]
 type:
-  hook: Texas counts 745 EMS providers
-  dek: By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. Each toy ambulance is one provider.
+  hook: "Texas counts 745 EMS providers"
+  dek: "By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. Each toy ambulance is one provider."
 job: The state filled with ambulances is one glance and it is a true count.
 numerals:
 - value: '745'
@@ -419,13 +404,10 @@ primary_image:
   - right
   - bottom
 accent: '#FF5A1F'
-claims:
-- c9
-- c8
-- c17
+claims: [c9, c8, c17]
 type:
-  hook: The next paragraph lets these six skip it
-  dek: As printed, the list doesn't apply to license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups. The state law itself doesn't change.
+  hook: "The next paragraph lets these six skip it"
+  dek: "As printed, the list doesn't apply to license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups. The state law itself doesn't change."
 job: Seven sets of keys, one tag. Anyone can see who carries the paperwork and who does not.
 numerals: []
 data_in_art:
@@ -477,12 +459,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c43
-- c44
+claims: [c43, c44, c5]
 type:
-  hook: Behavior analysts have to ask first
-  dek: A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.
+  hook: "Behavior analysts have to ask first"
+  dek: "The ambulance line is about telling you. A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI."
 job: Paper on top, machine shut underneath. Nothing opens until the page is signed.
 numerals: []
 composition:
@@ -530,12 +510,10 @@ primary_image:
   - right
   - bottom
 accent: none
-claims:
-- c10
-- c46
+claims: [c10, c46]
 type:
-  hook: Tell the state by February 1st
-  dek: Comments close 31 days after the January 1st notice. Put Comments on Proposed Rule 26R019 in the subject line. Each fence post is one day.
+  hook: "Tell the state by February 1st"
+  dek: "Comments close 31 days after the January 1st notice. Put Comments on Proposed Rule 26R019 in the subject line. Each fence post is one day."
 job: The ride is over and the last move belongs to the reader.
 numerals:
 - value: '31'

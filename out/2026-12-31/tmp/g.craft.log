@@ -1,0 +1,14 @@
+  ok    slide-03.html      variance   4911.9
+  ok    slide-08.html      variance   4347.6
+  ok    slide-01.html      variance   3403.2
+  ok    slide-02.html      variance   2607.1
+  ok    slide-05.html      variance   2538.2
+  ok    slide-06.html      variance   2241.1
+  ok    slide-09.html      variance   1502.0
+  ok    slide-07.html      variance   1214.9
+  ok    slide-04.html      variance    783.5
+
+  deck median 2538.2, floor 456.9
+
+craft_floor: 1 render-time network call(s) in the slide source.
+  slide-06.html:49 calls fetch() while the frame draws: "fetch('@@ASSETS@@/geo/tx-counties.topo.json')).json();". The render harness opens a slide over file://, where Chromium REFUSES the Fetch API whatever --allow-file-access-from-files says, and a frame that swallows the rejection renders clean with nothing on it. On 2026-09-23 that was 384 ms, zero errors, zero warnings and an empty canvas. PRE-PROJECT the data into the slide at build time and draw from the literal, which is what that run did for the outline, the county mesh and the place marks. XHR is the other route and that flag DOES cover it. A committed asset reached through <script src> or <link href> is fine and is not this

@@ -53,7 +53,8 @@ window.renderReady = (async () => {
   if (NT !== 1) throw new Error('the copy names one tagged key, the figures give ' + NT);
   if (LABELS.indexOf(TAGGED) !== FIG.keys_total - 1) throw new Error('the tagged key must be the last label');
 
-  const { TXT, K, gl, W } = await CH.boot(THREE, init, initKit, { kicker: "The next paragraph", counter: "07 / 09", src: "c9 c8 c17", fit: { min: 70, max: 86, maxLines: 2 } });
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The next paragraph", counter: "07 / 09", src: "c9 c8 c17", fit: { min: 70, max: 86, maxLines: 2 } });
   const rng = CH.rng(70731);
 
   /* ---- THE CAMERA: turned 20 degrees right of square on, a 24 degree lens, the board centre low in frame ---- */
@@ -133,7 +134,7 @@ window.renderReady = (async () => {
   const oakBump = CH.canvasTex(THREE, 2048, 2048, oakTex(true), [2.4, 1.5]); oakBump.colorSpace = THREE.NoColorSpace;
   const oak = new THREE.MeshPhysicalMaterial({ color: 0xd9843a, map: oakMap, bumpMap: oakBump, bumpScale: 1.3, roughness: 0.4, clearcoat: 0.7, clearcoatRoughness: 0.16 }); oak.name = 'oak-board';
   const board = TXT.roundedBox(BWID, BHT, BTH, 0.011, oak, { segments: 5 });
-  board.position.set(BC[0], BTOP - BHT / 2, BZ + BTH / 2); board.castShadow = board.receiveShadow = true; R.scene.add(board);
+  board.position.set(BC[0], BTOP - BHT / 2, BZ + BTH / 2); TXT.add(R, board);
   const cleat = TXT.roundedBox(BWID - 0.1, BHT - 0.1, BZ, 0.003, oak); cleat.position.set(BC[0], BTOP - BHT / 2, BZ / 2); R.scene.add(cleat);
   const FACE = BZ + BTH;                            /* the board's face, z */
   const brass = new THREE.MeshPhysicalMaterial({ color: 0xe0a848, metalness: 1, roughness: 0.26, clearcoat: 0.3, clearcoatRoughness: 0.3 }); brass.name = 'brass-hook';

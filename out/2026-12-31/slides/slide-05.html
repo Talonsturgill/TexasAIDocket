@@ -48,7 +48,8 @@ window.renderReady = (async () => {
   const NT = FIG.list_items;
   if (!Number.isInteger(NT) || NT < 2) throw new Error('list_items must be a whole number above 1: ' + NT);
 
-  const { TXT, K, gl, W } = await CH.boot(THREE, init, initKit, { kicker: "The new line", counter: "05 / 09", src: "c5 c7 c1", fit: { min: 70, max: 90, maxLines: 4 } });
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "The new line", counter: "05 / 09", src: "c5 c7 c1", fit: { min: 70, max: 90, maxLines: 4 } });
   const rng = CH.rng(20261231 + 5);
 
   /* ---- THE WORLD: the deck's bright morning, seen through the bay door ---- */

@@ -1,0 +1,14 @@
+  warn  slide 1: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+  warn  slide 2: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+  warn  slide 3: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+  warn  slide 4: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+  warn  slide 5: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+  warn  slide 6: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+  warn  slide 7: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+  warn  slide 8: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+  warn  slide 9: the dossier has a `claims:` key and no claim id parsed out of it, so this frame's claim set was compared against nothing
+
+plan_render_check: 2 frame(s) do not match their own plan
+
+  - not one dossier in this storyboard declares a display string under `type:`, so nothing the reader will actually read was compared against the frames. knowledge/carousel/SLIDE_DOSSIER_SPEC.md requires `type.hook` and `type.dek`
+  - not one dossier in this storyboard declares a `claims:` list, so no frame's claim set was compared against anything. knowledge/carousel/SLIDE_DOSSIER_SPEC.md defines it as every factual string on the slide, by claim id

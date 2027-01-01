@@ -31,7 +31,8 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 window.renderReady = (async () => {
   if (Object.keys(window.FIG).length !== 0) throw new Error('frame 8 carries no figures, FIG has ' + Object.keys(window.FIG).join(','));
-  const { TXT, K, gl, W } = await CH.boot(THREE, init, initKit, { kicker: "Another rule", counter: "08 / 09", src: "c43 c44", fit: { min: 84, max: 100, maxLines: 2 } });
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Another rule", counter: "08 / 09", src: "c43 c44", fit: { min: 84, max: 100, maxLines: 2 } });
   const PI = Math.PI, rnd = CH.rng(808);
   const TOP = 0.5;                 /* the play table's top, metres */
   const noCS = (t) => { t.colorSpace = THREE.NoColorSpace; return t; };

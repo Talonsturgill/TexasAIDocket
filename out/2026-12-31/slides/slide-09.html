@@ -139,7 +139,7 @@ window.renderReady = (async () => {
   }
 
   /* ---------- the mailbox: a dented galvanized rural box on a cedar post, flag up, door open on an envelope ---------- */
-  const MBG = new THREE.Group(); MBG.name = 'mailbox'; MBG.position.set(MB.x, 0, MB.z); MBG.rotation.y = MB.yaw; R.scene.add(MBG);
+  const MBG = new THREE.Group(); MBG.name = 'mailbox'; MBG.position.set(MB.x, 0, MB.z); MBG.rotation.y = MB.yaw; TXT.add(R, MBG);
   const mpost = cedarPost(0.088, MB.postH + 0.02, 4242); mpost.rotation.set(0.012, 0.6, -0.01); MBG.add(mpost);
   const board = CH.rb(0.2, 0.035, 0.66, 0.01, cedar, 0, MB.postH + 0.017, 0.02, MBG);   /* the cedar board the box is screwed to */
   const BW = 0.29, BS = 0.19, BR = BW / 2, BL = 0.58, T = 0.006, Y0 = MB.postH + 0.035;
