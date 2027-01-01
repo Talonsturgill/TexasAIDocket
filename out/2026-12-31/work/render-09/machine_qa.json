@@ -1,0 +1,21 @@
+{
+  "slides": [
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
+        "worst-point contrast 4.5 on 'Comments close 31 days after the January' (box mean 5.3) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4664,
+        0.8613,
+        0.954
+      ],
+      "band_ratio": 1.24
+    }
+  ],
+  "fails": 0,
+  "warns": 2,
+  "verdict": "WARN"
+}

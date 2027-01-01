@@ -1,0 +1,215 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 4 of 9, WHAT AI CAN READ (c38 c39). LOOK V2 explainer.
+     THE PAD SHEETS. Two release liners of round stick on heart monitor pads, 100 pads each in ten rows of ten, lie on
+     a cerulean sweep, one above the other, shot with a PARALLEL camera at a raking three quarter (el 30, az 10), so the
+     far sheet and the near sheet are drawn at one scale and every clip shows a lit top, a front and a cast. Butter yellow
+     snap clips sit on FIG.caught_before pads of the far sheet and FIG.caught_with pads of the near one, filled row by row
+     from the edge their leads run off, so the bare pads of both sheets face the type band between them. Every clip is
+     counted back against window.FIG. Type across the calm band of sweep between the sheets, each sheet's pill on its own
+     liner margin facing the band. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<div class="lab" id="labA" style="left:80px; top:470px">Without AI, 71</div>
+<h1 class="hook" id="hook" style="left:80px; top:540px; width:920px; text-align:left">In one study, AI caught more heart attacks</h1>
+<p class="dek" id="dek" data-follow="18" style="left:82px; width:900px; font-size:29px">One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one percent.</p>
+<div class="lab" id="labB" style="left:80px; top:860px">With AI, 92</div>
+<script>window.FIG = {"caught_with": 92, "caught_before": 71, "patients": 1032};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SHEET, in metres: ten rows of ten pads on a PITCH grid, each pad a foam disc of radius PAD_R */
+const ROWS = 10, COLS = 10, PER_SHEET = ROWS * COLS, PITCH = 0.075, PAD_R = 0.0245;
+const LINER_T = 0.0022, FOAM_T = 0.0016, MARGIN_SIDE = 0.07, MARGIN_EDGE = 0.05, MARGIN_BAND = 0.1;
+/* THE CAMERA: parallel, at a raking three quarter */
+const CAM_EL = 23, CAM_AZ = 5, SPAN = 1.02;
+/* THE TYPE BAND: the gap between the sheets, in design px on screen */
+const BAND_PX = 492, BAND_MID = 686;
+/* THE CLIP's size against its pad: a snap lead about 33 mm across */
+const CS = 1.32;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURES ---- */
+  const keys = Object.keys(FIG).sort().join(',');
+  if (keys !== 'caught_before,caught_with,patients') throw new Error('FIG must carry exactly caught_with, caught_before, patients: ' + keys);
+  [FIG.caught_before, FIG.caught_with].forEach((v) => { if (!Number.isInteger(v) || v < 0 || v > PER_SHEET) throw new Error('a catch count is not a whole percent of one sheet of ' + PER_SHEET + ': ' + v); });
+  if (!(FIG.caught_with > FIG.caught_before)) throw new Error('the headline says AI caught more; the figures disagree');
+  /* each pad is one percent: the sheet holds 100 pads so a count of percent is a count of pads */
+  if (PER_SHEET !== 100) throw new Error('one pad must be one percent, so a sheet must hold 100');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What AI can read", counter: "04 / 09", src: "c38 c39", fit: { min: 70, max: 84, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 60, fog: 0.0001 });
+
+  /* ---- THE SWEEP: cerulean floor into a cobalt wall, well past the frame ---- */
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 14, d: 10, h: 6, radius: 1.6, floor: '#2a7fd8', wall: '#2560c8', top: '#1d4fb4', env: 0.8, hemi: 0.5 }));
+
+  /* ---- THE SHEETS' PLACE ON THE FLOOR: the far one (A, without AI) behind the band, the near one (B, with AI) in front ---- */
+  const GW = COLS * PITCH, GD = ROWS * PITCH;
+  /* ---- THE PARALLEL CAMERA, aimed at the middle of the band ---- */
+  const cam = CH.ortho(THREE, R, SPAN); cam.near = 0.5; cam.far = 60;
+  const az = CAM_AZ * Math.PI / 180, el = CAM_EL * Math.PI / 180, D = 12;
+  const aimAt = (look) => { cam.position.set(look[0] + D * Math.sin(az) * Math.cos(el), look[1] + D * Math.sin(el), look[2] + D * Math.cos(az) * Math.cos(el)); cam.lookAt(look[0], look[1], look[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); };
+  aimAt([0, 0, 0]);
+  const pz = CH.project(THREE, R, [0, 0, 1])[1] - CH.project(THREE, R, [0, 0, 0])[1];   /* screen px per metre of floor depth */
+  const GAP = BAND_PX / pz;                                   /* the floor between the two pad grids */
+  const zA1 = -GAP / 2, zA0 = zA1 - GD;                       /* sheet A pad grid, back edge zA0 to front edge zA1 */
+  const zB0 = GAP / 2, zB1 = zB0 + GD;
+  /* put the band's middle on screen at BAND_MID */
+  { const q = CH.project(THREE, R, [0, 0, 0]), dy = (q[1] - BAND_MID) / pz; aimAt([0, 0, dy]); }
+
+  /* ---- MATERIALS, named for what they are so the surface pass picks the surface ---- */
+  const phys = (o) => new THREE.MeshPhysicalMaterial(o);
+  const M = {
+    liner: phys({ color: 0x2150c0, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.22 }),
+    foam: phys({ color: 0xfbf8f2, roughness: 0.8, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xdfe8ff) }),
+    gel: phys({ color: 0xbfe4f4, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03, transparent: true, opacity: 0.82 }),
+    ring: phys({ color: 0xdde3ee, roughness: 0.3, clearcoat: 0.8 }),
+    stud: phys({ color: 0xdfe4ee, metalness: 0.95, roughness: 0.2 }),
+    wire: phys({ color: 0x4cc9ad, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.2 })
+  };
+  M.liner.name = 'liner-paper'; M.liner.userData.txSurface = 'paint';
+  M.foam.name = 'foam-pad'; M.foam.userData.txSurface = 'fabric';
+  M.gel.name = 'gel-clear'; M.gel.userData.txSurface = 'glass';
+  M.ring.name = 'gel-ring-plastic'; M.ring.userData.txSurface = 'plastic';
+  M.stud.name = 'snap-steel'; M.wire.name = 'lead-plastic'; M.wire.userData.txSurface = 'plastic';
+  const clipMat = () => { const m = phys({ color: 0xf7c20a, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0xffd84a, emissiveIntensity: 0 }); m.name = 'clip-plastic'; m.userData.txSurface = 'plastic'; return m; };
+
+  /* ---- THE PAD, one shape for all 200: foam disc with a soft rolled edge, a clear gel window, a snap stud ---- */
+  /* a lathe profile is written from the axis outward; it is turned bottom up here so the faces point out */
+  const lathe = (pts, seg) => new THREE.LatheGeometry(pts.slice().reverse().map((p) => new THREE.Vector2(p[0], p[1])), seg || 48);
+  const foamProf = [[0, FOAM_T]]; for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2; foamProf.push([PAD_R - 0.0012 + Math.sin(a) * 0.0012, FOAM_T - 0.0012 + Math.cos(a) * 0.0012]); } foamProf.push([PAD_R, 0.0002], [PAD_R - 0.0004, 0]);
+  const G = {
+    foam: lathe(foamProf, 56),
+    ring: lathe([[0.0118, FOAM_T], [0.0128, FOAM_T + 0.0005], [0.0136, FOAM_T + 0.0005], [0.0142, FOAM_T]], 48),
+    gel: lathe([[0, FOAM_T + 0.0007], [0.009, FOAM_T + 0.0006], [0.0118, FOAM_T + 0.0002], [0.012, FOAM_T]], 40),
+    stud: lathe([[0, FOAM_T + 0.0006], [0.0034, FOAM_T + 0.0006], [0.0034, FOAM_T + 0.0012], [0.0022, FOAM_T + 0.0016], [0.0021, FOAM_T + 0.0034], [0.0029, FOAM_T + 0.0041], [0.0024, FOAM_T + 0.0050], [0, FOAM_T + 0.0052]].reverse(), 28)   /* already written bottom up */
+  };
+  const padAt = (sheetZ0, r, c) => [-GW / 2 + (c + 0.5) * PITCH, LINER_T, sheetZ0 + (r + 0.5) * PITCH];
+
+  /* ---- THE CLIP: a domed snap socket over the stud, a flat tail to the lane, a strain relief; its lead drops into the lane ---- */
+  const CLIP_Y0 = LINER_T + FOAM_T + 0.0008;
+  function clipParts(mat) {
+    const parts = [];
+    const cap = new THREE.Mesh(lathe([[0, 0.0088], [0.0046, 0.0084], [0.0078, 0.0068], [0.0094, 0.0038], [0.0098, 0.0008], [0.0092, 0]], 40), mat); parts.push(cap);
+    const tail = TXT.roundedBox(0.017, 0.0058, 0.0084, 0.0026, mat); tail.position.set(0.0115, 0.0032, 0); parts.push(tail);
+    const rel = new THREE.Mesh(new THREE.CylinderGeometry(0.0021, 0.0028, 0.0068, 20), mat); rel.rotation.z = Math.PI / 2; rel.position.set(0.0222, 0.0032, 0); parts.push(rel);
+    parts.forEach((m) => { m.scale.multiplyScalar(CS); m.position.multiplyScalar(CS); });
+    return parts;
+  }
+
+  /* ---- ONE SHEET: liner, 100 pads, `n` clips filled row by row from the lead edge, each lead running off that edge ---- */
+  const actors = [];
+  function sheet(name, z0, n, leadDir) {
+    /* leadDir -1: leads run to the back (-z), clips fill from the back row; +1: leads run to the front, clips fill from the front row */
+    const grp = new THREE.Group(); grp.name = name;
+    const backM = leadDir < 0 ? MARGIN_EDGE : MARGIN_BAND, frontM = leadDir < 0 ? MARGIN_BAND : MARGIN_EDGE;
+    const LW = GW + 2 * MARGIN_SIDE + 0.5, LD = GD + backM + frontM;        /* the liner runs off both sides of the frame */
+    const liner = TXT.roundedBox(LW, LINER_T, LD, 0.001, M.liner);
+    liner.position.set(0, LINER_T / 2, z0 - backM + LD / 2); liner.receiveShadow = true; liner.castShadow = true; grp.add(liner);
+    /* the perforation between pad rows: a shallow lit and shadowed groove, one per row line, in the liner itself */
+    const pads = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) pads.push(padAt(z0, r, c));
+    /* one merged mesh per part: each pad turned and nudged a hair, the way a machine lays them */
+    const inst = (geo, mat) => { const rng = CH.rng(name.length * 97 + 5), ms = pads.map((p) => { const m = new THREE.Mesh(geo, mat); m.rotation.y = rng() * 6.28; m.position.set(p[0] + (rng() - 0.5) * 0.0012, p[1], p[2] + (rng() - 0.5) * 0.0012); return m; });
+      const im = K.merge(ms, mat); im.name = name + '-' + mat.name; im.castShadow = true; im.receiveShadow = true; grp.add(im); return im; };
+    inst(G.foam, M.foam); inst(G.ring, M.ring); inst(G.gel, M.gel); inst(G.stud, M.stud);
+    /* the clips: clip k sits on row floor(k/10) counted from the lead edge, column k mod 10 from the left */
+    const rowsOf = []; let placed = 0, last = null;
+    const wires = [];
+    for (let k = 0; k < n; k++) {
+      const rFromEdge = Math.floor(k / COLS), c = k % COLS, r = leadDir < 0 ? rFromEdge : ROWS - 1 - rFromEdge;
+      const p = padAt(z0, r, c);
+      if (!rowsOf[rFromEdge]) rowsOf[rFromEdge] = { mat: clipMat(), meshes: [] };
+      const isLast = k === n - 1;
+      const parts = clipParts(isLast ? (last = { mat: clipMat() }).mat : rowsOf[rFromEdge].mat);
+      if (isLast) { const lg = new THREE.Group(); lg.position.set(p[0], CLIP_Y0, p[2]); parts.forEach((m) => lg.add(m)); lg.name = name + '-last-clip'; grp.add(lg); last.group = lg; }
+      else parts.forEach((m) => { m.position.x += p[0]; m.position.y += CLIP_Y0; m.position.z += p[2]; rowsOf[rFromEdge].meshes.push(m); });
+      placed++;
+      /* the lead: out of the relief, down into the lane right of this column, along the lane and off the lead edge */
+      const lane = p[0] + PITCH / 2 + (rFromEdge - 4.5) * 0.0021, yW = LINER_T + 0.0011, zEdge = leadDir < 0 ? z0 - MARGIN_EDGE : z0 + GD + MARGIN_EDGE;
+      const s = leadDir, pts = [
+        [p[0] + 0.0255 * CS, CLIP_Y0 + 0.0032 * CS, p[2]], [p[0] + 0.031 * CS, CLIP_Y0 + 0.0026 * CS, p[2] + s * 0.0012], [lane - 0.002, yW + 0.0012, p[2] + s * 0.007],
+        [lane, yW, p[2] + s * 0.016], [lane, yW, p[2] + s * 0.03]];
+      for (let z = p[2] + s * 0.06; s * (zEdge - z) > 0.02; z += s * 0.06) pts.push([lane, yW, z]);
+      pts.push([lane, yW, zEdge - s * 0.004], [lane, yW * 0.62, zEdge + s * 0.012], [lane + 0.0015 * Math.sin(k), 0.0011, zEdge + s * 0.05], [lane + 0.006 * Math.sin(k * 1.7), 0.0011, zEdge + s * 0.9]);
+      const curve = new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2])), false, 'centripetal');
+      wires.push(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(40, pts.length * 6), 0.00105, 8, false), M.wire));
+    }
+    rowsOf.forEach((row, i) => { if (!row.meshes.length) return; const m = K.merge(row.meshes, row.mat); m.name = name + '-clip-row-' + i; m.castShadow = true; m.receiveShadow = true; grp.add(m); row.mesh = m; });
+    const wm = K.merge(wires, M.wire); wm.name = name + '-leads'; wm.castShadow = true; wm.receiveShadow = true; grp.add(wm);
+    /* THE CHECK: the drawing carries exactly the figure */
+    const drawn = rowsOf.reduce((a, row) => a + row.meshes.length / 3, 0) + (last ? 1 : 0);
+    if (placed !== n || drawn !== n || wires.length !== n) throw new Error(name + ': drew ' + drawn + ' clips and ' + wires.length + ' leads for a figure of ' + n);
+    R.scene.add(grp);
+    return { grp, rowsOf, last, liner };
+  }
+  const A = sheet('sheet-without', zA0, FIG.caught_before, -1);
+  const B = sheet('sheet-with', zB0, FIG.caught_with, +1);
+  TXT.contact(R, A.liner, { opacity: 0.35 }); TXT.contact(R, B.liner, { opacity: 0.35 });
+
+  /* ---- THE KEY: the clear morning window from the left, raised so every clip casts a crisp small shadow ---- */
+  CH.KEY_SCALE = 1.8;
+  TXT.deckRig(R, CH.rigSpec(W, 1.0, 2048), Object.assign(CH.rigOpts([0, 0, (zA0 + zB1) / 2], { distance: 3, shadowFar: 7, normalBias: 0.0006 }), { light: { az: -128, el: 40 } }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00008; l.shadow.radius = 2.2; l.shadow.camera.near = 0.2; l.shadow.camera.updateProjectionMatrix(); } });
+
+  /* ---- THE TYPE, placed against the sheets: pill A on A's band margin, pill B on B's, the hook and dek between ---- */
+  const yAfront = CH.project(THREE, R, [-GW / 2, LINER_T, zA1])[1], yBback = CH.project(THREE, R, [-GW / 2, LINER_T, zB0])[1];
+  const labA = document.getElementById('labA'), labB = document.getElementById('labB'), hook = document.getElementById('hook'), dek = document.getElementById('dek');
+  labA.style.top = Math.round(yAfront + 14) + 'px';
+  hook.style.top = Math.round(yAfront + 14 + labA.offsetHeight + 22) + 'px'; CH.follow();
+  labB.style.top = Math.round(yBback - 14 - labB.offsetHeight) + 'px';
+  { const db = dek.getBoundingClientRect(), lb = labB.getBoundingClientRect(); if (db.bottom + 12 > lb.top) throw new Error('the dek runs into sheet B\'s pill: ' + Math.round(db.bottom) + ' vs ' + Math.round(lb.top)); }
+
+  /* ---- THE ACTS: a count runs row by row through the clipped pads, and the last clip on each sheet beats ---- */
+  [A, B].forEach((S, si) => {
+    S.rowsOf.forEach((row, i) => {
+      if (!row.mesh) return;
+      const d = 0.35 + i * 0.22 + si * 0.11, P = 3.6;
+      TXT.act(R, row.mesh, 'fn', { name: S.grp.name + '-count-row-' + i, fn: (t, obj) => {
+        const s = t - d; let v = 0; if (s > 0) { const u = s % P; if (u < 0.7) v = Math.sin(Math.PI * u / 0.7); }
+        obj.material.emissiveIntensity = 0.55 * v;
+      } });
+    });
+    TXT.act(R, S.last.group, 'pulse', { name: S.grp.name + '-last-clip-beat', amp: 0.16, period: 1.1 });
+  });
+
+  R.scene.environmentIntensity = 0; R.scene.traverse((o) => { if (o.isHemisphereLight || o.isAmbientLight) o.intensity = 0; if (o.isDirectionalLight && !o.castShadow) o.intensity = 0; });
+  const lamb = new THREE.MeshLambertMaterial({ color: 0xffffff }); lamb.userData.txSurface = false;
+  R.scene.traverse((o) => { if (o.isMesh && o.material === M.foam) o.material = lamb; });
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 190, a: 0.5 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.46, fade: 120 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

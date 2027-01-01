@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 1 of 9, THE COVER (c5 c38 c40). LOOK V2 explainer.
+     THE OPEN BACK AT FIRST LIGHT. A low eye behind an ambulance on a caliche ranch road, both rear doors swung wide, the
+     patient compartment glowing warm around an empty cot, a heart monitor turned away so only its cool pulse shows on the
+     cabinet and ceiling. The morning sun stands ahead and to the left, low, so the rear of the box sits in cool sky light
+     and the warm inside is the brightest, warmest thing in the frame. No accent, no person, no words on the ambulance.
+     Type: centred in the open sky above the roof line. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:110px; top:150px; width:860px; text-align:center">AI in the ambulance. Will anyone tell you?</h1>
+<p class="dek" id="dek" data-follow="18" style="left:130px; width:820px; text-align:center">AI can already read a heart tracing. Texas health officials just proposed what ambulance services should do when it helps treat you. Drawn to illustrate.</p>
+<script>window.FIG = {};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE CAMERA: a low eye (1.15 m) a little over four metres behind the rear step, a touch left of the centre line,
+ * tipped up so the roof line sits under the type and the tyres and step still meet the caliche at the bottom. */
+const FOV = 58, CAM = [-0.8, 1.2, -9.3], LOOK = [0.15, 2.75, -2.2];
+/* THE LIGHT: the chassis' morning key, ahead and to the left, low. */
+const SUN = { az: -48, el: 20 };
+
+window.renderReady = (async () => {
+  if (Object.keys(window.FIG).length !== 0) throw new Error('frame 1 carries no figures, FIG must be empty');
+  const TXT = init(THREE);
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: 'Texas ambulances', counter: '01 / 09', src: 'c5 c38 c40', fit: { min: 84, max: 100, maxLines: 2 } });
+
+  const W2 = Object.assign({}, W, { zenith: 0x1a4fc0, horizon: 0x8fd0ff, haze: 0xffd2a8, horizonGlow: 0.9, glow: 0.7, clouds: 0.22, span: 0.55, fogDensity: 0.004 });
+  const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.05, far: 3000, fog: 0.004 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.sky(R, W2);
+  TXT.ground(R, { surface: 'caliche', size: 900, color: 0xffbe86, seed: 31 });
+
+  /* the ranch road the ambulance stands on */
+  const road = K.make('caliche_road', { length: 130, width: 5.2, curve: 0, seed: 12 });
+  road.position.set(0, 0, 50); road.traverse((m) => { if (m.isMesh) m.receiveShadow = true; }); TXT.add(R, road);
+  TXT.scatter(R, { kind: 'grass', count: 1800, area: [-30, -20, 30, 80], avoid: [[-4.2, -20, 4.2, 80]], seed: 8, scale: [0.6, 1.2] });
+  TXT.scatter(R, { kind: 'scrub', count: 60, area: [-60, 20, 60, 120], avoid: [[-5, -20, 5, 120]], seed: 9 });
+
+  /* live oaks far behind, on both verges */
+  [[-16, 44, 9], [13, 58, 11], [30, 38, 8], [-36, 80, 12], [4, 110, 10]].forEach((p, i) => {
+    const t = K.make('live_oak', { seed: 40 + i, height: p[2] }); t.position.set(p[0], 0, p[1]); t.rotation.y = i * 1.3; TXT.add(R, t);
+  });
+
+  /* THE AMBULANCE, rear (-z) to the lens, doors swung wide, no lamps lit: nothing has been answered yet */
+  const amb = K.make('ambulance', { doors: 0.7, lights: false });
+  const LIFT = 0.09;   /* the packed wheel tracks stand this high on the road's crown */
+  amb.position.y = LIFT;
+  /* the kit hangs the doors to swing in toward the cab; turn them to swing OUT, toward the lens */
+  const doors = amb.children.filter((c) => c.isGroup && Math.abs(c.rotation.y) > 0.5);
+  if (doors.length !== 2) throw new Error('expected the two rear doors, found ' + doors.length);
+  doors.forEach((d) => { d.rotation.y = -d.rotation.y; });
+  /* the compartment is warm: cream cabinets under warm LED strips */
+  CH.M.cabinet.color.setHex(0xffdcb0); CH.M.casing.color.setHex(0x3a4a9a); CH.M.black.color.setHex(0x1c2148); CH.M.led.emissive.setHex(0xffc070); CH.M.led.emissiveIntensity = 1.5;
+  TXT.add(R, amb); TXT.contact(R, amb);
+  const bay = Object.assign({}, amb.userData.bay, { y: amb.userData.bay.y + LIFT });
+  if (amb.userData.bayLight) { amb.userData.bayLight.color.setHex(0xff9c48); amb.userData.bayLight.intensity = 7; }
+  /* a second warm lamp near the doors so the spill reaches the step and the caliche */
+  const spill = new THREE.SpotLight(0xffa85a, 22, 7, 0.75, 0.7, 2); spill.position.set(0, 2.5, bay.z1 + 0.9); spill.target.position.set(0, 0, bay.z1 - 1.6); R.scene.add(spill); R.scene.add(spill.target);
+
+  /* the empty cot, head toward the cab, foot at the doors */
+  const cot = K.make('ambulance_cot', { back: 45, h: 0.46, blanket: true, strapped: true, pillow: true, seed: 5 });
+  cot.rotation.y = Math.PI; cot.position.set(0.02, bay.y, (bay.z0 + bay.z1) / 2 - 0.15); TXT.add(R, cot);
+
+  /* the monitor on the right hand cabinet, turned away: only its glow shows */
+  const mon = K.make('field_monitor', { color: '#8ff7dc', rows: 2 });
+  mon.position.set(bay.w / 2 - 0.24, bay.y + 0.86, bay.z1 + 0.7); mon.rotation.y = -0.3; TXT.add(R, mon);
+  const glow = new THREE.PointLight(0x2ee8ff, 40, 2.0, 2);
+  const gp = new THREE.Vector3(-0.04, 0.17, 0.16).applyEuler(mon.rotation).add(mon.position); glow.position.copy(gp); R.scene.add(glow);
+  /* a halo in front of the turned away screen: the monitor body hides its middle, so only a cool rim of light shows round it */
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: CH.glowTex(THREE), color: 0x19d2ff, transparent: true, opacity: 0.8, depthWrite: false, fog: false }));
+  halo.scale.set(0.8, 0.62, 1); halo.position.copy(new THREE.Vector3(-0.04, 0.15, 0.13).applyEuler(mon.rotation).add(mon.position)); halo.userData.txSurface = false; R.scene.add(halo);
+
+  /* the light: the morning key, ahead left and low */
+  TXT.deckRig(R, CH.rigSpec(W2, 16, 2048), Object.assign(CH.rigOpts([0, 1, -2.5], { distance: 40, shadowFar: 120 }), { light: SUN }));
+  CH.unacne(R, 0.02);
+
+  /* THE ACT: the monitor's glow beats (an illustrative rhythm, no reading of anyone), and the open doors stir in the wind */
+  const screen = mon.userData.screen;
+  TXT.act(R, glow, 'fn', { name: 'monitor-glow', fn: (t, o, rest) => { const b = CH.beat(t * 1.15 + 0.55); o.intensity = rest.intensity * (0.55 + 1.6 * Math.max(0, b)); } });
+  TXT.act(R, halo, 'fn', { name: 'monitor-halo', fn: (t, o) => { const b = CH.beat(t * 1.15 + 0.55); o.material.opacity = 0.5 + 0.5 * Math.max(0, Math.min(1, b)); } });
+  TXT.act(R, screen, 'fn', { name: 'monitor-screen', fn: (t, o) => { const b = CH.beat(t * 1.15 + 0.55); o.material.emissiveIntensity = 0.8 + 1.2 * Math.max(0, b); } });
+  doors.forEach((d, i) => TXT.act(R, d, 'swing', { name: 'door-' + i, axis: 'y', amp: 0.06, period: 5.2 + i * 0.9 }));
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.58, fade: 90 }); });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.52, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

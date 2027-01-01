@@ -1,0 +1,25 @@
+{
+  "slides": [
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "low contrast ~3.2 on 'texasaidocket.com' (est.)",
+        "worst-point contrast 2.7 on 'texasaidocket.com' (box mean 3.2) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.3 on 'State law already says you must be told' (box mean 6.5) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.4 on 'State law' (box mean 3.8) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.4 on '02 / 09' (box mean 3.7) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.4727,
+        0.6345,
+        0.7353
+      ],
+      "band_ratio": 1.1866
+    }
+  ],
+  "fails": 0,
+  "warns": 6,
+  "verdict": "WARN"
+}

@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 6 of 9, HOW BIG THIS IS (c32 c34). LOOK V2 explainer.
+     THE TOY FLEET ON THE TEXAS BOARD. Exactly FIG.providers glossy white die cast toy ambulances, cobalt striped, parked
+     nose to tail in even rows across a thick golden wooden Texas map board lying on cobalt felt. A parallel camera stands
+     high in the south east at a raking three quarter (52 degrees up, 14 degrees round), so every toy shows a lit roof, a
+     striped side, one end and a long morning cast to the lower right. Rows are packed evenly by arithmetic (never by city):
+     the toy size is searched until the rows that fit inside the state's own outline hold exactly FIG.providers, and the page
+     throws if the drawn count differs. Type in the quiet felt at the upper right, beside the Panhandle. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:556px; top:140px; width:444px; text-align:right">Texas counts 745 EMS providers</h1>
+<p class="dek" id="dek" data-follow="16" style="left:624px; width:376px; font-size:27px; line-height:1.36; text-align:right">By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. Each toy ambulance is one provider.</p>
+<script>window.FIG = {"providers": 745, "dispatch_seconds": 8.4};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/topojson-client.min.js"></script>
+<script src="@@ASSETS@@/js/txgeo.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE BOARD: the state's outline (Albers, TXGeo's projection) cut from a golden plywood board BOARD_W metres across */
+const BOARD_W = 2.4, BOARD_T = 0.045, EDGE = 0.018;     /* width, thickness, the clear margin inside the edge */
+/* THE PARKING: nose to tail pitch and row pitch as multiples of the toy's length L (the toy is L long, 0.42 L wide) */
+const KX = 1.14, KZ = 0.70, TW = 0.42;
+/* THE CAMERA: parallel, EL degrees above the board, YAW degrees round from due south toward the east */
+const EL = 47, YAW = 9, X0 = 30, X1 = 1050, YB = 1206;   /* the board spans screen x X0 to X1, its lowest point at y YB */
+const SUN = { az: -60, el: 31 };
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  const keys = Object.keys(FIG).join(',');
+  if (keys !== 'providers,dispatch_seconds') throw new Error('FIG must carry exactly providers, dispatch_seconds: ' + keys);
+  if (!Number.isInteger(FIG.providers) || FIG.providers <= 0) throw new Error('providers must be a positive whole number');
+  const NTOY = FIG.providers;
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "How big this is", counter: "06 / 09", src: "c32 c34", fit: { min: 64, max: 80, maxLines: 3 } });
+
+  /* ---- THE OUTLINE, projected and cut to the mainland ring ---- */
+  const topo = await (await fetch('@@ASSETS@@/geo/tx-counties.topo.json')).json();
+  const state = TXGeo.outline(topo);
+  const proj = TXGeo.texasProjection(state, [[0, 0], [1000, 1000]]);
+  const polys = state.type === 'MultiPolygon' ? state.coordinates : [state.coordinates];
+  let ring = null, best = 0;
+  polys.forEach((p) => { const r = p[0].map((c) => proj(c)); let a = 0; for (let i = 0; i < r.length; i++) { const q = r[i], s = r[(i + 1) % r.length]; a += q[0] * s[1] - s[0] * q[1]; } if (Math.abs(a) > best) { best = Math.abs(a); ring = r; } });
+  let bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9; ring.forEach((q) => { bx0 = Math.min(bx0, q[0]); bx1 = Math.max(bx1, q[0]); by0 = Math.min(by0, q[1]); by1 = Math.max(by1, q[1]); });
+  const S = BOARD_W / (bx1 - bx0), mcx = (bx0 + bx1) / 2, mcy = (by0 + by1) / 2;
+  let P = []; ring.forEach((q) => { const p = [(q[0] - mcx) * S, (q[1] - mcy) * S]; if (!P.length || Math.hypot(p[0] - P[P.length - 1][0], p[1] - P[P.length - 1][1]) > 0.004) P.push(p); });
+  if (Math.hypot(P[0][0] - P[P.length - 1][0], P[0][1] - P[P.length - 1][1]) < 1e-6) P.pop();
+  /* P: [x east, z south] in metres */
+
+  /* ---- THE PACKING: each row is a band of the board; inside it, the runs where the whole band is land take as many
+   * toys as fit, centred in the run. The toy length L is searched down until the board holds exactly NTOY ---- */
+  const crossings = (z) => { const xs = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if ((a[1] <= z) !== (b[1] <= z)) xs.push(a[0] + (z - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); } xs.sort((u, v) => u - v); const iv = []; for (let i = 0; i + 1 < xs.length; i += 2) iv.push([xs[i], xs[i + 1]]); return iv; };
+  const andIv = (A, B) => { const o = []; A.forEach((a) => B.forEach((b) => { const l = Math.max(a[0], b[0]), r = Math.min(a[1], b[1]); if (r > l) o.push([l, r]); })); return o; };
+  let zmin = 1e9, zmax = -1e9; P.forEach((p) => { zmin = Math.min(zmin, p[1]); zmax = Math.max(zmax, p[1]); });
+  const pack = (L, phase) => {
+    const px = KX * L, pz = KZ * L, hw = TW * L / 2 + EDGE, out = [];
+    let row = 0;
+    for (let z = zmin + hw + phase * pz; z < zmax - hw; z += pz, row++) {
+      let iv = crossings(z - hw); [z - hw * 0.5, z, z + hw * 0.5, z + hw].forEach((zz) => { iv = andIv(iv, crossings(zz)); });
+      iv.forEach((q) => { const len = q[1] - q[0] - 2 * EDGE - (L - px) - 0.0; const n = Math.floor((len + 1e-9) / px); if (n < 1) return;
+        const x0 = (q[0] + q[1]) / 2 - (n - 1) * px / 2; for (let k = 0; k < n; k++) out.push({ x: x0 + k * px, z, row }); });
+    }
+    return out;
+  };
+  let spots = null, Lbest = 0;
+  search: for (let L = 0.09; L > 0.03; L -= 0.00005) { for (const ph of [0.5, 0.3, 0.7, 0.1, 0.9, 0.2, 0.8, 0.4, 0.6, 0]) { const s = pack(L, ph); if (s.length === NTOY) { spots = s; Lbest = L; break search; } } }
+  if (!spots) throw new Error('no toy size packs the board with exactly ' + NTOY + ' toys');
+  const L = Lbest;
+
+  /* ---- THE STAGE ---- */
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 60, fog: 0 });
+  const cam = CH.ortho(THREE, R, 3); cam.far = 60;
+  const e = EL * Math.PI / 180, y = YAW * Math.PI / 180, D = 14;
+  cam.position.set(D * Math.cos(e) * Math.sin(y), D * Math.sin(e), D * Math.cos(e) * Math.cos(y)); cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(true);
+  { const inv = cam.matrixWorldInverse, v = new THREE.Vector3(); let vx0 = 1e9, vx1 = -1e9, vy0 = 1e9;
+    P.forEach((p) => [0, BOARD_T + 0.05].forEach((h) => { v.set(p[0], h, p[1]).applyMatrix4(inv); vx0 = Math.min(vx0, v.x); vx1 = Math.max(vx1, v.x); if (h === 0) vy0 = Math.min(vy0, v.y); }));
+    const k = (vx1 - vx0) / (X1 - X0); cam.left = vx0 - X0 * k; cam.right = cam.left + CH.W * k; cam.top = vy0 + YB * k; cam.bottom = cam.top - CH.H * k; cam.updateProjectionMatrix(); }
+  TXT.sky(R, W);
+  R.scene.fog = null;
+
+  /* ---- THE FELT: a cobalt wool felt play mat that runs past every edge ---- */
+  /* isotropic pressed wool: fine flecks of lighter and darker fibre and a slow cloud in the pressing, no direction */
+  const feltPaint = (bump) => (g, w, h) => { const r = CH.rng(23); g.fillStyle = bump ? '#808080' : '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 22; i++) { const x = r() * w, yy = r() * h, rr = 80 + r() * 200, a = 0.025 + 0.03 * r(); [-w, 0, w].forEach((dx) => [-h, 0, h].forEach((dy) => { const gr = g.createRadialGradient(x + dx, yy + dy, 0, x + dx, yy + dy, rr); gr.addColorStop(0, bump ? 'rgba(0,0,0,' + a + ')' : 'rgba(60,80,200,' + a + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + dx - rr, yy + dy - rr, 2 * rr, 2 * rr); })); }
+    for (let i = 0; i < 90000; i++) { const x = r() * w, yy = r() * h, s = 0.8 + r() * 1.6, lt = r() < 0.5; g.fillStyle = lt ? (bump ? 'rgba(255,255,255,.30)' : 'rgba(225,235,255,.10)') : (bump ? 'rgba(0,0,0,.30)' : 'rgba(10,20,90,.10)'); g.fillRect(x, yy, s, s); }
+    for (let i = 0; i < 2500; i++) { const x = r() * w, yy = r() * h, a = r() * 6.28, l = 3 + r() * 5; g.strokeStyle = bump ? 'rgba(255,255,255,.35)' : 'rgba(225,235,255,.12)'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(x, yy); g.quadraticCurveTo(x + Math.cos(a + 1) * l, yy + Math.sin(a + 1) * l, x + Math.cos(a) * l * 1.6, yy + Math.sin(a) * l * 1.6); g.stroke(); } };
+  const feltMap = CH.canvasTex(THREE, 1024, 1024, feltPaint(false), [9, 9]);
+  const feltBump = CH.canvasTex(THREE, 1024, 1024, feltPaint(true), [9, 9]); feltBump.colorSpace = THREE.NoColorSpace;
+  const feltMat = new THREE.MeshPhysicalMaterial({ name: 'cobalt-wool-felt', color: 0x2656c8, map: feltMap, bumpMap: feltBump, bumpScale: 0.7, roughness: 0.95, sheen: 0.6, sheenRoughness: 0.55, sheenColor: new THREE.Color(0x9cc2ff) });
+  feltMat.userData.txSurface = 'fabric';
+  const felt = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), feltMat); felt.rotation.x = -Math.PI / 2; felt.position.y = 0.002; felt.receiveShadow = true; felt.userData.txBevel = false; felt.name = 'felt-mat'; R.scene.add(felt);
+
+  /* ---- THE BOARD: the outline extruded BOARD_T thick with a rounded routed edge, golden plywood on top ---- */
+  const shp = new THREE.Shape(); P.forEach((p, i) => i ? shp.lineTo(p[0], -p[1]) : shp.moveTo(p[0], -p[1])); shp.closePath();
+  const bev = 0.006;
+  const bg = new THREE.ExtrudeGeometry(shp, { depth: BOARD_T - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev * 0.9, bevelSegments: 4, curveSegments: 1 });
+  bg.rotateX(-Math.PI / 2); bg.translate(0, bev, 0); bg.computeVertexNormals();
+  const woodMat = CH.woodMat(THREE, 0xf3b560, [0.42, 0.9], 31, { roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.35, bumpScale: 0.8 }); woodMat.name = 'birch-plywood-board';
+  const board = new THREE.Mesh(bg, woodMat); board.castShadow = true; board.receiveShadow = true; board.name = 'texas-board'; R.scene.add(board);
+  const topY = BOARD_T;
+
+  /* ---- THE TOY: a 1:64 style die cast box ambulance, L = 1 in its own units, front at +x. Built at the kit's detail: a
+   * rounded box module, a cab cut from its side profile and extruded with a bevel, a raked windshield, side glass, a
+   * cobalt stripe with a cerulean pinline, a roof light bar, corner lamps, bumpers, a grille, headlamps, twin rear doors
+   * with windows and a seam, a roof unit, and four wheels with chrome hubs ---- */
+  const M = {
+    white: new THREE.MeshPhysicalMaterial({ name: 'diecast-enamel-white', color: 0xf0ebe2, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    stripe: new THREE.MeshPhysicalMaterial({ name: 'diecast-enamel-cobalt', color: 0x1f56c4, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.06 }),
+    stripe2: new THREE.MeshPhysicalMaterial({ name: 'diecast-enamel-cerulean', color: 0x2f8fe0, roughness: 0.25, clearcoat: 1 }),
+    glass: new THREE.MeshPhysicalMaterial({ name: 'toy-window-glass', color: 0x1b2c58, roughness: 0.06, clearcoat: 1, metalness: 0.3 }),
+    black: new THREE.MeshStandardMaterial({ name: 'toy-chassis-plastic', color: 0x262a3c, roughness: 0.55 }),
+    rubber: new THREE.MeshStandardMaterial({ name: 'toy-tyre-rubber', color: 0x1d1f2b, roughness: 0.82 }),
+    chrome: new THREE.MeshStandardMaterial({ name: 'toy-chrome-hub', color: 0xe2e6f0, roughness: 0.18, metalness: 1 }),
+    lampOff: new THREE.MeshPhysicalMaterial({ name: 'toy-lamp-red', color: 0xc21c34, roughness: 0.15, clearcoat: 1 }),
+    lampOn: new THREE.MeshBasicMaterial({ name: 'toy-lamp-lit', color: 0xff2e52, toneMapped: false }),
+    white2: new THREE.MeshStandardMaterial({ name: 'toy-lamp-clear', color: 0xfdf6e6, emissive: 0xfff4dd, emissiveIntensity: 0.55, roughness: 0.2 }),
+    head: new THREE.MeshStandardMaterial({ name: 'toy-headlamp', color: 0xfff3d8, emissive: 0xfff0d0, emissiveIntensity: 0.25, roughness: 0.2 })
+  };
+  M.lampOn.userData.txSurface = false;
+  const parts = {}; Object.keys(M).forEach((k) => { parts[k] = []; });
+  const add = (k, geo, x, yy, z, rx, ry, rz) => { const m = new THREE.Mesh(geo, M[k]); m.position.set(x, yy, z); m.rotation.set(rx || 0, ry || 0, rz || 0); parts[k].push(m); return m; };
+  const rb = (k, w, h, d, r, x, yy, z, seg, rz) => add(k, TXT.roundedBox(w, h, d, Math.min(r, w / 2.05, h / 2.05, d / 2.05), M[k], { segments: seg || 2 }).geometry, x, yy, z, 0, 0, rz);
+  /* the body module and the cab */
+  rb('white', 0.6, 0.34, 0.42, 0.05, -0.2, 0.29, 0, 3);
+  { const s = new THREE.Shape(); [[0.1, 0.12], [0.49, 0.12], [0.5, 0.235], [0.43, 0.268], [0.31, 0.368], [0.1, 0.378]].forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1])); s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.36, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 3, curveSegments: 1 }); g.translate(0, 0, -0.18); g.computeVertexNormals(); add('white', g, 0, 0, 0); }
+  /* windshield, raked along the cab's slope, and side glass */
+  add('glass', TXT.roundedBox(0.15, 0.012, 0.33, 0.005, M.glass, { segments: 1 }).geometry, 0.372, 0.33, 0, 0, 0, -Math.atan2(0.1, 0.12));
+  [-1, 1].forEach((sd) => {
+    rb('glass', 0.15, 0.075, 0.012, 0.01, 0.21, 0.325, sd * 0.2, 1);
+    /* the stripe on box and cab, and the pinline */
+    rb('stripe', 0.58, 0.06, 0.01, 0.004, -0.2, 0.27, sd * 0.211, 1);
+    rb('stripe', 0.37, 0.05, 0.01, 0.004, 0.3, 0.205, sd * 0.2, 1);
+    rb('stripe2', 0.58, 0.018, 0.01, 0.003, -0.2, 0.225, sd * 0.211, 1);
+    /* wheels and hubs */
+    [0.3, -0.31].forEach((x) => { add('rubber', new THREE.CylinderGeometry(0.088, 0.088, 0.07, 20), x, 0.088, sd * 0.19, Math.PI / 2, 0, 0);
+      add('chrome', new THREE.CylinderGeometry(0.048, 0.048, 0.012, 16), x, 0.088, sd * 0.228, Math.PI / 2, 0, 0); });
+    /* corner lamps on the box, front and rear */
+    rb('lampOff', 0.03, 0.035, 0.05, 0.01, 0.1, 0.43, sd * 0.17, 1);
+    rb('lampOff', 0.03, 0.035, 0.05, 0.01, -0.5, 0.43, sd * 0.17, 1);
+    rb('head', 0.012, 0.035, 0.06, 0.008, 0.5, 0.2, sd * 0.13, 1);
+    rb('glass', 0.012, 0.11, 0.13, 0.012, -0.502, 0.34, sd * 0.09, 1);
+  });
+  /* under tray, bumpers, grille, rear door seam, roof unit, the light bar over the cab */
+  rb('black', 0.92, 0.07, 0.34, 0.025, 0, 0.125, 0, 2);
+  rb('chrome', 0.04, 0.045, 0.42, 0.015, 0.515, 0.15, 0, 2);
+  rb('black', 0.04, 0.05, 0.42, 0.015, -0.515, 0.15, 0, 2);
+  rb('black', 0.01, 0.045, 0.2, 0.006, 0.506, 0.2, 0, 1);
+  rb('black', 0.006, 0.28, 0.008, 0.002, -0.502, 0.29, 0, 1);
+  rb('white', 0.16, 0.035, 0.2, 0.012, -0.26, 0.472, 0, 2);
+  rb('black', 0.08, 0.025, 0.32, 0.01, 0.22, 0.392, 0, 2);
+  const lampBar = [[-0.11, 'lampOff'], [0, 'white2'], [0.11, 'lampOff']];
+  lampBar.forEach(([z, k]) => rb(k, 0.06, 0.03, 0.09, 0.012, 0.22, 0.414, z, 1));
+  /* the lit lamps: the same three as the light bar, a hair larger, only ever seen when a toy is answering */
+  rb('lampOn', 0.066, 0.034, 0.096, 0.014, 0.22, 0.414, -0.11, 1); rb('lampOn', 0.066, 0.034, 0.096, 0.014, 0.22, 0.414, 0.11, 1);
+  rb('lampOn', 0.034, 0.04, 0.056, 0.012, 0.1, 0.43, -0.17, 1); rb('lampOn', 0.034, 0.04, 0.056, 0.012, 0.1, 0.43, 0.17, 1);
+  const geoms = {}; Object.keys(parts).forEach((k) => { if (parts[k].length) geoms[k] = K.merge(parts[k], M[k]).geometry; });
+  let toyH = 0; Object.values(geoms).forEach((g) => { g.computeBoundingBox(); toyH = Math.max(toyH, g.boundingBox.max.y); });
+
+  /* ---- THE FLEET: one InstancedMesh per material, one instance per toy, NTOY of each ---- */
+  const jr = CH.rng(745);
+  const mats = spots.map((s, i) => { const flip = s.row % 2 ? Math.PI : 0, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, flip + (jr() - 0.5) * 0.05, 0));
+    return new THREE.Matrix4().compose(new THREE.Vector3(s.x + (jr() - 0.5) * 0.03 * L, topY, s.z + (jr() - 0.5) * 0.04 * L), q, new THREE.Vector3(L, L, L)); });
+  const fleet = {};
+  Object.keys(geoms).forEach((k) => { const im = new THREE.InstancedMesh(geoms[k], M[k], NTOY); im.name = 'toy-fleet-' + k;
+    mats.forEach((m, i) => im.setMatrixAt(i, m)); im.instanceMatrix.needsUpdate = true; im.castShadow = k !== 'lampOn'; im.receiveShadow = true; im.frustumCulled = false; im.userData.txBevel = false;
+    R.scene.add(im); fleet[k] = im; });
+  /* at rest no toy is answering: the lit lamps are folded to nothing */
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0); for (let i = 0; i < NTOY; i++) fleet.lampOn.setMatrixAt(i, zero); fleet.lampOn.instanceMatrix.needsUpdate = true;
+
+  /* ---- THE CHECKS ---- */
+  Object.keys(fleet).forEach((k) => { if (fleet[k].count !== NTOY) throw new Error(k + ' fleet holds ' + fleet[k].count + ' toys, FIG.providers says ' + NTOY); });
+  if (spots.length !== NTOY || mats.length !== NTOY) throw new Error('drew ' + spots.length + ' toys for ' + NTOY + ' providers');
+  /* no two toys touch: nose to tail gap and row gap stay open */
+  const pxg = (KX - 1) * L, pzg = (KZ - TW) * L; if (pxg < 0.08 * L || pzg < 0.2 * L) throw new Error('the parking leaves no gap between toys');
+  /* every toy lies wholly on the board */
+  const inside = (x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  spots.forEach((s, i) => { [[-0.55, -0.24], [0.55, -0.24], [-0.55, 0.24], [0.55, 0.24]].forEach((c) => { if (!inside(s.x + c[0] * L, s.z + c[1] * L)) throw new Error('toy ' + i + ' hangs off the board'); }); });
+  /* no toy in the type */
+  const hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
+  const boxes = [hk, dk].map((r) => [r.left - 10, r.top - 10, r.right + 10, r.bottom + 10]), tb = boxes[1];
+  let clash = 0, sy0 = 1e9, sy1 = -1e9, sx0 = 1e9, sx1 = -1e9;
+  spots.forEach((s) => { [[0, 0], [0.5, 0], [-0.5, 0]].forEach((c) => { const q = CH.project(THREE, R, [s.x + c[0] * L, topY + toyH * L, s.z]); sy0 = Math.min(sy0, q[1]); sy1 = Math.max(sy1, q[1]); sx0 = Math.min(sx0, q[0]); sx1 = Math.max(sx1, q[0]); boxes.forEach((t) => { if (q[0] > t[0] && q[0] < t[2] && q[1] > t[1] && q[1] < t[3]) clash++; }); }); });
+  if (clash) throw new Error(clash + ' toy points sit in the type boxes ' + JSON.stringify(boxes.map((t) => t.map(Math.round))));
+  if ((sy1 - sy0) / CH.H < 0.34) throw new Error('the fleet owns only ' + ((sy1 - sy0) / CH.H).toFixed(2) + ' of the frame height');
+
+  /* ---- THE LIGHT: a low clear morning key from the west north west, long casts to the lower right ---- */
+  CH.KEY_SCALE = 1.18;
+  TXT.deckRig(R, CH.rigSpec(W, 3.4, 4096), Object.assign(CH.rigOpts([0, 0, 0], { distance: 8, shadowFar: 20, normalBias: 0.0015 }), { light: SUN }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.normalBias = 0.0012; l.shadow.bias = -0.00008; l.shadow.radius = 2; } });
+  R.scene.environmentIntensity = 0.85;
+  /* the morning's pool: the same window light, falling off across the felt away from the board */
+  { const sp = new THREE.SpotLight(0xfff1dc, 2.2, 0, 0.5, 1, 0); const sa = SUN.az * Math.PI / 180, se = (SUN.el + 14) * Math.PI / 180; sp.position.set(6 * Math.sin(sa) * Math.cos(se), 6 * Math.sin(se), 6 * Math.cos(sa) * Math.cos(se)); sp.target.position.set(0.15, 0, 0.2); sp.castShadow = false; sp.name = 'window-pool'; R.scene.add(sp); R.scene.add(sp.target); }
+  /* the window: the same morning sun through a four pane sash, laid across the open felt at the lower left, well clear of the board */
+  { const gobo = CH.canvasTex(THREE, 512, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.filter = 'blur(7px)'; g.fillStyle = '#fff';
+      const m = 70, gap = 22, pw = (w - 2 * m - gap) / 2, ph = (h - 2 * m - gap) / 2; for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) g.fillRect(m + a * (pw + gap), m + b * (ph + gap), pw, ph); g.filter = 'none'; });
+    const wsp = new THREE.SpotLight(0xffd29a, 13, 0, 0.12, 0.3, 0); wsp.map = gobo; wsp.castShadow = true; wsp.shadow.mapSize.set(1024, 1024); wsp.shadow.bias = -0.0002; wsp.shadow.camera.near = 2; wsp.shadow.camera.far = 20;
+    const aim = (sx, sy) => { const v = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, -1).unproject(cam), d = new THREE.Vector3(); cam.getWorldDirection(d); const t = -v.y / d.y; return v.addScaledVector(d, t); };
+    const tgt = aim(205, 975), sa = SUN.az * Math.PI / 180, se = SUN.el * Math.PI / 180;
+    wsp.position.set(tgt.x + 7 * Math.sin(sa) * Math.cos(se), 7 * Math.sin(se), tgt.z + 7 * Math.cos(sa) * Math.cos(se)); wsp.target.position.copy(tgt); wsp.name = 'window-sash-light';
+    R.scene.add(wsp); R.scene.add(wsp.target); window.__win06 = [tgt.x, tgt.z]; }
+
+  window.__dbg06 = { L, spots: spots.length, rows: spots[spots.length - 1].row + 1, px: [sx0, sx1, sy0, sy1].map(Math.round), tb: tb.map(Math.round), gapL: (KX - 1) * L };
+
+  /* ---- THE FILM: toys answer calls. A travelling set of light bars switches on across the state (each toy lit for a
+   * spell, in a seeded order, never by city), and every clear centre lamp flashes its own beat ---- */
+  const order = Array.from({ length: NTOY }, (_, i) => i); { const r = CH.rng(84); for (let i = NTOY - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } }
+  const start = new Float32Array(NTOY); order.forEach((id, k) => { start[id] = 0.3 + (k % 120) * 0.024 + Math.floor(k / 120) * 0.37; });
+  /* each answering toy throws a soft red glow off its bar: one flat additive halo per toy, folded to nothing at rest */
+  const haloTex = CH.canvasTex(THREE, 128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,90,120,1)'); gr.addColorStop(0.35, 'rgba(255,40,80,.45)'); gr.addColorStop(1, 'rgba(255,20,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const haloMat = new THREE.MeshBasicMaterial({ name: 'lamp-halo', map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }); haloMat.userData.txSurface = false;
+  const haloGeo = new THREE.PlaneGeometry(1, 1); haloGeo.rotateX(-Math.PI / 2);
+  const halo = new THREE.InstancedMesh(haloGeo, haloMat, NTOY); halo.name = 'answering-halos'; halo.frustumCulled = false; halo.userData.txBevel = false; halo.renderOrder = 5;
+  const haloM = mats.map((m) => { const p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(); m.decompose(p, q, sc); const off = new THREE.Vector3(0.2 * L, 0.45 * L, 0).applyQuaternion(q); return new THREE.Matrix4().compose(p.add(off), q, new THREE.Vector3(0.9 * L, 1, 0.9 * L)); });
+  for (let i = 0; i < NTOY; i++) halo.setMatrixAt(i, zero); halo.instanceMatrix.needsUpdate = true; R.scene.add(halo);
+  TXT.act(R, fleet.lampOn, 'fn', { name: 'answering-light-bars', fn: (t, obj) => {
+    for (let i = 0; i < NTOY; i++) { const u = t - start[i]; const on = u > 0 && (u % 4.4) < 1.5 && Math.floor(u * 6) % 2 === 0; obj.setMatrixAt(i, on ? mats[i] : zero); halo.setMatrixAt(i, on ? haloM[i] : zero); }
+    obj.instanceMatrix.needsUpdate = true; halo.instanceMatrix.needsUpdate = true; } });
+  TXT.act(R, fleet.white2, 'blink', { name: 'clear-lamps', period: 0.7, duty: 0.5, low: 0.1 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count", ".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.5, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 190, a: 0.5 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.42, fade: 130 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
