@@ -1,0 +1,355 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 2 of 9, STATE LAW (c16 c17 c19). LOOK V2 explainer. Round 2 rework.
+     THE BAND AS A RULER. A cerulean vinyl patient wristband, just cut off a wrist, lies curled in a loose flat spiral on
+     rumpled white linen by a morning window; its snap end peels off the outer loop and runs at the lens, lower right, label
+     and snap large. An ember line is printed down the whole strap after the label, with FIG.law_days raised cream ruler
+     ticks on it, one per day, every tenth longer. Camera 20 cm off the sheet, raked about 40 degrees; a low window key from
+     the left casts every tick. A cobalt cotton blanket's hem lies over the lower left, in the curtain's shade: the type seat. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:72px; top:790px; width:760px; text-align:left">State law already says you must be told</h1>
+<p class="dek" id="dek" data-follow="20" style="left:74px; width:640px; font-size:28px">If AI is used in your care, the provider has to tell you you're interacting with it. That took effect a year ago. Each tick on the band is one day.</p>
+<script>window.FIG = {"law_days": 365};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* ---- THE BAND, in metres ---- */
+const BW = 0.026;          /* strap width, a real band's 25 mm */
+const BT = 0.0018;         /* strap thickness */
+const LINE_W = 0.0088;     /* the printed ember line's width, ruled down the strap's middle */
+const LEAD = 0.125;        /* snap tip and label, before the line begins */
+const TAILR = 0.05;        /* the tail after the last tick, with its adjustment holes */
+const TICK_P = 0.0032;     /* the pitch the coil is sized for; the drawn pitch is read back from the path and checked */
+/* THE COIL: the band, just cut off a wrist, curled on the sheet in a loose flat spiral (tail in the middle), its snap end
+ * peeling off the outer loop and running at the lens in the lower right */
+const C0 = [-0.03, -0.13], R0 = 0.032, PITCH = 0.031, END_A = -0.2, P0 = [0.07, 0.05];
+const CAM = [0.03, 0.18, 0.16], LOOK = [0.0, 0.0, -0.04], FOV = 50;
+/* THE BLANKET: a cobalt cotton blanket drawn up across the foot of the frame, its hem on the line from E1 to E2 */
+const E1 = [-0.094, -0.006], E2 = [0.099, -0.025];
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  if (Object.keys(FIG).join(',') !== 'law_days') throw new Error('FIG must carry exactly law_days');
+  const DAYS = FIG.law_days;
+  if (!Number.isInteger(DAYS) || DAYS < 1) throw new Error('law_days must be a positive whole number');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "State law", counter: "02 / 09", src: "c16 c17 c19", fit: { min: 70, max: 84, maxLines: 2 } });
+
+  const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.004, far: 12, fog: 0.12, exposure: 0.8 });
+  TXT.frame(R, { fov: FOV, from: CAM, look: LOOK });
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 9, d: 9, h: 4, y: -0.06, env: 0.55, hemi: 0.5 }));
+  R.scene.fog.color = new THREE.Color(0xdcecff);
+
+  /* ---- THE PATH: spiral out from the tail, then a Bezier lead from the outer loop to the snap; total length fits the days ---- */
+  const LT = LEAD + TICK_P * DAYS + TAILR;
+  function buildPath(Lsp) {
+    /* the spiral winds outward so its outer end sits at angle END_A (the coil's right side) heading toward the lens */
+    const ths = [0]; let th = 0, s = 0;
+    while (s < Lsp) { s += (R0 + PITCH * th / (2 * Math.PI)) * 0.004; th += 0.004; ths.push(th); }
+    const pts = ths.map((q) => { const r = R0 + PITCH * q / (2 * Math.PI), a = END_A - (th - q); return [C0[0] + r * Math.cos(a), C0[1] + r * Math.sin(a)]; });
+    const E = pts[pts.length - 1], Q = pts[pts.length - 2], tl = Math.hypot(E[0] - Q[0], E[1] - Q[1]), T = [(E[0] - Q[0]) / tl, (E[1] - Q[1]) / tl];
+    const d = Math.hypot(P0[0] - E[0], P0[1] - E[1]), B1 = [E[0] + T[0] * d * 0.4, E[1] + T[1] * d * 0.4], B2 = [P0[0], P0[1] - d * 0.35];
+    for (let k = 1; k <= 200; k++) { const t = k / 200, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, e = t ** 3;
+      pts.push([a * E[0] + b * B1[0] + c * B2[0] + e * P0[0], a * E[1] + b * B1[1] + c * B2[1] + e * P0[1]]); }
+    let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    return { pts, L };
+  }
+  let lo = LT * 0.5, hi = LT, best = null;
+  for (let it = 0; it < 30; it++) { const mid = (lo + hi) / 2, b = buildPath(mid); best = b; if (b.L > LT) hi = mid; else lo = mid; }
+  const PATH = best.pts.reverse().filter((p, i, arr) => i % 3 === 0 || i === arr.length - 1);
+  const curve = new THREE.CatmullRomCurve3(PATH.map((p) => new THREE.Vector3(p[0], 0, p[1])), false, 'centripetal');
+  const DS = 0.0006, L = curve.getLength(), NS = Math.floor(L / DS) + 1;
+  const cp = curve.getSpacedPoints(NS - 1);
+  /* the room under the band: the sheet's slow swell, which the band follows, and the folds, which it presses flat */
+  const swell = (x, z) => 0.004 * Math.sin(x * 7.1 + 0.6) * Math.cos(z * 5.3 - 0.4) + 0.0025 * Math.sin(x * 3.2 - z * 9.4 + 1.2);
+  const bandPts = []; for (let i = 0; i < NS; i += 5) bandPts.push([cp[i].x, cp[i].z]);
+  const distToBand = (x, z) => { let d = 1e9; for (const p of bandPts) { const dx = x - p[0], dz = z - p[1], q = dx * dx + dz * dz; if (q < d) d = q; } return Math.sqrt(d); };
+  /* THE FOLDS of a slept in sheet, at the scale a macro sees: long soft ridges with a crisp crest, drawn from a seeded list */
+  const FOLDS = [];
+  { const fr = CH.rng(5523);
+    for (let i = 0; i < 34; i++) { const cx0 = -0.55 + 1.1 * fr(), cz0 = 0.15 - 0.75 * fr(), ang = 0.5 + 0.9 * fr() + (fr() > 0.72 ? 1.4 : 0), len = 0.08 + 0.26 * fr();
+      const sg = 0.006 + 0.012 * fr(); FOLDS.push([cx0, cz0, cx0 + Math.cos(ang) * len, cz0 - Math.sin(ang) * len, sg * (0.35 + 0.35 * fr()), sg]); }
+    /* the small crisp creases a night's sleep leaves, in and around the coil, each a sharp crest with one lit and one indigo wall */
+    for (let i = 0; i < 46; i++) { const cx0 = -0.2 + 0.36 * fr(), cz0 = 0.02 - 0.32 * fr(), ang = 0.3 + 1.2 * fr() + (fr() > 0.6 ? 1.6 : 0), len = 0.025 + 0.07 * fr();
+      const sg = 0.0022 + 0.0025 * fr(); FOLDS.push([cx0, cz0, cx0 + Math.cos(ang) * len, cz0 - Math.sin(ang) * len, sg * (0.45 + 0.3 * fr()), sg]); } }
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function folds(x, z) {
+    let h = 0;
+    for (const f of FOLDS) {
+      const ax = f[2] - f[0], az = f[3] - f[1], l2 = ax * ax + az * az, t = Math.max(0, Math.min(1, ((x - f[0]) * ax + (z - f[1]) * az) / l2));
+      const dx = x - (f[0] + ax * t), dz = z - (f[1] + az * t), d = Math.hypot(dx, dz) / f[5], taper = Math.sin(Math.PI * Math.min(1, Math.max(0, t * 0.9 + 0.05)));
+      /* a cloth ridge: a soft shoulder with a sharper crest, so each fold has one lit and one shaded flank */
+      h += 1.35 * f[4] * taper * (0.5 * Math.exp(-d * d) + 0.5 * Math.exp(-4.5 * Math.abs(d)));
+    }
+    const ux = x * 0.8 + z * 0.6, uz = -x * 0.6 + z * 0.8;
+    h += 0.00035 * TX.simplex2(ux * 22, uz * 70) + 0.0008 * TX.simplex2(x * 6, z * 6);
+    return h;
+  }
+  const sheetY = (x, z, k) => swell(x, z) + folds(x, z) * k - 0.0009 * (1 - k);
+
+  /* ---- THE LINEN ---- */
+  {
+    const X0 = -0.7, X1 = 0.7, Z0 = 0.3, Z1 = -1.4, NX = 640, NZ = 600;
+    const geo = new THREE.PlaneGeometry(X1 - X0, Z0 - Z1, NX, NZ); geo.rotateX(-Math.PI / 2); geo.translate((X0 + X1) / 2, 0, (Z0 + Z1) / 2);
+    const P = geo.attributes.position;
+    for (let i = 0; i < P.count; i++) { const v = (Z0 - P.getZ(i)) / (Z0 - Z1); P.setZ(i, Z0 - (Z0 - Z1) * v * v); }
+    { const UV = geo.attributes.uv; for (let i = 0; i < P.count; i++) UV.setXY(i, (P.getX(i) - X0) / (X1 - X0), (P.getZ(i) - Z1) / (Z0 - Z1)); }
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), z = P.getZ(i), near = z > -0.3 && z < 0.1 && x > -0.2 && x < 0.15;
+      const d = near ? distToBand(x, z) : 1, k = smooth(BW * 0.55, BW * 1.3, d);
+      P.setY(i, sheetY(x, z, k));
+    }
+    geo.computeVertexNormals();
+    const rr = CH.rng(77);
+    const weave = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => {
+      g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) { const v = ((x + y) / 4) % 2 ? 150 + rr() * 30 : 92 + rr() * 30; g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(x, y, 4, 4); }
+      for (let n = 0; n < 60; n++) { g.fillStyle = 'rgba(' + (rr() > 0.5 ? '200,200,200' : '60,60,60') + ',0.35)'; g.fillRect(0, rr() * h, w, 1 + rr() * 2); }
+    }, [40, 48]);
+    weave.colorSpace = THREE.NoColorSpace; weave.anisotropy = 8;
+    const linen = new THREE.MeshPhysicalMaterial({ color: 0xdfe7f2, roughness: 0.9, sheen: 0.7, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xcfe4ff), bumpMap: weave, bumpScale: 1.3 });
+    linen.name = 'linen-sheet';
+    const sheet = new THREE.Mesh(geo, linen); TXT.add(R, sheet);
+  }
+
+  /* ---- THE BLANKET: a cobalt cotton blanket's hem drawn up across the foot of the frame, resting on the sheet ---- */
+  const ex = E2[0] - E1[0], ez = E2[1] - E1[1], el = Math.hypot(ex, ez), etx = ex / el, etz = ez / el;
+  let enx = -etz, enz = etx; if (enz < 0) { enx = -enx; enz = -enz; }   /* n points into the blanket, toward the lens */
+  const TH = 0.0075, HEM = 0.009;
+  /* the blanket's own folds, in (along the hem, into the blanket) metres: ridges that start behind the hem and run toward the lens,
+   * each with a soft shoulder and a crisp crest, so one flank takes the window and the other falls into indigo */
+  const BFOLDS = [];
+  { const br = CH.rng(2718);
+    /* the big folds gather to the right of the type, round the strap's lead; behind the type the cloth lies slack, small creases only,
+     * so the dek reads on an even cobalt */
+    for (let i = 0; i < 8; i++) { const a0 = 0.135 + 0.13 * br(), d0 = 0.016 + 0.03 * br(), ang = -0.9 + 1.5 * br(), len = 0.03 + 0.08 * br();
+      BFOLDS.push([a0, d0, a0 + Math.sin(ang) * len, d0 + Math.cos(ang) * len, 0.005 + 0.005 * br(), 0.006 + 0.006 * br()]); }
+    for (let i = 0; i < 10; i++) { const a0 = -0.02 + 0.16 * br(), d0 = 0.015 + 0.08 * br(), ang = -1.3 + 2.6 * br(), len = 0.02 + 0.05 * br();
+      BFOLDS.push([a0, d0, a0 + Math.sin(ang) * len, d0 + Math.cos(ang) * len, 0.0009 + 0.0009 * br(), 0.006 + 0.006 * br()]); } }
+  function bfold(a, d) {
+    let h = 0;
+    for (const f of BFOLDS) {
+      const ax = f[2] - f[0], az = f[3] - f[1], l2 = ax * ax + az * az, t = Math.max(0, Math.min(1, ((a - f[0]) * ax + (d - f[1]) * az) / l2));
+      const q = Math.hypot(a - (f[0] + ax * t), d - (f[1] + az * t)) / f[5], taper = Math.sin(Math.PI * Math.min(1, Math.max(0, t * 0.85 + 0.08)));
+      h += f[4] * taper * (0.6 * Math.exp(-q * q) + 0.4 * Math.exp(-2.6 * Math.abs(q)));
+    }
+    return h;
+  }
+  /* the blanket's height over the sheet's swell at (x, z), or a negative number where the blanket isn't */
+  function blanketTh(x, z) {
+    const along = (x - E1[0]) * etx + (z - E1[1]) * etz;
+    const d = (x - E1[0]) * enx + (z - E1[1]) * enz + 0.005 * Math.sin(along * 31 + 0.7) + 0.0025 * Math.sin(along * 83);
+    if (d < 0) return { th: -0.004, along, d };
+    const e = Math.min(1, d / HEM); let th = TH * Math.sqrt(Math.max(0, 1 - (1 - e) * (1 - e)));            /* the hem's rounded edge */
+    th += 0.0026 * Math.exp(-Math.pow((d - 0.013) / 0.006, 2));                                              /* the stitched hem's double layer */
+    const deep = smooth(0.01, 0.045, d);
+    /* soft folds running into the blanket from its hem, and slack waves across it */
+    th += deep * (bfold(along, d) + 0.0006 * Math.pow(0.5 + 0.5 * Math.sin(along * 52 + 0.5 * Math.sin(d * 70)), 2.2) + 0.0015 * Math.sin(along * 8.5 + d * 12));
+    th += 0.00025 * TX.simplex2(x * 90, z * 90);
+    return { th, along, d };
+  }
+  {
+    const X0 = -0.3, X1 = 0.26, Z0 = 0.16, Z1 = -0.09, NX = 600, NZ = 360;
+    const geo = new THREE.PlaneGeometry(X1 - X0, Z0 - Z1, NX, NZ); geo.rotateX(-Math.PI / 2); geo.translate((X0 + X1) / 2, 0, (Z0 + Z1) / 2);
+    const P = geo.attributes.position, UV = geo.attributes.uv;
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), z = P.getZ(i), B = blanketTh(x, z);
+      P.setY(i, swell(x, z) + (B.th > 0 ? B.th + 0.6 * Math.max(0, folds(x, z)) * smooth(0, 0.02, B.d) : B.th));
+      UV.setXY(i, B.along * 12, B.d * 12);
+    }
+    geo.computeVertexNormals();
+    const rr = CH.rng(913);
+    const knit = CH.canvasTex(THREE, 512, 512, (g, w, h) => {
+      g.fillStyle = '#3c3c3c'; g.fillRect(0, 0, w, h);
+      /* a chunky cotton knit: columns of V stitches, each loop a raised lozenge lit in its middle and sunk at its edges */
+      for (let y = -16; y < h + 16; y += 16) for (let x = 0; x < w; x += 16) {
+        const v = 150 + rr() * 60, jx = (rr() - 0.5) * 1.2, jy = (rr() - 0.5) * 1.2;
+        [[-1, -0.55], [1, 0.55]].forEach(([sx, rot]) => {
+          g.save(); g.translate(x + 8 + sx * 3.6 + jx, y + 8 + jy); g.rotate(rot);
+          const gr = g.createRadialGradient(0, 0, 0.5, 0, 0, 8); gr.addColorStop(0, 'rgb(' + v + ',' + v + ',' + v + ')'); gr.addColorStop(0.7, 'rgb(' + (v * 0.62 | 0) + ',' + (v * 0.62 | 0) + ',' + (v * 0.62 | 0) + ')'); gr.addColorStop(1, 'rgba(60,60,60,0)');
+          g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, 3.6, 8.4, 0, 0, 7); g.fill(); g.restore(); });
+      }
+    }, [1, 1]);
+    knit.colorSpace = THREE.NoColorSpace; knit.wrapS = knit.wrapT = THREE.RepeatWrapping; knit.anisotropy = 8;
+    const blanketMat = new THREE.MeshPhysicalMaterial({ color: 0x4680dc, roughness: 0.92, sheen: 0.6, sheenRoughness: 0.6, sheenColor: new THREE.Color(0x9cc8ff), bumpMap: knit, bumpScale: 2.2 });
+    blanketMat.name = 'cotton-blanket-fabric';
+    const blanket = new THREE.Mesh(geo, blanketMat); blanket.castShadow = true; blanket.receiveShadow = true; R.scene.add(blanket);
+  }
+  /* the blanket top under the strap (its folds ride under the band too), for the drape */
+  const blanketTop = (x, z) => { const B = blanketTh(x, z); return B.th > 0 ? B.th + 0.6 * Math.max(0, folds(x, z)) * smooth(0, 0.02, B.d) : 0; };
+
+  /* ---- THE STRAP: a rounded section swept along the path, lying on the swell and draped over the blanket's hem ---- */
+  const lift = new Float32Array(NS);
+  for (let i = 0; i < NS; i++) { const p = cp[i], a = cp[Math.max(0, i - 1)], b = cp[Math.min(NS - 1, i + 1)], tx = b.x - a.x, tz = b.z - a.z, tl = Math.hypot(tx, tz) || 1, sx = -tz / tl * BW * 0.5, sz = tx / tl * BW * 0.5;
+    lift[i] = Math.max(blanketTop(p.x, p.z), blanketTop(p.x + sx, p.z + sz), blanketTop(p.x - sx, p.z - sz)); }
+  /* a stiff strap bridges the folds: a running max then a running mean over about a centimetre each way (a closing) */
+  const WIN = Math.round(0.011 / DS), mx = new Float32Array(NS), lf = new Float32Array(NS);
+  for (let i = 0; i < NS; i++) { let m = 0; for (let k = Math.max(0, i - WIN); k <= Math.min(NS - 1, i + WIN); k++) m = Math.max(m, lift[k]); mx[i] = m; }
+  for (let i = 0; i < NS; i++) { let m = 0, c = 0; for (let k = Math.max(0, i - WIN); k <= Math.min(NS - 1, i + WIN); k++) { m += mx[k]; c++; } lf[i] = m / c + (mx[i] > 0 ? 0.0002 : 0); }
+  /* THE SPRING OF THE VINYL: a strap just cut off a wrist keeps its memory, so the loops arch off the sheet in places and roll
+   * onto one edge as they rise (each arch casts an indigo shadow on the linen); the lead over the blanket lies flat */
+  const ARCH_U0 = 0.36, ARCH_L = 0.205, ARCH_A = 0.0038, BANK_A = 0.32;
+  const archAt = (u) => { const on = smooth(ARCH_U0, ARCH_U0 + 0.08, u) * (1 - smooth(L - 0.12, L - 0.04, u));
+    const w = Math.max(0, Math.sin(2 * Math.PI * (u - ARCH_U0) / ARCH_L + 0.4)); return on * w * w * w; };
+  const bankAt = (u) => BANK_A * archAt(u) * Math.sin(2 * Math.PI * u / 0.61 + 0.9);
+  const frames = [];
+  for (let i = 0; i < NS; i++) {
+    const p = cp[i], u = i * DS, b = bankAt(u), y = swell(p.x, p.z) + lf[i] + ARCH_A * archAt(u) + Math.abs(Math.sin(b)) * BW * 0.5;
+    frames.push({ o: new THREE.Vector3(p.x, y, p.z), u, b });
+  }
+  for (let i = 0; i < NS; i++) {
+    const F = frames[i], t = frames[Math.min(NS - 1, i + 2)].o.clone().sub(frames[Math.max(0, i - 2)].o).normalize();
+    const s = new THREE.Vector3().crossVectors(t, new THREE.Vector3(0, 1, 0)).normalize(), n = new THREE.Vector3().crossVectors(s, t).normalize();
+    s.applyAxisAngle(t, F.b); n.applyAxisAngle(t, F.b);
+    F.t = t; F.s = s; F.n = n;
+  }
+  const at = (u) => { const f = Math.max(0, Math.min(NS - 1, u / DS)), i = Math.floor(f), j = Math.min(NS - 1, i + 1), k = f - i, A = frames[i], B = frames[j];
+    return { o: A.o.clone().lerp(B.o, k), t: A.t.clone().lerp(B.t, k).normalize(), n: A.n.clone().lerp(B.n, k).normalize(), s: A.s.clone().lerp(B.s, k).normalize() }; };
+  /* a rounded rectangle section (side, normal) with its normals; half width scaled near each end so the tips are round */
+  function sweep(u0, u1, halfW, lift, thick, rad, mat, roundEnds, cols) {
+    const sec = [], cr = Math.min(rad, thick / 2 - 1e-5), hw = halfW - cr, hh = thick / 2 - cr, SEG = 4;
+    [[1, 1, 0], [-1, 1, Math.PI / 2], [-1, -1, Math.PI], [1, -1, Math.PI * 1.5]].forEach(([sx, sy, a0]) => {
+      for (let k = 0; k <= SEG; k++) { const a = a0 + k / SEG * Math.PI / 2; sec.push([sx * hw + cr * Math.cos(a), sy * hh + cr * Math.sin(a), Math.cos(a), Math.sin(a), sx * hw, sy]); }
+    });
+    const n0 = Math.max(2, Math.round((u1 - u0) / DS)), M = sec.length, pos = [], nor = [], uv = [], idx = [], col = [];
+    for (let i = 0; i <= n0; i++) {
+      const u = u0 + (u1 - u0) * i / n0, F = at(u);
+      let sc = 1;
+      if (roundEnds) { const d = Math.min(u - u0, u1 - u), r = halfW; if (d < r) sc = Math.max(0.12, Math.sqrt(1 - Math.pow(1 - d / r, 2))); }
+      for (let k = 0; k < M; k++) {
+        const q = sec[k], sx = q[4] * sc + (q[0] - q[4]), p = F.o.clone().addScaledVector(F.s, sx).addScaledVector(F.n, lift + thick / 2 + q[1]);
+        pos.push(p.x, p.y, p.z); const nv = F.s.clone().multiplyScalar(q[2]).addScaledVector(F.n, q[3]).normalize(); nor.push(nv.x, nv.y, nv.z); uv.push(u, k / (M - 1));
+        if (cols) { const e = 1 - Math.abs(q[3]); col.push(cols[0].r + (cols[1].r - cols[0].r) * e, cols[0].g + (cols[1].g - cols[0].g) * e, cols[0].b + (cols[1].b - cols[0].b) * e); }
+      }
+    }
+    for (let i = 0; i < n0; i++) for (let k = 0; k < M; k++) { const a = i * M + k, b = i * M + (k + 1) % M, c = a + M, d = b + M; idx.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); if (cols) g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; R.scene.add(m); return m;
+  }
+  const vinyl = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.07, sheen: 0.35, sheenColor: new THREE.Color(0x9fd6ff) });
+  vinyl.name = 'vinyl-band';
+  /* the face a glossy cerulean, the cut edge a paler sea glass cyan, as thick clear vinyl shows where the sun comes through */
+  const strap = sweep(0, L, BW / 2, 0, BT, 0.0007, vinyl, true, [new THREE.Color(0x2f8fe0), new THREE.Color(0x9fe2ff)]);
+
+  /* ---- THE LABEL: a raised blank white patch with grey bars, nothing legible ---- */
+  const labTex = CH.canvasTex(THREE, 1024, 256, (g, w, h) => {
+    const r = CH.rng(31); g.fillStyle = '#f7f4ec'; g.fillRect(0, 0, w, h);
+    let bx = w * 0.62; while (bx < w * 0.93) { const bw = 2 + Math.floor(r() * 6); g.fillStyle = 'rgba(40,44,60,0.82)'; g.fillRect(bx, h * 0.22, bw, h * 0.56); bx += bw + 3 + Math.floor(r() * 6); }
+    [0.24, 0.42, 0.58, 0.74].forEach((y, k) => { g.fillStyle = k ? 'rgba(70,76,96,0.5)' : 'rgba(50,54,72,0.75)'; g.fillRect(w * 0.07, h * y, w * (k ? 0.2 + r() * 0.26 : 0.44), h * (k ? 0.05 : 0.08)); });
+  });
+  labTex.wrapS = labTex.wrapT = THREE.ClampToEdgeWrapping;
+  const labMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: labTex, roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+  labMat.name = 'label-plastic';
+  const LAB0 = 0.03, LAB1 = 0.105;
+  const lab = sweep(LAB0, LAB1, BW * 0.43, BT, 0.0005, 0.0002, labMat, false);
+  { const uvA = lab.geometry.attributes.uv; for (let i = 0; i < uvA.count; i++) uvA.setX(i, 1 - (uvA.getX(i) - LAB0) / (LAB1 - LAB0)); uvA.needsUpdate = true;
+    /* top face gets the print mapped across: v from the section's side offset */
+    const P = lab.geometry.attributes.position; for (let i = 0; i < uvA.count; i++) { const k = i % 20; uvA.setY(i, k < 10 ? (k < 5 ? 0.98 : 0.02) : 0.5); }
+  }
+
+  /* ---- THE SNAP: a domed plastic stud near the tip, with its collar ---- */
+  const snapMat = new THREE.MeshPhysicalMaterial({ color: 0xf2efe8, roughness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.1 }); snapMat.name = 'snap-plastic';
+  { const F = at(0.014), up = F.n, base = F.o.clone().addScaledVector(up, BT);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0068, 0.0074, 0.0016, 40), snapMat); collar.position.copy(base).addScaledVector(up, 0.0008); collar.quaternion.copy(q);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.0056, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), snapMat); dome.scale.set(1, 0.5, 1); dome.position.copy(base).addScaledVector(up, 0.0016); dome.quaternion.copy(q);
+    [collar, dome].forEach((m) => { m.castShadow = true; m.receiveShadow = true; R.scene.add(m); }); }
+
+  /* ---- THE EMBER LINE: printed down the strap from the label to the tail (the line that says a patient must be told) ---- */
+  const LINE0 = LEAD, LINE1 = L - TAILR;
+  /* an unlit ink, so the accent reads as #FF5A1F on screen in sun and shade alike */
+  const EMBER = new THREE.Color(0xff5a1f);
+  const ember = new THREE.MeshBasicMaterial({ color: EMBER.clone(), toneMapped: false });
+  ember.name = 'ember-print-line'; ember.userData.txSurface = false;
+  const line = sweep(LINE0, LINE1, LINE_W / 2, BT - 0.00005, 0.00022, 0.0001, ember, false);
+  line.castShadow = false; line.userData.txBevel = false;
+
+  /* ---- THE TICKS: exactly FIG.law_days raised cream ribs along the line, spaced to fill it ---- */
+  const STEP = (LINE1 - LINE0) / DAYS;
+  if (Math.abs(STEP - TICK_P) > 0.0004 || STEP < 0.0028 || STEP > 0.0045) throw new Error('tick pitch ' + STEP.toFixed(5) + ' m is out of range; the band path does not fit ' + DAYS + ' days');
+  const tickMat = new THREE.MeshPhysicalMaterial({ color: 0xfff7e8, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.18 }); tickMat.name = 'tick-vinyl';
+  const tickGeo = TXT.roundedBox(0.0011, 0.0009, 1, 0.0004, tickMat).geometry;
+  const ticks = new THREE.InstancedMesh(tickGeo, tickMat, DAYS); ticks.castShadow = true; ticks.receiveShadow = true;
+  const tickAt = [], m4 = new THREE.Matrix4();
+  for (let i = 0; i < DAYS; i++) {
+    /* ruler ticks: each stands from the line's outer edge part way across it, so a clear ember stripe runs beside the ticks */
+    const u = LINE0 + (i + 0.5) * STEP, F = at(u), tenth = (i + 1) % 10 === 0, len = (tenth ? 0.92 : 0.52) * LINE_W, hgt = tenth ? 1.3 : 1;
+    const basis = new THREE.Matrix4().makeBasis(F.t, F.n, F.s), pos = F.o.clone().addScaledVector(F.n, BT + 0.00017 + 0.00045 * hgt).addScaledVector(F.s, LINE_W / 2 - len / 2);
+    tickAt.push({ basis, pos, len, hgt });
+    m4.copy(basis).scale(new THREE.Vector3(1, hgt, len)).setPosition(pos); ticks.setMatrixAt(i, m4);
+  }
+  ticks.instanceMatrix.needsUpdate = true; R.scene.add(ticks);
+  if (Math.abs(LINE0 + DAYS * STEP - LINE1) > 1e-9) throw new Error('the ticks do not fill the line from end to end');
+  if (ticks.count !== DAYS || tickAt.length !== DAYS) throw new Error('drew ' + ticks.count + ' ticks, FIG.law_days is ' + DAYS);
+
+  /* ---- THE TAIL: adjustment holes punched in the strap past the last day ---- */
+  const holeMat = new THREE.MeshPhysicalMaterial({ color: 0x1b2a6a, roughness: 0.8 }); holeMat.name = 'hole-shadow'; holeMat.userData.txSurface = false;
+  for (let k = 0; k < 4; k++) { const F = at(LINE1 + 0.01 + k * 0.009), h = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, BT * 0.3, 20), holeMat);
+    h.position.copy(F.o).addScaledVector(F.n, BT + 0.00003); h.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), F.n); h.userData.txBevel = false; R.scene.add(h); }
+
+  /* ---- THE LIGHT: a low window key from the left, raking along the band ---- */
+  TXT.deckRig(R, CH.rigSpec(W, 0.6, 4096), Object.assign(CH.rigOpts([0, 0, -0.1], { distance: 4, shadowFar: 10, normalBias: 0.0004 }), { light: { az: -78, el: 21 } }));
+  CH.unacne(R, 0.0004); R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) l.shadow.bias = -0.00002; });
+
+  /* ---- THE CURTAIN, off camera to the left: its edge throws the near linen into soft cool shade ---- */
+  const curtain = (() => {
+    const XC = -2.6, ZA = 0.5, sh = new THREE.Shape();
+    /* outline in (z - ZA, y): a wavy leading edge where the folds of the curtain hang, a top that slopes a little */
+    sh.moveTo(0, 0); for (let k = 0; k <= 24; k++) { const y = 0.97 * k / 24; sh.lineTo(0.035 * Math.sin(y * 11) + 0.02 * Math.sin(y * 29), y); }
+    sh.lineTo(1.6, 0.97 + 0.12); sh.lineTo(1.6, 0); sh.lineTo(0, 0);
+    const g = new THREE.ShapeGeometry(sh, 24); g.rotateY(-Math.PI / 2);   /* shape x becomes world +z */
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xbfd8f4, roughness: 0.8, side: THREE.DoubleSide }));
+    m.material.name = 'curtain-cotton'; m.position.set(XC, 0, ZA); m.castShadow = true; m.receiveShadow = false; R.scene.add(m);
+    /* the curtain's top stands where its shadow edge falls just left of the band's near curl */
+    return m;
+  })();
+
+  /* ---- THE ACT: a counting glint runs day by day along the ticks, and the ember line breathes ---- */
+  const SEC = 9.5, v3 = new THREE.Vector3();
+  TXT.act(R, ticks, 'fn', { name: 'days-counted', fn: (t) => {
+    const env = smooth(0, 0.8, t), head = (t / SEC) * (DAYS + 40) - 20;
+    for (let i = 0; i < DAYS; i++) { const T = tickAt[i], d = i - head, lift = env * Math.exp(-(d * d) / 18);
+      m4.copy(T.basis).scale(v3.set(1 + 0.4 * lift, T.hgt * (1 + 1.6 * lift), T.len * (1 + 0.25 * lift))).setPosition(T.pos.clone().addScaledVector(new THREE.Vector3().setFromMatrixColumn(T.basis, 1), 0.0006 * lift)); ticks.setMatrixAt(i, m4); }
+    ticks.instanceMatrix.needsUpdate = true; } });
+  const EMBER_HI = new THREE.Color(0xff8a52);
+  TXT.act(R, line, 'fn', { name: 'ember-line', fn: (t) => { ember.color.copy(EMBER).lerp(EMBER_HI, 0.6 * smooth(0, 0.8, t) * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 2.4))); } });
+
+  TXT.act(R, curtain, 'swing', { name: 'curtain-breeze', axis: 'y', amp: 0.035, period: 5.2 });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    ['.kick', '.count', '.tx-site', '.src'].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.62, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: 'explainer', w: CH.W, h: CH.H, height: 190, a: 0.55 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.34, fade: 150 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: SEC });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>

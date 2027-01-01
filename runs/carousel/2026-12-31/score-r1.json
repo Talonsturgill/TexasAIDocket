@@ -1,0 +1,215 @@
+{
+ "weighted_score": 7.462,
+ "judges": [
+  7.246,
+  7.44,
+  7.552
+ ],
+ "spread": 0.306,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.6,
+   "weight": 0.22,
+   "judges": [
+    7.8,
+    7.2,
+    7.6
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.8,
+   "weight": 0.2,
+   "judges": [
+    6.5,
+    7.8,
+    8.0
+   ]
+  },
+  "story_and_stakes": {
+   "score": 7.0,
+   "weight": 0.16,
+   "judges": [
+    7.0,
+    7.4,
+    7.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.3
+   ]
+  },
+  "voice": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.2
+   ]
+  },
+  "variety": {
+   "score": 6.5,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    6.5,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [
+  "Unverified fact presented as verified, web article ledger/articles/2026-12-31.json, section 'Who the printed list leaves out': 'A hospital or city ambulance service that uses AI in a patient's care would still answer to [the disclosure law](c17).' c17 doesn't say the statute reaches EMS services. claims.json explicitly rejects 'the statute covers ambulance crews' as stated by no source. Rewrite in c17's own terms or cut it.",
+  "Unverified fact presented as verified, same article, section 'The law already asks for this': '[A consumer can file a complaint on the attorney general's website](c21).' c21 is only the statute's requirement that the AG maintain one, and its note says 'Whether it exists was not checked in this run.' Say the law requires the AG to offer an online complaint page, or verify that the page exists."
+ ],
+ "hard_fails_by_judge": [
+  {
+   "judge": 1,
+   "fail": "Unverified fact presented as verified, web article ledger/articles/2026-12-31.json, section 'Who the printed list leaves out': 'A hospital or city ambulance service that uses AI in a patient's care would still answer to [the disclosure law](c17).' c17 doesn't say the statute reaches EMS services. claims.json explicitly rejects 'the statute covers ambulance crews' as stated by no source. Rewrite in c17's own terms or cut it."
+  },
+  {
+   "judge": 1,
+   "fail": "Unverified fact presented as verified, same article, section 'The law already asks for this': '[A consumer can file a complaint on the attorney general's website](c21).' c21 is only the statute's requirement that the AG maintain one, and its note says 'Whether it exists was not checked in this run.' Say the law requires the AG to offer an online complaint page, or verify that the page exists."
+  }
+ ],
+ "ship": false,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "threshold_dissents": [
+  "judge 2 refused on the threshold, not on a fault, and scored 7.44 against a 8.0 bar. That dissent is carried in the median",
+  "judge 3 refused on the threshold, not on a fault, and scored 7.552 against a 8.0 bar. That dissent is carried in the median"
+ ],
+ "threshold_dissents_by_judge": [
+  {
+   "judge": 2,
+   "score": 7.44,
+   "reason": "judge 2 refused on the threshold, not on a fault, and scored 7.44 against a 8.0 bar. That dissent is carried in the median"
+  },
+  {
+   "judge": 3,
+   "score": 7.552,
+   "reason": "judge 3 refused on the threshold, not on a fault, and scored 7.552 against a 8.0 bar. That dissent is carried in the median"
+  }
+ ],
+ "contested": [
+  "claim_integrity"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The pad book is a flat 10 by 10 grid floating on a bare cerulean sweep with no ground, contact shadow or world, so it reads as a chart or tray rather than an object.",
+     "fix": "Set the open pad book on a steel ambulance counter or cot mattress, with a raking side light that gives each foam pad and clip a cast shadow and a contact shadow under the spine, and crop it to run off the left and bottom edges."
+    },
+    {
+     "judge": 2,
+     "problem": "A cyan pad board floating in a flat cerulean void with no surface or contact; it reads as a chart or tray, and clipped vs bare pads differ only by a thin yellow clip, so 71 vs 92 is invisible at feed size.",
+     "fix": "Set both sheets on a modelled steel crash-cart tray with a raking window key and cast shadows, and give every counted pad a thick cobalt snap lead while bare pads stay plain white, so the two blocks of bare pads (29 and 8) read as shapes."
+    },
+    {
+     "judge": 3,
+     "problem": "The two pad sheets read as a tray of dots on a teal chart, and at feed size the 71 versus 92 clipped-pad difference is hard to see.",
+     "fix": "Lower the camera to about 25 degrees with the two sheets side by side and cropped tighter, then make the unclipped pads bare grey foam against glossy orange-free coloured clips so the 21-pad difference reads as a visible block."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The mint blanket is a smooth glossy mound with no weave or stitched hem, so it reads as gel rather than wool, and it owns the frame's focal spot.",
+     "fix": "Model the blanket with a woven normal map, deep indigo fold shadows and a worn stitched hem where it drapes over the steel cot rail, and lower its gloss so the warm ceiling light falls on cloth."
+    },
+    {
+     "judge": 2,
+     "problem": "The mint blanket reads as lumpy abstract terrain rather than knees on a cot; no cot rail or foot end anchors scale at 432 px.",
+     "fix": "Model the steel cot side rails and the foot end of the mattress in the lower frame, reduce the blanket to two knee rises with one hemmed edge, and let the wristband cross the nearest rise so scale reads before the windows do."
+    },
+    {
+     "judge": 3,
+     "problem": "The mint blanket is a lumpy terrain with no readable legs, cot rails or hands, so the patient's-eye viewpoint fails and the wristband floats.",
+     "fix": "Model the two knees and a forearm under the blanket with the banded wrist resting on top, and bring the steel cot rails into frame at both lower corners for contact."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The clipboard and toys are generic props, and the closed laptop carrying the frame's idea (machine shut under paper) is a thin grey sliver that barely reads at feed size.",
+     "fix": "Lower the camera to table height and turn it so the closed brushed-metal laptop is a thick, clearly readable slab under the clipboard, with the pen resting on the empty signature line in the sharp foreground and the toys pushed out of focus behind."
+    },
+    {
+     "judge": 2,
+     "problem": "Generic clipboard and toys still life; the closed laptop under the clipboard reads as a glass tray, so the beat 'paper on top, machine shut underneath' is lost and the picture could illustrate any consent story.",
+     "fix": "Pull the camera back and lower so the closed laptop's hinge, edge and lid are unmistakable under the clipboard, with the pen resting on an empty signature line in sharp focus, and cut the toy count to two so the laptop-under-paper silhouette owns the frame."
+    },
+    {
+     "judge": 3,
+     "problem": "A generic clipboard on a primitive laptop slab, with stock toy blocks behind, could illustrate any consent story, and the palette leaves the deck's spine.",
+     "fix": "Crop in on the empty signature line with the pen tip just above it, and replace the primitive laptop with a modelled one showing a keyboard and hinge, toys pushed out of focus in deck cobalt and mint."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The ambulance truck behind the packet is flat and cut by the door edge, so the station reads as a backdrop card.",
+     "fix": "Pull the truck fully inside the bay behind the packet with its cobalt stripe and rear doors lit, and let the packet's cast shadow fall toward it on the floor."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Label pills crowd and collide with hooks and key shanks (Renewals against the Hospitals hook, Cities on a shank), and the orange tag overlaps its own key, so the one tagged key of seven does not read as a clear singular.",
+     "fix": "Space the seven hooks on one even row, seat each pill directly below its own key tip with clear air, and hang the orange tag to the side of its key so the one tagged key stands apart."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "The dek orphans 'day.' on its own line, and the footer seat washes show as dark blotches on the pale caliche.",
+     "fix": "Rebreak the dek column wider by about 40 px so it sets in four lines, and seat the footer on the road with a lighter wash so no dark patch shows."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 1,
+ "rounds": 1,
+ "rounds_source": "this module's own log of cards it has scored",
+ "rounds_declared_note": "the cards carry a round number and it was not believed, because the cards carry [None, 1, None] and a round is one number. `rounds` is this module's own count of 1",
+ "rung": 8.0,
+ "craft_floor": "waiting, because a hard fail is repaired first"
+}

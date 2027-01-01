@@ -19,12 +19,12 @@
   "recent_lists_note": "These three lists are the exclusions handed to the caption room and they were hand-kept. On 2026-08-20 the fourth panel found structures_recent reading [\"ledger\", \"pivot\", \"question and answer\"] when the last three shipped structures were [\"ledger\", \"two columns\", \"question and answer\"], so it dropped a structure that IS off the table and held one that is not. Wrong in both directions from one hand edit. They are now recomputed from entries and are ordered OLDEST FIRST, matching the entries list, and scripts/carousel/caption_check.py should derive them rather than read them. That is an upgrade-lane change and it is written into this run's proposals."
  },
  "opening_moves_recent": [
-  "the correction",
   "the plain question",
   "the who",
   "the two things",
   "the place",
-  "the object"
+  "the object",
+  "the before and after"
  ],
  "entries": [
   {
@@ -2061,15 +2061,34 @@
    ],
    "critic_note": "Neither candidate shipped as written. The critic rewrote A and the showrunner replaced its first line, which no claim supported.",
    "move_note": "Sets the warning ahead of the alarm, turns on the dropped model and closes on who outside the company grades it."
+  },
+  {
+   "date": "2026-12-31",
+   "carousel_no": 112,
+   "opening_move": "the quiet decision",
+   "structure": "Ladder",
+   "closing_move": "name what happens next and when",
+   "first_line": "Filed December 14th, printed New Year's Day.",
+   "words": 148,
+   "commas": 10,
+   "commas_per_100w": 6.76,
+   "chars": 889,
+   "hashtags": [
+    "#TexasEMS",
+    "#DSHS",
+    "#HB149"
+   ],
+   "critic_note": "Neither candidate shipped as written. The critic rebuilt the caption on A's opening. The showrunner then cut it to the 900 character ceiling, because the caption brief had named a longer band, and dropped the year from dates in the post's own year. After round 1 of the panel it was changed again to name the department and give the mailing address.",
+   "move_note": "Stacks the filing and print dates, sets the printed exemption beside the agency's own summary, says the law stays and closes on whether the line still skips renewals in the final rule."
   }
  ],
  "structures_recent": [
-  "Ladder",
   "Clock",
-  "Zoom out"
+  "Zoom out",
+  "Pivot"
  ],
  "closing_moves_recent": [
-  "name what happens next and when"
+  "ask the one question the decision leaves open"
  ],
  "_derived_note": "opening_moves_recent, structures_recent and closing_moves_recent are DERIVED by out/<date>/update_ledgers.py every run, by ledger_check.windows() and ledger_check's own slice of the entries before the newest date. They were hand-maintained until 2026-09-10 and had drifted, which mis-briefed the caption room on that run: the list said Ledger was excluded when it was not, and never mentioned Two columns or the close no. 19 actually shipped."
 }

@@ -22,6 +22,7 @@ One dated line per check, oldest first. A line that says nothing changed means s
 
 - 2026-12-25 · HHSC's release and program sheet read as described. The request for application page itself did not open.
 - 2026-12-28 · HHSC's program sheet still lists the application window as open, with the same close date and the same membership rule for networks.
+- 2026-12-31 · The agency's release and its program sheet would not open today, so the February 2nd, 2027 close is unconfirmed since the last look.
 
 ## Evidence
 

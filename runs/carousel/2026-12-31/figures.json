@@ -1,0 +1,103 @@
+{
+ "_note": "Every value is extracted from a claim by compute.py, or computed from claims by a stated rule.",
+ "law_days": {
+  "value": 365,
+  "from": [
+   "c19",
+   "c10"
+  ],
+  "basis": "days from the effective date to the Texas Register issue date"
+ },
+ "window_days": {
+  "value": 31,
+  "from": [
+   "c10"
+  ],
+  "basis": "days after the issue date, as printed"
+ },
+ "close_date": {
+  "value": "2027-02-01",
+  "from": [
+   "c10"
+  ],
+  "basis": "issue date plus the printed window"
+ },
+ "close_weekday": {
+  "value": "Monday",
+  "from": [
+   "c10"
+  ],
+  "basis": "weekday of the close, by the calendar"
+ },
+ "caught_before": {
+  "value": 71,
+  "from": [
+   "c38"
+  ],
+  "basis": "sensitivity percent without the tool, as printed"
+ },
+ "caught_with": {
+  "value": 92,
+  "from": [
+   "c38"
+  ],
+  "basis": "sensitivity percent with the tool, as printed"
+ },
+ "patients": {
+  "value": 1032,
+  "from": [
+   "c38"
+  ],
+  "basis": "patients in the study, at least, as printed"
+ },
+ "false_before": {
+  "value": 41.8,
+  "from": [
+   "c39"
+  ],
+  "basis": "false positive activation percent before, as printed"
+ },
+ "false_with": {
+  "value": 7.9,
+  "from": [
+   "c39"
+  ],
+  "basis": "false positive activation percent with the tool, as printed"
+ },
+ "list_items": {
+  "value": 31,
+  "from": [
+   "c5",
+   "c7"
+  ],
+  "basis": "place of item EE in the printed list, lettered A to Z then AA on"
+ },
+ "providers": {
+  "value": 745,
+  "from": [
+   "c32"
+  ],
+  "basis": "EMS providers, as printed"
+ },
+ "dispatch_seconds": {
+  "value": 8.4,
+  "from": [
+   "c34"
+  ],
+  "basis": "seconds between EMS dispatches, as printed"
+ },
+ "kinds_listed": {
+  "value": 6,
+  "from": [
+   "c9"
+  ],
+  "basis": "renewals plus each kind of applicant paragraph (8) names: license renewals; municipalities; counties; emergency services districts; hospitals; volunteer EMS organizations"
+ },
+ "keys_total": {
+  "value": 7,
+  "from": [
+   "c9"
+  ],
+  "basis": "the kinds paragraph (8) names plus one for every other first license"
+ }
+}

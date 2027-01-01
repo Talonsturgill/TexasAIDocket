@@ -9,7 +9,7 @@ ERCOT's board recommended a planning rule on December 8th that sets a maximum of
 - Public access: Write to the decider
 - Take part: https://www.ercot.com/mktrules/issues/PGRR122
 
-- Last checked: 2026-12-28
+- Last checked: 2026-12-31
 
 ## Dates
 
@@ -21,6 +21,7 @@ ERCOT's board recommended a planning rule on December 8th that sets a maximum of
 One dated line per check, oldest first. A line that says nothing changed means somebody looked and it had not.
 
 - 2026-12-28 · Admitted on ERCOT's own rule page.
+- 2026-12-31 · ERCOT's rule page reads the same. The limit still waits on the utility commission.
 
 ## Evidence
 

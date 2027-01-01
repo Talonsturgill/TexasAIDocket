@@ -1,0 +1,150 @@
+{
+ "caption": "Filed December 14th, printed New Year's Day.\n\nThe Department of State Health Services proposed new ambulance license rules, and one line is about AI. An EMS provider applying for a license would file a policy to tell a patient when AI is used to treat or diagnose them. It's the last of 31 items.\n\nAs printed, the next paragraph says the list skips license renewals. It also leaves out cities, counties, emergency services districts, hospitals and volunteer groups. The agency's own summary says the rule \"requires EMS providers to inform patients\" and names no exception.\n\nState law doesn't change. For a year, the provider of your care has had to say when you're interacting with AI.\n\nComments close February 1st. Mail the Rules Coordination Office, P.O. Box 13247, Mail Code 4102, Austin 78711. Name Proposed Rule 26R019. Will the final rule still skip renewals?\n\n#TexasEMS #DSHS #HB149",
+ "first_comment": "Sources, the Texas Register, state law, a state health briefing and a UTHealth Houston news post, all fetched January 1st.\nThe Register prints no calendar date for the close. February 1st is counted in code from the January 1st issue date and the printed 31 days.\nTexas Register, January 1st issue, Proposed Rules, 25 TAC Chapter 157 Emergency Medical Care, Department of State Health Services. c1 c5 c6 c7 c8 c9 c10 c46 c47\nhttps://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Proposed%20Rules/25.HEALTH%20SERVICES.html\nTexas Business and Commerce Code Chapter 552, Artificial Intelligence Protection, Sec. 552.051, added by HB 149 and in effect for a year. c16 c17 c18 c19\nhttps://tcss.legis.texas.gov/resources/BC/htm/BC.552.htm\nDepartment of State Health Services, Texas PCC Proposed rule briefing, slides, July 2026. c32 c34\nhttps://www.dshs.texas.gov/sites/default/files/commprep/preparedness/PCC/handouts/texas-pcc-proposed-rule-briefing-07.15.2026.pdf\nUTHealth Houston McGovern Medical School, Groundbreaking study shows AI benefits in heart attack detection, December 2nd, 2025. c38 c39 c40\nhttps://med.uth.edu/blog/2025/12/02/groundbreaking-study-shows-ai-benefits-in-heart-attack-detection/\nTexas Register, January 1st issue, Adopted Rules, 16 TAC Chapter 121 Behavior Analyst, Texas Department of Licensing and Regulation. c43 c44\nhttps://www.sos.texas.gov/sites/default/files/register/issue-0d9df0f1-2027-01-01/html/January12027/Adopted%20Rules/16.ECONOMIC%20REGULATION.html\nThe full record is at https://texasaidocket.com/item/tx-2026-0464/",
+ "document_title": "AI in the ambulance. Will anyone tell you?",
+ "slides": {
+  "S1": {
+   "n": 1,
+   "counter": "01 / 09",
+   "kicker": "Texas ambulances",
+   "headline": "AI in the ambulance. Will anyone tell you?",
+   "body": "AI can already read a heart tracing. Texas health officials just proposed what ambulance services should do when it helps treat you. Drawn to illustrate.",
+   "claims": [
+    "c5",
+    "c38",
+    "c40"
+   ],
+   "labels": [],
+   "file": "slides/slide-01.html",
+   "cite": "c5 c38 c40"
+  },
+  "S2": {
+   "n": 2,
+   "counter": "02 / 09",
+   "kicker": "State law",
+   "headline": "State law already says you must be told",
+   "body": "If AI is used in your care, the provider has to tell you you're interacting with it. That took effect a year ago. Each tick on the band is one day.",
+   "claims": [
+    "c16",
+    "c17",
+    "c19"
+   ],
+   "labels": [],
+   "file": "slides/slide-02.html",
+   "cite": "c16 c17 c19"
+  },
+  "S3": {
+   "n": 3,
+   "counter": "03 / 09",
+   "kicker": "How soon",
+   "headline": "In an emergency, telling you can wait",
+   "body": "Normally it's due by the date your care starts. In an emergency the law says as soon as reasonably possible. The state's new line says as soon as possible after the response.",
+   "claims": [
+    "c18",
+    "c6"
+   ],
+   "labels": [],
+   "file": "slides/slide-03.html",
+   "cite": "c18 c6"
+  },
+  "S4": {
+   "n": 4,
+   "counter": "04 / 09",
+   "kicker": "What AI can read",
+   "headline": "In one study, AI caught more heart attacks",
+   "body": "One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one percent.",
+   "claims": [
+    "c38",
+    "c39"
+   ],
+   "labels": [
+    "Without AI, 71",
+    "With AI, 92"
+   ],
+   "file": "slides/slide-04.html",
+   "cite": "c38 c39"
+  },
+  "S5": {
+   "n": 5,
+   "counter": "05 / 09",
+   "kicker": "The new line",
+   "headline": "Now one line would put it in writing",
+   "body": "The Department of State Health Services wants ambulance license papers to include a policy for telling patients about AI. It's the last of 31 items.",
+   "claims": [
+    "c5",
+    "c7",
+    "c1"
+   ],
+   "labels": [],
+   "file": "slides/slide-05.html",
+   "cite": "c5 c7 c1"
+  },
+  "S6": {
+   "n": 6,
+   "counter": "06 / 09",
+   "kicker": "How big this is",
+   "headline": "Texas counts 745 EMS providers",
+   "body": "By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. Each toy ambulance is one provider.",
+   "claims": [
+    "c32",
+    "c34"
+   ],
+   "labels": [],
+   "file": "slides/slide-06.html",
+   "cite": "c32 c34"
+  },
+  "S7": {
+   "n": 7,
+   "counter": "07 / 09",
+   "kicker": "The next paragraph",
+   "headline": "The next paragraph lets these six skip it",
+   "body": "As printed, the list doesn't apply to license renewals or to cities, counties, emergency services districts, hospitals and volunteer groups. The state law itself doesn't change.",
+   "claims": [
+    "c9",
+    "c8",
+    "c17"
+   ],
+   "labels": [
+    "Renewals",
+    "Cities",
+    "Counties",
+    "Emergency districts",
+    "Hospitals",
+    "Volunteer groups",
+    "Other first licenses"
+   ],
+   "file": "slides/slide-07.html",
+   "cite": "c9 c8 c17"
+  },
+  "S8": {
+   "n": 8,
+   "counter": "08 / 09",
+   "kicker": "Another rule",
+   "headline": "Behavior analysts have to ask first",
+   "body": "The ambulance line is about telling you. A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.",
+   "claims": [
+    "c43",
+    "c44",
+    "c5"
+   ],
+   "labels": [],
+   "file": "slides/slide-08.html",
+   "cite": "c43 c44 c5"
+  },
+  "S9": {
+   "n": 9,
+   "counter": "09 / 09",
+   "kicker": "Your turn",
+   "headline": "Tell the state by February 1st",
+   "body": "Comments close 31 days after the January 1st notice. Mail the Rules Coordination Office, P.O. Box 13247, Mail Code 4102, Austin 78711. Name Proposed Rule 26R019. Each fence post is one day.",
+   "claims": [
+    "c10",
+    "c46",
+    "c47"
+   ],
+   "labels": [],
+   "file": "slides/slide-09.html",
+   "cite": "c10 c46 c47"
+  }
+ }
+}

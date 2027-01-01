@@ -1,0 +1,208 @@
+{
+ "weighted_score": 7.524,
+ "judges": [
+  7.24,
+  7.41,
+  7.722
+ ],
+ "spread": 0.482,
+ "criteria": {
+  "artwork_craft": {
+   "score": 7.2,
+   "weight": 0.22,
+   "judges": [
+    7.2,
+    6.9,
+    7.6
+   ]
+  },
+  "deck_coherence": {
+   "score": 8.0,
+   "weight": 0.12,
+   "judges": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "claim_integrity": {
+   "score": 7.8,
+   "weight": 0.2,
+   "judges": [
+    6.5,
+    8.0,
+    7.8
+   ]
+  },
+  "story_and_stakes": {
+   "score": 8.0,
+   "weight": 0.16,
+   "judges": [
+    7.8,
+    8.0,
+    8.0
+   ]
+  },
+  "sequence_and_momentum": {
+   "score": 7.4,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.0,
+    7.4
+   ]
+  },
+  "voice": {
+   "score": 7.5,
+   "weight": 0.1,
+   "judges": [
+    7.5,
+    7.5,
+    7.5
+   ]
+  },
+  "variety": {
+   "score": 6.5,
+   "weight": 0.1,
+   "judges": [
+    6.5,
+    6.0,
+    7.5
+   ]
+  }
+ },
+ "hard_fails": [],
+ "hard_fails_by_judge": [],
+ "ship": true,
+ "threshold": 8.0,
+ "over_threshold": false,
+ "method": "per-criterion median across three judges, then weighted by the rubric",
+ "contested": [
+  "claim_integrity",
+  "variety"
+ ],
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "Blue clipped pads on a blue page on a blue sweep read as a tray or chart. The clipped and unclipped counts only separate by white against blue, and the book has no real spine, thickness or contact.",
+     "fix": "Make the pad sheets cream paper on a peach or butter table with the book's gutter and page edges modelled and a side light. Colour the snap clips in one saturated non-cobalt hue so the 71 and 92 pop against the bare white pads."
+    },
+    {
+     "judge": 2,
+     "problem": "It reads as a tray of about 200 identical cobalt buttons on teal. The 71 against 92 difference is a thin strip of white pads that can't be seen at 432 px, the 'book' is two loose floating sheets, and the background is blurred cobalt streaks, so there is no value anchor.",
+     "fix": "Lay two separate pad sheets on a lit cream or peach counter, raked at 35 degrees. Make the clipped pads the saturated cobalt and the unclipped ones bare white foam, grouped as one solid block at the end of each sheet (29 against 8), so the gap is a shape. Give each sheet a real contact shadow, and remove the blur streaks."
+    },
+    {
+     "judge": 3,
+     "problem": "The pad book is a flat ten-by-ten grid floating in a blue void with an unreadable frame prop behind it, so it reads as a chart, not a pad book on a surface.",
+     "fix": "Set the book on a lit ambulance cabinet top with a real contact shadow, tilt the camera lower so the near page's pads become thumb sized and run off the bottom edge, and drop the background frame prop."
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "named_by": 3,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "A generic toy table. The closed laptop the beat is about is almost fully hidden under the clipboard and cropped off the bottom.",
+     "fix": "Pull back so the laptop lid, closed and latched, shows clearly under the clipboard. Keep the blocks to one side so the paper-over-machine idea reads at feed size."
+    },
+    {
+     "judge": 2,
+     "problem": "A generic clipboard and toy scene that could run on any consent story. The slab under the clipboard reads as glass, not as the closed laptop the beat depends on.",
+     "fix": "Model the laptop lid clearly, with brushed aluminium, a hinge edge and a keyboard glimpse at the seam, and have the clipboard lie across its closed lid. The picture then says 'machine shut until the page is signed'."
+    },
+    {
+     "judge": 3,
+     "problem": "The clipboard and toy props are generic stock-scene objects with flat table light, the weakest commissioned picture in the deck.",
+     "fix": "Light from a low window at the side so the pen and clip cast long violet shadows across the page, and crop tight so the clipboard runs off two edges."
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The mint blanket is a shapeless mound that doesn't read as two knees, and the wristband lying on it is a flat ribbon with no thickness or shadow.",
+     "fix": "Remodel the blanket over two clear knee forms with a stitched hem and the cot's steel rail in the foreground. Give the band the slide 2 vinyl thickness and a contact shadow where it drapes over the fold."
+    },
+    {
+     "judge": 2,
+     "problem": "The mint blanket reads as lumpy terrain or jelly, not as knees under a sheet. The cabinets and walls are flat white primitives, and the headline sits on a dark ceiling wash that works like a band.",
+     "fix": "Model the blanket as draped cloth over two clear knee forms, with a folded hem and visible steel cot rails under it. Drop the camera so the wristband and the knees fill the lower half. Add handles, latches and a scuffed floor to the cabinets, and let a real ceiling light fixture make the quiet for the type."
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The packet is a slab on a blurred floor, the background vehicle reads as a utility pickup rather than the deck's ambulance, and the roller door edge splits the frame into two unrelated halves.",
+     "fix": "Lower the camera so the packet sits on a modelled station desk with a binder clip and contact shadow. Swap the background for the deck's white and cobalt ambulance rear in a sunlit bay opening."
+    },
+    {
+     "judge": 2,
+     "problem": "The packet's leaves are one flat pinkish grey slab. The truck behind is cropped at the cab, the roll-up door is a flat striped field holding the type, and the bottom third is a large smeared blur.",
+     "fix": "Replace the blurred floor with a sharp worn station desk under the packet, with a cast shadow. Give the leaves varied cream tones and ragged edges. Crop the truck out, or show the whole ambulance rear through the bay. Seat the type on the sunlit bay wall, not on the flat door stripes."
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "named_by": 2,
+   "notes": [
+    {
+     "judge": 2,
+     "problem": "Each key throws two overlapping shadow sets, which reads as two keys of light fighting. The seventh, tagged key's meaning is never explained on the frame while the headline says six.",
+     "fix": "Light it with one key light so each key throws a single shadow. Set the tagged key a step apart from the six, on its own hook to the right, so the one that still files the policy reads as separate without a label."
+    },
+    {
+     "judge": 3,
+     "problem": "Seven label pills stagger across two rows and crowd the key shadows, so at feed size the board reads as a busy diagram.",
+     "fix": "Hang all seven keys on one straight row of hooks and seat each pill on the oak directly beneath its key at one baseline."
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 3,
+     "problem": "The wristband is coiled into a three-turn spiral no real band takes, so it reads as a tick ruler diagram, not a wristband.",
+     "fix": "Loop the band once as if just slipped off a wrist, snap closure near the lens, and run the 365 ticks along a longer trailing tail that exits the right edge."
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "named_by": 1,
+   "notes": [
+    {
+     "judge": 1,
+     "problem": "The grass tufts are flat billboard cards and the foreground road is a smeared texture, so the close is the least finished world in the deck.",
+     "fix": "Replace the card grass with instanced blades, give the caliche road ruts and pebbles with a low raking morning light, and push the ambulance's tail lights so the eye travels down the fence to it."
+    }
+   ]
+  }
+ ],
+ "rounds_derived": 2,
+ "rounds": 2,
+ "rounds_source": "this module's own log of cards it has scored",
+ "at_cap": true,
+ "rounds_declared_note": "the cards carry a round number and it was not believed, because the cards carry [2, None, 2] and a round is one number. `rounds` is this module's own count of 2",
+ "rounds_note": "3 of 3 judge card(s) in this invocation had already been scored, so this was a re-combination rather than a scoring round and the round count did not advance. Re-run the judges to score again",
+ "rung": null,
+ "shortfall": "at the round cap the finished deck ships at 7.524, 0.476 under the 8.0 top rung. Name that in the email and the run record",
+ "craft_floor": "capped",
+ "craft_note": "at the round cap the craft floor stands down. The art median 7.2 is under 8.5 and the deck ships as it is. Name it in the run record"
+}
