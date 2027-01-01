@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
 <style>
-  .lab { font-size:25px; line-height:1.12; white-space:nowrap; transform:translate(-50%, 0); }
+  .lab { font-size:24px; padding:4px 13px 5px; line-height:1.1; white-space:nowrap; transform:translate(-50%, 0); border-radius:22px; }
 </style>
 </head>
 <body>
@@ -58,12 +58,12 @@ window.renderReady = (async () => {
   const rng = CH.rng(70731);
 
   /* ---- THE CAMERA: turned 20 degrees right of square on, a 24 degree lens, the board centre low in frame ---- */
-  const FOV = 24, TURN = 20 * Math.PI / 180, DIST = 3.05;
+  const FOV = 36, TURN = 32 * Math.PI / 180, DIST = 1.78;   /* close and turned hard: the rows recede left, the tagged key is nearest the lens */
   const BTOP = 1.80, BC = [0, BTOP - 0.36, 0];     /* the board's top edge and the middle of its keys, metres */
-  const from = [BC[0] + DIST * Math.sin(TURN), BC[1] + 0.12, DIST * Math.cos(TURN)];
+  const from = [BC[0] + 0.10 + DIST * Math.sin(TURN), BTOP - 0.1, DIST * Math.cos(TURN)];   /* eye just under the board top: its edge lies near level above the rows */
   const W2 = Object.assign({}, W);
   const R = CH.stage(TXT, gl, W2, { fov: FOV, near: 0.1, far: 200, fog: 0 });
-  const look = CH.aim(THREE, R, TXT, from, [BC[0], BC[1], 0.03], 548, 846, FOV);
+  const look = CH.aim(THREE, R, TXT, from, [BC[0] + 0.04, BTOP - 0.31, 0.03], 578, 818, FOV);
   TXT.studio(R, Object.assign(CH.studioOpts(), { w: 12, d: 10, h: 5, env: 0.42, hemi: 0.22 }));   /* the environment the brass and chrome reflect; the brick wall hides its sweep */
 
   /* ---- THE WALL: painted running bond brick, teal over a cream dado, its mortar sunk under the paint ---- */
@@ -103,37 +103,56 @@ window.renderReady = (async () => {
   const rail = TXT.roundedBox(8, 0.06, 0.03, 0.012, railM); rail.position.set(0, DADO, 0.015); rail.castShadow = rail.receiveShadow = true; R.scene.add(rail);
 
   /* ---- THE BOARD: varnished oak, a routed rounded edge, four brass screws, standing off the brick on a cleat ---- */
-  const BWID = 1.62, BHT = 1.0, BTH = 0.032, BZ = 0.012;   /* tall enough to run off the foot of the frame */
-  /* quarter sawn oak, painted here at a fine scale: tight long grain lines, open pores in streaks, ray fleck, varnish */
-  const oakTex = (bump) => (g, w, h) => {
-    const r = CH.rng(4242);
+  const BWID = 2.9, BHT = 1.35, BTH = 0.032, BZ = 0.012;   /* tall enough to run off the foot of the frame */
+  /* flat sawn pale ash, painted at the board's own aspect so nothing stretches: cathedral growth rings around a
+     wandering pith, early wood pale, late wood a thin honey line, open pores along the rings, a few pin knots */
+  const TEXW = 4096, TEXH = Math.round(4096 * BHT / (BWID / 2));   /* two repeats across the board: about 0.7 mm a texel */
+  const ashTex = (bump) => (g, w, h) => {
+    const r = CH.rng(4243);
     g.fillStyle = bump ? '#8a8a8a' : '#ffffff'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 700; i++) {                  /* grain lines run along x, wandering gently */
-      const y = r() * h, a = 1 + r() * 5, ph = r() * 6.28, f = 1 + Math.floor(r() * 3), dk = r() < 0.6, lw = 0.6 + Math.pow(r(), 3) * 4;
-      g.strokeStyle = bump ? (dk ? 'rgba(30,30,30,' + (0.25 + 0.3 * r()) + ')' : 'rgba(235,235,235,0.25)') : (dk ? 'rgba(128,50,16,' + (0.05 + 0.13 * r()) + ')' : 'rgba(255,230,190,' + (0.06 + 0.1 * r()) + ')');
-      g.lineWidth = lw; g.beginPath();
-      for (let x = 0; x <= w; x += 16) { const yy = y + Math.sin(x / w * 6.283 * f + ph) * a + Math.sin(x / w * 31 + ph * 3) * 0.6; if (x) g.lineTo(x, yy); else g.moveTo(x, yy); }
+    /* cathedral rings as stroked, anti aliased contours: around each pith the ring k sits at |y - pc| = (k - arch(x)) * sp,
+       where arch is periodic in x so the two repeats meet without a seam */
+    const piths = [h / 6, h / 2, h * 5 / 6], sp = h / 250, NR = Math.floor(h / 6 / sp);   /* NR rings each side: no pith's rings reach the next */
+    piths.forEach((pc, pi) => {
+      const ph = r(), A = 4 + r() * 5;
+      const arch = (x) => A * (1 - Math.cos(2 * Math.PI * (x / w - ph))) / 2 + Math.sin(x / w * 2 * Math.PI * 3 + pi) * 0.5;
+      for (let k = 0; k < NR; k++) {
+        const late = r(), lw = bump ? 2.2 : 1.6 + late * 2.4;
+        g.strokeStyle = bump ? 'rgba(40,40,40,' + (0.3 + 0.3 * late) + ')' : 'rgba(' + (150 - late * 30) + ',' + (98 - late * 25) + ',' + (40 - late * 10) + ',' + (0.12 + 0.2 * late) + ')';
+        g.lineWidth = lw;
+        [-1, 1].forEach((sg) => {
+          g.beginPath(); let on = false;
+          for (let x = 0; x <= w; x += 6) {
+            const dd = (k + 0.5 - arch(x)) * sp;
+            if (dd <= 0) { if (on) { g.stroke(); g.beginPath(); on = false; } continue; }
+            const y = pc + sg * dd; if (on) g.lineTo(x, y); else { g.moveTo(x, y); on = true; }
+          }
+          if (on) g.stroke();
+        });
+      }
+    });
+    for (let i = 0; i < 2600; i++) {                 /* fine hairline grain between the rings, short and crisp */
+      const y = r() * h, ph = r() * 6.28, a = 0.5 + r() * 2.5, x0 = r() * w, len = 120 + r() * 700;
+      g.strokeStyle = bump ? 'rgba(30,30,30,' + (0.25 + 0.3 * r()) + ')' : 'rgba(130,84,36,' + (0.08 + 0.14 * r()) + ')';
+      g.lineWidth = 0.6 + r() * 0.8; g.beginPath();
+      for (let x = x0; x <= x0 + len; x += 10) { const yy = y + Math.sin(x / w * 12.56 + ph) * a; if (x > x0) g.lineTo(x, yy); else g.moveTo(x, yy); }
       g.stroke();
     }
-    for (let i = 0; i < 900; i++) {                  /* fine hairline grain, crisp at full size */
-      const y = r() * h, ph = r() * 6.28, a = 0.5 + r() * 3;
-      g.strokeStyle = bump ? 'rgba(25,25,25,' + (0.3 + 0.3 * r()) + ')' : 'rgba(110,40,10,' + (0.1 + 0.16 * r()) + ')';
-      g.lineWidth = 0.7; g.beginPath(); const x0 = r() * w, len = 200 + r() * 900;
-      for (let x = x0; x <= x0 + len; x += 12) { const yy = y + Math.sin(x / w * 12.56 + ph) * a; if (x > x0) g.lineTo(x % w, yy); else g.moveTo(x % w, yy); if (x % w < 12 && x > x0) { g.stroke(); g.beginPath(); g.moveTo(x % w, yy); } }
-      g.stroke();
+    for (let p = 0; p < 9000; p++) {                 /* pores, short dashes along the grain */
+      const x = r() * w, y = r() * h, l = 3 + r() * 10; g.fillStyle = bump ? 'rgba(30,30,30,0.5)' : 'rgba(120,80,40,' + (0.14 + 0.16 * r()) + ')'; g.fillRect(x, y, l, 1 + 0.6 * r());
     }
-    for (let p = 0; p < 7000; p++) {                /* pores, drawn as short dashes along the grain */
-      const x = r() * w, y = r() * h, l = 2 + r() * 9; g.fillStyle = bump ? 'rgba(40,40,40,0.35)' : 'rgba(120,52,20,' + (0.05 + 0.1 * r()) + ')'; g.fillRect(x, y, l, 0.7 + 0.6 * r());
-    }
-    for (let p = 0; p < 240; p++) {                  /* ray fleck: small pale flakes across the grain */
-      const x = r() * w, y = r() * h; g.fillStyle = bump ? 'rgba(200,200,200,0.35)' : 'rgba(255,226,170,' + (0.18 + 0.2 * r()) + ')';
-      g.beginPath(); g.ellipse(x, y, 4 + r() * 12, 1 + r() * 2.2, (r() - 0.5) * 0.3, 0, 7); g.fill();
+    [[0.62, 0.36], [0.27, 0.73]].forEach(([u, v]) => {   /* two pin knots with their ring swirl */
+      const x = u * w, y = v * h; for (let k = 6; k > 0; k--) { g.strokeStyle = bump ? 'rgba(40,40,40,0.35)' : 'rgba(140,84,36,' + (0.12 + 0.05 * k) + ')'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 5 + k * 7, 3 + k * 3, 0, 0, 7); g.stroke(); }
+      g.fillStyle = bump ? '#333' : 'rgba(110,62,26,0.85)'; g.beginPath(); g.ellipse(x, y, 7, 4.5, 0, 0, 7); g.fill();
+    });
+    for (let p = 0; p < 60; p++) {                   /* handling wear: a few soft scuffs in the varnish */
+      g.fillStyle = bump ? 'rgba(170,170,170,0.2)' : 'rgba(255,255,255,0.05)'; g.beginPath(); g.ellipse(r() * w, r() * h, 20 + r() * 60, 4 + r() * 10, r() * 3, 0, 7); g.fill();
     }
   };
-  const oakMap = CH.canvasTex(THREE, 2048, 2048, oakTex(false), [2.4, 1.5]);
-  const oakBump = CH.canvasTex(THREE, 2048, 2048, oakTex(true), [2.4, 1.5]); oakBump.colorSpace = THREE.NoColorSpace;
-  const oak = new THREE.MeshPhysicalMaterial({ color: 0xd9843a, map: oakMap, bumpMap: oakBump, bumpScale: 1.3, roughness: 0.4, clearcoat: 0.7, clearcoatRoughness: 0.16 }); oak.name = 'oak-board';
-  const board = TXT.roundedBox(BWID, BHT, BTH, 0.011, oak, { segments: 5 });
+  const oakMap = CH.canvasTex(THREE, TEXW, TEXH, ashTex(false), [2, 1]); oakMap.anisotropy = 16;
+  const oakBump = CH.canvasTex(THREE, TEXW, TEXH, ashTex(true), [2, 1]); oakBump.colorSpace = THREE.NoColorSpace; oakBump.anisotropy = 16;
+  const oak = new THREE.MeshPhysicalMaterial({ color: 0xe6c07a, map: oakMap, bumpMap: oakBump, bumpScale: 1.1, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.2 }); oak.name = 'ash-board-varnished-wood';
+  const board = TXT.roundedBox(BWID, BHT, BTH, 0.014, oak, { segments: 6 });
   board.position.set(BC[0], BTOP - BHT / 2, BZ + BTH / 2); TXT.add(R, board);
   const cleat = TXT.roundedBox(BWID - 0.1, BHT - 0.1, BZ, 0.003, oak); cleat.position.set(BC[0], BTOP - BHT / 2, BZ / 2); R.scene.add(cleat);
   const FACE = BZ + BTH;                            /* the board's face, z */
@@ -144,7 +163,7 @@ window.renderReady = (async () => {
     const slot = new THREE.Mesh(new THREE.BoxGeometry(0.0095, 0.0011, 0.0012), new THREE.MeshStandardMaterial({ color: 0x5a3a14, roughness: 0.8 }));
     slot.position.set(x, y, FACE + 0.0029); slot.rotation.z = rng() * 3; slot.userData.txBevel = false; parent.add(slot);
   };
-  [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => screwAt(BC[0] + sx * (BWID / 2 - 0.05), BTOP - BHT / 2 + sy * (BHT / 2 - 0.05), R.scene));
+  [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => screwAt(BC[0] + sx * 0.62, BTOP - 0.035 + (sy < 0 ? -0.5 : 0), R.scene));
 
   /* ---- THE HOOKS, THE RINGS AND THE KEYS ---- */
   const steel = new THREE.MeshPhysicalMaterial({ color: 0xdfe6ee, metalness: 1, roughness: 0.2 }); steel.name = 'chrome-split-ring';
@@ -164,8 +183,8 @@ window.renderReady = (async () => {
     const hole = new THREE.Path(); hole.absarc(0, -0.0015, 0.0042, 0, Math.PI * 2, true); s.holes.push(hole);
     return s;
   };
-  const headGeo = new THREE.ExtrudeGeometry(headShape(), { depth: 0.0075, bevelEnabled: true, bevelThickness: 0.0022, bevelSize: 0.0022, bevelSegments: 5, curveSegments: 28 });
-  headGeo.translate(0, 0, -0.00375);
+  const headGeo = new THREE.ExtrudeGeometry(headShape(), { depth: 0.0105, bevelEnabled: true, bevelThickness: 0.0028, bevelSize: 0.0024, bevelSegments: 6, curveSegments: 28 });
+  headGeo.translate(0, 0, -0.00525);
   /* the blade: a shouldered stub and a toothed blade with an angled tip, extruded thin with a small bevel */
   const bladeGeo = (seed) => {
     const r = CH.rng(seed), s = new THREE.Shape(), L = 0.066, hw = 0.0052;
@@ -184,7 +203,7 @@ window.renderReady = (async () => {
     const key = new THREE.Group();
     const head = new THREE.Mesh(headGeo, rubber[i]); key.add(head);
     const ridgeM = rubber[i];
-    for (let k = 0; k < 3; k++) { const rd = TXT.roundedBox(0.022 - k * 0.003, 0.0016, 0.0014, 0.0006, ridgeM); rd.position.set(0, -0.027 - k * 0.0042, 0.0066); key.add(rd); }
+    for (let k = 0; k < 3; k++) { const rd = TXT.roundedBox(0.022 - k * 0.003, 0.0016, 0.0014, 0.0006, ridgeM); rd.position.set(0, -0.027 - k * 0.0042, 0.0084); key.add(rd); }
     const bl = new THREE.Mesh(bladeGeo(100 + i), i % 3 === 1 ? bladeBrass : nickel); bl.position.set(0, -0.041, 0); key.add(bl);
     const gv = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.045, 0.0006), groove); gv.position.set(0.0012, -0.041 - 0.036, 0.0013); gv.userData.txBevel = false; key.add(gv);
     key.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
@@ -203,10 +222,10 @@ window.renderReady = (async () => {
   };
 
   /* the thick orange tag: a rounded card with a steel grommet and two embossed bars, on a beaded chain */
-  const tagM = new THREE.MeshPhysicalMaterial({ color: CH.ACCENT, emissive: CH.ACCENT, emissiveIntensity: 0.22, roughness: 0.46, clearcoat: 0.5, clearcoatRoughness: 0.3 }); tagM.name = 'tag-paint-ember';
-  const tagBarM = new THREE.MeshPhysicalMaterial({ color: 0xd8400f, emissive: CH.ACCENT, emissiveIntensity: 0.08, roughness: 0.6 }); tagBarM.name = 'tag-paint-ember-bar';
+  const tagM = new THREE.MeshStandardMaterial({ color: 0x5a1a06, emissive: CH.ACCENT, emissiveIntensity: 0.92, roughness: 0.5, toneMapped: false }); tagM.userData.txSurface = 'plastic'; tagM.name = 'tag-paint-ember';
+  const tagBarM = new THREE.MeshStandardMaterial({ color: 0x3a1004, emissive: CH.ACCENT, emissiveIntensity: 0.62, roughness: 0.6, toneMapped: false }); tagBarM.name = 'tag-paint-ember-bar';
   const makeTag = () => {
-    const g = new THREE.Group(), TW_ = 0.066, TH_ = 0.108, TD = 0.0045;
+    const g = new THREE.Group(), TW_ = 0.064, TH_ = 0.098, TD = 0.0055;
     const s = new THREE.Shape(), r = 0.01;
     s.moveTo(-TW_ / 2 + r, 0); s.lineTo(TW_ / 2 - r, 0); s.quadraticCurveTo(TW_ / 2, 0, TW_ / 2, -r);
     s.lineTo(TW_ / 2, -TH_ + r); s.quadraticCurveTo(TW_ / 2, -TH_, TW_ / 2 - r, -TH_); s.lineTo(-TW_ / 2 + r, -TH_); s.quadraticCurveTo(-TW_ / 2, -TH_, -TW_ / 2, -TH_ + r);
@@ -216,7 +235,7 @@ window.renderReady = (async () => {
     const card = new THREE.Mesh(geo, tagM); g.add(card);
     const grom = new THREE.Mesh(new THREE.TorusGeometry(0.0054, 0.0016, 12, 32), steel); grom.position.set(0, -0.011, TD / 2 + 0.0012); g.add(grom);
     const grom2 = grom.clone(); grom2.position.z = -TD / 2 - 0.0012; g.add(grom2);
-    [[0.044, -0.042], [0.044, -0.056], [0.03, -0.07], [0.044, -0.084]].forEach(([w, y]) => { const b = TXT.roundedBox(w, 0.0042, 0.0012, 0.0005, tagBarM); b.position.set(-0.044 / 2 + w / 2, y, TD / 2 + 0.0016); g.add(b); });
+    [[0.042, -0.04], [0.042, -0.053], [0.028, -0.066], [0.042, -0.079]].forEach(([w, y]) => { const b = TXT.roundedBox(w, 0.0042, 0.0012, 0.0005, tagBarM); b.position.set(-0.044 / 2 + w / 2, y + 0.004, TD / 2 + 0.0016); g.add(b); });
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     return g;
   };
@@ -229,7 +248,7 @@ window.renderReady = (async () => {
   };
 
   /* the layout: four over three, the lower row set between the upper hooks; the tagged key last, lower right */
-  const S = 1.28, SP = 0.236, YT = BTOP - 0.075, YB = BTOP - 0.36;   /* S: keys and hooks at 1.28 times a common car key */
+  const S = 1.55, SP = 0.262, YT = BTOP - 0.068, YB = BTOP - 0.29;   /* S: keys and hooks hand sized; the lower row tucks up between the upper keys */
   const spots = [];
   for (let k = 0; k < 4; k++) spots.push([BC[0] + (k - 1.5) * SP, YT]);
   for (let k = 0; k < 3; k++) spots.push([BC[0] + (k - 1) * SP, YB]);
@@ -241,15 +260,15 @@ window.renderReady = (async () => {
   spots.forEach(([x, y], i) => {
     const hk = makeHook(); hk.scale.setScalar(S); hk.position.set(x, y, FACE); R.scene.add(hk); hooksBuilt++;
     /* the pivot is where the ring sits in the hook's arm; everything that hangs swings about it */
-    const piv = new THREE.Group(); piv.position.set(x, y - 0.0046 * S, ARM_Z); piv.scale.setScalar(S); R.scene.add(piv);
+    const piv = new THREE.Group(); piv.position.set(x, y - 0.0046 * S, ARM_Z); piv.scale.setScalar(S); piv.rotation.z = [0.07, -0.05, 0.1, -0.08, -0.06, 0.09, 0.04][i]; R.scene.add(piv);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.00135, 12, 64), steel); ring.position.set(0, -RING_R, 0); ring.castShadow = true; piv.add(ring);
     const ring2 = ring.clone(); ring2.position.z = 0.0018; ring2.scale.setScalar(0.985); piv.add(ring2);   /* a split ring is two turns */
-    const key = makeKey(i); key.position.set(0.0012, -2 * RING_R + 0.0015, 0.001); key.rotation.set(-0.02, (rng() - 0.5) * 0.5, (rng() - 0.5) * 0.08); piv.add(key);
+    const key = makeKey(i); key.position.set(0.0012, -2 * RING_R + 0.0015, 0.001); key.rotation.set(-0.03, (rng() - 0.5) * 0.9, (rng() - 0.5) * 0.08); piv.add(key);
     keys.push({ piv, key, label: LABELS[i] });
     if (LABELS[i] === TAGGED) {
-      const tp = new THREE.Group(); tp.position.set(RING_R * 0.7, -RING_R * 1.7, 0.006); piv.add(tp);
-      const ch = beadChain([[0, 0, 0], [0.006, -0.018, 0.004], [0.01, -0.036, 0.007], [0.0115, -0.048, 0.008]]); tp.add(ch.mesh);
-      const tag = makeTag(); tag.position.set(0.0115, -0.048 + 0.011 - 0.0042, 0.008); tag.rotation.set(0.04, -0.2, -0.05); tp.add(tag);
+      const tp = new THREE.Group(); tp.position.set(-RING_R * 0.6, -RING_R * 1.75, 0.006); piv.add(tp);   /* the chain leaves the ring on the window side */
+      const ch = beadChain([[0, 0, 0], [-0.005, -0.014, 0.005], [-0.009, -0.028, 0.009], [-0.0105, -0.038, 0.011]]); tp.add(ch.mesh);
+      const tag = makeTag(); tag.position.set(-0.0105, -0.038 + 0.011 - 0.0042, 0.011); tag.rotation.set(0.06, -0.5, 0.05); tp.add(tag);   /* twisted toward the window */
       tags.push({ tp, tag });
     }
   });
@@ -260,9 +279,9 @@ window.renderReady = (async () => {
   if (bare !== FIG.kinds_listed) throw new Error('drew ' + bare + ' bare keys, FIG.kinds_listed is ' + FIG.kinds_listed);
 
   /* ---- THE LIGHT: low morning sun raking in from the window on the left ---- */
-  const made = TXT.deckRig(R, CH.rigSpec(W2, 2.6, 2048), Object.assign(CH.rigOpts([BC[0], BC[1], 0], { distance: 12, shadowFar: 30, normalBias: 0.004 }), { light: { az: -42, el: 36 } }));
+  const made = TXT.deckRig(R, CH.rigSpec(W2, 2.6, 2048), Object.assign(CH.rigOpts([BC[0], BC[1], 0], { distance: 12, shadowFar: 30, normalBias: 0.004 }), { light: { az: -55, el: 24 } }));
   CH.unacne(R, 0.004);
-  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.radius = 1.2; } });
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.0002; l.shadow.radius = 0.9; } });
 
   /* ---- THE ACT: every key sways a little on its hook, the tag swings on its chain ---- */
   keys.forEach((k, i) => TXT.act(R, k.piv, 'swing', { name: 'key-' + i, axis: 'z', amp: 0.035 + 0.01 * (i % 3), period: 2.6 + 0.37 * i }));
@@ -273,10 +292,12 @@ window.renderReady = (async () => {
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
 
   /* ---- THE LABELS, each under its own key ---- */
+  R.scene.updateMatrixWorld(true);
+  const labAt = [];
   keys.forEach((k, i) => {
-    const drop = k.label === TAGGED ? 0.246 : 0.19;
-    const p = [spots[i][0] + 0.006, spots[i][1] - drop, FACE + 0.01];
-    CH.pin(THREE, R, 'lab' + i, p, 0, 0);
+    const tg = tags.find((t) => t.tp.parent === k.piv);
+    const v = tg ? tg.tag.localToWorld(new THREE.Vector3(0, -0.098 - 0.002, 0)) : k.key.localToWorld(new THREE.Vector3(0, -0.041 - 0.066, 0));
+    labAt.push(CH.pin(THREE, R, 'lab' + i, [v.x, v.y, v.z], 0, tg ? 2 : 8));   /* tucked right under its own key, the tagged label under its tag */
   });
 
   async function develop(cx, t) {
@@ -286,7 +307,7 @@ window.renderReady = (async () => {
     [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.45, fade: 90 }); });
     TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 200, a: 0.62 });
     CH.seat(cx, { sel: '.hook, .dek', a: 0.46, fade: 130 });
-    [".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.32, fade: 110 }); });
+    [".src", ".tx-site"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.42, fade: 110 }); });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

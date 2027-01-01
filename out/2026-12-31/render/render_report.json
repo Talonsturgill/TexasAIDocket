@@ -44,11 +44,11 @@
         },
         {
           "text": "AI in the ambulance. Will anyone tell you?",
-          "x": 110,
-          "y": 150,
-          "w": 860,
-          "h": 186,
-          "font_px": 95,
+          "x": 90,
+          "y": 140,
+          "w": 900,
+          "h": 195,
+          "font_px": 99.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -56,25 +56,25 @@
           "overlap_ok": false,
           "lines": [
             [
-              142,
-              138,
-              795,
-              117
+              124,
+              127,
+              833,
+              122
             ],
             [
-              135,
-              231,
-              809,
-              117
+              116,
+              225,
+              848,
+              122
             ]
           ],
           "anc": []
         },
         {
           "text": "AI can already read a heart tracing. Texas health officials just proposed what ambulance services should do when it helps treat you. Drawn to illustrate.",
-          "x": 130,
-          "y": 354,
-          "w": 820,
+          "x": 120,
+          "y": 353,
+          "w": 840,
           "h": 128,
           "font_px": 31,
           "weight": "600",
@@ -84,21 +84,21 @@
           "overlap_ok": false,
           "lines": [
             [
-              190,
-              354,
-              700,
+              128,
+              353,
+              823,
               42
             ],
             [
-              133,
-              397,
-              815,
+              129,
+              396,
+              823,
               42
             ],
             [
-              203,
-              440,
-              674,
+              269,
+              439,
+              543,
               42
             ]
           ],
@@ -178,9 +178,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 23535,
+      "render_ms": 25482,
       "ok": true,
-      "load_ms": 168,
+      "load_ms": 149,
       "canvases": [
         {
           "x": 0,
@@ -192,8 +192,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 150.7,
-          "variance": 3403.2
+          "mean": 143.2,
+          "variance": 2720.4
         }
       ],
       "breather": false,
@@ -247,10 +247,10 @@
         {
           "text": "State law already says you must be told",
           "x": 72,
-          "y": 780,
-          "w": 560,
-          "h": 234,
-          "font_px": 79.5,
+          "y": 790,
+          "w": 760,
+          "h": 163,
+          "font_px": 83,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -259,21 +259,15 @@
           "lines": [
             [
               72,
-              769,
-              556,
-              98
+              779,
+              739,
+              102
             ],
             [
               72,
-              847,
-              540,
-              98
-            ],
-            [
-              72,
-              925,
-              128,
-              98
+              860,
+              553,
+              102
             ]
           ],
           "anc": []
@@ -281,10 +275,10 @@
         {
           "text": "If AI is used in your care, the provider has to tell you you're interacting with it. That took effect a year ago. Each tick on the band is one day.",
           "x": 74,
-          "y": 1032,
-          "w": 520,
-          "h": 160,
-          "font_px": 29,
+          "y": 973,
+          "w": 640,
+          "h": 116,
+          "font_px": 28,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -293,27 +287,21 @@
           "lines": [
             [
               74,
-              1032,
-              502,
-              40
+              973,
+              621,
+              38
             ],
             [
               74,
-              1072,
-              509,
-              40
+              1011,
+              629,
+              38
             ],
             [
               74,
-              1112,
-              482,
-              40
-            ],
-            [
-              74,
-              1152,
-              370,
-              40
+              1050,
+              555,
+              38
             ]
           ],
           "anc": []
@@ -392,9 +380,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 61240,
+      "render_ms": 70482,
       "ok": true,
-      "load_ms": 144,
+      "load_ms": 146,
       "canvases": [
         {
           "x": 0,
@@ -406,8 +394,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 174.8,
-          "variance": 2607.1
+          "mean": 146.6,
+          "variance": 2607.2
         }
       ],
       "breather": false,
@@ -594,9 +582,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 30556,
+      "render_ms": 37714,
       "ok": true,
-      "load_ms": 109,
+      "load_ms": 183,
       "canvases": [
         {
           "x": 0,
@@ -608,8 +596,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 144.3,
-          "variance": 4911.9
+          "mean": 137.2,
+          "variance": 4488.3
         }
       ],
       "breather": false,
@@ -661,32 +649,10 @@
           "anc": []
         },
         {
-          "text": "Without AI, 71",
-          "x": 80,
-          "y": 438,
-          "w": 349,
-          "h": 58,
-          "font_px": 34,
-          "weight": "700",
-          "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
-          "decorative": false,
-          "overlap_ok": false,
-          "lines": [
-            [
-              102,
-              443,
-              305,
-              45
-            ]
-          ],
-          "anc": []
-        },
-        {
           "text": "In one study, AI caught more heart attacks",
           "x": 80,
-          "y": 518,
-          "w": 920,
+          "y": 150,
+          "w": 900,
           "h": 164,
           "font_px": 83.5,
           "weight": "700",
@@ -697,13 +663,13 @@
           "lines": [
             [
               80,
-              507,
+              139,
               784,
               103
             ],
             [
               80,
-              589,
+              221,
               644,
               103
             ]
@@ -713,7 +679,7 @@
         {
           "text": "One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one percent.",
           "x": 82,
-          "y": 700,
+          "y": 330,
           "w": 900,
           "h": 120,
           "font_px": 29,
@@ -725,19 +691,19 @@
           "lines": [
             [
               82,
-              700,
+              330,
               891,
               40
             ],
             [
               82,
-              740,
+              370,
               882,
               40
             ],
             [
               82,
-              780,
+              410,
               262,
               40
             ]
@@ -745,9 +711,31 @@
           "anc": []
         },
         {
+          "text": "Without AI, 71",
+          "x": 80,
+          "y": 479,
+          "w": 349,
+          "h": 58,
+          "font_px": 34,
+          "weight": "700",
+          "family": "JetBrains Mono",
+          "color": "rgb(4, 33, 42)",
+          "decorative": false,
+          "overlap_ok": false,
+          "lines": [
+            [
+              102,
+              484,
+              305,
+              45
+            ]
+          ],
+          "anc": []
+        },
+        {
           "text": "With AI, 92",
           "x": 80,
-          "y": 844,
+          "y": 871,
           "w": 283,
           "h": 58,
           "font_px": 34,
@@ -759,7 +747,7 @@
           "lines": [
             [
               102,
-              849,
+              876,
               239,
               45
             ]
@@ -840,9 +828,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21349,
+      "render_ms": 28686,
       "ok": true,
-      "load_ms": 96,
+      "load_ms": 171,
       "canvases": [
         {
           "x": 0,
@@ -854,8 +842,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 130,
-          "variance": 783.5
+          "mean": 130.5,
+          "variance": 1601.2
         }
       ],
       "breather": false,
@@ -909,10 +897,10 @@
         {
           "text": "Now one line would put it in writing",
           "x": 72,
-          "y": 160,
-          "w": 420,
-          "h": 351,
-          "font_px": 89.5,
+          "y": 150,
+          "w": 364,
+          "h": 194,
+          "font_px": 66,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -921,27 +909,21 @@
           "lines": [
             [
               72,
-              148,
-              317,
-              111
+              141,
+              345,
+              82
             ],
             [
               72,
-              236,
-              377,
-              111
+              206,
+              319,
+              82
             ],
             [
               72,
-              323,
-              276,
-              111
-            ],
-            [
-              72,
-              411,
-              271,
-              111
+              270,
+              262,
+              82
             ]
           ],
           "anc": []
@@ -949,9 +931,9 @@
         {
           "text": "The state proposes adding a policy for telling patients about AI to the papers for an ambulance service license. It's the last of 31 items.",
           "x": 74,
-          "y": 533,
-          "w": 340,
-          "h": 299,
+          "y": 364,
+          "w": 380,
+          "h": 257,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -961,44 +943,38 @@
           "lines": [
             [
               74,
-              533,
+              364,
               285,
               42
             ],
             [
               74,
-              576,
-              268,
+              407,
+              367,
               42
             ],
             [
               74,
-              618,
-              318,
+              450,
+              347,
               42
             ],
             [
               74,
-              661,
-              322,
+              492,
+              362,
               42
             ],
             [
               74,
-              704,
-              277,
+              535,
+              334,
               42
             ],
             [
               74,
-              747,
-              318,
-              42
-            ],
-            [
-              74,
-              789,
-              128,
+              578,
+              227,
               42
             ]
           ],
@@ -1078,9 +1054,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 24604,
+      "render_ms": 24037,
       "ok": true,
-      "load_ms": 100,
+      "load_ms": 121,
       "canvases": [
         {
           "x": 0,
@@ -1092,8 +1068,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 134.7,
-          "variance": 2538.2
+          "mean": 132.1,
+          "variance": 1838.5
         }
       ],
       "breather": false,
@@ -1116,7 +1092,8 @@
       "file": "slide-06.html",
       "png": "slide-06.png",
       "console_errors": [
-        "TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "FRAME06 {\"L\":0.06430000000000338,\"spots\":745,\"rows\":52,\"fy\":[263,885],\"D\":4.019747983779329,\"fit\":[40,1040,250,937]}",
+        "TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "page_errors": [],
       "overflow_warnings": [],
@@ -1146,11 +1123,11 @@
         },
         {
           "text": "Texas counts 745 EMS providers",
-          "x": 556,
-          "y": 140,
-          "w": 444,
-          "h": 234,
-          "font_px": 79.5,
+          "x": 340,
+          "y": 831,
+          "w": 660,
+          "h": 164,
+          "font_px": 83.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -1158,33 +1135,27 @@
           "overlap_ok": false,
           "lines": [
             [
-              578,
-              129,
-              422,
-              98
+              412,
+              820,
+              588,
+              103
             ],
             [
-              700,
-              207,
-              300,
-              98
-            ],
-            [
-              685,
-              285,
-              315,
-              98
+              486,
+              902,
+              514,
+              103
             ]
           ],
           "anc": []
         },
         {
           "text": "By the state's count, EMS gets dispatched somewhere in Texas every 8.4 seconds. Each toy ambulance is one provider.",
-          "x": 624,
-          "y": 390,
-          "w": 376,
-          "h": 184,
-          "font_px": 27,
+          "x": 470,
+          "y": 1011,
+          "w": 530,
+          "h": 158,
+          "font_px": 29,
           "weight": "600",
           "family": "Manrope",
           "color": "rgb(220, 236, 255)",
@@ -1192,34 +1163,28 @@
           "overlap_ok": false,
           "lines": [
             [
-              676,
-              389,
-              324,
-              37
+              583,
+              1010,
+              417,
+              40
             ],
             [
-              635,
-              425,
-              365,
-              37
+              479,
+              1049,
+              521,
+              40
             ],
             [
-              653,
-              462,
-              347,
-              37
+              514,
+              1089,
+              486,
+              40
             ],
             [
-              661,
-              499,
-              339,
-              37
-            ],
-            [
-              887,
-              536,
-              113,
-              37
+              821,
+              1128,
+              179,
+              40
             ]
           ],
           "anc": []
@@ -1298,9 +1263,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 21948,
+      "render_ms": 28843,
       "ok": true,
-      "load_ms": 115,
+      "load_ms": 189,
       "canvases": [
         {
           "x": 0,
@@ -1312,8 +1277,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 158.9,
-          "variance": 2241.1
+          "mean": 151.1,
+          "variance": 2593.1
         }
       ],
       "breather": false,
@@ -1428,172 +1393,172 @@
         },
         {
           "text": "Renewals",
-          "x": 121,
-          "y": 745,
-          "w": 172,
-          "h": 45,
-          "font_px": 25,
+          "x": 101,
+          "y": 758,
+          "w": 151,
+          "h": 37,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
+          "color": "rgb(244, 251, 255)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              143,
-              750,
-              128,
-              34
+              115,
+              760,
+              123,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "Cities",
-          "x": 359,
-          "y": 746,
-          "w": 140,
-          "h": 45,
-          "font_px": 25,
+          "x": 309,
+          "y": 758,
+          "w": 120,
+          "h": 37,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
+          "color": "rgb(244, 251, 255)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              381,
-              751,
-              96,
-              34
+              323,
+              760,
+              92,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "Counties",
-          "x": 578,
-          "y": 747,
-          "w": 172,
-          "h": 45,
-          "font_px": 25,
+          "x": 512,
+          "y": 759,
+          "w": 151,
+          "h": 37,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
+          "color": "rgb(244, 251, 255)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              600,
-              752,
-              128,
-              34
+              526,
+              761,
+              123,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "Emergency districts",
-          "x": 818,
-          "y": 747,
-          "w": 188,
-          "h": 73,
-          "font_px": 25,
+          "x": 754,
+          "y": 759,
+          "w": 166,
+          "h": 64,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
+          "color": "rgb(244, 251, 255)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              840,
-              752,
-              144,
-              34
+              768,
+              761,
+              138,
+              31
             ],
             [
-              840,
-              780,
-              144,
-              34
+              768,
+              788,
+              138,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "Hospitals",
-          "x": 222,
-          "y": 1040,
-          "w": 188,
-          "h": 45,
-          "font_px": 25,
+          "x": 185,
+          "y": 1060,
+          "w": 166,
+          "h": 37,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
+          "color": "rgb(244, 251, 255)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              244,
-              1045,
-              144,
-              34
+              199,
+              1062,
+              138,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "Volunteer groups",
-          "x": 451,
-          "y": 1049,
-          "w": 188,
-          "h": 73,
-          "font_px": 25,
+          "x": 391,
+          "y": 1081,
+          "w": 166,
+          "h": 64,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
+          "color": "rgb(244, 251, 255)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              473,
-              1054,
-              144,
-              34
+              405,
+              1083,
+              138,
+              31
             ],
             [
-              497,
-              1082,
-              96,
-              34
+              428,
+              1110,
+              92,
+              31
             ]
           ],
           "anc": []
         },
         {
           "text": "Other first licenses",
-          "x": 677,
-          "y": 1119,
-          "w": 220,
-          "h": 73,
-          "font_px": 25,
+          "x": 784,
+          "y": 1023,
+          "w": 197,
+          "h": 64,
+          "font_px": 24,
           "weight": "700",
           "family": "JetBrains Mono",
-          "color": "rgb(4, 33, 42)",
+          "color": "rgb(244, 251, 255)",
           "decorative": false,
           "overlap_ok": false,
           "lines": [
             [
-              699,
-              1124,
-              176,
-              34
+              798,
+              1025,
+              169,
+              31
             ],
             [
-              723,
-              1152,
-              128,
-              34
+              798,
+              1052,
+              123,
+              31
             ]
           ],
           "anc": []
@@ -1672,9 +1637,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 11842,
+      "render_ms": 17827,
       "ok": true,
-      "load_ms": 103,
+      "load_ms": 163,
       "canvases": [
         {
           "x": 0,
@@ -1686,8 +1651,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 133,
-          "variance": 1214.9
+          "mean": 157,
+          "variance": 2261.8
         }
       ],
       "breather": false,
@@ -1740,11 +1705,11 @@
         },
         {
           "text": "Behavior analysts have to ask first",
-          "x": 80,
-          "y": 858,
-          "w": 780,
-          "h": 195,
-          "font_px": 99.5,
+          "x": 72,
+          "y": 150,
+          "w": 572,
+          "h": 148,
+          "font_px": 75.5,
           "weight": "700",
           "family": "Fraunces",
           "color": "rgb(244, 251, 255)",
@@ -1752,26 +1717,26 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
-              845,
-              727,
-              122
+              72,
+              140,
+              551,
+              93
             ],
             [
-              80,
-              943,
-              627,
-              122
+              72,
+              214,
+              476,
+              93
             ]
           ],
           "anc": []
         },
         {
-          "text": "A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.",
-          "x": 82,
-          "y": 1071,
-          "w": 800,
-          "h": 128,
+          "text": "The ambulance line is about telling you. A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.",
+          "x": 74,
+          "y": 316,
+          "w": 572,
+          "h": 214,
           "font_px": 31,
           "weight": "600",
           "family": "Manrope",
@@ -1780,21 +1745,33 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
-              1071,
-              735,
+              74,
+              316,
+              510,
               42
             ],
             [
-              82,
-              1114,
-              695,
+              74,
+              359,
+              559,
               42
             ],
             [
-              82,
-              1157,
-              584,
+              74,
+              402,
+              563,
+              42
+            ],
+            [
+              74,
+              444,
+              499,
+              42
+            ],
+            [
+              74,
+              487,
+              456,
               42
             ]
           ],
@@ -1845,10 +1822,10 @@
           "anc": []
         },
         {
-          "text": "c43 c44",
+          "text": "c43 c44 c5",
           "x": 80,
           "y": 1234,
-          "w": 113,
+          "w": 161,
           "h": 36,
           "font_px": 24,
           "weight": "400",
@@ -1860,7 +1837,7 @@
             [
               80,
               1236,
-              113,
+              161,
               31
             ]
           ],
@@ -1874,9 +1851,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19185,
+      "render_ms": 28577,
       "ok": true,
-      "load_ms": 97,
+      "load_ms": 135,
       "canvases": [
         {
           "x": 0,
@@ -1888,8 +1865,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 114.9,
-          "variance": 4347.6
+          "mean": 149.9,
+          "variance": 2859.6
         }
       ],
       "breather": false,
@@ -1942,7 +1919,7 @@
         },
         {
           "text": "Tell the state by February 1st",
-          "x": 80,
+          "x": 72,
           "y": 150,
           "w": 620,
           "h": 180,
@@ -1954,13 +1931,13 @@
           "overlap_ok": false,
           "lines": [
             [
-              80,
+              72,
               138,
               581,
               113
             ],
             [
-              80,
+              72,
               228,
               471,
               113
@@ -1970,7 +1947,7 @@
         },
         {
           "text": "Comments close 31 days after the January 1st notice. Put Comments on Proposed Rule 26R019 in the subject line. Each fence post is one day.",
-          "x": 82,
+          "x": 74,
           "y": 348,
           "w": 540,
           "h": 214,
@@ -1982,31 +1959,31 @@
           "overlap_ok": false,
           "lines": [
             [
-              82,
+              74,
               348,
               496,
               42
             ],
             [
-              82,
+              74,
               391,
               502,
               42
             ],
             [
-              82,
+              74,
               434,
               464,
               42
             ],
             [
-              82,
+              74,
               477,
               515,
               42
             ],
             [
-              82,
+              74,
               519,
               59,
               42
@@ -2088,9 +2065,9 @@
       "encodings": [],
       "contacts": [],
       "nondeterminism": [],
-      "render_ms": 19071,
+      "render_ms": 25789,
       "ok": true,
-      "load_ms": 96,
+      "load_ms": 186,
       "canvases": [
         {
           "x": 0,
@@ -2102,8 +2079,8 @@
           "area_frac": 1,
           "backing_ratio": 2,
           "sample_ok": true,
-          "mean": 147.7,
-          "variance": 1502
+          "mean": 135,
+          "variance": 2199.3
         }
       ],
       "breather": false,

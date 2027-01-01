@@ -1,13 +1,1 @@
-aggregate_check: 9 problem(s)
-
-  - slide-02.html: "one day" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-  - slide-04.html: "1,032 hospital patients" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-  - slide-05.html: "31 items" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-  - slide-06.html: "745 EMS providers" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-  - slide-06.html: "8.4 seconds" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-  - slide-09.html: "31 days" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-  - slide-09.html: "one day" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-  - caption.txt: "31 items" is a computed count and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-  - first_comment.txt: "31 days" is a computed duration and nothing declares it. Add it to aggregates.json with the claim ids it was counted from, or reword the slide so it stops asserting a number the deck invented
-
-  Every number the deck computes from other numbers is a fresh claim.
+aggregates: clean (9 computed figure(s), all re-derived)

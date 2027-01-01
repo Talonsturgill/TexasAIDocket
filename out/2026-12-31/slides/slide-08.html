@@ -1,10 +1,11 @@
 <!doctype html>
 <!-- BESPOKE, 2026-12-31, frame 8 of 9, ANOTHER RULE (c43 c44). LOOK V2 explainer.
-     THE PAGE ON THE LID. A macro across a cobalt painted play table in a sunny buttercup and mint therapy room: a
+     THE PAGE ON THE LID (round 2: child's eye camera, buttercup table, brushed silver lid, type on the shaded wall).
+     A macro across a buttercup painted play table in a sunny therapy room: a
      pressed fibreboard clipboard lies across the lid of a shut laptop, its cream consent page held by a sprung chrome
      clip, a fat glossy pen resting at the start of the empty signature line. Painted wood blocks with chipped edges, a
      stacking ring toy and a wooden top stand round it. Paper on top, the machine shut underneath. Nobody in the room,
-     no letters on anything, nothing orange. Type low, over the shaded near edge of the table. -->
+     no letters on anything, nothing orange. Type high left, on the cerulean wall in the window's shade. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -13,8 +14,8 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:80px; top:858px; width:780px; text-align:left">Behavior analysts have to ask first</h1>
-<p class="dek" id="dek" data-follow="18" style="left:82px; width:800px">A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.</p>
+<h1 class="hook" id="hook" style="left:72px; top:150px; width:572px; text-align:left">Behavior analysts have to ask first</h1>
+<p class="dek" id="dek" data-follow="18" style="left:74px; width:572px">The ambulance line is about telling you. A different Texas agency adopted a rule that takes effect January 15th. It requires a client's written consent before client data is used by AI.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/txtype.js"></script>
@@ -32,36 +33,37 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 window.renderReady = (async () => {
   if (Object.keys(window.FIG).length !== 0) throw new Error('frame 8 carries no figures, FIG has ' + Object.keys(window.FIG).join(','));
   const TXT = init(THREE);
-  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Another rule", counter: "08 / 09", src: "c43 c44", fit: { min: 84, max: 100, maxLines: 2 } });
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "Another rule", counter: "08 / 09", src: "c43 c44 c5", fit: { min: 64, max: 82, maxLines: 2 } });
   const PI = Math.PI, rnd = CH.rng(808);
   const TOP = 0.5;                 /* the play table's top, metres */
   const noCS = (t) => { t.colorSpace = THREE.NoColorSpace; return t; };
 
   /* ---- THE CAMERA: low across the table, a child's eye a little over the lid ---- */
-  const FOV = 42, FROM = [0.12, TOP + 0.31, 0.62];
+  const FOV = 42, FROM = [0.04, TOP + 0.23, 0.44];   /* a child kneeling at the table: the eye a hand over the lid */
   const R = CH.stage(TXT, gl, W, { fov: FOV, near: 0.02, far: 60, fog: 0 });
-  CH.aim(THREE, R, TXT, FROM, [0.0, TOP + 0.02, -0.04], 545, 500, FOV);
+  const LAPZ = -0.05, CBD0 = 0.345, CBZ = LAPZ + 0.11 - 0.025 - CBD0 / 2;   /* laptop centre, clipboard depth and centre (its foot 25 mm behind the lid's front) */
+  CH.aim(THREE, R, TXT, FROM, [-0.01, TOP + 0.016, CBZ], 560, 880, FOV);
 
   /* ---- THE ROOM: buttercup walls, a mint wainscot and chair rail, the table pushed against the back wall ---- */
-  const room = TXT.interior(R, { w: 4.4, d: 2.0, h: 2.8, floor: 'concrete', wall: 0xffd36a, window: null, light: 0.6 });
+  const room = TXT.interior(R, { w: 4.4, d: 2.0, h: 2.8, floor: 'concrete', wall: 0x2f6fd4, window: null, light: 0.6 });
   /* the colour the chrome and the gloss paint reflect: the studio's tone environment, its sweep kept out of the room */
   const sweep = TXT.studio(R, CH.studioOpts()); sweep.visible = false; R.room = room;
   R.scene.environmentIntensity = 0.85;
   const wallZ = -0.76;
   const paintM = (c, nm, o) => Object.assign(new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.5 }, o || {})), { name: nm });
-  const wains = CH.rb(4.4, 0.58, 0.03, 0.01, paintM(0x5fd6b8, 'eggshell-wall-paint'), 0, 0.29, wallZ + 0.015, R.scene);
-  wains.receiveShadow = true;
-  /* beadboard grooves in the wainscot, each one lit lip and one shadow */
-  for (let i = -22; i <= 22; i++) { const gv = CH.rb(0.008, 0.54, 0.006, 0.002, paintM(0x3fb59a, 'eggshell-wall-paint-groove'), i * 0.1, 0.29, wallZ + 0.031, R.scene); gv.receiveShadow = true; }
-  const rail = CH.rb(4.4, 0.05, 0.04, 0.012, paintM(0xfff4dc, 'gloss-trim-paint', { roughness: 0.3, clearcoat: 0.8 }), 0, 0.595, wallZ + 0.03, R.scene);
+  /* the wall: cerulean eggshell over a mint wainscot that stops just under the table top, so only its cream rail shows
+   * as a thin line behind the table; the type has the plain painted wall above it, in the window's shade */
+  const wallPaint = CH.rb(4.4, 2.2, 0.02, 0.004, paintM(0x2f6fd4, 'eggshell-wall-paint', { roughness: 0.8, clearcoat: 0.04 }), 0, 1.1, wallZ + 0.01, R.scene); wallPaint.receiveShadow = true;
+  const wains = CH.rb(4.4, 0.52, 0.03, 0.01, paintM(0x5fd6b8, 'eggshell-wall-paint'), 0, 0.26, wallZ + 0.03, R.scene); wains.receiveShadow = true;
+  const rail = CH.rb(4.4, 0.03, 0.035, 0.01, paintM(0xfff4dc, 'gloss-trim-paint', { roughness: 0.3, clearcoat: 0.8 }), 0, 0.525, wallZ + 0.04, R.scene);
   rail.castShadow = true; rail.receiveShadow = true;
 
   /* ---- THE PLAY TABLE: cobalt painted hardwood, worn pale at the edges, rounded and thick ---- */
   const tableTex = CH.canvasTex(THREE, 2048, 1536, (g, w, h) => {
-    g.fillStyle = '#2350c6'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffc23a'; g.fillRect(0, 0, w, h);
     const r = CH.rng(71);
-    for (let i = 0; i < 140; i++) { g.strokeStyle = 'rgba(' + (r() > 0.5 ? '14,34,130,' : '80,120,240,') + (0.08 + 0.12 * r()) + ')'; g.lineWidth = 2 + r() * 8; const y = r() * h; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 64) g.lineTo(x, y + Math.sin(x / 300 + i) * 10); g.stroke(); }
-    for (let i = 0; i < 220; i++) { const x = r() * w, y = r() * h, l = 8 + r() * 40, a = r() * PI; g.strokeStyle = 'rgba(170,195,255,' + (0.04 + 0.07 * r()) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (let i = 0; i < 140; i++) { g.strokeStyle = 'rgba(' + (r() > 0.5 ? '214,140,30,' : '255,226,120,') + (0.06 + 0.1 * r()) + ')'; g.lineWidth = 2 + r() * 8; const y = r() * h; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 64) g.lineTo(x, y + Math.sin(x / 300 + i) * 10); g.stroke(); }
+    for (let i = 0; i < 220; i++) { const x = r() * w, y = r() * h, l = 8 + r() * 40, a = r() * PI; g.strokeStyle = 'rgba(150,90,20,' + (0.04 + 0.07 * r()) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
     /* worn edges: the paint rubbed through to pale maple along the rim */
     for (let i = 0; i < 900; i++) { const side = Math.floor(r() * 4), t = r(), d = Math.pow(r(), 3) * 40, s = 2 + r() * 10;
       const x = side < 2 ? t * w : (side === 2 ? d : w - d), y = side < 2 ? (side === 0 ? d : h - d) : t * h;
@@ -70,7 +72,7 @@ window.renderReady = (async () => {
   const tableM = new THREE.MeshPhysicalMaterial({ name: 'painted-wood-table', map: tableTex, roughness: 0.5, clearcoat: 0.22, clearcoatRoughness: 0.45 });
   const table = new THREE.Group(); table.name = 'play-table';
   CH.rb(1.5, 0.045, 1.18, 0.016, tableM, 0, TOP - 0.0225, -0.14, table);
-  CH.rb(1.42, 0.07, 1.1, 0.01, paintM(0x1c3fa8, 'painted-wood-apron'), 0, TOP - 0.08, -0.14, table);
+  CH.rb(1.42, 0.07, 1.1, 0.01, paintM(0xf0a830, 'painted-wood-apron'), 0, TOP - 0.08, -0.14, table);
   [[-0.68, 0.38], [0.68, 0.38], [-0.68, -0.66], [0.68, -0.66]].forEach((p) => CH.cyl(0.03, TOP - 0.045, paintM(0x5fd6b8, 'painted-wood-leg'), p[0], (TOP - 0.045) / 2, p[1], 'y', table, 32));
   TXT.add(R, table);
 
@@ -78,21 +80,36 @@ window.renderReady = (async () => {
   const rugTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { for (let y = 0; y < h; y += 64) { g.fillStyle = (y / 64) % 2 ? '#f6ead0' : '#56c9ac'; g.fillRect(0, y, w, 64); } const r = CH.rng(5); for (let i = 0; i < 30000; i++) { g.fillStyle = 'rgba(' + (r() > 0.5 ? '255,255,255,' : '20,60,80,') + 0.08 + ')'; g.fillRect(r() * w, r() * h, 2, 2); } });
   const rug = CH.rb(2.6, 0.012, 1.8, 0.005, new THREE.MeshStandardMaterial({ name: 'wool-rug-fabric', map: rugTex, roughness: 0.95 }), 0, 0.006, -0.1, R.scene); rug.receiveShadow = true;
 
+  /* ---- A COBALT WOOL FELT MAT under the laptop, running toward the camera, a soft rounded slab 5 mm thick ---- */
+  const feltTex = CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(23); g.fillStyle = '#3550d2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90000; i++) { g.fillStyle = 'rgba(' + (r() > 0.5 ? '120,150,255,' : '20,20,110,') + (0.06 + 0.1 * r()) + ')'; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2); } });
+  const feltM = new THREE.MeshPhysicalMaterial({ name: 'wool-felt-mat', map: feltTex, roughness: 0.95, sheen: 0.8, sheenRoughness: 0.6, sheenColor: new THREE.Color(0x9fb0ff) });
+  feltM.userData.txSurface = 'fabric';
+  const felt = CH.rb(0.62, 0.005, 0.5, 0.0025, feltM, 0.02, TOP + 0.0025, LAPZ + 0.12, R.scene); felt.name = 'felt-mat'; felt.rotation.y = 0.1; felt.receiveShadow = true; felt.castShadow = true;
+  const MAT = 0.005;
+
   /* ---- THE SHUT LAPTOP, the kit's, lid down ---- */
-  const lap = K.make('laptop', { open: 0, finish: 'space', screen: 'off', seed: 8 });
+  const lap = K.make('laptop', { open: 0, finish: 'silver', screen: 'off', seed: 8 });
   lap.name = 'shut-laptop';
-  lap.rotation.y = 0.2; lap.position.set(0.0, TOP, 0.05);
-  TXT.add(R, lap); TXT.contact(R, lap, { y: TOP, dirt: false, opacity: 0.9 });
+  /* the shell in brushed aluminium: a long anisotropic sheen that takes the window and the buttercup table */
+  const brushTex = noCS(CH.canvasTex(THREE, 1024, 1024, (g, w, h) => { const r = CH.rng(17); g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { const y = r() * h; g.fillStyle = 'rgba(' + (r() > 0.5 ? '255,255,255,' : '0,0,0,') + (0.05 + 0.12 * r()) + ')'; g.fillRect(0, y, w, 0.6 + r() * 1.4); } }));
+  const brushed = new THREE.MeshPhysicalMaterial({ name: 'brushed-aluminium-shell', color: 0xd6d8dc, metalness: 0.62, roughness: 0.42, roughnessMap: brushTex, bumpMap: brushTex, bumpScale: 0.04, anisotropy: 0.45, anisotropyRotation: 0, envMapIntensity: 0.5, clearcoat: 0.1, clearcoatRoughness: 0.4 });
+  brushed.userData.txSurface = 'brushed-metal';
+  let nAlu = 0; lap.traverse((o) => { if (o.isMesh && o.material && !Array.isArray(o.material) && o.material.metalness > 0.8 && o.material.color && o.material.color.getHex() === new THREE.Color(0xc4c7ca).getHex()) { o.material = brushed; nAlu++; } });
+  if (!nAlu) throw new Error('the kit laptop has no aluminium shell to brush');
+  lap.rotation.y = 0.12; lap.position.set(0.0, TOP + MAT, LAPZ);
+  TXT.add(R, lap); TXT.contact(R, lap, { y: TOP + MAT, dirt: false, opacity: 0.4, layers: [{ spread: 0.0, opacity: 0.7 }, { spread: 0.05, opacity: 0.2 }] });
   lap.updateMatrixWorld(true);
   const lapBox = new THREE.Box3().setFromObject(lap), LID = lapBox.max.y;
-  if (LID - TOP > 0.03 || LID - TOP < 0.012) throw new Error('the laptop is not shut: its top stands ' + (LID - TOP).toFixed(4) + ' m over the table');
+  if (LID - TOP - MAT > 0.03 || LID - TOP - MAT < 0.012) throw new Error('the laptop is not shut: its top stands ' + (LID - TOP - MAT).toFixed(4) + ' m over the table');
   /* the sleep light on its front lip: the machine is waiting, shut */
   const sleepM = new THREE.MeshStandardMaterial({ name: 'led-sleep-light', color: 0xe8fbff, emissive: 0xbff4ff, emissiveIntensity: 2.2 });
   sleepM.userData.txSurface = false;
   const sleep = CH.rb(0.007, 0.0016, 0.0012, 0.0005, sleepM, 0.09, 0.0062, 0.1107, null); sleep.name = 'sleep-light'; sleep.userData.txBevel = false; lap.add(sleep);
 
   /* ---- THE CLIPBOARD: pressed fibreboard with rounded corners and a rubbed edge ---- */
-  const CBW = 0.235, CBD = 0.325, CBT = 0.0042;
+  const CBW = 0.235, CBD = CBD0, CBT = 0.0042;
   const fibre = (bump) => (g, w, h) => {
     const r = CH.rng(bump ? 91 : 91);
     g.fillStyle = bump ? '#808080' : '#8f5a34'; g.fillRect(0, 0, w, h);
@@ -140,7 +157,7 @@ window.renderReady = (async () => {
   under.position.set(0.0015, CBT + 0.0001, PZ + 0.0015); clip.add(under);
 
   /* the sprung clip: a chrome base plate riveted to the board, a rolled spring, a lever arching over onto the page */
-  const chrome = new THREE.MeshPhysicalMaterial({ name: 'chrome-steel-clip', color: 0xf4f1ea, metalness: 0.85, roughness: 0.26, clearcoat: 0.4 });
+  const chrome = new THREE.MeshPhysicalMaterial({ name: 'chrome-steel-clip', color: 0xe6e8ec, metalness: 1.0, roughness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.05 });
   const clipZ = -CBD / 2 + 0.026;
   CH.rb(0.11, 0.0022, 0.036, 0.0009, chrome, 0, CBT + 0.0011, clipZ - 0.002, clip);
   [-0.042, 0.042].forEach((x) => { CH.cyl(0.0034, 0.0016, chrome, x, CBT + 0.0028, clipZ - 0.01, 'y', clip, 24); });
@@ -154,7 +171,7 @@ window.renderReady = (async () => {
   const loop = new THREE.Mesh(new THREE.TorusGeometry(0.009, 0.0016, 12, 32, PI), chrome); loop.rotation.x = -PI / 2; loop.position.set(0, CBT + 0.004, clipZ - 0.02); clip.add(loop);
 
   /* lay the clipboard across the lid, turned a little off the laptop, its foot over the front edge */
-  clip.rotation.y = -0.16; clip.position.set(-0.01, LID + 0.0002, -0.045);
+  clip.rotation.y = -0.12; clip.position.set(-0.01, LID + 0.0002, CBZ);
   TXT.add(R, clip);
   clip.updateMatrixWorld(true);
 
@@ -181,25 +198,32 @@ window.renderReady = (async () => {
   if (Math.hypot(tipW.x - sigW.x, tipW.z - sigW.z) > 0.004) throw new Error('the pen tip is not on the signature line');
 
   /* ---- PAINTED WOOD BLOCKS, chipped to pale maple at the corners, no letters ---- */
-  const chipTex = (seed, hex) => CH.canvasTex(THREE, 256, 256, (g, w, h) => { const r = CH.rng(seed); g.fillStyle = hex; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 1400; i++) { g.fillStyle = 'rgba(' + (r() > 0.5 ? '255,255,255,' : '0,0,30,') + 0.05 + ')'; g.fillRect(r() * w, r() * h, 2, 2); }
-    for (let i = 0; i < 7; i++) { const e = Math.floor(r() * 4), t = r(), s = 6 + r() * 16, x = e < 2 ? t * w : (e === 2 ? 0 : w), y = e < 2 ? (e === 0 ? 0 : h) : t * h;
-      g.fillStyle = 'rgba(236,204,152,0.95)'; g.beginPath(); g.ellipse(x, y, s, s * 0.6, r() * PI, 0, 7); g.fill(); } });
-  const blockM = (hex, seed) => new THREE.MeshPhysicalMaterial({ name: 'painted-wood-block', map: chipTex(seed, hex), roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.25 });
-  const COL = ['#ffc83d', '#3fc4a4', '#2f8fe0', '#6a4fd0', '#e8508a', '#8fdc5a'];
+  /* painted beech: the paint lets the grain show through faintly, and the corners and edges are chipped back to raw
+   * pale beech; the bump map sinks each chip below the paint so it catches a lit and a shadowed wall */
+  const chipPaint = (seed, hex, bump) => (g, w, h) => { const r = CH.rng(seed);
+    g.fillStyle = bump ? '#b0b0b0' : hex; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 46; i++) { const y = r() * h; g.strokeStyle = bump ? 'rgba(90,90,90,.35)' : 'rgba(60,30,10,' + (0.04 + 0.05 * r()) + ')'; g.lineWidth = 1 + r() * 3; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x / 50 + i) * 4); g.stroke(); }
+    for (let i = 0; i < 2400; i++) { g.fillStyle = 'rgba(' + (r() > 0.5 ? '255,255,255,' : '0,0,30,') + 0.05 + ')'; g.fillRect(r() * w, r() * h, 2, 2); }
+    const chip = (x, y, s) => { g.fillStyle = bump ? '#3a3a3a' : 'rgb(' + (226 + 20 * r() | 0) + ',' + (190 + 20 * r() | 0) + ',' + (140 + 20 * r() | 0) + ')'; g.beginPath(); for (let k = 0; k < 9; k++) { const a = k / 9 * 2 * PI, rr = s * (0.6 + 0.5 * r()); g[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.7); } g.closePath(); g.fill();
+      if (!bump) { g.strokeStyle = 'rgba(150,100,50,.5)'; g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(x - s, y - s * 0.3 + k * s * 0.3); g.lineTo(x + s, y - s * 0.2 + k * s * 0.3); g.stroke(); } } };
+    [[0, 0], [w, 0], [0, h], [w, h]].forEach((c) => { if (r() > 0.25) chip(c[0], c[1], 14 + r() * 22); });
+    for (let i = 0; i < 9; i++) { const e = Math.floor(r() * 4), t = r(); chip(e < 2 ? t * w : (e === 2 ? 0 : w), e < 2 ? (e === 0 ? 0 : h) : t * h, 5 + r() * 12); } };
+  const blockM = (hex, seed) => { const m = new THREE.MeshPhysicalMaterial({ name: 'painted-wood-block', map: CH.canvasTex(THREE, 512, 512, chipPaint(seed, hex, false)), bumpMap: noCS(CH.canvasTex(THREE, 512, 512, chipPaint(seed, hex, true))), bumpScale: 2.2, roughness: 0.52, clearcoat: 0.18, clearcoatRoughness: 0.5 }); m.userData.txSurface = 'paint'; return m; };
+  const COL = ['#f4b224', '#2fb894', '#2a6fd6', '#6a4fd0', '#e0407e', '#7fcf4a'];
   const toys = [];
-  const cube = (s, ci, x, y, z, yaw, seed) => { const b = CH.rb(s, s, s, s * 0.09, blockM(COL[ci], seed), x, y + s / 2, z, null); b.rotation.y = yaw; b.name = 'block'; TXT.add(R, b); toys.push(b); return b; };
+  const cube = (s, ci, x, y, z, yaw, seed) => { const b = CH.rb(s, s, s, s * 0.13, blockM(COL[ci], seed), x, y + s / 2, z, null); b.rotation.y = yaw; b.name = 'block'; TXT.add(R, b); toys.push(b); return b; };
   const S = 0.044;
   /* where a screen point lands on the table top, so every toy is placed in the picture, never by guess */
   const onTable = (sx, sy) => { R.camera.updateMatrixWorld(true); const d = new THREE.Vector3(sx / CH.W * 2 - 1, 1 - sy / CH.H * 2, 0.5).unproject(R.camera).sub(R.camera.position).normalize(); const k = (TOP - R.camera.position.y) / d.y; return [R.camera.position.x + d.x * k, R.camera.position.z + d.z * k]; };
-  /* a small tower behind on the left, a loose pair beside it */
-  { const a = onTable(150, 470), b = onTable(250, 500), c = onTable(70, 520);
-    cube(S, 2, a[0], TOP, a[1], 0.3, 11); cube(S, 0, a[0], TOP + S, a[1] - 0.004, 0.62, 12); cube(S, 4, a[0] + 0.004, TOP + 2 * S, a[1], 0.15, 13);
+  /* a short tower behind on the left, under the type and clear of it, a loose pair beside it */
+  { const a = onTable(730, 690), b = onTable(110, 715), c = onTable(40, 785);
+    cube(S, 2, a[0], TOP, a[1], 0.3, 11); cube(S, 4, a[0] + 0.003, TOP + S, a[1] - 0.004, 0.62, 12);
     cube(S, 1, b[0], TOP, b[1], -0.4, 14); cube(S, 3, c[0], TOP, c[1], 0.9, 15); }
   /* an arch block and a triangle on the right */
   const tri = new THREE.Shape(); tri.moveTo(-S * 0.75, 0); tri.lineTo(S * 0.75, 0); tri.lineTo(0, S * 0.9); tri.closePath();
   const triG = new THREE.ExtrudeGeometry(tri, { depth: S * 0.8, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002, bevelSegments: 2 }); triG.translate(0, 0.002, -S * 0.4);
-  const triM = new THREE.Mesh(triG, blockM(COL[5], 21)); { const q = onTable(835, 430); triM.position.set(q[0], TOP, q[1]); } triM.rotation.y = -0.5; triM.name = 'triangle-block'; TXT.add(R, triM); toys.push(triM);
+  const triMat = blockM(COL[5], 21); [triMat.map, triMat.bumpMap].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / (1.6 * S), 1 / (1.1 * S)); t.offset.set(0.5, 0.05); t.needsUpdate = true; });
+  const triM = new THREE.Mesh(triG, triMat); { const q = onTable(255, 700); triM.position.set(q[0], TOP, q[1]); } triM.rotation.y = -0.5; triM.name = 'triangle-block'; TXT.add(R, triM); toys.push(triM);
   
 
   /* ---- THE STACKING RING TOY: a wooden peg on a round base, five rings from big to small ---- */
@@ -210,14 +234,15 @@ window.renderReady = (async () => {
   const knob = new THREE.Mesh(new THREE.SphereGeometry(0.013, 32, 20), maple); knob.position.y = 0.118; stack.add(knob);
   const RING = ['#2350c6', '#2f8fe0', '#3fc4a4', '#ffc83d', '#e8508a'];
   let ry = 0.018;
-  const ringMat = (c) => new THREE.MeshPhysicalMaterial({ name: 'painted-wood-ring', color: c, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+  /* lacquered wood rings: a tinted stain over real grain, under a clear lacquer coat */
+  const ringMat = (c, seed) => { const m = CH.woodMat(THREE, new THREE.Color(c).getHex(), [2, 1], seed || 61, { roughness: 0.4, clearcoat: 0.85, clearcoatRoughness: 0.12 }); m.name = 'lacquered-wood-ring'; return m; };
   RING.slice(0, 4).forEach((c, i) => { const rr = 0.047 - i * 0.0065, th = 0.0105 + (4 - i) * 0.0006;
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(rr - th, th, 24, 64), new THREE.MeshPhysicalMaterial({ name: 'painted-wood-ring', color: c, roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.2 }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(rr - th, th, 24, 64), ringMat(c, 40 + i));
     ring.rotation.x = PI / 2; ring.scale.z = 1.0; ring.position.y = ry + th; ry += th * 2 - 0.001; stack.add(ring); });
-  { const q = onTable(955, 470); stack.position.set(q[0], TOP, q[1]); } TXT.add(R, stack); toys.push(stack);
+  { const q = onTable(960, 700); stack.position.set(q[0], TOP, q[1]); } TXT.add(R, stack); toys.push(stack);
   /* the smallest ring off the peg, lying on the table in front */
-  const fallen = new THREE.Mesh(new THREE.TorusGeometry(0.047 - 4 * 0.0065 - 0.0105, 0.0105, 24, 64), ringMat(RING[4])); fallen.name = 'fallen-ring';
-  fallen.rotation.x = PI / 2; { const q = onTable(965, 820); fallen.position.set(q[0], TOP + 0.0105, q[1]); } TXT.add(R, fallen); toys.push(fallen);
+  const fallen = new THREE.Mesh(new THREE.TorusGeometry(0.047 - 4 * 0.0065 - 0.0105, 0.0105, 24, 64), ringMat(RING[4], 66)); fallen.name = 'fallen-ring';
+  fallen.rotation.x = PI / 2; { const q = onTable(880, 760); fallen.position.set(q[0], TOP + 0.0105, q[1]); } TXT.add(R, fallen); toys.push(fallen);
   /* two fat crayons, wrapped, one worn down, lying by the ring */
   const crayon = (hex, len, sx, sy, yaw) => { const g = new THREE.Group(); g.name = 'crayon';
     const wax = new THREE.MeshPhysicalMaterial({ name: 'wax-crayon', color: hex, roughness: 0.55, clearcoat: 0.2 });
@@ -235,17 +260,17 @@ window.renderReady = (async () => {
   /* painted bands so its turn can be seen */
   [0, 1, 2].forEach((k) => { const band = CH.rb(0.007, 0.004, 0.052, 0.0015, new THREE.MeshPhysicalMaterial({ name: 'painted-wood-top-band', color: k ? 0xffc83d : 0x3fc4a4, roughness: 0.3, clearcoat: 0.8 }), 0, 0.0245, 0, topBody); band.rotation.y = k * PI / 3; });
   CH.cyl(0.0035, 0.024, maple, 0, 0.044, 0, 'y', topBody, 20);
-  topG.add(topBody); { const q = onTable(950, 700); topG.position.set(q[0], TOP, q[1]); } topG.rotation.z = 0.08; TXT.add(R, topG); toys.push(topG);
+  topG.add(topBody); { const q = onTable(985, 930); topG.position.set(q[0], TOP, q[1]); } topG.rotation.z = 0.08; TXT.add(R, topG); toys.push(topG);
 
   /* ---- contact where every toy meets the table ---- */
-  toys.forEach((t) => { if (t.position.y - TOP < 0.02) TXT.contact(R, t, { y: TOP, dirt: false, opacity: 0.8 }); });
+  toys.forEach((t) => { if (t.position.y - TOP < 0.02) TXT.contact(R, t, { y: TOP, dirt: false, opacity: 0.3, layers: [{ spread: 0.0, opacity: 0.7 }, { spread: 0.1, opacity: 0.2 }] }); });
 
   /* ---- THE WINDOW the sun comes through, out of frame up and left: a wall with a four pane opening between the key and
    * the table, so the table takes a patch of sun crossed by the window's mullions ---- */
   { const L = new THREE.Vector3(Math.sin(-58 * PI / 180) * Math.cos(36 * PI / 180), Math.sin(36 * PI / 180), Math.cos(-58 * PI / 180) * Math.cos(36 * PI / 180));
-    const aimAt = new THREE.Vector3(0.04, TOP, 0.16), c = aimAt.clone().addScaledVector(L, 1.0);
+    const aimAt = new THREE.Vector3(0.02, TOP, CBZ + 0.05), c = aimAt.clone().addScaledVector(L, 1.0);
     const wallS = new THREE.Shape(); wallS.moveTo(-3, -3); wallS.lineTo(3, -3); wallS.lineTo(3, 3); wallS.lineTo(-3, 3); wallS.closePath();
-    const hw = 0.46, hh = 0.42, m = 0.02;
+    const hw = 0.85, hh = 0.75, m = 0.028;
     [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => { const h = new THREE.Path(), x0 = sx < 0 ? -hw : m, x1 = sx < 0 ? -m : hw, y0 = sy < 0 ? -hh : m, y1 = sy < 0 ? -m : hh; h.moveTo(x0, y0); h.lineTo(x0, y1); h.lineTo(x1, y1); h.lineTo(x1, y0); h.closePath(); wallS.holes.push(h); });
     const gobo = new THREE.Mesh(new THREE.ShapeGeometry(wallS), new THREE.MeshBasicMaterial({ name: 'window-wall-offframe', color: 0xffd36a, side: THREE.DoubleSide }));
     gobo.position.copy(c); gobo.lookAt(aimAt); gobo.rotateZ(0.6); gobo.castShadow = true; gobo.receiveShadow = false; gobo.userData.txBevel = false; gobo.material.userData.txSurface = false; gobo.name = 'window-gobo';
@@ -256,7 +281,7 @@ window.renderReady = (async () => {
   /* ---- THE LIGHT: big window light from the upper left, raking across the table ---- */
   TXT.deckRig(R, CH.rigSpec(W, 2.6, 2048), Object.assign(CH.rigOpts([0, TOP, -0.05], { distance: 6, shadowFar: 14, normalBias: 0.004 }), { light: { az: -58, el: 36 } }));
   CH.unacne(R, 0.004);
-  const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x3048b8, 0.5); R.scene.add(hemi);
+  const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x6a50c0, 0.55); R.scene.add(hemi);
 
   /* ---- THE ACT: the sleep light breathes, the top spins, the pen rocks a hair on its barrel ---- */
   TXT.act(R, sleep, 'blink', { name: 'laptop-sleep-light', period: 2.4, duty: 0.5, low: 0.12 });
@@ -265,11 +290,16 @@ window.renderReady = (async () => {
   TXT.act(R, pen, 'fn', { name: 'pen-roll', fn: (t, obj, rest) => { obj.rotation.y = rest.rotation.y + 0.5 * Math.sin(2 * PI * t / 3.2); } });
 
   /* ---- THE TYPE MUST SIT ON THE TABLE, CLEAR OF THE CLIPBOARD ---- */
+  /* ---- THE TYPE SITS ON THE WALL, ABOVE THE TABLE LINE, CLEAR OF THE CLIPBOARD AND EVERY TOY ---- */
   const cbRect = CH.rectOf(THREE, R, clip, 0), hk = document.getElementById('hook').getBoundingClientRect(), dk = document.getElementById('dek').getBoundingClientRect();
-  if (cbRect[1] + cbRect[3] > hk.top - 10) throw new Error('the clipboard runs into the headline: foot at ' + Math.round(cbRect[1] + cbRect[3]) + ', hook top ' + Math.round(hk.top));
-  if (cbRect[3] < CH.H / 3) throw new Error('the clipboard is under a third of the frame height: ' + Math.round(cbRect[3]));
-  if (dk.bottom > CH.H - 130) throw new Error('the dek runs into the footer band: ' + Math.round(dk.bottom));
-  window.__dbg08 = { cbRect: cbRect.map(Math.round), hook: [hk.top, hk.bottom].map(Math.round), dek: [dk.top, dk.bottom].map(Math.round) };
+  const cbVis = Math.min(CH.H, cbRect[1] + cbRect[3]) - Math.max(0, cbRect[1]);
+  const railY = CH.project(THREE, R, [0, 0.525, wallZ + 0.05])[1];
+  if (cbRect[1] < dk.bottom + 30) throw new Error('the clipboard runs into the dek: top at ' + Math.round(cbRect[1]) + ', dek foot ' + Math.round(dk.bottom));
+  if (dk.bottom > railY - 12) throw new Error('the dek runs off the wall onto the table line: dek foot ' + Math.round(dk.bottom) + ', rail ' + Math.round(railY));
+  if (cbVis < CH.H * 0.31) throw new Error('the clipboard is too small in the frame: ' + Math.round(cbVis) + ' px tall');
+  toys.forEach((t) => { const q = CH.rectOf(THREE, R, t, 0); if (q[0] < dk.right && q[1] < dk.bottom + 10 && q[0] + q[2] > dk.left) throw new Error('a toy (' + t.name + ') runs into the type: toy ' + q.map(Math.round) + ' dek ' + [dk.left, dk.right, dk.bottom].map(Math.round) + ' hook ' + [hk.top, hk.bottom].map(Math.round) + ' cb ' + cbRect.map(Math.round) + ' rail ' + Math.round(railY)); });
+  if (CH.project(THREE, R, [0, LID, LAPZ + 0.115])[1] > CH.H - 140) throw new Error('the laptop front lip falls into the footer band');
+  window.__dbg08 = { cbRect: cbRect.map(Math.round), cbVis: Math.round(cbVis), rail: Math.round(railY), hook: [hk.top, hk.bottom].map(Math.round), dek: [dk.top, dk.bottom].map(Math.round) };
 
   const shot = await TXT.snapshot(R, { stage: false });
   if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
@@ -279,8 +309,9 @@ window.renderReady = (async () => {
     cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
     cx.scale(2, 2);
     [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.68, fade: 90 }); });
-    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 190, a: 0.55 });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 150, a: 0.18 });
     CH.seat(cx, { sel: '.hook, .dek', a: 0.5, fade: 140 });
+    ['.src', '.tx-site'].forEach((sl) => { if (document.querySelector(sl)) CH.seat(cx, { sel: sl, a: 0.5, fade: 90 }); });
   }
   const cx = document.getElementById('art').getContext('2d');
   await develop(cx, 0);

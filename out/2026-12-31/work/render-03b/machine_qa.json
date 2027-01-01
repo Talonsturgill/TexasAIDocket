@@ -1,0 +1,20 @@
+{
+  "slides": [
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
+      ],
+      "bands": [
+        0.3592,
+        0.5147,
+        0.7757
+      ],
+      "band_ratio": 1.3848
+    }
+  ],
+  "fails": 0,
+  "warns": 1,
+  "verdict": "WARN"
+}

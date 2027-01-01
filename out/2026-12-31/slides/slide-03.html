@@ -13,7 +13,7 @@
 <body>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="tx-site" id="site">texasaidocket.com</div>
-<h1 class="hook" id="hook" style="left:100px; top:120px; width:880px; text-align:center">In an emergency, telling you can wait</h1>
+<h1 class="hook" id="hook" style="left:100px; top:136px; width:880px; text-align:center">In an emergency, telling you can wait</h1>
 <p class="dek" id="dek" data-follow="14" style="left:96px; width:888px; text-align:center">Normally it's due by the date your care starts. In an emergency the law says as soon as reasonably possible. The state's new line says as soon as possible after the response.</p>
 <script>window.FIG = {};</script>
 <script src="@@ASSETS@@/js/noise.js"></script>
@@ -31,7 +31,7 @@ import { initKit } from '@@ASSETS@@/js/txkit.js';
 
 /* THE ROOM, metres: floor y 0, the patient compartment x -HW..HW, ceiling CEIL, rear doors at z ZD. The cot stands at
  * the origin, head at -z. The camera is the patient's eye above the raised back, looking down the cot to the doors. */
-const HW = 1.1, CEIL = 1.95, ZD = 1.75, ZF = -1.6, DOOR_TOP = 1.82, WIN = [0.96, 1.70];
+const HW = 1.1, CEIL = 1.95, ZD = 1.75, ZF = -1.6, DOOR_TOP = 1.82, WIN = [0.84, 1.72];   /* tall rear windows: more of the road falling away */
 const EYE = [0, 1.2, -0.42], FOV = 78, ROLL = -1.4;            /* roll in degrees, the ride leaning the frame */
 const ROAD_Y = -0.86;                                           /* the road under the compartment floor */
 const SUN = { az: 11, el: 17 };                                 /* low behind the ambulance: it lays the windows on the blanket */
@@ -73,7 +73,7 @@ window.renderReady = (async () => {
   road.position.y = ROAD_Y;
   TXT.add(R, road);
   /* one car on the far carriageway, falling behind */
-  const car = K.make('crossover', { seed: 4, color: 0xf3ead8 }); car.position.set(7.14 + 0.45 + 1.2 + 1.83, ROAD_Y, 46); car.rotation.y = 0;
+  const car = K.make('crossover', { seed: 4, color: 0xf3ead8 }); car.position.set(7.14 + 0.45 + 1.2 + 1.83, ROAD_Y, 118); car.rotation.y = 0;
   TXT.add(R, car);
 
   /* ================= THE COMPARTMENT, built at true scale around the lens ================= */
@@ -111,15 +111,19 @@ window.renderReady = (async () => {
   const L = ZD - ZF, ZC = (ZD + ZF) / 2;
   CH.rb(2 * HW + 0.1, 0.06, L, 0.02, floorM, 0, -0.03, ZC, room);
   /* the ceiling: a quilted vinyl lid, slightly arched, so its panels turn in the warm light */
-  { const cg = new THREE.PlaneGeometry(2 * HW, L, 40, 60); const P = cg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setZ(i, -0.05 * (1 - Math.pow(x / HW, 2))); } cg.computeVertexNormals();
+  /* channel tufted: seven padded rolls run lengthwise to the doors, each crease a soft valley (no drawn line), so the warm
+   * strips model every roll with a lit side and a cobalt side and the type sits on upholstery with form */
+  const NCH = 7, CWID = 2 * HW / NCH, rollAt = (x) => 0.03 * Math.pow(Math.cos(Math.PI * x / CWID), 2);
+  { const cg = new THREE.PlaneGeometry(2 * HW, L, 210, 60); const P = cg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setZ(i, -0.05 * (1 - Math.pow(x / HW, 2)) + rollAt(x)); } cg.computeVertexNormals();
     const c = new THREE.Mesh(cg, ceilM); c.rotation.x = Math.PI / 2; c.position.set(0, CEIL + 0.05, ZC); room.add(c); }
   CH.rb(2 * HW + 0.1, 0.06, L, 0.02, wallM, 0, CEIL + 0.2, ZC, room);       /* the roof skin over it */
   [-1, 1].forEach((s) => { CH.rb(0.06, CEIL + 0.1, L, 0.02, wallM, s * (HW + 0.03), CEIL / 2, ZC, room); });
   CH.rb(2 * HW, CEIL, 0.06, 0.02, wallM, 0, CEIL / 2, ZF - 0.03, room);       /* the bulkhead behind the lens */
   /* the rear portal around the doors: jambs, header, sill with a tread plate */
   [-1, 1].forEach((s) => CH.rb(0.2, CEIL, 0.12, 0.03, wallM, s * (HW - 0.1), CEIL / 2, ZD + 0.03, room));
-  CH.rb(2 * HW, CEIL - DOOR_TOP + 0.04, 0.12, 0.03, ceilM, 0, (CEIL + DOOR_TOP) / 2, ZD + 0.03, room);
+  CH.rb(2 * HW, CEIL + 0.2 - DOOR_TOP, 0.12, 0.03, ceilM, 0, (CEIL + 0.2 + DOOR_TOP) / 2, ZD + 0.03, room);   /* up to the roof skin: no gap above the lid's far end */
   CH.rb(2 * HW - 0.4, 0.08, 0.2, 0.02, M.plate, 0, 0.04, ZD - 0.04, room);
+  CH.rb(2 * HW, 0.05, 0.07, 0.022, valM, 0, CEIL + 0.012, ZD - 0.05, room);   /* a padded trim where the rolled lid meets the door header */
 
   /* the two rear doors: a rounded panel with a rounded window cut through, a rubber gasket, a kick plate, a grab bar, a latch */
   const rr = (w, h, r, cx0, cy0, path) => { const p = path || new THREE.Shape(), x0 = cx0 - w / 2, y0 = cy0 - h / 2;
@@ -139,8 +143,8 @@ window.renderReady = (async () => {
     room.add(TXT.tube(gp.concat([gp[0]]), 0.013, gasket, { segments: 200, radial: 10 }));
     const gl2 = new THREE.Mesh(new THREE.ShapeGeometry(rr(WW, WH, WR, 0, 0), 24), glassM); gl2.position.set(cx0, wy, ZD - 0.01); glasses.push(gl2);
     CH.rb(DW - 0.08, 0.34, 0.012, 0.01, M.plate, cx0, 0.3, ZD - 0.048, room);            /* kick plate */
-    room.add(TXT.tube([[cx0 - s * 0.32, 0.84, ZD - 0.05], [cx0 - s * 0.32, 0.84, ZD - 0.11], [cx0 + s * 0.22, 0.84, ZD - 0.11], [cx0 + s * 0.22, 0.84, ZD - 0.05]], 0.014, steel, { segments: 60, radial: 12 }));
-    CH.rb(0.05, 0.2, 0.04, 0.015, steel, s * 0.07, 0.72, ZD - 0.07, room);                 /* latch lever by the seam */
+    room.add(TXT.tube([[cx0 - s * 0.32, 0.64, ZD - 0.05], [cx0 - s * 0.32, 0.64, ZD - 0.11], [cx0 + s * 0.22, 0.64, ZD - 0.11], [cx0 + s * 0.22, 0.64, ZD - 0.05]], 0.014, steel, { segments: 60, radial: 12 }));
+    CH.rb(0.05, 0.2, 0.04, 0.015, steel, s * 0.07, 0.56, ZD - 0.07, room);                 /* latch lever by the seam */
     CH.rb(0.02, DH - 0.2, 0.01, 0.005, gasket, s * 0.004, cy0, ZD - 0.045, room);          /* the seam bead */
   });
 
@@ -162,6 +166,23 @@ window.renderReady = (async () => {
   /* the warm light: LED strips where the ceiling meets the cabinets */
   const led = new THREE.MeshStandardMaterial({ name: 'led-strip', color: 0xfff3dc, emissive: 0xffd9a0, emissiveIntensity: 1.6, roughness: 0.3 }); led.userData.txSurface = false;
   [-1, 1].forEach((s) => CH.rb(0.05, 0.016, CZ1 - CZ0 - 0.2, 0.006, led, s * (CAB_IN + 0.06), CAB_Y0 - 0.008, (CZ0 + CZ1) / 2, room));   /* under cabinet strips, out of the type */
+  /* THE CEILING LIGHTS: two warm LED light bars in the lid, either side of the cot, running toward the doors. Each ends
+   * where its far cap would reach the headline (solved from the projection), so no lit lens ever sits behind the type. */
+  const stripM = new THREE.MeshStandardMaterial({ name: 'led-lens-diffuser', color: 0xfff4e0, emissive: 0xffd49a, emissiveIntensity: 1.5, roughness: 0.35 }); stripM.userData.txSurface = false;
+  const housM = phys({ name: 'anodized-aluminium-housing', color: 0xd9dde8, metalness: 0.6, roughness: 0.4 });
+  const SX = 0.33, SZ0 = 0.0, lidY = (x) => CEIL + 0.05 + 0.05 * (1 - Math.pow(x / HW, 2)) - rollAt(x);
+  R.camera.updateMatrixWorld(true);
+  let SZ1 = 0.75; while (SZ1 > 0.3 && CH.project(THREE, R, [SX, lidY(SX) - 0.03, SZ1 + 0.04])[1] > hookR.top - 16) SZ1 -= 0.01;
+  const stripLights = [];
+  [-1, 1].forEach((s) => { const x = s * SX, yl = lidY(x), len = SZ1 - SZ0, zc = (SZ0 + SZ1) / 2;
+    CH.rb(0.095, 0.03, len + 0.03, 0.012, housM, x, yl - 0.012, zc, room);                       /* the housing, let into the roll */
+    CH.rb(0.066, 0.012, len - 0.01, 0.006, stripM, x, yl - 0.03, zc, room);                       /* the lens */
+    [SZ0 + 0.004, SZ1 - 0.004].forEach((z) => CH.rb(0.1, 0.02, 0.018, 0.008, housM, x, yl - 0.03, z, room));   /* end caps */
+    const pl = new THREE.PointLight(0xffc88c, 0.95, 2.8, 2); pl.position.set(x * 0.85, yl - 0.2, zc + 0.2); R.scene.add(pl); stripLights.push(pl); });
+  if (SZ1 - SZ0 < 0.2) throw new Error('the ceiling light bars came out ' + (SZ1 - SZ0).toFixed(2) + ' m long; the type leaves no room for them');
+  /* a ceiling grab rail over the attendant's side, on two stand-off brackets, inside the same quiet band as the lights */
+  { const gx = -0.62, ry = lidY(gx) - 0.075; room.add(TXT.tube([[gx, lidY(gx), SZ0 - 0.05], [gx, ry, SZ0 + 0.04], [gx, ry, SZ1 - 0.12], [gx, lidY(gx), SZ1 - 0.03]], 0.016, steel, { segments: 80, radial: 14 }));
+    [SZ0 + 0.1, SZ1 - 0.18].forEach((z) => { CH.rb(0.03, 0.07, 0.03, 0.01, steel, gx, ry + 0.035, z, room); }); }
   /* lower left (screen left, +x): the bench seat; lower right (-x): a drawer cabinet with a status panel */
   CH.rb(0.5, 0.44, 2.2, 0.04, cabM, HW - 0.26, 0.22, 0.35, room); CH.rb(0.52, 0.1, 2.2, 0.05, benchM, HW - 0.27, 0.49, 0.35, room); CH.rb(0.1, 0.42, 2.2, 0.05, benchM, HW - 0.06, 0.82, 0.35, room);
   CH.rb(0.44, 0.9, 1.6, 0.03, cabM, -HW + 0.23, 0.45, 0.7, room);
@@ -193,62 +214,91 @@ window.renderReady = (async () => {
     return smax(body, tent, 45); };
   /* across the legs: a round topped knee each side (a cubic falloff, so the top is broad, never a peak), the wool bridging
    * between them in a shallow saddle, and the tension folds a blanket makes running off each knee */
-  const XK = 0.13, SIG = 0.125, KN = [[XK, 0.26, 0.26], [-XK, 0.31, 0.235]];
-  const cub = (d) => Math.exp(-Math.pow(Math.abs(d) / SIG, 3));
+  const XK = 0.145, SIG = 0.14, KN = [[XK, 0.26, 0.245], [-XK, 0.31, 0.225]];
+  const cub = (d) => Math.exp(-Math.pow(Math.abs(d) / SIG, 2.6));
   const FOLDS = []; KN.forEach((k, n) => { const sd = Math.sign(k[0]);
-    [[sd * 0.9, 0.45, 0.2, 0.013], [sd * 0.75, -0.66, 0.22, 0.011], [-sd * 0.55, 0.83, 0.26, 0.012], [sd * 0.25, 0.97, 0.36, -0.009], [sd * 1, 0.05, 0.16, -0.008]].forEach((f) => { const l = Math.hypot(f[0], f[1]); FOLDS.push([k[0], k[1], f[0] / l, f[1] / l, f[2], f[3] * (n ? 0.9 : 1)]); }); });
-  const topH = (x, z) => { const PL = legH(z, KN[0][1], KN[0][2]), PR = legH(z, KN[1][1], KN[1][2]), ax = Math.abs(x), P = Math.max(PL, PR);
+    [[sd * 0.9, 0.45, 0.2, 0.012], [sd * 0.75, -0.66, 0.22, 0.01], [sd * 0.25, 0.97, 0.36, -0.008]].forEach((f) => { const l = Math.hypot(f[0], f[1]); FOLDS.push([k[0], k[1], f[0] / l, f[1] / l, f[2], f[3] * (n ? 0.9 : 1)]); }); });
+  const BROAD = [[XK, 0.27, -0.2, 0.54, 0.58, 0.018, 0.028], [-XK, 0.32, 0.22, 0.54, 0.54, 0.016, 0.026],
+    [XK + 0.03, 0.24, 0.17, -0.27, 0.34, 0.022, 0.024], [-XK - 0.03, 0.29, -0.17, -0.3, 0.36, 0.021, 0.024],
+    [XK + 0.04, 0.29, 0.18, 0.07, 0.2, 0.016, 0.02], [-XK - 0.04, 0.34, -0.18, 0.03, 0.19, 0.015, 0.02]].map((f) => { const l = Math.hypot(f[2], f[3]); return [f[0], f[1], f[2] / l, f[3] / l, f[4], f[5], f[6]]; });
+  const topHp = (x, z) => { const PL = legH(z, KN[0][1], KN[0][2]), PR = legH(z, KN[1][1], KN[1][2]), ax = Math.abs(x), P = Math.max(PL, PR);
     let y = smax(PL * cub(x - XK), PR * cub(x + XK), 50);
-    const bridge = 0.8 * Math.min(PL, PR) * (ax < XK ? 1 : Math.exp(-Math.pow((ax - XK) / 0.07, 2)));
+    const bridge = Math.min(PL, PR) * (ax < XK ? 0.6 + 0.32 * Math.pow(ax / XK, 4) : 0.92 * Math.exp(-Math.pow((ax - XK) / 0.07, 2)));
     y = smax(y, bridge, 60);
     y *= 1 - 0.55 * Math.pow(Math.min(1, Math.max(0, (ax - 0.17) / (MH - 0.17))), 2);
     const mask = Math.min(1, P / 0.1);
     let fz = 0; for (const f of FOLDS) { const dx = x - f[0], dz = z - f[1], t = dx * f[2] + dz * f[3], q = -dx * f[3] + dz * f[2]; if (t > 0.02 && t < f[4]) fz += f[5] * Math.pow(Math.sin(Math.PI * (t - 0.02) / (f[4] - 0.02)), 0.8) * Math.exp(-Math.pow(q / (0.014 + 0.03 * t), 2)); }
-    return y + mask * fz + 0.003 * Math.sin(31 * x + 7 * z) * mask; };
-  const blanketTop = (x, z) => DECK + topH(x, z);
-  const Z0 = -0.2, Z1 = 1.005, DROP = 0.33, RC = 0.035, SMAX = MH + Math.PI * RC / 2 + DROP;
-  const NS = 150, NZ = 180, bg = new THREE.BufferGeometry(), pos = new Float32Array((NS + 1) * (NZ + 1) * 3), uv = new Float32Array((NS + 1) * (NZ + 1) * 2), idx = [];
+    /* the broad folds: long soft ridges the weight of the wool pulls diagonally off each knee, each with its trough on the shadow side */
+    for (const f of BROAD) { const dx = x - f[0], dz = z - f[1], t = dx * f[2] + dz * f[3], q = -dx * f[3] + dz * f[2];
+      if (t > 0 && t < f[4]) { const env = Math.pow(Math.sin(Math.PI * t / f[4]), 0.7), w = f[6] * (0.7 + 0.6 * t / f[4]);
+        fz += 1.9 * f[5] * env * (Math.exp(-Math.pow(q / w, 2)) - 0.75 * Math.exp(-Math.pow((q - 1.5 * w) / w, 2))); } }
+    return [y, fz, mask]; };
+  const sst = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const XR = 0.56 / 2 + 0.04, YR = 0.78 + 0.15 + 0.011 + 0.004, RRC = 0.017;
+  const railW = (z) => sst(0.02, 0.15, z) * (1 - sst(0.345, 0.435, z));   /* over the rails from the knees on */
+  /* at the lap, where the rails stand bare beside the hips, the wool is tucked down between mattress and rail */
+  const tuckW = (z) => sst(-0.2, -0.13, z) * (1 - sst(0.0, 0.1, z));
+  const edgeX = (z) => MH + (XR - MH) * railW(z), edgeR = (z) => 0.035 + (RRC - 0.035) * railW(z);
+  /* the wool stretched from the knee to the rail sags a little in between (a catenary), then lies on the tube: the contact crease */
+  const topH = (x, z) => { const p = topHp(x, z); return p[0] + p[2] * p[1]; };
+  /* over the rails the wool runs taut from the knee crest straight out to the top tube (a slight catenary sag), the
+   * diagonal folds run along that span and die where the wool lies on the steel: the contact crease */
+  const blanketTop = (x, z) => { const ax = Math.abs(x), sg = Math.sign(x) || 1, rw = railW(z), p = topHp(x, z);
+    const tk = tuckW(z) * (-0.02 * Math.exp(-Math.pow((ax - (MH - 0.022)) / 0.016, 2)) + 0.009 * Math.exp(-Math.pow((ax - (MH - 0.065)) / 0.022, 2)));
+    if (rw <= 0 || ax <= XK) return DECK + p[0] + p[2] * p[1] + tk;
+    const xe = edgeX(z), crest = topHp(sg * XK, z)[0], t = Math.min(1, (ax - XK) / (xe - XK));
+    const taut = crest + (YR - DECK - crest) * t - 0.016 * Math.sin(Math.PI * t), y0 = p[0] + rw * Math.max(0, taut - p[0]);
+    const m = Math.max(p[2], rw * Math.min(1, t * 4)) * (1 - rw * sst(0.82, 1, t));
+    return DECK + y0 + m * p[1]; };
+  const RC = 0.035, Z0 = -0.2, Z1 = 1.005, DROP = 0.33, SMAX = XR + Math.PI * RRC / 2 + DROP + 0.02;
+  const NS = 230, NZ = 190, bg = new THREE.BufferGeometry(), pos = new Float32Array((NS + 1) * (NZ + 1) * 3), uv = new Float32Array((NS + 1) * (NZ + 1) * 2), idx = [];
   const phs = [rng() * 6, rng() * 6, rng() * 6, rng() * 6];
-  const blanketAt = (s, z) => { const as = Math.abs(s), sg = Math.sign(s) || 1;
-    if (as <= MH) return [s, blanketTop(s, z), z];
-    const yE = blanketTop(sg * MH, z), d = as - MH;
-    if (d < Math.PI * RC / 2) { const a = d / RC; return [sg * (MH + RC * Math.sin(a)), yE - RC * (1 - Math.cos(a)), z]; }
-    const dd = d - Math.PI * RC / 2, k = Math.min(1, dd / 0.16);
+  const blanketAt = (s, z) => { const as = Math.abs(s), sg = Math.sign(s) || 1, xe = edgeX(z), rc = edgeR(z), rw = railW(z);
+    if (as <= xe) return [s, blanketTop(s, z), z];
+    const yE = blanketTop(sg * xe, z), d = as - xe;
+    if (d < Math.PI * rc / 2) { const a = d / rc; return [sg * (xe + rc * Math.sin(a)), yE - rc * (1 - Math.cos(a)), z]; }
+    const dd = d - Math.PI * rc / 2, k = Math.min(1, dd / 0.16);
+    /* hanging folds; over the rail they start right under the tube, pinched in toward the posts and out again */
     const fold = k * (0.0105 * Math.sin(z * 24 + phs[sg > 0 ? 0 : 1]) + 0.004 * Math.sin(z * 57 + phs[2]));
-    return [sg * (MH + RC + fold), yE - RC - dd + k * k * 0.018 * Math.sin(z * 24 + phs[sg > 0 ? 0 : 1] + 0.8), z]; };
+    const pinch = rw * (-0.006 * Math.exp(-Math.pow((dd - 0.02) / 0.02, 2)) + 0.01 * Math.exp(-Math.pow((dd - 0.09) / 0.05, 2)));
+    const tuck = tuckW(z) * 0.034 * Math.min(1, dd / 0.05);   /* pulled in under the rail, against the mattress side */
+    return [sg * (xe + rc + fold * (1 - tuckW(z) * 0.7) + pinch - tuck), yE - rc - dd + k * k * 0.018 * Math.sin(z * 24 + phs[sg > 0 ? 0 : 1] + 0.8), z]; };
   for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NS; i++) { const s = -SMAX + 2 * SMAX * i / NS, z = Z0 + (Z1 - Z0) * j / NZ, p = blanketAt(s, z), k = j * (NS + 1) + i;
     pos.set(p, k * 3); uv[k * 2] = (s + SMAX) / 0.3; uv[k * 2 + 1] = (z - Z0) / 0.3; }
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NS; i++) { const a = j * (NS + 1) + i, b = a + 1, c = a + NS + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
   bg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); bg.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); bg.setIndex(idx); bg.computeVertexNormals();
+  /* WOVEN WOOL: a 2/2 twill, about 4.7 mm a rib, yarns of slightly different dye, a raised nap of loose fibres, and
+   * broad worn patches. The rib period divides the tile so it repeats without a seam. */
   const wool = (bump) => (c, w, h) => { const r = CH.rng(bump ? 71 : 72);
     c.fillStyle = bump ? '#808080' : '#ffffff'; c.fillRect(0, 0, w, h);
-    /* a cellular (waffle) weave, about 2.5 cm a cell: each cell a soft pocket, each rib a raised lit ridge */
-    const NC = 18, cs = w / NC;
-    for (let i = 0; i < NC; i++) for (let j = 0; j < NC; j++) { const x = i * cs, y = j * cs, gr = c.createRadialGradient(x + cs / 2, y + cs / 2, 2, x + cs / 2, y + cs / 2, cs * 0.56);
-      gr.addColorStop(0, bump ? 'rgba(0,0,0,.5)' : 'rgba(8,60,90,.09)'); gr.addColorStop(0.75, bump ? 'rgba(0,0,0,.2)' : 'rgba(8,60,90,.03)'); gr.addColorStop(1, bump ? 'rgba(255,255,255,.3)' : 'rgba(255,252,235,.05)');
-      c.fillStyle = gr; c.fillRect(x, y, cs, cs); }
-    for (let k = 0; k < 14000; k++) { const x = r() * w, y = r() * h, l = 2 + r() * 7, a = r() * 6.28; c.strokeStyle = r() < 0.5 ? (bump ? 'rgba(255,255,255,.25)' : 'rgba(255,255,255,.12)') : (bump ? 'rgba(0,0,0,.25)' : 'rgba(20,80,100,.10)'); c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
-    for (let k = 0; k < 40; k++) { const gr = c.createRadialGradient(r() * w, r() * h, 2, r() * w, r() * h, 60 + r() * 80); gr.addColorStop(0, bump ? 'rgba(0,0,0,0)' : 'rgba(255,250,230,.08)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); } };
+    const P = 8;
+    for (let d = -w; d < 2 * w; d += P) { const k = ((d / P) % 4 + 4) % 4;
+      c.lineWidth = P * 0.55; c.strokeStyle = bump ? 'rgba(255,255,255,.4)' : (k < 2 ? 'rgba(255,255,240,.06)' : 'rgba(210,255,240,.03)');
+      c.beginPath(); c.moveTo(d, 0); c.lineTo(d + h, h); c.stroke();
+      c.lineWidth = P * 0.22; c.strokeStyle = bump ? 'rgba(0,0,0,.45)' : 'rgba(0,50,70,.07)';
+      c.beginPath(); c.moveTo(d + P * 0.5, 0); c.lineTo(d + P * 0.5 + h, h); c.stroke(); }
+    /* the weft showing between the ribs: short cross ticks */
+    for (let y = 0; y < h; y += P / 2) for (let x = (y / (P / 2)) % 2 ? P / 2 : 0; x < w; x += P) { c.fillStyle = bump ? 'rgba(0,0,0,.18)' : 'rgba(0,60,70,.05)'; c.fillRect(x, y, P * 0.4, 2); }
+    for (let k = 0; k < 16000; k++) { const x = r() * w, y = r() * h, l = 3 + r() * 9, a = r() * 6.28; c.strokeStyle = r() < 0.5 ? (bump ? 'rgba(255,255,255,.3)' : 'rgba(255,255,245,.10)') : (bump ? 'rgba(0,0,0,.25)' : 'rgba(10,70,90,.09)'); c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a + 1) * l * 0.6, y + Math.sin(a + 1) * l * 0.6, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+    if (!bump) for (let k = 0; k < 30; k++) { const x = r() * w, y = r() * h, gr = c.createRadialGradient(x, y, 2, x, y, 50 + r() * 110); gr.addColorStop(0, r() < 0.5 ? 'rgba(255,250,225,.09)' : 'rgba(0,70,90,.07)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); } };
   const wMap = CH.canvasTex(THREE, 1024, 1024, wool(false), [1, 1]), wBump = CH.canvasTex(THREE, 1024, 1024, wool(true), [1, 1]); wBump.colorSpace = THREE.NoColorSpace;
-  const woolM = phys({ name: 'wool-blanket', color: 0x3fc7a6, map: wMap, bumpMap: wBump, bumpScale: 2.2, roughness: 0.97, sheen: 0.3, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xfff0d0), side: THREE.DoubleSide });
+  /* opaque, deep mint, matt: the nap catches a soft rim (sheen), the folds go indigo */
+  const woolM = phys({ name: 'wool-blanket', color: 0x2fb391, map: wMap, bumpMap: wBump, bumpScale: 0.8, roughness: 1, sheen: 0.18, sheenRoughness: 0.9, sheenColor: new THREE.Color(0xc9f5e4), side: THREE.DoubleSide });
   woolM.userData.txSurface = 'fabric';
   const blanket = new THREE.Mesh(bg, woolM); blanket.name = 'blanket'; TXT.add(R, blanket);
   /* the turned down cuff across the lap: a second layer of the same wool folded back, a rolled fold edge, a satin band */
-  const offDir = (s) => { const as = Math.abs(s), sg = Math.sign(s) || 1; if (as <= MH) return [0, 1]; const d = as - MH; if (d < Math.PI * RC / 2) { const a = d / RC; return [sg * Math.sin(a), Math.cos(a)]; } return [sg, 0]; };
-  const CZ = [-0.2, 0.05], CT = 0.03, CS = MH + Math.PI * RC / 2 + 0.16, cuffAt = (s, z, o) => { const p = blanketAt(s, z), d = offDir(s); return [p[0] + d[0] * o, p[1] + d[1] * o, p[2]]; };
+  const offDir = (s, z) => { const as = Math.abs(s), sg = Math.sign(s) || 1, xe = edgeX(z), rc = edgeR(z); if (as <= xe) return [0, 1]; const d = as - xe; if (d < Math.PI * rc / 2) { const a = d / rc; return [sg * Math.sin(a), Math.cos(a)]; } return [sg, 0]; };
+  const CZ = [-0.2, 0.05], CT = 0.04, CS = XR + Math.PI * RRC / 2 + 0.13, ROLL_R = 0.03, cuffAt = (s, z, o) => { const p = blanketAt(s, z), d = offDir(s, z); return [p[0] + d[0] * o, p[1] + d[1] * o, p[2]]; };
   { const ns = 120, nz = 30, P = [], U = [], I = [];
     for (let j = 0; j <= nz; j++) for (let i = 0; i <= ns; i++) { const ss = -CS + 2 * CS * i / ns, z = CZ[0] + (CZ[1] - CZ[0]) * j / nz; P.push(...cuffAt(ss, z, CT)); U.push((ss + CS) / 0.3, (z + 0.2) / 0.3); }
     for (let j = 0; j < nz; j++) for (let i = 0; i < ns; i++) { const a = j * (ns + 1) + i, b = a + 1, c = a + ns + 1, d = c + 1; I.push(a, c, b, b, c, d); }
     const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); cg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); cg.setIndex(I); cg.computeVertexNormals();
     const cuff = new THREE.Mesh(cg, woolM); cuff.name = 'blanket-cuff'; TXT.add(R, cuff);
-    const fold = []; for (let i = 0; i <= 120; i++) fold.push(cuffAt(-CS + 2 * CS * i / 120, CZ[1], CT / 2));
-    TXT.add(R, TXT.tube(fold, CT / 2 + 0.002, woolM, { segments: 240, radial: 12 }));
-    const bandPts = []; for (let i = 0; i <= 120; i++) bandPts.push(cuffAt(-CS + 2 * CS * i / 120, CZ[1] - 0.034, CT + 0.003));
-    const bandPts2 = []; for (let i = 0; i <= 120; i++) bandPts2.push(cuffAt(-CS + 2 * CS * i / 120, CZ[1] - 0.012, CT + 0.003));
-    const BP = [], BI = []; bandPts.forEach((q, i) => { BP.push(...q, ...bandPts2[i]); if (i) { const a = (i - 1) * 2; BI.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
-    const sgeo = new THREE.BufferGeometry(); sgeo.setAttribute('position', new THREE.Float32BufferAttribute(BP, 3)); sgeo.setIndex(BI); sgeo.computeVertexNormals();
-    const satin = phys({ name: 'satin-binding-fabric', color: 0x8fd8c0, roughness: 0.42, sheen: 1, sheenColor: new THREE.Color(0xd8fff2), sheenRoughness: 0.3, side: THREE.DoubleSide });
-    TXT.add(R, new THREE.Mesh(sgeo, satin)); }
+    const fold = []; for (let i = 0; i <= 160; i++) fold.push(cuffAt(-CS + 2 * CS * i / 160, CZ[1], CT / 2 + 0.006));
+    TXT.add(R, TXT.tube(fold, ROLL_R, woolM, { segments: 320, radial: 20 }));   /* a thick rolled hem, the wool doubled on itself */
+    /* the turned hem is held by a running stitch a thumb's width in from the rolled edge */
+    const stM = phys({ name: 'cotton-thread', color: 0x8fd6bf, roughness: 0.85 });
+    for (let i = 6; i < 234; i += 2) { const a1 = cuffAt(-CS + 2 * CS * i / 240, CZ[1] - 0.043, CT + 0.001), b1 = cuffAt(-CS + 2 * CS * (i + 1) / 240, CZ[1] - 0.043, CT + 0.001); TXT.add(R, TXT.tube([a1, b1], 0.0013, stM, { segments: 2, radial: 5 })); } }
   /* the binding: a rolled satin hem round the hanging edges and across the foot, with a stitch line */
   const hemM = phys({ name: 'satin-binding-fabric', color: 0x2fa58f, roughness: 0.5, sheen: 1, sheenColor: new THREE.Color(0xc8fff0), sheenRoughness: 0.3 });
   const stitchM = phys({ name: 'cotton-thread', color: 0xf2ecd8, roughness: 0.8 });
@@ -259,43 +309,64 @@ window.renderReady = (async () => {
     /* a running stitch: short dashes along the hem */
     for (let i = 2; i < st.length - 2; i += 2) { const a = st[i], b = st[i + 1]; TXT.add(R, TXT.tube([a, b], 0.0022, stitchM, { segments: 2, radial: 5 })); } }
 
-  /* ================= THE WRISTBAND, lying on the lap: the orange line says a patient must be told ================= */
+  /* ================= THE WRISTBAND, laid open across the lap: the orange line says a patient must be told =================
+   * An opened vinyl band lying across both thighs on a gentle S: the tail with its row of snap holes at screen left, the
+   * strap with the ember line printed along it, the snap stud, and the wide label paddle at screen right with grey bars
+   * (no letters). It bridges the valley between the legs a little, as stiff vinyl does, and its ends curl up. */
   const band = new THREE.Group(); band.name = 'wristband';
-  const bandM = phys({ name: 'vinyl-wristband-plastic', color: 0xf3eee4, roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.3, side: THREE.DoubleSide });
-  const BC = [-0.095, 0.1], BA = 0.041, BB = 0.029, BYAW = 0.5, BH = 0.023, STR = [0.34, 0.68];
-  const loopPt = (th) => { const lx = BA * Math.cos(th), lz = BB * Math.sin(th), c = Math.cos(BYAW), s = Math.sin(BYAW); return [BC[0] + lx * c - lz * s, BC[1] + lx * s + lz * c]; };
-  const ribbon = (n, lo, hi, out, mat) => { const P = [], I = [];
-    for (let i = 0; i <= n; i++) { const th = i / n * Math.PI * 2, p = loopPt(th), q = loopPt(th + 0.01), tx = q[0] - p[0], tz = q[1] - p[1], tl = Math.hypot(tx, tz), nx = tz / tl, nz = -tx / tl;
-      const lean = 0.18, y0 = blanketTop(p[0], p[1]) + 0.001;
-      [lo, hi].forEach((h) => P.push(p[0] + nx * (out + lean * BH * h), y0 + BH * h, p[1] + nz * (out + lean * BH * h))); }
-    for (let i = 0; i < n; i++) { const a = i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const bandM = phys({ name: 'vinyl-wristband-plastic', color: 0xf6f1e8, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.3, side: THREE.DoubleSide });
+  const BA_ = [0.2, -0.035], BB_ = [-0.15, 0.065], BLEN = Math.hypot(BB_[0] - BA_[0], BB_[1] - BA_[1]);
+  const BW = 0.052, PW = 0.068, BT = 0.003, PAD = 0.79, STR = [0.15, 0.775], SV = 0.42;   /* strap and paddle widths, thickness; the line is +-SV of the width */
+  const bdx = (BB_[0] - BA_[0]) / BLEN, bdz = (BB_[1] - BA_[1]) / BLEN, bnx = -bdz, bnz = bdx;
+  const sstep = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const cen = (u) => { const o = 0.014 * Math.sin(2 * Math.PI * u); return [BA_[0] + bdx * BLEN * u + bnx * o, BA_[1] + bdz * BLEN * u + bnz * o]; };
+  const halfW = (u) => { let w = (BW + (PW - BW) * sstep(PAD - 0.01, PAD + 0.025, u)) / 2; const d0 = u * BLEN, d1 = (1 - u) * BLEN, r0 = BW / 2, r1 = 0.012;
+    if (d0 < r0) w *= Math.sqrt(Math.max(0, 1 - Math.pow((r0 - d0) / r0, 2))); if (d1 < r1) w *= Math.sqrt(Math.max(0.0, 1 - Math.pow((r1 - d1) / r1, 2))); return Math.max(w, 0.0004); };
+  const NU = 260;
+  const lapTop = (x, z) => blanketTop(x, z) + Math.max((CT + 0.002) * (1 - sstep(CZ[1] + 0.004, CZ[1] + 0.03, z)), CT / 2 + 0.006 + Math.sqrt(Math.max(0, ROLL_R * ROLL_R - Math.pow(z - CZ[1], 2))) + 0.002);
+  /* the lying height: the wool under both edges and the centre, bridged by a running mean, never below the wool, ends curled */
+  const raw = []; for (let i = 0; i <= NU; i++) { const u = i / NU, c = cen(u), w = PW / 2; raw.push(Math.max(lapTop(c[0], c[1]), lapTop(c[0] + bnx * w, c[1] + bnz * w), lapTop(c[0] - bnx * w, c[1] - bnz * w))); }
+  const HS = raw.map((v, i) => { let m = 0, n = 0; for (let k = -34; k <= 34; k++) { const j = Math.min(NU, Math.max(0, i + k)); m += raw[j]; n++; } const u = i / NU; return Math.max(v, m / n) + 0.0015 + 0.012 * Math.pow(1 - sstep(0, 0.09, u), 2) + 0.009 * Math.pow(sstep(0.93, 1, u), 2); });
+  const hAt = (u) => { const f = u * NU, i = Math.min(NU - 1, Math.floor(f)), t = f - i; return HS[i] * (1 - t) + HS[i + 1] * t; };
+  const bpt = (u, v, lift) => { const c = cen(u), w = halfW(u); return [c[0] + bnx * v * w, hAt(u) + lift, c[1] + bnz * v * w]; };
+  const sheet = (u0, u1, v0, v1, lift, mat, nu, nv) => { const P = [], I = [];
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) P.push(...bpt(u0 + (u1 - u0) * i / nu, v0 + (v1 - v0) * j / nv, lift));
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a0 = i * (nv + 1) + j, b0 = a0 + 1, c0 = a0 + nv + 1, d0 = c0 + 1; I.push(a0, b0, c0, b0, d0, c0); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setIndex(I); geo.computeVertexNormals(); return new THREE.Mesh(geo, mat); };
-  band.add(ribbon(160, 0, 1, 0, bandM));
-  band.add(ribbon(160, 0.02, 0.98, -0.0016, bandM));
-  const stripe = ribbon(160, STR[0], STR[1], 0.0011, CH.accentMat()); stripe.name = 'told-line'; band.add(stripe);
-  /* the clasp at the loop's seam and the tail lying flat on the wool, the line printed along it too */
-  const p0 = loopPt(-0.35), tdir = [Math.cos(BYAW + 2.2), Math.sin(BYAW + 2.2)];
-  { const clasp = TXT.roundedBox(0.016, BH + 0.004, 0.02, 0.005, bandM); clasp.position.set(p0[0], blanketTop(p0[0], p0[1]) + BH / 2 + 0.002, p0[1]); clasp.rotation.y = -BYAW - 0.9; band.add(clasp);
-    const snap = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.004, 16), steel); snap.rotation.x = Math.PI / 2; snap.rotation.z = BYAW; snap.position.copy(clasp.position); band.add(snap);
-    const nT = 30, TL = 0.075, BW = 0.024, P = [], I = [], Ps = [], nx = -tdir[1], nz = tdir[0];
-    for (let i = 0; i <= nT; i++) { const t = i / nT, cx1 = p0[0] + tdir[0] * TL * t, cz1 = p0[1] + tdir[1] * TL * t;
-      [-1, 1].forEach((e) => { const x = cx1 + nx * e * BW / 2, z = cz1 + nz * e * BW / 2; P.push(x, blanketTop(x, z) + 0.002 + 0.006 * (1 - t), z); });
-      [-1, 1].forEach((e) => { const w2 = (STR[1] - STR[0]) * BW / 2, x = cx1 + nx * e * w2, z = cz1 + nz * e * w2; Ps.push(x, blanketTop(x, z) + 0.0032 + 0.006 * (1 - t), z); }); }
-    for (let i = 0; i < nT; i++) { const a = i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-    const mk = (arr, m) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); geo.setIndex(I.slice()); geo.computeVertexNormals(); return new THREE.Mesh(geo, m); };
-    band.add(mk(P, bandM)); const st2 = mk(Ps, CH.accentMat()); st2.name = 'told-line-tail'; band.add(st2); }
+  band.add(sheet(0, 1, -1, 1, BT, bandM, NU, 8));
+  /* the two cut edges, so the band shows its thickness and casts a fine line of shadow */
+  [-1, 1].forEach((e) => { const P = [], I = []; for (let i = 0; i <= NU; i++) { P.push(...bpt(i / NU, e, BT), ...bpt(i / NU, e * 1.0, 0)); if (i) { const k = (i - 1) * 2; I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setIndex(I); geo.computeVertexNormals(); band.add(new THREE.Mesh(geo, bandM)); });
+  /* the ember line, printed along the strap: unlit, so it reads as #FF5A1F under any light */
+  const acc = CH.accentMat(); acc.polygonOffset = true; acc.polygonOffsetFactor = -2; acc.polygonOffsetUnits = -2; acc.side = THREE.DoubleSide;
+  const stripe = sheet(STR[0], STR[1], -SV, SV, BT + 0.0004, acc, 160, 2); stripe.name = 'told-line'; stripe.castShadow = false; band.add(stripe);
+  /* print on the paddle and tail: grey bars and marks only, no letters or digits */
+  const inkM = new THREE.MeshStandardMaterial({ name: 'printed-ink-label', color: 0x3a4170, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); inkM.userData.txSurface = false;
+  const labelM = new THREE.MeshStandardMaterial({ name: 'paper-label-patch', color: 0xfffdf6, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); labelM.userData.txSurface = false;
+  band.add(sheet(PAD + 0.035, 0.975, -0.78, 0.78, BT + 0.0003, labelM, 12, 2));
+  [[-0.62, -0.42, 0.88], [-0.3, -0.12, 0.7], [0.0, 0.14, 0.82]].forEach((b0) => band.add(sheet(PAD + 0.05, PAD + 0.05 + (0.97 - PAD - 0.06) * b0[2], b0[0], b0[1], BT + 0.0006, inkM, 6, 1)));
+  { let u = PAD + 0.05; const r2 = CH.rng(303); while (u < 0.955) { const bw = 0.0016 + r2() * 0.004; band.add(sheet(u, u + bw, 0.3, 0.66, BT + 0.0006, inkM, 1, 1)); u += bw + 0.002 + r2() * 0.003; } }
+  /* the snap holes along the tail, and the snap stud where the band closes */
+  const holeM = new THREE.MeshStandardMaterial({ name: 'hole-shadow', color: 0x24305e, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }); holeM.userData.txSurface = false;
+  [0.045, 0.075, 0.105, 0.135].forEach((u) => { const p = bpt(u, 0, BT + 0.0007), hm = new THREE.Mesh(new THREE.CircleGeometry(0.0034, 20), holeM); hm.position.set(p[0], p[1], p[2]); const p2 = bpt(u + 0.01, 0, BT); hm.lookAt(p[0], p[1] + 1, p[2]); band.add(hm);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.0038, 0.0009, 8, 24), bandM); ring.position.copy(hm.position); ring.rotation.x = Math.PI / 2; band.add(ring); });
+  { const p = bpt(PAD + 0.012, 0, BT), stud = new THREE.Mesh(new THREE.CylinderGeometry(0.0062, 0.0068, 0.0045, 28), steel); stud.position.set(p[0], p[1] + 0.0022, p[2]); band.add(stud);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.0062, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), steel); cap.scale.y = 0.45; cap.position.set(p[0], p[1] + 0.0045, p[2]); band.add(cap); }
+  band.traverse((o) => { if (o.isMesh) { o.castShadow = o.name !== 'told-line'; o.receiveShadow = true; } });
   TXT.add(R, band);
+  /* the check: the line is drawn along the strap it belongs to, and nowhere else in the frame */
+  { let n = 0; R.scene.traverse((o) => { if (o.isMesh && o.material === acc) n++; }); if (n !== 1) throw new Error('the accent is on ' + n + ' meshes; it belongs only to the wristband line'); }
 
   /* ================= THE LIGHT ================= */
   TXT.deckRig(R, CH.rigSpec(W2, 9, 2048), Object.assign(CH.rigOpts([0, 1.0, 0.6], { distance: 30, shadowFar: 80, normalBias: 0.015 }), { light: SUN }));
   CH.unacne(R, 0.015);
   /* warm ceiling light: two soft spots from the strips onto the cot, one casting */
-  { const kl = new THREE.SpotLight(0xffdcb0, 4.2, 5, 0.7, 0.85, 2); kl.position.set(0.25, CEIL - 0.06, -0.55); kl.target.position.set(0, 0.95, 0.45); kl.castShadow = true; kl.shadow.mapSize.set(1024, 1024); kl.shadow.bias = -0.0006; kl.shadow.normalBias = 0.01; kl.shadow.radius = 5; R.scene.add(kl); R.scene.add(kl.target); }
+  { const kl = new THREE.SpotLight(0xffdcb0, 4.2, 5, 0.7, 0.85, 2); kl.position.set(0.66, CEIL - 0.08, -0.05); kl.target.position.set(-0.08, 0.9, 0.42);   /* raking from screen left, so every fold has a lit wall and an indigo one */ kl.castShadow = true; kl.shadow.mapSize.set(1024, 1024); kl.shadow.bias = -0.0006; kl.shadow.normalBias = 0.01; kl.shadow.radius = 5; R.scene.add(kl); R.scene.add(kl.target); }
   [-1, 1].forEach((s, k) => { const sp = new THREE.SpotLight(0xffd6a0, 1.4, 4.5, 0.95, 0.9, 2); sp.position.set(s * 0.62, CEIL - 0.05, 0.1); sp.target.position.set(s * 0.05, 0.85, 0.55);
     sp.castShadow = false; if (sp.castShadow) { sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -0.0006; sp.shadow.normalBias = 0.01; sp.shadow.radius = 6; }
     R.scene.add(sp); R.scene.add(sp.target); });
   const doorFill = new THREE.PointLight(0xffd8a8, 0.5, 2.5, 2); doorFill.position.set(0, 1.0, 0.95); R.scene.add(doorFill);
-  R.scene.add(new THREE.HemisphereLight(0xffe0c0, 0x4a3fb0, 0.3));
+  R.scene.add(new THREE.HemisphereLight(0xffe0c0, 0x3a2fb8, 0.26));
 
   /* ================= THE FRAME'S CHECKS ================= */
   const pr = (p) => CH.project(THREE, R, p);
@@ -305,7 +376,7 @@ window.renderReady = (async () => {
   const crest = Math.min(knee[1], pr([-0.115, blanketTop(-0.115, 0.27), 0.27])[1]);
   if ((CH.H - crest) / CH.H < 0.34) throw new Error('the blanket owns ' + ((CH.H - crest) / CH.H).toFixed(2) + ' of the frame height, under a third');
   const wb = pr([0, WIN[0], ZD]);
-  const bandAt = pr([BC[0], blanketTop(BC[0], BC[1]) + BH / 2, BC[1]]);
+  const bc = bpt(0.5, 0, BT), bandAt = pr(bc);
   if (bandAt[1] > 1180 || bandAt[1] < 820) throw new Error('the wristband sits at y ' + bandAt[1].toFixed(0) + ', out of the lap');
   window.__dbg03 = { pitch: pitch * 180 / Math.PI, header: hd, crest, windowBottom: wb, band: bandAt, hook: [hookR.top, hookR.bottom], dek: [dekR.top, dekR.bottom] };
 

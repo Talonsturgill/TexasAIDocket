@@ -1,11 +1,4 @@
-
-copy sync: 1 date(s) printing the post's own year
-
-  copy.json: 'January 1st, 2026' prints the year and this post ships in 2026. Write 'January 1st'. A reader works the year out from the fact that they are reading it this week, and the first surface of a post is the only real estate it has. The year STAYS on any date outside 2026
-
-  CLAUDE.md, owner's instruction 2026-09-11. The SITE is the one exception and a
-  deck is not the site, it is the post. `caption_check` has held this rule since
-  the day it was written and is only ever pointed at caption.txt, so on 2026-09-23
-  frame 7 set "AUGUST 3RD, 2026" three times while the caption of the same post
-  printed the same dates correctly. FIX BOTH SURFACES: the slide's HTML and
-  copy.json. Drop only the year, never the date.
+copy sync: clean, 9 slide(s) match what the browser laid out
+copy sync: no em dash, en dash, curly quote or emoji in the copy or the render
+copy sync: no date on any frame prints 2026, the post's own year
+copy sync: 0 quoted phrase(s) traced to a claim the slide declares

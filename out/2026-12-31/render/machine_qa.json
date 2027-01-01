@@ -7,29 +7,25 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.4412,
-        0.584,
-        0.7868
+        0.3151,
+        0.6492,
+        0.6526
       ],
-      "band_ratio": 1.2849
+      "band_ratio": 1.1993
     },
     {
       "file": "slide-02.html",
       "fails": [],
       "warns": [
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "low contrast ~3.2 on 'texasaidocket.com' (est.)",
-        "worst-point contrast 2.7 on 'texasaidocket.com' (box mean 3.2) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.3 on 'State law already says you must be told' (box mean 6.5) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.4 on 'State law' (box mean 3.8) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 3.4 on '02 / 09' (box mean 3.7) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "worst-point contrast 4.4 on 'If AI is used in your care, the provider' (box mean 5.9) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.4727,
-        0.6345,
-        0.7353
+        0.6681,
+        0.6576,
+        0.8254
       ],
-      "band_ratio": 1.1866
+      "band_ratio": 1.1433
     },
     {
       "file": "slide-03.html",
@@ -38,27 +34,28 @@
         "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.3613,
-        0.5546,
-        0.7812
+        0.3592,
+        0.5147,
+        0.7757
       ],
-      "band_ratio": 1.3574
+      "band_ratio": 1.3848
     },
     {
       "file": "slide-04.html",
       "fails": [],
       "warns": [
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
-        "worst-point contrast 4.2 on 'One heart tracing AI raised the catch ra' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "worst-point contrast 4.4 on 'c38 c39' (box mean 5.8) -- below the rubric's 4.5 line somewhere along the run of the text",
-        "busy art under text (bg edge density 0.09) beneath 'c38 c39' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+        "worst-point contrast 4.0 on 'texasaidocket.com' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "busy art under text (bg edge density 0.04) beneath 'texasaidocket.com' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "worst-point contrast 3.4 on 'c38 c39' (box mean 3.9) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "busy art under text (bg edge density 0.04) beneath 'c38 c39' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
       "bands": [
-        0.6891,
-        0.4853,
-        0.7776
+        0.3214,
+        0.6912,
+        0.7169
       ],
-      "band_ratio": 1.1846
+      "band_ratio": 1.2299
     },
     {
       "file": "slide-05.html",
@@ -68,67 +65,69 @@
       ],
       "bands": [
         0.4349,
-        0.7479,
-        0.7592
+        0.6366,
+        0.818
       ],
-      "band_ratio": 1.1637
+      "band_ratio": 1.2814
     },
     {
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior"
+        "console error: FRAME06 {\"L\":0.06430000000000338,\"spots\":745,\"rows\":52,\"fy\":[263,885],\"D\":4.019747983779329,\"fit\":[40,1040,250,937]}",
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.7584,
-        0.8824,
-        0.921
+        0.7794,
+        0.9496,
+        0.7739
       ],
-      "band_ratio": 1.0747
+      "band_ratio": 0.9307
     },
     {
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.3 on 'Counties' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.4 on 'Emergency districts' (box mean 5.1) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.3 on 'c9 c8 c17' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "bands": [
-        0.6975,
-        0.937,
-        0.9081
+        0.7668,
+        0.7143,
+        0.6728
       ],
-      "band_ratio": 1.068
+      "band_ratio": 0.9398
     },
     {
       "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 68% of this slide's own average craft density (top 56% / mid 51% / bottom 31% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room"
       ],
       "bands": [
-        0.5609,
-        0.5105,
-        0.3088
+        0.479,
+        0.7626,
+        0.7335
       ],
-      "band_ratio": 0.6814
+      "band_ratio": 1.1083
     },
     {
       "file": "slide-09.html",
       "fails": [],
       "warns": [
-        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky",
-        "worst-point contrast 4.5 on 'Comments close 31 days after the January' (box mean 5.3) -- below the rubric's 4.5 line somewhere along the run of the text"
+        "console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky"
       ],
       "bands": [
-        0.4664,
-        0.8613,
-        0.954
+        0.3361,
+        0.7773,
+        0.9908
       ],
-      "band_ratio": 1.24
+      "band_ratio": 1.3866
     }
   ],
   "fails": 0,
-  "warns": 19,
+  "warns": 18,
   "verdict": "WARN"
 }

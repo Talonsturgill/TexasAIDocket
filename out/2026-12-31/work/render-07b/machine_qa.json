@@ -1,0 +1,23 @@
+{
+  "slides": [
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.3 on 'Counties' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.4 on 'Emergency districts' (box mean 5.1) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.3 on 'c9 c8 c17' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.7668,
+        0.7143,
+        0.6728
+      ],
+      "band_ratio": 0.9398
+    }
+  ],
+  "fails": 0,
+  "warns": 4,
+  "verdict": "WARN"
+}

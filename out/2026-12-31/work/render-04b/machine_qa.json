@@ -1,0 +1,24 @@
+{
+  "slides": [
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.0 on 'texasaidocket.com' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "busy art under text (bg edge density 0.04) beneath 'texasaidocket.com' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "worst-point contrast 3.4 on 'c38 c39' (box mean 3.9) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "busy art under text (bg edge density 0.04) beneath 'c38 c39' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "bands": [
+        0.3214,
+        0.6912,
+        0.7169
+      ],
+      "band_ratio": 1.2299
+    }
+  ],
+  "fails": 0,
+  "warns": 5,
+  "verdict": "WARN"
+}

@@ -1,29 +1,28 @@
 [warn] slide-01.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-[warn] slide-02.html  fails=0 warns=6
+[warn] slide-02.html  fails=0 warns=2
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-    warn: low contrast ~3.2 on 'texasaidocket.com' (est.)
-    warn: worst-point contrast 2.7 on 'texasaidocket.com' (box mean 3.2) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 3.3 on 'State law already says you must be told' (box mean 6.5) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 3.4 on 'State law' (box mean 3.8) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 3.4 on '02 / 09' (box mean 3.7) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 4.4 on 'If AI is used in your care, the provider' (box mean 5.9) -- below the rubric's 4.5 line somewhere along the run of the text
 [warn] slide-03.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-[warn] slide-04.html  fails=0 warns=4
+[warn] slide-04.html  fails=0 warns=5
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-    warn: worst-point contrast 4.2 on 'One heart tracing AI raised the catch ra' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: worst-point contrast 4.4 on 'c38 c39' (box mean 5.8) -- below the rubric's 4.5 line somewhere along the run of the text
-    warn: busy art under text (bg edge density 0.09) beneath 'c38 c39' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: worst-point contrast 4.0 on 'texasaidocket.com' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: busy art under text (bg edge density 0.04) beneath 'texasaidocket.com' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: worst-point contrast 3.4 on 'c38 c39' (box mean 3.9) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: busy art under text (bg edge density 0.04) beneath 'c38 c39' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
 [warn] slide-05.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-[warn] slide-06.html  fails=0 warns=1
-    warn: console error: TXT: NO SKY IN FRAME [r1]. This frame calls TXT.sky and its camera shows none of it (pitched below the horizon, looking straight down, the sky dome hidden, or something solid built across all of it), and it stands inside nothing: what the frame built covers 0 percent of the sky above the camera, where an interior covers 80. A reader sees objects in a void, and the showstopper test caps the frame. Lift the camera to put the horizon in frame, or stand it inside something built (the kit's semi_cab_interior, or a TXT.interior room filling half the frame). A roof, a canopy or a tree overhead is not an interior
-[warn] slide-07.html  fails=0 warns=1
+[warn] slide-06.html  fails=0 warns=2
+    warn: console error: FRAME06 {"L":0.06430000000000338,"spots":745,"rows":52,"fy":[263,885],"D":4.019747983779329,"fit":[40,1040,250,937]}
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-[warn] slide-08.html  fails=0 warns=2
-    warn: top-loaded composition: the bottom third carries 68% of this slide's own average craft density (top 56% / mid 51% / bottom 31% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+[warn] slide-07.html  fails=0 warns=4
     warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
-[warn] slide-09.html  fails=0 warns=2
+    warn: worst-point contrast 4.3 on 'Counties' (box mean 5.2) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 4.4 on 'Emergency districts' (box mean 5.1) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 4.3 on 'c9 c8 c17' (box mean 4.9) -- below the rubric's 4.5 line somewhere along the run of the text
+[warn] slide-08.html  fails=0 warns=1
+    warn: console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room
+[warn] slide-09.html  fails=0 warns=1
     warn: console error: TXT: SKY IN FRAME [r1]. A verdict, not a defect: this snapshot shows its sky
-    warn: worst-point contrast 4.5 on 'Comments close 31 days after the January' (box mean 5.3) -- below the rubric's 4.5 line somewhere along the run of the text
 verdict: WARN  (report -> out/2026-12-31/render/machine_qa.json)

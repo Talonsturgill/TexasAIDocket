@@ -1,0 +1,23 @@
+{
+  "slides": [
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "console error: TXT: ROOM IN FRAME [r1]. A verdict, not a defect: this snapshot shows its room",
+        "worst-point contrast 4.4 on 'texasaidocket.com' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.1 on 'What AI can read' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.8 on 'c38 c39' (box mean 4.2) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ],
+      "bands": [
+        0.5042,
+        0.6702,
+        0.4577
+      ],
+      "band_ratio": 0.8475
+    }
+  ],
+  "fails": 0,
+  "warns": 4,
+  "verdict": "WARN"
+}

@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- BESPOKE, 2026-12-31, frame 4 of 9, WHAT AI CAN READ (c38 c39). LOOK V2 explainer. ROUND 2 RECOMPOSE.
+     THE PAD SHEETS ON A STEP. Two sheets of round stick on heart monitor pads, each one hundred pads laid as ten cobalt
+     liner strips of ten, shot with a PARALLEL camera at a raking three quarter. Sheet A (without AI) stands on a painted
+     step behind and above sheet B (with AI) on the cerulean floor. Butter yellow snap leads are clicked on
+     FIG.caught_before pads of A and FIG.caught_with pads of B, filled row by row from the edge their leads run off, so
+     the bare pads of both sheets (29 and 8) face each other across the step. Floor shows between every strip, so at
+     thumb size the sheets break into countable strips. Every clip, lead and pad is counted back against window.FIG and
+     every pad is checked inside the frame. Type high on the quiet floor above the step. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+</head>
+<body>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="tx-site" id="site">texasaidocket.com</div>
+<h1 class="hook" id="hook" style="left:80px; top:150px; width:900px; text-align:left">In one study, AI caught more heart attacks</h1>
+<p class="dek" id="dek" data-follow="16" style="left:82px; width:900px; font-size:29px">One heart tracing AI raised the catch rate from 71 to 92 percent in more than 1,032 hospital patients. False alarms fell. Each clipped pad is one percent.</p>
+<div class="lab" id="labA" style="left:80px; top:520px">Without AI, 71</div>
+<div class="lab" id="labB" style="left:80px; top:900px">With AI, 92</div>
+<script>window.FIG = {"caught_with": 92, "caught_before": 71, "patients": 1032};</script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/txtype.js"></script>
+<script src="@@ASSETS@@/js/txcolor.js"></script>
+<script src="@@ASSETS@@/js/txpost.js"></script>
+<script src="@@ASSETS@@/js/txdeck.js"></script>
+<script src="@@ASSETS@@/js/txlook.js"></script>
+<script src="@@ASSETS@@/js/deck/2026-12-31-rideback-bespoke.js"></script>
+<script src="@@ASSETS@@/js/txlayout.js"></script>
+<script type="module">
+import * as THREE from '@@ASSETS@@/js/three.module.min.js';
+import { init } from '@@ASSETS@@/js/txthree.js';
+import { initKit } from '@@ASSETS@@/js/txkit.js';
+
+/* THE SHEET, in metres: ten liner strips side by side, ten pads along each strip. Floor shows between strips. */
+const ROWS = 10, COLS = 10, PER_SHEET = ROWS * COLS;
+const PAD_R = 0.022, ROW_P = 0.054, LANE = 0.016, SW = 2 * PAD_R + 0.006 + LANE, GAPX = 0.044, COL_P = SW + GAPX;
+const END_LEAD = 0.03, END_FAR = 0.018, SL = ROWS * ROW_P + END_LEAD + END_FAR;
+const LINER_T = 0.0034, FOAM_T = 0.0018;
+const STEP_H = 0.07, STEP_GAP = 0.1;          /* the painted step sheet A stands on, and the floor between it and B */
+/* THE CAMERA: parallel, raking three quarter */
+const CAM_EL = 31, CAM_AZ = 7, SPAN = 1.25;
+
+window.renderReady = (async () => {
+  const TXT = init(THREE);
+  const FIG = window.FIG;
+  /* ---- THE FIGURES ---- */
+  const keys = Object.keys(FIG).sort().join(',');
+  if (keys !== 'caught_before,caught_with,patients') throw new Error('FIG must carry exactly caught_with, caught_before, patients: ' + keys);
+  [FIG.caught_before, FIG.caught_with].forEach((v) => { if (!Number.isInteger(v) || v < 0 || v > PER_SHEET) throw new Error('a catch count is not a whole percent of one sheet of ' + PER_SHEET + ': ' + v); });
+  if (!(FIG.caught_with > FIG.caught_before)) throw new Error('the headline says AI caught more; the figures disagree');
+  if (PER_SHEET !== 100) throw new Error('one pad must be one percent, so a sheet must hold 100');
+
+  const { K, gl, W } = await CH.boot(THREE, TXT, initKit, { kicker: "What AI can read", counter: "04 / 09", src: "c38 c39", fit: { min: 70, max: 84, maxLines: 2 } });
+  const R = CH.stage(TXT, gl, W, { fov: 30, near: 0.05, far: 60, fog: 0.0001 });
+
+  /* ---- THE SWEEP: one pale cerulean floor and wall, well past the frame ---- */
+  const FLOOR = '#2473d2';
+  TXT.studio(R, Object.assign(CH.studioOpts(), { w: 14, d: 10, h: 6, radius: 1.6, floor: FLOOR, wall: '#226ecc', top: '#1f66c4', env: 0.5, hemi: 0.3 }));
+
+  /* ---- WORLD PLACE: B on the floor in front, A on the step behind it ---- */
+  const GW = COLS * SW + (COLS - 1) * GAPX;
+  const zB0 = STEP_GAP / 2, zB1 = zB0 + SL;                       /* B: far end zB0, lead end zB1 (toward camera) */
+  const zA1 = -STEP_GAP / 2 - 0.035, zA0 = zA1 - SL;               /* A: near end zA1 (bare end), lead end zA0 (back) */
+  const stepFront = -STEP_GAP / 2, stepBack = zA0 - 0.03;
+
+  /* ---- MATERIALS, named for what they are ---- */
+  const phys = (o) => new THREE.MeshPhysicalMaterial(o);
+  const M = {
+    liner: phys({ color: 0x172a88, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.25 }),
+    step: phys({ color: new THREE.Color(FLOOR), roughness: 0.62 }),
+    foam: phys({ color: 0xfffcf6, roughness: 0.78, emissive: 0xfff8ee, emissiveIntensity: 0.12, sheen: 0.6, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xe4ecff) }),
+    gel: phys({ color: 0xcdeaf6, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, transparent: true, opacity: 0.8 }),
+    ring: phys({ color: 0xe6eaf2, roughness: 0.28, clearcoat: 0.8 }),
+    stud: phys({ color: 0xe3e8f0, metalness: 0.95, roughness: 0.18 }),
+    core: phys({ color: 0xf4f1ea, roughness: 0.7 }),
+    wire: phys({ color: 0x4a47c8, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.15 })
+  };
+  M.liner.name = 'liner-paper'; M.liner.userData.txSurface = 'paint';
+  M.core.name = 'liner-card-core'; M.core.userData.txSurface = 'paint'; M.step.name = 'plinth-paint'; M.step.userData.txSurface = 'paint';
+  M.foam.name = 'foam-pad'; M.foam.userData.txSurface = 'fabric';
+  M.gel.name = 'gel-clear'; M.gel.userData.txSurface = 'glass';
+  M.ring.name = 'gel-ring-plastic'; M.ring.userData.txSurface = 'plastic';
+  M.stud.name = 'snap-steel'; M.wire.name = 'lead-plastic'; M.wire.userData.txSurface = 'plastic';
+  const clipMat = () => { const m = phys({ color: 0xf7c20a, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0xffd84a, emissiveIntensity: 0 }); m.name = 'clip-plastic'; m.userData.txSurface = 'plastic'; return m; };
+
+  /* ---- THE STEP: a painted plinth, sweep coloured, rounded, running off both sides ---- */
+  const step = TXT.roundedBox(3.2, STEP_H, stepFront - stepBack + 1.2, 0.018, M.step);
+  step.position.set(0, STEP_H / 2, (stepFront + stepBack - 1.2) / 2); step.name = 'step';
+  TXT.add(R, step);
+
+  /* ---- THE PAD: foam disc with a rolled edge, a clear gel window in a ring, a steel snap stud ---- */
+  const lathe = (pts, seg) => new THREE.LatheGeometry(pts.slice().reverse().map((p) => new THREE.Vector2(p[0], p[1])), seg || 48);
+  const foamProf = [[0, FOAM_T]]; for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2; foamProf.push([PAD_R - 0.0013 + Math.sin(a) * 0.0013, FOAM_T - 0.0013 + Math.cos(a) * 0.0013]); } foamProf.push([PAD_R, 0.0002], [PAD_R - 0.0004, 0]);
+  const G = {
+    foam: lathe(foamProf, 56),
+    ring: lathe([[0.0104, FOAM_T], [0.0113, FOAM_T + 0.0005], [0.0121, FOAM_T + 0.0005], [0.0127, FOAM_T]], 48),
+    gel: lathe([[0, FOAM_T + 0.0007], [0.008, FOAM_T + 0.0006], [0.0104, FOAM_T + 0.0002], [0.0106, FOAM_T]], 40),
+    stud: lathe([[0, FOAM_T + 0.0006], [0.0032, FOAM_T + 0.0006], [0.0032, FOAM_T + 0.0012], [0.0021, FOAM_T + 0.0016], [0.002, FOAM_T + 0.0034], [0.0028, FOAM_T + 0.0041], [0.0023, FOAM_T + 0.005], [0, FOAM_T + 0.0052]].reverse(), 28)
+  };
+  const stripX = (c) => -GW / 2 + c * COL_P;                       /* left edge of strip c */
+  const padX = (c) => stripX(c) + 0.003 + PAD_R;
+  const laneX = (c) => stripX(c) + 0.003 + 2 * PAD_R + 0.003;        /* the lead lane's left edge */
+
+  /* ---- THE CLIP: a small snap socket over the stud and a long body bar to the lane, so it reads as a lead, not a yolk ---- */
+  function clipParts(mat) {
+    const parts = [];
+    const cap = new THREE.Mesh(lathe([[0, 0.0078], [0.0038, 0.0075], [0.0062, 0.0062], [0.0074, 0.0036], [0.0077, 0.0008], [0.0072, 0]], 36), mat); parts.push(cap);
+    const body = TXT.roundedBox(0.024, 0.0056, 0.0078, 0.0024, mat); body.position.set(0.0135, 0.0030, 0); parts.push(body);
+    const rel = new THREE.Mesh(new THREE.CylinderGeometry(0.0017, 0.0026, 0.0062, 18), mat); rel.rotation.z = Math.PI / 2; rel.position.set(0.0278, 0.0030, 0); parts.push(rel);
+    return parts;
+  }
+
+  /* ---- ONE SHEET: ten liner strips, 100 pads, n clips filled row by row from the lead end, a lead per clip ---- */
+  const actors = [];
+  function sheet(name, y0, zFar, n, leadDir) {
+    /* leadDir +1: lead end toward the camera (+z), -1: lead end at the back. Row 0 is at the lead end. */
+    const grp = new THREE.Group(); grp.name = name;
+    const zLead = leadDir > 0 ? zFar + SL : zFar;
+    const rowZ = (r) => zLead - leadDir * (END_LEAD + (r + 0.5) * ROW_P);
+    const strips = [], lay = CH.rng(name.length * 31 + 7), turn = [], nudge = [];
+    for (let c = 0; c < COLS; c++) { turn.push((lay() - 0.5) * 0.018); nudge.push((lay() - 0.5) * 0.012); }
+    const czS = zFar + SL / 2;
+    /* a point on strip c, turned about the strip's centre and nudged along it, the way a hand lays strips down */
+    const xf = (c, x, z) => { const cxS = stripX(c) + SW / 2, dx = x - cxS, dz = z - czS, a = turn[c]; return [cxS + dx * Math.cos(a) + dz * Math.sin(a), czS - dx * Math.sin(a) + dz * Math.cos(a) + nudge[c]]; };
+    for (let c = 0; c < COLS; c++) {
+      /* a white card core with the cobalt printed face on top, so each strip shows a lit cut edge */
+      const core = TXT.roundedBox(SW, LINER_T - 0.0008, SL, 0.0012, M.core);
+      core.position.set(stripX(c) + SW / 2, y0 + (LINER_T - 0.0008) / 2, czS + nudge[c]); core.rotation.y = turn[c];
+      core.receiveShadow = true; core.castShadow = true; grp.add(core);
+      const st = TXT.roundedBox(SW - 0.0014, 0.0012, SL - 0.0014, 0.0005, M.liner);
+      st.position.set(stripX(c) + SW / 2, y0 + LINER_T - 0.0006, czS + nudge[c]); st.rotation.y = turn[c];
+      st.receiveShadow = true; grp.add(st); strips.push(st);
+    }
+    const pads = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const q = xf(c, padX(c), rowZ(r)); pads.push([q[0], y0 + LINER_T, q[1]]); }
+    const inst = (geo, mat) => { const rng = CH.rng(name.length * 97 + 5), ms = pads.map((p) => { const m = new THREE.Mesh(geo, mat); m.rotation.y = rng() * 6.28; m.position.set(p[0] + (rng() - 0.5) * 0.001, p[1], p[2] + (rng() - 0.5) * 0.001); return m; });
+      const im = K.merge(ms, mat); im.name = name + '-' + mat.name; im.castShadow = true; im.receiveShadow = true; grp.add(im); return im; };
+    inst(G.foam, M.foam); inst(G.ring, M.ring); inst(G.gel, M.gel); inst(G.stud, M.stud);
+    const yC = y0 + LINER_T + FOAM_T + 0.0008;
+    const rowsOf = []; let last = null; const wires = [];
+    for (let k = 0; k < n; k++) {
+      const r = Math.floor(k / COLS), c = k % COLS, px0 = padX(c), pz0 = rowZ(r), pq = xf(c, px0, pz0), px = pq[0], pz = pq[1], tc = turn[c];
+      if (!rowsOf[r]) rowsOf[r] = { mat: clipMat(), meshes: [] };
+      const isLast = k === n - 1;
+      const parts = clipParts(isLast ? (last = { mat: clipMat() }).mat : rowsOf[r].mat);
+      parts.forEach((m) => { const x = m.position.x, z = m.position.z; m.position.x = x * Math.cos(tc) + z * Math.sin(tc); m.position.z = -x * Math.sin(tc) + z * Math.cos(tc); m.rotation.y += tc; });
+      if (isLast) { const lg = new THREE.Group(); lg.position.set(px, yC, pz); parts.forEach((m) => lg.add(m)); lg.name = name + '-last-clip'; grp.add(lg); last.group = lg; }
+      else parts.forEach((m) => { m.position.x += px; m.position.y += yC; m.position.z += pz; rowsOf[r].meshes.push(m); });
+      /* the lead: out of the strain relief, down into this strip's lane (spread by row), along the lane and off the lead end */
+      const lx = laneX(c) + 0.0016 + r * (LANE - 0.0032) / (ROWS - 1), yW = y0 + LINER_T + 0.0008, s = leadDir;
+      const pts = [[px0 + 0.031, yC + 0.003, pz0], [px0 + 0.034, yC + 0.0024, pz0 + s * 0.002], [lx, yW + 0.001, pz0 + s * 0.012], [lx, yW, pz0 + s * 0.022]];
+      for (let z = pz0 + s * 0.05; s * (zLead - z) > 0.02; z += s * 0.05) pts.push([lx, yW, z]);
+      if (leadDir > 0) pts.push([lx, yW, zLead - 0.004], [lx, 0.0016, zLead + 0.016], [lx + 0.001 * Math.sin(k), 0.0008, zLead + 0.06], [lx + 0.002 * Math.sin(k * 1.7), 0.0008, zLead + 1.2]);
+      else pts.push([lx, yW, zLead + 0.004], [lx, yW, stepBack + 0.006], [lx, y0 - 0.02, stepBack - 0.008], [lx, y0 - 0.06, stepBack - 0.012]);
+      const curve = new THREE.CatmullRomCurve3(pts.map((q) => { const w = xf(c, q[0], q[2]); return new THREE.Vector3(w[0], q[1], w[1]); }), false, 'centripetal');
+      wires.push(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(40, pts.length * 6), 0.00072, 8, false), M.wire));
+    }
+    rowsOf.forEach((row, i) => { if (!row.meshes.length) return; const m = K.merge(row.meshes, row.mat); m.name = name + '-clip-row-' + i; m.castShadow = true; m.receiveShadow = true; grp.add(m); row.mesh = m; });
+    const wm = K.merge(wires, M.wire); wm.name = name + '-leads'; wm.castShadow = true; wm.receiveShadow = true; grp.add(wm);
+    /* THE CHECK: the drawing carries exactly the figure */
+    const drawn = rowsOf.reduce((a, row) => a + row.meshes.length / 3, 0) + (last ? 1 : 0);
+    if (drawn !== n || wires.length !== n || pads.length !== PER_SHEET) throw new Error(name + ': drew ' + drawn + ' clips, ' + wires.length + ' leads, ' + pads.length + ' pads for a figure of ' + n);
+    TXT.add(R, grp);
+    return { grp, rowsOf, last, strips, pads };
+  }
+  const A = sheet('sheet-without', STEP_H, zA0, FIG.caught_before, -1);
+  const B = sheet('sheet-with', 0, zB0, FIG.caught_with, +1);
+  
+  /* ---- THE PARALLEL CAMERA, set so sheet A's back edge sits just under the type ---- */
+  const cam = CH.ortho(THREE, R, SPAN); cam.near = 0.5; cam.far = 60;
+  const az = CAM_AZ * Math.PI / 180, el = CAM_EL * Math.PI / 180, D = 12;
+  const aimAt = (look) => { cam.position.set(look[0] + D * Math.sin(az) * Math.cos(el), look[1] + D * Math.sin(el), look[2] + D * Math.cos(az) * Math.cos(el)); cam.lookAt(look[0], look[1], look[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); };
+  const look = [0, 0, 0]; aimAt(look);
+  const hook = document.getElementById('hook'), dek = document.getElementById('dek'), labA = document.getElementById('labA'), labB = document.getElementById('labB');
+  CH.follow();
+  const dekBottom = dek.getBoundingClientRect().bottom;
+  const aTopWant = dekBottom + 24 + labA.offsetHeight + 16;
+  { const py = (p) => CH.project(THREE, R, p)[1]; const pzm = py([0, 0, 1]) - py([0, 0, 0]);
+    const yTop = py([-GW / 2, STEP_H, zA0]); look[2] += (yTop - aTopWant) / pzm; aimAt(look);
+    const xs = [CH.project(THREE, R, [-GW / 2, 0, zB1])[0], CH.project(THREE, R, [GW / 2, STEP_H, zA0])[0]];
+    look[0] += ((xs[0] + xs[1]) / 2 - CH.W / 2) / (CH.W / SPAN); aimAt(look); }
+  /* every pad of both sheets must be inside the frame, so every clipped pad can be counted */
+  [[A, STEP_H], [B, 0]].forEach(([S]) => S.pads.forEach((p) => {
+    const q = CH.project(THREE, R, p); if (q[0] < 24 || q[0] > CH.W - 24 || q[1] < 24 || q[1] > CH.H - 24) throw new Error(S.grp.name + ': a pad falls out of frame at ' + q.map(Math.round));
+  }));
+  const yAtop = CH.project(THREE, R, [-GW / 2, STEP_H, zA0])[1], yStepFront = CH.project(THREE, R, [-GW / 2, 0, stepFront])[1];
+  const yBfar = CH.project(THREE, R, [-GW / 2, 0, zB0])[1], yBnear = CH.project(THREE, R, [-GW / 2, 0, zB1])[1];
+  labA.style.top = Math.round(yAtop - 14 - labA.offsetHeight) + 'px';
+  labB.style.top = Math.round((yStepFront + yBfar) / 2 - labB.offsetHeight / 2) + 'px';
+  { const db = dek.getBoundingClientRect(), la = labA.getBoundingClientRect(); if (db.bottom + 10 > la.top) throw new Error('the dek runs into sheet A\'s pill: ' + Math.round(db.bottom) + ' vs ' + Math.round(la.top)); }
+  if (yBnear > CH.H - 150) throw new Error('sheet B runs into the footer: its lead end is at ' + Math.round(yBnear));
+  window.__layout04 = { yAtop, yStepFront, yBfar, yBnear, dekBottom };
+
+  /* ---- THE KEY: a warm morning window in front and left, so the step face is lit and every pad and clip casts back and right ---- */
+  CH.KEY_SCALE = 1.5;
+  const spec = CH.rigSpec(W, 1.2, 2048); spec.key = Object.assign({}, spec.key, { color: 0xffe4c8 });
+  TXT.deckRig(R, spec, Object.assign(CH.rigOpts([look[0], 0, (zA0 + zB1) / 2], { distance: 3, shadowFar: 7, normalBias: 0.0006 }), { light: { az: -58, el: 38 } }));
+  R.scene.traverse((l) => { if (l.isDirectionalLight && l.castShadow) { l.shadow.bias = -0.00008; l.shadow.radius = 2.2; l.shadow.camera.near = 0.2; l.shadow.camera.updateProjectionMatrix(); } });
+
+  /* ---- THE ACTS: a count runs row by row through the clipped pads, and the last clip on each sheet beats ---- */
+  [A, B].forEach((S, si) => {
+    S.rowsOf.forEach((row, i) => {
+      if (!row.mesh) return;
+      const d = 0.35 + i * 0.22 + si * 0.11, P = 3.6;
+      TXT.act(R, row.mesh, 'fn', { name: S.grp.name + '-count-row-' + i, fn: (t, obj) => {
+        const s = t - d; let v = 0; if (s > 0) { const u = s % P; if (u < 0.7) v = Math.sin(Math.PI * u / 0.7); }
+        obj.material.emissiveIntensity = 0.55 * v;
+      } });
+    });
+    TXT.act(R, S.last.group, 'pulse', { name: S.grp.name + '-last-clip-beat', amp: 0.18, period: 1.1 });
+  });
+
+  const shot = await TXT.snapshot(R, { stage: false });
+  if (!shot || !shot.ok) throw new Error('the GPU frame came back black: ' + JSON.stringify(shot));
+
+  async function develop(cx, t) {
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    cx.drawImage(gl, 0, 0, CH.W * 2, CH.H * 2);
+    cx.scale(2, 2);
+    [".kick", ".count"].forEach((s) => { if (document.querySelector(s)) CH.seat(cx, { sel: s, a: 0.3, fade: 90 }); });
+    TXLOOK.footWash(cx, { tone: "explainer", w: CH.W, h: CH.H, height: 160, a: 0.42 });
+    CH.seat(cx, { sel: '.hook, .dek', a: 0.4, fade: 140 });
+  }
+  const cx = document.getElementById('art').getContext('2d');
+  await develop(cx, 0);
+  TXT.film(R, { develop: async (c, t) => { await develop(c, t); TXDECK.finish(c); }, seconds: 9.5 });
+  TXDECK.finish(cx);
+  return true;
+})();
+</script>
+</body>
+</html>
