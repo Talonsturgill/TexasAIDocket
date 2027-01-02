@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2027-01-02T07:59:00Z",
+  "checked_at": "2027-01-02T15:48:43Z",
   "provider": "Publisher RSS and Atom",
-  "response_sha256": "f5cecf993350b650f8eacb84d53f47bab011aacf8e9369ac746f690073cc8684",
+  "response_sha256": "1c1bba83992602a7ff62e9fa9f41bc706ce9e4c04ff89085fdf6ddce7dea4701",
   "articles": [
     {
       "title": "Texas data centers are set to receive billions in tax breaks. Some lawmakers want to change that",
@@ -20,40 +20,13 @@
     "feed": "https://www.tpr.org/index.rss",
     "publisher": "Texas Public Radio",
     "coverage": 1,
-    "score": 0.097784,
+    "score": 0.077996,
     "priority": 4
   },
   "expires_at": "2027-01-05T23:28:52Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2027-01-02T07:23:00Z",
-      "selected": {
-        "title": "Texas data centers are set to receive billions in tax breaks. Some lawmakers want to change that",
-        "url": "https://www.tpr.org/news/2026-12-29/texas-data-centers-are-set-to-receive-billions-in-tax-breaks-some-lawmakers-want-to-change-that",
-        "first_seen_at": "2026-12-29T23:28:52Z",
-        "summary": "Legislators from both sides of the aisle have filed bills to repeal or restrict Texas' sales tax exemption for data centers.",
-        "feed": "https://www.tpr.org/index.rss",
-        "publisher": "Texas Public Radio",
-        "coverage": 1,
-        "score": 0.097784,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Texas data centers are set to receive billions in tax breaks. Some lawmakers want to change that",
-          "url": "https://www.tpr.org/news/2026-12-29/texas-data-centers-are-set-to-receive-billions-in-tax-breaks-some-lawmakers-want-to-change-that",
-          "first_seen_at": "2026-12-29T23:28:52Z",
-          "summary": "Legislators from both sides of the aisle have filed bills to repeal or restrict Texas' sales tax exemption for data centers.",
-          "feed": "https://www.tpr.org/index.rss",
-          "publisher": "Texas Public Radio",
-          "coverage": 1,
-          "score": 0.097784,
-          "priority": 4
-        }
-      ]
-    },
     {
       "starts_at": "2027-01-02T13:23:00Z",
       "selected": {
@@ -64,7 +37,7 @@
         "feed": "https://www.tpr.org/index.rss",
         "publisher": "Texas Public Radio",
         "coverage": 1,
-        "score": 0.083663,
+        "score": 0.077996,
         "priority": 4
       },
       "stories": [
@@ -76,7 +49,7 @@
           "feed": "https://www.tpr.org/index.rss",
           "publisher": "Texas Public Radio",
           "coverage": 1,
-          "score": 0.083663,
+          "score": 0.077996,
           "priority": 4
         }
       ]
@@ -134,14 +107,36 @@
           "priority": 4
         }
       ]
+    },
+    {
+      "starts_at": "2027-01-03T07:23:00Z",
+      "selected": {
+        "title": "Texas data centers are set to receive billions in tax breaks. Some lawmakers want to change that",
+        "url": "https://www.tpr.org/news/2026-12-29/texas-data-centers-are-set-to-receive-billions-in-tax-breaks-some-lawmakers-want-to-change-that",
+        "first_seen_at": "2026-12-29T23:28:52Z",
+        "summary": "Legislators from both sides of the aisle have filed bills to repeal or restrict Texas' sales tax exemption for data centers.",
+        "feed": "https://www.tpr.org/index.rss",
+        "publisher": "Texas Public Radio",
+        "coverage": 1,
+        "score": 0.049747,
+        "priority": 4
+      },
+      "stories": [
+        {
+          "title": "Texas data centers are set to receive billions in tax breaks. Some lawmakers want to change that",
+          "url": "https://www.tpr.org/news/2026-12-29/texas-data-centers-are-set-to-receive-billions-in-tax-breaks-some-lawmakers-want-to-change-that",
+          "first_seen_at": "2026-12-29T23:28:52Z",
+          "summary": "Legislators from both sides of the aisle have filed bills to repeal or restrict Texas' sales tax exemption for data centers.",
+          "feed": "https://www.tpr.org/index.rss",
+          "publisher": "Texas Public Radio",
+          "coverage": 1,
+          "score": 0.049747,
+          "priority": 4
+        }
+      ]
     }
   ],
   "history": [
-    {
-      "url": "https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies",
-      "title": "Texas Tech cuts women and gender studies minor, certificates",
-      "shown_at": "2026-12-26T13:23:00Z"
-    },
     {
       "url": "https://www.techspot.com/news/115108-tesla-cybercab-delivery-may-have-cost-marques-brownlee.html",
       "title": "Tesla's Cybercab delivery may have cost Marques Brownlee his head-shaving bet",
@@ -276,6 +271,11 @@
       "url": "https://www.tpr.org/news/2026-12-29/texas-data-centers-are-set-to-receive-billions-in-tax-breaks-some-lawmakers-want-to-change-that",
       "title": "Texas data centers are set to receive billions in tax breaks. Some lawmakers want to change that",
       "shown_at": "2027-01-02T07:23:00Z"
+    },
+    {
+      "url": "https://www.tpr.org/news/2026-12-29/texas-data-centers-are-set-to-receive-billions-in-tax-breaks-some-lawmakers-want-to-change-that",
+      "title": "Texas data centers are set to receive billions in tax breaks. Some lawmakers want to change that",
+      "shown_at": "2027-01-02T13:23:00Z"
     }
   ],
   "feeds": [
@@ -291,8 +291,9 @@
     },
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
-      "status": "backoff",
-      "retry_at": "2027-01-02T08:39:19Z"
+      "status": "unavailable",
+      "retry_at": "2027-01-03T15:48:41Z",
+      "reason": "feed disallowed by source robots policy"
     },
     {
       "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
@@ -304,7 +305,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "items": 1492,
-      "sha256": "3bd363157dc3b204fc6febe0f341ab308cf3210b08c18199843a2750d5b4e592"
+      "sha256": "b93b603e6188438fb54b1e0dc0df1b81c101c501c8a9d45abad84b2eacf4aebc"
     },
     {
       "url": "https://blogs.nvidia.com/feed/",
@@ -322,29 +323,33 @@
     },
     {
       "url": "https://www.artificialintelligence-news.com/feed/",
-      "status": "backoff",
-      "retry_at": "2027-01-02T08:39:19Z"
+      "status": "unavailable",
+      "retry_at": "2027-01-03T15:48:41Z",
+      "reason": "syntax error: line 1, column 0"
     },
     {
       "url": "https://www.geekwire.com/tag/artificial-intelligence/feed/",
-      "status": "backoff",
-      "retry_at": "2027-01-02T08:39:19Z"
+      "status": "unavailable",
+      "retry_at": "2027-01-03T15:48:41Z",
+      "reason": "feed disallowed by source robots policy"
     },
     {
       "url": "https://www.techspot.com/backend.xml",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 30,
+      "sha256": "3686bbbe6e3ab5a109f9e436a7921fdd3c96b84604fd1813909673b9b2096be8"
     },
     {
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
       "status": "ok",
       "items": 60,
-      "sha256": "7233e7242986216d5f0e8b757f2d295021c0eb06ce77b273f653c3d71fee6362"
+      "sha256": "cec3256ed8f1d75241cbb3f77ec368de80260f1e6ca567a828f02668c17c7b1a"
     },
     {
       "url": "https://www.tpr.org/index.rss",
       "status": "ok",
       "items": 5,
-      "sha256": "923fca0f7898143ca07297daa53fa053779837981d9f6fea9692a87fca60737d"
+      "sha256": "5117f24ff7f0d66c6ed0b489de469618aa1f15d0a4dfb5c3103b757fde6ecd94"
     },
     {
       "url": "https://www.texasobserver.org/feed/",
@@ -356,50 +361,50 @@
       "etag": "\"651b330c99888246c359f5361884db81\"",
       "last_modified": "Mon, 28 Dec 2026 13:35:49 GMT",
       "failures": 0,
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "sha256": "6b5631d1f8eb72ede86e0089e1b0e29fb8a5c81c2b88a946ea6b497a5510e1f9",
       "parser_version": 2
     },
     "https://feeds.texastribune.org/feeds/main/": {
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "b7872a1cb2584d921dbdb08a074c432984710f1a0f9d49749155645ddf5b8e28",
-      "etag": "\"6b38ad23-b044\"",
-      "last_modified": "Sat, 02 Jan 2027 07:54:11 GMT"
+      "etag": "\"6b3918f6-b044\"",
+      "last_modified": "Sat, 02 Jan 2027 15:34:14 GMT"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
-      "retry_at": "2027-01-02T08:39:19Z",
+      "retry_at": "2027-01-03T15:48:41Z",
       "failures": 8,
       "ok_at": "2026-11-09T08:15:15Z",
       "sha256": "afda343724d4492645e57027a90163034f01e8b0c367b42d95d3113b60a95f01",
       "parser_version": 2
     },
     "https://news.mit.edu/rss/topic/artificial-intelligence2": {
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "30fec11b5e0d2d4c927f17ca336b6999611659ac116f50dda6bf066d9c948d4a",
-      "etag": "\"1798876317\"",
-      "last_modified": "Sat, 02 Jan 2027 07:51:57 GMT"
+      "etag": "\"1798904256\"",
+      "last_modified": "Sat, 02 Jan 2027 15:37:36 GMT"
     },
     "https://openai.com/news/rss.xml": {
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "3bd363157dc3b204fc6febe0f341ab308cf3210b08c18199843a2750d5b4e592"
+      "sha256": "b93b603e6188438fb54b1e0dc0df1b81c101c501c8a9d45abad84b2eacf4aebc"
     },
     "https://blogs.nvidia.com/feed/": {
       "etag": "\"20e01cd95a3e1972a363b99e09d53474-gzip\"",
       "last_modified": "Thu, 31 Dec 2026 00:25:24 GMT",
       "failures": 0,
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "sha256": "116d6162db71a422a7eb187396a60585c26eb8ed9a5d8f1192116f2b40a58244",
       "parser_version": 2
     },
     "https://blog.google/technology/ai/rss/": {
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "a97680edccff577e004ae4a2265872c0a91057b5c2e0de44c01c7f78d1847970"
@@ -408,14 +413,14 @@
       "etag": "\"68dfc3d1ff0925921220ae34da7264c7\"",
       "last_modified": "Fri, 01 Jan 2027 18:24:32 GMT",
       "failures": 0,
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "sha256": "08fdbed9c228b3bffe41125f6e2ffbfca0a9869ec99fb2d836bf5a4efd987439",
       "parser_version": 2
     },
     "https://www.artificialintelligence-news.com/feed/": {
       "etag": "\"cd8cbe1fef0e10c2eef0af3ac2847598\"",
       "last_modified": "Thu, 24 Sep 2026 16:09:03 GMT",
-      "retry_at": "2027-01-02T08:39:19Z",
+      "retry_at": "2027-01-03T15:48:41Z",
       "failures": 8,
       "ok_at": "2026-09-25T06:15:30Z",
       "sha256": "5bc540c61a29cba5c140f729db0c656d52d41094c41b3832c30ed97cb3880e10",
@@ -424,37 +429,37 @@
     "https://www.geekwire.com/tag/artificial-intelligence/feed/": {
       "etag": "W/\"85e0df61a9e5ee867498eeb0a0e1e040\"",
       "last_modified": "Sun, 22 Nov 2026 16:00:11 GMT",
-      "retry_at": "2027-01-02T08:39:19Z",
+      "retry_at": "2027-01-03T15:48:41Z",
       "failures": 8,
       "ok_at": "2026-11-23T09:19:56Z",
       "sha256": "7857688cad97ac7e2b2c8739091e48a4678e1c74a22a69a1e09e0537d709425a",
       "parser_version": 2
     },
     "https://www.techspot.com/backend.xml": {
-      "etag": "W/\"5f5ffdb6edbb073e9678214906ca7855\"",
+      "ok_at": "2027-01-02T15:48:41Z",
       "failures": 0,
-      "ok_at": "2027-01-02T07:58:59Z",
-      "sha256": "ecdcb2fd8f1a8186df35ba0e107ab5a8524932e8cd53fde2294cfb1d521b9ddb",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "3686bbbe6e3ab5a109f9e436a7921fdd3c96b84604fd1813909673b9b2096be8",
+      "etag": "W/\"1e935316bb3bab38b49ea6aedc92f2bb\""
     },
     "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml": {
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "7233e7242986216d5f0e8b757f2d295021c0eb06ce77b273f653c3d71fee6362",
-      "last_modified": "Sat, 02 Jan 2027 01:10:34 GMT"
+      "sha256": "cec3256ed8f1d75241cbb3f77ec368de80260f1e6ca567a828f02668c17c7b1a",
+      "last_modified": "Sat, 02 Jan 2027 15:46:47 GMT"
     },
     "https://www.tpr.org/index.rss": {
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "923fca0f7898143ca07297daa53fa053779837981d9f6fea9692a87fca60737d"
+      "sha256": "5117f24ff7f0d66c6ed0b489de469618aa1f15d0a4dfb5c3103b757fde6ecd94"
     },
     "https://www.texasobserver.org/feed/": {
       "etag": "W/\"0a85f01a6a17bfbac8a7c5378a6e9810\"",
       "last_modified": "Mon, 28 Dec 2026 17:57:15 GMT",
       "failures": 0,
-      "ok_at": "2027-01-02T07:58:59Z",
+      "ok_at": "2027-01-02T15:48:41Z",
       "sha256": "b7035803e780d3145f5d18102f3e48e7b120a214b6990113901c7d196d979b4b",
       "parser_version": 2
     }
